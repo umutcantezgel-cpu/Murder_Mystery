@@ -1,10 +1,10 @@
 # Altersfreigabe: Antworten für die Fragebögen
 
-Vorschläge aus dem Inhalt der acht Akten (Stand 22. Dezember 2026). Ausfüllen und bestätigen muss sie die
+Vorschläge aus dem Inhalt der neun Akten (Stand 22. Dezember 2026). Ausfüllen und bestätigen muss sie die
 Person, der das Entwicklerkonto gehört. Kommt eine neue Akte dazu, diese Liste zuerst prüfen.
 
 ## Worum es im Spiel geht
-- Im Schlosskeller und im Gewölbe wird jemand bewusstlos geschlagen und wacht wieder auf. In den vier anderen Akten
+- Im Schlosskeller und im Gewölbe wird jemand bewusstlos geschlagen und wacht wieder auf. In allen anderen Akten
   gibt es einen Toten. Die Tat wird nie gezeigt, nur in Texten beschrieben. Es gibt kein Blut und keine Wunden.
 - Tatwaffen sind Alltagsgegenstände, und Spieler können niemanden verletzen. Schusswaffen sind nicht zu sehen; in einem
   Live-Hörspiel („Auf Sendung“, Folge 4) trifft ein Schuss eine Topfpflanze, zu hören ist ein Lineal.

@@ -10,6 +10,7 @@ import '../meta/meta_store.dart';
 import '../stil/stil.dart';
 import 'abend.dart';
 import 'kino_seite.dart' show Standbild;
+import 'orte.dart';
 import 'programm.dart';
 import 'vogel.dart';
 
@@ -38,6 +39,11 @@ class Drehplan extends StatelessWidget {
             icon: Icons.movie_creation_rounded,
             onPressed: () => onTag(n, teil),
           ),
+          // Solange es noch kein Daumenkino gibt: der Platz hinter der Leinwand, an dem gedreht wird.
+          if (k.drehFertig == 0 && breit) ...[
+            const SizedBox(height: 22),
+            ClipRRect(borderRadius: BorderRadius.circular(6), child: const AspectRatio(aspectRatio: 1.5, child: RepaintBoundary(child: CustomPaint(painter: Ortsbild(Ort.dahinter))))),
+          ],
           if (k.drehFertig > 0) ...[const SizedBox(height: 20), Daumenkino(bilder: math.min(k.drehFertig, 12), breit: breit)],
         ],
       ],

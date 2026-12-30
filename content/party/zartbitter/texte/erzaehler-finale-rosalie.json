@@ -1,0 +1,27 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad rosalie: finale.rosalie.<ende> (4) und rueckblende.rosalie.",
+  "eintraege": [
+    {
+      "id": "finale.rosalie.ende_meister",
+      "text": "Du klagst Rosalie an, und es stimmt. Im Saum ihrer Schürze klebt die Schokolade aus dem Gießsaal. Unter dem schiefen Turm steckt das blaue Buch. Rosalie nimmt ihren Pinsel und legt ihn vor dich hin. Tausend Rosen in der Stunde, sagt sie, und keine davon ist von mir. Du öffnest das blaue Buch. Auf der ersten Seite steht: „Ich schmecke seit neun Jahren nichts mehr.“ Jedes Rezept darin haben die anderen erfunden, und über jedem steht ein Name. Ab morgen sollte die Fabrik allen gehören, die in diesem Buch stehen. Um Mitternacht wollte er es vorlesen. Zwischen den Seiten liegt das abgerissene Stück vom Bestellschein. Darauf steht: „Sofort abbestellen! Eine Rose, die niemand gemalt hat, ist nur Zucker.“ Über dem Rezept mit der Rose steht ihr Name, dreimal unterstrichen. Rosalie zählt die Striche nach. Die letzte Seite ist für dich: „Für unseren Gast vom Preisausschreiben. Es gab nur eine einzige Einsendung. Ich habe mich trotzdem sehr gefreut.“"
+    },
+    {
+      "id": "finale.rosalie.ende_teilerfolg",
+      "text": "Du klagst Rosalie an, und es stimmt. Dein Bild davon ist aber erst halb ausgemalt. Rosalie gesteht trotzdem, denn halbe Bilder hält sie nicht aus. Er wollte eine Maschine, sagt sie. Das blaue Buch taucht erst zu Ostern auf, als jemand den schiefen Turm aufisst. Auf einer Seite klebt der Rest vom Bestellschein. Florentin liest ihn vor und muss zweimal anfangen: „Sofort abbestellen!“"
+    },
+    {
+      "id": "finale.rosalie.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. An der langen Tafel ist es so still, dass man den Schokoladenbrunnen hört. Jemand hebt die Hände und findet keine Worte. Am Morgen geht eine Unschuldige oder ein Unschuldiger durch das Fabriktor hinaus in den Schnee. Rosalie malt zum Abschied noch eine Praline. Es ist keine Rose darauf, sondern ein kleines offenes Tor. Die Malschürze hängt im Hof und ist gefroren. Sie hat sie dreimal gewaschen. Braun geht sehr schwer heraus."
+    },
+    {
+      "id": "finale.rosalie.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Jemand ruft: „Es war die Konkurrenz!“ Ein anderer ruft: „Es war bestimmt der Nikolaus!“ Dabei kommt der erst morgen. Um sechs geht das Tor auf, und alle laufen in den Schnee hinaus. Die Akte bleibt offen. Nur aus dem Sprachrohr in der Malstube pfeift es noch leise. Florentin hört es im Musterzimmer und hält sein Ohr daran. Er ruft nicht hinein. Er schreibt nur einen Fluss auf seinen Zettel, einen echten, und streicht ihn wieder durch."
+    },
+    {
+      "id": "rueckblende.rosalie",
+      "text": "Am Mittag findet Rosalie einen Bestellschein. Eine Maschine malt tausend Rosen in der Stunde. Dass darunter noch etwas stand, sieht sie nicht. Nach dem Essen liegt der Goldene Löffel in ihrem Maltuch. Um halb zehn kommt der Nebel. Rosalie klemmt eine Pfeife in das Sprachrohr und geht los, über den Hof und durch das Kakaolager. Im Gießsaal sitzt der Fabrikant allein auf seinem Probierstuhl und kostet. Er kostet jeden Abend, und seit neun Jahren schmeckt er dabei nichts. Heute um Mitternacht will er es endlich sagen. Sechs Minuten nach halb zehn bimmelt am großen Kessel die kleine Glocke, ein einziges Mal. Rosalie hat den Hahn aufgedreht, und die Schokolade fließt über ihre Spuren. Sie tritt zurück. Ihre Schürze ist einen Augenblick zu langsam. Kurz vor dem Ende nimmt sie die Pfeife wieder aus dem Sprachrohr. Florentin ist inzwischen heiser."
+    }
+  ]
+}

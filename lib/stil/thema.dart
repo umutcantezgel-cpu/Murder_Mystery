@@ -534,6 +534,18 @@ class AkteStil {
     sigel: 'RS',
   );
 
+  /// Zartbitter 1908: Kakao, Minze und Himbeere wie auf einer alten Pralinenschachtel.
+  static const zartbitter = AkteStil(
+    id: 'zartbitter',
+    akzent: Color(0xFFA6DEC2),
+    akzentHell: Color(0xFFD9F5E6),
+    hintergrund: Color(0xFF3B2016),
+    nacht: Color(0xFF150A06),
+    signal: Color(0xFFBF3565),
+    akzent2: Color(0xFFF2BC7E),
+    sigel: 'ZB',
+  );
+
   /// Kurbel und Klavier: roter Samt, Messing, das Licht des Projektors.
   static const stummfilm = AkteStil(
     id: 'stummfilm',
@@ -556,6 +568,7 @@ class AkteStil {
         'sendeschluss' => sendeschluss,
         'abendfrieden' => abendfrieden,
         'siegel' => siegel,
+        'zartbitter' => zartbitter,
         'haelfte' => haelfte,
         'nacht' => nachteinsatz,
         'strasse' => strasse,

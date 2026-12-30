@@ -1485,27 +1485,65 @@
   },
   {
    "id": "r_tasten",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Was über seine Hand strich",
-   "text": [
-    {
-     "wer": "karl",
-     "text": "Kein Gewicht. Warm. Dünne Würmchen, eins neben dem andern, in sich gedreht. Und ganz am Ende ein Knoten."
-    }
-   ],
+   "text": [],
    "hilfen": [
     "Quasten sind schwer. Seide ist kühl. Federn haben keine Knoten."
    ],
    "geloest": [],
-   "loesung": [
-    3
-   ],
-   "optionen": [
-    "Die Federboa",
-    "Der Seidenschal",
-    "Die Tischdecke mit Quasten",
-    "Das wollene Schultertuch"
-   ]
+   "szene": {
+    "titel": "Was über seine Hand strich",
+    "auftrag": "Karl hat die Augen zu. Welches Tuch war es?",
+    "handgriff": "tuchprobe",
+    "wer": "karl",
+    "anfang": "Kein Gewicht. Warm. Dünne Würmchen, eins neben dem andern, in sich gedreht. Und ganz am Ende ein Knoten.",
+    "tuecher": [
+     {
+      "art": "boa",
+      "name": "Federboa",
+      "text": "Das kitzelt. Und es haart. Das wär mir aufgefallen."
+     },
+     {
+      "art": "seide",
+      "name": "Seidenschal",
+      "text": "Kalt wie ein Fisch. Ein feiner Fisch, aber ein Fisch."
+     },
+     {
+      "art": "tischdecke",
+      "name": "Tischdecke",
+      "text": "Das hat ein Gewicht. Da hängt ja noch der ganze Sonntag dran."
+     },
+     {
+      "art": "stola",
+      "name": "Schultertuch"
+     }
+    ],
+    "saetze": [
+     {
+      "gefuehl": "waerme",
+      "soll": "warm",
+      "text": "Warm."
+     },
+     {
+      "gefuehl": "gewicht",
+      "soll": "leicht",
+      "text": "Kein Gewicht."
+     },
+     {
+      "gefuehl": "faden",
+      "soll": "gedreht",
+      "text": "Dünne Würmchen, in sich gedreht."
+     },
+     {
+      "gefuehl": "ende",
+      "soll": "knoten",
+      "text": "Ganz am Ende ein Knoten."
+     }
+    ],
+    "ganz": "Das. Das war's. Und zum Schluss der Knoten, genau so."
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

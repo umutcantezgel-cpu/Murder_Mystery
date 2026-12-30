@@ -65,6 +65,7 @@ flutter:
     - assets/klang/stimme/sendeschluss/
     - assets/klang/stimme/abendfrieden/
     - assets/klang/stimme/siegel/
+    - assets/klang/stimme/zartbitter/
     - assets/klang/stimme/tagesfall/
     - path: assets/klang/stimme/en/schlosskeller/
       platforms: [web, windows, linux, macos]
@@ -81,6 +82,8 @@ flutter:
     - path: assets/klang/stimme/en/abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/zartbitter/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/tagesfall/
       platforms: [web, windows, linux, macos]
@@ -395,6 +398,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/siegel_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/stammrunde/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/stummfilm/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/unruh/
@@ -625,6 +630,8 @@ flutter:
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/siegel_09/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/stammrunde/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/stummfilm/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/unruh/
@@ -715,6 +722,7 @@ flutter:
     - content/party/zusatz/sendeschluss/
     - content/party/zusatz/abendfrieden/
     - content/party/zusatz/siegel/
+    - content/party/zusatz/zartbitter/
     - content/party/schlosskeller/
     - content/party/schlosskeller/tatmatrix/
     - content/party/schlosskeller/texte/
@@ -732,6 +740,8 @@ flutter:
     - content/party/abendfrieden/texte/
     - content/party/siegel/
     - content/party/siegel/texte/
+    - content/party/zartbitter/
+    - content/party/zartbitter/texte/
     - content/welt/schlosskeller/
     - content/welt/gewoelbe/
     - content/welt/ravensmoor/
@@ -740,6 +750,7 @@ flutter:
     - content/welt/sendeschluss/
     - content/welt/abendfrieden/
     - content/welt/siegel/
+    - content/welt/zartbitter/
     - content/erzaehlung/
     - content/erzaehlung/ravensmoor/
     - content/erzaehlung/blue_palm/
@@ -749,6 +760,7 @@ flutter:
     - content/erzaehlung/sendeschluss/
     - content/erzaehlung/abendfrieden/
     - content/erzaehlung/siegel/
+    - content/erzaehlung/zartbitter/
     - content/sprachen/
     - content/sprachen/en/
     - content/einsaetze/
@@ -807,6 +819,9 @@ flutter:
     - family: Titel_siegel
       fonts:
         - asset: assets/fonts/titel/siegel.ttf
+    - family: Titel_zartbitter
+      fonts:
+        - asset: assets/fonts/titel/zartbitter.ttf
     - family: SpecialElite
       fonts:
         - asset: assets/fonts/SpecialElite-Regular.ttf

@@ -105,7 +105,7 @@ class Kulisse {
   static Kulisse? baue(ScenarioDef s, ScenePalette pal, PropPainter props, {double aufloesung = 1.0}) {
     final art = s.theme.backdrop;
     if (art == 'none' || !ThemeDef.backdrops.contains(art)) return null;
-    final plan = _Plan(s.map, art, pal, props, s.theme.weather)..entwerfen();
+    final plan = _Plan(s.map, art, pal, props, s.theme.weather, kutschen: s.theme.kutschen)..entwerfen();
     return plan.backen(aufloesung);
   }
 
@@ -160,13 +160,16 @@ class _Ding {
 }
 
 class _Plan {
-  _Plan(this.map, this.art, this.pal, this.props, this.wetter);
+  _Plan(this.map, this.art, this.pal, this.props, this.wetter, {this.kutschen = false});
 
   final MapDef map;
   final String art;
   final ScenePalette pal;
   final PropPainter props;
   final String wetter;
+
+  /// Kutschen statt Autos ([ThemeDef.kutschen]).
+  final bool kutschen;
 
   late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' || 'hafen' || 'see' || 'freibad' => 16, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
 
@@ -889,8 +892,9 @@ class _Plan {
       if (setze('laterne', Altstadt.gehweg, y + 3, rng)) leuchte(Altstadt.gehweg + 0.5, y + 3.5, 0.6, const Color(0xFFFFD79A));
     }
     const lacke = ['#5A1E24', '#24384A', '#C9BC9A', '#2E3B2A'];
-    setze('auto', (w * 0.3).round(), Altstadt.bahnBis, rng, farbe: lacke[0]);
-    setze('auto', (w * 0.72).round(), Altstadt.bahnBis, rng, farbe: lacke[1]);
+    final wagen = kutschen ? 'kutsche' : 'auto';
+    setze(wagen, (w * 0.3).round(), Altstadt.bahnBis, rng, farbe: lacke[0]);
+    setze(wagen, (w * 0.72).round(), Altstadt.bahnBis, rng, farbe: lacke[1]);
     // Der Marktplatz: Brunnen, Stände, Säule, Bänke, Poller am Rand.
     final mx = w + 5, my = (h * 0.7).round();
     if (setze('brunnen', mx, my, rng, rand: 1)) lichter.add(GlowLight(mx + 0.5, my + 0.5, 0.6, 2.8, const Color(0xFF8FD6E6), 0.8));
@@ -904,12 +908,12 @@ class _Plan {
     }
     setze('litfass', (w * 0.68).round(), h + 5, rng, rand: 1);
     setze('litfass', w + 5, 3, rng, rand: 1);
-    if (setze('telefonzelle', w + 6, 6, rng, rand: 1)) lichter.add(GlowLight(w + 6.9, 6.9, 1.0, 2.6, const Color(0xFFFFE2A8), 0.8));
+    if (!kutschen && setze('telefonzelle', w + 6, 6, rng, rand: 1)) lichter.add(GlowLight(w + 6.9, 6.9, 1.0, 2.6, const Color(0xFFFFE2A8), 0.8));
     for (final (x, y) in [(mx - 2, my + 3), (mx + 3, my - 2), (9, h + 8), (w - 3, h + 6)]) {
       setze('bank', x, y, rng, rand: 1);
     }
-    setze('auto', (w * 0.5).round(), Altstadt.bahnVon, rng, farbe: lacke[2]);
-    setze('auto', -4, h - 3, rng, farbe: lacke[3]);
+    setze(wagen, (w * 0.5).round(), Altstadt.bahnVon, rng, farbe: kutschen ? '#5A3A22' : lacke[2]);
+    setze(wagen, -4, h - 3, rng, farbe: lacke[3]);
     for (var x = 1; x < w + 1; x++) {
       if (x % 9 < 6) setze('poller', x, h + 2, rng, farbe: x % 9 == 5 ? null : 's');
     }
@@ -1895,7 +1899,7 @@ class _Plan {
       case 'pfeiler':
         moor!.pfeiler(pen, rng);
       case 'kutsche':
-        moor!.kutsche(pen, Color(int.parse(d.farbe!.substring(1), radix: 16) | 0xFF000000));
+        (moor ?? Moor(w, h, reichweite, pal, deckkraft, regen: false)).kutsche(pen, Color(int.parse(d.farbe!.substring(1), radix: 16) | 0xFF000000));
       case 'sperre':
         meer!.sperre(pen);
       case 'rettungsturm':

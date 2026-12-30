@@ -15,7 +15,7 @@ Gewölbe und die klassischen Fälle. Die Druckfassung des Schlosskellers, das Ka
 6. [Der Ablauf eines Abends](#6-der-ablauf-eines-abends)
 7. [Enden und Belohnung](#7-enden-und-belohnung)
 8. [Karten, Deck und Erkunden](#8-karten-deck-und-erkunden)
-9. [Die acht Akten](#9-die-acht-akten)
+9. [Die neun Akten](#9-die-neun-akten)
 10. [Wenn etwas hakt](#10-wenn-etwas-hakt)
 11. [Musik, Klang und Stimmen](#11-musik-klang-und-stimmen)
 
@@ -24,7 +24,7 @@ Gewölbe und die klassischen Fälle. Die Druckfassung des Schlosskellers, das Ka
 ## 1. Was Mordakte ist
 
 Mordakte ist zweierlei: eine **lange Krimigeschichte** in mehr als 90 Kapiteln, allein oder zu viert, und ein
-**Krimiabend** für die ganze Runde. Beides spielt in denselben **acht Akten**.
+**Krimiabend** für die ganze Runde. Beides spielt in denselben Akten, am Abend sind es **neun**.
 
 - **Die andere Hälfte** heißt die Geschichte. Du gehst selbst durch die Schauplätze, sprichst mit den Leuten, suchst,
   knobelst und führst Verhöre (Abschnitt 3.1).
@@ -122,7 +122,7 @@ Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Pl
 vier Schilder über der Reihe springen direkt zu ihrem Teil:
 
 - **Die Geschichte**: **Die andere Hälfte** mit **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
-- **Krimiabende**: die acht Akten für einen Abend. **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen**
+- **Krimiabende**: die neun Akten für einen Abend. **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen**
   die Seite der Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen
   hinein, **Eigenen Abend planen** steht daneben.
 - **Für zwischendurch**: **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2), dazu **Die freie Altstadt**, **dein
@@ -170,6 +170,9 @@ der Startseite, am Rechner in der Leiste oben, am Handy unter den Plakaten:
 - **Sammlung**: Deine Karten. Dazu gehört das **Deck** (Abschnitt 8).
 - **Profil**: Name, Rang, Erfahrung und deine Dienstakte. Dort stellst du auch die **Sprache** um (Deutsch oder
   English). Beim ersten Start nimmt das Spiel die Sprache des Geräts, bei anderen Sprachen Englisch.
+- **Abzeichen**: 74 Dienstmarken aus Messing, für die lange Geschichte, Büro und Altstadt, Knobeleien, Ton und Film und
+  die Spiele am Tisch. Bekommst du eine, erscheint oben kurz ein Schild. Alle stehen auf einer Seite, erreichbar über das
+  Profil und die lange Geschichte. Darunter liest du, wie weit du bei den übrigen bist.
 
 Hast du noch einen Platz in einem Online-Abend, erscheint oben ein Banner **„Zurück in Raum …“** oder
 **„Zurück zum Abend …“**. Das ist der Weg zurück nach einem Abbruch (Abschnitt 10).
@@ -540,6 +543,10 @@ Du brauchst **keinen eigenen Server**. Der Abend läuft über ein Relais (Abschn
    den Sitz. Die beiden tauschen die Plätze: Kommt der alte Detektiv zurück, liest er vor, wenn du selbst
    übernommen hast, sonst schaut er ohne Figur zu. Die Klasse bleibt beim Sitz. Wessen Platz wechselt, liest es
    als Meldung auf dem eigenen Gerät.
+8. **Legt ein Gast sein Gerät weg**, wartet der Tisch nicht ewig. Fehlt eine Weile nur noch sein Wurf, seine Stimme
+   oder seine Rollenkarte, erscheint bei dir ein Knopf: **Für … würfeln**, **Ohne … weiter** oder, wenn mehrere
+   fehlen, **Nicht länger warten**. Die App würfelt oder stimmt dann für ihn wie für einen Bot. Danach spielt er
+   ganz normal weiter mit.
 
 **Als Gast**
 
@@ -950,7 +957,7 @@ Tippe eine Karte an, um sie ins Deck zu legen. Eine Karte gleicher Art ersetzt d
 
 ---
 
-## 9. Die acht Akten
+## 9. Die neun Akten
 
 | Akte | Ton | Rollen | Täter |
 | --- | --- | --- | --- |
@@ -962,13 +969,14 @@ Tippe eine Karte an, um sie ins Deck zu legen. Eine Karte gleicher Art ersetzt d
 | **Sendeschluss 1961** · Das ganze Land sah den Toten. Keiner merkte, dass er echt war. | Noir | 4 bis 8 | vier Pfade |
 | **Mord im Abendfrieden** · Zehn Minuten lang durfte niemand einen Laut machen. Einer hielt sich zu gut daran. | Humor | 4 bis 8 | vier Pfade |
 | **Das rote Siegel** · Seit dreitausend Jahren war niemand in dieser Kammer. Jetzt sitzt dort der Professor. | Abenteuer | 4 bis 8 | vier Pfade |
+| **Zartbitter 1908** · Mitten im frischen Schokoladenboden sitzt der Fabrikant. Rundherum ist keine einzige Fußspur. | Humor | 4 bis 8 | vier Pfade |
 
 - Im Schlosskeller ermittelt der **Detektiv** oder die **Detektivin**; den Namen trägst du in der Einrichtung ein.
   Im Gewölbe heißt die ermittelnde Person weiter **Geburtstagskind**. In den Noir-Akten ermittelt der
-  **Inspektor** oder die **Inspektorin**, in Sendeschluss 1961, im Abendfrieden und im roten Siegel der **Kommissar** oder die
+  **Inspektor** oder die **Inspektorin**, in Sendeschluss 1961, im Abendfrieden, im roten Siegel und in Zartbitter 1908 der **Kommissar** oder die
   **Kommissarin**. So heißt auch der Platz in Lobby, Tisch und „Wer macht was?“.
 - Bei der Rollenzahl zählen die Rollen ohne den Detektiv. Alle weiteren Figuren der Akte spielt das Spiel als Gäste ohne Spieler.
-- Jede Akte hat **Erkundungsorte** (Schlosskeller 8, Gewölbe 7, die sechs anderen je 6).
+- Jede Akte hat **Erkundungsorte** (Schlosskeller 8, Gewölbe 7, die sieben anderen je 6).
 - Jede Akte lässt sich auch ganz auf Papier spielen (**PDFs zum Ausdrucken** auf der Seite der Akte, Abschnitt 3).
 - Der Schlosskeller hat dafür ein eigenes **Druckspiel**, das **Kammerspiel** für 6 bis 20 Personen mit festem
   Fall: **PDFs zum Ausdrucken** ganz oben auf der Startseite oder auf der Seite der Akte öffnet die
@@ -1004,6 +1012,7 @@ Der Abend setzt sich fort. Lass den Bildschirm des Gastgebers während des Abend
 - *Gastgeber:* Auf der Detektei steht **„Zurück zum Abend …“**. Der Abend liegt auf deinem Gerät. Tippe darauf,
   dann geht es weiter. Mit **Verwerfen** löschst du ihn.
 - Ist ein Gast länger als zwei Minuten weg, stimmt ein Bot für seine Rolle. Er kann trotzdem zurückkehren.
+  Wartet der Tisch gerade auf ihn, kannst du schon nach wenigen Sekunden mit **Ohne … weiter** weitermachen.
 - Ist der Gast auf dem Detektiv-Platz weg, vertritt ihn nach zwei Minuten der Gastgeber. Mit **Detektiv-Sitz
   weitergeben** geht es sofort weiter, mit dem Gastgeber oder einem Gast ohne Figur (Abschnitt 5.3).
 - Mit **Abend verlassen** (Gast) gibst du deinen Platz und deine Rolle auf.

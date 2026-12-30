@@ -141,7 +141,7 @@ class _FotowandState extends State<Fotowand> {
                   : Antwortbalken(key: ValueKey('antwort-$i'), nummer: i + 1, text: a.text, onTap: () => _antworte(i)),
             ),
         if (_schritt == _Schritt.bild) MKnopf(key: const ValueKey('kein-bild'), text: l.beschattung_beweis_keins, art: MKnopfArt.leise, breit: true, onPressed: () => _zeige(null)),
-        if (_schritt == _Schritt.beleg) MKnopf(key: const ValueKey('wand-weiter'), text: l.beschattung_weiter, icon: Icons.chevron_right_rounded, breit: true, onPressed: _weiter),
+        if (_schritt == _Schritt.beleg) MKnopf(key: const ValueKey('wand-weiter'), text: l.beschattung_weiter, icon: Icons.chevron_right_rounded, breit: true, taste: 'E', onPressed: _weiter),
         const SizedBox(height: MMass.s16),
       ],
     );

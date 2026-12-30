@@ -80,7 +80,7 @@ bool _schritt(PartySitzung s) {
 
 void main() {
   for (final (akte, solo) in [
-    for (final a in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) (a, true),
+    for (final a in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter']) (a, true),
     ('schlosskeller', false),
     ('siegel', false),
   ]) {

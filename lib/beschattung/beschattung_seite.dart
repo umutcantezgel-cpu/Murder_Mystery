@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -8,12 +7,14 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../einsatz/dahinter.dart';
 import '../klang/geschichte.dart';
 import '../klang/szenenstimmen.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
+import '../party/gespraechsbuehne.dart' show Antwortbalken;
 import '../stil/schonung.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
@@ -198,7 +199,7 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
   Widget _seite(BuildContext context, Beschattungsauftrag a, List<Beschattungsauftrag> alle) {
     final l = L.of(context), marke = '${l.beschattung_nr(a.nr)}  ·  ${a.titel}';
     return switch (_teil) {
-      _Teil.anfang => Szenengespraech(key: const ValueKey('anfang'), zeilen: _gesagt(a.anfang), leute: a.leute, marke: marke, stimmen: _stimmen, onFertig: () => _geh(_Teil.bereit), onZurueck: _raus),
+      _Teil.anfang => Szenengespraech(key: const ValueKey('anfang'), zeilen: _gesagt(a.anfang), leute: a.leute, ich: detektivAussehen(context.read<MetaStore>()), marke: marke, stimmen: _stimmen, onFertig: () => _geh(_Teil.bereit), onZurueck: _raus),
       _Teil.bereit || _Teil.strasse => _bereit(context, a),
       _Teil.wand => Fotowand(
         auftrag: a,
@@ -214,12 +215,12 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
         figuren: _auftraggeber(context, a),
         text: Text(a.wahlFrage!, style: MRohSchrift.erzaehler.copyWith(color: MFarben.von(context).papier, fontSize: MRahmen.doppelseite(context) ? 28 : 22, height: 1.35)),
         aktionen: [
-          for (final (i, w) in a.wahl.indexed) MKnopf(key: ValueKey('wahl-$i'), text: w.text, art: i == 0 ? MKnopfArt.haupt : MKnopfArt.zweit, onPressed: () => _beschliesse(a, w)),
+          for (final (i, w) in a.wahl.indexed) Antwortbalken(key: ValueKey('wahl-$i'), nummer: i + 1, text: w.text, onTap: () => _beschliesse(a, w)),
         ],
       ),
       _Teil.folge => switch (_schluss(a)) {
         [] => _ErgebnisSprung(() => _fertig(a)),
-        final zeilen => Szenengespraech(key: const ValueKey('folge'), zeilen: zeilen, leute: a.leute, marke: marke, stimmen: _stimmen, onFertig: () => _fertig(a)),
+        final zeilen => Szenengespraech(key: const ValueKey('folge'), zeilen: zeilen, leute: a.leute, ich: detektivAussehen(context.read<MetaStore>()), marke: marke, stimmen: _stimmen, onFertig: () => _fertig(a)),
       },
       _Teil.ergebnis => _danach(context, a, alle.where((x) => x.nr == a.nr + 1).firstOrNull),
     };
@@ -228,15 +229,7 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
   Widget? _auftraggeber(BuildContext context, Beschattungsauftrag a) {
     final wer = a.anfang.map((z) => z.wer).where((w) => w != 'marlies' && a.leute.containsKey(w)).firstOrNull;
     if (wer == null) return null;
-    final f = MFarben.von(context), breit = MRahmen.doppelseite(context);
-    return ExcludeSemantics(
-      child: LayoutBuilder(
-        builder: (context, box) => Align(
-          alignment: breit ? const Alignment(-0.7, 1) : Alignment.bottomCenter,
-          child: LebendesPortrait(look: a.leute[wer]!.look, size: math.max(80, math.min(box.maxHeight * 0.96, breit ? 620 : box.maxWidth)), kante: f.akzent, accent: f.akzent),
-        ),
-      ),
-    );
+    return Filmpaar(gegenueber: a.leute[wer]!.look, wer: wer, ich: detektivAussehen(context.read<MetaStore>()), ersterHell: true, zweiterHell: true);
   }
 
   Widget _bereit(BuildContext context, Beschattungsauftrag a) {

@@ -1,0 +1,52 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung rosalie.",
+  "eintraege": [
+    {
+      "rolle": "rosalie",
+      "tarnung": "Du sagst: Du hast mit Florentin gespielt, und du hast haushoch gewonnen. Bleib dabei fröhlich. Wenn jemand fragt, wie oft, sag: „Ich habe irgendwann nicht mehr mitgezählt.“ Das ist sogar wahr.",
+      "tatwissen": [
+        {
+          "text": "Am Mittag findest du in der Malstube einen Bestellschein des Fabrikanten."
+        },
+        {
+          "ref": "spur:spur_kasten_schein"
+        },
+        {
+          "text": "Nach dem Essen nimmst du den Goldenen Löffel vom Haken und rollst ihn in ein Maltuch."
+        },
+        {
+          "text": "Im Nebel steckst du eine Pfeife in das Sprachrohr und gehst zum Gießsaal. Der Fabrikant sitzt allein auf seinem Probierstuhl. Danach ist es im Gießsaal still."
+        },
+        {
+          "text": "Du nimmst das Rezeptbuch mit und drehst an der Tür den Hahn auf. Die Schokolade fließt über deine Spuren."
+        },
+        {
+          "ref": "spur:spur_schuerze_braun"
+        },
+        {
+          "text": "Das Buch steckst du nach dem Nebel in dein Marzipanschloss und setzt einen Turm darauf."
+        },
+        {
+          "ref": "spur:spur_schloss_buch"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_rosalie_kasten"
+        },
+        {
+          "ref": "luege:luege_rosalie_entwurf"
+        },
+        {
+          "ref": "nebendelikt:nd_sprueche"
+        },
+        {
+          "text": "Kommt es heraus, malt die Maschine morgen deine Rosen, und niemand merkt den Unterschied."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

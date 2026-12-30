@@ -557,6 +557,7 @@ class _Zeichnung extends CustomPainter {
         'gravel' => const Color(0xFFE0D6BF),
         'asphalt' || 'concrete' => const Color(0xFFD3CFC8),
         'tiles' || 'checker' || 'linoleum' => const Color(0xFFD8E0DA),
+        'schokolade' => const Color(0xFFC9A88F),
         _ => const Color(0xFFE3DDD0),
       };
 

@@ -43,6 +43,7 @@ import 'stuecke/studio.dart';
 import 'stuecke/theater.dart';
 import 'stuecke/trailer.dart';
 import 'stuecke/winter.dart';
+import 'stuecke/zartbitter.dart';
 
 /// Alle Schleifen (Name → Partitur). Die Dateien heißen `musik_<name>.ogg`,
 /// weitere Stämme `musik_<name>_<stamm>.ogg`.
@@ -56,6 +57,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'sendeschluss': sendeschluss,
   'abendfrieden': abendfrieden,
   'siegel': siegel,
+  'zartbitter': zartbitter,
   'schlosskeller_ruhig': schlosskellerRuhig,
   'gewoelbe_ruhig': gewoelbeRuhig,
   'ravensmoor_ruhig': ravensmoorRuhig,
@@ -64,6 +66,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'sendeschluss_ruhig': sendeschlussRuhig,
   'abendfrieden_ruhig': abendfriedenRuhig,
   'siegel_ruhig': siegelRuhig,
+  'zartbitter_ruhig': zartbitterRuhig,
   // Musik zum Suchen in den langen Kapiteln
   'schlosskeller_spur': schlosskellerSpur,
   'gewoelbe_spur': gewoelbeSpur,
@@ -73,6 +76,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'sendeschluss_spur': sendeschlussSpur,
   'abendfrieden_spur': abendfriedenSpur,
   'siegel_spur': siegelSpur,
+  'zartbitter_spur': zartbitterSpur,
   // Die Spielteile außerhalb der Akten
   'spiel_puppenhaus': spielPuppenhaus,
   'spiel_kabinett': spielKabinett,
@@ -98,6 +102,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'spiel_passagiere': spielPassagiere,
   'spiel_passagiere_abend': spielPassagiereAbend,
   'spiel_maulwurf': spielMaulwurf,
+  'spiel_stammrunde': spielStammrunde,
   'spiel_runde': spielRunde,
   // Vierte Stücke, mit viel Platz dazwischen
   'detektei_abend': detekteiAbend,
@@ -110,6 +115,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'sendeschluss_nacht': sendeschlussNacht,
   'abendfrieden_nacht': abendfriedenNacht,
   'siegel_nacht': siegelNacht,
+  'zartbitter_nacht': zartbitterNacht,
   // Die große Geschichte
   'geschichte': geschichte,
   'verhoer': verhoer,

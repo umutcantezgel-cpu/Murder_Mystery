@@ -1,0 +1,291 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 1, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_eugenie_1_1",
+      "rolle": "eugenie",
+      "runde": 1,
+      "nr": 1,
+      "partner": "kaspar",
+      "thema": "Ein leerer Haken",
+      "ziel": "Ich will wissen, wer nach mir am Kamin war.",
+      "preisgabe": [
+        "beobachtung:b_eugenie_haken"
+      ],
+      "text": "Um Viertel nach acht hing der Goldene Löffel noch über dem Kamin. Ich habe ihn gesehen, und ich sehe genau hin. Dort kam jeder vorbei, und niemand passte auf. Wer war nach mir am Kamin?"
+    },
+    {
+      "id": "g_eugenie_1_2",
+      "rolle": "eugenie",
+      "runde": 1,
+      "nr": 2,
+      "partner": "rosalie",
+      "thema": "Setz dich gerade hin",
+      "ziel": "Ich will wissen, wie es der anderen Person geht.",
+      "preisgabe": [],
+      "text": "Du hast ihn gefunden, und du bist ganz blass. Setz dich, aber gerade, dann wird einem nicht schwindlig. Was hast du im Nebel eigentlich gemacht?"
+    },
+    {
+      "id": "g_eugenie_1_3",
+      "rolle": "eugenie",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Bitte mit Beleg",
+      "ziel": "Ich will wissen, wen der Kommissar zuerst befragt.",
+      "preisgabe": [],
+      "text": "Sie sind also vom Fach. Auf der Liste stehen Sie bisher nur unter „Gast, isst viel“. Mit wem von uns sprechen Sie zuerst?"
+    },
+    {
+      "id": "g_kaspar_1_1",
+      "rolle": "kaspar",
+      "runde": 1,
+      "nr": 1,
+      "partner": "balduin",
+      "thema": "Seine letzte Rede",
+      "ziel": "Ich will wissen, wie die andere Person die Rede verstanden hat.",
+      "preisgabe": [
+        "beobachtung:b_kaspar_rede"
+      ],
+      "text": "Er hielt das blaue Buch genau über meine Suppe. „Um Mitternacht lese ich euch daraus vor“, hat er gesagt. „Dann wisst ihr, was ich euch neun Jahre lang verschwiegen habe.“ Wen hat er dabei angesehen?"
+    },
+    {
+      "id": "g_kaspar_1_2",
+      "rolle": "kaspar",
+      "runde": 1,
+      "nr": 2,
+      "partner": "valentin",
+      "thema": "Zwanzig Minuten Watte",
+      "ziel": "Ich will wissen, was die andere Person im Nebel tat.",
+      "preisgabe": [],
+      "text": "So ein Nebel, da findet man die eigene Nase nicht. Am Kessel merkt man das kaum, da ist es immer trüb. Womit hast du die zwanzig Minuten verbracht?"
+    },
+    {
+      "id": "g_kaspar_1_3",
+      "rolle": "kaspar",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Der Kessel und ich",
+      "ziel": "Ich will wissen, ob der Kommissar das Ventil prüfen will.",
+      "preisgabe": [],
+      "text": "Das Ventil war alt, das ist alles. Ich habe es seit Ostern gebeten, noch bis Weihnachten zu halten. Möchten Sie es sehen? Es ist jetzt ein Bindfaden daran."
+    },
+    {
+      "id": "g_valentin_1_1",
+      "rolle": "valentin",
+      "runde": 1,
+      "nr": 1,
+      "partner": "finchen",
+      "thema": "Vierhundert Liter",
+      "ziel": "Ich will wissen, wer nach mir im Gießsaal war.",
+      "preisgabe": [
+        "beobachtung:b_valentin_kessel"
+      ],
+      "text": "Am Nachmittag haben wir den großen Kessel gefüllt, der Fabrikant und ich. Vierhundert Liter, dunkel. Die bleibt die ganze Nacht warm und flüssig. Wer war nach mir im Gießsaal?"
+    },
+    {
+      "id": "g_valentin_1_2",
+      "rolle": "valentin",
+      "runde": 1,
+      "nr": 2,
+      "partner": "philippa",
+      "thema": "Fremde Ohren",
+      "ziel": "Ich will wissen, ob die andere Person etwas gehört hat.",
+      "preisgabe": [],
+      "text": "Du bist hier fremd, dir fallen Geräusche auf, die wir gar nicht mehr hören. Hast du im Nebel etwas gehört, das nicht in eine Fabrik gehört?"
+    },
+    {
+      "id": "g_valentin_1_3",
+      "rolle": "valentin",
+      "runde": 1,
+      "nr": 3,
+      "partner": "florentin",
+      "thema": "Wer saß wo",
+      "ziel": "Ich will wissen, ob jemand über den Hof ging.",
+      "preisgabe": [],
+      "text": "Dein Zimmer liegt am Hof. Wer vom Hof zum Gießsaal will, kommt bei dir vorbei. Ist im Nebel jemand vorbeigekommen?"
+    },
+    {
+      "id": "g_rosalie_1_1",
+      "rolle": "rosalie",
+      "runde": 1,
+      "nr": 1,
+      "partner": "florentin",
+      "thema": "Kein einziger Schritt",
+      "ziel": "Ich will wissen, wie die andere Person sich das erklärt.",
+      "preisgabe": [
+        "beobachtung:b_rosalie_boden"
+      ],
+      "text": "Um fünf nach zehn habe ich die Tür zum Gießsaal aufgemacht. Alles voll Schokolade, glatt wie ein Spiegel. In der Mitte saß er, und nirgends war eine Fußspur. Wie kommt man da hinein, ohne einen einzigen Schritt?"
+    },
+    {
+      "id": "g_rosalie_1_2",
+      "rolle": "rosalie",
+      "runde": 1,
+      "nr": 2,
+      "partner": "philippa",
+      "thema": "Besuch im falschen Moment",
+      "ziel": "Ich will wissen, wie die andere Person den Abend erlebt hat.",
+      "preisgabe": [],
+      "text": "Du kommst einmal zu uns, und dann passiert so etwas. Bei euch in der Fabrik ist es sicher ruhiger. Was hast du dir gedacht, als der Nebel kam?"
+    },
+    {
+      "id": "g_rosalie_1_3",
+      "rolle": "rosalie",
+      "runde": 1,
+      "nr": 3,
+      "partner": "eugenie",
+      "thema": "Sein Lieblingsplatz",
+      "ziel": "Ich will wissen, wie es der anderen Person geht.",
+      "preisgabe": [],
+      "text": "Er war dein Bruder, und du rechnest. Das ist in Ordnung, ich male ja auch. Willst du, dass ich mich einfach neben dich setze?"
+    },
+    {
+      "id": "g_philippa_1_1",
+      "rolle": "philippa",
+      "runde": 1,
+      "nr": 1,
+      "partner": "eugenie",
+      "thema": "Durch die Wand",
+      "ziel": "Ich will wissen, ob die andere Person bei ihrer Geschichte bleibt.",
+      "preisgabe": [
+        "beobachtung:b_philippa_klingel"
+      ],
+      "text": "Kurz vor dem Nebel hast du dich an die Rechenmaschine gesetzt. Ich saß nebenan im Salon, und bei jeder Summe klingelt es. Du hast doch gerechnet, nicht wahr?"
+    },
+    {
+      "id": "g_philippa_1_2",
+      "rolle": "philippa",
+      "runde": 1,
+      "nr": 2,
+      "partner": "finchen",
+      "thema": "Junges Talent",
+      "ziel": "Ich will wissen, ob die andere Person ehrlich ist.",
+      "preisgabe": [],
+      "text": "Ich habe von deiner Senfpraline gehört. Bei Prinz würde man dich dafür entlassen oder befördern. Wen hast du denn kurz vor dem Nebel noch gesehen?"
+    },
+    {
+      "id": "g_philippa_1_3",
+      "rolle": "philippa",
+      "runde": 1,
+      "nr": 3,
+      "partner": "rosalie",
+      "thema": "Haltung bewahren",
+      "ziel": "Ich will die andere Person trösten.",
+      "preisgabe": [],
+      "text": "Nimm meinen Schal, du zitterst ja. Ich bin zwar die Konkurrenz, aber doch kein Unmensch. Ist es der Schreck, oder ist es etwas anderes?"
+    },
+    {
+      "id": "g_finchen_1_1",
+      "rolle": "finchen",
+      "runde": 1,
+      "nr": 1,
+      "partner": "valentin",
+      "thema": "Nur eine dünne Wand",
+      "ziel": "Ich will wissen, was die andere Person über den Nebel sagt.",
+      "preisgabe": [
+        "beobachtung:b_finchen_marmor"
+      ],
+      "text": "Kurz vor dem Nebel hast du Schokolade auf den Marmor gegossen und angefangen zu schaben. Ich stand nebenan, da ist nur eine dünne Wand. Was sagst du, wenn dich jemand nach dem Nebel fragt?"
+    },
+    {
+      "id": "g_finchen_1_2",
+      "rolle": "finchen",
+      "runde": 1,
+      "nr": 2,
+      "partner": "balduin",
+      "thema": "Mama soll es wissen",
+      "ziel": "Ich will wissen, ob das Telefon noch geht.",
+      "preisgabe": [],
+      "text": "Kann ich kurz meine Mutter anrufen? Ich sage nur, dass es später wird und dass ich eine Mütze aufhabe. Wie war es bei dir im Nebel?"
+    },
+    {
+      "id": "g_finchen_1_3",
+      "rolle": "finchen",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Eine kleine Kostprobe",
+      "ziel": "Ich will wissen, wie der Kommissar arbeitet.",
+      "preisgabe": [],
+      "text": "Sie haben meine Praline gegessen und nicht geweint. Das ist bisher zwei Leuten gelungen. Haben Sie auch vor dem Fall keine Angst?"
+    },
+    {
+      "id": "g_florentin_1_1",
+      "rolle": "florentin",
+      "runde": 1,
+      "nr": 1,
+      "partner": "rosalie",
+      "thema": "Stadt, Land, Fluss",
+      "ziel": "Ich will wissen, wie die andere Person das Spiel beschreibt.",
+      "preisgabe": [
+        "beobachtung:b_florentin_rohr"
+      ],
+      "text": "Kurz vor dem Nebel hast du durch das Sprachrohr gerufen: „Stadt, Land, Fluss!“ Ich saß am anderen Ende und hatte den Bleistift schon gespitzt. Erzählst du, wie es ausging?"
+    },
+    {
+      "id": "g_florentin_1_2",
+      "rolle": "florentin",
+      "runde": 1,
+      "nr": 2,
+      "partner": "kaspar",
+      "thema": "Eine Frage der Ehre",
+      "ziel": "Ich will wissen, ob die andere Person ihren Platz verlassen hat.",
+      "preisgabe": [],
+      "text": "Ich verkaufe seit Jahren den Satz: Bei Himmelreich steht jeder an seinem Platz. Der Satz muss stimmen, er ist gedruckt. Standest du die ganze Zeit am Rad?"
+    },
+    {
+      "id": "g_florentin_1_3",
+      "rolle": "florentin",
+      "runde": 1,
+      "nr": 3,
+      "partner": "eugenie",
+      "thema": "Wie in Paris",
+      "ziel": "Ich will prüfen, ob jemand meine Fahrkarten nachgerechnet hat.",
+      "preisgabe": [
+        "luege:luege_florentin_paris"
+      ],
+      "text": "In Paris kennt mich jeder Kellner. Bei Nebel bringen sie einem dort sofort eine heiße Schokolade und eine Laterne. Du warst wohl noch nie dort?"
+    },
+    {
+      "id": "g_balduin_1_1",
+      "rolle": "balduin",
+      "runde": 1,
+      "nr": 1,
+      "partner": "kaspar",
+      "thema": "Der Zeiger",
+      "ziel": "Ich will wissen, wie es am Rad gelaufen ist.",
+      "preisgabe": [
+        "beobachtung:b_balduin_rad"
+      ],
+      "text": "Kurz vor dem Nebel bist du an das große Rad gegangen. Ich saß vor dem Druckmesser, da sehe ich jede Drehung von dir. Wie geht es deinen Armen?"
+    },
+    {
+      "id": "g_balduin_1_2",
+      "rolle": "balduin",
+      "runde": 1,
+      "nr": 2,
+      "partner": "florentin",
+      "thema": "Ein Mann von Welt",
+      "ziel": "Ich will wissen, was die andere Person gehört hat.",
+      "preisgabe": [],
+      "text": "Du bist so weit herumgekommen, dich erschreckt bestimmt nichts. Mich ein bisschen. Was hast du im Nebel gehört?"
+    },
+    {
+      "id": "g_balduin_1_3",
+      "rolle": "balduin",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Ein einziges Bimmeln",
+      "ziel": "Ich will wissen, ob der Kommissar von der Glocke weiß.",
+      "preisgabe": [
+        "beobachtung:b_balduin_glocke"
+      ],
+      "text": "Am großen Kessel hängt eine kleine Glocke. Sechs Minuten nach dem Anfang vom Nebel hat sie gebimmelt, ein einziges Mal. Das macht sie nur, wenn jemand den Hahn aufdreht. Hilft Ihnen das?"
+    }
+  ]
+}

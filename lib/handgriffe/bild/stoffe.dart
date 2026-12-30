@@ -37,11 +37,11 @@ class Stoffe {
   static Iterable<String> get alle => _groessen.keys;
 
   /// Pinsel, der Flächen mit diesem Stoff füllt. [dreh] legt ihn schräg.
-  Paint pinsel(String stoff, Color farbe, {double dreh = 0, Offset um = Offset.zero}) {
+  Paint pinsel(String stoff, Color farbe, {double dreh = 0, Offset um = Offset.zero, double mass = 1}) {
     final (bild, g) = _kacheln[(stoff, farbe.toARGB32())] ??= _webe(stoff, farbe);
     final m = Matrix4.translationValues(um.dx, um.dy, 0)
       ..rotateZ(dreh)
-      ..scaleByDouble(g.width / bild.width, g.height / bild.height, 1, 1);
+      ..scaleByDouble(g.width / bild.width * mass, g.height / bild.height * mass, 1, 1);
     return Paint()..shader = ui.ImageShader(bild, TileMode.repeated, TileMode.repeated, m.storage, filterQuality: FilterQuality.medium);
   }
 

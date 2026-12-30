@@ -124,6 +124,8 @@ void main() {
       await t.pump(const Duration(milliseconds: 500));
       await t.pump(const Duration(milliseconds: 500));
       expect(k('stamm-zimmer'), findsOneWidget);
+      // Die Musik kommt erst wieder hoch, wenn der Schriftführer ausgeredet hat.
+      await t.pump(const Duration(seconds: 1));
     });
   }
 

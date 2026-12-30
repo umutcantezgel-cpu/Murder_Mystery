@@ -1144,11 +1144,12 @@ class StaticScene {
     }
   }
 
-  /// Nasser Boden im Regen: Hauswände, Fenster und Leuchtendes spiegeln sich.
+  /// Nasser Boden im Regen und fest gewordene Schokolade: Hauswände, Fenster und Leuchtendes spiegeln sich.
   /// Alles liegt im gebackenen Bodenbild und kostet im Spiel nichts.
   void _spiegelungen(Canvas c, FloorGroup g, Set<Pt> kacheln) {
     final wetter = scenario.theme.weather;
-    if (!g.outdoor || (wetter != 'rain' && wetter != 'neon') || !const {'asphalt', 'stone', 'tiles', 'gasse'}.contains(g.style)) return;
+    final nass = g.outdoor && (wetter == 'rain' || wetter == 'neon') && const {'asphalt', 'stone', 'tiles', 'gasse'}.contains(g.style);
+    if (!nass && g.style != 'schokolade') return;
     final flaeche = Path();
     for (final t in kacheln) {
       if (becken.any((b) => b.feld.contains(Offset(t.x + 0.5, t.y + 0.5)))) continue;

@@ -8,6 +8,7 @@ import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
 import 'package:mordakte/klang/aufnahmen.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/stammrunde/melden.dart';
 import 'package:mordakte/peilwagen/funk.dart';
 import 'package:mordakte/peilwagen/jagd.dart';
 import 'package:mordakte/peilwagen/jagd_haus.dart';
@@ -285,12 +286,29 @@ void main() {
       }
       if (m['tu'] case final List<Object?> x) tat.add(x);
     };
-    await t.pumpWidget(app(MetaStore.memory(), JagdrundeSeite(key: const ValueKey('mira'), onZu: () {})));
+    final meta = MetaStore.memory();
+    await t.pumpWidget(app(meta, JagdrundeSeite(key: const ValueKey('mira'), onZu: () {})));
     await bis(() => find.byType(JagdSeite).evaluate().isNotEmpty, 'Die Jagd erscheint');
     await jaeger.peile();
     await jaeger.fahre();
     await bis(() => tat.any((x) => x.first == 'ziel' && x.last == 1), 'Miras Zug kommt an');
     expect(tat.any((x) => x.first == 'strich'), isTrue);
+
+    // Mira erwischt den Fuchs: Das steht danach im Buch der Stammrunde, und der Pokal geht an sie.
+    for (final ecke in [leitung.fuchs, leitung.wagen.first]) {
+      leitung.spur.add(Spurpunkt(ecke, null, [...leitung.wagen], [12, null]));
+    }
+    leitung
+      ..werHats = 0
+      ..ausgang = Ausgang.erwischt;
+    schicke();
+    await bis(() => find.byKey(const ValueKey('jagd-ergebnis')).evaluate().isNotEmpty, 'Der Film der Jagd läuft');
+    await jaeger.druecke('jagd-ergebnis');
+    await bis(() => meta.stammrunde.runden.isNotEmpty, 'Die Jagd steht im Buch');
+    final r = meta.stammrunde.runden.single;
+    expect((r.spiel, meta.stammrunde.nameVon(r.sieger.single), r.geschafft), ('fuchsjagd', 'Mira', null));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byType(Pokalzeile), findsOneWidget);
     await t.pumpWidget(const SizedBox());
     Ermittlungsrunde.laufend.value = null;
     await t.runAsync(b.schliessen);

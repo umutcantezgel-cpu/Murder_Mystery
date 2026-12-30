@@ -752,11 +752,9 @@
  "raetsel": [
   {
    "id": "r_fehlt",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Was auf dem Streifen fehlt",
-   "text": [
-    "Fünf Geräusche von gestern Abend. Welche drei müssten hinter dem Zacken stehen und tun es nicht?"
-   ],
+   "text": [],
    "hilfen": [
     "Die Glocke und der Löffel kamen vor dem Zacken. Sie sind auf dem Papier zu sehen.",
     "Drei Geräusche kamen später als fünf nach zehn."
@@ -764,18 +762,119 @@
    "geloest": [
     "Ein Bleistift, eine Nase, ein Räuspern. Das Gerät hört jedes Flüstern. Diese drei hat es nicht gehört. Und einen Schlag also auch nicht."
    ],
-   "loesung": [
-    1,
-    2,
-    4
-   ],
-   "optionen": [
-    "Die Glocke um zehn Uhr",
-    "Swantje legt ihren Bleistift hin, sieben nach zehn",
-    "Hannes zieht die Nase hoch, etwa acht nach zehn",
-    "Der Löffel im Suppentopf, gleich zu Beginn",
-    "Jemand räuspert sich und erschrickt, elf nach zehn"
-   ]
+   "szene": {
+    "titel": "Was auf dem Streifen fehlt",
+    "auftrag": "Fünf Geräusche von gestern. Welche fehlen auf dem Papier?",
+    "handgriff": "laermstreifen",
+    "uhr": 22,
+    "von": -10,
+    "bis": 16,
+    "anfangs": 1,
+    "anfang": "Halms zweites Gerät, nur zum Nachmessen. Lass etwas klingen, dann schreibt es mit.",
+    "laute": [
+     {
+      "bild": "glocke",
+      "geste": "schuetteln",
+      "form": "glocke",
+      "klang": "glocke",
+      "minute": 0,
+      "name": "Glocke",
+      "zettel": "Die Glocke um zehn Uhr",
+      "text": "Der große Bogen. Um zehn war das Gerät noch hellwach."
+     },
+     {
+      "bild": "loeffel",
+      "geste": "ruehren",
+      "form": "ruehren",
+      "klang": "szene_ruehren",
+      "minute": 1,
+      "ende": 3,
+      "name": "Löffel",
+      "zettel": "Der Löffel im Suppentopf, gleich zu Beginn",
+      "text": "Welle auf Welle. Hannes hat gerührt, immer im Kreis, und das Gerät hat jede Runde gezählt."
+     },
+     {
+      "bild": "bleistift",
+      "geste": "fallen",
+      "form": "klack",
+      "klang": "stiftfall",
+      "minute": 7,
+      "fehlt": true,
+      "name": "Bleistift",
+      "zettel": "Swantje legt ihren Bleistift hin, sieben nach zehn",
+      "text": "Du hast ihn bis auf die Festwiese gehört. Das Gerät nicht."
+     },
+     {
+      "bild": "taschentuch",
+      "geste": "halten",
+      "form": "schniefen",
+      "klang": "eigen_schnief",
+      "minute": 8,
+      "fehlt": true,
+      "name": "Nase",
+      "zettel": "Hannes zieht die Nase hoch, etwa acht nach zehn",
+      "text": "Die Linie ist glatt. Hannes hätte sich gar nicht schämen müssen."
+     },
+     {
+      "bild": "kragen",
+      "geste": "halten",
+      "form": "raeuspern",
+      "klang": "eigen_raeusper",
+      "minute": 11,
+      "fehlt": true,
+      "name": "Räuspern",
+      "zettel": "Jemand räuspert sich und erschrickt, elf nach zehn",
+      "text": "Jemand ist vor sich selbst erschrocken. Nur die Feder nicht."
+     }
+    ],
+    "echos": [
+     {
+      "laut": 2,
+      "minute": -5
+     },
+     {
+      "laut": 3,
+      "minute": -3
+     },
+     {
+      "laut": 4,
+      "minute": -7
+     }
+    ],
+    "andere": [
+     {
+      "form": "kichern",
+      "minute": -8
+     },
+     {
+      "form": "scheppern",
+      "minute": -6
+     },
+     {
+      "form": "plumps",
+      "minute": -4
+     },
+     {
+      "form": "niesen",
+      "minute": -1.6
+     },
+     {
+      "form": "zacken",
+      "minute": 4
+     },
+     {
+      "form": "klopfen",
+      "minute": 15
+     }
+    ],
+    "taub": [
+     4.6,
+     14.2
+    ],
+    "frage": "Drei fehlen. Ab wann ist die Linie glatt? Zieh sie dorthin und nimm den Rotstift.",
+    "ganz": "Kurz nach dem Zacken ist das Gerät taub geworden. Ganz plötzlich."
+   },
+   "funde": {}
   },
   {
    "id": "r_hut",

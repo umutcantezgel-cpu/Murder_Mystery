@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
+import 'package:provider/provider.dart';
 
 import '../app/router.dart';
 import '../app/wartebild.dart';
@@ -11,7 +13,10 @@ import '../ermittlung/gemeinsam/runde.dart';
 import '../klang/kapitelstimme.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
+import '../meta/meta_store.dart';
 import '../ohrenzeuge/band.dart' show Satz;
+import '../stammrunde/melden.dart';
+import '../stammrunde/stand.dart' show Glanz;
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
 import 'funk.dart';
@@ -158,7 +163,27 @@ class _JagdrundeSeiteState extends State<JagdrundeSeite> with Inhaltholer<Jagdru
       _punkte = neu;
       _sagePlan();
     }
+    _insBuch(_tisch!);
     setState(() => _blatt = true);
+  }
+
+  /// Jedes Gerät trägt die Jagd selbst ein. Gegen den Computerfuchs gewinnen oder verlieren alle zusammen, sonst gewinnt der
+  /// Fuchs, wenn er entwischt, oder wer ihn erwischt hat. Wer nur zusah, steht nicht dabei.
+  void _insBuch(Jagdtisch t) {
+    final r = _r!, hat = t.jagd.werHats, faenger = hat == null ? null : t.fahrer[hat].id;
+    final leute = [if (t.fuchs.id != null) t.fuchs, for (final f in t.fahrer) if (f.id != null) f], fing = leute.indexWhere((p) => p.id == faenger);
+    if (leute.length < 2 || leute.every((p) => p.id != r.ich)) return;
+    final allein = t.fuchs.id == null;
+    meldeRunde(
+      context.read<MetaStore>(),
+      spiel: 'fuchsjagd',
+      leute: [for (final p in leute) (name: p.name, look: p.id == r.ich ? r.ichLook : r.wer(p.id!)?.look ?? const LookDef())],
+      sieger: allein ? const [] : (hat == null ? const [0] : [if (faenger != null) fing]),
+      geschafft: allein ? hat != null : null,
+      jeder: true,
+      glanz: {if (faenger != null) Glanz.spuernase: [fing], if (hat == null && !allein) Glanz.geheim: const [0]},
+      kennung: '${r.kapitel?.lauf}-$_spiele',
+    );
   }
 
   /// Reihum ist jeder einmal der Fuchs.
@@ -264,6 +289,7 @@ class _JagdrundeSeiteState extends State<JagdrundeSeite> with Inhaltholer<Jagdru
               Row(children: [Expanded(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: MDruckSchrift.text.copyWith(fontSize: breit ? 20 : 17))), Text('$n', style: MDruckSchrift.ueberschrift.copyWith(fontSize: breit ? 22 : 18))]),
             const SizedBox(height: 4),
             Text(l.jagd_punkte_text, style: MDruckSchrift.leise.copyWith(fontSize: breit ? 16 : 14.5)),
+            const Pokalzeile(hin: false, spiel: 'fuchsjagd'),
           ],
         ),
       ),

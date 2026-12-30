@@ -478,6 +478,7 @@ class SchlosskellerRaum implements AbendRaum {
       'stimme' => {'kooperativ'},
       'anklage' => {'person'},
       'detektivNeu' => {'spieler'},
+      'vertreten' => <String>{},
       // Einfluss-Schicht (Finale §3.14): nur mit Schicht, sonst unbekannt (`invalid`).
       'zug' when einfluss != null => {'art', 'ziel', 'tipp'},
       'letzterAufruf' when einfluss != null => <String>{},
@@ -545,6 +546,9 @@ class SchlosskellerRaum implements AbendRaum {
             _wurfKarte = null;
             _merkeFund();
           }
+        } else if (typ == 'vertreten') {
+          _nurHost(id);
+          _vertreten(p);
         } else if (typ == 'detektivNeu') {
           _nurHost(id);
           _detektivNeu(_string(inhalt, 'spieler'));
@@ -709,6 +713,43 @@ class SchlosskellerRaum implements AbendRaum {
     if (!_module.every((m) => m.darfWeiter(_kontext))) return false;
     if (_moment case final m? when !m.darfWeiter(p, _menschSpielt, ansicht: true)) return false;
     return p.phase != PartyPhase.rollen || !_teilnehmer.values.any((t) => !t.aufgegeben && t.rolle != null && !t.gelesen);
+  }
+
+  /// Auf wen der ganze Tisch gerade wartet: auf den Wurf, auf Stimmen oder auf gelesene Rollenkarten.
+  /// Leer, solange es ohne ein bestimmtes Gerät weitergeht.
+  List<String> get wartetAuf {
+    final p = _partie;
+    if (p == null) return const [];
+    final figuren = _teilnehmer.values.where((t) => !t.aufgegeben && t.rolle != null);
+    return switch (p.phase) {
+      PartyPhase.rollen => [for (final t in figuren) if (!t.gelesen) t.id],
+      PartyPhase.gruppenwahl => [for (final t in figuren) if (!_stimmen.containsKey(t.rolle)) t.id],
+      _ => p.zug?.phase == RundenZugPhase.wurf ? [?_wuerfelPate] : const [],
+    };
+  }
+
+  /// Der Gastgeber wartet nicht länger auf ein weggelegtes Gerät: Die App stimmt oder würfelt so, wie sie es für
+  /// einen Bot täte, ohne Marke und ohne Karte, und die Rollenkarte gilt als gelesen. Wer zurückkommt, spielt weiter mit.
+  void _vertreten(RundenPartie p) {
+    final wer = wartetAuf;
+    if (wer.isEmpty) throw const PartyRaumFehler('invalid_phase');
+    switch (p.phase) {
+      case PartyPhase.rollen:
+        for (final id in wer) {
+          _teilnehmer[id]!.gelesen = true;
+        }
+      case PartyPhase.gruppenwahl:
+        for (final id in wer) {
+          final rolle = _teilnehmer[id]!.rolle!;
+          _stimmen[rolle] = botKooperativ(salz: _salz, rolle: rolle, runde: p.runde);
+        }
+        _auswerten();
+      default:
+        p.wuerfeln();
+        _wurfWerkzeug = _wurfMarke = false;
+        _wurfKarte = null;
+        _merkeFund();
+    }
   }
 
   /// Reihum unter den verbundenen Geräten, nie der Erzähler.

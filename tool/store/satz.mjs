@@ -21,6 +21,7 @@ export const farben = {
   gesucht: { nacht: '#190D05', grund: '#8E4C17', akzent: '#FFCF66', signal: '#1C7A68', auf: '#FFFFFF' },
   stammrunde: { nacht: '#07191C', grund: '#1F5A5E', akzent: '#F4C35A', signal: '#C43C28', auf: '#FFFFFF' },
   siegel: { nacht: '#1A0F06', grund: '#4A2B12', akzent: '#F2C47E', signal: '#127E77', auf: '#FFFFFF' },
+  zartbitter: { nacht: '#150A06', grund: '#3B2016', akzent: '#A6DEC2', signal: '#BF3565', auf: '#FFFFFF' },
 };
 export const papier = '#F5EFE3';
 

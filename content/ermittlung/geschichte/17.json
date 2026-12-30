@@ -3121,11 +3121,9 @@
   },
   {
    "id": "r_albert17",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Ein Mann mit Hut?",
-   "text": [
-    "Fünf Leute reden über einen Menschen. Vier von diesen Sätzen passen zu keinem, der eine Straßenbahn fährt. Welche?"
-   ],
+   "text": [],
    "hilfen": [
     "Ein Zaun, eine Straßenbahn und ein Hut brauchen Hände, Füße und einen Kopf, der draußen bleibt.",
     "Vier Sätze bleiben übrig: Kopf, Tisch, Blinzeln, zwölf Meter."
@@ -3133,29 +3131,72 @@
    "geloest": [
     "Du legst sie auf zwei Haufen. Auf dem einen steht ein Mann mit Hut und pfeift. Auf dem anderen steht jemand sehr viel weiter unten."
    ],
-   "loesung": [
-    0,
-    2,
-    4,
-    5
-   ],
-   "optionen": [
-    "Er zog aus Scham den Kopf ein, bis er weg war.",
-    "Er strich zwei Tage lang einen Zaun und pfiff.",
-    "Er fiel vom Tisch, wurde umgedreht und lief weiter.",
-    "Er kam mit der Linie vier auf die Minute.",
-    "Er blinzelte von unten nach oben.",
-    "Er brauchte für zwölf Meter eine halbe Stunde.",
-    "Er trug immer einen Hut."
-   ]
+   "szene": {
+    "titel": "Ein Mann mit Hut?",
+    "auftrag": "Probier jeden Satz am Kastanienmann aus. Was passt zu ihm?",
+    "handgriff": "kastanien",
+    "anfang": "Milo hat noch Kastanien vom Herbst in der Jacke. Er baut dir einen Mann mit Hut.",
+    "links": "Ein Mann mit Hut",
+    "rechts": "Jemand anders",
+    "figuren": [
+     {
+      "art": "mann",
+      "name": "Mann"
+     }
+    ],
+    "saetze": [
+     {
+      "probe": "kopf",
+      "soll": "ein",
+      "text": "Er zog aus Scham den Kopf ein, bis er weg war.",
+      "danach": "Der Hut rutscht ihm über die Augen. Der Kopf bleibt draußen."
+     },
+     {
+      "probe": "streichen",
+      "soll": "ja",
+      "text": "Er strich zwei Tage lang einen Zaun und pfiff.",
+      "danach": "Latte für Latte, und dazu ein Lied. Das liegt ihm."
+     },
+     {
+      "probe": "kippen",
+      "soll": "hilfe",
+      "text": "Er fiel vom Tisch, wurde umgedreht und lief weiter.",
+      "danach": "Er steht von allein auf und klopft sich die Hose ab. Umdrehen musste ihn niemand."
+     },
+     {
+      "probe": "bahn",
+      "soll": "ja",
+      "text": "Er kam mit der Linie vier auf die Minute.",
+      "danach": "Auf die Minute. Er hatte sogar noch Zeit, den Hut gerade zu rücken."
+     },
+     {
+      "probe": "licht",
+      "soll": "unten",
+      "text": "Er blinzelte von unten nach oben.",
+      "danach": "Das Lid kommt von oben. Tarek hat das zu Hause auch nicht geschafft."
+     },
+     {
+      "probe": "rufen",
+      "soll": "halbe",
+      "text": "Er brauchte für zwölf Meter eine halbe Stunde.",
+      "danach": "Elf Sekunden. Und dabei hat er noch gegrüßt."
+     },
+     {
+      "probe": "hut",
+      "soll": "ja",
+      "text": "Er trug immer einen Hut.",
+      "danach": "Zwei Sprünge, und er hat ihn wieder. Ohne geht er nirgends hin."
+     }
+    ],
+    "ganz": "„Drei passen, vier nicht“, zählt Milo. „Dann fehlt hier noch jemand.“"
+   },
+   "funde": {}
   },
   {
    "id": "r_wer17",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Wer war Albert?",
-   "text": [
-    "Er mag Löwenzahn, er schläft im Winter in einer Kiste, und er ist seit bald dreizehn Jahren im Rennen."
-   ],
+   "text": [],
    "hilfen": [
     "Ein Dackel braucht für zwölf Meter keine halbe Stunde. Ein Zwerg blinzelt nicht.",
     "Wer kann den Kopf ganz einziehen?"
@@ -3163,16 +3204,78 @@
    "geloest": [
     "„Eine Schildkröte“, sagst du. Es ist so still, dass man die Erde nachrutschen hört."
    ],
-   "loesung": [
-    2
-   ],
-   "optionen": [
-    "Ottilies Mann",
-    "Ottilies Dackel",
-    "Ottilies Schildkröte",
-    "Ottilies Gartenzwerg",
-    "Ottilies größter Kürbis"
-   ]
+   "szene": {
+    "titel": "Wer war Albert?",
+    "auftrag": "Milo hat noch vier gebaut. Zu wem passen alle Sätze?",
+    "handgriff": "kastanien",
+    "anfang": "Er mag Löwenzahn, er schläft im Winter in einer Kiste, und er ist seit bald dreizehn Jahren im Rennen.",
+    "figuren": [
+     {
+      "art": "mann",
+      "name": "Mann",
+      "kopf": "Nur der Hut gibt nach.",
+      "kippen": "Er ist schon wieder oben.",
+      "licht": "Von oben nach unten. Wie bei allen, die hier Suppe essen.",
+      "rufen": "Elf Sekunden. Es wird wohl Kuchen gegeben haben."
+     },
+     {
+      "art": "dackel",
+      "name": "Dackel",
+      "kopf": "Er schiebt den Kopf in deine Hand. Das ist etwas anderes.",
+      "kippen": "Er rollt sich von allein herum und möchte es noch einmal.",
+      "licht": "Von oben nach unten. Und dann sieht er dich sehr lange an.",
+      "rufen": "Zwei Sekunden. Davon eine für die Kurve."
+     },
+     {
+      "art": "schildkroete",
+      "name": "Schildkröte",
+      "kopf": "Weg. Nur noch Schale.",
+      "kippen": "Die Beine rudern noch ein wenig. Dann geht es weiter, als wäre nichts gewesen.",
+      "licht": "Da. Das Lid kommt von unten.",
+      "rufen": "Eine halbe Stunde. Walter hat also richtig gehört."
+     },
+     {
+      "art": "zwerg",
+      "name": "Zwerg",
+      "kopf": "Er verzieht keine Miene.",
+      "kippen": "Er liegt. Er würde auch bis zum Sommer liegen.",
+      "licht": "Nichts. Die Augen sind aufgemalt.",
+      "rufen": "Er bleibt, wo man ihn hingestellt hat. Das ist sein Beruf."
+     },
+     {
+      "art": "kuerbis",
+      "name": "Kürbis",
+      "kopf": "Welcher Kopf?",
+      "kippen": "Er rollt ein Stück und überlegt es sich dann.",
+      "licht": "Da ist nichts, was blinzeln könnte.",
+      "rufen": "Er kommt nicht. Er wächst höchstens."
+     }
+    ],
+    "saetze": [
+     {
+      "probe": "kopf",
+      "soll": "ein",
+      "text": "Er zog aus Scham den Kopf ein, bis er weg war."
+     },
+     {
+      "probe": "kippen",
+      "soll": "hilfe",
+      "text": "Er fiel vom Tisch, wurde umgedreht und lief weiter."
+     },
+     {
+      "probe": "licht",
+      "soll": "unten",
+      "text": "Er blinzelte von unten nach oben."
+     },
+     {
+      "probe": "rufen",
+      "soll": "halbe",
+      "text": "Er brauchte für zwölf Meter eine halbe Stunde."
+     }
+    ],
+    "ganz": "Viermal richtig. Milo macht den Mund auf und vergisst die Suppe."
+   },
+   "funde": {}
   },
   {
    "id": "r_oel17",

@@ -66,7 +66,9 @@ class _BeifallmesserState extends State<Beifallmesser> {
       Klang.instanz.spiele(n >= 2 ? 'bunt_applaus' : 'kino_klatscht', laut: const [0.2, 0.4, 0.7, 1.0][n]);
       widget.onFertig(n);
     });
-    if (_zahl % 6 == 0) Klang.instanz.spiele('kino_klatscht', laut: math.min(0.9, 0.25 + _zahl * 0.015));
+    Klang.instanz.spiele('stamm_klatscht', laut: 0.55, streuung: 0.06);
+    // Mit jeder Schwelle klatschen mehr mit.
+    if (Beifallmesser.schwellen.contains(_zahl + 1)) Klang.instanz.spiele('kino_klatscht', laut: 0.35 + _zahl * 0.01);
     setState(() => _zahl++);
   }
 

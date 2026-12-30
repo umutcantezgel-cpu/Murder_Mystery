@@ -18,6 +18,8 @@ import '../kasse/angebot.dart';
 import '../kasse/karte.dart';
 import '../kasse/kasse_seite.dart' show kartendruck;
 import '../klang/klang.dart';
+import '../klang/regie.dart';
+import '../klang/szenenstimmen.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../maulwurf/vorrat.dart' show Grossetafel, Maulwurfvorrat;
@@ -83,6 +85,25 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
 
   Stammrundenstand get _stand => _meta.stammrunde;
 
+  // Willibald Zwirn redet, sobald man hereinkommt, jeden Satz nur einmal.
+  final _stimmen = Szenenstimmen(const ['stammrunde']);
+  String? _gesagt;
+  double _druck = -1;
+
+  void _sagt(String satz) {
+    if (satz == _gesagt) return;
+    _gesagt = satz;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _wo == _Wo.zimmer) _stimmen.sprich('zwirn', satz);
+    });
+  }
+
+  /// Je mehr im Zimmer steht, desto näher rückt die Kapelle.
+  void _spielt() {
+    final druck = _stand.lauf.geschafft.length / Vorhaben.values.length;
+    if (druck != _druck) Musikregie.instanz.spieldruck(_druck = druck);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -131,12 +152,20 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
       if (!mounted) return;
       final g = _letzterGang;
       Klang.instanz.spiele(g == null ? (_stand.runden.last.geschafft ?? true ? 'erfolg' : 'pech') : 'bunt_tusch', laut: 0.7);
-      MediaQuery.disableAnimationsOf(context) || g == null || g.verteidigt ? _flug.value = 1 : unawaited(_flug.forward().orCancel.then((_) => Klang.instanz.spiele('stempel', laut: 0.6), onError: (_) {}));
+      if (MediaQuery.disableAnimationsOf(context) || g == null || g.verteidigt) {
+        _flug.value = 1;
+        if (g != null) Klang.instanz.spiele('stamm_pokal_steht', laut: 0.7, nach: const Duration(milliseconds: 500));
+      } else {
+        // Je mehr am Pokal hängt, desto lauter klimpert er unterwegs.
+        Klang.instanz.spiele('stamm_pokal', laut: 0.45 + 0.5 * (g.dinge / 20).clamp(0.0, 1.0));
+        unawaited(_flug.forward().orCancel.then((_) => Klang.instanz.spiele('stamm_pokal_steht', laut: 0.8), onError: (_) {}));
+      }
     });
   }
 
   @override
   void dispose() {
+    _stimmen.dispose();
     _flug.dispose();
     _name.dispose();
     _fremdname.dispose();
@@ -151,7 +180,8 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
 
   void _geh(_Wo wo) {
     MFokus.loslassen();
-    Klang.instanz.spiele('blatt', laut: 0.6);
+    _stimmen.still();
+    Klang.instanz.spiele(wo == _Wo.pokal ? 'stamm_pokal' : 'blatt', laut: 0.6);
     setState(() => _wo = wo);
   }
 
@@ -286,6 +316,7 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
     final v = _v;
     if (v == null) return wartebild(() => context.go(widget.zurueck));
     context.watch<MetaStore>();
+    _spielt();
     final l = L.of(context), s = _stand, da = s.heute(rundentag);
     // Ist über Nacht niemand mehr da, geht es im leeren Zimmer weiter.
     final wo = da.length < 2 && const {_Wo.wahl, _Wo.fremd}.contains(_wo) ? _Wo.zimmer : _wo;
@@ -298,7 +329,7 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
         _Wo.wahl => _wahl(context, s, da),
         _Wo.fremd => _fremd(context, da),
         _Wo.pokalgang || _Wo.rede || _Wo.klatschen || _Wo.beifall || _Wo.neues => _feier(context, v, s, da),
-        _Wo.buch => _blatt(titel: l.stamm_buch, text: l.stamm_buch_text, knoepfe: [zurueck], child: Buchseiten(buch: Protokollbuch(v, s.lauf, s.nameVon, _spielname))),
+        _Wo.buch => _blatt(titel: l.stamm_buch, text: l.stamm_buch_text, knoepfe: [zurueck], child: Buchseiten(buch: Protokollbuch(v, s.lauf, s.nameVon, _spielname), stimmen: _stimmen)),
         _Wo.leute => _blatt(
           titel: l.stamm_leute,
           text: l.stamm_leute_text,
@@ -334,7 +365,8 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
   }
 
   Widget _zimmer(BuildContext context, Stammrundenvorrat v, Stammrundenstand s, List<Mitglied> da) {
-    final l = L.of(context), heute = s.rundenAm(rundentag), drin = da.length >= 2;
+    final l = L.of(context), heute = s.rundenAm(rundentag), drin = da.length >= 2, zwirn = _zwirn(v, s, da);
+    _sagt(zwirn);
     final breit = MRahmen.doppelseite(context), neben = [
       if (drin) ...[
         MKnopf(key: const ValueKey('stamm-fremd'), text: l.stamm_fremd, art: MKnopfArt.zweit, icon: Icons.extension_rounded, onPressed: _frageFremd),
@@ -363,7 +395,7 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
       key: const ValueKey('stamm-zimmer'),
       marke: s.name.isEmpty ? null : l.stamm_titel,
       titel: s.name.isEmpty ? l.stamm_titel : s.name,
-      text: _zwirn(v, s, da),
+      text: zwirn,
       onZu: _zurueck,
       knoepfe: [
         if (drin)
@@ -392,7 +424,7 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
               (id: 'buch', titel: l.stamm_buch, text: s.runden.isEmpty ? l.stamm_buch_leer : l.stamm_plakat_stand(s.runden.length), bild: const Icon(Icons.menu_book_rounded, size: 40), tun: () => _geh(_Wo.buch)),
               (id: 'pokal', titel: l.stamm_pokal, text: s.lauf.halter == null ? l.stamm_pokal_frei : l.stamm_pokal_bei(s.nameVon(s.lauf.halter!)), bild: Pokalbild(dinge: s.lauf.dinge, breite: 46), tun: () => _geh(_Wo.pokal)),
               (id: 'vorhaben', titel: l.stamm_vorhaben, text: l.stamm_vorhaben_text(s.lauf.geschafft.length, Vorhaben.values.length), bild: const Icon(Icons.checklist_rounded, size: 40), tun: () => _geh(_Wo.vorhaben)),
-              if (s.mitglieder.isNotEmpty) (id: 'leute', titel: l.stamm_leute, text: v.reihe([for (final m in s.aktive.take(4)) m.name]), bild: const Icon(Icons.badge_rounded, size: 40), tun: () => _geh(_Wo.leute)),
+              if (s.mitglieder.isNotEmpty) (id: 'leute', titel: l.stamm_leute, text: v.reihe(switch (s.aktive) { final a when a.length <= 4 => [for (final m in a) m.name], final a => [for (final m in a.take(3)) m.name, l.stamm_weitere(a.length - 3)] }), bild: const Icon(Icons.badge_rounded, size: 40), tun: () => _geh(_Wo.leute)),
             ],
           ),
           if (s.runden.isEmpty) ...[
@@ -750,7 +782,7 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
                       Text(_spielname(r), style: MDruckSchrift.maschine.copyWith(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF9B2F1E))),
                       const SizedBox(height: 3),
                       Text(eintrag.saetze.join(' '), style: MDruckSchrift.text.copyWith(fontSize: breit ? 20 : 17, height: 1.4)),
-                      if (eintrag.notiz case final n?) Randnotiz(n, breit: breit),
+                      if (eintrag.notiz case final n?) Randnotiz(n, breit: breit, stimmen: _stimmen),
                     ],
                   ),
                 ),

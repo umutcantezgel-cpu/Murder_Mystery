@@ -53,6 +53,21 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Tücher langsam über eine Hand ziehen, bis eines sich anfühlt wie damals im Dunkeln (`tuchprobe_spiel.dart`).
+  tuchprobe,
+
+  /// Figuren aus Kastanien anstupsen, anleuchten und losschicken, bis man weiß, von wem ein paar Sätze reden (`kastanien_spiel.dart`).
+  kastanien,
+
+  /// Papier schneiden, reißen und falten, bis die eigene Kante aussieht wie eine alte (`kantenprobe_spiel.dart`).
+  kantenprobe,
+
+  /// Geräusche nachmachen und ihre Zacken auf einem alten Messstreifen suchen (`laermstreifen_spiel.dart`).
+  laermstreifen,
+
+  /// Einen Koffer packen, bis alles hineinpasst, und den Deckel zudrücken (`packen_spiel.dart`).
+  packen,
+
   /// Auf einem vergilbten Gruppenbild mit Lupe und blauem Glas nachsehen, wer was trägt (`stofflupe_spiel.dart`).
   stofflupe,
 

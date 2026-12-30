@@ -1,0 +1,161 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "dossier",
+  "hinweis": "Dossiers der Besetzungsplätze 5 bis 8.",
+  "eintraege": [
+    {
+      "rolle": "finchen",
+      "wer": "Du bist Josefine Kranz, aber alle sagen Finchen. Du bist achtzehn und im ersten Lehrjahr. Du trägst ein pistaziengrünes Kleid, eine bekleckerte Schürze und einen Kochlöffel hinter dem Ohr. Du willst eine Praline erfinden, die es noch nie gab. Bisher weißt du nur, warum es manche noch nie gab.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_finchen_marmor"
+        },
+        {
+          "ref": "beobachtung:b_finchen_essig"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_finchen_nebel_frueh"
+        },
+        {
+          "ref": "beobachtung:b_finchen_nebel_spaet"
+        },
+        {
+          "ref": "beobachtung:b_finchen_nebel_borsten"
+        },
+        {
+          "ref": "beobachtung:b_finchen_gurken"
+        },
+        {
+          "ref": "nebendelikt:nd_ohren"
+        },
+        {
+          "ref": "luege:luege_finchen_tuch"
+        },
+        {
+          "text": "Du schweigst, weil Valentin dein Lehrer ist. Und weil er das weiße Tuch noch nie erwähnt hat."
+        }
+      ],
+      "ziel": "Niemand soll das weiße Tuch im Kühlraum anheben.",
+      "besetzung": "Jede Person kann Finchen spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "florentin",
+      "wer": "Du bist Florentin Wunderlich, Handlungsreisender für feine Schokolade. Du trägst einen petrolgrünen Reisemantel, eine gelbe Weste und einen gezwirbelten Schnurrbart. Du erzählst wunderbar von der weiten Welt. Am weitesten warst du bisher am Bahnhof.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_florentin_rohr"
+        },
+        {
+          "ref": "beobachtung:b_florentin_igel"
+        },
+        {
+          "ref": "beobachtung:b_florentin_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_florentin_nebel_frueh"
+        },
+        {
+          "ref": "beobachtung:b_florentin_nebel_spaet"
+        },
+        {
+          "ref": "beobachtung:b_florentin_sprueche"
+        },
+        {
+          "ref": "nebendelikt:nd_paris"
+        },
+        {
+          "ref": "luege:luege_florentin_paris"
+        },
+        {
+          "text": "Du schweigst, weil Rosalie dir einen Eiffelturm gemalt hat. Wer so einen Eiffelturm malt, den verrät man nicht."
+        }
+      ],
+      "ziel": "Niemand soll die Aufkleber auf deiner Tasche genau ansehen.",
+      "besetzung": "Jede Person kann Florentin spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "balduin",
+      "wer": "Du bist Balduin Nachtigall, Nachtwächter und Pförtner. Du trägst einen kastanienbraunen Mantel, Filzschuhe und ein Schlüsselbund, so groß wie ein Blumenkranz. Du kennst jedes Geräusch in dieser Fabrik. Die meisten davon machst du selbst, damit es nicht so still ist.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_balduin_rad"
+        },
+        {
+          "ref": "beobachtung:b_balduin_glocke"
+        },
+        {
+          "ref": "beobachtung:b_balduin_grunzen"
+        },
+        {
+          "ref": "beobachtung:b_balduin_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_balduin_nebel_frueh"
+        },
+        {
+          "ref": "beobachtung:b_balduin_nebel_spaet"
+        },
+        {
+          "ref": "beobachtung:b_balduin_schwein"
+        },
+        {
+          "ref": "nebendelikt:nd_dunkel"
+        },
+        {
+          "ref": "luege:luege_balduin_dunkel"
+        },
+        {
+          "text": "Du schweigst, weil Kaspar nachts ein Licht für dich brennen lässt. Er hat nie gesagt, warum, und du hast dich nie bedankt."
+        }
+      ],
+      "ziel": "Niemand soll fragen, warum du nachts singst.",
+      "besetzung": "Jede Person kann Balduin spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "philippa",
+      "wer": "Du bist Philippa Prinz von der Firma „Schokolade Prinz“. Du trägst einen kirschroten Mantel mit Pelzkragen, einen großen Hut und lange Handschuhe. In der Zeitung nennst du Himmelreichs Schokolade „brauchbar“. Zu Hause leckst du das Papier ab.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_philippa_klingel"
+        },
+        {
+          "ref": "beobachtung:b_philippa_maeuse"
+        },
+        {
+          "ref": "beobachtung:b_philippa_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_philippa_nebel_ruhig"
+        },
+        {
+          "ref": "beobachtung:b_philippa_nebel_still"
+        },
+        {
+          "ref": "beobachtung:b_philippa_einladung"
+        },
+        {
+          "ref": "beobachtung:b_philippa_nougat"
+        },
+        {
+          "ref": "nebendelikt:nd_bart"
+        },
+        {
+          "ref": "luege:luege_philippa_bart"
+        },
+        {
+          "text": "Du schweigst, weil Eugenie deine älteste Freundin ist. Das darf in beiden Firmen niemand wissen."
+        }
+      ],
+      "ziel": "Niemand soll in deine Handtasche schauen.",
+      "besetzung": "Jede Person kann Philippa spielen, egal welches Geschlecht sie hat."
+    }
+  ]
+}
