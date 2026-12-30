@@ -86,7 +86,7 @@ Shop filtern können). Ankreuzen, was wirklich stimmt:
 | Event: Cover Image / Header Image | `ereignis_titelbild_800x450.png` / `ereignis_kopf_1920x622.png` |
 
 **Ankündigungen:** In `texte/ankuendigungen/` liegen zwei Beiträge auf Deutsch und Englisch, einer für den Tag, an dem die
-Shopseite öffentlich wird, und einer für den Start. Der zweite nennt acht Akten. Beide sind Entwürfe: Erst lesen, dann
+Shopseite öffentlich wird, und einer für den Start. Der zweite nennt neun Akten. Beide sind Entwürfe: Erst lesen, dann
 unter Community → Events & Announcements einsetzen.
 
 **Trailer:** Ohne mindestens einen Trailer lässt Steam die Veröffentlichung nicht zu. Verlangt sind 1920 × 1080, 30 oder

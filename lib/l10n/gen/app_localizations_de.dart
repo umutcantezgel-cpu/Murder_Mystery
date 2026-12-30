@@ -13331,7 +13331,8 @@ class LDe extends L {
   String get zeitung_scheine => 'Heute auch noch';
 
   @override
-  String get zeitung_schein_fall => 'Ein kleiner Fall, in zehn Minuten gelöst';
+  String get zeitung_schein_fall =>
+      'Drei Aussagen, und eine davon stimmt nicht';
 
   @override
   String get zeitung_schein_nacht =>
@@ -23048,4 +23049,426 @@ class LDe extends L {
   @override
   String get els_klopf_an =>
       'Was du weißt, sieht man nicht. Klopf an und hör genau hin.';
+
+  @override
+  String get altstadt_buch_leute =>
+      'Such dir links jemanden aus. Hier steht dann, was du schon weißt.';
+
+  @override
+  String get altstadt_buch_fotos =>
+      'Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.';
+
+  @override
+  String get altstadt_buch_noch_nichts =>
+      'Noch keine Geschichte. Redet miteinander, dann steht hier, was du gehört hast.';
+
+  @override
+  String get altstadt_buch_nichts_erledigt =>
+      'Hier trägst du ein, was geschafft ist.';
+
+  @override
+  String get altstadt_hingehen => 'Hingehen';
+
+  @override
+  String altstadt_besuch(String wer) {
+    return 'Du willst zu $wer.';
+  }
+
+  @override
+  String get altstadt_buch_gehoert => 'Was du gehört hast';
+
+  @override
+  String get abzeichen_nachtwache => 'Zehn Nächte unsichtbar';
+
+  @override
+  String get abzeichen_nachtwache_text => 'Bring zehn Nachteinsätze zu Ende.';
+
+  @override
+  String get abzeichen_meisterdieb => 'Dieb mit Dienstausweis';
+
+  @override
+  String get abzeichen_meisterdieb_text =>
+      'Hol in zwölf Nachteinsätzen alle drei Sterne.';
+
+  @override
+  String get abzeichen_schatten => 'Drei Schritte dahinter';
+
+  @override
+  String get abzeichen_schatten_text => 'Erledige alle zehn Beschattungen.';
+
+  @override
+  String get abzeichen_gefallen => 'Eine Hand wäscht die andere';
+
+  @override
+  String get abzeichen_gefallen_text =>
+      'Tu den Leuten in der Altstadt zwanzig Gefallen.';
+
+  @override
+  String get abzeichen_album => 'Bitte lächeln';
+
+  @override
+  String get abzeichen_album_text => 'Kleb vierzig Bilder in dein Stadtalbum.';
+
+  @override
+  String get abzeichen_magnet => 'Der Sache auf den Grund';
+
+  @override
+  String get abzeichen_magnet_text =>
+      'Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.';
+
+  @override
+  String get abzeichen_matt => 'Schachmatt';
+
+  @override
+  String get abzeichen_matt_text =>
+      'Gewinn in der Altstadt eine Partie Schach.';
+
+  @override
+  String get abzeichen_tagesfall => 'Jeden Tag ein Fall';
+
+  @override
+  String get abzeichen_tagesfall_text => 'Löse fünfzehn Fälle des Tages.';
+
+  @override
+  String get abzeichen_portier => 'Ja oder nein?';
+
+  @override
+  String get abzeichen_portier_text =>
+      'Löse zwölf Geschichten im Hotel Sonderbar.';
+
+  @override
+  String get abzeichen_schluessel => 'Alle Schlüssel am Brett';
+
+  @override
+  String get abzeichen_schluessel_text =>
+      'Löse alle achtundvierzig Geschichten im Hotel Sonderbar.';
+
+  @override
+  String get abzeichen_ankunft => 'Land in Sicht';
+
+  @override
+  String get abzeichen_ankunft_text =>
+      'Bring die Kormoran einmal heil in den Hafen.';
+
+  @override
+  String get abzeichen_kartei => 'Ohne Fahrkarte';
+
+  @override
+  String get abzeichen_kartei_text =>
+      'Erwisch fünfundzwanzig verschiedene blinde Passagiere.';
+
+  @override
+  String get abzeichen_orkan => 'Windstärke zwölf';
+
+  @override
+  String get abzeichen_orkan_text => 'Komm bei Windstärke zwölf ans Ziel.';
+
+  @override
+  String get abzeichen_gelogen => 'Glatt gelogen';
+
+  @override
+  String get abzeichen_gelogen_text =>
+      'Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.';
+
+  @override
+  String get abzeichen_zug => 'Dich kenn ich doch';
+
+  @override
+  String get abzeichen_zug_text =>
+      'Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.';
+
+  @override
+  String get abzeichen_vorhang => 'Vorhang auf';
+
+  @override
+  String get abzeichen_vorhang_text =>
+      'Bring fünf bunte Abende bis zum Schlussapplaus.';
+
+  @override
+  String get abzeichen_schlagzeile => 'Schlagzeile';
+
+  @override
+  String get abzeichen_schlagzeile_text =>
+      'Bring fünf Gerüchte auf die Titelseite.';
+
+  @override
+  String get abzeichen_stirn => 'Zettel an der Stirn';
+
+  @override
+  String get abzeichen_stirn_text =>
+      'Spiel zehnmal „Gesucht!“ bis zum Schluss.';
+
+  @override
+  String get abzeichen_grubenlicht => 'Das Licht bleibt an';
+
+  @override
+  String get abzeichen_grubenlicht_text =>
+      'Rette in „Maulwurf im Haus“ drei Nächte.';
+
+  @override
+  String get abzeichen_hausfriede => 'Ruhe im Haus';
+
+  @override
+  String get abzeichen_hausfriede_text =>
+      'Öffne alle vierundzwanzig Schränke im Haus Unruh.';
+
+  @override
+  String get abzeichen_briefpaar => 'Zwei Hälften, ein Brief';
+
+  @override
+  String get abzeichen_briefpaar_text =>
+      'Lies im Haus Unruh von allen Briefen beide Hälften.';
+
+  @override
+  String get abzeichen_regal => 'Einmal quer durchs Regal';
+
+  @override
+  String get abzeichen_regal_text =>
+      'Spiel jedes der acht Spiele für den Tisch mindestens einmal.';
+
+  @override
+  String get abzeichen_stammplatz => 'Stammplatz';
+
+  @override
+  String get abzeichen_stammplatz_text =>
+      'Trag zehn Spiele ins Buch der Stammrunde ein.';
+
+  @override
+  String get abzeichen_hinterzimmer => 'Das Hinterzimmer ist voll';
+
+  @override
+  String get abzeichen_hinterzimmer_text =>
+      'Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.';
+
+  @override
+  String get abzeichen_anfang => 'Für den Anfang';
+
+  @override
+  String get abzeichen_nah => 'Fast geschafft';
+
+  @override
+  String get abzeichen_gruppe_geschichte => 'Die lange Geschichte';
+
+  @override
+  String get abzeichen_gruppe_stadt => 'Büro, Nacht und Altstadt';
+
+  @override
+  String get abzeichen_gruppe_knobeln => 'Zum Knobeln';
+
+  @override
+  String get abzeichen_gruppe_ton => 'Ton und Film';
+
+  @override
+  String get abzeichen_gruppe_tisch => 'Am Spieltisch';
+
+  @override
+  String stamm_weitere(int n) {
+    return '$n weitere';
+  }
+
+  @override
+  String get kal_titel => 'Der Abreißkalender';
+
+  @override
+  String get kal_wand => 'Fundbüro Altstadt';
+
+  @override
+  String get kal_wand_unter => 'Was weg ist, ist meistens hier.';
+
+  @override
+  String get kal_morgen => 'Das ist erst morgen dran.';
+
+  @override
+  String get kal_tag_nr => 'Tag';
+
+  @override
+  String get kal_auftrag =>
+      'Drei Zettel für heute, jeder aus einer anderen Ecke der Stadt. Einer genügt, dann darf das Blatt ab.';
+
+  @override
+  String get kal_reif =>
+      'Das Blatt ist reif. Zieh es nach unten, auf der Rückseite wartet etwas.';
+
+  @override
+  String get kal_noch_nicht =>
+      'Noch hält es. Erledige erst einen der drei Zettel.';
+
+  @override
+  String get kal_ab_mehr =>
+      'Das Blatt ist ab. Die anderen Zettel hängen noch bis Mitternacht.';
+
+  @override
+  String get kal_feierabend =>
+      'Alles erledigt. Der Kalender hängt heute an einem goldenen Nagel.';
+
+  @override
+  String get kal_abreissen => 'Abreißen';
+
+  @override
+  String get kal_schon_ab => 'Für heute abgerissen';
+
+  @override
+  String get kal_rueckseite => 'Rückseite ansehen';
+
+  @override
+  String get kal_rueck_titel => 'Auf der Rückseite';
+
+  @override
+  String get kal_aufgaben => 'Zu den Zetteln';
+
+  @override
+  String get kal_mehr => 'Mehr im Laternenboten';
+
+  @override
+  String get kal_erledigt => 'Erledigt';
+
+  @override
+  String get kal_buch => 'Das Fundbuch';
+
+  @override
+  String get kal_kolb => 'Bruno Kolb, Fundbüro';
+
+  @override
+  String get kal_wem => 'Wem gehört es?';
+
+  @override
+  String get kal_richtig => 'Zurück bei der richtigen Person!';
+
+  @override
+  String get kal_falsch => 'Knapp daneben. Kolb hat es noch gemerkt.';
+
+  @override
+  String get kal_abgeholt => 'Abgeholt';
+
+  @override
+  String get kal_nicht_meins => 'Nicht meins';
+
+  @override
+  String get kal_wartet => 'Wartet noch auf jemanden';
+
+  @override
+  String get kal_wort => 'Das Kreuzworträtsel';
+
+  @override
+  String get kal_wort_text =>
+      'Ein Gitter, ein Bleistift und ein Lösungswort im Laternenboten von heute.';
+
+  @override
+  String get kal_mond_neu => 'Neu-\nmond';
+
+  @override
+  String get kal_mond_voll => 'Voll-\nmond';
+
+  @override
+  String get kal_mond_zu => 'zu-\nnehmend';
+
+  @override
+  String get kal_mond_ab => 'ab-\nnehmend';
+
+  @override
+  String get kal_wt_1 => 'Montag';
+
+  @override
+  String get kal_wt_2 => 'Dienstag';
+
+  @override
+  String get kal_wt_3 => 'Mittwoch';
+
+  @override
+  String get kal_wt_4 => 'Donnerstag';
+
+  @override
+  String get kal_wt_5 => 'Freitag';
+
+  @override
+  String get kal_wt_6 => 'Samstag';
+
+  @override
+  String get kal_wt_7 => 'Sonntag';
+
+  @override
+  String get kal_mon_1 => 'Januar';
+
+  @override
+  String get kal_mon_2 => 'Februar';
+
+  @override
+  String get kal_mon_3 => 'März';
+
+  @override
+  String get kal_mon_4 => 'April';
+
+  @override
+  String get kal_mon_5 => 'Mai';
+
+  @override
+  String get kal_mon_6 => 'Juni';
+
+  @override
+  String get kal_mon_7 => 'Juli';
+
+  @override
+  String get kal_mon_8 => 'August';
+
+  @override
+  String get kal_mon_9 => 'September';
+
+  @override
+  String get kal_mon_10 => 'Oktober';
+
+  @override
+  String get kal_mon_11 => 'November';
+
+  @override
+  String get kal_mon_12 => 'Dezember';
+
+  @override
+  String kal_tag_noch(int tage) {
+    return 'noch $tage';
+  }
+
+  @override
+  String kal_minuten(int minuten) {
+    return 'Etwa $minuten Minuten';
+  }
+
+  @override
+  String kal_buch_knopf(int zahl) {
+    return 'Fundbuch ($zahl)';
+  }
+
+  @override
+  String kal_fund_nr(int nr) {
+    return 'Fundstück Nr. $nr';
+  }
+
+  @override
+  String kal_buch_text(int da, int alle, int richtig) {
+    return '$da von $alle Fundstücken sind eingetragen, $richtig davon hast du auf Anhieb zurückgegeben. Mit jedem Kalenderblatt kommt eines dazu.';
+  }
+
+  @override
+  String kal_sagt(String text) {
+    return '„$text“';
+  }
+
+  @override
+  String get abzeichen_kalenderblatt => 'Eine Woche dünner';
+
+  @override
+  String get abzeichen_kalenderblatt_text =>
+      'Reiß sieben Blätter vom Abreißkalender.';
+
+  @override
+  String get abzeichen_finderlohn => 'Finderlohn';
+
+  @override
+  String get abzeichen_finderlohn_text =>
+      'Gib vierundzwanzig Fundstücke gleich beim ersten Versuch richtig zurück.';
+
+  @override
+  String get kal_kurz => 'Kalenderblatt';
+
+  @override
+  String get kal_kurz_dazu => 'Drei kleine Aufgaben für heute';
 }

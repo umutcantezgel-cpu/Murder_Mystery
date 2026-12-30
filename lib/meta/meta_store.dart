@@ -16,6 +16,7 @@ import '../elstern/stand.dart';
 import '../passagiere/stand.dart';
 import '../hotel/stand.dart';
 import '../kabinett/stand.dart';
+import '../kalender/stand.dart';
 import '../stammrunde/stand.dart';
 import '../stummfilm/stand.dart';
 import '../unruh/stand.dart';
@@ -416,6 +417,12 @@ class MetaStore extends ChangeNotifier {
   /// Wie ein Nachteinsatz bisher ausging; `null`, solange er nicht gelungen ist.
   EinsatzStand? einsatz(String id) => _einsaetze[id];
 
+  /// Zu Ende gebrachte Nachteinsätze, und die mit allen drei Sternen.
+  int get einsaetzeFertig => _einsaetze.length;
+  int get einsaetzeGlatt => _einsaetze.values.where((e) => e.anzahl == 3).length;
+  int get beschattungen => _beschattungen.length;
+  int get tagesfaelleGeloest => _tagesfaelle.values.where((t) => t.ergebnis > 0).length;
+
   /// Antworten, die sich ein Haus aus früheren Nachteinsätzen gemerkt hat.
   Set<String> get einsatzMerker => Set.unmodifiable(_einsatzMerker);
 
@@ -489,6 +496,16 @@ class MetaStore extends ChangeNotifier {
   /// Die Abschnitte in Kassandras Keksdose (`Abriss.alsText`), der neueste zuerst.
   List<String> get abrisse => [for (final a in (_get('kasse_abrisse') ?? '').split('\n')) if (a.isNotEmpty) a];
   void merkeAbriss(String abriss, {required int hoechstens}) => _put('kasse_abrisse', [abriss, ...abrisse].take(hoechstens).join('\n'));
+
+  /// Abzeichen, von denen man schon weiß (`Abzeichen.name`). `null`, solange noch nie nachgesehen wurde.
+  Set<String>? get gemeldet => switch (_get('abzeichen_gemeldet')) { null => null, final a => {...a.split(' ')}..remove('') };
+
+  /// Solange noch nie nachgesehen wurde, bleibt es dabei: Was es bis dahin gab, soll sich nicht einzeln melden.
+  void merkeGemeldet(Iterable<String> neu) {
+    if (gemeldet case final alt? when neu.any((a) => !alt.contains(a))) _put('abzeichen_gemeldet', {...alt, ...neu}.join(' '));
+  }
+
+  void merkeAlleGemeldet(Iterable<String> alle) => _put('abzeichen_gemeldet', alle.join(' '));
 
   /// Wann das Fenster für eine Bewertung im Store zuletzt an der Reihe war (`lib/geraet/bewertung.dart`).
   DateTime? get bewertungGefragt => switch (int.tryParse(_get('bewertung') ?? '')) { null => null, final z => DateTime.fromMillisecondsSinceEpoch(z) };
@@ -804,6 +821,12 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// Der Abreißkalender: abgerissene Blätter und was aus den Fundstücken wurde.
+  Kalenderstand get kalender => Kalenderstand(switch (_get('kalender')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('kalender', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// „Die Elstern“: laufende Jagd, gefasste Leute, zurückgeholte Stücke und besuchte Städte.
   Elsternstand get elstern => Elsternstand(switch (_get('elstern')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('elstern', jsonEncode(stand));
@@ -826,7 +849,7 @@ class MetaStore extends ChangeNotifier {
   (String, Stammrundenstand)? _stammrunde;
 
   /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
-  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh, dem Hotel Sonderbar, „Gesucht!“, dem Kinoklavier, den blinden Passagieren, den Elstern, dem Maulwurf und der Stammrunde. Jeder richtig
+  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh, dem Hotel Sonderbar, „Gesucht!“, dem Kinoklavier, den blinden Passagieren, den Elstern, dem Maulwurf, der Stammrunde und dem Abreißkalender. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -851,6 +874,7 @@ class MetaStore extends ChangeNotifier {
       elstern.sterne,
       maulwurf.sterne,
       stammrunde.sterne,
+      kalender.sterne,
     ].fold(0, (n, s) => n + s);
   }
 

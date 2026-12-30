@@ -13281,7 +13281,8 @@ class LEn extends L {
   String get zeitung_scheine => 'Also today';
 
   @override
-  String get zeitung_schein_fall => 'A small case, solved in ten minutes';
+  String get zeitung_schein_fall =>
+      'Three statements, and one of them is wrong';
 
   @override
   String get zeitung_schein_nacht =>
@@ -21982,7 +21983,7 @@ class LEn extends L {
 
   @override
   String stamm_pokal_bei(String name) {
-    return 'It stands with $name.';
+    return '$name has it.';
   }
 
   @override
@@ -22992,4 +22993,423 @@ class LEn extends L {
   @override
   String get els_klopf_an =>
       'What you know cannot be seen. Knock and listen closely.';
+
+  @override
+  String get altstadt_buch_leute =>
+      'Pick someone on the left. What you already know will be written here.';
+
+  @override
+  String get altstadt_buch_fotos =>
+      'Your first picture will soon be stuck in here. Take the camera out with you.';
+
+  @override
+  String get altstadt_buch_noch_nichts =>
+      'No story yet. Have a chat, and what you hear will be written down here.';
+
+  @override
+  String get altstadt_buch_nichts_erledigt =>
+      'This is where you note down what is done.';
+
+  @override
+  String get altstadt_hingehen => 'Go there';
+
+  @override
+  String altstadt_besuch(String wer) {
+    return 'You want to see $wer.';
+  }
+
+  @override
+  String get altstadt_buch_gehoert => 'What you have heard';
+
+  @override
+  String get abzeichen_nachtwache => 'Ten Nights Unseen';
+
+  @override
+  String get abzeichen_nachtwache_text => 'Finish ten night missions.';
+
+  @override
+  String get abzeichen_meisterdieb => 'Burglar with a Badge';
+
+  @override
+  String get abzeichen_meisterdieb_text =>
+      'Earn all three stars in twelve night missions.';
+
+  @override
+  String get abzeichen_schatten => 'Three Steps Behind';
+
+  @override
+  String get abzeichen_schatten_text => 'Finish all ten tailing jobs.';
+
+  @override
+  String get abzeichen_gefallen => 'One Good Turn';
+
+  @override
+  String get abzeichen_gefallen_text =>
+      'Do twenty favours for the people of the old town.';
+
+  @override
+  String get abzeichen_album => 'Say Cheese';
+
+  @override
+  String get abzeichen_album_text => 'Put forty pictures in your town album.';
+
+  @override
+  String get abzeichen_magnet => 'Getting to the Bottom of It';
+
+  @override
+  String get abzeichen_magnet_text =>
+      'Pull twenty-five different finds out of the canal.';
+
+  @override
+  String get abzeichen_matt => 'Checkmate';
+
+  @override
+  String get abzeichen_matt_text => 'Win a game of chess in the old town.';
+
+  @override
+  String get abzeichen_tagesfall => 'A Case a Day';
+
+  @override
+  String get abzeichen_tagesfall_text => 'Solve fifteen cases of the day.';
+
+  @override
+  String get abzeichen_portier => 'Yes or No?';
+
+  @override
+  String get abzeichen_portier_text =>
+      'Solve twelve stories at the Hotel Peculiar.';
+
+  @override
+  String get abzeichen_schluessel => 'Every Key on Its Hook';
+
+  @override
+  String get abzeichen_schluessel_text =>
+      'Solve all forty-eight stories at the Hotel Peculiar.';
+
+  @override
+  String get abzeichen_ankunft => 'Land Ahoy';
+
+  @override
+  String get abzeichen_ankunft_text =>
+      'Bring the Cormorant safely into port once.';
+
+  @override
+  String get abzeichen_kartei => 'No Ticket';
+
+  @override
+  String get abzeichen_kartei_text => 'Catch twenty-five different stowaways.';
+
+  @override
+  String get abzeichen_orkan => 'Force Twelve';
+
+  @override
+  String get abzeichen_orkan_text => 'Reach port in a force twelve wind.';
+
+  @override
+  String get abzeichen_gelogen => 'Lying Through Your Teeth';
+
+  @override
+  String get abzeichen_gelogen_text =>
+      'Play “The False Alibi” to the end five times.';
+
+  @override
+  String get abzeichen_zug => 'I Know That Face';
+
+  @override
+  String get abzeichen_zug_text =>
+      'Describe the face from the train of the day on seven days.';
+
+  @override
+  String get abzeichen_vorhang => 'Curtain Up';
+
+  @override
+  String get abzeichen_vorhang_text =>
+      'Take five variety nights all the way to the final applause.';
+
+  @override
+  String get abzeichen_schlagzeile => 'Headline';
+
+  @override
+  String get abzeichen_schlagzeile_text =>
+      'Get five rumours onto the front page.';
+
+  @override
+  String get abzeichen_stirn => 'Stuck to Your Forehead';
+
+  @override
+  String get abzeichen_stirn_text => 'Play “Wanted!” to the end ten times.';
+
+  @override
+  String get abzeichen_grubenlicht => 'The Light Stays On';
+
+  @override
+  String get abzeichen_grubenlicht_text =>
+      'Save three nights in “A Mole in the House”.';
+
+  @override
+  String get abzeichen_hausfriede => 'Peace in the House';
+
+  @override
+  String get abzeichen_hausfriede_text =>
+      'Open all twenty-four cabinets in the House of Unruh.';
+
+  @override
+  String get abzeichen_briefpaar => 'Two Halves, One Letter';
+
+  @override
+  String get abzeichen_briefpaar_text =>
+      'Read both halves of every letter in the House of Unruh.';
+
+  @override
+  String get abzeichen_regal => 'Right Across the Shelf';
+
+  @override
+  String get abzeichen_regal_text =>
+      'Play each of the eight table games at least once.';
+
+  @override
+  String get abzeichen_stammplatz => 'Regular Seat';
+
+  @override
+  String get abzeichen_stammplatz_text =>
+      'Enter ten games in the Regulars’ book.';
+
+  @override
+  String get abzeichen_hinterzimmer => 'The Back Room Is Full';
+
+  @override
+  String get abzeichen_hinterzimmer_text =>
+      'Complete all twenty-four of the Regulars’ goals.';
+
+  @override
+  String get abzeichen_anfang => 'For Starters';
+
+  @override
+  String get abzeichen_nah => 'Nearly There';
+
+  @override
+  String get abzeichen_gruppe_geschichte => 'The Long Story';
+
+  @override
+  String get abzeichen_gruppe_stadt => 'Office, Night and Old Town';
+
+  @override
+  String get abzeichen_gruppe_knobeln => 'To Puzzle Over';
+
+  @override
+  String get abzeichen_gruppe_ton => 'Sound and Film';
+
+  @override
+  String get abzeichen_gruppe_tisch => 'At the Table';
+
+  @override
+  String stamm_weitere(int n) {
+    return '$n more';
+  }
+
+  @override
+  String get kal_titel => 'The Tear-Off Calendar';
+
+  @override
+  String get kal_wand => 'Lost Property';
+
+  @override
+  String get kal_wand_unter => 'What is gone is mostly here.';
+
+  @override
+  String get kal_morgen => 'This one is not due until tomorrow.';
+
+  @override
+  String get kal_tag_nr => 'Day';
+
+  @override
+  String get kal_auftrag =>
+      'Three notes for today, each from a different corner of the city. One will do, then the sheet may come off.';
+
+  @override
+  String get kal_reif =>
+      'The sheet is ready. Pull it down, there is something waiting on the back.';
+
+  @override
+  String get kal_noch_nicht =>
+      'It is holding on. Finish one of the three notes first.';
+
+  @override
+  String get kal_ab_mehr =>
+      'The sheet is off. The other notes stay up until midnight.';
+
+  @override
+  String get kal_feierabend =>
+      'All done. Today the calendar hangs from a golden nail.';
+
+  @override
+  String get kal_abreissen => 'Tear it off';
+
+  @override
+  String get kal_schon_ab => 'Torn off for today';
+
+  @override
+  String get kal_rueckseite => 'Look at the back';
+
+  @override
+  String get kal_rueck_titel => 'On the Back';
+
+  @override
+  String get kal_aufgaben => 'To the notes';
+
+  @override
+  String get kal_mehr => 'More in The Lantern';
+
+  @override
+  String get kal_erledigt => 'Done';
+
+  @override
+  String get kal_buch => 'The Finds Book';
+
+  @override
+  String get kal_kolb => 'Bruno Kolb, lost property';
+
+  @override
+  String get kal_wem => 'Whose is it?';
+
+  @override
+  String get kal_richtig => 'Back with the right person!';
+
+  @override
+  String get kal_falsch => 'Just missed. Kolb noticed in time.';
+
+  @override
+  String get kal_abgeholt => 'Collected';
+
+  @override
+  String get kal_nicht_meins => 'Not mine';
+
+  @override
+  String get kal_wartet => 'Still waiting for someone';
+
+  @override
+  String get kal_wort => 'The Crossword';
+
+  @override
+  String get kal_wort_text =>
+      'A grid, a pencil and one final word in today’s Lantern.';
+
+  @override
+  String get kal_mond_neu => 'new\nmoon';
+
+  @override
+  String get kal_mond_voll => 'full\nmoon';
+
+  @override
+  String get kal_mond_zu => 'waxing';
+
+  @override
+  String get kal_mond_ab => 'waning';
+
+  @override
+  String get kal_wt_1 => 'Monday';
+
+  @override
+  String get kal_wt_2 => 'Tuesday';
+
+  @override
+  String get kal_wt_3 => 'Wednesday';
+
+  @override
+  String get kal_wt_4 => 'Thursday';
+
+  @override
+  String get kal_wt_5 => 'Friday';
+
+  @override
+  String get kal_wt_6 => 'Saturday';
+
+  @override
+  String get kal_wt_7 => 'Sunday';
+
+  @override
+  String get kal_mon_1 => 'January';
+
+  @override
+  String get kal_mon_2 => 'February';
+
+  @override
+  String get kal_mon_3 => 'March';
+
+  @override
+  String get kal_mon_4 => 'April';
+
+  @override
+  String get kal_mon_5 => 'May';
+
+  @override
+  String get kal_mon_6 => 'June';
+
+  @override
+  String get kal_mon_7 => 'July';
+
+  @override
+  String get kal_mon_8 => 'August';
+
+  @override
+  String get kal_mon_9 => 'September';
+
+  @override
+  String get kal_mon_10 => 'October';
+
+  @override
+  String get kal_mon_11 => 'November';
+
+  @override
+  String get kal_mon_12 => 'December';
+
+  @override
+  String kal_tag_noch(int tage) {
+    return '$tage left';
+  }
+
+  @override
+  String kal_minuten(int minuten) {
+    return 'About $minuten minutes';
+  }
+
+  @override
+  String kal_buch_knopf(int zahl) {
+    return 'Finds book ($zahl)';
+  }
+
+  @override
+  String kal_fund_nr(int nr) {
+    return 'Find no. $nr';
+  }
+
+  @override
+  String kal_buch_text(int da, int alle, int richtig) {
+    return '$da of $alle finds are entered, and you returned $richtig of them at the first try. Every calendar sheet adds one more.';
+  }
+
+  @override
+  String kal_sagt(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String get abzeichen_kalenderblatt => 'A Week Thinner';
+
+  @override
+  String get abzeichen_kalenderblatt_text =>
+      'Tear seven sheets off the calendar.';
+
+  @override
+  String get abzeichen_finderlohn => 'Finder’s Reward';
+
+  @override
+  String get abzeichen_finderlohn_text =>
+      'Return twenty-four finds to the right person at the first try.';
+
+  @override
+  String get kal_kurz => 'Calendar sheet';
+
+  @override
+  String get kal_kurz_dazu => 'Three small tasks for today';
 }

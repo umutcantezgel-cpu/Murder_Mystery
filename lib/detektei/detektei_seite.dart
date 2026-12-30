@@ -15,9 +15,11 @@ import '../app/router.dart';
 import '../app/vollbild_knopf.dart';
 import '../geschichte/geschichte.dart';
 import '../karten/katalog_laden.dart';
+import '../kalender/blatt.dart' show Kalenderzettel;
 import '../kasse/karte.dart' show Kassenmarke;
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../puppenhaus/tage.dart' show Nachtkalender;
 import '../stil/stil.dart';
 import '../tagesfall/tagesfall_zettel.dart';
 import '../ui/widgets/portrait.dart' show PortraitStimmung;
@@ -206,6 +208,18 @@ class _Sicht {
   }
 }
 
+/// Das kleine Kalenderblatt oben: ein Tipp führt zu den drei Aufgaben des Tages.
+class _Kalender extends StatelessWidget {
+  const _Kalender({required this.hoehe});
+  final double hoehe;
+
+  @override
+  Widget build(BuildContext context) {
+    final heute = Nachtkalender.heute, ab = context.select<MetaStore, bool>((m) => m.kalender.zuletzt == Nachtkalender.schreibe(heute));
+    return Kalenderzettel(key: const ValueKey('zum-kalender'), tag: heute, fertig: ab, hoehe: hoehe, onTap: () => context.go(Routes.heute));
+  }
+}
+
 /// PC, Steam Deck und Tablet quer.
 class _Leinwand extends StatelessWidget {
   const _Leinwand(this.s);
@@ -243,7 +257,8 @@ class _Leinwand extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               if (s.druck != null) MKnopf(text: l.detektei_druck_pdfs, art: MKnopfArt.leise, onPressed: s.druck),
-              MKnopf(text: l.tagesfall_titel, art: MKnopfArt.leise, onPressed: () => context.go(Routes.tagesfall)),
+              const _Kalender(hoehe: 58),
+              const SizedBox(width: 8),
               MKnopf(text: l.detektei_sammlung, art: MKnopfArt.leise, onPressed: () => context.go(Routes.sammlung)),
               MKnopf(text: l.detektei_profil, art: MKnopfArt.leise, onPressed: () => context.go(Routes.profile)),
             ],
@@ -371,6 +386,8 @@ class _Handzettel extends StatelessWidget {
               constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
               onPressed: s.druck,
             ),
+          const _Kalender(hoehe: 50),
+          const SizedBox(width: 2),
           MTonSchalter(an: l.ton_an, aus: l.ton_aus),
         ],
       ),

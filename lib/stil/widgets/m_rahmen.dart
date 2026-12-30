@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import '../kino.dart';
 import '../tokens.dart';
 import 'm_ganze_worte.dart';
+import 'm_haupttaste.dart';
 import 'm_hintergrund.dart';
 import 'roll_flaeche.dart';
 
@@ -237,7 +238,7 @@ class MRahmen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     ...saetze,
-                    for (final (i, k) in knoepfe.indexed) ...[if (i > 0) const SizedBox(height: MMass.s12), k],
+                    for (final (i, k) in MHaupttaste.fuer(knoepfe).indexed) ...[if (i > 0) const SizedBox(height: MMass.s12), k],
                   ],
                 ),
               ),

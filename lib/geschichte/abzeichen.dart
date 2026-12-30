@@ -1,14 +1,17 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Route;
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../buero/rueckweg.dart';
 import '../ermittlung/laden.dart';
+import '../hotel/stand.dart';
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../passagiere/reise.dart' show Route;
 import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
@@ -20,66 +23,143 @@ import 'zustellung.dart';
 /// Unter diesem Namen steht im Spielstand, dass [kapitel] mit heilem Siegel gelöst ist.
 String siegelTat(String kapitel) => 'siegel_$kapitel';
 
+/// Wo ein Abzeichen herkommt. So stehen sie auf ihrer Seite beisammen.
+enum Abzeichengruppe {
+  geschichte,
+  stadt,
+  knobeln,
+  ton,
+  tisch;
+
+  String titel(L l) => switch (this) {
+        geschichte => l.abzeichen_gruppe_geschichte,
+        stadt => l.abzeichen_gruppe_stadt,
+        knobeln => l.abzeichen_gruppe_knobeln,
+        ton => l.abzeichen_gruppe_ton,
+        tisch => l.abzeichen_gruppe_tisch,
+      };
+}
+
 /// Die Abzeichen der langen Geschichte, des Puppenhauses und der übrigen Spielteile. Fast alle ergeben sich aus dem, was gespielt ist; nur wie etwas
 /// gelungen ist, merkt sich das Kapitel als Tat.
 enum Abzeichen {
-  schrank(Icons.lock_open_rounded),
-  akte(Icons.folder_special_rounded),
-  haelfte(Icons.contrast_rounded),
-  ganz(Icons.circle_rounded),
-  sterne(Icons.star_rounded),
-  himmel(Icons.auto_awesome_rounded),
-  verhoer(Icons.gavel_rounded),
-  rand(Icons.travel_explore_rounded),
-  hilfe(Icons.mark_email_unread_rounded),
-  schleichen(Icons.do_not_step_rounded),
-  zusammen(Icons.group_rounded),
-  post(Icons.local_post_office_rounded),
-  radio(Icons.radio_rounded),
-  siegel(Icons.verified_rounded),
-  siegelkranz(Icons.workspace_premium_rounded),
-  kammer(Icons.inventory_2_rounded),
-  ablage(Icons.all_inbox_rounded),
-  kreuzung(Icons.alt_route_rounded),
-  phantom(Icons.face_retouching_natural_rounded),
-  gericht(Icons.balance_rounded),
-  puppen(Icons.other_houses_rounded),
-  zimmer(Icons.light_rounded),
-  lichter(Icons.nightlight_round),
-  reihum(Icons.theater_comedy_rounded),
-  gaeste(Icons.menu_book_rounded),
-  wunschlos(Icons.chair_rounded),
-  stempler(Icons.approval_rounded),
-  tablett(Icons.extension_rounded),
-  ohren(Icons.hearing_rounded),
-  goldohr(Icons.headphones_rounded),
-  zettel(Icons.album_rounded),
-  abonnent(Icons.newspaper_rounded),
-  schnipsel(Icons.content_cut_rounded),
-  kiebitz(Icons.person_search_rounded),
-  donner(Icons.thunderstorm_rounded),
-  mikrofon(Icons.mic_rounded),
-  sendeschluss(Icons.radio_rounded),
-  finger(Icons.back_hand_rounded),
-  stammhoerer(Icons.today_rounded),
-  weltreise(Icons.luggage_rounded),
-  antenne(Icons.settings_input_antenna_rounded),
-  genehmigung(Icons.verified_user_rounded),
-  haeferl(Icons.coffee_rounded),
-  nachtzulage(Icons.airport_shuttle_rounded),
-  fuchsbau(Icons.radar_rounded),
-  reineke(Icons.directions_run_rounded),
-  klavier(Icons.piano_rounded),
-  buchstaben(Icons.abc_rounded),
-  lichtspiel(Icons.theaters_rounded),
-  reste(Icons.local_movies_rounded);
+  schrank(Icons.lock_open_rounded, Abzeichengruppe.geschichte),
+  akte(Icons.folder_special_rounded, Abzeichengruppe.geschichte),
+  haelfte(Icons.contrast_rounded, Abzeichengruppe.geschichte),
+  ganz(Icons.circle_rounded, Abzeichengruppe.geschichte),
+  sterne(Icons.star_rounded, Abzeichengruppe.geschichte),
+  himmel(Icons.auto_awesome_rounded, Abzeichengruppe.geschichte),
+  verhoer(Icons.gavel_rounded, Abzeichengruppe.geschichte),
+  rand(Icons.travel_explore_rounded, Abzeichengruppe.geschichte),
+  hilfe(Icons.mark_email_unread_rounded, Abzeichengruppe.geschichte),
+  schleichen(Icons.do_not_step_rounded, Abzeichengruppe.geschichte),
+  zusammen(Icons.group_rounded, Abzeichengruppe.geschichte),
+  post(Icons.local_post_office_rounded, Abzeichengruppe.geschichte),
+  radio(Icons.radio_rounded, Abzeichengruppe.geschichte),
+  siegel(Icons.verified_rounded, Abzeichengruppe.geschichte),
+  siegelkranz(Icons.workspace_premium_rounded, Abzeichengruppe.geschichte),
+  kammer(Icons.inventory_2_rounded, Abzeichengruppe.geschichte),
+  ablage(Icons.all_inbox_rounded, Abzeichengruppe.geschichte),
+  kreuzung(Icons.alt_route_rounded, Abzeichengruppe.geschichte),
+  phantom(Icons.face_retouching_natural_rounded, Abzeichengruppe.geschichte),
+  gericht(Icons.balance_rounded, Abzeichengruppe.geschichte),
+  puppen(Icons.other_houses_rounded, Abzeichengruppe.knobeln),
+  zimmer(Icons.light_rounded, Abzeichengruppe.knobeln),
+  lichter(Icons.nightlight_round, Abzeichengruppe.knobeln),
+  reihum(Icons.theater_comedy_rounded, Abzeichengruppe.knobeln),
+  gaeste(Icons.menu_book_rounded, Abzeichengruppe.stadt),
+  wunschlos(Icons.chair_rounded, Abzeichengruppe.stadt),
+  stempler(Icons.approval_rounded, Abzeichengruppe.knobeln),
+  tablett(Icons.extension_rounded, Abzeichengruppe.knobeln),
+  ohren(Icons.hearing_rounded, Abzeichengruppe.ton),
+  goldohr(Icons.headphones_rounded, Abzeichengruppe.ton),
+  zettel(Icons.album_rounded, Abzeichengruppe.ton),
+  abonnent(Icons.newspaper_rounded, Abzeichengruppe.knobeln),
+  schnipsel(Icons.content_cut_rounded, Abzeichengruppe.knobeln),
+  kiebitz(Icons.person_search_rounded, Abzeichengruppe.knobeln),
+  donner(Icons.thunderstorm_rounded, Abzeichengruppe.ton),
+  mikrofon(Icons.mic_rounded, Abzeichengruppe.ton),
+  sendeschluss(Icons.radio_rounded, Abzeichengruppe.ton),
+  finger(Icons.back_hand_rounded, Abzeichengruppe.ton),
+  stammhoerer(Icons.today_rounded, Abzeichengruppe.ton),
+  weltreise(Icons.luggage_rounded, Abzeichengruppe.ton),
+  antenne(Icons.settings_input_antenna_rounded, Abzeichengruppe.ton),
+  genehmigung(Icons.verified_user_rounded, Abzeichengruppe.ton),
+  haeferl(Icons.coffee_rounded, Abzeichengruppe.ton),
+  nachtzulage(Icons.airport_shuttle_rounded, Abzeichengruppe.ton),
+  fuchsbau(Icons.radar_rounded, Abzeichengruppe.ton),
+  reineke(Icons.directions_run_rounded, Abzeichengruppe.ton),
+  klavier(Icons.piano_rounded, Abzeichengruppe.ton),
+  buchstaben(Icons.abc_rounded, Abzeichengruppe.ton),
+  lichtspiel(Icons.theaters_rounded, Abzeichengruppe.ton),
+  reste(Icons.local_movies_rounded, Abzeichengruppe.ton),
+  nachtwache(Icons.dark_mode_rounded, Abzeichengruppe.stadt),
+  meisterdieb(Icons.key_rounded, Abzeichengruppe.stadt),
+  schatten(Icons.visibility_rounded, Abzeichengruppe.stadt),
+  gefallen(Icons.volunteer_activism_rounded, Abzeichengruppe.stadt),
+  album(Icons.photo_camera_rounded, Abzeichengruppe.stadt),
+  magnet(Icons.anchor_rounded, Abzeichengruppe.stadt),
+  matt(Icons.grid_on_rounded, Abzeichengruppe.stadt),
+  tagesfall(Icons.calendar_month_rounded, Abzeichengruppe.knobeln),
+  portier(Icons.question_mark_rounded, Abzeichengruppe.knobeln),
+  schluessel(Icons.vpn_key_rounded, Abzeichengruppe.knobeln),
+  ankunft(Icons.sailing_rounded, Abzeichengruppe.knobeln),
+  kartei(Icons.badge_rounded, Abzeichengruppe.knobeln),
+  orkan(Icons.storm_rounded, Abzeichengruppe.knobeln),
+  gelogen(Icons.masks_rounded, Abzeichengruppe.tisch),
+  zug(Icons.train_rounded, Abzeichengruppe.tisch),
+  vorhang(Icons.curtains_rounded, Abzeichengruppe.tisch),
+  schlagzeile(Icons.campaign_rounded, Abzeichengruppe.tisch),
+  stirn(Icons.screen_rotation_rounded, Abzeichengruppe.tisch),
+  grubenlicht(Icons.flashlight_on_rounded, Abzeichengruppe.tisch),
+  hausfriede(Icons.door_front_door_rounded, Abzeichengruppe.tisch),
+  briefpaar(Icons.mail_rounded, Abzeichengruppe.tisch),
+  regal(Icons.casino_rounded, Abzeichengruppe.tisch),
+  stammplatz(Icons.event_seat_rounded, Abzeichengruppe.tisch),
+  hinterzimmer(Icons.sports_bar_rounded, Abzeichengruppe.tisch),
+  kalenderblatt(Icons.calendar_month_rounded, Abzeichengruppe.stadt),
+  finderlohn(Icons.umbrella_rounded, Abzeichengruppe.stadt);
 
-  const Abzeichen(this.zeichen);
+  const Abzeichen(this.zeichen, this.gruppe);
 
   final IconData zeichen;
+  final Abzeichengruppe gruppe;
 
   /// Unter diesem Namen steht die Tat im Spielstand.
   String get tat => 'tat_$name';
+
+  /// Wo man es sich holt.
+  String get ziel => switch (this) {
+        kammer || ablage || phantom => Routes.geschichteAsservate,
+        kreuzung => Routes.geschichteWege,
+        gericht => Routes.geschichteGericht,
+        gaeste || wunschlos => Routes.buero,
+        nachtwache || meisterdieb => Routes.einsaetze,
+        schatten => Routes.beschattungen,
+        gefallen || album || magnet || matt => Routes.altstadt,
+        puppen || zimmer || lichter || reihum => Routes.puppenhaus,
+        stempler || tablett => Routes.kabinett,
+        abonnent || schnipsel || kiebitz => Routes.zeitung,
+        tagesfall => Routes.tagesfall,
+        portier || schluessel => Routes.hotel,
+        ankunft || kartei || orkan => Routes.passagiere,
+        ohren || goldohr || zettel => Routes.ohrenzeuge,
+        donner || mikrofon || sendeschluss || finger || stammhoerer || weltreise => Routes.aufSendung,
+        antenne || genehmigung || haeferl || nachtzulage => Routes.peilwagen,
+        fuchsbau || reineke => Routes.fuchsjagd,
+        klavier || buchstaben || lichtspiel || reste => Routes.stummfilm,
+        gelogen => Routes.alibi,
+        zug => Routes.augenzeuge,
+        vorhang => Routes.bunterabend,
+        schlagzeile => Routes.geruecht,
+        stirn => Routes.gesucht,
+        grubenlicht => Routes.maulwurf,
+        hausfriede || briefpaar => Routes.unruh,
+        regal => Routes.kasse,
+        stammplatz || hinterzimmer => Routes.stammrunde,
+        kalenderblatt || finderlohn => Routes.heute,
+        _ => Routes.geschichte,
+      };
 
   String titel(L l) => switch (this) {
         schrank => l.abzeichen_schrank,
@@ -132,6 +212,32 @@ enum Abzeichen {
         buchstaben => l.abzeichen_buchstaben,
         lichtspiel => l.abzeichen_lichtspiel,
         reste => l.abzeichen_reste,
+        nachtwache => l.abzeichen_nachtwache,
+        meisterdieb => l.abzeichen_meisterdieb,
+        schatten => l.abzeichen_schatten,
+        gefallen => l.abzeichen_gefallen,
+        album => l.abzeichen_album,
+        magnet => l.abzeichen_magnet,
+        matt => l.abzeichen_matt,
+        tagesfall => l.abzeichen_tagesfall,
+        portier => l.abzeichen_portier,
+        schluessel => l.abzeichen_schluessel,
+        ankunft => l.abzeichen_ankunft,
+        kartei => l.abzeichen_kartei,
+        orkan => l.abzeichen_orkan,
+        gelogen => l.abzeichen_gelogen,
+        zug => l.abzeichen_zug,
+        vorhang => l.abzeichen_vorhang,
+        schlagzeile => l.abzeichen_schlagzeile,
+        stirn => l.abzeichen_stirn,
+        grubenlicht => l.abzeichen_grubenlicht,
+        hausfriede => l.abzeichen_hausfriede,
+        briefpaar => l.abzeichen_briefpaar,
+        regal => l.abzeichen_regal,
+        stammplatz => l.abzeichen_stammplatz,
+        hinterzimmer => l.abzeichen_hinterzimmer,
+        kalenderblatt => l.abzeichen_kalenderblatt,
+        finderlohn => l.abzeichen_finderlohn,
       };
 
   String text(L l) => switch (this) {
@@ -185,6 +291,32 @@ enum Abzeichen {
         buchstaben => l.abzeichen_buchstaben_text,
         lichtspiel => l.abzeichen_lichtspiel_text,
         reste => l.abzeichen_reste_text,
+        nachtwache => l.abzeichen_nachtwache_text,
+        meisterdieb => l.abzeichen_meisterdieb_text,
+        schatten => l.abzeichen_schatten_text,
+        gefallen => l.abzeichen_gefallen_text,
+        album => l.abzeichen_album_text,
+        magnet => l.abzeichen_magnet_text,
+        matt => l.abzeichen_matt_text,
+        tagesfall => l.abzeichen_tagesfall_text,
+        portier => l.abzeichen_portier_text,
+        schluessel => l.abzeichen_schluessel_text,
+        ankunft => l.abzeichen_ankunft_text,
+        kartei => l.abzeichen_kartei_text,
+        orkan => l.abzeichen_orkan_text,
+        gelogen => l.abzeichen_gelogen_text,
+        zug => l.abzeichen_zug_text,
+        vorhang => l.abzeichen_vorhang_text,
+        schlagzeile => l.abzeichen_schlagzeile_text,
+        stirn => l.abzeichen_stirn_text,
+        grubenlicht => l.abzeichen_grubenlicht_text,
+        hausfriede => l.abzeichen_hausfriede_text,
+        briefpaar => l.abzeichen_briefpaar_text,
+        regal => l.abzeichen_regal_text,
+        stammplatz => l.abzeichen_stammplatz_text,
+        hinterzimmer => l.abzeichen_hinterzimmer_text,
+        kalenderblatt => l.abzeichen_kalenderblatt_text,
+        finderlohn => l.abzeichen_finderlohn_text,
       };
 }
 
@@ -204,7 +336,7 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
     if (da * beste.von > beste.da * ids.length) beste = (da: da, von: ids.length);
   }
   final gesiegelt = kapitel.where((k) => m.geschichteGetan(siegelTat(k))).length;
-  final halb = (kapitel.length / 2).ceil();
+  final halb = (kapitel.length / 2).ceil(), stadt = m.altstadt;
   ({int da, int von}) tat(Abzeichen a) => (da: m.geschichteGetan(a.tat) ? 1 : 0, von: 1);
   ({int da, int von}) zahl(int da, int von) => (da: math.min(da, von), von: von);
   return {
@@ -253,6 +385,32 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.reste => zahl(m.kino.restefilme, 25),
         Abzeichen.finger => zahl(m.uebungRekord, 50),
         Abzeichen.stammhoerer => zahl(m.kurzkrimisGeloest, 20),
+        Abzeichen.nachtwache => zahl(m.einsaetzeFertig, 10),
+        Abzeichen.meisterdieb => zahl(m.einsaetzeGlatt, 12),
+        Abzeichen.schatten => zahl(m.beschattungen, 10),
+        Abzeichen.gefallen => zahl((stadt?['erledigt'] as List?)?.length ?? 0, 20),
+        Abzeichen.album => zahl((stadt?['motive'] as List?)?.length ?? 0, 40),
+        Abzeichen.magnet => zahl(((stadt?['kanal'] as Map?)?['gefunden'] as List?)?.length ?? 0, 25),
+        Abzeichen.matt => zahl(((stadt?['schach'] as Map?)?['bilanz'] as Map? ?? const {}).values.fold(0, (n, b) => n + ((b as List).firstOrNull as int? ?? 0)), 1),
+        Abzeichen.tagesfall => zahl(m.tagesfaelleGeloest, 15),
+        Abzeichen.portier => zahl(m.hotel.geloest, 12),
+        Abzeichen.schluessel => zahl([for (var i = 1; i <= Hotelstand.zimmer; i++) if (m.hotel.sterne(i) > 0) i].length, Hotelstand.zimmer),
+        Abzeichen.ankunft => zahl(m.passagiere.geschafft, 1),
+        Abzeichen.kartei => zahl(m.passagiere.kartei.length, 25),
+        Abzeichen.orkan => zahl([for (final r in Route.values) m.passagiere.wind(r)].fold(0, math.max), 12),
+        Abzeichen.gelogen => zahl(m.alibi.spiele, 5),
+        Abzeichen.zug => zahl(m.augenzeuge.tage, 7),
+        Abzeichen.vorhang => zahl(m.bunterabend.abende, 5),
+        Abzeichen.schlagzeile => zahl(m.geruecht.spiele, 5),
+        Abzeichen.stirn => zahl(m.gesucht.spiele, 10),
+        Abzeichen.grubenlicht => zahl(m.maulwurf.laterne, 3),
+        Abzeichen.hausfriede => zahl(m.unruh.geschafft, 24),
+        Abzeichen.briefpaar => zahl(m.unruh.briefhaelften, 48),
+        Abzeichen.regal => zahl([m.alibi.spiele, m.augenzeuge.spiele, m.bunterabend.abende, m.geruecht.spiele, m.gesucht.spiele, m.maulwurf.spiele, m.unruh.geschafft, m.geschichteGetan(Abzeichen.reihum.tat) ? 1 : 0].where((n) => n > 0).length, 8),
+        Abzeichen.stammplatz => zahl(m.stammrunde.runden.length, 10),
+        Abzeichen.hinterzimmer => zahl(m.stammrunde.lauf.geschafft.length, 24),
+        Abzeichen.kalenderblatt => zahl(m.kalender.blaetter, 7),
+        Abzeichen.finderlohn => zahl(m.kalender.richtig.length, 24),
         _ => tat(a),
       },
   };
@@ -264,11 +422,24 @@ Set<Abzeichen> verlieheneAbzeichen(MetaStore m, List<String> kapitel) => {
         if (value.da >= value.von) key,
     };
 
+/// Die drei, denen am wenigsten fehlt. Wer noch gar nichts angefangen hat, bekommt drei leichte zum Einstieg.
+List<Abzeichen> fastGeschafft(Map<Abzeichen, ({int da, int von})> stand) {
+  final offen = [
+    for (final MapEntry(:key, :value) in stand.entries)
+      if (value.da > 0 && value.da < value.von) (a: key, teil: value.da / value.von),
+  ]..sort((a, b) => b.teil == a.teil ? a.a.index - b.a.index : b.teil.compareTo(a.teil));
+  final leicht = const [Abzeichen.schrank, Abzeichen.ankunft, Abzeichen.donner, Abzeichen.matt, Abzeichen.antenne, Abzeichen.klavier].where((a) => stand[a]!.da < stand[a]!.von);
+  return {...offen.map((o) => o.a), ...leicht}.take(3).toList();
+}
+
 /// Was [tun] an Abzeichen bringt, die von keinem Kapitel abhängen.
+/// Wer das aufruft, zeigt sie auch selbst; die kleine Meldung am Rand kommt dafür nicht noch einmal.
 Set<Abzeichen> neueAbzeichen(MetaStore m, VoidCallback tun) {
   final vorher = verlieheneAbzeichen(m, const []);
   tun();
-  return verlieheneAbzeichen(m, const []).difference(vorher);
+  final neu = verlieheneAbzeichen(m, const []).difference(vorher);
+  m.merkeGemeldet(neu.map((a) => a.name));
+  return neu;
 }
 
 /// Eine Zeile je Abzeichen, das gerade dazugekommen ist.
@@ -394,6 +565,12 @@ class _AbzeichenSeiteState extends State<AbzeichenSeite> {
     );
   }();
 
+  /// Dorthin, wo es dieses Abzeichen gibt. Wer dort wieder geht, landet wieder hier.
+  void _hin(Abzeichen a) {
+    if (a.ziel != widget.zurueck) Rueckweg.merke(a.ziel, heim: widget.zurueck == Routes.geschichte ? Routes.geschichteAbzeichen : Routes.geschichteAbzeichenAusProfil);
+    context.go(a.ziel);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
@@ -423,9 +600,44 @@ class _AbzeichenSeiteState extends State<AbzeichenSeite> {
                           final gross = MediaQuery.textScalerOf(context).scale(10) > 15;
                           final spalten = gross ? 1 : (box.maxWidth / 168).floor().clamp(2, 4);
                           final breite = (box.maxWidth - (spalten - 1) * 14) / spalten - 0.01;
-                          // Verliehene zuerst, damit die Seite mit dem Messing anfängt.
-                          final reihe = [...stand.entries.where((e) => e.value.da >= e.value.von), ...stand.entries.where((e) => e.value.da < e.value.von)];
-                          return Wrap(spacing: 14, runSpacing: MMass.s24, children: [for (final e in reihe) SizedBox(width: breite, child: _Eintrag(e.key, e.value))]);
+                          final s = MSchrift.von(context);
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (fastGeschafft(stand) case final nah when nah.isNotEmpty) ...[
+                                Semantics(header: true, child: Text(stand[nah.first]!.da == 0 ? l.abzeichen_anfang : l.abzeichen_nah, style: s.ueberschrift)),
+                                const SizedBox(height: MMass.s12),
+                                for (final a in nah) _Nah(a, stand[a]!, onTap: () => _hin(a)),
+                                const SizedBox(height: MMass.s24),
+                              ],
+                              for (final g in Abzeichengruppe.values)
+                                if ([for (final e in stand.entries) if (e.key.gruppe == g) e] case final alle) ...[
+                                  if (g.index > 0) const SizedBox(height: MMass.s32),
+                                  Semantics(
+                                    header: true,
+                                    child: Row(
+                                      crossAxisAlignment: CrossAxisAlignment.end,
+                                      children: [
+                                        Expanded(child: Text(g.titel(l), style: s.ueberschrift)),
+                                        const SizedBox(width: MMass.s12),
+                                        Text('${alle.where((e) => e.value.da >= e.value.von).length} / ${alle.length}', style: s.leise),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(height: MMass.s16),
+                                  // Verliehene zuerst, damit jede Reihe mit dem Messing anfängt.
+                                  Wrap(
+                                    spacing: 14,
+                                    runSpacing: MMass.s24,
+                                    children: [
+                                      for (final da in const [true, false])
+                                        for (final e in alle)
+                                          if ((e.value.da >= e.value.von) == da) SizedBox(width: breite, child: _Eintrag(e.key, e.value, onTap: () => _hin(e.key))),
+                                    ],
+                                  ),
+                                ],
+                            ],
+                          );
                         },
                       ),
               ),
@@ -438,10 +650,11 @@ class _AbzeichenSeiteState extends State<AbzeichenSeite> {
 }
 
 class _Eintrag extends StatelessWidget {
-  const _Eintrag(this.abzeichen, this.stand);
+  const _Eintrag(this.abzeichen, this.stand, {required this.onTap});
 
   final Abzeichen abzeichen;
   final ({int da, int von}) stand;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -450,28 +663,96 @@ class _Eintrag extends StatelessWidget {
     final da = stand.da >= stand.von;
     return Semantics(
       label: '${abzeichen.titel(l)}. ${abzeichen.text(l)} ${da ? l.abzeichen_verliehen : (stand.von > 1 ? '${stand.da} / ${stand.von}' : l.abzeichen_offen)}',
+      button: true,
+      onTap: onTap,
       excludeSemantics: true,
-      child: Column(
-        children: [
-          Dienstmarke(abzeichen, da: da, groesse: 108),
-          const SizedBox(height: MMass.s8),
-          Text(abzeichen.titel(l), textAlign: TextAlign.center, style: s.ueberschrift.copyWith(fontSize: 20, height: 1.1, color: da ? f.akzentHell : f.papier)),
-          const SizedBox(height: 4),
-          Text(abzeichen.text(l), textAlign: TextAlign.center, style: s.leise.copyWith(fontSize: 15, height: 1.3)),
-          if (!da && stand.von > 1) ...[
+      child: MTipp(
+        onTap: onTap,
+        child: Column(
+          children: [
+            Dienstmarke(abzeichen, da: da, groesse: 108),
             const SizedBox(height: MMass.s8),
-            SizedBox(
-              width: 112,
-              height: 5,
-              child: DecoratedBox(
-                decoration: BoxDecoration(color: f.papier.withValues(alpha: 0.16)),
-                child: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: stand.da / stand.von, child: ColoredBox(color: f.signal)),
+            Text(abzeichen.titel(l), textAlign: TextAlign.center, style: s.ueberschrift.copyWith(fontSize: 20, height: 1.1, color: da ? f.akzentHell : f.papier)),
+            const SizedBox(height: 4),
+            Text(abzeichen.text(l), textAlign: TextAlign.center, style: s.leise.copyWith(fontSize: 15, height: 1.3)),
+            if (!da && stand.von > 1) ...[
+              const SizedBox(height: MMass.s8),
+              SizedBox(
+                width: 112,
+                height: 5,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(color: f.papier.withValues(alpha: 0.16)),
+                  child: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: stand.da / stand.von, child: ColoredBox(color: f.signal)),
+                ),
               ),
-            ),
-            const SizedBox(height: 3),
-            Text('${stand.da} / ${stand.von}', style: s.leise.copyWith(fontSize: 14)),
+              const SizedBox(height: 3),
+              Text('${stand.da} / ${stand.von}', style: s.leise.copyWith(fontSize: 14)),
+            ],
           ],
-        ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Eins, dem nicht mehr viel fehlt: quer, mit dem Weg dorthin.
+class _Nah extends StatelessWidget {
+  const _Nah(this.abzeichen, this.stand, {required this.onTap});
+
+  final Abzeichen abzeichen;
+  final ({int da, int von}) stand;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), f = MFarben.von(context), s = MSchrift.von(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: MMass.s12),
+      child: Semantics(
+        button: true,
+        label: '${abzeichen.titel(l)}. ${abzeichen.text(l)} ${stand.da} / ${stand.von}',
+        excludeSemantics: true,
+        onTap: onTap,
+        child: MTipp(
+          onTap: onTap,
+          child: MTafel(
+            padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+            child: Row(
+              children: [
+                Dienstmarke(abzeichen, da: false, groesse: 62),
+                const SizedBox(width: MMass.s12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(abzeichen.titel(l), style: s.ueberschrift.copyWith(fontSize: 20, height: 1.1)),
+                      const SizedBox(height: 2),
+                      Text(abzeichen.text(l), style: s.leise.copyWith(fontSize: 15, height: 1.25)),
+                      const SizedBox(height: 7),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: SizedBox(
+                              height: 5,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(color: f.papier.withValues(alpha: 0.16)),
+                                child: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: stand.da / stand.von, child: ColoredBox(color: f.signal)),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: MMass.s12),
+                          Text('${stand.da} / ${stand.von}', style: s.leise.copyWith(fontSize: 14)),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: MMass.s12),
+                Icon(Icons.arrow_forward_rounded, size: 24, color: f.akzentHell),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

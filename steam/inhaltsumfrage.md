@@ -1,6 +1,6 @@
 # Inhaltsumfrage von Steam
 
-Vorschläge aus dem Inhalt aller acht Akten, der langen Geschichte und der kleinen Spiele (Stand 25. Dezember 2026). Bestätigen
+Vorschläge aus dem Inhalt aller neun Akten, der langen Geschichte und der kleinen Spiele (Stand 30. Dezember 2026). Bestätigen
 muss sie die Person, der das Konto gehört. Kommt eine Akte oder ein Spielteil dazu, zuerst diese Liste prüfen.
 
 ## Inhalte

@@ -5,6 +5,7 @@ import '../eingabe.dart';
 import '../kino.dart';
 import '../tokens.dart';
 import 'm_ganze_worte.dart';
+import 'm_haupttaste.dart';
 import 'm_rahmen.dart' show MRahmen, RahmenKnopf;
 import 'm_taste.dart';
 
@@ -137,12 +138,13 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
                     : beschriftung,
               )
             : mitSymbol(symbol);
+    final taste = this.taste ?? (art == MKnopfArt.haupt && MHaupttaste.gilt(context) ? 'E' : null);
     final mitTaste = taste != null && Eingabe.tastatur && MRahmen.doppelseite(context);
     final Widget ganz = mitTaste
         ? Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [Flexible(child: inhalt), const SizedBox(width: MMass.s12), MTaste(taste!, pad: 'A', farbe: art == MKnopfArt.haupt ? f.signalAuf : f.papier)],
+            children: [Flexible(child: inhalt), const SizedBox(width: MMass.s12), MTaste(taste, pad: 'A', farbe: art == MKnopfArt.haupt ? f.signalAuf : f.papier)],
           )
         : inhalt;
     final grund = art == MKnopfArt.gefahr ? const Color(0xFF9C1B2E) : f.signal;

@@ -20,6 +20,7 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'gesucht': {'bunt_tusch', 'gesucht_aus', 'gesucht_richtig', 'gesucht_weiter', 'klopfen', 'schublade', 'ticken', 'zettel'},
   'hotel': {'eigen_schluessel', 'erfolg', 'klopfen', 'pech', 'rasten', 'schublade', 'stift', 'tisch_glocke'},
   'kabinett': {'ding_tasse', 'erfolg', 'gang_pfote', 'regung_gans', 'schalter', 'schublade', 'ticken', 'zettel'},
+  'kalender': {'erfolg', 'karte_ab', 'pech', 'ruettel'},
   'kasse': {'karte_ab', 'schublade', 'tisch_glocke'},
   'maulwurf': {'erfolg', 'maul_huegel', 'maul_laterne_drei', 'maul_laterne_eins', 'maul_laterne_zwei', 'maul_patzer', 'maul_sauber', 'maul_umschlag', 'maul_zentrale', 'pech', 'rasten', 'regung_stoff', 'schublade', 'zettel_weiter'},
   'ohrenzeuge': {'bandtaste', 'erfolg', 'pech', 'schalter'},

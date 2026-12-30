@@ -81,8 +81,14 @@ class _ImLicht extends CustomPainter {
 
 /// Eine dunkle Tafel über der Szene. Ihr Hauptknopf bekommt die Tasten.
 class Auflage extends StatefulWidget {
-  const Auflage({super.key, required this.child, this.unten = false, this.breite = 560});
+  const Auflage({super.key, required this.child, this.unten = false, this.breite = 560, this.fokus, this.darueber});
   final Widget child;
+
+  /// Ändert sich, wenn neue Knöpfe dastehen: Dann bekommt der wichtigste wieder die Tasten.
+  final Object? fokus;
+
+  /// Was hinter der Tafel steht und mit ihr steigt und fällt. Es bekommt den Platz, den sie übrig lässt.
+  final Widget? darueber;
 
   /// Unten im Bild statt in der Mitte: Man sieht noch, wo man steht.
   final bool unten;
@@ -98,11 +104,19 @@ class _AuflageState extends State<Auflage> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      _bereich.requestFocus();
-      MFokus.hauptknopf(_bereich)?.requestFocus();
-    });
+    _waehle();
+  }
+
+  void _waehle() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+    _bereich.requestFocus();
+    MFokus.hauptknopf(_bereich)?.requestFocus();
+  });
+
+  @override
+  void didUpdateWidget(Auflage alt) {
+    super.didUpdateWidget(alt);
+    if (alt.fokus != widget.fokus) _waehle();
   }
 
   @override
@@ -114,6 +128,32 @@ class _AuflageState extends State<Auflage> {
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context);
+    Widget tafel = ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: widget.breite),
+      child: Material(
+        color: Color.alphaBlend(f.flaeche.withValues(alpha: 0.96), f.grund),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(MMass.r20),
+          side: BorderSide(color: f.linieStark),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: SingleChildScrollView(padding: const EdgeInsets.all(MMass.s20), child: widget.child),
+      ),
+    );
+    if (widget.darueber case final oben?) {
+      final unten = tafel;
+      tafel = LayoutBuilder(
+        builder: (context, platz) => Column(
+          children: [
+            Expanded(child: oben),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: platz.maxHeight),
+              child: AnimatedSize(duration: MBewegung.schnell(context), curve: Curves.easeOutCubic, alignment: Alignment.topCenter, child: unten),
+            ),
+          ],
+        ),
+      );
+    }
     return FocusScope(
       node: _bereich,
       child: SafeArea(
@@ -128,18 +168,7 @@ class _AuflageState extends State<Auflage> {
               opacity: k,
               child: Transform.translate(offset: Offset(0, 24 * (1 - k)), child: child),
             ),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: widget.breite),
-              child: Material(
-                color: Color.alphaBlend(f.flaeche.withValues(alpha: 0.96), f.grund),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(MMass.r20),
-                  side: BorderSide(color: f.linieStark),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: SingleChildScrollView(padding: const EdgeInsets.all(MMass.s20), child: widget.child),
-              ),
-            ),
+            child: tafel,
           ),
         ),
       ),

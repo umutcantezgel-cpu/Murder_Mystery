@@ -12,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// sie die App. Android fragt vorher nach (`setFrameworkHandlesBack`), ob die App die Geste selbst braucht.
 void main() {
   const wege = [
-    Routes.kasse, Routes.zeitung, '${Routes.zeitung}?raetsel=kreuzwort', '${Routes.zeitung}?raetsel=bild', '${Routes.zeitung}?raetsel=krimi', '${Routes.zeitung}?raetsel=sammelband', '${Routes.zeitung}?raetsel=roman', '${Routes.zeitung}?aus=buero', //
+    Routes.kasse, Routes.heute, '${Routes.zeitung}?aus=heute', '${Routes.augenzeuge}?tag=heute&aus=heute', Routes.zeitung, '${Routes.zeitung}?raetsel=kreuzwort', '${Routes.zeitung}?raetsel=bild', '${Routes.zeitung}?raetsel=krimi', '${Routes.zeitung}?raetsel=sammelband', '${Routes.zeitung}?raetsel=roman', '${Routes.zeitung}?aus=buero', //
     Routes.kabinett, '${Routes.kabinett}?tag=heute', '${Routes.kabinett}?turnier=1', '${Routes.kabinett}?fach=lampen', '${Routes.kabinett}?tag=heute&aus=zeitung', //
     Routes.puppenhaus, '${Routes.puppenhaus}?tag=heute&aus=zeitung', '${Routes.puppenhaus}?los=1', Routes.puppenrunde, //
     Routes.alibi, '${Routes.alibi}?aus=gemeinsam', Routes.bunterabend, Routes.bunterabendTreffen, Routes.bunterabendReihum, Routes.geruecht, Routes.geruechtTreffen, Routes.gesucht, Routes.maulwurf, Routes.maulwurfTreffen, Routes.stammrunde, '${Routes.stammrunde}?spiel=gesucht', Routes.passagiere, '${Routes.passagiere}?tag=heute&aus=zeitung', Routes.elstern, '${Routes.elstern}?tag=heute&aus=zeitung', Routes.hotel, Routes.hotelRunde, //
