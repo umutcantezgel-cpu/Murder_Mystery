@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/elstern/karte.dart' show Kartenfenster, KartenfensterState;
 import 'package:mordakte/vogelfrei/flucht.dart';
@@ -11,6 +12,7 @@ import 'package:mordakte/vogelfrei/teile.dart';
 import 'package:mordakte/vogelfrei/vorrat.dart';
 
 import '../elstern/elstern_hilfe.dart';
+import '../../tool/ermittlung/tasten.dart';
 
 Fluchtvorrat fluchtvorrat([String sprache = 'de']) => Fluchtvorrat(jsonDecode(File('content/vogelfrei/vorrat.json').readAsStringSync()) as Map<String, Object?>, elsternvorrat(sprache));
 
@@ -33,12 +35,18 @@ Flucht spieleAus(int saat, Fluchtplan plan, {int elster = 2, int polizei = 2, vo
 
 /// Spielt „Vogelfrei“ über die Oberfläche, mit echten Tippern. Was zu tun ist, sagt der Gegner aus dem Spiel.
 class Vogelspiel {
-  Vogelspiel(this.t, {this.zeige, this.schlau = 1, this.netz = false});
+  Vogelspiel(this.t, {this.zeige, this.schlau = 1, this.netz = false, this.kreuz = false});
   final WidgetTester t;
   final int schlau;
   final bool netz;
+
+  /// Nur mit dem Steuerkreuz statt mit dem Finger.
+  final bool kreuz;
   final Future<void> Function(String was)? zeige;
   Gegner? _kopf;
+
+  /// Wie oft das Kreuz bis zu jedem Knopf gedrückt wurde.
+  final List<int> wege = [];
 
   /// Städte, die beim Antippen nicht im Bild waren.
   final List<String> herangeholt = [];
@@ -66,6 +74,13 @@ class Vogelspiel {
     await bis(() => zeigt(key), 'Knopf $key ist nicht da');
     await warte(3);
     final wo = find.byKey(ValueKey(key)).last;
+    if (kreuz) {
+      expect(await geheZu(t, wo), isTrue, reason: '$key ist mit dem Kreuz nicht zu erreichen: $wegBeschreibung');
+      wege.add(gedrueckt);
+      await taste(t, LogicalKeyboardKey.enter);
+      await warte(3);
+      return;
+    }
     // Was nicht im Bild ist, holt man sich mit dem Finger heran.
     final karte = find.byType(Kartenfenster).evaluate().isEmpty ? null : t.state<KartenfensterState>(find.byType(Kartenfenster)), stadt = key.startsWith('vogel-stadt-') ? key.substring(12) : null;
     if (karte != null && stadt != null && !t.getRect(find.byType(Kartenfenster)).deflate(20).contains(t.getCenter(wo))) {

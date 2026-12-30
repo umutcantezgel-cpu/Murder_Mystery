@@ -53,6 +53,21 @@ void main() {
     expect(s.zeigt('vogel-film-spiel'), isTrue, reason: 'Nach der Partie läuft der Film.');
   }
 
+  for (final elster in [true, false]) {
+    testWidgets('Nur mit dem Steuerkreuz ${elster ? 'als Elster' : 'mit der Bahnpolizei'} vom ersten Zug bis zum Film', (t) async {
+      buehne(t, const Size(1280, 800));
+      Eingabe.pad.value = true;
+      addTearDown(() => Eingabe.pad.value = false);
+      final meta = MetaStore.memory(), s = Vogelspiel(t, kreuz: true);
+      await t.pumpWidget(app(meta, seite: spiel()));
+      await s.warte(4);
+      t.state<VogelfreiSeiteState>(find.byType(VogelfreiSeite)).zeige(Partie.frei(saat: 5, elster: elster, figuren: 3, schlau: 1));
+      await s.warte(4);
+      await zuEnde(s);
+      debugPrint('Kreuz: ${s.wege.length} Knöpfe, im Schnitt ${(s.wege.fold(0, (a, b) => a + b) / s.wege.length).toStringAsFixed(1)} Drücker, höchstens ${s.wege.reduce((a, b) => a > b ? a : b)}');
+    });
+  }
+
   testWidgets('Der erste Winterabend am kleinen Handy, mittendrin unterbrochen, und danach geht es weiter', (t) async {
     buehne(t);
     final meta = MetaStore.memory(), s = Vogelspiel(t);
