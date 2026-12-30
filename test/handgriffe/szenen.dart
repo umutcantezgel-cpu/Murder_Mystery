@@ -1085,6 +1085,105 @@ const tuchprobeSzene = <String, Object?>{
   'ganz': 'Das war es.',
 };
 
+const kleiderstangeSzene = <String, Object?>{
+  'handgriff': 'kleiderstange',
+  'id': 'kleiderstange',
+  'titel': 'Eines zu viel',
+  'auftrag': 'Was steht nicht auf der Quittung?',
+  'wer': 'thea',
+  'anfang': 'Vier Bügel und ein Schildchen ohne Bügel.',
+  'kopf': 'Frohe Pilze',
+  'zeilen': [
+    {'text': 'Ein Pirat'},
+    {'text': 'Zwei Musketiere', 'zahl': 2},
+    {'text': 'Ein Koch'},
+  ],
+  'schilder': [
+    {'was': 'pulver', 'name': 'Koch', 'text': 'Die Mütze nur lüften.', 'zu': 2},
+    {'was': 'feder', 'name': 'Musketier', 'text': 'Die Feder knickt im Auto.', 'zu': 1},
+    {'was': 'augenklappe', 'name': 'Pirat', 'text': 'Die Klappe kommt links.', 'zu': 0},
+    {'was': 'handschuh', 'name': 'Musketier', 'text': 'Einer für alle.', 'zu': 1},
+    {'was': 'briefmarke', 'name': 'Briefträger', 'text': 'Klingelt immer zweimal.', 'boden': true},
+  ],
+  'ganz': 'Der Briefträger ist übrig.',
+};
+
+const handyfotoSzene = <String, Object?>{
+  'handgriff': 'handyfoto',
+  'id': 'handyfoto',
+  'titel': 'Zwei Sekunden',
+  'auftrag': 'Drei Dinge sind seltsam.',
+  'anfang': 'Niemand hat beim Knipsen hingesehen.',
+  'uhrzeit': '23:51',
+  'mantel': '#A23560',
+  'dinge': [
+    {'art': 'umschlag', 'text': 'Ein Umschlag, fest umarmt.'},
+    {'art': 'finger', 'text': 'Ein Finger, der recht hat.'},
+    {'art': 'gesicht', 'text': 'Da schaut jemand zur Seite.'},
+    {'art': 'daumen', 'text': 'Ein Daumen vor der Linse.'},
+    {'art': 'fenster', 'text': 'Ein Kellerfenster.'},
+    {'art': 'vorhang', 'text': 'Ein Vorhang.'},
+    {'art': 'tasche', 'text': 'Viel zu schwer.', 'von': 34, 'bis': 100, 'seltsam': true},
+    {'art': 'glitzer', 'text': 'Es glitzert.', 'von': 50, 'bis': 62, 'seltsam': true},
+    {'art': 'gemaelde', 'text': 'Er zwinkert.', 'von': 70, 'bis': 84, 'seltsam': true},
+  ],
+};
+
+const hausordnungSzene = <String, Object?>{
+  'handgriff': 'hausordnung',
+  'id': 'hausordnung',
+  'titel': 'Paragrafenreiten',
+  'auftrag': 'Drei Genehmigungen, bitte.',
+  'wer': 'schneider',
+  'anfang': 'Der Stempel ist frisch.',
+  'wirkt': true,
+  'zimmer': {'himmel': 'regen', 'zug': true, 'uhr': '12:20', 'tag': 2, 'grad': 6, 'durst': true, 'tropft': true},
+  'sehen': {'fenster': 'Es regnet.', 'streifen': 'Er flattert.', 'uhr': 'Mittag.', 'kalender': 'Dienstag.'},
+  'regeln': [
+    {'nr': 4, 'text': 'Vier: Bei Nacht ist das Licht zu löschen.', 'ding': 'lampe', 'wenn': 'nacht', 'fragen': ['Ist denn Nacht?'], 'gut': 'Gut.'},
+    {'nr': 11, 'text': 'Elf: Bei Regen ist das Licht zu löschen. Es spiegelt sonst.', 'ding': 'lampe', 'wenn': 'regen', 'fragen': ['Regnet es denn?'], 'gut': 'Es regnet. Genehmigt.'},
+    {'nr': 17, 'text': 'Siebzehn: Bei Zugluft ist der Vorhang zu schließen, nur nicht am Sonntag.', 'ding': 'vorhang', 'wenn': 'zug', 'ausser': 'sonntag', 'fragen': ['Zieht es denn?', 'Und ist auch wirklich nicht Sonntag?'], 'gut': 'Genehmigt.'},
+    {'nr': 23, 'text': 'Dreiundzwanzig: Zur Mittagszeit schweigt das Radio.', 'ding': 'radio', 'wenn': 'mittag', 'fragen': ['Ist denn Mittag?'], 'gut': 'Mahlzeit.'},
+    {'nr': 30, 'text': 'Dreißig: Bei Kälte darf der Ofen brennen.', 'ding': 'ofen', 'wenn': 'kaelte', 'nebenbei': true, 'fragen': ['Ist es denn kalt?'], 'gut': 'Brr.'},
+    {'nr': 41, 'text': 'Einundvierzig: Suppe ist kein Geschenk.', 'nein': 'Haben Sie Suppe dabei?'},
+  ],
+};
+
+const laufwegSzene = <String, Object?>{
+  'handgriff': 'laufweg',
+  'id': 'laufweg',
+  'titel': 'Wer schlich zum Klavier?',
+  'auftrag': 'Klopf den Weg nach.',
+  'person': 'schneider',
+  'boden': ['.1.2.', 'sspp.', 'sspdT', 'stt.w', 'g.3.K'],
+  'ziel': [2, 2],
+  'gehoert': 'ppp|ptt',
+  'auch': [1],
+  'tueren': [
+    {'nr': 1, 'name': 'Küche'},
+    {'nr': 2, 'name': 'Salon'},
+    {'nr': 3, 'name': 'Garten'},
+  ],
+  'wege': [
+    {'von': 1, 'nach': 1, 'klang': 'spp|pps', 'text': 'Aus der Küche klingt es nach Fliesen.'},
+    {'von': 2, 'nach': 3, 'text': 'Vom Salon in den Garten.'},
+  ],
+  'fehlt': 'Und aus der Küche?',
+};
+
+const schreibprobeSzene = <String, Object?>{
+  'handgriff': 'schreibprobe',
+  'id': 'schreibprobe',
+  'titel': 'Klapperkiste',
+  'maschine': {'e': 'fehlt', 'a': 'hoch'},
+  'proben': 1,
+  'zettel': [
+    {'text': 'Kaffee gibt es immer, auch am Abend.'},
+    {'text': 'Bitte gleich anhören. L.', 'form': 'etikett', 'macken': <String, String>{}, 'gut': 'Hier sitzt jedes e.'},
+    {'text': 'Wer Hunger hat, soll klopfen.'},
+  ],
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

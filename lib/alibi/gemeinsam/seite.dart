@@ -8,6 +8,7 @@ import '../../app/router.dart';
 import '../../app/wartebild.dart';
 import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
+import '../../klang/durchsage.dart';
 import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
@@ -509,14 +510,17 @@ class AlibirundeTischState extends State<AlibirundeTisch> with Inhaltholer<Alibi
           onPressed: _gestempelt ? () => setState(() => _ausgezaehlt = s.runde) : null,
         ),
       ],
-      child: Auszaehlung(
-        leute: s.plaetze,
-        stimmen: r.stimmen,
-        beschuldigt: r.beschuldigt,
-        falsch: r.falsch,
-        onFertig: () {
-          if (mounted && !_gestempelt) setState(() => _gestempelt = true);
-        },
+      child: Durchsage(
+        zeilen: [if (_gestempelt) ('protokoll', s.protokoll)],
+        child: Auszaehlung(
+          leute: s.plaetze,
+          stimmen: r.stimmen,
+          beschuldigt: r.beschuldigt,
+          falsch: r.falsch,
+          onFertig: () {
+            if (mounted && !_gestempelt) setState(() => _gestempelt = true);
+          },
+        ),
       ),
     );
   }

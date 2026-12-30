@@ -9073,20 +9073,6 @@
   "@altstadt_tasche": {"description": "Reiter im Notizbuch."},
   "altstadt_keine_gefallen": "Im Augenblick hat dich niemand um etwas gebeten. Wer etwas auf dem Herzen hat, trägt ein kleines Zeichen über dem Kopf.",
   "@altstadt_keine_gefallen": {"description": "Notizbuch ohne offene Gefallen."},
-  "altstadt_buch_leute": "Such dir links jemanden aus. Hier steht dann, was du schon weißt.",
-  "@altstadt_buch_leute": {"description": "Leere rechte Seite im Notizbuch, Blatt Leute."},
-  "altstadt_buch_fotos": "Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.",
-  "@altstadt_buch_fotos": {"description": "Leere rechte Seite im Notizbuch, Blatt Fotos."},
-  "altstadt_buch_noch_nichts": "Noch keine Geschichte. Redet miteinander, dann steht hier, was du gehört hast.",
-  "@altstadt_buch_noch_nichts": {"description": "Person im Notizbuch, von der man noch nichts gehört hat."},
-  "altstadt_buch_nichts_erledigt": "Hier trägst du ein, was geschafft ist.",
-  "@altstadt_buch_nichts_erledigt": {"description": "Leere rechte Seite im Notizbuch, Blatt Gefallen."},
-  "altstadt_hingehen": "Hingehen",
-  "@altstadt_hingehen": {"description": "Knopf im Notizbuch: Der Detektiv geht zu dieser Person."},
-  "altstadt_besuch": "Du willst zu {wer}.",
-  "@altstadt_besuch": {"description": "Zielzeile, wenn man im Notizbuch jemanden zum Besuchen ausgesucht hat.", "placeholders": {"wer": {"type": "String"}}},
-  "altstadt_buch_gehoert": "Was du gehört hast",
-  "@altstadt_buch_gehoert": {"description": "Überschrift über den Geschichten einer Person im Notizbuch."},
   "altstadt_verfolgt": "Wird im Bild gezeigt",
   "@altstadt_verfolgt": {"description": "Dieser Gefallen steht oben im Bild (Bildschirmleser)."},
   "altstadt_unbekannt": "Noch nicht bekannt",
@@ -10646,7 +10632,7 @@
   "zeitung_bild_gefunden": "Alle {n} Unterschiede gefunden. Dir macht so schnell keiner etwas vor.",
   "@zeitung_bild_gefunden": {"placeholders": {"n": {"type": "int"}}},
   "zeitung_scheine": "Heute auch noch",
-  "zeitung_schein_fall": "Ein kleiner Fall, in zehn Minuten gelöst",
+  "zeitung_schein_fall": "Drei Aussagen, und eine davon stimmt nicht",
   "zeitung_schein_nacht": "Ein Haus, eine Uhr, eine Frage: Wer war wo?",
   "zeitung_schein_runde": "Fünf Aufgaben, für alle dieselben",
   "zeitung_schein_da": "Für heute eingelöst",
@@ -12697,6 +12683,118 @@
   "@handgriff_tuch_bommel": {"description": "Das Ende eines Strickschals"},
   "handgriff_tuch_bogen": "lauter Bögen",
   "@handgriff_tuch_bogen": {"description": "Der Rand von Spitze"},
+  "handgriff_stange_auftrag": "Was steht nicht auf der Quittung?",
+  "@handgriff_stange_auftrag": {"description": "Auftrag: Schildchen von Kleiderbügeln einer Quittung zuordnen, eines bleibt übrig"},
+  "handgriff_stange_kopf": "Faschingsverein Frohe Pilze",
+  "@handgriff_stange_kopf": {"description": "Überschrift einer Quittung, der Verein hat einen lachenden Pilz als Zeichen"},
+  "handgriff_stange_los": "Schieb die Bügel auseinander und such dir einen aus.",
+  "@handgriff_stange_los": {"description": "Noch hält man kein Schildchen"},
+  "handgriff_stange_zieh": "Zieh das Schildchen auf seine Zeile.",
+  "@handgriff_stange_zieh": {"description": "Das Schildchen in der Hand gehört an eine Zeile der Quittung"},
+  "handgriff_stange_falsch": "Das passt da nicht hin.",
+  "@handgriff_stange_falsch": {"description": "Das Schildchen gehört zu einer anderen Zeile oder zu keiner"},
+  "handgriff_stange_voll": "Da ist schon alles belegt.",
+  "@handgriff_stange_voll": {"description": "Alle Plätze dieser Zeile haben schon ein Schildchen"},
+  "handgriff_stange_ganz": "Eines ist übrig.",
+  "@handgriff_stange_ganz": {"description": "Alle Zeilen der Quittung sind belegt"},
+  "handgriff_stange_tippbuegel": "Versuch es mit diesem Bügel.",
+  "@handgriff_stange_tippbuegel": {"description": "Tipp: ein Kleiderbügel ist umringt"},
+  "handgriff_stange_tippzeile": "Sieh dir diese Zeile an.",
+  "@handgriff_stange_tippzeile": {"description": "Tipp: eine Zeile der Quittung ist umringt"},
+  "handgriff_handyfoto_auftrag": "Was ist auf diesem Bild seltsam?",
+  "@handgriff_handyfoto_auftrag": {"description": "Auftrag: auf einem bewegten Handyfoto einkreisen, was nicht stimmt"},
+  "handgriff_handyfoto_los": "Das Bild bewegt sich. Zieh den Streifen darunter hin und her.",
+  "@handgriff_handyfoto_los": {"description": "Man hat den Zeitstreifen unter dem Foto noch nicht benutzt"},
+  "handgriff_handyfoto_kreis": "Tippen holt heran. Mal einen Kreis um alles, was seltsam ist.",
+  "@handgriff_handyfoto_kreis": {"description": "Anleitung, solange noch nichts eingekreist ist"},
+  "handgriff_handyfoto_tasten": "Die Lupen holen heran. Drück auf alles, was seltsam ist.",
+  "@handgriff_handyfoto_tasten": {"description": "Dieselbe Anleitung für Tasten und Controller, die Lupen sind Knöpfe auf dem Handy"},
+  "handgriff_handyfoto_richtig": "Eingekreist. Das ist wirklich seltsam.",
+  "@handgriff_handyfoto_richtig": {"description": "Der Kreis liegt um etwas Gesuchtes"},
+  "handgriff_handyfoto_nichts": "In diesem Augenblick ist daran nichts seltsam.",
+  "@handgriff_handyfoto_nichts": {"description": "Der Kreis liegt um etwas Gewöhnliches oder kommt zum falschen Zeitpunkt"},
+  "handgriff_handyfoto_leer": "Da ist nichts. Nur Wand.",
+  "@handgriff_handyfoto_leer": {"description": "Im Kreis liegt nichts"},
+  "handgriff_handyfoto_gross": "Da passt zu viel hinein. Geh näher heran.",
+  "@handgriff_handyfoto_gross": {"description": "Der Kreis ist zu groß"},
+  "handgriff_handyfoto_offen": "Der Kreis ist noch offen. Mal ihn ganz herum.",
+  "@handgriff_handyfoto_offen": {"description": "Der gemalte Strich ist kein Kreis"},
+  "handgriff_handyfoto_schon": "Das ist schon eingekreist.",
+  "@handgriff_handyfoto_schon": {"description": "Hier ist schon ein Kreis"},
+  "handgriff_handyfoto_tippzeit": "Halt den Streifen an, wo er leuchtet.",
+  "@handgriff_handyfoto_tippzeit": {"description": "Tipp: Ein Stück des Zeitstreifens leuchtet"},
+  "handgriff_handyfoto_tippstelle": "Hier. Geh ganz nah heran.",
+  "@handgriff_handyfoto_tippstelle": {"description": "Tipp: eine Stelle im Foto ist umringt"},
+  "handgriff_hausordnung_auftrag": "Such die Regel, die dir hilft.",
+  "@handgriff_hausordnung_auftrag": {"description": "Auftrag: Regeln einer Hausordnung auf Dinge im Zimmer legen"},
+  "handgriff_hausordnung_umsehen": "Tippen heißt ansehen. Sieh dich erst einmal im Zimmer um.",
+  "@handgriff_hausordnung_umsehen": {"description": "Man hat im Zimmer noch nichts angetippt"},
+  "handgriff_hausordnung_hilfe": "Zieh eine Regel auf das Ding, für das sie gilt.",
+  "@handgriff_hausordnung_hilfe": {"description": "Anleitung: Karten von der Tafel ins Zimmer ziehen"},
+  "handgriff_hausordnung_beweis": "Tipp auf das, was es beweist.",
+  "@handgriff_hausordnung_beweis": {"description": "Der Wachdienst fragt nach, man soll im Zimmer den Beweis zeigen"},
+  "handgriff_hausordnung_wofuer": "Und wofür soll das gelten?",
+  "@handgriff_hausordnung_wofuer": {"description": "Eine Regel ist gewählt, aber noch nicht auf ein Ding gelegt"},
+  "handgriff_hausordnung_nichts": "Damit ist heute nichts anzufangen.",
+  "@handgriff_hausordnung_nichts": {"description": "Mit dieser Regel lässt sich nichts machen"},
+  "handgriff_hausordnung_falschding": "Davon steht in dieser Regel nichts.",
+  "@handgriff_hausordnung_falschding": {"description": "Die Regel liegt auf dem falschen Ding"},
+  "handgriff_hausordnung_falschzeichen": "Das beweist es nicht.",
+  "@handgriff_hausordnung_falschzeichen": {"description": "Man hat auf etwas gezeigt, das nichts beweist"},
+  "handgriff_hausordnung_stimmtnicht": "Das stimmt gerade gar nicht. Abgelehnt.",
+  "@handgriff_hausordnung_stimmtnicht": {"description": "Die Bedingung der Regel ist nicht erfüllt"},
+  "handgriff_hausordnung_schon": "Das ist schon genehmigt.",
+  "@handgriff_hausordnung_schon": {"description": "Dafür gibt es schon eine Genehmigung"},
+  "handgriff_hausordnung_tippkarte": "Diese Regel hilft. Leg sie auf das, was leuchtet.",
+  "@handgriff_hausordnung_tippkarte": {"description": "Tipp: eine Karte und ein Ding leuchten"},
+  "handgriff_hausordnung_tippbeweis": "Hier kann man es sehen.",
+  "@handgriff_hausordnung_tippbeweis": {"description": "Tipp: der Beweis im Zimmer leuchtet"},
+  "handgriff_hausordnung_tippweg": "Das lässt sich nicht beweisen. Nimm eine andere Regel.",
+  "@handgriff_hausordnung_tippweg": {"description": "Tipp: Die Regel gilt gerade nicht"},
+  "handgriff_hausordnung_stempel": "GENEHMIGT",
+  "@handgriff_hausordnung_stempel": {"description": "Stempel auf einer Genehmigung, höchstens zwölf Zeichen"},
+  "handgriff_hausordnung_tage": "Mo,Di,Mi,Do,Fr,Sa,So",
+  "@handgriff_hausordnung_tage": {"description": "Die Wochentage auf einem Abreißkalender, mit Kommas, Montag zuerst"},
+  "handgriff_laufweg_auftrag": "Klopf den Weg nach, der so klingt.",
+  "@handgriff_laufweg_auftrag": {"description": "Auftrag: mit einem Schuh in der Hand über einen Boden klopfen"},
+  "handgriff_laufweg_hilfe": "Tipp auf den Hörer. So hat es geklungen.",
+  "@handgriff_laufweg_hilfe": {"description": "Anleitung: erst den Streifen mit den gehörten Schritten anhören"},
+  "handgriff_laufweg_tuer": "Fang an einer Tür an und zieh den Schuh über den Boden.",
+  "@handgriff_laufweg_tuer": {"description": "Der Weg muss an einer Tür beginnen"},
+  "handgriff_laufweg_kehrt": "Hier blieb jemand stehen. Und jetzt hinaus.",
+  "@handgriff_laufweg_kehrt": {"description": "Der Schuh ist am Kreidekreis angekommen"},
+  "handgriff_laufweg_erst": "Erst zum Kreidekreis, dann hinaus.",
+  "@handgriff_laufweg_erst": {"description": "Man will durch eine Tür hinaus, bevor man am Ziel war"},
+  "handgriff_laufweg_fehlt": "Das passt. Aber klingt es von „{name}“ aus nicht genauso?",
+  "@handgriff_laufweg_fehlt": {"description": "Der Weg passt, eine andere Tür muss noch ausgeschlossen werden", "placeholders": {"name": {"type": "String"}}},
+  "handgriff_laufweg_gut": "Genau so hat es geklungen.",
+  "@handgriff_laufweg_gut": {"description": "Der Weg klingt wie der gehörte"},
+  "handgriff_laufweg_anders": "Hin {hin}, zurück {her}. Das klingt anders.",
+  "@handgriff_laufweg_anders": {"description": "Zahl der hörbaren Schritte zum Ziel und wieder hinaus, der Weg passt nicht", "placeholders": {"hin": {"type": "int"}, "her": {"type": "int"}}},
+  "handgriff_laufweg_tippvon": "Fang an der Tür an, die leuchtet.",
+  "@handgriff_laufweg_tippvon": {"description": "Tipp: Die Tür leuchtet, an der es losgeht"},
+  "handgriff_laufweg_tippnach": "Und da ging es hinaus.",
+  "@handgriff_laufweg_tippnach": {"description": "Tipp: Auch die Tür leuchtet, an der es endet"},
+  "handgriff_schreibprobe_hilfe": "Tipp auf einen Zettel. Dann schreibst du ihn ab.",
+  "@handgriff_schreibprobe_hilfe": {"description": "Anleitung: einen getippten Zettel auswählen und auf der Schreibmaschine nachtippen"},
+  "handgriff_schreibprobe_fremd": "Was wurde nicht hier getippt?",
+  "@handgriff_schreibprobe_fremd": {"description": "Auftrag: den Zettel finden, der von einer anderen Schreibmaschine stammt"},
+  "handgriff_schreibprobe_hier": "Was wurde hier getippt?",
+  "@handgriff_schreibprobe_hier": {"description": "Auftrag: den Zettel finden, der von dieser Schreibmaschine stammt"},
+  "handgriff_schreibprobe_erst": "Nimm erst einen Zettel.",
+  "@handgriff_schreibprobe_erst": {"description": "Man drückt Tasten, hat aber noch nichts zum Abtippen"},
+  "handgriff_schreibprobe_tippen": "Tipp drauflos oder streich über die Tasten.",
+  "@handgriff_schreibprobe_tippen": {"description": "Der gewählte Zettel hängt über der Schreibmaschine, jetzt wird getippt"},
+  "handgriff_schreibprobe_legen": "Fertig. Zieh den Zettel auf das Blatt.",
+  "@handgriff_schreibprobe_legen": {"description": "Alles ist abgetippt, jetzt Zettel und Blatt übereinanderlegen"},
+  "handgriff_schreibprobe_gleich": "Strich für Strich gleich. Das kommt von hier.",
+  "@handgriff_schreibprobe_gleich": {"description": "Der Zettel wurde auf dieser Schreibmaschine getippt"},
+  "handgriff_schreibprobe_anders": "Das hat eine andere Maschine getippt.",
+  "@handgriff_schreibprobe_anders": {"description": "Der Zettel wurde auf einer anderen Schreibmaschine getippt"},
+  "handgriff_schreibprobe_gegenprobe": "Und zur Gegenprobe noch einen anderen Zettel.",
+  "@handgriff_schreibprobe_gegenprobe": {"description": "Der gesuchte Zettel ist gefunden, zum Beweis fehlt noch ein Vergleich"},
+  "handgriff_schreibprobe_tipp": "Nimm den Zettel, der leuchtet.",
+  "@handgriff_schreibprobe_tipp": {"description": "Tipp: Ein Zettel leuchtet"},
   "handgriff_krapfen_auftrag": "Iss alle, nur nicht den mit dem Senf.",
   "@handgriff_krapfen_auftrag": {"description": "Krapfen in einer Reihe, in einem ist Senf"},
   "handgriff_krapfen_hilfe": "Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.",
@@ -13400,61 +13498,6 @@
   "abzeichen_lichtspiel_text": "Spiel alle zwölf Abende mit drei Sternen.",
   "abzeichen_reste": "Resteessen",
   "abzeichen_reste_text": "Spiel zu fünfundzwanzig Restefilmen Klavier.",
-  "abzeichen_nachtwache": "Zehn Nächte unsichtbar",
-  "abzeichen_nachtwache_text": "Bring zehn Nachteinsätze zu Ende.",
-  "abzeichen_meisterdieb": "Dieb mit Dienstausweis",
-  "abzeichen_meisterdieb_text": "Hol in zwölf Nachteinsätzen alle drei Sterne.",
-  "abzeichen_schatten": "Drei Schritte dahinter",
-  "abzeichen_schatten_text": "Erledige alle zehn Beschattungen.",
-  "abzeichen_gefallen": "Eine Hand wäscht die andere",
-  "abzeichen_gefallen_text": "Tu den Leuten in der Altstadt zwanzig Gefallen.",
-  "abzeichen_album": "Bitte lächeln",
-  "abzeichen_album_text": "Kleb vierzig Bilder in dein Stadtalbum.",
-  "abzeichen_magnet": "Der Sache auf den Grund",
-  "abzeichen_magnet_text": "Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.",
-  "abzeichen_matt": "Schachmatt",
-  "abzeichen_matt_text": "Gewinn in der Altstadt eine Partie Schach.",
-  "abzeichen_tagesfall": "Jeden Tag ein Fall",
-  "abzeichen_tagesfall_text": "Löse fünfzehn Fälle des Tages.",
-  "abzeichen_portier": "Ja oder nein?",
-  "abzeichen_portier_text": "Löse zwölf Geschichten im Hotel Sonderbar.",
-  "abzeichen_schluessel": "Alle Schlüssel am Brett",
-  "abzeichen_schluessel_text": "Löse alle achtundvierzig Geschichten im Hotel Sonderbar.",
-  "abzeichen_ankunft": "Land in Sicht",
-  "abzeichen_ankunft_text": "Bring die Kormoran einmal heil in den Hafen.",
-  "abzeichen_kartei": "Ohne Fahrkarte",
-  "abzeichen_kartei_text": "Erwisch fünfundzwanzig verschiedene blinde Passagiere.",
-  "abzeichen_orkan": "Windstärke zwölf",
-  "abzeichen_orkan_text": "Komm bei Windstärke zwölf ans Ziel.",
-  "abzeichen_gelogen": "Glatt gelogen",
-  "abzeichen_gelogen_text": "Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.",
-  "abzeichen_zug": "Dich kenn ich doch",
-  "abzeichen_zug_text": "Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.",
-  "abzeichen_vorhang": "Vorhang auf",
-  "abzeichen_vorhang_text": "Bring fünf bunte Abende bis zum Schlussapplaus.",
-  "abzeichen_schlagzeile": "Schlagzeile",
-  "abzeichen_schlagzeile_text": "Bring fünf Gerüchte auf die Titelseite.",
-  "abzeichen_stirn": "Zettel an der Stirn",
-  "abzeichen_stirn_text": "Spiel zehnmal „Gesucht!“ bis zum Schluss.",
-  "abzeichen_grubenlicht": "Das Licht bleibt an",
-  "abzeichen_grubenlicht_text": "Rette in „Maulwurf im Haus“ drei Nächte.",
-  "abzeichen_hausfriede": "Ruhe im Haus",
-  "abzeichen_hausfriede_text": "Öffne alle vierundzwanzig Schränke im Haus Unruh.",
-  "abzeichen_briefpaar": "Zwei Hälften, ein Brief",
-  "abzeichen_briefpaar_text": "Lies im Haus Unruh von allen Briefen beide Hälften.",
-  "abzeichen_regal": "Einmal quer durchs Regal",
-  "abzeichen_regal_text": "Spiel jedes der acht Spiele für den Tisch mindestens einmal.",
-  "abzeichen_stammplatz": "Stammplatz",
-  "abzeichen_stammplatz_text": "Trag zehn Spiele ins Buch der Stammrunde ein.",
-  "abzeichen_hinterzimmer": "Das Hinterzimmer ist voll",
-  "abzeichen_hinterzimmer_text": "Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.",
-  "abzeichen_anfang": "Für den Anfang",
-  "abzeichen_nah": "Fast geschafft",
-  "abzeichen_gruppe_geschichte": "Die lange Geschichte",
-  "abzeichen_gruppe_stadt": "Büro, Nacht und Altstadt",
-  "abzeichen_gruppe_knobeln": "Zum Knobeln",
-  "abzeichen_gruppe_ton": "Ton und Film",
-  "abzeichen_gruppe_tisch": "Am Spieltisch",
   "hotel_titel": "Hotel Sonderbar",
   "hotel_unter": "Der Nachtportier kennt zu jedem Zimmer eine seltsame Geschichte. Fragt ihn aus: Er antwortet nur mit Ja oder Nein.",
   "hotel_zeile": "Frau Findeisen ließ sich jeden Abend drei Kissen bringen und schlief auf keinem davon. Warum? Der Nachtportier weiß es und sagt nur Ja oder Nein.",
@@ -14456,14 +14499,6 @@
   "@stamm_leute": {
     "placeholders": {}
   },
-  "stamm_weitere": "{n} weitere",
-  "@stamm_weitere": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "stamm_leute_text": "Unter jedem Gesicht hängen die Türschilder. Sie gehören, wem sie gerade zustehen.",
   "@stamm_leute_text": {
     "placeholders": {}
@@ -14737,5 +14772,888 @@
   },
   "stamm_wer_gewann": "Wer hat gewonnen?",
   "stamm_wer_gewann_text": "Sagt es Zwirn, er wartet mit dem Stift.",
-  "stamm_wer_gewann_seite": "Tippt an, wer in der Siegerbande war."
+  "stamm_wer_gewann_seite": "Tippt an, wer in der Siegerbande war.",
+  "els_titel": "Die Elstern",
+  "els_unter": "Mit Nachtzug und Kursbuch quer durch Europa, einer sehr höflichen Bande hinterher.",
+  "els_so": "So.",
+  "els_mo": "Mo.",
+  "els_di": "Di.",
+  "els_mi": "Mi.",
+  "els_do": "Do.",
+  "els_fr": "Fr.",
+  "els_sa": "Sa.",
+  "els_bummelzug": "Bummelzug",
+  "els_eilzug": "Eilzug",
+  "els_nachtzug": "Nachtzug",
+  "els_schiff": "Schiff",
+  "els_stunden": "{n} Std.",
+  "@els_stunden": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_minuten": "{n} Min.",
+  "@els_minuten": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_stunden_minuten": "{h} Std. {m} Min.",
+  "@els_stunden_minuten": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "els_haar": "Haar",
+  "els_haar_0": "schwarzes Haar",
+  "els_haar_1": "rotes Haar",
+  "els_haar_2": "blondes Haar",
+  "els_haar_3": "graues Haar",
+  "els_kopf": "Kopf",
+  "els_kopf_0": "ohne Hut",
+  "els_kopf_1": "Melone",
+  "els_kopf_2": "Baskenmütze",
+  "els_kopf_3": "Schiebermütze",
+  "els_merkmal": "Auffällig",
+  "els_merkmal_0": "Brille",
+  "els_merkmal_1": "roter Schal",
+  "els_merkmal_2": "gelber Schal",
+  "els_merkmal_3": "Pflaster auf der Wange",
+  "els_gepaeck": "Gepäck",
+  "els_gepaeck_0": "Vogelkäfig",
+  "els_gepaeck_1": "Geigenkasten",
+  "els_gepaeck_2": "Hutschachtel",
+  "els_gepaeck_3": "Regenschirm",
+  "els_marotte": "Marotte",
+  "els_marotte_0": "pfeift vor sich hin",
+  "els_marotte_1": "zählt Treppenstufen",
+  "els_marotte_2": "strickt",
+  "els_marotte_3": "redet mit Tauben",
+  "els_proviant": "Proviant",
+  "els_proviant_0": "Lakritz",
+  "els_proviant_1": "Gewürzgurken",
+  "els_proviant_2": "Pfefferminz",
+  "els_proviant_3": "Käse",
+  "els_nord": "Norden",
+  "els_nordost": "Nordosten",
+  "els_ost": "Osten",
+  "els_suedost": "Südosten",
+  "els_sued": "Süden",
+  "els_suedwest": "Südwesten",
+  "els_west": "Westen",
+  "els_nordwest": "Nordwesten",
+  "els_gelogen": "Das war geschwindelt.",
+  "els_taschen": "Deine Manteltaschen",
+  "els_taschen_leer": "Deine Manteltaschen sind leer.",
+  "els_schild": "Am letzten Wagen hing ein Schild: {stadt}.",
+  "@els_schild": {
+    "placeholders": {
+      "stadt": {
+        "type": "String"
+      }
+    }
+  },
+  "els_frist": "Zeit bis {tag} {zeit} Uhr",
+  "@els_frist": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "zeit": {
+        "type": "String"
+      }
+    }
+  },
+  "els_zum_gleis": "Zum Zug",
+  "els_tafel": "Abfahrten",
+  "els_karte": "Karte von Europa",
+  "els_fuehrer": "Reiseführer",
+  "els_steckbrief": "Steckbrief",
+  "els_traeger": "Gepäckträger",
+  "els_traeger_war": "Hat dir alles gesagt, was er weiß.",
+  "els_traeger_text": "Sieht jeden Zug und jede Richtung.",
+  "els_schlafen": "Im Wartesaal schlafen",
+  "els_schlafen_text": "Bis {zeit} Uhr, dann öffnet die Stadt.",
+  "@els_schlafen_text": {
+    "placeholders": {
+      "zeit": {
+        "type": "String"
+      }
+    }
+  },
+  "els_telegramm": "Telegramm an die Zentrale",
+  "els_sterne_bis": "Drei Sterne gibt es bis {tag} {zeit} Uhr.",
+  "@els_sterne_bis": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "zeit": {
+        "type": "String"
+      }
+    }
+  },
+  "els_ort_fertig": "Hier ist alles gesagt.",
+  "els_ort_wieder": "Hier kannst du noch etwas fragen.",
+  "els_offen": "Offen bis {bis} Uhr",
+  "@els_offen": {
+    "placeholders": {
+      "bis": {
+        "type": "int"
+      }
+    }
+  },
+  "els_zu": "Zu, offen von {von} bis {bis} Uhr",
+  "@els_zu": {
+    "placeholders": {
+      "von": {
+        "type": "int"
+      },
+      "bis": {
+        "type": "int"
+      }
+    }
+  },
+  "els_warten": "Bis {zeit} Uhr warten ({dauer})",
+  "@els_warten": {
+    "placeholders": {
+      "zeit": {
+        "type": "String"
+      },
+      "dauer": {
+        "type": "String"
+      }
+    }
+  },
+  "els_kaffee": "Mit einer Kanne Kaffee klopfen",
+  "els_frage_wohin": "Wohin ging die Reise?",
+  "els_frage_wer": "Wie sah sie aus?",
+  "els_brot": "Käsebrot anbieten, das spart Zeit",
+  "els_in_die_stadt": "Zurück in die Stadt",
+  "els_feder": "Eine Feder am Kragen",
+  "els_fund": "Hier liegt etwas",
+  "els_fund_fertig": "Das Fundstück ist geklärt.",
+  "els_lupe": "Mit der guten Lupe nachsehen",
+  "els_danke": "Danke heißt hier „{wort}“.",
+  "@els_danke": {
+    "placeholders": {
+      "wort": {
+        "type": "String"
+      }
+    }
+  },
+  "els_fuehrer_text": "Welche Nachbarstadt passt zu dem, was du gehört hast?",
+  "els_doch": "Doch möglich",
+  "els_streichen": "Ausschließen",
+  "els_nichts_gehoert": "Noch hat dir niemand etwas über das Ziel erzählt.",
+  "els_richtung": "Liegt im {richtung}",
+  "@els_richtung": {
+    "placeholders": {
+      "richtung": {
+        "type": "String"
+      }
+    }
+  },
+  "els_mit_schiff": "mit dem Schiff etwa {dauer}",
+  "@els_mit_schiff": {
+    "placeholders": {
+      "dauer": {
+        "type": "String"
+      }
+    }
+  },
+  "els_mit_zug": "mit dem Zug etwa {dauer}",
+  "@els_mit_zug": {
+    "placeholders": {
+      "dauer": {
+        "type": "String"
+      }
+    }
+  },
+  "els_karte_text": "Tipp eine Stadt an. Dunkle Linien sind Strecken, hell gestrichelt fährt das Schiff.",
+  "els_von_hier": "Von hier fahren Züge nach",
+  "els_tafel_text": "Tipp einen Zug an, dann siehst du die Fahrkarte.",
+  "els_an_bord": "An Bord nach {stadt}",
+  "@els_an_bord": {
+    "placeholders": {
+      "stadt": {
+        "type": "String"
+      }
+    }
+  },
+  "els_einsteigen": "Einsteigen nach {stadt}",
+  "@els_einsteigen": {
+    "placeholders": {
+      "stadt": {
+        "type": "String"
+      }
+    }
+  },
+  "els_spalte_ab": "AB",
+  "els_spalte_ziel": "NACH",
+  "els_spalte_gleis": "GL.",
+  "els_nur_offene": "Nur die möglichen Ziele zeigen",
+  "els_auch_gestrichene": "Ausgeschlossene Ziele zeigen ({n})",
+  "@els_auch_gestrichene": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_ankunft": "an {tag} {zeit}",
+  "@els_ankunft": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "zeit": {
+        "type": "String"
+      }
+    }
+  },
+  "els_gleis": "Gleis {n}",
+  "@els_gleis": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_morgen": "morgen",
+  "els_wartezeit": "Du wartest noch {dauer} auf dem Bahnsteig.",
+  "@els_wartezeit": {
+    "placeholders": {
+      "dauer": {
+        "type": "String"
+      }
+    }
+  },
+  "els_zu_spaet": "Dieser Zug kommt erst nach deiner Frist an.",
+  "els_gueter": "Sofort mit dem Güterzug",
+  "els_heizer": "Mit dem Heizer reden, halbe Fahrzeit",
+  "els_unterwegs": "{von} nach {nach}",
+  "@els_unterwegs": {
+    "placeholders": {
+      "von": {
+        "type": "String"
+      },
+      "nach": {
+        "type": "String"
+      }
+    }
+  },
+  "els_aussteigen": "Aussteigen in {stadt}",
+  "@els_aussteigen": {
+    "placeholders": {
+      "stadt": {
+        "type": "String"
+      }
+    }
+  },
+  "els_spaeter": "Der Zug kommt später an.",
+  "els_frueher": "Der Zug kommt früher an.",
+  "els_brief_text": "Jeder Hinweis schließt jemanden aus.",
+  "els_brief_verkleidet": "Eins stimmt im Zug nicht mehr: Hut, Schal oder Koffer kann man tauschen. Angewohnheiten nicht.",
+  "els_zurueck": "Zurück",
+  "els_strittig": "Die Zeugen sind sich nicht einig.",
+  "els_passt": "{n, plural, =0{Das passt auf niemanden} one{Das passt nur auf eine Person} other{Das passt auf {n} Personen}}",
+  "@els_passt": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_passt_niemand": "Eine Angabe muss falsch sein. Sieh dir die Zeugen noch einmal genau an.",
+  "els_gesagt": "Was du gehört hast",
+  "els_aus": "Aus {stadt}",
+  "@els_aus": {
+    "placeholders": {
+      "stadt": {
+        "type": "String"
+      }
+    }
+  },
+  "els_abfahrt_um": "Abfahrt {zeit} Uhr",
+  "@els_abfahrt_um": {
+    "placeholders": {
+      "zeit": {
+        "type": "String"
+      }
+    }
+  },
+  "els_noch": "noch {dauer}",
+  "@els_noch": {
+    "placeholders": {
+      "dauer": {
+        "type": "String"
+      }
+    }
+  },
+  "els_beschwerden": "{n} von 3 Beschwerden",
+  "@els_beschwerden": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_im_zug": "Wer ist es?",
+  "els_im_zug_text": "Der Zug steht bereit. Such das Abteil, in dem die Elster sitzt.",
+  "els_im_zug_verkleidet": "{n, plural, one{Der Zug steht bereit. Eine Sache am Aussehen ist verkleidet.} other{Der Zug steht bereit. {n} Dinge am Aussehen sind verkleidet.}}",
+  "@els_im_zug_verkleidet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_pfeife": "Trillerpfeife: Zug aufhalten",
+  "els_ohne_brief": "Du hast noch gar keinen Hinweis, wie die Person aussieht.",
+  "els_abteil": "Abteil {n}",
+  "@els_abteil": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_greif_zu": "Das ist die Elster",
+  "els_klopfen": "Anklopfen",
+  "els_vierkant": "Mit dem Vierkant hinein",
+  "els_naechstes": "Nächstes Abteil",
+  "els_bahnsteig": "Zurück auf den Bahnsteig",
+  "els_vergleich": "Dein Steckbrief",
+  "els_stimmt": "stimmt",
+  "els_stimmt_nicht": "stimmt nicht",
+  "els_halt": "Der Zug um 12:02 Uhr",
+  "els_halt_wartet": "Der Bahnhof ist fertig. Auf dem Bahnsteig stehen dreiundzwanzig Leute und halten die Luft an. Nur das Signal steht noch auf Fahrt, wie jeden Tag. Den Hebel musst du ziehen.",
+  "els_halt_kommt": "Da kommt er. Zieh den Hebel nach unten!",
+  "els_halt_vorbei": "Vorbeigefahren, wie immer. „Morgen kommt er wieder“, sagt Henriette Elster. „Darauf ist Verlass.“",
+  "els_halt_bremst": "Er bremst.",
+  "els_halt_steht": "Zwölf Uhr zwei. Der Zug hält. Niemand sagt etwas, nur die Dampfwolke zischt. Dann geht eine Tür auf.",
+  "els_halt_bereit": "Ich bin bereit",
+  "els_halt_morgen": "Am nächsten Tag um 12:02",
+  "els_halt_hebel": "Hebel ziehen",
+  "els_halt_tuer": "Zur Tür gehen",
+  "els_weiter": "Weiter in {stadt}",
+  "@els_weiter": {
+    "placeholders": {
+      "stadt": {
+        "type": "String"
+      }
+    }
+  },
+  "els_erster": "Dienst antreten",
+  "els_naechster": "Nächster Fall, Kapitel {k}",
+  "@els_naechster": {
+    "placeholders": {
+      "k": {
+        "type": "int"
+      }
+    }
+  },
+  "els_frei": "Freie Jagd",
+  "els_brett_gefasst": "GEFASST",
+  "els_brett_km": "KILOMETER",
+  "els_gruss_neu": "„Sie sind die neue Kraft? Mantel an lassen. Der Zug wartet auch auf niemanden.“",
+  "els_gruss_ende": "„Es ist ruhig geworden. Ein wenig zu ruhig. Aber irgendwo liegt immer noch eine Feder.“",
+  "els_gruss": "„{satz}“",
+  "@els_gruss": {
+    "placeholders": {
+      "satz": {
+        "type": "String"
+      }
+    }
+  },
+  "els_gruss_0": "Heute Nacht sind elf Telegramme gekommen. Zwei davon ergeben Sinn.",
+  "els_gruss_1": "Nehmen Sie ein Brot mit. Im Speisewagen gibt es nur noch Meinungen.",
+  "els_gruss_2": "Ein Zug wartet nicht. Eine Elster auch nicht. Ich übrigens auch ungern.",
+  "els_gruss_3": "Falls jemand nett zu Ihnen ist, sehen Sie sich den Kragen an.",
+  "els_tagesjagd": "Jagd des Tages",
+  "els_tagesjagd_text": "Für alle dieselbe Elster, bis Mitternacht.",
+  "els_tagesjagd_fertig": "Geschafft. Morgen gibt es eine neue.",
+  "els_akten": "Die Fälle",
+  "els_akten_stand": "{n} von {von} Kapiteln gelöst",
+  "@els_akten_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "els_akten_text": "Zehn Kapitel zu je drei Jagden. Zwei gefasste Elstern öffnen das nächste.",
+  "els_kapitel_zu": "Kapitel {k}, noch verschlossen",
+  "@els_kapitel_zu": {
+    "placeholders": {
+      "k": {
+        "type": "int"
+      }
+    }
+  },
+  "els_kapitel_fall": "Kapitel {k}, Fall {n}",
+  "@els_kapitel_fall": {
+    "placeholders": {
+      "k": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_tatort": "Tatort {stadt}",
+  "@els_tatort": {
+    "placeholders": {
+      "stadt": {
+        "type": "String"
+      }
+    }
+  },
+  "els_offen_fall": "Hier fehlt etwas.",
+  "els_frei_text": "{n, plural, one{Eine Stufe offen, jedes Mal eine andere Strecke} other{{n} Stufen offen, jedes Mal eine andere Strecke}}",
+  "@els_frei_text": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_frei_unter": "Wer wohin flieht, wird jedes Mal neu ausgelost.",
+  "els_auslosen": "Jagd auslosen",
+  "els_stufe": "Stufe {n}",
+  "@els_stufe": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_stufe_weg": "Über {n} Städte, {leute} Leute im Zug.",
+  "@els_stufe_weg": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "leute": {
+        "type": "int"
+      }
+    }
+  },
+  "els_stufe_verkleidet": "{n, plural, one{Die Elster verkleidet sich, eine Sache stimmt nicht mehr.} other{Die Elster verkleidet sich, {n} Dinge stimmen nicht mehr.}}",
+  "@els_stufe_verkleidet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_stufe_helfer": "{n, plural, one{Unterwegs schwindelt jemand. Achte auf Federn.} other{Unterwegs schwindeln {n} Leute. Achte auf Federn.}}",
+  "@els_stufe_helfer": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_stufe_zu": "Fang erst zwei Elstern in Kapitel {k}.",
+  "@els_stufe_zu": {
+    "placeholders": {
+      "k": {
+        "type": "int"
+      }
+    }
+  },
+  "els_regal": "Fundbüro",
+  "els_regal_stand": "{n} von {von} Stücken zurückgeholt",
+  "@els_regal_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "els_regal_text": "Was du zurückgeholt hast. Tipp ein Stück an.",
+  "els_fehlt": "{stadt}: noch nichts gefunden",
+  "@els_fehlt": {
+    "placeholders": {
+      "stadt": {
+        "type": "String"
+      }
+    }
+  },
+  "els_kartei": "Kartei",
+  "els_kartei_stand": "{n} von {von} Elstern gefasst",
+  "@els_kartei_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "els_kartei_text": "Alle, die zur Bande gehören. Gefasste erzählen dir, warum.",
+  "els_gefasst_name": "{name}, gefasst",
+  "@els_gefasst_name": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "els_gefasst_stempel": "GEFASST",
+  "els_staedte_stand": "{n} von {von} Städten besucht",
+  "@els_staedte_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "els_buch": "Kursbuch",
+  "els_buch_text": "Was zwischen den Fahrten geschah.",
+  "els_blatt": "Seite {n} von {von}",
+  "@els_blatt": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "els_blatt_zu": "Seite {n}",
+  "@els_blatt_zu": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_blatt_zu_text": "Kommt mit dem nächsten Kapitel.",
+  "els_zum_auftrag": "Zum Auftrag",
+  "els_ins_dienstzimmer": "Ins Dienstzimmer",
+  "els_regel_1": "Frag in der Stadt nach dem Ziel und nach dem Aussehen. Jede Frage kostet Zeit.",
+  "els_regel_2": "Such im Reiseführer die passende Stadt und fahr mit dem Zug hinterher.",
+  "els_regel_3": "Hast du die Elster eingeholt, erkenne sie in ihrem Abteil.",
+  "els_alte_endet": "Damit endet die Jagd, die noch läuft.",
+  "els_hinfahren": "Hinfahren",
+  "els_verpasst": "Abgefahren",
+  "els_verpasst_text": "„Der Zug ist weg. Aber am letzten Wagen hängt immer ein Schild. Hinterher!“",
+  "els_gefasst": "Gefasst!",
+  "els_gefasst_in": "In {stadt}, nach {dauer} und {km} Kilometern.",
+  "@els_gefasst_in": {
+    "placeholders": {
+      "stadt": {
+        "type": "String"
+      },
+      "dauer": {
+        "type": "String"
+      },
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "els_tage_stunden": "{t, plural, =0{{h, plural, one{einer Stunde} other{{h} Stunden}}} one{einem Tag und {h, plural, one{einer Stunde} other{{h} Stunden}}} other{{t} Tagen und {h, plural, one{einer Stunde} other{{h} Stunden}}}}",
+  "@els_tage_stunden": {
+    "placeholders": {
+      "t": {
+        "type": "int"
+      },
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "els_beute_neu": "Neu im Fundbüro",
+  "els_beute_zurueck": "Wieder da",
+  "els_neues_kapitel": "Weiter mit Kapitel {k}",
+  "@els_neues_kapitel": {
+    "placeholders": {
+      "k": {
+        "type": "int"
+      }
+    }
+  },
+  "els_noch_eine": "Noch eine Jagd",
+  "els_verschicken": "Weitergeben",
+  "els_verschicken_text": "Die Elstern: Von {von} bis {nach} verfolgt, gefasst nach {dauer}. {sterne} Schaffst du das schneller?",
+  "@els_verschicken_text": {
+    "placeholders": {
+      "von": {
+        "type": "String"
+      },
+      "nach": {
+        "type": "String"
+      },
+      "dauer": {
+        "type": "String"
+      },
+      "sterne": {
+        "type": "String"
+      }
+    }
+  },
+  "els_entwischt": "Entwischt",
+  "els_nochmal": "Noch einmal von vorn",
+  "els_so_war_es": "So ist sie gefahren",
+  "els_es_war": "Es war {name}.",
+  "@els_es_war": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "els_zeile": "Mit dem Nachtzug quer durch Europa, einer höflichen Diebesbande hinterher.",
+  "els_marke": "Allein quer durch Europa",
+  "els_hinterher": "Weiter verfolgen",
+  "els_antreten": "Dienst antreten",
+  "els_plakat_stand": "{n, plural, one{Eine Elster gefasst} other{{n} Elstern gefasst}}",
+  "@els_plakat_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "els_klopf_an": "Was du weißt, sieht man nicht. Klopf an und hör genau hin.",
+  "altstadt_buch_leute": "Such dir links jemanden aus. Hier steht dann, was du schon weißt.",
+  "@altstadt_buch_leute": {
+    "description": "Leere rechte Seite im Notizbuch, Blatt Leute."
+  },
+  "altstadt_buch_fotos": "Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.",
+  "@altstadt_buch_fotos": {
+    "description": "Leere rechte Seite im Notizbuch, Blatt Fotos."
+  },
+  "altstadt_buch_noch_nichts": "Noch keine Geschichte. Redet miteinander, dann steht hier, was du gehört hast.",
+  "@altstadt_buch_noch_nichts": {
+    "description": "Person im Notizbuch, von der man noch nichts gehört hat."
+  },
+  "altstadt_buch_nichts_erledigt": "Hier trägst du ein, was geschafft ist.",
+  "@altstadt_buch_nichts_erledigt": {
+    "description": "Leere rechte Seite im Notizbuch, Blatt Gefallen."
+  },
+  "altstadt_hingehen": "Hingehen",
+  "@altstadt_hingehen": {
+    "description": "Knopf im Notizbuch: Der Detektiv geht zu dieser Person."
+  },
+  "altstadt_besuch": "Du willst zu {wer}.",
+  "@altstadt_besuch": {
+    "description": "Zielzeile, wenn man im Notizbuch jemanden zum Besuchen ausgesucht hat.",
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      }
+    }
+  },
+  "altstadt_buch_gehoert": "Was du gehört hast",
+  "@altstadt_buch_gehoert": {
+    "description": "Überschrift über den Geschichten einer Person im Notizbuch."
+  },
+  "abzeichen_nachtwache": "Zehn Nächte unsichtbar",
+  "abzeichen_nachtwache_text": "Bring zehn Nachteinsätze zu Ende.",
+  "abzeichen_meisterdieb": "Dieb mit Dienstausweis",
+  "abzeichen_meisterdieb_text": "Hol in zwölf Nachteinsätzen alle drei Sterne.",
+  "abzeichen_schatten": "Drei Schritte dahinter",
+  "abzeichen_schatten_text": "Erledige alle zehn Beschattungen.",
+  "abzeichen_gefallen": "Eine Hand wäscht die andere",
+  "abzeichen_gefallen_text": "Tu den Leuten in der Altstadt zwanzig Gefallen.",
+  "abzeichen_album": "Bitte lächeln",
+  "abzeichen_album_text": "Kleb vierzig Bilder in dein Stadtalbum.",
+  "abzeichen_magnet": "Der Sache auf den Grund",
+  "abzeichen_magnet_text": "Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.",
+  "abzeichen_matt": "Schachmatt",
+  "abzeichen_matt_text": "Gewinn in der Altstadt eine Partie Schach.",
+  "abzeichen_tagesfall": "Jeden Tag ein Fall",
+  "abzeichen_tagesfall_text": "Löse fünfzehn Fälle des Tages.",
+  "abzeichen_portier": "Ja oder nein?",
+  "abzeichen_portier_text": "Löse zwölf Geschichten im Hotel Sonderbar.",
+  "abzeichen_schluessel": "Alle Schlüssel am Brett",
+  "abzeichen_schluessel_text": "Löse alle achtundvierzig Geschichten im Hotel Sonderbar.",
+  "abzeichen_ankunft": "Land in Sicht",
+  "abzeichen_ankunft_text": "Bring die Kormoran einmal heil in den Hafen.",
+  "abzeichen_kartei": "Ohne Fahrkarte",
+  "abzeichen_kartei_text": "Erwisch fünfundzwanzig verschiedene blinde Passagiere.",
+  "abzeichen_orkan": "Windstärke zwölf",
+  "abzeichen_orkan_text": "Komm bei Windstärke zwölf ans Ziel.",
+  "abzeichen_gelogen": "Glatt gelogen",
+  "abzeichen_gelogen_text": "Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.",
+  "abzeichen_zug": "Dich kenn ich doch",
+  "abzeichen_zug_text": "Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.",
+  "abzeichen_vorhang": "Vorhang auf",
+  "abzeichen_vorhang_text": "Bring fünf bunte Abende bis zum Schlussapplaus.",
+  "abzeichen_schlagzeile": "Schlagzeile",
+  "abzeichen_schlagzeile_text": "Bring fünf Gerüchte auf die Titelseite.",
+  "abzeichen_stirn": "Zettel an der Stirn",
+  "abzeichen_stirn_text": "Spiel zehnmal „Gesucht!“ bis zum Schluss.",
+  "abzeichen_grubenlicht": "Das Licht bleibt an",
+  "abzeichen_grubenlicht_text": "Rette in „Maulwurf im Haus“ drei Nächte.",
+  "abzeichen_hausfriede": "Ruhe im Haus",
+  "abzeichen_hausfriede_text": "Öffne alle vierundzwanzig Schränke im Haus Unruh.",
+  "abzeichen_briefpaar": "Zwei Hälften, ein Brief",
+  "abzeichen_briefpaar_text": "Lies im Haus Unruh von allen Briefen beide Hälften.",
+  "abzeichen_regal": "Einmal quer durchs Regal",
+  "abzeichen_regal_text": "Spiel jedes der acht Spiele für den Tisch mindestens einmal.",
+  "abzeichen_stammplatz": "Stammplatz",
+  "abzeichen_stammplatz_text": "Trag zehn Spiele ins Buch der Stammrunde ein.",
+  "abzeichen_hinterzimmer": "Das Hinterzimmer ist voll",
+  "abzeichen_hinterzimmer_text": "Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.",
+  "abzeichen_anfang": "Für den Anfang",
+  "abzeichen_nah": "Fast geschafft",
+  "abzeichen_gruppe_geschichte": "Die lange Geschichte",
+  "abzeichen_gruppe_stadt": "Büro, Nacht und Altstadt",
+  "abzeichen_gruppe_knobeln": "Zum Knobeln",
+  "abzeichen_gruppe_ton": "Ton und Film",
+  "abzeichen_gruppe_tisch": "Am Spieltisch",
+  "stamm_weitere": "{n} weitere",
+  "@stamm_weitere": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kal_titel": "Der Abreißkalender",
+  "kal_wand": "Fundbüro Altstadt",
+  "kal_wand_unter": "Was weg ist, ist meistens hier.",
+  "kal_morgen": "Das ist erst morgen dran.",
+  "kal_tag_nr": "Tag",
+  "kal_auftrag": "Drei Zettel für heute, jeder aus einer anderen Ecke der Stadt. Einer genügt, dann darf das Blatt ab.",
+  "kal_reif": "Das Blatt ist reif. Zieh es nach unten, auf der Rückseite wartet etwas.",
+  "kal_noch_nicht": "Noch hält es. Erledige erst einen der drei Zettel.",
+  "kal_ab_mehr": "Das Blatt ist ab. Die anderen Zettel hängen noch bis Mitternacht.",
+  "kal_feierabend": "Alles erledigt. Der Kalender hängt heute an einem goldenen Nagel.",
+  "kal_abreissen": "Abreißen",
+  "kal_schon_ab": "Für heute abgerissen",
+  "kal_rueckseite": "Rückseite ansehen",
+  "kal_rueck_titel": "Auf der Rückseite",
+  "kal_aufgaben": "Zu den Zetteln",
+  "kal_mehr": "Mehr im Laternenboten",
+  "kal_erledigt": "Erledigt",
+  "kal_buch": "Das Fundbuch",
+  "kal_kolb": "Bruno Kolb, Fundbüro",
+  "kal_wem": "Wem gehört es?",
+  "kal_richtig": "Zurück bei der richtigen Person!",
+  "kal_falsch": "Knapp daneben. Kolb hat es noch gemerkt.",
+  "kal_abgeholt": "Abgeholt",
+  "kal_nicht_meins": "Nicht meins",
+  "kal_wartet": "Wartet noch auf jemanden",
+  "kal_wort": "Das Kreuzworträtsel",
+  "kal_wort_text": "Ein Gitter, ein Bleistift und ein Lösungswort im Laternenboten von heute.",
+  "kal_mond_neu": "Neu-\nmond",
+  "kal_mond_voll": "Voll-\nmond",
+  "kal_mond_zu": "zu-\nnehmend",
+  "kal_mond_ab": "ab-\nnehmend",
+  "kal_wt_1": "Montag",
+  "kal_wt_2": "Dienstag",
+  "kal_wt_3": "Mittwoch",
+  "kal_wt_4": "Donnerstag",
+  "kal_wt_5": "Freitag",
+  "kal_wt_6": "Samstag",
+  "kal_wt_7": "Sonntag",
+  "kal_mon_1": "Januar",
+  "kal_mon_2": "Februar",
+  "kal_mon_3": "März",
+  "kal_mon_4": "April",
+  "kal_mon_5": "Mai",
+  "kal_mon_6": "Juni",
+  "kal_mon_7": "Juli",
+  "kal_mon_8": "August",
+  "kal_mon_9": "September",
+  "kal_mon_10": "Oktober",
+  "kal_mon_11": "November",
+  "kal_mon_12": "Dezember",
+  "kal_tag_noch": "noch {tage}",
+  "@kal_tag_noch": {
+    "placeholders": {
+      "tage": {
+        "type": "int"
+      }
+    }
+  },
+  "kal_minuten": "Etwa {minuten} Minuten",
+  "@kal_minuten": {
+    "placeholders": {
+      "minuten": {
+        "type": "int"
+      }
+    }
+  },
+  "kal_buch_knopf": "Fundbuch ({zahl})",
+  "@kal_buch_knopf": {
+    "placeholders": {
+      "zahl": {
+        "type": "int"
+      }
+    }
+  },
+  "kal_fund_nr": "Fundstück Nr. {nr}",
+  "@kal_fund_nr": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "kal_buch_text": "{da} von {alle} Fundstücken sind eingetragen, {richtig} davon hast du auf Anhieb zurückgegeben. Mit jedem Kalenderblatt kommt eines dazu.",
+  "@kal_buch_text": {
+    "placeholders": {
+      "da": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      },
+      "richtig": {
+        "type": "int"
+      }
+    }
+  },
+  "kal_sagt": "„{text}“",
+  "@kal_sagt": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "abzeichen_kalenderblatt": "Eine Woche dünner",
+  "abzeichen_kalenderblatt_text": "Reiß sieben Blätter vom Abreißkalender.",
+  "abzeichen_finderlohn": "Finderlohn",
+  "abzeichen_finderlohn_text": "Gib vierundzwanzig Fundstücke gleich beim ersten Versuch richtig zurück.",
+  "kal_kurz": "Kalenderblatt",
+  "kal_kurz_dazu": "Drei kleine Aufgaben für heute",
+  "auftakt_losgehen": "Losgehen",
+  "auftakt_hinweis_taste": "Halte D oder → gedrückt, oder klick auf die Straße.",
+  "auftakt_hinweis_finger": "Halte den Finger auf die Straße, um zu gehen.",
+  "auftakt_brief_auf": "Den Brief öffnen",
+  "auftakt_brief_weg": "Einstecken",
+  "auftakt_laeuten": "Läuten",
+  "auftakt_nochmal": "Noch einmal läuten",
+  "auftakt_eintreten": "Eintreten",
+  "auftakt_ueberspringen": "Überspringen"
 }

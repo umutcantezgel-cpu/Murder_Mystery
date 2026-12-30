@@ -72,6 +72,29 @@ void main() {
       ], 1250);
     });
 
+    test('Am Schachbrett und am Kanal wird geredet und vorgelesen ($s)', () {
+      final schach = _lies('content/altstadt/${ordner}schach.json'), kanal = _lies('content/altstadt/${ordner}kanal.json');
+      List<Map<String, Object?>> viele(Object? x) => (x! as List).cast<Map<String, Object?>>();
+      final heft = schach['heft']! as Map<String, Object?>, berta = heft['wer']! as String, kassette = kanal['kassette']! as Map<String, Object?>;
+      Iterable<String> texte(Object? x) => x is String ? [x] : (x! as List).expand(texte);
+      prueft('altstadt', [
+        for (final g in viele(schach['gegner']))
+          for (final v in g.values.whereType<List<Object?>>())
+            for (final t in texte(v))
+              if (!t.startsWith('> ')) t.startsWith('# ') ? ('', t.substring(2)) : (g['id']! as String, t),
+        for (final t in (schach['lehre']! as Map).values) ('timo', t as String),
+        for (final k in ['start', 'richtig', 'falsch', 'vierzehn', 'fertig'])
+          for (final t in texte(heft[k])) (berta, t),
+        for (final k in ['schild', 'wieder', 'leer', 'fertig']) ('', kanal[k]! as String),
+        for (final g in viele(kanal['sammlungen']))
+          for (final f in viele(g['funde'])) ('', f['text']! as String),
+        for (final k in ['laterne', 'verein'])
+          for (final x in viele(kanal[k])) ('', x['text']! as String),
+        for (final t in texte(kassette['blatt'])) ('', t),
+        ('', kassette['ende']! as String),
+      ], 240);
+    });
+
     test('Bei den Beschattungen hat jeder eine Stimme ($s)', () {
       final alle = (_lies('content/beschattung/${ordner}auftraege.json')['auftraege']! as List).cast<Map<String, Object?>>();
       // Marlies gibt in jedem Auftrag die Befehle, steht aber nicht bei jedem unter den Leuten.

@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
+import '../handgriffe/vorleser.dart';
+import '../klang/kapitelstimme.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
 import 'aussage_stimme.dart';
@@ -245,11 +249,14 @@ class Bauchbinde extends StatelessWidget {
 /// Eine gesprochene Aussage: Sie erscheint im Sprechtempo, ein Tipp zeigt sofort alles. Meldet
 /// über [onSpricht], ob gerade jemand redet (Aufnahme oder laufender Text). Rechts der Hörknopf.
 class Gesprochenes extends StatefulWidget {
-  const Gesprochenes({super.key, required this.sitzung, required this.kennung, required this.text, this.onSpricht, this.hoerbar = true, this.groesse});
+  const Gesprochenes({super.key, required this.sitzung, required this.kennung, required this.text, this.onSpricht, this.hoerbar = true, this.groesse, this.wer});
 
   final PartySitzung sitzung;
   final String kennung;
   final String text;
+
+  /// Wer das einfach so dahinsagt: Die Zeile kommt dann gleich aus den Abendstimmen der Akte.
+  final String? wer;
   final ValueChanged<bool>? onSpricht;
 
   /// Gibt es zu dieser Aussage eine Aufnahme?
@@ -262,8 +269,28 @@ class Gesprochenes extends StatefulWidget {
 
 class _GesprochenesState extends State<Gesprochenes> {
   bool _laeuft = true, _ton = false;
+  Kapitelstimme? _band;
+  Timer? _zuEnde;
 
   void _melde() => widget.onSpricht?.call(_laeuft || _ton);
+
+  void _sagt(String wer) {
+    final dauer = Vorleser.lies(context, widget.text, wer: wer);
+    if (dauer == null) return;
+    _band = Vorleser.von(context);
+    _ton = true;
+    _zuEnde = Timer(dauer, () {
+      _ton = false;
+      _melde();
+    });
+  }
+
+  @override
+  void dispose() {
+    if (_zuEnde?.isActive ?? false) _band?.stopp();
+    _zuEnde?.cancel();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -271,6 +298,7 @@ class _GesprochenesState extends State<Gesprochenes> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (MBewegung.ruhig(context)) _laeuft = false;
+      if (widget.wer case final wer?) _sagt(wer);
       _melde();
     });
   }

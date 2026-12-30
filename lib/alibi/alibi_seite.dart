@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import '../app/router.dart';
 import '../app/wartebild.dart';
 import '../geraet/wach_bleiben.dart';
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
@@ -407,14 +408,17 @@ class AlibiSeiteState extends State<AlibiSeite> with Inhaltholer<AlibiSeite>, Wa
                 }),
         ),
       ],
-      child: Auszaehlung(
-        leute: s.plaetze,
-        stimmen: r.stimmen,
-        beschuldigt: r.beschuldigt,
-        falsch: r.falsch,
-        onFertig: () {
-          if (mounted && !_gestempelt) setState(() => _gestempelt = true);
-        },
+      child: Durchsage(
+        zeilen: [if (_gestempelt) ('protokoll', s.protokoll)],
+        child: Auszaehlung(
+          leute: s.plaetze,
+          stimmen: r.stimmen,
+          beschuldigt: r.beschuldigt,
+          falsch: r.falsch,
+          onFertig: () {
+            if (mounted && !_gestempelt) setState(() => _gestempelt = true);
+          },
+        ),
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show Besetzung, TischPaarung;
 
+import '../../handgriffe/vorleser.dart';
 import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend1_bausteine.dart';
 import '../../stil/stil.dart';
@@ -209,6 +210,9 @@ class _VerhoerSzeneState extends State<VerhoerSzene> {
   /// Hier gefragt: Nur dann spricht die Antwort von selbst.
   bool _frisch = false;
 
+  /// Hat die Person ihre Erwiderung ausgesprochen? Erst dann kommt die Aussage selbst.
+  bool _erwidertHat = false;
+
   /// Fragen, die nach der ersten noch gestellt wurden, die jüngste zuletzt.
   final List<int> _nachgefragt = [];
   final _kopf = GlobalKey();
@@ -244,12 +248,15 @@ class _VerhoerSzeneState extends State<VerhoerSzene> {
         for (var i = 0; i < k.fragen.length; i++)
           if (i != k.frage && !_nachgefragt.contains(i)) i,
     ];
+    // Was sie zuerst dahinsagt, darf die Aussage nicht unterbrechen.
+    final redet = erwiderung != null && !_erwidertHat && (Vorleser.dauer(context, erwiderung.text, wer: k.rolle) ?? Vorleser.dauer(context, erwiderung.text)) != null;
     final stimme = switch (k.antwort) {
       final a? => AussageStimme(
+        key: ValueKey('aussage-$redet'),
         sitzung: s,
         kennung: k.id,
         text: a.join(' '),
-        vonSelbst: _frisch ? 0 : null,
+        vonSelbst: _frisch && !redet && _nachgefragt.isEmpty ? 0 : null,
         onSpricht: (an) {
           if (mounted) setState(() => _spricht = an);
         },
@@ -307,8 +314,13 @@ class _VerhoerSzeneState extends State<VerhoerSzene> {
                   kennung: k.id,
                   text: erwiderung.text,
                   hoerbar: false,
+                  wer: _frisch || _nachgefragt.isNotEmpty ? k.rolle : null,
                   onSpricht: (an) {
-                    if (mounted && an != _erwidert) setState(() => _erwidert = an);
+                    if (!mounted || an == _erwidert) return;
+                    setState(() {
+                      _erwidert = an;
+                      if (!an) _erwidertHat = true;
+                    });
                   },
                 ),
                 const SizedBox(height: MMass.s12),

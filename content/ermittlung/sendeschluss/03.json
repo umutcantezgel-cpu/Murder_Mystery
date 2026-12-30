@@ -169,20 +169,6 @@
    ],
    "handgriffe": [
     {
-     "id": "hinten",
-     "text": "Von der Kulissentür bis zum Sessel gehen",
-     "zeilen": [
-      "Du ziehst einen Schuh aus und klopfst mit dem Absatz mit, sonst hört man deine Gummisohlen nicht. Fünf Schritte hin. Fünf zurück. Zusammen zehn."
-     ]
-    },
-    {
-     "id": "vorn",
-     "text": "Vom Studio bis zum Sessel gehen",
-     "zeilen": [
-      "Draußen im Studio liegt Linoleum. Darauf hört man nichts, nicht einmal den Absatz. Dann beginnt das Parkett. Drei Schritte hin. Drei zurück. Zusammen sechs."
-     ]
-    },
-    {
      "id": "schluss",
      "text": "Woher kamen die sechs Schritte?",
      "zeilen": [
@@ -192,8 +178,6 @@
       "sd_drei"
      ],
      "wenn": [
-      "griff:sessel.hinten",
-      "griff:sessel.vorn",
       "!raetsel:r_woher"
      ],
      "raetsel": "r_woher"
@@ -1169,23 +1153,62 @@
  "raetsel": [
   {
    "id": "r_woher",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Drei hin, drei zurück",
-   "text": [
-    "Die Dame in Kassel hat sechs Schritte gezählt. Zu Ende gedacht heißt das …"
-   ],
+   "text": [],
    "hilfen": [
     "Von der Maske aus sind es allein auf dem Hinweg fünf."
    ],
    "geloest": [],
-   "loesung": [
-    0
-   ],
-   "optionen": [
-    "Jemand kam aus dem Studio und ging dorthin zurück",
-    "Jemand kam aus der Maske und ging dorthin zurück",
-    "Jemand kam aus der Maske und blieb am Sessel stehen"
-   ]
+   "szene": {
+    "titel": "Drei hin, drei zurück",
+    "auftrag": "Klopf den Weg nach, den sie gehört hat.",
+    "handgriff": "laufweg",
+    "boden": [
+     "1pppppp",
+     "pppppSF",
+     "ppppppP",
+     "ppppppp",
+     ".C.....",
+     "....2.K"
+    ],
+    "ziel": [
+     4,
+     1
+    ],
+    "gehoert": "ppp|ppp",
+    "auch": [
+     1
+    ],
+    "person": "vera",
+    "tueren": [
+     {
+      "nr": 1,
+      "name": "Zur Maske"
+     },
+     {
+      "nr": 2,
+      "name": "Ins Studio"
+     }
+    ],
+    "anfang": "Tipp auf den Hörer. So klang es am Telefon bis nach Kassel.",
+    "wege": [
+     {
+      "von": 1,
+      "nach": 1,
+      "klang": "ppppp|ppppp",
+      "text": "Du ziehst einen Schuh aus und klopfst mit dem Absatz mit, sonst hört man deine Gummisohlen nicht. Fünf Schritte hin. Fünf zurück. Zusammen zehn."
+     },
+     {
+      "von": 2,
+      "nach": 2,
+      "klang": "ppp|ppp",
+      "text": "Draußen im Studio liegt Linoleum. Darauf hört man nichts, nicht einmal den Absatz. Dann beginnt das Parkett. Drei Schritte hin. Drei zurück. Zusammen sechs."
+     }
+    ],
+    "fehlt": "Und von der Maske her? Das muss man auch gehört haben."
+   },
+   "funde": {}
   },
   {
    "id": "r_schwan",

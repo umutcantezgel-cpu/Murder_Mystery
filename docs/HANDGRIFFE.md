@@ -1014,6 +1014,80 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `laufweg`: wer ging hier wie lang?
+
+Ein Boden von oben, jedes Feld ist ein Schritt. Jemand hat gehört, wie einer durch eine Tür kam, stehen blieb und wieder ging. Man hält den eigenen Schuh in der Hand,
+fängt an einer Fußmatte an und klopft Feld für Feld zum Kreidekreis und durch eine Tür hinaus. Jeder Boden klingt anders, auf Linoleum und Matten hört man nichts. Der
+eigene Weg entsteht als zweiter Streifen unter dem gehörten. Ein Schritt zurück nimmt ihn wieder weg. Regeln: `laufweg_spiel.dart`, Bild: `bild/laufweg.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `boden` | Zeilen aus `p` Parkett, `t` Teppich, `s` Fliesen, `d` lose Diele, `w` Pfütze, `g` Gitter, `.` Linoleum; Ziffern sind Türen (nur in der ersten oder letzten Zeile); im Weg stehen `S` Sessel mit Decke, `F` Farn, `K` Kiste, `T` Tisch, `L` Stehlampe, `C` Kamera, `P` jemand, der zuschaut |
+| `ziel` | wo jemand stehen blieb: Spalte und Zeile, von null an |
+| `gehoert` | ein Zeichen je Schritt, `|` ist die Pause. Das Feld am Ziel zählt vor und nach der Pause, stille Schritte ganz am Anfang und Ende fallen weg |
+| `tueren` | `nr` und `name` |
+| `auch` | Türen, die man ausschließen muss: Erst wenn man auch von dort gegangen ist, ist es bewiesen. `fehlt` sagt, was dann noch offen ist |
+| `wege` | was man zu einem Weg denkt: `von`, `nach`, `text`, dazu `klang`, wenn es nur für genau diesen gilt |
+| `person`, `anfang` | wer bei `P` sitzt und was dasteht, bis man etwas tut |
+
+## `schreibprobe`: auf welcher Maschine wurde das getippt?
+
+Jede alte Schreibmaschine hat ihre Macken: ein Buchstabe fehlt, einer hüpft, einer steht schief. Man nimmt einen Zettel, tippt ihn ab (irgendwo auf die Tasten tippen,
+darüberstreichen, gedrückt halten oder die richtige Tastatur) und zieht ihn auf das Blatt. Was nicht Strich für Strich passt, wird eingekreist. Gesucht ist, was nicht
+von hier stammt, oder umgekehrt. Regeln: `schreibprobe_spiel.dart`, Bild: `bild/schreibprobe.dart`, die Maschine selbst kommt aus `bild/protokoll.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `maschine` | welches Zeichen wie aussieht: `{"e": "fehlt", "a": "hoch"}`, dazu `tief`, `schief`, `blass`, `voll` (zugeschmiert) und `doppelt` |
+| `zettel` | zwei bis sechs: `text` (höchstens drei Zeilen zu 18 Zeichen), `macken` (die der anderen Maschine; fehlt es, stammt der Zettel von hier), `gut` (was man nach dem Vergleich denkt), `form`: `etikett` für einen Aufkleber |
+| `gesucht` | `fremd` (so, wenn nichts dasteht) oder `hier` |
+| `proben` | so viele andere muss man zur Gegenprobe auch verglichen haben |
+| `lack`, `anfang` | Farbe der Maschine und was dasteht, bis man etwas tut |
+
+## `hausordnung`: die Regeln beim Wort nehmen
+
+Ein Zimmer, ein Wachdienst mit Stempel und eine Hausordnung, in der alles steht. Man zieht eine Regel auf das Ding, für das sie gelten soll (oder tippt erst die Regel
+an und dann das Ding). Der Wachdienst fragt nach: „Ist denn Tag?“, und man zeigt im Zimmer auf den Beweis: die Sonne im Fenster, den flatternden Papierstreifen, die Uhr.
+Stimmt es, gibt es einen Stempel, und die Genehmigung hängt am Ding. Wer nichts zu beweisen hat, kann sich im Zimmer umsehen. Regeln: `hausordnung_spiel.dart`,
+Bild: `bild/hausordnung.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `zimmer` | wie es gerade aussieht: `himmel` (`sonne`, `mond`, `regen`), `zug` (der Papierstreifen flattert), `uhr` (`12:20`), `tag` (Montag ist 1), `grad` (unter zehn ist kalt), `durst` (die Pflanze lässt die Blätter hängen), `tropft` (die Decke). Was fehlt, kommt nicht vor |
+| `regeln` | `nr`, `text`, `ding` (`lampe`, `vorhang`, `radio`, `ofen`, `fenster`, `tisch`), `wenn` und `ausser` (Bedingungen mit Kommas: `tag`, `nacht`, `regen`, `zug`, `mittag`, `sonntag`, `kaelte`, `durst`, `tropft`), `fragen` (zu jeder Bedingung eine), `gut` (beim Stempeln). Ohne `ding` ist sie zu nichts nütze, dann sagt `nein`, warum. `nebenbei`: gilt zwar, zählt aber nicht |
+| `sehen` | je Ding, was man denkt, wenn man es nur ansieht, auch `person` |
+| `falschding`, `falschzeichen`, `stimmtnicht` | was der Wachdienst sagt, wenn das Ding, der Beweis oder die Bedingung nicht stimmt |
+| `wer`, `anfang` | wer den Stempel hat und was dasteht, bis man etwas tut |
+| `wirkt` | zum Schluss geschieht auch, was genehmigt ist, und an allem, was man braucht, hängt ein Anhänger. Im Kapitel bleibt das weg, wenn man es danach im Haus selbst tut |
+
+## `handyfoto`: was ist auf dem Bild seltsam?
+
+Ein bewegtes Foto auf einem Handy, zwei Sekunden lang. Vorn streiten zwei, hinten kommt jemand aus dem Durchgang. Den Streifen unter dem Bild zieht man hin und her,
+Antippen, zwei Finger, Mausrad oder die Lupen holen heran, und mit dem Finger malt man einen Kreis um alles, was seltsam ist. Manches sieht man nur für einen Augenblick,
+und beim Hin und Her ist dazu etwas zu hören. Ein Kreis, in den zu viel passt, zählt nicht. Regeln: `handyfoto_spiel.dart`, Bild: `bild/handyfoto.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `dinge` | `art`, `text` (was man dazu denkt), `seltsam` (das soll man finden), `von` und `bis` (wann es zu sehen ist, in Hundertsteln der zwei Sekunden) |
+| `art` | seltsam sein können `tasche` (schwer), `glitzer` (nur im Blitz, bestimmt, wann es blitzt), `uhr` (läuft rückwärts), `gemaelde` (zwinkert), `fenster` (jemand schaut herein), `vorhang` (hat Schuhe), `teller` (eine Hand nimmt einen Keks). Immer gewöhnlich sind `finger`, `umschlag`, `gesicht`, `daumen` |
+| `vorn`, `hinten` | wer streitet (zwei Kennungen) und wer hinten kommt |
+| `mantel`, `uhrzeit` | Farbe des Mantels hinten (`#A23560`) und Zeit des Bildes (`23:51`), die Wanduhr zeigt sie auch |
+| `anfang` | steht da, bis man etwas tut |
+
+## `kleiderstange`: welches Kostüm fehlt auf der Quittung?
+
+An einer Stange auf Rollen hängen leere Bügel. Man schiebt sie mit dem Finger auseinander, sie klappern und schaukeln, und um den Bügel, den man ansieht, wird Platz.
+An jedem hängt noch ein Rest vom Kostüm und ein Schildchen mit einer Notiz, nur nicht, was hier hing. Das Schildchen zieht man auf seine Zeile der Quittung. Sind
+alle Plätze belegt, dreht sich das letzte um: Auf der Rückseite steht der Name. Regeln: `kleiderstange_spiel.dart`, Stange und Reste: `bild/kleiderstange.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `kopf` | Überschrift der Quittung, daneben lacht ein Pilz |
+| `zeilen` | zwei bis sechs: `text` (höchstens zwanzig Zeichen), `zahl` (Plätze, sonst einer) |
+| `schilder` | `was` (der Rest: `augenklappe`, `feder`, `goldkugel`, `russ`, `briefmarke`, `nase`, `laken`, `stachel`, `schuppe` oder ein Fundstück), `name` (Rückseite), `text` (die Notiz, höchstens achtzig Zeichen), `zu` (Zeile ab null, fehlt bei genau einem), `boden` (liegt unten, der Bügel ist fort) |
+| `wer` | liest die Notizen vor |
+| `anfang`, `ganz` | am Anfang und am Schluss |
+
 ## `tuchprobe`: was strich über die Hand?
 
 Eine Hand liegt flach auf dem Tisch, ihr Besitzer hat die Augen zu. Man nimmt ein Tuch aus dem Fach und zieht es langsam darüber: Jeder Faden folgt der vorderen

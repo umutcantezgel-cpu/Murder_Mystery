@@ -3,7 +3,7 @@ import 'package:mordakte/app/router.dart';
 /// Alle Seiten, die die Prüfer abgehen: mit dem Kreuz (seiten_test.dart), blind (affe_test.dart) und ohne Netz
 /// (ohne_netz_test.dart). Eine neue Seite kommt nur hier dazu.
 const alleWege = [
-  Routes.start, Routes.kasse, '/titel', Routes.zeitung, '${Routes.zeitung}?raetsel=kreuzwort', '${Routes.zeitung}?raetsel=bild', //
+  Routes.start, Routes.kasse, Routes.heute, '/titel', Routes.zeitung, '${Routes.zeitung}?raetsel=kreuzwort', '${Routes.zeitung}?raetsel=bild', //
   '${Routes.zeitung}?raetsel=krimi', Routes.kabinett, '${Routes.kabinett}?tag=heute', '${Routes.kabinett}?turnier=1', '${Routes.kabinett}?fach=lampen', //
   Routes.puppenhaus, '${Routes.puppenhaus}?los=1', Routes.puppenrunde, Routes.ohrenzeuge, '${Routes.ohrenzeuge}?los=1', Routes.peilwagen, //
   '${Routes.peilwagen}?los=1', Routes.fuchsjagd, '${Routes.fuchsjagd}?los=1', Routes.buero, Routes.tagesfall, Routes.einsaetze, Routes.beschattungen, //
@@ -13,6 +13,6 @@ const alleWege = [
   Routes.geruecht, Routes.geruechtTreffen, Routes.gemeinsam, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, Routes.profile, //
   '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', //
   Routes.bunterabendTreffen, Routes.wettrundeTreffen, Routes.bunterabend, Routes.alibirundeTreffen, Routes.zeugenrundeTreffen, Routes.jagdrundeTreffen, //
-  Routes.unruhTreffen, Routes.puppenrundeTreffen, Routes.stummfilm, '${Routes.stummfilm}?los=1', '${Routes.stummfilm}?zuzweit=1', Routes.gesucht, Routes.passagiere, '${Routes.passagiere}?tag=heute', Routes.hotel, Routes.hotelRunde, //
+  Routes.unruhTreffen, Routes.puppenrundeTreffen, Routes.stummfilm, '${Routes.stummfilm}?los=1', '${Routes.stummfilm}?zuzweit=1', Routes.gesucht, Routes.passagiere, '${Routes.passagiere}?tag=heute', Routes.elstern, '${Routes.elstern}?tag=heute', '${Routes.elstern}?los=4711-5', Routes.hotel, Routes.hotelRunde, //
   '${Routes.gemeinsam}?ziel=bunterabend', Routes.maulwurf, Routes.maulwurfTreffen, Routes.stammrunde, //
 ];

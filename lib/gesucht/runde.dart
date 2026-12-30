@@ -325,7 +325,8 @@ class StirnrundeState extends State<Stirnrunde> with WachBleiben {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(richtig ? Icons.check_circle_rounded : Icons.redo_rounded, size: 88, color: const Color(0xFFFFF8E8)),
-                    Flexible(child: Riesenwort(richtig ? l.gesucht_richtig : l.gesucht_weiter)),
+                    // Hochkant füllt das Wort nur die Breite: Zeichen und Wort sollen beieinander stehen.
+                    Flexible(child: SizedBox(height: MediaQuery.sizeOf(context).aspectRatio < 1 ? 150 : null, child: Riesenwort(richtig ? l.gesucht_richtig : l.gesucht_weiter))),
                   ],
                 ),
               ),

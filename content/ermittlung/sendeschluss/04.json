@@ -1352,25 +1352,94 @@
   },
   {
    "id": "r_buegel",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Acht Schildchen, sieben Kostüme",
-   "text": [
-    "Welches Kostüm steht nicht auf der Quittung?"
-   ],
+   "text": [],
    "hilfen": [
     "Lies die Quittung noch einmal. Alle anderen stehen darauf."
    ],
    "geloest": [],
-   "loesung": [
-    3
-   ],
-   "optionen": [
-    "Schornsteinfeger",
-    "Froschkönig",
-    "Musketier",
-    "Briefträger",
-    "Bischof"
-   ]
+   "szene": {
+    "titel": "Acht Schildchen, sieben Kostüme",
+    "auftrag": "Was steht nicht auf der Quittung?",
+    "handgriff": "kleiderstange",
+    "wer": "thea",
+    "anfang": "Thea hat auf jedes Schildchen etwas geschrieben. Nur nicht, was hier hing.",
+    "kopf": "Faschingsverein Frohe Pilze",
+    "zeilen": [
+     {
+      "text": "Ein Pirat"
+     },
+     {
+      "text": "Ein Bischof"
+     },
+     {
+      "text": "Zwei Musketiere",
+      "zahl": 2
+     },
+     {
+      "text": "Ein Koch"
+     },
+     {
+      "text": "Ein Froschkönig"
+     },
+     {
+      "text": "Ein Schornsteinfeger"
+     }
+    ],
+    "schilder": [
+     {
+      "was": "feder",
+      "name": "Musketier",
+      "text": "Die Feder knickt im Auto. Hut bitte auf den Schoß.",
+      "zu": 2
+     },
+     {
+      "was": "goldkugel",
+      "name": "Froschkönig",
+      "text": "Kugel liegt im Schuh. Nicht küssen, das Grün färbt ab.",
+      "zu": 4
+     },
+     {
+      "was": "loeffel",
+      "name": "Bischof",
+      "text": "Keine Suppe. Keine Soße. Kein Segen mit vollem Mund.",
+      "zu": 1
+     },
+     {
+      "was": "russ",
+      "name": "Schornsteinfeger",
+      "text": "Nicht waschen. Der Schmutz gehört dazu und bringt Glück.",
+      "zu": 5
+     },
+     {
+      "was": "augenklappe",
+      "name": "Pirat",
+      "text": "Klappe links. Wer sie rechts trägt, fällt die Treppe runter.",
+      "zu": 0
+     },
+     {
+      "was": "pulver",
+      "name": "Koch",
+      "text": "Mütze nur lüften. Sonst fällt sie zusammen wie der Auflauf.",
+      "zu": 3
+     },
+     {
+      "was": "handschuh",
+      "name": "Musketier",
+      "text": "Einer für alle. Der zweite ist seit Ostern weg.",
+      "zu": 2
+     },
+     {
+      "was": "briefmarke",
+      "name": "Briefträger",
+      "text": "Klingelt in jedem Stück zweimal. Die Tasche ist echt.",
+      "boden": true
+     }
+    ],
+    "ganz": "Eines ist übrig. Hinten steht, wer heute noch gegangen ist."
+   },
+   "funde": {}
   },
   {
    "id": "r_koffer",

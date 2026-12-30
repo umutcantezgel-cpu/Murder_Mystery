@@ -113,9 +113,10 @@ void main() {
           expect(find.text('Das Buffet hinter dicken Mauern'), findsOneWidget);
           // Wer noch nie gespielt hat, kann sofort ermitteln.
           await warten(tester, find.text('Dein erster Fall'));
-          for (final text in ['Sofort ermitteln', 'Eigenen Abend planen', 'Beitreten', 'Sammlung', 'Profil', 'Fall des Tages']) {
+          for (final text in ['Sofort ermitteln', 'Eigenen Abend planen', 'Beitreten', 'Sammlung', 'Profil']) {
             expect(find.text(text), findsOneWidget, reason: text);
           }
+          expect(find.byKey(const ValueKey('zum-kalender')), findsOneWidget);
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox.shrink());
           state.dispose();
