@@ -65,7 +65,8 @@ enum Kapitelszene {
 /// Oud, Neon und Sendehaus mit Synthbass. Auf dem Handy klingt überall die erste.
 String _schleichen(String? akte) => switch (akte) {
   _ when _handy => 'schleichen',
-  'schlosskeller' || 'gewoelbe' || 'ravensmoor' || 'zartbitter' => 'schleichen_haus',
+  'schlosskeller' || 'gewoelbe' || 'ravensmoor' => 'schleichen_haus',
+  'zartbitter' => 'schleichen_schoko',
   'siegel' => 'schleichen_sand',
   'blue_palm' || 'sendeschluss' => 'schleichen_neon',
   _ => 'schleichen',

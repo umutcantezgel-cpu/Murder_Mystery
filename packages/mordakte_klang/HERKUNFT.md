@@ -154,7 +154,8 @@ Finale: `live` (Live auf der Tannenhöhe), `ohne_schnitt` (Ohne Schnitt).
 
 Nachteinsätze (`stuecke/schleichen.dart`, alle in d, mit zweiter Spur für die
 Verfolgung): `schleichen` (Auf Socken), nur für PC und Web `schleichen_haus` (Die
-dritte Stufe knarrt), `schleichen_sand` (Barfuß im Sand), `schleichen_neon` (Hinterausgang).
+dritte Stufe knarrt), `schleichen_sand` (Barfuß im Sand), `schleichen_neon` (Hinterausgang),
+`schleichen_schoko` (Ein halbes Rezept; weit hinten summt der Nachtwächter sein Lied aus `zart_runde`).
 
 Museum am Markt, nur PC und Web (`stuecke/museum.dart`): `museum` (Guten Abend,
 Stopfpilz, F-Dur), `verhoer_museum` (Mit Zitrone. Allein., g-Moll, mit zweiter Spur).
