@@ -24830,4 +24830,21 @@ class LEn extends L {
   @override
   String get vog_tag_text =>
       'A flight across Europe. Today everyone gets the same board.';
+
+  @override
+  String get handgriff_verteilen_auftrag => 'Give everyone what is theirs.';
+
+  @override
+  String get handgriff_verteilen_hilfe =>
+      'Tap to look inside, drag to hand over. You can ask people, too.';
+
+  @override
+  String get handgriff_verteilen_falsch => 'That belongs to somebody else.';
+
+  @override
+  String get handgriff_verteilen_frage =>
+      'Who is still standing there empty-handed?';
+
+  @override
+  String get handgriff_verteilen_hat => 'Those hands are already full.';
 }

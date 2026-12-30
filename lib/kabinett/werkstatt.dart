@@ -147,6 +147,7 @@ class Werkstatt {
         'schreibprobe' => _schreibprobe(r, s, v),
         'wochenplan' => _wochenplan(r, s, v),
         'zwilling' => _zwilling(r, s, v),
+        'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
@@ -662,6 +663,28 @@ class Werkstatt {
       'anfang': _satz(r.pick(v['start']! as List), a),
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Drei bis sechs Leute, und in jeder Tasche steckt, was zu einem davon passt. Ab Stufe drei hat jemand gar keine, und niemand sagt es mehr geradeheraus.
+  Json _verteilen(Rng r, int s, Json v) {
+    final n = const [3, 4, 5, 5, 6][s], leer = s > 1, wer = ([...leute.entries]..shuffleMit(r)).take(n).toList(), ist = ([...v['wer']! as List]..shuffleMit(r)).take(n).toList(), taschen = [...v['taschen']! as List]..shuffleMit(r), dank = [...v['dank']! as List]..shuffleMit(r);
+    // Auf den mittleren Stufen reden die einen offen und die anderen in Rätseln.
+    int wie(int i) => s < 1 ? 0 : (s > 2 ? 1 : i % 2);
+    final reihe = [for (var i = leer ? 1 : 0; i < n; i++) i]..shuffleMit(r), stehen = [for (var i = 0; i < n; i++) i]..shuffleMit(r);
+    return {
+      'auftrag': _t(v['auftrag']),
+      'ort': r.pick(const ['tapete', 'holz', 'gewoelbe', 'nacht']),
+      'leute': [
+        for (final i in stehen) {'wer': wer[i].key, 'name': wer[i].value.name, 'vor': _t((ist[i] as List)[wie(i)]), 'dank': _t(leer && i == 0 ? r.pick(v['leer']! as List) : dank[i % dank.length])},
+      ],
+      'dinge': [
+        for (final (k, i) in reihe.indexed) {'bild': (taschen[k] as List)[0], 'name': _t((taschen[k] as List)[1]), 'wem': wer[i].key, 'text': _t((ist[i] as List)[2]), 'drin': (ist[i] as List)[3]},
+      ],
+      'anfang': _t(r.pick(v['start']! as List)),
+      'falsch': _t(r.pick(v['falsch']! as List)),
+      'frage': _t(r.pick(v['frage']! as List)),
+      'ende': _satz(r.pick(v['ende']! as List), {'A': wer.last.value.name}),
     };
   }
 

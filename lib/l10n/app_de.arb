@@ -16135,5 +16135,25 @@
   "ankunft_af_schild": "Abendfrieden",
   "ankunft_af_betrag": "9,90",
   "vog_tag_text": "Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.",
-  "@vog_tag_text": {"placeholders": {}}
+  "@vog_tag_text": {"placeholders": {}},
+  "handgriff_verteilen_auftrag": "Gib jedem, was ihm gehört.",
+  "@handgriff_verteilen_auftrag": {
+    "description": "Auftrag: Dinge vom Tisch nehmen und den Leuten geben, denen sie gehören"
+  },
+  "handgriff_verteilen_hilfe": "Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.",
+  "@handgriff_verteilen_hilfe": {
+    "description": "Erste Hilfe: Ding antippen öffnet es, ziehen gibt es jemandem, Personen antippen lässt sie etwas sagen"
+  },
+  "handgriff_verteilen_falsch": "Das gehört jemand anderem.",
+  "@handgriff_verteilen_falsch": {
+    "description": "Steht da, wenn man jemandem das falsche Ding gibt"
+  },
+  "handgriff_verteilen_frage": "Wer steht noch mit leeren Händen da?",
+  "@handgriff_verteilen_frage": {
+    "description": "Frage, wenn alles verteilt ist und eine Person nichts bekommen hat; man tippt sie an"
+  },
+  "handgriff_verteilen_hat": "Da ist schon etwas in der Hand.",
+  "@handgriff_verteilen_hat": {
+    "description": "Steht da, wenn man bei der letzten Frage jemanden antippt, der sein Ding schon hat"
+  }
 }
