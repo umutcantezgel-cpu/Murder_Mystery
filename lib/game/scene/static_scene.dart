@@ -7,7 +7,7 @@ import '../../stil/schonung.dart';
 import '../iso_math.dart';
 import 'becken.dart';
 import 'ding_oeffnung.dart';
-import 'ding_painter.dart' show Freibad, Museum, Schule;
+import 'ding_painter.dart' show DingPainter, Freibad, Museum, Schule;
 import 'floor_painter.dart';
 import 'haeuser.dart';
 import 'kulisse.dart';
@@ -21,6 +21,9 @@ import 'prop_painter.dart';
 import 'schatten.dart';
 import 'stadtmoebel.dart';
 import 'standbild.dart';
+import 'stempel.dart';
+import 'verteiler.dart';
+import 'vorrat.dart';
 import 'wall_painter.dart';
 import 'wasserlauf.dart';
 import 'zug.dart';
@@ -112,37 +115,56 @@ class BogenBild {
   final Image bogen;
   final Rect quelle;
 
-  const BogenBild(this.bogen, this.quelle);
+  /// Wo es in der Welt liegt, wenn das nicht der ganze Rahmen des Objekts ist.
+  final Rect? ziel;
+
+  /// Der kleine Bogen, auf dem es liegt (nur im Browser).
+  final Kleinbogen? seite;
+
+  const BogenBild(this.bogen, this.quelle, {this.ziel, this.seite});
 }
 
-/// Bodenbild eines Raums.
+/// Ein kleiner Bogen, der erst entsteht, wenn jemand ihn braucht (nur im Browser). Lange unbenutzt, macht er Platz.
+class Kleinbogen {
+  Kleinbogen(this.bild);
+  final Image bild;
+  int benutzt = 0;
+  int get punkte => bild.width * bild.height;
+}
+
+/// Bodenbild eines Raums, im Browser nur ein Quadrat davon.
 class FloorTile {
   final Rect dst;
-  Image? _image;
+  final Image? _image;
   final Picture? picture;
   final RoomDef? room;
 
-  /// Rastert den Boden erst, wenn er zum ersten Mal zu sehen ist (im Browser, siehe [Schonung]).
-  Image? Function()? _spaeter;
-  bool get wartet => _spaeter != null;
+  /// Rastert den Boden erst, wenn er gebraucht wird (im Browser, siehe [Schonung]).
+  final Ausschnitt? _spaeter;
 
-  Image? get image {
-    if (_spaeter case final backe?) {
-      _spaeter = null;
-      _image = backe();
+  /// Was er kostet, siehe [Rohbild].
+  int get kosten => _spaeter?.kosten ?? 0;
+  Rohbild? get roh => _spaeter?.roh;
+  Image? get image => _spaeter == null ? _image : _spaeter.bild;
+
+  FloorTile(this.dst, this._image, this.picture, this.room) : _spaeter = null;
+
+  FloorTile.spaet(Ausschnitt this._spaeter, this.room) : dst = _spaeter.dst, _image = null, picture = null;
+
+  void zeichne(Canvas c, Paint p) {
+    if (_spaeter case final a?) return a.zeichne(c, p);
+    if (_image case final b?) {
+      c.drawImageRect(b, Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()), dst, p);
+    } else if (picture case final bild?) {
+      c.drawPicture(bild);
     }
-    return _image;
   }
 
-  FloorTile.spaet(this.dst, this._spaeter, this.picture, this.room);
-
   void dispose() {
-    _spaeter = null;
+    _spaeter?.dispose();
     _image?.dispose();
     picture?.dispose();
   }
-
-  FloorTile(this.dst, this._image, this.picture, this.room);
 }
 
 /// Alles Statische eines Szenarios: Böden (als Bild), Wände, Türen, Props (als Picture).
@@ -157,6 +179,20 @@ class StaticScene {
   final List<StaticDrawable> doors = [];
   final List<PropDef> lightProps = [];
   final Map<Pt, StaticDrawable> propAt = {};
+
+  /// Möbel, an denen sich von selbst etwas regt, und ob ihre Reihe hier anfängt oder endet.
+  late final List<({StaticDrawable d, bool anfang, bool ende})> bewegte = [
+    for (final d in propAt.values)
+      if (DingPainter.bewegte.contains(d.prop?.gestalt))
+        () {
+          bool auch(int schritt) {
+            final n = propAt[d.east ? Pt(d.x, d.y - schritt) : Pt(d.x + schritt, d.y)];
+            return n?.prop?.gestalt == d.prop!.gestalt && n?.east == d.east;
+          }
+
+          return (d: d, anfang: !auch(-1), ende: !auch(1));
+        }(),
+  ];
 
   /// Das Möbel, auf dem jemand an dieser Stelle sitzt.
   StaticDrawable? sitzplatz(double x, double y) {
@@ -215,7 +251,8 @@ class StaticScene {
   factory StaticScene.build(ScenarioDef s, {double resolution = 1.6, double bogenAufloesung = 2.0}) {
     final pal = ScenePalette.fromTheme(s.theme);
     final scene = StaticScene._(s, pal, WallPainter(pal, wetter: s.theme.weather, schnee: s.theme.verschneit, kulisse: s.theme.backdrop), PropPainter(pal, weather: s.theme.weather, schnee: s.theme.verschneit, kulisse: s.theme.backdrop));
-    scene._build(resolution);
+    // Im Browser liegen die Böden im Raster der Stücke des Standbilds und nie feiner: Das spart Speicher und Glättung.
+    scene._build(Schonung.an && bogenAufloesung > 0 ? math.min(resolution, bogenAufloesung) : resolution);
     scene._bogenRes = bogenAufloesung;
     if (bogenAufloesung > 0 && !Schonung.an) scene._backeBoegen(bogenAufloesung);
     return scene;
@@ -872,11 +909,19 @@ class StaticScene {
     final w => tief ? 'tief:${w.niedrig().bildSchluessel}' : w.bildSchluessel,
   };
 
+  /// Mehr als 128 MB sollen auf kleinen Bögen nicht liegen: Ist der Speicher der Grafikkarte voll, wirft der Browser
+  /// Fertiges weg und malt es beim nächsten Blick auf einmal neu.
+  static const _bogenGrenze = 32000000;
+  final List<Kleinbogen> _kleine = [];
+
+  /// Zählt die Bilder des Spiels, damit Unbenutztes zu erkennen ist.
+  int runde = 0;
+
   /// [d] wird gerade gemalt und wäre als Bild schneller. `false`, wenn es keins braucht oder
   /// gleich eins bekommt.
   bool wuensche(StaticDrawable d, {required bool tief}) {
     if ((tief ? d.lowPicture : d.picture) == null) return false;
-    if ((d.door?.locked ?? false) || boegen.length >= 48 || d.bounds.longestSide * _bogenRes > 1000) return false;
+    if ((d.haus?.rahmen ?? d.bounds).longestSide * _bogenRes > (d.haus == null ? 1000 : 2000)) return false;
     if (_jeSchluessel[_bildSchluessel(d, tief)] case final b?) {
       tief ? d.lowBild = b : d.bild = b;
       return false;
@@ -886,36 +931,204 @@ class StaticScene {
   }
 
   /// Rastert das nächste Stück Umgebung oder Boden, das in [feld] noch fehlt.
-  Image? naechsterGrund(Rect feld) {
+  Rohbild? naechsterGrund(Rect feld) {
     for (final s in kulisse?.stuecke ?? const <KulissenStueck>[]) {
-      if (s.wartet && s.dst.overlaps(feld)) return s.bild;
+      if (!s.dst.overlaps(feld)) continue;
+      for (final t in s.fehlende(feld)) {
+        if (t.roh case final roh?) return roh;
+      }
     }
     for (final f in floors) {
-      if (f.wartet && f.dst.overlaps(feld)) return f.image;
+      if (!f.dst.overlaps(feld)) continue;
+      if (f.roh case final roh?) return roh;
     }
     return null;
   }
 
-  /// Hat [d] sein Bild schon? Sonst wünscht es sich eines.
-  bool bebildert(StaticDrawable d) {
-    final tief = d.lowPicture != null && d.cut > 0.01;
-    return (tief ? d.lowBild : d.bild) != null || !wuensche(d, tief: tief);
+  /// Hat [d] sein Bild schon? Sonst wünscht es sich eines. Mit [anders] geht es um das Bild, das es als Nächstes braucht,
+  /// wenn es sich absenkt oder wieder aufrichtet.
+  bool bebildert(StaticDrawable d, {bool anders = false}) {
+    final tief = (d.lowPicture != null && d.cut > 0.01) != anders;
+    final b = tief ? d.lowBild : d.bild;
+    if (b == null) return !wuensche(d, tief: tief);
+    b.seite?.benutzt = runde;
+    return true;
   }
 
-  /// Erfüllt so viele Wünsche, wie auf einen kleinen Bogen passen, und gibt ihn zurück.
-  Image? erfuelleWuensche() {
-    if (_wuensche.isEmpty) return null;
-    final vorher = boegen.length;
-    _backeBoegen(_bogenRes, [..._wuensche]);
-    return boegen.length > vorher ? boegen.last : null;
+  /// Erfüllt die ältesten Wünsche, höchstens einen [Vorrat.happen] auf einmal, und gibt das neue Bild zurück.
+  Rohbild? erfuelleWuensche() {
+    while (_wuensche.isNotEmpty) {
+      final (d, tief) = _wuensche.first;
+      final Rohbild? roh;
+      if (d.haus case final haus?) {
+        roh = _backeHaus(haus, tief);
+        _wuensche.removeWhere((w) => w.$1.haus == haus && w.$2 == tief);
+      } else {
+        roh = _backeWuensche();
+      }
+      if (roh == null) continue;
+      _raeumeBoegen();
+      return roh;
+    }
+    return null;
   }
 
-  /// Rastert alle Pictures auf gemeinsame Bildbögen (Regalpackung), mit [nur] allein diese auf einen.
-  void _backeBoegen(double res, [List<(StaticDrawable, bool)>? nur]) {
+  Kleinbogen _merkeBogen(Image bild) {
+    boegen.add(bild);
+    final k = Kleinbogen(bild)..benutzt = runde;
+    _kleine.add(k);
+    return k;
+  }
+
+  /// Wirft weg, was am längsten niemand gebraucht hat.
+  void _raeumeBoegen() {
+    var punkte = _kleine.fold(0, (s, k) => s + k.punkte);
+    if (punkte <= _bogenGrenze) return;
+    for (final k in [..._kleine]..sort((a, b) => a.benutzt.compareTo(b.benutzt))) {
+      if (punkte <= _bogenGrenze * 0.9 || runde - k.benutzt < 120) return;
+      punkte -= k.punkte;
+      _kleine.remove(k);
+      boegen.remove(k.bild);
+      gezeichnet.remove(k.bild);
+      _jeSchluessel.removeWhere((_, b) => b.seite == k);
+      for (final d in drawables) {
+        if (d.bild?.seite == k) d.bild = null;
+        if (d.lowBild?.seite == k) d.lowBild = null;
+      }
+      k.bild.dispose();
+    }
+  }
+
+  /// Ein ganzes Haus wird ein Bild, seine Streifen sind Ausschnitte davon.
+  Rohbild? _backeHaus(Hausbild haus, bool tief) {
+    // Im selben Raster wie die Stücke des Standbilds: So kommt das Bild dort unverwischt an.
+    final res = _bogenRes, r = tief ? haus.rahmenTief : haus.rahmen;
+    final x = (r.left * res).floorToDouble() - 1, y = (r.top * res).floorToDouble() - 1;
+    var kosten = 0;
+    final bild = _rastere((r.right * res - x).ceil() + 1, (r.bottom * res - y).ceil() + 1, (c) {
+      c
+        ..translate(-x, -y)
+        ..scale(res);
+      tief ? haus.maleGrundriss(c) : haus.male(c);
+    }, (bytes) => kosten = bytes);
+    if (bild == null) return null;
+    final seite = _merkeBogen(bild);
+    for (final d in drawables) {
+      if (d.haus != haus) continue;
+      final z = d.bounds.intersect(r);
+      final b = BogenBild(bild, Rect.fromLTRB(z.left * res - x, z.top * res - y, z.right * res - x, z.bottom * res - y), ziel: z, seite: seite);
+      tief ? d.lowBild = b : d.bild = b;
+    }
+    return (bild: bild, kosten: kosten);
+  }
+
+  Rohbild? _backeWuensche() {
     const luft = 2;
-    // Einzelne Bögen bleiben klein: Jeder entsteht mitten im Spiel in einem einzigen Bild.
-    final gross = nur?.any((w) => w.$1.bounds.longestSide * res > 512 - 2 * luft - 1) ?? true;
-    final seite = nur == null ? 2048 : gross ? 1024 : 512;
+    final res = _bogenRes, dran = <({StaticDrawable d, bool tief, String? schluessel, int w, int h})>[];
+    final dabei = <String>{};
+    var kosten = 0;
+    for (final (d, tief) in _wuensche) {
+      if (d.haus != null) continue;
+      final schluessel = _bildSchluessel(d, tief);
+      if (schluessel != null && dabei.contains(schluessel)) continue;
+      final teuer = (tief ? d.lowPicture : d.picture)!.approximateBytesUsed;
+      if (dran.isNotEmpty && kosten + teuer > Vorrat.happen) continue;
+      kosten += teuer;
+      if (schluessel != null) dabei.add(schluessel);
+      dran.add((d: d, tief: tief, schluessel: schluessel, w: (d.bounds.width * res).ceil() + 1, h: (d.bounds.height * res).ceil() + 1));
+      if (dran.length == 24) break;
+    }
+    dran.sort((a, b) => b.h.compareTo(a.h));
+    // Wenige feste Breiten: Eine neue legt je nach Browser die ganze Zeichenfläche neu an.
+    List<Offset>? orte;
+    var seite = 64;
+    while (orte == null && seite < 1024) {
+      seite *= 2;
+      while (true) {
+        orte = _packe([for (final a in dran) (a.w + luft, a.h + luft)], seite - luft, luft.toDouble());
+        if (orte != null || seite < 1024 || dran.length == 1) break;
+        dran.removeLast();
+      }
+    }
+    var hoch = 0;
+    for (final (i, a) in dran.indexed) {
+      if (orte != null) hoch = math.max(hoch, (orte[i].dy + a.h + luft).ceil());
+    }
+    hoch = (hoch / 64).ceil() * 64;
+    // Im selben Raster wie die Stücke des Standbilds, siehe oben.
+    final ziele = [
+      if (orte != null)
+        for (final (i, a) in dran.indexed)
+          Rect.fromLTWH(orte[i].dx + a.d.bounds.left * res % 1, orte[i].dy + a.d.bounds.top * res % 1, a.d.bounds.width * res, a.d.bounds.height * res),
+    ];
+    final bild = orte == null
+        ? null
+        : _rastere(seite, hoch, (c) {
+            for (final (i, a) in dran.indexed) {
+              c
+                ..save()
+                ..clipRect(ziele[i])
+                ..translate(ziele[i].left, ziele[i].top)
+                ..scale(res)
+                ..translate(-a.d.bounds.left, -a.d.bounds.top)
+                ..drawPicture((a.tief ? a.d.lowPicture : a.d.picture)!)
+                ..restore();
+            }
+          });
+    final bogen = bild == null ? null : _merkeBogen(bild);
+    for (final (i, a) in dran.indexed) {
+      _wuensche.remove((a.d, a.tief));
+      if (bild == null) continue;
+      final b = BogenBild(bild, ziele[i], seite: bogen);
+      a.tief ? a.d.lowBild = b : a.d.bild = b;
+      if (a.schluessel case final s?) {
+        _jeSchluessel[s] = b;
+        _wuensche.removeWhere((w) {
+          final (d, tief) = w;
+          if (d.haus != null || _bildSchluessel(d, tief) != s) return false;
+          tief ? d.lowBild = b : d.bild = b;
+          return true;
+        });
+      }
+    }
+    return bild == null ? null : (bild: bild, kosten: kosten);
+  }
+
+  /// Regalpackung: linke obere Ecken in der gegebenen Reihenfolge oder `null`, wenn es nicht passt.
+  static List<Offset>? _packe(List<(int, int)> teile, int seite, double luft) {
+    var x = 0, y = 0, zeile = 0;
+    final orte = <Offset>[];
+    for (final (w, h) in teile) {
+      if (x + w > seite) {
+        x = 0;
+        y += zeile;
+        zeile = 0;
+      }
+      if (w > seite || y + h > seite) return null;
+      orte.add(Offset(x + luft, y + luft));
+      x += w;
+      zeile = math.max(zeile, h);
+    }
+    return orte;
+  }
+
+  Image? _rastere(int breite, int hoehe, void Function(Canvas c) male, [void Function(int bytes)? groesse]) {
+    final rec = PictureRecorder();
+    male(Canvas(rec));
+    final pic = rec.endRecording();
+    groesse?.call(pic.approximateBytesUsed);
+    try {
+      return pic.toImageSync(breite, hoehe);
+    } catch (_) {
+      return null; // Ohne Bild zeichnet die Szene die Pictures direkt.
+    } finally {
+      pic.dispose();
+    }
+  }
+
+  /// Rastert alle Pictures auf gemeinsame Bildbögen (Regalpackung).
+  void _backeBoegen(double res) {
+    const luft = 2, seite = 2048;
     final auftraege = <({Picture bild, Rect rahmen, int w, int h, List<void Function(BogenBild)> ziele})>[];
     final jeSchluessel = <String, List<void Function(BogenBild)>>{};
     void vormerken(Picture? p, Rect rahmen, void Function(BogenBild) ziel, [String? schluessel]) {
@@ -930,15 +1143,7 @@ class StaticScene {
       auftraege.add((bild: p, rahmen: rahmen, w: (rahmen.width * res).ceil() + 1, h: (rahmen.height * res).ceil() + 1, ziele: ziele));
     }
 
-    for (final (d, tief) in nur ?? const <(StaticDrawable, bool)>[]) {
-      final schluessel = _bildSchluessel(d, tief);
-      vormerken(tief ? d.lowPicture : d.picture, d.bounds, (b) {
-        tief ? d.lowBild = b : d.bild = b;
-        if (schluessel != null) _jeSchluessel[schluessel] = b;
-        _wuensche.remove((d, tief));
-      }, schluessel);
-    }
-    for (final d in nur == null ? drawables : const <StaticDrawable>[]) {
+    for (final d in drawables) {
       // Verschlossene Türen zeichnen sich beim Öffnen neu und bleiben Pictures.
       if ((d.door?.locked ?? false) || d.haus != null) continue;
       vormerken(d.picture, d.bounds, (b) => d.bild = b, _bildSchluessel(d, false));
@@ -961,9 +1166,7 @@ class StaticScene {
           zeile = 0;
         }
         if (y + a.h + luft > seite && fertig.isNotEmpty) break;
-        // Im selben Raster wie die Stücke des Standbilds: So kommt das Bild dort unverwischt an.
-        final rx = nur == null ? 0.0 : a.rahmen.left * res % 1, ry = nur == null ? 0.0 : a.rahmen.top * res % 1;
-        final ziel = Rect.fromLTWH(x + rx, y + ry, a.rahmen.width * res, a.rahmen.height * res);
+        final ziel = Rect.fromLTWH(x.toDouble(), y.toDouble(), a.rahmen.width * res, a.rahmen.height * res);
         c.save();
         c.clipRect(ziel);
         c.translate(ziel.left, ziel.top);
@@ -978,8 +1181,7 @@ class StaticScene {
       }
       final pic = rec.endRecording();
       try {
-        // Gleiche Maße im Browser: Eine neue Größe legt dort die ganze Zeichenfläche neu an.
-        final bogen = pic.toImageSync(seite, nur == null ? math.max(1, hoehe) : seite);
+        final bogen = pic.toImageSync(seite, math.max(1, hoehe));
         boegen.add(bogen);
         for (final (ziele, quelle) in fertig) {
           final b = BogenBild(bogen, quelle);
@@ -992,7 +1194,6 @@ class StaticScene {
       } finally {
         pic.dispose();
       }
-      if (nur != null) return;
     }
   }
 
@@ -1054,7 +1255,7 @@ class StaticScene {
         g.tiles.add(Pt(x, y));
       }
     }
-    final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop, wetter: scenario.theme.weather, schnee: scenario.theme.verschneit);
+    final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop, wetter: scenario.theme.weather, schnee: scenario.theme.verschneit, stempel: Stempelkasten(resolution * 2));
     final propMap = {for (final p in map.props) Pt(p.x, p.y): p};
     teppiche = [
       // Nur Stücke derselben Farbe werden ein großer Teppich.
@@ -1079,12 +1280,16 @@ class StaticScene {
       }
       final bounds = Rect.fromLTRB(l, t, r, b).inflate(28);
       final rec = PictureRecorder();
-      final c = Canvas(rec);
+      // Im Browser viele kleine Bilder, und nur dort, wo wirklich Boden liegt.
+      final v = Schonung.an ? Verteiler(Rect.fromLTRB((l / 256).floor() * 256 - 256, (t / 256).floor() * 256 - 256, r + 28, b + 28)) : null;
+      final c = v ?? Canvas(rec);
       var res = resolution;
       final maxDim = math.max(bounds.width, bounds.height) * res;
       if (maxDim > 4096) res *= 4096 / maxDim;
-      c.scale(res);
-      c.translate(-bounds.left, -bounds.top);
+      if (v == null) {
+        c.scale(res);
+        c.translate(-bounds.left, -bounds.top);
+      }
       c.save();
       Iso.applyGround(c);
       painter.paintGroup(c, g, props: propMap, isWall: _isWall);
@@ -1110,6 +1315,10 @@ class StaticScene {
       }
       c.restore();
       _spiegelungen(c, g, tileSet);
+      if (v != null) {
+        floors.addAll([for (final a in v.fertig().ausschnitte(res, hoechstens: 256)) FloorTile.spaet(a, g.room)]);
+        continue;
+      }
       final pic = rec.endRecording();
       Image? backe() {
         try {
@@ -1119,14 +1328,6 @@ class StaticScene {
         }
       }
 
-      if (Schonung.an) {
-        floors.add(FloorTile.spaet(bounds, () {
-          final bild = backe();
-          pic.dispose();
-          return bild;
-        }, null, g.room));
-        continue;
-      }
       final img = backe();
       if (img != null) {
         pic.dispose();
@@ -1142,6 +1343,7 @@ class StaticScene {
         floors.add(FloorTile(bounds, null, rec2.endRecording(), g.room));
       }
     }
+    painter.stempel.dispose();
   }
 
   /// Nasser Boden im Regen und fest gewordene Schokolade: Hauswände, Fenster und Leuchtendes spiegeln sich.
@@ -1202,6 +1404,7 @@ class StaticScene {
       final info = d.door!;
       if (!info.locked) continue;
       final isOpen = _openDoors.contains(Pt(d.x, d.y));
+      d.bild = d.lowBild = null;
       d.picture?.dispose();
       d.picture = _record(d.bounds, (c) => wallPainter.paintDoor(c, info, open: isOpen));
       if (d.lowPicture != null) {

@@ -151,6 +151,10 @@ class PropPainter {
   /// [rueck]: Sitzmöbel von hinten, die Lehne zum Betrachter (Blick nach
   /// Norden, mit [east] nach Westen). [offen]: Unterlage für ein geöffnetes
   /// Möbel (`DingOeffnung`), ohne das, was auf dem Deckel steht.
+  /// Siehe [DingPainter.bewegt].
+  void paintBewegt(Canvas c, PropDef p, double t, {bool east = false, bool anfang = true, bool ende = true}) =>
+      _dinge.bewegt(IsoPen(c, p.x.toDouble(), p.y.toDouble(), east: east), p, t, anfang: anfang, ende: ende);
+
   void paint(Canvas c, PropDef p, {bool east = false, bool rueck = false, Anschluss reihe = Anschluss.allein, bool offen = false}) {
     final pen = IsoPen(c, p.x.toDouble(), p.y.toDouble(), east: east)..maserung = _holz.contains(p.type);
     final custom = parseHex(p.color);

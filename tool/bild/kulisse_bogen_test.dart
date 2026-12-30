@@ -39,12 +39,7 @@ void main() {
       k?.zeichne(c, welt);
       final p = Paint()..filterQuality = FilterQuality.medium;
       for (final f in scene.floors) {
-        final img = f.image;
-        if (img != null) {
-          c.drawImageRect(img, Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()), f.dst, p);
-        } else if (f.picture != null) {
-          c.drawPicture(f.picture!);
-        }
+        f.zeichne(c, p);
       }
       final ds = [...scene.drawables]..sort((a, b) => a.depth.compareTo(b.depth));
       for (final dr in ds) {

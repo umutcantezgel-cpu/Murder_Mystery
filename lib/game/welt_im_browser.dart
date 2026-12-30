@@ -76,6 +76,7 @@ extension _ImBrowser on MordakteGame {
       canvas.drawImageRect(bild, Rect.fromLTWH(0, 0, bild.width.toDouble(), bild.height.toDouble()), view.topLeft & const Size(0.5, 0.5), Paint()..filterQuality = FilterQuality.low);
     }
 
+    scene.runde++;
     sb.beginne(view.inflate(2));
     final amBoden = [..._bodenFelder(scene, cv, ruht: true)];
     void gleicheAb({int? hoechstens}) {
@@ -96,6 +97,7 @@ extension _ImBrowser on MordakteGame {
         jetzt: _time,
         anlauf: hoechstens != null,
         hoechstens: hoechstens ?? 0,
+        takt: SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds,
       );
     }
 
@@ -104,33 +106,31 @@ extension _ImBrowser on MordakteGame {
       if (darf) {
         _anlauf.unterwegs(_time);
         final vorarbeit = _anlauf.vorarbeit ??= _vorarbeit(scene, view, (c) => male(c, view, scene.drawables, leben: false)).iterator;
-        while (_anlauf.unfertig.length < _anlauf.menge) {
+        for (var rest = _anlauf.kraft; rest > 0;) {
           if (!vorarbeit.moveNext()) {
             _anlauf.vorbereitet = true;
             break;
           }
           // Was eine andere Seite schon gezeichnet hat, ist da.
-          if (vorarbeit.current case final bild? when !scene.gezeichnet.contains(bild)) _anlauf.unfertig.add(bild);
+          final (:bild, :kosten) = vorarbeit.current;
+          if (scene.gezeichnet.contains(bild)) continue;
+          _anlauf.nimm(bild);
+          rest -= kosten + 500;
         }
-        _anlauf.neu += _anlauf.unfertig.length;
-        if (_anlauf.vorbereitet && _anlauf.neu < 8) _anlauf.menge = math.max(_anlauf.menge, 12);
+        if (_anlauf.vorbereitet && _anlauf.neu < 40) _anlauf.kraft = math.max(_anlauf.kraft, 120000);
       }
       _anlauf.unfertig.forEach(vorzeichnen);
       final gemalt = sb.gemalt;
-      gleicheAb(hoechstens: darf && _anlauf.vorbereitet ? _anlauf.menge * 2 : 0);
+      gleicheAb(hoechstens: darf && _anlauf.vorbereitet ? (_anlauf.kraft / 6000).ceil() : 0);
       sb.zeichne(canvas);
       // Erst wenn auch die letzten Stücke wirklich gezeichnet sind, geht der Vorhang auf.
-      if (darf && sb.fehlen == 0 && sb.gemalt == gemalt) _bereitFuer = sb;
+      if (darf && _anlauf.allein && sb.fehlen == 0 && sb.gemalt == gemalt) _bereitFuer = sb;
       return false;
     }
 
-    if (_time - _wuenscheErfuellt > 0.25 || _time < _wuenscheErfuellt) {
-      _wuenscheErfuellt = _time;
-      _neuerBogen = scene.erfuelleWuensche() == null ? 0 : 4;
-    }
-    if (_neuerBogen-- > 0) vorzeichnen(scene.boegen.last);
+    _anlauf.vorrat = sb.vorrat..ohneMeldung = !_anlauf._lauscht;
     gleicheAb();
-    vorzeichnen(sb.vorrat);
+    sb.vorrat.bilder.forEach(vorzeichnen);
     _standfelder.beginne(_anlauf.zeichnet, geht: _unterwegs);
 
     // Erst alle, die nur dastehen, dann darüber die Stellen, an denen jemand geht: Die malen alles selbst.
@@ -215,14 +215,13 @@ extension _ImBrowser on MordakteGame {
 
   /// Alles, woraus die Stücke im Bild bestehen, einzeln und nacheinander: Umgebung, Böden,
   /// Sonne, dann Wände und Möbel auf kleinen Bögen.
-  Iterable<Image?> _vorarbeit(StaticScene scene, Rect view, void Function(Canvas c) male) sync* {
-    for (final s in scene.kulisse?.stuecke ?? const <KulissenStueck>[]) {
-      if (s.dst.overlaps(view)) yield s.bild;
+  Iterable<Rohbild> _vorarbeit(StaticScene scene, Rect view, void Function(Canvas c) male) sync* {
+    for (var roh = scene.naechsterGrund(view); roh != null; roh = scene.naechsterGrund(view)) {
+      yield roh;
     }
-    for (final f in scene.floors) {
-      if (f.dst.overlaps(view)) yield f.image;
+    for (final bild in _sonne?.bilder ?? const <Image?>[]) {
+      if (bild != null) yield (bild: bild, kosten: Vorrat.happen);
     }
-    yield* _sonne?.bilder ?? const [];
     // Einmal ins Leere gemalt, sagt die Szene, welche Bilder sie braucht.
     final probe = PictureRecorder();
     male(Canvas(probe));
@@ -377,28 +376,34 @@ typedef _Nachtlicht = ({LightMode mode, double darkness, List<SceneLight> lights
 /// Der Takt, in dem ein Ort entsteht: Der nächste Schritt kommt erst, wenn das Bild mit dem
 /// letzten wirklich gezeichnet ist. Ein schneller Rechner bekommt bald mehr auf einmal.
 class Anlauf {
-  /// So viele Schritte passen gerade in ein Bild.
-  int menge = 1;
+  /// So viel passt gerade in ein Bild (in Bytes, siehe [Rohbild]).
+  double kraft = 30000;
 
   /// Bilder, aus denen die Stücke bestehen, und ob alle da sind.
-  Iterator<Image?>? vorarbeit;
+  Iterator<Rohbild>? vorarbeit;
   bool vorbereitet = false;
 
   /// So viele davon waren neu. Kommt der Ort (fast) fertig aus dem [Ortslager], sind die Stücke schnell gelegt, und
   /// jeder Schritt weniger spart eine Zehntelsekunde: Öfter meldet sich der Browser nicht.
   int neu = 0;
 
-  /// Bilder des laufenden Schritts. Sie werden gezeichnet, bis der Schritt bestätigt ist: Unter
+  /// Die Schritte, die unterwegs sind, und ihre Bilder. Sie werden gezeichnet, bis der Schritt bestätigt ist: Unter
   /// Last lässt der Browser einzelne Bilder aus.
-  final List<Image> unfertig = [];
+  final List<({int seit, double um, List<Image> bilder})> _schritte = [];
+  Iterable<Image> get unfertig => _schritte.expand((s) => s.bilder);
+
+  /// Der Browser sagt nur etwa zehnmal in der Sekunde, was fertig ist. Wartet jeder Schritt darauf, steht der
+  /// Zeichenfaden mehr als die Hälfte der Zeit still. Deshalb liegt ein zweiter schon bereit, außer davor liest jemand.
+  int get _zugleich => sanft ? 1 : 2;
 
   Standbild? _fuer;
-  int? _seit;
-  double _losgeschickt = 0;
   bool _lauscht = false;
 
-  /// Ein Schritt ist unterwegs, seine Meldung steht noch aus.
-  bool get offen => _seit != null;
+  /// Es ist genug unterwegs, die Meldung steht noch aus.
+  bool get offen => _schritte.length >= _zugleich;
+
+  /// Außer dem letzten Schritt ist nichts mehr unterwegs.
+  bool get allein => _schritte.length <= 1;
 
   /// Ruft, sobald der nächste Schritt an der Reihe ist.
   VoidCallback? weiter;
@@ -410,31 +415,43 @@ class Anlauf {
     an ? SchedulerBinding.instance.addTimingsCallback(_fertig) : SchedulerBinding.instance.removeTimingsCallback(_fertig);
   }
 
-  /// Ist das letzte Bild da? Bleibt die Meldung aus, geht es nach drei Sekunden trotzdem weiter.
+  /// Darf der nächste Schritt los? Bleibt die Meldung aus, geht es nach drei Sekunden trotzdem weiter.
   bool darf(Standbild sb, double zeit) {
     if (!identical(sb, _fuer)) {
       _fuer = sb;
-      _seit = vorarbeit = null;
+      vorarbeit = null;
       vorbereitet = false;
       neu = 0;
-      unfertig.clear();
+      _schritte.clear();
     }
-    if (_seit != null && (zeit - _losgeschickt).abs() < 3) return false;
-    sb.scene.gezeichnet.addAll(unfertig);
-    unfertig.clear();
-    return true;
+    if (_schritte.isNotEmpty && (!_lauscht || (zeit - _schritte.first.um).abs() >= 3)) _bestaetigt();
+    return !offen;
   }
 
+  void _bestaetigt() => _fuer?.scene.gezeichnet.addAll(_schritte.removeAt(0).bilder);
+
   void unterwegs(double zeit) {
-    _losgeschickt = zeit;
-    _seit = _lauscht ? SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds : null;
+    _schritte.add((seit: _lauscht ? SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds : 0, um: zeit, bilder: []));
+    if (!_lauscht) kraft = 1e6; // Ohne Fenster (Tests) meldet niemand etwas.
+  }
+
+  /// Dieses Bild entsteht mit dem Schritt, der gerade losgeht.
+  void nimm(Image bild) {
+    neu++;
+    _schritte.last.bilder.add(bild);
   }
 
   /// So viele Millisekunden zeichnet der Browser zurzeit an einem Bild.
   double zeichnet = 0;
 
+  /// Was auf Vorrat unterwegs ist und auf die Meldung wartet.
+  Vorrat? vorrat;
+
   /// Ein Schritt soll kaum auffallen: Davor liest jemand, und Text und Gesichter teilen sich denselben Zeichenfaden.
   bool sanft = false;
+
+  /// So lange dauert ein Bild, in dem nichts Neues entsteht (in Millisekunden).
+  double _grund = 12;
 
   int? _laeuftSeit, _vorher;
 
@@ -449,25 +466,41 @@ class Anlauf {
     }
   }
 
+  /// Wann das letzte Bild fertig war (in Mikrosekunden).
+  int _zuletztFertig = 0;
+
   void _fertig(List<FrameTiming> zeiten) {
+    final dauer = <double>[];
     for (final z in zeiten) {
-      zeichnet += (z.rasterDuration.inMicroseconds / 1000 - zeichnet) * 0.2;
+      // Das nächste Bild wartet oft schon, während dieses noch entsteht. Die Wartezeit zählt nicht.
+      final ende = z.timestampInMicroseconds(FramePhase.rasterFinish);
+      final ms = math.min(z.rasterDuration.inMicroseconds, math.max(0, ende - _zuletztFertig)) / 1000;
+      _zuletztFertig = ende;
+      dauer.add(ms);
+      zeichnet += (ms - zeichnet) * 0.2;
+      vorrat?.gezeichnet(z.timestampInMicroseconds(FramePhase.buildStart), ms);
       if (_laeuftSeit case final seit? when z.timestampInMicroseconds(FramePhase.buildStart) >= seit) {
         final fertig = z.timestampInMicroseconds(FramePhase.rasterFinish);
         if (_vorher case final vorher?) Bildwaage.da.bild((fertig - vorher) / 1e6);
         _vorher = fertig;
       }
     }
-    final seit = _seit;
-    if (seit == null) return;
-    for (final z in zeiten) {
-      if (z.timestampInMicroseconds(FramePhase.buildStart) < seit) continue;
-      final ms = (z.timestampInMicroseconds(FramePhase.rasterFinish) - z.timestampInMicroseconds(FramePhase.buildStart)) / 1000;
-      final (kurz, lang) = sanft ? (14, 30) : (45, 120);
-      menge = ms > lang * 2 ? 1 : (ms < kurz ? menge * 2 : ms > lang ? menge ~/ 2 : menge).clamp(1, 48);
-      _seit = null;
-      weiter?.call();
-      return;
+    if (_schritte.isEmpty) return;
+    var gemeldet = false;
+    for (final (i, z) in zeiten.indexed) {
+      final gebaut = z.timestampInMicroseconds(FramePhase.buildStart), ms = dauer[i];
+      if (_schritte.isEmpty || gebaut < _schritte.first.seit) {
+        _grund += (ms - _grund) * (ms < _grund ? 0.5 : 0.03);
+        continue;
+      }
+      // Ließ der Browser das Bild eines Schritts aus, brachte erst ein späteres seine Stücke mit.
+      while (_schritte.isNotEmpty && gebaut >= _schritte.first.seit) {
+        _bestaetigt();
+        gemeldet = true;
+      }
+      // Was das Bild ohnehin kostet, zählt nicht: Sonst schrumpft jeder Schritt auf einem langsamen Rechner bis auf nichts.
+      kraft = (kraft * ((sanft ? 26 : 95) / math.max(ms - _grund, 1)).clamp(0.3, 2.0)).clamp(Vorrat.happen / 2, 1e6);
     }
+    if (gemeldet) weiter?.call();
   }
 }

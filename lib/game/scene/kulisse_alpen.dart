@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' show Rng;
 import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'palette.dart';
+import 'verteiler.dart';
 
 /// Die Alpen um den stehenden Zug (Kulisse `gleis`): Im Westen und Norden
 /// steigt der Berg auf, die Gleise kommen aus zwei Tunneln.
@@ -67,10 +68,12 @@ class Alpen {
     return Rect.fromLTRB(Iso.sx(-r, h + r) - 8, Iso.sy(-r, -r) - 6.5 * Iso.unitZ, Iso.sx(w + r, -r) + 8, Iso.sy(-r + 9, h + r) + 8);
   }();
 
-  late final Vertices _netz = () {
+  /// In Blöcken von hinten nach vorn: So bekommt jedes kleine Bild nur den Teil des Bergs, den es zeigt.
+  late final List<(Rect, Vertices)> _netz = () {
     const n = 0.4;
     final r = reichweite - 0.6;
-    final pos = <double>[], farben = <int>[];
+    const seite = 6;
+    final bloecke = <(int, int), (List<double>, List<int>)>{};
     final hoehen = <(int, int), double>{};
     double ho(int i, int j) => hoehen[(i, j)] ??= hoehe(i * n, j * n);
 
@@ -96,6 +99,7 @@ class Alpen {
         if (j >= j1) continue;
         final a = ho(i, j), b = ho(i + 1, j), d = ho(i + 1, j + 1), e = ho(i, j + 1);
         if (a + b + d + e == 0) continue;
+        final (pos, farben) = bloecke[((i / seite).floor(), (j / seite).floor())] ??= ([], []);
         void dreieck(List<(int, int, double)> ecken, double dx, double dy) {
           final f = flaeche((i + 0.5) * n, (j + 0.5) * n, dx / n, dy / n, (a + d) / 2);
           for (final (k, l, z) in ecken) {
@@ -112,18 +116,36 @@ class Alpen {
         dreieck([(i, j, a), (i + 1, j + 1, d), (i, j + 1, e)], d - e, e - a);
       }
     }
-    return Vertices.raw(VertexMode.triangles, Float32List.fromList(pos), colors: Int32List.fromList(farben));
+    final folge = bloecke.keys.toList()..sort((a, b) => a.$1 + a.$2 != b.$1 + b.$2 ? (a.$1 + a.$2).compareTo(b.$1 + b.$2) : a.$1.compareTo(b.$1));
+    return [
+      for (final k in folge)
+        if (bloecke[k]! case (final pos, final farben)) (_rahmen(pos), Vertices.raw(VertexMode.triangles, Float32List.fromList(pos), colors: Int32List.fromList(farben))),
+    ];
   }();
+
+  static Rect _rahmen(List<double> pos) {
+    var r = Rect.fromLTWH(pos[0], pos[1], 0, 0);
+    for (var i = 2; i < pos.length; i += 2) {
+      r = r.expandToInclude(Rect.fromLTWH(pos[i], pos[i + 1], 0, 0));
+    }
+    return r;
+  }
 
   /// Zeichnet Berg und Tunnel in Bildkoordinaten.
   void male(Canvas c) {
-    c.drawVertices(_netz, BlendMode.dst, Paint());
+    for (final (feld, netz) in _netz) {
+      Verteiler.inGrenzen(c, feld, () => c.drawVertices(netz, BlendMode.dst, Paint()));
+    }
     for (final yc in tunnel) {
       _tunnel(c, yc);
     }
   }
 
-  void dispose() => _netz.dispose();
+  void dispose() {
+    for (final (_, netz) in _netz) {
+      netz.dispose();
+    }
+  }
 
   /// Gemauerter Tunnelmund, nach Osten offen. [yc] ist die Mitte des Gleises.
   void _tunnel(Canvas c, double yc) {

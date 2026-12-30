@@ -14,6 +14,11 @@ bewacht von Skias Sperren (SkMutex, darunter SkSemaphore). Ist eine Sperre beset
 Bau mit „Wasm Workers“ ist das eine leere Attrappe: Der zweite Faden wartet nicht, sondern geht einfach mit hinein. Dann
 fehlen auf dem Bildschirm einzelne Buchstaben oder sie sind zerfranst („BEARB ITEN“), und die Listen im Speicher können
 kaputtgehen. [sperren] ersetzt SkSemaphore::wait und SkSemaphore::signal durch eine Fassung, die wirklich wartet.
+
+Drittens hebt Skia fertige Bilder nur bis 256 MB auf. Was darüber hinausgeht, wirft es weg und malt es beim nächsten Blick
+auf einmal neu: Beim Gang durch die Altstadt stand das Bild deshalb immer wieder bis zu zwei Sekunden. [bildspeicher] hebt
+die Grenze auf 768 MB: In voller Schärfe braucht die Altstadt auf einem großen Bildschirm rund 600. Belegt wird nur, was ein Ort braucht. Flutters eigener Weg dahin („Skia.setResourceCacheMaxBytes“)
+taugt hier nicht: Er greift aus dem Hauptfaden in den Speicher des Zeichenfadens und stürzt bei jeder neuen Zeichenfläche ab.
 """
 import pathlib
 import re
@@ -89,6 +94,18 @@ def sperren(wasm: bytes) -> tuple[bytes, dict[str, int]]:
     return b''.join(aus), gefunden
 
 
+# In GrDirectContext::init(): fBudgetedBytes = 0, dann fMaxBytes = 256 MB.
+_GRENZE = bytes.fromhex('420037024c' '2001' '41808080')
+_GRENZE_ALT, _GRENZE_NEU = _GRENZE + bytes.fromhex('8001' '360248'), _GRENZE + bytes.fromhex('8003' '360248')
+
+
+def bildspeicher(wasm: bytes) -> tuple[bytes, int]:
+    """Verdreifacht die Grenze. Dazu, wie oft die Stelle gefunden wurde (−1: schon geändert)."""
+    if _GRENZE_NEU in wasm:
+        return wasm, -1
+    return wasm.replace(_GRENZE_ALT, _GRENZE_NEU), wasm.count(_GRENZE_ALT)
+
+
 def main() -> int:
     ordner = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'build/web') / 'canvaskit'
     for name in ZIELE:
@@ -110,12 +127,22 @@ def main() -> int:
             continue
         neu, gefunden = sperren(datei.read_bytes())
         if set(gefunden.values()) == {-1}:
-            continue
-        if set(gefunden.values()) != {1}:
+            pass
+        elif set(gefunden.values()) != {1}:
             print(f'{name}: Sperren gefunden: {gefunden}, erwartet je einmal. Nach einem Flutter-Wechsel prüfen, ob die Engine den Fehler behoben hat.', file=sys.stderr)
             return 1
-        datei.write_bytes(neu)
-        print(f'{name}: Sperren warten jetzt wirklich')
+        else:
+            datei.write_bytes(neu)
+            print(f'{name}: Sperren warten jetzt wirklich')
+        if name.startswith('wimp'):  # zeichnet mit Impeller, dort gibt es diese Grenze nicht
+            continue
+        neu, zahl = bildspeicher(neu)
+        if zahl == 1:
+            datei.write_bytes(neu)
+            print(f'{name}: 768 MB für fertige Bilder')
+        elif zahl != -1:
+            print(f'{name}: Grenze für Bilder {zahl}-mal gefunden, erwartet einmal. Nach einem Flutter-Wechsel neu suchen (GrDirectContext::init).', file=sys.stderr)
+            return 1
     return 0
 
 

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../beschattung/auftrag.dart' show Zeile;
 import '../game/scene/figure_painter.dart' show fnv32;
 import '../klang/stadtklang.dart';
+import 'boule.dart';
 import 'faelle.dart';
 import 'kanal.dart';
 import 'schach.dart';
@@ -13,12 +14,15 @@ import 'stand.dart';
 
 /// Ein Gespräch: Zeilen, danach Antworten oder einfach das Ende.
 class Gespraech {
-  Gespraech(this.zeilen, {this.antworten = const [], this.danach, this.schatten}) : schach = null;
+  Gespraech(this.zeilen, {this.antworten = const [], this.danach, this.schatten}) : schach = null, boule = null;
 
   /// Statt zu reden, setzt man sich mit [wer] ans Schachbrett.
-  Gespraech.amBrett(String wer) : zeilen = const [], antworten = const [], danach = null, schatten = null, schach = wer;
+  Gespraech.amBrett(String wer) : zeilen = const [], antworten = const [], danach = null, schatten = null, schach = wer, boule = null;
+
+  /// Statt zu reden, geht man mit [wer] auf den Bouleplatz.
+  Gespraech.aufDemKies(String wer) : zeilen = const [], antworten = const [], danach = null, schatten = null, schach = null, boule = wer;
   final List<Zeile> zeilen;
-  final String? schach;
+  final String? schach, boule;
 
   /// Zur letzten Zeile gibt es einen Schattenriss zu sehen: `hut`, `muetze`, …
   final String? schatten;
@@ -323,6 +327,7 @@ class Stadtleben extends ChangeNotifier {
       ...faelle.antworten(wer),
       if (bitteVon(wer) case final g?) Antwort(sprueche.helfen, () => _bitte(g)),
       if (Schachheft.spieler.contains(wer)) Antwort(stand.schach.partie?.gegner == wer ? sprueche.schachWeiter : sprueche.schach, () => Gespraech.amBrett(wer)),
+      if (Bouleheft.spieler.contains(wer)) Antwort(stand.boule.partie?.gegner == wer ? sprueche.bouleWeiter : sprueche.boule, () => Gespraech.aufDemKies(wer)),
       if (wer == Schachheft.kiosk) Antwort(sprueche.schachheft, () => Gespraech.amBrett(wer)),
     ],
     if (stand.tasche.any((id) => fundsache(id) != null)) Antwort(sprueche.zeigen, () => _zeige(wer), leise: true),
@@ -460,8 +465,8 @@ class Stadtsprueche {
     required this.fallAnnehmen, required this.fallFangAn, required this.fallGesehen, required this.fallWoWaren, required this.fallSieWaren, required this.fallSicher, required this.fallJa, required this.fallNochNicht,
     required this.fallSpurAuftrag, required this.fallZuHause, required this.fallWartet, required this.und,
     required this.helfen, required this.zeigen, required this.gehen, required this.annehmen, required this.spaeter, required this.gehoertIhnen, required this.keineZeit, required this.abwinken,
-    required this.schach, required this.schachWeiter, required this.schachheft});
-  final String schach, schachWeiter, schachheft;
+    required this.schach, required this.schachWeiter, required this.schachheft, required this.boule, required this.bouleWeiter});
+  final String schach, schachWeiter, schachheft, boule, bouleWeiter;
   final String helfen, zeigen, gehen, annehmen, spaeter, gehoertIhnen, keineZeit;
   final List<String> abwinken;
 

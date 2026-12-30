@@ -31,6 +31,7 @@ import 'fallblatt.dart';
 import 'gespraechsbuehne.dart';
 import 'jpeg.dart';
 import 'karte.dart';
+import 'boulespiel.dart';
 import 'kanal.dart';
 import 'leben.dart';
 import 'notizbuch.dart';
@@ -52,7 +53,7 @@ class AltstadtSeite extends StatefulWidget {
 /// Was man an einem Ding der Stadt noch tun kann.
 typedef Mehr = ({String text, IconData icon, VoidCallback tun, bool haupt});
 
-enum Auflagenart { keine, blende, gespraech, ansehen, buero, notizbuch, handgriff, schach, angeln, fang, gehen }
+enum Auflagenart { keine, blende, gespraech, ansehen, buero, notizbuch, handgriff, schach, boule, angeln, fang, gehen }
 
 class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserver, MitKamera {
   Stadtleben? leben;
@@ -121,6 +122,8 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
           schach: l.schach_frage,
           schachWeiter: l.schach_frage_weiter,
           schachheft: l.schach_frage_heft,
+          boule: l.boule_frage,
+          bouleWeiter: l.boule_frage_weiter,
           abwinken: [l.altstadt_abwinken_1, l.altstadt_abwinken_2, l.altstadt_abwinken_3],
           fallAnnehmen: l.altstadt_fall_annehmen,
           fallFangAn: l.altstadt_fall_fang_an,
@@ -273,6 +276,8 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
         auf(Auflagenart.handgriff);
       case Magnetangeln(:final stelle):
         angle(stelle);
+      case Boulekiste():
+        spieleBoule();
       case Laternenblick():
         final k = leben!.kanal!, l = L.of(context), stufe = leben!.laternenstufe;
         _betrachte(l.kanal_laterne, k.laterne[stufe].text, dazu: stufe < k.laterne.length - 1 ? l.kanal_schrott_laterne(leben!.stand.kanal.schrott, k.laterne.last.ab) : null);
@@ -290,6 +295,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       return auf(Auflagenart.keine);
     }
     if (g.schach case final wer?) return spieleSchach(wer);
+    if (g.boule case final wer?) return spieleBoule(wer);
     if (g.zeilen.isEmpty && g.antworten.isEmpty) return rede(g.danach?.call());
     _gespraech = g;
     _zeile = 0;
@@ -416,6 +422,14 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   void spieleSchach(String wer) {
     _amBrett = wer;
     auf(Auflagenart.schach);
+  }
+
+  String? _aufDemKies;
+
+  /// Auf den Bouleplatz, mit [wer] oder erst einmal zur Kiste mit den Kugeln.
+  void spieleBoule([String? wer]) {
+    _aufDemKies = wer;
+    auf(Auflagenart.boule);
   }
 
   void _weiterReden() {
@@ -726,6 +740,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       ),
     ),
     Auflagenart.schach => Schachspiel(leben: leben!, wer: _amBrett, stimmen: _stimmen, onZu: () => auf(Auflagenart.keine)),
+    Auflagenart.boule => Boulespiel(leben: leben!, wer: _aufDemKies, ich: _karte!.detektivAussehen ?? const LookDef(), onZu: () => auf(Auflagenart.keine)),
     Auflagenart.angeln => ColoredBox(
       color: MFarben.von(context).grund,
       child: HandgriffSzene(szene: _wurf!.szene, onStand: (s) => _oben = {...(s as List).cast<int>()}, onFertig: (_) => _holEin(), onZurueck: _holEin),
