@@ -1,268 +1,159 @@
-import 'dart:math' as math;
-
-import 'package:flutter/foundation.dart';
-
 import 'handgriff.dart';
 
-/// Wie man etwas vor einer Tür tut: gedrückt halten (`rufen`, `spielen`), so oft antippen wie nötig (`klingel`, `bellen`, `miau`) oder hin und her wedeln (`duft`).
-enum Lockart {
-  rufen,
-  spielen,
-  klingel,
-  bellen,
-  miau,
-  duft;
-
-  bool get haelt => this == rufen || this == spielen;
-  bool get tippt => this == klingel || this == bellen || this == miau;
-}
-
-/// Womit man jemanden vor die Tür bekommt.
-class Lockmittel {
-  Lockmittel(Map<String, Object?> j)
-    : id = j.text('id'),
-      art = Lockart.values.asNameMap()[j.text('art')] ?? Lockart.rufen,
-      text = j.text('text'),
-      was = j.text('was', 'brot'),
-      wer = j.text('wer');
-
-  /// `text` steht auf der Karte, `was` ist bei `duft` ein Fundstück, `wer` ruft mit eigener Stimme.
-  final String id, text, was, wer;
-  final Lockart art;
-  bool fertig = false;
-
-  /// Wie oft es sein muss. Zweimal ist ein Hund, dreimal ist ein Antrag.
-  int get zahl => art == Lockart.miau ? 2 : 3;
-}
-
-/// Eine Tür, und wer dahinter gerade viel zu beschäftigt ist.
-class Locktuer {
-  Locktuer(Map<String, Object?> j) : name = j.text('name'), wer = j.text('wer'), tut = j.text('tut'), braucht = j.text('braucht'), lausch = j.text('lausch'), kommt = j.text('kommt'), nein = j.text('nein'), aussehen = j['aussehen'];
-
-  final String name, wer, tut, braucht, lausch, kommt, nein;
-
-  /// Ein Aussehen oder eine Liste davon, wenn niemand aus dem Kapitel dahinter wohnt.
-  final Object? aussehen;
-  final versucht = <String>{};
-  bool offen = false, gelauscht = false;
-
-  /// Sekunden, seit die Tür aufgeht.
-  double seit = 0;
-}
-
-enum Locklage { strasse, davor, wartet, oeffnet, fertig }
-
-enum Locksagt { lauscht, nimmt, davor, tut, zuleise, verzaehlt, gelockt, nein, kommt, zurueck, sechs, geschafft }
-
-typedef Lockmelder = void Function(Locksagt was);
-
-/// Eine kleine Straße, lauter geschlossene Türen und nicht viel Zeit: für jede das Richtige finden und es vor der Tür wirklich tun. Siehe docs/HANDGRIFFE.md, `locken`.
-class LockSpiel extends ChangeNotifier {
-  LockSpiel(Map<String, Object?> szene)
-    : mittel = [for (final j in szene.liste('mittel')) Lockmittel(j)],
-      tueren = [for (final j in szene.liste('tueren')) Locktuer(j)],
-      von = _minuten(szene.text('von', '17:40')),
-      bis = _minuten(szene.text('bis', '18:00'));
-
-  static int _minuten(String s) => switch (s.split(':')) {
-    [final a, final b] => (int.tryParse(a) ?? 0) * 60 + (int.tryParse(b) ?? 0),
-    _ => 0,
-  };
-
-  final List<Lockmittel> mittel;
-  final List<Locktuer> tueren;
-  final int von, bis;
-
-  Locklage lage = Locklage.strasse;
-
-  /// Was man in der Hand hat, und vor welcher Tür man steht (oder horcht).
-  int? hand, tuer;
-  double seit = 0, seitEnde = 0, kraft = 0, seitTipp = 9, bleibt = 2;
-  int zahl = 0, fehler = 0, tipps = 0, vergangen = 0;
-  bool haelt = false, vonSelbst = false;
-  ({int tuer, int mittel})? glimmt;
-
-  static const _dauert = 1.0, _wartet = 1.2;
-
-  /// Wie weit man etwas hin und her bewegen muss, bis es durchs Schlüsselloch zieht.
-  static const wedelweg = 85.0;
-
-  int get erledigt => tueren.where((t) => t.offen).length;
-  bool get fertig => lage == Locklage.fertig;
-  int get uhr => math.min(von + vergangen, bis);
-  bool get zuSpaet => von + vergangen >= bis;
-  Lockmittel? get nimmt => hand == null ? null : mittel[hand!];
-  bool get passt => hand != null && tuer != null && tueren[tuer!].braucht == mittel[hand!].id;
-
-  int fuer(int tuer) => mittel.indexWhere((m) => m.id == tueren[tuer].braucht);
-
-  bool nimm(int i, Lockmelder melde) {
-    if ((lage != Locklage.strasse && lage != Locklage.davor) || i < 0 || i >= mittel.length || mittel[i].fertig) return false;
-    hand = hand == i ? null : i;
-    lage = Locklage.strasse;
-    tuer = null;
-    _neu();
-    melde(hand == null ? Locksagt.zurueck : Locksagt.nimmt);
-    notifyListeners();
-    return true;
+/// Ein Tier mit etwas Leckerem ans Ziel locken. Das Feld besteht aus Zeilen:
+/// `.` Gras, `n` Brennnesseln, `s` Stein, `b` Beet, `w` Wasser, `e` Erdbeere,
+/// `A` wo das Tier sitzt, `Z` das Ziel.
+///
+/// Das Tier schaut nur geradeaus: nach oben, unten, links und rechts, bis ihm
+/// etwas die Sicht nimmt. Es läuft zum nächsten Leckerbissen, den es sieht. Sieht
+/// es dabei auch nur einmal eine Erdbeere, ist der Leckerbissen vergessen.
+class LockenSpiel {
+  LockenSpiel(Map<String, Object?> szene) : zeilen = szene.worte('feld'), genug = szene.ganz('blaetter', 8) {
+    start = _suche('A');
+    platz = start;
+    hand = genug;
   }
 
-  /// Mit leeren Händen horcht man an der Tür, sonst stellt man sich davor.
-  bool geh(int j, Lockmelder melde) {
-    if ((lage != Locklage.strasse && lage != Locklage.davor) || j < 0 || j >= tueren.length || tueren[j].offen) return false;
-    if (lage == Locklage.davor && tuer == j) return false;
-    tuer = j;
-    seit = 0;
-    _neu();
-    if (hand == null) {
-      lage = Locklage.strasse;
-      tueren[j].gelauscht = true;
-      melde(Locksagt.lauscht);
-    } else {
-      lage = Locklage.davor;
-      melde(Locksagt.davor);
+  final List<String> zeilen;
+
+  /// So viele Leckerbissen gibt es.
+  final int genug;
+  late final int start;
+  late int platz, hand;
+
+  /// Was ausgelegt ist und noch nicht gefressen.
+  final List<int> liegt = [];
+
+  int get breite => zeilen.isEmpty ? 0 : zeilen.first.length;
+  int get hoehe => zeilen.length;
+  int get felder => breite * hoehe;
+  int feld(int x, int y) => y * breite + x;
+  (int, int) ort(int f) => (f % breite, f ~/ breite);
+  String was(int f) => zeilen[f ~/ breite][f % breite];
+  int _suche(String was) => zeilen.join().indexOf(was);
+
+  static const richtungen = [(1, 0), (0, 1), (-1, 0), (0, -1)];
+
+  bool frei(int f) => '.AZ'.contains(was(f));
+  bool ziel(int f) => was(f) == 'Z';
+  bool get amZiel => ziel(platz);
+
+  /// Die Felder von [von] aus in Richtung [r], bis etwas im Weg steht. Eine Erdbeere gehört noch dazu.
+  List<int> blick(int von, int r) {
+    final (dx, dy) = richtungen[r];
+    var (x, y) = ort(von);
+    final aus = <int>[];
+    while (true) {
+      x += dx;
+      y += dy;
+      if (x < 0 || y < 0 || x >= breite || y >= hoehe) return aus;
+      final f = feld(x, y);
+      if (was(f) == 'e') return aus..add(f);
+      if (!frei(f)) return aus;
+      aus.add(f);
     }
-    notifyListeners();
-    return true;
   }
 
-  void _neu() {
-    kraft = 0;
-    zahl = 0;
-    seitTipp = 9;
-    haelt = false;
-  }
-
-  void halte(Lockmelder melde) {
-    if (lage != Locklage.davor || haelt || !nimmt!.art.haelt) return;
-    haelt = true;
-    melde(Locksagt.tut);
-    notifyListeners();
-  }
-
-  void lasse(Lockmelder melde) {
-    if (!haelt) return;
-    haelt = false;
-    if (lage != Locklage.davor) return;
-    if (kraft > 0.75) return _getan(melde);
-    melde(Locksagt.zuleise);
-    notifyListeners();
-  }
-
-  void tippe(Lockmelder melde) {
-    if (lage != Locklage.davor || !nimmt!.art.tippt || seitTipp < 0.09) return;
-    zahl++;
-    seitTipp = 0;
-    melde(Locksagt.tut);
-    // Eine Klingel, die hakt, hakt beim dritten Mal.
-    if (nimmt!.art == Lockart.klingel && zahl >= nimmt!.zahl) return _getan(melde);
-    notifyListeners();
-  }
-
-  void wedle(double weg, Lockmelder melde) {
-    if (lage != Locklage.davor || nimmt!.art != Lockart.duft || weg <= 0) return;
-    final vor = (kraft * 5).floor();
-    kraft = math.min(1, kraft + math.min(weg, 9) / wedelweg);
-    if ((kraft * 5).floor() > vor) melde(Locksagt.tut);
-    if (kraft >= 1) return _getan(melde);
-    notifyListeners();
-  }
-
-  void _getan(Lockmelder melde) {
-    lage = Locklage.wartet;
-    haelt = false;
-    seit = 0;
-    melde(Locksagt.gelockt);
-    notifyListeners();
-  }
-
-  void tipp(Lockmelder melde) {
-    if ((lage != Locklage.strasse && lage != Locklage.davor) || vonSelbst) return;
-    tipps++;
-    if (glimmt == null) {
-      final j = tuer != null && !tueren[tuer!].offen ? tuer! : tueren.indexWhere((t) => !t.offen);
-      if (j >= 0 && fuer(j) >= 0) glimmt = (tuer: j, mittel: fuer(j));
-    } else {
-      final g = glimmt!;
-      if (hand != g.mittel) {
-        hand = null;
-        nimm(g.mittel, (_) {});
+  /// Welche Erdbeere man von [von] aus sieht, die nächste zuerst.
+  int? beere(int von) {
+    int? best, weit;
+    for (var r = 0; r < 4; r++) {
+      final b = blick(von, r);
+      if (b.isNotEmpty && was(b.last) == 'e' && (weit == null || b.length < weit)) {
+        best = b.last;
+        weit = b.length;
       }
-      if (lage != Locklage.davor || tuer != g.tuer) geh(g.tuer, melde);
-      vonSelbst = true;
     }
-    notifyListeners();
+    return best;
   }
 
-  /// Wer nicht warten mag.
-  void eile() {
-    if (lage == Locklage.oeffnet && seit > 0.9) seit = math.max(seit, bleibt);
+  /// Der nächste Leckerbissen in Sicht.
+  int? get lockt {
+    int? best, weit;
+    for (var r = 0; r < 4; r++) {
+      for (final (i, f) in blick(platz, r).indexed) {
+        if (!liegt.contains(f) || (weit != null && i >= weit)) continue;
+        best = f;
+        weit = i;
+      }
+    }
+    return best;
   }
 
-  void schritt(double dt, Lockmelder melde) {
-    seit += dt;
-    seitTipp += dt;
-    for (final t in tueren) {
-      if (t.offen) t.seit += dt;
+  /// Felder zwischen [von] und [nach], samt [nach]. Beide liegen in einer Reihe.
+  List<int> strecke(int von, int nach) {
+    for (var r = 0; r < 4; r++) {
+      final b = blick(von, r), i = b.indexOf(nach);
+      if (i >= 0) return b.sublist(0, i + 1);
     }
-    switch (lage) {
-      case Locklage.strasse:
-        break;
-      case Locklage.davor:
-        final m = nimmt!;
-        if (vonSelbst && seit > 0.4) {
-          if (m.art.haelt && !haelt) halte(melde);
-          if (m.art.tippt && zahl < m.zahl && seitTipp > 0.36) tippe(melde);
-          if (m.art == Lockart.duft) wedle(dt * wedelweg * 1.1, melde);
-          if (lage != Locklage.davor) break;
+    return const [];
+  }
+
+  bool darf(int f) => frei(f) && f != platz && !liegt.contains(f) && hand > 0;
+
+  void lege(int f) {
+    liegt.add(f);
+    hand--;
+  }
+
+  void nimm(int f) {
+    if (liegt.remove(f)) hand++;
+  }
+
+  /// Wohin es von [von] zum Leckerbissen auf [nach] wirklich läuft: die Felder der
+  /// Reihe nach und, wenn es unterwegs eine Erdbeere sieht, diese.
+  (List<int>, int?) lauf(int von, int nach) {
+    final weg = <int>[];
+    for (final f in strecke(von, nach)) {
+      weg.add(f);
+      if (ziel(f)) return (weg, null);
+      if (beere(f) case final e?) return ([...weg, ...strecke(f, e)], e);
+    }
+    return (weg, null);
+  }
+
+  void vonVorn() {
+    platz = start;
+    hand = genug;
+    liegt.clear();
+  }
+
+  /// Der kürzeste Weg ans Ziel von [von] aus: die Felder, auf die man nacheinander etwas legt.
+  List<int>? weg([int? von]) {
+    final a = von ?? platz, vorher = <int, int>{a: a}, reihe = [a], erdbeere = <int, bool>{};
+    for (var i = 0; i < reihe.length; i++) {
+      final f = reihe[i];
+      if (ziel(f)) {
+        final aus = <int>[];
+        for (var k = f; k != a; k = vorher[k]!) {
+          aus.insert(0, k);
         }
-        if (haelt) {
-          kraft = math.min(1, kraft + dt / _dauert);
-          if (kraft >= 1) _getan(melde);
-        } else if (m.art.haelt && kraft > 0) {
-          kraft = math.max(0, kraft - dt * 2.5);
-        } else if (m.art.tippt && zahl > 0 && seitTipp > 0.85) {
-          if (zahl == m.zahl) {
-            _getan(melde);
-          } else {
-            melde(Locksagt.verzaehlt);
-            zahl = 0;
+        return aus;
+      }
+      for (var r = 0; r < 4; r++) {
+        // Sieht es unterwegs eine Erdbeere, kommt es in dieser Richtung nicht weiter.
+        for (final n in blick(f, r)) {
+          if (!frei(n) || !ziel(n) && (erdbeere[n] ??= beere(n) != null)) break;
+          if (!vorher.containsKey(n)) {
+            vorher[n] = f;
+            reihe.add(n);
           }
+          if (ziel(n)) break;
         }
-      case Locklage.wartet:
-        if (seit < _wartet) break;
-        final t = tueren[tuer!], m = nimmt!, spaet = zuSpaet;
-        seit = 0;
-        vonSelbst = false;
-        if (passt) {
-          t.offen = m.fertig = true;
-          vergangen += 2;
-          bleibt = 2;
-          lage = Locklage.oeffnet;
-          glimmt = null;
-          melde(Locksagt.kommt);
-        } else {
-          t.versucht.add(m.id);
-          fehler++;
-          vergangen += 3;
-          lage = Locklage.strasse;
-          tuer = null;
-          _neu();
-          melde(Locksagt.nein);
-        }
-        if (!spaet && zuSpaet && erledigt < tueren.length) melde(Locksagt.sechs);
-      case Locklage.oeffnet:
-        if (seit < bleibt) break;
-        hand = tuer = null;
-        _neu();
-        seit = 0;
-        lage = erledigt == tueren.length ? Locklage.fertig : Locklage.strasse;
-        melde(fertig ? Locksagt.geschafft : Locksagt.zurueck);
-      case Locklage.fertig:
-        seitEnde += dt;
+      }
     }
-    notifyListeners();
+    return null;
   }
 
-  HandgriffErgebnis get ergebnis => HandgriffErgebnis(geschafft: fertig, guete: (3 - (fehler + 1) ~/ 3 - tipps ~/ 3).clamp(1, 3));
+  List<int> get stand => [platz, hand, ...liegt];
+  void uebernimm(Object? v) {
+    if (v is! List || v.length < 2 || v.any((x) => x is! num)) return;
+    final z = [for (final x in v) (x as num).toInt()];
+    if (z.first < 0 || z.first >= felder || !frei(z.first) || z.skip(2).any((f) => f < 0 || f >= felder || !frei(f))) return;
+    platz = z.first;
+    hand = z[1].clamp(0, genug);
+    liegt
+      ..clear()
+      ..addAll(z.skip(2));
+  }
 }
