@@ -45,6 +45,8 @@ void main() {
       for (final e in fernNamen.entries) ...[for (var v = 1; v <= e.value; v++) 'musik/fern_${e.key}$v.ogg'],
       for (final n in musikKatalog.keys) musikDatei('musik_$n'),
       for (final n in {...musikZweispurig, ...musikSchichten.keys}) for (final d in weitereSpuren(n, zweispurig: true)) musikDatei(d),
+      // Aus Silben gesprochener Sätze geschnitten (werkstatt/gemurmel.py), nicht gerechnet.
+      for (final n in const ['paar', 'frauen', 'maenner']) 'musik/quelle_gemurmel_$n.ogg',
       for (final n in liederMitWorten) ...[for (final s in liedSprachen) musikDatei('musik_${n}_$s')],
     };
     expect(da, soll);
@@ -56,5 +58,13 @@ void main() {
         expect(_dauer(File('$_ordner/${musikDatei(d)}')), _dauer(File('$_ordner/${musikDatei('musik_$n')}')), reason: d);
       }
     }
+  });
+
+  test('Das Ei braucht zweimal zwei Minuten, und das Tamtam schlägt genau einmal in der Minute', () {
+    for (final n in const ['vier_minuten_ei', 'einmal_je_minute']) {
+      expect(_dauer(File('$_ordner/${musikDatei('musik_$n')}')), closeTo(120, 0.01), reason: n);
+    }
+    final tamtam = musikKatalog['einmal_je_minute']!().stimmen.firstWhere((s) => s.name == 'tamtam').noten;
+    expect([for (final n in tamtam) n.schlag], [0, 60]);
   });
 }
