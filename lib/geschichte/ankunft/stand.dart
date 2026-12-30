@@ -15,30 +15,48 @@ enum Griff {
 
   /// Über das Bild wischen: Scheiben, Hüte, Sand.
   wischen,
+
+  /// In eine Richtung ziehen: Türen, Kannen, Decken. Es folgt Finger oder Maus, auch wieder zurück.
+  ziehen,
+
+  /// Im richtigen Moment drücken: rudern, zuhören, einen Hut gerade rücken.
+  treffen,
 }
 
 class Tat {
   /// [mal] Drücke, dazwischen mindestens [pause] Sekunden, damit jeder zu sehen ist.
-  const Tat.tippen(this.text, this.icon, {this.mal = 3, this.pause = 0.55, this.ab = 0, this.klang}) : griff = Griff.tippen, dauer = 0, hin = null;
+  const Tat.tippen(this.text, this.icon, {this.mal = 3, this.pause = 0.55, this.ab = 0, this.klang}) : griff = Griff.tippen, dauer = 0, hin = null, richtung = AxisDirection.right, weg = 0, takt = 0;
 
   /// Braucht gehalten [dauer] Sekunden.
-  const Tat.halten(this.text, this.icon, {required this.dauer, this.ab = 0, this.klang}) : griff = Griff.halten, mal = 1, pause = 0, hin = null;
+  const Tat.halten(this.text, this.icon, {required this.dauer, this.ab = 0, this.klang}) : griff = Griff.halten, mal = 1, pause = 0, hin = null, richtung = AxisDirection.right, weg = 0, takt = 0;
 
   /// Vom Knopf aus wischt die Hand in [mal] Zügen, sonst folgt sie Maus oder Finger. [hin] ist die Fläche dafür (Anteile
   /// des Bilds).
-  const Tat.wischen(this.text, this.icon, {this.mal = 3, this.hin = const Rect.fromLTRB(0.2, 0.15, 0.8, 0.6), this.ab = 0, this.klang}) : griff = Griff.wischen, dauer = 0, pause = 0;
+  const Tat.wischen(this.text, this.icon, {this.mal = 3, this.hin = const Rect.fromLTRB(0.2, 0.15, 0.8, 0.6), this.ab = 0, this.klang}) : griff = Griff.wischen, dauer = 0, pause = 0, richtung = AxisDirection.right, weg = 0, takt = 0;
+
+  /// Zieht nach [richtung] (rechts, links, hoch oder runter), und zwar [weg] mal die kürzere Seite des Bilds weit. Vom Knopf
+  /// aus läuft es in [dauer] Sekunden von selbst.
+  const Tat.ziehen(this.text, this.icon, {this.richtung = AxisDirection.right, this.weg = 0.55, this.dauer = 1.6, this.ab = 0, this.klang}) : griff = Griff.ziehen, mal = 1, pause = 0, hin = null, takt = 0;
+
+  /// Braucht [mal] Treffer. Alle [takt] Sekunden kommt ein guter Moment, siehe [Ankunftsstand.pendel]. Wer dreimal daneben
+  /// liegt, trifft beim nächsten Mal sicher.
+  const Tat.treffen(this.text, this.icon, {this.mal = 3, this.takt = 1.5, this.pause = 0.5, this.ab = 0, this.klang}) : griff = Griff.treffen, dauer = 0, hin = null, richtung = AxisDirection.right, weg = 0;
 
   final Griff griff;
   final String Function(L l) text;
   final IconData icon;
   final int mal;
-  final double pause, dauer;
+  final double pause, dauer, weg, takt;
   final Rect? hin;
+  final AxisDirection richtung;
+
+  /// So nah an der Mitte zählt es noch.
+  static const nah = 0.42;
 
   /// Erst nach so vielen Sekunden im Augenblick gibt es etwas zu tun, etwa wenn der Zug eingefahren ist.
   final double ab;
 
-  /// Beim wievielten Druck (ab 1), beim Halten und Wischen bei jedem Zwanzigstel.
+  /// Beim wievielten Druck oder Treffer (ab 1), beim Halten, Wischen und Ziehen bei jedem Zwanzigstel.
   final void Function(int wievielter)? klang;
 }
 
@@ -72,6 +90,10 @@ class Ankunftsstand extends ChangeNotifier {
   /// Sekunden seit dem letzten Druck.
   double seit = 99;
 
+  /// Beim Treffen: schwingt zwischen -1 und 1, bei 0 ist der gute Moment. Dazu, wie oft man daneben lag und seit wann.
+  double pendel = -1, danebenSeit = 99;
+  int daneben = 0;
+
   /// Wie sehr man gerade geht oder fährt, 0 bis 1.
   double tempo = 0;
 
@@ -97,7 +119,9 @@ class Ankunftsstand extends ChangeNotifier {
     _fertig.add(null);
     getan = weit = 0;
     mal = 0;
-    seit = 99;
+    seit = danebenSeit = 99;
+    daneben = 0;
+    pendel = -1;
     hand = null;
     spuren.clear();
   }
@@ -107,6 +131,7 @@ class Ankunftsstand extends ChangeNotifier {
   void vor(double s, {required bool laeuft}) {
     zeit += s;
     seit += s;
+    danebenSeit += s;
     weit += (getan - weit) * (1 - math.exp(-s * 7));
     if ((getan - weit).abs() < 0.001) weit = getan;
     final soll = laeuft ? 1.0 : 0.0;

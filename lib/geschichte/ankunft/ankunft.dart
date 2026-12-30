@@ -41,6 +41,8 @@ import 'geschichte_24.dart';
 import 'gewoelbe.dart';
 import 'nachtexpress.dart';
 import 'ravensmoor.dart';
+import 'ravensmoor_02.dart';
+import 'ravensmoor_03.dart';
 import 'schlosskeller.dart';
 import 'sendeschluss.dart';
 import 'siegel.dart';
@@ -52,9 +54,12 @@ import 'zartbitter.dart';
 ///
 /// Wie im Auftakt der großen Geschichte bleibt nichts stehen: Wer nur zusieht, wird trotzdem weitergeführt.
 class Ankunft extends StatefulWidget {
-  const Ankunft({super.key, required this.kapitel, required this.bild, required this.onFertig, required this.onRaus});
+  const Ankunft({super.key, required this.kapitel, required this.bild, required this.onFertig, required this.onRaus, this.name});
 
   final Kapitel kapitel;
+
+  /// Wie heißt, wer da spricht.
+  final String? Function(String wer)? name;
   final Ankunftsbild bild;
   final VoidCallback onFertig, onRaus;
 
@@ -63,6 +68,8 @@ class Ankunft extends StatefulWidget {
 
   static final _bilder = <String, Ankunftsbild Function(LookDef look)>{
     'ravensmoor_01': AnkunftRavensmoor.new,
+    'ravensmoor_02': AnkunftZehnNachElf.new,
+    'ravensmoor_03': AnkunftEinLied.new,
     'nachtexpress_01': AnkunftNachtexpress.new,
     'siegel_01': AnkunftSiegel.new,
     'blue_palm_01': AnkunftBluePalm.new,
@@ -174,10 +181,11 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
     _musik();
     _jetzt.klang?.call();
     if (_jetzt.zeile case final z?) {
-      final text = widget.kapitel.vorspann[z].text, s = _stimme!;
+      final Zeile(:wer, :text) = widget.kapitel.vorspann[z];
+      final s = _stimme!;
       _zeile = z;
-      _rest = s.dauer(null, text).inMilliseconds / 1000 + 0.35;
-      unawaited(s.sprich(null, text));
+      _rest = s.dauer(wer, text).inMilliseconds / 1000 + 0.35;
+      unawaited(s.sprich(wer, text));
     }
     setState(() {});
   }
@@ -241,14 +249,25 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
             _zug -= s;
             _wische(_vonSelbst(tat), s / 0.7 / tat.mal);
           }
+        case Griff.ziehen:
+          laeuft = _geht || _taste || selbst;
+          if (_taste) _ruhe = 0;
+        case Griff.treffen:
+          stand.pendel = -math.cos((stand.her(stand.i) - tat.ab) / tat.takt * math.pi);
+          if (selbst && stand.pendel.abs() < 0.12) {
+            _tu();
+            _ruhe = 6;
+          }
       }
       stand.vor(s, laeuft: laeuft);
-      if (tat.griff == Griff.halten) stand.getan = math.min(1, stand.getan + s / tat.dauer * stand.tempo);
-      if (tat.griff != Griff.tippen) {
+      if (tat.griff == Griff.halten || tat.griff == Griff.ziehen && laeuft) stand.getan = math.min(1, stand.getan + s / tat.dauer * stand.tempo);
+      final gezaehlt = tat.griff == Griff.tippen || tat.griff == Griff.treffen;
+      if (!gezaehlt) {
         final z = (stand.getan * 20).floor();
-        if (z != _zehntel) tat.klang?.call(_zehntel = z);
+        // Beim Ziehen geht es auch zurück, dann klingt nichts.
+        if (z > _zehntel) tat.klang?.call(_zehntel = z);
       }
-      if (stand.getan >= 1 && (tat.griff != Griff.tippen || stand.seit > tat.pause)) {
+      if (stand.getan >= 1 && (!gezaehlt || stand.seit > tat.pause)) {
         stand.istFertig();
         setState(() => _geht = false);
       }
@@ -283,10 +302,25 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
           ..getan = stand.mal / tat.mal;
         tat.klang?.call(stand.mal);
         setState(() {});
-      case Griff.halten:
+      case Griff.halten || Griff.ziehen:
         setState(() => _geht = true);
       case Griff.wischen:
         _zug = 0.7;
+      case Griff.treffen:
+        if (stand.seit < tat.pause || stand.mal >= tat.mal) return;
+        if (stand.pendel.abs() > Tat.nah && stand.daneben < 3) {
+          stand
+            ..daneben += 1
+            ..danebenSeit = 0;
+          return;
+        }
+        stand
+          ..mal += 1
+          ..seit = 0
+          ..daneben = 0
+          ..getan = stand.mal / tat.mal;
+        tat.klang?.call(stand.mal);
+        setState(() {});
     }
   }
 
@@ -309,29 +343,60 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
       if (e is KeyDownEvent) _tu();
       return KeyEventResult.handled;
     }
-    if (!_offen || !_bereit || _jetzt.tat!.griff != Griff.halten || e.logicalKey != LogicalKeyboardKey.arrowRight && e.logicalKey != LogicalKeyboardKey.keyD) return KeyEventResult.ignored;
+    if (!_offen || !_bereit) return KeyEventResult.ignored;
+    final tat = _jetzt.tat!, hin = switch (tat.griff) {
+      Griff.halten => AxisDirection.right,
+      Griff.ziehen => tat.richtung,
+      _ => null,
+    };
+    if (hin == null || !_pfeile[hin]!.contains(e.logicalKey)) return KeyEventResult.ignored;
     if (e is KeyDownEvent) setState(() => _taste = true);
     if (e is KeyUpEvent) setState(() => _taste = false);
     return KeyEventResult.handled;
   }
 
+  static const _pfeile = <AxisDirection, List<LogicalKeyboardKey>>{
+    AxisDirection.right: [LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.keyD],
+    AxisDirection.left: [LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.keyA],
+    AxisDirection.down: [LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.keyS],
+    AxisDirection.up: [LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.keyW],
+  };
+
   void _runter(PointerDownEvent e, Size g) {
     _fingerBei = e.localPosition;
     if (!_offen || !_bereit) return;
     switch (_jetzt.tat!.griff) {
-      case Griff.tippen:
+      case Griff.tippen || Griff.treffen:
         _tu();
       case Griff.halten:
         setState(() => _finger = true);
       case Griff.wischen:
         _bewegt(e.localPosition, g);
+      case Griff.ziehen:
+        // Wer selbst zieht, hat es in der Hand.
+        if (_geht) setState(() => _geht = false);
     }
   }
 
   void _bewegt(Offset wo, Size g) {
     final alt = _fingerBei;
     _fingerBei = wo;
-    if (alt == null || !_offen || !_bereit || _jetzt.tat!.griff != Griff.wischen) return;
+    if (alt == null || !_offen || !_bereit) return;
+    final tat = _jetzt.tat!;
+    if (tat.griff == Griff.ziehen) {
+      final d = wo - alt, um = switch (tat.richtung) {
+        AxisDirection.right => d.dx,
+        AxisDirection.left => -d.dx,
+        AxisDirection.down => d.dy,
+        AxisDirection.up => -d.dy,
+      };
+      final neu = (stand.getan + um / (tat.weg * g.shortestSide)).clamp(0.0, 1.0);
+      _ruhe = 0;
+      // Fast ist auch ganz: Der letzte Finger breit soll niemanden aufhalten.
+      stand.getan = neu > 0.96 ? 1 : neu;
+      return;
+    }
+    if (tat.griff != Griff.wischen) return;
     _ruhe = 0;
     _zug = 0;
     // Zweieinhalbmal quer übers Bild genügt.
@@ -411,14 +476,24 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
     );
   }
 
+  static String _pfeil(Tat tat) => switch (tat.richtung) {
+    AxisDirection.right => '→',
+    AxisDirection.left => '←',
+    AxisDirection.down => '↓',
+    AxisDirection.up => '↑',
+  };
+
   Widget _text(BuildContext context, bool breit, Tat? tat) {
     final l = L.of(context), s = MSchrift.von(context);
     final text = _zeile < 0 ? '' : widget.kapitel.vorspann[_zeile].text;
     final hinweis = switch (tat?.griff) {
       Griff.halten => breit ? l.ankunft_halten_taste : l.ankunft_halten_finger,
       Griff.wischen => breit ? l.ankunft_wischen_maus : l.ankunft_wischen_finger,
-      _ => null,
+      Griff.ziehen => breit ? l.ankunft_ziehen_maus(_pfeil(tat!)) : l.ankunft_ziehen_finger(_pfeil(tat!)),
+      Griff.treffen => breit ? l.ankunft_treffen_taste : l.ankunft_treffen_finger,
+      Griff.tippen || null => null,
     };
+    final wer = _zeile < 0 ? null : widget.kapitel.vorspann[_zeile].wer, name = wer == null ? null : widget.name?.call(wer);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -426,8 +501,21 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 320),
           layoutBuilder: (jetzt, frueher) => Stack(alignment: Alignment.bottomLeft, children: [...mVorher(jetzt, frueher), ?jetzt]),
-          child: Text(text, key: ValueKey(text), style: s.erzaehler.copyWith(fontSize: breit ? 25 : 20, height: 1.4, color: Colors.white, shadows: const [Shadow(blurRadius: 8)])),
+          child: Column(
+            key: ValueKey(text),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (name != null) Text(name, style: s.leise.copyWith(color: MFarben.von(context).akzentHell, fontWeight: FontWeight.w700, shadows: const [Shadow(blurRadius: 6)])),
+              Text(text, style: s.erzaehler.copyWith(fontSize: breit ? 25 : 20, height: 1.4, color: Colors.white, shadows: const [Shadow(blurRadius: 8)])),
+            ],
+          ),
         ),
+        if (tat?.griff == Griff.treffen)
+          Padding(
+            padding: const EdgeInsets.only(top: MMass.s8),
+            child: RepaintBoundary(child: CustomPaint(size: Size(breit ? 260 : 220, 18), painter: _Pendelbahn(stand, MFarben.von(context).akzentHell))),
+          ),
         if (hinweis != null) ...[
           const SizedBox(height: MMass.s8),
           Text(hinweis, style: s.leise.copyWith(color: MFarben.von(context).akzentHell, shadows: const [Shadow(blurRadius: 6)])),
@@ -435,6 +523,28 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
       ],
     );
   }
+}
+
+/// Ein Licht, das hin und her schwingt. In der Mitte ist der gute Moment; wie viele Treffer schon da sind, steht rechts.
+class _Pendelbahn extends CustomPainter {
+  _Pendelbahn(this.stand, this.farbe) : super(repaint: stand);
+  final Ankunftsstand stand;
+  final Color farbe;
+
+  @override
+  void paint(Canvas c, Size s) {
+    final m = s.center(Offset.zero), halb = s.width / 2 - 9, wackelt = stand.danebenSeit < 0.4 ? math.sin(stand.danebenSeit * 50) * 4 * (1 - stand.danebenSeit / 0.4) : 0.0;
+    final nah = stand.pendel.abs() <= Tat.nah, treffer = stoss(stand.seit, 0.5);
+    c
+      ..translate(wackelt, 0)
+      ..drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: m, width: s.width, height: 6), const Radius.circular(3)), Paint()..color = const Color(0x3DFFFFFF))
+      ..drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: m, width: halb * 2 * Tat.nah + 6 * treffer, height: 8 + 6 * treffer), const Radius.circular(5)), Paint()..color = farbe.withValues(alpha: nah || treffer > 0 ? 0.85 : 0.4))
+      ..drawCircle(m + Offset(stand.pendel * halb, 0), 8, Paint()..color = const Color(0xFF17131A))
+      ..drawCircle(m + Offset(stand.pendel * halb, 0), 6.4, Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(_Pendelbahn alt) => alt.stand != stand || alt.farbe != farbe;
 }
 
 /// Der Kreis, in dem ein Bild verschwindet und das nächste aufgeht.

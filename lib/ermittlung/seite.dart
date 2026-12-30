@@ -114,7 +114,9 @@ class _LadenState extends State<_Laden> {
     if (!_auftakt) return _Spiel(g, runde: widget.runde, erzaehlt: _erzaehlt);
     final k = g.kapitel, look = detektivAussehen(context.read<MetaStore>());
     if (Auftakt.passt(context, k)) return Auftakt(kapitel: k, look: look, onRaus: _raus, onFertig: _angekommen);
-    if (_bild ??= Ankunft.zu(context, k, look) case final bild?) return Ankunft(kapitel: k, bild: bild, onRaus: _raus, onFertig: _angekommen);
+    if (_bild ??= Ankunft.zu(context, k, look) case final bild?) {
+      return Ankunft(kapitel: k, bild: bild, name: (wer) => sprecherIn(k, g.daten, wer)?.name, onRaus: _raus, onFertig: _angekommen);
+    }
     return _Spiel(g, runde: widget.runde, erzaehlt: _erzaehlt);
   }
 

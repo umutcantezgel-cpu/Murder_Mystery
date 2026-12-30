@@ -42661,6 +42661,222 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Grüß Gott!'**
   String get ankunft_zb_gruessgott;
+
+  /// No description provided for @ankunft_ziehen_maus.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh mit gedrückter Maustaste in Richtung {pfeil}, oder halte {pfeil} gedrückt.'**
+  String ankunft_ziehen_maus(Object pfeil);
+
+  /// No description provided for @ankunft_ziehen_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh mit dem Finger in Richtung {pfeil}.'**
+  String ankunft_ziehen_finger(Object pfeil);
+
+  /// No description provided for @ankunft_treffen_taste.
+  ///
+  /// In de, this message translates to:
+  /// **'Drück E oder klick, wenn das Licht in der Mitte ist.'**
+  String get ankunft_treffen_taste;
+
+  /// No description provided for @ankunft_treffen_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf das Bild, wenn das Licht in der Mitte ist.'**
+  String get ankunft_treffen_finger;
+
+  /// No description provided for @ankunft_ra2_runter.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinuntergehen'**
+  String get ankunft_ra2_runter;
+
+  /// No description provided for @ankunft_ra2_umsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Umsehen'**
+  String get ankunft_ra2_umsehen;
+
+  /// No description provided for @ankunft_ra2_tuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Tür öffnen'**
+  String get ankunft_ra2_tuer;
+
+  /// No description provided for @ankunft_ra2_naeher.
+  ///
+  /// In de, this message translates to:
+  /// **'Näher treten'**
+  String get ankunft_ra2_naeher;
+
+  /// No description provided for @ankunft_ra2_nichts.
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts sagen'**
+  String get ankunft_ra2_nichts;
+
+  /// No description provided for @ankunft_ra3_folgen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dem Lied folgen'**
+  String get ankunft_ra3_folgen;
+
+  /// No description provided for @ankunft_ra3_atem.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht atmen'**
+  String get ankunft_ra3_atem;
+
+  /// No description provided for @ankunft_ra3_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter lauschen'**
+  String get ankunft_ra3_lauschen;
+
+  /// No description provided for @ankunft_ra4_schleichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schleichen'**
+  String get ankunft_ra4_schleichen;
+
+  /// No description provided for @ankunft_ra4_tuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Tür aufschieben'**
+  String get ankunft_ra4_tuer;
+
+  /// No description provided for @ankunft_ra4_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Platz machen'**
+  String get ankunft_ra4_platz;
+
+  /// No description provided for @ankunft_ra4_schnuppern.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnuppern'**
+  String get ankunft_ra4_schnuppern;
+
+  /// No description provided for @ankunft_ra5_leuchter.
+  ///
+  /// In de, this message translates to:
+  /// **'Kerzen anzünden'**
+  String get ankunft_ra5_leuchter;
+
+  /// No description provided for @ankunft_ra5_flasche.
+  ///
+  /// In de, this message translates to:
+  /// **'Flasche hinstellen'**
+  String get ankunft_ra5_flasche;
+
+  /// No description provided for @ankunft_ra5_hut.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut gerade rücken'**
+  String get ankunft_ra5_hut;
+
+  /// No description provided for @ankunft_ra6_haende.
+  ///
+  /// In de, this message translates to:
+  /// **'Hände woandershin'**
+  String get ankunft_ra6_haende;
+
+  /// No description provided for @ankunft_ra6_tee.
+  ///
+  /// In de, this message translates to:
+  /// **'Tee eingießen'**
+  String get ankunft_ra6_tee;
+
+  /// No description provided for @ankunft_ra6_fenster.
+  ///
+  /// In de, this message translates to:
+  /// **'Fenster öffnen'**
+  String get ankunft_ra6_fenster;
+
+  /// No description provided for @ankunft_ra6_nicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicken'**
+  String get ankunft_ra6_nicken;
+
+  /// No description provided for @ankunft_ra7_spuelen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tasse spülen'**
+  String get ankunft_ra7_spuelen;
+
+  /// No description provided for @ankunft_ra7_loeffel.
+  ///
+  /// In de, this message translates to:
+  /// **'Löffel ablegen'**
+  String get ankunft_ra7_loeffel;
+
+  /// No description provided for @ankunft_ra7_notieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufschreiben'**
+  String get ankunft_ra7_notieren;
+
+  /// No description provided for @ankunft_ra7_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Nein.'**
+  String get ankunft_ra7_nein;
+
+  /// No description provided for @ankunft_ra7_katze.
+  ///
+  /// In de, this message translates to:
+  /// **'Katze kraulen'**
+  String get ankunft_ra7_katze;
+
+  /// No description provided for @ankunft_ra8_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Lauschen'**
+  String get ankunft_ra8_lauschen;
+
+  /// No description provided for @ankunft_ra8_decke.
+  ///
+  /// In de, this message translates to:
+  /// **'Decke hochziehen'**
+  String get ankunft_ra8_decke;
+
+  /// No description provided for @ankunft_ra8_rudern.
+  ///
+  /// In de, this message translates to:
+  /// **'Rudern'**
+  String get ankunft_ra8_rudern;
+
+  /// No description provided for @ankunft_ra8_rand.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Rand ansehen'**
+  String get ankunft_ra8_rand;
+
+  /// No description provided for @ankunft_ra9_zuhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuhören'**
+  String get ankunft_ra9_zuhoeren;
+
+  /// No description provided for @ankunft_ra9_seil.
+  ///
+  /// In de, this message translates to:
+  /// **'Kahn heranziehen'**
+  String get ankunft_ra9_seil;
+
+  /// No description provided for @ankunft_ra9_nachsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachsehen'**
+  String get ankunft_ra9_nachsehen;
+
+  /// No description provided for @ankunft_ra9_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Hingehen'**
+  String get ankunft_ra9_hin;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

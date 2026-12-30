@@ -47,7 +47,16 @@ Future<Ablauf> _anfang(Werkbank w, String kapitel, int i, {double vor = 1.2, Lis
               ..seit = 0
               ..getan = stand.mal / tat.mal;
           }
-        case Griff.halten:
+        case Griff.treffen:
+          stand.pendel = -math.cos((stand.her(i) - tat.ab) / tat.takt * math.pi);
+          if (offen.isNotEmpty && her >= offen.first && stand.mal < tat.mal) {
+            offen.removeAt(0);
+            stand
+              ..mal += 1
+              ..seit = 0
+              ..getan = stand.mal / tat.mal;
+          }
+        case Griff.halten || Griff.ziehen:
           laeuft = her >= -vor + 0.2;
           if (laeuft) stand.getan = math.min(1, math.max(stand.getan, schon) + s / tat.dauer * stand.tempo * flink);
         case Griff.wischen:
@@ -61,7 +70,7 @@ Future<Ablauf> _anfang(Werkbank w, String kapitel, int i, {double vor = 1.2, Lis
       }
     }
     stand.vor(s, laeuft: laeuft);
-    if (stand.getan >= 1 && tat != null && (tat.griff != Griff.tippen || stand.seit > tat.pause)) stand.istFertig();
+    if (stand.getan >= 1 && tat != null && (tat.griff != Griff.tippen && tat.griff != Griff.treffen || stand.seit > tat.pause)) stand.istFertig();
   }
 
   for (var s = 0.0; s < vor; s += 1 / 30) {

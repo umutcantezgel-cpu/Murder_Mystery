@@ -26599,4 +26599,118 @@ class LDe extends L {
 
   @override
   String get ankunft_zb_gruessgott => 'Grüß Gott!';
+
+  @override
+  String ankunft_ziehen_maus(Object pfeil) {
+    return 'Zieh mit gedrückter Maustaste in Richtung $pfeil, oder halte $pfeil gedrückt.';
+  }
+
+  @override
+  String ankunft_ziehen_finger(Object pfeil) {
+    return 'Zieh mit dem Finger in Richtung $pfeil.';
+  }
+
+  @override
+  String get ankunft_treffen_taste =>
+      'Drück E oder klick, wenn das Licht in der Mitte ist.';
+
+  @override
+  String get ankunft_treffen_finger =>
+      'Tipp auf das Bild, wenn das Licht in der Mitte ist.';
+
+  @override
+  String get ankunft_ra2_runter => 'Hinuntergehen';
+
+  @override
+  String get ankunft_ra2_umsehen => 'Umsehen';
+
+  @override
+  String get ankunft_ra2_tuer => 'Tür öffnen';
+
+  @override
+  String get ankunft_ra2_naeher => 'Näher treten';
+
+  @override
+  String get ankunft_ra2_nichts => 'Nichts sagen';
+
+  @override
+  String get ankunft_ra3_folgen => 'Dem Lied folgen';
+
+  @override
+  String get ankunft_ra3_atem => 'Nicht atmen';
+
+  @override
+  String get ankunft_ra3_lauschen => 'Weiter lauschen';
+
+  @override
+  String get ankunft_ra4_schleichen => 'Schleichen';
+
+  @override
+  String get ankunft_ra4_tuer => 'Tür aufschieben';
+
+  @override
+  String get ankunft_ra4_platz => 'Platz machen';
+
+  @override
+  String get ankunft_ra4_schnuppern => 'Schnuppern';
+
+  @override
+  String get ankunft_ra5_leuchter => 'Kerzen anzünden';
+
+  @override
+  String get ankunft_ra5_flasche => 'Flasche hinstellen';
+
+  @override
+  String get ankunft_ra5_hut => 'Hut gerade rücken';
+
+  @override
+  String get ankunft_ra6_haende => 'Hände woandershin';
+
+  @override
+  String get ankunft_ra6_tee => 'Tee eingießen';
+
+  @override
+  String get ankunft_ra6_fenster => 'Fenster öffnen';
+
+  @override
+  String get ankunft_ra6_nicken => 'Nicken';
+
+  @override
+  String get ankunft_ra7_spuelen => 'Tasse spülen';
+
+  @override
+  String get ankunft_ra7_loeffel => 'Löffel ablegen';
+
+  @override
+  String get ankunft_ra7_notieren => 'Aufschreiben';
+
+  @override
+  String get ankunft_ra7_nein => 'Nein.';
+
+  @override
+  String get ankunft_ra7_katze => 'Katze kraulen';
+
+  @override
+  String get ankunft_ra8_lauschen => 'Lauschen';
+
+  @override
+  String get ankunft_ra8_decke => 'Decke hochziehen';
+
+  @override
+  String get ankunft_ra8_rudern => 'Rudern';
+
+  @override
+  String get ankunft_ra8_rand => 'Den Rand ansehen';
+
+  @override
+  String get ankunft_ra9_zuhoeren => 'Zuhören';
+
+  @override
+  String get ankunft_ra9_seil => 'Kahn heranziehen';
+
+  @override
+  String get ankunft_ra9_nachsehen => 'Nachsehen';
+
+  @override
+  String get ankunft_ra9_hin => 'Hingehen';
 }
