@@ -16155,5 +16155,21 @@
   "handgriff_verteilen_hat": "Da ist schon etwas in der Hand.",
   "@handgriff_verteilen_hat": {
     "description": "Steht da, wenn man bei der letzten Frage jemanden antippt, der sein Ding schon hat"
+  },
+  "handgriff_nachtragen_auftrag": "Schreib die Sätze zu Ende.",
+  "@handgriff_nachtragen_auftrag": {
+    "description": "Auftrag: halbe Sätze auf Papier mit dem zu Ende schreiben, was auf gefundenen Dingen steht"
+  },
+  "handgriff_nachtragen_hilfe": "Radier den Strich weg. Dann zieh einen Fund an den Satz.",
+  "@handgriff_nachtragen_hilfe": {
+    "description": "Erste Hilfe: erst den Strich unter dem Satz wegreiben, dann ein Fundstück darauf ziehen, der Stift schreibt es ab"
+  },
+  "handgriff_nachtragen_falsch": "Der Satz stolpert. Radier das wieder weg.",
+  "@handgriff_nachtragen_falsch": {
+    "description": "Steht da, wenn das falsche Ende hingeschrieben wurde"
+  },
+  "handgriff_nachtragen_erst": "Da steht schon etwas. Radier es erst weg.",
+  "@handgriff_nachtragen_erst": {
+    "description": "Steht da, wenn man auf eine Zeile schreiben will, die noch nicht leer ist"
   }
 }

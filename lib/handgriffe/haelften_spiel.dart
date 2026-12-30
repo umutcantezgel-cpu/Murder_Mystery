@@ -16,10 +16,14 @@ class Satzpaar {
   /// Wie es im Kapitel steht, mit Anführungszeichen und Pünktchen.
   final String links, rechts;
 
-  static final _rand = RegExp(r'^[„“”"…\s]+|[„“”"…\s]+$');
+  static final _vorn = RegExp(r'^[„“”"…\s]+'), _hinten = RegExp(r'[„“”"…\s]+$'), _pause = RegExp(r'[…\s]+$'), _zitat = RegExp(r'.[„“].*[“”]$');
 
   /// Was auf dem Papier steht: ohne Anführungszeichen und ohne Pünktchen.
-  static String blank(String t) => t.replaceAll(_rand, '');
+  static String blank(String t) {
+    final a = t.replaceFirst(_vorn, '');
+    // Geht mitten in der Zeile ein Zitat auf, geht es auch wieder zu.
+    return a.replaceFirst(a == t && _zitat.hasMatch(t) ? _pause : _hinten, '');
+  }
 }
 
 /// Links liegen halbe Sätze unter einer Glasplatte, rechts liegen lose die anderen Hälften. Man legt sie Schnitt an Schnitt, und zuletzt geht unter dem Glas

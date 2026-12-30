@@ -106,6 +106,7 @@ FAECHER = {
     'tuchprobe': (['Mit geschlossenen Augen', 'With eyes closed'], ['Zieh Tücher ganz langsam über eine Hand. Welches war es, damals im Dunkeln?', 'Draw cloths very slowly across a hand. Which one was it, back there in the dark?'], 'koffer', '3F6B66'),
     'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
     'mitschrift': (['Nebenan', 'Next door'], ['Halt den Stift gedrückt, solange es nebenan rumort. Dann such den Zettel, der genauso klingt.', 'Hold the pencil down while there’s a racket next door. Then find the note that sounds the same.'], 'bleistift', '3E5C5A'),
+    'nachtragen': (['Drei Punkte', 'Dot dot dot'], ['Böse halbe Sätze, ein Radiergummi und ein Bleistift. Schreib auf, was wirklich gemeint war.', 'Angry half sentences, a rubber and a pencil. Write down what was really meant.'], 'radiergummi', '465A7A'),
     'verteilen': (['Fundbüro', 'Lost property'], ['Sieh in jede Tasche, frag die Leute und gib jedem das Seine in die Hand.', 'Look inside every bag, ask around and put everyone’s own into their hands.'], 'apothekertasche', '6A4A32'),
     'zwilling': (['Zum Verwechseln', 'Spitting image'], ['Oben das Bild, unten dein Nachbau. Misch und schieb, bis du keine Naht mehr siehst.', 'The picture on top, your copy below. Mix and slide until you can’t see a seam.'], 'handy', '4E6E8A'),
     'wochenplan': (['Der Tag dazwischen', 'The day between'], ['Was unten liegt, war zuerst da. Leg alles auf seinen Tag und reib die ausradierten Sterne frei.', 'What lies at the bottom came first. Put everything on its day and rub the erased stars free.'], 'plan', '6A7A5A'),
@@ -1008,6 +1009,42 @@ AUFGABEN['mitschrift'] = dict(
     treffer=[['Genau so klang es am {T}.', 'It sounded just like that on {T}.'], ['Strich für Strich wie am {T}.', 'Line for line like {T}.']],
     ende=[['{A} klopft an die Wand. „Schreiben Sie da etwa mit?“', '{A} knocks on the wall. “Are you writing this down?”'], ['{A} macht das also jede Woche. Immer an derselben Stelle ist Pause.', 'So {A} does this every week. The break always comes in the same place.'], ['Nebenan ist es jetzt still. Viel zu still.', 'It is quiet next door now. Far too quiet.'], ['{A} hört auf. Dafür fängt oben jemand an.', '{A} stops. And somebody upstairs starts.']],
     tage=[['Montag', 'Monday'], ['Dienstag', 'Tuesday'], ['Mittwoch', 'Wednesday'], ['Donnerstag', 'Thursday'], ['Freitag', 'Friday'], ['Samstag', 'Saturday'], ['Sonntag', 'Sunday']],
+)
+
+AUFGABEN['nachtragen'] = dict(
+    titel=[['Drei Punkte', 'Dot dot dot'], ['Halb gehört', 'Half heard'], ['So war das nicht gemeint', 'That isn’t what I meant'], ['Fortsetzung folgt', 'To be continued']],
+    auftrag=['Schreib auf, was gemeint war.', 'Write down what was meant.'],
+    hilfen=[['Reib so lange über die Zeile, bis sie leer ist. Dann kommen drei Punkte.', 'Rub along the line until it is empty. Then three dots appear.'], ['Tipp einen Fund an, dann liest du, was darauf steht.', 'Tap something you found to read what it says.'], ['Sprich es im Kopf einmal ganz durch. Nur eines klingt wie ein richtiger Satz.', 'Say the whole thing in your head. Only one of them sounds like a proper sentence.']],
+    start=[['Lauter böse Zettel. Nur hat niemand bis zum Ende gelesen.', 'A pile of angry notes. Only nobody read to the end.'], ['Hier wurde nach der Hälfte aufgelegt und dann drei Wochen geschmollt.', 'Somebody hung up halfway through and then sulked for three weeks.'], ['Auf diesen Zetteln fehlt überall das Beste.', 'Every one of these notes is missing the best bit.']],
+    sauber=[['Ach. Da kommt ja noch etwas.', 'Oh. There’s more to come.'], ['Drei Punkte. Der Satz war gar nicht fertig.', 'Three dots. The sentence wasn’t finished at all.']],
+    falsch=[['Das ergibt keinen Sinn. Radier es wieder weg.', 'That makes no sense. Rub it out again.'], ['Klingt wie ein Horoskop. Radier es wieder weg.', 'Sounds like a horoscope. Rub it out again.'], ['So redet niemand. Radier es wieder weg.', 'Nobody talks like that. Rub it out again.']],
+    ganz=[['Jetzt klingt alles ganz anders.', 'Now it all sounds quite different.'], ['So war es gemeint. Von Anfang an.', 'That’s how it was meant. All along.']],
+    ende=[['{A} ruft drei Leute an und lässt alle drei ausreden.', '{A} rings three people and lets all three of them finish.'], ['{A} hängt die Zettel an den Kühlschrank. Die ganzen.', '{A} puts the notes up on the fridge. The whole ones.'], ['Drei Wochen geschmollt, und dann war es nur die Hälfte.', 'Three weeks of sulking, and it was only half of it.']],
+    # Der halbe Satz, was alle dachten, wie er wirklich weitergeht und worauf es steht. Jedes Ende passt nur an einen Anfang.
+    saetze=[
+        [['„Ich will dich nie wieder …“', '“I never want to see you …”'], ['sehen.', 'again.'], ['„… frieren sehen. Nimm meinen Schal.“', '“… without this scarf. It’s January.”'], 'schal'],
+        [['„Komm mir bloß nicht …“', '“You can forget …”'], ['zu nahe.', 'about us.'], ['„… mit leerem Teller. Es ist noch Torte da.“', '“… your diet. There’s cake left.”'], 'torte'],
+        [['„Ich kann dich nicht sehen …“', '“I can’t see you …”'], ['ich habe zu tun.', 'I’m far too busy.'], ['„… meine Brille liegt noch im Bad.“', '“… my glasses are still in the bathroom.”'], 'brille'],
+        [['„Zwischen uns ist nichts mehr …“', '“There’s nothing between us …”'], ['es ist aus.', 'any more.'], ['„… als diese Decke. Und die ziehst du immer weg.“', '“… except this blanket. And you keep pulling it off me.”'], 'decke'],
+        [['„Ich habe genug von deinen …“', '“I’ve had enough of your …”'], ['Ausreden.', 'excuses.'], ['„… Tomaten, um die ganze Straße zu füttern.“', '“… tomatoes to feed the entire street.”'], 'tomate'],
+        [['„Du bist die letzte Person …“', '“You’re the last person …”'], ['die ich sehen will.', 'I want to see.'], ['„… die den Salzstreuer hatte. Wo ist er?“', '“… who had the salt. Where is it?”'], 'salzstreuer'],
+        [['„Mit dir rede ich erst wieder …“', '“I’m not talking to you …”'], ['in hundert Jahren.', 'ever again.'], ['„… sobald ich fertig gekaut habe.“', '“… until I’ve finished chewing.”'], 'stulle'],
+        [['„Deinen Brief habe ich weggelegt …“', '“I’ve put your letter away …”'], ['zu den Rechnungen.', 'with the bills.'], ['„… unter mein Kissen. Ich lese ihn jeden Abend.“', '“… under my pillow. I read it every night.”'], 'kissen'],
+        [['„Ich ziehe aus …“', '“I’m pulling out …”'], ['und zwar heute.', 'of the whole thing.'], ['„… dem Strohhut gleich ein Kaninchen. Pass auf.“', '“… a rabbit, straight from this straw hat. Watch.”'], 'strohhut'],
+        [['„Wir sehen uns bei Gericht …“', '“I’ll be serving you …”'], ['mit Anwalt.', 'papers in the morning.'], ['„… Nummer vier, den dicken Bohnen.“', '“… broad beans at seven. Don’t be late.”'], 'bohne'],
+        [['„Du bist für mich gestorben …“', '“You’re dead to me …”'], ['ein für alle Mal.', 'once and for all.'], ['„… und zwar großartig. Spiel die Szene noch mal!“', '“… and so beautifully, too. Do the scene again!”'], 'theaterdolch'],
+        [['„Ich habe jemand anderen …“', '“I’ve found someone else …”'], ['kennengelernt.', 'and we’re very happy.'], ['„… gefragt. Da gab es auch kein Klebeband.“', '“… with no sticky tape either.”'], 'klebeband'],
+        [['„Nimm deine Sachen und …“', '“Take your things and …”'], ['geh.', 'go.'], ['„… häng sie auf. Die Wäsche ist noch nass.“', '“… hang them up. The washing’s still wet.”'], 'waesche'],
+        [['„Mir reicht …“', '“That’s quite enough …”'], ['es jetzt.', 'out of you.'], ['„… eine Scheibe Zitrone. Mehr wird zu sauer.“', '“… lemon, thank you. Any more and I’ll pull a face.”'], 'zitrone'],
+        [['„Ohne dich wäre alles …“', '“Without you everything would be …”'], ['einfacher.', 'easier.'], ['„… dunkel. Du hast die Glühbirnen.“', '“… dark. You’ve got the light bulbs.”'], 'gluehbirne'],
+        [['„Du wirst noch von mir hören …“', '“You’ll be hearing from me …”'], ['und von meinem Anwalt.', 'and my solicitor.'], ['„… so gegen sechs, auf dem Akkordeon.“', '“… around six, on the accordion.”'], 'akkordeon'],
+        [['„Ich weiß genau, was du …“', '“I know exactly what you …”'], ['getan hast.', 'did last summer.'], ['„… gesät hast. Es sind Möhren geworden.“', '“… planted last summer. It came up carrots.”'], 'moehre'],
+        [['„Vergiss unseren Tanzabend …“', '“Forget our dance …”'], ['ich bleibe zu Hause.', 'I’m staying at home.'], ['„… bitte nicht. Ich habe Münzen für die Musikbox gespart.“', '“… and I’ll sulk. I’ve saved up coins for the jukebox.”'], 'muenze'],
+    ],
+    uebrig=[
+        [['Bitte nicht gießen.', 'Please do not water.'], 'gartenzwerg'], [['Weiß ist am Zug.', 'White to move.'], 'schachfigur'], [['Nur eine da. Wie immer.', 'Only the one. As usual.'], 'socken'],
+        [['Zwei Brötchen, eine Zeitung.', 'Two rolls, one newspaper.'], 'quittung'], [['Einfache Fahrt, zweite Klasse.', 'Single, second class.'], 'fahrkarte'], [['Herabgesetzt. Warum, steht nicht da.', 'Reduced. It doesn’t say why.'], 'preisschild'],
+    ],
 )
 
 AUFGABEN['verteilen'] = dict(

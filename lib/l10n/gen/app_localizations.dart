@@ -39853,6 +39853,30 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Da ist schon etwas in der Hand.'**
   String get handgriff_verteilen_hat;
+
+  /// Auftrag: halbe Sätze auf Papier mit dem zu Ende schreiben, was auf gefundenen Dingen steht
+  ///
+  /// In de, this message translates to:
+  /// **'Schreib die Sätze zu Ende.'**
+  String get handgriff_nachtragen_auftrag;
+
+  /// Erste Hilfe: erst den Strich unter dem Satz wegreiben, dann ein Fundstück darauf ziehen, der Stift schreibt es ab
+  ///
+  /// In de, this message translates to:
+  /// **'Radier den Strich weg. Dann zieh einen Fund an den Satz.'**
+  String get handgriff_nachtragen_hilfe;
+
+  /// Steht da, wenn das falsche Ende hingeschrieben wurde
+  ///
+  /// In de, this message translates to:
+  /// **'Der Satz stolpert. Radier das wieder weg.'**
+  String get handgriff_nachtragen_falsch;
+
+  /// Steht da, wenn man auf eine Zeile schreiben will, die noch nicht leer ist
+  ///
+  /// In de, this message translates to:
+  /// **'Da steht schon etwas. Radier es erst weg.'**
+  String get handgriff_nachtragen_erst;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

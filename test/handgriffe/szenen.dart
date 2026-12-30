@@ -1265,6 +1265,25 @@ const verteilenSzene = <String, Object?>{
   ],
 };
 
+const nachtragenSzene = <String, Object?>{
+  'handgriff': 'nachtragen',
+  'id': 'nachtragen',
+  'titel': 'Nach der Pause',
+  'strich': true,
+  'saetze': [
+    {'halb': '„Du bekommst nichts …“', 'rest': '„… was du nicht schon hast.“', 'bild': 'umschlag', 'dazu': 'Das war nett gemeint.'},
+    {'halb': 'Er sah seinen Namen, durchgestrichen', 'rest': 'Er sollte größer werden', 'alt': 'Man wollte ihn loswerden', 'bild': 'bleistift'},
+    {'halb': '„Ich komme nie wieder …“', 'rest': '„… zu spät.“', 'bild': 'armbanduhr'},
+  ],
+  'uebrig': [
+    {'bild': 'kuchenstueck', 'text': 'Am Montag gibt es Bienenstich.'},
+  ],
+  'anfang': 'Drei Sätze, die keine sind.',
+  'sauber': 'Da kommt noch etwas.',
+  'falsch': 'Das stolpert.',
+  'ganz': 'Jetzt steht alles da.',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

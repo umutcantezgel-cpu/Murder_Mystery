@@ -101,6 +101,7 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'handgriff/wochenplan': {'buntstift', 'erfolg', 'hand_blatt', 'hand_kiste', 'hand_tuch', 'stift', 'zettel'},
   'handgriff/zwilling': {'erfolg', 'rasten', 'regung_glas', 'regung_taste', 'ticken'},
   'handgriff/mitschrift': {'buntstift', 'erfolg', 'hand_blatt', 'regung_taste', 'stift', 'zettel'},
+  'handgriff/nachtragen': {'erfolg', 'hand_blatt', 'hand_streichen', 'regung_taste', 'stiftfall', 'ticken'},
   'handgriff/verteilen': {'erfolg', 'hand_blatt', 'hand_eisen', 'hand_kiste', 'hand_tuch', 'regung_fuss', 'regung_stoff', 'regung_taste'},
   'handgriff/haelften': {'erfolg', 'hand_blatt', 'lampen_an', 'schalter', 'stufe'},
   'handgriff/tischdecken': {'hand_tuch', 'regung_geschirr', 'schalter', 'streichholz', 'tisch_besteck', 'tisch_glocke'},

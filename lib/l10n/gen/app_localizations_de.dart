@@ -24922,4 +24922,19 @@ class LDe extends L {
 
   @override
   String get handgriff_verteilen_hat => 'Da ist schon etwas in der Hand.';
+
+  @override
+  String get handgriff_nachtragen_auftrag => 'Schreib die Sätze zu Ende.';
+
+  @override
+  String get handgriff_nachtragen_hilfe =>
+      'Radier den Strich weg. Dann zieh einen Fund an den Satz.';
+
+  @override
+  String get handgriff_nachtragen_falsch =>
+      'Der Satz stolpert. Radier das wieder weg.';
+
+  @override
+  String get handgriff_nachtragen_erst =>
+      'Da steht schon etwas. Radier es erst weg.';
 }

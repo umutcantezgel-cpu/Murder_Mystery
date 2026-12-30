@@ -421,37 +421,14 @@ Den ganzen. So lang war bei mir noch kein Sachverhalt.
 ! Heute früh? Ich bin noch bei gestern.
 = This morning? I’m still on yesterday.
 
-@raetsel r_saetze9 art=zuordnen
+@raetsel r_saetze9 art=handgriff
 # Sätze ohne Ende
 = Sentences without an ending
-Berfin hat eine Regel erfunden: Wer frühstücken will, sagt einen Satz zu Ende. Sechs trauen sich als Erste. Welches Ende gehört wohin?
-= Berfin has made up a rule: If you want breakfast, you have to finish a sentence. Six of them are brave enough to go first. Which ending goes where?
-+links
-Paulina: „Ich habe vor drei Wochen gekündigt …“
-= Paulina: “I quit my job three weeks ago …”
-Selin: „Ich habe schon elf Stühle …“
-= Selin: “I already have eleven chairs …”
-Lejla: „Ich habe die Lehrprobe mit den Ameisen verhauen …“
-= Lejla: “I failed the trial lesson with the ants …”
-Elif: „Ich wollte im Sommer aufhören …“
-= Elif: “I wanted to drop out in the summer …”
-Emre: „Ich habe siebenundvierzig Minuten Regen auf dem Handy …“
-= Emre: “I’ve got forty-seven minutes of rain on my phone …”
-Jonas: „Ich habe nächste Woche wieder einen Kundentermin …“
-= Jonas: “I’ve got another client meeting next week …”
-+rechts
-„… und suche jetzt etwas, wo man auch einmal unordentlich sein darf.“
-= “… and now I’m looking for something where you’re allowed to be untidy once in a while.”
-„… und mir fehlt nur noch jemand, der die Buchhaltung macht.“
-= “… and all I still need is somebody to do the books.”
-„… und wohne seitdem mit ihnen zusammen. Sie sind sehr nette Mitbewohner.“
-= “… and I’ve been living with them ever since. They’re very nice flatmates.”
-„… aber ich hatte keine Briefmarke. Heute Nacht war ich froh darüber.“
-= “… but I didn’t have a stamp. Last night I was glad of that.”
-„… und ich höre sie nicht wegen des Regens.“
-= “… and it isn’t the rain I’m listening to.”
-„… und diesmal gibt es ihn wirklich. Mein Bruder kennt da jemanden.“
-= “… and this time it’s real. My brother knows somebody there.”
+Wer frühstücken will, sagt einen Satz zu Ende.
+= If you want breakfast, you have to finish a sentence.
+$ handgriff: "nachtragen"
+$ form: "karten"
+$ tisch: "6A4B30"
 ? Wer kündigt, sucht etwas Neues. Und wer Stühle hat, braucht noch Leute.
 = If you quit, you look for something new. And if you’ve got chairs, you need people.
 ? Zu welchem Satz gehört eine Briefmarke? Zu einem Brief, der nie abgeschickt wurde.
@@ -460,6 +437,57 @@ Jonas: „Ich habe nächste Woche wieder einen Kundentermin …“
 = Paulina is looking, Selin needs somebody, Lejla lives with ants, Elif has no stamp, Emre isn’t listening to the rain, Jonas has a real meeting.
 ! Paulina sieht Selin an. Selin sieht Paulina an. „Auch einmal unordentlich?“, fragt Selin. „Zwölf Stühle“, sagt Paulina. „Elf ist keine Zahl.“
 = Paulina looks at Selin. Selin looks at Paulina. “Untidy once in a while?” asks Selin. “Twelve chairs,” says Paulina. “Eleven isn’t a number.”
++anfang
+Sechs trauen sich als Erste. Die Zettel sind noch halb leer.
+= Six of them are brave enough to go first. Their slips are still half empty.
++falsch
+Kopfschütteln am ganzen Tisch. Radier es wieder weg.
+= Heads are shaking all along the table. Rub it out again.
++ganz
+Sechs ganze Sätze. Jetzt darf gegessen werden.
+= Six whole sentences. Now everyone may eat.
++satz bild=socken wer=paulina
+# „Ich habe vor drei Wochen gekündigt …“
+= “I quit my job three weeks ago …”
+„… und suche jetzt etwas, wo man auch einmal unordentlich sein darf.“
+= “… and now I’m looking for something where you’re allowed to be untidy once in a while.”
+! So. Jetzt liegt es auf dem Tisch. Schief, aber es liegt.
+= There. Now it’s on the table. Crooked, but it’s there.
++satz bild=quittung wer=selin
+# „Ich habe schon elf Stühle …“
+= “I already have eleven chairs …”
+„… und mir fehlt nur noch jemand, der die Buchhaltung macht.“
+= “… and all I still need is somebody to do the books.”
+! Rechnen kann ich. Ich will nur nicht dabei sein.
+= I can do sums. I just don’t want to be there when it happens.
++satz bild=einmachglas wer=lejla
+# „Ich habe die Lehrprobe mit den Ameisen verhauen …“
+= “I failed the trial lesson with the ants …”
+„… und wohne seitdem mit ihnen zusammen. Sie sind sehr nette Mitbewohner.“
+= “… and I’ve been living with them ever since. They’re very nice flatmates.”
+! Sie räumen sogar auf. Zu fünfhundert.
+= They even tidy up. All five hundred of them.
++satz bild=umschlag wer=elif
+# „Ich wollte im Sommer aufhören …“
+= “I wanted to drop out in the summer …”
+„… aber ich hatte keine Briefmarke. Heute Nacht war ich froh darüber.“
+= “… but I didn’t have a stamp. Last night I was glad of that.”
+! Eine einzige Briefmarke! Das ist doch kein Rechtsgrund!
+= One single stamp! That’s not even legal grounds!
++satz bild=handy wer=emre
+# „Ich habe siebenundvierzig Minuten Regen auf dem Handy …“
+= “I’ve got forty-seven minutes of rain on my phone …”
+„… und ich höre sie nicht wegen des Regens.“
+= “… and it isn’t the rain I’m listening to.”
+! Man muss bis Minute zwölf warten.
+= You have to wait until minute twelve.
++satz bild=armbanduhr wer=jonas
+# „Ich habe nächste Woche wieder einen Kundentermin …“
+= “I’ve got another client meeting next week …”
+„… und diesmal gibt es ihn wirklich. Mein Bruder kennt da jemanden.“
+= “… and this time it’s real. My brother knows somebody there.”
+! Ich habe sogar ein Hemd gebügelt. Vorn.
+= I even ironed a shirt. The front of it.
 
 // ------------------------------------------------------------- Gespräche
 @gespraech burgwart wenn=!ereignis:vorlesen9

@@ -429,33 +429,11 @@ Nummer viertausendzwölf. Eingetragen am Mittwoch, um zwanzig Uhr sechs, zwei Mi
 # Streifen und Brief nebeneinanderlegen
 = Put the strip and the letter side by side
 
-@raetsel r_brief6 art=zuordnen gibt=a6_brief_ganz
+@raetsel r_brief6 art=handgriff gibt=a6_brief_ganz
 # Zwei Hälften, ein Brief
 = Two halves, one letter
-Links die Satzanfänge aus dem Fundbuch, rechts die Satzenden vom Schreibtisch. Die Zeilen sind verrutscht. Aber sie wollen zueinander.
-= On the left, the beginnings from the lost property book. On the right, the endings from the desk. The lines have slipped. But they want to be together.
-+links
-Die Streichung am
-= The closure of the
-Wir planen nicht mehr,
-= We no longer plan
-Es wäre ein Fehler,
-= It would be a mistake
-Das wollten wir Ihnen
-= We wanted
-Niemand sagt übrigens
-= By the way, nobody says
-+rechts
-Halt Unterschartental entfällt.
-= Unterschartental stop has been cancelled.
-die Uhr am Montag abzuholen.
-= to collect the clock on Monday.
-Sie in den Ruhestand zu schicken.
-= to send you into retirement.
-vor Weihnachten sagen.
-= to tell you before Christmas.
-so pünktlich pünktlich wie Sie.
-= “on time” as punctually as you do.
+Leg die Zeilen wieder aneinander.
+= Put the lines back together.
 ? Fang unten an. Was sagt niemand so pünktlich wie sie?
 = Start at the bottom. What does nobody say as punctually as she does?
 ? Was wäre ein Fehler? Was planen sie nicht mehr?
@@ -466,6 +444,43 @@ so pünktlich pünktlich wie Sie.
 = You read it twice. Then you look at the edge and search for the little hop. It isn’t there. This was cut by a big, blunt pair of scissors, the kind for parcel string.
 ! Sie hängt an einem Nagel neben dem Posteingang. Frau Achleitner hat den Umschlag aufgeschnitten. Das ist alles. Dafür braucht es kein Kontor. Das schafft man auch ganz allein.
 = They hang from a nail next to the in-tray. Ms. Achleitner cut open the envelope. That is all. You don’t need a Counting House for that. A person can manage it all by herself.
+$ handgriff: "haelften"
+$ schrift: "maschine"
+$ saat: 5
++anfang
+Links der Streifen, rechts der Brief. Die Zeilen sind verrutscht. Aber sie wollen zueinander.
+= The strip on the left, the letter on the right. The lines have slipped. But they want to be together.
++falsch
+So etwas schreibt keine Behörde. Nicht einmal diese.
+= No public office would write that. Not even this one.
++ganz
+Fünf Zeilen. Und auf einmal ist es ein ganz anderer Brief.
+= Five lines. And all at once it is quite a different letter.
++paar
+# Die Streichung am
+= The closure of the
+Halt Unterschartental entfällt.
+= Unterschartental stop has been cancelled.
++paar
+# Wir planen nicht mehr,
+= We no longer plan
+die Uhr am Montag abzuholen.
+= to collect the clock on Monday.
++paar
+# Es wäre ein Fehler,
+= It would be a mistake
+Sie in den Ruhestand zu schicken.
+= to send you into retirement.
++paar
+# Das wollten wir Ihnen
+= We wanted
+vor Weihnachten sagen.
+= to tell you before Christmas.
++paar
+# Niemand sagt übrigens
+= By the way, nobody says
+so pünktlich pünktlich wie Sie.
+= “on time” as punctually as you do.
 
 @stelle ofen6 ort=am_ofen wenn=ereignis:fort6,!ereignis:wieder6 gibt=a6_leerer_platz
 # Am Ofen

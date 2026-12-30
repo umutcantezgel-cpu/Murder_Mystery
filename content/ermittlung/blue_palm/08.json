@@ -1399,11 +1399,9 @@
   },
   {
    "id": "r_haelften",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Nach der Pause",
-   "text": [
-    "Eins. Zwei. Drei. Was kam danach?"
-   ],
+   "text": [],
    "hilfen": [
     "Fang mit dem Tresor an. „Sie bezahlt dafür keinen Cent.“",
     "Der Bus und der blaue Wagen gehören zusammen. Die Angeln standen hinter dem Trockner."
@@ -1412,20 +1410,50 @@
     "Fünf Leute haben ihn gestern gehasst, jeder wegen einer Pause. In jeder Pause steckte ein Geschenk.",
     "Nachgefragt hat keiner. Du liest es noch einmal. Du zählst dich mit. Sechs."
    ],
-   "links": [
-    "„Sol bekommt keinen Cent …“",
-    "„Mit dem Lied ist Schluss …“",
-    "„Den Bus nach Nashville kannst du vergessen …“",
-    "„Nächste Woche brauche ich keinen Hausmeister …“",
-    "„Montag rufe ich in Houston an …“"
-   ],
-   "rechts": [
-    "„… sie bekommt das ganze Haus.“",
-    "„… ab jetzt singt sie ihre eigenen.“",
-    "„… vorn links steht etwas Besseres.“",
-    "„… du gehst nämlich angeln.“",
-    "„… und sage ihr, was für einen Sohn sie hat.“"
-   ]
+   "szene": {
+    "titel": "Nach der Pause",
+    "auftrag": "Eins. Zwei. Drei. Was kam danach?",
+    "handgriff": "nachtragen",
+    "strich": true,
+    "tisch": "5A3F33",
+    "anfang": "Unter jedem Satz ein Strich, als wäre er fertig. Radier ihn weg.",
+    "sauber": "Eins. Zwei. Drei. Da kommt noch etwas.",
+    "falsch": "Das war eine andere Pause. Radier es wieder weg.",
+    "ganz": "Jetzt steht alles da. Einen Tag zu spät.",
+    "saetze": [
+     {
+      "halb": "„Sol bekommt keinen Cent …“",
+      "rest": "„… sie bekommt das ganze Haus.“",
+      "bild": "urkunde",
+      "dazu": "Sol hat nur „keinen Cent“ gehört."
+     },
+     {
+      "halb": "„Mit dem Lied ist Schluss …“",
+      "rest": "„… ab jetzt singt sie ihre eigenen.“",
+      "bild": "mikrofon",
+      "dazu": "Viv hat nur „Schluss“ gehört."
+     },
+     {
+      "halb": "„Den Bus nach Nashville kannst du vergessen …“",
+      "rest": "„… vorn links steht etwas Besseres.“",
+      "bild": "autoschluessel",
+      "dazu": "Toby hat nur „vergessen“ gehört."
+     },
+     {
+      "halb": "„Nächste Woche brauche ich keinen Hausmeister …“",
+      "rest": "„… du gehst nämlich angeln.“",
+      "bild": "angelruten",
+      "dazu": "Gus hat nur „keinen Hausmeister“ gehört."
+     },
+     {
+      "halb": "„Montag rufe ich in Houston an …“",
+      "rest": "„… und sage ihr, was für einen Sohn sie hat.“",
+      "bild": "postkarte",
+      "dazu": "Dale hat nur „Houston“ gehört."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_schnitt8",

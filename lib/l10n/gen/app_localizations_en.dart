@@ -24847,4 +24847,19 @@ class LEn extends L {
 
   @override
   String get handgriff_verteilen_hat => 'Those hands are already full.';
+
+  @override
+  String get handgriff_nachtragen_auftrag => 'Finish writing the sentences.';
+
+  @override
+  String get handgriff_nachtragen_hilfe =>
+      'Rub out the line. Then drag something you found onto the sentence.';
+
+  @override
+  String get handgriff_nachtragen_falsch =>
+      'The sentence trips over itself. Rub that out again.';
+
+  @override
+  String get handgriff_nachtragen_erst =>
+      'Something is written there already. Rub it out first.';
 }

@@ -833,31 +833,54 @@ Du setzt dich und schlägst dein Dienstbuch auf. Drei Gespräche, drei Seiten. B
 = Lay the three pages side by side
 Du siehst sie eine Weile an. Drei Leute haben den ganzen Abend Angst vor dem letzten Blatt gehabt. Keiner hatte es gelesen. Und er hatte sich für alle drei etwas Schönes ausgedacht.
 = You look at them for a while. Three people spent the whole evening being afraid of the last page. None of them had read it. And he had thought up something lovely for all three.
-@raetsel r_haelften art=zuordnen
+@raetsel r_haelften art=handgriff
 # Was sie lasen und was dahinterstand
 = What they read and what was behind it
-Links steht, was jemand gesehen hat. Rechts steht, was Quast vermutlich vorhatte.
-= On the left is what somebody saw. On the right is what Quast was probably planning.
-+links
-Voss sah seinen Namen, durchgestrichen
-= Voss saw his name, crossed out
-Thea hörte ihre Sätze im Fernsehen
-= Thea heard her sentences on television
-Bruno sah seinen Bruder als Gärtner
-= Bruno saw his brother as the gardener
-+rechts
-Er wollte ihn größer schreiben
-= He wanted to write it bigger
-Er wollte fragen und wusste nicht, wie
-= He wanted to ask and didn't know how
-Er schrieb auf seinen Kalender: Vordertür
-= He wrote on his calendar: front door
+Radier weg, was nur gedacht war.
+= Rub out what was only guesswork.
+$ handgriff: "nachtragen"
+$ raster: "liniert"
+$ papier: "EFE6CC"
+$ tisch: "4C3A2C"
 ? Ganz unten auf dem verworfenen Abspann steht etwas in sehr kleiner Schrift.
 = At the very bottom of the rejected credits there is something in very small writing.
 ? Der Kalender hängt im Autorenzimmer, über den Krimis.
 = The calendar is in the writer's room, above the crime novels.
 ! Dreimal ein halbes Blatt. Dreimal hat jemand die andere Hälfte selbst dazugeschrieben, und jedes Mal wurde sie böse.
 = Half a page, three times over. Three times somebody wrote the other half themselves, and every time it turned nasty.
++anfang
+Oben, was jemand gesehen hat. Darunter, was er sich dazugedacht hat.
+= At the top, what somebody saw. Below it, what they made of it.
++falsch
+Das gehört auf eine andere Seite. Radier es wieder weg.
+= That belongs on a different page. Rub it out again.
++ganz
+Dreimal etwas Freundliches. Nur war niemand mehr da, um es zu sagen.
+= Something kind, three times over. Only nobody was left to say it.
++satz bild=textheft
+# Voss sah seinen Namen, durchgestrichen
+= Voss saw his name, crossed out
+Er wollte ihn größer schreiben
+= He wanted to write it bigger
+? Quast wollte ihn loswerden
+= Quast wanted to be rid of him
++satz bild=brief
+# Thea hörte ihre Sätze im Fernsehen
+= Thea heard her sentences on television
+Er wollte fragen und wusste nicht, wie
+= He wanted to ask and didn't know how
+? Quast hat sie bestohlen
+= Quast robbed her
++satz bild=backkalender
+# Bruno sah seinen Bruder als Gärtner
+= Bruno saw his brother as the gardener
+Er schrieb auf seinen Kalender: Vordertür
+= He wrote on his calendar: front door
+? Quast hat sich lustig gemacht
+= Quast was making fun of him
++uebrig bild=kuchenstueck
+Am Montag gibt es Bienenstich
+= On Mondays there is bee sting cake
 @fakt sd_haelften gedanke bleibt
 # Drei halbe Blätter
 = Three half pages

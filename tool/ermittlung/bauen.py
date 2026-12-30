@@ -138,6 +138,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er das falsche noch einmal bekommt
         if zeichen in '!?' and teil.typ == 'person' and any(w == 'handgriff' and 'verteilen' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er das Falsche bekommt, und was er von sich erzählt
+        if zeichen in '!?' and teil.typ == 'satz' and any(w == 'handgriff' and 'nachtragen' in t for _, w, t in b.texte):
+            return teil  # was fälschlich dasteht, und was gesagt wird, wenn der Satz ganz ist
         if zeichen in '!?' and teil.typ == 'steht' and any(w == 'handgriff' and 'kette' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er falsch steht oder schon zugepackt hat
         if zeichen == '!' and teil.typ == 'bild' and any(w == 'handgriff' and 'comic' in t for _, w, t in b.texte):
@@ -865,6 +867,22 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'sauber', 'falsch', 'ganz', 'satz', 'uebrig') and szene['handgriff'] == 'nachtragen':
+            # `+satz bild=umschlag wer=elif` mit `# ` und dem halben Satz, darunter, wie er weitergeht (das steht auf dem Fundstück). `? ` davor: was jetzt fälschlich dasteht
+            # und weg muss. `! `: was gesagt wird, wenn er ganz ist. `+uebrig bild=kuchenstueck` ist ein Fundstück, das zu keinem Satz gehört.
+            if t.typ == 'satz':
+                x = {'halb': titel(t), 'rest': zusammen(d, zeilen), 'bild': t.werte['bild']} | {k: t.werte[k] for k in ('wer', 'farbe') if k in t.werte}
+                for zeichen, feld in (('?', 'alt'), ('!', 'dazu')):
+                    if t.worte_text(zeichen):
+                        x[feld] = zusammen(d, t.worte_text(zeichen))
+                if aus := {k: t.werte[k] for k in ('coat', 'hair', 'skin', 'hat', 'build', 'outfit', 'gender', 'headColor') if k in t.werte}:
+                    x['look'] = aus
+                szene.setdefault('saetze', []).append(x)
+            elif t.typ == 'uebrig':
+                szene.setdefault('uebrig', []).append({'bild': t.werte['bild'], 'text': zusammen(d, zeilen)} | ({'farbe': t.werte['farbe']} if 'farbe' in t.werte else {}))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1518,6 +1536,8 @@ def handgriff(d, b, felder, kapitel):
         wer, wem = [p['wer'] for p in szene.get('leute', [])], [g['wem'] for g in szene.get('dinge', [])]
         if not 2 <= len(wer) <= 8 or not 2 <= len(wem) <= 8 or len(set(wer)) != len(wer) or set(wem) - set(wer) or len(set(wer) - set(wem)) > 1:
             raise Fehler(f'Zeile {b.nr}: `verteilen` braucht zwei bis acht `+person` und `+ding`; jedes gehört einer davon, und höchstens eine geht leer aus')
+    if szene['handgriff'] == 'nachtragen' and (not 3 <= len(szene.get('saetze', ())) <= 6 or len(szene['saetze']) + len(szene.get('uebrig', ())) > 8 or len({x['rest'] for x in szene['saetze']}) != len(szene['saetze'])):
+        raise Fehler(f'Zeile {b.nr}: `nachtragen` braucht drei bis sechs `+satz`, jeder geht anders weiter, und zusammen mit `+uebrig` höchstens acht Fundstücke')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':
