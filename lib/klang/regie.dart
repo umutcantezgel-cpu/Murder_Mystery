@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:mordakte_core/mordakte_core.dart' show PartyPhase, RundgangTeil;
 
@@ -190,7 +191,7 @@ Klangbild klangbildFuer(AbendLage l) {
   // Am Tisch wird geredet: die ruhige Fassung des Stücks, leise, mit Pausen, danach das Nachtstück. Wer allein
   // ermittelt, bekommt auch die Musik zum Suchen.
   Klangbild ruhig(double pegel, {bool pausen = false}) =>
-      eigen == null ? akte(pegel, 0, pausen: pausen) : Klangbild(musik: '${l.akte}_ruhig', pegel: pegel, atmosphaere: atmo, pausen: pausen, wechsel: pausen ? ['${l.akte}_nacht', if (l.allein) '${l.akte}_spur'] : const []);
+      eigen == null ? akte(pegel, 0, pausen: pausen) : Klangbild(musik: '${l.akte}_ruhig', pegel: pegel, atmosphaere: atmo, pausen: pausen, wechsel: pausen ? [if (!istHandy) '${l.akte}_nacht', if (l.allein) '${l.akte}_spur'] : const []);
   Klangbild fest(String musik, double pegel) => Klangbild(musik: musik, pegel: pegel, atmosphaere: atmo);
   final ende = _gutesEnde(l.ende) ? 'aufloesung' : 'aufloesung_dunkel';
   switch (l.teil) {
@@ -214,6 +215,9 @@ Klangbild klangbildFuer(AbendLage l) {
     PartyPhase.aufloesung || PartyPhase.ende => fest(ende, 0.75),
   };
 }
+
+/// Handys haben die Nachtstücke nicht dabei (`musikNurGross`).
+bool get istHandy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
 bool _gutesEnde(String? ende) => ende == null || ende == 'ende_meister' || ende == 'ende_teilerfolg';
 

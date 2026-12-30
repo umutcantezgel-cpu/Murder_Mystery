@@ -1014,6 +1014,21 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `kantenprobe`: womit wurde das Papier abgetrennt?
+
+Unter einer Leselupe liegt ein altes Stück Papier, daneben Schmierpapier und ein Kasten mit Werkzeugen. Man nimmt eines, zieht es auf der gestrichelten Linie
+entlang (oder gleich aus dem Kasten aufs Papier) und hat danach selbst so eine Kante: mit der Schere hopst sie zwischen zwei Schnitten, am Lineal ist sie gerade
+und hat einen Bleistiftpunkt, mit der Hand wird sie so krumm, wie man gefahren ist. Die eigene Probe liegt dann im Fach des Werkzeugs. Tippt man sie an, legt sie
+sich unter das alte Papier. Passt sie nicht, sagt das Spiel, woran man es sieht (`KantenSpiel.unterschied`). Zuletzt kann man dieselbe Arbeit noch ein paar Mal
+machen, und auf jedem Zettel steht etwas anderes. Regeln und Kanten: `kantenprobe_spiel.dart`, Bild: `bild/kantenprobe.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `werkzeuge` | drei bis sechs aus `schere`, `messer`, `lineal`, `hand`, `falz` (falten, glattstreichen, abreißen), `wasser` (nasser Pinsel), `zacken` (Rand wie an einer Briefmarke) |
+| `kanten` | eine bis fünf, der Reihe nach: `art` (ein Werkzeug aus dem Kasten, jedes nur einmal), `name` (Schildchen), `zeile` (was auf dem alten Papier noch zu lesen ist, höchstens 24 Zeichen), `text` (was man liest, wenn die Probe passt) |
+| `nochmal`, `nochwie` | was auf den Zetteln steht, die man danach genauso macht, und die Bitte darum. Ohne `nochmal` ist nach der letzten Kante Schluss |
+| `anfang`, `ganz` | am Anfang und am Schluss |
+
 ## `laermstreifen`: was das Messgerät gehört hat
 
 Quer über den Tisch läuft der Papierstreifen eines Messgeräts, darauf hat eine Feder einen ganzen Abend lang mitgeschrieben. Davor liegen Dinge, die klingen:

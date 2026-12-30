@@ -55,6 +55,7 @@ import 'magnettafel.dart';
 import 'maschine.dart';
 import 'milchglas.dart';
 import 'nahaufnahme.dart';
+import 'kantenprobe.dart';
 import 'kasse.dart';
 import 'doppellupe.dart';
 import 'klebelade.dart';
@@ -225,6 +226,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.stofflupe => Stofflupe(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.packen => Packen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.laermstreifen => Laermstreifen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kantenprobe => Kantenprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.haelften => Haelften(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

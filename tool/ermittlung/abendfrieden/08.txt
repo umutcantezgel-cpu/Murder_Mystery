@@ -377,27 +377,42 @@ So klein wie ein Sandkorn. Die Klinge hatte an dieser Stelle eine Scharte. Du ke
 Es hat die ganze Zeit in deiner Akte gelegen, zwischen deinem Bericht und deiner Unterschrift.
 = It was in your file the whole time, between your report and your signature.
 
-@raetsel r_kanten art=auswahl
+@raetsel r_kanten art=handgriff
 # Vierhundert Zettel
 = Four hundred notes
-Wie hat Halm seine Zettel kleiner gemacht? Zwei Beobachtungen stimmen.
-= How did Halm make his notes smaller? Two observations are right.
-$ loesung: [1, 3]
-+optionen
-Die Kanten sind gerade, aber weich und ein wenig flauschig
-= The edges are straight, but soft and a little fluffy
-Jeder zweite Zettel hat Zacken wie eine Briefmarke
-= Every other note has teeth like a stamp
-Oben ist oft ein Bleistiftpunkt, da lag das Lineal an
-= There is often a pencil dot at the top, where he lined up the ruler
-Die Kanten sind glatt, und manchmal hopst der Schnitt
-= The edges are smooth, and sometimes the cut hops
+Wie hat Halm seine Zettel kleiner gemacht? Probier es selbst aus.
+= How did Halm make his notes smaller? Try it for yourself.
+$ handgriff: "kantenprobe"
+$ werkzeuge: ["schere", "zacken", "hand", "falz", "lineal"]
 ? Fahr mit dem Finger darüber. So wie im August, aber diesmal mit Absicht.
 = Run your finger along them. The way you did in August, but on purpose this time.
 ? Er hat angelegt und gerissen. Such nach dem Lineal und nach dem Pelz.
 = He lined it up and tore. Look for the ruler and the fur.
 ! Anlegen, Punkt machen, abreißen. Vierhundertmal. Er hatte nicht einmal eine Schere im Haus.
 = Line it up, make a dot, tear it off. Four hundred times. He didn’t even keep a pair of scissors in the house.
++anfang
+Swantje hat alles hingelegt, was Papier kleiner macht. Bedien dich.
+= Swantje has laid out everything that makes paper smaller. Help yourself.
++kante art=lineal
+# Halms Zettel
+= Halm’s note
+Rosen gießen. Zweimal.
+= Water roses. Twice.
+Gerade, weich und ein wenig flauschig. Und oben der Punkt vom Anlegen.
+= Straight, soft and a little fluffy. And above it the dot for lining up.
++nochwie
+Drei Zettel liegen noch auf dem Stapel. Mach es wie Halm.
+= There are three notes left on the pile. Do it the way Halm did.
++nochmal
+Gisela: Rosen vierzig zu hoch. Sehr schön. Nicht hinsehen.
+= Gisela: roses forty too high. Very pretty. Don’t look.
+Kasimir neue Farbe. Rot. Er mag Rot.
+= New paint for Kasimir. Red. He likes red.
+Einmal nett sein. Dann noch einmal, zur Kontrolle.
+= Be nice once. Then once more, to check.
++ganz
+Nach dem dritten Zettel geht es wie von selbst.
+= After the third note it goes all by itself.
 
 @raetsel r_hoererin art=handgriff
 # Post für die „Blattlaus“

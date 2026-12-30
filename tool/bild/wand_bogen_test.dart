@@ -76,6 +76,7 @@ import 'package:mordakte/handgriffe/bild/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/bild/buecherwand.dart';
 import 'package:mordakte/handgriffe/bild/packen.dart';
 import 'package:mordakte/handgriffe/bild/haelften.dart';
+import 'package:mordakte/handgriffe/bild/kantenprobe.dart';
 import 'package:mordakte/handgriffe/bild/laermstreifen.dart';
 import 'package:mordakte/handgriffe/bild/kurbelrechner.dart';
 import 'package:mordakte/handgriffe/bild/kerbzettel.dart';
@@ -89,6 +90,8 @@ import 'package:mordakte/handgriffe/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/scherenschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/haelften.dart';
 import 'package:mordakte/handgriffe/haelften_spiel.dart';
+import 'package:mordakte/handgriffe/kantenprobe.dart';
+import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/laermstreifen.dart';
 import 'package:mordakte/handgriffe/laermstreifen_spiel.dart';
 import 'package:mordakte/handgriffe/packen.dart';
@@ -1174,6 +1177,55 @@ void main() {
         }
         await _ruhe(t, 110);
         await _bild(t, '${id}_14');
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'kantenprobe') {
+        final zustand = t.state(find.byType(Kantenprobe)) as dynamic, spiel = zustand.spiel as KantenSpiel, plan = zustand.plan as Kantenplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        var n = 1;
+        Future<void> trenne(int i, {bool zeigt = false}) async {
+          await t.tapAt(plan.geraet(i) * u);
+          await _ruhe(t, 4);
+          final g = await t.startGesture((plan.punkt(0) - const Offset(1, 0)) * u);
+          for (var x = 0.02; x < 1.03; x += 0.03) {
+            await g.moveTo((plan.punkt(x) + Offset(0, spiel.werkzeug == Kantenart.hand ? 1.2 * math.sin(x * 9) : 0)) * u);
+            await t.pump(const Duration(milliseconds: 16));
+            if (zeigt && (x - 0.56).abs() < 0.014) await _bild(t, '${id}_0${n++}');
+          }
+          await g.up();
+        }
+
+        for (var i = 0; i < spiel.werkzeuge.length; i++) {
+          await trenne(i, zeigt: i < 4);
+          if (i == 0) {
+            await _ruhe(t, 5);
+            await _bild(t, '${id}_0${n++}');
+          }
+          await _ruhe(t, 30);
+        }
+        await _ruhe(t, 60);
+        await _bild(t, '${id}_0${n++}');
+        final falsch = spiel.werkzeuge.indexWhere((w) => w != spiel.jetzt!.art);
+        await t.tapAt(plan.karte(falsch).center * u);
+        await _ruhe(t, 22);
+        await _bild(t, '${id}_0${n++}');
+        await _ruhe(t, 50);
+        while (!spiel.alleErkannt) {
+          await t.tapAt(plan.karte(spiel.werkzeuge.indexOf(spiel.jetzt!.art)).center * u);
+          await _ruhe(t, 24);
+          await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          await _ruhe(t, 50);
+        }
+        while (spiel.wiederholt) {
+          await trenne(spiel.werkzeuge.indexOf(spiel.kanten.last.art), zeigt: false);
+          await _ruhe(t, 9);
+          if (spiel.gemacht == 1) await _bild(t, '${id}_10');
+          await _ruhe(t, 30);
+        }
+        await _ruhe(t, 100);
+        await _bild(t, '${id}_11');
         expect(spiel.fertig, isTrue);
         return;
       }

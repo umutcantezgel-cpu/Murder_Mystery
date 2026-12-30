@@ -17135,6 +17135,107 @@ class LEn extends L {
       'This is the right time. Can you see the same shape under the slip?';
 
   @override
+  String get handgriff_kantenprobe_auftrag =>
+      'How was the paper separated? Try it out.';
+
+  @override
+  String get handgriff_kantenprobe_los => 'Take a tool from the box.';
+
+  @override
+  String get handgriff_kantenprobe_ziehen =>
+      'Pull it along the line on the paper, from left to right.';
+
+  @override
+  String get handgriff_kantenprobe_probe =>
+      'Your sample is in its tray. Put it under the lens.';
+
+  @override
+  String get handgriff_kantenprobe_nochmal => 'Do it once more, just the same.';
+
+  @override
+  String get handgriff_kantenprobe_schere => 'Scissors';
+
+  @override
+  String get handgriff_kantenprobe_messer => 'Knife';
+
+  @override
+  String get handgriff_kantenprobe_lineal => 'Ruler';
+
+  @override
+  String get handgriff_kantenprobe_hand => 'Hands';
+
+  @override
+  String get handgriff_kantenprobe_falz => 'Folder';
+
+  @override
+  String get handgriff_kantenprobe_wasser => 'Brush';
+
+  @override
+  String get handgriff_kantenprobe_zacken => 'Wheel';
+
+  @override
+  String get handgriff_kantenprobe_zuglatt =>
+      'Your edge is too smooth. The old one has fibres standing up.';
+
+  @override
+  String get handgriff_kantenprobe_zupelzig =>
+      'Your edge has fibres. The old one is smooth.';
+
+  @override
+  String get handgriff_kantenprobe_zukrumm =>
+      'Your edge runs crooked. The old one is straight.';
+
+  @override
+  String get handgriff_kantenprobe_zugerade =>
+      'Your edge is straight. The old one runs crooked.';
+
+  @override
+  String get handgriff_kantenprobe_hatzacken =>
+      'Pretty, but the old edge has no teeth.';
+
+  @override
+  String get handgriff_kantenprobe_keinezacken =>
+      'The old edge has teeth. Yours doesn’t.';
+
+  @override
+  String get handgriff_kantenprobe_hatfalte =>
+      'Yours has a shiny crease. The old edge has none.';
+
+  @override
+  String get handgriff_kantenprobe_keinefalte =>
+      'There is a shiny crease on the old edge. Yours has none.';
+
+  @override
+  String get handgriff_kantenprobe_hopser =>
+      'Yours hops between two cuts. The old one runs straight through.';
+
+  @override
+  String get handgriff_kantenprobe_keinhopser =>
+      'The old edge hops between two cuts. Yours runs straight through.';
+
+  @override
+  String get handgriff_kantenprobe_faserlang =>
+      'Your fibres are much longer than the old ones.';
+
+  @override
+  String get handgriff_kantenprobe_faserkurz =>
+      'The old fibres are much longer than yours.';
+
+  @override
+  String get handgriff_kantenprobe_passt => 'Edge to edge. That is the same.';
+
+  @override
+  String get handgriff_kantenprobe_ganz =>
+      'Now you know how the paper was separated.';
+
+  @override
+  String get handgriff_kantenprobe_tippwerkzeug => 'Try it with this.';
+
+  @override
+  String get handgriff_kantenprobe_tippkarte =>
+      'You should put this sample under the lens once more.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

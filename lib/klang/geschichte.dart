@@ -132,7 +132,7 @@ const Set<String> verhoerStumm = {'geschichte_07/v_buehne'};
 const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof', 'haus': 'einer_mehr', 'theater': 'kammerspiele', 'hanghaus': 'donnerstag', 'brueckenstrasse': 'tauwetter', 'kleingarten': 'unterwegs', 'hafen': 'fruehstueck', 'burg_juni': 'geleucht', 'freibad': 'freibad', 'see': 'windstille', 'schule': 'sieben_b', 'museum_herbst': 'alle_lachen', 'hanghaus_martin': 'mit_mir', 'hafen_winter': 'ohne_absender'};
 
 /// Handys haben die vierten Stücke, [kapitelVerhoer] und [ortMusik] nicht dabei (`musikNurGross`).
-bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+bool get _handy => istHandy;
 
 /// Kapitel, in denen es anders klingt als sonst in ihrer Akte: Zuerst wird
 /// gefeiert, am Morgen danach ist der Sturm vorbei. Gilt auch auf der Karte.

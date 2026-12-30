@@ -132,6 +132,7 @@ class Werkstatt {
         'stofflupe' => _stofflupe(r, s, v),
         'packen' => _packen(r, s, v),
         'laermstreifen' => _laermstreifen(r, s, v),
+        'kantenprobe' => _kantenprobe(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -646,6 +647,21 @@ class Werkstatt {
       'anfang': _satz(r.pick(v['start']! as List), a),
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Zwei bis fünf alte Papiere, jedes mit etwas anderem abgetrennt. Erst weiter oben liegt auch Ähnliches im Kasten.
+  Json _kantenprobe(Rng r, int s, Json v) {
+    final n = const [2, 2, 3, 4, 5][s], viele = const [3, 4, 5, 6, 6][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name};
+    final leicht = ['schere', 'hand', 'zacken', 'wasser']..shuffleMit(r), alle = ['schere', 'messer', 'lineal', 'hand', 'falz', 'wasser', 'zacken']..shuffleMit(r);
+    final werkzeuge = (s < 2 ? leicht : alle).take(viele).toList(), papiere = [...v['papiere']! as List]..shuffleMit(r), womit = [...werkzeuge]..shuffleMit(r);
+    return {
+      'werkzeuge': werkzeuge,
+      'kanten': [
+        for (final (i, p) in papiere.cast<List>().take(n).indexed) {'art': womit[i], 'name': _t(p[0] as List), 'zeile': _t(p[1 + r.nextInt(p.length - 1)] as List)},
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'ende': _satz(r.pick(v['ende']! as List), a),
     };
   }
 

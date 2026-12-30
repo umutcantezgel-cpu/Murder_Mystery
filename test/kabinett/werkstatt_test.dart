@@ -22,6 +22,7 @@ import 'package:mordakte/handgriffe/magnet_spiel.dart';
 import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
 import 'package:mordakte/handgriffe/schritte_spiel.dart';
 import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
+import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/laermstreifen_spiel.dart';
 import 'package:mordakte/handgriffe/packen_spiel.dart';
 import 'package:mordakte/handgriffe/stofflupe_spiel.dart';
@@ -315,6 +316,23 @@ void main() {
       expect((szene['fragen']! as List).length, s.ziele.length);
       expect(s.baende.where((b) => b.titel.isNotEmpty).length, 6 * const [3, 4, 5, 5, 6][stufe - 1]);
       expect({for (final z in s.ziele) z.feld}.length, s.ziele.length);
+    }
+    for (final (stufe, saat, szene) in alle('kantenprobe')) {
+      final s = KantenSpiel(szene), grund = '$stufe $saat';
+      expect(s.kanten, hasLength(const [2, 2, 3, 4, 5][stufe - 1]));
+      expect(s.werkzeuge.toSet(), hasLength(const [3, 4, 5, 6, 6][stufe - 1]));
+      expect({for (final k in s.kanten) k.art}, hasLength(s.kanten.length), reason: grund);
+      for (final k in s.kanten) {
+        expect(s.werkzeuge, contains(k.art));
+        expect(k.zeile.length, lessThanOrEqualTo(24), reason: k.zeile);
+      }
+      for (var i = 0; i < 60 && !s.geschafft; i++) {
+        s.tipp();
+        for (var j = 0; j < 40; j++) {
+          s.schritt(0.05, (_) {});
+        }
+      }
+      expect(s.geschafft, isTrue, reason: 'Nur mit Tipps geht es auch. $grund');
     }
     for (final (stufe, saat, szene) in alle('laermstreifen')) {
       final s = LaermSpiel(szene), grund = '$stufe $saat';

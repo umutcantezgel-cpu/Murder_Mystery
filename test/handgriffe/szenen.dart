@@ -1004,6 +1004,21 @@ const laermstreifenSzene = <String, Object?>{
   'ganz': 'Danach war das Gerät taub.',
 };
 
+const kantenprobeSzene = <String, Object?>{
+  'handgriff': 'kantenprobe',
+  'id': 'kantenprobe',
+  'titel': 'Vierhundert Zettel',
+  'auftrag': 'Womit wurde das Papier abgetrennt?',
+  'anfang': 'Probier es aus.',
+  'werkzeuge': ['schere', 'hand', 'lineal', 'falz', 'zacken'],
+  'kanten': [
+    {'art': 'schere', 'name': 'Gutschein', 'zeile': 'Ein Kuchen', 'text': 'Glatt, mit Hopser.'},
+    {'art': 'lineal', 'name': 'Zettel', 'zeile': 'Rosen gießen. Zweimal.', 'text': 'Gerade und flauschig.'},
+  ],
+  'nochmal': ['Einmal nett sein.', 'Dann noch einmal.'],
+  'ganz': 'Es geht wie von selbst.',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

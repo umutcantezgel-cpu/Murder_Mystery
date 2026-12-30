@@ -27639,6 +27639,174 @@ abstract class L {
   /// **'Das ist die richtige Zeit. Siehst du unter dem Zettel dieselbe Form?'**
   String get handgriff_laermstreifen_tipphier;
 
+  /// Auftrag: selbst Kanten machen und mit einer alten Papierkante vergleichen
+  ///
+  /// In de, this message translates to:
+  /// **'Womit wurde das Papier abgetrennt? Probier es aus.'**
+  String get handgriff_kantenprobe_auftrag;
+
+  /// Wie man anfängt: ein Werkzeug wählen
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm ein Werkzeug aus dem Kasten.'**
+  String get handgriff_kantenprobe_los;
+
+  /// Das Werkzeug ist in der Hand, jetzt das Papier trennen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh es auf dem Papier an der Linie entlang, von links nach rechts.'**
+  String get handgriff_kantenprobe_ziehen;
+
+  /// Die eigene Kante ist fertig und wartet auf den Vergleich
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Probe liegt im Fach. Leg sie unter die Lupe.'**
+  String get handgriff_kantenprobe_probe;
+
+  /// Die Kante ist erkannt, jetzt dieselbe Arbeit wiederholen
+  ///
+  /// In de, this message translates to:
+  /// **'Mach es noch einmal genauso.'**
+  String get handgriff_kantenprobe_nochmal;
+
+  /// Werkzeug im Kasten
+  ///
+  /// In de, this message translates to:
+  /// **'Schere'**
+  String get handgriff_kantenprobe_schere;
+
+  /// Werkzeug im Kasten
+  ///
+  /// In de, this message translates to:
+  /// **'Messer'**
+  String get handgriff_kantenprobe_messer;
+
+  /// Werkzeug im Kasten: am Lineal abreißen
+  ///
+  /// In de, this message translates to:
+  /// **'Lineal'**
+  String get handgriff_kantenprobe_lineal;
+
+  /// Werkzeug im Kasten: frei mit der Hand reißen
+  ///
+  /// In de, this message translates to:
+  /// **'Hand'**
+  String get handgriff_kantenprobe_hand;
+
+  /// Werkzeug im Kasten: falten, glattstreichen, abreißen
+  ///
+  /// In de, this message translates to:
+  /// **'Falzbein'**
+  String get handgriff_kantenprobe_falz;
+
+  /// Werkzeug im Kasten: aufweichen und auseinanderziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Pinsel'**
+  String get handgriff_kantenprobe_wasser;
+
+  /// Werkzeug im Kasten: macht einen Rand wie an einer Briefmarke
+  ///
+  /// In de, this message translates to:
+  /// **'Zackenrad'**
+  String get handgriff_kantenprobe_zacken;
+
+  /// Vergleich falsch: die Probe hat keine Fasern, das alte Papier schon
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante ist zu glatt. An der alten stehen Fasern hoch.'**
+  String get handgriff_kantenprobe_zuglatt;
+
+  /// Vergleich falsch: die Probe hat Fasern, das alte Papier nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante hat Fasern. Die alte ist glatt.'**
+  String get handgriff_kantenprobe_zupelzig;
+
+  /// Vergleich falsch: die Probe ist krumm
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante läuft krumm. Die alte ist gerade.'**
+  String get handgriff_kantenprobe_zukrumm;
+
+  /// Vergleich falsch: die Probe ist gerade
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante ist gerade. Die alte läuft krumm.'**
+  String get handgriff_kantenprobe_zugerade;
+
+  /// Vergleich falsch: die Probe hat Zacken
+  ///
+  /// In de, this message translates to:
+  /// **'Hübsch, aber die alte Kante hat keine Zacken.'**
+  String get handgriff_kantenprobe_hatzacken;
+
+  /// Vergleich falsch: der Probe fehlen die Zacken
+  ///
+  /// In de, this message translates to:
+  /// **'Die alte Kante hat Zacken. Deine nicht.'**
+  String get handgriff_kantenprobe_keinezacken;
+
+  /// Vergleich falsch: die Probe hat eine glattgestrichene Falte
+  ///
+  /// In de, this message translates to:
+  /// **'Bei dir glänzt eine Falte. An der alten Kante ist keine.'**
+  String get handgriff_kantenprobe_hatfalte;
+
+  /// Vergleich falsch: der Probe fehlt die Falte
+  ///
+  /// In de, this message translates to:
+  /// **'An der alten Kante glänzt eine Falte. Bei dir fehlt sie.'**
+  String get handgriff_kantenprobe_keinefalte;
+
+  /// Vergleich falsch: die Schere setzt neu an und macht kleine Stufen
+  ///
+  /// In de, this message translates to:
+  /// **'Bei dir hopst die Kante zwischen zwei Schnitten. Die alte läuft durch.'**
+  String get handgriff_kantenprobe_hopser;
+
+  /// Vergleich falsch: der Probe fehlen die kleinen Stufen der Schere
+  ///
+  /// In de, this message translates to:
+  /// **'Die alte Kante hopst zwischen zwei Schnitten. Deine läuft durch.'**
+  String get handgriff_kantenprobe_keinhopser;
+
+  /// Vergleich falsch: nasses Papier hat zu lange Fasern
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Fasern sind viel länger als die alten.'**
+  String get handgriff_kantenprobe_faserlang;
+
+  /// Vergleich falsch: das alte Papier war nass, die Probe nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Die alten Fasern sind viel länger als deine.'**
+  String get handgriff_kantenprobe_faserkurz;
+
+  /// Die Probe passt zum alten Papier
+  ///
+  /// In de, this message translates to:
+  /// **'Kante an Kante. Das ist dasselbe.'**
+  String get handgriff_kantenprobe_passt;
+
+  /// Alles ist erkannt
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt weißt du, womit das Papier abgetrennt wurde.'**
+  String get handgriff_kantenprobe_ganz;
+
+  /// Tipp: das richtige Werkzeug ist umringt
+  ///
+  /// In de, this message translates to:
+  /// **'Versuch es damit.'**
+  String get handgriff_kantenprobe_tippwerkzeug;
+
+  /// Tipp: die richtige Probe ist umringt
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Probe solltest du noch einmal unter die Lupe legen.'**
+  String get handgriff_kantenprobe_tippkarte;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

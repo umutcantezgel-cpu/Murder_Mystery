@@ -683,6 +683,18 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'ganz', 'kante', 'nochmal', 'nochwie') and szene['handgriff'] == 'kantenprobe':
+            # `+kante art=lineal`, darunter `# Schild`, die Zeile, die noch auf dem alten Papier steht, und was man liest, wenn es passt.
+            # `+nochmal`: danach macht man es noch ein paar Mal genauso, jede Zeile steht auf einem Zettel.
+            if t.typ == 'kante':
+                if len(zeilen) < 2:
+                    raise Fehler(f'Zeile {t.nr}: Unter `+kante` stehen `# Schild`, die Zeile auf dem alten Papier und was man liest, wenn es passt')
+                szene.setdefault('kanten', []).append({'art': t.werte['art'], 'name': titel(t), 'zeile': zeilen[0], 'text': zusammen(d, zeilen[1:])})
+            elif t.typ == 'nochmal':
+                szene['nochmal'] = zeilen
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1264,6 +1276,13 @@ def handgriff(d, b, felder, kapitel):
         a, e = szene.get('taub', [99, 99])
         if any(bool(x.get('fehlt')) != (a <= x['minute'] - 0.4 and x['minute'] + 0.4 <= e) for x in w):
             raise Fehler(f'Zeile {b.nr}: Was fehlt, muss mitten in `+taub von=… bis=…` liegen, alles andere davor')
+    if szene['handgriff'] == 'kantenprobe':
+        dart = (WURZEL / 'lib/handgriffe/kantenprobe_spiel.dart').read_text(encoding='utf-8')
+        arten, w, k = set(re.findall(r'^  (\w+)\(krumm:', dart, re.M)), szene.get('werkzeuge', []), [x['art'] for x in szene.get('kanten', [])]
+        if not 3 <= len(w) <= 6 or len(set(w)) < len(w) or set(w) - arten:
+            raise Fehler(f'Zeile {b.nr}: `$ werkzeuge:` nennt drei bis sechs verschiedene aus {", ".join(sorted(arten))}')
+        if not 1 <= len(k) <= 5 or len(set(k)) < len(k) or set(k) - set(w):
+            raise Fehler(f'Zeile {b.nr}: Eine bis fünf `+kante art=…`, jede mit einem eigenen Werkzeug aus dem Kasten')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':
