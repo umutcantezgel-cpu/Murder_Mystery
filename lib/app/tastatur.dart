@@ -292,17 +292,20 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
     if (jetzt is! FocusScopeNode && !MFokus.gesperrt(jetzt)) {
       // Hält eine ganze Fläche die Tasten (das Studio mit seinen Ziffern), ist noch kein Knopf gewählt.
       if (Actions.maybeFind<ActivateIntent>(ort) == null) {
-        FokusRahmen.zeigen();
-        _hinein(jetzt)?.requestFocus();
+        _nimm(_hinein(jetzt));
       } else {
         Actions.maybeInvoke(ort, const ActivateIntent());
       }
       return;
     }
+    _nimm(MFokus.hauptknopf(jetzt is FocusScopeNode ? jetzt : jetzt.enclosingScope ?? jetzt));
+  }
+
+  /// Rückt den Hauptknopf in den Rahmen. Steht die Taste schon auf ihm, gilt gleich der erste Druck.
+  static void _nimm(FocusNode? haupt) {
     FokusRahmen.zeigen();
-    final haupt = MFokus.hauptknopf(jetzt is FocusScopeNode ? jetzt : jetzt.enclosingScope ?? jetzt), ziel = haupt?.context;
     haupt?.requestFocus();
-    // Steht die Taste schon auf dem Knopf, gilt gleich der erste Druck.
+    final ziel = haupt?.context;
     if (ziel != null && (ziel.findAncestorWidgetOfExactType<MKnopf>()?.taste == 'E' || MHaupttaste.um(ziel))) Actions.maybeInvoke(ziel, const ActivateIntent());
   }
 

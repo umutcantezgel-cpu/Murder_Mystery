@@ -71,15 +71,21 @@ void main() {
       expect(da, {for (final z in kapitel[k]!.vorspann) z.text});
     });
 
-    testWidgets('$k: Mit der Taste E allein geht es durch', (t) async {
-      final a = await auf(t, k, const Size(1280, 720));
+    testWidgets('$k: Wer nur im Takt E drückt, kommt durch und überspringt nichts', (t) async {
+      final a = await auf(t, k, const Size(1280, 720)), da = <String>{};
       var druck = 0;
-      for (; druck < 400 && a.fertig() == 0; druck++) {
+      for (; druck < 160 && a.fertig() == 0; druck++) {
         await t.sendKeyEvent(LogicalKeyboardKey.keyE);
-        await a.warte(0.6);
+        for (var i = 0; i < 3; i++) {
+          await a.warte(0.2);
+          for (final z in kapitel[k]!.vorspann) {
+            if (find.text(z.text).evaluate().isNotEmpty) da.add(z.text);
+          }
+        }
         expect(t.takeException(), isNull);
       }
       expect(a.fertig(), 1);
+      expect(da, {for (final z in kapitel[k]!.vorspann) z.text});
     });
   }
 

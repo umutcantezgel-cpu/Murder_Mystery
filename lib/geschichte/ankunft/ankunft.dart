@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../../ermittlung/kapitel.dart';
+import '../../handgriffe/rahmen.dart' show handgriffDruck;
 import '../../klang/kapitelstimme.dart';
 import '../../klang/regie.dart' hide Augenblick;
 import '../../klang/spielmusik.dart';
@@ -228,9 +229,16 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
   // ------------------------------------------------------------------ Handlungen
 
   /// Der Hauptknopf: tun, was zu tun ist, sonst weiter.
+  ///
+  /// Danach gehört die Tastatur wieder der Szene: Verschwindet der Knopf, bliebe sonst nur „Überspringen“ übrig.
   void _tu() {
-    if (_zu) return;
-    if (!_offen) return _weiter();
+    if (_zu || _aus) return;
+    _hier.requestFocus();
+    if (!_offen) {
+      // Wer im Takt weiterdrückt, soll noch sehen, was er gerade angerichtet hat.
+      if (_jetzt.tat != null && stand.fertigHer(stand.i) < 0.6) return;
+      return _weiter();
+    }
     if (!_bereit) return;
     final tat = _jetzt.tat!;
     _ruhe = 0;
@@ -244,8 +252,7 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
         tat.klang?.call(stand.mal);
         setState(() {});
       case Griff.halten:
-        _hier.requestFocus();
-        setState(() => _geht = !_geht);
+        setState(() => _geht = true);
       case Griff.wischen:
         _zug = 0.7;
     }
@@ -265,6 +272,11 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
   }
 
   KeyEventResult _tasten(FocusNode _, KeyEvent e) {
+    // Solange kein Knopf gewählt ist, gilt der Druck dem Hauptknopf, und ist gerade keiner da, gilt er nichts.
+    if (_hier.hasPrimaryFocus && handgriffDruck.contains(e.logicalKey)) {
+      if (e is KeyDownEvent) _tu();
+      return KeyEventResult.handled;
+    }
     if (!_offen || !_bereit || _jetzt.tat!.griff != Griff.halten || e.logicalKey != LogicalKeyboardKey.arrowRight && e.logicalKey != LogicalKeyboardKey.keyD) return KeyEventResult.ignored;
     if (e is KeyDownEvent) setState(() => _taste = true);
     if (e is KeyUpEvent) setState(() => _taste = false);
@@ -343,7 +355,7 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
                     if (_zu || _blende < 0.5 || _offen && !_bereit)
                       ...const <Widget>[]
                     else if (tat == null)
-                      MKnopf(key: const ValueKey('ankunft-weiter'), text: l.ankunft_weiter, taste: 'E', icon: Icons.chevron_right_rounded, onPressed: _weiter)
+                      MKnopf(key: const ValueKey('ankunft-weiter'), text: l.ankunft_weiter, taste: 'E', icon: Icons.chevron_right_rounded, onPressed: _tu)
                     else if (!(_geht || _taste || _finger))
                       MKnopf(key: const ValueKey('ankunft-tat'), text: tat.text(l), taste: 'E', icon: tat.icon, onPressed: _tu),
                   ],

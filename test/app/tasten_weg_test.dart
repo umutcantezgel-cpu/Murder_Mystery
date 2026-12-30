@@ -43,6 +43,21 @@ String? _gewaehlt() {
 }
 
 void main() {
+  testWidgets('Hält die Fläche die Tasten, gilt schon der erste Druck auf den Knopf mit dem E', (t) async {
+    var gedrueckt = 0;
+    await _zeigen(
+      t,
+      Focus(
+        autofocus: true,
+        skipTraversal: true,
+        child: Column(children: [MKnopf(text: 'Klingeln', taste: 'E', onPressed: () => gedrueckt++), MKnopf(text: 'Überspringen', art: MKnopfArt.leise, onPressed: () {})]),
+      ),
+    );
+    await _taste(t, LogicalKeyboardKey.keyE);
+    expect(gedrueckt, 1);
+    expect(_gewaehlt(), 'Klingeln');
+  });
+
   testWidgets('Ein schneller zweiter Druck auf „Weiter“ überspringt keinen Abschnitt', (t) async {
     final nr = ValueNotifier(1);
     var zuFrueh = 0;
