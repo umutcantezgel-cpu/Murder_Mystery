@@ -348,6 +348,7 @@ Dazwischen kommen kurze:
 - **Das volle Glas.** Ein paar Sekunden hinsehen, dann schätzen, wie viele Knöpfe darin waren.
 - **Punkt zwölf.** Der Zeiger läuft los, dann geht das Licht aus. Tippe, wenn er wieder oben steht.
 - **Auf frischer Tat.** Neun dunkle Fenster. Tippe auf den Einbrecher, nicht auf die Großmutter.
+- **Der Butler war’s!** Acht Klingeln hintereinander, für alle dieselben acht kleinen Aufgaben. Bei Gleichstand zählt die Zeit.
 
 Die letzte Nummer zählt doppelt. Wer später kommt, macht bei der nächsten Nummer mit.
 

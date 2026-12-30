@@ -50,6 +50,19 @@ class Tatort {
   final List<({int fenster, Fenstergast wer, int pause})> auftritte = [];
 }
 
+/// Acht winzige Aufgaben hintereinander. Zuerst zählt, wie viele danebengehen, dann die Zeit.
+abstract final class Klingelsturm {
+  static const klingeln = 8;
+
+  /// So viele Sekunden kostet eine Aufgabe, die danebengeht.
+  static const verpasst = 6.0;
+
+  static int packe(int patzer, double sekunden) => patzer * 1000 + math.min(999, (sekunden * 10).round());
+  static int patzer(int antwort) => antwort ~/ 1000;
+  static int zehntel(int antwort) => antwort % 1000;
+  static bool gueltig(int antwort) => antwort >= 0 && patzer(antwort) <= klingeln;
+}
+
 /// Wie viele besser waren, je Person. Kleinere Werte sind besser.
 Map<String, int> _rang(Map<String, int> werte) => {for (final MapEntry(:key, :value) in werte.entries) key: werte.values.where((v) => v < value).length};
 

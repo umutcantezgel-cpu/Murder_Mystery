@@ -15,6 +15,7 @@ import 'package:mordakte/bunterabend/tisch.dart';
 import 'package:mordakte/bunterabend/vorhang/staffel.dart';
 import 'package:mordakte/bunterabend/vorrat.dart';
 import 'package:mordakte/bunterabend/zwischen.dart';
+import 'package:mordakte/butler/vorrat.dart';
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
 import 'package:mordakte/geruecht/teile.dart' show Geruechtekueche;
 import 'package:mordakte/geruecht/tisch.dart';
@@ -37,6 +38,7 @@ Bunterabendvorrat vorratVonPlatte(String sprache) {
     werkstatt: Werkstatt(lies('kabinett'), sprache),
     unruh: Unruhvorrat(lies('unruh'), zeugen, sprache),
     geruecht: Geruechtvorrat(lies('geruecht'), sprache),
+    butler: Butlervorrat(lies('butler'), sprache),
     staffel: Staffel(lies('bunterabend', 'staffel'), sprache),
     sprache: sprache,
   );
@@ -63,7 +65,7 @@ List<Object?>? zugFuer(Tischregeln t, String wer, math.Random w) {
     Buntertisch(phase: Buntphase.zwischen) => [
       'antwort',
       nr,
-      switch (t.art) { Nummernart.vonuns => w.nextInt(t.leute.length), Nummernart.glas => w.nextInt(Glas.hoechstens), Nummernart.zwoelf => w.nextInt(4000) - 2000, _ => 1500 + w.nextInt(6000) },
+      switch (t.art) { Nummernart.vonuns => w.nextInt(t.leute.length), Nummernart.glas => w.nextInt(Glas.hoechstens), Nummernart.zwoelf => w.nextInt(4000) - 2000, Nummernart.butler => Klingelsturm.packe(w.nextInt(4), 18 + w.nextDouble() * 15), _ => 1500 + w.nextInt(6000) },
     ],
     Buntertisch(phase: Buntphase.kulisse, ort: null) => ['schau', nr, t.offeneOrte[w.nextInt(t.offeneOrte.length)]],
     Buntertisch(phase: Buntphase.kulisse) => ['zeig', nr, w.nextInt(2)],

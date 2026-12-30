@@ -17,7 +17,8 @@ enum Nummernart {
   vonuns('bunterabend', Icons.how_to_vote_rounded),
   glas('bunterabend', Icons.bubble_chart_rounded),
   zwoelf('bunterabend', Icons.schedule_rounded),
-  tat('bunterabend', Icons.flashlight_on_rounded);
+  tat('bunterabend', Icons.flashlight_on_rounded),
+  butler('butler', Icons.room_service_rounded);
 
   const Nummernart(this.akte, this.zeichen);
 
@@ -46,6 +47,7 @@ enum Nummernart {
     glas => l.bunt_glas,
     zwoelf => l.bunt_zwoelf,
     tat => l.bunt_tat,
+    butler => l.but_titel,
   };
 }
 

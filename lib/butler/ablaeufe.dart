@@ -9,10 +9,10 @@ import 'vorrat.dart';
 import 'werk.dart';
 import 'zeichen.dart';
 
-Brettstand _brett(Butlervorrat v) => Brettstand(namen: [for (final z in Zimmer.values) v.zimmer[z]!], haupt: v.hauptgang);
+Brettstand neuesBrett(Butlervorrat v) => Brettstand(namen: [for (final z in Zimmer.values) v.zimmer[z]!], haupt: v.hauptgang);
 
 /// Welche Glocke zu [id] gehört; minus eins ist die große.
-int _glocke(Butlervorrat v, String id) => v.auftraege[id]!.zimmer?.index ?? -1;
+int glockeFuer(Butlervorrat v, String id) => v.auftraege[id]!.zimmer?.index ?? -1;
 
 /// Eine Person und ein Haus: Abend, Dienst des Tages, Überstunden oder Übungsraum.
 class Dienstlauf extends Ablauf {
@@ -32,7 +32,7 @@ class Dienstlauf extends Ablauf {
   @override
   List<Zwischenspiel> zwischen() {
     final d = dienst, id = d.jetzt, neu = !kennt(id) && _gezeigt.add(id), letztes = d.ergebnis.lastOrNull?.$2, uebt = d.plan.art == Dienstart.uebung;
-    Brettstand stand() => _brett(v)
+    Brettstand stand() => neuesBrett(v)
       ..flecken = d.flecken
       ..handschuhe = uebt ? 3 : Dienst.handschuhe
       ..zahl = d.laenge == null ? l.but_klingel(d.nr + 1) : l.but_zahl(math.min(d.nr + 1, d.laenge!), d.laenge!)
@@ -52,7 +52,7 @@ class Dienstlauf extends Ablauf {
         ),
       (
         brett: stand()
-          ..klingelt = _glocke(v, id)
+          ..klingelt = glockeFuer(v, id)
           ..frisch = letztes == false && !d.schneller
           ..wie = neu || haupt ? auftrag.wie : ''
           ..griff = neu || haupt ? baue(id, d.los(v)).griff : null,
@@ -120,7 +120,7 @@ class Reihumlauf extends Ablauf {
 
   @override
   List<Zwischenspiel> zwischen() {
-    Brettstand stand() => _brett(v)
+    Brettstand stand() => neuesBrett(v)
       ..handschuhe = handschuhe
       ..flecken = flecken[dran];
     final aus = _ebenRaus, neu = _erste;
@@ -138,7 +138,7 @@ class Reihumlauf extends Ablauf {
       (
         brett: stand()
           ..ruf = l.but_dran(namen[dran])
-          ..klingelt = _glocke(v, _id)
+          ..klingelt = glockeFuer(v, _id)
           ..satz = neu || runde == 0 || aus != null ? l.but_nehmen : '',
         dauer: math.max(1.7, 3.2 - runde * 0.22),
         // Solange sich alle noch zurechtsetzen, wartet die Glocke.
@@ -196,8 +196,8 @@ class Duelllauf extends Ablauf {
   @override
   List<Zwischenspiel> zwischen() => [
     (
-      brett: _brett(v)
-        ..klingelt = _glocke(v, _id)
+      brett: neuesBrett(v)
+        ..klingelt = glockeFuer(v, _id)
         ..satz = v.zimmer[v.auftraege[_id]!.zimmer] ?? '',
       dauer: nr == 0 ? 3 : 2.3,
       wartet: nr == 0,

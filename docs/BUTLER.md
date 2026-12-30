@@ -40,6 +40,10 @@ Die Bühne ist 400 mal 400 Einheiten groß und immer ganz zu sehen. Was darüber
 
 Jede Aufgabe geht mit einem Finger **und** nur mit Pfeilen und einem Knopf. Farben allein entscheiden nie etwas. Nichts mit Alkohol, Rauchen oder Blut.
 
+## Im bunten Abend
+
+`lib/bunterabend/nummern/butler.dart`: acht Klingeln aus derselben Saat für alle, das Tempo steigt nach jeder zweiten. Neue Aufgaben kommen dort von selbst vor.
+
 ## Die Geschichte
 
 `tool/butler/abende.txt` (zwölf Abende, je fünf Texte), `schluss.txt` (das Ende), `zeugnis.txt` (Zeugnissprache), `worte.txt` (Zimmer, Namen, kurze Rufe). Keine Ziffern, keine Gedankenstriche, höchstens 25 Wörter je Satz, das Jahr wird nie genannt. Wie es ausgeht, gehört nicht in Bilder und Texte nach außen.
