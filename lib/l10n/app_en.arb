@@ -2953,9 +2953,6 @@
   "@handgriff_locken_hilfe": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
-      "tier": {
-        "type": "String"
-      },
       "name": {
         "type": "String"
       }
@@ -2965,9 +2962,6 @@
   "@handgriff_locken_blind": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
-      "tier": {
-        "type": "String"
-      },
       "name": {
         "type": "String"
       }
@@ -2977,9 +2971,6 @@
   "@handgriff_locken_beere": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
-      "tier": {
-        "type": "String"
-      },
       "name": {
         "type": "String"
       }
@@ -3007,9 +2998,6 @@
   "@handgriff_locken_tipp": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
-      "tier": {
-        "type": "String"
-      },
       "name": {
         "type": "String"
       }
@@ -3023,9 +3011,6 @@
   "@handgriff_locken_rest": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
-      "tier": {
-        "type": "String"
-      },
       "n": {
         "type": "int"
       }
@@ -3035,9 +3020,6 @@
   "@handgriff_locken_feld": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
-      "tier": {
-        "type": "String"
-      },
       "reihe": {
         "type": "int"
       },

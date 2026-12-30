@@ -74,7 +74,7 @@ Iterable<String> _funde(String akte) sync* {
 }
 
 void main() {
-  for (final s in ['de']) {
+  for (final s in ['de', 'en']) {
     test('Wer am Krimiabend selbst fragt und sucht, hört in jeder Akte eine Stimme ($s)', () {
       for (final f in Directory('content/handgriffe').listSync().whereType<File>()) {
         final akte = _lies(f.path);
