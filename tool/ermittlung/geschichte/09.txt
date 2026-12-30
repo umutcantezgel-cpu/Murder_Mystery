@@ -858,39 +858,78 @@ Auf dem Klavier liegt ein Blatt. Statt Noten ist eine Tastatur darauf gezeichnet
 # „Luft rein“ spielen
 = Play “all clear”
 
-@raetsel r_tasten9 art=zuordnen gibt=f_tasten9
+@raetsel r_tasten9 art=handgriff gibt=f_tasten9
 # Ein Haus mit achtundachtzig Tasten
 = A house with eighty-eight keys
-Am Rand steht: „Weiß ist Bergseite. Schwarz ist Talseite. Links ist links. Bitte nur einmal anschlagen, wir sind nicht taub.“
-= In the margin it says: “White is the hill side. Black is the valley side. Left is left. Please strike only once, we are not deaf.”
-+links
-Die weiße Taste ganz links
-= The white key on the far left
-Die weiße Taste in der Mitte
-= The white key in the middle
-Die weiße Taste ganz rechts
-= The white key on the far right
-Eine schwarze Taste links
-= A black key on the left
-Eine schwarze Taste rechts
-= A black key on the right
-+rechts
-Heddas Zimmer, die letzte Tür am Flur
-= Hedda’s room, the last door in the corridor
-Das Schwesternzimmer
-= The nurses’ room
-Der Wintergarten, hinter dem Tagesraum
-= The winter garden, behind the day room
-Der Keller, unter der schmalen Tür
-= The cellar, through the narrow door
-Der Eingang mit der Pforte
-= The entrance hall with the porter’s desk
+Jede Taste ist ein Zimmer. Nur welches?
+= Every key is a room. But which one?
 ? Stell dich in den Flur und sieh zum Berg. Auf dieser Seite liegen Zimmer, Schwestern und Wintergarten.
 = Stand in the corridor and face the hill. On that side are the room, the nurses, and the winter garden.
 ? Der Keller liegt links, die Pforte rechts. Beide zeigen ins Tal.
 = The cellar is on the left, the porter’s desk on the right. Both face the valley.
 ! Es stimmt. Als du bei Hedda warst, kam der tiefste Ton. An der Pforte ein hoher, schwarzer. Er sagt jemandem Bescheid, wo du gerade bist.
 = That’s it. When you were in Hedda’s room, you heard the lowest note. At the porter’s desk it was a high one, a black key. He is telling somebody where you are.
+$ handgriff: "tastenplan"
+$ hoert: "zimmer,eingang,winter,keller,schwester"
+$ eile: 9
++anfang
+Herr Habicht übt gerade. Welches Zimmer meint er?
+= Mr. Habicht is practising. Which room does he mean?
++dann
+Nun gehst du los. Schlag auf dem Blatt an, was er gleich spielt.
+= Now off you go. Press on the sheet what he’s about to play.
++rand
+Bitte nur einmal anschlagen, wir sind nicht taub.
+= Please strike only once, we are not deaf.
++raum zimmer seite=berg b=10 bild=bett
+# Heddas Zimmer
+= Hedda’s room
+Heddas Zimmer, die letzte Tür am Flur. Tiefer geht es nicht.
+= Hedda’s room, the last door in the corridor. It doesn’t get any lower.
++raum schwester seite=berg b=8 bild=schreibtisch
+# Schwestern
+= Nurses
+Das Schwesternzimmer. Weiß und noch ein Stück links.
+= The nurses’ room. White, and still a little to the left.
++raum tages seite=berg b=12 bild=klavier
+# Tagesraum
+= Day room
++raum winter seite=berg b=9 bild=palme
+# Wintergarten
+= Winter garden
+Der Wintergarten, hinter dem Tagesraum. So hoch wie die Palme.
+= The winter garden, behind the day room. As high as the palm tree.
++raum keller seite=tal b=11 bild=kessel
+# Keller
+= Cellar
+Der Keller, unter der schmalen Tür. Tief und schwarz, das passt.
+= The cellar, through the narrow door. Low and black, that fits.
++raum kueche seite=tal b=7 bild=tassen
+# Teeküche
+= Tea kitchen
++raum eingang seite=tal b=12 bild=pforte
+# Eingang
+= Entrance hall
+Der Eingang mit der Pforte. Ein hoher Ton, und eine schwarze Taste.
+= The entrance with the porter’s desk. A high note, and a black key.
++raum terrasse seite=tal b=9 bild=bank
+# Terrasse
+= Terrace
++besuch kueche
+Vierzig Tassen und ein Ton. Er kommt, bevor du eine anfasst.
+= Forty cups and one note. It comes before you touch a single one.
++besuch winter
+Du stehst neben der Palme, und da ist er. Die Palme sagt nichts.
+= You’re standing next to the palm tree, and there it is. The palm tree says nothing.
++besuch eingang
+Der Ton ist schneller an der Pforte als dein Gruß.
+= The note gets to the porter’s desk before your hello does.
++besuch schwester
+Das Schwesternzimmer. Auf die Sekunde genau.
+= The nurses’ room. Right on the second.
++besuch zimmer
+Heddas Zimmer. Sehr leise, sehr weit weg und sehr tief.
+= Hedda’s room. Very quiet, very far away and very low.
 @fakt f_tasten9 ding
 # Ein Ton für jeden Raum
 = A note for every room

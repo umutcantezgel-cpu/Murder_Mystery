@@ -22801,6 +22801,66 @@ class LEn extends L {
       'It’s stuck. The dots on the handle are different.';
 
   @override
+  String get handgriff_tastenplan_auftrag =>
+      'Every key is a room. But which one?';
+
+  @override
+  String get handgriff_tastenplan_berg => 'hill side';
+
+  @override
+  String get handgriff_tastenplan_tal => 'valley side';
+
+  @override
+  String get handgriff_tastenplan_weiss =>
+      'White is the hill side. Black is the valley side.';
+
+  @override
+  String get handgriff_tastenplan_schwarz =>
+      'Black is the hill side. White is the valley side.';
+
+  @override
+  String get handgriff_tastenplan_gerade => 'Left is left.';
+
+  @override
+  String get handgriff_tastenplan_gespiegelt => 'Left is right. Sorry.';
+
+  @override
+  String get handgriff_tastenplan_hilfe =>
+      'Listen and look at the key. Then tap its room.';
+
+  @override
+  String get handgriff_tastenplan_seite =>
+      'Wrong side. Check whether the key is white or black.';
+
+  @override
+  String get handgriff_tastenplan_platz =>
+      'The side is right. How far to the left is the key?';
+
+  @override
+  String get handgriff_tastenplan_dann =>
+      'Now the other way round: follow the light and play its room.';
+
+  @override
+  String get handgriff_tastenplan_oben =>
+      'Listen first. Find the room up on the plan.';
+
+  @override
+  String get handgriff_tastenplan_unten =>
+      'Now it’s the keys’ turn. Press the one for this room.';
+
+  @override
+  String get handgriff_tastenplan_anders =>
+      'That key means the room with the pencil lines.';
+
+  @override
+  String get handgriff_tastenplan_stimmt =>
+      'And there it is, the same note from the piano.';
+
+  @override
+  String get handgriff_tastenplan_spaet =>
+      'The note was quicker. You’ll get that room again.';
+
+  @override
   String get handgriff_radiobau_auftrag =>
       'A radio needs four things. You have four different ones.';
 

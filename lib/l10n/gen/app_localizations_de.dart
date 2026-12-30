@@ -22873,6 +22873,66 @@ class LDe extends L {
       'Er klemmt. Die Punkte auf dem Griff sind andere.';
 
   @override
+  String get handgriff_tastenplan_auftrag =>
+      'Jede Taste ist ein Zimmer. Nur welches?';
+
+  @override
+  String get handgriff_tastenplan_berg => 'Bergseite';
+
+  @override
+  String get handgriff_tastenplan_tal => 'Talseite';
+
+  @override
+  String get handgriff_tastenplan_weiss =>
+      'Weiß ist Bergseite. Schwarz ist Talseite.';
+
+  @override
+  String get handgriff_tastenplan_schwarz =>
+      'Schwarz ist Bergseite. Weiß ist Talseite.';
+
+  @override
+  String get handgriff_tastenplan_gerade => 'Links ist links.';
+
+  @override
+  String get handgriff_tastenplan_gespiegelt => 'Links ist rechts. Leider.';
+
+  @override
+  String get handgriff_tastenplan_hilfe =>
+      'Hör hin und schau auf die Taste. Tippe auf ihr Zimmer.';
+
+  @override
+  String get handgriff_tastenplan_seite =>
+      'Falsche Seite. Schau, ob die Taste weiß oder schwarz ist.';
+
+  @override
+  String get handgriff_tastenplan_platz =>
+      'Die Seite stimmt. Wie weit links liegt die Taste?';
+
+  @override
+  String get handgriff_tastenplan_dann =>
+      'Nun andersherum: Das Licht geht durchs Haus, du spielst dazu.';
+
+  @override
+  String get handgriff_tastenplan_oben =>
+      'Erst zuhören. Such das Zimmer oben auf dem Plan.';
+
+  @override
+  String get handgriff_tastenplan_unten =>
+      'Jetzt sind die Tasten dran. Drück die für dieses Zimmer.';
+
+  @override
+  String get handgriff_tastenplan_anders =>
+      'Diese Taste meint das Zimmer mit den Strichen.';
+
+  @override
+  String get handgriff_tastenplan_stimmt =>
+      'Und da kommt derselbe Ton vom Klavier.';
+
+  @override
+  String get handgriff_tastenplan_spaet =>
+      'Der Ton war schneller. Das Zimmer kommt noch einmal.';
+
+  @override
   String get handgriff_radiobau_auftrag =>
       'Ein Radio braucht vier Dinge. Ihr habt vier andere.';
 

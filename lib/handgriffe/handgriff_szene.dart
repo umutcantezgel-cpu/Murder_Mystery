@@ -117,6 +117,7 @@ import 'zeitraffer.dart';
 import 'zwerge.dart';
 import 'stofflupe.dart';
 import 'stoppuhr.dart';
+import 'tastenplan.dart';
 import 'tischdecken.dart';
 import 'verteilen.dart';
 import 'zweimonde.dart';
@@ -263,6 +264,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.hausstrom => Hausstrom(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kopfhoerer => Kopfhoerer(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.radiobau => Radiobau(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.tastenplan => Tastenplan(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zeichensprache => Zeichensprache(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.querschnitt => Querschnitt(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.verteilen => Verteilen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

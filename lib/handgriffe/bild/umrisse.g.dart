@@ -92,6 +92,7 @@ const Map<String, String> umrisse = {
   'marzipanturm': '00e000f037ec77ee7ffe7ffe3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc1ff8',
   'massband': '00c07fc07fc07fc0ffc0ffc0ffc0ffc0ffc0ffc0ffc0ffff7fff7fff7fff0001',
   'mehrfachsteckdose': '0000000000007ffcfffcfffcfffcfffefffefffdfffdfffd7ffd0020007e008c',
+  'metronom': '0ff007e00ff00ff00ff01ff81ff81ff81ffc3ffc3ffd3fff7ffe7ffeffff7ffe',
   'mikrofon': '03c01ff83ffc3ffc3ffc3ffc1ff81ff80ff00ff00ff00ff00ff00ff00ff007e0',
   'moehre': '0ff01ff80ff007e003c007e00ff00ff00ff007e007e007e003c003c001800080',
   'mondsiegel': '000007e01ff03ff87ffc7ffe7ffe7ffe7ffe7ffe7ffe3ffc1ff80ff007e00000',

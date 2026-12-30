@@ -36561,6 +36561,102 @@ abstract class L {
   /// **'Er klemmt. Die Punkte auf dem Griff sind andere.'**
   String get handgriff_schluesselbund_punkte;
 
+  /// Auftrag: ein Grundriss liegt über einer Klaviertastatur
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Taste ist ein Zimmer. Nur welches?'**
+  String get handgriff_tastenplan_auftrag;
+
+  /// Auf dem Plan, über dem Haus: dort geht es den Hang hinauf
+  ///
+  /// In de, this message translates to:
+  /// **'Bergseite'**
+  String get handgriff_tastenplan_berg;
+
+  /// Auf dem Plan, unter dem Haus: dort geht es den Hang hinunter
+  ///
+  /// In de, this message translates to:
+  /// **'Talseite'**
+  String get handgriff_tastenplan_tal;
+
+  /// Regel am Rand des Plans: Farbe der Taste und Seite des Hauses
+  ///
+  /// In de, this message translates to:
+  /// **'Weiß ist Bergseite. Schwarz ist Talseite.'**
+  String get handgriff_tastenplan_weiss;
+
+  /// Regel am Rand des Plans, andersherum
+  ///
+  /// In de, this message translates to:
+  /// **'Schwarz ist Bergseite. Weiß ist Talseite.'**
+  String get handgriff_tastenplan_schwarz;
+
+  /// Regel am Rand des Plans: links auf der Tastatur ist links im Haus
+  ///
+  /// In de, this message translates to:
+  /// **'Links ist links.'**
+  String get handgriff_tastenplan_gerade;
+
+  /// Regel am Rand des Plans: links auf der Tastatur ist rechts im Haus
+  ///
+  /// In de, this message translates to:
+  /// **'Links ist rechts. Leider.'**
+  String get handgriff_tastenplan_gespiegelt;
+
+  /// Erste Hilfe: zum gespielten Ton das Zimmer antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Hör hin und schau auf die Taste. Tippe auf ihr Zimmer.'**
+  String get handgriff_tastenplan_hilfe;
+
+  /// Zimmer auf der falschen Seite des Hauses angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Falsche Seite. Schau, ob die Taste weiß oder schwarz ist.'**
+  String get handgriff_tastenplan_seite;
+
+  /// Zimmer auf der richtigen Seite, aber an der falschen Stelle
+  ///
+  /// In de, this message translates to:
+  /// **'Die Seite stimmt. Wie weit links liegt die Taste?'**
+  String get handgriff_tastenplan_platz;
+
+  /// Zweiter Teil: jemand geht durchs Haus, man drückt die passende Taste
+  ///
+  /// In de, this message translates to:
+  /// **'Nun andersherum: Das Licht geht durchs Haus, du spielst dazu.'**
+  String get handgriff_tastenplan_dann;
+
+  /// Im ersten Teil eine Taste gedrückt statt eines Zimmers
+  ///
+  /// In de, this message translates to:
+  /// **'Erst zuhören. Such das Zimmer oben auf dem Plan.'**
+  String get handgriff_tastenplan_oben;
+
+  /// Im zweiten Teil ein Zimmer angetippt statt einer Taste
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt sind die Tasten dran. Drück die für dieses Zimmer.'**
+  String get handgriff_tastenplan_unten;
+
+  /// Falsche Taste, das gemeinte Zimmer ist gerade schraffiert
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Taste meint das Zimmer mit den Strichen.'**
+  String get handgriff_tastenplan_anders;
+
+  /// Richtige Taste, das echte Klavier spielt denselben Ton
+  ///
+  /// In de, this message translates to:
+  /// **'Und da kommt derselbe Ton vom Klavier.'**
+  String get handgriff_tastenplan_stimmt;
+
+  /// Zu lange gewartet
+  ///
+  /// In de, this message translates to:
+  /// **'Der Ton war schneller. Das Zimmer kommt noch einmal.'**
+  String get handgriff_tastenplan_spaet;
+
   /// Auftrag: aus Haushaltsdingen ein Radio bauen
   ///
   /// In de, this message translates to:

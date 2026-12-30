@@ -1051,6 +1051,24 @@ Regeln: `querschnitt_spiel.dart`, Bild: `bild/querschnitt.dart`, alle Zimmer: `b
 Zimmer: `bett`, `tuer`, `pult`, `fenster`, `kueche`, `speisekammer`, `karten`, `haeuschen`, `gepaeck`, `uebergang`, `schreibabteil`, `etagenbett`, `abteil`, `sofa`, `zeichenzelt`, `teezelt`, `generatorzelt`, `funkzelt`, `salonzelt`, `amtszelt`, `vorratszelt`, `pressezelt`, `bogentuer`, `eiskuebel`, `buffet`, `kaminbank`, `regie`, `kamera`, `maske`, `kieskiste`, `punkt`, `keksdose`, `klavier`, `praxis`, `radiozimmer`, `heizkeller`, `strickstuhl`, `suppentopf`, `haengematte`, `kasse`, `schreibtisch`. Ein neues ist eine Zeile in `raumbilder` mit einem Maler für hinten und einem für vorn. Zwei Zimmer hintereinander in der Liste
 (das erste und zweite, das dritte und vierte) liegen immer nebeneinander.
 
+## `tastenplan`: ein Haus liegt auf einer Tastatur
+
+Auf dem Klavierdeckel liegt ein Grundriss mit Berg und Tal, darunter genauso breit zwei Oktaven. Die Farbe der Taste sagt, auf welcher Seite des Hauses man ist, ihr Platz, wie weit links.
+Erst spielt jemand einen Ton, die Taste leuchtet auf, und man tippt das Zimmer an, das er meint. Danach geht ein Hut durch das Haus, und man schlägt selbst die Taste an, bevor das echte Klavier denselben Ton spielt.
+Jedes Zimmer hat mehrere Tasten, jede davon gilt. Wer zu spät ist, bekommt das Zimmer am Ende noch einmal, höchstens dreimal. Falsche Zimmer und Tasten strichelt der Bleistift, damit man sieht, was man gemeint hätte.
+Regeln: `tastenplan_spiel.dart`, Bilder: `bild/tastenplan.dart` (auch die Möbel von oben).
+
+| Feld | Bedeutung |
+| --- | --- |
+| `raeume` | je Seite ein bis fünf, von links nach rechts: `id`, `name` (kurz, steht auf dem Plan), `seite` (`berg` oder `tal`), `b` (Breite, zählt nur im Vergleich), `bild` (`bett`, `schreibtisch`, `klavier`, `palme`, `kessel`, `tassen`, `pforte`, `bank`, `buecher`, `wanne`, `tisch`, `sessel`, `herd`, `treppe`, `kiste`), `text` (wenn man es zu seinem Ton gefunden hat) |
+| `hoert` | die Zimmer, deren Ton man hört, mit Komma ohne Leerzeichen. Fehlt es, beginnt gleich der zweite Teil |
+| `runde` | wohin der Hut geht: `raum`, `text` (wenn der Ton kommt) |
+| `berg`, `spiegel` | `schwarz`: die schwarzen Tasten sind die Bergseite. `true`: links auf den Tasten ist rechts im Haus. Beides steht von selbst am Rand des Plans |
+| `rand` | noch eine Zeile am Rand |
+| `eile` | so viele Sekunden wartet das Klavier. Ohne wartet es, bis man die Taste hat. Wer mit den Pfeiltasten spielt, hat mehr Zeit |
+| `figur` | `katze`: statt des Hutes geht eine Katze |
+| `anfang`, `dann` | was zu Beginn der beiden Teile dasteht |
+
 ## `radiobau`: aus vier Sachen wird ein Radio
 
 Auf der Decke liegt ein Brett mit vier Plätzen (Antenne, Detektor, Strom, Lautsprecher), daneben liegen vier bis acht Dinge, die kein Radio sind. Drei Schritte:

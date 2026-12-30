@@ -79,6 +79,25 @@ final Map<String, Fundstueck> _basteln = {
     s.metall(gedreht(eckPfad(Offset.zero, 1.6, 0.5, 0.2), -0.1, const Offset(1.7, -4.7)), _stahl, h: 0.3);
     s.hauch(const Offset(-1.8, 0), 1.1, const Color(0x99FFFFFF));
   }),
+  'metronom': Fundstueck(11, 17, (s) {
+    final f = s.wahl(const Color(0xFF8A4F2B));
+    // Ein Turm aus Nussbaum, vorn offen, darin die Skala und das Pendel.
+    s.koerper(vieleck(const [Offset(-2.1, -7.6), Offset(2.1, -7.6), Offset(4.7, 6.2), Offset(-4.7, 6.2)]), f, h: 0.9, glanz: 0.24);
+    s.koerper(eckPfad(const Offset(0, 7), 10.4, 1.7, 0.4), ton(f, -0.2), h: 0.6);
+    s.koerper(eckPfad(const Offset(0, -7.9), 4.8, 0.9, 0.3), ton(f, 0.08), h: 0.3);
+    s.koerper(vieleck(const [Offset(-1.3, -6.3), Offset(1.3, -6.3), Offset(2.8, 3.4), Offset(-2.8, 3.4)]), const Color(0xFFF3E7C8), h: 0, tief: 0.12, glanz: 0.1);
+    for (var i = 0; i < 9; i++) {
+      final y = -5.4 + i * 0.95, w = 0.5 + i * 0.07;
+      s
+        ..strich(Offset(-w - 0.5, y), Offset(-0.45, y), const Color(0xFF4A3322), 0.14)
+        ..strich(Offset(0.45, y + 0.4), Offset(w + 0.5, y + 0.4), const Color(0xFF4A3322), 0.14);
+    }
+    s.metall(gedreht(eckPfad(const Offset(0, -4.6), 0.34, 11, 0.15), 0.24, const Offset(0, 4.4)), _stahl, h: 0.6);
+    s.metall(gedreht(vieleck(const [Offset(-0.9, -7.2), Offset(0.9, -7.2), Offset(0.6, -5.6), Offset(-0.6, -5.6)]), 0.24, const Offset(0, 4.4)), const Color(0xFFD9B04A), h: 0.5);
+    s.metall(kreisPfad(const Offset(0, 4.6), 0.55), const Color(0xFFD9B04A), h: 0.3);
+    // Der Schlüssel zum Aufziehen.
+    s.metall(ovalPfad(const Offset(5, 3.2), 1, 1.7), const Color(0xFFD9B04A), h: 0.4);
+  }),
 };
 
 /// Ein Stein aus lauter kleinen Würfeln.

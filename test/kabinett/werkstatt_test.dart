@@ -38,6 +38,7 @@ import 'package:mordakte/handgriffe/hausstrom_spiel.dart';
 import 'package:mordakte/handgriffe/kopfhoerer_spiel.dart';
 import 'package:mordakte/handgriffe/radiobau_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
+import 'package:mordakte/handgriffe/tastenplan_spiel.dart';
 import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
 import 'package:mordakte/handgriffe/zwilling_spiel.dart';
 import 'package:mordakte/handgriffe/laufweg_spiel.dart';
@@ -356,6 +357,23 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('tastenplan')) {
+      final s = TastenplanSpiel(szene), grund = '$stufe $saat';
+      expect(s.raeume, hasLength(const [4, 5, 6, 7, 8][stufe - 1]), reason: grund);
+      expect((s.hoert.length, s.runde.length), (const [3, 3, 4, 4, 5][stufe - 1], const [2, 3, 4, 5, 6][stufe - 1]), reason: grund);
+      if (stufe < 3) expect((s.schwarzIstBerg, s.spiegel, s.eile), (false, false, 0), reason: grund);
+      if (stufe > 2) expect((s.schwarzIstBerg || s.spiegel, s.eile > 5), (true, true), reason: grund);
+      expect(s.raeume.where((r) => r.bild == 'klavier'), hasLength(1), reason: grund);
+      for (final r in s.raeume) {
+        expect(s.tastenFuer(r), isNotEmpty, reason: '$grund ${r.id}');
+        expect(s.raumVon(s.tasteFuer(r)), r, reason: '$grund ${r.id}');
+      }
+      for (var i = 0; i < 6000 && !s.fertig; i++) {
+        if (i % 40 == 0) s.tipp((_, {raum, taste, text = ''}) {});
+        s.schritt(0.05, (_, {raum, taste, text = ''}) {});
+      }
+      expect((s.fertig, s.irrtum), (true, 0), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('radiobau')) {
       final s = RadiobauSpiel(szene)..brett = Radiobrett(const Rect.fromLTWH(1, 22, 54, 45), RadiobauSpiel(szene).folge), grund = '$stufe $saat';

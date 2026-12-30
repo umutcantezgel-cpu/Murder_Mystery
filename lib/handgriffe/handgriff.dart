@@ -74,6 +74,9 @@ enum HandgriffArt {
   /// Aus einem Eierschneider und drei anderen Sachen ein Radio bauen (`radiobau_spiel.dart`).
   radiobau,
 
+  /// Ein Haus liegt auf einer Tastatur: zum Ton das Zimmer finden und umgekehrt (`tastenplan_spiel.dart`).
+  tastenplan,
+
   /// Jemandem Zeichen mit den eigenen Händen nachmachen und dann selbst ohne Ton etwas sagen (`zeichensprache_spiel.dart`).
   zeichensprache,
 
