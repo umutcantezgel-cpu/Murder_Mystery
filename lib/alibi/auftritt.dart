@@ -431,7 +431,7 @@ class _BedenkzeitState extends State<Bedenkzeit> {
                     Flexible(
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
-                        child: Text(_rest <= 0 ? l.alibi_zeit_um : zeit, textAlign: TextAlign.center, style: MSchrift.von(context).ueberschrift.copyWith(fontSize: _rest <= 0 ? 20 : 40, height: 1)),
+                        child: Text(_rest <= 0 ? l.alibi_zeit_um : zeit, textAlign: TextAlign.center, style: MSchrift.von(context).ueberschrift.copyWith(fontSize: _rest <= 0 ? 20 : math.max(40, g * 0.27), height: 1)),
                       ),
                     ),
                     if (_rest > 0 && widget.haelt) Icon(laeuft ? Icons.pause_rounded : Icons.play_arrow_rounded, color: f.akzentHell, size: 22),

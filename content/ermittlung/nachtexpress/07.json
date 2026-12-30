@@ -1380,11 +1380,9 @@
  "raetsel": [
   {
    "id": "r_falsch",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Fünf Leute, die es nicht waren",
-   "text": [
-    "Warum kann es nicht stimmen?"
-   ],
+   "text": [],
    "hilfen": [
     "Eins davon ist aus Messing und sehr laut.",
     "Schnarchen ist lästig, aber nicht gefährlich."
@@ -1395,20 +1393,64 @@
      "text": "Dann war es wohl niemand. Können wir uns nicht darauf einigen?"
     }
    ],
-   "links": [
-    "Morel, mit dem Gong",
-    "Lukas, durch Schnarchen",
-    "Brändli, um drei vor eins",
-    "Huber, mit alten Füßen",
-    "Die Gräfin, durch leises Schreien"
-   ],
-   "rechts": [
-    "Davon wäre der ganze Zug aufgewacht",
-    "Davon fällt niemandem etwas auf den Kopf",
-    "Da stieß er gerade gegen Herrn Morel",
-    "Ihm lagen sechs Kisten im Weg",
-    "Sie hörte nebenan zwei Stimmen, und keine war ihre"
-   ]
+   "szene": {
+    "titel": "Fünf Leute, die es nicht waren",
+    "auftrag": "Lass dir jedes Geständnis vorführen. Ein Kissen mit Hut spielt das Opfer.",
+    "handgriff": "nachstellen",
+    "gestaendnisse": [
+     {
+      "wer": "waiter",
+      "art": "gong",
+      "name": "Morel",
+      "sagt": "Mit dem Gong. Ich zeige es Ihnen. Ganz leise, versprochen.",
+      "leise": "Das war leise! Fragen Sie alle. Es sind ja jetzt alle wach.",
+      "laut": "Das war vielleicht ein kleines bisschen weniger leise.",
+      "grund": "Davon wäre der ganze Zug aufgewacht",
+      "ende": "Dann nehmen Sie wenigstens ein Frühstück von mir an."
+     },
+     {
+      "wer": "student",
+      "art": "schnarchen",
+      "name": "Lukas",
+      "sagt": "Ich schnarche, das Netz schwingt, oben fällt etwas herunter. Halten Sie sich fest!",
+      "leise": "Das war nur das Vorwort.",
+      "laut": "Eine Socke! Sehen Sie? Es geht schon los!",
+      "grund": "Davon fällt niemandem etwas auf den Kopf",
+      "ende": "In meiner Rechnung war der Koffer leichter. Und ich war lauter."
+     },
+     {
+      "wer": "watchmaker",
+      "art": "uhr",
+      "um": "0:57",
+      "mit": "waiter",
+      "name": "Brändli",
+      "sagt": "Drei Minuten vor eins. Mit Unterschrift. Lassen Sie die Uhr ruhig laufen.",
+      "grund": "Da stieß er gerade gegen Herrn Morel",
+      "ende": "Verzeihung, Herr Morel. Schon wieder. Und wieder pünktlich."
+     },
+     {
+      "wer": "conductor",
+      "art": "kisten",
+      "um": "0:55",
+      "zahl": 6,
+      "name": "Huber",
+      "sagt": "Ich bin nur schnell hinübergegangen. Gut, vorher musste ich ein wenig räumen.",
+      "grund": "Ihm lagen sechs Kisten im Weg",
+      "ende": "So, ich bin frei! Wie spät ist es? Ach. Dann war es wohl doch jemand anderes."
+     },
+     {
+      "wer": "countess",
+      "art": "schreien",
+      "name": "Die Gräfin",
+      "sagt": "Ich schreie jetzt. Bitte seien Sie still und lernen Sie etwas.",
+      "leise": "Das war leise. Nicht einmal der Hut hat gezuckt.",
+      "laut": "Das war ich! So etwas vergisst ein Zug nicht.",
+      "grund": "Sie hörte nebenan zwei Stimmen, und keine war ihre",
+      "ende": "Zwei Stimmen, ja. Und beide ohne jede Ausbildung."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_handschuh",

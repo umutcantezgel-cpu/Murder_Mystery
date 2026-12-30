@@ -11,6 +11,8 @@ import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
 import '../../ermittlung/gemeinsam/zugfolge.dart';
 import '../../geraet/wach_bleiben.dart';
+import '../../grosse_buehne/leinwand.dart';
+import '../../grosse_buehne/reihe.dart';
 import '../../klang/klang.dart';
 import '../../klang/regie.dart';
 import '../../l10n/lookup.dart';
@@ -109,6 +111,9 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
   Tischfolge? _folge;
   int _pos = 0, _fassung = 0, _schritt = -1;
 
+  /// Wer am längsten am Tisch sitzt, auf jedem Gerät dieselbe Person.
+  String? _erste;
+
   /// So lange wartet man höflich, dann darf man die anderen überspringen.
   static const geduld = Duration(seconds: 25);
 
@@ -132,6 +137,7 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
 
   @override
   void dispose() {
+    _heim?.cancel();
     _geduld?.cancel();
     _rufUhr?.cancel();
     if (neben == null) Wachhalter.instanz.aus();
@@ -186,7 +192,10 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
       tisch = neuerTisch();
       _pos = 0;
     }
-    z.zuege.skip(_pos).forEach(tisch.wende);
+    for (final zug in z.zuege.skip(_pos)) {
+      tisch.wende(zug);
+      if (!tisch.sitze.any((s) => s.$1 == _erste)) _erste = tisch.sitze.firstOrNull?.$1;
+    }
     _pos = z.laenge;
   }
 
@@ -195,19 +204,36 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
     final z = _folge;
     if (z is! Zugfolge || !z.leitet()) return;
     _hole();
-    final wer = [(meineId, runde.ichName), for (final m in runde.imKapitel) (m.id, m.name)]..sort((a, b) => a.$1.compareTo(b.$1));
-    if (!listEquals(wer, tisch.sitze)) z.ziehe(['sitz', for (final (id, name) in wer) [id, name]]);
+    final wer = [if (!runde.buehne) (meineId, runde.ichName), for (final m in runde.imKapitel) (m.id, m.name)]..sort((a, b) => a.$1.compareTo(b.$1));
+    if (wer.isNotEmpty && !listEquals(wer, tisch.sitze)) z.ziehe(['sitz', for (final (id, name) in wer) [id, name]]);
   }
 
   void _rundeNeu() {
     if (!mounted) return;
     _platziere();
+    if (runde.buehne && neben == null) _schauObAlleWeg();
     if (_wer != meineId) {
       // Das Gerät ist weitergewandert: Was die Person davor angetippt hat, geht niemanden etwas an.
       _wer = meineId;
       neuerSchritt();
     }
     setState(() {});
+  }
+
+  bool _warenDa = false;
+  Timer? _heim;
+
+  /// Sind alle Handys wieder am Treffpunkt, geht auch die Bühne dorthin. Schläft nur jemandem das Handy ein, bleibt sie.
+  void _schauObAlleWeg() {
+    if (runde.imKapitel.isNotEmpty) {
+      _warenDa = true;
+      _heim?.cancel();
+      _heim = null;
+    } else if (_warenDa && runde.anwesend.isNotEmpty) {
+      _heim ??= Timer(const Duration(milliseconds: 1500), () {
+        if (mounted) raus();
+      });
+    }
   }
 
   void _zuegeNeu() {
@@ -248,9 +274,10 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
     if (!zurufe(L.of(context)).any((r) => r.id == ruf)) return;
     // Beifall und Buhrufe kommen von dem Platz, an dem jemand ruft. Die anderen hören sie
     // nur leise mit, sonst klatschte in einem Zimmer jedes Handy.
-    final nah = von == meineId || Musikregie.instanz.gastHoert.value;
+    // Hängt eine Bühne an der Wand, kommt alles von dort.
+    final nah = runde.buehne || von == meineId && !runde.hatBuehne || Musikregie.instanz.gastHoert.value;
     switch (_rufklang[ruf]) {
-      case final name? when nah || runde.gastgeber:
+      case final name? when nah || runde.fuehrtKlang:
         Klang.instanz.spiele(name, laut: nah ? 0.8 : 0.35);
       case _:
         Klang.instanz.spiele('tippen', varianten: 3, laut: 0.6);
@@ -271,16 +298,23 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
   /// Ein Zug, der zu keinem Schritt gehört, etwa der erste.
   void ziehFrei(List<Object?> was) => _folge!.bestehe(was);
 
-  bool get fuehrt => runde.gastgeber || _folge!.leitet();
-  void raus() => neben == null ? context.go(Routes.gemeinsam) : neben!.raus();
+  /// Stellt dieses Gerät das Spiel ein? Hat die Bühne eingeladen, tut es, wer zuerst da war.
+  bool get fuehrt => !runde.buehne && (runde.gastgeber || (runde.hatBuehne ? _erste == meineId && !runde.imKapitel.any((m) => runde.istGastgeber(m.id)) : _folge!.leitet()));
+
+  /// Eine Bühne zeigt, was alle sehen. Auf dem Handy bleibt, was man selbst zu tun hat.
+  bool get schautHoch => runde.hatBuehne && !runde.buehne;
+  void raus() => neben == null ? context.go(runde.buehne ? Routes.grosseBuehne : Routes.gemeinsam) : neben!.raus();
 
   /// Die Liste aller Züge, für Spiele, die andere in sich tragen.
   Tischfolge get folge => _folge!;
+
+  /// Was eben jemand gerufen hat, für die Bühne.
+  ({String von, String text})? get ruf => switch (_ruf) { final r? => (von: r.von, text: zurufe(L.of(context)).firstWhere((x) => x.id == r.ruf).text), null => null };
   LookDef lookVon(String id) => id == meineId ? runde.ichLook : runde.wer(id)?.look ?? const LookDef();
   Color stiftVon(String id) => stiftfarben[(tisch.platz(id) ?? tisch.sitze.indexWhere((s) => s.$1 == id)).clamp(0, stiftfarben.length - 1)];
 
   /// Wer am Tisch die Runden einstellt, für die anderen zum Lesen.
-  String get wirt => switch (runde.gastgeber ? runde.ichName : runde.gastgeberName) { '' => runde.mitspieler.firstOrNull?.name ?? '', final n => n };
+  String get wirt => switch (runde.wirtIstBuehne ? tisch.sitze.where((s) => s.$1 == _erste).firstOrNull?.$2 ?? '' : (runde.gastgeber ? runde.ichName : runde.gastgeberName)) { '' => runde.mitspieler.firstOrNull?.name ?? '', final n => n };
 
   /// Trägt das Spiel ins Buch der Stammrunde ein. Als Nummer in einem größeren zählt es dort nicht, und wer nur zusieht,
   /// schreibt nichts mit.
@@ -301,13 +335,31 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
   /// Steht unter dem Ergebnis, sobald [insBuch] gemeldet hat.
   Widget get pokalzeile => neben == null ? Pokalzeile(hin: runde.einGeraet) : const SizedBox.shrink();
 
+  // --- Auf der großen Bühne -----------------------------------------------------------
+
+  /// Eine Seite für den großen Bildschirm (`lib/grosse_buehne/`). Unten sitzen alle, die mitspielen.
+  Widget saal(BuildContext context, {Key? key, String? marke, String? titel, String? text, Widget? ecke, Widget? reihe, bool vorhang = true, required Widget child}) => Leinwand(
+    onZu: raus,
+    vorhang: vorhang,
+    child: KeyedSubtree(key: key, child: Builder(builder: (context) => Saalseite(marke: marke, titel: titel, text: text, ecke: ecke, reihe: reihe, child: child))),
+  );
+
+  /// Die erste Reihe: [leute] nach Kennung und Name, dazu etwa die Punkte.
+  Widget saalreihe(Iterable<(String, String)> leute, {Set<int> dran = const {}, Set<int> fertig = const {}, String? Function(int i)? dazu, bool Function(String id)? da}) {
+    final gerufen = ruf;
+    return ErsteReihe([
+      for (final (i, (id, name)) in leute.indexed)
+        (platz: (look: lookVon(id), name: name), farbe: stiftVon(id), da: da?.call(id) ?? tisch.sitze.any((s) => s.$1 == id), dran: dran.contains(i), fertig: fertig.contains(i), dazu: dazu?.call(i), ruf: gerufen?.von == id ? gerufen!.text : null),
+    ]);
+  }
+
   // --- Rahmen -----------------------------------------------------------------------
 
   /// Legt den Tischruf von eben über [seite]. Am Rechner steht er in der Leiste, am Handy ist dort kein Platz.
   Widget mitZuruf(BuildContext context, Widget seite) => Stack(
     children: [
       Positioned.fill(child: seite),
-      if (_ruf != null && !MRahmen.doppelseite(context))
+      if (_ruf != null && !runde.buehne && !MRahmen.doppelseite(context))
         Positioned(top: MediaQuery.paddingOf(context).top + 12, left: 16, right: 76, child: IgnorePointer(child: Align(alignment: Alignment.topLeft, child: _blase(context)))),
     ],
   );
@@ -330,7 +382,7 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
   Widget tischkopf(BuildContext context, [Widget leiste = const SizedBox.shrink()]) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      for (final gast in runde.gastgeber ? runde.gruppe.klopfendeJetzt : const []) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: KlopfZettel(runde: runde, gast: gast)),
+      for (final gast in runde.gastgeber && !runde.buehne ? runde.gruppe.klopfendeJetzt : const []) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: KlopfZettel(runde: runde, gast: gast)),
       if (!runde.verbunden) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: RundenZettel(text: L.of(context).online_fehler_relay, icon: Icons.cloud_off_rounded)),
       leiste,
     ],

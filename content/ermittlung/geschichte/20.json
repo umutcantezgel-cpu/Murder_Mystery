@@ -4593,11 +4593,9 @@
   },
   {
    "id": "r_lieder20",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Kein Wort gesagt",
-   "text": [
-    "Du fragst. Sie singen. Welches Lied ist die Antwort worauf?"
-   ],
+   "text": [],
    "hilfen": [
     "Nur eine an Bord geht den ganzen Abend mit Lampen herum.",
     "Königskinder kommen meistens zu zweit."
@@ -4608,27 +4606,65 @@
    "gibt": [
     "f_lieder20"
    ],
-   "klaenge": [
-    "szene_liedkoenigskinder",
-    "szene_lieduebernsee",
-    "szene_liedsternlein",
-    "szene_liedlaterne",
-    "szene_liedgedanken"
-   ],
-   "links": [
-    "Für wie viele Leute ist der Tisch?",
-    "Wie sollen die beiden dorthin kommen?",
-    "Warum ausgerechnet heute Nacht?",
-    "Wer hat Sie zum Singen bestellt?",
-    "Und warum sagen Sie mir das nicht einfach?"
-   ],
-   "rechts": [
-    "„Es waren zwei Königskinder“",
-    "„Jetzt fahrn wir übern See“",
-    "„Weißt du, wie viel Sternlein stehen“",
-    "„Ich geh mit meiner Laterne“",
-    "„Die Gedanken sind frei“"
-   ]
+   "szene": {
+    "titel": "Kein Wort gesagt",
+    "auftrag": "Du fragst. Sie singen. Welches Lied ist die Antwort worauf?",
+    "handgriff": "dirigieren",
+    "wer": "boettcher",
+    "falsch": "Ein schönes Lied. Aber danach haben Sie nicht gefragt.",
+    "ertappt": "Wir bewundern nur die Sterne! Fünf Stück! Also, fünf Herren.",
+    "schnell": "Nicht so schnell! Wir sind zusammen dreihundertsechzig Jahre alt.",
+    "lieder": [
+     {
+      "lied": "gedanken",
+      "titel": "„Die Gedanken sind frei“"
+     },
+     {
+      "lied": "koenigskinder",
+      "titel": "„Es waren zwei Königskinder“"
+     },
+     {
+      "lied": "laterne",
+      "titel": "„Ich geh mit meiner Laterne“"
+     },
+     {
+      "lied": "uebernsee",
+      "titel": "„Jetzt fahrn wir übern See“"
+     },
+     {
+      "lied": "sternlein",
+      "titel": "„Weißt du, wie viel Sternlein stehen“"
+     }
+    ],
+    "fragen": [
+     {
+      "lied": "koenigskinder",
+      "text": "Für wie viele Leute ist der Tisch?",
+      "gut": "Einer hält zwei Finger hoch. Dann tut er so, als wollte er sich nur kratzen."
+     },
+     {
+      "lied": "uebernsee",
+      "text": "Wie sollen die beiden dorthin kommen?",
+      "gut": "Beim letzten Ton rudert Herr Böttcher ein wenig mit den Armen. Rein zufällig."
+     },
+     {
+      "lied": "sternlein",
+      "text": "Warum ausgerechnet heute Nacht?",
+      "gut": "Alle fünf sehen nach oben. Keine einzige Wolke. So eine Nacht muss man erst einmal bekommen."
+     },
+     {
+      "lied": "laterne",
+      "text": "Wer hat Sie zum Singen bestellt?",
+      "gut": "Das summen sie am leisesten. Und zwei sehen sich dabei um."
+     },
+     {
+      "lied": "gedanken",
+      "text": "Und warum sagen Sie mir das nicht einfach?",
+      "gut": "Drei haben die Augen zu. Einer hat ein Taschentuch in der Hand."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_taube20",

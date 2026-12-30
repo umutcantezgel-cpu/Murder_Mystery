@@ -401,6 +401,18 @@ class Programm {
     );
   }
 
+  /// „Große Bühne“: Fernseher oder PC zeigt das Spiel, alle spielen am Handy.
+  Filmtitel _grosseBuehne(BuildContext context, L l) => Filmtitel(
+    id: 'grosse_buehne',
+    titel: l.saal_titel,
+    zeile: l.saal_zeile,
+    marke: l.saal_marke,
+    spielen: () => context.go(Routes.grosseBuehne),
+    spielenText: l.saal_aufbauen,
+    ansehen: () => context.go(Routes.gemeinsam),
+    ansehenText: l.gemeinsam_titel,
+  );
+
   /// „Maulwurf im Haus“: die große Runde, wer von euch gräbt?
   Filmtitel _maulwurf(BuildContext context, L l, MetaStore meta) {
     final spiele = meta.maulwurf.spiele;
@@ -510,7 +522,7 @@ class Programm {
           _kabinett(context, l, meta),
         ],
       ),
-      (l.detektei_reihe_party, [_stammrunde(context, l, meta), _rueckwaerts(context, l, meta), _butler(context, l, meta), _vogelfrei(context, l, meta), _gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
+      (l.detektei_reihe_party, [_stammrunde(context, l, meta), _grosseBuehne(context, l), _rueckwaerts(context, l, meta), _butler(context, l, meta), _vogelfrei(context, l, meta), _gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
     ])
       if (gruppe.$2.isNotEmpty) gruppe,
   ];

@@ -107,7 +107,7 @@ class Laternenreihe extends StatelessWidget {
                     excludeSemantics: true,
                     child: Column(
                       children: [
-                        SizedBox(height: h, width: double.infinity, child: CustomPaint(painter: _Stelle(war, jetzt: jetzt))),
+                        SizedBox(height: h, width: double.infinity, child: CustomPaint(painter: Stelle(war, jetzt: jetzt))),
                         const SizedBox(height: 3),
                         SizedBox(
                           height: breit ? 28 : 22,
@@ -133,8 +133,9 @@ class Laternenreihe extends StatelessWidget {
   }
 }
 
-class _Stelle extends CustomPainter {
-  const _Stelle(this.war, {required this.jetzt});
+/// Eine Stelle im Parkett: die Laterne für einen geglückten Auftrag oder der Hügel für einen verpatzten.
+class Stelle extends CustomPainter {
+  const Stelle(this.war, {this.jetzt = false});
   final bool? war;
   final bool jetzt;
 
@@ -155,7 +156,7 @@ class _Stelle extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Stelle alt) => alt.war != war || alt.jetzt != jetzt;
+  bool shouldRepaint(Stelle alt) => alt.war != war || alt.jetzt != jetzt;
 }
 
 /// Notburga Zapf in der Nachtzentrale: silberner Dutt, Strickjacke, der Hörer am Ohr.
@@ -422,6 +423,9 @@ class Umschlagreihe extends StatefulWidget {
   final VoidCallback onOffen;
   final bool sofort;
 
+  /// So lange dauert es, bis alle [zahl] auf sind.
+  static Duration dauer(int zahl) => Duration(milliseconds: 1100 + (zahl - 1) * 950 + 750 + 900);
+
   @override
   State<Umschlagreihe> createState() => _UmschlagreiheState();
 }
@@ -502,7 +506,7 @@ class _UmschlagreiheState extends State<Umschlagreihe> {
                             child: AlsBild(rand: 8, child: Einsatzkarte(daneben: i >= n - widget.patzer, breite: b * 0.92, text: false)),
                           ),
                         ),
-                        Positioned(left: 0, right: 0, bottom: 0, height: b * 0.62, child: CustomPaint(painter: _Umschlag(offen: i < _offen))),
+                        Positioned(left: 0, right: 0, bottom: 0, height: b * 0.62, child: CustomPaint(painter: Umschlag(offen: i < _offen))),
                       ],
                     ),
                   ),
@@ -515,8 +519,9 @@ class _UmschlagreiheState extends State<Umschlagreihe> {
   );
 }
 
-class _Umschlag extends CustomPainter {
-  const _Umschlag({required this.offen});
+/// Ein Umschlag, verschlossen und versiegelt oder schon aufgerissen.
+class Umschlag extends CustomPainter {
+  const Umschlag({this.offen = false});
   final bool offen;
 
   @override
@@ -543,7 +548,7 @@ class _Umschlag extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Umschlag alt) => alt.offen != offen;
+  bool shouldRepaint(Umschlag alt) => alt.offen != offen;
 }
 
 /// Welche Rollen heute im Spiel sind, jede mit einem Satz dazu.

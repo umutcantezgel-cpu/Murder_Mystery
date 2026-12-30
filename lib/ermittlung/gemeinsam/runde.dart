@@ -59,6 +59,9 @@ class Mitspieler {
   /// Was die Person am Treffpunkt gern spielen würde ([RundenKapitel.id]).
   String? wunsch;
 
+  /// Kein Mensch, sondern ein großer Bildschirm.
+  bool buehne = false;
+
   /// Stimme zur laufenden Entscheidung: Ereignis und Option.
   (String, String)? stimme;
 }
@@ -109,7 +112,7 @@ typedef Winkhoerer = void Function(String von, Object? was);
 /// Leute, die zusammen spielen, jeder am eigenen Gerät: ein Kapitel zu viert, „Das falsche Alibi“ zu acht.
 /// Lebt über Seiten und Kapitel hinweg; [laufend] ist die Runde dieses Geräts.
 class Ermittlungsrunde extends ChangeNotifier {
-  Ermittlungsrunde(this.gruppe, {required String name, required LookDef look, math.Random? zufall})
+  Ermittlungsrunde(this.gruppe, {required String name, required LookDef look, this.buehne = false, math.Random? zufall})
       : _zufall = zufall ?? math.Random(),
         ichName = name,
         ichLook = look {
@@ -119,7 +122,12 @@ class Ermittlungsrunde extends ChangeNotifier {
       ..add(gruppe.post.listen((p) => _post(p.von, p.inhalt)))
       ..add(gruppe.pulse.listen((p) => _pulsVon(p.von, p.inhalt)))
       ..add(gruppe.platz.listen((_) => notifyListeners()))
-      ..add(gruppe.klopfende.listen((_) => notifyListeners()))
+      ..add(gruppe.klopfende.listen((draussen) {
+        notifyListeners();
+        // Am Fernseher sitzt niemand, der jemanden hereinlassen könnte. Wer den Code sieht, steht im selben Zimmer.
+        if (!buehne || !gastgeber || draussen.isEmpty) return;
+        scheduleMicrotask(() => [for (final g in draussen) g.id].forEach(gruppe.aufnehmen));
+      }))
       ..add(gruppe.verbunden.listen((v) {
         verbunden = v;
         notifyListeners();
@@ -129,9 +137,13 @@ class Ermittlungsrunde extends ChangeNotifier {
   /// Die Runde, in der dieses Gerät gerade sitzt.
   static final ValueNotifier<Ermittlungsrunde?> laufend = ValueNotifier(null);
 
-  static Json profil(String name, LookDef look) => {'name': name, 'look': {'coat': look.coat, 'hat': look.hat, 'skin': look.skin, 'hair': look.hair, 'gender': ?look.gender, 'clothing': ?look.clothing, 'feature': ?look.feature, 'build': look.build, 'outfit': look.outfit, 'headColor': ?look.headColor}};
+  static Json profil(String name, LookDef look, {bool buehne = false}) => {'name': name, if (buehne) 'b': 1, 'look': {'coat': look.coat, 'hat': look.hat, 'skin': look.skin, 'hair': look.hair, 'gender': ?look.gender, 'clothing': ?look.clothing, 'feature': ?look.feature, 'build': look.build, 'outfit': look.outfit, 'headColor': ?look.headColor}};
 
   final Gruppe gruppe;
+
+  /// Dieses Gerät ist die große Bühne, etwa der Fernseher: Es zeigt, was alle sehen dürfen, und spielt nicht mit
+  /// (`lib/grosse_buehne/`).
+  final bool buehne;
   final String ichName;
   final LookDef ichLook;
   final math.Random _zufall;
@@ -144,8 +156,20 @@ class Ermittlungsrunde extends ChangeNotifier {
   /// Alle sitzen vor diesem einen Gerät und reichen es weiter, siehe `Reihumrunde`.
   bool get einGeraet => false;
   bool get gastgeber => gruppe.gastgeber;
-  List<Mitspieler> get mitspieler => List.unmodifiable(_mit.values);
-  List<Mitspieler> get anwesend => [for (final m in _mit.values) if (m.da) m];
+  List<Mitspieler> get mitspieler => [for (final m in _mit.values) if (!m.buehne) m];
+  List<Mitspieler> get anwesend => [for (final m in _mit.values) if (m.da && !m.buehne) m];
+
+  /// Steht irgendwo in der Runde eine Bühne? Dann kommt der Ton von dort, und die Handys halten sich zurück.
+  bool get hatBuehne => buehne || _mit.values.any((m) => m.da && m.buehne && (kapitel == null || m.kapitel == kapitel!.id));
+
+  /// Aus diesem Gerät kommen Kapelle und Ansagen, damit sie in einem Zimmer nicht aus allen zugleich kommen.
+  bool get fuehrtKlang => buehne || !hatBuehne && gastgeber;
+
+  /// Hat die Bühne eingeladen, muss eine der Personen das Spiel einstellen.
+  bool get wirtIstBuehne => gastgeber ? buehne : wer(_gastgeberId ?? '')?.buehne ?? false;
+
+  /// So viele Geräte dürfen in den Raum: für jeden Platz am Tisch eins, und die Bühnen.
+  int plaetze(String? id) => RundenKapitel.plaetze(id) + (buehne ? 1 : 0) + _mit.values.where((m) => m.buehne).length;
 
   /// Wer gerade im selben Kapitel ist; nur sie stimmen mit ab.
   List<Mitspieler> get imKapitel => [for (final m in anwesend) if (m.kapitel != null && m.kapitel == kapitel?.id) m];
@@ -170,18 +194,20 @@ class Ermittlungsrunde extends ChangeNotifier {
       final (name, look) = Mitspieler.profil(m.profil);
       x
         ..name = name
-        ..look = look;
+        ..look = look
+        ..buehne = m.profil['b'] == 1;
       if (!m.da) x.stimme = null;
       if (x.da != m.da) (m.da ? beiKommen : beiGehen)?.call(x);
       x.da = m.da;
       if (neuDa && gastgeber && kapitel != null) _sende({'los': kapitel!.alsJson()});
       if (neuDa && _vorhaben != null) _sende({'vor': _vorhaben});
+      if (neuDa && _wunsch != null) _sende({'wu': _wunsch});
     }
     _mit.removeWhere((id, _) => !l.any((m) => m.id == id));
     // Dieselbe Reihenfolge auf allen Geräten, also auch dieselben Farben.
-    final alle = [ich, ..._mit.keys]..sort();
-    farbe = alle.indexOf(ich);
-    for (final m in _mit.values) {
+    final alle = [if (!buehne) ich, for (final m in mitspieler) m.id]..sort();
+    farbe = math.max(0, alle.indexOf(ich));
+    for (final m in mitspieler) {
       m.farbe = alle.indexOf(m.id);
     }
     _pruefeStimmen();
@@ -208,6 +234,10 @@ class Ermittlungsrunde extends ChangeNotifier {
     _vorhaben = id;
     _sende({'vor': id ?? ''});
   }
+
+  /// Die Bühne hat eingeladen, und jemand zieht am Handy den Vorhang auf.
+  void schlageAuf(String id) => _sende({'auf': id});
+  void Function(String id)? beiAufschlag;
 
   void wuensche(String? id) {
     if (_wunsch == id) return;
@@ -245,7 +275,7 @@ class Ermittlungsrunde extends ChangeNotifier {
     kapitel = k;
     _vorhaben = k.id;
     _wunschlos();
-    gruppe.maxLeute = RundenKapitel.plaetze(k.id);
+    gruppe.maxLeute = plaetze(k.id);
     _sende({'los': k.alsJson()});
     beiKapitel?.call(k);
     notifyListeners();
@@ -483,9 +513,12 @@ class Ermittlungsrunde extends ChangeNotifier {
 
   /// Führt das Protokoll der Abstimmung: der Gastgeber, sofern er mitspielt, sonst
   /// die kleinste Kennung.
-  bool get _leitet => (_abgleich != null || _zuege != null) && (gastgeber || (!imKapitel.any((m) => _istGastgeber(m.id)) && imKapitel.every((m) => ich.compareTo(m.id) < 0)));
-  String? _gastgeberId;
-  bool _istGastgeber(String id) => id == _gastgeberId;
+  bool get _leitet => (_abgleich != null || _zuege != null) && (gastgeber || _dabei.every((m) => !istGastgeber(m.id) && ich.compareTo(m.id) < 0));
+
+  /// Alle Geräte im selben Kapitel, auch die Bühne: Eines davon führt die Liste.
+  Iterable<Mitspieler> get _dabei => _mit.values.where((m) => m.da && m.kapitel != null && m.kapitel == kapitel?.id);
+  String? get _gastgeberId => gruppe.gastgeberId;
+  bool istGastgeber(String id) => id == _gastgeberId;
 
   void _pruefeStimmen() {
     final e = _frage;
@@ -548,7 +581,6 @@ class Ermittlungsrunde extends ChangeNotifier {
       };
 
   void _pulsVon(String von, Json p) {
-    if (p['g'] != null) _gastgeberId = von;
     final m = _mit[von];
     if (m != null) m.kapitel = p['h'] == null && p['zs'] == null ? null : p['k'] as String?;
     if (kapitel == null && p['k'] != null && gastgeber) return;
@@ -566,7 +598,6 @@ class Ermittlungsrunde extends ChangeNotifier {
 
   void _post(String von, Json p) {
     if (p['los'] case final Map<Object?, Object?> k) {
-      _gastgeberId = von;
       _losgeht(k.cast<String, Object?>());
     }
     if (p['weg'] != null) {
@@ -601,6 +632,7 @@ class Ermittlungsrunde extends ChangeNotifier {
     if (p['n'] case final Map<Object?, Object?> n when p['l'] == kapitel?.lauf) _nebenbei?.empfange(von, n.cast<String, Object?>());
     if (p['f'] case final Map<Object?, Object?> f when p['l'] == kapitel?.lauf) beiFunk?.call(von, f.cast<String, Object?>());
     if (p.containsKey('wink') && p['l'] == kapitel?.lauf) _winkhoerer.lastOrNull?.call(von, p['wink']);
+    if (p['auf'] case final String id when buehne && gastgeber) beiAufschlag?.call(id);
     if (p['wuerfle'] case final String e when _leitet && _frage?.id == e) _wuerfle(_frage!);
     if (p['wurf'] case {'e': final String e, 'w': final Map<Object?, Object?> w, 'o': final String o}) {
       _zeigeWurf((ereignis: e, augen: w.cast<String, int>(), option: o));

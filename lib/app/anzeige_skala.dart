@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../stil/eingabe.dart';
 import 'rechner.dart';
 
 /// Vergrößert die ganze Oberfläche auf großen Fenstern, wie es ein PC-Spiel tut:
@@ -49,7 +50,8 @@ class AnzeigeSkala extends StatelessWidget {
                 viewPadding: mq.viewPadding / f,
                 viewInsets: mq.viewInsets / f,
                 disableAnimations: mq.disableAnimations || r.ruhig.value,
-                navigationMode: Rechner.aktiv ? NavigationMode.directional : null,
+                // Ein gesperrter Knopf behält die Wahl, auch im Browser. Sonst spränge sie auf „Zurück“ daneben.
+                navigationMode: Eingabe.tastatur ? NavigationMode.directional : null,
               ),
               child: child,
             ),

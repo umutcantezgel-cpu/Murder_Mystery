@@ -149,7 +149,7 @@ class _HausstromState extends HandgriffZustand<Hausstrom> {
     _zieht = true;
     _gewaehlt = null;
     Haptics.selection();
-    _klinge('hand_kiste', 0.3, 1.6);
+    _klinge('hand_sicherungraus', 0.6, 1.05);
   }
 
   @override
@@ -171,7 +171,7 @@ class _HausstromState extends HandgriffZustand<Hausstrom> {
       if (zog) return _haenge(s, z == null ? null : _spiel.leitungen[z]);
       if (_gewaehlt case final g? when g != s && _spiel.traeger(s) != null) return _haenge(g, _spiel.traeger(s));
       Haptics.selection();
-      _klinge('hand_kiste', 0.25, 1.6);
+      _klinge('hand_sicherungraus', 0.45, 1.15);
       return setState(() => _gewaehlt = _gewaehlt == s ? null : s);
     }
     if (l == null) return;
@@ -216,11 +216,11 @@ class _HausstromState extends HandgriffZustand<Hausstrom> {
         melde(t.handgriff_hausstrom_andersherum);
       case Stromding.haengt:
         Haptics.selection();
-        _klinge('regung_taste', 0.45, 1.2);
+        _klinge('hand_sicherung', 0.8);
         if (!_erklaert) melde(t.handgriff_hausstrom_drehen);
         _erklaert = true;
       case Stromding.heim:
-        _klinge('hand_kiste', 0.25, 1.3);
+        _klinge('hand_sicherung', 0.45, 0.9);
       case Stromding.gesehen:
         _aus(l);
       case Stromding.passt:

@@ -117,13 +117,22 @@ class _PantomimeState extends HandgriffZustand<Pantomime> {
     _mime = Mime(widget.leute?.call(widget.szene.text('wer'))?.look ?? const LookDef(), p.breite, einheit * d);
     _raum = rastere(pixel * d, (c) {
       c.scale(einheit * d);
-      Geraeuschecke.raum(c, p);
-      Geraeuschecke.schild(c, p, _ruhe);
+      if (_salon case final f?) {
+        Geraeuschecke.salon(c, p, f);
+      } else {
+        Geraeuschecke.raum(c, p);
+        Geraeuschecke.schild(c, p, _ruhe);
+      }
     });
     _vorn = rastere(pixel * d, (c) {
       c.scale(einheit * d);
-      Geraeuschecke.tisch(c, p);
-      Geraeuschecke.deckel(c, p);
+      if (_salon case final f?) {
+        Geraeuschecke.tischtuch(c, p);
+        Geraeuschecke.tablett(c, p, f);
+      } else {
+        Geraeuschecke.tisch(c, p);
+        Geraeuschecke.deckel(c, p);
+      }
     });
     for (final (i, k) in _spiel.karten.indexed) {
       _orte[k.id] = p.platz(i);
@@ -139,6 +148,12 @@ class _PantomimeState extends HandgriffZustand<Pantomime> {
       Geraeuschecke.karte(c, k.was, k.name, i);
     });
   }();
+
+  /// Farbe der Tapete, wenn er nicht im Studio steht, sondern in einem Salon.
+  late final Color? _salon = switch (int.tryParse(widget.szene.text('salon'), radix: 16)) {
+    final f? => Color(0xFF000000 | f),
+    _ => null,
+  };
 
   /// Wie er jetzt dasteht.
   Haltung get _haltung {

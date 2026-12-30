@@ -41,24 +41,38 @@ class Bankgast {
 
 /// Eine Runde über ein Relais auf diesem Rechner: Die Oberfläche gehört Ben, die anderen spielen ohne mit.
 class Bankrunde {
-  Bankrunde._(this._relais, this.ben, this.gaeste);
+  Bankrunde._(this._relais, this.ben, this.gaeste, [this.wand]);
   final PhoenixAttrappe _relais;
   final Ermittlungsrunde ben;
   final List<Bankgast> gaeste;
 
-  static Future<Bankrunde> starten({LookDef ben = const LookDef(), List<(String, LookDef)> gaeste = const [('Mira', LookDef())]}) async {
+  /// Der große Bildschirm, wenn einer mit in der Runde hängt.
+  final Ermittlungsrunde? wand;
+
+  /// Bei [alsBuehne] ist Bens Gerät der große Bildschirm, bei [mitBuehne] hängt einer dabei, und Ben spielt mit.
+  static Future<Bankrunde> starten({LookDef ben = const LookDef(), List<(String, LookDef)> gaeste = const [('Mira', LookDef())], bool alsBuehne = false, bool mitBuehne = false}) async {
     HttpOverrides.global = null;
     final relais = await PhoenixAttrappe.starten();
     final relay = RelayParameter(url: relais.url, schluessel: relais.schluessel);
     RundenAblage.relayZumPruefen = relay;
-    final chef = await (await RundenAblage.laden()).oeffnen('Ben', ben);
-    if (gaeste.length > 3) chef.gruppe.maxLeute = gaeste.length + 1;
+    final chef = await (await RundenAblage.laden()).oeffnen('Ben', ben, buehne: alsBuehne);
+    if (gaeste.length > 3 || mitBuehne) chef.gruppe.maxLeute = gaeste.length + 2;
     final alle = <Bankgast>[];
     for (final (name, look) in gaeste) {
       alle.add(Bankgast(Ermittlungsrunde(await Gruppe.beitreten(chef.gruppe.code, relay: relay, geheim: neuesGruppenGeheimnis(), profil: Ermittlungsrunde.profil(name, look)), name: name, look: look)));
+      // Eine Bühne lässt alle von selbst herein.
+      if (!alsBuehne) {
+        await bis(() => chef.gruppe.klopfendeJetzt.isNotEmpty);
+        chef.gruppe.aufnehmen(chef.gruppe.klopfendeJetzt.first.id);
+      }
+      await bis(() => chef.anwesend.length == alle.length && alle.last.runde.anwesend.length == alle.length - (alsBuehne ? 1 : 0));
+    }
+    if (mitBuehne) {
+      final wand = Ermittlungsrunde(await Gruppe.beitreten(chef.gruppe.code, relay: relay, geheim: neuesGruppenGeheimnis(), profil: Ermittlungsrunde.profil('Bühne', const LookDef(), buehne: true)), name: 'Bühne', look: const LookDef(), buehne: true);
       await bis(() => chef.gruppe.klopfendeJetzt.isNotEmpty);
       chef.gruppe.aufnehmen(chef.gruppe.klopfendeJetzt.first.id);
-      await bis(() => chef.anwesend.length == alle.length && alle.last.runde.anwesend.length == alle.length);
+      await bis(() => chef.hatBuehne && wand.anwesend.length == alle.length + 1);
+      return Bankrunde._(relais, chef, alle, wand);
     }
     return Bankrunde._(relais, chef, alle);
   }
@@ -71,7 +85,7 @@ class Bankrunde {
   }
 
   Future<void> schliessen() async {
-    for (final r in [ben, for (final g in gaeste) g.runde]) {
+    for (final r in [ben, for (final g in gaeste) g.runde, ?wand]) {
       await r.verlassen().timeout(const Duration(seconds: 1), onTimeout: () {});
     }
     await _relais.schliessen().timeout(const Duration(seconds: 1), onTimeout: () {});

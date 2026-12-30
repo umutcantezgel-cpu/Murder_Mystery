@@ -1266,11 +1266,9 @@
   },
   {
    "id": "r_schal",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Was der Schal erzählt",
-   "text": [
-    "Gisela strickt, wie ihr zumute ist. Welches Stück gehört zu welcher Stunde?"
-   ],
+   "text": [],
    "hilfen": [
     "Für die Ruheprobe hat sie die Farbe gewechselt, damit sie weiß, wann sie angefangen hat.",
     "Wer Angst hat, zieht den Faden fest. Wer erschrickt, lässt eine Masche fallen."
@@ -1278,20 +1276,59 @@
    "geloest": [
     "Elf gleiche Reihen in zehn Minuten. Wer zwischendurch aufsteht und einen Menschen erschlägt, strickt danach nicht so weiter. Niemand kann das."
    ],
-   "links": [
-    "Weite, lockere Maschen in Rosa",
-    "Rosa, aber so fest wie ein Fußabtreter",
-    "Eine gefallene Masche, mitten in der Reihe",
-    "Elf weiße Reihen, eine wie die andere",
-    "Eine halbe weiße Reihe, dann hängt der Faden"
-   ],
-   "rechts": [
-    "Am Nachmittag, mit dem Ring am Finger",
-    "Nach der Rede: „Morgen mache ich reinen Tisch“",
-    "Der Waschbär holt sich den Maiskolben",
-    "Die Ruheprobe",
-    "Es läutet nicht"
-   ]
+   "szene": {
+    "titel": "Was der Schal erzählt",
+    "auftrag": "Gisela strickt, wie ihr zumute ist. Strick zu jeder Stunde dasselbe Stück.",
+    "handgriff": "stricken",
+    "garne": [
+     {
+      "id": "rosa",
+      "farbe": "E493AC"
+     },
+     {
+      "id": "weiss",
+      "farbe": "F1EBDD"
+     }
+    ],
+    "stuecke": [
+     {
+      "garn": "rosa",
+      "art": "locker",
+      "stunde": "Am Nachmittag, mit dem Ring am Finger",
+      "name": "Weite, lockere Maschen in Rosa",
+      "danach": "Ganz unten im Schal, ganz weich. Da hat sie beim Stricken noch gesummt."
+     },
+     {
+      "garn": "rosa",
+      "art": "fest",
+      "stunde": "Nach der Rede: „Morgen mache ich reinen Tisch“",
+      "name": "Rosa, aber so fest wie ein Fußabtreter",
+      "danach": "Da kommt keine Nadel mehr hindurch. Dir tun jetzt noch die Finger weh."
+     },
+     {
+      "garn": "rosa",
+      "art": "gefallen",
+      "stunde": "Der Waschbär holt sich den Maiskolben",
+      "name": "Eine gefallene Masche, mitten in der Reihe",
+      "danach": "Ein kleines Loch mit einer Leiter darunter. Genau so groß ist ein Schreck."
+     },
+     {
+      "garn": "weiss",
+      "art": "gleich",
+      "stunde": "Die Ruheprobe",
+      "name": "Elf weiße Reihen, eine wie die andere",
+      "danach": "Dafür brauchst du beide Hände und den ganzen Kopf. An etwas anderes kann man dabei nicht denken."
+     },
+     {
+      "garn": "weiss",
+      "art": "halb",
+      "stunde": "Es läutet nicht",
+      "name": "Eine halbe weiße Reihe, dann hängt der Faden",
+      "danach": "Hier hat sie den Kopf gehoben und gewartet. Seitdem hängt der Faden."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_preis",

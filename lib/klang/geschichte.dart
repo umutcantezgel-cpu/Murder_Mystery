@@ -504,6 +504,248 @@ const Map<String, List<(String?, List<String>)>> kapitelMusik = {
     ('ereignis:danke24', ['ein_wort', 'danach']),
     ('ereignis:schluss24', []),
   ],
+  // Die langen Fälle: Jedes Haus hat vier Stücke vom Krimiabend und drei nur für seine Kapitel. Wer im selben Haus eine Nacht
+  // verbringt, soll hören, wie sie vergeht. Wo die Handlung den Atem anhält, tut es die Musik auch.
+  'schlosskeller_03': [(null, ['neunzehn_loeffel', 'schlosskeller_spur', 'schlosskeller_ruhig'])],
+  'schlosskeller_04': [
+    (null, ['schlosskeller_nacht', 'neunzehn_loeffel', 'schlosskeller_ruhig']),
+    ('ereignis:geben', ['neunzehn_loeffel', 'schlosskeller_ruhig', 'schlosskeller_spur']),
+  ],
+  'schlosskeller_05': [
+    (null, ['schlosskeller_spur', 'schlosskeller_nacht', 'neunzehn_loeffel']),
+    ('ereignis:brot', ['zwoelftes_brot', 'schlosskeller_nacht']),
+  ],
+  'schlosskeller_06': [
+    (null, ['zwoelftes_brot', 'schlosskeller_spur', 'schlosskeller_nacht']),
+    ('ereignis:platz_leer', ['zwoelftes_brot', 'schlosskeller_ruhig']),
+  ],
+  'schlosskeller_07': [(null, ['zwoelftes_brot', 'schlosskeller_nacht', 'schlosskeller_spur'])],
+  'schlosskeller_08': [
+    (null, ['schlosskeller_ruhig', 'zwoelftes_brot', 'schlosskeller_spur']),
+    ('ereignis:can_fatma', ['zuckerguss', 'schlosskeller_ruhig']),
+  ],
+  'schlosskeller_09': [
+    (null, ['zuckerguss', 'schlosskeller_ruhig', 'schlosskeller_spur']),
+    ('ereignis:torte', ['zuckerguss', 'neunzehn_loeffel']),
+  ],
+  'gewoelbe_03': [(null, ['zwanzig_decken', 'gewoelbe_spur', 'gewoelbe_nacht'])],
+  'gewoelbe_04': [
+    (null, ['gewoelbe_ruhig', 'zwanzig_decken', 'gewoelbe_spur']),
+    ('ereignis:gruen_war_es', ['spiegelverkehrt', 'gewoelbe_spur']),
+  ],
+  'gewoelbe_05': [
+    (null, ['spiegelverkehrt', 'gewoelbe_spur', 'gewoelbe_ruhig']),
+    ('ereignis:das_wort', ['zwanzig_decken', 'gewoelbe_nacht']),
+    ('ereignis:stiefel_am_feuer', ['spiegelverkehrt', 'gewoelbe_nacht']),
+  ],
+  'gewoelbe_06': [
+    (null, ['gewoelbe_nacht', 'spiegelverkehrt', 'gewoelbe_ruhig']),
+    ('ereignis:aufgeschrieben', ['gewoelbe_nacht', 'zwanzig_decken']),
+  ],
+  'gewoelbe_07': [
+    (null, ['gewoelbe_nacht', 'spiegelverkehrt']),
+    ('ereignis:schnee7', ['sieben_spuren', 'gewoelbe_nacht']),
+    ('ereignis:zettel7', ['zwanzig_decken', 'gewoelbe_nacht']),
+    ('ereignis:etwas_fehlt7', ['sieben_spuren']),
+  ],
+  'gewoelbe_08': [(null, ['sieben_spuren', 'gewoelbe_spur', 'gewoelbe_ruhig'])],
+  'gewoelbe_09': [
+    (null, ['zwanzig_decken', 'sieben_spuren', 'gewoelbe_ruhig']),
+    ('ereignis:torte9', ['sieben_spuren', 'gewoelbe_ruhig']),
+  ],
+  // Im Dunkeln wartet das ganze Haus zehn Minuten, da wartet die Musik mit. Und das letzte Klirren aus dem Speisesaal hört man allein.
+  'ravensmoor_04': [(null, ['gassenhauer', 'ravensmoor_spur', 'ravensmoor_ruhig'])],
+  'ravensmoor_05': [
+    (null, ['vier_minuten_ei', 'ravensmoor_spur', 'ravensmoor_nacht']),
+    ('ereignis:e_tag', ['ravensmoor_ruhig']),
+  ],
+  'ravensmoor_06': [
+    (null, ['ravensmoor_nacht', 'vier_minuten_ei', 'ravensmoor_spur']),
+    ('ereignis:e_rose', ['ravensmoor_ruhig', 'ravensmoor_nacht']),
+    ('ereignis:e_dunkel', []),
+    ('ereignis:e_licht', ['ravensmoor_nacht', 'ravensmoor_spur']),
+    ('ereignis:e_ende', []),
+  ],
+  'ravensmoor_07': [
+    (null, ['gassenhauer', 'ravensmoor_spur', 'ravensmoor_ruhig']),
+    ('ereignis:e_runde', ['ravensmoor_ruhig', 'vier_minuten_ei']),
+    ('ereignis:e_bank', ['ravensmoor_nacht', 'ravensmoor_ruhig']),
+    ('ereignis:e_kahn', ['silas_rudert', 'ravensmoor_ruhig']),
+  ],
+  'ravensmoor_08': [
+    (null, ['vier_minuten_ei', 'ravensmoor_spur', 'gassenhauer']),
+    ('ereignis:e_ertappt', ['ravensmoor_spur', 'ravensmoor_nacht']),
+    ('ereignis:e_halle', ['ravensmoor_ruhig', 'ravensmoor_nacht']),
+    ('ereignis:e_abreise', ['silas_rudert', 'ravensmoor_ruhig']),
+  ],
+  'ravensmoor_09': [
+    (null, ['silas_rudert', 'ravensmoor_ruhig', 'ravensmoor_spur']),
+    ('ereignis:e_bereit', []),
+    ('ereignis:e_ganz', ['silas_rudert', 'ravensmoor_ruhig']),
+    ('ereignis:e_vetter9', ['vier_minuten_ei', 'silas_rudert']),
+    ('ereignis:e_schachtel', ['gassenhauer', 'vier_minuten_ei']),
+    ('ereignis:e_hinaus', ['silas_rudert', 'ravensmoor_ruhig']),
+  ],
+  // Der Zug steht, und die Musik steht mit. Erst wenn er rollt, rollt sie auch.
+  'nachtexpress_02': [
+    (null, ['nachtexpress_ruhig', 'nachtexpress_spur']),
+    ('ereignis:e_kalt', ['nachtexpress_nacht', 'nachtexpress_spur']),
+    ('ereignis:e_salon', ['bis_an_die_fenster', 'nachtexpress_ruhig', 'nachtexpress_spur']),
+  ],
+  'nachtexpress_03': [(null, ['bis_an_die_fenster', 'nachtexpress_spur', 'nachtexpress_ruhig'])],
+  'nachtexpress_04': [(null, ['nachtexpress_spur', 'bis_an_die_fenster', 'nachtexpress_nacht'])],
+  'nachtexpress_05': [
+    (null, ['nachtexpress_ruhig', 'nachtexpress_spur', 'bis_an_die_fenster']),
+    ('ereignis:e_veilchen', ['veilchen', 'nachtexpress_ruhig', 'nachtexpress_nacht']),
+  ],
+  'nachtexpress_06': [
+    (null, ['nachtexpress_nacht', 'veilchen', 'nachtexpress_spur']),
+    ('ereignis:e_licht', ['nachtexpress_nacht', 'nachtexpress_ruhig']),
+  ],
+  'nachtexpress_07': [
+    (null, ['nachtexpress_nacht', 'nachtexpress_spur']),
+    ('ereignis:e_alle_raus', ['nachtexpress_spur', 'nachtexpress_ruhig']),
+    ('ereignis:e_fraese', ['bis_an_die_fenster']),
+    ('ereignis:e_rollt', ['er_rollt', 'nachtexpress_ruhig']),
+  ],
+  'nachtexpress_08': [
+    (null, ['er_rollt', 'nachtexpress_spur', 'nachtexpress_ruhig']),
+    ('ereignis:e_paris', ['paris', 'nachtexpress_ruhig']),
+  ],
+  // Im Auge des Sturms wird geflüstert. Vor der einen Frage und beim Vorlesen schweigt auch die Jukebox.
+  'blue_palm_02': [(null, ['blue_palm_spur', 'vierzig_schwaene', 'blue_palm_ruhig'])],
+  'blue_palm_03': [
+    (null, ['vierzig_schwaene', 'blue_palm_spur', 'blue_palm_nacht']),
+    ('ereignis:e_dunkel', ['blue_palm_nacht', 'blue_palm_ruhig']),
+  ],
+  'blue_palm_04': [(null, ['vierzig_schwaene', 'blue_palm_spur', 'blue_palm_ruhig'])],
+  'blue_palm_06': [
+    (null, ['frisch_gewaschen', 'blue_palm_ruhig']),
+    ('ereignis:e_hammer', ['blue_palm_nacht', 'frisch_gewaschen']),
+  ],
+  'blue_palm_07': [
+    (null, ['frisch_gewaschen', 'blue_palm_spur']),
+    ('ereignis:e_zurueck', ['blue_palm_nacht', 'blue_palm_spur']),
+    ('ereignis:e_viermal', []),
+    ('ereignis:e_hinein', ['blue_palm_ruhig']),
+  ],
+  'blue_palm_08': [
+    (null, ['blue_palm_ruhig', 'blue_palm_spur']),
+    ('ereignis:e_vorlesen', ['blue_palm_ruhig', 'frisch_gewaschen']),
+    ('ereignis:e_sieben', ['pelikan', 'blue_palm_ruhig']),
+  ],
+  'blue_palm_09': [
+    (null, ['pelikan', 'blue_palm_ruhig', 'blue_palm_spur']),
+    ('ereignis:e_umschlag', []),
+    ('ereignis:e_sauber', ['frisch_gewaschen']),
+    ('ereignis:e_band', []),
+    ('ereignis:e_acht', ['pelikan', 'blue_palm_ruhig']),
+    ('ereignis:e_warten9', ['frisch_gewaschen', 'blue_palm_ruhig']),
+    ('ereignis:e_weg', ['pelikan', 'blue_palm_ruhig']),
+  ],
+  // Im dunklen Studio ist jede Pause echt. In Kapitel 7 schweigt vor der Kamera ohnehin alles ([ohneMusik]).
+  'sendeschluss_02': [
+    (null, ['klebeband_viereck', 'sendeschluss_spur', 'sendeschluss_ruhig']),
+    ('ereignis:e_dunkel', []),
+    ('ereignis:e_film', ['sendeschluss_nacht', 'sendeschluss_spur']),
+    ('ereignis:e_vier', ['klebeband_viereck', 'sendeschluss_spur', 'sendeschluss_nacht']),
+  ],
+  'sendeschluss_03': [(null, ['klebeband_viereck', 'sendeschluss_spur', 'sendeschluss_nacht'])],
+  'sendeschluss_04': [
+    (null, ['leere_buegel', 'sendeschluss_spur', 'sendeschluss_nacht']),
+    ('ereignis:e_brief', ['sendeschluss_ruhig', 'leere_buegel']),
+    ('ereignis:e_uniform', []),
+  ],
+  'sendeschluss_05': [
+    (null, ['sendeschluss_spur', 'leere_buegel', 'sendeschluss_nacht']),
+    ('ereignis:e_kaut', ['sendeschluss_nacht']),
+    ('ereignis:e_karl', ['leere_buegel', 'sendeschluss_ruhig']),
+    ('ereignis:e_tuer', []),
+  ],
+  'sendeschluss_06': [
+    (null, ['klebeband_viereck', 'sendeschluss_nacht', 'sendeschluss_spur']),
+    ('ereignis:e_ansage', []),
+    ('ereignis:e_achtzehn', ['sendeschluss_nacht', 'sendeschluss_ruhig']),
+    ('ereignis:e_zwei_tassen', ['suppe_um_eins', 'sendeschluss_ruhig']),
+  ],
+  'sendeschluss_08': [
+    (null, ['suppe_um_eins', 'sendeschluss_nacht', 'sendeschluss_ruhig']),
+    ('ereignis:e_voss', []),
+    ('ereignis:e_testbild', ['suppe_um_eins', 'sendeschluss_ruhig']),
+  ],
+  'sendeschluss_09': [
+    (null, ['sendeschluss_ruhig', 'suppe_um_eins', 'sendeschluss_spur']),
+    ('ereignis:e_frage9', ['suppe_um_eins', 'sendeschluss_ruhig']),
+    ('ereignis:e_runde', ['klebeband_viereck', 'sendeschluss_spur', 'suppe_um_eins']),
+    ('ereignis:e_schild', ['suppe_um_eins']),
+  ],
+  // Erst weiß niemand, was unter der Plane ist. Wenn sie weg ist, weiß es auch die Musik.
+  'abendfrieden_02': [
+    (null, ['keine_glocke', 'abendfrieden_spur', 'abendfrieden_ruhig']),
+    ('ereignis:e_licht', ['abendfrieden_nacht', 'keine_glocke']),
+  ],
+  'abendfrieden_03': [
+    (null, ['abendfrieden_spur', 'keine_glocke', 'abendfrieden_nacht']),
+    ('ereignis:e_zurueck', ['abendfrieden_ruhig', 'keine_glocke']),
+  ],
+  'abendfrieden_04': [
+    (null, ['abendfrieden_nacht', 'abendfrieden_spur', 'himmelblau']),
+    ('ereignis:e_sagen', ['himmelblau', 'abendfrieden_ruhig', 'abendfrieden_nacht']),
+  ],
+  'abendfrieden_05': [
+    (null, ['abendfrieden_spur', 'himmelblau', 'abendfrieden_nacht']),
+    ('ereignis:e_alle_frei', ['abendfrieden_nacht', 'abendfrieden_ruhig']),
+  ],
+  'abendfrieden_06': [
+    (null, ['abendfrieden_nacht', 'himmelblau', 'abendfrieden_spur']),
+    ('ereignis:e_bahnen', ['himmelblau', 'abendfrieden_ruhig']),
+  ],
+  'abendfrieden_07': [
+    (null, ['himmelblau', 'abendfrieden_ruhig']),
+    ('ereignis:e_vorlesen', []),
+    ('ereignis:e_dreizehn7', ['abendfrieden_ruhig']),
+    ('ereignis:e_kasse', ['lehmofen', 'himmelblau']),
+  ],
+  'abendfrieden_08': [
+    (null, ['lehmofen', 'abendfrieden_spur', 'abendfrieden_ruhig']),
+    ('ereignis:e_klingeln8', []),
+    ('ereignis:e_mit', ['abendfrieden_ruhig', 'lehmofen']),
+  ],
+  'abendfrieden_09': [(null, ['abendfrieden_ruhig', 'keine_glocke'])],
+  // Im Sturm hört man nur den Sturm, und vor drei Wörtern nur, wie jemand Luft holt.
+  'siegel_02': [('ereignis:e_vanille', ['vanille', 'siegel_nacht'])],
+  'siegel_03': [
+    (null, ['vanille', 'siegel_spur', 'siegel_nacht']),
+    ('ereignis:e_eis', ['vanille', 'siegel_ruhig']),
+  ],
+  'siegel_04': [(null, ['siegel_spur', 'vanille', 'siegel_ruhig'])],
+  'siegel_05': [
+    (null, ['siegel_spur', 'siegel_nacht', 'siegel_ruhig']),
+    ('ereignis:e_hunger', ['vanille', 'siegel_ruhig']),
+    ('ereignis:e_faden', ['siegel_nacht', 'siegel_spur']),
+  ],
+  'siegel_06': [
+    (null, ['einmal_je_minute', 'siegel_spur', 'siegel_nacht']),
+    ('ereignis:e_wind', []),
+    ('ereignis:e_ruhe', ['einmal_je_minute', 'siegel_nacht']),
+    ('ereignis:e_guten_morgen', ['siegel_nacht']),
+  ],
+  'siegel_07': [
+    (null, ['siegel_nacht', 'siegel_spur', 'einmal_je_minute']),
+    ('ereignis:e_tafel', []),
+    ('ereignis:e_nicht_hier', ['siegel_ruhig', 'siegel_nacht']),
+  ],
+  'siegel_08': [
+    (null, ['siegel_spur', 'siegel_ruhig', 'vanille']),
+    ('ereignis:e_abfahrt', ['zwei_doerfer', 'siegel_ruhig']),
+  ],
+  'siegel_09': [
+    (null, ['zwei_doerfer', 'siegel_spur', 'siegel_ruhig']),
+    ('ereignis:e_offen', ['siegel_ruhig']),
+    ('blatt_siegel_ganz', []),
+    ('ereignis:e_nach_dem_brief', ['siegel_ruhig']),
+    ('ereignis:e_alle', ['vanille', 'zwei_doerfer']),
+  ],
   // Im Nebel spielt niemand, und danach ist es erst wieder laut und dann sehr still.
   'zartbitter_02': [
     (null, ['zartbitter', 'zartbitter_ruhig']),
@@ -1177,6 +1419,12 @@ class _KapitelMusikState extends State<KapitelMusik> {
   void _geraeteStellen() => Klangquellen.instanz.geraete = geraeteStand(widget.kapitel, widget.weiss);
 
   void _stellen() {
+    _klangbild();
+    // Was zu keinem Fall gehört, gehört zur großen Geschichte.
+    Klang.instanz.farbe = Klang.hatFarbe(widget.akte) ? widget.akte : 'geschichte';
+  }
+
+  void _klangbild() {
     if (widget.saal case final saal? when widget.szene == Kapitelszene.verhoer) {
       Musikregie.instanz.kapitel(_offen, gerichtKlang(saal, widget.druck.clamp(0.0, 1.0)));
       return _puls(null);

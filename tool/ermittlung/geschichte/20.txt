@@ -1747,40 +1747,61 @@ Ganz oben klebt ein Zettel: „Erst singen, wenn auf der Insel zwei sitzen. Dann
 +griff fragen20l raetsel=r_lieder20
 # Fragen stellen und genau hinhören
 = Ask questions and listen closely
-@raetsel r_lieder20 art=zuordnen gibt=f_lieder20
+@raetsel r_lieder20 art=handgriff gibt=f_lieder20
 # Kein Wort gesagt
 = Not a word said
 Du fragst. Sie singen. Welches Lied ist die Antwort worauf?
 = You ask. They sing. Which song is the answer to what?
-$ klaenge: ["szene_liedkoenigskinder", "szene_lieduebernsee", "szene_liedsternlein", "szene_liedlaterne", "szene_liedgedanken"]
-+links
-Für wie viele Leute ist der Tisch?
-= How many people is the table for?
-Wie sollen die beiden dorthin kommen?
-= How are those two supposed to get there?
-Warum ausgerechnet heute Nacht?
-= Why tonight, of all nights?
-Wer hat Sie zum Singen bestellt?
-= Who asked you to sing?
-Und warum sagen Sie mir das nicht einfach?
-= And why don’t you just tell me?
-+rechts
-„Es waren zwei Königskinder“
-= “There Were Two Royal Children”
-„Jetzt fahrn wir übern See“
-= “Now We’re Sailing Across the Lake”
-„Weißt du, wie viel Sternlein stehen“
-= “Do You Know How Many Stars There Are”
-„Ich geh mit meiner Laterne“
-= “I Walk with My Lantern”
-„Die Gedanken sind frei“
-= “Thoughts Are Free”
 ? Nur eine an Bord geht den ganzen Abend mit Lampen herum.
 = There is only one person on board who has been walking about with lamps all evening.
 ? Königskinder kommen meistens zu zweit.
 = Royal children mostly come in twos.
 ! Nach dem letzten Lied wischt sich Herr Böttcher die Stirn. „Das war das Lauteste, was wir je nicht gesagt haben“, flüstert er.
 = After the last song Mr. Böttcher wipes his forehead. “That was the loudest thing we’ve ever not said,” he whispers.
+$ handgriff: "dirigieren"
+$ wer: "boettcher"
++chor
+Ein schönes Lied. Aber danach haben Sie nicht gefragt.
+= A lovely song. But that isn’t what you asked.
+Wir bewundern nur die Sterne! Fünf Stück! Also, fünf Herren.
+= We’re just admiring the stars! Five of them! Five gentlemen, I mean.
+Nicht so schnell! Wir sind zusammen dreihundertsechzig Jahre alt.
+= Not so fast! Between us we are three hundred and sixty years old.
++singt koenigskinder
+Für wie viele Leute ist der Tisch?
+= How many people is the table for?
+„Es waren zwei Königskinder“
+= “There Were Two Royal Children”
+Einer hält zwei Finger hoch. Dann tut er so, als wollte er sich nur kratzen.
+= One of them holds up two fingers. Then he pretends he only meant to scratch himself.
++singt uebernsee
+Wie sollen die beiden dorthin kommen?
+= How are those two supposed to get there?
+„Jetzt fahrn wir übern See“
+= “Now We’re Sailing Across the Lake”
+Beim letzten Ton rudert Herr Böttcher ein wenig mit den Armen. Rein zufällig.
+= On the last note Mr. Böttcher does a little rowing with his arms. Purely by chance.
++singt sternlein
+Warum ausgerechnet heute Nacht?
+= Why tonight, of all nights?
+„Weißt du, wie viel Sternlein stehen“
+= “Do You Know How Many Stars There Are”
+Alle fünf sehen nach oben. Keine einzige Wolke. So eine Nacht muss man erst einmal bekommen.
+= All five look up. Not a single cloud. You have to be lucky to get a night like this.
++singt laterne
+Wer hat Sie zum Singen bestellt?
+= Who asked you to sing?
+„Ich geh mit meiner Laterne“
+= “I Walk with My Lantern”
+Das summen sie am leisesten. Und zwei sehen sich dabei um.
+= They hum this one more quietly than all the others. And two of them look over their shoulders.
++singt gedanken
+Und warum sagen Sie mir das nicht einfach?
+= And why don’t you just tell me?
+„Die Gedanken sind frei“
+= “Thoughts Are Free”
+Drei haben die Augen zu. Einer hat ein Taschentuch in der Hand.
+= Three of them have their eyes shut. One has a handkerchief in his hand.
 @fakt f_lieder20 aussage
 # Fünf Antworten ohne ein Wort
 = Five answers without a word

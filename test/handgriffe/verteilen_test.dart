@@ -51,6 +51,43 @@ void main() {
       expect((s.fertig, danach.last, s.ergebnis.guete), (true, Verteilding.fertig, 3));
     });
 
+    test('was niemandem gehört, bleibt bis zuletzt liegen und wird umgedreht', () {
+      Map<String, Object?> ohne() => {
+        ...verteilenSzene,
+        'leute': (verteilenSzene['leute']! as List).take(3).toList(),
+        'dinge': [{'bild': 'zettel', 'name': 'Ein Zettel', 'text': 'Niemand.'}, ...(verteilenSzene['dinge']! as List)],
+      };
+      final s = VerteilenSpiel(ohne()), rest = s.dinge.first;
+      expect((s.rest, s.leer), (rest, null));
+      s.oeffne(rest);
+      expect(s.leute.every((p) => p.laune == Laune.wartet), isTrue, reason: 'Hier macht niemand große Augen.');
+      for (final p in s.leute) {
+        expect(s.gib(rest, p), Verteilding.nein);
+      }
+      for (final d in s.dinge.skip(1)) {
+        expect(s.phase, Verteilphase.gibt);
+        s.gib(d, s.wem(d));
+      }
+      expect((s.phase, rest.umgedreht), (Verteilphase.bleibt, false));
+      final danach = <Verteilding>[];
+      for (var i = 0; i < 80; i++) {
+        s.schritt(0.05, danach.add);
+      }
+      expect(danach, [Verteilding.frage]);
+      expect(s.gib(rest, s.leute.first), isNull);
+      expect(s.oeffne(rest), Verteilding.umgedreht);
+      for (var i = 0; i < 40; i++) {
+        s.schritt(0.05, danach.add);
+      }
+      expect((s.fertig, rest.dreht, danach.last), (true, 1, Verteilding.fertig));
+      // Auch wer nur auf Tipp drückt, kommt ans Ende.
+      final t = VerteilenSpiel(ohne());
+      for (var i = 0; i < 60 && !t.geschafft; i++) {
+        t.tipp();
+      }
+      expect((t.geschafft, t.fehler, t.rest!.umgedreht), (true, 0, true));
+    });
+
     test('hat jeder etwas, ist man mit dem letzten Ding fertig', () {
       final s = VerteilenSpiel({...verteilenSzene, 'leute': (verteilenSzene['leute']! as List).take(3).toList()});
       for (final d in s.dinge) {

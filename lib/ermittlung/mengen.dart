@@ -20,6 +20,13 @@ final mengen = <String, List<Menschenmenge>>{
         if (i >= 20 && i * 7 % 5 >= 2) m,
     ]),
   ],
+  // Hundertelf Leute im kleinen Theater. In der Pause gehen sie hinaus und essen Kuchen.
+  'geschichte_07': [
+    Menschenmenge(const ['!ereignis:akt1'], _theaterfoyer),
+    Menschenmenge(const ['ereignis:akt1', '!ereignis:karte7'], _saal),
+    Menschenmenge(const ['ereignis:karte7', '!ereignis:akt2'], _theaterfoyer),
+    Menschenmenge(const ['ereignis:akt2', '!ereignis:kaffee7'], _saal),
+  ],
   'geschichte_10': [Menschenmenge(const ['ereignis:abend10'], _foyer)],
   'geschichte_11': [
     Menschenmenge(const ['!ereignis:tau11|ereignis:ankunft11'], _foyer),
@@ -49,6 +56,10 @@ final mengen = <String, List<Menschenmenge>>{
     Menschenmenge(const ['ereignis:tuer21', '!ereignis:nacht21'], _klasse),
     Menschenmenge(const ['ereignis:nacht21'], _sternwarte),
   ],
+  // Zwei Uhr elf: Das ganze Heim steht in Hausschuhen um das Klavier.
+  'geschichte_23': [
+    Menschenmenge(const ['ereignis:zwei23', '!ereignis:karte23'], _tagesraum),
+  ],
   // Die sieben b in Hamburg: In der Halle warten, auf dem Speicher schlafen, mit Lampen am Kai stehen.
   'geschichte_24': [
     Menschenmenge(const ['!ereignis:hinauf24'], _halle),
@@ -69,6 +80,12 @@ final mengen = <String, List<Menschenmenge>>{
   ],
   // Um acht ist im Saal kein Stuhl mehr frei.
   'geschichte_22': [Menschenmenge(const ['ereignis:auktion22', '!ereignis:apfel22'], _auktion)],
+  // Sechs Uhr: Vor dem Fabriktor stehen Kinder mit Laternen. Dann kommen sie herein, in den Hof oder an die warme Wand.
+  'zartbitter_07': [
+    Menschenmenge(const ['ereignis:e_tor', '!wahl:e_tor=tor', '!wahl:e_tor=heizen'], _vormTor),
+    Menschenmenge(const ['wahl:e_tor=tor'], _imHof),
+    Menschenmenge(const ['wahl:e_tor=heizen'], _warmeWand),
+  ],
 };
 
 final _sechzig = [
@@ -180,4 +197,56 @@ final _kaireihe = [
 final _bude = [
   for (final (i, (x, y, blick)) in const [(15.6, 10.5, 0.4), (16.6, 13.4, -1.2), (17.4, 12.6, -0.6), (20.4, 12.5, 3.0), (19.5, 10.5, 2.2), (20.5, 10.4, 2.6), (15.5, 13.4, -0.5), (21.4, 11.5, 3.1)].indexed)
     Mensch(x, y, i * 3 + 1, Tracht.klasse, lage: Lage.steht, blick: blick),
+];
+
+/// Vier Reihen Klappsitze, und an den Wänden stehen die, die zu spät gekauft haben.
+final _saal = [
+  for (final (r, y) in const [9.5, 11.5, 13.5, 15.5].indexed)
+    for (final (i, x) in const [10, 11, 12, 13, 14, 17, 18, 19, 20, 21].indexed)
+      // Auf jede Kachel gehen zwei Sitze. Ein paar bleiben frei: Dort liegen Mäntel, oder jemand holt noch Kuchen.
+      for (final h in const [0, 1])
+        if ((i * 2 + h + r * 5) % 13 != 4) Mensch(x + 0.27 + h * 0.46, y, i * 7 + h * 3 + r * 5, Tracht.silvester),
+  for (final (i, y) in const [9.4, 10.3, 11.2, 12.1, 13.0, 13.9, 14.8, 15.6].indexed) ...[
+    Mensch(9.4, y, i * 7 + 2, Tracht.silvester, lage: Lage.steht, blick: -1.1 + (i % 3) * 0.15),
+    Mensch(22.6, y, i * 7 + 5, Tracht.silvester, lage: Lage.steht, blick: -2.0 - (i % 3) * 0.15),
+  ],
+];
+
+final _theaterfoyer = [
+  for (final (i, (x, y, blick)) in const [
+    (9.6, 18.6, 0.5), (10.5, 19.6, -2.4), (9.6, 20.7, 0.3), (10.5, 20.5, 2.9), (12.6, 19.7, 0.4), (13.6, 19.9, 3.3), (13.4, 18.6, 1.5), (16.5, 18.5, 2.3), (15.4, 20.8, -0.5), (16.4, 20.5, 2.6), //
+    (18.6, 19.7, 0.3), (19.5, 19.9, 3.2), (19.4, 18.6, 1.7), (21.6, 18.6, 2.5), (22.4, 20.7, 2.9), (21.5, 20.9, -0.2), (18.5, 21.5, 2.7), (18.6, 22.4, -2.3), (14.5, 22.4, -0.9), (13.4, 21.5, 0.4), (9.5, 21.6, -0.3), (15.5, 22.4, -2.1),
+  ].indexed)
+    Mensch(x, y, i * 3 + i ~/ 7, Tracht.silvester, lage: Lage.steht, blick: blick),
+];
+
+/// Um das Klavier im Tagesraum.
+final _tagesraum = [
+  for (final (i, (x, y, blick)) in const [
+    (27.5, 2.4, 0.5), (27.6, 3.3, 0.1), (28.5, 2.6, 0.6), (27.6, 5.5, -0.9), (27.5, 6.4, -1.0), (28.5, 5.4, -1.1), (28.6, 6.5, -1.3), (29.5, 6.4, -1.6), (30.5, 6.5, -1.9), (31.6, 6.4, -2.1), //
+    (32.6, 6.5, -2.2), (33.6, 6.4, -2.4), (32.6, 2.5, 2.8), (31.5, 3.4, 3.1), (33.5, 2.6, 2.7), (33.6, 3.5, 3.0), (34.6, 2.5, 2.8), (34.7, 3.6, 3.1), (34.6, 6.5, -2.5), (35.6, 6.4, -2.6), (35.5, 5.5, -2.9), (36.6, 5.6, -2.8), (36.5, 6.5, -2.6),
+  ].indexed)
+    Mensch(x, y, i * 3 + i ~/ 7, Tracht.morgenmantel, lage: Lage.steht, blick: blick),
+];
+
+final _vormTor = [
+  for (final (i, (x, y)) in [
+    for (var r = 0; r < 5; r++)
+      for (var k = 0; k < 6; k++) (1.3 - r * 0.8 + (k * 3 + r) % 4 * 0.06, 18.9 + k * 0.62 + r % 2 * 0.3),
+  ].indexed)
+    Mensch(x, y, i * 3 + i ~/ 7, Tracht.laternenkind, lage: i % 3 == 2 ? Lage.steht : Lage.lampe, blick: (20.4 - y) * 0.12),
+];
+
+final _imHof = [
+  for (final (i, (x, y, blick)) in const [
+    (2.6, 19.4, 0.8), (3.3, 19.3, 1.0), (4.1, 19.4, 1.4), (4.9, 19.3, 1.7), (5.7, 19.4, 2.2), (6.4, 19.6, 2.5), (6.6, 20.4, 3.0), (6.5, 21.2, -2.7), (5.8, 21.6, -2.1), (5.0, 21.5, -1.7), (4.1, 21.6, -1.4), (3.3, 21.5, -0.9), //
+    (7.5, 20.1, 2.8), (7.6, 20.8, 3.2), (7.4, 21.5, -2.6), (8.5, 20.3, 3.0), (8.6, 21.2, -2.9),
+  ].indexed)
+    Mensch(x, y, i * 3 + i ~/ 7, Tracht.laternenkind, lage: i % 3 == 2 ? Lage.steht : Lage.lampe, blick: blick),
+];
+
+/// Dicht an dicht mit dem Rücken zur Wand, hinter der der Kessel steht.
+final _warmeWand = [
+  for (final (i, x) in const [3.3, 3.9, 4.5, 5.1, 5.7, 6.3, 8.4, 9.0, 9.6, 11.4, 12.0, 12.6, 13.2, 13.8, 14.4, 15.0, 15.6].indexed) Mensch(x, 9.45, i * 3 + i ~/ 7, Tracht.laternenkind, blick: Menge.sued + (i % 3 - 1) * 0.25),
+  for (final (i, x) in const [2.5, 3.1, 3.7, 4.9, 5.5, 6.1, 6.7, 7.9, 8.5].indexed) Mensch(x, 10.6, i * 3 + 2, Tracht.laternenkind, blick: -0.5 - (i % 3) * 0.5),
 ];

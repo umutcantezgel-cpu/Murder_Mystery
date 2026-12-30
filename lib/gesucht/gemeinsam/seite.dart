@@ -27,6 +27,7 @@ import '../spiel.dart' show Gesuchtspiel;
 import '../teile.dart';
 import '../vorrat.dart';
 import 'buehne.dart';
+import 'gross.dart';
 import 'tisch.dart';
 
 /// „Gesucht!“ mit einem Gerät für jeden (Route `/gesucht/runde`). Ohne Runde geht es dorthin, wo man sich trifft.
@@ -149,6 +150,8 @@ class FahndungsrundeTischState extends State<FahndungsrundeTisch> with Inhalthol
     Fahndungstisch.fassungVon(_v!),
   ]);
 
+  Gesuchtvorrat get vorrat => _v!;
+  String get marke => _marke;
   Platz _platz(Fahnder m) => (look: lookVon(m.id), name: m.name);
   bool get _ichRate => tisch.platz(meineId) == tisch.raet;
   String get _marke => neben?.marke ?? L.of(context).fahnd_zug(tisch.zug + 1, tisch.zuegeGanz);
@@ -164,6 +167,7 @@ class FahndungsrundeTischState extends State<FahndungsrundeTisch> with Inhalthol
   @override
   Widget build(BuildContext context) {
     if (_v == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
+    if (runde.buehne) return MZurueck(onZurueck: raus, child: Gesuchtsaal(this));
     return MZurueck(onZurueck: raus, child: mitZuruf(context, tisch.leute.isEmpty || _stelltAuf ? _aufstellung(context) : _inhalt(context)));
   }
 
@@ -334,6 +338,7 @@ class FahndungsrundeTischState extends State<FahndungsrundeTisch> with Inhalthol
       vorschrift: _vorschrift(ich, fach: f),
       sekunden: t.sekunden,
       gesperrt: ich == null,
+      leise: schautHoch,
       onWort: (k, gut) => zieh('wort', k, gut ? 1 : 0),
       onUm: () {
         if (ich != null && tisch.schritt == schritt) zieh('um');

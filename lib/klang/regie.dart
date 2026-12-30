@@ -513,6 +513,7 @@ class Musikregie {
     final k = Klang.instanz;
     // Titelmusik, Anklage, Finale und Auflösung stehen in D.
     k.tonart = akteKlang[b.musik?.replaceFirst(RegExp(r'_(ruhig|spur|nacht)$'), '')]?.halbtoene ?? 0;
+    k.farbe = _lage?.akte;
     k.grundAtmosphaere(b.atmosphaere, gilt: b.ortGilt);
     if (b.reihum) _reihe[b.musik] = (_reihe[b.musik] ?? -1) + 1;
     final stueck = _stueck(b);

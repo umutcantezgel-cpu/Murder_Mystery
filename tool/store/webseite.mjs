@@ -2,6 +2,7 @@
 // Aufruf: node tool/store/webseite.mjs            setzt nur die Seiten neu
 //         node tool/store/webseite.mjs --bilder    macht die Handy- und Vorschaubilder neu; vorher `node tool/store/bilder.mjs`
 //         node tool/store/webseite.mjs --bilder=kasse,alibi   nur diese Handybilder; aufgenommen mit NUR=kasse,alibi GERAET=handy (store_bild_test.dart)
+//         node tool/store/webseite.mjs --fernseher   macht die Bilder im Fernseher neu; aufgenommen mit `bash tool/store/fernseher.sh`
 //         node tool/store/webseite.mjs --pruefen   Fehler, wenn die Seiten nicht zum Quelltext passen
 // Räume, Leute und Schriften der Plakate kommen aus dem Web-Build der App (assets/assets/…), neben dem die Seiten liegen.
 // Den Film (spiel-*.mp4) macht tool/store/film.mjs. Texte stehen in tool/store/webseite_texte.mjs,
@@ -69,6 +70,35 @@ async function bilder(nur) {
   await browser.close();
 }
 
+/// Was auf dem Fernseher steht und was derweil auf einem Handy: Aufnahmen der Bildwerkstatt (tool/store/fernseher.sh).
+async function fernsehbilder() {
+  const { starteBrowser } = await import('../e2e/browser.mjs');
+  const { bild } = await import('./satz.mjs');
+  const browser = await starteBrowser();
+  const leinwand = await browser.newPage();
+  for (const sprache of Object.keys(seiten)) {
+    for (const [id] of texte[sprache].fernseher.kanaele) {
+      for (const [art, breite] of [['tv', 1280], ['tvhand', 540]]) {
+        const webp = await leinwand.evaluate(async ([quelle, breite]) => {
+          const bild = new Image();
+          bild.src = quelle;
+          await bild.decode();
+          const c = document.createElement('canvas');
+          c.width = breite;
+          c.height = Math.round((breite * bild.naturalHeight) / bild.naturalWidth);
+          const stift = c.getContext('2d');
+          stift.imageSmoothingQuality = 'high';
+          stift.drawImage(bild, 0, 0, c.width, c.height);
+          return c.toDataURL('image/webp', 0.8).split(',')[1];
+        }, [await bild(`build/fernseher/${art}-${id}-${sprache}.png`), breite]);
+        await fs.writeFile(path.join(web, 'bilder', `${art}-${id}-${sprache}.webp`), Buffer.from(webp, 'base64'));
+      }
+    }
+  }
+  await browser.close();
+}
+
+if (args.includes('--fernseher')) await fernsehbilder();
 for (const a of args) if (a.startsWith('--bilder')) await bilder(a.split('=')[1]?.split(','));
 
 const handy = (id, sprache, alt) => `<img class="handy" src="bilder/handy-${id}-${sprache}.webp" width="540" height="1173" alt="${alt}" loading="lazy">`;
@@ -168,6 +198,29 @@ function seite(sprache) {
       <dl>${t.faden.map(([w, x]) => `
         <div><dt>${w}</dt><dd>${x}</dd></div>`).join('')}
       </dl>
+    </div>
+  </section>
+  <section class="fernseher">
+    <img class="raum" src="assets/assets/kulissen/grosse_buehne_1.webp" width="1600" height="900" alt="" loading="lazy">
+    <div class="wohnzimmer">
+      <div class="roehre">${t.fernseher.kanaele.map(([id, , schirm]) => `
+        <img class="${id}" src="bilder/tv-${id}-${sprache}.webp" width="1280" height="720" alt="${schirm}" loading="lazy">`).join('')}
+      </div>
+      <div class="hand">${t.fernseher.kanaele.map(([id, , , hand]) => `
+        <img class="${id}" src="bilder/tvhand-${id}-${sprache}.webp" width="540" height="1169" alt="${hand}" loading="lazy">`).join('')}
+      </div>
+      <fieldset>
+        <legend>${t.fernseher.umschalten}</legend>${t.fernseher.kanaele.map(([id, name], i) => `
+        <label><input type="radio" name="kanal" value="${id}"${i ? '' : ' checked'}><span>${name}</span></label>`).join('')}
+      </fieldset>
+    </div>
+    <div class="ansage">
+      <h2>${t.fernseher.titel}</h2>
+      <p class="vorspann">${t.fernseher.text}</p>
+      <dl>${t.fernseher.punkte.map(([w, x]) => `
+        <div><dt>${w}</dt><dd>${x}</dd></div>`).join('')}
+      </dl>
+      <a class="knopf" href="./#/buehne">${t.fernseher.knopf}</a>
     </div>
   </section>
   <section class="zwischendurch">${t.zwischendurch.map((z) => `

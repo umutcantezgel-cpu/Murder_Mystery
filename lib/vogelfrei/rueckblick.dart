@@ -14,7 +14,7 @@ import 'vorrat.dart';
 
 /// Nach der letzten Nacht: der ganze Weg der Elster noch einmal, Nacht für Nacht, so wie er wirklich war.
 class Rueckblick extends StatefulWidget {
-  const Rueckblick({super.key, required this.vorrat, required this.t, required this.titel, required this.schluss, required this.knoepfe, required this.onZu, this.sofort = false});
+  const Rueckblick({super.key, required this.vorrat, required this.t, required this.titel, required this.schluss, required this.knoepfe, required this.onZu, this.sofort = false, this.saal = false});
   final Fluchtvorrat vorrat;
   final Flucht t;
   final String titel;
@@ -26,6 +26,9 @@ class Rueckblick extends StatefulWidget {
 
   /// Nur für Bilder: gleich am Ende anfangen.
   final bool sofort;
+
+  /// Auf dem großen Bildschirm drückt niemand etwas: Der Film läuft einmal durch.
+  final bool saal;
 
   @override
   State<Rueckblick> createState() => RueckblickState();
@@ -113,6 +116,7 @@ class RueckblickState extends State<Rueckblick> {
       vorrat: widget.vorrat,
       t: t,
       film: true,
+      still: widget.saal,
       blick: {for (final x in t.weg) ...[x.ort, ?x.ueber]},
       steht: t.aufstellung[_n < t.aufstellung.length ? _n : t.aufstellung.length - 1],
       lage: Brettlage(elster: t.weg[_n - 1].ort, weg: t.weg.take(_n).toList(), spuren: false),
@@ -133,7 +137,7 @@ class RueckblickState extends State<Rueckblick> {
       children: [
         MGanzeWorte(widget.titel, stil: s.titel.copyWith(fontSize: breit ? 40 : 30), minimum: 22, textAlign: TextAlign.center),
         const SizedBox(height: 10),
-        Row(
+        if (!widget.saal) Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             taste('vogel-film-zurueck', Icons.skip_previous_rounded, l.vog_f_zurueck, _n > 1 ? () => _geh(-1) : null),
@@ -166,20 +170,20 @@ class RueckblickState extends State<Rueckblick> {
                   width: 470,
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(22, 12 + rand.top, 22, 16 + rand.bottom),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Align(alignment: Alignment.centerRight, child: zu), Expanded(child: Center(child: SingleChildScrollView(child: tafel))), const SizedBox(height: 12), knoepfe]),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [if (!widget.saal) Align(alignment: Alignment.centerRight, child: zu), Expanded(child: Center(child: SingleChildScrollView(child: tafel))), const SizedBox(height: 12), if (!widget.saal) knoepfe]),
                   ),
                 ),
               ],
             )
           : Column(
               children: [
-                Expanded(child: Stack(children: [Positioned.fill(child: brett), Positioned(top: rand.top + 6, right: 8, child: DecoratedBox(decoration: BoxDecoration(color: f.grund.withValues(alpha: 0.85), shape: BoxShape.circle), child: zu))])),
+                Expanded(child: Stack(children: [Positioned.fill(child: brett), if (!widget.saal) Positioned(top: rand.top + 6, right: 8, child: DecoratedBox(decoration: BoxDecoration(color: f.grund.withValues(alpha: 0.85), shape: BoxShape.circle), child: zu))])),
                 // Während der Film läuft, gehört der Platz der Karte.
                 ConstrainedBox(
                   constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.58),
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(16, 12, 16, 10 + rand.bottom),
-                    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [Flexible(child: SingleChildScrollView(child: tafel)), const SizedBox(height: 10), knoepfe]),
+                    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [Flexible(child: SingleChildScrollView(child: tafel)), if (!widget.saal) ...[const SizedBox(height: 10), knoepfe]]),
                   ),
                 ),
               ],
