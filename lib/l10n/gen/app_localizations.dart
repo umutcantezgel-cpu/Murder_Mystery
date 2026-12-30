@@ -36561,6 +36561,42 @@ abstract class L {
   /// **'Er klemmt. Die Punkte auf dem Griff sind andere.'**
   String get handgriff_schluesselbund_punkte;
 
+  /// Auftrag: auf einer Waage Verdächtigungen mit passenden Gegenbeweisen leicht machen
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm jedem Verdacht sein Gewicht.'**
+  String get handgriff_entlasten_auftrag;
+
+  /// Erste Hilfe: Gegenbeweise auf die Gewichte ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh von unten etwas auf den Verdacht, zu dem es passt.'**
+  String get handgriff_entlasten_hilfe;
+
+  /// Ein Gegenbeweis hat gepasst, das Gewicht fliegt davon
+  ///
+  /// In de, this message translates to:
+  /// **'Und schon wiegt der Verdacht nichts mehr.'**
+  String get handgriff_entlasten_leicht;
+
+  /// Gegenbeweis auf den falschen Verdacht gelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Das eine hat mit dem anderen nichts zu tun.'**
+  String get handgriff_entlasten_falsch;
+
+  /// Etwas Nettes auf die Waage gelegt, das nichts beweist
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist nett. Auf der Waage merkt man davon nichts.'**
+  String get handgriff_entlasten_nichts;
+
+  /// Letzter Schritt: den Namen des Entlasteten durchstreichen
+  ///
+  /// In de, this message translates to:
+  /// **'Fahr mit dem Stift über den Namen. Er gehört hier nicht her.'**
+  String get handgriff_entlasten_streichen;
+
   /// Auftrag: ein Grundriss liegt über einer Klaviertastatur
   ///
   /// In de, this message translates to:

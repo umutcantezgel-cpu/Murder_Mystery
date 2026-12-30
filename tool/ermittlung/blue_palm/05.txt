@@ -650,33 +650,11 @@ Du ziehst in der Mitte einen Strich. Links schreibst du alles auf, was gegen Dal
 +griff schreiben raetsel=r_waage gibt=bp_dale_frei
 # Die rechte Seite ausfüllen
 = Fill in the right side
-@raetsel r_waage art=zuordnen
+@raetsel r_waage art=handgriff
 # Gegen Dale, für Dale
 = Against Dale, for Dale
-Zu jeder Zeile links gibt es rechts etwas, das sie aufhebt.
-= For every line on the left there is something on the right that cancels it out.
-+links
-Er besitzt Cowboystiefel.
-= He owns cowboy boots.
-Er hat wegen Houston gelogen.
-= He lied about Houston.
-Er hat Luckys Leben versichert.
-= He insured Lucky’s life.
-Am Vorhang ist eine Hand mit einem breiten Ring.
-= There is a hand with a broad ring on the curtain.
-Er war um zehn nach zwölf allein.
-= He was alone at ten past twelve.
-+rechts
-Das Preisschild klebt noch an der Sohle.
-= The price tag is still stuck to the sole.
-Sein Chef wird am Montag fünfundsiebzig.
-= His boss is turning seventy-five on Monday.
-Ohne Stempel zahlt niemand einen Cent.
-= Without a stamp nobody pays a cent.
-An seinen Fingern steckt gar nichts.
-= There is nothing at all on his fingers.
-Seine Schuhe waren nie im Regen.
-= His shoes have never been in the rain.
+Zu jedem Verdacht gibt es etwas, das ihm das Gewicht nimmt.
+= For every suspicion there’s something that takes its weight away.
 ? Fang mit den Stiefeln an, dann mit den Fingern.
 = Start with the boots, then with the fingers.
 ? „Allein“ heißt nicht „draußen“. Woran sieht man, dass er nicht draußen war?
@@ -685,6 +663,103 @@ Seine Schuhe waren nie im Regen.
 = You read the right side. It is shorter, but it is true. Then you read the left side again and cross out Dale’s name.
 ! Übrig bleibt eine Beschreibung ohne Namen. Getragene Cowboystiefel. Ein breiter Ring. Eine große Hand. Nass bis in die Socken.
 = What is left is a description without a name. Worn cowboy boots. A broad ring. A large hand. Water in his socks.
+$ handgriff: "entlasten"
+$ name: "Dale"
++anfang
+Du malst eine Waage. Rechts hängt Dale in der Luft.
+= You draw a pair of scales. On the right, Dale is up in the air.
++last stiefel was=stiefel wer=dale
+# Stiefel
+= Boots
+Er besitzt Cowboystiefel.
+= He owns cowboy boots.
+! Ich bekomme schon Blasen, wenn ich sie nur ansehe!
+= I get blisters just looking at them!
++last houston was=telefon wer=dale
+# Houston
+= Houston
+Er hat wegen Houston gelogen.
+= He lied about Houston.
+! Sie ist der strengste Chef, den ich je hatte.
+= She’s the toughest boss I ever had.
++last police was=papiere wer=dale
+# Police
+= Policy
+Er hat Luckys Leben versichert.
+= He insured Lucky’s life.
+! Nicht einen Cent. Nicht einmal einen halben.
+= Not one cent. Not even half of one.
++last vorhang was=vorhanghand wer=dale
+# Vorhang
+= Curtain
+Am Vorhang ist eine Hand mit einem breiten Ring.
+= There is a hand with a broad ring on the curtain.
+! Ringe machen mir Angst. Man bekommt sie nie wieder ab.
+= Rings scare me. You never get them off again.
++last allein was=uhr wer=dale
+# Allein
+= Alone
+Er war um zehn nach zwölf allein.
+= He was alone at ten past twelve.
+! Allein, aber trocken! Schreiben Sie das auf!
+= Alone, but dry! Write that down!
++dagegen vorhang was=leerehand
+# Leere Finger
+= Bare fingers
+An seinen Fingern steckt gar nichts.
+= There is nothing at all on his fingers.
++dagegen gesicht nett=ja was=laechelknopf
+# Ehrliches Gesicht
+= Honest face
+Er hat ein ehrliches Gesicht, sagt sein Gesicht.
+= He has an honest face, says his face.
+! Ein ehrliches Gesicht wiegt leider gar nichts.
+= An honest face weighs nothing at all, unfortunately.
++dagegen stiefel was=preisetikett
+# Preisschild
+= Price tag
+Das Preisschild klebt noch an der Sohle.
+= The price tag is still stuck to the sole.
++dagegen police was=stempel
+# Kein Stempel
+= No stamp
+Ohne Stempel zahlt niemand einen Cent.
+= Without a stamp nobody pays a cent.
++dagegen haende nett=ja was=handschuh
+# Händedruck
+= Handshake
+Er gibt jedem zweimal die Hand. Einmal zur Sicherheit.
+= He shakes everybody’s hand twice. Once to be on the safe side.
+! Sehr höflich. Die Waage rührt sich nicht.
+= Very polite. The scales don’t move.
++dagegen allein was=wildlederschuh
+# Trockene Schuhe
+= Dry shoes
+Seine Schuhe waren nie im Regen.
+= His shoes have never been in the rain.
++dagegen houston was=geburtstagskarte
+# Geburtstagskarte
+= Birthday card
+Sein Chef wird am Montag fünfundsiebzig.
+= His boss is turning seventy-five on Monday.
++wackelt wer=dale
+Bitte nicht wackeln! Ich bin nicht versichert!
+= Please don’t wobble! I’m not insured!
++wackelt wer=dale
+Das war das falsche! Glaube ich! Ich sehe nicht hin!
+= That was the wrong one! I think! I’m not looking!
++rest
+Getragene Cowboystiefel
+= Worn cowboy boots
++rest
+Ein breiter Ring
+= A broad ring
++rest
+Eine große Hand
+= A large hand
++rest
+Nass bis in die Socken
+= Wet right down to his socks
 @fakt bp_dale_frei schrift bleibt
 # Dale war es nicht
 = It wasn’t Dale

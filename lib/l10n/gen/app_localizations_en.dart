@@ -22801,6 +22801,30 @@ class LEn extends L {
       'It’s stuck. The dots on the handle are different.';
 
   @override
+  String get handgriff_entlasten_auftrag =>
+      'Take the weight out of every suspicion.';
+
+  @override
+  String get handgriff_entlasten_hilfe =>
+      'Drag something onto the suspicion it answers.';
+
+  @override
+  String get handgriff_entlasten_leicht =>
+      'And just like that, the suspicion weighs nothing.';
+
+  @override
+  String get handgriff_entlasten_falsch =>
+      'One has nothing to do with the other.';
+
+  @override
+  String get handgriff_entlasten_nichts =>
+      'That’s nice. The scales don’t feel a thing.';
+
+  @override
+  String get handgriff_entlasten_streichen =>
+      'Run the pen across the name. It doesn’t belong here.';
+
+  @override
   String get handgriff_tastenplan_auftrag =>
       'Every key is a room. But which one?';
 

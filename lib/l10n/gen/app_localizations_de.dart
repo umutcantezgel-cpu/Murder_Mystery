@@ -22873,6 +22873,29 @@ class LDe extends L {
       'Er klemmt. Die Punkte auf dem Griff sind andere.';
 
   @override
+  String get handgriff_entlasten_auftrag => 'Nimm jedem Verdacht sein Gewicht.';
+
+  @override
+  String get handgriff_entlasten_hilfe =>
+      'Zieh von unten etwas auf den Verdacht, zu dem es passt.';
+
+  @override
+  String get handgriff_entlasten_leicht =>
+      'Und schon wiegt der Verdacht nichts mehr.';
+
+  @override
+  String get handgriff_entlasten_falsch =>
+      'Das eine hat mit dem anderen nichts zu tun.';
+
+  @override
+  String get handgriff_entlasten_nichts =>
+      'Das ist nett. Auf der Waage merkt man davon nichts.';
+
+  @override
+  String get handgriff_entlasten_streichen =>
+      'Fahr mit dem Stift über den Namen. Er gehört hier nicht her.';
+
+  @override
   String get handgriff_tastenplan_auftrag =>
       'Jede Taste ist ein Zimmer. Nur welches?';
 
