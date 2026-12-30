@@ -214,6 +214,7 @@ class _MagnetState extends AufgabeZustand<Magnet> {
       onZurueck: onZurueck,
       onTipp: ende ? null : tipp,
       onTaste: _taste,
+      tasten: [HandgriffTaste(l.handgriff_tasten_bewegen('').trim())],
       meldung: meldung ?? (ende ? null : (h == null ? l.handgriff_magnet_hilfe_suchen : l.handgriff_magnet_hilfe_hoch)),
       szene: LayoutBuilder(
         builder: (context, box) {

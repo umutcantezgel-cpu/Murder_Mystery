@@ -299,38 +299,41 @@ Ich war nicht im Kaminsaal. Also. Ich war …
 Du kannst jetzt fragen. Vor allen. Ich glaub, ich kann das, wenn du da sitzen bleibst.
 = You can ask now. In front of everyone. I think I can do it if you stay sitting there.
 
-@raetsel r_wachs art=zuordnen gibt=f_wachsprobe
+@raetsel r_wachs art=handgriff gibt=f_wachsprobe
 # Rot und Braun
 = Red and brown
-Vier Beobachtungen, zwei Wachse. Ordne jeder Beobachtung zu, woher sie kommt.
-= Four observations, two waxes. Match each observation with where it comes from.
-+links
-Braun, weich, riecht nach Terpentin
-= Brown, soft, smells of turpentine
-Rot, hart, riecht nach Honig
-= Red, hard, smells of honey
-Eingerieben, tief in den Fasern
-= Rubbed in, deep in the fibres
-Getropft, in runden Perlen
-= Dripped, in round beads
-+rechts
-Die Dose in Wojteks Tasche
-= The tin in Wojtek’s bag
-Die Kerzen auf der Anrichte
-= The candles on the sideboard
-Der Handschuh auf dem Teller
-= The glove on the plate
-Der Boden vor der Anrichte
-= The floor in front of the sideboard
+Zwei Flecken, zwei Wachse. Mach beide Flecken noch einmal, dann weißt du, was woher kommt.
+= Two stains, two waxes. Make both stains again and you’ll know what came from where.
 ? Möbelwachs reibt man ein. Kerzenwachs tropft.
 = Furniture wax is rubbed in. Candle wax drips.
 ? Die Dose heißt „Eiche dunkel“. Und an einem Handschuh reibt man, man tropft nicht.
 = The tin says “dark oak”. And with a glove you rub, you don’t drip.
-? Braun gehört zur Dose, rot zu den Kerzen, eingerieben zum Handschuh, getropft zum Boden.
-= Brown goes with the tin, red with the candles, rubbed in with the glove, dripped with the floor.
 ! Du hältst den Handschuh hoch, damit ihn alle sehen. „Braun“, sagst du. Neunzehn Leute sehen auf ihre Schuhe.
 = You hold up the glove so that everyone can see. “Brown,” you say. Nineteen people look at their shoes.
-
+$ handgriff: "fleckenprobe"
++anfang
+Azra hat eine Serviette geopfert. Für die Wissenschaft.
+= Azra has sacrificed a napkin. In the name of science.
++zeug dose bild=dose farbe=6B3F20 sorte=creme
+# Wojteks Dose
+= Wojtek’s tin
+Braun, weich, riecht nach Terpentin
+= Brown, soft, smells of turpentine
++zeug kerze bild=kerze farbe=B23A2E sorte=wachs
+# Rote Kerze
+= Red candle
+Rot, hart, riecht nach Honig
+= Red, hard, smells of honey
++fleck handschuh grund=handschuh teile=dose:gerieben
+# Der Handschuh
+= The glove
+Eingerieben, tief in den Fasern
+= Rubbed in, deep in the fibres
++fleck boden grund=holz teile=kerze:getropft
+# Der Fußboden
+= The floor
+Getropft, in runden Perlen
+= Dripped, in round beads
 @raetsel r_weg art=handgriff gibt=f_olli_weg
 # Ollis acht Minuten
 = Olli’s eight minutes

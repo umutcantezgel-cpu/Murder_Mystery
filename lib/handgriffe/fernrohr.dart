@@ -173,6 +173,7 @@ class _FernrohrState extends AufgabeZustand<Fernrohr> {
       onZurueck: onZurueck,
       onTipp: ende ? null : tipp,
       onTaste: _taste,
+      tasten: [HandgriffTaste(l.handgriff_tasten_bewegen('').trim()), HandgriffTaste(l.handgriff_tasten_scharf, taste: l.handgriff_taste_blaettern, pad: 'LB RB')],
       meldung: meldung,
       leiste: Padding(
         padding: const EdgeInsets.symmetric(horizontal: MMass.s16),

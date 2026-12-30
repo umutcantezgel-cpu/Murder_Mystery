@@ -23,7 +23,7 @@ class AnkunftDreissigSchritte extends Ankunftsbild {
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 2, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_n9_balkon, Icons.balcony_rounded, richtung: AxisDirection.up, dauer: 2, weg: 0.5, ab: 1.6, klang: (n) {
-      if (n == 26) Klang.instanz.spiele('ding_tasse', varianten: 3, laut: 0.5);
+      if (n == 1) Klang.instanz.einmal('szene_fremderbalkon', laut: 0.9);
     })),
     Augenblick(zeile: 1, nach: 1.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_n9_fuehlen, Icons.back_hand_outlined, mal: 2, ab: 2.4, pause: 0.9, klang: (_) => Klang.instanz.spiele('hand_blatt', varianten: 3, laut: 0.6))),
     Augenblick(zeile: 2, nach: 1.8, schnitt: true, tat: Tat.halten((l) => l.ankunft_n9_zaehlen, Icons.snowing, dauer: 5.4, ab: 0.8, klang: (n) {

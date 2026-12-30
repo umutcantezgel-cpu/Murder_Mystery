@@ -89,7 +89,8 @@ class _Lampe extends CustomPainter {
     final winkel = math.sin(t.value * 2 * math.pi) * 0.034;
     final zittern = unruhig && math.sin(t.value * 97) + math.sin(t.value * 251) > 1.25 ? 0.45 : 1.0;
     const warm = Color(0xFFFFE2A8);
-    final b = breit ? 168.0 : 96.0, hut = b * 0.4, tief = oben + (breit ? 24.0 : 6.0);
+    // Auf dem Handy steht gleich darunter die Überschrift: Der Schirm hängt so hoch, dass seine Kante sie nicht durchstreicht.
+    final b = breit ? 168.0 : 96.0, hut = b * 0.4, tief = oben - (breit ? -24.0 : 28.0);
     if (teil != Lampenteil.schirm) _licht(canvas, size, winkel, zittern, warm, b, tief + hut);
     if (teil != Lampenteil.licht) _schirm(canvas, winkel, zittern, warm, b, hut, tief);
   }

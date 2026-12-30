@@ -56,6 +56,10 @@ Einheiten von der Mitte aus, etwa ein Tropfen auf einem Deckel) und `sicht`: `of
 Streiflicht), `uv` (nur unter UV-Licht), `pinsel` (unter dem Belag). Die Werkzeuge
 in der Leiste ergeben sich daraus.
 
+Gibt es einen `belag`, liegt nur darunter, was `sicht` `pinsel` hat oder `unter: true` (im Skript `unter=ja`, für
+Winziges an einem Ding, das selbst erst freigepinselt wird). Alles andere liegt oben auf dem Staub, denn der ist alt
+und die Spur von heute Nacht.
+
 Mit `lampe` wird ein Abdruck zur Vertiefung im Streiflicht. Was wirklich daliegt (Schlüssel, Zettel) oder eigene
 Farbe hat (Eis, Fleck, Pulver, in den Fundstücken `eben: true`), sieht im Licht aus wie es selbst. Ziehen oder langes
 Drücken an einem Fund gilt wie Antippen.
@@ -1070,6 +1074,47 @@ Regeln: `querschnitt_spiel.dart`, Bild: `bild/querschnitt.dart`, alle Zimmer: `b
 
 Zimmer: `bett`, `tuer`, `pult`, `fenster`, `kueche`, `speisekammer`, `karten`, `haeuschen`, `gepaeck`, `uebergang`, `schreibabteil`, `etagenbett`, `abteil`, `sofa`, `zeichenzelt`, `teezelt`, `generatorzelt`, `funkzelt`, `salonzelt`, `amtszelt`, `vorratszelt`, `pressezelt`, `bogentuer`, `eiskuebel`, `buffet`, `kaminbank`, `regie`, `kamera`, `maske`, `kieskiste`, `punkt`, `keksdose`, `klavier`, `praxis`, `radiozimmer`, `heizkeller`, `strickstuhl`, `suppentopf`, `haengematte`, `kasse`, `schreibtisch`. Ein neues ist eine Zeile in `raumbilder` mit einem Maler für hinten und einem für vorn. Zwei Zimmer hintereinander in der Liste
 (das erste und zweite, das dritte und vierte) liegen immer nebeneinander.
+
+## `planrolle`: Pläne, die sich zurollen
+
+Auf einem Zeichenbrett zieht man zusammengerollte Pläne auf (ziehen oder antippen). Lässt man los, bleiben sie einen Atemzug liegen und rollen sich dann wieder zu. Ein Gewicht allein rutscht langsam mit, zwei halten.
+Wer weiß, was er sieht, steckt den Plan in die Röhre mit dem passenden Schildchen: Röhre antippen oder die Rolle hintragen. Stecken alle, kommt heraus, was falsch steckt, und der Rest bekommt einen Deckel.
+Eine Röhre kann übrig bleiben. Steht bei ihr `klappert`, steckt schon etwas darin: Am Ende kommt sie nach vorn und klappert von selbst.
+Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild/planbilder.dart`. Von Hand gezeichnet sind `maenner`, `waechter`, `zwiebeln`, `zelte`, `kamelpfad`, weiß auf blau die Grundrisse `theater`, `kino`, `kirche`, `zirkus`, `schule`,
+`schwimmbad`, `bahnhof`, `irrgarten`, `buecherei`, `gasthaus`, `kegelbahn`, `leuchtturm`, `hafen`, `tennis`. Eine neue Zeichnung ist eine Funktion auf einem Blatt von 100 mal 70.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `plaene` | zwei bis sieben: `id`, `bild`, `name` (das Schildchen seiner Röhre), `text` (was dasteht, wenn er offen ist), `wer` (wer das sagt), `schrift` (steht klein auf dem Plan) |
+| `rohre` | Röhren ohne Plan: `id`, `name`, `klappert` (was man sagt, wenn man sie antippt) |
+| `gewichte` | zwei Dinge aus `fundstuecke`, sonst Tintenfass und Kiesel |
+| `feder` | wie eilig es das Papier hat (1) |
+| `anfang` | was zu Beginn dasteht |
+
+## `fleckenprobe`: denselben Fleck noch einmal machen
+
+Oben liegt, worauf der Fleck ist, darunter eine frische Serviette. Man nimmt etwas aus dem Regal und kleckert selbst: Tippen tropft, Wischen reibt ein, Festhalten drückt auf. Liegt genug darauf und ist einen Augenblick Ruhe, fährt die Lupe vom Fund zur eigenen Probe. Stimmt nur das Zeug oder nur die Art, sagt das Spiel, was von beidem falsch ist, und es gibt eine frische Serviette. Ein Fleck kann auch aus zweien bestehen. Regeln: `fleckenprobe_spiel.dart`, Bild: `bild/fleckenprobe.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `zeug` | zwei bis sechs: `id`, `name`, `bild` (`kerze`, `dose`, `glas`, `flasche`, `tube`, `tasse`, `stift`, `riegel`), `farbe` (`#B23A2E`), `sorte` (`wachs`, `creme`, `saft`, `klebrig`, so sieht der Fleck aus), `text` beim ersten Nehmen |
+| `flecken` | einer bis vier: `id`, `name`, `grund` (`leinen`, `leder`, `holz`, `papier`, `wolle`, `kariert`, `handschuh`), `teile` (`kerze:getropft`, auch `gerieben` und `gedrueckt`), `text`, wenn er geklärt ist |
+| `anfang` | was zuerst dasteht |
+
+## `gegenton`
+
+Zwei Tonspuren desselben Abends stehen einander an einer Linie gegenüber: oben, was man gehört hat, unten, was vom Band kam. Die untere lässt sich verschieben (ziehen oder mit den Pfeilen) und lauter oder leiser stellen. Liegt sie richtig, löscht sich aus, was in beiden steckt, und auf der dritten Linie bleibt stehen, was wirklich passiert ist. Das tippt man an. Der runde Knopf spielt ab, was gerade noch übrig ist.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `laute` | Liste: `id`, `kurz` (Schildchen, höchstens 13 Zeichen), `text` (beim Antippen), `form`, `um` und `lang` (Hundertstel des Streifens), `stark` (0 bis 1), `klang`, `band: true`, wenn es vom Gerät kam, `ruf` und `wer`, wenn jemand ruft |
+| `versatz` | wie weit die untere Spur am Anfang daneben liegt, in Hundertsteln |
+| `laut`, `lautstart` | wie laut sie sein muss und wie laut sie am Anfang ist (0.3 bis 1.8). Beide gleich: Der Regler wird nicht gebraucht |
+| `magnet` | ab wann sie einrastet (1.4), nie unter 1, sonst springen die Pfeile darüber |
+| `oben`, `unten` | andere Beschriftungen, zum Beispiel `WAS IM RADIO LIEF` |
+| `anfang` | was zuerst dasteht |
+
+Formen stehen in `tonhuellen` in `gegenton_spiel.dart`: `wind`, `knall`, `klimpern`, `ruf`, `bellen`, `dumpf`, `rasseln`, `quietschen`, `schrei`, `glocke`, `klatschen`. Schön ist ein echtes Geräusch, das genau unter einem vom Band liegt: Man sieht es erst, wenn das andere weg ist.
 
 ## `klappbuch`: Gesicht, Kostüm und Beine
 

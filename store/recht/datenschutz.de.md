@@ -33,7 +33,7 @@ Spielt ihr einen Abend jeder am eigenen Gerät oder ermittelt ihr gemeinsam in e
 Der Gastgeber legt einen laufenden Online-Abend auf seinem Gerät ab, damit er nach einem Verbindungsabbruch weitergeht. Gäste merken sich auf ihrem Gerät, in welchem Raum sie sitzen. Ermittelt ihr gemeinsam in einem Kapitel, behält jedes Gerät euren Stand und den Rundencode, damit ihr später weiterspielen könnt.
 
 ## Stimmen zum Nachladen
-Lange Geschichten haben mehr Sprachaufnahmen, als in die App für Handys und Tablets passen. Öffnest du ein Kapitel, lädt die App seine Aufnahmen und die des nächsten Kapitels aus dem Internet und behält sie auf dem Gerät.
+Mordakte hat mehr Sprachaufnahmen, als in die App für Handys und Tablets passen. Öffnest du ein Kapitel, den Abend einer Akte oder den Fall des Tages, lädt die App Aufnahmen, die noch fehlen, aus dem Internet und behält sie auf dem Gerät. Bei einem Kapitel lädt sie auch die des nächsten.
 
 - **Was übertragen wird:** Der Anbieter, bei dem die Aufnahmen liegen ({{stimmenhoster}}), verarbeitet dabei die IP-Adresse deines Geräts, den Zeitpunkt und den Namen der Datei, um sie auszuliefern. Dein Name, deine Spielzüge und dein Spielstand werden nicht gesendet.
 - **Rechtsgrundlage:** Art. 6 Abs. 1 Buchst. b DSGVO, weil die Aufnahmen zum Spiel gehören.

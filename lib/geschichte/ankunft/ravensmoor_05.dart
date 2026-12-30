@@ -27,7 +27,7 @@ class AnkunftDieFlasche extends Ankunftsbild {
     const Augenblick(zeile: 1, nach: 0.7),
     const Augenblick(zeile: 2, nach: 0.9),
     Augenblick(zeile: 3, nach: 2, tat: Tat.ziehen((l) => l.ankunft_ra5_flasche, Icons.south_rounded, richtung: AxisDirection.down, weg: 0.3, dauer: 1.5, klang: (n) {
-      if (n == 19) Klang.instanz.spiele('regung_glas', varianten: 2, laut: 0.9);
+      if (n == 19) Klang.instanz.einmal('szene_flaschesteht');
     })),
     Augenblick(zeile: 4, nach: 1.1, klang: () => Klang.instanz.spiele('regung_stuhl', varianten: 2, laut: 0.5)),
     const Augenblick(zeile: 5, nach: 0.8),

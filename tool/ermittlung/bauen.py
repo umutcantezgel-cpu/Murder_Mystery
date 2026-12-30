@@ -142,6 +142,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er im falschen Zimmer steht, und was dasteht, wenn er im richtigen ist
         if zeichen == '?' and teil.typ == 'schloss' and any(w == 'handgriff' and 'schluesselbund' in t for _, w, t in b.texte):
             return teil  # was dasteht, wenn man das Schloss antippt
+        if zeichen == '!' and teil.typ in ('echt', 'band') and any(w == 'handgriff' and 'gegenton' in t for _, w, t in b.texte):
+            return teil  # was jemand ruft
         if zeichen == '!' and teil.typ == 'figur' and any(w == 'handgriff' and 'klappbuch' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn die Figur beisammen ist
         if zeichen == '!' and teil.typ in ('last', 'dagegen') and any(w == 'handgriff' and 'entlasten' in t for _, w, t in b.texte):
@@ -923,6 +925,37 @@ def handgriff(d, b, felder, kapitel):
                 szene.setdefault({'schloss': 'schloesser'}.get(t.typ, t.typ), []).append(x)
             else:
                 szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('anfang', 'zeug', 'fleck') and szene['handgriff'] == 'fleckenprobe':
+            # `+zeug kerze bild=kerze farbe=B23A2E sorte=wachs` mit `# Rote Kerze`, darunter, was man beim ersten Mal darüber sagt.
+            # `+fleck boden grund=holz teile=kerze:getropft,dose:gerieben` mit `# Fußboden`, darunter, was dasteht, wenn der eigene Fleck genauso aussieht.
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+            elif t.typ == 'zeug':
+                szene.setdefault('zeug', []).append({'id': t.id, 'name': titel(t), 'bild': t.werte.get('bild', 'dose'), 'farbe': '#' + t.werte.get('farbe', '7A4A2A').lstrip('#'), 'sorte': t.werte.get('sorte', 'creme'), **({'text': zusammen(d, zeilen)} if zeilen else {})})
+            else:
+                szene.setdefault('flecken', []).append({'id': t.id, 'name': titel(t), 'grund': t.werte.get('grund', 'leinen'), 'teile': t.werte.get('teile', '').split(','), **({'text': zusammen(d, zeilen)} if zeilen else {})})
+            continue
+        if t.typ in ('anfang', 'echt', 'band') and szene['handgriff'] == 'gegenton':
+            # `+echt klimpern um=33 lang=8 stark=0.6 form=klimpern klang=szene_klimpern` (wirklich passiert) oder `+band ketten …` (kam vom Band), mit `# ` und einem Wort fürs Schildchen,
+            # darunter, was dasteht, wenn man es antippt, mit `! `, was `wer=` ruft. `um` und `lang` in Hundertsteln des Streifens.
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+            else:
+                szene.setdefault('laute', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'kurz': titel(t), 'text': zusammen(d, zeilen)} | ({'band': True} if t.typ == 'band' else {}) | ({'ruf': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            continue
+        if t.typ in ('anfang', 'plan', 'rohr') and szene['handgriff'] == 'planrolle':
+            # `+plan lager bild=zelte` mit `# ` und dem Schildchen seiner Röhre, darunter, was man auf dem Blatt sieht (eine zweite Zeile steht klein auf dem Plan selbst, `wer=` sagt die erste).
+            # `+rohr nordfluegel`: eine Röhre, zu der kein Plan gehört. Steht etwas darunter, steckt schon etwas darin, und es klappert.
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+            elif t.typ == 'rohr':
+                szene.setdefault('rohre', []).append({'id': t.id, 'name': titel(t), **({'klappert': zusammen(d, zeilen)} if zeilen else {})})
+            else:
+                szene.setdefault('plaene', []).append({
+                    'id': t.id, 'bild': t.werte.get('bild', ''), 'name': titel(t), **({'text': zusammen(d, zeilen[:1])} if zeilen else {}),
+                    **({'schrift': zusammen(d, zeilen[1:2])} if len(zeilen) > 1 else {}), **({'wer': t.werte['wer']} if t.werte.get('wer') else {}),
+                })
             continue
         if t.typ in ('anfang', 'figur', 'irrt') and szene['handgriff'] == 'klappbuch':
             # `+figur sacht kleid=eule beine=luke wer=milo` mit `# ` und dem Namen, darunter drei Zeilen: wer das sonst ist, als was, tut was. `! `: was `wer` sagt, wenn alle drei Teile beisammen sind.
@@ -1717,6 +1750,29 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'fleckenprobe':
+        zeug, arten = [x['id'] for x in szene.get('zeug', ())], ('getropft', 'gerieben', 'gedrueckt')
+        if not 2 <= len(zeug) <= 6 or not 1 <= len(szene.get('flecken', ())) <= 4:
+            raise Fehler(f'Zeile {b.nr}: `fleckenprobe` braucht zwei bis sechs `+zeug` und einen bis vier `+fleck`')
+        if falsch := [w for x in szene['flecken'] for w in x['teile'] if w.partition(':')[0] not in zeug or w.partition(':')[2] not in arten]:
+            raise Fehler(f'Zeile {b.nr}: Bei `teile=` steht das Zeug und `getropft`, `gerieben` oder `gedrueckt`: {", ".join(falsch)}')
+    if szene['handgriff'] == 'gegenton':
+        regeln, la = (WURZEL / 'lib/handgriffe/gegenton_spiel.dart').read_text(encoding='utf-8'), szene.get('laute', ())
+        if not all(any(bool(x.get('band')) == w for x in la) for w in (True, False)):
+            raise Fehler(f'Zeile {b.nr}: `gegenton` braucht mindestens ein `+echt` und ein `+band`')
+        if fehlt := [str(x.get('form')) for x in la if f"\n  '{x.get('form')}': (t)" not in regeln]:
+            raise Fehler(f'Zeile {b.nr}: Diese Form gibt es nicht: {", ".join(fehlt)} (`tonhuellen` in `lib/handgriffe/gegenton_spiel.dart`)')
+        if raus := [x['id'] for x in la if not 0 <= x.get('um', -1) <= 100 - x.get('lang', 8)]:
+            raise Fehler(f'Zeile {b.nr}: Liegt nicht ganz auf dem Streifen (`um` und `lang` von 0 bis 100): {", ".join(raus)}')
+        if lang := [x['kurz'] for x in la if len(x['kurz']) > 13]:
+            raise Fehler(f'Zeile {b.nr}: Das Schildchen ist zu lang: {", ".join(lang)}')
+    if szene['handgriff'] == 'planrolle':
+        malt, pl = (WURZEL / 'lib/handgriffe/bild/planbilder.dart').read_text(encoding='utf-8'), szene.get('plaene', ())
+        ids = [x['id'] for x in (*pl, *szene.get('rohre', ()))]
+        if not 2 <= len(pl) <= 7 or len(ids) > 8 or len(set(ids)) != len(ids):
+            raise Fehler(f'Zeile {b.nr}: `planrolle` braucht zwei bis sieben `+plan` und mit den `+rohr` höchstens acht Röhren, jede mit eigener Kennung')
+        if fehlt := [x['bild'] for x in pl if f"\n  '{x['bild']}': _" not in malt]:
+            raise Fehler(f'Zeile {b.nr}: Nicht gezeichnet: {", ".join(fehlt)} (`lib/handgriffe/bild/planbilder.dart`)')
     if szene['handgriff'] == 'klappbuch':
         malt, fi = (WURZEL / 'lib/handgriffe/bild/klappkostueme.dart').read_text(encoding='utf-8'), szene.get('figuren', ())
         oben, unten = malt.split('klappbeine = {')

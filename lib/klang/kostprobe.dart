@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschNamen;
 
+import '../geraet/stimmlager.dart' show WartetAufStimmen;
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'aufnahmen.dart';
@@ -10,7 +11,7 @@ import 'klang.dart';
 import 'klang_knopf.dart';
 import 'regie.dart';
 
-/// Je Akte ein kurzes Hörspiel aus dem, was ohnehin in der App liegt: ein
+/// Je Akte ein kurzes Hörspiel aus dem, was für den Abend ohnehin da ist: ein
 /// Geräusch (`donner`), eine Pause in Sekunden (`0.8`) oder die Aufnahme eines
 /// Bausteins (`intro.start`). Erzählt wird nur der Anfang des Abends, keine
 /// Spur und kein Verdacht.
@@ -43,8 +44,17 @@ class KostprobeKnopf extends StatefulWidget {
   State<KostprobeKnopf> createState() => _KostprobeKnopfState();
 }
 
-class _KostprobeKnopfState extends State<KostprobeKnopf> {
+class _KostprobeKnopfState extends State<KostprobeKnopf> with WartetAufStimmen {
+  @override
+  bool get stimmenDa => KostprobeKnopf.gibtEs(widget.akte);
+
   bool _laeuft = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Aufnahmen.instanz.zuerst(widget.akte, kostproben[widget.akte] ?? const []);
+  }
 
   /// Zählt die Vorstellungen; eine neue Nummer beendet die alte.
   int _nummer = 0;

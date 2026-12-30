@@ -76,6 +76,35 @@ void main() {
       expect(fund(s, 'scherbe').frei, 0);
     });
 
+    test('Was unter dem Belag liegt, sieht auch die Lupe erst nach dem Pinsel, der Rest liegt obenauf', () {
+      final s = NahaufnahmeSpiel({
+        'handgriff': 'nahaufnahme',
+        'belag': 'sand',
+        'funde': [
+          {'id': 'stempel', 'was': 'kratzer', 'x': 30, 'y': 40, 'sicht': 'lupe', 'unter': true},
+          {'id': 'faden', 'was': 'faden', 'x': 70, 'y': 40, 'sicht': 'lupe'},
+          {'id': 'karte', 'was': 'fahrkarte', 'x': 50, 'y': 80},
+        ],
+      })..vermesse(const Size(105, 59), const Rect.fromLTWH(2, 8, 101, 44));
+      final [stempel, faden, karte] = s.funde;
+      expect(s.sichtbar(karte), isTrue);
+      s
+        ..waehle(Suchwerkzeug.lupe)
+        ..bewege(faden.ort);
+      expect(s.sichtbar(faden), isTrue);
+      s.bewege(stempel.ort);
+      expect(s.sichtbar(stempel), isFalse);
+      s
+        ..waehle(Suchwerkzeug.pinsel)
+        ..druecke(stempel.ort - const Offset(9, 0))
+        ..wische(stempel.ort + const Offset(9, 0));
+      expect(s.begraben(stempel), isFalse);
+      s
+        ..waehle(Suchwerkzeug.lupe)
+        ..bewege(stempel.ort);
+      expect(s.tippe(stempel.ort).ding, stempel);
+    });
+
     test('Ohne Tipp volle Güte, Freiwilliges muss nicht sein', () {
       final s = spiel(schreibtischSzene);
       expect(s.ergebnis.guete, 0);

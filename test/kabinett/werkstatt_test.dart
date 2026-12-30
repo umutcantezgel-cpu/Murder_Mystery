@@ -40,6 +40,10 @@ import 'package:mordakte/handgriffe/radiobau_spiel.dart';
 import 'package:mordakte/handgriffe/bild/klappkostueme.dart';
 import 'package:mordakte/handgriffe/entlasten_spiel.dart';
 import 'package:mordakte/handgriffe/klappbuch_spiel.dart';
+import 'package:mordakte/handgriffe/bild/planbilder.dart';
+import 'package:mordakte/handgriffe/fleckenprobe_spiel.dart';
+import 'package:mordakte/handgriffe/gegenton_spiel.dart';
+import 'package:mordakte/handgriffe/planrolle_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
 import 'package:mordakte/handgriffe/tastenplan_spiel.dart';
 import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
@@ -360,6 +364,58 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('fleckenprobe')) {
+      final s = FleckenSpiel(szene), grund = '$stufe $saat';
+      expect((s.flecken.length, s.zeug.length), const [(2, 2), (2, 3), (3, 4), (3, 5), (3, 6)][stufe - 1], reason: grund);
+      expect({for (final z in s.zeug) z.id}, hasLength(s.zeug.length), reason: grund);
+      expect({for (final f in s.flecken) f.grund}, hasLength(s.flecken.length), reason: grund);
+      final teile = [for (final f in s.flecken) ...f.teile];
+      expect({for (final t in teile) (t.zeug, t.art)}, hasLength(teile.length), reason: '$grund: zweimal derselbe Fleck');
+      expect((teile.every((t) => t.zeug >= 0), s.flecken.where((f) => f.teile.length > 1).length <= math.max(0, stufe - 3)), (true, true), reason: grund);
+      for (var i = 0; i < 3000 && !s.fertig; i++) {
+        if (i % 60 == 0) s.tipp();
+        s.schritt(0.05, (_, {fund, zeug}) {});
+      }
+      expect((s.fertig, s.irrtum), (true, 0), reason: grund);
+    }
+    for (final (stufe, saat, szene) in alle('gegenton')) {
+      final s = GegentonSpiel(szene), grund = '$stufe $saat';
+      expect((s.echte.length, s.vomBand.length), const [(2, 2), (2, 3), (3, 3), (3, 4), (4, 4)][stufe - 1], reason: grund);
+      expect({for (final x in s.toene) x.id}, hasLength(s.toene.length), reason: grund);
+      expect({for (final x in s.echte) x.kurz}, hasLength(s.echte.length), reason: '$grund: zweimal dasselbe echt');
+      expect(s.echte.where((e) => s.vomBand.any((b) => b.kurz == e.kurz)).length, stufe > 3 ? 1 : 0, reason: grund);
+      expect(s.echte.where((e) => s.vomBand.any((b) => b.id != 'grund' && b.um < e.um && b.um + b.lang > e.um + e.lang)).length, stufe > 2 ? 1 : 0, reason: '$grund: versteckt');
+      for (final x in s.toene) {
+        expect((tonhuellen.containsKey(x.form), x.um >= 0, x.um + x.lang <= 100, x.lang > 4, x.kurz.length < 14), (true, true, true, true, true), reason: '$grund ${x.id}');
+      }
+      final e = s.echte.toList()..sort((a, b) => a.um.compareTo(b.um));
+      for (var i = 1; i < e.length; i++) {
+        expect(e[i].um - e[i - 1].um - e[i - 1].lang, greaterThan(1.5), reason: '$grund: zwei echte kleben aneinander');
+      }
+      expect((s.laut - s.lautZiel).abs() > 0.3, stufe > 1, reason: grund);
+      expect((s.laut >= GegentonSpiel.leise, s.laut <= GegentonSpiel.voll, s.magnet >= 1), (true, true, true), reason: grund);
+      for (var i = 0; i < 2000 && !s.fertig; i++) {
+        if (i % 60 == 0) s.tipp();
+        s.schritt(0.05, (_, {ton}) {});
+      }
+      expect((s.fertig, s.irrtum), (true, 0), reason: grund);
+    }
+    for (final (stufe, saat, szene) in alle('planrolle')) {
+      final s = PlanrolleSpiel(szene), grund = '$stufe $saat';
+      expect((s.plaene.length, s.rohre.length), const [(3, 3), (4, 4), (4, 5), (5, 7), (6, 8)][stufe - 1], reason: grund);
+      expect({for (final r in s.rohre) r.id}, hasLength(s.rohre.length), reason: grund);
+      expect({for (final r in s.rohre) r.name}, hasLength(s.rohre.length), reason: grund);
+      for (final p in s.plaene) {
+        expect((planbilder.containsKey(p.bild), planBlau(p.bild), p.text.isEmpty), (true, true, stufe == 5), reason: '$grund ${p.id}');
+      }
+      expect({for (final g in s.gewichte) g.was}, hasLength(2), reason: grund);
+      expect(s.gewichte.every((g) => fundstuecke.containsKey(g.was)), isTrue, reason: grund);
+      for (var i = 0; i < 6000 && !s.fertig; i++) {
+        if (i % 60 == 0) s.tipp();
+        s.schritt(0.05, (_, {plan, rohr, zahl = 0}) {});
+      }
+      expect((s.fertig, s.irrtum), (true, 0), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('klappbuch')) {
       final s = KlappbuchSpiel(szene), grund = '$stufe $saat';

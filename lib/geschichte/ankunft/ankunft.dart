@@ -15,6 +15,14 @@ import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
 import 'abendfrieden.dart';
 import 'blue_palm.dart';
+import 'blue_palm_02.dart';
+import 'blue_palm_03.dart';
+import 'blue_palm_04.dart';
+import 'blue_palm_05.dart';
+import 'blue_palm_06.dart';
+import 'blue_palm_07.dart';
+import 'blue_palm_08.dart';
+import 'blue_palm_09.dart';
 import 'geschichte_02.dart';
 import 'geschichte_03.dart';
 import 'geschichte_04.dart';
@@ -39,6 +47,14 @@ import 'geschichte_22.dart';
 import 'geschichte_23.dart';
 import 'geschichte_24.dart';
 import 'gewoelbe.dart';
+import 'gewoelbe_02.dart';
+import 'gewoelbe_03.dart';
+import 'gewoelbe_04.dart';
+import 'gewoelbe_05.dart';
+import 'gewoelbe_06.dart';
+import 'gewoelbe_07.dart';
+import 'gewoelbe_08.dart';
+import 'gewoelbe_09.dart';
 import 'nachtexpress.dart';
 import 'nachtexpress_02.dart';
 import 'nachtexpress_03.dart';
@@ -58,7 +74,23 @@ import 'ravensmoor_07.dart';
 import 'ravensmoor_08.dart';
 import 'ravensmoor_09.dart';
 import 'schlosskeller.dart';
+import 'schlosskeller_02.dart';
+import 'schlosskeller_03.dart';
+import 'schlosskeller_04.dart';
+import 'schlosskeller_05.dart';
+import 'schlosskeller_06.dart';
+import 'schlosskeller_07.dart';
+import 'schlosskeller_08.dart';
+import 'schlosskeller_09.dart';
 import 'sendeschluss.dart';
+import 'sendeschluss_02.dart';
+import 'sendeschluss_03.dart';
+import 'sendeschluss_04.dart';
+import 'sendeschluss_05.dart';
+import 'sendeschluss_06.dart';
+import 'sendeschluss_07.dart';
+import 'sendeschluss_08.dart';
+import 'sendeschluss_09.dart';
 import 'siegel.dart';
 import 'stand.dart';
 import 'zartbitter.dart';
@@ -101,9 +133,41 @@ class Ankunft extends StatefulWidget {
     'nachtexpress_09': AnkunftDreissigSchritte.new,
     'siegel_01': AnkunftSiegel.new,
     'blue_palm_01': AnkunftBluePalm.new,
+    'blue_palm_02': AnkunftZimmerSieben.new,
+    'blue_palm_03': AnkunftEineStrophe.new,
+    'blue_palm_04': AnkunftSchwaene.new,
+    'blue_palm_05': AnkunftPfefferminz.new,
+    'blue_palm_06': AnkunftDasAuge.new,
+    'blue_palm_07': AnkunftBeifahrer.new,
+    'blue_palm_08': AnkunftKleinesE.new,
+    'blue_palm_09': AnkunftBisNeun.new,
     'schlosskeller_01': AnkunftSchlosskeller.new,
+    'schlosskeller_02': AnkunftZweiMinuten.new,
+    'schlosskeller_03': AnkunftSchlechtesLaecheln.new,
+    'schlosskeller_04': AnkunftLinsensuppe.new,
+    'schlosskeller_05': AnkunftDerFalsche.new,
+    'schlosskeller_06': AnkunftZwoelftesBrot.new,
+    'schlosskeller_07': AnkunftZehnSchritte.new,
+    'schlosskeller_08': AnkunftEtwasFehlt.new,
+    'schlosskeller_09': AnkunftZuckerguss.new,
+    'gewoelbe_02': AnkunftGleichSpukts.new,
+    'gewoelbe_03': AnkunftGeisterstunde.new,
+    'gewoelbe_04': AnkunftWelcheMiete.new,
+    'gewoelbe_05': AnkunftEtwasGruenes.new,
+    'gewoelbe_06': AnkunftZweiVorZwoelf.new,
+    'gewoelbe_07': AnkunftLinkerStiefel.new,
+    'gewoelbe_08': AnkunftZweiterZettel.new,
+    'gewoelbe_09': AnkunftInOrdnung.new,
     'gewoelbe_01': AnkunftGewoelbe.new,
     'sendeschluss_01': AnkunftSendeschluss.new,
+    'sendeschluss_02': AnkunftBitteLeise.new,
+    'sendeschluss_03': AnkunftSechsStriche.new,
+    'sendeschluss_04': AnkunftSiebenBuegel.new,
+    'sendeschluss_05': AnkunftDiePost.new,
+    'sendeschluss_06': AnkunftZwoelfMeter.new,
+    'sendeschluss_07': AnkunftZweiTassen.new,
+    'sendeschluss_08': AnkunftZuFrueh.new,
+    'sendeschluss_09': AnkunftBrueckenstrasse.new,
     'abendfrieden_01': AnkunftAbendfrieden.new,
     'zartbitter_01': AnkunftMandelbruck.new,
     'geschichte_02': AnkunftVorzimmer.new,

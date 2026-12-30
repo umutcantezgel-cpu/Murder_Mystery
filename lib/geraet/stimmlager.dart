@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/widgets.dart' show State, StatefulWidget;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../netz/web_adresse.dart';
@@ -20,15 +21,16 @@ typedef StimmHolen = Future<Uint8List?> Function(Uri adresse);
 
 /// Stimmen, die Handys und Tablets erst beim Spielen laden.
 ///
-/// Die englischen Stimmen der Akten und die Kapitel der langen Geschichte sind
-/// zu groß für die App. In `pubspec.yaml` stehen ihre Ordner deshalb mit
+/// Die Kapitel der langen Geschichte, vier der Akten, die Tagesfälle und alles
+/// Englische sind zu groß für die App. In `pubspec.yaml` stehen ihre Ordner deshalb mit
 /// `platforms: [web, windows, linux, macos]`: PC und Web bringen sie mit, Handys
 /// holen dieselben Dateien einzeln von der Web-Fassung und behalten sie. Welche
 /// Dateien das sind, mit Größe und Prüfsumme, schreibt `tool/stimmen/liste.py`
 /// nach `assets/klang/stimme/nachladen.json`. Was dort nicht steht, liegt in der App.
 ///
 /// Im Ordner `schauplatz` liegen Orte und Geräusche, die in vielen Kapiteln
-/// vorkommen. Davon kommt nur, was gebraucht wird ([einzeln]).
+/// vorkommen. Davon kommt nur, was gebraucht wird ([einzeln]). Bei den Tagesfällen
+/// kommt nur der Fall, der gerade aufliegt.
 ///
 /// Gibt es eine eigene Ablage ([stimmenAdresse]), kommen sie von dort, dazu auch
 /// die englischen Kapitelstimmen, die der Web-Fassung fehlen (`ablage.json`). Dort
@@ -50,6 +52,10 @@ class Stimmlager extends ChangeNotifier {
 
   /// Klänge ohne Sprache. Hier kommt jede Datei für sich.
   static const _klaenge = 'schauplatz';
+
+  /// Hier gehören nur die Dateien eines Falls zusammen: `mantel.ogg`, `mantel-0.ogg`, `mantel-tipp.ogg`.
+  static const _faelle = {'tagesfall', 'en/tagesfall'};
+  static final _teil = RegExp(r'(-(\d|tipp|loesung))?\.ogg$');
 
   final StimmHolen _holen;
 
@@ -156,6 +162,11 @@ class Stimmlager extends ChangeNotifier {
     final ordner = kurz.substring(0, kurz.lastIndexOf('/'));
     if (ordner == _klaenge) {
       einzeln([datei]);
+      return false;
+    }
+    if (_faelle.contains(ordner)) {
+      final fall = kurz.replaceFirst(_teil, '');
+      einzeln([for (final d in _liste[ordner]!.keys) if ('$ordner/$d'.replaceFirst(_teil, '') == fall) '$_wurzel$ordner/$d']);
       return false;
     }
     // Gefragt wird auch mitten im Aufbau einer Seite, darum erst danach.
@@ -386,4 +397,31 @@ class Stimmlager extends ChangeNotifier {
         return c;
       }(),
   ];
+}
+
+/// Baut ein Feld neu, sobald seine Stimmen vom Netz gekommen sind (oder gelöscht wurden).
+mixin WartetAufStimmen<T extends StatefulWidget> on State<T> {
+  /// Sind alle Aufnahmen da, die das Feld braucht?
+  bool get stimmenDa;
+
+  late bool _warDa;
+
+  @override
+  void initState() {
+    super.initState();
+    _warDa = stimmenDa;
+    Stimmlager.instanz.addListener(_horche);
+  }
+
+  void _horche() {
+    final jetzt = stimmenDa;
+    if (jetzt == _warDa || !mounted) return;
+    setState(() => _warDa = jetzt);
+  }
+
+  @override
+  void dispose() {
+    Stimmlager.instanz.removeListener(_horche);
+    super.dispose();
+  }
 }
