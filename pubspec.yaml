@@ -516,6 +516,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/gericht_siegel/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/gericht_zartbitter/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/geschichte_01/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/geschichte_02/
