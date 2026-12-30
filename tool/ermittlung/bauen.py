@@ -926,6 +926,18 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('patient', 'befund', 'kartei') and szene['handgriff'] == 'sprechstunde':
+            # `+patient neffe tut=bauch`: Name und was er zur Begrüßung sagt. Dahinter `+befund neffe_herz wo=herz ist=walzer`: was man an dieser Stelle hört oder sieht.
+            # `+kartei neffe`: eine Karte ohne Namen, und wem sie gehört.
+            w = [zusammen(d, [z]) for z in zeilen]
+            if t.typ == 'patient':
+                eigen = szene.get('aussehen', {}).get(t.id)
+                szene.setdefault('patienten', []).append({'wer': t.id, **({'aussehen': eigen} if eigen else {}), 'name': w[0], 'tut': t.werte.get('tut', ''), 'sagt': w[1] if len(w) > 1 else '', 'befunde': []})
+            elif t.typ == 'befund':
+                szene['patienten'][-1]['befunde'].append({'wo': t.werte['wo'], 'ist': t.werte['ist'], 'text': zusammen(d, zeilen)})
+            else:
+                szene.setdefault('kartei', []).append({'wem': t.id, 'text': zusammen(d, zeilen)})
+            continue
         if t.typ in ('mittel', 'haustuer') and szene['handgriff'] == 'herauslocken':
             # `+mittel ofen art=rufen wer=jette`: womit man jemanden vor die Tür bekommt, eine Zeile für die Karte.
             # `+haustuer mandel tut=backt lockt=ofen`: Name am Schild, was man durch die Tür hört, was beim Herauskommen, was beim Falschen.
@@ -1891,6 +1903,16 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'sprechstunde':
+        szene.pop('aussehen', None)
+        kennt = {'herz': ('ok', 'leise', 'stolpert', 'galoppiert', 'walzer', 'huepft'), 'lunge': ('ok', 'pfeift', 'regen', 'frosch'), 'bauch': ('ok', 'knurrt', 'rennen', 'wecker', 'falter'), 'stirn': ('ok', 'gewitter'), 'augen': ('ok', 'muede', 'traenen', 'weit'), 'ohr': ('rund', 'klein', 'spitz', 'kerbe', 'lang', 'perle'), 'hand': ('ok', 'butter', 'tinte', 'erde', 'mehl', 'faden')}
+        leute = [x['wer'] for x in szene.get('patienten', [])]
+        if not 3 <= len(leute) <= 6 or sorted(leute) != sorted(k['wem'] for k in szene.get('kartei', [])):
+            raise Fehler(f'Zeile {b.nr}: `sprechstunde` braucht drei bis sechs `+patient` und für jeden genau eine `+kartei`')
+        for x in szene['patienten']:
+            orte = [y['wo'] for y in x['befunde']]
+            if not 1 <= len(orte) <= 3 or len(set(orte)) < len(orte) or any(y['ist'] not in kennt.get(y['wo'], ()) for y in x['befunde']):
+                raise Fehler(f'Zeile {b.nr}: `sprechstunde`: {x["wer"]} braucht ein bis drei `+befund` an verschiedenen Stellen ({kennt})')
     if szene['handgriff'] == 'herauslocken':
         szene.pop('aussehen', None)
         kennt = ('backt', 'misst', 'schraubt', 'blaettert', 'schlaeft', 'schach', 'strickt', 'giesst', 'telefoniert', 'tanzt', 'geigt', 'isst')

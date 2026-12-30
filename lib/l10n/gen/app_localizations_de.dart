@@ -28919,6 +28919,33 @@ class LDe extends L {
       'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.';
 
   @override
+  String get handgriff_sprechstunde_auftrag =>
+      'Hör und schau genau hin. Jeder bekommt seine Karte.';
+
+  @override
+  String get handgriff_sprechstunde_anfang =>
+      'Tipp auf einen Ring, oder zieh Hörrohr und Lupe dorthin.';
+
+  @override
+  String get handgriff_sprechstunde_heften => 'Passt!';
+
+  @override
+  String get handgriff_sprechstunde_falsch =>
+      'Das passt nicht. Hör noch einmal hin.';
+
+  @override
+  String get handgriff_sprechstunde_vergeben =>
+      'Hier hängt schon eine Karte. Bitte den Nächsten herein.';
+
+  @override
+  String get handgriff_sprechstunde_nichts =>
+      'Damit gibt es hier nichts zu finden.';
+
+  @override
+  String get handgriff_sprechstunde_tipp =>
+      'Wer da oben leuchtet, gehört zu dieser Karte.';
+
+  @override
   String get handgriff_herauslocken_auftrag =>
       'Hol alle vor die Tür. Horch zuerst, was drinnen los ist.';
 

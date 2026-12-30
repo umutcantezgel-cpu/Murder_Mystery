@@ -1095,6 +1095,18 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `sprechstunde`: Karteikarten ohne Namen
+
+Lauter Leute, denen angeblich nichts fehlt, und eine Kartei, auf der die Namen fehlen. Einer sitzt im Sessel, die anderen warten in der Reihe. Goldene Ringe zeigen, wo man etwas hören oder sehen kann: Man tippt sie an oder zieht Hörrohr und Lupe selbst dorthin. Das Hörrohr macht hörbar und sichtbar, was in Herz, Lunge und Bauch los ist, die Lupe zeigt Stirn, Augen, Ohr und Hand ganz groß. Unter jedem Kopf bleibt als kleines Bild stehen, was man dort schon gefunden hat. Dann blättert man in der Kartei und gibt die richtige Karte ab: mit dem Knopf, oder man zieht sie auf den Patienten. Untersuchen kostet nichts, nur falsche Karten zählen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `patienten` | drei bis sechs: `wer` (eine Person des Kapitels), `name` (auf dem Messingschild), `sagt` (zur Begrüßung), `befunde`. Ohne Person im Kapitel ein `aussehen` |
+| `tut` | womit er sich verrät: `schlaefe` (greift sich an den Kopf, sobald es still wird), `husten`, `bauch`, `gaehnt`, `zappelt`, `neigt` (hält den Kopf schräg), `lacht` |
+| `befunde` | ein bis drei an verschiedenen Stellen: `wo`, `ist`, `text` |
+| `wo` und `ist` | `herz` (`ok`, `leise`, `stolpert`, `galoppiert`, `walzer`, `huepft`), `lunge` (`ok`, `pfeift`, `regen`, `frosch`), `bauch` (`ok`, `knurrt`, `rennen`, `wecker`, `falter`), `stirn` (`ok`, `gewitter`), `augen` (`ok`, `muede`, `traenen`, `weit`), `ohr` (`rund`, `klein`, `spitz`, `kerbe`, `lang`, `perle`), `hand` (`ok`, `butter`, `tinte`, `erde`, `mehl`, `faden`), siehe `bild/befundbild.dart` |
+| `kartei` | für jeden genau eine Karte: `text`, `wem` |
+
 ## `herauslocken`: alle auf die Straße holen
 
 Eine kleine Straße voller geschlossener Türen. Hinter jedem Vorhang sieht man den Schatten von jemandem, der viel zu beschäftigt ist. Mit leeren Händen horcht man an der Tür. Dann nimmt man unten eine Karte, geht damit vor eine Tür und tut es wirklich: rufen und Drehorgel (gedrückt halten), klingeln, bellen und miauen (so oft antippen wie nötig), Duft (hin und her wedeln). Passt es, geht die Tür auf und jemand kommt heraus. Jeder Versuch kostet zwei bis drei Minuten auf der Turmuhr, Horchen kostet nichts. Ist die Zeit um, schlägt es, und man darf trotzdem weitermachen.

@@ -125,6 +125,9 @@ enum HandgriffArt {
   /// Falsche Geständnisse nachspielen: halten, loslassen und sehen, wer aufwacht und was herunterfällt (`nachstellen_spiel.dart`).
   nachstellen,
 
+  /// Mit Hörrohr und Lupe herausfinden, zu wem welche Karteikarte gehört (`sprechstunde_spiel.dart`).
+  sprechstunde,
+
   /// An lauter geschlossenen Türen horchen und die Leute mit genau dem Richtigen auf die Straße holen (`herauslocken_spiel.dart`).
   herauslocken,
 

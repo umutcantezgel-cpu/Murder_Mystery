@@ -1323,6 +1323,24 @@ const kerbkerzenSzene = <String, Object?>{
   ],
 };
 
+const sprechstundeSzene = <String, Object?>{
+  'handgriff': 'sprechstunde',
+  'id': 'sprechstunde',
+  'titel': 'Patienten auf Ravensmoor',
+  'patienten': [
+    {'wer': 'silas', 'name': 'Silas', 'tut': 'husten', 'sagt': 'Mir fehlt nichts.', 'befunde': [{'wo': 'lunge', 'ist': 'regen', 'text': 'Das hört man deutlich.'}, {'wo': 'hand', 'ist': 'erde', 'text': 'Das hört man deutlich.'}, {'wo': 'ohr', 'ist': 'lang', 'text': 'Das hört man deutlich.'}]},
+    {'wer': 'pell', 'name': 'Pell', 'tut': 'neigt', 'sagt': 'Mir fehlt nichts.', 'befunde': [{'wo': 'augen', 'ist': 'muede', 'text': 'Das hört man deutlich.'}, {'wo': 'herz', 'ist': 'leise', 'text': 'Das hört man deutlich.'}, {'wo': 'ohr', 'ist': 'kerbe', 'text': 'Das hört man deutlich.'}]},
+    {'wer': 'constance', 'name': 'Lady Constance', 'tut': 'schlaefe', 'sagt': 'Mir fehlt nichts.', 'befunde': [{'wo': 'stirn', 'ist': 'gewitter', 'text': 'Das hört man deutlich.'}, {'wo': 'herz', 'ist': 'ok', 'text': 'Das hört man deutlich.'}, {'wo': 'ohr', 'ist': 'perle', 'text': 'Das hört man deutlich.'}]},
+    {'wer': 'julian', 'name': 'Julian', 'tut': 'bauch', 'sagt': 'Mir fehlt nichts.', 'befunde': [{'wo': 'bauch', 'ist': 'rennen', 'text': 'Das hört man deutlich.'}, {'wo': 'herz', 'ist': 'galoppiert', 'text': 'Das hört man deutlich.'}, {'wo': 'ohr', 'ist': 'spitz', 'text': 'Das hört man deutlich.'}]},
+  ],
+  'kartei': [
+    {'text': 'Migräne, wenn es zu still ist.', 'wem': 'constance'},
+    {'text': 'Husten seit September.', 'wem': 'silas'},
+    {'text': 'Magenweh vor jedem Rennen. Danach auch.', 'wem': 'julian'},
+    {'text': 'Schläft kaum. Klagt nie.', 'wem': 'pell'},
+  ],
+};
+
 const herauslockenSzene = <String, Object?>{
   'handgriff': 'herauslocken',
   'id': 'herauslocken',
