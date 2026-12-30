@@ -1,10 +1,14 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:mordakte_klang/mordakte_klang.dart' show butlerGaenge;
 
+import '../klang/durchsage.dart';
+import '../klang/klang.dart';
 import '../klang/regie.dart';
 import '../klang/spielmusik.dart';
+import 'spielwerk.dart';
 
 /// Welches Geräusch hinter welchem Augenblick steckt. Links steht, was passiert, rechts ein Name aus `geraeuschNamen`.
 /// Alles, was hier nicht steht, ruft die Aufgabe gleich beim richtigen Namen.
@@ -60,31 +64,45 @@ Dienstmusik dienstmusik(double tempo) {
 /// Bei der Polonaise spielt die Kapelle, und beim Menü muss man sich vier Töne merken: Da schweigt die Musik.
 const Dienstmusik dienststille = (ort: butlerStille, dreht: 1);
 
-/// Lässt laufen, was [musik] sagt, solange [child] zu sehen ist.
-class Butlermusik extends StatefulWidget {
-  const Butlermusik({super.key, required this.musik, required this.child});
-  final ValueNotifier<Dienstmusik> musik;
+/// Was man auf der Bühne hört, solange [child] zu sehen ist: die Musik des Dienstes und die Stimmen im Haus.
+class Dienstton extends StatefulWidget {
+  const Dienstton({super.key, required this.werk, required this.child});
+  final Spielwerk werk;
   final Widget child;
 
   @override
-  State<Butlermusik> createState() => _ButlermusikState();
+  State<Dienstton> createState() => _DiensttonState();
 }
 
-class _ButlermusikState extends State<Butlermusik> {
+class _DiensttonState extends State<Dienstton> {
   @override
   void initState() {
     super.initState();
-    widget.musik.addListener(_neu);
-    _dreh();
+    _nimm();
   }
 
   @override
-  void didUpdateWidget(Butlermusik alt) {
+  void didUpdateWidget(Dienstton alt) {
     super.didUpdateWidget(alt);
-    if (identical(alt.musik, widget.musik)) return;
-    alt.musik.removeListener(_neu);
-    widget.musik.addListener(_neu);
+    if (identical(alt.werk, widget.werk)) return;
+    _lass(alt.werk);
+    _nimm();
+  }
+
+  void _nimm() {
+    widget.werk
+      ..musik.addListener(_neu)
+      ..onStimme = _stimme;
     _dreh();
+  }
+
+  void _lass(Spielwerk w) => w
+    ..musik.removeListener(_neu)
+    ..onStimme = null;
+
+  void _stimme(String wer, String? text) {
+    final daten = text == null ? null : Sprechbaender.von(context)?.daten(wer, text);
+    daten == null ? Klang.instanz.rufStopp() : unawaited(Klang.instanz.ruf('butler/$wer/${text.hashCode}', daten));
   }
 
   void _neu() {
@@ -95,17 +113,17 @@ class _ButlermusikState extends State<Butlermusik> {
   /// Erst liegt das Stück auf, dann bekommt es sein Tempo. Das nächstschnellere wird schon geholt.
   void _dreh() => WidgetsBinding.instance.addPostFrameCallback((_) {
     if (!mounted) return;
-    final m = widget.musik.value, g = butlerImDienst.indexOf(m.ort);
+    final m = widget.werk.musik.value, g = butlerImDienst.indexOf(m.ort);
     Musikregie.instanz.spieltempo(m.dreht);
     if (g >= 0 && g + 1 < butlerImDienst.length) legeVor(butlerImDienst[g + 1]);
   });
 
   @override
   void dispose() {
-    widget.musik.removeListener(_neu);
+    _lass(widget.werk);
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => SpielMusik(ort: widget.musik.value.ort, child: widget.child);
+  Widget build(BuildContext context) => SpielMusik(ort: widget.werk.musik.value.ort, child: widget.child);
 }

@@ -59,6 +59,10 @@ abstract class Aufgabe {
   void Function(String name, double laut)? onKlang;
   void klang(String name, [double laut = 0.8]) => onKlang?.call(name, laut);
 
+  /// Was hinter einer Tür geredet wird, solange man lauscht. Null: Es ist nichts mehr zu hören.
+  void Function(String? satz)? onHorch;
+  void horch(String? satz) => onHorch?.call(satz);
+
   void gut() => ausgang ??= true;
   void schlecht() => ausgang ??= false;
 

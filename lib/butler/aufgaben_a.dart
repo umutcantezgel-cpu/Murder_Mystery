@@ -252,9 +252,16 @@ class Lauschen extends Aufgabe {
   double get dauer => 6.4;
 
   @override
-  void druck(Offset? wo) => lauscht = true;
+  void druck(Offset? wo) {
+    if (offen && !lauscht) horch(satz);
+    lauscht = true;
+  }
+
   @override
-  void los() => lauscht = false;
+  void los() {
+    if (offen) horch(null);
+    lauscht = false;
+  }
 
   @override
   void tick(double dt, Hand h) {
@@ -262,7 +269,10 @@ class Lauschen extends Aufgabe {
     blick += ((auf && offen || ausgang == false ? 1 : 0) - blick) * math.min(1, dt * 14);
     if (!offen) return;
     if (stoerung.any((s) => t - dt < s && t >= s)) klang('tuer_quietsch', 0.5);
-    if (auf && lauscht) return schlecht();
+    if (auf && lauscht) {
+      horch(null);
+      return schlecht();
+    }
     if (lauscht) gehoert += dt / je(2.4, 2.7, 2.9);
     if (gehoert >= 1) gut();
   }

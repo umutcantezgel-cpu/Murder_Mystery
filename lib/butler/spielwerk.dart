@@ -53,6 +53,9 @@ class Spielwerk {
   /// Was dazu spielt. Wechselt schon am Brett, damit „Schneller!“ auch zu hören ist.
   final musik = ValueNotifier<Dienstmusik>(dienstmusik(1));
 
+  /// Eine Stimme im Haus: Madame Contenance ruft den Befehl, oder jemand redet hinter einer Tür. Ohne Text wird es still.
+  void Function(String wer, String? text)? onStimme;
+
   Akt akt = Akt.brett;
 
   /// Sekunden im laufenden Akt, und seit das Befehlswort auftauchte.
@@ -120,7 +123,9 @@ class Spielwerk {
         ..entschieden = null
         ..h.unten = false;
     }
+    plaetze.first.a!.onHorch = (satz) => onStimme?.call('tuer', satz);
     _ton('befehl', 0.4);
+    onStimme?.call('contenance', befehl);
   }
 
   int? _dieselbe;
