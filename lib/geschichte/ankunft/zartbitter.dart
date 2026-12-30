@@ -83,7 +83,8 @@ class AnkunftMandelbruck extends Ankunftsbild {
 
   late final _du = Fussgaenger(look, karton: false, schal: false);
   late final _draussen = Fussgaenger(look, karton: false);
-  static final _balduin = Mensch('#2F3E5C', '#E8C3A2', '#6B5A48', kopf: 'cap', breit: 1.1, hoch: 0.98);
+  /// Kastanienbrauner Mantel mit Messingknöpfen, wie im Kapitel.
+  static final _balduin = Mensch('#8B4A24', '#E8C3A2', '#A39E96', kopf: 'cap', breit: 1.1, hoch: 0.98);
 
   static const _papier = Color(0xFFFBF4E2), _rot = Color(0xFF9E2B35), _tinte = Color(0xFF5A3A26), _flocke = Color(0xFFF4F7FA), _eisen = Color(0xFF2A2A34);
   static const _kakao = Color(0xFF7A4A2C), _ziegel = Color(0xFF8E4B3C), _warm = Color(0xFFFFCE7E);
@@ -690,7 +691,7 @@ class AnkunftMandelbruck extends Ankunftsbild {
         andere: const Offset(-4.6, -12),
         inDerHand: laterne,
         inDerAnderen: laterne,
-        amKopf: (c) => c.drawPath(Path()..moveTo(0.4, 1.2)..quadraticBezierTo(2.4, 0.2, 4.4, 1.4)..quadraticBezierTo(2.8, 2.6, 0.4, 1.9)..close(), Paint()..color = const Color(0xFF6B5A48)),
+        amKopf: (c) => c.drawPath(Path()..moveTo(0.4, 1.2)..quadraticBezierTo(2.4, 0.2, 4.4, 1.4)..quadraticBezierTo(2.8, 2.6, 0.4, 1.9)..close(), Paint()..color = const Color(0xFFA39E96)),
       );
       for (var i = 0; i < 3; i++) {
         c.drawCircle(Offset(bx - 1.6, -17 + i * 2.6), 0.42, Paint()..color = Haus.messing);
