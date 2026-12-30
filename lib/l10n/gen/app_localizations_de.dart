@@ -27409,4 +27409,103 @@ class LDe extends L {
 
   @override
   String get ankunft_n9_niesen => 'Niesen';
+
+  @override
+  String get ankunft_s2_atmen => 'Durch die Nase atmen';
+
+  @override
+  String get ankunft_s2_reden => 'Weiter zuhören';
+
+  @override
+  String get ankunft_s2_anbieten => 'Kaffee hinüberschieben';
+
+  @override
+  String get ankunft_s2_winken => 'Zurückwinken';
+
+  @override
+  String get ankunft_s3_strich => 'Strich malen';
+
+  @override
+  String get ankunft_s3_hoeren => 'Diesmal zuhören';
+
+  @override
+  String get ankunft_s3_wuenschen => 'Etwas wünschen';
+
+  @override
+  String get ankunft_s3_schrank => 'Schrank öffnen';
+
+  @override
+  String get ankunft_s4_naeher => 'Näher heran';
+
+  @override
+  String get ankunft_s4_hundert => 'Hinzählen';
+
+  @override
+  String get ankunft_s4_druecken => 'Drücken';
+
+  @override
+  String get ankunft_s4_blinzeln => 'Blinzeln';
+
+  @override
+  String get ankunft_s5_nach => 'Dem Schatten nach';
+
+  @override
+  String get ankunft_s5_raeuspern => 'Räuspern';
+
+  @override
+  String get ankunft_s5_ohren => 'Ohren zuhalten';
+
+  @override
+  String get ankunft_s5_platz => 'Platz machen';
+
+  @override
+  String get ankunft_s6_band => 'Klebeband glattstreichen';
+
+  @override
+  String get ankunft_s6_boden => 'HIER SITZEN';
+
+  @override
+  String get ankunft_s6_messen => 'Nachmessen';
+
+  @override
+  String get ankunft_s6_leihen => 'Verleihen';
+
+  @override
+  String get ankunft_s6_hut => 'Hut ins Gesicht';
+
+  @override
+  String get ankunft_s7_verstecken => 'Verstecken';
+
+  @override
+  String get ankunft_s7_bringen => 'Tassen hineintragen';
+
+  @override
+  String get ankunft_s7_methode => 'Nach Lehrbuch';
+
+  @override
+  String get ankunft_s8_ruetteln => 'An der Tür rütteln';
+
+  @override
+  String get ankunft_s8_leise => 'Leise durchs Haus';
+
+  @override
+  String get ankunft_s8_lesen => 'Weiterlesen';
+
+  @override
+  String get ankunft_s9_tropfen => 'Tropfen fangen';
+
+  @override
+  String get ankunft_s9_antworten => 'Antworten';
+
+  @override
+  String get ankunft_s9_gehen => 'Die Straße entlang';
+
+  @override
+  String get ankunft_s9_klingeln => 'Klingeln';
+
+  @override
+  String get ankunft_s9_falk => 'AUSSCHNITTBÜRO FALK';
+
+  @override
+  String get ankunft_s9_detektei => 'DETEKTEI';
 }

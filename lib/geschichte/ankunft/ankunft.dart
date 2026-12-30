@@ -59,6 +59,14 @@ import 'ravensmoor_08.dart';
 import 'ravensmoor_09.dart';
 import 'schlosskeller.dart';
 import 'sendeschluss.dart';
+import 'sendeschluss_02.dart';
+import 'sendeschluss_03.dart';
+import 'sendeschluss_04.dart';
+import 'sendeschluss_05.dart';
+import 'sendeschluss_06.dart';
+import 'sendeschluss_07.dart';
+import 'sendeschluss_08.dart';
+import 'sendeschluss_09.dart';
 import 'siegel.dart';
 import 'stand.dart';
 import 'zartbitter.dart';
@@ -104,6 +112,14 @@ class Ankunft extends StatefulWidget {
     'schlosskeller_01': AnkunftSchlosskeller.new,
     'gewoelbe_01': AnkunftGewoelbe.new,
     'sendeschluss_01': AnkunftSendeschluss.new,
+    'sendeschluss_02': AnkunftBitteLeise.new,
+    'sendeschluss_03': AnkunftSechsStriche.new,
+    'sendeschluss_04': AnkunftSiebenBuegel.new,
+    'sendeschluss_05': AnkunftDiePost.new,
+    'sendeschluss_06': AnkunftZwoelfMeter.new,
+    'sendeschluss_07': AnkunftZweiTassen.new,
+    'sendeschluss_08': AnkunftZuFrueh.new,
+    'sendeschluss_09': AnkunftBrueckenstrasse.new,
     'abendfrieden_01': AnkunftAbendfrieden.new,
     'zartbitter_01': AnkunftMandelbruck.new,
     'geschichte_02': AnkunftVorzimmer.new,

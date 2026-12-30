@@ -43945,6 +43945,204 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Niesen'**
   String get ankunft_n9_niesen;
+
+  /// No description provided for @ankunft_s2_atmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Durch die Nase atmen'**
+  String get ankunft_s2_atmen;
+
+  /// No description provided for @ankunft_s2_reden.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter zuhören'**
+  String get ankunft_s2_reden;
+
+  /// No description provided for @ankunft_s2_anbieten.
+  ///
+  /// In de, this message translates to:
+  /// **'Kaffee hinüberschieben'**
+  String get ankunft_s2_anbieten;
+
+  /// No description provided for @ankunft_s2_winken.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückwinken'**
+  String get ankunft_s2_winken;
+
+  /// No description provided for @ankunft_s3_strich.
+  ///
+  /// In de, this message translates to:
+  /// **'Strich malen'**
+  String get ankunft_s3_strich;
+
+  /// No description provided for @ankunft_s3_hoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal zuhören'**
+  String get ankunft_s3_hoeren;
+
+  /// No description provided for @ankunft_s3_wuenschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas wünschen'**
+  String get ankunft_s3_wuenschen;
+
+  /// No description provided for @ankunft_s3_schrank.
+  ///
+  /// In de, this message translates to:
+  /// **'Schrank öffnen'**
+  String get ankunft_s3_schrank;
+
+  /// No description provided for @ankunft_s4_naeher.
+  ///
+  /// In de, this message translates to:
+  /// **'Näher heran'**
+  String get ankunft_s4_naeher;
+
+  /// No description provided for @ankunft_s4_hundert.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinzählen'**
+  String get ankunft_s4_hundert;
+
+  /// No description provided for @ankunft_s4_druecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Drücken'**
+  String get ankunft_s4_druecken;
+
+  /// No description provided for @ankunft_s4_blinzeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Blinzeln'**
+  String get ankunft_s4_blinzeln;
+
+  /// No description provided for @ankunft_s5_nach.
+  ///
+  /// In de, this message translates to:
+  /// **'Dem Schatten nach'**
+  String get ankunft_s5_nach;
+
+  /// No description provided for @ankunft_s5_raeuspern.
+  ///
+  /// In de, this message translates to:
+  /// **'Räuspern'**
+  String get ankunft_s5_raeuspern;
+
+  /// No description provided for @ankunft_s5_ohren.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohren zuhalten'**
+  String get ankunft_s5_ohren;
+
+  /// No description provided for @ankunft_s5_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Platz machen'**
+  String get ankunft_s5_platz;
+
+  /// No description provided for @ankunft_s6_band.
+  ///
+  /// In de, this message translates to:
+  /// **'Klebeband glattstreichen'**
+  String get ankunft_s6_band;
+
+  /// No description provided for @ankunft_s6_boden.
+  ///
+  /// In de, this message translates to:
+  /// **'HIER SITZEN'**
+  String get ankunft_s6_boden;
+
+  /// No description provided for @ankunft_s6_messen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachmessen'**
+  String get ankunft_s6_messen;
+
+  /// No description provided for @ankunft_s6_leihen.
+  ///
+  /// In de, this message translates to:
+  /// **'Verleihen'**
+  String get ankunft_s6_leihen;
+
+  /// No description provided for @ankunft_s6_hut.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut ins Gesicht'**
+  String get ankunft_s6_hut;
+
+  /// No description provided for @ankunft_s7_verstecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Verstecken'**
+  String get ankunft_s7_verstecken;
+
+  /// No description provided for @ankunft_s7_bringen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tassen hineintragen'**
+  String get ankunft_s7_bringen;
+
+  /// No description provided for @ankunft_s7_methode.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach Lehrbuch'**
+  String get ankunft_s7_methode;
+
+  /// No description provided for @ankunft_s8_ruetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'An der Tür rütteln'**
+  String get ankunft_s8_ruetteln;
+
+  /// No description provided for @ankunft_s8_leise.
+  ///
+  /// In de, this message translates to:
+  /// **'Leise durchs Haus'**
+  String get ankunft_s8_leise;
+
+  /// No description provided for @ankunft_s8_lesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterlesen'**
+  String get ankunft_s8_lesen;
+
+  /// No description provided for @ankunft_s9_tropfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tropfen fangen'**
+  String get ankunft_s9_tropfen;
+
+  /// No description provided for @ankunft_s9_antworten.
+  ///
+  /// In de, this message translates to:
+  /// **'Antworten'**
+  String get ankunft_s9_antworten;
+
+  /// No description provided for @ankunft_s9_gehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Straße entlang'**
+  String get ankunft_s9_gehen;
+
+  /// No description provided for @ankunft_s9_klingeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Klingeln'**
+  String get ankunft_s9_klingeln;
+
+  /// No description provided for @ankunft_s9_falk.
+  ///
+  /// In de, this message translates to:
+  /// **'AUSSCHNITTBÜRO FALK'**
+  String get ankunft_s9_falk;
+
+  /// No description provided for @ankunft_s9_detektei.
+  ///
+  /// In de, this message translates to:
+  /// **'DETEKTEI'**
+  String get ankunft_s9_detektei;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
