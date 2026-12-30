@@ -43850,6 +43850,60 @@ abstract class L {
   /// **'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.'**
   String get handgriff_stricken_tipp;
 
+  /// Auftrag: ein Lied aussuchen und dirigieren, der Chor antwortet nur mit Liedern
+  ///
+  /// In de, this message translates to:
+  /// **'Leg dem Chor das Lied hin, das die Frage beantwortet, und dirigier es.'**
+  String get handgriff_dirigieren_auftrag;
+
+  /// Erste Hilfe: ein Notenblatt antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Such unten ein Lied aus, das auf die Frage passt.'**
+  String get handgriff_dirigieren_anfang;
+
+  /// Zweite Hilfe: mit gedrücktem Finger von Punkt zu Punkt fahren
+  ///
+  /// In de, this message translates to:
+  /// **'Führ den Taktstock von Punkt zu Punkt. Sie summen so schnell wie deine Hand.'**
+  String get handgriff_dirigieren_punkte;
+
+  /// Zu schnell dirigiert
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht so schnell! Da kommt keiner mit.'**
+  String get handgriff_dirigieren_schnell;
+
+  /// Jemand kommt mit einer Laterne vorbei, jetzt nicht dirigieren
+  ///
+  /// In de, this message translates to:
+  /// **'Da kommt ein Licht. Halt den Taktstock still!'**
+  String get handgriff_dirigieren_licht;
+
+  /// Man hat weiterdirigiert, obwohl die Laterne da war
+  ///
+  /// In de, this message translates to:
+  /// **'Alle sehen in die Sterne. Ganz zufällig.'**
+  String get handgriff_dirigieren_ertappt;
+
+  /// Die Laterne ist vorbei, man darf weiterdirigieren
+  ///
+  /// In de, this message translates to:
+  /// **'Das Licht ist fort. Weiter im Takt!'**
+  String get handgriff_dirigieren_weiter;
+
+  /// Das Lied passt nicht zur Frage
+  ///
+  /// In de, this message translates to:
+  /// **'Ein schönes Lied. Aber keine Antwort.'**
+  String get handgriff_dirigieren_falsch;
+
+  /// Tipp: das passende Notenblatt leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Das Blatt, das gerade leuchtet. Das passt zur Frage.'**
+  String get handgriff_dirigieren_tipp;
+
   /// Auftrag: falsche Geständnisse in einem Schlafwagen nachspielen
   ///
   /// In de, this message translates to:

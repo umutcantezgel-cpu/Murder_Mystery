@@ -974,6 +974,17 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('singt', 'chor') and szene['handgriff'] == 'dirigieren':
+            # `+singt laterne`: die Frage, wie das Lied heißt, und was zu lesen ist, wenn es passt. Ohne Frage (nur ein Titel) liegt das Blatt bloß dabei.
+            # `+chor`: was der Chorleiter zum falschen Lied sagt, wenn die Laterne ihn erwischt und wenn es zu schnell geht.
+            if t.typ == 'chor':
+                szene.update({k: zusammen(d, [z]) for k, z in zip(('falsch', 'ertappt', 'schnell'), zeilen)})
+            else:
+                w = [zusammen(d, [z]) for z in zeilen]
+                szene.setdefault('lieder', []).append({'lied': t.id, 'titel': w[1] if len(w) > 1 else w[0]})
+                if len(w) > 1:
+                    szene.setdefault('fragen', []).append({'lied': t.id, 'text': w[0], **({'gut': w[2]} if len(w) > 2 else {})})
+            continue
         if t.typ == 'gestaendnis' and szene['handgriff'] == 'nachstellen':
             # `+gestaendnis waiter art=gong [um=0:57 mit=student zahl=6]`: Name, was beim Aussuchen, nach einem sachten und nach einem kräftigen Versuch zu hören ist
             # (die beiden fehlen bei `uhr` und `kisten`), was am Ende auf dem Zettel steht, und was die Person dazu sagt.
@@ -1916,6 +1927,13 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'dirigieren':
+        kennt = ('sternlein', 'koenigskinder', 'uebernsee', 'laterne', 'gedanken', 'haenschen', 'jakob', 'fuchs', 'kuckuck', 'mond', 'tannenbaum', 'summ', 'abend')
+        lieder = [x['lied'] for x in szene.get('lieder', [])]
+        if not 2 <= len(szene.get('fragen', [])) <= 6 or not 2 <= len(lieder) <= 6 or len(set(lieder)) < len(lieder) or not set(lieder) <= set(kennt):
+            raise Fehler(f'Zeile {b.nr}: `dirigieren` braucht zwei bis sechs `+singt <lied>` mit Frage, Titel und Antwort, jedes Lied nur einmal (bekannt: {", ".join(kennt)})')
+        # In der Mappe liegen sie nach dem Alphabet.
+        szene['lieder'].sort(key=lambda x: re.sub(r'\W', '', x['titel']).lower())
     if szene['handgriff'] == 'nachstellen':
         kennt, dauert, ge = ('gong', 'schnarchen', 'schreien', 'niesen', 'pusten', 'ball', 'angel', 'teppich', 'uhr', 'kisten'), ('uhr', 'kisten'), szene.get('gestaendnisse', [])
         if not 2 <= len(ge) <= 6 or any(x['art'] not in kennt or not all(k in x for k in ('name', 'sagt', 'grund', 'ende')) or (x['art'] == 'uhr' and 'mit' not in x) for x in ge):

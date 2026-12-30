@@ -74,6 +74,7 @@ import 'handyfoto.dart';
 import 'hausordnung.dart';
 import 'kantenprobe.dart';
 import 'kasse.dart';
+import 'dirigieren.dart';
 import 'doppellupe.dart';
 import 'doppelsinn.dart';
 import 'tanz.dart';
@@ -295,6 +296,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.zuzweit => Zuzweit(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.kerzen => Kerzen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zustellen => Zustellen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.dirigieren => Dirigieren(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.nachstellen => Nachstellen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.stricken => Stricken(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.doppelsinn => Doppelsinn(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),

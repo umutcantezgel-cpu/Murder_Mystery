@@ -171,6 +171,7 @@ class Werkstatt {
         'kerzen' => _kerzen(r, s, v),
         'zustellen' => _zustellen(r, s, v),
         'nachstellen' => _nachstellen(r, s, v),
+        'dirigieren' => _dirigieren(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'tanz' => _tanz(r, s, v),
         'statuen' => _statuen(r, s, v),
@@ -796,6 +797,24 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Zwei bis fünf Fragen an einen Chor, der nur mit Liedern antwortet. Ab Stufe vier fehlen die Titel, bis man ein Lied gehört hat.
+  Json _dirigieren(Rng r, int s, Json v) {
+    final alle = (v['lieder']! as Map).cast<String, Json>(), wahl = [...alle.keys]..shuffleMit(r);
+    final n = const [2, 3, 4, 4, 5][s], da = wahl.take(const [3, 4, 5, 5, 6][s]).toList()..shuffleMit(r);
+    return {
+      if (s >= 3) 'auftrag': _t(v['stumm']! as List),
+      'aussehen': {...r.pick([...(v['leute']! as List).cast<Json>().where((p) => p['gender'] == 'm')])}..remove('name'),
+      for (final f in const ['falsch', 'ertappt', 'schnell']) f: _t(r.pick(v[f]! as List) as List),
+      if (s >= 3) 'stumm': true,
+      'fragen': [
+        for (final k in wahl.take(n)) {'lied': k, 'text': _t(alle[k]!['frage']! as List), 'gut': _t(alle[k]!['gut']! as List)},
+      ],
+      'lieder': [
+        for (final k in da) {'lied': k, 'titel': _t(alle[k]!['titel']! as List)},
+      ],
+    };
+  }
+
   /// Drei bis fünf gestehen, und nur bei einer Person fällt es wirklich herunter, ohne dass jemand aufwacht.
   Json _nachstellen(Rng r, int s, Json v) {
     final n = const [3, 4, 4, 5, 5][s], faelle = (v['faelle']! as Map).cast<String, Json>(), wer = [...(v['leute']! as List).cast<Json>()]..shuffleMit(r);
