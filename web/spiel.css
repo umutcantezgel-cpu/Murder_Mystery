@@ -99,7 +99,7 @@ h1 b { display: table; margin-top: .06em; padding: .06em .3em .03em .22em; font-
 .hand { position: absolute; right: 0; top: 16%; width: 21%; box-sizing: content-box; aspect-ratio: 540 / 1169; border: clamp(4px, .5vw, 7px) solid #08080A; border-radius: clamp(16px, 2vw, 28px); overflow: hidden; background: #08080A; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--akzent) 45%, #1a1a1e), 0 24px 60px rgba(0, 0, 0, .75); transform: rotate(3deg); }
 .hand img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .roehre img, .hand img { visibility: hidden; opacity: 0; transition: opacity .35s, visibility .35s; }
-.wohnzimmer:has(input[value=foyer]:checked) .foyer, .wohnzimmer:has(input[value=vogelfrei]:checked) .vogelfrei, .wohnzimmer:has(input[value=maulwurf]:checked) .maulwurf, .wohnzimmer:has(input[value=gesucht]:checked) .gesucht { visibility: visible; opacity: 1; }
+.wohnzimmer:has(input[value=foyer]:checked) .foyer, .wohnzimmer:has(input[value=butler]:checked) .butler, .wohnzimmer:has(input[value=vogelfrei]:checked) .vogelfrei, .wohnzimmer:has(input[value=maulwurf]:checked) .maulwurf, .wohnzimmer:has(input[value=gesucht]:checked) .gesucht { visibility: visible; opacity: 1; }
 @supports not selector(:has(*)) { .roehre .foyer, .hand .foyer { visibility: visible; opacity: 1; } .wohnzimmer fieldset { display: none; } }
 .wohnzimmer fieldset { margin: clamp(2.6rem, 5vw, 4rem) 0 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 .wohnzimmer legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -186,9 +186,9 @@ footer a { display: inline-block; padding: .4rem 0; margin-right: 1.5rem; }
   .haelfte .links { order: 1; margin-top: 0; }
 }
 @media (max-width: 760px) {
-  .wohnzimmer { padding: 0 0 9rem; }
+  .wohnzimmer { padding: 0; }
   .hand { width: 31%; top: auto; bottom: 0; right: 4%; }
-  .wohnzimmer fieldset { position: absolute; left: 0; bottom: 0; width: 60%; margin: 0; justify-content: flex-start; gap: .45rem; }
+  .wohnzimmer fieldset { min-height: 13rem; margin: 1.8rem 0 0; padding-right: 38%; align-content: flex-start; justify-content: flex-start; gap: .45rem; }
   .wohnzimmer label span { padding: .7rem 1.1rem .6rem .9rem; font-size: 1.1rem; }
   .zwischendurch { grid-template-columns: minmax(0, 1fr); }
   .held { min-height: 0; }

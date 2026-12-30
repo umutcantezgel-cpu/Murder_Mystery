@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mordakte: Einer von euch war es</title>
 <!-- Erzeugt von tool/store/webseite.mjs, nicht von Hand ändern. -->
-<meta name="description" content="Mordakte macht aus eurem Abend einen Krimi. Zehn lösbare Akten für 4 bis 20 Personen, allein mit Bots, mit einem Handy für alle oder jeder am eigenen Gerät.">
+<meta name="description" content="Mordakte macht aus eurem Abend einen Krimi. Zehn lösbare Akten für 4 bis 20 Personen, allein, mit einem Handy für alle oder jeder am eigenen Gerät.">
 <meta name="theme-color" content="#17060D">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mordakte: Einer von euch war es">
-<meta property="og:description" content="Mordakte macht aus eurem Abend einen Krimi. Zehn lösbare Akten für 4 bis 20 Personen, allein mit Bots, mit einem Handy für alle oder jeder am eigenen Gerät.">
+<meta property="og:description" content="Mordakte macht aus eurem Abend einen Krimi. Zehn lösbare Akten für 4 bis 20 Personen, allein, mit einem Handy für alle oder jeder am eigenen Gerät.">
 <link rel="canonical" href="https://murder-mystery-b.vercel.app/spiel.html">
 <link rel="alternate" hreflang="de" href="https://murder-mystery-b.vercel.app/spiel.html">
 <link rel="alternate" hreflang="en" href="https://murder-mystery-b.vercel.app/game.html">
@@ -160,12 +160,14 @@
     <div class="wohnzimmer">
       <div class="roehre">
         <img class="foyer" src="bilder/tv-foyer-de.webp" width="1280" height="720" alt="Im Foyer auf dem Fernseher hängen die Plakate der Spiele, daneben das Quadrat zum Scannen" loading="lazy">
+        <img class="butler" src="bilder/tv-butler-de.webp" width="1280" height="720" alt="Links ein Zimmer, in dem es eben geklingelt hat, rechts gehen silberne Hauben hoch, darunter Törtchen oder Scherben" loading="lazy">
         <img class="vogelfrei" src="bilder/tv-vogelfrei-de.webp" width="1280" height="720" alt="Eine große Europakarte mit den Figuren der Bahnpolizei, rechts die Zeitung und was die Leute in den Städten gesagt haben" loading="lazy">
         <img class="maulwurf" src="bilder/tv-maulwurf-de.webp" width="1280" height="720" alt="Auf dem Fernseher steht, wer zum nächsten Auftrag gehen soll, daneben ein Haus bei Nacht, unten alle Leute am Tisch" loading="lazy">
         <img class="gesucht" src="bilder/tv-gesucht-de.webp" width="1280" height="720" alt="Der Fernseher zeigt nach der Runde die erratenen Wörter und die geheimen Regeln aller Leute" loading="lazy">
       </div>
       <div class="hand">
         <img class="foyer" src="bilder/tvhand-foyer-de.webp" width="540" height="1169" alt="Am Handy wünschst du dir ein Plakat" loading="lazy">
+        <img class="butler" src="bilder/tvhand-butler-de.webp" width="540" height="1169" alt="Am Handy suchst du aus, wen dein Streich trifft" loading="lazy">
         <img class="vogelfrei" src="bilder/tvhand-vogelfrei-de.webp" width="540" height="1169" alt="Am Handy ziehst du deine Figur in die nächste Stadt" loading="lazy">
         <img class="maulwurf" src="bilder/tvhand-maulwurf-de.webp" width="540" height="1169" alt="Am Handy stimmst du ab, dafür oder dagegen" loading="lazy">
         <img class="gesucht" src="bilder/tvhand-gesucht-de.webp" width="540" height="1169" alt="Am Handy steht das Wort, das du erklären musst" loading="lazy">
@@ -173,6 +175,7 @@
       <fieldset>
         <legend>Kanal wählen</legend>
         <label><input type="radio" name="kanal" value="foyer" checked><span>Foyer</span></label>
+        <label><input type="radio" name="kanal" value="butler"><span>Der Butler war’s!</span></label>
         <label><input type="radio" name="kanal" value="vogelfrei"><span>Vogelfrei</span></label>
         <label><input type="radio" name="kanal" value="maulwurf"><span>Maulwurf im Haus</span></label>
         <label><input type="radio" name="kanal" value="gesucht"><span>Gesucht!</span></label>
@@ -182,7 +185,7 @@
       <h2>Der Fernseher wird zur Bühne</h2>
       <p class="vorspann">Öffnet Mordakte auf dem großen Bildschirm und tippt auf „Große Bühne“. Alle scannen das Quadrat, wünschen sich am Handy ein Spiel, und der Vorhang geht auf. Oben steht, was alle sehen dürfen. Das Geheime bleibt in der Hand.</p>
       <dl>
-        <div><dt>Zehn Spiele auf dem Programm</dt><dd>Von „Gesucht!“ über „Hotel Sonderbar“ bis zum ganzen bunten Abend mit Kapelle, Vorhang und Applaus.</dd></div>
+        <div><dt>Elf Spiele auf dem Programm</dt><dd>Von „Gesucht!“ über „Hotel Sonderbar“ bis zum ganzen bunten Abend mit Kapelle, Vorhang und Applaus.</dd></div>
         <div><dt>Zwei bis zwölf Leute, nichts zu installieren</dt><dd>Ein Browser genügt, auf dem Fernseher, am Laptop oder auf dem Tablet, und auf jedem Handy.</dd></div>
       </dl>
       <a class="knopf" href="./#/buehne">Vorhang auf</a>
@@ -320,7 +323,7 @@
       <img class="handy" src="bilder/handy-butler-de.webp" width="540" height="1173" alt="Eine Katze schleicht sich an eine Torte an, darüber hält eine Hand im weißen Handschuh eine silberne Haube, oben brennt eine Kerze herunter" loading="lazy">
       <div>
         <h2>Es klingelt, und du hast fünf Sekunden</h2>
-        <p>Tee einschenken, ohne dass er überläuft. Die Haube auf die Torte, bevor die Katze da ist. Das Toupet genau auf die Glatze. Eine Glocke klingelt, ein Wort erscheint, und du tust es sofort, dann klingelt es schon wieder, nur schneller. 42 winzige Aufgaben und zwölf Abende bei Leuten, bei denen jedes Mal etwas verschwindet. Allein, reihum mit bis zu acht Leuten oder zu zweit gegeneinander an einem Gerät. Am Ende bekommst du ein Arbeitszeugnis, samt Übersetzung.</p>
+        <p>Tee einschenken, ohne dass er überläuft. Die Haube auf die Torte, bevor die Katze da ist. Das Toupet genau auf die Glatze. Eine Glocke klingelt, ein Wort erscheint, und du tust es sofort, dann klingelt es schon wieder, nur schneller. 42 winzige Aufgaben und zwölf Abende bei Leuten, bei denen jedes Mal etwas verschwindet. Allein, reihum oder zu zweit gegeneinander an einem Gerät. Oder beim Großen Empfang: Bis zu acht Leute dienen zugleich am eigenen Handy, und wer am schnellsten ist, dreht jemandem das Licht aus. Am Ende bekommst du ein Arbeitszeugnis, samt Übersetzung.</p>
         <a class="knopf" href="./#/butler">An die Glocken</a>
       </div>
     </div>
@@ -434,7 +437,7 @@
     <div>
       <h2>So viele, wie ihr seid</h2>
       <dl>
-        <div><dt>Allein</dt><dd>Du ermittelst, Bots übernehmen die Gäste. Geht ohne Internet.</dd></div>
+        <div><dt>Allein</dt><dd>Du gehst selbst durchs Haus, hörst den Gästen zu und klagst an. Geht ohne Internet.</dd></div>
         <div><dt>Mit einem Handy für alle</dt><dd>Das Gerät geht am Tisch von Hand zu Hand. Geht ohne Internet.</dd></div>
         <div><dt>Jeder am eigenen Gerät</dt><dd>Eine Person lädt ein, die anderen scannen den QR-Code und spielen im Browser mit. Installieren muss niemand etwas.</dd></div>
         <div><dt>Auf Papier</dt><dd>Für den Schlosskeller druckst du ein ganzes Krimi-Spiel mit Rollenheften für 6 bis 20 Personen.</dd></div>
@@ -449,7 +452,7 @@
   </section>
   <section class="hilfe" id="hilfe">
     <h2>Hilfe</h2>
-    <details><summary>Wie viele Personen brauchen wir?</summary><p>Je nach Akte 4 bis 20. Allein geht es immer, dann spielen Bots die Gäste.</p></details>
+    <details><summary>Wie viele Personen brauchen wir?</summary><p>Je nach Akte 4 bis 20. Allein geht es immer: Dann gehst du selbst durchs Haus und klagst an, wer es war.</p></details>
     <details><summary>Wie trete ich einem Online-Abend bei?</summary><p>Der Gastgeber startet einen neuen Abend und wählt „Jeder am eigenen Gerät“. Du scannst seinen QR-Code mit der Kamera deines Handys und bist im Browser dabei. In der App tippst du auf der Startseite auf „Beitreten“ und gibst den Raumcode ein.</p></details>
     <details><summary>Wir wurden unterbrochen. Ist der Abend weg?</summary><p>Nein. Öffne die App wieder, dann kannst du den laufenden Abend fortsetzen.</p></details>
     <details><summary>Können Freunde denselben Fall spielen?</summary><p>Ja. Teile nach dem Abend dein Ergebnis mit dem Fall-Code. Der Täter wird dabei nicht verraten.</p></details>
