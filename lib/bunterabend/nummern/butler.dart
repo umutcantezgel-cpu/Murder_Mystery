@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import '../../butler/ablaeufe.dart' show neuesBrett, glockeFuer;
 import '../../butler/aufgabe.dart';
 import '../../butler/buehne.dart';
+import '../../butler/klaenge.dart' show Dienstton;
 import '../../butler/spielwerk.dart';
 import '../../butler/vorrat.dart';
 import '../../butler/werk.dart';
+import '../../klang/durchsage.dart' show Sprechbaender;
 import '../../l10n/lookup.dart';
 import '../zwischen.dart';
 import 'zwoelf.dart' show sekundenwort;
@@ -90,11 +92,14 @@ class Sturmlauf extends Ablauf {
 
 /// Die ganze Bühne, solange es klingelt. Danach geht es ohne Umweg zurück an den Tisch.
 class Butlernummer extends StatefulWidget {
-  const Butlernummer({super.key, required this.vorrat, required this.saat, required this.stufe, required this.kennt, required this.gemaechlich, required this.onFertig, required this.onRaus});
+  const Butlernummer({super.key, required this.vorrat, required this.saat, required this.stufe, required this.kennt, required this.gemaechlich, required this.laut, required this.onFertig, required this.onRaus});
   final Butlervorrat vorrat;
   final int saat, stufe;
   final bool Function(String id) kennt;
   final bool gemaechlich;
+
+  /// Madame Contenance ruft die Befehle. Hat jeder sein eigenes Gerät, riefe sie aus jedem etwas anderes.
+  final bool laut;
   final ValueChanged<Sturmlauf> onFertig;
   final VoidCallback onRaus;
 
@@ -115,5 +120,8 @@ class ButlernummerState extends State<Butlernummer> {
   }
 
   @override
-  Widget build(BuildContext context) => Butlerbuehne(werk: werk!, onEnde: () => widget.onFertig(lauf!), onRaus: widget.onRaus);
+  Widget build(BuildContext context) => Sprechbaender(
+    namen: [if (widget.laut) 'butler'],
+    child: Dienstton(werk: werk!, child: Butlerbuehne(werk: werk!, onEnde: () => widget.onFertig(lauf!), onRaus: widget.onRaus)),
+  );
 }
