@@ -37843,6 +37843,120 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Inhalt: eine Stadt, gebraucht. Kein Handelswert.'**
   String get ohr_koffer_fertig;
+
+  /// Auftrag: mit einem Schuh in der Hand über einen Boden klopfen
+  ///
+  /// In de, this message translates to:
+  /// **'Klopf den Weg nach, der so klingt.'**
+  String get handgriff_laufweg_auftrag;
+
+  /// Anleitung: erst den Streifen mit den gehörten Schritten anhören
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf den Hörer. So hat es geklungen.'**
+  String get handgriff_laufweg_hilfe;
+
+  /// Der Weg muss an einer Tür beginnen
+  ///
+  /// In de, this message translates to:
+  /// **'Fang an einer Tür an und zieh den Schuh über den Boden.'**
+  String get handgriff_laufweg_tuer;
+
+  /// Der Schuh ist am Kreidekreis angekommen
+  ///
+  /// In de, this message translates to:
+  /// **'Hier blieb jemand stehen. Und jetzt hinaus.'**
+  String get handgriff_laufweg_kehrt;
+
+  /// Man will durch eine Tür hinaus, bevor man am Ziel war
+  ///
+  /// In de, this message translates to:
+  /// **'Erst zum Kreidekreis, dann hinaus.'**
+  String get handgriff_laufweg_erst;
+
+  /// Der Weg passt, eine andere Tür muss noch ausgeschlossen werden
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt. Aber klingt es von „{name}“ aus nicht genauso?'**
+  String handgriff_laufweg_fehlt(String name);
+
+  /// Der Weg klingt wie der gehörte
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so hat es geklungen.'**
+  String get handgriff_laufweg_gut;
+
+  /// Zahl der hörbaren Schritte zum Ziel und wieder hinaus, der Weg passt nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Hin {hin}, zurück {her}. Das klingt anders.'**
+  String handgriff_laufweg_anders(int hin, int her);
+
+  /// Tipp: Die Tür leuchtet, an der es losgeht
+  ///
+  /// In de, this message translates to:
+  /// **'Fang an der Tür an, die leuchtet.'**
+  String get handgriff_laufweg_tippvon;
+
+  /// Tipp: Auch die Tür leuchtet, an der es endet
+  ///
+  /// In de, this message translates to:
+  /// **'Und da ging es hinaus.'**
+  String get handgriff_laufweg_tippnach;
+
+  /// No description provided for @auftakt_losgehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Losgehen'**
+  String get auftakt_losgehen;
+
+  /// No description provided for @auftakt_hinweis_taste.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte D oder → gedrückt, oder klick auf die Straße.'**
+  String get auftakt_hinweis_taste;
+
+  /// No description provided for @auftakt_hinweis_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte den Finger auf die Straße, um zu gehen.'**
+  String get auftakt_hinweis_finger;
+
+  /// No description provided for @auftakt_brief_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Brief öffnen'**
+  String get auftakt_brief_auf;
+
+  /// No description provided for @auftakt_brief_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Einstecken'**
+  String get auftakt_brief_weg;
+
+  /// No description provided for @auftakt_laeuten.
+  ///
+  /// In de, this message translates to:
+  /// **'Läuten'**
+  String get auftakt_laeuten;
+
+  /// No description provided for @auftakt_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal läuten'**
+  String get auftakt_nochmal;
+
+  /// No description provided for @auftakt_eintreten.
+  ///
+  /// In de, this message translates to:
+  /// **'Eintreten'**
+  String get auftakt_eintreten;
+
+  /// No description provided for @auftakt_ueberspringen.
+  ///
+  /// In de, this message translates to:
+  /// **'Überspringen'**
+  String get auftakt_ueberspringen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

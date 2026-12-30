@@ -1586,6 +1586,360 @@
    }
   }
  ],
+ "tage": [
+  {
+   "wann": "ostern-48",
+   "name": {
+    "de": "Rosenmontag",
+    "en": "Carnival Monday"
+   },
+   "spruch": {
+    "de": "Sechs Nasen abgegeben, alle rot. Keine passt.",
+    "en": "Six noses handed in, all red. None of them fits."
+   }
+  },
+  {
+   "wann": "ostern-2",
+   "name": {
+    "de": "Karfreitag",
+    "en": "Good Friday"
+   },
+   "spruch": {
+    "de": "Geschlossen. Klopfen Sie leise, dann bin ich da.",
+    "en": "Closed. Knock softly and I’ll be in."
+   }
+  },
+  {
+   "wann": "ostern",
+   "name": {
+    "de": "Ostersonntag",
+    "en": "Easter Sunday"
+   },
+   "spruch": {
+    "de": "Wer heute etwas versteckt, sagt mir bitte vorher, wo.",
+    "en": "If you are hiding anything today, please tell me where first."
+   }
+  },
+  {
+   "wann": "ostern+1",
+   "name": {
+    "de": "Ostermontag",
+    "en": "Easter Monday"
+   },
+   "spruch": {
+    "de": "Elf Eier nachgereicht. Das zwölfte suchen wir im August noch.",
+    "en": "Eleven eggs handed in late. We’ll still be looking for the twelfth in August."
+   }
+  },
+  {
+   "wann": "ostern+39",
+   "name": {
+    "de": "Himmelfahrt",
+    "en": "Ascension Day"
+   },
+   "spruch": {
+    "de": "Ein Ballon ist weg. Ich glaube, ich weiß, wohin.",
+    "en": "A balloon is missing. I think I know which way it went."
+   }
+  },
+  {
+   "wann": "ostern+50",
+   "name": {
+    "de": "Pfingstmontag",
+    "en": "Whit Monday"
+   },
+   "spruch": {
+    "de": "Alle sind im Grünen. Morgen kommen die Picknickdecken.",
+    "en": "Everybody is out on the grass. Tomorrow the picnic blankets come in."
+   }
+  },
+  {
+   "wann": "01-01",
+   "name": {
+    "de": "Neujahr",
+    "en": "New Year’s Day"
+   },
+   "spruch": {
+    "de": "Ein neues Jahr. Die alten Schirme gelten weiter.",
+    "en": "A new year. The old umbrellas remain valid."
+   }
+  },
+  {
+   "wann": "01-06",
+   "name": {
+    "de": "Drei Könige",
+    "en": "Three Kings"
+   },
+   "spruch": {
+    "de": "Drei Herren suchten einen Stern. So etwas führe ich nicht.",
+    "en": "Three gentlemen were looking for a star. I don’t stock those."
+   }
+  },
+  {
+   "wann": "02-02",
+   "name": {
+    "de": "Murmeltiertag",
+    "en": "Groundhog Day"
+   },
+   "spruch": {
+    "de": "Diesen Tag hatten wir schon. Ich habe in den Büchern nachgesehen.",
+    "en": "We have had this day before. I checked the books."
+   }
+  },
+  {
+   "wann": "02-10",
+   "name": {
+    "de": "Tag des Regenschirms",
+    "en": "Umbrella Day"
+   },
+   "spruch": {
+    "de": "Im Regal stehen einundvierzig. Heute bekommt jeder einen Namen.",
+    "en": "There are forty-one on the shelf. Today each of them gets a name."
+   }
+  },
+  {
+   "wann": "02-14",
+   "name": {
+    "de": "Valentinstag",
+    "en": "Valentine’s Day"
+   },
+   "spruch": {
+    "de": "Ein Herz wurde abgegeben. Aus Lebkuchen, einmal angebissen.",
+    "en": "A heart was handed in. Gingerbread, one bite missing."
+   }
+  },
+  {
+   "wann": "02-29",
+   "name": {
+    "de": "Schalttag",
+    "en": "Leap Day"
+   },
+   "spruch": {
+    "de": "Ein Tag, den niemand vermisst hat. Er lag trotzdem hier.",
+    "en": "A day nobody had missed. It was lying here all the same."
+   }
+  },
+  {
+   "wann": "03-20",
+   "name": {
+    "de": "Frühlingsanfang",
+    "en": "First Day of Spring"
+   },
+   "spruch": {
+    "de": "Ab heute weniger Handschuhe und mehr Sonnenbrillen.",
+    "en": "From today, fewer gloves and more sunglasses."
+   }
+  },
+  {
+   "wann": "sommerzeit",
+   "name": {
+    "de": "Uhr vorstellen",
+    "en": "Clocks Go Forward"
+   },
+   "spruch": {
+    "de": "Eine Stunde fehlt. Bisher hat sie niemand abgegeben.",
+    "en": "An hour is missing. So far nobody has handed it in."
+   }
+  },
+  {
+   "wann": "04-01",
+   "name": {
+    "de": "Erster April",
+    "en": "April Fools’ Day"
+   },
+   "spruch": {
+    "de": "Heute nehme ich keine Elefanten an. Auch keine kleinen.",
+    "en": "No elephants accepted today. Not even small ones."
+   }
+  },
+  {
+   "wann": "04-23",
+   "name": {
+    "de": "Tag des Buches",
+    "en": "Book Day"
+   },
+   "spruch": {
+    "de": "In jedem gefundenen Buch steckt ein Lesezeichen. Einmal war es eine Scheibe Käse.",
+    "en": "Every book that turns up has a bookmark in it. Once it was a slice of cheese."
+   }
+  },
+  {
+   "wann": "05-01",
+   "name": {
+    "de": "Erster Mai",
+    "en": "May Day"
+   },
+   "spruch": {
+    "de": "Heute ruht die Arbeit. Gestern Abend lag sie noch auf dem Stuhl.",
+    "en": "Work is resting today. Last night it was still lying on the chair."
+   }
+  },
+  {
+   "wann": "05-09",
+   "name": {
+    "de": "Tag der verlorenen Socke",
+    "en": "Lost Sock Day"
+   },
+   "spruch": {
+    "de": "Mein höchster Feiertag. Bitte erscheinen Sie einzeln.",
+    "en": "My most important holiday. Please come singly."
+   }
+  },
+  {
+   "wann": "06-21",
+   "name": {
+    "de": "Der längste Tag",
+    "en": "The Longest Day"
+   },
+   "spruch": {
+    "de": "So lange ist es sonst nie hell genug zum Suchen.",
+    "en": "It never stays light enough to search for longer than this."
+   }
+  },
+  {
+   "wann": "07-17",
+   "name": {
+    "de": "Tag der Hosentasche",
+    "en": "Pocket Day"
+   },
+   "spruch": {
+    "de": "Bitte einmal umstülpen. Was herausfällt, gehört meistens Ihnen.",
+    "en": "Please turn them out once. Whatever falls out is usually yours."
+   }
+  },
+  {
+   "wann": "08-08",
+   "name": {
+    "de": "Tag der Katze",
+    "en": "Cat Day"
+   },
+   "spruch": {
+    "de": "Abgegeben wurde keine. Vorbeigekommen sind neun.",
+    "en": "None were handed in. Nine dropped by."
+   }
+  },
+  {
+   "wann": "08-13",
+   "name": {
+    "de": "Tag der Linkshänder",
+    "en": "Left-Handers Day"
+   },
+   "spruch": {
+    "de": "Die Schere von Haken drei darf heute auf die andere Seite.",
+    "en": "The scissors from hook three may hang on the other side today."
+   }
+  },
+  {
+   "wann": "09-19",
+   "name": {
+    "de": "Tag der Piraten",
+    "en": "Pirate Day"
+   },
+   "spruch": {
+    "de": "Ein Herr mit Augenklappe vermisst eine Insel. Ich habe es notiert.",
+    "en": "A gentleman with an eyepatch is missing an island. I’ve made a note."
+   }
+  },
+  {
+   "wann": "09-23",
+   "name": {
+    "de": "Herbstanfang",
+    "en": "First Day of Autumn"
+   },
+   "spruch": {
+    "de": "Die Schirme sind wieder da, wo sie hingehören: überall.",
+    "en": "The umbrellas are back where they belong: everywhere."
+   }
+  },
+  {
+   "wann": "winterzeit",
+   "name": {
+    "de": "Uhr zurückstellen",
+    "en": "Clocks Go Back"
+   },
+   "spruch": {
+    "de": "Die Stunde vom März ist aufgetaucht. Abzuholen heute Nacht.",
+    "en": "The hour from March has turned up. Collect it tonight."
+   }
+  },
+  {
+   "wann": "10-31",
+   "name": {
+    "de": "Halloween",
+    "en": "Halloween"
+   },
+   "spruch": {
+    "de": "Ein Gespenst hat sein Laken vergessen. Es passt auf jedes Bett.",
+    "en": "A ghost left its sheet behind. It fits any bed."
+   }
+  },
+  {
+   "wann": "11-11",
+   "name": {
+    "de": "Martinstag",
+    "en": "St Martin’s Day"
+   },
+   "spruch": {
+    "de": "Ein halber Mantel ist eingetroffen. Die andere Hälfte trägt jemand.",
+    "en": "Half a coat has come in. Somebody is wearing the other half."
+   }
+  },
+  {
+   "wann": "12-06",
+   "name": {
+    "de": "Nikolaus",
+    "en": "St Nicholas’ Day"
+   },
+   "spruch": {
+    "de": "Vor der Tür stehen lauter einzelne Stiefel. Alle gefüllt.",
+    "en": "There are boots outside the door, all of them single, all of them full."
+   }
+  },
+  {
+   "wann": "12-24",
+   "name": {
+    "de": "Heiligabend",
+    "en": "Christmas Eve"
+   },
+   "spruch": {
+    "de": "Heute liegt ein Päckchen im Fach, auf dem mein Name steht.",
+    "en": "There is a parcel on the shelf today with my name on it."
+   }
+  },
+  {
+   "wann": "12-25",
+   "name": {
+    "de": "Erster Weihnachtstag",
+    "en": "Christmas Day"
+   },
+   "spruch": {
+    "de": "Heute ging nichts verloren. Es waren alle zu Hause.",
+    "en": "Nothing got lost today. Everybody was at home."
+   }
+  },
+  {
+   "wann": "12-26",
+   "name": {
+    "de": "Zweiter Weihnachtstag",
+    "en": "Boxing Day"
+   },
+   "spruch": {
+    "de": "Die ersten Geschenke werden abgegeben. Aus Versehen, sagen alle.",
+    "en": "The first presents are being handed in. By mistake, they all say."
+   }
+  },
+  {
+   "wann": "12-31",
+   "name": {
+    "de": "Silvester",
+    "en": "New Year’s Eve"
+   },
+   "spruch": {
+    "de": "Ein ganzes Jahr ist liegen geblieben. Ich hebe es auf.",
+    "en": "A whole year has been left behind. I’ll look after it."
+   }
+  }
+ ],
  "sprueche": [
   {
    "de": "Verloren wird rund um die Uhr. Gefunden auch.",

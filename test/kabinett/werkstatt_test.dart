@@ -25,6 +25,7 @@ import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
 import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
 import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
+import 'package:mordakte/handgriffe/laufweg_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
 import 'package:mordakte/handgriffe/kleiderstange_spiel.dart';
 import 'package:mordakte/handgriffe/tuchprobe_spiel.dart';
@@ -321,6 +322,25 @@ void main() {
       expect((szene['fragen']! as List).length, s.ziele.length);
       expect(s.baende.where((b) => b.titel.isNotEmpty).length, 6 * const [3, 4, 5, 5, 6][stufe - 1]);
       expect({for (final z in s.ziele) z.feld}.length, s.ziele.length);
+    }
+    for (final (stufe, saat, szene) in alle('laufweg')) {
+      final s = LaufwegSpiel(szene), grund = '$stufe $saat';
+      expect(s.tueren, hasLength(const [2, 3, 3, 4, 5][stufe - 1]), reason: grund);
+      expect([for (final x in s.tueren) for (final y in s.tueren) if (s.suche(x, y) != null) (x.nr, y.nr)], hasLength(1), reason: 'Es klingt nur von einer Tür zu einer anderen so. $grund');
+      final (a, _, hin, heim) = s.loesung!;
+      s.beginne(a);
+      for (final f in [...hin.skip(1), ...heim.skip(1)]) {
+        expect(s.geh(f), isNotNull, reason: grund);
+      }
+      expect(s.geschafft && s.fehler == 0, isTrue, reason: grund);
+      final t = LaufwegSpiel(szene);
+      for (var i = 0; i < 3; i++) {
+        t.tipp();
+      }
+      for (var i = 0; i < 900 && !t.fertig; i++) {
+        t.schritt(0.05, (_) {});
+      }
+      expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
     }
     for (final (stufe, saat, szene) in alle('hausordnung')) {
       final s = HausordnungSpiel(szene), grund = '$stufe $saat';

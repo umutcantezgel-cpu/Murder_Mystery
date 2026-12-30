@@ -23568,4 +23568,70 @@ class LEn extends L {
   @override
   String get ohr_koffer_fertig =>
       'Contents: one city, used. No commercial value.';
+
+  @override
+  String get handgriff_laufweg_auftrag =>
+      'Tap out the route that sounds like this.';
+
+  @override
+  String get handgriff_laufweg_hilfe =>
+      'Tap the receiver. That’s what it sounded like.';
+
+  @override
+  String get handgriff_laufweg_tuer =>
+      'Start at a door and drag the shoe across the floor.';
+
+  @override
+  String get handgriff_laufweg_kehrt =>
+      'This is where somebody stopped. Now for the way out.';
+
+  @override
+  String get handgriff_laufweg_erst => 'To the chalk circle first, then out.';
+
+  @override
+  String handgriff_laufweg_fehlt(String name) {
+    return 'That fits. But wouldn’t it sound just the same from “$name”?';
+  }
+
+  @override
+  String get handgriff_laufweg_gut => 'That’s exactly what it sounded like.';
+
+  @override
+  String handgriff_laufweg_anders(int hin, int her) {
+    return '$hin there, $her back. That sounds different.';
+  }
+
+  @override
+  String get handgriff_laufweg_tippvon => 'Start at the door that’s glowing.';
+
+  @override
+  String get handgriff_laufweg_tippnach => 'And that’s the way out.';
+
+  @override
+  String get auftakt_losgehen => 'Set off';
+
+  @override
+  String get auftakt_hinweis_taste => 'Hold D or →, or click on the street.';
+
+  @override
+  String get auftakt_hinweis_finger =>
+      'Hold your finger on the street to walk.';
+
+  @override
+  String get auftakt_brief_auf => 'Open the letter';
+
+  @override
+  String get auftakt_brief_weg => 'Put it away';
+
+  @override
+  String get auftakt_laeuten => 'Ring the bell';
+
+  @override
+  String get auftakt_nochmal => 'Ring once more';
+
+  @override
+  String get auftakt_eintreten => 'Go in';
+
+  @override
+  String get auftakt_ueberspringen => 'Skip';
 }

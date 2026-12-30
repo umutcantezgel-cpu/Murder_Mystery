@@ -67,8 +67,22 @@ def funde():
     return alle
 
 
+def tage():
+    """Feiertage und Kolbs eigene Tage. Wann genau, rechnet `Kalenderblaetter.besonders` aus."""
+    alle = []
+    for nr, z in enumerate((HIER / "tage.txt").read_text().splitlines(), 1):
+        if not z.strip() or z.startswith("#"):
+            continue
+        t, wo = [x.strip() for x in z.split("|")], f"tage.txt:{nr}"
+        if len(t) != 5 or not re.fullmatch(r"(0\d|1[0-2])-[0-3]\d|ostern([+-]\d+)?|sommerzeit|winterzeit", t[0]):
+            fehler.append(f"{wo}: Wann | Name | Name englisch | Spruch | Spruch englisch erwartet, da steht: {z}")
+            continue
+        alle.append({"wann": t[0], "name": paar(f"{t[1]} | {t[2]}", wo), "spruch": paar(f"{t[3]} | {t[4]}", wo)})
+    return alle
+
+
 def main():
-    d = {"format": 1, "funde": funde(), "sprueche": [paar(z, f"sprueche.txt:{n}") for n, z in enumerate((HIER / "sprueche.txt").read_text().splitlines(), 1) if z.strip() and not z.startswith("#")]}
+    d = {"format": 1, "funde": funde(), "tage": tage(), "sprueche": [paar(z, f"sprueche.txt:{n}") for n, z in enumerate((HIER / "sprueche.txt").read_text().splitlines(), 1) if z.strip() and not z.startswith("#")]}
     if fehler:
         print("\n".join(fehler))
         sys.exit(1)
@@ -80,7 +94,7 @@ def main():
         return
     ZIEL.parent.mkdir(exist_ok=True)
     ZIEL.write_text(text)
-    print(f"Kalender: {len(d['funde'])} Fundstücke, {len(d['sprueche'])} Sprüche")
+    print(f"Kalender: {len(d['funde'])} Fundstücke, {len(d['sprueche'])} Sprüche, {len(d['tage'])} besondere Tage")
 
 
 main()

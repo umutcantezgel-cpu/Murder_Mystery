@@ -1134,6 +1134,18 @@
    "was": "koffer",
    "farbe": "3F6B66"
   },
+  "laufweg": {
+   "name": [
+    "Mit dem Absatz",
+    "With the heel"
+   ],
+   "text": [
+    "Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.",
+    "A shoe in your hand, five doors and a route that has to sound just right."
+   ],
+   "was": "schuhabdruck",
+   "farbe": "6B5A3E"
+  },
   "hausordnung": {
    "name": [
     "Paragrafenreiten",
@@ -10377,6 +10389,130 @@
       ]
      ]
     }
+   ]
+  },
+  "laufweg": {
+   "titel": [
+    [
+     "Auf leisen Absätzen",
+     "On quiet heels"
+    ],
+    [
+     "Der Weg im Dunkeln",
+     "The way in the dark"
+    ],
+    [
+     "Barfuß war das nicht",
+     "That wasn’t barefoot"
+    ],
+    [
+     "Wer schlich zum Kuchen?",
+     "Who crept to the cake?"
+    ],
+    [
+     "Schritt für Schritt",
+     "Step by step"
+    ]
+   ],
+   "auftrag": [
+    "Klopf nach, was zu hören war.",
+    "Tap out what was heard."
+   ],
+   "hilfen": [
+    [
+     "Jeder Boden klingt anders. Auf Linoleum und auf den Fußmatten hört man nichts.",
+     "Every floor sounds different. On linoleum and on the doormats you hear nothing."
+    ],
+    [
+     "Fang im Kopf hinten an: Worauf klang der letzte Schritt vor der Pause?",
+     "Start at the end in your head: what did the last step before the pause sound like?"
+    ],
+    [
+     "Hinaus geht es nicht immer durch dieselbe Tür.",
+     "The way out isn’t always through the same door."
+    ]
+   ],
+   "start": [
+    [
+     "{A} lag wach, hat alles gehört und sofort angerufen. Tipp auf den Hörer.",
+     "{A} was lying awake, heard everything and rang at once. Tap the receiver."
+    ],
+    [
+     "{A} wohnt darunter. Nachts um drei ging oben jemand spazieren. Tipp auf den Hörer.",
+     "{A} lives downstairs. At three in the morning somebody went for a walk up here. Tap the receiver."
+    ],
+    [
+     "„Ich lausche nicht“, sagt {A} am Telefon. „Ich höre nur gut.“ Tipp auf den Hörer.",
+     "“I don’t eavesdrop,” says {A} on the telephone. “I just hear well.” Tap the receiver."
+    ],
+    [
+     "{A} hat mitgezählt und will jetzt recht behalten. Tipp auf den Hörer.",
+     "{A} kept count and now wants to be right. Tap the receiver."
+    ]
+   ],
+   "ende": [
+    [
+     "Es war {B}. {B} wollte nur nachsehen, ob der Pudding schon schläft.",
+     "It was {B}, who only wanted to see whether the pudding was asleep yet."
+    ],
+    [
+     "{B} gibt alles zu. Es ging um das letzte Stück Kuchen.",
+     "{B} admits everything. It was about the last piece of cake."
+    ],
+    [
+     "{A} ist zufrieden und legt auf. Zwei Minuten später klingelt es wieder.",
+     "{A} is satisfied and hangs up. Two minutes later the telephone rings again."
+    ],
+    [
+     "Das war {B}, in geborgten Schuhen. Die eigenen quietschen.",
+     "That was {B}, in borrowed shoes. The other pair squeaks."
+    ],
+    [
+     "{B} suchte nur die eigene Brille. Sie saß die ganze Zeit auf der Nase.",
+     "{B} was only looking for a pair of glasses. They were on that very nose the whole time."
+    ]
+   ],
+   "tueren": [
+    [
+     "Küche",
+     "Kitchen"
+    ],
+    [
+     "Garten",
+     "Garden"
+    ],
+    [
+     "Keller",
+     "Cellar"
+    ],
+    [
+     "Salon",
+     "Parlour"
+    ],
+    [
+     "Treppe",
+     "Stairs"
+    ],
+    [
+     "Bad",
+     "Bathroom"
+    ],
+    [
+     "Balkon",
+     "Balcony"
+    ],
+    [
+     "Flur",
+     "Hall"
+    ],
+    [
+     "Kammer",
+     "Pantry"
+    ],
+    [
+     "Werkstatt",
+     "Workshop"
+    ]
    ]
   },
   "hausordnung": {

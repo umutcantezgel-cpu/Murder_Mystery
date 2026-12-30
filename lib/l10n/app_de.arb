@@ -15653,5 +15653,67 @@
   "ohr_koffer_text": "Ida Kornfeld ist blind und lebt seit 1938 in Montevideo. Poldi soll ihr den Weg nach Hause aufnehmen, vom Westbahnhof bis zur Tür Nummer elf. Der Zoll will zu jedem Band einen Zettel. Den schreibst du.",
   "ohr_koffer_stand": "{n, plural, =0{Der Koffer ist noch leer} =1{Eine Station ist im Koffer} other{{n} Stationen sind im Koffer}}",
   "@ohr_koffer_stand": {"placeholders": {"n": {"type": "int"}}},
-  "ohr_koffer_fertig": "Inhalt: eine Stadt, gebraucht. Kein Handelswert."
+  "ohr_koffer_fertig": "Inhalt: eine Stadt, gebraucht. Kein Handelswert.",
+  "handgriff_laufweg_auftrag": "Klopf den Weg nach, der so klingt.",
+  "@handgriff_laufweg_auftrag": {
+    "description": "Auftrag: mit einem Schuh in der Hand über einen Boden klopfen"
+  },
+  "handgriff_laufweg_hilfe": "Tipp auf den Hörer. So hat es geklungen.",
+  "@handgriff_laufweg_hilfe": {
+    "description": "Anleitung: erst den Streifen mit den gehörten Schritten anhören"
+  },
+  "handgriff_laufweg_tuer": "Fang an einer Tür an und zieh den Schuh über den Boden.",
+  "@handgriff_laufweg_tuer": {
+    "description": "Der Weg muss an einer Tür beginnen"
+  },
+  "handgriff_laufweg_kehrt": "Hier blieb jemand stehen. Und jetzt hinaus.",
+  "@handgriff_laufweg_kehrt": {
+    "description": "Der Schuh ist am Kreidekreis angekommen"
+  },
+  "handgriff_laufweg_erst": "Erst zum Kreidekreis, dann hinaus.",
+  "@handgriff_laufweg_erst": {
+    "description": "Man will durch eine Tür hinaus, bevor man am Ziel war"
+  },
+  "handgriff_laufweg_fehlt": "Das passt. Aber klingt es von „{name}“ aus nicht genauso?",
+  "@handgriff_laufweg_fehlt": {
+    "description": "Der Weg passt, eine andere Tür muss noch ausgeschlossen werden",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_laufweg_gut": "Genau so hat es geklungen.",
+  "@handgriff_laufweg_gut": {
+    "description": "Der Weg klingt wie der gehörte"
+  },
+  "handgriff_laufweg_anders": "Hin {hin}, zurück {her}. Das klingt anders.",
+  "@handgriff_laufweg_anders": {
+    "description": "Zahl der hörbaren Schritte zum Ziel und wieder hinaus, der Weg passt nicht",
+    "placeholders": {
+      "hin": {
+        "type": "int"
+      },
+      "her": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_laufweg_tippvon": "Fang an der Tür an, die leuchtet.",
+  "@handgriff_laufweg_tippvon": {
+    "description": "Tipp: Die Tür leuchtet, an der es losgeht"
+  },
+  "handgriff_laufweg_tippnach": "Und da ging es hinaus.",
+  "@handgriff_laufweg_tippnach": {
+    "description": "Tipp: Auch die Tür leuchtet, an der es endet"
+  },
+  "auftakt_losgehen": "Losgehen",
+  "auftakt_hinweis_taste": "Halte D oder → gedrückt, oder klick auf die Straße.",
+  "auftakt_hinweis_finger": "Halte den Finger auf die Straße, um zu gehen.",
+  "auftakt_brief_auf": "Den Brief öffnen",
+  "auftakt_brief_weg": "Einstecken",
+  "auftakt_laeuten": "Läuten",
+  "auftakt_nochmal": "Noch einmal läuten",
+  "auftakt_eintreten": "Eintreten",
+  "auftakt_ueberspringen": "Überspringen"
 }

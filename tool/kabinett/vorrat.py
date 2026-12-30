@@ -104,6 +104,7 @@ FAECHER = {
     'kantenprobe': (['Schere oder Hand?', 'Scissors or hands?'], ['Schneide, reiß und falte selbst, bis deine Kante aussieht wie die alte.', 'Cut, tear and fold for yourself until your edge looks like the old one.'], 'schere', '3F6B57'),
     'kastanien': (['Kastanienleute', 'Chestnut people'], ['Stups sie an, leuchte ihnen ins Gesicht, läute an der Tür. Von wem ist hier die Rede?', 'Nudge them, shine a light in their faces, ring the bell. Who is it all about?'], 'glocke', '6B4A2E'),
     'tuchprobe': (['Mit geschlossenen Augen', 'With eyes closed'], ['Zieh Tücher ganz langsam über eine Hand. Welches war es, damals im Dunkeln?', 'Draw cloths very slowly across a hand. Which one was it, back there in the dark?'], 'koffer', '3F6B66'),
+    'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
     'hausordnung': (['Paragrafenreiten', 'By the book'], ['Es steht alles in der Hausordnung. Du musst nur beweisen, dass es gerade gilt.', 'It’s all in the house rules. You only have to prove that they apply right now.'], 'stempel', '3F5A4A'),
     'handyfoto': (['Zwei Sekunden', 'Two seconds'], ['Ein Foto, das sich bewegt. Spul vor und zurück und kreis ein, was seltsam ist.', 'A picture that moves. Wind it back and forth and circle whatever is odd.'], 'handy', '2F5A58'),
     'kleiderstange': (['Leere Bügel', 'Empty hangers'], ['Schieb die Bügel auseinander und lies die Notizen. Ein Kostüm steht nicht auf der Quittung.', 'Push the hangers apart and read the notes. One costume isn’t on the receipt.'], 'handschuh', '4A5F5C'),
@@ -974,6 +975,15 @@ AUFGABEN['buecherwand'] = dict(
             [['Donner für Schreckhafte', 'Thunder for the Timid'], ['Such das Buch, das man leise aufschlagen sollte.', 'Find the book you should open quietly.'], ['Du schlägst es leise auf. Es hilft nicht.', 'You open it quietly. It doesn’t help.']],
         ]),
     ],
+)
+
+AUFGABEN['laufweg'] = dict(
+    titel=[['Auf leisen Absätzen', 'On quiet heels'], ['Der Weg im Dunkeln', 'The way in the dark'], ['Barfuß war das nicht', 'That wasn’t barefoot'], ['Wer schlich zum Kuchen?', 'Who crept to the cake?'], ['Schritt für Schritt', 'Step by step']],
+    auftrag=['Klopf nach, was zu hören war.', 'Tap out what was heard.'],
+    hilfen=[['Jeder Boden klingt anders. Auf Linoleum und auf den Fußmatten hört man nichts.', 'Every floor sounds different. On linoleum and on the doormats you hear nothing.'], ['Fang im Kopf hinten an: Worauf klang der letzte Schritt vor der Pause?', 'Start at the end in your head: what did the last step before the pause sound like?'], ['Hinaus geht es nicht immer durch dieselbe Tür.', 'The way out isn’t always through the same door.']],
+    start=[['{A} lag wach, hat alles gehört und sofort angerufen. Tipp auf den Hörer.', '{A} was lying awake, heard everything and rang at once. Tap the receiver.'], ['{A} wohnt darunter. Nachts um drei ging oben jemand spazieren. Tipp auf den Hörer.', '{A} lives downstairs. At three in the morning somebody went for a walk up here. Tap the receiver.'], ['„Ich lausche nicht“, sagt {A} am Telefon. „Ich höre nur gut.“ Tipp auf den Hörer.', '“I don’t eavesdrop,” says {A} on the telephone. “I just hear well.” Tap the receiver.'], ['{A} hat mitgezählt und will jetzt recht behalten. Tipp auf den Hörer.', '{A} kept count and now wants to be right. Tap the receiver.']],
+    ende=[['Es war {B}. {B} wollte nur nachsehen, ob der Pudding schon schläft.', 'It was {B}, who only wanted to see whether the pudding was asleep yet.'], ['{B} gibt alles zu. Es ging um das letzte Stück Kuchen.', '{B} admits everything. It was about the last piece of cake.'], ['{A} ist zufrieden und legt auf. Zwei Minuten später klingelt es wieder.', '{A} is satisfied and hangs up. Two minutes later the telephone rings again.'], ['Das war {B}, in geborgten Schuhen. Die eigenen quietschen.', 'That was {B}, in borrowed shoes. The other pair squeaks.'], ['{B} suchte nur die eigene Brille. Sie saß die ganze Zeit auf der Nase.', '{B} was only looking for a pair of glasses. They were on that very nose the whole time.']],
+    tueren=[['Küche', 'Kitchen'], ['Garten', 'Garden'], ['Keller', 'Cellar'], ['Salon', 'Parlour'], ['Treppe', 'Stairs'], ['Bad', 'Bathroom'], ['Balkon', 'Balcony'], ['Flur', 'Hall'], ['Kammer', 'Pantry'], ['Werkstatt', 'Workshop']],
 )
 
 AUFGABEN['hausordnung'] = dict(

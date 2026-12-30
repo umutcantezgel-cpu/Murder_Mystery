@@ -752,6 +752,15 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene.setdefault(t.typ, []).append(zusammen(d, zeilen))
             continue
+        if t.typ in ('anfang', 'tuer', 'weg', 'fehlt') and szene['handgriff'] == 'laufweg':
+            # `+tuer nr=1` mit `# ` und dem Schild, `+weg von=1 nach=1 klang=pp|pp` mit dem, was man zu diesem Weg denkt.
+            if t.typ == 'tuer':
+                szene.setdefault('tueren', []).append({'nr': int(t.werte['nr']), 'name': titel(t)})
+            elif t.typ == 'weg':
+                szene.setdefault('wege', []).append({'von': int(t.werte['von']), 'nach': int(t.werte['nach'])} | ({'klang': t.werte['klang']} if 'klang' in t.werte else {}) | {'text': zusammen(d, zeilen)})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1382,6 +1391,12 @@ def handgriff(d, b, felder, kapitel):
                 raise Fehler(f'Zeile {b.nr}: Paragraf {r["nr"]}: unbekanntes `ding`, eine Bedingung, die man im `zimmer` nicht sieht, oder nicht zu jeder eine Frage')
         if not 3 <= len(x) <= 10 or len({r['nr'] for r in x}) != len(x):
             raise Fehler(f'Zeile {b.nr}: `hausordnung` braucht drei bis zehn `+regel` mit verschiedenen Nummern')
+    if szene['handgriff'] == 'laufweg':
+        x, t = szene['boden'], [y['nr'] for y in szene.get('tueren', [])]
+        if len({len(z) for z in x}) != 1 or not re.fullmatch(r'[ptsdwg.SFKTLCP0-9]+', ''.join(x)) or sorted(t) != sorted(int(z) for z in ''.join(x) if z.isdigit()) or t != list(range(1, len(t) + 1)):
+            raise Fehler(f'Zeile {b.nr}: `boden` braucht gleich lange Zeilen aus bekannten Zeichen, und zu jeder Ziffer eine `+tuer`, von 1 an')
+        if any(z.isdigit() for y in x[1:-1] for z in y) or not re.fullmatch(r'[ptsdwg.]*\|[ptsdwg.]*', szene['gehoert']) or x[szene['ziel'][1]][szene['ziel'][0]] not in 'ptsdwg.':
+            raise Fehler(f'Zeile {b.nr}: Türen liegen in der ersten oder letzten Zeile, `gehoert` hat genau eine Pause `|`, und am `ziel` steht nichts')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':

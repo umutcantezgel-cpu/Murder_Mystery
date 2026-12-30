@@ -61,6 +61,12 @@ const kabinett = {
   kabinett: { stempel: Object.fromEntries(Object.entries(raetsel).flatMap(([k, liste]) => liste.map((r) => `${k}.${r[0]}`)).filter((_, i) => i % 5 < 3).map((k, i) => [k, 1 + (i % 3)])), frisch: { lampen: [14, 11, 4], sterne: [5, 4, 2], tresor: [13, 9, 4], funk: [4, 3, 2] }, tage: {} },
 };
 
+// „Die Elstern“: Vier Kapitel sind geschafft, der nächste Auftrag beginnt in Istanbul.
+const elstern = { gefasst: 14, entwischt: 3, km: 31480, gelesen: 99, kapitel: [3, 3, 2, 3, 2, 3, 3, 3, 1, 2, 3, 3], kartei: [16, 4, 0, 11, 1, 21, 14, 15, 8, 9, 5, 2], beute: ['paris', 'koeln', 'wien', 'london', 'amsterdam', 'muenchen', 'kopenhagen', 'hamburg', 'rom', 'bergen', 'prag', 'lissabon'] };
+// Der Abreißkalender: Das Blatt von heute ist ab, das Fundstück auf der Rückseite gehört noch niemandem.
+const heute = new Date().toLocaleDateString('sv');
+const kalender = { blaetter: 9, zuletzt: heute, gesehen: heute, antworten: Object.fromEntries(Array.from({ length: 8 }, (_, i) => [i, 0])), richtig: [0, 1, 3, 4, 6, 7] };
+
 /// [name, Adresse, Wartezeit, Tasten, Pausen und Klicks [x, y], gespeicherter Stand]
 const ansichten = [
   ['01-karte-ravensmoor', abend('ravensmoor', 'entscheidungen'), 22000, karte],
@@ -113,6 +119,8 @@ const ansichten = [
   ['41-maulwurf', '#/maulwurf', 14000, [[337, 1005], 3500, ...Array(5).fill([[337, 1005], 1700, [1240, 560, { delay: 1100 }], 700, [337, 1005], 2000]).flat(), [1465, 914], 600, [780, 914], 1500], fertig],
   ['42-stammrunde', '#/stammrunde', 16000, [], { ...fertig, stammrunde: await stammrunde() }],
   ['43-karte-zartbitter', abend('zartbitter', 'entscheidungen'), 24000, karte],
+  ['44-elstern', '#/elstern', 14000, ['e', 3500, 'e', 5000], { ...fertig, elstern }],
+  ['45-abreisskalender', '#/heute', 14000, [], { ...fertig, kalender }],
   // Vorgespräch überspringen, das erste Blatt aufs Pult, dann spielt das Walzenklavier von selbst.
   ['38-stummfilm', '#/stummfilm?los=1', 14000, [[1748, 1018], 3500, '1', 24000], { ...fertig, stummfilm: { selbst: true, filme: 1 } }],
 ];

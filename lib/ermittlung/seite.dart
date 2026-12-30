@@ -14,6 +14,7 @@ import '../game/schleich_plan.dart';
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../geschichte/abzeichen.dart';
+import '../geschichte/auftakt/auftakt.dart';
 import '../geschichte/kartei.dart';
 import '../geschichte/wege.dart';
 import '../geschichte/nachtradio.dart';
@@ -95,6 +96,17 @@ class _LadenState extends State<_Laden> {
 
   void _raus() => context.go(Routes.detektei);
 
+  /// Der Auftakt zum Selberspielen läuft vor dem allerersten Kapitel. Er hat den Vorspann dann schon erzählt.
+  late bool _auftakt = widget.runde == null && context.read<MetaStore>().ermittlungsStand(widget.kapitel) == null;
+  bool _erzaehlt = false;
+
+  Widget _inhalt(GeladenesKapitel g) => _auftakt && Auftakt.passt(context, g.kapitel)
+      ? Auftakt(kapitel: g.kapitel, look: detektivAussehen(context.read<MetaStore>()), onRaus: _raus, onFertig: () => setState(() {
+          _auftakt = false;
+          _erzaehlt = true;
+        }))
+      : _Spiel(g, runde: widget.runde, erzaehlt: _erzaehlt);
+
   static Widget _kulisse(Kapitel k, Widget child) {
     final (:akte, :bild) = titelkulisse(k);
     return MKulisse(akte: akte, bild: bild, child: child);
@@ -108,7 +120,7 @@ class _LadenState extends State<_Laden> {
       body: FutureBuilder(
         future: _geladen,
         builder: (context, snap) => switch (snap.data) {
-          final g? => AkteThema(akte: kulisseZu(g.kapitel), child: _kulisse(g.kapitel, _Spiel(g, runde: widget.runde))),
+          final g? => AkteThema(akte: kulisseZu(g.kapitel), child: _kulisse(g.kapitel, _inhalt(g))),
           null => MZurueck(
             onZurueck: _raus,
             child: Wartebild(onZurueck: _raus, nochmal: snap.hasError && snap.connectionState == ConnectionState.done ? () => setState(() { _geladen = _lade(); }) : null),
@@ -126,8 +138,11 @@ typedef _Szene = ({String? titel, String? marke, List<Zeile> zeilen, List<Fakt> 
 typedef _Mitgehoert = ({Mitspieler von, GelesenSzene szene, String titel, List<Fakt> neu});
 
 class _Spiel extends StatefulWidget {
-  const _Spiel(this.geladen, {this.runde});
+  const _Spiel(this.geladen, {this.runde, this.erzaehlt = false});
   final GeladenesKapitel geladen;
+
+  /// Den Vorspann hat schon der [Auftakt] erzählt.
+  final bool erzaehlt;
 
   /// Wer das Kapitel mitspielt; `null`, wenn man allein ermittelt.
   final Ermittlungsrunde? runde;
@@ -253,7 +268,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     setState(() => _titelbild = false);
     void vorspann() {
       _karte.trittEin();
-      _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
+      _zeige((zeilen: widget.erzaehlt ? const [] : _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
     }
     final lief = _rueckblick(danach: () {
       _schliesse();

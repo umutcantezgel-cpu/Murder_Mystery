@@ -55,6 +55,8 @@ const Map<String, Klangbild> spielKlang = {
   '/stammrunde': Klangbild(musik: 'spiel_stammrunde', zweispurig: true, pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
   // Morgens an der Bürowand; ein eigenes Stück kommt noch.
   '/heute': Klangbild(musik: 'spiel_kalender', pegel: 0.42, pausen: true, wechsel: ['spiel_buero'], atmosphaere: 'atmo_buero'),
+  // Der Weg durch den Regen vor dem ersten Kapitel.
+  auftaktImRegen: Klangbild(musik: 'geschichte', pegel: 0.5, atmosphaere: 'atmo_altstadt_regen'),
   '/kasse': Klangbild(musik: 'spiel_kasse', pegel: 0.6, atmosphaere: null),
   // Einlass und Gespräche; sobald der Film läuft, spielt nur noch, wer am Klavier sitzt.
   '/stummfilm': Klangbild(musik: 'spiel_kino', pegel: 0.5, atmosphaere: null),
@@ -65,6 +67,9 @@ const bunteAnsage = 'bunterabend:ansage';
 
 /// Hinter dem Vorhang, wo jemand allein durch das Theater schleicht und am Ende alle reden.
 const bunteKulisse = 'bunterabend:kulisse';
+
+/// Der Auftakt der großen Geschichte: allein im Regen, mit einem Karton im Arm.
+const auftaktImRegen = 'auftakt:regen';
 
 /// Im Haus Unruh, solange die Uhr läuft: ganz leise, denn alle müssen reden. Wie weit die Zeit
 /// drängt, sagt [Musikregie.spieldruck].
