@@ -76,9 +76,18 @@ class _NachtSeiteState extends State<NachtSeite> {
 
   Fahrt _neu() => Fahrt(widget.buch.stadt, widget.nacht)..addListener(_hoere);
 
+  /// Von der Karte zum Peilrad und zurück: Beide brauchen alle Pfeile für sich.
+  bool _hinueber(FocusNode k) {
+    if (k.context == null) return false;
+    FokusRahmen.waehle(k);
+    return true;
+  }
+
   @override
   void initState() {
     super.initState();
+    MFokus.beiZurueck(_karte, () => _hinueber(_rad));
+    MFokus.beiZurueck(_rad, () => _hinueber(_karte));
     if (_n.szene('vor').isEmpty) {
       _teil = _Teil.fahrt;
       WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _losfahren() : null);
@@ -388,7 +397,7 @@ class _NachtSeiteState extends State<NachtSeite> {
       case LogicalKeyboardKey.pageDown || LogicalKeyboardKey.keyD || LogicalKeyboardKey.keyE:
         _f.dreh(e is KeyRepeatEvent ? 2 : 1);
       case LogicalKeyboardKey.keyL when e is KeyDownEvent:
-        FokusRahmen.waehle(_rad.hasPrimaryFocus ? _karte : _rad);
+        _hinueber(_rad.hasPrimaryFocus ? _karte : _rad);
       case LogicalKeyboardKey.keyN when e is KeyDownEvent:
         _tipp();
       case LogicalKeyboardKey.space when e is KeyDownEvent && _karte.hasPrimaryFocus:

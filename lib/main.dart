@@ -22,9 +22,12 @@ import 'klang/regie.dart';
 import 'detektei/detektei_seite.dart';
 import 'detektei/name_dialog.dart';
 import 'karten/katalog_laden.dart';
+import 'geraet/fernseher.dart';
+import 'geraet/steuerung.dart';
 import 'geraet/stimmlager.dart';
 import 'geschichte/ankunft/ankunft.dart';
 import 'geschichte/auftakt/auftakt.dart';
+import 'grosse_buehne/wach.dart';
 import 'meta/meta_store.dart';
 import 'session/scenario_repository.dart';
 import 'stil/kino.dart' show Kulissenbild;
@@ -45,9 +48,14 @@ Future<void> main() async {
   unawaited(Klang.instanz.starten());
   Musikregie.instanz.beginnen();
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
+  await Fernseher.starten();
+  Steuerung.starten();
+  BuehneWach.starten();
+  // Der Chip im Fernseher ist schwächer als der im Handy.
+  if (Fernseher.ist) Schonung.an = true;
   final anzeige = Rechner.instanz.starten();
   // Telefone hochkant (alle Bildschirme sind dafür gestaltet), Tablets frei.
-  if (!kIsWeb && !Rechner.aktiv) {
+  if (!kIsWeb && !Rechner.aktiv && !Fernseher.ist) {
     final ansicht = WidgetsBinding.instance.platformDispatcher.views.first;
     final kurz = ansicht.physicalSize.shortestSide / ansicht.devicePixelRatio;
     if (kurz < 600) unawaited(SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]));
@@ -83,6 +91,8 @@ Future<void> main() async {
   if (autoplay != null && await app.startAutoplay(autoplay, speed: speed)) initial = Routes.game;
   // Am Rechner beginnt das Spiel mit dem Titelbild, am Handy und im Browser gleich in der Detektei.
   if (initial == Routes.start && Rechner.aktiv) initial = Routes.titel;
+  // Am Fernseher sind alle da: Er beginnt als Bühne, und die Handys spielen mit.
+  if (initial == Routes.start && Fernseher.ist) initial = Routes.grosseBuehne;
   // Im Browser steht das Bild: Die Fahrt zeichnete dort ohne Pause die ganze Seite neu.
   Kulissenbild.fahrt = !Schonung.an;
   Auftakt.an = true;

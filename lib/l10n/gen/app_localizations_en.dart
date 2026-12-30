@@ -29203,4 +29203,47 @@ class LEn extends L {
 
   @override
   String get vog_fertig_heute => 'Done for today';
+
+  @override
+  String get saal_ohne_handys => 'Play without phones';
+
+  @override
+  String get saal_tv_1 =>
+      'Press OK on “Set up the stage”. A square to scan will appear here.';
+
+  @override
+  String get fernseher_abholen => 'Take it to your phone';
+
+  @override
+  String get fernseher_abholen_text =>
+      'Point your phone camera at the square. You can send it on from there.';
+
+  @override
+  String get fernseher_qr => 'Square to scan with your phone';
+
+  @override
+  String get taste_ok_halten => 'Hold OK';
+
+  @override
+  String get welt_hilfe_laufen_fern => 'Walk with the arrows on your remote.';
+
+  @override
+  String get buero_hilfe_fern =>
+      'OK picks up a piece of furniture and puts it down. Hold OK to reach the drawer. Back returns you to the room.';
+
+  @override
+  String get saal_abbauen => 'Take down the stage?';
+
+  @override
+  String get saal_abbauen_alle =>
+      'That ends the evening on the phones as well.';
+
+  @override
+  String get saal_abbauen_weiter => 'The phones carry on without the stage.';
+
+  @override
+  String get saal_abbauen_ja => 'Take it down';
+
+  @override
+  String get saal_abbauen_nein => 'Keep it up';
 }

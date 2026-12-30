@@ -76,6 +76,16 @@ abstract final class MFokus {
 
   /// Gehören die Tasten gerade der Szene?
   static bool inSzene(FocusNode k) => _szenen[k] ?? false;
+  static bool get szeneVorn => switch (FocusManager.instance.primaryFocus) { final k? => inSzene(k), null => false };
+
+  static final _zurueck = Expando<bool Function()>('Zurück der Fernbedienung');
+
+  /// Solange die Tasten [k] gehören, fragt die Zurück-Taste der Fernbedienung zuerst [tu]. Damit kommt man aus einer Fläche,
+  /// die alle Pfeile braucht, zu den Knöpfen daneben. Gibt es dort nichts, meldet [tu] `false`.
+  static void beiZurueck(FocusNode k, bool Function() tu) => _zurueck[k] = tu;
+
+  /// Hat eine Fläche um [k] die Zurück-Taste gebraucht?
+  static bool zurueckIn(FocusNode k) => [k, ...k.ancestors].any((x) => _zurueck[x]?.call() ?? false);
 
   /// Ist das ein freier Hauptknopf?
   static bool istHaupt(FocusNode k) => switch (_art(k)) {

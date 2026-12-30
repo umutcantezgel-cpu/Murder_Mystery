@@ -13,6 +13,7 @@ import '../detektei/filmplakat.dart' show Filmtitel;
 import '../detektei/programm.dart';
 import '../detektei/schreibtisch.dart' show GanzeWorte;
 import '../ermittlung/bausteine.dart' show ZuKnopf;
+import '../geraet/fernseher.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -529,7 +530,7 @@ class _Fragen extends StatelessWidget {
       },
     );
 
-    final geraete = wunsch.leute == 1
+    final geraete = wunsch.leute == 1 || Fernseher.ist
         ? null
         : Wrap(
             spacing: 8,

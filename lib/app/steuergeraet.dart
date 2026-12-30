@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../stil/eingabe.dart';
 import '../stil/fokus_rahmen.dart';
+import '../stil/widgets/m_fokus_fang.dart';
 import 'schreibmaschine.dart';
 
 /// Der Controller am Rechner. Das Fenster (`windows/`, `linux/`, `macos/`) meldet
@@ -20,6 +21,8 @@ import 'schreibmaschine.dart';
 /// | Start | Pause | Pause des Abends, sonst zurück |
 /// | X, Y | L, N | Liste und Notizbuch auf der Karte |
 /// | rechter Stick, LB, RB | Bild auf und ab | lesen |
+///
+/// Die Fernbedienung am Fernseher hat nur Kreuz, OK (A) und Zurück (B). In einer Szene ist OK gehalten das X.
 ///
 /// In einem Textfeld öffnet A die [Schreibmaschine]. Solange sie steht, bekommt sie alle Knöpfe.
 ///
@@ -53,10 +56,11 @@ class Steuergeraet {
   static const _an = 16000, _aus = 10000;
 
   final _gedrueckt = <int>{};
-  Timer? _wiederholung;
+  Timer? _wiederholung, _halten;
   bool _horcht = false;
 
-  /// Meldung des Fensters: verbunden, Tasten, linker Stick x y, rechter Stick x y.
+  /// Meldung des Fensters: verbunden, Tasten, linker Stick x y, rechter Stick x y. Am Fernseher folgt eine 1, wenn es die
+  /// Fernbedienung war.
   void empfange(List<int> w) {
     if (w.length < 6) return;
     _horche();
@@ -82,11 +86,17 @@ class Steuergeraet {
       if (knopf(9) || stick(ry, _seiteRunter)) soll.add(_seiteRunter);
     }
     if (soll.isNotEmpty) {
+      Eingabe.fernbedienung.value = w.length > 6 && w[6] == 1;
       Eingabe.pad.value = true;
       FokusRahmen.zeigen();
     }
     for (final t in _gedrueckt.difference(soll)) {
       _gedrueckt.remove(t);
+      if (t == _eingabe && _halten != null) {
+        _halten!.cancel();
+        _halten = null;
+        _sende(ui.KeyEventType.down, t);
+      }
       _sende(ui.KeyEventType.up, t);
     }
     var neu = false;
@@ -115,6 +125,16 @@ class Steuergeraet {
     if (!m.offen) {
       // Im Textfeld holt A die Schreibmaschine.
       if (taste == _eingabe && art == ui.KeyEventType.down && m.oeffne()) return;
+      // Die Fernbedienung hat kein X: In einer Szene hält man dafür OK gedrückt. Ob es ein Druck war, zeigt erst das Loslassen.
+      if (taste == _eingabe && Eingabe.fernbedienung.value && MFokus.szeneVorn) {
+        _halten?.cancel();
+        _halten = Timer(const Duration(milliseconds: 420), () {
+          _halten = null;
+          _sende(ui.KeyEventType.down, _liste);
+          _sende(ui.KeyEventType.up, _liste);
+        });
+        return;
+      }
       return _sende(art, taste);
     }
     switch (taste) {

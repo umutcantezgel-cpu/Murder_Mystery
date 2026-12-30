@@ -47185,6 +47185,84 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Fertig für heute'**
   String get vog_fertig_heute;
+
+  /// No description provided for @saal_ohne_handys.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Handys spielen'**
+  String get saal_ohne_handys;
+
+  /// No description provided for @saal_tv_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Drück OK auf „Bühne aufbauen“. Dann erscheint hier ein Quadrat zum Scannen.'**
+  String get saal_tv_1;
+
+  /// No description provided for @fernseher_abholen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hol es dir aufs Handy'**
+  String get fernseher_abholen;
+
+  /// No description provided for @fernseher_abholen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Halt die Handykamera auf das Quadrat. Von dort kannst du es weiterschicken.'**
+  String get fernseher_abholen_text;
+
+  /// No description provided for @fernseher_qr.
+  ///
+  /// In de, this message translates to:
+  /// **'Quadrat zum Scannen mit dem Handy'**
+  String get fernseher_qr;
+
+  /// No description provided for @taste_ok_halten.
+  ///
+  /// In de, this message translates to:
+  /// **'OK halten'**
+  String get taste_ok_halten;
+
+  /// No description provided for @welt_hilfe_laufen_fern.
+  ///
+  /// In de, this message translates to:
+  /// **'Lauf mit den Pfeilen auf der Fernbedienung.'**
+  String get welt_hilfe_laufen_fern;
+
+  /// No description provided for @buero_hilfe_fern.
+  ///
+  /// In de, this message translates to:
+  /// **'OK nimmt ein Möbel und stellt es ab. Halt OK gedrückt, dann geht es in die Schublade. Zurück führt wieder ins Zimmer.'**
+  String get buero_hilfe_fern;
+
+  /// No description provided for @saal_abbauen.
+  ///
+  /// In de, this message translates to:
+  /// **'Bühne abbauen?'**
+  String get saal_abbauen;
+
+  /// No description provided for @saal_abbauen_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Dann ist auch auf den Handys Schluss.'**
+  String get saal_abbauen_alle;
+
+  /// No description provided for @saal_abbauen_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den Handys geht es ohne die Bühne weiter.'**
+  String get saal_abbauen_weiter;
+
+  /// No description provided for @saal_abbauen_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Abbauen'**
+  String get saal_abbauen_ja;
+
+  /// No description provided for @saal_abbauen_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Stehen lassen'**
+  String get saal_abbauen_nein;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

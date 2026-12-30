@@ -4,11 +4,22 @@
     <!-- Beide für die Zeitung (Zeitung.kt): Gefragt wird erst, wenn jemand das Anklopfen einschaltet. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Läuft auch auf Fernsehern (Android TV, Google TV): bedient mit der Fernbedienung oder einem Controller. Nichts, was
+         ein Fernseher nicht hat, ist Voraussetzung (developer.android.com/training/tv/get-started/hardware). -->
+    <uses-feature android:name="android.software.leanback" android:required="false"/>
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+    <uses-feature android:name="android.hardware.faketouch" android:required="false"/>
+    <uses-feature android:name="android.hardware.gamepad" android:required="false"/>
+    <uses-feature android:name="android.hardware.screen.portrait" android:required="false"/>
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false"/>
+    <uses-feature android:name="android.hardware.wifi" android:required="false"/>
     <application
         android:label="Mordakte"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:appCategory="game"
+        android:isGame="true"
+        android:banner="@mipmap/banner"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/daten_uebertragen"
         android:fullBackupContent="@xml/sicherung"
@@ -35,6 +46,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
             </intent-filter>
             <!-- mordakte://app/beitreten?raum=… aus dem Browser und vom App-Symbol (lib/geraet/schnellstart.dart). -->
             <intent-filter>

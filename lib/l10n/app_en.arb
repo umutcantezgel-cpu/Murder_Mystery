@@ -9725,5 +9725,18 @@
   "saal_maul_liest": "Only {name} can see on the phone what it says. Do ask about it afterwards. Whether the answer is true is another matter.",
   "saal_maul_anklage": "Talk it over, then everybody picks {zahl} names on their phone. The names chosen most often count.",
   "saal_maul_lesen": "Who gets to look at it?",
-  "vog_fertig_heute": "Done for today"
+  "vog_fertig_heute": "Done for today",
+  "saal_ohne_handys": "Play without phones",
+  "saal_tv_1": "Press OK on “Set up the stage”. A square to scan will appear here.",
+  "fernseher_abholen": "Take it to your phone",
+  "fernseher_abholen_text": "Point your phone camera at the square. You can send it on from there.",
+  "fernseher_qr": "Square to scan with your phone",
+  "taste_ok_halten": "Hold OK",
+  "welt_hilfe_laufen_fern": "Walk with the arrows on your remote.",
+  "buero_hilfe_fern": "OK picks up a piece of furniture and puts it down. Hold OK to reach the drawer. Back returns you to the room.",
+  "saal_abbauen": "Take down the stage?",
+  "saal_abbauen_alle": "That ends the evening on the phones as well.",
+  "saal_abbauen_weiter": "The phones carry on without the stage.",
+  "saal_abbauen_ja": "Take it down",
+  "saal_abbauen_nein": "Keep it up"
 }
