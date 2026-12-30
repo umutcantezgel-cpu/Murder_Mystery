@@ -17,7 +17,7 @@ import '../sitzung.dart';
 /// Die Karte ändert nichts am Fall.
 abstract class HausKarte extends WeltSzene
     with NebenbeiSzene, MoebelgriffeSzene, TiereSzene
-    implements GefuehrteSzene, SzenenSpiel, SzenenSpurensuche, SzenenGetuschel {
+    implements GefuehrteSzene, SzenenSpiel, SzenenGetuschel {
   HausKarte(this.sitzung, {super.klasse}) : super(sitzung.daten, SitzungsKartenQuelle(sitzung)) {
     besiedle(daten.szenario, samen: fnv32(daten.szenario.id), nachts: true);
   }

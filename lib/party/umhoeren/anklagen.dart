@@ -147,7 +147,8 @@ class AnklageKarte extends HausKarte {
   @override
   Map<String, ZielArt> get wahl => eingabeGesperrt ? const {} : {for (final p in _vorn.keys) daten.npcKennung[p]!: ZielArt.person};
 
-  /// Alle vier gleich golden, aber keiner genannt: Zu wem es geht, entscheidet niemand für einen.
+  /// Alle vier gleich golden, aber keiner genannt: Zu wem es geht, entscheidet niemand für einen. Deshalb ist das hier auch
+  /// keine Spurensuche ([SzenenSpurensuche]), sonst liefe E zum Nächstbesten.
   @override
   WahlZiele get wahlZiele => (gold: {for (final p in _vorn.keys) daten.npcKennung[p]!}, genannt: false);
 

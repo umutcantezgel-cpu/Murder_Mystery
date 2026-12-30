@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/game/game_view.dart';
+import 'package:mordakte/game/szenen_erweiterung.dart';
 import 'package:mordakte/party/bildschirme/anklage.dart';
 import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte/party/umhoeren/anklagen.dart';
@@ -50,6 +51,7 @@ void main() {
       expect(karte.wahl.keys.toSet(), {for (final p in s.kernverdaechtige) s.daten.npcKennung[p]});
       expect(karte.wahlZiele.gold, karte.wahl.keys.toSet());
       expect(karte.wahlZiele.genannt, isFalse, reason: 'Kein „Zum Ziel“, das einen der vier aussucht');
+      expect(karte, isNot(isA<SzenenSpurensuche>()), reason: 'Sonst führt „Zur nächsten Spur“ zum Nächstbesten');
       expect(karte.licht!.punkte.where((l) => l.z == 2.4).map((l) => l.farbe).toSet(), hasLength(1));
       expect(karte.figurenAnsicht().npcs.every((n) => n.alive), isTrue);
       // Sie treten erst vor und stehen dann still.

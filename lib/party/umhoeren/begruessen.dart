@@ -12,7 +12,7 @@ import 'haus_karte.dart';
 /// nicht begrüßt ist, winkt einem zu; danach sagt er seinen Lieblingssatz, so oft man mag.
 ///
 /// Passiert ist hier noch nichts: Niemand liegt irgendwo.
-class BegruessKarte extends HausKarte {
+class BegruessKarte extends HausKarte implements SzenenSpurensuche {
   BegruessKarte(super.sitzung, {required this.onBegruessen, super.klasse}) {
     beginne();
   }

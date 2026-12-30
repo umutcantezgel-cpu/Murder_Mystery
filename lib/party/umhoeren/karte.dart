@@ -15,7 +15,7 @@ import 'plan.dart';
 /// zusammenstehen. Ist ein Gespräch gehört, gehen die beiden auseinander und zum Nächsten.
 ///
 /// Die Karte ändert nichts am Fall. Was gehört ist, weiß die Sitzung; hier stehen nur die Leute.
-class UmhoerKarte extends HausKarte {
+class UmhoerKarte extends HausKarte implements SzenenSpurensuche {
   UmhoerKarte(super.sitzung, {required this.onHoeren, super.klasse}) {
     for (final f in daten.karte.figuren) {
       final npc = daten.npcKennung[f.id];
