@@ -1,0 +1,1823 @@
+// Zartbitter 1908, Kapitel 1: der Samstag vor Nikolaus. Alle leben, und alle sollen kosten.
+@kapitel minuten=60 start=am_tor zeit=tag ende=ereignis:e_loeffel
+# Einmal so viel naschen, wie man will
+= As much as you can nibble
+* Dezember 1908. Du hast etwas gewonnen, zum ersten Mal in deinem Leben. Es ist eine ganze Schokoladenfabrik, für einen Tag.
+= December 1908. You have won something, for the first time in your life. It is a whole chocolate factory, for one day.
+
+@vorspann
+Dezember neunzehnhundertacht, Mandelbruck. Es ist zwei Uhr nachmittags. Der Schnee fällt so dicht, dass man die Kirche nur noch hört.
+= December nineteen hundred and eight, Mandelbruck. It is two in the afternoon. The snow is falling so thickly that you can only hear the church, not see it.
+Du heißt Vale. Du klärst Verbrechen auf, seit siebzehn Jahren. In deinem Schrank liegen Fälle, in denen am Ende immer irgendetwas fehlt.
+= Your name is Vale. You have been solving crimes for seventeen years. In your cabinet lie cases in which something is always missing at the end.
+Heute hast du frei. Du hast nämlich gewonnen.
+= Today you have the day off. The fact is, you have won.
+Im Oktober lag ein Zettel in einer Pralinenschachtel. „Warum mögen Sie Schokolade? Antworten Sie in einem Satz.“ Du hast geantwortet, weil es regnete.
+= In October there was a slip of paper in a box of chocolates. “Why do you like chocolate? Answer in one sentence.” You answered because it was raining.
+Jetzt stehst du vor einem Tor aus Eisen, und die ganze Straße riecht nach Kakao. Sogar der Schnee.
+= Now you are standing in front of an iron gate, and the whole street smells of cocoa. Even the snow does.
+Du hast dein Notizbuch zu Hause gelassen. Dafür hast du die leere Pralinenschachtel dabei. Man soll eine Schachtel nie wegwerfen, bevor man weiß, wofür sie gut ist.
+= You have left your notebook at home. You have brought the empty chocolate box instead. You should never throw a box away before you know what it is good for.
+
+@personen balduin=5.5/20.5 valentin=an_den_kesseln finchen=am_versuchstisch rosalie=am_maltisch kaspar=am_grossen_rad eugenie=am_schreibtisch florentin=am_mustertisch
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_tor fertig=thema:balduin_gewinn
+# Zeig dem Mann am Tor, was du gewonnen hast.
+= Show the man at the gate what you have won.
+? Er steht gleich neben dir, unter einer Mütze voll Schnee.
+= He is standing right beside you, under a cap full of snow.
+? Sprich mit Balduin Nachtigall und sag ihm, dass du der Gewinn bist. Oder so ähnlich.
+= Talk to Balduin Nachtigall and tell him that you are the prize. Or something of the kind.
+@ziel z_ruehren wenn=ereignis:e_ferdinand fertig=raetsel:r_ruehren
+# Laufzettel: Rühre einmal selbst, bei Valentin im Gießsaal.
+= Tour card: stir for yourself, with Valentin in the moulding hall.
+? Der Gießsaal liegt oben auf der Karte, gleich rechts vom Kesselhaus.
+= The moulding hall is at the top of the map, just to the right of the boiler house.
+? Der kleine Topf steht auf dem Gießtisch. Das Rezept weiß Valentin nur ungefähr.
+= The little pot is on the moulding table. Valentin only knows the recipe roughly.
+@ziel z_senf wenn=ereignis:e_ferdinand fertig=ereignis:e_senf
+# Laufzettel: Koste etwas Neues, bei Finchen in der Versuchsküche.
+= Tour card: taste something new, with Finchen in the test kitchen.
+? Auf der Tür zur Versuchsküche steht „Vorsicht, Senf!“.
+= The door to the test kitchen says “Beware of mustard!”
+? Auf dem Tisch liegt ein Blech mit Krapfen. Hör dir die Hinweise an, bevor du zubeißt.
+= There is a tray of doughnuts on the table. Listen to the clues before you bite.
+@ziel z_rosen wenn=ereignis:e_ferdinand fertig=raetsel:r_rosen
+# Laufzettel: Lies eine Rose, bei Rosalie in der Malstube.
+= Tour card: read a rose, with Rosalie in the painting room.
+? Die Malstube liegt ganz unten rechts, auf der anderen Seite vom Hof.
+= The painting room is at the bottom right, on the far side of the yard.
+? Auf dem Maltisch stehen fünf Pralinen. Jede Rose verrät, was darunter ist.
+= There are five chocolates on the painting table. Each rose tells you what is underneath.
+@ziel z_kessel wenn=ereignis:e_ferdinand fertig=raetsel:r_kessel
+# Laufzettel: Grüße den großen Kessel, bei Kaspar im Kesselhaus.
+= Tour card: pay your respects to the big boiler, with Kaspar in the boiler house.
+? Das Kesselhaus liegt ganz oben links. Man hört es, bevor man es sieht.
+= The boiler house is at the very top left. You hear it before you see it.
+? Stell dich an den Dampfkessel und lass dir von Kaspar übersetzen, was er sagt.
+= Stand by the boiler and let Kaspar translate what it is saying.
+@ziel z_quittung wenn=ereignis:e_ferdinand fertig=thema:eugenie_quittung
+# Laufzettel: Quittiere deinen Gewinn, bei Eugenie im Kontor.
+= Tour card: sign for your prize, with Eugenie in the office.
+? Das Kontor liegt unten, zwischen Pförtnerhaus und Salon.
+= The office is at the bottom, between the gatehouse and the drawing room.
+? Frage Fräulein Himmelreich, wo du unterschreiben sollst. Bring etwas Zeit mit.
+= Ask Miss Himmelreich where you should sign. Bring a little time with you.
+@ziel z_wunsch wenn=thema:eugenie_quittung fertig=za_januar
+# Im Kontor liegt das Wunschbuch für das neue Jahr. Lies es genau.
+= The wish book for the new year is in the office. Read it closely.
+? Es liegt auf dem Regal mit den Kassenbüchern.
+= It is on the shelf with the account books.
+? Tippe das Wunschbuch in deinen Notizen an. Vier Leute haben ihren Wunsch wieder zurückgenommen.
+= Tap the wish book in your notes. Four people have taken their wish back.
+@ziel z_kakao wenn=ereignis:e_kakao fertig=za_salz
+# Alle trinken Kakao im Probiersaal. Setz dich dazu.
+= Everyone is having cocoa in the tasting room. Join them.
+? Der Probiersaal liegt in der Mitte rechts, mit dem Kamin.
+= The tasting room is in the middle on the right, with the fireplace.
+? Sieh dir die zwei Zuckerdosen auf der langen Tafel an. Sie sind nicht beide aus Zucker.
+= Look at the two sugar bowls on the long table. They do not both have sugar in them.
+@ziel z_horchen wenn=ereignis:e_prinz fertig=raetsel:l_loeffel
+# Herr Himmelreich steht am Kamin und redet leise.
+= Mr Himmelreich is standing by the fire, talking quietly.
+? Er hat dich nicht gehört. Hinter der Palme neben dem Sessel hört man gut.
+= He hasn't heard you. You can hear well from behind the palm next to the armchair.
+? Tippe die Zimmerpalme oben links im Probiersaal an.
+= Tap the potted palm at the top left of the tasting room.
+@ziel z_tafel wenn=ereignis:e_prinz fertig=raetsel:r_tafel
+# Verteile die Tischkarten. Herr Himmelreich hat Wünsche dazu.
+= Set out the place cards. Mr Himmelreich has wishes about them.
+? Die Karten liegen auf der langen Tafel im Probiersaal.
+= The cards are on the long table in the tasting room.
+? Fang mit den beiden Kopfenden an. Eines gehört ihm, das andere dir.
+= Start with the two ends of the table. One is his, the other is yours.
+@ziel z_fragen wenn=raetsel:l_loeffel,raetsel:r_tafel fertig=verhoer:v_ferdinand
+# Etwas an Herrn Himmelreich stimmt nicht. Frage ihn, freundlich.
+= Something about Mr Himmelreich doesn't add up. Ask him, kindly.
+? Er steht am Kamin und rückt den Goldenen Löffel gerade.
+= He is standing by the fire, straightening the Golden Spoon.
+? Sprich ihn an und wähle „Zur Rede stellen“. Lege ihm vor, was er heute gegessen und getrunken hat.
+= Talk to him and choose “Confront”. Show him what he has eaten and drunk today.
+@ziel z_bogen wenn=verhoer:v_ferdinand fertig=bericht
+# Fülle Eugenies Fragebogen aus. Sie wartet mit dem Lineal.
+= Fill in Eugenie's form. She is waiting with her ruler.
+? Oben auf dem Bild wartet der Bogen.
+= The form is waiting at the top of the screen.
+? Tippe eine Lücke an, dann ein Wort. Es geht um Senf, um Salz und um ein Wort, das er immer sagt.
+= Tap a gap, then a word. It is about mustard, about salt and about a word he always says.
+@ziel z_letzt wenn=ereignis:e_rede fertig=wahl:e_frage=warten|wahl:e_frage=gleich
+# Die Tafel ist aufgehoben. Setz dich noch einen Augenblick zu ihm.
+= Dinner is over. Sit with him a moment longer.
+? Er steht am Kamin, allein, mit dem blauen Buch unter dem Arm.
+= He is standing by the fire, alone, with the blue book under his arm.
+? Sprich mit Herrn Himmelreich über deinen Satz vom Preisausschreiben.
+= Talk to Mr Himmelreich about your sentence from the competition.
+
+// ---------------------------------------------------------------- Am Tor
+
+@ereignis e_brief gibt=f_gewinn
+# Post aus der Fabrik
+= Post from the factory
+Der Brief knistert in deiner Manteltasche. Du kennst ihn auswendig. Du liest ihn trotzdem noch einmal, weil du noch nie so einen bekommen hast.
+= The letter is rustling in your coat pocket. You know it by heart. You read it again all the same, because you have never had one like it.
+
+@fakt f_gewinn schrift
+# Der Gewinnbrief
+= The winning letter
+Mit brauner Tinte geschrieben. Er riecht nach Vanille. Eine Zeile ist überklebt, und das Papier darauf ist neuer als der Rest.
+= Written in brown ink. It smells of vanilla. One line has been pasted over, and the paper on it is newer than the rest.
+- Herzlichen Glückwunsch! Sie haben gewonnen.
+= Warmest congratulations! You have won.
+- Ihr Satz war der schönste unter sehr, sehr vielen.
+= Your sentence was the most beautiful of a great, great many.
+- Sie dürfen einmal so viel naschen, wie Sie wollen.
+= You may, just once, nibble as much as you like.
+- Kommen Sie am Samstag vor Nikolaus um zwei Uhr.
+= Come on the Saturday before St Nicholas Day, at two o'clock.
+- Bringen Sie Hunger mit und eine Meinung.
+= Bring an appetite and an opinion.
++pruefung zeilen=2 gibt=f_geklebt
+# Welche Zeile ist überklebt?
+= Which line has been pasted over?
+Du hältst den Brief gegen den Schnee. Unter „sehr, sehr vielen“ steht ein kürzeres Wort. Es hat nur fünf Buchstaben. Dann schiebt sich eine Wolke davor.
+= You hold the letter up against the snow. Under “a great, great many” there is a shorter word. It has only a few letters. Then a cloud gets in the way.
+@fakt f_geklebt gedanke amRand
+# Sehr, sehr viele
+= A great, great many
+Im Gewinnbrief ist die Zeile mit den vielen Einsendungen überklebt. Darunter stand etwas Kürzeres.
+= In the winning letter, the line about the many entries has been pasted over. Underneath it said something shorter.
+
+@stelle fabriktor
+# Das Fabriktor
+= The factory gate
+Zwei Flügel aus Eisen, darüber in goldenen Buchstaben „Himmelreich und Sohn“. In der Mitte sitzt ein Uhrwerk, so groß wie ein Wagenrad.
+= Two iron wings, and above them in golden letters “Himmelreich and Son”. In the middle sits a piece of clockwork as big as a cartwheel.
++griff uhrwerk gibt=za_uhrwerk
+# Das Uhrwerk ansehen
+= Look at the clockwork
+Neben dem Schlüsselloch ist ein Messingschild. „Um neun Uhr aufziehen. Öffnet um sechs. Lässt nicht mit sich reden.“
+= There is a brass plate beside the keyhole. “Wind at nine o'clock. Opens at six. Not open to discussion.”
++griff buchstaben
+# Die goldenen Buchstaben ansehen
+= Look at the golden letters
+Das Wort „Sohn“ glänzt am wenigsten. Entweder putzt dort niemand, oder jemand putzt alles außer diesem Wort.
+= The word “Son” shines the least. Either nobody cleans up there, or somebody cleans everything except that word.
+@fakt za_uhrwerk ding bleibt amRand
+# Ein Tor mit einem eigenen Willen
+= A gate with a will of its own
+Das Uhrwerk wird um neun Uhr abends aufgezogen. Dann bleibt das Tor zu, bis es am Morgen um sechs von selbst aufgeht.
+= The clockwork is wound at nine in the evening. Then the gate stays shut until it opens by itself at six in the morning.
+
+@gespraech balduin wenn=!ereignis:e_rede
+balduin: Grüß Gott! Bitte Füße abklopfen. Der Schnee darf herein, aber nur, wenn er sich benimmt.
+= Good day to you! Kindly stamp your feet. The snow may come in, but only if it behaves itself.
+Er trägt eine Uniform mit Messingknöpfen und in jeder Hand eine Laterne. Es ist heller Tag, und beide brennen.
+= He is wearing a uniform with brass buttons and has a lantern in each hand. It is broad daylight, and both are lit.
++thema gewinn
+# Guten Tag. Ich habe gewonnen.
+= Good afternoon. I have won.
+Er hält erst die eine Laterne an deinen Brief, dann die andere. Dann nimmt er die Mütze ab.
+= He holds first one lantern to your letter, then the other. Then he takes off his cap.
+balduin: Sie sind das! Der Herr Himmelreich fragt seit sieben Uhr früh, ob Sie schon da sind. Um acht hat er gefragt, ob es schon zwei ist.
+= So it's you! Mr Himmelreich has been asking since seven this morning whether you were here yet. At eight he asked whether it was two.
+ich: Er wartet auf mich?
+= He is waiting for me?
+balduin: Er steht oben am Fenster und winkt. Nicht hinsehen. Er glaubt, man bemerkt es nicht.
+= He is up there at the window, waving. Don't look. He thinks nobody notices.
++thema laternen wenn=thema:balduin_gewinn
+# Warum haben Sie am Tag zwei Laternen?
+= Why do you have two lanterns in the daytime?
+balduin: Zwei? Vier! Die anderen zwei sind nur zu Besuch in der Stube.
+= Two? Four! The other two are only visiting the back room.
+Er hebt sie ein Stück höher, als wäre damit alles gesagt.
+= He raises them a little, as if that explained everything.
+balduin: Im Dunkeln fühle ich mich ja am wohlsten. Aber die Laternen, wissen Sie, die Laternen fürchten sich.
+= I am never happier than in the dark, you know. But the lanterns, you see, the lanterns are frightened.
++thema nacht wenn=thema:balduin_gewinn
+# Was hört man hier in der Nacht?
+= What do you hear around here at night?
+balduin: Den Kessel. Die Rohre. Und mich, denn ich singe auf jeder Runde. Alle Strophen.
+= The boiler. The pipes. And me, because I sing on every round. All the verses.
+ich: Und sonst?
+= And apart from that?
+Er sieht sehr aufmerksam in eine der Laternen.
+= He looks very attentively into one of the lanterns.
+balduin: Sonst hört man, was man hören will. Ein Nachtwächter, der alles weitersagt, ist nach einer Woche nur noch ein Wächter.
+= Apart from that you hear what you want to hear. A night watchman who passes everything on is only a watchman after a week.
++thema neujahr wenn=thema:balduin_gewinn
+# Haben Sie einen Wunsch für das neue Jahr?
+= Do you have a wish for the new year?
+balduin: Der steht im Wunschbuch, beim Fräulein Eugenie. Eine fünfte Laterne. Nur zur Sicherheit.
+= It's in the wish book, in Miss Eugenie's office. A fifth lantern. Just to be on the safe side.
++zeige f_geklebt
+Er liest die Stelle, und sein Schnurrbart zuckt.
+= He reads the spot, and his moustache twitches.
+balduin: Ich bringe die Post hinauf. Ich weiß, wie schwer so ein Sack mit Einsendungen war. Aber das hat Ihnen niemand gesagt. Und ich erst recht nicht.
+= I carry the post upstairs. I know how heavy that sack of entries was. But nobody told you that. Least of all me.
++zeige za_grunzen
+balduin: Der Kessel. Ganz bestimmt. Ein sehr musikalischer Kessel.
+= The boiler. Quite certainly. A very musical boiler.
++nichts
+balduin: Darüber muss ich eine Runde singen. Dann fällt es mir vielleicht ein.
+= I shall have to sing a round about that. Then perhaps it will come to me.
+balduin: Fragen Sie mich um zwei Uhr früh. Um zwei Uhr früh weiß ich alles.
+= Ask me at two in the morning. At two in the morning I know everything.
+balduin: Bittschön, nicht mit dem Zeigefinger auf den Schneemann. Er ist empfindlich.
+= Please, no pointing at the snowman. He is sensitive.
+
+@ereignis e_ferdinand wenn=thema:balduin_gewinn gibt=f_laufzettel,za_fragt,za_papier
+# Ein Mann auf Zehenspitzen
+= A man on tiptoe
+Über den Hof kommt ein kleiner, runder Mann gelaufen, in Hausschuhen, durch den Schnee. Er läuft auf den Zehenspitzen. In seinem weißen Backenbart hängt Puderzucker.
+= A small, round man comes running across the yard, in slippers, through the snow. He runs on tiptoe. There is icing sugar in his white side-whiskers.
+ferdinand: Sie sind da! Sie sind wirklich da! Und genau so groß, wie ich dachte!
+= You're here! You're really here! And exactly as tall as I thought!
+Er schüttelt dir die Hand, mit beiden Händen, und dann noch einmal. Auf seiner Fliege sind lauter kleine Pralinen.
+= He shakes your hand, with both of his, and then once more. His bow tie is covered in little chocolates.
+ferdinand: Himmelreich. Ferdinand. Verzeihen Sie die Schuhe. Ich wollte mich beeilen, bevor Sie es sich anders überlegen. Mund auf, bitte!
+= Himmelreich. Ferdinand. Forgive the shoes. I wanted to hurry before you changed your mind. Open wide, please!
+Und schon hast du eine Praline im Mund. Sie knackt, dann wird sie weich, dann ist da etwas, wofür du kein Wort hast.
+= And there is a chocolate in your mouth already. It snaps, then it turns soft, then there is something you have no word for.
+Er steht vor dir, auf den Zehenspitzen, mit offenem Mund, als äße er mit.
+= He stands before you on tiptoe, with his mouth open, as if he were eating too.
+ferdinand: Wie schmeckt sie?
+= How does it taste?
++personen ferdinand=4.5/21.5
++wahl
+# Alle Leute sagen „gut“. Was sagst du?
+= Everyone says “good”. What do you say?
+++option sonntag gibt=g_zart_sonntag
+# Wie ein Sonntag, an dem niemand klingelt.
+= Like a Sunday when nobody rings the bell.
+Er schließt die Augen. Seine Lippen sprechen es nach, ganz leise. „An dem niemand klingelt.“
+= He closes his eyes. His lips repeat it, very softly. “When nobody rings the bell.”
+++option bruecke gibt=g_zart_bruecke
+# Zuerst wie ein Geheimnis. Dann, als hätte man es weitergesagt.
+= First like a secret. Then as if somebody had told it.
+Er schließt die Augen. Seine Lippen sprechen es nach, ganz leise. „Als hätte man es weitergesagt.“
+= He closes his eyes. His lips repeat it, very softly. “As if somebody had told it.”
+++option ofen gibt=g_zart_ofen
+# Wie die Ecke neben dem Ofen, wenn man noch klein ist.
+= Like the corner by the stove when you are still small.
+Er schließt die Augen. Seine Lippen sprechen es nach, ganz leise. „Wenn man noch klein ist.“
+= He closes his eyes. His lips repeat it, very softly. “When you are still small.”
+
+@ereignis e_zettel wenn=wahl:e_ferdinand=sonntag|wahl:e_ferdinand=bruecke|wahl:e_ferdinand=ofen
+# Ein Stück Papier
+= A piece of paper
+Dann sucht er in seinen Taschen, findet einen Lieferschein, reißt unten einen Streifen ab und schreibt deinen Satz auf die Rückseite. Er steckt ihn in die Weste, ganz vorsichtig, wie eine Fahrkarte.
+= Then he searches his pockets, finds a delivery note, tears a strip off the bottom and writes your sentence on the back. He puts it in his waistcoat, very carefully, like a railway ticket.
+ferdinand: Wunderbar. Ganz wunderbar. Hier, Ihr Laufzettel! Fünf Stationen, und überall wird gekostet. Ich habe leider furchtbar viel zu tun. Heute ist ein großer Tag, und morgen ist ein noch größerer.
+= Wonderful. Quite wonderful. Here, your tour card! Five stops, and there is tasting at all of them. I'm afraid I have a terrible lot to do. Today is a big day, and tomorrow is an even bigger one.
+Fort ist er. Im Schnee bleiben zwei Reihen Zehen zurück.
+= And he is gone. Two rows of toes are left behind in the snow.
++personen ferdinand=-
+
+@fakt f_laufzettel schrift
+# Der Laufzettel
+= The tour card
+Von Hand geschrieben, mit einem Kringel um jede Zahl. Unten fehlt ein Streifen, sauber abgerissen.
+= Written by hand, with a circle round every number. A strip is missing at the bottom, neatly torn off.
+- Gießsaal: einmal selbst rühren. Valentin beißt nicht, er summt.
+= Moulding hall: stir for yourself. Valentin doesn't bite, he hums.
+- Versuchsküche: etwas kosten, das es noch nie gab. Mut!
+= Test kitchen: taste something that has never existed before. Courage!
+- Malstube: eine Rose lesen.
+= Painting room: read a rose.
+- Kesselhaus: den großen Kessel grüßen. Er merkt es, wenn man es vergisst.
+= Boiler house: pay your respects to the big boiler. He notices if you forget.
+- Kontor: quittieren. Meine Schwester meint es nicht so.
+= Office: sign for it. My sister doesn't mean it like that.
+@fakt za_fragt aussage bleibt
+# „Wie schmeckt sie?“
+= “How does it taste?”
+Das fragt Herr Himmelreich jeden, dem er eine Praline gibt. Er wartet auf die Antwort, als hinge etwas davon ab.
+= Mr Himmelreich asks this of everyone he gives a chocolate to. He waits for the answer as if something depended on it.
+@fakt za_papier ding bleibt amRand
+# Ein Streifen von irgendeinem Blatt
+= A strip off any old sheet
+Er hat deinen Satz auf die Rückseite eines Lieferscheins geschrieben. Dafür hat er unten einfach ein Stück abgerissen und in die Weste gesteckt.
+= He wrote your sentence on the back of a delivery note. To do it he simply tore a piece off the bottom and put it in his waistcoat.
+
+// ---------------------------------------------------------------- Der Hof
+
+@stelle schneemann ort=am_schneemann
+# Der Schneemann mit dem Zylinder
+= The snowman in the top hat
+Er hat einen Zylinder auf, eine Nase aus Marzipan und einen sehr zufriedenen Bauch. Wer ihn gebaut hat, kannte ein Vorbild.
+= He has a top hat, a marzipan nose and a very contented stomach. Whoever built him had somebody in mind.
++griff nase
+# An der Nase riechen
+= Smell the nose
+Marzipan, eindeutig. An der Spitze fehlt ein Stück. Der Abdruck passt zu einem Kind von ungefähr sechs Jahren.
+= Marzipan, no doubt about it. A bit is missing from the tip. The bite mark matches a child of about six.
++griff hut
+# Unter den Zylinder sehen
+= Look under the top hat
+Ein Zettel: „Bitte nicht auffressen, bevor Nikolaus war. F. H.“ Darunter in Kinderschrift: „Nur die Nase.“
+= A note: “Please don't eat before St Nicholas has been. F. H.” Below it, in a child's writing: “Only the nose.”
+@ding hofbaum
+An den Zweigen hängen keine Kugeln, sondern Schokoladentaler. Sie hängen genau so hoch, dass ein Kind sie gerade noch erreicht. Weiter oben hängt gar nichts.
+= There are no baubles on the branches, only chocolate coins. They hang exactly high enough for a child to just about reach. Higher up there is nothing at all.
+@ding lieferschlitten
+Lauter Pakete mit Schleifen. Auf jedem steht ein Vorname, kein einziger Nachname. Es sind die Kinder der ganzen Stadt, nach Straßen geordnet.
+= Parcels and more parcels, all with bows. On each there is a first name, not one surname. They are the children of the whole town, sorted by street.
+
+// ---------------------------------------------------------------- Gießsaal: Valentin
+
+@gespraech valentin wenn=!ereignis:e_rede
+Er summt. Eins, zwei, drei, eins, zwei, drei, und bei jeder Eins fährt der Spachtel über das Kupfer. Er ist breit und ruhig wie ein Ofen.
+= He is humming. One, two, three, one, two, three, and on every one the spatula slides across the copper. He is broad and calm, like a stove.
+valentin: Augenblick noch. Mitten im Takt darf man sie nicht erschrecken.
+= One moment. You mustn't startle her in the middle of a bar.
++thema wer
+# Wen darf man nicht erschrecken?
+= Whom mustn't I startle?
+valentin: Die Schokolade. Sie merkt alles. Wenn ich mich ärgere, wird sie grau. Wenn ich summe, glänzt sie.
+= The chocolate. She notices everything. If I'm annoyed she turns grey. If I hum she shines.
+ich: Und das hören die anderen?
+= And the others can hear it?
+valentin: Durch jede Wand. Solange ich im Takt bin, sind alle beruhigt. Das ist mein halber Beruf.
+= Through every wall. As long as I keep time, everyone is reassured. That's half my trade.
++thema kosten wenn=raetsel:r_ruehren
+# Wollen Sie nicht selbst einmal kosten?
+= Won't you have a taste yourself?
+Er hält mitten im Walzer an. Nur einen Schlag lang.
+= He stops in the middle of the waltz. Only for one beat.
+valentin: Ich koste nie bei der Arbeit. Ich höre, ob sie gut ist. Kosten tun andere.
+= I never taste at work. I can hear whether it's good. Other people do the tasting.
+ich: Seit wann?
+= Since when?
+valentin: Seit meiner Lehrzeit. Es ist nichts, worüber man spricht. Jedenfalls nicht in einer Schokoladenfabrik.
+= Since my apprenticeship. It isn't something one talks about. Not in a chocolate factory, at any rate.
++thema meister wenn=thema:valentin_wer
+# Sind Sie schon lange hier?
+= Have you been here long?
+valentin: Seit ich vierzehn war. Vierundzwanzig Jahre. Die erste Woche habe ich nur Säcke geschleppt.
+= Since I was fourteen. Twenty-four years. The first week I did nothing but carry sacks.
+Er schabt eine lange, glatte Bahn.
+= He scrapes a long, smooth stroke.
+valentin: Man soll nicht denken, das sei schwer. Schwer ist es nur, wenn man wieder damit anfangen muss.
+= You shouldn't think that's hard. It's only hard if you have to start doing it again.
++thema neujahr wenn=thema:valentin_wer gibt=f_jan_valentin
+# Freuen Sie sich auf das neue Jahr?
+= Are you looking forward to the new year?
+Der Spachtel rutscht ab. Es gibt einen Ton, den die Schokolade bestimmt nicht mag.
+= The spatula slips. It makes a sound the chocolate surely doesn't like.
+valentin: Auf den Januar? Sehr. Ganz besonders.
+= To January? Very much. Quite especially.
+Danach summt er wieder. Es ist derselbe Walzer, nur fehlt jetzt jede dritte Drei.
+= After that he hums again. It is the same waltz, only now every third three is missing.
++thema finchen wenn=ereignis:e_senf
+# Finchen macht erstaunliche Dinge.
+= Finchen makes astonishing things.
+Zum ersten Mal lächelt er richtig.
+= For the first time he gives a real smile.
+valentin: Fichtennadel war schlimm. Zwiebel war schlimmer. Aber sie hat keine Angst. Das kann man niemandem beibringen, das kann man nur nicht kaputt machen.
+= Pine needle was bad. Onion was worse. But she isn't afraid. You can't teach anybody that. All you can do is not break it.
++zeige za_senf
+valentin: Den ganzen Krapfen? Ohne ein Glas Wasser?
+= The whole doughnut? Without a glass of water?
+Er schaut auf seinen Spachtel, als stünde dort die Antwort.
+= He looks at his spatula as if the answer were written there.
+valentin: So ist er. Er will niemandem die Freude verderben.
+= That's him. He doesn't want to spoil anyone's pleasure.
++zeige za_fragt
+valentin: Mich fragt er auch. Jeden Tag, seit neun Jahren. Ich sage dann, was Finchen gesagt hat.
+= He asks me too. Every day, for nine years. I tell him what Finchen said.
++zeige za_januar
+Er wischt den Spachtel sehr gründlich ab, erst die eine Seite, dann die andere.
+= He wipes the spatula very thoroughly, first one side, then the other.
+valentin: Man schreibt etwas hin, und dann überlegt man es sich. Das kommt vor.
+= You write something down, and then you think better of it. It happens.
++nichts
+valentin: Eins, zwei, drei. Verzeihung. Ich habe nur bis drei zugehört.
+= One, two, three. I beg your pardon. I only listened up to three.
+valentin: Das müssen Sie jemanden fragen, der dabei nicht rühren muss.
+= You'd have to ask someone who doesn't have to stir at the same time.
+valentin: Hm. Das klingt wie eine Vier. Ich kann nur bis drei.
+= Hm. That sounds like a four. I can only go up to three.
+
+@fakt f_jan_valentin aussage amRand
+# Valentin freut sich auf den Januar
+= Valentin is looking forward to January
+Das sagt er. Dabei rutscht ihm der Spachtel ab, und der Walzer hat auf einmal Löcher.
+= So he says. As he says it his spatula slips, and suddenly there are holes in the waltz.
+
+@stelle giesstisch ort=an_den_kesseln wenn=ereignis:e_ferdinand
+# Der kleine Topf auf dem Gießtisch
+= The little pot on the moulding table
+Neben den großen Kupferkesseln steht ein kleiner Topf. Daran hängt ein Schild: „Für Gäste. Bitte nicht hineinfallen.“
+= Beside the big copper kettles stands a small pot. A sign hangs on it: “For guests. Please do not fall in.”
++griff ruehren raetsel=r_ruehren gibt=f_tasse
+# Selbst rühren
+= Stir for yourself
+Valentin beugt sich über den Topf und hört hinein, wie ein Arzt.
+= Valentin bends over the pot and listens to it, like a doctor.
+valentin: Zart. Mit einem Hauch bitter. Genau so muss es sein. Beides muss man hören.
+= Tender. With a touch of bitter. That's exactly how it should be. You have to be able to hear both.
+@raetsel r_ruehren art=handgriff
+# Eine Tasse zum Üben
+= A cup for practice
+Koch eine Trinkschokolade. Valentin sagt dir die Zeilen, nur durcheinander.
+= Make a drinking chocolate. Valentin tells you the lines, only in a muddle.
+? Ohne etwas Flüssiges im Topf wird aus Kakao nur Staub.
+= Without something liquid in the pot, cocoa is only dust.
+? Milch, Kakao, rühren, Zucker, Vanille, und zuletzt die Kakaobutter für den Glanz.
+= Milk, cocoa, stir, sugar, vanilla, and the cocoa butter last of all for the shine.
+! Der Löffel zieht eine Spur, und die Spur bleibt einen Augenblick stehen. Valentin summt eine ganze Strophe dazu.
+= The spoon draws a track, and the track stays for a moment. Valentin hums a whole verse to it.
+$ handgriff: "kochen"
+$ gefaess: "topf"
+$ ort: "kueche"
+$ feuer: true
++anfang
+„Milch und Butter, Zucker und Kakao“, sagt Valentin. „Und die Vanille. Aber nicht in dieser Reihenfolge.“
+= “Milk and butter, sugar and cocoa,” says Valentin. “And the vanilla. But not in that order.”
++rat
+Ohne etwas Flüssiges im Topf wird aus Kakao nur Staub.
+= Without something liquid in the pot, cocoa is only dust.
++rat
+Der Zucker kommt, wenn der Kakao glatt ist. Dann die Vanille. Die Kakaobutter macht zuletzt den Glanz.
+= The sugar goes in once the cocoa is smooth. Then the vanilla. The cocoa butter gives it its shine at the end.
++zutat milch tat=giessen runden=2
+# Milch
+= Milk
+Einen halben Topf Milch auf die warme Platte.
+= Half a pot of milk on the warm plate.
+! Sie wird warm und bekommt eine Haut. Valentin pustet, und die Haut ist fort.
+= It gets warm and forms a skin. Valentin blows, and the skin is gone.
++zutat kakao tat=streuen
+# Kakao
+= Cocoa
+Den Kakao hineinrieseln lassen, wie Schnee.
+= Let the cocoa trickle in, like snow.
+> valentin: In einen leeren Topf? Dann haben wir gleich zwei Kohlenhaufen im Haus.
+= Into an empty pot? Then we'll have two coal heaps in the house.
++zutat ruehren tat=ruehren runden=8
+Rühren, bis keine Klümpchen mehr schwimmen. Eins, zwei, drei.
+= Stir until there are no more lumps floating. One, two, three.
+! Kein Klümpchen mehr. Es riecht so, dass draußen im Flur jemand stehen bleibt.
+= Not one lump left. It smells so good that somebody out in the corridor stops walking.
++zutat zucker tat=streuen runden=3
+# Zuckerhut
+= Sugar loaf
+Vom Zuckerhut etwas abschaben, aber nur in glatten Kakao.
+= Scrape some off the sugar loaf, but only into smooth cocoa.
+! Es knirscht kurz, dann ist es weich. Bitter ist noch da, aber es hat jetzt Gesellschaft.
+= It crunches briefly, then it is soft. The bitterness is still there, but now it has company.
+> valentin: Der Zucker setzt sich zwischen die Klümpchen und macht es sich gemütlich. Erst glatt rühren.
+= The sugar settles down between the lumps and makes itself at home. Stir it smooth first.
++zutat vanille tat=hinein runden=2
+# Vanille
+= Vanilla
+Eine Schote Vanille hinein, wenn es süß genug ist.
+= In with a vanilla pod, once it is sweet enough.
+! Sie dreht zwei Runden und macht alle anderen besser. Solche Leute gibt es auch.
+= It does two laps and makes all the others better. There are people like that, too.
+> valentin: Die Vanille will ankommen, wenn alle schon da sind. Sie ist ein bisschen eitel.
+= The vanilla likes to arrive when everyone is there already. She is a little vain.
++zutat butter tat=hinein runden=4
+# Kakaobutter
+= Cocoa butter
+Ganz zuletzt ein Stück Kakaobutter, für den Glanz.
+= Last of all a piece of cocoa butter, for the shine.
+! Jetzt glänzt es. Du siehst dein eigenes Gesicht darin, und es sieht zufrieden aus.
+= Now it shines. You see your own face in it, and it looks contented.
+> valentin: Der Glanz kommt zum Schluss. Sonst rührt man ihn wieder unter.
+= The shine comes at the end. Otherwise you only stir it under again.
++ruf eile
+Ein brauner Tupfen landet auf deiner Nase. Valentin sagt nichts. Er zeigt nur darauf.
+= A brown dot lands on your nose. Valentin says nothing. He only points at it.
++ruf erst
+„Eins, zwei, drei“, sagt Valentin. „Du bist noch bei zwei. Verzeihung. Sie sind.“
+= “One, two, three,” says Valentin. “You are still on two. If you'll pardon me.”
++ruf brennt
+Unten setzt etwas an. Valentin summt schneller. Das ist offenbar sein Feueralarm.
+= Something is catching at the bottom. Valentin hums faster. Apparently that is his fire alarm.
+@fakt f_tasse ding amRand
+# Eine Tasse Schokolade, selbst gerührt
+= A cup of chocolate, stirred by yourself
+Zart und ein wenig bitter. Valentin hat sie gehört, aber nicht gekostet.
+= Tender and a little bitter. Valentin listened to it but didn't taste it.
+
+@stelle schokohahn ort=am_grossen_kessel wenn=ereignis:e_ferdinand
+# Der Hahn vom großen Kessel
+= The tap of the big kettle
+Ein Hahn aus Messing, so lang wie dein Arm. Dahinter warten vierhundert Liter Schokolade auf den Montag. An der Seite hängt ein Glöckchen.
+= A brass tap as long as your arm. Behind it four hundred litres of chocolate are waiting for Monday. A little bell hangs at the side.
++griff gloeckchen gibt=za_gloeckchen
+# Das Glöckchen anstupsen
+= Nudge the little bell
+Es macht einmal „Pling“. Valentin sieht sofort herüber.
+= It goes “ping”, once. Valentin looks over at once.
+valentin: Es läutet, wenn man den Hahn aufdreht. Damit niemand mit den Schuhen darin steht. Bitte nur stupsen.
+= It rings when you open the tap. So that nobody is standing in it with their shoes on. Nudge only, please.
++griff drehen
+# Am Hahn drehen
+= Turn the tap
+Er rührt sich nicht. Man müsste sich mit dem ganzen Bauch dagegenstemmen. Du hast gerade erst angefangen zu naschen.
+= It doesn't budge. You would have to lean your whole stomach against it. You have only just started nibbling.
+@fakt za_gloeckchen ding bleibt amRand
+# Das Glöckchen am großen Hahn
+= The little bell on the big tap
+Es läutet genau einmal, wenn jemand den Hahn vom großen Kessel aufdreht. Der Hahn geht sehr schwer.
+= It rings exactly once when somebody opens the tap of the big kettle. The tap is very stiff.
+
+@stelle probierstuhl ort=bei_ferdinand wenn=ereignis:e_ferdinand
+# Ein Stuhl mitten im Gießsaal
+= A chair in the middle of the moulding hall
+Ein Sessel mit rotem Samt, ganz allein, mitten im Raum. Der Samt ist an den Armlehnen blank gerieben. Hier sitzt seit vierzig Jahren jeden Abend derselbe Mann.
+= An armchair in red velvet, all alone, in the middle of the room. The velvet on the arms has been rubbed bare. The same man has sat here every evening for forty years.
++griff setzen
+# Sich hineinsetzen
+= Sit down in it
+Du versinkst. Die Füße reichen nicht ganz auf den Boden, obwohl du nicht klein bist. Er hat den Stuhl höher machen lassen. Jetzt weißt du, wo er die Zehenspitzen übt.
+= You sink in. Your feet don't quite reach the floor, although you are not short. He has had the chair raised. Now you know where he practises being on tiptoe.
++griff kostloeffel gibt=za_kostloeffel
+# Die Kostlöffel zählen
+= Count the tasting spoons
+Zweiundzwanzig kleine Löffel auf einem Tuch, alle blitzblank. In den Rillen liegt Staub. Mit diesen Löffeln hat schon lange niemand mehr gekostet.
+= Twenty-two little spoons on a cloth, all bright and shiny. There is dust in the grooves. It is a long time since anyone tasted anything with these spoons.
+@fakt za_kostloeffel ding bleibt amRand
+# Staub auf den Kostlöffeln
+= Dust on the tasting spoons
+Neben dem Probierstuhl liegen zweiundzwanzig Löffel zum Kosten. Sie glänzen, aber in den Rillen liegt Staub.
+= Twenty-two tasting spoons lie beside the tasting chair. They gleam, but there is dust in the grooves.
+@ding formenregal
+Nikoläuse aus Blech, hohl und in zwei Hälften. Auf dem Regal daneben liegen Hasen. Von hinten sehen beide gleich aus. Das kann nicht gut gehen.
+= St Nicholases made of tin, hollow and in two halves. On the shelf next to them are rabbits. From behind they look the same. That can't end well.
+
+// ---------------------------------------------------------------- Versuchsküche: Finchen
+
+@gespraech finchen wenn=!ereignis:e_rede
+finchen: Oh! Sind Sie allergisch gegen irgendwas? Nein? Das ist gut. Das ist sehr gut!
+= Oh! Are you allergic to anything? No? That's good. That's very good!
+Sie hat Mehl auf der Nase, Kakao auf der Stirn und ein Heft unter dem Arm. Auf dem Heft steht eine große Drei.
+= She has flour on her nose, cocoa on her forehead and an exercise book under her arm. On the book is a big number three.
++thema heft
+# Was ist das für ein Heft?
+= What is that exercise book?
+finchen: Da steht alles drin, was nichts geworden ist. Senf, Zwiebel, Fichtennadel, Rote Bete. Das ist schon das dritte.
+= It's got everything in it that didn't work. Mustard, onion, pine needle, beetroot. This is the third one.
+ich: Und wo steht, was etwas geworden ist?
+= And where do you write down what did work?
+finchen: Auf der letzten Seite. Da ist noch viel Platz.
+= On the last page. There's still plenty of room.
++thema interessant
+# Wer kostet das alles?
+= Who tastes all this?
+finchen: Der Herr Himmelreich! Jedes einzelne! Und wissen Sie, was er sagt? „Interessant.“ Immer. Bei der Zwiebel auch.
+= Mr Himmelreich! Every single one! And do you know what he says? “Interesting.” Always. Even with the onion.
+Sie strahlt. Dann wird sie einen Augenblick lang nachdenklich.
+= She beams. Then for a moment she looks thoughtful.
+finchen: Nur besser weiß ich danach nicht, was ich falsch gemacht habe.
+= Only I never know any better afterwards what I did wrong.
++thema tuch wenn=thema:finchen_heft
+# Stimmt es, dass im Kühlraum etwas unter einem Tuch steht?
+= Is it true that there is something under a cloth in the cold room?
+Ihre Ohren werden so rot wie eine Himbeere.
+= Her ears turn as red as a raspberry.
+finchen: Altes Blech! Nur altes Blech. Es hat, äh, auch keine Ohren.
+= Old tin! Only old tin. And it hasn't, er, got any ears.
++thema neujahr wenn=thema:finchen_heft
+# Was wünschen Sie sich für das neue Jahr?
+= What do you wish for in the new year?
+finchen: Dass er einmal etwas anderes sagt! „Furchtbar“ wäre schon gut. Oder: „Finchen, das ist es.“
+= That he says something different for once! “Horrible” would do. Or: “Finchen, that's it.”
++zeige za_senf
+finchen: Er hat ihn ganz aufgegessen! Bis zum letzten Krümel! Glauben Sie, das heißt, es war gut?
+= He ate it all up! Down to the last crumb! Do you think that means it was good?
+ich: Was meinen Sie selbst?
+= What do you think yourself?
+finchen: Ich habe einmal abgebissen. Ich habe zwei Stunden lang geweint.
+= I took one bite. I cried for two hours.
++zeige f_tasse
+Sie riecht daran und seufzt.
+= She sniffs at it and sighs.
+finchen: So einfach. Und so gut. Darauf wäre ich nie gekommen. Da ist ja gar kein Senf drin.
+= So simple. And so good. I'd never have thought of it. There's no mustard in it at all.
++zeige za_salz
+finchen: Ich habe auch aus der falschen Dose genommen! Ich habe es in die Palme gespuckt. Er nicht.
+= I took some from the wrong bowl, too! I spat it into the palm. He didn't.
++nichts
+finchen: Das schreibe ich auf. In das Heft für Sachen, die ich nicht weiß. Das ist das dickste.
+= I'll write that down. In the book for things I don't know. That's the thickest one.
+finchen: Weiß ich nicht. Aber könnte man es vielleicht glasieren?
+= I don't know. But could you put icing on it, perhaps?
+finchen: Fragen Sie Valentin. Der weiß alles und sagt es nur, wenn man wartet.
+= Ask Valentin. He knows everything and only says so if you wait.
+
+@stelle versuchstisch ort=am_versuchstisch wenn=ereignis:e_ferdinand
+# Ein Blech mit sechs Krapfen
+= A tray with six doughnuts
+finchen: Pralinen sind zu klein zum Üben. Darum übe ich an Krapfen! Fünf sind mit Marmelade. Einer ist mit etwas, das es noch nie gab.
+= Chocolates are too small to practise on. So I practise on doughnuts! Five are filled with jam. One is filled with something that has never existed before.
+ich: Senf.
+= Mustard.
+finchen: Woher wissen Sie das?
+= How did you know?
++griff krapfen raetsel=r_senf
+# Kosten
+= Have a taste
+Du hast fünf Krapfen gegessen. Du bist nicht stolz darauf. Doch, bist du.
+= You have eaten five doughnuts. You are not proud of it. Yes, you are.
+@raetsel r_senf art=handgriff
+# Sechs Krapfen, ein Geheimnis
+= Six doughnuts, one secret
+Iss alle, nur nicht den mit dem Senf.
+= Eat them all, except the one with mustard.
+? Streich zuerst die beiden am Rand.
+= Cross out the two at the ends first.
+? Zwei liegen neben der Kirsche. Nur einer davon glänzt.
+= Two are next to the cherry. Only one of them is shiny.
+? Sieh Finchen an, bevor du zubeißt. Wenn du den richtigen nimmst, sieht sie zur Decke.
+= Look at Finchen before you bite. If you pick up the special one she looks at the ceiling.
+! Übrig ist der mit der Glasur. Finchen dreht den Teller, damit du ihn von allen Seiten bewundern kannst. „Ein ganzer Löffel“, flüstert sie. „Der scharfe.“
+= The one with the icing is left. Finchen turns the plate so that you can admire it from every side. “A whole spoonful,” she whispers. “The hot kind.”
+$ handgriff: "krapfen"
+$ wer: "finchen"
+$ senf: "glasur"
++anfang
+Finchen hält sich den Mund zu, aber es kommt trotzdem heraus: „Er liegt nicht am Rand. Er liegt neben der Kirsche. Und er glänzt!“
+= Finchen holds her hand over her mouth, but it comes out anyway: “It isn't at either end. It's next to the cherry. And it's shiny!”
++krapfen zucker
+Zucker überall. Pflaumenmus. Du siehst aus wie der Hof.
+= Sugar everywhere. Plum jam. You look like the yard outside.
++krapfen streusel
+Die Streusel knistern. Innen ist Aprikose.
+= The sprinkles crackle. Apricot inside.
++krapfen glasur
++krapfen kirsche
+Erst die Kirsche, dann der Rest. In der Mitte ist noch eine Kirsche. Sehr anständig.
+= First the cherry, then the rest. In the middle there is another cherry. Very decent.
++krapfen ohne
+Außen nichts, innen Himbeere. Bescheidenheit, denkst du, sollte öfter so schmecken.
+= Nothing outside, raspberry inside. Modesty, you think, ought to taste like this more often.
++krapfen schoko
+Schokolade außen, Schokolade innen. Man ist schließlich in einer Fabrik.
+= Chocolate outside, chocolate inside. This is a factory, after all.
++pech
+Senf. Deine Augen gehen über. Finchen schreibt etwas in ihr Heft und nickt.
+= Mustard. Your eyes overflow. Finchen writes something in her book and nods.
++neu
+„Macht nichts!“, ruft sie. „Ich habe noch ein Blech! Genau dieselbe Reihenfolge!“
+= “Never mind!” she cries. “I've got another tray! In exactly the same order!”
++uebrig
+Fünf gegessen, einer liegt noch da und glänzt unschuldig.
+= Five eaten, one still lying there with an innocent shine.
+
+@ereignis e_senf wenn=raetsel:r_senf gibt=za_senf
+# Interessant
+= Interesting
+Die Tür geht auf, ganz leise. Herein kommen erst die Zehenspitzen, dann Herr Himmelreich. Er sieht den letzten Krapfen und strahlt.
+= The door opens, very quietly. First the tiptoes come in, then Mr Himmelreich. He sees the last doughnut and beams.
+ferdinand: Für mich? Aber Finchen!
+= For me? Oh, Finchen!
+Bevor du etwas sagen kannst, hat er hineingebissen. Er kaut. Er kaut ganz ruhig. Er isst ihn auf, bis zum letzten Krümel, und tupft sich den Bart.
+= Before you can say anything he has bitten into it. He chews. He chews quite calmly. He eats it all up, to the last crumb, and dabs his beard.
+Du wartest auf die Tränen. Es kommen keine. Nicht einmal ein Zwinkern.
+= You wait for the tears. None come. Not even a blink.
+ferdinand: Interessant!
+= Interesting!
+Finchen strahlt. Er strahlt zurück. Nur du strahlst nicht. Du hast nämlich vorhin an der Füllung gerochen.
+= Finchen beams. He beams back. Only you don't beam. You smelled the filling a moment ago.
++personen ferdinand=-
+@fakt za_senf ding bleibt
+# Ein ganzer Krapfen voll Senf
+= A whole doughnut full of mustard
+Ferdinand Himmelreich hat ihn aufgegessen, bis zum letzten Krümel. Er hat nicht einmal gezwinkert. Er sagte: „Interessant.“
+= Ferdinand Himmelreich ate it all, down to the last crumb. He didn't even blink. He said: “Interesting.”
+
+@ding pralinenkorb
+Hier landen die Pralinen, die niemand wollte. Auf dem Korb steht mit Kreide: „Für K., abends.“ Darunter sehr klein: „Danke. Es schmeckt uns.“
+= This is where the chocolates end up that nobody wanted. On the basket somebody has chalked: “For K., evenings.” Below it, very small: “Thank you. We like them.”
+
+// ---------------------------------------------------------------- Malstube: Rosalie
+
+@gespraech rosalie wenn=!ereignis:e_rede
+Sie sieht nicht auf. Die Pinselspitze hängt über einer Praline, und dann ist da auf einmal ein Blütenblatt.
+= She doesn't look up. The tip of the brush hovers over a chocolate, and then all at once there is a petal.
+rosalie: Setzen Sie sich. Aber nicht auf den Turm. Der ist noch weich.
+= Do sit down. But not on the tower. It's still soft.
++thema rosen
+# Malen Sie jede einzelne selbst?
+= Do you paint every single one yourself?
+rosalie: Dreihundert am Tag. Keine gleicht der anderen. Wozu auch? Es gleicht ja auch kein Mund dem anderen.
+= Three hundred a day. No two are alike. Why should they be? No two mouths are alike, either.
++thema farbe wenn=thema:rosalie_rosen
+# Sie haben alle Farben hier. Nur kein Braun.
+= You have every colour here. Only no brown.
+rosalie: Braun haben sie schon. Da fangen Pralinen damit an. Ich male nur, was fehlt.
+= They've got brown already. That's what chocolates start out with. I only paint what's missing.
+Du schreibst dir den Satz auf ein Pralinenpapier. Es ist das erste heute.
+= You write the sentence down on a chocolate wrapper. It is the first one today.
++thema schloss wenn=thema:rosalie_rosen
+# Wem gehört das Schloss?
+= Whose castle is that?
+rosalie: Der Montagsklasse. Jeder, der eine Eins im Rechnen hat, bekommt ein Fenster. Die Armen in den hinteren Reihen bekommen den Garten.
+= The Monday class. Everyone who gets top marks in sums gets a window. The poor things in the back rows get the garden.
+ich: Und wer bekommt den Turm?
+= And who gets the tower?
+rosalie: Wer fragt.
+= Whoever asks.
+Sie bricht eine Zinne ab und hält sie dir hin.
+= She breaks off a battlement and holds it out to you.
++thema bruessel wenn=raetsel:r_rosen
+# Hat eine Ihrer Rosen je einen Preis gewonnen?
+= Has one of your roses ever won a prize?
+Der Pinsel bleibt in der Luft stehen.
+= The brush stops in mid-air.
+rosalie: Eine schon. In Brüssel. Es hängt eine Urkunde im Probiersaal. Lesen Sie den Namen. Dann wissen Sie, wer so gut Rosen malt.
+= One did. In Brussels. There's a certificate in the tasting room. Read the name. Then you'll know who paints roses so well.
++thema neujahr wenn=thema:rosalie_rosen gibt=f_jan_rosalie
+# Was malen Sie im neuen Jahr?
+= What will you be painting in the new year?
+rosalie: Im Januar? Da habe ich frei, höre ich. Sehr viel frei.
+= In January? I'm to have time off, I hear. Rather a lot of it.
+Sie lächelt dabei. Es ist das gemalte Lächeln von einer Schachtel.
+= She smiles as she says it. It is the painted smile from the lid of a box.
++zeige za_senf
+rosalie: Meine Großmutter hat gesagt: Wer alles schluckt, dem schmeckt nichts. Aber sie meinte Männer.
+= My grandmother used to say: he who swallows everything tastes nothing. But she meant men.
++zeige za_januar
+Sie taucht den Pinsel ins Wasser, bis es rosa ist.
+= She dips her brush in the water until it is pink.
+rosalie: Man soll sich nichts wünschen, was eine Maschine auch kann.
+= You shouldn't wish for anything a machine can do as well.
++zeige za_papier
+rosalie: Das macht er immer! Neulich hat er mir den Rand von einer Skizze abgerissen. Ich glaube, er sammelt Ränder.
+= He's always doing that! The other day he tore the edge off one of my sketches. I think he collects edges.
++zeige za_kostloeffel
+rosalie: Dann kostet er eben mit den Ohren. Er steht dauernd hinter mir und fragt die Kinder.
+= Then he tastes with his ears. He is forever standing behind me, asking the children.
++nichts
+rosalie: Darüber male ich lieber etwas. Dann sieht man es nicht mehr.
+= I'd rather paint something over that. Then you won't see it any more.
+rosalie: Auf dem Glück klebt oft ein Preisschild. Ziehen Sie es ab.
+= Happiness often has a price tag stuck to it. Peel it off.
+Dann hält sie sich schnell den Mund zu, als hätte sie zu viel gesagt.
+= Then she quickly covers her mouth, as if she had said too much.
+rosalie: Fragen Sie den Igel. Der bewacht hier alles.
+= Ask the hedgehog. He guards everything here.
+@fakt f_jan_rosalie aussage amRand
+# Rosalie hat im Januar frei
+= Rosalie has time off in January
+Sehr viel frei, sagt sie. Es klingt nicht nach Urlaub.
+= Rather a lot of it, she says. It doesn't sound like a holiday.
+
+@stelle maltisch ort=am_maltisch wenn=ereignis:e_ferdinand
+# Fünf Pralinen in einer Reihe
+= Five chocolates in a row
+Auf jeder sitzt eine Rose. Daneben liegt ein Kärtchen mit fünf Füllungen, und dazwischen fehlen die Striche.
+= There is a rose on each. Beside them is a little card with five fillings, but the lines in between are missing.
+rosalie: Ich schreibe nie dazu, was darin ist. Wer hinsieht, weiß es.
+= I never write down what's inside. If you look, you know.
++griff lesen raetsel=r_rosen
+# Die Rosen lesen
+= Read the roses
+rosalie: Sehen Sie. Und Sie haben behauptet, Sie verstünden nichts von Kunst.
+= There you are. And you claimed you knew nothing about art.
+ich: Das habe ich nicht behauptet.
+= I didn't claim that.
+rosalie: Ihr Schal hat es behauptet.
+= Your scarf did.
+@raetsel r_rosen art=zuordnen
+# Fünf Rosen, fünf Füllungen
+= Five roses, five fillings
+Jede Rose verrät, was unter ihr steckt. Man muss nur genau hinsehen.
+= Each rose tells you what is hidden beneath it. You only have to look closely.
++links
+Die Rose mit der winzigen Biene
+= The rose with the tiny bee
+Die Rose mit den spitzen Dornen
+= The rose with the sharp thorns
+Die Rose mit dem Tautropfen
+= The rose with the dewdrop
+Die Rose mit dem Loch im Blatt
+= The rose with the hole in its leaf
+Die Rose mit Schnee auf den Blättern
+= The rose with snow on its petals
++rechts
+Honig
+= Honey
+Ingwer, er sticht ein bisschen
+= Ginger, it stings a little
+Himbeersaft, er läuft heraus
+= Raspberry juice, it runs out
+Apfel, da war schon jemand drin
+= Apple, somebody has been in there already
+Pfefferminze, sie macht die Zunge kalt
+= Peppermint, it makes your tongue cold
+? Was tut jede Füllung im Mund? Sticht sie, tropft sie, kühlt sie?
+= What does each filling do in your mouth? Does it sting, drip or cool?
+? Das Loch im Blatt hat ein Wurm gemacht. Und Würmer wohnen gern in Obst.
+= A worm made the hole in the leaf. And worms like living in fruit.
+! Du isst sie der Reihe nach, um sicherzugehen. Ermittlungen sind manchmal hart.
+= You eat them one after another, just to make sure. Investigations can be tough.
+
+@stelle blechkasten ort=am_blechkasten
+# Der Blechkasten mit dem Igel
+= The tin box with the hedgehog
+Auf einem Kasten aus Blech sitzt ein Igel aus Marzipan. Er sieht dich an wie jemand, der schon ganz andere fortgeschickt hat.
+= On a tin box sits a marzipan hedgehog. It looks at you like someone who has sent much tougher people packing.
++griff heben
+# Den Igel hochheben
+= Lift the hedgehog
+rosalie: Finger weg!
+= Hands off!
+Sie hat nicht einmal hingesehen. In dem Kasten sind nur Pinsel, sagt sie. Es hat aber nicht nach Pinseln geraschelt.
+= She didn't even look. There are only brushes in the box, she says. But the rustle wasn't the rustle of brushes.
+@ding blumenregal
+Veilchen, Mohn und Margeriten, alles aus Zucker. Auf jedem Topf steht ein Datum. Die Veilchen von Montag sind noch da. Die von Dienstag hat jemand gegossen.
+= Violets, poppies and daisies, all made of sugar. There is a date on every pot. Monday's violets are still there. Somebody has watered Tuesday's.
+
+// ---------------------------------------------------------------- Kesselhaus: Kaspar
+
+@gespraech kaspar wenn=!ereignis:e_rede
+kaspar: Schuhe aus. Nein. Schon gut. Er hat Sie gesehen.
+= Shoes off. No. Never mind. He's seen you.
+Er zeigt mit dem Daumen auf den Kessel. Der Kessel ist so groß wie eine Kutsche und brummt. Kaspar trägt eine Weste mit Messingknöpfen. In jeden ist eine kleine Flamme geprägt.
+= He points his thumb at the boiler. The boiler is as big as a carriage and it is humming. Kaspar is wearing a waistcoat with brass buttons. A little flame is stamped on each.
++thema sie
+# Guten Tag, Herr Kessel.
+= Good afternoon, Mr Boiler.
+Zum ersten Mal sieht Kaspar dich richtig an.
+= For the first time Kaspar looks at you properly.
+kaspar: Das macht sonst keiner beim ersten Mal. Ich sage auch Sie zu ihm. Er ist älter als ich.
+= Nobody else does that the first time. I'm formal with him, too. He's older than I am.
++thema knoepfe wenn=thema:kaspar_sie gibt=za_knoepfe
+# Schöne Knöpfe haben Sie.
+= Those are fine buttons.
+kaspar: Hat der Alte prägen lassen. Zum zwanzigsten Jahr. Sechs Stück, gibt es nur einmal auf der Welt.
+= The old man had them made. For my twentieth year. Six of them, the only ones in the world.
+Er wischt mit dem Ärmel darüber, über jeden einzeln.
+= He rubs his sleeve over them, one at a time.
++thema wohnen wenn=thema:kaspar_sie
+# Wohnen Sie hier?
+= Do you live here?
+kaspar: Zwanzig Jahre. Es ist warm, es redet keiner. Wenn man nachts aufwacht, ist einer da und brummt.
+= Twenty years. It's warm, nobody talks. If you wake up at night there's somebody there, humming.
+Hinter den Kohlen antwortet etwas. Es brummt nicht. Es klingt eher zufrieden.
+= Something answers from behind the coal. It isn't a hum. It sounds more like contentment.
+kaspar: Das ist er auch.
+= That's him, too.
++thema druck wenn=raetsel:r_kessel gibt=za_druck
+# Und wenn er einmal zu viel Druck hat?
+= And what if he has too much pressure one day?
+kaspar: Dann springt das Ventil auf. Dann ist die ganze Fabrik weiß, und keiner sieht die Hand vor Augen. War erst einmal. Neunzehnhundertvier.
+= Then the valve blows. Then the whole factory is white, and nobody can see their hand in front of their face. Only happened once. Nineteen hundred and four.
+ich: Und was tut man da?
+= And what do you do about it?
+kaspar: Stehen bleiben. Und einer muss hier ans große Rad. Jede Minute ein Stück. Drehe ich, sinkt der Druck. Lasse ich los, bleibt er stehen.
+= Stand still. And somebody has to be here at the big wheel. A bit every minute. If I turn it, the pressure drops. If I let go, it stays where it is.
+Er legt die Hand auf das Rad, so wie andere Leute einem Pferd die Hand auf den Hals legen.
+= He lays his hand on the wheel the way other people lay a hand on a horse's neck.
++thema neujahr wenn=thema:kaspar_sie gibt=f_jan_kaspar
+# Was wünschen Sie sich für das neue Jahr?
+= What do you wish for in the new year?
+Er antwortet so lange nicht, dass du denkst, er hätte es nicht gehört.
+= He doesn't answer for so long that you think he hasn't heard.
+kaspar: Dass es noch eins gibt. Hier.
+= That there is one. Here.
+Dann schaufelt er Kohlen, obwohl die Klappe schon voll ist.
+= Then he shovels coal, although the hatch is full already.
++zeige za_grunzen
+kaspar: Überdruckventil.
+= Pressure valve.
+ich: Es riecht nach Apfel.
+= It smells of apples.
+kaspar: Neues Modell.
+= New model.
++zeige za_senf
+Er denkt lange nach.
+= He thinks for a long time.
+kaspar: Er isst auch meine Bratkartoffeln. Die sind wie Kohle. Er sagt: „Ganz vorzüglich, Kaspar.“ Ich habe mich immer gefreut. Dumm eigentlich.
+= He eats my fried potatoes, too. They're like coal. He says: “Quite excellent, Kaspar.” I was always pleased. Silly, really.
++zeige za_januar
+kaspar: Steht alles auf Papier. Alles, was wichtig ist, steht bei denen auf Papier. Keiner kommt her und sagt es.
+= It's all on paper. With them everything important is on paper. Nobody comes down here and says it.
+ich: Was denn?
+= Says what?
+kaspar: Muss Kohlen holen.
+= Got to fetch coal.
++nichts
+kaspar: Hm.
+= Hm.
+kaspar: Fragen Sie ihn. Aber höflich.
+= Ask him. But politely.
+Er meint den Kessel.
+= He means the boiler.
+kaspar: Kann sein. Kann auch nicht sein. Geht mich nichts an.
+= Might be. Might not. None of my business.
+@fakt za_knoepfe ding bleibt amRand
+# Knöpfe mit einer Flamme
+= Buttons with a flame
+Kaspars Weste hat sechs Messingknöpfe, in jeden ist eine kleine Flamme geprägt. Es gibt sie nur einmal auf der Welt.
+= Kaspar's waistcoat has six brass buttons, each stamped with a little flame. They are the only ones in the world.
+@fakt za_druck aussage bleibt
+# Das große Rad
+= The big wheel
+Springt das Ventil am Kessel auf, ist die Fabrik voller Nebel. Jemand muss dann am großen Rad drehen, jede Minute ein Stück. Lässt er los, bleibt der Druck stehen.
+= If the valve on the boiler blows, the factory fills with fog. Then somebody has to turn the big wheel, a bit every minute. If they let go, the pressure stays where it is.
+@fakt f_jan_kaspar aussage amRand
+# Kaspar und das neue Jahr
+= Kaspar and the new year
+Er wünscht sich, dass es hier noch eines gibt.
+= He wishes that there will be one here at all.
+
+@stelle dampfkessel ort=am_grossen_rad wenn=ereignis:e_ferdinand
+# Der große Kessel
+= The big boiler
+Nieten, Rohre, eine Klappe mit einem Feuer dahinter. Auf dem Bauch sitzt ein Schild aus Messing. Jemand hat es so oft geputzt, dass man die Schrift nur noch fühlen kann.
+= Rivets, pipes, a hatch with a fire behind it. On its belly is a brass plate. Somebody has polished it so often that you can only feel the lettering now.
++griff hoeren raetsel=r_kessel gibt=za_pfeife
+# Zuhören, was er sagt
+= Listen to what he is saying
+kaspar: Jetzt haben Sie sich vorgestellt. Jetzt lässt er Sie auch wieder raus.
+= Now you've been introduced. Now he'll let you out again.
+@raetsel r_kessel art=zuordnen gibt=za_grunzen
+# Was der Kessel sagt
+= What the boiler says
+Kaspar macht die Geräusche vor. Er macht das sehr gut. Was heißt was?
+= Kaspar imitates the noises. He does it very well. What means what?
++links
+Er brummt gleichmäßig.
+= He hums steadily.
+Er klopft in den Rohren.
+= He knocks in the pipes.
+Er pfeift einmal, kurz.
+= He whistles once, briefly.
+Er pfeift dreimal, sehr laut.
+= He whistles three times, very loudly.
+Er seufzt und wird leise.
+= He sighs and goes quiet.
++rechts
+Ihm ist warm, und er hat nichts auszusetzen.
+= He is warm and has no complaints.
+Da ist Luft drin, wo Wasser sein soll.
+= There is air in there where there should be water.
+Er hat Durst. Bitte nachfüllen.
+= He is thirsty. Please top him up.
+Das Ventil ist offen! Jeder bleibt stehen, wo er ist.
+= The valve is open! Everyone stays where they are.
+Das Feuer ist aus. Feierabend.
+= The fire is out. Time to go home.
+? Je lauter er wird, desto ernster meint er es.
+= The louder he gets, the more serious he is.
+? Einmal pfeifen heißt nur Durst. Klopfen kommt von der Luft in den Rohren.
+= One whistle only means thirst. Knocking comes from air in the pipes.
+! Da kommt noch ein Geräusch, hinter der Bretterwand. Es steht nicht auf der Liste. Es klingt wie „Grunz“. Kaspar hustet sehr laut darüber hinweg.
+= Then there is another noise, from behind the boards. It isn't on the list. It sounds like “oink”. Kaspar coughs very loudly over it.
+@fakt za_pfeife aussage bleibt amRand
+# Dreimal pfeifen
+= Three whistles
+Wenn die Dampfpfeife dreimal pfeift, ist das Ventil offen. Dann bleibt jeder stehen, wo er gerade ist.
+= If the steam whistle blows three times, the valve is open. Then everyone stays exactly where they are.
+@fakt za_grunzen ding bleibt amRand
+# Ein Geräusch hinter den Brettern
+= A noise behind the boards
+Hinter den Kohlen hat etwas gegrunzt. Kaspar sagt, das sei der Kessel.
+= Something grunted behind the coal. Kaspar says it is the boiler.
+
+@ding kesseleimer
+Apfelschalen, frisch. Daneben liegt eine Bürste mit kurzen, hellen Borsten daran. Der Kessel hat keine Haare. Du hast nachgesehen.
+= Apple peelings, fresh. Next to them lies a brush with short, pale bristles stuck in it. The boiler has no hair. You checked.
+
+// ---------------------------------------------------------------- Kontor: Eugenie
+
+@gespraech eugenie wenn=!ereignis:e_rede
+Sie sitzt sehr gerade. Vor ihr liegen zwölf Bleistifte in einer Reihe, nach Länge geordnet. Um den Hals trägt sie drei Schals.
+= She sits very straight. In front of her are twelve pencils in a row, arranged by length. Round her neck she is wearing three scarves.
+eugenie: Sie sind der Posten „Werbung, Sonstiges“. Bitte setzen Sie sich. Der linke Stuhl ist für Besucher, der rechte für Mahnungen.
+= You are the item “Advertising, miscellaneous”. Please sit down. The left-hand chair is for visitors, the right-hand one for reminders.
++thema quittung
+# Ich soll hier etwas unterschreiben.
+= I am supposed to sign something here.
+eugenie: Hier, dass Sie da sind. Hier, dass Sie gewonnen haben. Und hier, dass Sie sich hinterher nicht über Bauchweh beschweren.
+= Here, to say that you are present. Here, to say that you have won. And here, to say that you will not complain about a stomach ache afterwards.
+Du unterschreibst dreimal. Sie legt das Lineal unter jede Unterschrift.
+= You sign three times. She lays her ruler under each signature.
+eugenie: Gerade. Sehr gut. Mein Bruder unterschreibt bergauf. Schon immer. So macht er auch Geschäfte.
+= Straight. Very good. My brother's signature goes uphill. It always has. That's how he does business, too.
++thema sohn wenn=thema:eugenie_quittung gibt=za_sohn
+# „Himmelreich und Sohn“. Lerne ich den Sohn auch noch kennen?
+= “Himmelreich and Son”. Will I be meeting the son as well?
+Sie legt einen Bleistift einen Millimeter weiter nach links.
+= She moves a pencil one millimetre to the left.
+eugenie: Es gibt keinen. Es gab nie einen. Es gibt meinen Bruder, und es gibt mich. Seit vierzig Jahren.
+= There isn't one. There never was. There is my brother, and there is me. For forty years.
+ich: Warum steht dann „Sohn“ darauf?
+= Then why does it say “Son”?
+eugenie: Der Drucker hielt es für einen Irrtum, als er „Schwester“ las. Er hat ihn stillschweigend verbessert. Mein Bruder wollte es ändern lassen. Das war achtzehnhundertachtundsechzig.
+= The printer took it for a mistake when he read “Sister”. He corrected it without a word. My brother meant to have it changed. That was in eighteen sixty-eight.
++thema bruder wenn=thema:eugenie_quittung
+# Wie ist er so, Ihr Bruder?
+= What is he like, your brother?
+eugenie: Er verschenkt im Jahr viertausendzweihundert Tafeln. Er nennt das „Kosten lassen“. Ich nenne es beim Namen.
+= He gives away four thousand two hundred bars a year. He calls it “having people taste”. I call it by its name.
+Sie sagt es streng. Aber dabei rückt sie eine Fotografie gerade. Zwei Kinder stehen darauf vor einem Kochtopf, und eines steht auf den Zehenspitzen.
+= She says it sternly. But as she does so she straightens a photograph. Two children are standing in front of a cooking pot, and one of them is on tiptoe.
++thema maeuse wenn=thema:eugenie_quittung
+# Haben Sie hier Ärger mit etwas?
+= Do you have any trouble here?
+eugenie: Mit Mäusen. Drei Pfund Nougat im Monat. Es ist ein Skandal.
+= With mice. Three pounds of nougat a month. It is a scandal.
+An ihrem mittleren Schal hängt ein sehr kleiner, sehr heller Krümel.
+= On her middle scarf hangs a very small, very pale crumb.
++thema neujahr wenn=thema:eugenie_quittung gibt=f_jan_eugenie
+# Das Jahr ist bald zu Ende. Machen Sie einen Abschluss?
+= The year is nearly over. Will you be closing the books?
+Sie sieht aus dem Fenster. Draußen gibt es nur Schnee.
+= She looks out of the window. There is nothing out there but snow.
+eugenie: Ja. Diesmal einen endgültigen, wie es scheint.
+= Yes. A final one this time, it would seem.
++zeige za_senf
+eugenie: Als Kind hat er geweint, wenn eine Bohne zu scharf war. Eine Bohne.
+= As a child he cried if a bean was too spicy. A bean.
+Sie macht sich eine Notiz und streicht sie wieder durch.
+= She makes a note and crosses it out again.
++zeige za_januar
+eugenie: Vier Streichungen. Mit vier verschiedenen Stiften. Alle seit Mittwoch. Ich habe es bemerkt. Ich bemerke es, wenn ein Komma fehlt.
+= Four deletions. In four different pens. All since Wednesday. I noticed. I notice when a comma is missing.
+ich: Eine davon ist Ihre.
+= One of them is yours.
+eugenie: Auch das habe ich bemerkt.
+= I noticed that, too.
++zeige za_papier
+eugenie: Er reißt! Er reißt an allem. Lieferscheine, Rechnungen, einmal eine Heiratsurkunde. Ich habe ihm zum Geburtstag einen Block geschenkt. Er hat ihn einem Kind gegeben.
+= He tears! He tears at everything. Delivery notes, bills, once a marriage certificate. I gave him a notepad for his birthday. He gave it to a child.
++nichts
+eugenie: Dafür gibt es keine Spalte.
+= There is no column for that.
+eugenie: Bitte in ganzen Zahlen.
+= In whole numbers, please.
+eugenie: Ich prüfe das. In der Reihenfolge des Eingangs. Sie sind Nummer neun.
+= I shall look into it. In order of receipt. You are number nine.
+@fakt za_sohn aussage bleibt amRand
+# Ein Sohn, den es nie gab
+= A son who never existed
+Auf jeder Schachtel steht „Himmelreich und Sohn“. Einen Sohn gab es nie, nur eine Schwester. Ein Drucker hat das Wort vor vierzig Jahren verbessert.
+= Every box says “Himmelreich and Son”. There never was a son, only a sister. A printer corrected the word forty years ago.
+@fakt f_jan_eugenie aussage amRand
+# Eugenie macht einen Abschluss
+= Eugenie is closing the books
+Diesmal einen endgültigen, sagt sie.
+= A final one this time, she says.
+
+@stelle wunschregal ort=an_den_kassenbuechern wenn=thema:eugenie_quittung gibt=f_wunschbuch
+# Das Wunschbuch
+= The wish book
+Zwischen den Kassenbüchern steht ein dünnes rotes. Darauf klebt ein goldener Stern. „Wünsche für das neue Jahr“, steht da. „Jeder einen. F. H.“
+= Among the account books stands a thin red one. A gold star is stuck on it. “Wishes for the new year,” it says. “One each. F. H.”
++griff schreiben gibt=za_wunsch
+# Etwas hineinschreiben
+= Write something in it
+eugenie: Gäste dürfen auch. Es ist nicht vorgesehen, aber es ist noch eine Zeile frei.
+= Guests may, too. It is not provided for, but there is one line left.
+Du drehst den Stift eine Weile. Dann schreibst du: „Einmal ein Fall, in dem nichts fehlt.“ Du weißt selbst nicht, warum. Du bist ja gar nicht im Dienst.
+= You turn the pen in your fingers for a while. Then you write: “Just once, a case in which nothing is missing.” You don't know why yourself. You aren't even on duty.
++griff frueher
+# Zurückblättern
+= Leaf back
+Letztes Jahr wünschte sich Balduin eine vierte Laterne. Daneben steht in brauner Tinte: „Wird erledigt.“ So geht es durch alle Jahre. Hinter jedem Wunsch steht dasselbe.
+= Last year Balduin wished for a fourth lantern. Beside it, in brown ink: “Will be done.” It is the same through all the years. After every wish it says the same thing.
+Nur hinter den Wünschen von diesem Jahr steht noch nichts.
+= Only after this year's wishes it says nothing yet.
+@fakt f_wunschbuch schrift
+# Das Wunschbuch, die Seite für neunzehnhundertneun
+= The wish book, the page for nineteen hundred and nine
+Jeder hat einen Wunsch aufgeschrieben. Bei manchen steht etwas darüber, in frischer Tinte.
+= Everyone has written down a wish. Over some of them there is something else, in fresh ink.
+- Balduin: Eine fünfte Laterne, nur zur Sicherheit.
+= Balduin: A fifth lantern, just to be on the safe side.
+- Valentin: Noch mehr Lehrlinge. Dieser eine macht Freude. Darüber: Erledigt sich.
+= Valentin: More apprentices. This one is a joy. Above it: No longer needed.
+- Finchen: Dass er einmal nicht „interessant“ sagt.
+= Finchen: That just once he doesn't say “interesting”.
+- Rosalie: Einmal meinen Namen unter einer Rose. Darüber: Fragen Sie die Maschine.
+= Rosalie: My name under a rose, just once. Above it: Ask the machine.
+- Florentin: Eine neue Tasche. Die alte war überall.
+= Florentin: A new bag. The old one has been everywhere.
+- Kaspar: Fenster. Damit hier einer Schnee sieht. Darüber: Nicht mehr nötig.
+= Kaspar: Windows. So that somebody in here can see snow. Above it: Not needed any more.
+- Eugenie: Einen neuen Schachteldeckel. Auf dem alten ist ein Schreibfehler. Darüber: Zu spät.
+= Eugenie: A new box lid. There is a spelling mistake on the old one. Above it: Too late.
++pruefung zeilen=2,4,6,7 gibt=za_januar
+# Wer hat seinen Wunsch zurückgenommen?
+= Who has taken their wish back?
+Vier Leute. Vier verschiedene Stifte. Die Tinte glänzt noch. Irgendetwas ist in dieser Woche passiert, und jeder der vier glaubt, es sei nur ihm passiert.
+= Four people. Four different pens. The ink is still shiny. Something happened this week, and each of the four thinks it happened only to them.
+@fakt za_januar gedanke bleibt
+# Vier zurückgenommene Wünsche
+= Four wishes taken back
+Valentin, Rosalie, Kaspar und Eugenie haben im Wunschbuch ihren Wunsch für das neue Jahr durchgestrichen. Alle in dieser Woche.
+= Valentin, Rosalie, Kaspar and Eugenie have crossed out their wishes for the new year in the wish book. All of them this week.
+@fakt za_wunsch gedanke bleibt amRand
+# Dein Wunsch
+= Your wish
+Im Wunschbuch steht jetzt auch deine Zeile: „Einmal ein Fall, in dem nichts fehlt.“
+= The wish book now has your line in it, too: “Just once, a case in which nothing is missing.”
+@ding kontortresor
+Der Tresor ist nicht abgeschlossen. Darin liegen ein Lineal aus Elfenbein, ein Kinderschuh und ein leeres Papier, das nach Nougat riecht. Eugenie räuspert sich. Du machst die Tür wieder zu.
+= The safe isn't locked. Inside are an ivory ruler, a child's shoe and an empty wrapper that smells of nougat. Eugenie clears her throat. You close the door again.
+
+@stelle rechenmaschine ort=an_der_rechenmaschine
+# Die Rechenmaschine
+= The calculating machine
+Messing und schwarze Tasten, seitlich eine Kurbel. Bei jeder Summe klingelt sie einmal.
+= Brass and black keys, with a crank at the side. For every sum it rings once.
++griff kurbeln
+# Zwei und zwei zusammenzählen
+= Put two and two together
+Es klingelt. Vier. Eugenie nickt, ohne hinzusehen. „Das stimmt“, sagt sie. Sie hat nur auf die Klingel gehört.
+= It rings. Four. Eugenie nods without looking. “That is correct,” she says. She only listened to the bell.
+
+// ---------------------------------------------------------------- Musterzimmer: Florentin
+
+@gespraech florentin wenn=!ereignis:e_rede
+florentin: Bonjour! Buongiorno! God dag! Suchen Sie sich eins aus!
+= Bonjour! Buongiorno! God dag! Take your pick!
+Er ist sehr lang und sehr freundlich, und auf seinem Koffer klebt halb Europa.
+= He is very tall and very friendly, and half of Europe is stuck to his suitcase.
++thema paris
+# Sie waren überall?
+= Have you been everywhere?
+florentin: In Paris kennt mich jeder Kellner. „Monsieur Florentin!“, rufen sie. „Wieder da!“ Und ich rufe: „Mais oui!“
+= In Paris every waiter knows me. “Monsieur Florentin!” they shout. “Back again!” And I shout: “Mais oui!”
+ich: Und der Eiffelturm?
+= And the Eiffel Tower?
+Er denkt eine Spur zu lange nach.
+= He thinks for a fraction too long.
+florentin: Hoch. Sehr hoch. Oben wird er schmaler.
+= Tall. Very tall. It gets narrower towards the top.
++thema watte
+# Was ist das für ein Kessel mit einer Kurbel?
+= What is that pan with the crank?
+florentin: Zuckerwatte! Das Neueste aus Amerika! Man dreht, und es kommt Luft heraus, die man essen kann!
+= Candyfloss! The latest thing from America! You turn it, and out comes air that you can eat!
+Er dreht. Es kommt etwas heraus, das erst wie ein Spinnennetz aussieht und dann wie sein Kinn.
+= He turns it. Something comes out that looks first like a cobweb and then like his chin.
++thema rosen wenn=raetsel:r_rosen
+# Rosalies Rosen verkaufen Sie auch?
+= Do you sell Rosalie's roses, too?
+florentin: Die zeige ich immer zuerst. Und ich sage dazu, wer sie gemalt hat. In jeder Stadt. Auf der Schachtel steht es ja nicht.
+= I always show them first. And I say who painted them. In every town. It doesn't say so on the box, after all.
++thema neujahr
+# Und wohin geht es im neuen Jahr?
+= And where will you be going in the new year?
+florentin: Nach Lissabon! Nach Oslo! Nach …
+= To Lisbon! To Oslo! To …
+Er sieht auf den Fahrplanschrank, als könnte der ihm helfen.
+= He looks at the timetable cabinet, as if it could help him.
+florentin: Der Herr Himmelreich bezahlt mir jede Fahrkarte. Und wissen Sie, er fragt nie nach den Abschnitten. Kein einziges Mal. Er zwinkert nur.
+= Mr Himmelreich pays for every ticket. And do you know, he never asks for the stubs. Not once. He only winks.
++zeige za_grunzen
+florentin: In Lyon habe ich einmal ein ähnliches Geräusch gehört. Es kam vom Bürgermeister.
+= I once heard a similar noise in Lyons. It came from the mayor.
++zeige za_einladung
+florentin: Nicht mehr ihm? Aber wem denn? Und wer bezahlt dann die Fahrkarten?
+= Not his any more? But whose, then? And who will pay for the tickets?
++nichts
+florentin: Da muss ich passen. Auf Französisch: „Pass.“
+= I'll have to pass. In French: “Pass.”
+florentin: So etwas gibt es in Wien an jeder Ecke. Glaube ich.
+= You find that sort of thing on every corner in Vienna. I believe.
+florentin: Ich schicke Ihnen eine Ansichtskarte dazu.
+= I'll send you a picture postcard about it.
+@stelle musterkoffer ort=20.5/25.5
+# Der Koffer mit den Aufklebern
+= The suitcase with the stickers
+Paris, Rom, Wien, Kopenhagen. Alle Aufkleber sind gerade aufgeklebt, keiner ist zerkratzt. Dieser Koffer ist noch nie irgendwo heruntergefallen.
+= Paris, Rome, Vienna, Copenhagen. All the stickers are on straight, and none of them is scratched. This suitcase has never fallen off anything.
++griff riechen
+# Daran riechen
+= Smell it
+Kakao, Pinselwasser und ein wenig Bahnhof. Der Eiffelturm ist noch feucht.
+= Cocoa, paint water and a little railway station. The Eiffel Tower is still damp.
+@ding fahrplanschrank
+Fahrpläne aus ganz Europa, auswendig gelernt. An den Rändern steht mit Bleistift: „Umsteigen in Straßburg, dort Gulasch loben.“
+= Timetables from all over Europe, learned by heart. In the margins, in pencil: “Change at Strasbourg, praise the goulash there.”
+
+// ---------------------------------------------------------------- Kakaopause
+
+@ereignis e_kakao wenn=raetsel:r_ruehren,ereignis:e_senf,raetsel:r_rosen,raetsel:r_kessel,za_januar zeit=abend
+# Kakao für alle
+= Cocoa for everyone
+Draußen wird es blau, dann dunkel. In der ganzen Fabrik gehen die Lampen an. Irgendwo ruft jemand auf Zehenspitzen: „Kakao!“
+= Outside it turns blue, then dark. All over the factory the lamps come on. Somewhere somebody on tiptoe calls: “Cocoa!”
+Alle kommen in den Probiersaal, sogar der Kessel darf kurz allein sein. Der Saal hat einen Kamin, zwei Palmen und einen Brunnen, aus dem Schokolade läuft.
+= Everyone comes to the tasting room; even the boiler may be left alone for a moment. The room has a fireplace, two palms and a fountain flowing with chocolate.
++personen ferdinand=am_kamin valentin=27.5/16.5 finchen=28.5/16.5 rosalie=27.5/12.5 kaspar=20.5/16.5 eugenie=24.5/16.5 florentin=29.5/13.5 balduin=22.5/17.5
+
+@stelle zuckerdosen ort=an_der_langen_tafel wenn=ereignis:e_kakao
+# Zwei gleiche Dosen
+= Two identical bowls
+Auf der Tafel stehen zwei weiße Dosen mit je einem kleinen Löffel. Sie sehen genau gleich aus.
+= On the table stand two white bowls, each with a little spoon. They look exactly the same.
++griff kosten gibt=za_salz
+# Aus beiden kosten
+= Taste both
+Links ist Zucker. Rechts ist Salz. Das Schild zum Salz liegt unter der Dose.
+= On the left is sugar. On the right is salt. The label for the salt is lying under the bowl.
+Dann siehst du Herrn Himmelreich. Er nimmt drei gehäufte Löffel aus der rechten Dose, rührt um und trinkt seine Tasse leer. „Ah“, sagt er.
+= Then you see Mr Himmelreich. He takes three heaped spoonfuls from the right-hand bowl, stirs and drinks his cup to the last drop. “Ah,” he says.
+Finchen hat aus derselben Dose genommen. Finchen hängt über der Palme.
+= Finchen took some from the same bowl. Finchen is bent over the palm.
++griff brunnen
+# Den Finger in den Brunnen halten
+= Hold a finger in the fountain
+Warm. Du hältst ihn noch einmal hinein, um sicherzugehen.
+= Warm. You hold it in once more, to make sure.
+@fakt za_salz ding bleibt
+# Drei Löffel Salz im Kakao
+= Three spoonfuls of salt in the cocoa
+Herr Himmelreich hat Salz und Zucker verwechselt. Er hat die ganze Tasse ausgetrunken und „Ah“ gesagt.
+= Mr Himmelreich mixed up the salt and the sugar. He drank the whole cup and said “Ah”.
+
+@stelle urkunde ort=28.5/13.5 wenn=ereignis:e_kakao gibt=za_urkunde
+# Der Schrank mit den Medaillen
+= The cabinet with the medals
+Zwölf Medaillen und eine Urkunde aus Brüssel. „Für die schönste Rose, die je auf Schokolade blühte. Entwurf: F. Himmelreich.“
+= Twelve medals and a certificate from Brussels. “For the most beautiful rose that ever bloomed on chocolate. Design: F. Himmelreich.”
++griff daneben
+# Hinter das Glas sehen
+= Look behind the glass
+Am Rahmen klemmt ein Zettel in brauner Tinte: „Umschreiben lassen! Es ist nicht meine.“ Der Zettel ist schon ganz gelb.
+= A note in brown ink is stuck in the frame: “Have this changed! It isn't mine.” The note has gone quite yellow.
+@fakt za_urkunde ding bleibt amRand
+# Die Urkunde aus Brüssel
+= The certificate from Brussels
+Für die schönste Rose. Als Entwurf steht dort F. Himmelreich. Gemalt hat sie Rosalie.
+= For the most beautiful rose. It names F. Himmelreich as the designer. Rosalie painted it.
+@ding saalpalme_2
+In der Erde stecken zwei Pralinen, ein Zwiebelring und ein sehr kleiner Fichtenzweig. Diese Palme kostet hier offenbar auch mit.
+= In the soil are two chocolates, an onion ring and a very small sprig of spruce. This palm seems to be one of the tasters.
+
+@gespraech ferdinand wenn=ereignis:e_kakao,!ereignis:e_rede
+ferdinand: Und? Haben Sie überall gekostet? Wie war es? Was war am besten? Nein, sagen Sie nichts. Doch, sagen Sie!
+= Well? Have you tasted everything? How was it? What was best? No, don't tell me. Yes, do tell me!
+Er wippt auf den Zehenspitzen. In seinem Bart hängt neuer Puderzucker.
+= He bobs up and down on tiptoe. There is fresh icing sugar in his beard.
++thema loeffel gibt=za_goldloeffel
+# Was ist das für ein Löffel am Haken?
+= What is that spoon on the hook?
+Neben dem Kamin hängt ein Löffel an einem Samtband, so lang wie ein Unterarm und ganz aus Gold.
+= Beside the fireplace a spoon hangs from a velvet ribbon, as long as a forearm and made entirely of gold.
+ferdinand: Der Goldene Löffel! Aus Paris! Für die beste Schokolade der Welt! Neun Jahre ist das her.
+= The Golden Spoon! From Paris! For the best chocolate in the world! That was nine years ago.
+Er sagt es sehr laut. Danach sieht er den Löffel an wie einen Brief, den man noch nicht beantwortet hat.
+= He says it very loudly. Then he looks at the spoon as you look at a letter you haven't answered yet.
++thema einsendung
+# Wie viele Leute haben denn beim Preisausschreiben mitgemacht?
+= So how many people entered the competition?
+ferdinand: Oh! Sehr viele. Sehr, sehr viele!
+= Oh! A great many. A great, great many!
+Er betrachtet seine Zehen. Seine Zehen betrachten ihn.
+= He studies his toes. His toes study him.
++thema morgen
+# Sie sagten, morgen sei ein noch größerer Tag.
+= You said tomorrow was an even bigger day.
+ferdinand: Morgen gehört … Nein! Fast hätte ich es gesagt! Um Mitternacht. Um Mitternacht lese ich es allen vor.
+= Tomorrow it all belongs … No! I nearly said it! At midnight. At midnight I shall read it out to everyone.
+Er klopft auf ein dickes blaues Buch unter seinem Arm. Zwischen den Seiten stehen lauter Papierstreifen heraus.
+= He pats a thick blue book under his arm. Strips of paper stick out from between the pages.
++thema traurig wenn=za_januar
+# Ein paar Ihrer Leute sind heute sehr still.
+= Some of your people are very quiet today.
+ferdinand: Still? Ach, das ist die Vorfreude!
+= Quiet? Oh, that's the anticipation!
+Er glaubt es wirklich. Du siehst Kaspar an, der in seine Tasse schaut, und sagst nichts.
+= He really believes it. You look at Kaspar, who is staring into his cup, and say nothing.
++zeige za_kostloeffel
+ferdinand: Die sind nur zum Ansehen. Wissen Sie, ein Löffel, mit dem man nichts … Nein. Um Mitternacht!
+= Those are just for show. You see, a spoon with which you can't … No. At midnight!
++zeige za_wunsch
+Er liest die Zeile, und dann legt er die Hand auf dein Pralinenpapier.
+= He reads the line, and then he lays his hand on your chocolate wrapper.
+ferdinand: In dem nichts fehlt. Das ist ein großer Wunsch. Das ist beinahe so groß wie meiner.
+= In which nothing is missing. That's a big wish. It's almost as big as mine.
++zeige za_urkunde
+ferdinand: Ich weiß. Ich weiß es ja! Ich schreibe es mir jedes Jahr auf. Aber dieses Jahr wird es anders.
+= I know. I do know! I write it down every year. But this year will be different.
++nichts
+ferdinand: Um Mitternacht!
+= At midnight!
+ferdinand: Haben Sie schon von den grünen probiert? Wie schmecken die?
+= Have you tried the green ones yet? How do they taste?
+ferdinand: Pst. Ich darf nichts sagen. Fragen Sie mich lieber etwas anderes. Egal was!
+= Shh. I'm not allowed to say anything. Ask me something else instead. Anything!
+@fakt za_goldloeffel ding bleibt amRand
+# Der Goldene Löffel
+= The Golden Spoon
+Er hängt an einem Samtband neben dem Kamin. Vor neun Jahren gewonnen, in Paris, für die beste Schokolade der Welt.
+= It hangs from a velvet ribbon beside the fireplace. Won nine years ago, in Paris, for the best chocolate in the world.
+
+// ---------------------------------------------------------------- Besuch von der Konkurrenz
+
+@ereignis e_prinz wenn=za_salz gibt=za_einladung
+# Eine Dame in Kirschrot
+= A lady in cherry red
+Die Hoftür geht auf, und mit dem Schnee kommt eine Dame herein. Alle hören auf zu trinken.
+= The yard door opens, and a lady comes in with the snow. Everyone stops drinking.
+philippa: Guten Abend. Prinz. Schokolade Prinz. Machen Sie sich keine Umstände, ich esse nichts.
+= Good evening. Prinz. Prinz Chocolate. Don't go to any trouble, I shan't be eating.
+Sie zieht einen Brief aus dem Handschuh und hält ihn in die Luft, wie man einen nassen Fisch hält.
+= She draws a letter from her glove and holds it in the air the way you hold a wet fish.
+philippa: Lieber Ferdinand. Du schreibst mir nach zwanzig Jahren, und zwar das hier. Ich hätte gern gewusst, ob du krank bist oder nur wieder du.
+= Dear Ferdinand. After twenty years you write to me, and what you write is this. I should like to know whether you are ill or just being yourself again.
+Herr Himmelreich strahlt und stellt ihr einen Stuhl hin. Vier Leute im Raum haben den Brief auch gelesen, von Weitem. Man sieht es an den Tassen. Sie stehen alle schief.
+= Mr Himmelreich beams and brings her a chair. Four people in the room have read the letter too, from a distance. You can tell by the cups. They are all crooked.
++personen philippa=23.5/16.5 kaspar=am_grossen_rad valentin=an_den_kesseln finchen=am_versuchstisch rosalie=am_maltisch florentin=am_mustertisch eugenie=am_ehrenplatz balduin=22.5/14.5
+@fakt za_einladung schrift bleibt
+# Die Einladung an Philippa Prinz
+= The invitation to Philippa Prinz
+Braune Tinte, eine Zeile bergauf. Frau Prinz hat sie auf den Tisch gelegt, damit es jeder lesen kann.
+= Brown ink, one line going uphill. Ms Prinz has put it on the table so that everyone can read it.
+- Liebe Philippa, komm zum Essen. Ich habe etwas gutzumachen.
+= Dear Philippa, come to dinner. I have something to put right.
+- Ab morgen gehört die Fabrik nicht mehr mir.
+= From tomorrow the factory will no longer be mine.
+- Du sollst es als Erste von draußen wissen. Bring keinen Nougat mit, sie nascht zu viel.
+= You should be the first outsider to know. Don't bring any nougat, she nibbles too much.
+
+@gespraech philippa wenn=ereignis:e_prinz,!ereignis:e_rede
+philippa: Sie sind also der Gewinn. Mein Beileid.
+= So you are the prize-winner. My condolences.
+Sie trägt einen kirschroten Mantel und eine Handtasche, die sie nicht loslässt. Ihr Blick zählt die Pralinen auf der Etagere.
+= She is wearing a cherry-red coat and carrying a handbag that she won't let go of. Her eyes are counting the chocolates on the cake stand.
++thema feind
+# Sie mögen Himmelreichs Schokolade nicht?
+= You don't like Himmelreich's chocolate?
+philippa: Ich rühre sie nicht an. Seit zwanzig Jahren. Zu wenig Vanille am Anfang, zu viel Haselnuss am Schluss, und die Rosen sind jeden Freitag kleiner.
+= I never touch it. I haven't for twenty years. Too little vanilla at the beginning, too much hazelnut at the end, and the roses get smaller every Friday.
+ich: Für jemanden, der sie nicht anrührt, wissen Sie viel.
+= You know a lot for somebody who never touches it.
+Ihre Hand legt sich fester um die Tasche.
+= Her hand tightens round the bag.
+philippa: Man beobachtet den Markt.
+= One keeps an eye on the market.
++thema brief
+# Wem gehört die Fabrik ab morgen?
+= Who will own the factory from tomorrow?
+philippa: Das frage ich mich seit Dienstag. Mir jedenfalls nicht. Er hat mir noch nie etwas verkauft. Verschenkt hätte er es mir schon öfter.
+= I've been asking myself that since Tuesday. Not me, at any rate. He has never sold me anything. He has offered to give it to me, more than once.
++thema schule wenn=thema:philippa_feind
+# Kennen Sie Fräulein Himmelreich?
+= Do you know Miss Himmelreich?
+Zum ersten Mal wird ihr Gesicht weich, wie Schokolade in der Hand.
+= For the first time her face softens, like chocolate in your hand.
+philippa: Wir saßen in der Schule nebeneinander. Sie hat ein Tintenfass auf sich genommen, das ich umgeworfen hatte. So etwas vergisst man nicht. Auch nicht als Konkurrenz.
+= We sat next to each other at school. She took the blame for an inkwell that I had knocked over. You don't forget a thing like that. Not even as a competitor.
++zeige za_senf
+philippa: Einen Krapfen mit Senf? Ganz? Der Ferdinand, der in der Tanzstunde eine Pfeffergurke zurückgegeben hat?
+= A doughnut with mustard? A whole one? The Ferdinand who sent back a pickled gherkin at dancing class?
+Sie zieht die Augenbrauen hoch. Sie bleiben ziemlich lange oben.
+= She raises her eyebrows. They stay up for quite some time.
++zeige za_sohn
+philippa: Ich habe ihr damals gesagt: Komm zu mir, bei mir steht dein Name darauf. Sie hat gesagt: „Dann ist es ja nicht mehr seiner.“
+= I told her at the time: come to me, I'll put your name on it. She said: “But then it won't be his any more.”
++nichts
+philippa: Kein Kommentar. Und ich nehme auch keine von den kleinen runden dort hinten.
+= No comment. And I won't be having one of those little round ones over there, either.
+philippa: Fragen Sie meine Buchhaltung. Die ist übrigens auch gut.
+= Ask my accounts department. They are good, too, by the way.
+philippa: Das würde mich interessieren, wenn es mich interessieren dürfte.
+= That would interest me, if I were allowed to be interested.
+
+// ---------------------------------------------------------------- Belauschen, Tischkarten
+
+@stelle palme ort=20.5/13.5 wenn=ereignis:e_prinz
+# Die Palme neben dem Sessel
+= The palm beside the armchair
+Große Blätter, ein großer Topf. Herr Himmelreich steht am Kamin, den Rücken zu dir. Balduin hält ihm die Leiter.
+= Big leaves, a big pot. Mr Himmelreich is standing by the fire with his back to you. Balduin is holding the ladder for him.
++griff lauschen raetsel=l_loeffel gibt=za_neunjahre
+# Hinter der Palme stehen bleiben
+= Stay behind the palm
+Er hängt den Löffel wieder an den Haken und bläst ihn an, als wäre er heiß.
+= He hangs the spoon back on its hook and blows on it, as if it were hot.
+@raetsel l_loeffel art=schleichen
+# Leise Worte am Kamin
+= Quiet words by the fire
+Herr Himmelreich putzt den Goldenen Löffel. Balduin hält die Leiter. Sie haben dich nicht gehört.
+= Mr Himmelreich is polishing the Golden Spoon. Balduin is holding the ladder. They haven't heard you.
+$ art: "belauschen"
+$ ort: "am_kamin"
+$ leute: ["ferdinand", "balduin"]
+$ schwer: "leicht"
+$ ich: "20.5/16.5"
++saetze
+ferdinand: Den habe ich in Paris bekommen, Balduin.
+= I was given this in Paris, Balduin.
+balduin: Ich weiß, Herr Himmelreich. Sie erzählen es jeden Samstag.
+= I know, Mr Himmelreich. You tell me every Saturday.
+ferdinand: Und verdient habe ich ihn nicht. Das erzähle ich nie.
+= And I didn't deserve it. I never tell you that.
+balduin: Wer hat ihn dann verdient?
+= Then who did?
+ferdinand: Neun Jahre schweige ich schon. Um Mitternacht ist Schluss damit.
+= I've kept quiet for nine years. At midnight that will be over.
+balduin: Und dann, Herr Himmelreich?
+= And then, Mr Himmelreich?
+ferdinand: Dann schlafe ich endlich wieder durch.
+= Then I shall sleep right through the night again at last.
++entdeckt
+ferdinand: Oh! Haben Sie sich verlaufen? Die Pralinen sind auf der anderen Seite!
+= Oh! Have you lost your way? The chocolates are on the other side!
+balduin: Ein Räuspern in der Palme. Das haben wir hier öfter.
+= A cough in the palm. We often get that here.
+! Neun Jahre. Er hat ein Geheimnis, das genau so alt ist wie der Löffel.
+= Nine years. He has a secret that is exactly as old as the spoon.
+@fakt za_neunjahre aussage bleibt
+# Neun Jahre Schweigen
+= Nine years of silence
+Ferdinand sagt, er habe den Goldenen Löffel nicht verdient. Er schweigt seit neun Jahren über etwas. Um Mitternacht will er es allen vorlesen.
+= Ferdinand says he didn't deserve the Golden Spoon. He has kept quiet about something for nine years. At midnight he means to read it out to everyone.
+
+@stelle tafelkarten ort=im_probiersaal wenn=ereignis:e_prinz
+# Acht Tischkarten
+= Eight place cards
+Herr Himmelreich drückt dir einen Stapel Karten in die Hand. „Sie können doch so gut mit Menschen!“ Kaspar und Balduin haben keine Karte. Einer muss beim Kessel sein, einer am Tor. Sie bekommen die Bank am Kamin, da kann man schnell aufstehen.
+= Mr Himmelreich presses a stack of cards into your hand. “You are so good with people!” Kaspar and Balduin have no card. One has to be near the boiler, one near the gate. They get the bench by the fire, where you can jump up quickly.
++griff verteilen raetsel=r_tafel
+# Die Karten verteilen
+= Set out the cards
+Herr Himmelreich geht einmal um den Tisch und tippt auf jede Lehne. Dann klatscht er ganz leise in die Hände.
+= Mr Himmelreich walks once round the table and taps the back of every chair. Then he claps his hands very softly.
+ferdinand: So habe ich es mir vorgestellt. So soll es ab morgen immer sein.
+= That's how I imagined it. That's how it should always be from tomorrow.
+@raetsel r_tafel art=handgriff
+# Wer sitzt neben wem?
+= Who sits next to whom?
+Acht Karten, acht Stühle. Und ein paar Wünsche.
+= Eight cards, eight chairs. And a few wishes.
+? Die beiden Kopfenden sind schnell vergeben: Herr Himmelreich und du.
+= The two ends of the table are quickly settled: Mr Himmelreich and you.
+? Eugenie sitzt neben ihrem Bruder, auf der warmen Seite. Philippa sitzt ihr gegenüber.
+= Eugenie sits next to her brother, on the warm side. Philippa sits opposite her.
+? Finchen sitzt zwischen Eugenie und Valentin. Rosalie sitzt Finchen gegenüber. Dann bleibt nur ein Stuhl.
+= Finchen sits between Eugenie and Valentin. Rosalie sits opposite Finchen. Then only one chair is left.
+! Bei jedem Platz hat er an jemanden gedacht. Er hat es nur niemandem gesagt. Das ist wohl seine Art.
+= With every seat he was thinking of somebody. He just didn't tell anyone. That seems to be his way.
+$ handgriff: "tischordnung"
+$ grund: "parkett"
+$ oben: 3
+$ unten: 3
+$ links: 1
+$ rechts: 1
++gast ferdinand
++gast eugenie
++gast philippa
++gast valentin
++gast finchen
++gast florentin
++gast rosalie
++gast du
++marke kopf bei=7
+# Kopfende
+= Head of the table
++marke kamin bei=0,1,2
+# Kaminseite
+= Fireplace side
++regel bei=ferdinand,kopf
+Der Hausherr sitzt am Kopfende. Er steht ja doch die meiste Zeit.
+= The host sits at the head. He is on his feet most of the time anyway.
++regel gegenueber=du,ferdinand
+Der Gast sitzt ihm genau gegenüber, damit er fragen kann, wie es schmeckt.
+= The guest sits exactly opposite, so that he can ask how it tastes.
++regel neben=eugenie,ferdinand
+Eugenie sitzt neben ihrem Bruder. Seit vierzig Jahren.
+= Eugenie sits next to her brother. She has for forty years.
++regel bei=eugenie,kamin
+Drei Schals sind nicht genug. Eugenie will an die Kaminseite.
+= Three scarves are not enough. Eugenie wants the fireplace side.
++regel gegenueber=philippa,eugenie
+Philippa sitzt Eugenie gegenüber. So müssen sie sich ansehen.
+= Philippa sits opposite Eugenie. That way they have to look at each other.
++regel zwischen=finchen,eugenie,valentin
+Finchen sitzt zwischen Eugenie und Valentin. Beide passen auf den Senf auf.
+= Finchen sits between Eugenie and Valentin. They will both keep an eye on the mustard.
++regel gegenueber=rosalie,finchen
+Rosalie sitzt Finchen gegenüber. Die zwei kichern ohne ein Wort.
+= Rosalie sits opposite Finchen. Those two can giggle without a word.
+
+// ---------------------------------------------------------------- Drei Fragen
+
+@verhoer v_ferdinand person=ferdinand wenn=raetsel:l_loeffel,raetsel:r_tafel,za_senf,za_salz gibt=f_mitternacht geduld=5
+# Eine freundliche Befragung
+= A friendly interrogation
++runde
+? Er behauptet, heute noch nichts Scharfes gegessen zu haben. Finchen weiß das besser.
+= He claims that he hasn't eaten anything hot today. Finchen knows better.
+ferdinand: Eine Befragung! Wie in der Zeitung! Muss ich mich setzen? Darf ich dabei stehen? Ich stehe lieber.
+= An interrogation! Just like in the newspaper! Do I have to sit down? May I stand? I'd rather stand.
+++satz
+# Ich koste jede Sorte selbst, seit vierzig Jahren.
+= I have tasted every kind myself for forty years.
+> ferdinand: Jede! Ich nehme sie in den Mund, jede einzelne. Das ist die reine Wahrheit.
+= Every one! I put it in my mouth, every single one. That is the honest truth.
+++satz bricht=za_senf
+# Finchens Krapfen heute war mild und fruchtig.
+= Finchen's doughnut today was mild and fruity.
+> ferdinand: Ganz mild! Himbeere, würde ich sagen. Oder Aprikose. Etwas mit Obst.
+= Very mild! Raspberry, I'd say. Or apricot. Something with fruit.
+! Er macht den Mund auf und wieder zu. Der Puderzucker rieselt leise aus seinem Bart.
+= He opens his mouth and closes it again. The icing sugar trickles softly from his beard.
+++satz
+# Das Kind hat großes Talent.
+= The child has great talent.
+> ferdinand: Sie ist die Einzige hier, die noch etwas wagt. Ich wollte, ich könnte ihr sagen, was ihr fehlt.
+= She is the only one here who still dares to try something. I wish I could tell her what's missing.
++falsch
+ferdinand: Das ist sehr interessant! Nur verstehe ich nicht, was es bedeutet.
+= That's very interesting! Only I don't understand what it means.
++falsch
+ferdinand: Richtig! Oder falsch? Ich bin so aufgeregt, ich weiß es selbst nicht.
+= Correct! Or is it wrong? I'm so excited, I don't know myself.
++abbruch
+Er bietet dir eine Praline an, dann noch eine. Als du fertig gekaut hast, weißt du nicht mehr, wo du warst.
+= He offers you a chocolate, then another. By the time you have finished chewing, you no longer know where you were.
++ende
+ich: Es war Senf, Herr Himmelreich. Ein ganzer Löffel. Der scharfe.
+= It was mustard, Mr Himmelreich. A whole spoonful. The hot kind.
+ferdinand: Ach. Das arme Kind. Und ich habe wieder „interessant“ gesagt.
+= Oh. The poor child. And I said “interesting” again.
++runde
+? Er sagt, sein Kakao sei süß gewesen. Du hast aus beiden Dosen gekostet.
+= He says his cocoa was sweet. You tasted from both bowls.
+ferdinand: Vielleicht war ich in Gedanken. Kommt das bei Ihnen auch vor?
+= Perhaps my mind was elsewhere. Does that happen to you, too?
+++satz bricht=za_salz
+# Der Kakao vorhin war genau richtig süß.
+= The cocoa just now was exactly sweet enough.
+> ferdinand: Drei Löffel! Ich nehme immer drei. Süßer geht es nicht.
+= Three spoonfuls! I always take three. It doesn't get any sweeter.
+! Seine Fersen kommen herunter. Es ist das erste Mal heute, dass er mit dem ganzen Fuß auf dem Boden steht. Er ist noch kleiner, als du dachtest.
+= His heels come down. It is the first time today that his whole foot has been on the floor. He is even smaller than you thought.
+++satz
+# Ich bin nur ein wenig müde.
+= I'm only a little tired.
+> ferdinand: Ich habe die halbe Nacht geschrieben. Man glaubt nicht, wie lange man für einen ehrlichen Satz braucht.
+= I was writing half the night. You wouldn't believe how long it takes to write an honest sentence.
+++satz
+# Der Goldene Löffel macht mir jeden Tag Freude.
+= The Golden Spoon gives me joy every day.
+> Er sagt es zum Löffel und nicht zu dir.
+= He says it to the spoon and not to you.
++falsch
+ferdinand: Ja, ja. Und wie hat es Ihnen geschmeckt?
+= Yes, yes. And how did you like the taste?
++falsch
+ferdinand: Da müssen Sie meine Schwester fragen. Sie merkt sich, was ich vergesse.
+= You'll have to ask my sister. She remembers what I forget.
++abbruch
+„Oh, der Braten!“, ruft er und ist fort. Nach einer Minute kommt er zurück. Es gibt gar keinen Braten.
+= “Oh, the roast!” he cries and is gone. A minute later he comes back. There isn't any roast.
++ende
+ich: Sie fragen jeden, wie es schmeckt. Sie sagen nie selbst, wie es Ihnen schmeckt.
+= You ask everyone how it tastes. You never say how it tastes to you.
+Er sieht dich lange an. Dann lächelt er, und es ist ein anderes Lächeln als den ganzen Tag.
+= He looks at you for a long time. Then he smiles, and it is a different smile from the one he has worn all day.
+ferdinand: Sie sind wirklich gut. Ich habe es gleich gewusst, als ich Ihren Satz las. Aber bitte, bitte noch nicht. Es steht alles hier drin. Um Mitternacht hören Sie es, und zwar alle zusammen. Dann muss ich es nur einmal sagen.
+= You really are good. I knew it at once when I read your sentence. But please, please not yet. It's all in here. You'll hear it at midnight, all of you together. Then I shall only have to say it once.
+@fakt f_mitternacht aussage
+# Um Mitternacht, und nur einmal
+= At midnight, and only once
+In Ferdinands blauem Buch steht, was er seit neun Jahren verschweigt. Er will es nur einmal sagen müssen.
+= Ferdinand's blue book says what he has been hiding for nine years. He wants to have to say it only once.
+
+@bericht wenn=verhoer:v_ferdinand
+# Fragebogen für Gewinner
+= Form for prize-winners
+Ich, der unterzeichnete Gast, habe heute {zahl} gegessen und bereue nichts.
+= I, the undersigned guest, have today eaten {zahl} and regret nothing.
+Herr Himmelreich aß einen Krapfen mit {fuell} und trank Kakao mit {dose}.
+= Mr Himmelreich ate a doughnut with {fuell} and drank cocoa with {dose}.
+Sein Urteil lautete beide Male sinngemäß: „{wort}.“
+= His verdict on both occasions was, in essence: “{wort}.”
+Vier Mitarbeiter haben ihren {was} zurückgenommen. Bitte prüfen.
+= Four members of staff have taken back their {was}. Please look into it.
+? Von den Krapfen blieb genau einer übrig. Es waren sechs.
+= Exactly one of the doughnuts was left over. There were six.
+? Die beiden weißen Dosen sahen gleich aus. Und im Kontor steht ein rotes Buch mit einem Stern.
+= The two white bowls looked the same. And in the office there is a red book with a star on it.
++liste zahl zahl=2
+- einen Krapfen
+= one doughnut
+- fünf Krapfen
+= five doughnuts
+- zwölf Bleistifte
+= twelve pencils
++liste fuell fuell=3
+- Himbeere
+= raspberry
+- Pflaumenmus
+= plum jam
+- Senf
+= mustard
++liste dose dose=1
+- Salz
+= salt
+- Puderzucker
+= icing sugar
+- Zuckerwatte
+= candyfloss
++liste wort wort=2
+- Furchtbar
+= Horrible
+- Interessant
+= Interesting
+- Noch etwas Salz
+= A little more salt
++liste was was=3
+- Urlaub
+= holiday
+- Bleistift
+= pencil
+- Wunsch
+= wish
+
+// ---------------------------------------------------------------- Das Essen
+
+@ereignis e_essen wenn=bericht zeit=nacht zu=29.5/14.5
+# Ein Bart aus Zuckerwatte
+= A candyfloss beard
+Eugenie prüft den Bogen mit dem Lineal und legt ihn zu den Akten. „Gerade geschrieben“, sagt sie. Es ist das größte Lob, das sie hat.
+= Eugenie checks the form with her ruler and files it away. “Written straight,” she says. It is the highest praise she has.
+Dann wird gegessen. Florentin kommt zu spät und hat einen Bart aus Zuckerwatte. Finchen reicht eine Praline herum, und niemand traut sich, außer einem.
+= Then dinner is served. Florentin comes late and has a candyfloss beard. Finchen passes a chocolate round, and nobody dares except one.
+ferdinand: Interessant!
+= Interesting!
+Diesmal sieht er dabei zu dir herüber. Er wird ein bisschen rot.
+= This time he glances across at you as he says it. He goes a little red.
++personen ferdinand=23.5/14.5 eugenie=24.5/13.5 finchen=25.5/13.5 valentin=26.5/13.5 philippa=24.5/15.5 rosalie=26.5/15.5 florentin=27.5/15.5 kaspar=22.5/17.5 balduin=21.5/17.5
+
+@ereignis e_rede wenn=ereignis:e_essen gibt=za_rede
+# Eine Rede auf Zehenspitzen
+= A speech on tiptoe
+Beim Nachtisch klopft er mit dem Goldenen Löffel an ein Glas. Er steigt auf einen Schemel und hält das blaue Buch hoch, mit beiden Händen.
+= Over dessert he taps a glass with the Golden Spoon. He climbs on to a stool and holds the blue book up high, with both hands.
+ferdinand: Meine Lieben! Um Mitternacht lese ich euch daraus vor. Dann wisst ihr, was ich euch neun Jahre lang verschwiegen habe.
+= My dears! At midnight I shall read to you from this. Then you will know what I have been hiding from you for nine years.
+Er strahlt in die Runde. Er sieht lauter Leute, die sich freuen.
+= He beams at the company. He sees nothing but people who are looking forward to it.
+Du siehst etwas anderes. Valentin hört auf zu summen. Rosalie dreht einen Pinsel zwischen den Fingern. Eugenie schließt drei Knöpfe, die schon zu waren. Und Kaspar steht auf und geht, weil der Kessel ruft. Du hast ihn nicht rufen gehört.
+= You see something else. Valentin stops humming. Rosalie turns a brush between her fingers. Eugenie does up three buttons that were done up already. And Kaspar gets up and leaves, because the boiler is calling. You didn't hear it call.
++personen ferdinand=am_kamin valentin=27.5/16.5 finchen=28.5/16.5 rosalie=27.5/12.5 kaspar=- eugenie=24.5/16.5 florentin=29.5/13.5 balduin=22.5/17.5 philippa=23.5/16.5
+@fakt za_rede aussage bleibt
+# Die Rede beim Essen
+= The speech at dinner
+„Um Mitternacht lese ich euch daraus vor. Dann wisst ihr, was ich euch neun Jahre lang verschwiegen habe.“ Vier Leute haben dabei nicht gelächelt.
+= “At midnight I shall read to you from this. Then you will know what I have been hiding from you for nine years.” Four people were not smiling.
+
+@gespraech ferdinand wenn=ereignis:e_rede
+Er steht am Kamin, das blaue Buch unter dem Arm. Der Feuerschein macht seinen Bart golden.
+= He is standing by the fire, the blue book under his arm. The firelight turns his beard to gold.
+ferdinand: War es zu kurz? Ich hatte eine lange Rede. Dann habe ich sie angesehen, und da war sie auf einmal fort.
+= Was it too short? I had a long speech. Then I looked at them all, and suddenly it was gone.
++thema satz
+# Darf ich fragen, warum gerade mein Satz gewonnen hat?
+= May I ask why it was my sentence that won?
+Er braucht kein Papier. Er kann ihn auswendig.
+= He doesn't need any paper. He knows it by heart.
+ferdinand: „Weil man sie in der Mitte durchbrechen kann und danach zwei ganze Stücke hat.“
+= “Because you can break it in the middle and then have two whole pieces.”
+ferdinand: Vierzig Jahre mache ich Schokolade, und darauf bin ich nie gekommen. Ich dachte immer, eine Hälfte sei etwas, dem die andere fehlt.
+= I have been making chocolate for forty years and never thought of that. I always believed that a half was something that is missing the other half.
+Du sagst nichts. In deinem Schrank liegen lauter solche Hälften.
+= You say nothing. Your cabinet is full of halves like that.
++thema sorge wenn=thema:ferdinand_satz
+# Vier Ihrer Leute haben Angst, Herr Himmelreich.
+= Four of your people are frightened, Mr Himmelreich.
+ferdinand: Angst? Vor mir?
+= Frightened? Of me?
+Er dreht sich um. Zum ersten Mal sieht er sie wirklich an, einen nach dem anderen. Das Strahlen geht nicht ganz aus. Aber es flackert.
+= He turns round. For the first time he really looks at them, one after another. The beam doesn't quite go out. But it flickers.
+ferdinand: Aber es ist doch etwas Schönes. Es ist für jeden etwas Schönes!
+= But it's something nice. There is something nice for every one of them!
++thema kind wenn=thema:ferdinand_satz
+# Wollten Sie schon immer Schokolade machen?
+= Did you always want to make chocolate?
+ferdinand: Ich wollte immer wissen, was andere schmecken. Als Kind habe ich Eugenie jedes Bonbon halb gegeben und dann gefragt: „Und?“ Sie hat gesagt: „Süß.“ Sie war immer schon sparsam.
+= I always wanted to know what other people taste. As a child I gave Eugenie half of every sweet and then asked: “Well?” She said: “Sweet.” She was always economical.
++zeige za_januar
+Er liest die vier Namen, und du siehst, dass er sie zum ersten Mal liest.
+= He reads the four names, and you can see that he is reading them for the first time.
+ferdinand: Zurückgenommen? Aber warum denn? Ich habe doch gerade erst angefangen, sie zu erfüllen!
+= Taken back? But why? I have only just started making them come true!
++nichts
+ferdinand: Um Mitternacht. Versprochen.
+= At midnight. I promise.
+ferdinand: Heute habe ich kein einziges Mal auf die Uhr gesehen. Nur alle fünf Minuten.
+= I haven't looked at the clock once today. Only every five minutes.
+
+@gespraech valentin wenn=ereignis:e_rede
+Er steht da, die Hände auf dem Rücken, wie einer, der aufgerufen wird.
+= He stands there, hands behind his back, like someone waiting for his name to be called.
+valentin: Um Mitternacht also.
+= At midnight, then.
++nichts
+valentin: Morgen vielleicht.
+= Tomorrow, perhaps.
+@gespraech rosalie wenn=ereignis:e_rede
+rosalie: Wer vorliest, muss niemanden ansehen. Praktisch, nicht?
+= If you read aloud you don't have to look at anyone. Practical, isn't it?
++nichts
+rosalie: Fragen Sie mich nach Mitternacht.
+= Ask me after midnight.
+@gespraech eugenie wenn=ereignis:e_rede
+Sie rechnet. Man sieht es an ihren Lippen.
+= She is doing sums. You can tell by her lips.
+eugenie: Neun Jahre. Das sind dreitausendzweihundertsiebenundachtzig Tage, an denen man etwas hätte sagen können.
+= Nine years. That is three thousand two hundred and eighty-seven days on which one might have said something.
++nichts
+eugenie: Dafür ist heute keine Spalte mehr frei.
+= There is no column left for that today.
+@gespraech finchen wenn=ereignis:e_rede
+finchen: Ist das nicht aufregend? Ich halte das nie aus bis Mitternacht! Ich rühre inzwischen etwas an.
+= Isn't it exciting? I'll never last until midnight! I'll go and mix something in the meantime.
++nichts
+finchen: Mit Rosenkohl! Was meinen Sie?
+= With Brussels sprouts! What do you think?
+@gespraech florentin wenn=ereignis:e_rede
+Er versucht, ein Stück Bart zu essen, und bleibt daran kleben.
+= He is trying to eat a piece of his beard and has got stuck to it.
+florentin: In Paris hätte jetzt jemand geklatscht. Ich hätte klatschen sollen.
+= In Paris somebody would have clapped. I should have clapped.
++nichts
+florentin: Mmpf.
+= Mmph.
+@gespraech balduin wenn=ereignis:e_rede
+balduin: Um neun ziehe ich das Tor auf. Dann kommt keiner mehr herein und keiner hinaus. Bis sechs. Gemütlich, nicht?
+= At nine I wind up the gate. Then nobody gets in and nobody gets out. Until six. Cosy, isn't it?
++nichts
+balduin: Ich singe gleich meine erste Runde. Wenn Sie etwas hören, bin ich es.
+= I'm about to sing my first round. If you hear something, it's me.
+@gespraech philippa wenn=ereignis:e_rede
+philippa: Er hat sich nicht verändert. Er macht eine Überraschung und wundert sich, dass die Leute erschrecken.
+= He hasn't changed. He plans a surprise and then wonders why people get a fright.
++nichts
+philippa: Ich bleibe bis Mitternacht. Nur aus Marktinteresse.
+= I'm staying until midnight. Purely out of interest in the market.
+
+@ereignis e_frage wenn=thema:ferdinand_satz
+# Eine Frage von ihm
+= A question from him
+Er tritt von einem Fuß auf den anderen. Dann winkt er dich näher heran.
+= He shifts from one foot to the other. Then he beckons you closer.
+ferdinand: Sie kennen sich doch aus mit Geheimnissen. Sagen Sie. Soll ich wirklich bis Mitternacht warten? Oder soll ich es ihnen gleich sagen?
+= You know about secrets. Tell me. Should I really wait until midnight? Or should I tell them now?
++wahl
+# Was rätst du ihm?
+= What do you advise him?
+++option warten gibt=g_zart_warten
+# Warten Sie bis Mitternacht. Es ist Ihr Abend.
+= Wait until midnight. It's your evening.
+Er atmet auf, so tief, dass seine Fliege hüpft.
+= He breathes a sigh of relief, so deep that his bow tie jumps.
+ferdinand: Nicht wahr? Es muss schneien, und es muss zwölf schlagen. Sonst ist es nur ein alter Mann, der etwas zugibt.
+= It is, isn't it? It has to be snowing, and the clock has to be striking twelve. Otherwise it's only an old man owning up to something.
+++option gleich gibt=g_zart_gleich
+# Sagen Sie es gleich. Sie sehen ja, wie sie warten.
+= Tell them now. You can see how they are waiting.
+Er nickt. Er holt Luft. Er macht sogar den Mund auf. Dann fällt Finchen ein Tablett herunter, alle lachen, und der Augenblick ist vorbei.
+= He nods. He takes a breath. He even opens his mouth. Then Finchen drops a tray, everyone laughs, and the moment is gone.
+ferdinand: Um Mitternacht. Die paar Stunden. Was soll in ein paar Stunden schon passieren?
+= At midnight. It's only a few hours. What could possibly happen in a few hours?
+
+@ereignis e_loeffel wenn=wahl:e_frage=warten|wahl:e_frage=gleich gibt=za_haken
+# Viertel nach acht
+= A quarter past eight
+Er hängt den Goldenen Löffel zurück an den Haken und streicht das Samtband glatt. Du siehst auf die Uhr, aus Gewohnheit. Es ist Viertel nach acht.
+= He hangs the Golden Spoon back on its hook and smooths the velvet ribbon. You look at the clock, out of habit. It is a quarter past eight.
+ferdinand: Ich setze mich noch ein bisschen zu ihr. Das mache ich jeden Abend.
+= I'm going to sit with her for a while. I do it every evening.
+ich: Zu wem?
+= With whom?
+ferdinand: Zur Schokolade. Vierhundert Liter. Man hört sie atmen, wenn es still ist.
+= With the chocolate. Four hundred litres. You can hear her breathing when it's quiet.
+An der Tür dreht er sich noch einmal um. Er steht wieder auf den Zehenspitzen.
+= At the door he turns round once more. He is back on tiptoe.
+ferdinand: Die letzte. Nur noch eine. Mund auf!
+= One last one. Just one more. Open wide!
++personen ferdinand=-
+@fakt za_haken ding bleibt
+# Der Löffel um Viertel nach acht
+= The spoon at a quarter past eight
+Um Viertel nach acht hing der Goldene Löffel an seinem Haken neben dem Kamin. Ferdinand hat ihn selbst hingehängt, und du hast es gesehen.
+= At a quarter past eight the Golden Spoon was hanging on its hook beside the fireplace. Ferdinand hung it there himself, and you saw it.
+
+@abspann
+Es war eine mit Veilchen. Du hast lange darüber nachgedacht, wie sie schmeckt.
+= It was a violet one. You thought for a long time about how it tasted.
+Er stand da und wartete, mit offenem Mund, und du hast gesagt: „Das muss ich mir noch überlegen. Ich sage es Ihnen um Mitternacht.“
+= He stood there and waited, with his mouth open, and you said: “I'll have to think about that. I'll tell you at midnight.”
+„Um Mitternacht!“, rief er und lachte. „Dann haben wir ja beide etwas zu sagen!“
+= “At midnight!” he cried, laughing. “Then we'll both have something to say!”
+Seine Schritte liefen den Flur hinunter, leicht und schnell, wie die von einem Kind, das noch nicht ins Bett will.
+= His footsteps ran down the corridor, light and quick, like those of a child who doesn't want to go to bed yet.
+Später hast du oft daran gedacht. Man soll niemanden bis Mitternacht warten lassen, der nur wissen will, wie es schmeckt.
+= You often thought of it later. You should never keep a person waiting until midnight when all they want to know is how it tastes.

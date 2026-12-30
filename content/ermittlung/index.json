@@ -95,7 +95,8 @@
   "geschichte_21",
   "geschichte_22",
   "geschichte_23",
-  "geschichte_24"
+  "geschichte_24",
+  "zartbitter_01"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1153,6 +1154,17 @@
     "en": "It fits on any postcard. All it has to do now is arrive."
    },
    "minuten": 160
+  },
+  "zartbitter_01": {
+   "titel": {
+    "de": "Einmal so viel naschen, wie man will",
+    "en": "As much as you can nibble"
+   },
+   "untertitel": {
+    "de": "Dezember 1908. Du hast etwas gewonnen, zum ersten Mal in deinem Leben. Es ist eine ganze Schokoladenfabrik, für einen Tag.",
+    "en": "December 1908. You have won something, for the first time in your life. It is a whole chocolate factory, for one day."
+   },
+   "minuten": 80
   }
  },
  "bleibende": {
@@ -2142,7 +2154,27 @@
   "f_streifen23": "geschichte_23",
   "f_karte23": "geschichte_23",
   "f_wort24": "geschichte_24",
-  "f_danke24": "geschichte_24"
+  "f_danke24": "geschichte_24",
+  "za_uhrwerk": "zartbitter_01",
+  "za_fragt": "zartbitter_01",
+  "za_papier": "zartbitter_01",
+  "za_gloeckchen": "zartbitter_01",
+  "za_kostloeffel": "zartbitter_01",
+  "za_senf": "zartbitter_01",
+  "za_knoepfe": "zartbitter_01",
+  "za_druck": "zartbitter_01",
+  "za_pfeife": "zartbitter_01",
+  "za_grunzen": "zartbitter_01",
+  "za_sohn": "zartbitter_01",
+  "za_januar": "zartbitter_01",
+  "za_wunsch": "zartbitter_01",
+  "za_salz": "zartbitter_01",
+  "za_urkunde": "zartbitter_01",
+  "za_goldloeffel": "zartbitter_01",
+  "za_einladung": "zartbitter_01",
+  "za_neunjahre": "zartbitter_01",
+  "za_rede": "zartbitter_01",
+  "za_haken": "zartbitter_01"
  },
  "folgen": {
   "g_af_jutta_hilft": [
