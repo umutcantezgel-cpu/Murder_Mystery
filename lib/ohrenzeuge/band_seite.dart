@@ -380,7 +380,7 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PoldiSagt(widget.poldi, _anfang, groesse: groesse, kopf: breit ? 92 : 68, vorher: _g.halt),
+        PoldiSagt(widget.poldi, _anfang, groesse: groesse, kopf: breit ? 92 : 68, vorher: _g.halt, brief: widget.brief != null),
         const SizedBox(height: 12),
         if (regal != null && _z.spuren > 0) ...[regal, const SizedBox(height: 14)],
         Container(

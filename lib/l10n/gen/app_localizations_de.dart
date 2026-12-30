@@ -12620,7 +12620,7 @@ class LDe extends L {
   String get ohr_unter => 'Du siehst nichts. Du hörst alles.';
 
   @override
-  String get ohr_marke => 'Acht Kisten Tonband';
+  String get ohr_marke => 'Sechzehn Kisten Tonband';
 
   @override
   String get ohr_beginnen => 'Band einlegen';
@@ -23730,4 +23730,11 @@ class LDe extends L {
 
   @override
   String get handgriff_schreibprobe_tipp => 'Nimm den Zettel, der leuchtet.';
+
+  @override
+  String get abzeichen_heimweg => 'Kein Handelswert';
+
+  @override
+  String get abzeichen_heimweg_text =>
+      'Beschrifte alle Bänder in „Ein Koffer voll Wien“.';
 }

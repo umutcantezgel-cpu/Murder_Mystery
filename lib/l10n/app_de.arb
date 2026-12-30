@@ -10356,7 +10356,7 @@
   },
   "ohr_titel": "Ohrenzeuge",
   "ohr_unter": "Du siehst nichts. Du hörst alles.",
-  "ohr_marke": "Acht Kisten Tonband",
+  "ohr_marke": "Sechzehn Kisten Tonband",
   "ohr_beginnen": "Band einlegen",
   "ohr_alle": "Alle Kisten",
   "ohr_vorwort": "Poldi Navratil, Geräuschemacher aus Wien, hat acht Kisten voller Tonbänder hinterlassen. Auf keinem steht, wer darauf zu hören ist. Setz den Kopfhörer auf, erkenne die Leute am Gang und schreib die Zettel, die er nie geschrieben hat.",
@@ -15755,5 +15755,7 @@
   "handgriff_schreibprobe_tipp": "Nimm den Zettel, der leuchtet.",
   "@handgriff_schreibprobe_tipp": {
     "description": "Tipp: Ein Zettel leuchtet"
-  }
+  },
+  "abzeichen_heimweg": "Kein Handelswert",
+  "abzeichen_heimweg_text": "Beschrifte alle Bänder in „Ein Koffer voll Wien“."
 }

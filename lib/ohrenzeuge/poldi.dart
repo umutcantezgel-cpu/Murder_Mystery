@@ -33,6 +33,18 @@ class Poldi extends ChangeNotifier {
     feature: 'Rundlich, kurze Beine, flinke Hände',
   );
 
+  /// Ida Kornfeld, die Fernamtsdame aus der zweiten Staffel.
+  static const ida = LookDef(
+    coat: '#35566e',
+    skin: '#efd2b8',
+    hair: '#e4dfd6',
+    hat: 'none',
+    build: 'small',
+    gender: 'f',
+    clothing: 'Dunkelblauer Reisemantel, Seidenschal, Brosche',
+    feature: 'Silberner Haarknoten, wacher Kopf, immer ein wenig zur Seite geneigt',
+  );
+
   Kapitelstimme? _band;
   bool _holt = false, _weg = false;
   Timer? _gleich;
@@ -40,6 +52,7 @@ class Poldi extends ChangeNotifier {
   /// Was er sagen wollte, als das Band noch unterwegs war, und wann.
   (List<Satz>, DateTime)? _wunsch;
   Satz? _sagt;
+  String _wer = 'poldi';
 
   Future<void> _holen() async {
     if (_holt || _weg || _band != null) return;
@@ -52,9 +65,12 @@ class Poldi extends ChangeNotifier {
     if (_wunsch case (final was, final wann) when DateTime.now().difference(wann) < const Duration(seconds: 6)) unawaited(_rede(was));
   }
 
-  bool hat(Satz s) => _band != null && Satz.absaetze(s.text).every((a) => _band!.hat('poldi', a));
+  bool hat(Satz s) => _band != null && Satz.absaetze(s.text).map(Satz.stimme).every((a) => _band!.hat(a.$1, a.$2));
   bool get redet => _sagt != null;
   bool sagt(Satz s) => identical(_sagt, s);
+
+  /// Wer gerade spricht: `poldi` oder `ida`.
+  String get wer => _wer;
 
   /// Sagt die Sätze der Reihe nach, sobald [warte] um ist.
   void sag(List<Satz> was, {Duration warte = Duration.zero}) {
@@ -74,11 +90,13 @@ class Poldi extends ChangeNotifier {
     if (_band == null) _wunsch = (was, DateTime.now());
     if (_weg || !was.every(hat) || !Klang.instanz.an.value) return;
     _sagt = was.first;
+    _wer = Satz.stimme(was.first.text).$1;
     notifyListeners();
-    final teile = [for (final s in was) for (final a in Satz.absaetze(s.text)) (s, a)];
-    await _band!.sprichAlle([for (final (_, a) in teile) ('poldi', a)], vor: (i) {
+    final teile = [for (final s in was) for (final a in Satz.absaetze(s.text)) (s, Satz.stimme(a))];
+    await _band!.sprichAlle([for (final (_, a) in teile) a], vor: (i) {
       if (_weg) return;
       _sagt = teile[i].$1;
+      _wer = teile[i].$2.$1;
       notifyListeners();
     });
     if (_weg || _sagt == null || !identical(_sagt, was.last)) return;
@@ -108,10 +126,13 @@ class Poldi extends ChangeNotifier {
 
 /// Poldi neben dem, was er sagt. Ein Tipp, und er sagt es noch einmal.
 class PoldiSagt extends StatelessWidget {
-  const PoldiSagt(this.poldi, this.saetze, {super.key, required this.groesse, this.farbe, this.kopf = 92, this.vorher});
+  const PoldiSagt(this.poldi, this.saetze, {super.key, required this.groesse, this.farbe, this.kopf = 92, this.vorher, this.brief = false});
   final Poldi? poldi;
   final List<Satz> saetze;
   final double groesse, kopf;
+
+  /// Was Ida zuerst sagt, kam mit der Post.
+  final bool brief;
 
   /// Bevor er auf einen Tipp hin redet: Das Band hält an.
   final VoidCallback? vorher;
@@ -128,35 +149,58 @@ class PoldiSagt extends StatelessWidget {
   Widget _bild(BuildContext context, Poldi? p) {
     final s = MSchrift.von(context), f = MFarben.von(context), l = L.of(context);
     final redet = p != null && saetze.any(p.sagt), kann = p != null && saetze.every(p.hat);
-    final bild = Container(
-      width: kopf,
-      height: kopf,
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xFF24352B), border: Border.all(color: redet ? f.akzentHell : f.akzent.withValues(alpha: 0.5), width: redet ? 3 : 2)),
-      // Still ist er ein Bild; nur wenn er redet, bewegt sich der Mund.
-      child: OverflowBox(
-        maxWidth: kopf * 1.16,
-        maxHeight: kopf * 1.16,
-        alignment: const Alignment(0, 0.1),
-        child: redet ? LebendesPortrait(look: Poldi.look, size: kopf * 1.16, spricht: true, stimmung: PortraitStimmung.freundlich) : Portrait(look: Poldi.look, size: kopf * 1.16, background: false),
-      ),
-    );
-    final zeile = Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ExcludeSemantics(child: bild),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final (i, x) in saetze.indexed) ...[
-                if (i > 0) const SizedBox(height: 8),
-                Text(x.text, style: s.kursiv.copyWith(fontSize: groesse, height: 1.32, color: i == saetze.length - 1 ? farbe : null)),
-              ],
-            ],
-          ),
+    Widget bild(String wer) {
+      final spricht = redet && p.wer == wer, look = wer == 'ida' ? Poldi.ida : Poldi.look;
+      return Container(
+        width: kopf,
+        height: kopf,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(shape: BoxShape.circle, color: wer == 'ida' ? const Color(0xFF2A2F42) : const Color(0xFF24352B), border: Border.all(color: spricht ? f.akzentHell : f.akzent.withValues(alpha: 0.5), width: spricht ? 3 : 2)),
+        // Wer still ist, ist ein Bild; nur beim Reden bewegt sich der Mund.
+        child: OverflowBox(
+          maxWidth: kopf * 1.16,
+          maxHeight: kopf * 1.16,
+          alignment: const Alignment(0, 0.1),
+          child: spricht ? LebendesPortrait(look: look, size: kopf * 1.16, spricht: true, stimmung: PortraitStimmung.freundlich) : Portrait(look: look, size: kopf * 1.16, background: false, stimmung: wer == 'ida' ? PortraitStimmung.freundlich : PortraitStimmung.ruhig),
         ),
+      );
+    }
+
+    // Aufeinanderfolgende Absätze derselben Person stehen neben einem Kopf.
+    final gruppen = <(String, List<(String, bool)>)>[];
+    for (final (i, x) in saetze.indexed) {
+      for (final a in Satz.absaetze(x.text)) {
+        final (wer, wort) = Satz.stimme(a);
+        if (gruppen.isEmpty || gruppen.last.$1 != wer) gruppen.add((wer, []));
+        gruppen.last.$2.add((wort, i == saetze.length - 1));
+      }
+    }
+    final zeile = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (g, (wer, worte)) in gruppen.indexed)
+          Padding(
+            padding: EdgeInsets.only(top: g == 0 ? 0 : 14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ExcludeSemantics(child: bild(wer)),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (wer == 'ida') Text(brief && g == 0 ? l.ohr_brief : l.ohr_ida, style: s.marke.copyWith(fontSize: groesse * 0.8, height: 1.2)),
+                      for (final (i, (wort, letzter)) in worte.indexed) ...[
+                        if (i > 0) const SizedBox(height: 8),
+                        Text(wort, style: s.kursiv.copyWith(fontSize: groesse, height: 1.32, color: letzter ? farbe : null)),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
       ],
     );
     if (!kann) return zeile;

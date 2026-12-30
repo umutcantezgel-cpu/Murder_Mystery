@@ -4892,7 +4892,7 @@
   "abzeichen_zettel_text": "Label every tape in Poldi’s eight boxes.",
   "ohr_titel": "Earwitness",
   "ohr_unter": "You see nothing. You hear everything.",
-  "ohr_marke": "Eight boxes of tape",
+  "ohr_marke": "Sixteen boxes of tape",
   "ohr_beginnen": "Thread a tape",
   "ohr_alle": "All boxes",
   "ohr_vorwort": "Poldi Navratil, sound effects artist from Vienna, left behind eight boxes full of tapes. None of them says who can be heard on it. Put on your headphones, recognise people by the way they walk, and write the labels he never wrote.",
@@ -8145,7 +8145,7 @@
   "ohr_ida": "Ida",
   "ohr_staffel_eins": "Poldi's Eight Boxes",
   "ohr_koffer": "A Suitcase Full of Vienna",
-  "ohr_koffer_text": "Ida Kornfeld is blind and has lived in Montevideo since 1938. Poldi is to record the way home for her, from the Westbahnhof to door number eleven. Customs wants a label for every tape. You write them.",
+  "ohr_koffer_text": "Ida Kornfeld is blind and has lived in Montevideo since 1938. Poldi is to record the way home for her, from the West Station to door number eleven. Customs wants a label for every tape. You write them.",
   "ohr_koffer_stand": "{n, plural, =0{The suitcase is still empty} =1{One stop is in the suitcase} other{{n} stops are in the suitcase}}",
   "ohr_koffer_fertig": "Contents: one city, used. No commercial value.",
   "handgriff_laufweg_auftrag": "Tap out the route that sounds like this.",
@@ -8176,5 +8176,7 @@
   "handgriff_schreibprobe_gleich": "The same, stroke for stroke. That one is from here.",
   "handgriff_schreibprobe_anders": "A different machine typed that.",
   "handgriff_schreibprobe_gegenprobe": "And now another note, just to be sure.",
-  "handgriff_schreibprobe_tipp": "Take the note that’s glowing."
+  "handgriff_schreibprobe_tipp": "Take the note that’s glowing.",
+  "abzeichen_heimweg": "No Commercial Value",
+  "abzeichen_heimweg_text": "Label every tape in “A Suitcase Full of Vienna”."
 }

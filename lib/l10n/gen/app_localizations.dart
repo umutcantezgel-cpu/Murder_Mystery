@@ -20552,7 +20552,7 @@ abstract class L {
   /// No description provided for @ohr_marke.
   ///
   /// In de, this message translates to:
-  /// **'Acht Kisten Tonband'**
+  /// **'Sechzehn Kisten Tonband'**
   String get ohr_marke;
 
   /// No description provided for @ohr_beginnen.
@@ -38017,6 +38017,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Nimm den Zettel, der leuchtet.'**
   String get handgriff_schreibprobe_tipp;
+
+  /// No description provided for @abzeichen_heimweg.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Handelswert'**
+  String get abzeichen_heimweg;
+
+  /// No description provided for @abzeichen_heimweg_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschrifte alle Bänder in „Ein Koffer voll Wien“.'**
+  String get abzeichen_heimweg_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

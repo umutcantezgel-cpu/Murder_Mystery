@@ -12573,7 +12573,7 @@ class LEn extends L {
   String get ohr_unter => 'You see nothing. You hear everything.';
 
   @override
-  String get ohr_marke => 'Eight boxes of tape';
+  String get ohr_marke => 'Sixteen boxes of tape';
 
   @override
   String get ohr_beginnen => 'Thread a tape';
@@ -23551,7 +23551,7 @@ class LEn extends L {
 
   @override
   String get ohr_koffer_text =>
-      'Ida Kornfeld is blind and has lived in Montevideo since 1938. Poldi is to record the way home for her, from the Westbahnhof to door number eleven. Customs wants a label for every tape. You write them.';
+      'Ida Kornfeld is blind and has lived in Montevideo since 1938. Poldi is to record the way home for her, from the West Station to door number eleven. Customs wants a label for every tape. You write them.';
 
   @override
   String ohr_koffer_stand(int n) {
@@ -23668,4 +23668,11 @@ class LEn extends L {
 
   @override
   String get handgriff_schreibprobe_tipp => 'Take the note that’s glowing.';
+
+  @override
+  String get abzeichen_heimweg => 'No Commercial Value';
+
+  @override
+  String get abzeichen_heimweg_text =>
+      'Label every tape in “A Suitcase Full of Vienna”.';
 }

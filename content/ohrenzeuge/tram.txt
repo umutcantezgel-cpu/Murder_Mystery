@@ -1,0 +1,227 @@
+kiste tram | Der Zweiundfünfziger | Number Fifty-Two
+unter Zählen Sie die Halte. Sagen wird sie Ihnen keiner. | Count the stops. Nobody is going to announce them.
+jahr April 1961
+atmo atmo_wagen 0.3
+brief Lieber Herr Navratil, das war der Westbahnhof, wie er ist. Ich hab jeden Boden gehört und keinen gekannt. So muss es sein, wenn man heimkommt. Jetzt bitte die Tramway. Bei mir war es der Zweiundfünfziger. Ich hab dem Schaffner nie gesagt, wo ich aussteigen muss, und er hat mich nie gefragt. Vier Halte. Zählen Sie mit. Ich hab immer mitgezählt. | Dear Mr Navratil, that was the West Station as it is. I heard every floor and didn't know a single one. That must be what coming home is like. Now the tram, please. Mine was the number fifty-two. I never told the conductor where I had to get off, and he never asked me. Four stops. Count along. I always counted along.
+vor Ein Triebwagen, Baujahr 1928, Holzbänke, vorn eine Glocke, hinten eine Tür, die nicht ganz schließt. Der Schaffner heißt Hawlicek. Ich hab ihn gefragt, ob ich aufnehmen darf. Er hat gesagt, das kostet einen Erwachsenen und ein Gepäckstück. | A tram car built in 1928, wooden benches, a bell at the front, a door at the back that doesn't quite close. The conductor's name is Hawlicek. I asked him whether I might record. He said that would be one adult and one piece of luggage.
+schluss Der Fredi kommt seither jeden Nachmittag. Er trägt das zweite Mikrofon, und in seiner Schultasche tickt es. Der Amtsrat sucht noch immer. Er macht nur einen Fehler dabei: Er schaut. | Fredi has been coming every afternoon since. He carries the second microphone, and there is a ticking in his school bag. The councillor is still searching. He is only making one mistake: he is looking.
+tuer hinten -0.93,0.62 tuer_schieb | Hintere Tür | Rear door
+tuer vorn 0.93,0.62 tuer_schieb | Vordere Tür | Front door
+ding bank -0.32,0.22 regung_stuhl bild=stuhl | Holzbank | Wooden bench
+ding fenster 0.34,0.8 ding_fenster bild=fenster | Fenster | Window
+ding glocke 0.9,0.14 strab_klingel bild=glocke | Fahrerglocke | Driver's bell
+sache wecker sache_tick 0.5 bild=uhr | Der Wecker | The alarm clock
+person hawlicek | Herr Hawlicek | Mr Hawlicek | Schaffner. Lederschuhe, breitbeinig, wie auf einem Schiff. Die Zange zwickt. | Conductor. Leather shoes, legs apart, as if on a ship. His punch bites.
+gang leder 640 #38508a eigen=zange
+person blaha | Frau Blaha | Mrs Blaha | Marktfrau. Holzschuhe, immer. Sie summt, auch wenn sie sich ärgert. | Market woman. Clogs, always. She hums, even when she is cross.
+gang holz 470 #b0603f eigen=summt figur=frau
+person tuchmann | Amtsrat Tuchmann | Councillor Tuchmann | Gummisohlen, bedächtig. Schlägt alle paar Minuten die Zeitung um. | Rubber soles, deliberate. Turns his newspaper over every few minutes.
+gang gummi 600 #5a5f78 eigen=zeitung
+person fredi | Fredi | Fredi | Elf Jahre, Sandalen, keine Geduld. Pfeift. | Eleven years old, sandals, no patience. Whistles.
+gang sandale 260 #e0a83c eigen=pfiff figur=kind laut=0.85
+
+band Fahrt und Halt | Ride and Stop
+vor Zweimal klingeln, dann fährt sie. Wenn die Schienen schneller klopfen, sind wir unterwegs. Wenn es schreit, halten wir. Steigen Sie im Kopf mit aus, dann verzählen Sie sich nicht. | Two rings, and off she goes. When the rails tap faster, we are under way. When it screams, we stop. Get off in your head as well, then you won't lose count.
+  hawlicek da glocke
+  blaha kommt hinten bank
+  blaha macht bank
+  fahrt
+  still 1.6
+  hawlicek eigen
+  still 1.4
+  halt
+  fredi kommt hinten fenster
+  fahrt
+  fredi eigen
+  still 2.6
+  halt
+  blaha geht vorn
+  fahrt
+  still 2.4
+? Wie oft hält die Bahn? | How many times does the tram stop?
+# 2
+! halte
+? Beim wievielten Halt steigt Frau Blaha aus? | At which stop does Mrs Blaha get off?
+# 2
+! halt blaha
+? Wer fährt noch mit, als das Band endet? | Who is still on board when the tape ends?
+= Der Schaffner und der Fredi | The conductor and Fredi
+- Nur der Schaffner | Only the conductor
+- Frau Blaha und der Fredi | Mrs Blaha and Fredi
+tipp Das Klingeln gehört zum Abfahren. Die Türen gehören zum Halten. | The ringing belongs to leaving. The doors belong to stopping.
+nach Der Fredi hat gefragt, was das für ein Kasten ist. Ich hab gesagt, da drin wird die Tramway eingesperrt. Er hat gesagt, dann muss sie aber sehr klein sein. | Fredi asked what kind of box that was. I said it was for locking up the tram. He said in that case it must be a very small one.
+
+band Wer hat keinen Fahrschein? | Who Has No Ticket?
+vor Der Hawlicek geht durch. Bei jedem bleibt er stehen, bei jedem macht die Zange ein Loch. Bei einem nicht. | Hawlicek comes through the car. He stops in front of everyone, and for everyone his punch bites a hole. All but one.
+  hawlicek da glocke
+  blaha da -0.62,0.3
+  fredi da 0.34,0.66
+  tuchmann da -0.05,0.3
+  fahrt
+  still 0.8
+  hawlicek zu fredi
+  still 0.9
+  fredi eigen 0.6
+  still 0.7
+  hawlicek zu tuchmann
+  hawlicek eigen
+  tuchmann eigen
+  hawlicek zu blaha
+  hawlicek eigen
+  blaha eigen
+  hawlicek zu hinten
+  halt
+? Bei wem macht die Zange kein Loch? | For whom does the punch not bite?
+- tuchmann
+= fredi
+- blaha
+? Wie viele Fahrscheine zwickt er? | How many tickets does he punch?
+# 2
+! zaehl eigen_zange
+? Wer sitzt am weitesten hinten im Wagen, also links? | Who is sitting furthest back in the car, on the left?
+= blaha
+- tuchmann
+- fredi
+tipp Der Schaffner bleibt dreimal stehen. Einmal pfeift jemand, statt etwas herzuzeigen. | The conductor stops three times. Once somebody whistles instead of showing him something.
+nach Er hat den Fredi angeschaut, und der Fredi hat hinausgeschaut. Dann hat der Hawlicek gesagt: „Schöner Tag heute“, und ist weitergegangen. Es hat geregnet. | He looked at Fredi, and Fredi looked out of the window. Then Hawlicek said: “Lovely day today”, and walked on. It was raining.
+
+band Es tickt | Something Is Ticking
+vor Jetzt wird es ernst. Etwas tickt, und es wandert. Der Amtsrat bringt es mit. Wo es zum Schluss ist, sagt einem keiner. Man muss dem Ticken nachgehen. | Now it gets serious. Something is ticking, and it is on the move. The councillor brings it along. Nobody tells you where it ends up. You have to follow the ticking.
+  blaha da 0.34,0.62
+  tuchmann hat wecker
+  tuchmann kommt hinten bank
+  tuchmann macht bank
+  tuchmann eigen
+  fahrt
+  still 1.2
+  tuchmann stellt wecker bank
+  tuchmann zu -0.75,0.55
+  tuchmann eigen
+  blaha zu bank
+  blaha nimmt wecker
+  blaha zu 0.7,0.5
+  blaha eigen
+  still 0.8
+? Was tickt da am Schluss, und bei wem? | Who has the ticking thing at the end?
+- tuchmann
+= blaha
+- hawlicek
+! hat wecker ende
+? Was macht der Amtsrat, als der Wecker weiterwandert? | What is the councillor doing when the clock moves on?
+= Er liest Zeitung | He is reading his newspaper
+- Er steigt aus | He is getting off
+- Er schläft | He is asleep
+tipp Der Wecker geht nicht von allein. Hören Sie, wessen Schuhe neben ihm gehen. | The clock doesn't walk by itself. Listen whose shoes are walking next to it.
+nach Ein Wecker auf einer Bank, daneben ein Herr, der liest. Die Frau Blaha hat gesagt, sie hat ihn nur in Sicherheit gebracht. Vor wem, hat sie nicht gesagt. | An alarm clock on a bench, next to it a gentleman reading. Mrs Blaha said she only took it to safety. She didn't say from whom.
+
+band Von Hand zu Hand | From Hand to Hand
+vor Am nächsten Tag dasselbe noch einmal, nur voller. Die Frau Blaha will den Wecker zurückgeben. Sie kennt den Herrn nicht, sie kennt nur seine Zeitung. Also reicht sie ihn weiter. | The next day the same again, only more crowded. Mrs Blaha wants to give the clock back. She doesn't know the gentleman, she only knows his newspaper. So she passes it along.
+  blaha hat wecker
+  blaha da -0.6,0.3
+  hawlicek da -0.1,0.4
+  fredi da 0.32,0.62
+  fahrt
+  still 0.8
+  blaha zu hawlicek
+  blaha gibt wecker hawlicek
+  hawlicek eigen
+  hawlicek zu fredi
+  hawlicek gibt wecker fredi
+  fredi eigen
+  halt
+  tuchmann kommt hinten bank
+  tuchmann eigen
+  fredi zu bank
+  fredi stellt wecker bank
+  fredi geht vorn
+? Durch welche Hände geht der Wecker, der Reihe nach? | Through whose hands does the clock pass, in order?
+> blaha
+> hawlicek
+> fredi
+? Wo steht er am Schluss? | Where is it at the end?
+= bank
+- fenster
+- glocke
+? Beim wievielten Halt steigt der Fredi aus? | At which stop does Fredi get off?
+# 1
+! halt fredi
+tipp Nach jedem Übergeben meldet sich der, der ihn jetzt hat: erst die Zange, dann der Pfiff. | After each handover, whoever has it now makes himself heard: first the punch, then the whistle.
+nach Der Amtsrat hat sich neben den Wecker gesetzt, hat umgeblättert und hat ihn nicht bemerkt. Er hat gesagt, zu Hause fällt ihm das Ticken auch nicht mehr auf. | The councillor sat down next to the clock, turned the page and never noticed it. He said he doesn't notice the ticking at home any more either.
+
+band Der Strom ist weg | The Power Is Off
+vor Zwischen zwei Halten bleibt die Bahn stehen. Kein Klingeln, keine Tür, nur das Licht ist aus. Im Finstern sind alle gleich, bis einer aufsteht. | Between two stops the tram comes to a halt. No bell, no door, only the lights are out. In the dark everyone is the same until somebody stands up.
+  tuchmann da -0.6,0.3
+  blaha da -0.12,0.4
+  fredi da 0.62,0.35
+  wecker da bank
+  fahrt
+  still 2
+  klang lampen_aus 0,0.8 0.8
+  still 1.2
+  blaha eigen 0.7
+  fredi leise 0.6
+  fredi zu bank
+  fredi nimmt wecker
+  fredi zu 0.75,0.7
+  still 0.6
+  wecker aus
+  still 1.8
+  tuchmann eigen
+  klang lampen_an 0,0.8 0.8
+? Wer steht im Finstern auf? | Who gets up in the dark?
+- tuchmann
+- blaha
+= fredi
+? Was hört auf, bevor das Licht wiederkommt? | What stops before the lights come back?
+- Das Summen | The humming
+= Das Ticken | The ticking
+- Der Regen | The rain
+? Wer hat den Wecker, als er verstummt? | Who has the clock when it goes quiet?
+= fredi
+- blaha
+- tuchmann
+! hat wecker wecker_aus
+tipp Es tickt links, dann tickt es rechts, dann tickt es nicht mehr. Dazwischen sind Sandalen gegangen. | It ticks on the left, then it ticks on the right, then it doesn't tick. In between, sandals went by.
+nach Er hat ihn abgestellt, damit er im Finstern hört, wo die anderen sind. Elf Jahre. Ich hab ihn gefragt, ob er Lehrbub werden will. | He switched it off so that he could hear where the others were in the dark. Eleven years old. I asked him if he wanted to be an apprentice.
+
+band Vier Halte | Four Stops
+vor Das ist das Band für die Frau Kornfeld. Vom Westbahnhof bis dorthin, wo sie ausgestiegen ist. Ich hab dem Hawlicek nicht gesagt, wo. Er hat es gewusst. | This is the tape for Mrs Kornfeld. From the West Station to the place where she used to get off. I didn't tell Hawlicek where. He knew.
+  hawlicek da glocke
+  tuchmann da bank
+  blaha da -0.7,0.4
+  fahrt
+  still 2.4
+  halt
+  fredi kommt hinten fenster
+  fahrt
+  hawlicek eigen
+  still 1.6
+  halt
+  tuchmann geht hinten
+  fahrt
+  blaha eigen
+  still 1.2
+  halt
+  fredi geht vorn
+  fahrt
+  still 2.4
+  halt
+  blaha geht vorn
+  still 0.4
+  hawlicek eigen
+? Wie oft hält die Bahn? | How many times does the tram stop?
+# 4
+! halte
+? Wer steigt an ihrer Haltestelle aus, an der vierten? | Who gets off at her stop, the fourth one?
+- fredi
+= blaha
+- tuchmann
+! geht 3
+? Wer steigt als Erster aus? | Who is the first to get off?
+- fredi
+= tuchmann
+- blaha
+! geht 1
+tipp Machen Sie bei jedem Schrei der Bremse einen Finger krumm. | Bend one finger for each scream of the brakes.
+nach Beim vierten Halt hat der Hawlicek die Zange zwicken lassen, ohne Fahrschein, einfach so. Er hat gesagt, das hat er bei ihr auch immer gemacht. Damit sie es hört, ohne dass er etwas sagen muss. | At the fourth stop Hawlicek let his punch bite, without a ticket, just like that. He said he always used to do that for her. So that she would hear it without his having to say anything.
+nach Er ist seit 1925 Schaffner. Ich hab ihn gefragt, warum er mir das nicht gleich gesagt hat. „Sie haben nicht gefragt“, hat er gesagt. „Sie auch nicht.“ | He has been a conductor since 1925. I asked him why he hadn't told me straight away. “You didn't ask,” he said. “Neither did she.”

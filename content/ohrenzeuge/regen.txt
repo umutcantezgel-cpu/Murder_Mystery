@@ -1,0 +1,218 @@
+kiste regen | Die Stiege im Regen | The Steps in the Rain
+unter Bei Regen sieht man am besten. Man muss nur stehen bleiben. | Rain is the best light to see by. You only have to stand still.
+jahr Mai 1961
+atmo atmo_altstadt_regen 0.32
+brief Lieber Herr Navratil, vier Halte und die Zange. Sagen Sie dem Herrn Hawlicek, ich hab es gehört. Von der Haltestelle bin ich immer die Stiege hinunter, bei jedem Wetter, bei Regen am liebsten. Regen ist das einzige Wetter, das mir zeigt, wie etwas ausschaut. Auf Blech klingt er anders als auf Kies, auf einem Hut anders als auf einem Schirm. Wenn es regnet, seh ich die ganze Gasse. Bitte keine Erbsen. | Dear Mr Navratil, four stops, and the punch. Tell Mr Hawlicek I heard it. From the tram stop I always went down the steps, in any weather, and best of all in the rain. Rain is the only weather that shows me what things look like. It sounds different on tin and on gravel, different on a hat and on an umbrella. When it rains, I can see the whole street. No dried peas, please.
+vor Die Fillgraderstiege, hinunter zur Wienzeile. Ich hab drei Wochen auf Regen gewartet. In Wien! Der Fredi hat gesagt, wir könnten ja einen Schlauch nehmen. Ich hab gesagt, sie hört das. Er hat gesagt: „Woran?“ Und dann hat es angefangen, und ich hab nichts mehr erklären müssen. | The Fillgrader Steps, down towards the Wienzeile. I waited three weeks for rain. In Vienna! Fredi said we could always use a hose. I said she would hear that. He said: “How?” And then it started, and I didn't have to explain a thing.
+schluss Sechs Bänder Regen, und keine einzige Erbse. Der Fredi hat jetzt Husten, ich hab nasse Schuhe, zwei verschiedene. Unten hört man schon den Markt. | Six tapes of rain, and not a single pea. Fredi has a cough now, and I have wet shoes, two different ones. Down below you can already hear the market.
+tuer gasse -0.92,0.86 - hoch=0.924 | Obere Gasse | Upper lane
+tuer markt 0.92,0.14 - | Weg zum Markt | Way to the market
+tuer hof 0.92,0.8 tuer_eisen | Hoftor | Yard gate
+ding rinne -0.16,0.12 hand_platsch 0.8 bild=wasser | Dachrinne | Downpipe
+ding bank 0.3,0.86 regung_stuhl bild=stuhl | Bank | Bench
+boden kies kies -0.45,0.55 1,1 | Kies | Gravel
+boden pfuetze nass -0.45,0 0.12,0.55 | Pfütze | Puddle
+boden deckel blech 0.12,0 0.5,0.55 | Kellerdeckel | Cellar hatch
+boden bogen stein 0.5,0 1,0.55 hall=190/0.36 | Torbogen | Archway
+sache schwarz sache_schirm 0.62 | Der schwarze Schirm | The black umbrella
+sache rot sache_schirm 0.47 0.9 | Der rote Schirm | The red umbrella
+sache klein sache_schirm 0.83 0.75 | Der Kinderschirm | The child's umbrella
+person poldi | Poldi | Poldi | Links Herr, rechts Dame. Hat nie einen Schirm dabei, wegen der Hände. | Left foot gentleman, right foot lady. Never carries an umbrella, because of his hands.
+gang leder 560 #4d7a4a zweiter=absatz eigen=raeusper
+person fredi | Fredi | Fredi | Elf Jahre, Sandalen, auch im Regen. Pfeift. | Eleven years old, sandals, even in the rain. Whistles.
+gang sandale 260 #e0a83c eigen=pfiff figur=kind laut=0.85
+person blaha | Frau Blaha | Mrs Blaha | Holzschuhe. Summt. Sie kennt jeden Stein hier und sagt es ihm auch. | Clogs. Hums. She knows every stone here and tells it so.
+gang holz 470 #b0603f eigen=summt figur=frau
+person tuchmann | Amtsrat Tuchmann | Councillor Tuchmann | Gummisohlen, bedächtig. Faltet die Zeitung, damit sie trocken bleibt. | Rubber soles, deliberate. Folds his newspaper to keep it dry.
+gang gummi 600 #5a5f78 eigen=zeitung
+
+band Drei Schirme | Three Umbrellas
+vor Ein Schirm ist eine Trommel, die jemand über sich trägt. Drei stehen da. Einer von den Leuten hat keinen, und das bin nicht nur ich. | An umbrella is a drum that somebody carries overhead. Three of them are here. One of these people hasn't got one, and that isn't only me.
+  schwarz da -0.68,0.4
+  tuchmann hat schwarz
+  tuchmann da -0.68,0.4
+  rot da 0.66,0.4
+  blaha hat rot
+  blaha da 0.66,0.4
+  klein da 0,0.75
+  tuchmann eigen
+  blaha eigen
+  fredi kommt markt 0.3,0.3
+  fredi eigen
+  fredi zu 0,0.62
+  fredi nimmt klein
+  fredi zu 0.7,0.75
+  still 1
+? Wo steht der Kinderschirm am Anfang? | Where is the child's umbrella at the beginning?
+- Beim Amtsrat | With the councillor
+- Bei der Frau Blaha | With Mrs Blaha
+= Allein auf dem Kies | On its own on the gravel
+? Wer holt ihn? | Who picks it up?
+- tuchmann
+= fredi
+- blaha
+! hat klein ende
+? Wer geht keinen einzigen Schritt? | Who doesn't take a single step?
+= Der Amtsrat und die Frau Blaha | The councillor and Mrs Blaha
+- Nur der Amtsrat | Only the councillor
+- Nur die Frau Blaha | Only Mrs Blaha
+tipp Es trommelt links, es trommelt rechts, und hinten trommelt es auch. Dort steht aber keiner darunter. | There is drumming on the left, drumming on the right, and drumming at the back as well. But nobody is standing under that one.
+nach Den Kinderschirm hat jemand stehen lassen. Aufgespannt, mitten auf dem Kies. Der Fredi hat gesagt, der hat auf ihn gewartet. | Somebody had left the child's umbrella behind. Open, in the middle of the gravel. Fredi said it had been waiting for him.
+
+band Mitten durch | Straight Through
+vor Vor der Stiege steht eine Pfütze. Man kann außen herum gehen, über den Kies. Drei Leute kommen vorbei. Einer ist vernünftig. | There is a puddle at the foot of the steps. You can go round it, over the gravel. Three people come past. One of them is sensible.
+  blaha da -0.7,0.3
+  fredi da -0.62,0.45
+  tuchmann da -0.72,0.5
+  tuchmann zu -0.3,0.72
+  tuchmann zu 0.3,0.7
+  tuchmann eigen 0.8
+  blaha zu 0.3,0.3
+  blaha eigen
+  fredi zu 0.05,0.3
+  fredi macht hand_platsch 0.8 x3/0.4
+  fredi eigen
+? Wer geht außen herum? | Who goes round it?
+= tuchmann
+- blaha
+- fredi
+? Wer bleibt mitten in der Pfütze stehen? | Who stops in the middle of the puddle?
+- tuchmann
+- blaha
+= fredi
+? Wie oft springt er hinein? | How many times does he jump in?
+# 3
+! zaehl hand_platsch
+tipp Kies knirscht. Eine Pfütze kichert. | Gravel crunches. A puddle giggles.
+nach Sandalen, hat die Frau Blaha gesagt, haben einen Vorteil: Das Wasser kommt auf der anderen Seite wieder heraus. | Sandals, said Mrs Blaha, have one advantage: the water comes out again on the other side.
+
+band Unter dem Bogen | Under the Arch
+vor Wenn ein Schirm verstummt, hat ihn entweder jemand zugemacht, oder es regnet dort nicht, wo er ist. Der Torbogen ist der einzige trockene Fleck in der ganzen Gasse. | When an umbrella falls silent, either somebody has closed it, or it isn't raining where it is. The archway is the only dry spot in the whole street.
+  schwarz da -0.7,0.3
+  tuchmann hat schwarz
+  tuchmann da -0.7,0.3
+  rot da 0.3,0.7
+  blaha hat rot
+  blaha da 0.3,0.7
+  tuchmann zu 0.4,0.3
+  +2.2 blaha eigen
+  tuchmann zu 0.72,0.3
+  schwarz aus
+  tuchmann eigen
+  still 0.8
+  blaha zu -0.2,0.7
+  blaha zu -0.3,0.3
+  blaha eigen
+  still 0.6
+? Wer steht am Ende im Trockenen? | Who is standing in the dry at the end?
+= tuchmann
+- blaha
+- Beide | Both of them
+? Und worauf steht Frau Blaha zum Schluss? | And what is Mrs Blaha standing on at the end?
+- kies
+= pfuetze
+- deckel
+- bogen
+? Worüber geht der Amtsrat, der Reihe nach? | What does the councillor walk over, in order?
+> pfuetze
+> deckel
+> bogen
+! ueber tuchmann
+tipp Unter dem Bogen hört man die Zeitung dreimal: einmal ihn, zweimal die Mauer. | Under the arch you hear the newspaper three times: once him, twice the wall.
+nach Er hätte ihr winken können. Er hat ihr nur zugerufen, dass es hier trocken ist. Sie hat zurückgerufen, bei ihr ist es nass, aber dafür ist da mehr los. | He could have waved to her. He only called across that it was dry over here. She called back that it was wet where she was, but there was more going on.
+
+band Zweiundzwanzig, sagt der Fredi | Twenty-Two, Says Fredi
+vor Die Frau Kornfeld wird nachzählen, also zählen wir besser jetzt. Wer weiter unten ist, klingt näher und dunkler. Der Fredi sagt zweiundzwanzig. Der Fredi nimmt aber auch zwei auf einmal. | Mrs Kornfeld is going to count, so we had better count now. The further down someone is, the closer and darker they sound. Fredi says twenty-two. But then Fredi takes two at a time.
+  blaha kommt gasse -0.72,0.66
+  blaha steigt runter 22
+  blaha eigen
+  still 0.6
+  poldi da -0.55,0.3
+  poldi steigt rauf 9
+  poldi eigen
+? Wie viele Stufen geht Frau Blaha hinunter? | How many steps does Mrs Blaha go down?
+# 22
+! stufen blaha
+? Wie viele geht Poldi hinauf, bevor er stehen bleibt? | How many does Poldi go up before he stops?
+# 9
+! stufen poldi
+? Wo ist Poldi zum Schluss? | Where is Poldi at the end?
+- Ganz oben | At the very top
+= Auf halber Höhe | Halfway up
+- Unten in der Pfütze | Down in the puddle
+tipp Zählen Sie die Holzschuhe in Fünfern. Bei den ersten zwei Schritten ist sie noch gar nicht auf der Stiege. | Count the clogs in fives. For the first two steps she isn't on the stairs yet.
+nach Neun Stufen, dann war mein Atem lauter als der Regen. Die Frau Blaha hat heruntergerufen: „Einundsechzig, der Herr, da darf man rasten!“ Dabei war sie unten und ich oben. | Nine steps, then my breath was louder than the rain. Mrs Blaha called up: “Sixty-one, my dear sir, you are allowed to rest!” She may be a market woman, but she has never got an age wrong.
+
+band Zwei unter einem | Two Under One
+vor Ein Windstoß, und es ist ein Schirm weniger. Ich hab nichts gesehen, ich hab nach dem Pegel geschaut. Aber gehört hab ich es. | A gust of wind, and there is one umbrella less. I saw nothing, I was watching the level meter. But I heard it.
+  schwarz da 0.62,0.7
+  tuchmann hat schwarz
+  tuchmann da 0.62,0.7
+  rot da -0.62,0.36
+  blaha hat rot
+  blaha da -0.62,0.36
+  tuchmann eigen
+  blaha eigen
+  blaha zu -0.2,0.4
+  klang szene_schirm -0.2,0.4 0.9
+  rot aus
+  still 1
+  tuchmann zu 0,0.6
+  still 0.8
+  tuchmann zu 0.7,0.66
+  +0.24 blaha zu 0.78,0.62
+  blaha eigen
+? Wessen Schirm gibt auf? | Whose umbrella gives up?
+= blaha
+- tuchmann
+- fredi
+? Wer geht zu wem? | Who walks over to whom?
+= Der Amtsrat zur Frau Blaha | The councillor to Mrs Blaha
+- Die Frau Blaha zum Amtsrat | Mrs Blaha to the councillor
+- Beide gehen allein weiter | Both walk on alone
+? Wie viele Schirme trommeln am Ende noch? | How many umbrellas are still drumming at the end?
+# 1
+tipp Holz und Gummi gehen zum Schluss nebeneinander. Darüber trommelt es nur einmal. | In the end wood and rubber are walking side by side. There is only one drum above them.
+nach Zwei Paar Schuhe, ein Schirm, und keiner von beiden hat etwas gesagt. Der Fredi wollte wissen, ob das Band kaputt ist. Nein, hab ich gesagt. Das gehört so. | Two pairs of shoes, one umbrella, and neither of them said a word. Fredi wanted to know whether the tape was broken. No, I said. That is how it should be.
+
+band Es hört auf | It Stops
+vor Und dann hört es auf. Nicht auf einmal, das tut es nie. Ein Schirm nach dem anderen gibt Ruhe. Einer merkt es zuletzt. | And then it stops. Not all at once, it never does. One umbrella after another falls quiet. One of them is the last to notice.
+  schwarz da -0.6,0.35
+  tuchmann hat schwarz
+  tuchmann da -0.6,0.35
+  rot da 0.05,0.72
+  blaha hat rot
+  blaha da 0.05,0.72
+  klein da 0.68,0.36
+  fredi hat klein
+  fredi da 0.68,0.36
+  still 1.4
+  fredi eigen
+  klein aus
+  still 1.4
+  blaha eigen
+  rot aus
+  still 1.2
+  ding rinne 3 0.9
+  blaha geht markt
+  fredi geht markt
+  still 0.6
+  tuchmann eigen
+  schwarz aus
+  still 1.6
+? In welcher Reihenfolge gehen die Schirme zu? | In which order are the umbrellas closed?
+> fredi
+> blaha
+> tuchmann
+? Wo steht der Amtsrat? | Where is the councillor standing?
+= Links | On the left
+- In der Mitte | In the middle
+- Rechts | On the right
+? Wer ist am Ende noch da? | Who is still there at the end?
+= tuchmann
+- blaha
+- fredi
+! allein ende
+tipp Vor jedem Zumachen meldet sich der, dem der Schirm gehört. | Before each one is closed, its owner makes himself heard.
+nach Er ist noch zwei Minuten unter dem offenen Schirm gestanden, in der Sonne, und hat gelesen. Dann hat er ihn zugemacht und hat sich umgeschaut, wo alle sind. | He stood there under the open umbrella for another two minutes, in the sunshine, reading. Then he closed it and looked round to see where everybody was.
+nach Der Fredi hat gefragt, was man sieht, wenn es aufhört. Ich hab die Frau Kornfeld gefragt. Sie hat gesagt: Dann geht das Licht aus. | Fredi asked what you see when it stops. I asked Mrs Kornfeld. She said: That is when the lights go out.

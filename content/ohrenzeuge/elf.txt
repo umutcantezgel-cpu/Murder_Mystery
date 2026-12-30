@@ -1,0 +1,200 @@
+kiste elf | Nummer elf | Number Eleven
+unter Siebzehn Stufen, dann links. Das steht auf keinem Zettel. | Seventeen steps, then left. That isn't written on any label.
+jahr November 1961
+atmo atmo_altstadt_abend 0.3
+brief Lieber Herr Navratil, danke für das letzte Band. Ich habe es nur einmal gebraucht. Ich komme. Das Schiff braucht drei Wochen, und der Zoll wahrscheinlich länger. Holen Sie mich bitte nicht ab. Ich kenne den Weg, Sie haben ihn mir ja geschickt. | Dear Mr Navratil, thank you for the last tape. I only needed it once. I am coming. The ship takes three weeks, and customs probably longer. Please don't come to meet me. I know the way. After all, you sent it to me.
+vor Der Brief ist sechs Wochen lang beim Zawadil gelegen, unter „Unklar“. Und ich steh vor ihrem Haus, außer Atem, mit einem Mikrofon und ohne Blumen. | The letter had been with Zawadil for six weeks, filed under “Unclear”. And here I am outside her house, out of breath, with a microphone and without any flowers.
+schluss Auf ihrem Koffer kleben jetzt acht Zettel. Ich hab ihr alle vorgelesen. Sie bleibt, hat sie gesagt, bis es zu regnen aufhört. In Wien. Im November. | There are eight labels stuck on her suitcase now. I read them all out to her. She will stay, she said, until it stops raining. In Vienna. In November.
+tuer gasse -0.94,0.24 tuer_tor | Haustor | Front gate
+tuer wohnung 0.92,0.8 tuer_quietsch hoch=0.714 | Tür elf | Door eleven
+ding bassena 0.1,0.62 ding_hahn bild=wasser | Bassena | Water tap
+ding stange -0.44,0.74 ding_teppichklopfer bild=besen | Klopfstange | Carpet rail
+ding koffer 0.02,0.2 ding_koffer bild=koffer | Der Koffer | The suitcase
+boden bogen stein -1,0 -0.42,0.45 hall=210/0.4 | Einfahrt | Gateway
+boden kies kies -0.42,0 0.3,1 | Kies | Gravel
+boden deckel blech 0.3,0 0.66,0.45 | Kellerdeckel | Cellar hatch
+sache wecker sache_tick 0.5 bild=uhr | Der Wecker | The alarm clock
+sache schelle sache_schelle 0.95 bild=glocke | Die Schelle | The little bell
+person poldi | Poldi | Poldi | Links Herr, rechts Dame. Heute außer Atem. | Left foot gentleman, right foot lady. Out of breath today.
+gang leder 560 #4d7a4a zweiter=absatz eigen=raeusper
+person fredi | Fredi | Fredi | Elf Jahre, Sandalen, im November. Er hat es seit dem ersten Stock gewusst. | Eleven years old, sandals, in November. He knew from the first tap.
+gang sandale 260 #e0a83c eigen=pfiff figur=kind laut=0.85
+person dame | Die Dame mit dem Stock | The Lady with the Cane | Gummisohlen und ein Taststock. Summt. | Rubber soles and a long cane. Hums.
+gang gummi 610 #3f8f7a zweiter=taststock eigen=summt figur=frau
+person blaha | Frau Blaha | Mrs Blaha | Holzschuhe. Wohnt seit voriger Woche auf Tür zehn. | Clogs. Has been living at door ten since last week.
+gang holz 470 #b0603f eigen=summt figur=frau
+person tuchmann | Amtsrat Tuchmann | Councillor Tuchmann | Andere Sohlen als sonst: Er trägt Hausschlapfen. Tür zwölf. Rein zufällig. | Different soles from usual: he is wearing slippers. Door twelve. Pure coincidence.
+gang schlappen 600 #5a5f78 eigen=zeitung
+person zawadil | Oberoffizial Zawadil | Senior Officer Zawadil | Genagelte Sohlen, eine davon frisch genagelt. Brille. | Hobnailed soles, one of them freshly nailed. Glasses.
+gang nagel 640 #7d5a3a eigen=brille
+person haslinger | Franzl Haslinger | Franzl Haslinger | Leder und Stock. Schnalzt. | Leather and cane. Clicks his tongue.
+gang leder 600 #6b4f8f zweiter=taststock eigen=schnalzt
+
+band Außer Atem | Out of Breath
+vor Der Fredi war vor mir da. Er ist immer vor mir da. Und die Stiege ist dieselbe geblieben, nur ich nicht. | Fredi got there before me. He always gets there before me. And the stairs have stayed the same, only I haven't.
+  fredi kommt gasse 0.44,0.3
+  fredi eigen
+  still 0.3
+  poldi tempo 0.72
+  poldi kommt gasse -0.1,0.36
+  poldi zu 0.4,0.62
+  still 0.2
+  poldi steigt rauf 9
+  poldi eigen
+? Worüber läuft der Fredi, der Reihe nach? | What does Fredi run across, in order?
+> bogen
+> kies
+> deckel
+! ueber fredi
+? Wie viele Stufen schafft Poldi, bevor er rasten muss? | How many steps does Poldi manage before he has to rest?
+# 9
+! stufen poldi
+? Wer wartet auf dem Kellerdeckel? | Who is waiting on the cellar hatch?
+= fredi
+- poldi
+- dame
+tipp Unter dem Tor hallt es, im Hof knirscht es, auf dem Deckel scheppert es. | It echoes in the gateway, it crunches in the yard, it rattles on the hatch.
+nach Neun. Immer neun. Der Fredi hat heruntergerufen, dass noch acht fehlen. | Nine. Always nine. Fredi called down that there were eight to go.
+
+band Die Nachbarn | The Neighbours
+vor Tür zehn und Tür zwölf haben neue Mieter. Sie haben sich hier rein zufällig getroffen, beide mit einem Möbelwagen. Etwas tickt. Etwas klingelt. Sagen Sie mir, wo. | Doors ten and twelve have new tenants. They met here by pure coincidence, each with a removal van. Something is ticking. Something is ringing. Tell me where.
+ohneringe
+  wecker da 0.56,0.72
+  blaha da 0.36,0.6
+  tuchmann hat schelle
+  tuchmann da -0.56,0.6
+  blaha eigen
+  still 0.4
+  tuchmann zu -0.2,0.4
+  tuchmann stellt schelle -0.2,0.4
+  tuchmann eigen
+  still 0.6
+  blaha zu -0.06,0.46
+  blaha eigen
+  still 1.4
+? Wo steht der Wecker? | Where is the alarm clock?
+* wecker ende
+? Wo hängt die Schelle am Ende? | Where is the little bell hanging at the end?
+* schelle ende
+? Wer hängt sie auf? | Who hangs it up?
+= tuchmann
+- blaha
+- fredi
+tipp Der Wecker rührt sich nicht. Die Schelle geht in Hausschlapfen ein Stück spazieren. | The clock never moves. The bell goes for a little walk in slippers.
+nach „Damit ich hör, wann Sie heimkommen“, hat sie gesagt. „Damit Sie hören, dass ich heimkomme“, hat er gesagt. Der Wecker geht vier Minuten vor. Sie haben beide gesagt, das passt so. | “So that I can hear when you come home,” she said. “So that you can hear that I am home,” he said. The clock is four minutes fast. They both said that was fine.
+
+band Siebzehn | Seventeen
+vor Ich hab das Mikrofon auf die Stiege gestellt und mich daneben. Ich hab nichts gesagt. Zählen Sie. | I put the microphone on the stairs and myself beside it. I didn't say anything. Count.
+ohnespuren
+  still 0.8
+  dame kommt gasse -0.1,0.3
+  dame eigen
+  still 0.5
+  dame zu 0.56,0.64
+  still 0.4
+  dame steigt rauf 17
+  still 1.2
+? Wie viele Stufen geht sie hinauf? | How many steps does she go up?
+# 17
+! stufen dame
+? Wo summt sie? | Where does she hum?
+- Unter dem Tor | In the gateway
+= Im Hof, auf dem Kies | In the yard, on the gravel
+- Oben vor der Tür | Upstairs outside the door
+? Wie oft bleibt sie auf der Stiege stehen, um zu suchen? | How many times does she stop on the stairs to find her way?
+# 0
+tipp Zählen Sie die Schuhe, nicht den Stock. Der Stock ist jedes zweite Mal dabei. | Count the shoes, not the cane. The cane only joins in every other time.
+nach @ida Siebzehn. Es sind immer noch siebzehn. | @ida Seventeen. It is still seventeen.
+nach @ida Herr Navratil? Sie stehen links neben der Tür, und Sie haben zwei verschiedene Schuhe an. | @ida Mr Navratil? You are standing to the left of the door, and you are wearing two different shoes.
+
+band Eine Führung | A Guided Tour
+vor Ich wollte ihr den Hof zeigen. Sie hat ihn mir gezeigt. Drei Dinge hat sie mit dem Stock gefunden, eines nach dem anderen. Ich bin hinterhergegangen. | I wanted to show her the yard. She showed it to me. She found three things with her cane, one after the other. I walked along behind.
+ohneringe
+  dame da -0.14,0.3
+  poldi da -0.3,0.2
+  dame zu stange
+  dame macht stange
+  +0.6 poldi zu -0.24,0.56
+  still 0.5
+  dame zu bassena
+  dame macht bassena
+  +0.5 poldi zu -0.14,0.5
+  still 0.5
+  dame zu 0.48,0.3
+  klang boden_blech 0.48,0.24 1
+  still 0.4
+  dame eigen
+  still 0.4
+? In welcher Reihenfolge führt sie mich? | In which order does she show me round?
+> stange
+> bassena
+> deckel
+? Wo steht die Klopfstange? | Where is the carpet rail?
+* stange
+? Wer geht voraus? | Who walks ahead?
+= dame
+- poldi
+tipp Klopfen, tropfen, scheppern. Und dazwischen immer zuerst Gummi, dann Leder. | A beat, a drip, a rattle. And in between always rubber first, then leather.
+nach @ida Der Hahn tropft. Er tropft einen halben Ton tiefer als 1938. Sonst ist alles da, wo Sie es mir hingestellt haben. | @ida The tap is dripping. It drips half a tone lower than in 1938. Everything else is just where you put it for me.
+
+band Eine Stadt, gebraucht | One City, Used
+vor Der Oberoffizial ist selber gekommen, nach Dienstschluss. Mit dem Koffer, mit dem Formular und mit dem Stempel in der Manteltasche. | The senior officer came in person, after hours. With the suitcase, with the form, and with the stamp in his coat pocket.
+  dame da 0.4,0.28
+  fredi da -0.2,0.6
+  zawadil kommt gasse koffer
+  zawadil macht koffer
+  zawadil eigen
+  still 0.5
+  klang stempel koffer 1
+  still 0.5
+  klang stempel koffer 1
+  still 0.4
+  dame zu koffer
+  dame eigen
+  still 0.4
+  zawadil geht gasse
+  fredi zu 0.06,0.44
+  fredi eigen
+? Wie oft stempelt er? | How many times does he use his stamp?
+# 2
+! zaehl stempel
+? Wer geht als Erster zum Koffer hin, nachdem er ihn abgestellt hat? | Who is the first to go up to the suitcase after he has put it down?
+= dame
+- fredi
+- blaha
+? Wer verlässt den Hof? | Who leaves the yard?
+= zawadil
+- dame
+- fredi
+! geht 1
+tipp Nägel bringen etwas Schweres. Gummi und Stock holen es sich. | Hobnails bring something heavy. Rubber and cane go and get it.
+nach Er hat es vorgelesen: „Inhalt: eine Stadt, gebraucht. Kein Handelswert.“ Zweimal gestempelt. Das dritte Mal hat er den Stempel eingesteckt und hat gesagt, das geht auch so. | He read it out: “Contents: one city, used. No commercial value.” He stamped it twice. The third time he put the stamp back in his pocket and said it would do as it was.
+
+band Es klopft | A Knock
+vor Halb neun am Abend, es regnet nicht mehr. Alle sind oben, das Gerät läuft noch. Da kommt jemand durch das Tor, der nicht läutet. | Half past eight in the evening, it has stopped raining. Everybody is upstairs, the machine is still running. Somebody comes through the gate who doesn't ring.
+  still 0.6
+  haslinger kommt gasse -0.6,0.24
+  haslinger eigen
+  still 0.7
+  haslinger zu 0.56,0.66
+  haslinger steigt rauf 17
+  still 0.6
+  klopf 0.8,0.8 IDA IDA
+  still 1.4
+  haslinger eigen
+  still 0.4
+? Wer kommt? | Who is coming?
+= haslinger
+- zawadil
+- dame
+! spur 1
+? Was klopft er an die Tür? | What does he knock on the door?
+~ IDA | IDA
+! klopft
+? Woher weiß er, wie groß die Einfahrt ist? | How does he know how big the gateway is?
+= Er schnalzt | He clicks his tongue
+- Er pfeift | He whistles
+- Er fragt | He asks
+tipp Leder und Stock. Und drei Buchstaben, die ihr gehören. | Leather and cane. And three letters that belong to her.
+nach @ida Komm. Es war Komm. Zweiundfünfzig Jahre lang hab ich gedacht, es war Kompott. | @ida Come. The word was come. For fifty-two years I thought it was compote.
+nach Die Leni hätte gelacht. Ich hab das Band weiterlaufen lassen, genau so lang, wie sie gelacht hätte. Da ist jetzt nichts drauf. Das schneid ich nicht heraus. | Leni would have laughed. I let the tape run on, for exactly as long as she would have laughed. There is nothing on it now. I am not cutting that out.
