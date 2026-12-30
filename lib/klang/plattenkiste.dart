@@ -133,6 +133,8 @@ const platten = [
   Platte('vanille', 'Vanille', Color(0xFFE6D3A3), kapitel: 'siegel_09', rueckseite: 'Einmal in der Minute', rueckstueck: 'einmal_je_minute', zugabe: 'Zwei Dörfer weiter', zugabestueck: 'zwei_doerfer'),
   Platte('ball_vertretung', 'Exzellenz von Vertretung', Color(0xFFE9B44C), kapitel: 'maskenball_01', rueckseite: 'Vier Dutzend Kerzen', rueckstueck: 'ball_furlana', zugabe: 'Zwanzig Striche', zugabestueck: 'ball_striche'),
   Platte('ball_statuen', 'Wer sich rührt, ist raus', Color(0xFF7FB7BE), kapitel: 'maskenball_03'),
+  Platte('ball_kork', 'Bis zum Komma', Color(0xFFD9A066), kapitel: 'maskenball_04', rueckseite: 'Der Onkel, der das Salz zählte', rueckstueck: 'ball_onkel'),
+  Platte('ball_spiegel', 'Sieben Spiegel', Color(0xFFBFC7D9), kapitel: 'maskenball_05', rueckseite: 'Das hohe C', rueckstueck: 'ball_hohes_c'),
   Platte('geschichte', 'Die andere Hälfte', Color(0xFFB7A58C), kapitel: 'geschichte_01', rueckseite: 'Fünf Dienstbücher', rueckstueck: 'archiv', zugabe: 'Kopf über Papier', zugabestueck: 'raetsel'),
   Platte('geschichte_auftakt', 'Fünf Laternen', Color(0xFF7C8FA6), kapitel: 'geschichte_01'),
   Platte('kontor', 'Wir schneiden nur', Color(0xFF6B7F8C), kapitel: 'geschichte_03', rueckseite: 'Das ganze Blatt', rueckstueck: 'gestaendnis'),

@@ -613,7 +613,8 @@ Je Haus drei Stücke mehr, nur auf PC und Web (`stuecke/lange_burg.dart`, `lange
 `bis_an_die_fenster`, `veilchen`, `er_rollt` (Nachtexpress), `vierzig_schwaene`, `frisch_gewaschen`, `pelikan` (Blue Palm),
 `klebeband_viereck`, `leere_buegel`, `suppe_um_eins` (Sendeschluss), `keine_glocke`, `himmelblau`, `lehmofen` (Abendfrieden), `vanille`,
 `einmal_je_minute`, `zwei_doerfer` (Das Siegel), dazu `lange_palazzo.dart`: `ball_vertretung`, `ball_furlana`, `ball_striche`, `ball_statuen`,
-`verhoer_fiammetta`, `verhoer_tazio` (Letzter Tanz 1764; die Furlana ist eine eigene im Rhythmus des alten Tanzes). Alle sind für dieses Spiel geschrieben und gerechnet, bis auf ein Thema: `vierzig_schwaene`
+`verhoer_fiammetta`, `verhoer_tazio` und `lange_palazzo2.dart`: `ball_kork`, `ball_onkel`, `ball_hohes_c`, `ball_spiegel` (das eigene Menuett aus
+`maskenball.dart`, von hinten nach vorn), `verhoer_ginevra`, `verhoer_aurora` (Letzter Tanz 1764; die Furlana ist eine eigene im Rhythmus des alten Tanzes). Alle sind für dieses Spiel geschrieben und gerechnet, bis auf ein Thema: `vierzig_schwaene`
 spielt das Schwanenthema aus „Schwanensee“ von Pjotr Iljitsch Tschaikowsky (gestorben 1893, Uraufführung 1877), gemeinfrei, in eigenem Satz.
 `vier_minuten_ei` dauert genau zwei Minuten, damit das Ei nach dem zweiten Mal fertig ist, und in `einmal_je_minute` schlägt das Tamtam genau
 alle sechzig Sekunden: Wer dort das Tempo ändert, macht beides kaputt.

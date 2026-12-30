@@ -7,10 +7,10 @@ import 'maskenball.dart';
 // Musik für die lange Geschichte zu „Letzter Tanz 1764“ („Nur für einen Abend“). Alles in der Welt der großen Spieluhr: g-Moll und G-Dur.
 
 /// Zwei Bassnoten je Takt zu sechs Achteln: `'G2 D3 | F2 -'`, ein Strich ist eine Pause.
-String _wiegt(String s) => [for (final t in s.split('|')) '${t.trim().split(' ').map((n) => n == '-' ? 'r:3' : '$n:2 r:1').join(' ')} |'].join(' ');
+String wiegt(String s) => [for (final t in s.split('|')) '${t.trim().split(' ').map((n) => n == '-' ? 'r:3' : '$n:2 r:1').join(' ')} |'].join(' ');
 
 /// Zwei Bassnoten je Takt zu vier Vierteln, kurz gezupft.
-String _geht(String s) => [for (final t in s.split('|')) '${t.trim().split(' ').map((n) => n == '-' ? 'r:2' : '$n:.9 r:1.1').join(' ')} |'].join(' ');
+String geht(String s) => [for (final t in s.split('|')) '${t.trim().split(' ').map((n) => n == '-' ? 'r:2' : '$n:.9 r:1.1').join(' ')} |'].join(' ');
 
 /// Letzter Tanz 1764 „Exzellenz von Vertretung“ auf G: Jemand kommt als jemand anders zu Besuch und verbeugt sich immer einen Schlag zu spät.
 Partitur ballVertretung() {
@@ -69,11 +69,11 @@ Partitur ballFurlana() {
     ..muster('4..3.3 4..333', takt: 41, takteJeMuster: 2, anzahl: 8)
     ..muster('6..4.4', takt: 57, anzahl: 16);
   p.stimme('bass', klang: kontrabass, pegel: -23.5, hall: 0.1, locker: 0.005)
-    ..spiele(_wiegt('G2 D3 | G2 D3 | G2 D3 | D3 D2'), takt: 5, v: 0.5)
-    ..spiele(_wiegt(bass), takt: 9, v: 0.54)
-    ..spiele(_wiegt(bass), takt: 25, v: 0.56)
-    ..spiele(_wiegt('G2 D3 | G2 D3 | D3 A2 | G2 D3 | C3 G2 | G2 D3 | D3 A2 | G2 - | D3 A2 | E3 B2 | A2 E3 | B2 F#3 | C3 G2 | G2 D3 | D3 D2 | G2 -'), takt: 41, v: 0.44)
-    ..spiele(_wiegt(bass), takt: 57, v: 0.62);
+    ..spiele(wiegt('G2 D3 | G2 D3 | G2 D3 | D3 D2'), takt: 5, v: 0.5)
+    ..spiele(wiegt(bass), takt: 9, v: 0.54)
+    ..spiele(wiegt(bass), takt: 25, v: 0.56)
+    ..spiele(wiegt('G2 D3 | G2 D3 | D3 A2 | G2 D3 | C3 G2 | G2 D3 | D3 A2 | G2 - | D3 A2 | E3 B2 | A2 E3 | B2 F#3 | C3 G2 | G2 D3 | D3 D2 | G2 -'), takt: 41, v: 0.44)
+    ..spiele(wiegt(bass), takt: 57, v: 0.62);
   p.stimme('geige', linie: LinienArt.geige, pegel: -21.5, hall: 0.26, lage: -0.18, locker: 0.012)
     ..spiele(lied, takt: 9, v: 0.52)
     ..spiele(lied, takt: 57, um: 12, v: 0.56);
@@ -180,11 +180,11 @@ Partitur verhoerFiammetta() {
       'Eb5:.5 D5:.5 C5:.5 G4:.5 Eb4:1 G4:.6 r:.4 | Ab4:.5 Bb4:.5 C5:.5 Eb5:.5 Ab5:1.6 r:.4 | F5:.5 Eb5:.5 D5:.5 C5:.5 Ab4:1 F4:.6 r:.4 | G4:1 B4:1 D5:.6 r:1.4 |';
   const bass = 'C3 G2 | C3 Eb3 | F2 C3 | G2 D3 | C3 G2 | Ab2 Eb3 | D3 F2 | G2 -';
   p.stimme('bass', klang: kontrabass, pegel: -22.5, hall: 0.1, locker: 0.006)
-    ..spiele(_geht(bass), v: 0.5)
-    ..spiele(_geht(bass), takt: 9, v: 0.52)
-    ..spiele(_geht('Eb3 Bb2 | Bb2 F2 | C3 G2 | G2 D3 | Ab2 Eb3 | Eb3 Bb2 | D3 F2 | G2 G2'), takt: 17, v: 0.5)
-    ..spiele(_geht('C3 - | Ab2 - | F2 - | G2 - | C3 - | Ab2 - | D3 - | G2 -'), takt: 25, v: 0.4)
-    ..spiele(_geht(bass), takt: 33, v: 0.56);
+    ..spiele(geht(bass), v: 0.5)
+    ..spiele(geht(bass), takt: 9, v: 0.52)
+    ..spiele(geht('Eb3 Bb2 | Bb2 F2 | C3 G2 | G2 D3 | Ab2 Eb3 | Eb3 Bb2 | D3 F2 | G2 G2'), takt: 17, v: 0.5)
+    ..spiele(geht('C3 - | Ab2 - | F2 - | G2 - | C3 - | Ab2 - | D3 - | G2 -'), takt: 25, v: 0.4)
+    ..spiele(geht(bass), takt: 33, v: 0.56);
   p.stimme('klarinette', linie: LinienArt.klarinette, pegel: -21, hall: 0.18, lage: 0.05, locker: 0.012)
     ..spiele(redet, v: 0.5)
     ..spiele(redet, takt: 33, v: 0.54);

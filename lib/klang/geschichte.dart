@@ -132,6 +132,8 @@ const Map<String, String> kapitelVerhoer = {
   // Tazio zählt alles mit, auch die Fragen. Fiammetta redet, solange der Pinsel läuft, und in den Pausen meldet sich ein Esel.
   'maskenball_02': 'verhoer_tazio',
   'maskenball_03': 'verhoer_fiammetta',
+  'maskenball_04': 'verhoer_ginevra',
+  'maskenball_05': 'verhoer_aurora',
 };
 
 /// Verhöre, die leiser spielen als die anderen. Bei Vera lebt alles davon, dass fast nichts da ist. Steht ein Kapitel
@@ -832,6 +834,28 @@ const Map<String, List<(String?, List<String>)>> kapitelMusik = {
     ('ereignis:e_steg', []),
     ('ereignis:e_boot', ['maskenball_spur', 'maskenball_nacht']),
     ('ereignis:e_tee', ['ball_striche', 'maskenball_ruhig']),
+  ],
+  // Erst ein Lied, das beim Komma stehen bleibt, dann das kleinste Theater von Venedig.
+  'maskenball_04': [
+    (null, ['maskenball_spur', 'maskenball_ruhig']),
+    ('ereignis:e_ruder', ['ball_kork']),
+    ('ereignis:e_schwimmt', ['ball_kork', 'maskenball_ruhig']),
+    ('ereignis:e_fort', ['ball_vertretung']),
+    ('ereignis:e_versteck', ['maskenball_ruhig', 'ball_onkel']),
+    ('ereignis:e_besen', ['ball_onkel']),
+    ('ereignis:e_onkel', ['maskenball_ruhig', 'ball_onkel']),
+    ('ereignis:e_zucker', ['maskenball_nacht', 'ball_striche']),
+  ],
+  // Vor Mitternacht üben zwei dasselbe hohe C. Wenn es kommt, spielt niemand sonst, und danach geht Kerze um Kerze aus.
+  'maskenball_05': [
+    (null, ['maskenball_nacht', 'ball_striche']),
+    ('ereignis:e_brauch', ['ball_vertretung', 'maskenball_spur']),
+    ('ereignis:e_doktor', ['maskenball_ruhig', 'ball_vertretung']),
+    ('ereignis:e_bettina', ['ball_hohes_c', 'maskenball_ruhig']),
+    ('ereignis:e_sammeln', []),
+    ('ereignis:e_nickt', ['ball_spiegel']),
+    ('ereignis:e_weg', ['ball_spiegel', 'maskenball_nacht']),
+    ('ereignis:e_zusammen', ['ball_striche', 'maskenball_ruhig']),
   ],
 };
 

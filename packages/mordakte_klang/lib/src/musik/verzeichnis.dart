@@ -33,6 +33,7 @@ import 'stuecke/lange_garten.dart';
 import 'stuecke/lange_insel.dart';
 import 'stuecke/lange_villa.dart';
 import 'stuecke/lange_palazzo.dart';
+import 'stuecke/lange_palazzo2.dart';
 import 'stuecke/lange_wueste.dart';
 import 'stuecke/martin.dart';
 import 'stuecke/rand.dart';
@@ -178,6 +179,8 @@ final Map<String, Partitur Function()> musikKatalog = {
   'verhoer_valentin': verhoerValentin,
   'verhoer_fiammetta': verhoerFiammetta,
   'verhoer_tazio': verhoerTazio,
+  'verhoer_ginevra': verhoerGinevra,
+  'verhoer_aurora': verhoerAurora,
   'verhoer_philippa': verhoerPhilippa,
   'verhoer_kaspar': verhoerKaspar,
   'zart_runde': zartRunde,
@@ -241,6 +244,10 @@ final Map<String, Partitur Function()> musikKatalog = {
   'ball_furlana': ballFurlana,
   'ball_striche': ballStriche,
   'ball_statuen': ballStatuen,
+  'ball_kork': ballKork,
+  'ball_onkel': ballOnkel,
+  'ball_hohes_c': ballHohesC,
+  'ball_spiegel': ballSpiegel,
   // Silvester auf der Tannenhöhe
   'hundert_stuehle': hundertStuehle,
   'fuenf_leitungen': fuenfLeitungen,

@@ -127,6 +127,10 @@ LISTEN = {1: [
     ('ball_furlana', 'Vier Dutzend Kerzen', None),
     ('ball_striche', 'Zwanzig Striche', None),
     ('ball_statuen', 'Wer sich rührt, ist raus', None),
+    ('ball_kork', 'Bis zum Komma', None),
+    ('ball_onkel', 'Der Onkel, der das Salz zählte', None),
+    ('ball_hohes_c', 'Das hohe C', None),
+    ('ball_spiegel', 'Sieben Spiegel', None),
 ]}
 AUFTAKT, AUSKLANG = 5.0, 14.0
 
