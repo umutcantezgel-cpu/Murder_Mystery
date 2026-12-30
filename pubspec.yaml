@@ -65,6 +65,7 @@ flutter:
     - assets/klang/stimme/sendeschluss/
     - assets/klang/stimme/abendfrieden/
     - assets/klang/stimme/siegel/
+    - assets/klang/stimme/zartbitter/
     - assets/klang/stimme/tagesfall/
     - path: assets/klang/stimme/en/schlosskeller/
       platforms: [web, windows, linux, macos]
