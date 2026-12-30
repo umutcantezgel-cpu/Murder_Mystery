@@ -37,7 +37,7 @@ class AnkunftAbendfrieden extends Ankunftsbild {
       nach: 0.8,
       tat: Tat.halten((l) => l.auftakt_losgehen, Icons.directions_walk_rounded, dauer: 11, klang: (n) {
         Klang.instanz.spiele('schritt_kies', varianten: 5, laut: 0.5, spuerbar: false);
-        if (n == 5) Klang.instanz.spiele('els_faehrt_weg', laut: 0.6);
+        if (n == 1) Klang.instanz.spiele('ankunft_bruecke', laut: 0.9);
       }),
     ),
     Augenblick(

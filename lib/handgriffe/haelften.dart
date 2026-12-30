@@ -216,7 +216,9 @@ class _HaelftenState extends HandgriffZustand<Haelften> {
         klinge('hand_blatt', 0.5, 0.9);
         klinge('knopf', 0.3, 1.2);
         // Man liest laut, was jetzt dasteht. Auch wenn es Unsinn ist.
-        melde(l.handgriff_haelften_satz(s.satz(z!)));
+        final t = s.satz(z!);
+        // Steht schon ein Zitat darin, kommen keine Striche mehr außen herum.
+        melde(t.contains(RegExp('[„“]')) ? t : l.handgriff_haelften_satz(t));
       case Haelftending.abgelegt:
         klinge('hand_blatt', 0.4, 1.1);
         melde(null);

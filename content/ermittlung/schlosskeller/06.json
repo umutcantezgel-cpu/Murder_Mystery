@@ -1492,15 +1492,13 @@
   },
   {
    "id": "r_taschen",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Fünf Taschen und eine, die fehlt",
-   "text": [
-    "Herr Schneider hatte einen breiten, gewebten Gurt in der Hand. Welche Tasche könnte das gewesen sein?"
-   ],
+   "text": [],
    "hilfen": [
     "Keine der fünf Taschen auf der Bank hat einen breiten, gewebten Gurt.",
     "Wer hat seine Tasche nicht abgegeben?",
-    "Es ist die sechste Antwort. Eine fehlt."
+    "Fatma bleibt übrig."
    ],
    "geloest": [
     "„Fatma wollte ihre behalten“, sagt Tugba. „Wegen der Bücher.“ Sie klebt trotzdem einen leeren Zettel auf die Bank, für die Vollständigkeit."
@@ -1508,17 +1506,111 @@
    "gibt": [
     "m_taschen"
    ],
-   "loesung": [
-    5
-   ],
-   "optionen": [
-    "Lejlas Apothekertasche mit zwei Ledergriffen",
-    "Wojteks Filztasche mit kurzem Henkel",
-    "Aylins Ledermappe ohne Gurt",
-    "Tugbas Rucksack mit zwei Polstern",
-    "Azras Perlenbeutel an einer Kette",
-    "Die Tasche, die nicht hier steht"
-   ]
+   "szene": {
+    "titel": "Fünf Taschen und eine, die fehlt",
+    "auftrag": "Gib jede Tasche ihrem Menschen zurück.",
+    "handgriff": "verteilen",
+    "ort": "gewoelbe",
+    "anfang": "Fünf Taschen, sechs Leute. Sieh hinein, bevor du etwas hergibst.",
+    "frage": "Kein einziger Gurt war breit und gewebt. Wer steht noch mit leeren Händen da?",
+    "leute": [
+     {
+      "wer": "leyla",
+      "name": "Lejla",
+      "dank": "Alles da. Hat jemand Halsweh? Niemand? Schade.",
+      "vor": "Meine riecht nach Kamille. Seit heute auch nach Kümmel.",
+      "nein": "Die kenne ich nicht. Aber ein Löffel würde ihr guttun."
+     },
+     {
+      "wer": "kaan",
+      "name": "Wojtek",
+      "dank": "Achtundzwanzig mal zweiundzwanzig. Stimmt noch.",
+      "vor": "Ohne Maß gehe ich nie aus dem Haus.",
+      "nein": "Nicht meine. Die ist schief genäht."
+     },
+     {
+      "wer": "aylin",
+      "name": "Aylin",
+      "dank": "Vollzählig. Das kommt heute selten vor.",
+      "vor": "Bitte nichts durcheinanderbringen. Es ist alles nach Datum geordnet.",
+      "nein": "Das kann ich nicht annehmen. Ohne Beleg schon gar nicht."
+     },
+     {
+      "wer": "dilara",
+      "name": "Azra",
+      "dank": "Zwei Euro wollte er dafür! Ich habe drei gegeben. Sie sah so traurig aus!",
+      "vor": "Meine ist alt! Älter als meine Oma, hat der Händler geschworen!",
+      "nein": "Hübsch! Aber nein. So neu kaufe ich nie!"
+     },
+     {
+      "wer": "tugba",
+      "name": "Tugba",
+      "dank": "Steht doch dran. Auf Gelb. Gelb heißt: meins.",
+      "vor": "Falls irgendwo ein Etikett fehlt: Ich habe noch welche.",
+      "nein": "Falsche Farbe."
+     },
+     {
+      "wer": "fatma",
+      "name": "Fatma",
+      "dank": "Meine steht gut, wo sie steht.",
+      "vor": "Ich brauche nichts. Kümmere dich erst um die anderen.",
+      "nein": "Nein. Meine habe ich bei mir."
+     }
+    ],
+    "dinge": [
+     {
+      "bild": "ledermappe",
+      "wem": "aylin",
+      "name": "Eine schwarze Mappe, ganz ohne Gurt",
+      "text": "Quittungen, nach Datum. Dazwischen eine Serviette, auch mit Datum.",
+      "drin": [
+       "quittung",
+       "notizbuch"
+      ]
+     },
+     {
+      "bild": "perlenbeutel",
+      "wem": "dilara",
+      "name": "Ein Perlenbeutel an einer dünnen Kette",
+      "text": "Eine Lupe, eine Brosche ohne Stein und ein uraltes Preisschild.",
+      "drin": [
+       "lupe",
+       "ohrring"
+      ]
+     },
+     {
+      "bild": "apothekertasche",
+      "wem": "leyla",
+      "name": "Eine braune Tasche mit zwei Griffen aus Leder",
+      "text": "Hustensaft, Pflaster und ein Kochlöffel. Für alle Fälle.",
+      "drin": [
+       "kochloeffel",
+       "flaeschchen"
+      ]
+     },
+     {
+      "bild": "rucksack",
+      "wem": "tugba",
+      "name": "Ein Rucksack mit zwei dicken Polstern",
+      "text": "Klebezettel in acht Farben und ein Drucker, so groß wie ein Butterbrot.",
+      "drin": [
+       "klebeband",
+       "zettel"
+      ]
+     },
+     {
+      "bild": "filztasche",
+      "wem": "kaan",
+      "name": "Eine Filztasche mit kurzem Henkel",
+      "text": "Ein Zollstock, drei Bleistifte und eine Brücke aus Zahnstochern.",
+      "drin": [
+       "zollstock",
+       "bleistift"
+      ]
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_zeit",

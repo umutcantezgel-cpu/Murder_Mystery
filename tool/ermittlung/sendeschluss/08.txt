@@ -687,35 +687,49 @@ Der älteste Fall ist von achtzehnhunderteinundneunzig. Ein Lord, ein Moor, ein 
 = Read the letter at the very back
 Schreibmaschine, tadellos, sehr viel Rand.
 = Typed, faultless, with a great deal of margin.
-@raetsel r_ausschnitte art=zuordnen
+@raetsel r_ausschnitte art=handgriff
 # Wo Zeitungen nie aufhören
 = Where newspapers never stop
-Links kleben die Ausschnitte vom Büro. Rechts liegen Sätze aus den ganzen Zeitungen, die Quast sich später besorgt hat. Was gehört wohin?
-= On the left are the cuttings from the bureau. On the right are sentences from the whole newspapers that Quast got hold of later. What goes where?
-+links
-Achtzehnhunderteinundneunzig: „Der Butler hat gestanden.“
-= Eighteen ninety-one: “The butler has confessed.”
-Neunzehnhundertsiebenundzwanzig: „Es war kein Fluch.“
-= Nineteen twenty-seven: “There was no curse.”
-Neunzehnhunderteinunddreißig: „Der Zug hat Paris erreicht.“
-= Nineteen thirty-one: “The train has reached Paris.”
-Neunzehnhundertsiebenundfünfzig: „Kessel muss drei Jahre sitzen.“
-= Nineteen fifty-seven: “Kessel gets three years.”
-+rechts
-„Ein Gast namens Vale fragt, wer ihm den Brief hingelegt hat.“
-= “A guest by the name of Vale is asking who put the letter there for him to find.”
-„Gesucht wird eine Dame, die im Lager Schattenrisse schnitt.“
-= “A lady who cut silhouettes at the camp is being sought.”
-„Das Fräulein, das die Telegramme tippte, war nicht zu sprechen.“
-= “The young lady who typed the telegrams was not available for comment.”
-„Drei Zeugen hatten ihn zur selben Zeit an der Drehbank gesehen.“
-= “Three witnesses had seen him at his lathe at the same time.”
+Leg an jeden Ausschnitt, was fehlt.
+= Give every cutting its missing line.
 ? Der Butler fand einen Brief. Im Wüstensand stand ein Lager.
 = The butler found a letter. There was a camp in the desert sand.
 ? Karl Kessel ist Dreher. Er arbeitet an einer Drehbank.
 = Karl Kessel is a lathe operator.
 ! Viermal ein Geständnis oder ein Urteil. Viermal ein Satz danach. Und immer derselbe winzige Zacken in der Kante.
 = Four times a confession or a sentence. Four times one more line after it. And always the same tiny nick in the edge.
+$ handgriff: "haelften"
+$ schrift: "druck"
+$ saat: 3
++anfang
+Links liegen die Ausschnitte vom Büro. Rechts liegt, was in den ganzen Zeitungen gleich danach kam.
+= On the left are the cuttings from the bureau. On the right is what came straight afterwards in the whole newspapers.
++falsch
+Da scheint Licht hindurch. Das stand in einer anderen Zeitung.
+= There's light coming through. That was in a different newspaper.
++ganz
+Vier Zeitungen, und in jeder war ein Satz mehr.
+= Four newspapers, and every one of them had one more sentence in it.
++paar
+# 1891: „Der Butler hat gestanden.“
+= 1891: “The butler has confessed.”
+„Ein Gast namens Vale fragt, wer ihm den Brief hingelegt hat.“
+= “A guest by the name of Vale is asking who put the letter there for him to find.”
++paar
+# 1927: „Es war kein Fluch.“
+= 1927: “There was no curse.”
+„Gesucht wird eine Dame, die im Lager Schattenrisse schnitt.“
+= “A lady who cut silhouettes at the camp is being sought.”
++paar
+# 1931: „Der Zug hat Paris erreicht.“
+= 1931: “The train has reached Paris.”
+„Das Fräulein, das die Telegramme tippte, war nicht zu sprechen.“
+= “The young lady who typed the telegrams was not available for comment.”
++paar
+# 1957: „Kessel muss drei Jahre sitzen.“
+= 1957: “Kessel gets three years.”
+„Drei Zeugen hatten ihn zur selben Zeit an der Drehbank gesehen.“
+= “Three witnesses had seen him at his lathe at the same time.”
 @fakt sd_ausschnitte schrift bleibt
 # Vier Ausschnitte, viermal zu kurz
 = Four cuttings, all of them too short

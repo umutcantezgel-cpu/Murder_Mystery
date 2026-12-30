@@ -2257,11 +2257,9 @@
  "raetsel": [
   {
    "id": "r_brief6",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Zwei Hälften, ein Brief",
-   "text": [
-    "Links die Satzanfänge aus dem Fundbuch, rechts die Satzenden vom Schreibtisch. Die Zeilen sind verrutscht. Aber sie wollen zueinander."
-   ],
+   "text": [],
    "hilfen": [
     "Fang unten an. Was sagt niemand so pünktlich wie sie?",
     "Was wäre ein Fehler? Was planen sie nicht mehr?",
@@ -2274,20 +2272,39 @@
    "gibt": [
     "a6_brief_ganz"
    ],
-   "links": [
-    "Die Streichung am",
-    "Wir planen nicht mehr,",
-    "Es wäre ein Fehler,",
-    "Das wollten wir Ihnen",
-    "Niemand sagt übrigens"
-   ],
-   "rechts": [
-    "Halt Unterschartental entfällt.",
-    "die Uhr am Montag abzuholen.",
-    "Sie in den Ruhestand zu schicken.",
-    "vor Weihnachten sagen.",
-    "so pünktlich pünktlich wie Sie."
-   ]
+   "szene": {
+    "titel": "Zwei Hälften, ein Brief",
+    "auftrag": "Leg die Zeilen wieder aneinander.",
+    "handgriff": "haelften",
+    "schrift": "maschine",
+    "saat": 5,
+    "anfang": "Links der Streifen, rechts der Brief. Die Zeilen sind verrutscht. Aber sie wollen zueinander.",
+    "falsch": "So etwas schreibt keine Behörde. Nicht einmal diese.",
+    "ganz": "Fünf Zeilen. Und auf einmal ist es ein ganz anderer Brief.",
+    "paare": [
+     {
+      "links": "Die Streichung am",
+      "rechts": "Halt Unterschartental entfällt."
+     },
+     {
+      "links": "Wir planen nicht mehr,",
+      "rechts": "die Uhr am Montag abzuholen."
+     },
+     {
+      "links": "Es wäre ein Fehler,",
+      "rechts": "Sie in den Ruhestand zu schicken."
+     },
+     {
+      "links": "Das wollten wir Ihnen",
+      "rechts": "vor Weihnachten sagen."
+     },
+     {
+      "links": "Niemand sagt übrigens",
+      "rechts": "so pünktlich pünktlich wie Sie."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_rampe",

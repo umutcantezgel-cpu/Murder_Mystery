@@ -49,7 +49,10 @@ class AnkunftSchlosskeller extends Ankunftsbild {
     Augenblick(
       zeile: 2,
       nach: 1.4,
-      klang: () => Klang.instanz.einmal('szene_wind', laut: 0.6),
+      klang: () {
+        Klang.instanz.einmal('szene_wind', laut: 0.6);
+        Klang.instanz.spiele('ankunft_party', laut: 0.9);
+      },
       tat: Tat.tippen((l) => l.ankunft_sk_teller, Icons.restaurant_rounded, mal: 3, pause: 0.95, ab: 4.4, klang: (_) => Klang.instanz.spiele('tisch_besteck', varianten: 3, laut: 0.6)),
     ),
     Augenblick(

@@ -19,6 +19,13 @@ const Map<String, int> geraeuschNamen = {
   'laterne_an': 3,
   'klingel_alt': 2,
   'schritte_innen': 1,
+  // Die Ankunft vor jedem Fall. Bei der Kutsche ist die dritte Fassung die, in der sie freikommt; bei der Leuchtschrift ist die zweite der Moment nach dem Klopfen.
+  'ankunft_kutsche': 3,
+  'ankunft_lok': 1,
+  'ankunft_seilbahn': 1, 'ankunft_stuetze': 1,
+  'ankunft_neon': 2,
+  'ankunft_party': 1,
+  'ankunft_bruecke': 1,
   // Vogelfrei: was die Elster kann und was die Bahnpolizei kann.
   'vogel_taube': 2,
   'vogel_dackel': 3,
@@ -447,7 +454,7 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter'};
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'spiel_gesucht', 'spiel_passagiere_abend', 'spiel_maulwurf', 'spiel_stammrunde', 'spiel_elstern', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'spiel_vogelfrei'};
+const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'spiel_gesucht', 'spiel_passagiere_abend', 'spiel_maulwurf', 'spiel_stammrunde', 'spiel_elstern', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_ferdinand', 'verhoer_rosalie', 'verhoer_florentin', 'verhoer_valentin', 'verhoer_philippa', 'verhoer_kaspar', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'spiel_vogelfrei'};
 
 /// Stücke, die in Schichten wachsen: `musik_<name>.ogg` allein, darüber `musik_<name>_s1.ogg` bis `_s<Zahl>.ogg`,
 /// alle gleich lang. Wie viele zu hören sind, sagt die Spannung von 0 bis 1.
@@ -465,7 +472,7 @@ const List<String> liedSprachen = ['de', 'en'];
 /// Viertes Stück je Akte für die langen Kapitel, dazu Verhöre, die nur in einem
 /// Kapitel vorkommen. Sie liegen in `nacht/` statt in `musik/`, weil nur PC und
 /// Web sie mitbringen: Auf Handys zählt jedes Megabyte.
-final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'altstadt_regen', 'einer_mehr', 'verhoer_fahrstuhl', 'kammerspiele', 'verhoer_fluestern', 'donnerstag', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s'], 'hundert_stuehle', 'fuenf_leitungen', 'nachdenken', 'danach', 'ganz', 'zwei_stuehle', 'maskenball', 'tauwetter', 'haltestellen', 'unterwegs', 'fruehstueck', 'atempause', 'zwei_enden', 'geleucht', 'dreimal', 'glueck_auf', 'freibad', 'nummer_vier', 'waldmeister', 'von_hier', 'windstille', 'sechzig', 'nur_eine_decke', 'letzter_halt', 'sieben_b', 'dreizehn_sprossen', 'igel', 'achtundzwanzig_saetze', 'da_ist_er', 'alle_lachen', 'neununddreissig', 'zum_zweiten', 'freies_ende', 'alle_zehn', 'mit_mir', 'fuhre_fuenfzehn', 'vierzehn_fuhren', 'welche_zeile', 'angekommen', 'verhoer_pforte', 'ohne_absender', 'laengste_nacht', 'verhoer_moin', 'verhoer_hering', 'achtundzwanzig', 'laengsseits', 'ein_wort', 'zwoelf_karten'};
+final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_ferdinand', 'verhoer_rosalie', 'verhoer_florentin', 'verhoer_valentin', 'verhoer_philippa', 'verhoer_kaspar', 'zart_runde', 'zart_stunde', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'altstadt_regen', 'einer_mehr', 'verhoer_fahrstuhl', 'kammerspiele', 'verhoer_fluestern', 'donnerstag', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s'], 'hundert_stuehle', 'fuenf_leitungen', 'nachdenken', 'danach', 'ganz', 'zwei_stuehle', 'maskenball', 'tauwetter', 'haltestellen', 'unterwegs', 'fruehstueck', 'atempause', 'zwei_enden', 'geleucht', 'dreimal', 'glueck_auf', 'freibad', 'nummer_vier', 'waldmeister', 'von_hier', 'windstille', 'sechzig', 'nur_eine_decke', 'letzter_halt', 'sieben_b', 'dreizehn_sprossen', 'igel', 'achtundzwanzig_saetze', 'da_ist_er', 'alle_lachen', 'neununddreissig', 'zum_zweiten', 'freies_ende', 'alle_zehn', 'mit_mir', 'fuhre_fuenfzehn', 'vierzehn_fuhren', 'welche_zeile', 'angekommen', 'verhoer_pforte', 'ohne_absender', 'laengste_nacht', 'verhoer_moin', 'verhoer_hering', 'achtundzwanzig', 'laengsseits', 'ein_wort', 'zwoelf_karten'};
 
 /// Atmosphären, Quellen und Szenengeräusche, die in jeder App stecken, weil die
 /// neun Akten, der Fall des Tages oder die Werkzeuge sie brauchen.

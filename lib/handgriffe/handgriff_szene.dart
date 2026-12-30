@@ -59,6 +59,7 @@ import 'magnettafel.dart';
 import 'maschine.dart';
 import 'milchglas.dart';
 import 'mitschrift.dart';
+import 'nachtragen.dart';
 import 'nahaufnahme.dart';
 import 'handyfoto.dart';
 import 'hausordnung.dart';
@@ -111,6 +112,7 @@ import 'zwerge.dart';
 import 'stofflupe.dart';
 import 'stoppuhr.dart';
 import 'tischdecken.dart';
+import 'verteilen.dart';
 import 'zweimonde.dart';
 import 'zwilling.dart';
 import 'zwinkern.dart';
@@ -250,6 +252,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.wochenplan => Wochenplan(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zwilling => Zwillingsbild(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.mitschrift => Mitschreiben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.nachtragen => Nachtragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.verteilen => Verteilen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.haelften => Haelften(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

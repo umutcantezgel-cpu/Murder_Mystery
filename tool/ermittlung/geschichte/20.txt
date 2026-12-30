@@ -484,37 +484,16 @@ Auf dem Tisch liegen sechs Sachen auf einer Serviette. An jeder klebt ein Preiss
 +griff zurueckgeben20 raetsel=r_laden20
 # Alles zurückgeben, was jemandem gehört
 = Give back whatever belongs to somebody
-@raetsel r_laden20 art=zuordnen gibt=m_laden20
+@raetsel r_laden20 art=handgriff gibt=m_laden20
 # Es lag einfach bei den Leuten
 = It was just lying about next to people
 Sechs Sachen, und alle haben schon jemanden. Wem gehört was?
 = Six things, and they all belong to somebody already. Which is whose?
-+links
-Eine Stoppuhr, die Zehntel zählt
-= A stopwatch that counts tenths of a second
-Eine Stimmgabel in einem Samtbeutel
-= A tuning fork in a velvet pouch
-Ein gelbes Maßband, ganz neu
-= A yellow tape measure, brand new
-Rote Folie, in Quadrate geschnitten
-= Red film, cut into squares
-Eine schwarze Feder in Seidenpapier
-= A black feather in tissue paper
-Ein Bleistift, an den Haken nicht abgenutzt
-= A pencil that has never worn down from ticking
-+rechts
-Frau Doktor Pohl
-= Doctor Pohl
-Herr Böttcher
-= Mr. Böttcher
-Herr Taube
-= Mr. Taube
-Maike
-= Maike
-Die Winters
-= The Winters
-Herr Kraut
-= Mr. Kraut
+$ handgriff: "verteilen"
+$ ort: "schiff"
+$ preis: true
+$ tisch: "B9C7CC"
+$ tuch: true
 ? Farbige Folie steckt man vor Lampen.
 = Coloured film goes in front of lamps.
 ? Die Feder hat einmal im Mai gesungen.
@@ -525,6 +504,81 @@ Herr Kraut
 = Mimi gets six buttons and a cup of cocoa for the lot. “Closed,” she says and lays the bear on the table.
 ! Herr Taube steckt sein Maßband so schnell ein, dass es noch einmal herausschnellt. Wozu braucht jemand auf einer Nachtfahrt ein Maßband?
 = Mr. Taube puts his tape measure away so fast that it shoots out again. What would anybody want with a tape measure on a night cruise?
++anfang
+Alle stehen Schlange, und Mimi passt auf die Kasse auf.
+= Everybody is queueing up, and Mimi is minding the till.
++person boettcher
+# Herr Böttcher
+= Mr. Böttcher
+Da ist sie ja! Jetzt stimmt wenigstens der Anfang.
+= There it is! Now at least the beginning will be in tune.
+? Ohne den ersten Ton sind wir fünf Herren mit Halstüchern. Mehr nicht.
+= Without the first note we are five gentlemen in neckerchiefs. Nothing more.
+! Dazu fällt mir kein Lied ein. Und das will etwas heißen.
+= I can’t think of a song for that. And that is saying something.
++person pohl
+# Frau Doktor Pohl
+= Doctor Pohl
+Mir fehlen vier Zehntel. Die hole ich nach.
+= I am four tenths short. I shall make up for them.
+? Ich notiere jede auf die Sekunde. Seit einer Stunde nur noch nach Gefühl.
+= I note each one down to the second. For the past hour only by feel.
+! Dafür gibt es Abzug.
+= Marks off for that.
++person maike
+# Maike
+= Maike
+Ah, mein Sonnenuntergang. Den brauch ich noch.
+= Ah, my sunset. I still need that.
+? Vorhin war mein Licht noch rot. Jetzt ist es nur noch hell.
+= My light was still red just now. Now it’s only bright.
+! Nee. Das kann ich nicht mal anleuchten.
+= Nope. I can’t even point a light at that.
++person taube
+# Herr Taube
+= Mr. Taube
+Das brauche ich gar nicht. Danke. Geben Sie her.
+= I don’t need it at all. Thank you. Hand it over.
+? Ich vermisse nichts. Vier Meter zwanzig lang vermisse ich nichts.
+= I’m not missing anything. For four metres twenty I’m not missing anything.
+! Schön! Aber das hängt man an keinen Schlüssel.
+= Lovely! But you wouldn’t hang that on a key.
++person alma
+# Frau Winter
+= Mrs. Winter
+Die lag vor unserem Fenster. Sie singt so schön, da darf sie auch einmal haaren.
+= It was lying outside our window. She sings so beautifully, she’s allowed to moult now and then.
+? Wir haben nur ein Andenken dabei. An ein Konzert um fünf Uhr früh.
+= We’ve only brought one keepsake. From a concert at five in the morning.
+! Das hat keine Melodie.
+= That hasn’t got a tune.
++person kraut
+# Herr Kraut
+= Mr. Kraut
+Ganz spitz. Leider. Ich habe noch nie etwas abgehakt.
+= Perfectly sharp. Sadly. I have never ticked anything off.
+? Ich wollte gerade etwas abhaken. Zum ersten Mal. Und dann war er weg.
+= I was just about to tick something off. For the first time. And then it was gone.
+! Das steht nicht auf meiner Liste. Ein Glück.
+= That isn’t on my list. What a relief.
++ding bild=uhr farbe=B9BEC4 wem=pohl
+# Eine Stoppuhr, die Zehntel zählt
+= A stopwatch that counts tenths of a second
++ding bild=samtbeutel wem=boettcher drin=stimmgabel
+# Eine Stimmgabel in einem Samtbeutel
+= A tuning fork in a velvet pouch
++ding bild=massband wem=taube
+# Ein gelbes Maßband, ganz neu
+= A yellow tape measure, brand new
++ding bild=rotfolie wem=maike
+# Rote Folie, in Quadrate geschnitten
+= Red film, cut into squares
++ding bild=seidenpapier wem=alma drin=feder
+# Eine schwarze Feder in Seidenpapier
+= A black feather in tissue paper
++ding bild=bleistift wem=kraut
+# Ein Bleistift, an den Haken nicht abgenutzt
+= A pencil that has never worn down from ticking
 
 // ------------------------------------------------------------- Um elf
 @ereignis minute20 wenn=f_haelfte20,f_verkauf20,m_lorenz20,f_fahrplan20,raetsel:r_laden20,gruss:pohl,gruss:maike gibt=f_minute20 zeit=nacht zu=an_der_ruderhaustuer

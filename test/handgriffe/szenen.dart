@@ -1248,6 +1248,42 @@ const mitschriftSzene = <String, Object?>{
   ],
 };
 
+const verteilenSzene = <String, Object?>{
+  'handgriff': 'verteilen',
+  'id': 'verteilen',
+  'titel': 'Wem gehört das?',
+  'leute': [
+    {'wer': 'marlies', 'name': 'Marlies', 'vor': 'Ich lasse nie etwas liegen.', 'dank': 'Ach, da ist sie.'},
+    {'wer': 'enzo', 'name': 'Enzo', 'dank': 'Mein Löffel!', 'nein': 'Das kann man nicht essen.'},
+    {'wer': 'kubin', 'name': 'Herr Kubin', 'dank': 'Den habe ich gesucht.'},
+    {'wer': 'hedda', 'name': 'Hedda', 'vor': 'Ich habe nichts abgegeben.', 'dank': 'Ich? Ich habe alles bei mir.', 'nein': 'Nein, danke.'},
+  ],
+  'dinge': [
+    {'bild': 'apothekertasche', 'name': 'Eine braune Tasche', 'text': 'Ein Kochlöffel und eine Serviette.', 'drin': ['kochloeffel', 'tuch'], 'wem': 'enzo'},
+    {'bild': 'ledermappe', 'name': 'Eine schwarze Mappe', 'text': 'Lauter Durchschläge.', 'drin': ['papiere'], 'wem': 'marlies'},
+    {'bild': 'eimer', 'name': 'Ein Eimer', 'haube': true, 'text': 'Darunter klappert Werkzeug.', 'drin': ['schraubenzieher', 'schraube'], 'wem': 'kubin'},
+  ],
+};
+
+const nachtragenSzene = <String, Object?>{
+  'handgriff': 'nachtragen',
+  'id': 'nachtragen',
+  'titel': 'Nach der Pause',
+  'strich': true,
+  'saetze': [
+    {'halb': '„Du bekommst nichts …“', 'rest': '„… was du nicht schon hast.“', 'bild': 'umschlag', 'dazu': 'Das war nett gemeint.'},
+    {'halb': 'Er sah seinen Namen, durchgestrichen', 'rest': 'Er sollte größer werden', 'alt': 'Man wollte ihn loswerden', 'bild': 'bleistift'},
+    {'halb': '„Ich komme nie wieder …“', 'rest': '„… zu spät.“', 'bild': 'armbanduhr'},
+  ],
+  'uebrig': [
+    {'bild': 'kuchenstueck', 'text': 'Am Montag gibt es Bienenstich.'},
+  ],
+  'anfang': 'Drei Sätze, die keine sind.',
+  'sauber': 'Da kommt noch etwas.',
+  'falsch': 'Das stolpert.',
+  'ganz': 'Jetzt steht alles da.',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',
