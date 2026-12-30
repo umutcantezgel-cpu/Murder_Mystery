@@ -17498,6 +17498,34 @@ class LDe extends L {
   String get handgriff_tuch_bogen => 'lauter Bögen';
 
   @override
+  String get handgriff_stange_auftrag => 'Was steht nicht auf der Quittung?';
+
+  @override
+  String get handgriff_stange_kopf => 'Faschingsverein Frohe Pilze';
+
+  @override
+  String get handgriff_stange_los =>
+      'Schieb die Bügel auseinander und such dir einen aus.';
+
+  @override
+  String get handgriff_stange_zieh => 'Zieh das Schildchen auf seine Zeile.';
+
+  @override
+  String get handgriff_stange_falsch => 'Das passt da nicht hin.';
+
+  @override
+  String get handgriff_stange_voll => 'Da ist schon alles belegt.';
+
+  @override
+  String get handgriff_stange_ganz => 'Eines ist übrig.';
+
+  @override
+  String get handgriff_stange_tippbuegel => 'Versuch es mit diesem Bügel.';
+
+  @override
+  String get handgriff_stange_tippzeile => 'Sieh dir diese Zeile an.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

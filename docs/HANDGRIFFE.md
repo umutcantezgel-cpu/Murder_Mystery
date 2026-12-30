@@ -1014,6 +1014,20 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `kleiderstange`: welches Kostüm fehlt auf der Quittung?
+
+An einer Stange auf Rollen hängen leere Bügel. Man schiebt sie mit dem Finger auseinander, sie klappern und schaukeln, und um den Bügel, den man ansieht, wird Platz.
+An jedem hängt noch ein Rest vom Kostüm und ein Schildchen mit einer Notiz, nur nicht, was hier hing. Das Schildchen zieht man auf seine Zeile der Quittung. Sind
+alle Plätze belegt, dreht sich das letzte um: Auf der Rückseite steht der Name. Regeln: `kleiderstange_spiel.dart`, Stange und Reste: `bild/kleiderstange.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `kopf` | Überschrift der Quittung, daneben lacht ein Pilz |
+| `zeilen` | zwei bis sechs: `text` (höchstens zwanzig Zeichen), `zahl` (Plätze, sonst einer) |
+| `schilder` | `was` (der Rest: `augenklappe`, `feder`, `goldkugel`, `russ`, `briefmarke`, `nase`, `laken`, `stachel`, `schuppe` oder ein Fundstück), `name` (Rückseite), `text` (die Notiz, höchstens achtzig Zeichen), `zu` (Zeile ab null, fehlt bei genau einem), `boden` (liegt unten, der Bügel ist fort) |
+| `wer` | liest die Notizen vor |
+| `anfang`, `ganz` | am Anfang und am Schluss |
+
 ## `tuchprobe`: was strich über die Hand?
 
 Eine Hand liegt flach auf dem Tisch, ihr Besitzer hat die Augen zu. Man nimmt ein Tuch aus dem Fach und zieht es langsam darüber: Jeder Faden folgt der vorderen
