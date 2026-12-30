@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../app/router.dart';
 import '../ermittlung/gemeinsam/partyspiel.dart';
+import '../geraet/fernseher.dart';
 
 /// Wie lange der Abend werden darf.
 enum Zeit { kurz, stunde, abend }
@@ -85,6 +86,8 @@ class Angebot {
 
   /// [weg] für so viele Leute.
   String? zu(int leute) => switch (weg) {
+    // Den Fernseher reicht niemand herum: Er wird zur Bühne, gespielt wird auf den Handys.
+    _? when Fernseher.ist && womit != Womit.allein && (spiel ?? Partyspiel.von(film))?.aufBuehne == true => Routes.grosseBuehne,
     final w? when zaehlt => '$w${w.contains('?') ? '&' : '?'}leute=$leute',
     final w => w,
   };
@@ -95,7 +98,7 @@ class Angebot {
   /// Unterscheidet die Karten eines Abends.
   String get id => '$film:${spiel?.id ?? (turnier ? 'turnier' : zusammen ? 'zusammen' : '')}:${womit.name}';
 
-  bool fuer(Wunsch w) => w.leute >= von && w.leute <= bis && (womit == Womit.allein || (womit == Womit.jeder) == w.jeder || (grosseRunde && w.leute >= Wunsch.viele));
+  bool fuer(Wunsch w) => w.leute >= von && w.leute <= bis && (womit == Womit.allein || (womit == Womit.jeder) == (w.jeder || Fernseher.ist) || (grosseRunde && w.leute >= Wunsch.viele));
 
   /// 0 passt ganz, 1 passt in die Zeit, 2 passt zur Laune, 3 weder noch.
   int stufe(Wunsch w) {

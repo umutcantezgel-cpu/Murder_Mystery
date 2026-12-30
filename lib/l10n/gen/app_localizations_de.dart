@@ -29765,4 +29765,48 @@ class LDe extends L {
 
   @override
   String get handgriff_tasten_zielen => 'zielen';
+
+  @override
+  String get saal_ohne_handys => 'Ohne Handys spielen';
+
+  @override
+  String get saal_tv_1 =>
+      'Drück OK auf „Bühne aufbauen“. Dann erscheint hier ein Quadrat zum Scannen.';
+
+  @override
+  String get fernseher_abholen => 'Hol es dir aufs Handy';
+
+  @override
+  String get fernseher_abholen_text =>
+      'Halt die Handykamera auf das Quadrat. Von dort kannst du es weiterschicken.';
+
+  @override
+  String get fernseher_qr => 'Quadrat zum Scannen mit dem Handy';
+
+  @override
+  String get taste_ok_halten => 'OK halten';
+
+  @override
+  String get welt_hilfe_laufen_fern =>
+      'Lauf mit den Pfeilen auf der Fernbedienung.';
+
+  @override
+  String get buero_hilfe_fern =>
+      'OK nimmt ein Möbel und stellt es ab. Halt OK gedrückt, dann geht es in die Schublade. Zurück führt wieder ins Zimmer.';
+
+  @override
+  String get saal_abbauen => 'Bühne abbauen?';
+
+  @override
+  String get saal_abbauen_alle => 'Dann ist auch auf den Handys Schluss.';
+
+  @override
+  String get saal_abbauen_weiter =>
+      'Auf den Handys geht es ohne die Bühne weiter.';
+
+  @override
+  String get saal_abbauen_ja => 'Abbauen';
+
+  @override
+  String get saal_abbauen_nein => 'Stehen lassen';
 }

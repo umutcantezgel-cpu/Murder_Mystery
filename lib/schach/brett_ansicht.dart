@@ -74,6 +74,13 @@ class SchachbrettState extends State<Schachbrett> with SingleTickerProviderState
   FocusNode get fokus => _fokus;
 
   @override
+  void initState() {
+    super.initState();
+    // Das Brett braucht alle Pfeile. Zurück an der Fernbedienung führt zu den Knöpfen daneben.
+    MFokus.beiZurueck(_fokus, _fokus.nextFocus);
+  }
+
+  @override
   void didUpdateWidget(Schachbrett oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.stand == widget.stand && identical(oldWidget.brett, widget.brett)) return;

@@ -8,6 +8,7 @@ import '../app/router.dart';
 import '../beschattung/auftrag.dart';
 import '../buero/seite.dart' show BueroSeite;
 import '../einsatz/einsatz.dart';
+import '../geraet/fernseher.dart';
 import '../geschichte/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
@@ -125,6 +126,9 @@ class Programm {
       vermerk: gefallen == 0 ? null : l.altstadt_plakat_stand(gefallen),
     );
   }
+
+  /// Was man an einem Gerät reihum spielt, geht am Fernseher nicht: Dort wird es auf der Großen Bühne gespielt.
+  static String _imSaal(String weg) => Fernseher.ist ? Routes.grosseBuehne : weg;
 
   /// Das eigene Büro, sobald das erste Kapitel gelöst ist.
   Filmtitel _buero(BuildContext context, L l, MetaStore meta) => Filmtitel(
@@ -269,7 +273,7 @@ class Programm {
       titel: l.bunt_titel,
       zeile: l.bunt_plakat_zeile,
       marke: l.bunt_marke,
-      spielen: () => context.go(Routes.bunterabendTreffen),
+      spielen: () => context.go(_imSaal(Routes.bunterabendTreffen)),
       spielenText: l.bunt_hin,
       ansehen: () => context.go(Routes.generalprobe),
       ansehenText: l.probe_hin,
@@ -301,7 +305,7 @@ class Programm {
       titel: l.gesucht_titel,
       zeile: l.gesucht_zeile,
       marke: l.gesucht_marke,
-      spielen: () => context.go(Routes.gesucht),
+      spielen: () => context.go(_imSaal(Routes.gesucht)),
       spielenText: l.gesucht_los,
       vermerk: spiele == 0 ? null : l.gesucht_plakat_stand(spiele),
     );
@@ -421,7 +425,7 @@ class Programm {
       titel: l.maul_titel,
       zeile: l.maul_zeile,
       marke: l.maul_marke,
-      spielen: () => context.go(Routes.maulwurf),
+      spielen: () => context.go(_imSaal(Routes.maulwurf)),
       spielenText: l.maul_hin,
       vermerk: spiele == 0 ? null : l.maul_plakat_stand(spiele),
     );
@@ -435,7 +439,7 @@ class Programm {
       titel: l.geruecht_titel,
       zeile: l.geruecht_zeile,
       marke: l.geruecht_marke,
-      spielen: () => context.go(Routes.geruecht),
+      spielen: () => context.go(_imSaal(Routes.geruecht)),
       spielenText: l.geruecht_hin,
       vermerk: spiele == 0 ? null : l.geruecht_plakat_stand(spiele),
     );
@@ -449,7 +453,7 @@ class Programm {
       titel: l.alibi_titel,
       zeile: l.alibi_unter,
       marke: l.alibi_marke,
-      spielen: () => context.go(Routes.alibi),
+      spielen: () => context.go(_imSaal(Routes.alibi)),
       spielenText: l.alibi_spielen,
       ansehen: () => context.go('${Routes.kabinett}?turnier=1'),
       ansehenText: l.kab_turnier,

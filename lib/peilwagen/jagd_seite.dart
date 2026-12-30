@@ -70,6 +70,8 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    MFokus.beiZurueck(_karte, _hinueber);
+    MFokus.beiZurueck(_rad, _hinueber);
     _t.addListener(_neues);
     Klang.instanz.musikWeichen(0, const Duration(milliseconds: 700));
     WidgetsBinding.instance.addPostFrameCallback((_) => _musik());
@@ -283,6 +285,12 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
     _fahre();
   }
 
+  /// Von der Karte zum Peilrad oder zum Knopf und zurück: Karte und Rad brauchen alle Pfeile für sich.
+  bool _hinueber() {
+    _f == null && _karte.hasPrimaryFocus ? waehleKnopf(_haupt) : FokusRahmen.waehle(_karte.hasPrimaryFocus ? _rad : _karte);
+    return true;
+  }
+
   KeyEventResult _taste(FocusNode k, KeyEvent e) {
     if (e is KeyUpEvent) return KeyEventResult.ignored;
     if (_zeigtFilm) return KeyEventResult.ignored;
@@ -293,7 +301,7 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
       case LogicalKeyboardKey.pageDown || LogicalKeyboardKey.keyD || LogicalKeyboardKey.keyE when f != null:
         f.dreh(e is KeyRepeatEvent ? 2 : 1);
       case LogicalKeyboardKey.keyL when e is KeyDownEvent:
-        f == null && _karte.hasPrimaryFocus ? waehleKnopf(_haupt) : FokusRahmen.waehle(_karte.hasPrimaryFocus ? _rad : _karte);
+        _hinueber();
       case LogicalKeyboardKey.keyN when e is KeyDownEvent && f != null:
         _tipp();
       case LogicalKeyboardKey.space when e is KeyDownEvent && _karte.hasPrimaryFocus && f != null:
