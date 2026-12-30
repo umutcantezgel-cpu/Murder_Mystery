@@ -267,14 +267,19 @@ class _AbreisskalenderState extends State<Abreisskalender> with TickerProviderSt
 
   void _zieh(DragUpdateDetails d) {
     if (widget.ab || _fliegt || _rueckstand > 0) return;
-    final weiter = _riss.value + d.delta.dy / (widget.breite * 1.5);
+    final weiter = _riss.value + d.delta.dy / (widget.breite * 1.1);
     // Solange noch nichts erledigt ist, gibt das Blatt nur ein Stück nach.
     _riss.value = weiter.clamp(0.0, widget.darf ? 1.0 : 0.12);
     if (widget.darf && _riss.value >= _naht) _reisse();
   }
 
-  void _lass() {
+  void _lass([double schwung = 0]) {
     if (_fliegt || widget.ab) return;
+    // Ein kräftiger Ruck oder mehr als der halbe Weg genügt.
+    if (_los && (schwung > 900 || _riss.value > _naht * 0.6)) {
+      _reisse();
+      return;
+    }
     if (!widget.darf && _riss.value > 0.08) widget.onVerfrueht?.call();
     _riss.animateBack(0, curve: Curves.easeOutBack.flipped);
   }
@@ -320,7 +325,7 @@ class _AbreisskalenderState extends State<Abreisskalender> with TickerProviderSt
                 () => _Hinunter(debugOwner: this),
                 (g) => g
                   ..onUpdate = _zieh
-                  ..onEnd = ((_) => _lass())
+                  ..onEnd = ((d) => _lass(d.primaryVelocity ?? 0))
                   ..onCancel = _lass,
               ),
           },

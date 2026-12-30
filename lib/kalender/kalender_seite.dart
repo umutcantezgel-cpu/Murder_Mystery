@@ -248,7 +248,7 @@ class _Aufgaben extends StatelessWidget {
       const SizedBox(height: 16),
       for (final (i, t) in werk.indexed) Padding(padding: const EdgeInsets.only(bottom: 14), child: _Zettel(t, schief: const [-0.006, 0.005, -0.004][i % 3])),
       const SizedBox(height: 6),
-      Wrap(spacing: 10, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: knoepfe),
+      Wrap(spacing: 10, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: MHaupttaste.fuer(knoepfe)),
     ],
   );
 }
@@ -402,7 +402,7 @@ class _Rueckseite extends StatelessWidget {
               Semantics(liveRegion: true, child: Text(fund.warum, key: const ValueKey('kal-warum'), style: MRohSchrift.erzaehler)),
             ],
             const SizedBox(height: 16),
-            Wrap(spacing: 10, runSpacing: 6, children: knoepfe),
+            Wrap(spacing: 10, runSpacing: 6, children: MHaupttaste.fuer(knoepfe)),
           ],
         );
       },
@@ -489,7 +489,7 @@ class _Person extends StatelessWidget {
       child: MTipp(
         onTap: onTap,
         // Wer es nicht war, tritt zurück.
-        child: Opacity(opacity: wahl == null || sein ? 1 : 0.66, child: karte),
+        child: Opacity(opacity: wahl == null || sein ? 1 : 0.8, child: karte),
       ),
     );
   }
