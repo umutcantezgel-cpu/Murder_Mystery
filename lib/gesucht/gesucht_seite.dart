@@ -18,6 +18,8 @@ import '../meta/meta_store.dart';
 import '../puppenhaus/tage.dart' show Nachtkalender;
 import '../stammrunde/melden.dart';
 import '../stil/stil.dart';
+import 'hut_bild.dart';
+import 'hut_seite.dart';
 import 'runde.dart';
 import 'spiel.dart';
 import 'stand.dart';
@@ -28,8 +30,11 @@ import 'vorrat.dart';
 /// „Gesucht!“ (Route `/gesucht`): Handy an die Stirn, die eigene Bande verrät, was darauf steht. Beliebig viele Leute an
 /// einem Gerät, in einer bis vier Banden.
 class GesuchtSeite extends StatefulWidget {
-  const GesuchtSeite({super.key, required this.zurueck, this.heute, this.leute, this.vorrat, this.saat});
+  const GesuchtSeite({super.key, required this.zurueck, this.hut = false, this.heute, this.leute, this.vorrat, this.saat});
   final String zurueck;
+
+  /// Gleich mit den eigenen Zetteln anfangen (`?hut=1`).
+  final bool hut;
 
   /// So viele sind es heute (`?leute=5`, von der Abendkasse).
   final int? heute;
@@ -43,14 +48,14 @@ class GesuchtSeite extends StatefulWidget {
   State<GesuchtSeite> createState() => GesuchtSeiteState();
 }
 
-enum _Wo { wand, bereit, runde, pruefen, ende }
+enum _Wo { wand, bereit, runde, pruefen, ende, hut }
 
 class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeite> {
   Alibivorrat? _leute;
   Gesuchtvorrat? _v;
   late final math.Random _z = math.Random(widget.saat);
 
-  _Wo _wo = _Wo.wand;
+  late _Wo _wo = widget.hut ? _Wo.hut : _Wo.wand;
   List<int> _banden = [0, 1];
   Set<String> _faecher = {};
   int _sekunden = 60, _durchgaenge = 2;
@@ -84,7 +89,7 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
   void _setzeAn(Alibivorrat a, Gesuchtvorrat v) {
     _leute = a;
     _v = v;
-    final s = _stand, alle = {for (final f in v.faecher) f.id}, offen = s.faecher.intersection(alle);
+    final s = _stand, alle = {for (final f in v.faecher) f.id, if (s.eigene.length >= Gesuchtstand.reichtFuerFach) 'eigene'}, offen = s.faecher.intersection(alle);
     _sekunden = s.sekunden;
     _durchgaenge = s.durchgaenge;
     _auftraege = s.auftraege;
@@ -112,6 +117,12 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
   }
 
   bool get _allein => _banden.length == 1;
+
+  /// Die Schubladen des Spiels, dazu die eigene, sobald genug darin liegt.
+  List<Fach> _alleFaecher(L l) {
+    final eigene = _stand.eigene;
+    return [..._v!.faecher, if (eigene.length >= Gesuchtstand.reichtFuerFach) Fach(id: 'eigene', art: Fachart.erklaeren, name: l.hut_schublade, text: l.hut_schublade_text, begriffe: eigene)];
+  }
   String _name(L l, int nr) => _allein ? l.gesucht_alle_wir : Bande.name(l, nr);
 
   void _los() {
@@ -120,7 +131,7 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
     final v = _v!;
     Klang.instanz.spiele('zettel', laut: 0.7);
     setState(() {
-      spiel = Gesuchtspiel(vorrat: v, banden: [..._banden], durchgaenge: _durchgaenge, faecher: [for (final f in v.faecher) if (_faecher.contains(f.id)) f], mitAuftraegen: _auftraege, kennt: (f) => _stand.gesehen(f), zufall: _z);
+      spiel = Gesuchtspiel(vorrat: v, banden: [..._banden], durchgaenge: _durchgaenge, faecher: [for (final f in _alleFaecher(L.of(context))) if (_faecher.contains(f.id)) f], mitAuftraegen: _auftraege, kennt: (f) => _stand.gesehen(f), zufall: _z);
       _naechste();
     });
   }
@@ -193,6 +204,7 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
         }),
       );
     }
+    if (_wo == _Wo.hut) return Hutabend(vorrat: _v!, leute: _leute!, zufall: _z, onRaus: _zurWand);
     void zurueck() => _wo == _Wo.wand ? context.go(widget.zurueck) : _zurWand();
     return MZurueck(
       onZurueck: zurueck,
@@ -214,7 +226,7 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
   }
 
   Widget _wand(BuildContext context, VoidCallback zurueck) {
-    final l = L.of(context), v = _v!, ueber = _ueber(context), text = _text(context), alle = _faecher.length == v.faecher.length, offen = spiel != null && !spiel!.vorbei;
+    final l = L.of(context), faecher = _alleFaecher(l), ueber = _ueber(context), text = _text(context), alle = faecher.every((f) => _faecher.contains(f.id)), offen = spiel != null && !spiel!.vorbei;
     return Tischseite(
       key: const ValueKey('gesucht-wand'),
       titel: l.gesucht_titel,
@@ -230,7 +242,9 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
           Fahndungswand(leute: _leute!),
           const SizedBox(height: MMass.s20),
           Schritte([anDieStirn ? l.gesucht_1 : l.gesucht_1_pc, l.gesucht_2, anDieStirn ? l.gesucht_3 : l.gesucht_3_pc]),
-          const SizedBox(height: MMass.s12),
+          const SizedBox(height: MMass.s16),
+          _Hutkarte(weiter: context.watch<MetaStore>().gesucht.hutlauf != null, onTap: () => setState(() => _wo = _Wo.hut)),
+          const SizedBox(height: MMass.s24),
           Reglerreihe(titel: l.gesucht_banden, kennung: 'banden', werte: const [1, 2, 3, 4], jetzt: _banden.length, wort: (n) => n == 1 ? l.gesucht_banden_eine : l.gesucht_banden_n(n), onWahl: (n) => setState(() => _setzeBanden(n))),
           const SizedBox(height: MMass.s8),
           Text(_allein ? l.gesucht_banden_text_eine : l.gesucht_banden_text, style: text),
@@ -254,13 +268,13 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
           Row(
             children: [
               Expanded(child: Text(l.gesucht_faecher, style: ueber)),
-              MKnopf(key: const ValueKey('gesucht-alle'), text: l.gesucht_alle, art: MKnopfArt.zweit, onPressed: alle ? null : () => setState(() => _faecher = {for (final f in v.faecher) f.id})),
+              MKnopf(key: const ValueKey('gesucht-alle'), text: l.gesucht_alle, art: MKnopfArt.zweit, onPressed: alle ? null : () => setState(() => _faecher = {for (final f in faecher) f.id})),
             ],
           ),
           if (_faecher.isEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text(l.gesucht_keine, style: text.copyWith(color: MFarben.von(context).akzentHell))),
           Schubladenreihe(
             kinder: [
-              for (final f in v.faecher)
+              for (final f in faecher)
                 Schublade(
                   f,
                   key: ValueKey('gesucht-fach-${f.id}'),
@@ -294,7 +308,7 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _Tafel(spiel: s, leute: _leute!, amZug: s.amZug, allein: _allein, breite: breit ? 130 : 96),
+          Bandentafel(banden: s.banden, punkte: [for (var i = 0; i < s.banden.length; i++) s.punkte(i)], leute: _leute!, amZug: s.amZug, breite: breit ? 130 : 96),
           const SizedBox(height: MMass.s20),
           Text(l.gesucht_schublade, style: _ueber(context)),
           Schubladenreihe(
@@ -329,7 +343,7 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
   }
 
   Widget _pruefen(BuildContext context, VoidCallback zurueck) {
-    final l = L.of(context), f = MFarben.von(context), b = _beute, n = b.richtige, note = n == 0 ? l.gesucht_note_0 : (n < 4 ? l.gesucht_note_1 : (n < 8 ? l.gesucht_note_2 : (n < 12 ? l.gesucht_note_3 : l.gesucht_note_4)));
+    final l = L.of(context), b = _beute, n = b.richtige, note = n == 0 ? l.gesucht_note_0 : (n < 4 ? l.gesucht_note_1 : (n < 8 ? l.gesucht_note_2 : (n < 12 ? l.gesucht_note_3 : l.gesucht_note_4)));
     final neu = n > 0 && n > (_stand.bestes(b.fach.id, _sekunden) ?? 0), text = _text(context);
     return Tischseite(
       key: const ValueKey('gesucht-pruefen'),
@@ -353,31 +367,10 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
           const SizedBox(height: MMass.s16),
           Text(_treffer.isEmpty ? l.gesucht_nichts : l.gesucht_pruefen, style: text),
           const SizedBox(height: MMass.s12),
-          for (final (i, t) in _treffer.indexed)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Semantics(
-                checked: t.richtig,
-                child: MTipp(
-                  key: ValueKey('gesucht-treffer-$i'),
-                  onTap: () {
-                    Klang.instanz.spiele('tippen', varianten: 3, laut: 0.5);
-                    setState(() => _treffer[i] = (nr: t.nr, richtig: !t.richtig));
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.fromLTRB(12, 9, 14, 10),
-                    decoration: BoxDecoration(color: t.richtig ? const Color(0xFF2E7D3C) : const Color(0x33000000), borderRadius: BorderRadius.circular(MMass.r6), border: Border.all(color: t.richtig ? const Color(0xFF9FE08A) : f.linieStark, width: 1.5)),
-                    child: Row(
-                      children: [
-                        Icon(t.richtig ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, size: 26, color: t.richtig ? const Color(0xFFCFF5B8) : f.papier),
-                        const SizedBox(width: 12),
-                        Expanded(child: Text(b.fach.begriffe[t.nr], style: text.copyWith(height: 1.2, fontWeight: t.richtig ? FontWeight.w700 : FontWeight.w400, color: f.papier))),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
+          Trefferliste(
+            zeilen: [for (final t in _treffer) (text: b.fach.begriffe[t.nr], richtig: t.richtig)],
+            onTipp: (i) => setState(() => _treffer[i] = (nr: _treffer[i].nr, richtig: !_treffer[i].richtig)),
+          ),
           const SizedBox(height: MMass.s24),
         ],
       ),
@@ -404,7 +397,7 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
               child: Steckbriefbild(_brief!, breite: math.min(box.maxWidth - 16, 400)),
             ),
             const SizedBox(height: MMass.s24),
-            if (!_allein) _Tafel(spiel: s, leute: _leute!, allein: false, breite: 110),
+            if (!_allein) Bandentafel(banden: s.banden, punkte: [for (var i = 0; i < s.banden.length; i++) s.punkte(i)], leute: _leute!, breite: 110),
             _allein ? const Pokalzeile(spiel: 'gesucht') : const Siegerfrage('gesucht'),
             const SizedBox(height: MMass.s24),
           ],
@@ -428,81 +421,37 @@ class _Bandenreihe extends StatelessWidget {
   );
 }
 
-/// Der Zwischenstand: jede Bande mit ihren Punkten, die nächste im Rampenlicht.
-class _Tafel extends StatelessWidget {
-  const _Tafel({required this.spiel, required this.leute, required this.allein, required this.breite, this.amZug});
-  final Gesuchtspiel spiel;
-  final Alibivorrat leute;
-  final bool allein;
-  final double breite;
-  final int? amZug;
+/// Der Weg zum Hut: eigene Zettel statt fertiger Begriffe.
+class _Hutkarte extends StatelessWidget {
+  const _Hutkarte({required this.weiter, required this.onTap});
+  final bool weiter;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), reihe = amZug == null ? spiel.rang : [for (var i = 0; i < spiel.banden.length; i++) i];
-    if (allein) return MChip(l.gesucht_punkte(spiel.punkte(0)), icon: Icons.star_rounded, gefuellt: true);
-    return LayoutBuilder(
-      builder: (context, box) {
-        final b = math.min((box.maxWidth - 10 * (reihe.length - 1)) / reihe.length, breite);
-        return Row(
-          mainAxisAlignment: amZug == null ? MainAxisAlignment.center : MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (final (p, i) in reihe.indexed) ...[
-              if (p > 0) const SizedBox(width: 10),
-              Opacity(
-                opacity: amZug == null || i == amZug ? 1 : 0.6,
-                child: Fahndungsfoto(look: Bande.look(leute, spiel.banden[i]), name: Bande.name(l, spiel.banden[i]), dazu: l.gesucht_punkte(spiel.punkte(i)), farbe: Bande.farbe(i), breite: b, dreh: p.isEven ? -0.015 : 0.02),
-              ),
-            ],
-          ],
-        );
-      },
-    );
-  }
-}
-
-/// Ein angehefteter Zettel, den man annehmen kann.
-class Zusatzzettel extends StatelessWidget {
-  const Zusatzzettel({super.key, this.marke, required this.titel, this.text, required this.an, this.onTap});
-  final String? marke, text;
-  final String titel;
-  final bool an;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final zettel = Container(
+    final l = L.of(context), breit = MRahmen.doppelseite(context);
+    return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 13, 16, 14),
-      decoration: BoxDecoration(
-        color: an ? const Color(0xFFFFF0C2) : const Color(0xFFE7DAC0),
-        borderRadius: BorderRadius.circular(3),
-        border: Border.all(color: an ? const Color(0xFF1C7A68) : Colors.transparent, width: 3),
-      ),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF6E4290), Color(0xFF331A45)]), borderRadius: BorderRadius.circular(MMass.r6), border: Border.all(color: const Color(0xFFFFD978), width: 2)),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (onTap != null) Padding(padding: const EdgeInsets.only(right: 12), child: Icon(an ? Icons.check_box_rounded : Icons.check_box_outline_blank_rounded, size: 30, color: an ? const Color(0xFF1C7A68) : MDruck.tinte)),
+          SizedBox(width: breit ? 190 : 116, child: const Hutbild(zettel: 24, hoehe: 116)),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (marke case final m?) Text(m.toUpperCase(), style: MRohSchrift.marke.copyWith(fontSize: 13, letterSpacing: 1.4, color: const Color(0xFFB3261E))),
-                Text(titel, style: MDruckSchrift.titel.copyWith(fontSize: 21, height: 1.15)),
-                if (text case final t?) Padding(padding: const EdgeInsets.only(top: 3), child: Text(t, style: MDruckSchrift.text.copyWith(fontSize: 16, height: 1.25))),
+                Text(l.hut_titel, style: MRohSchrift.titel.copyWith(fontSize: breit ? 34 : 28, height: 1.05)),
+                const SizedBox(height: 4),
+                Text(l.hut_karte_text, style: MSchrift.von(context).text.copyWith(fontSize: breit ? 19 : 16.5, height: 1.25, color: const Color(0xFFFFF1D2))),
+                const SizedBox(height: 10),
+                MKnopf(key: const ValueKey('gesucht-hut'), text: weiter ? l.hut_fortsetzen : l.hut_aufstellen, art: MKnopfArt.zweit, icon: Icons.south_rounded, onPressed: onTap),
               ],
             ),
           ),
         ],
       ),
     );
-    if (onTap == null) return zettel;
-    void tipp() {
-      Klang.instanz.spiele('zettel', laut: 0.6);
-      onTap!();
-    }
-
-    return Semantics(checked: an, child: MTipp(onTap: tipp, child: zettel));
   }
 }
