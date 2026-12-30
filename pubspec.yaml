@@ -426,6 +426,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/unruh/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/vogelfrei/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_blue_palm/
@@ -657,6 +659,8 @@ flutter:
     - path: assets/klang/stimme/en/stummfilm/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/unruh/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/vogelfrei/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_abendfrieden/
       platforms: [web, windows, linux, macos]
