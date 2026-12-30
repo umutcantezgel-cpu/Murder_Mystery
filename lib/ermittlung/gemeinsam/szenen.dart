@@ -16,17 +16,17 @@ typedef GelesenSzene = ({
 
 /// Was gerade erzählt wurde, als das Spiel endete ([ErmittlungsStand.offeneSzene]): auch Ereignisse,
 /// Antworten auf Entscheidungen und gelöste Rätsel. [neu] sind die Funde, die man noch nicht angesehen hat.
-({GelesenSzene szene, List<Fakt> neu, Platz? zu})? abgebrochen(ErmittlungsStand stand) {
+({GelesenSzene szene, List<Fakt> neu, Platz? zu, int ab})? abgebrochen(ErmittlungsStand stand) {
   final kennung = stand.offeneSzene, k = stand.kapitel;
   if (kennung == null || !stand.weiss(kennung) && RegExp('^(stelle|griff|ding|gruss|thema|ereignis|wahl|raetsel):').hasMatch(kennung)) return null;
   final rest = kennung.substring(kennung.indexOf(':') + 1);
-  ({GelesenSzene szene, List<Fakt> neu, Platz? zu})? szene(List<Zeile> zeilen, List<String> gibt, {String? titel, Platz? zu}) => zeilen.isEmpty
+  ({GelesenSzene szene, List<Fakt> neu, Platz? zu, int ab})? szene(List<Zeile> zeilen, List<String> gibt, {String? titel, Platz? zu, int ab = 0}) => zeilen.isEmpty
       ? null
-      : (szene: (titel: titel, person: null, zeilen: zeilen, merkmal: kennung), neu: [for (final g in gibt) if (stand.neu(g)) ?k.faktVon[g]], zu: zu);
+      : (szene: (titel: titel, person: null, zeilen: zeilen, merkmal: kennung), neu: [for (final g in gibt) if (stand.neu(g)) ?k.faktVon[g]], zu: zu, ab: ab);
 
   if (kennung.startsWith('ereignis:')) {
     final e = k.ereignisse.where((e) => e.id == rest).firstOrNull;
-    return e == null ? null : szene(e.zeilen, e.gibt, titel: e.titel, zu: e.zu);
+    return e == null ? null : szene(e.zeilen, e.gibt, titel: e.titel, zu: e.zu, ab: e.ab);
   }
   if (kennung.startsWith('wahl:')) {
     for (final e in k.wahlen) {
@@ -37,7 +37,7 @@ typedef GelesenSzene = ({
     return null;
   }
   if (kennung.startsWith('raetsel:')) return szene(k.raetselVon[rest]?.geloest ?? const [], k.raetselVon[rest]?.gibt ?? const []);
-  return switch (szeneZu(stand, kennung)) { null => null, final s => (szene: s, neu: const [], zu: null) };
+  return switch (szeneZu(stand, kennung)) { null => null, final s => (szene: s, neu: const [], zu: null, ab: 0) };
 }
 
 /// Findet die Szene zu einer Kennung aus [ErmittlungsStand.beiSzene]. Über das

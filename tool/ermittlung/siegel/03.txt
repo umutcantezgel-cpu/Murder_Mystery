@@ -805,7 +805,7 @@ Er nickt. Er ist Ingenieur. Mit „wenn ich es sicher weiß“ kann er etwas anf
 = He nods. He is an engineer. “When I know for certain” is something he can work with.
 konrad: Bis dahin trage ich es weiter.
 = I'll go on carrying it until then.
-@ereignis e_eis wenn=ereignis:e_sagen
+@ereignis e_eis wenn=ereignis:e_sagen zu=16.5/15.5
 # Neun Schalen
 = Nine Bowls
 Es ist Konrads Idee, und er sagt sie zu seinen Schuhen. Das Eis hält nicht bis morgen. Der Motor steht ja.

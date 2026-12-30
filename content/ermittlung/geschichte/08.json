@@ -5043,7 +5043,8 @@
     "bericht"
    ],
    "titel": "Ein Licht im Fenster",
-   "zu": "am_christbaum"
+   "zu": "am_christbaum",
+   "ab": 2
   }
  ],
  "bericht": {

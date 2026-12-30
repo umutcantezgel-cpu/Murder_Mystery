@@ -2193,10 +2193,10 @@
       "text": "Er hat schon ein winziges Schwänzchen. Hier will noch einer groß werden."
      },
      {
-      "was": "zettel",
+      "was": "strichcode",
       "x": 78,
       "y": 76,
-      "gross": 0.5,
+      "gross": 0.8,
       "sicht": "lupe",
       "noetig": false,
       "id": "schild",

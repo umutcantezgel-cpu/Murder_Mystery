@@ -289,6 +289,7 @@ class _LockenState extends AufgabeZustand<Locken> {
       onZurueck: onZurueck,
       onTipp: ende || _tut != _Tun.sitzt ? null : tipp,
       onTaste: _taste,
+      tasten: HandgriffTaste.waehlen(l),
       werkzeuge: [
         HandgriffWerkzeug(l.handgriff_locken_vorn, Icons.replay_rounded, gewaehlt: false, onTap: () {
           if (ende || _tut != _Tun.sitzt) return;

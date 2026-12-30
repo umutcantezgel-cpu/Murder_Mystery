@@ -21,13 +21,16 @@ class AnkunftDiePost extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 1.6, tat: Tat.halten((l) => l.ankunft_s5_nach, Icons.directions_walk_rounded, dauer: 4.4, ab: 0.8, klang: (n) {
+    Augenblick(zeile: 0, nach: 1.6, klang: () => Klang.instanz.einmal('szene_falscherbote', laut: 0.8), tat: Tat.halten((l) => l.ankunft_s5_nach, Icons.directions_walk_rounded, dauer: 4.4, ab: 0.8, klang: (n) {
       if (n % 7 == 2) Klang.instanz.spiele('gang_gummi', varianten: 4, laut: 0.3);
       if (n % 7 == 5) Klang.instanz.spiele('gang_leder', varianten: 4, laut: 0.35);
     })),
-    Augenblick(zeile: 1, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s5_raeuspern, Icons.record_voice_over_outlined, mal: 1, ab: 2.6, klang: (_) => Klang.instanz.spiele('eigen_raeusper', varianten: 2, laut: 0.8))),
-    Augenblick(zeile: 2, nach: 2, schnitt: true, klang: () => Klang.instanz.spiele('pass_schreck', varianten: 2, laut: 0.7, nach: const Duration(milliseconds: 700)), tat: Tat.tippen((l) => l.ankunft_s5_ohren, Icons.hearing_disabled_rounded, mal: 2, ab: 2.4, pause: 0.9, klang: (_) => Klang.instanz.spiele('eigen_deckel', varianten: 1, laut: 0.5))),
-    Augenblick(zeile: 3, nach: 2.4, tat: Tat.tippen((l) => l.ankunft_s5_platz, Icons.directions_run_rounded, mal: 1, ab: 0.8, klang: (_) => Klang.instanz.spiele('regung_seide', varianten: 2, laut: 0.6))),
+    Augenblick(zeile: 1, nach: 2, schnitt: true, klang: () => Klang.instanz.einmal('szene_rufleise', laut: 0.8), tat: Tat.tippen((l) => l.ankunft_s5_raeuspern, Icons.record_voice_over_outlined, mal: 1, ab: 2.6, klang: (_) {
+      Klang.instanz.spiele('eigen_raeusper', varianten: 2, laut: 0.8);
+      Klang.instanz.einmal('szene_mundzu', laut: 0.9, nach: const Duration(milliseconds: 500));
+    })),
+    Augenblick(zeile: 2, nach: 2, schnitt: true, klang: () => Klang.instanz.einmal('szene_schluckauf', laut: 0.8, nach: const Duration(milliseconds: 600)), tat: Tat.tippen((l) => l.ankunft_s5_ohren, Icons.hearing_disabled_rounded, mal: 2, ab: 2.4, pause: 0.9, klang: (_) => Klang.instanz.spiele('eigen_deckel', varianten: 1, laut: 0.5))),
+    Augenblick(zeile: 3, nach: 2.4, klang: () => Klang.instanz.einmal('szene_marliesrennt', laut: 0.9), tat: Tat.tippen((l) => l.ankunft_s5_platz, Icons.directions_run_rounded, mal: 1, ab: 0.8, klang: (_) => Klang.instanz.spiele('regung_seide', varianten: 2, laut: 0.6))),
   ];
 
   late final _du = Fussgaenger(look, karton: false, schal: false);

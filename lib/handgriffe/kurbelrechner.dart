@@ -77,6 +77,21 @@ class _KurbelrechnerState extends HandgriffZustand<Kurbelrechner> {
   }
 
   @override
+  Object? dingBei(Offset p) {
+    if (_blattBei(p) case final i?) return _spiel.darfLegen(i) ? i : null;
+    final q = _plan!.maschine(p), n = _spiel.schlitten.toDouble();
+    for (final m in [Rechenplan.plus, Rechenplan.minus, Rechenplan.leeren, Rechenplan.null_(n)]) {
+      if ((q - m).distance < 3.3) return m;
+    }
+    for (final m in [Rechenplan.zurueck(n), Rechenplan.vor(n)]) {
+      if (_nah(q, m)) return m;
+    }
+    if ((q - Rechenplan.nabe).distance < 10.4) return Rechenplan.nabe;
+    final i = ((Rechenplan.einer - q.dx) / Rechenplan.teilung).round();
+    return q.dy > 2.5 && q.dy < 30.6 && i >= 0 && i < RechenSpiel.stellen && (q.dx - Rechenplan.spalte(i)).abs() < 2.5 ? -1 - i : null;
+  }
+
+  @override
   Offset get zeiger => _zeiger;
 
   /// Eine Zahl, wie sie auf dem Zettel steht: Cent hinter dem Komma, und das Zeichen dort, wo es in der Sprache hingehört.
@@ -483,7 +498,7 @@ class _Maler extends CustomPainter {
         }
       }
     }
-    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

@@ -1203,7 +1203,7 @@ Fahrpläne aus ganz Europa, auswendig gelernt. An den Rändern steht mit Bleisti
 
 // ---------------------------------------------------------------- Kakaopause
 
-@ereignis e_kakao wenn=raetsel:r_ruehren,ereignis:e_senf,raetsel:r_rosen,raetsel:r_kessel,za_januar zeit=abend
+@ereignis e_kakao wenn=raetsel:r_ruehren,ereignis:e_senf,raetsel:r_rosen,raetsel:r_kessel,za_januar zeit=abend zu=29.5/14.5
 # Kakao für alle
 = Cocoa for everyone
 Draußen wird es blau, dann dunkel. In der ganzen Fabrik gehen die Lampen an. Irgendwo ruft jemand auf Zehenspitzen: „Kakao!“

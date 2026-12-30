@@ -47,6 +47,7 @@ import 'stuecke/theater.dart';
 import 'stuecke/trailer.dart';
 import 'stuecke/winter.dart';
 import 'stuecke/maskenball.dart';
+import 'stuecke/rueckwaerts.dart';
 import 'stuecke/zartbitter.dart';
 
 /// Alle Schleifen (Name → Partitur). Die Dateien heißen `musik_<name>.ogg`,
@@ -114,6 +115,8 @@ final Map<String, Partitur Function()> musikKatalog = {
   'spiel_elstern_abteil': spielElsternAbteil,
   'spiel_vogelfrei': spielVogelfrei,
   'spiel_wartesaal': spielWartesaal,
+  'spiel_friedel': spielFriedel,
+  'spiel_rueckwaerts': spielRueckwaerts,
   'spiel_kalender': spielKalender,
   // „Der Butler war’s!“: vier Gänge für den Dienst, einer für danach
   for (var g = 1; g <= butlerGaenge.length; g++) 'spiel_butler_$g': () => butlerDienst(g),

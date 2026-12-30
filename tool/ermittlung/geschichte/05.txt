@@ -1308,7 +1308,7 @@ Er nickt sehr lange. Vom Kontor sagst du noch nichts. Aber du sagst ihm, dass du
 = He nods for a very long time. You don’t say anything about the Counting House yet. But you tell him that you are leaving something out and that he can ask you about it any time. “Any time,” he says. “That’s a lovely phrase for somebody with forty clocks.”
 +personen nachtweih=an_der_kasse merle=talmitte fatma=im_zelt
 
-@ereignis rampe5 wenn=a5_gefragt,a5_milo_bild,a5_fuenf zeit=nacht zu=an_der_rampe
+@ereignis rampe5 wenn=a5_gefragt,a5_milo_bild,a5_fuenf zeit=nacht zu=an_der_rampe ab=2
 # Drei Uhr
 = Three o’clock
 Die Kirche schlägt drei. Fünf Sekunden später schlagen die Uhren. Und noch bevor die letzte fertig ist, hört man Can rufen. Er ruft „Detektei! Detektei!“, und das heißt bei ihm alles Mögliche.

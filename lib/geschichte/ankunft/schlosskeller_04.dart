@@ -20,7 +20,7 @@ class AnkunftLinsensuppe extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 2, tat: Tat.tippen((l) => l.ankunft_sk4_loeffeln, Icons.soup_kitchen_outlined, mal: 5, ab: 0.8, pause: 0.3, klang: (n) => Klang.instanz.spiele(n.isEven ? 'butler_loeffel' : 'tisch_besteck', varianten: n.isEven ? 1 : 3, laut: 0.5, tonhoehe: 0.94 + 0.04 * n))),
+    Augenblick(zeile: 0, nach: 2, klang: () => Klang.instanz.einmal('szene_neunzehnloeffel', laut: 0.7), tat: Tat.tippen((l) => l.ankunft_sk4_loeffeln, Icons.soup_kitchen_outlined, mal: 5, ab: 0.8, pause: 0.3, klang: (n) => Klang.instanz.spiele(n.isEven ? 'butler_loeffel' : 'tisch_besteck', varianten: n.isEven ? 1 : 3, laut: 0.5, tonhoehe: 0.94 + 0.04 * n))),
     Augenblick(zeile: 1, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sk4_anbieten, Icons.restaurant_rounded, mal: 3, ab: 1, pause: 1.3, klang: (n) => Klang.instanz.spiele(const ['hand_topfdeckel', 'hand_tuch', 'eigen_raeusper'][(n - 1).clamp(0, 2)], varianten: 1, laut: 0.45, nach: const Duration(milliseconds: 450)))),
     Augenblick(zeile: 2, nach: 2.4, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_sk4_kamin, Icons.fireplace_outlined, dauer: 4, weg: 0.9, ab: 0.8, klang: (n) {
       if (n % 5 == 2) Klang.instanz.spiele('schritt_stein', varianten: 4, laut: 0.5);

@@ -98,6 +98,9 @@ class _ComicseiteState extends HandgriffZustand<Comicseite> {
   };
 
   @override
+  Object? dingBei(Offset p) => _spiel.phase == Comicphase.waehlen ? _losesBei(p) : null;
+
+  @override
   Offset get zeiger => _zeiger;
 
   /// Mit den Pfeiltasten soll die Tür nicht schon beim ersten Schritt quietschen.
@@ -450,7 +453,7 @@ class _Maler extends CustomPainter {
       _schatten(c, r, 1.8);
       _abzug(c, z._grau[i], r, dreht: _schief(i) * 0.4);
     }
-    if (z.zeigerSichtbar && !spiel.geschafft) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !spiel.geschafft) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

@@ -304,6 +304,7 @@ class _FragestreifenState extends HandgriffZustand<Fragestreifen> {
       onZurueck: widget.onZurueck,
       onTipp: s.geschafft ? null : _tipp,
       onTaste: _taste,
+      tasten: [HandgriffTaste(l.handgriff_tasten_schieben), HandgriffTaste.druck(l.handgriff_tasten_fragen)],
       meldungUnten: g.height > g.width * 0.9 ? null : Frageplan.teil(g),
       meldung: meldung ?? (_begonnen ? null : widget.szene.text('anfang', l.handgriff_fragestreifen_hilfe)),
       fertig: s.fertig ? HandgriffFertig(l.handgriff_weiter, _fertig, schluessel: const Key('fragestreifen-fertig')) : null,

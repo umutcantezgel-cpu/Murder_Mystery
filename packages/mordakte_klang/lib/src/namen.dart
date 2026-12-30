@@ -201,6 +201,30 @@ const Map<String, int> geraeuschNamen = {
   'butler_lied_79': 1,
   'butler_lied_81': 1,
   'butler_lied_83': 1,
+  // „Einbruch rückwärts“
+  'nacht_miau': 4,
+  'nacht_ente': 4,
+  'nacht_murmel': 3,
+  'nacht_diele': 4,
+  'nacht_huch': 3,
+  'nacht_wach': 3,
+  'nacht_ruhe': 3,
+  'nacht_funk': 4,
+  'nacht_taste': 3,
+  'nacht_summ_0': 2,
+  'nacht_summ_1': 2,
+  'nacht_summ_2': 2,
+  'nacht_rums': 3,
+  'nacht_heben': 3,
+  'nacht_dietrich': 4,
+  'nacht_seil': 4,
+  'nacht_hakt': 2,
+  'nacht_laden': 2,
+  'nacht_lade': 3,
+  'nacht_mhm': 3,
+  'nacht_hm': 3,
+  'nacht_geschafft': 2,
+  'nacht_kreis': 2,
   // Blinde Passagiere
   'pass_ablegen': 1,
   'pass_ankommen': 1,
@@ -532,6 +556,10 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
   'szene_hauswaechst', 'szene_treppensitz', 'szene_lufthalten', 'szene_luftraus', 'szene_kerzeweg', 'szene_chemiekasten', 'szene_flaschesteht', 'szene_teezweimal', 'szene_schiebefenster', 'szene_tassespuelt', 'szene_katzeputzt', 'szene_butterhart', 'szene_fegtfern', 'szene_hundertgeraeusche', 'szene_heizungseufzt', 'szene_tellerquietscht', 'szene_tellerblitzt', 'szene_zugtutso', 'szene_fremderbalkon',
   // Womit der Erzähler einen Krimiabend eröffnet
   'szene_gluckst', 'szene_esel', 'szene_kuh', 'szene_uebtfloete', 'szene_pudding', 'szene_nachrichten', 'szene_nachrichtenflut', 'szene_tonnengesang', 'szene_stabdrei', 'szene_tauben', 'szene_tabletts', 'szene_walzespielt', 'szene_walzeaus', 'szene_tanzschritt', 'szene_stepptanz', 'szene_schlittenfahrt', 'szene_ruettelbett', 'szene_gameshow', 'szene_rasenmaeher', 'szene_knaecke', 'szene_kaugummi',
+  // Die gespielten Anfänge von Blue Palm, Schlosskeller und Gewölbe ab Kapitel 2
+  'szene_rauschzimmer', 'szene_liedweg', 'szene_kaffeehaut', 'szene_jukeboxfalsch', 'szene_waschkueche', 'szene_tintelaeuft', 'szene_allesehen', 'szene_ueberhoert', 'szene_wandkommt', 'szene_zweischweigen', 'szene_heisererwind', 'szene_ohnee', 'szene_buchtropft', 'szene_rueckblick_1', 'szene_rueckblick_2', 'szene_rueckblick_3', 'szene_schimpft', 'szene_bauchtasche', 'szene_neunzehnloeffel', 'szene_ollisteht', 'szene_brotkruste', 'szene_streuwagen', 'szene_grossgaehnt', 'szene_feuergeht', 'szene_verstummt_1', 'szene_verstummt_2', 'szene_verstummt_3', 'szene_allereden', 'szene_zugluft', 'szene_fuchsbellt', 'szene_anrufbeantworter',
+  // Die gespielten Anfänge von Sendeschluss ab Kapitel 2
+  'szene_ashcombe', 'szene_tasseschiebt', 'szene_stuhlpetzt', 'szene_heizluefter', 'szene_sechsschritte', 'szene_tellerlos', 'szene_bildwand', 'szene_legtauf', 'szene_passtnicht', 'szene_buegelweg', 'szene_falscherbote', 'szene_rufleise', 'szene_mundzu', 'szene_marliesrennt', 'szene_bandecke', 'szene_massbandheim', 'szene_dreinoten', 'szene_vierundzwanzig', 'szene_buerstehin', 'szene_kaffeegegangen', 'szene_gondelschlaeft', 'szene_hausschlaeft', 'szene_nichtsmehr', 'szene_tautropft', 'szene_urlaubsstempel', 'szene_ausschnittbuero', 'szene_gefaengnisglocke',
 };
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
@@ -544,7 +572,7 @@ const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor',
 const List<int> butlerGaenge = [120, 144, 172, 204];
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'spiel_gesucht', 'spiel_passagiere_abend', 'spiel_maulwurf', 'spiel_stammrunde', 'spiel_elstern', 'spiel_boule', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_ferdinand', 'verhoer_rosalie', 'verhoer_florentin', 'verhoer_valentin', 'verhoer_philippa', 'verhoer_kaspar', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'schleichen_schoko', 'spiel_vogelfrei'};
+const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'spiel_gesucht', 'spiel_passagiere_abend', 'spiel_maulwurf', 'spiel_stammrunde', 'spiel_elstern', 'spiel_boule', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_ferdinand', 'verhoer_rosalie', 'verhoer_florentin', 'verhoer_valentin', 'verhoer_philippa', 'verhoer_kaspar', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'schleichen_schoko', 'spiel_vogelfrei', 'spiel_rueckwaerts'};
 
 /// Stücke, die in Schichten wachsen: `musik_<name>.ogg` allein, darüber `musik_<name>_s1.ogg` bis `_s<Zahl>.ogg`,
 /// alle gleich lang. Wie viele zu hören sind, sagt die Spannung von 0 bis 1.

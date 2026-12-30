@@ -733,7 +733,7 @@ Kaum größer als ein Daumennagel. Das Kinn, die Fliege, der Bauch. Er hat eine 
 = On the back
 Altes Papier, braune Tinte: „who fail to ask. Each“. Die nicht fragen. Jeder. Und dann ist die Uhr zu Ende.
 = Old paper, brown ink: “who fail to ask. Each”. Each what? And that is where the watch ends.
-+fund hopser was=kratzer x=52 y=58 gross=0.6 sicht=lupe
++fund hopser was=zacken x=52 y=58 gross=0.6 sicht=lupe
 # Unter dem Kinn
 = Under the chin
 Ein winziger Hopser in der Linie. Du kennst ihn aus der Wüste und aus einer Hutschachtel.

@@ -808,7 +808,7 @@ Im Schattenriss hebt Lucky {finger}. Er lag in der Hülle, bevor es geschah.
 Jemand hat Luckys Satz geschnitten und Frank die halbe Kassette in den Wagen gelegt. Den Namen hat Lenz nicht hingeschrieben. Nur: „T. H.“
 = Somebody cut Lucky’s sentence and put half a cassette in Frank’s car. Lenz didn’t write down the name. Only: “T. H.”
 
-@ereignis e_abholen wenn=bericht
+@ereignis e_abholen wenn=bericht zu=20.5/17.5
 # Halb neun
 = Half past eight
 Zwei Wagen rollen über die Brücke, langsam, ohne Sirene. Zwei Leute steigen aus, nass bis zu den Knien und sehr müde. Sol drückt jedem einen Teller in die Hand, bevor jemand etwas sagen kann.

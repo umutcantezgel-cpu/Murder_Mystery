@@ -1308,6 +1308,59 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const regiebuchSzene = <String, Object?>{
+  'handgriff': 'regiebuch',
+  'id': 'regiebuch',
+  'titel': 'Geschrieben, damit man schweigen kann',
+  'zeichen': [
+    {'id': 'bogen', 'tat': 'luft', 'text': 'Ein Bogen.', 'gut': 'Luft holen.'},
+    {'id': 'punkte', 'tat': 'warten'},
+    {'id': 'kringel', 'tat': 'fluestern'},
+    {'id': 'dach', 'tat': 'vorhang'},
+    {'id': 'sterne', 'tat': 'schnee'},
+  ],
+  'zeilen': [
+    {'text': 'Ich laufe meinem Arzt davon.', 'zeichen': 'punkte', 'rolle': 'komiker', 'bild': 'saal'},
+    {'text': 'Durch den Saal, über den Hof und wieder hinunter, weil ich den Schlüssel vergessen hatte.', 'zeichen': 'bogen', 'rolle': 'dame', 'bild': 'schloss'},
+    {'text': 'Der Wolf schlief ein, und', 'zeichen': 'kringel', 'rolle': 'dame', 'bild': 'wald', 'wort': 'unterdessen'},
+    {'text': 'Schüttle mein Bett gut auf.', 'zeichen': 'sterne', 'rolle': 'holle', 'bild': 'winter'},
+    {'text': 'Lebt wohl, ihr alten Mauern.', 'zeichen': 'dach', 'rolle': 'graf', 'bild': 'schloss'},
+    {'text': 'Ich wollte sie nicht unterbrechen.', 'zeichen': 'punkte', 'rolle': 'graf', 'bild': 'saal'},
+  ],
+};
+
+const tischrundeSzene = <String, Object?>{
+  'handgriff': 'tischrunde',
+  'id': 'tischrunde',
+  'titel': 'Unten fängt es an, nebenan hört es auf',
+  'liegt': 2,
+  'stapel': 'd,b,c',
+  'blaetter': [
+    {'id': 'z', 'zu': true},
+    {'id': 'a', 'unten': 'Mein Bruder kann fliegen.'},
+    {'id': 'b', 'oben': 'Aber nur die Treppe hinunter.', 'unten': 'Die Pflanze braucht kaum Wasser.'},
+    {'id': 'c', 'oben': 'Sie ist aus Plastik.', 'unten': 'Ich bin pünktlich losgegangen.'},
+    {'id': 'd', 'oben': 'Leider in die andere Richtung.'},
+  ],
+};
+
+const anschraubenSzene = <String, Object?>{
+  'handgriff': 'anschrauben',
+  'id': 'anschrauben',
+  'titel': 'Schilder für ein Schaltpult',
+  'orte': [
+    {'id': 'a', 'spur': 'lavendel', 'text': 'Hinter der Buchse steckt Lavendel.', 'hoert': 'Eine Schublade geht auf.', 'klang': 'schublade'},
+    {'id': 'b', 'spur': 'lineal', 'text': 'Die Schnur ist mit dem Lineal gekürzt.', 'hoert': 'Es tickt genau im Takt.', 'klang': 'ticken'},
+    {'id': 'c', 'spur': 'vogel', 'text': 'Am Stecker hängt ein Vogel aus Papier.'},
+    {'id': 'd', 'text': 'Nagelneu. Den hat noch niemand benutzt.'},
+  ],
+  'schilder': [
+    {'id': 'winkel', 'name': 'Winkel', 'ort': 'b', 'text': 'Kommt nie zu spät.', 'gut': 'Auf die Sekunde.'},
+    {'id': 'falz', 'name': 'Falz', 'ort': 'c'},
+    {'id': 'adele', 'name': 'Adele', 'ort': 'a'},
+  ],
+};
+
 const papageiSzene = <String, Object?>{
   'handgriff': 'papagei',
   'id': 'papagei',

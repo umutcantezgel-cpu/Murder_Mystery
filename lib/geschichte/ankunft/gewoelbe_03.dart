@@ -25,14 +25,16 @@ class AnkunftGeisterstunde extends Ankunftsbild {
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 2.2, tat: Tat.tippen((l) => l.ankunft_gw3_nachlegen, Icons.local_fire_department_outlined, mal: 3, ab: 0.8, pause: 0.8, klang: (n) {
       Klang.instanz.spiele('hand_kiste', varianten: 1, laut: 0.45);
-      Klang.instanz.spiele('hand_feuer', varianten: 1, laut: 0.4 + 0.12 * n, nach: const Duration(milliseconds: 420));
+      n == 3 ? Klang.instanz.einmal('szene_feuergeht', laut: 0.9, nach: const Duration(milliseconds: 300)) : Klang.instanz.spiele('hand_feuer', varianten: 1, laut: 0.4 + 0.12 * n, nach: const Duration(milliseconds: 420));
     })),
     Augenblick(zeile: 1, nach: 2, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_gw3_stellen, Icons.timer_outlined, richtung: AxisDirection.up, dauer: 2.6, weg: 0.6, ab: 0.8, klang: (n) {
       Klang.instanz.spiele(n == 20 ? 'regung_stoppuhr' : 'rasten', varianten: n == 20 ? 1 : 3, laut: n == 20 ? 0.6 : 0.3, spuerbar: n % 4 == 0);
     })),
     Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_gw3_naeher, Icons.directions_walk_rounded, dauer: 5, weg: 0.9, ab: 0.8, klang: (n) {
       if (n % 3 == 1) Klang.instanz.spiele('schritt_stein', varianten: 4, laut: 0.4);
-      if (n == 6 || n == 13 || n == 20) Klang.instanz.spiele('regung_stoff', varianten: 1, laut: 0.35);
+      if (n == 1) Klang.instanz.einmal('szene_verstummt_1', laut: 0.8);
+      if (n == 8) Klang.instanz.einmal('szene_verstummt_2', laut: 0.8);
+      if (n == 14) Klang.instanz.einmal('szene_verstummt_3', laut: 0.8);
     })),
   ];
 

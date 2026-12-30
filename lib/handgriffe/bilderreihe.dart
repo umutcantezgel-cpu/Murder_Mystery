@@ -103,6 +103,9 @@ class _BilderOrdnenState extends HandgriffZustand<BilderOrdnen> {
   }
 
   @override
+  Object? dingBei(Offset p) => _bei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -481,7 +484,7 @@ class _Maler extends CustomPainter {
       bild(hoert.bild, p.mitte, p.gross * (0.72 + 0.04 * b), 0);
       c.restore();
     }
-    if (z.zeigerSichtbar && !spiel.geschafft) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !spiel.geschafft) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

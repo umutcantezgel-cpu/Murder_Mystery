@@ -2835,28 +2835,27 @@
       "text": "Vom Streuwagen. Der fuhr am Donnerstag zum letzten Mal."
      },
      {
-      "was": "papiere",
+      "was": "konfetti",
       "x": 70,
       "y": 26,
-      "gross": 0.8,
+      "gross": 1.23,
       "sicht": "pinsel",
       "id": "konfetti",
       "name": "Darunter: Konfetti",
       "text": "Bunt und ganz durchgeweicht. Das ist von Fasching, aus dem Februar."
      },
      {
-      "was": "kerze",
-      "farbe": "f4f1e8",
+      "was": "kreide",
       "x": 34,
       "y": 44,
-      "gross": 0.8,
+      "gross": 1.0,
       "sicht": "pinsel",
       "id": "kreide",
       "name": "Tiefer: ein Stück Kreide",
       "text": "Damit schreiben die Sternsinger ihren Segen an die Türen. Das ist am sechsten Januar."
      },
      {
-      "was": "pailletten",
+      "was": "luftschlangen",
       "x": 72,
       "y": 56,
       "gross": 0.9,

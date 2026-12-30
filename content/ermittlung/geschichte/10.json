@@ -3308,11 +3308,9 @@
   },
   {
    "id": "r_leitungen10",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Fünf Schilder für sechs Leitungen",
-   "text": [
-    "Jeder Stecker sieht aus wie die Hand, die ihn benutzt hat. Wem gehörte welche Leitung?"
-   ],
+   "text": [],
    "hilfen": [
     "Einer war Anwalt und sehr ordentlich. Eine schnitt Gesichter aus Papier.",
     "Eine hörte so gut, dass ihr schon ein Klicken zu laut war."
@@ -3323,20 +3321,92 @@
    "gibt": [
     "a10_leitungen"
    ],
-   "links": [
-    "Die Schnur ist mit dem Lineal gekürzt, daneben steht die Uhrzeit",
-    "Am Stecker hängt ein winziger schwarzer Vogel aus Papier",
-    "Hinter der Buchse stecken Lavendel und ein Durchschlag vom Durchschlag",
-    "Die Buchse ist mit Watte gepolstert, damit es beim Einstecken nicht klickt",
-    "Der Griff glänzt nicht, denn hier hat nie jemand ohne Handschuhe zugefasst"
-   ],
-   "rechts": [
-    "Crane",
-    "Wren",
-    "Falk",
-    "Seidel",
-    "Ellison"
-   ]
+   "szene": {
+    "titel": "Fünf Schilder für sechs Leitungen",
+    "auftrag": "Jeder Stecker sieht aus wie die Hand, die ihn benutzt hat. Wem gehörte welche Leitung?",
+    "handgriff": "anschrauben",
+    "orte": [
+     {
+      "id": "durchschlag",
+      "spur": "lavendel",
+      "klang": "tippen",
+      "text": "Hinter der Buchse stecken Lavendel und ein Durchschlag vom Durchschlag",
+      "hoert": "Es klappert, wie weit weg an einer Schreibmaschine."
+     },
+     {
+      "id": "lineal",
+      "spur": "lineal",
+      "klang": "ticken",
+      "text": "Die Schnur ist mit dem Lineal gekürzt, daneben steht die Uhrzeit",
+      "hoert": "Es knackt gleichmäßig, wie eine Uhr."
+     },
+     {
+      "id": "handschuh",
+      "spur": "handschuh",
+      "klang": "eigen_seufzt",
+      "text": "Der Griff glänzt nicht, denn hier hat nie jemand ohne Handschuhe zugefasst",
+      "hoert": "Es klingt, als holte jemand Luft. Dann kommt nichts."
+     },
+     {
+      "id": "vogel",
+      "spur": "vogel",
+      "klang": "regung_schere",
+      "text": "Am Stecker hängt ein winziger schwarzer Vogel aus Papier",
+      "hoert": "Es knackt zweimal kurz, wie eine Schere."
+     },
+     {
+      "id": "watte",
+      "spur": "watte",
+      "text": "Die Buchse ist mit Watte gepolstert, damit es beim Einstecken nicht klickt",
+      "hoert": "Kein Knacken. Kein Rauschen. Hier hat jemand aufgeräumt."
+     },
+     {
+      "id": "neu",
+      "spur": "neu",
+      "klang": "regung_seide",
+      "text": "Dieser Stecker ist nagelneu. Ihn hat noch niemand benutzt.",
+      "hoert": "Es rauscht wie Schnee. Sonst nichts."
+     }
+    ],
+    "schilder": [
+     {
+      "id": "crane",
+      "name": "Crane",
+      "ort": "lineal",
+      "text": "Mr Crane. Er war Anwalt und nahm es immer genau.",
+      "gut": "Das Lämpchen leuchtet. Auf die Sekunde."
+     },
+     {
+      "id": "wren",
+      "name": "Wren",
+      "ort": "vogel",
+      "text": "Miss Wren. Acht Gesichter an einem Abend, zwölf Minuten für jedes.",
+      "gut": "Das Lämpchen flattert einmal. Dann leuchtet es."
+     },
+     {
+      "id": "falk",
+      "name": "Falk",
+      "ort": "durchschlag",
+      "text": "Fräulein Falk. Was durch ihre Hände ging, gibt es zweimal.",
+      "gut": "Das Lämpchen leuchtet. Es riecht nach Wäscheschrank."
+     },
+     {
+      "id": "seidel",
+      "name": "Seidel",
+      "ort": "watte",
+      "text": "Hedda Seidel. Tonmeisterin. Sie hört, was andere weglassen.",
+      "gut": "Das Lämpchen geht an. Ganz leise."
+     },
+     {
+      "id": "ellison",
+      "name": "Ellison",
+      "ort": "handschuh",
+      "text": "Marcy Ellison. Hinterlässt nie etwas. Nur Fragen.",
+      "gut": "Das Lämpchen leuchtet sofort. Es ist noch warm."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_paare10",
@@ -4104,11 +4174,9 @@
   },
   {
    "id": "r_kreis10",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Unten fängt es an, nebenan hört es auf",
-   "text": [
-    "Zwei Zeilen lässt du weg. Sie gehören zu Heddas Blatt, und Hedda hat gesagt: nicht nur mir."
-   ],
+   "text": [],
    "hilfen": [
     "Die obere Zeile eines Blattes gehört immer zum Nachbarn auf dem Stuhl davor.",
     "Rechts stehen Namen. Wer hat über wen geschrieben? Marlies kennt Fatma und Enzo."
@@ -4116,24 +4184,58 @@
    "geloest": [
     "Du liest einmal im Kreis herum, erst leise, dann halblaut. Beim siebten Satz musst du aufhören, weil deine Stimme nicht mitmacht. Dann putzt du dir die Nase. Niemand schneidet es heraus."
    ],
-   "links": [
-    "Wenn Herr Schneider schreibt, möchte man nie wieder hingehen.",
-    "Fatma kann ich leider nicht empfehlen.",
-    "Unser Burgwart redet lieber mit seinen Rüstungen als mit uns.",
-    "Seit Merle hier war, ist auf der Burg nichts mehr, wie es war.",
-    "Frank hat einmal im Leben nicht nachgefragt.",
-    "Wegen Swantje sitze ich hier.",
-    "Enzo hat mich nie gefragt, ob ich bleiben will."
-   ],
-   "rechts": [
-    "Man muss nur die zweite Nachricht abwarten.",
-    "Sonst nimmt sie mir noch jemand weg. M. Engel",
-    "Seit November bringt er ihnen unsere Namen bei.",
-    "Die Eichentür geht wieder auf. Und samstags lacht jemand im Hof.",
-    "Seitdem fragt er mich jeden Abend, wie es mir geht. Viv",
-    "Und wegen Swantje lache ich hier, jeden Donnerstag, wenn die Zeitung kommt. Jutta",
-    "Er hat einfach das Licht angelassen. Marlies"
-   ]
+   "szene": {
+    "titel": "Unten fängt es an, nebenan hört es auf",
+    "auftrag": "Zwei Zeilen lässt du weg. Sie gehören zu Heddas Blatt, und Hedda hat gesagt: nicht nur mir.",
+    "handgriff": "tischrunde",
+    "liegt": 2,
+    "stapel": "frank,ich,merle,enzo,fatma,swantje,burgwart",
+    "blaetter": [
+     {
+      "id": "hedda",
+      "zu": true
+     },
+     {
+      "id": "schneider",
+      "unten": "Wenn Herr Schneider schreibt, möchte man nie wieder hingehen."
+     },
+     {
+      "id": "fatma",
+      "oben": "Man muss nur die zweite Nachricht abwarten.",
+      "unten": "Fatma kann ich leider nicht empfehlen."
+     },
+     {
+      "id": "burgwart",
+      "oben": "Sonst nimmt sie mir noch jemand weg. M. Engel",
+      "unten": "Unser Burgwart redet lieber mit seinen Rüstungen als mit uns."
+     },
+     {
+      "id": "merle",
+      "oben": "Seit November bringt er ihnen unsere Namen bei.",
+      "unten": "Seit Merle hier war, ist auf der Burg nichts mehr, wie es war."
+     },
+     {
+      "id": "frank",
+      "oben": "Die Eichentür geht wieder auf. Und samstags lacht jemand im Hof.",
+      "unten": "Frank hat einmal im Leben nicht nachgefragt."
+     },
+     {
+      "id": "swantje",
+      "oben": "Seitdem fragt er mich jeden Abend, wie es mir geht. Viv",
+      "unten": "Wegen Swantje sitze ich hier."
+     },
+     {
+      "id": "enzo",
+      "oben": "Und wegen Swantje lache ich hier, jeden Donnerstag, wenn die Zeitung kommt. Jutta",
+      "unten": "Enzo hat mich nie gefragt, ob ich bleiben will."
+     },
+     {
+      "id": "ich",
+      "oben": "Er hat einfach das Licht angelassen. Marlies"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_zeit10",
@@ -5086,7 +5188,8 @@
    ],
    "titel": "Zwanzig vor acht wird es Mitternacht",
    "zeit": "nacht",
-   "zu": "an_der_tonbandmaschine"
+   "zu": "an_der_tonbandmaschine",
+   "ab": 3
   },
   {
    "id": "buechse10",

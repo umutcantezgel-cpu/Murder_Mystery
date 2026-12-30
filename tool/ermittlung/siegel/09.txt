@@ -767,7 +767,7 @@ $ grundfarbe: "d9c48e"
 = The Professor
 Die Nase, zwei Brillen auf der Stirn, ein Finger in der Luft. Der Mund steht ein wenig offen. Es kommt gleich noch etwas.
 = The nose, two pairs of glasses on the forehead, one finger in the air. The mouth is slightly open. There is more to come.
-+fund zacken was=kratzer x=62 y=58 gross=0.6 sicht=lupe
++fund zacken was=zacken x=62 y=58 gross=0.6 sicht=lupe
 # Der Zacken
 = The nick
 Er sitzt am Kragen. Du hast nichts anderes erwartet.

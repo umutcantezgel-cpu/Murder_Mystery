@@ -1683,10 +1683,10 @@
     "licht": "dunkel",
     "funde": [
      {
-      "was": "schraube",
+      "was": "nagel",
       "x": 62,
       "y": 36,
-      "gross": 1.2,
+      "gross": 0.6,
       "dreh": 64,
       "sicht": "lampe",
       "id": "krumm",
@@ -1694,10 +1694,10 @@
       "text": "Der siebte in der oberen Reihe. Er ist zur Seite weggeknickt. Alle davor und alle danach sind schnurgerade."
      },
      {
-      "was": "stofffetzen",
+      "was": "pflaster",
       "x": 42,
       "y": 66,
-      "gross": 0.9,
+      "gross": 0.7,
       "dreh": -18,
       "farbe": "e6c8a4",
       "sicht": "lupe",

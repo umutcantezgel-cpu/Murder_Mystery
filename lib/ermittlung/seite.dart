@@ -437,7 +437,11 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   /// Wer in der laufenden Szene gerade spricht: Reden andere miteinander, sieht man sie dabei.
   String? _redner;
   void _rede(Zeile? z) {
-    final leute = {for (final s in _szene?.zeilen ?? const <Zeile>[]) if (s.wer case final w? when w != 'ich') w};
+    final zeilen = _szene?.zeilen ?? const <Zeile>[];
+    if (z != null && _hin != null && zeilen.indexWhere((s) => identical(s, z)) >= _hin!.ab) _gehHin();
+    var leute = {for (final s in zeilen) if (s.wer case final w? when w != 'ich') w};
+    // Wird nur erzählt, sieht man die, von denen erzählt wird.
+    if (leute.isEmpty) leute = {for (final s in zeilen) ?_handeltVon(s.text)};
     _karte.rede(z?.wer, unter: _spricht == null && _nah == null ? leute : const {}, von: z == null || z.wer != null || leute.isEmpty ? null : _handeltVon(z.text));
     if (z?.wer != _redner && mounted) setState(() => _redner = z?.wer);
   }
@@ -448,8 +452,11 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         final name => text.startsWith(name) && !RegExp(r'^[\wäöüß]').hasMatch(text.substring(name.length)),
       }).firstOrNull;
 
-  void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor, bool lampe = false}) {
+  void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor, bool lampe = false, Platz? hin, int ab = 0}) {
+    _gehHin();
+    _hin = hin == null ? null : (platz: hin, ab: ab);
     if (e.zeilen.isEmpty && e.neu.isEmpty) {
+      _gehHin();
       danach?.call();
       return _weiter();
     }
@@ -459,6 +466,16 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     });
     _halte();
     if (e.neu.isNotEmpty) _gefunden.add((e.neu, _karte.handlungsZiel ?? _karte.wo));
+  }
+
+  /// Wo die laufende Szene spielt und ab welcher Zeile, solange man noch nicht dort ist.
+  ({Platz platz, int ab})? _hin;
+
+  void _gehHin() {
+    if (_hin case final h?) {
+      _hin = null;
+      _karte.versetze(h.platz);
+    }
   }
 
   /// Was seit dem letzten Blick auf die Karte dazukam, und wo.
@@ -478,13 +495,12 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (zu) _schliesse();
     final x = _runde == null ? abgebrochen(_stand) : null;
     if (x == null) return _weiter();
-    _zeige((zeilen: x.szene.zeilen, neu: x.neu), titel: x.szene.titel, danach: () {
-      if (x.zu case final platz?) _karte.versetze(platz);
-    });
+    _zeige((zeilen: x.szene.zeilen, neu: x.neu), titel: x.szene.titel, hin: x.zu, ab: x.ab);
   }
 
   void _szeneFertig() {
     final danach = _szene?.danach;
+    _gehHin();
     if (_stand.offeneSzene != null) {
       _stand.offeneSzene = null;
       _geaendert();
@@ -514,9 +530,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       return _zeige(
         _stand.geschieht(e),
         titel: e.titel,
-        danach: () {
-          if (e.zu case final zu?) _karte.versetze(zu);
-        },
+        hin: e.zu,
+        ab: e.ab,
       );
     }
     if (_stand.zuEnde && !_fertig) {

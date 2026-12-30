@@ -368,7 +368,7 @@ Drei Spitzen ragen von unten in den Zettel. Da ging eine Zeile weiter. Jemand ha
 = No fibres
 Gerissenes Papier hat einen Pelz. Dieses hier ist glatt wie ein Fingernagel.
 = Torn paper has a fur. This one is as smooth as a fingernail.
-+fund hopser was=nadel x=74 y=66 gross=0.7 sicht=lupe
++fund hopser was=zacken x=74 y=66 gross=0.7 sicht=lupe
 # Ein Hopser
 = A hop
 So klein wie ein Sandkorn. Die Klinge hatte an dieser Stelle eine Scharte. Du kennst diese Scharte. Sie ist über hundert Jahre alt.

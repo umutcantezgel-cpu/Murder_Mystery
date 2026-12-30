@@ -5,6 +5,8 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../alibi/teile.dart' show Tischseite;
 import '../klang/klang.dart';
+import '../klang/regie.dart';
+import '../klang/spielmusik.dart';
 import '../l10n/lookup.dart';
 import '../passagiere/teile.dart' show Blatt, papierschrift;
 import '../puppenhaus/knobel_seite.dart' show Sterne;
@@ -14,8 +16,10 @@ import 'buehne.dart';
 import 'farben.dart';
 import 'hausbild.dart';
 import 'klaenge.dart';
+import 'leute.dart';
 import 'nacht.dart';
 import 'schicht.dart';
+import 'stimme.dart';
 import 'vorrat.dart';
 import 'wachbild.dart';
 
@@ -37,6 +41,7 @@ class Nachtspiel extends StatefulWidget {
     this.ungeduldig = false,
     this.onFund,
     this.gefunden,
+    this.spricht = _immer,
   });
   final Nachtvorrat vorrat;
   final Nachttisch Function() tisch;
@@ -57,6 +62,10 @@ class Nachtspiel extends StatefulWidget {
   final ValueChanged<int>? onFund;
   final bool Function(int nr)? gefunden;
 
+  /// Liest dieses Gerät vor? Sitzen mehrere zusammen, soll es nur eines sein.
+  final bool Function() spricht;
+  static bool _immer() => true;
+
   @override
   State<Nachtspiel> createState() => NachtspielState();
 }
@@ -70,6 +79,8 @@ class NachtspielState extends State<Nachtspiel> {
   int? _nachhall;
   Timer? _nachhallUhr;
   Nachtphase? _zuletzt;
+  final _stimmen = Nachtstimmen();
+  (int, bool)? _druck;
 
   Nachttisch get n => widget.tisch();
   Auftrag get auftrag => _auftrag!;
@@ -93,6 +104,7 @@ class NachtspielState extends State<Nachtspiel> {
   void dispose() {
     _nachhallUhr?.cancel();
     schicht?.dispose();
+    _stimmen.dispose();
     super.dispose();
   }
 
@@ -131,6 +143,7 @@ class NachtspielState extends State<Nachtspiel> {
         if (!mounted) return;
         _klang('ruhe', 0.6);
         setState(() => _nachhall = null);
+        _rede();
       });
     } else if (_zuletzt != Nachtphase.wach && t.phase == Nachtphase.wach) {
       _klang('wach', 0.9);
@@ -138,7 +151,33 @@ class NachtspielState extends State<Nachtspiel> {
     _zuletzt = t.phase;
     if (t.phase == Nachtphase.spiel && schicht == null) {
       final neue = schicht = Schicht(vorrat: widget.vorrat, tisch: widget.tisch, platz: widget.platz, looks: widget.looks, auftrag: auftrag, zieh: widget.zieh, winke: widget.winke, klang: _klang);
+      neue.addListener(() => _stimmen.zimmer(neue, n, auftrag));
       if (t.allein) neue.omaSagt('los');
+      _stimmen.zimmer(neue, t, auftrag);
+    }
+    _rede();
+  }
+
+  /// Wer gerade dran ist: Oma, die Zeitung oder jemand, der aufrecht im Bett sitzt. In einer Runde redet ein Gerät für alle.
+  void _rede() {
+    final t = n, a = auftrag, s = schicht;
+    // Die zweite Spur der Musik wächst mit dem Lärm. Erst nach dem Bild, dann läuft schon das richtige Stück.
+    if ((t.laerm, s == null) case final d when _druck != d) {
+      _druck = d;
+      WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? Musikregie.instanz.spieldruck((t.laerm / Nachttisch.grenze).clamp(0.0, 1.0)) : null);
+    }
+    if (!widget.spricht()) return;
+    if (s != null && !s.geschafft && (t.phase == Nachtphase.wach || _nachhall != null)) {
+      final ruf = widget.vorrat.wach[t.weckruf % widget.vorrat.wach.length], wer = 'wirt${wirte.indexOf(a.gesicht)}';
+      _stimmen.seite(('wach', _spiel, t.weckruf, _nachhall), () => [(wer, _nachhall == null ? ruf.frage : ruf.antworten[_nachhall!].dann)]);
+    } else if (s != null) {
+      return;
+    } else if (t.phase == Nachtphase.vorher) {
+      _stimmen.seite(('vorher', _spiel), () => [for (final x in a.vor) ('oma', x)]);
+    } else if (t.phase == Nachtphase.morgen) {
+      _stimmen.seite(('morgen', _spiel), () => [('oma', a.da), for (final x in a.morgen) ('bote', x), if (a.nr != null) ...[for (final x in a.warum) ('oma', x), ('oma', a.foto)]]);
+    } else {
+      _stimmen.seite(('karte', _spiel, t.station), () => [('oma', a.stationen[t.station].text)]);
     }
   }
 
@@ -153,17 +192,28 @@ class NachtspielState extends State<Nachtspiel> {
     neu();
   }
 
+  /// In der Küche läuft Omas Lied, im Haus dasselbe von hinten nach vorn. Sitzt jemand im Bett, hält alles den Atem an.
+  String get _ort => switch (n.phase) {
+    _ when schicht != null => !schicht!.geschafft && (n.phase == Nachtphase.wach || _nachhall != null) ? rueckwaertsWach : rueckwaertsImHaus,
+    Nachtphase.vorher || Nachtphase.morgen => rueckwaertsInDerKueche,
+    _ => rueckwaertsImHaus,
+  };
+
   void _zieh(String was, [List<Object?> mit = const []]) => widget.zieh(widget.platz, [was, n.schritt, ...mit]);
 
   @override
   Widget build(BuildContext context) {
     final t = n, s = schicht;
-    if (s != null) return _spiele(context, t, s);
-    return switch (t.phase) {
-      Nachtphase.vorher => _vorher(context, t),
-      Nachtphase.morgen => _morgen(context, t),
-      _ => _karte(context, t),
-    };
+    return SpielMusik(
+      ort: _ort,
+      child: s != null
+          ? _spiele(context, t, s)
+          : switch (t.phase) {
+              Nachtphase.vorher => _vorher(context, t),
+              Nachtphase.morgen => _morgen(context, t),
+              _ => _karte(context, t),
+            },
+    );
   }
 
   String _name(int platz) => n.leute[platz].$2;
@@ -308,7 +358,10 @@ class NachtspielState extends State<Nachtspiel> {
             const SizedBox(height: MMass.s12),
             Omaworte(a.warum),
             const SizedBox(height: MMass.s16),
-            Fotoblatt(nr: nr, text: a.foto, mann: a.mann, gefunden: widget.gefunden?.call(nr) ?? false, onFund: widget.onFund == null ? null : () => widget.onFund!(nr)),
+            Fotoblatt(nr: nr, text: a.foto, mann: a.mann, gefunden: widget.gefunden?.call(nr) ?? false, onFund: () {
+              if (widget.spricht()) _stimmen.sagt('oma', a.mann);
+              widget.onFund?.call(nr);
+            }),
           ],
           ?widget.schluss,
           const SizedBox(height: MMass.s24),

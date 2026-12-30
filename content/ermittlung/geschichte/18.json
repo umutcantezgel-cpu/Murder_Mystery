@@ -3041,11 +3041,12 @@
       "text": "Jemand hat den Helm innen ausgestopft, damit er einem kleinen Kopf nicht über die Augen rutscht. Das Papier ist vom Barbaratag."
      },
      {
-      "was": "kohle",
+      "was": "fingerabdruck",
       "x": 40,
       "y": 70,
-      "gross": 0.9,
+      "gross": 1.37,
       "sicht": "pinsel",
+      "farbe": "2a2725",
       "id": "russ18",
       "name": "Ein Abdruck aus Kohlenstaub",
       "text": "Ein Daumen, ganz vorn am Rand. Deiner ist doppelt so groß."

@@ -92,6 +92,9 @@ class _SouffleurState extends HandgriffZustand<Souffleur> {
   double get _reichweite => _plan!.hoch ? 8.5 : 8;
 
   @override
+  Object? dingBei(Offset p) => _karteBei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -360,7 +363,7 @@ class _Maler extends CustomPainter {
       final fall = w.trifft ? Offset.zero : Offset(0, 14 * w.t * w.t);
       Souffleurmaler.wort(c, w.text, o + fall, 2.8 + 0.6 * math.sin(u * math.pi), w.trifft ? 1.3 - w.t * 0.9 : 1 - w.t, 0.06 * w.bogen.sign * math.sin(u * math.pi));
     }
-    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

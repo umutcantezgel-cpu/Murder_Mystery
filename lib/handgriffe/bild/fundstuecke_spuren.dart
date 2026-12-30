@@ -119,7 +119,10 @@ final Map<String, Fundstueck> _spuren = {
   }, spur: true),
   'fingerabdruck': Fundstueck(3.4, 4.6, (s) {
     s.c.drawPath(ovalPfad(Offset.zero, 3.2, 4.4), Paint()..color = const Color(0x14FFFFFF)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.2));
-    s.linie(abdruckLinien(s.z, (s.z.naechste() * 3).floor()), s.wahl(const Color(0xB0F2EBDD)), 0.1);
+    final linien = abdruckLinien(s.z, (s.z.naechste() * 3).floor());
+    // Der Schatten neben jeder Rille: Ohne ihn verschwindet ein heller Abdruck auf hellem Papier.
+    if (s.farbe == null) s.linie(linien.shift(const Offset(0.05, 0.08)), const Color(0x553A2C1C), 0.09);
+    s.linie(linien, s.wahl(const Color(0xB0F2EBDD)), 0.1);
   }, spur: true),
   'handabdruck': Fundstueck(10, 13, (s) {
     final f = s.wahl(const Color(0xFF8A7A68)).withValues(alpha: 0.38);
@@ -145,9 +148,11 @@ final Map<String, Fundstueck> _spuren = {
   }, spur: true, eben: true),
   'tassenrand': Fundstueck(7, 7, (s) {
     final f = s.wahl(const Color(0xFF6A3E1C));
-    s.linie(Path()..addArc(Rect.fromCircle(center: Offset.zero, radius: 3), 0.4, 5.2), f.withValues(alpha: 0.4), 0.42);
-    s.linie(Path()..addArc(Rect.fromCircle(center: Offset.zero, radius: 3.12), 0.7, 3.2), f.withValues(alpha: 0.45), 0.13);
-    s.kreis(const Offset(2.9, -1.6), 0.24, f.withValues(alpha: 0.35));
+    s.linie(Path()..addArc(Rect.fromCircle(center: Offset.zero, radius: 3), 0.4, 5.2), f.withValues(alpha: 0.58), 0.42);
+    s.linie(Path()..addArc(Rect.fromCircle(center: Offset.zero, radius: 3.14), 0.5, 4.6), ton(f, -0.12).withValues(alpha: 0.75), 0.15);
+    // Innen steht der eingetrocknete Rest ein wenig hoch und fängt Licht.
+    s.linie(Path()..addArc(Rect.fromCircle(center: Offset.zero, radius: 2.76), 2.2, 2.6), const Color(0x4DFFEBCB), 0.09);
+    s.kreis(const Offset(2.9, -1.6), 0.24, f.withValues(alpha: 0.5));
   }, spur: true, eben: true),
   'kratzer': Fundstueck(9, 4, (s) {
     for (var i = 0; i < 4; i++) {
@@ -214,7 +219,11 @@ final Map<String, Fundstueck> _spuren = {
   }, spur: true),
   'durchdruck': Fundstueck(12, 7, (s) {
     // Eingedrückte Schrift vom Blatt darüber: nur im schrägen Licht zu lesen.
-    s.schrift(const Rect.fromLTRB(-5.4, -2.8, 5.4, 2.8), 3, const Color(0x99FFFFFF), breite: 0.17);
+    // Eine Rille hat zwei Seiten: Die eine fängt das Licht, die andere liegt im Schatten.
+    const feld = Rect.fromLTRB(-5.4, -2.8, 5.4, 2.8);
+    final samen = (s.z.naechste() * 100000).floor();
+    Stift(s.c, samen).schrift(feld.shift(const Offset(0.06, 0.11)), 3, const Color(0x59402F1C), breite: 0.15);
+    Stift(s.c, samen).schrift(feld, 3, const Color(0xB3FFFFFF), breite: 0.17);
   }, spur: true),
   'pulver': Fundstueck(6, 5, (s) {
     final f = s.wahl(_weiss);

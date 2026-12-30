@@ -92,6 +92,15 @@ enum HandgriffArt {
   /// Ein Papagei macht mehrere Leute durcheinander nach: Wörter fangen, Stimmen erkennen (`papagei_spiel.dart`).
   papagei,
 
+  /// Namensschilder an ein altes Schaltpult schrauben: Stecker ansehen, hineinhören, Schrauben drehen (`anschrauben_spiel.dart`).
+  anschrauben,
+
+  /// Halbe Sätze rund um einen Tisch: ein Blatt neben das andere legen und hinüberlesen (`tischrunde_spiel.dart`).
+  tischrunde,
+
+  /// Zeichen am Rand eines Souffleurbuchs: ausprobieren, was sie auf der Bühne bewirken (`regiebuch_spiel.dart`).
+  regiebuch,
+
   /// Einen gefundenen Fleck selbst noch einmal machen: tropfen, reiben, aufdrücken (`fleckenprobe_spiel.dart`).
   fleckenprobe,
 

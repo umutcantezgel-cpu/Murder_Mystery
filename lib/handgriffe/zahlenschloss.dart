@@ -235,6 +235,11 @@ class _ZahlenschlossState extends AufgabeZustand<Zahlenschloss> {
       onZurueck: onZurueck,
       onTipp: ende ? null : tipp,
       onTaste: _taste,
+      tasten: [
+        HandgriffTaste(l.handgriff_tasten_drehen),
+        if (!Eingabe.pad.value) HandgriffTaste(l.handgriff_tasten_tippen, taste: '${_zeichen[0]}–${_zeichen[_zeichen.length - 1]}'),
+        HandgriffTaste.druck(l.handgriff_oeffnen.toLowerCase()),
+      ],
       meldung: meldung,
       fertig: ende ? null : HandgriffFertig(l.handgriff_oeffnen, pruefe, schluessel: const Key('handgriff-pruefen')),
       szene: LayoutBuilder(

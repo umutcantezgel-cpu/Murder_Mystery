@@ -80,6 +80,13 @@ class _KerbzettelState extends HandgriffZustand<Kerbzettel> {
   }
 
   @override
+  Object? dingBei(Offset p) => switch (_spiel.phase) {
+    Kerbphase.legen => _stueckBei(p, lose: true),
+    Kerbphase.farbe when _prueft == null => _blattBei(p) ?? (_gewaehlt == null ? null : _stueckBei(p, lose: false)),
+    _ => null,
+  };
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -509,7 +516,7 @@ class _Maler extends CustomPainter {
     } else if (s.geschafft && s.seit < 1.7) {
       _schein(c, p, s.seit / 1.7);
     }
-    if (z.zeigerSichtbar && !s.geschafft && z._haelt == null && z._blatt == null) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !s.geschafft && z._haelt == null && z._blatt == null) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

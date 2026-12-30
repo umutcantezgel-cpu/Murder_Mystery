@@ -2485,7 +2485,7 @@
   "@ton_als_text": {
     "description": "Profil: Schalter, der Geräusche wie Donner oder Turmuhr als Zeile einblendet, für alle, die nicht hören oder ohne Ton spielen"
   },
-  "klangtext": "{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} regung_stuhl{Ein Stuhl knarrt} regung_stoff{Ein Ärmel wird glatt gestrichen} regung_finger{Finger trommeln auf den Tisch} regung_ring{Ein Ring schlägt an die Tischkante} regung_fuss{Ein Schuh scharrt unter dem Tisch} regung_uhr{Eine Taschenuhr tickt} regung_geschirr{Geschirr klappert} regung_seide{Seide raschelt} regung_taste{Eine Schreibmaschine klackt} regung_schere{Eine kleine Schere klappt zu} regung_glas{Ein Glas wird verschoben} regung_gans{Im Kasten schnattert es} regung_summen{Zwei Töne lang wird gesummt} regung_stoppuhr{Eine Stoppuhr klickt} fern_turm{Vom Kirchturm schlägt es} quelle_geige{Irgendwo spielt jemand Geige} quelle_fegen{Jemand fegt und pfeift dazu} quelle_kasper{Eine Klatsche knallt, Kinder rufen} quelle_walzerschritte{Jemand zählt leise bis drei} quelle_kinder{Kinder hüpfen über Kreidestriche} quelle_tippen{Weiter hinten tippt jemand} quelle_gans{Aus einem Kasten schnattert es} quelle_klavier{Nebenan spielt jemand Klavier} quelle_klaviertief{Nebenan spielt jemand sehr leise Klavier} quelle_schnarchen{Jemand schnarcht} quelle_bleche{Ein Blech klappert, und jemand zählt leise} quelle_viertakt{Vier Takte Klavier, dann eine Pause} quelle_schluesselbein{Jemand erklärt etwas sehr höflich und bekommt keine Antwort} quelle_radiokind{Ein Radio redet, und jemand sagt „ja“} quelle_brummer{Jemand brummt und zählt dann Werkzeuge auf} quelle_summen{Jemand summt beim Rühren} quelle_hauskonzert{Drei Hände, ein Akkordeon, und alle singen} quelle_fahrstuhl{Der Fahrstuhl fährt. „Ping.“} quelle_foyer{Im Foyer reden alle über denselben halben Satz} quelle_huestuhr{Eine Standuhr holt aus und hustet} quelle_naehmaschine{Eine Nähmaschine rattert los und bleibt stehen} quelle_rohrklopfen{Unten klopft es an ein Rohr: drei Mal, Pause, drei Mal} quelle_hoererpendelt{Irgendwo tutet ein Hörer, der noch schwingt} quelle_einzeltoene{Jemand schlägt einzelne Töne an, einer ist verstimmt} quelle_marcyszimmer{Ein Radio flüstert in einem leeren Zimmer} quelle_rohrwand{In den Rohren atmet das ganze Haus} quelle_vermittlung{Eine Vermittlung summt, und an jeder Leitung wartet jemand} quelle_notstrom{Ein Aggregat hustet und brummt weiter} quelle_schlafradio{Ein kleines Radio sendet, wie hundert Leute schlafen} quelle_rositippt{Eine Schreibmaschine: fünf Anschläge, Pause, zwei Anschläge, ein Punkt} other{}}",
+  "klangtext": "{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} regung_stuhl{Ein Stuhl knarrt} regung_stoff{Ein Ärmel wird glatt gestrichen} regung_finger{Finger trommeln auf den Tisch} regung_ring{Ein Ring schlägt an die Tischkante} regung_fuss{Ein Schuh scharrt unter dem Tisch} regung_uhr{Eine Taschenuhr tickt} regung_geschirr{Geschirr klappert} regung_seide{Seide raschelt} regung_taste{Eine Schreibmaschine klackt} regung_schere{Eine kleine Schere klappt zu} regung_glas{Ein Glas wird verschoben} regung_gans{Im Kasten schnattert es} regung_summen{Zwei Töne lang wird gesummt} regung_stoppuhr{Eine Stoppuhr klickt} fern_turm{Vom Kirchturm schlägt es} fern_pfau{Irgendwo im Garten schreit der Pfau} fern_gondel{Unten auf dem Kanal ruft ein Gondoliere} quelle_geige{Irgendwo spielt jemand Geige} quelle_fegen{Jemand fegt und pfeift dazu} quelle_kasper{Eine Klatsche knallt, Kinder rufen} quelle_walzerschritte{Jemand zählt leise bis drei} quelle_kinder{Kinder hüpfen über Kreidestriche} quelle_tippen{Weiter hinten tippt jemand} quelle_gans{Aus einem Kasten schnattert es} quelle_klavier{Nebenan spielt jemand Klavier} quelle_klaviertief{Nebenan spielt jemand sehr leise Klavier} quelle_schnarchen{Jemand schnarcht} quelle_bleche{Ein Blech klappert, und jemand zählt leise} quelle_viertakt{Vier Takte Klavier, dann eine Pause} quelle_schluesselbein{Jemand erklärt etwas sehr höflich und bekommt keine Antwort} quelle_radiokind{Ein Radio redet, und jemand sagt „ja“} quelle_brummer{Jemand brummt und zählt dann Werkzeuge auf} quelle_summen{Jemand summt beim Rühren} quelle_hauskonzert{Drei Hände, ein Akkordeon, und alle singen} quelle_fahrstuhl{Der Fahrstuhl fährt. „Ping.“} quelle_foyer{Im Foyer reden alle über denselben halben Satz} quelle_huestuhr{Eine Standuhr holt aus und hustet} quelle_naehmaschine{Eine Nähmaschine rattert los und bleibt stehen} quelle_rohrklopfen{Unten klopft es an ein Rohr: drei Mal, Pause, drei Mal} quelle_hoererpendelt{Irgendwo tutet ein Hörer, der noch schwingt} quelle_einzeltoene{Jemand schlägt einzelne Töne an, einer ist verstimmt} quelle_marcyszimmer{Ein Radio flüstert in einem leeren Zimmer} quelle_rohrwand{In den Rohren atmet das ganze Haus} quelle_vermittlung{Eine Vermittlung summt, und an jeder Leitung wartet jemand} quelle_notstrom{Ein Aggregat hustet und brummt weiter} quelle_schlafradio{Ein kleines Radio sendet, wie hundert Leute schlafen} quelle_rositippt{Eine Schreibmaschine: fünf Anschläge, Pause, zwei Anschläge, ein Punkt} other{}}",
   "@klangtext": {
     "description": "Untertitel für Geräusche, kurz, ohne Punkt",
     "placeholders": {
@@ -5805,6 +5805,54 @@
   "handgriff_tasten_scharf": "scharf stellen",
   "@handgriff_tasten_scharf": {
     "description": "Handgriff Fernrohr, Tastenhilfe unten am PC: steht hinter den Bildern der Tasten Bild auf und Bild ab"
+  },
+  "handgriff_tasten_waehlen": "wählen",
+  "@handgriff_tasten_waehlen": {
+    "description": "Handgriff, Tastenhilfe unten am PC: Aufgaben, in denen die Pfeile von Ding zu Ding springen: steht hinter dem Bild der Pfeiltasten"
+  },
+  "handgriff_tasten_drehen": "drehen",
+  "@handgriff_tasten_drehen": {
+    "description": "Handgriff, Tastenhilfe unten am PC: Schlösser und Scheiben: steht hinter dem Bild der Pfeiltasten"
+  },
+  "handgriff_tasten_tippen": "tippen",
+  "@handgriff_tasten_tippen": {
+    "description": "Handgriff, Tastenhilfe unten am PC: Zahlenschloss: steht hinter dem Bild der Ziffern- oder Buchstabentasten"
+  },
+  "handgriff_tasten_nehmen": "nehmen",
+  "@handgriff_tasten_nehmen": {
+    "description": "Handgriff, Tastenhilfe unten am PC: Tresor, Karten: steht hinter dem Bild der Taste E"
+  },
+  "handgriff_tasten_schieben": "schieben",
+  "@handgriff_tasten_schieben": {
+    "description": "Tastenhilfe: Die Pfeile schieben einen Streifen hin und her"
+  },
+  "handgriff_tasten_fragen": "fragen",
+  "@handgriff_tasten_fragen": {
+    "description": "Tastenhilfe: Die Taste stellt die gelegte Frage"
+  },
+  "handgriff_tasten_spielen": "spielen",
+  "@handgriff_tasten_spielen": {
+    "description": "Tastenhilfe: Die Taste schlägt den gewählten Ton am Klavier an"
+  },
+  "handgriff_tasten_hoeren": "hören",
+  "@handgriff_tasten_hoeren": {
+    "description": "Tastenhilfe: Die Taste lässt das Band oder die Stimme laufen und hält sie an"
+  },
+  "handgriff_tasten_spulen": "halten zum Spulen",
+  "@handgriff_tasten_spulen": {
+    "description": "Tastenhilfe: Solange man die Pfeile hält, spult das Tonband"
+  },
+  "handgriff_tasten_hinstellen": "hinstellen",
+  "@handgriff_tasten_hinstellen": {
+    "description": "Handgriff Tathergang, Tastenhilfe unten am PC: stellt die gewählte Figur auf den Platz, steht hinter dem Bild der Taste E"
+  },
+  "handgriff_tasten_weiter": "weiter",
+  "@handgriff_tasten_weiter": {
+    "description": "Was die Taste davor tut: zur nächsten Uhrzeit gehen, wenn alle Figuren stehen. Klein geschrieben, steht nach der Taste."
+  },
+  "handgriff_tasten_uhrzeit": "Uhrzeit",
+  "@handgriff_tasten_uhrzeit": {
+    "description": "Handgriff Tathergang, Tastenhilfe unten am PC: wechselt die Uhrzeit, steht hinter dem Bild der Tasten Bild auf und Bild ab"
   },
   "handgriff_tasten_klopfen": "klopfen",
   "@handgriff_tasten_klopfen": {
@@ -12838,7 +12886,7 @@
   "@handgriff_hausordnung_stempel": {"description": "Stempel auf einer Genehmigung, höchstens zwölf Zeichen"},
   "handgriff_hausordnung_tage": "Mo,Di,Mi,Do,Fr,Sa,So",
   "@handgriff_hausordnung_tage": {"description": "Die Wochentage auf einem Abreißkalender, mit Kommas, Montag zuerst"},
-"ohr_plan": "Der Raum von oben. Tippe auf das Feld, in dem es war.",
+  "ohr_plan": "Der Raum von oben. Tippe auf das Feld, in dem es war.",
   "ohr_plan_feld": "Reihe {r}, Feld {c}",
   "@ohr_plan_feld": {"placeholders": {"r": {"type": "int"}, "c": {"type": "int"}}},
   "ohr_tafel": "Das Klopfalphabet: Zähle erst die Reihe, dann den Platz darin. Zweimal und fünfmal ist ein K.",
@@ -16331,42 +16379,6 @@
   "ankunft_af_betrag": "9,90",
   "vog_tag_text": "Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.",
   "@vog_tag_text": {"placeholders": {}},
-  "handgriff_verteilen_auftrag": "Gib jedem, was ihm gehört.",
-  "@handgriff_verteilen_auftrag": {
-    "description": "Auftrag: Dinge vom Tisch nehmen und den Leuten geben, denen sie gehören"
-  },
-  "handgriff_verteilen_hilfe": "Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.",
-  "@handgriff_verteilen_hilfe": {
-    "description": "Erste Hilfe: Ding antippen öffnet es, ziehen gibt es jemandem, Personen antippen lässt sie etwas sagen"
-  },
-  "handgriff_verteilen_falsch": "Das gehört jemand anderem.",
-  "@handgriff_verteilen_falsch": {
-    "description": "Steht da, wenn man jemandem das falsche Ding gibt"
-  },
-  "handgriff_verteilen_frage": "Wer steht noch mit leeren Händen da?",
-  "@handgriff_verteilen_frage": {
-    "description": "Frage, wenn alles verteilt ist und eine Person nichts bekommen hat; man tippt sie an"
-  },
-  "handgriff_verteilen_hat": "Da ist schon etwas in der Hand.",
-  "@handgriff_verteilen_hat": {
-    "description": "Steht da, wenn man bei der letzten Frage jemanden antippt, der sein Ding schon hat"
-  },
-  "handgriff_nachtragen_auftrag": "Schreib die Sätze zu Ende.",
-  "@handgriff_nachtragen_auftrag": {
-    "description": "Auftrag: halbe Sätze auf Papier mit dem zu Ende schreiben, was auf gefundenen Dingen steht"
-  },
-  "handgriff_nachtragen_hilfe": "Radier den Strich weg. Dann zieh einen Fund an den Satz.",
-  "@handgriff_nachtragen_hilfe": {
-    "description": "Erste Hilfe: erst den Strich unter dem Satz wegreiben, dann ein Fundstück darauf ziehen, der Stift schreibt es ab"
-  },
-  "handgriff_nachtragen_falsch": "Der Satz stolpert. Radier das wieder weg.",
-  "@handgriff_nachtragen_falsch": {
-    "description": "Steht da, wenn das falsche Ende hingeschrieben wurde"
-  },
-  "handgriff_nachtragen_erst": "Da steht schon etwas. Radier es erst weg.",
-  "@handgriff_nachtragen_erst": {
-    "description": "Steht da, wenn man auf eine Zeile schreiben will, die noch nicht leer ist"
-  },
   "but_titel": "Der Butler war’s!",
   "but_unter": "Es klingelt, das ganze Haus wartet, und du hast fünf Sekunden.",
   "but_1": "Eine Glocke klingelt, ein Wort erscheint, und du tust es sofort.",
@@ -17896,6 +17908,182 @@
       }
     }
   },
+  "handgriff_fleckenprobe_auftrag": "Mach denselben Fleck noch einmal.",
+  "@handgriff_fleckenprobe_auftrag": {"description": "Auftrag: einen gefundenen Fleck mit dem richtigen Zeug und auf die richtige Art nachmachen"},
+  "handgriff_fleckenprobe_probe": "DEINE PROBE",
+  "@handgriff_fleckenprobe_probe": {"description": "Schildchen auf dem eigenen Stück Stoff"},
+  "handgriff_fleckenprobe_hilfe": "Nimm dir etwas aus dem Regal.",
+  "@handgriff_fleckenprobe_hilfe": {"description": "Erste Hilfe: eines der Dinge antippen, mit denen man Flecken macht"},
+  "handgriff_fleckenprobe_wie": "Tippen tropft. Wischen reibt ein. Festhalten drückt auf.",
+  "@handgriff_fleckenprobe_wie": {"description": "Die drei Arten, einen Fleck zu machen"},
+  "handgriff_fleckenprobe_mehr": "Noch zu wenig. Da geht mehr.",
+  "@handgriff_fleckenprobe_mehr": {"description": "Auf dem eigenen Stoff ist noch zu wenig, um etwas zu erkennen"},
+  "handgriff_fleckenprobe_stoff": "Die Art stimmt. Das Zeug ist falsch.",
+  "@handgriff_fleckenprobe_stoff": {"description": "Verglichen: richtig getropft oder gerieben, aber mit dem falschen Mittel"},
+  "handgriff_fleckenprobe_art": "Das Zeug stimmt. Aber so kam es nicht dahin.",
+  "@handgriff_fleckenprobe_art": {"description": "Verglichen: richtiges Mittel, aber auf die falsche Art"},
+  "handgriff_fleckenprobe_beides": "Nein. Falsches Zeug, falsche Art.",
+  "@handgriff_fleckenprobe_beides": {"description": "Verglichen: Mittel und Art sind falsch"},
+  "handgriff_fleckenprobe_noch": "So weit richtig. Aber da ist noch etwas.",
+  "@handgriff_fleckenprobe_noch": {"description": "Verglichen: Dieser Teil stimmt, der Fleck hat aber noch einen zweiten"},
+  "handgriff_fleckenprobe_passt": "Genau so sieht er aus.",
+  "@handgriff_fleckenprobe_passt": {"description": "Verglichen: Der eigene Fleck ist wie der gefundene"},
+  "handgriff_fleckenprobe_getropft": "getropft",
+  "@handgriff_fleckenprobe_getropft": {"description": "So kam es auf den Stoff, steht hinter dem Namen des Mittels"},
+  "handgriff_fleckenprobe_gerieben": "eingerieben",
+  "@handgriff_fleckenprobe_gerieben": {"description": "So kam es auf den Stoff, steht hinter dem Namen des Mittels"},
+  "handgriff_fleckenprobe_gedrueckt": "aufgedrückt",
+  "@handgriff_fleckenprobe_gedrueckt": {"description": "So kam es auf den Stoff, steht hinter dem Namen des Mittels"},
+  "handgriff_regiebuch_auftrag": "Finde heraus, was die Zeichen am Rand bedeuten.",
+  "@handgriff_regiebuch_auftrag": {"description": "Auftrag: Zeichen in einem Souffleurbuch durch Ausprobieren verstehen"},
+  "handgriff_regiebuch_anfang": "Oben wird gespielt. Beim Zeichen bist du dran.",
+  "@handgriff_regiebuch_anfang": {"description": "Erste Zeile: gleich kommt ein Zeichen"},
+  "handgriff_regiebuch_probier": "Alle schauen dich an. Was will das Zeichen?",
+  "@handgriff_regiebuch_probier": {"description": "Ein neues Zeichen, über das nichts bekannt ist"},
+  "handgriff_regiebuch_kennst": "Dieses Zeichen kennst du schon.",
+  "@handgriff_regiebuch_kennst": {"description": "Das Zeichen kam schon einmal vor"},
+  "handgriff_regiebuch_haende": "Hände weg, bis der Sand durch ist.",
+  "@handgriff_regiebuch_haende": {"description": "Die Sanduhr läuft, man darf nichts anfassen"},
+  "handgriff_regiebuch_gestoert": "Du hast gezappelt. Dreh die Uhr noch einmal um.",
+  "@handgriff_regiebuch_gestoert": {"description": "Während der Sanduhr etwas angefasst"},
+  "handgriff_regiebuch_halten": "Halt den Blasebalg fest, bis er voll ist.",
+  "@handgriff_regiebuch_halten": {"description": "Der Blasebalg wurde nur angetippt"},
+  "handgriff_regiebuch_ohr": "Zieh den Trichter nach oben, ans Ohr.",
+  "@handgriff_regiebuch_ohr": {"description": "Der Flüstertrichter wurde nur angetippt"},
+  "handgriff_regiebuch_ziehen": "Zieh das Seil nach unten.",
+  "@handgriff_regiebuch_ziehen": {"description": "Das Seil wurde nur angetippt"},
+  "handgriff_regiebuch_schuetteln": "Schüttle das Kissen hin und her.",
+  "@handgriff_regiebuch_schuetteln": {"description": "Das Kissen wurde nur angetippt"},
+  "handgriff_regiebuch_luft": "Ah. Luft holen.",
+  "@handgriff_regiebuch_luft": {"description": "Das Zeichen heißt: Luft holen"},
+  "handgriff_regiebuch_warten": "Ah. Warten, bis alle ausgelacht haben.",
+  "@handgriff_regiebuch_warten": {"description": "Das Zeichen heißt: warten"},
+  "handgriff_regiebuch_fluestern": "Ah. Leise vorsagen.",
+  "@handgriff_regiebuch_fluestern": {"description": "Das Zeichen heißt: vorsagen"},
+  "handgriff_regiebuch_vorhang": "Ah. Vorhang.",
+  "@handgriff_regiebuch_vorhang": {"description": "Das Zeichen heißt: Vorhang"},
+  "handgriff_regiebuch_schnee": "Ah. Schnee.",
+  "@handgriff_regiebuch_schnee": {"description": "Das Zeichen heißt: Schnee"},
+  "handgriff_regiebuch_luft_falsch": "Oben holt jemand Luft. Und weiß nicht, wofür.",
+  "@handgriff_regiebuch_luft_falsch": {"description": "Falsch probiert: Luft geholt"},
+  "handgriff_regiebuch_warten_falsch": "Alle warten. Niemand weiß, worauf.",
+  "@handgriff_regiebuch_warten_falsch": {"description": "Falsch probiert: gewartet"},
+  "handgriff_regiebuch_fluestern_falsch": "Jetzt wurde es brav noch einmal gesagt.",
+  "@handgriff_regiebuch_fluestern_falsch": {"description": "Falsch probiert: vorgesagt"},
+  "handgriff_regiebuch_vorhang_falsch": "Der Vorhang fällt. Dahinter wird weitergespielt.",
+  "@handgriff_regiebuch_vorhang_falsch": {"description": "Falsch probiert: Vorhang gezogen"},
+  "handgriff_regiebuch_schnee_falsch": "Es schneit. Niemand auf der Bühne ist dafür angezogen.",
+  "@handgriff_regiebuch_schnee_falsch": {"description": "Falsch probiert: Schnee geschüttelt"},
+  "handgriff_tischrunde_auftrag": "Unten fängt ein Satz an, nebenan hört er auf.",
+  "@handgriff_tischrunde_auftrag": {"description": "Auftrag: Blätter mit halben Sätzen rund um einen Tisch in die richtige Reihenfolge bringen"},
+  "handgriff_tischrunde_legen": "Links unten fängt ein Satz an. Leg das Blatt daneben, auf dem er aufhört.",
+  "@handgriff_tischrunde_legen": {"description": "Erste Hilfe: ein Blatt aus der Hand neben das linke legen"},
+  "handgriff_tischrunde_naechstes": "Und wo hört dieser Satz auf?",
+  "@handgriff_tischrunde_naechstes": {"description": "Der nächste halbe Satz ist dran"},
+  "handgriff_tischrunde_lesen": "Jetzt lies hinüber, von links unten nach rechts oben.",
+  "@handgriff_tischrunde_lesen": {"description": "Ein Blatt liegt daneben: mit dem Finger über beide Zeilen fahren"},
+  "handgriff_tischrunde_schluss": "Der Kreis ist fast zu. Lies vom letzten Blatt zum ersten.",
+  "@handgriff_tischrunde_schluss": {"description": "Alle Blätter liegen, es fehlt nur der Satz vom letzten zum ersten"},
+  "handgriff_tischrunde_falsch": "Ein schöner Satz. Nur stimmt er nicht.",
+  "@handgriff_tischrunde_falsch": {"description": "Die beiden Hälften gehören nicht zusammen"},
+  "handgriff_anschrauben_auftrag": "Wem gehört welche Leitung? Schraub die Schilder an.",
+  "@handgriff_anschrauben_auftrag": {"description": "Auftrag: Namensschilder an ein altes Telefonpult schrauben"},
+  "handgriff_anschrauben_ansehen": "Such dir eine Leitung aus und sieh sie dir an.",
+  "@handgriff_anschrauben_ansehen": {"description": "Erste Hilfe: eine der Spalten im Pult antippen"},
+  "handgriff_anschrauben_welches": "Noch einmal antippen, um hineinzuhören. Welches Schild gehört hierher?",
+  "@handgriff_anschrauben_welches": {"description": "Eine Leitung ist in der Nahaufnahme, sie hat noch kein Schild"},
+  "handgriff_anschrauben_wohin": "Wohin damit? Halt das Schild an eine Leitung.",
+  "@handgriff_anschrauben_wohin": {"description": "Ein Schild ist in der Hand"},
+  "handgriff_anschrauben_drehen": "Jetzt beide Schrauben fest. Halten oder im Kreis drehen.",
+  "@handgriff_anschrauben_drehen": {"description": "Ein Schild hängt locker: zwei Schrauben mit dem Finger festdrehen"},
+  "handgriff_anschrauben_besetzt": "Da hängt schon eines, das nicht mehr locker ist.",
+  "@handgriff_anschrauben_besetzt": {"description": "Ein Schild soll dorthin, wo ein anderes halb angeschraubt ist"},
+  "handgriff_anschrauben_falsch": "Falsch verbunden. Das Schild fällt wieder ab.",
+  "@handgriff_anschrauben_falsch": {"description": "Beide Schrauben sind fest, aber das Schild gehört zu einer anderen Leitung"},
+  "handgriff_anschrauben_richtig": "Das Lämpchen bleibt an.",
+  "@handgriff_anschrauben_richtig": {"description": "Beide Schrauben sind fest und das Schild ist richtig"},
+  "handgriff_papagei_auftrag": "Fang seine Wörter. Wen macht er nach?",
+  "@handgriff_papagei_auftrag": {
+    "description": "Auftrag: Ein Papagei redet mit mehreren Stimmen durcheinander"
+  },
+  "handgriff_papagei_zucker": "Er schielt nach dem Zucker. Halte ihm ein Stück hin.",
+  "@handgriff_papagei_zucker": {
+    "description": "Erste Hilfe: ein Stück Zucker aus der Schale zum Schnabel ziehen"
+  },
+  "handgriff_papagei_mehr": "Er hat noch mehr auf Lager. Noch ein Stück Zucker?",
+  "@handgriff_papagei_mehr": {
+    "description": "Vor jeder weiteren Runde: wieder Zucker geben"
+  },
+  "handgriff_papagei_fangen": "Gleiche Federn, gleiche Stimme. Fang ihren Satz der Reihe nach.",
+  "@handgriff_papagei_fangen": {
+    "description": "Während er redet: Wortfedern derselben Farbe und desselben Musters in der richtigen Reihenfolge antippen"
+  },
+  "handgriff_papagei_dinge": "Wer redet so? Nimm die Federn von der Schnur.",
+  "@handgriff_papagei_dinge": {
+    "description": "Der Satz ist fertig: jetzt die Federn dem richtigen Ding zuordnen"
+  },
+  "handgriff_papagei_wohin": "Und jetzt zu dem Ding, das zu dieser Stimme gehört.",
+  "@handgriff_papagei_wohin": {
+    "description": "Die Federn einer Stimme sind in der Hand"
+  },
+  "handgriff_papagei_frueh": "Dieselbe Stimme. Aber da fehlt noch ein Wort davor.",
+  "@handgriff_papagei_frueh": {
+    "description": "Die Feder gehört zum Satz, ist aber noch nicht an der Reihe"
+  },
+  "handgriff_papagei_eigen": "Das war er selbst. Das zählt nicht.",
+  "@handgriff_papagei_eigen": {
+    "description": "Ein Wort, das der Papagei von sich aus sagt, etwa Zucker"
+  },
+  "handgriff_papagei_falsch": "Er schüttelt den Kopf. So redet da niemand.",
+  "@handgriff_papagei_falsch": {
+    "description": "Die Stimme gehört nicht zu diesem Ding"
+  },
+  "handgriff_papagei_richtig": "Er nickt. Das ist die Stimme.",
+  "@handgriff_papagei_richtig": {
+    "description": "Die Stimme gehört zu diesem Ding"
+  },
+  "handgriff_gegenton_auftrag": "Schieb die Spuren übereinander, bis sie sich auslöschen.",
+  "@handgriff_gegenton_auftrag": {"description": "Auftrag: eine Tonspur unter die Erinnerung schieben, gleiche Geräusche heben sich auf"},
+  "handgriff_gegenton_oben": "WAS DU GEHÖRT HAST",
+  "@handgriff_gegenton_oben": {"description": "Beschriftung der oberen Tonspur"},
+  "handgriff_gegenton_unten": "WAS AUS DER BOX KAM",
+  "@handgriff_gegenton_unten": {"description": "Beschriftung der unteren Tonspur, die man verschiebt, und Überschrift der Liste am Ende"},
+  "handgriff_gegenton_uebrig": "WAS ÜBRIG BLEIBT",
+  "@handgriff_gegenton_uebrig": {"description": "Beschriftung der dritten Linie: Erinnerung minus Tonspur"},
+  "handgriff_gegenton_echt": "WIRKLICH PASSIERT",
+  "@handgriff_gegenton_echt": {"description": "Überschrift der Liste am Ende: Geräusche, die nicht vom Band kamen"},
+  "handgriff_gegenton_hilfe": "Schieb die blaue Spur, bis sie zur goldenen passt.",
+  "@handgriff_gegenton_hilfe": {"description": "Erste Hilfe beim Übereinanderschieben"},
+  "handgriff_gegenton_laut": "Der Ort stimmt. Jetzt noch die Lautstärke.",
+  "@handgriff_gegenton_laut": {"description": "Die Spur liegt richtig, nun fehlt noch der Lautstärkeregler"},
+  "handgriff_gegenton_sitzt": "Alles andere ist weg. Tipp an, was übrig bleibt.",
+  "@handgriff_gegenton_sitzt": {"description": "Beide Spuren heben sich auf, nun die übrigen Geräusche antippen"},
+  "handgriff_gegenton_erst": "Da geht noch zu viel durcheinander.",
+  "@handgriff_gegenton_erst": {"description": "Auf die dritte Linie getippt, bevor die Spuren übereinanderliegen"},
+  "handgriff_gegenton_band": "Das war nicht echt. Es ist schon weg.",
+  "@handgriff_gegenton_band": {"description": "Etwas angetippt, das sich ausgelöscht hat"},
+  "handgriff_planrolle_auftrag": "Steck jeden Plan in seine Röhre.",
+  "@handgriff_planrolle_auftrag": {"description": "Auftrag: zusammengerollte Baupläne ansehen und in die beschriftete Röhre stecken"},
+  "handgriff_planrolle_hilfe": "Tipp eine Rolle an.",
+  "@handgriff_planrolle_hilfe": {"description": "Erste Hilfe: eine der zusammengerollten Zeichnungen antippen"},
+  "handgriff_planrolle_zieh": "Zieh die Rolle nach rechts auf.",
+  "@handgriff_planrolle_zieh": {"description": "Zweite Hilfe: das Blatt auf dem Tisch aufziehen"},
+  "handgriff_planrolle_beschwere": "Beschwer die Ecken, sonst rollt es sich wieder zu.",
+  "@handgriff_planrolle_beschwere": {"description": "Dritte Hilfe: Gegenstände auf die Ecken des Blatts legen"},
+  "handgriff_planrolle_rohr": "Und jetzt in die richtige Röhre damit.",
+  "@handgriff_planrolle_rohr": {"description": "Vierte Hilfe: die passende Röhre antippen"},
+  "handgriff_planrolle_rutscht": "Eins allein hält das nicht.",
+  "@handgriff_planrolle_rutscht": {"description": "Ein einzelnes Gewicht ist abgerutscht, das Blatt rollt sich zu"},
+  "handgriff_planrolle_voll": "Da steckt schon etwas drin.",
+  "@handgriff_planrolle_voll": {"description": "Diese Röhre ist nicht frei"},
+  "handgriff_planrolle_erst": "Leg zuerst einen Plan auf den Tisch.",
+  "@handgriff_planrolle_erst": {"description": "Eine Röhre angetippt, obwohl kein Plan auf dem Tisch liegt"},
+  "handgriff_planrolle_falsch1": "Einer steckt noch falsch.",
+  "@handgriff_planrolle_falsch1": {"description": "Alle Pläne stecken, einer davon in der falschen Röhre"},
+  "handgriff_planrolle_falsch2": "Zwei stecken noch falsch.",
+  "@handgriff_planrolle_falsch2": {"description": "Alle Pläne stecken, zwei davon in der falschen Röhre"},
+  "handgriff_planrolle_falschmehr": "Da stecken noch einige falsch.",
+  "@handgriff_planrolle_falschmehr": {"description": "Alle Pläne stecken, mehr als zwei davon in der falschen Röhre"},
   "handgriff_klappbuch_auftrag": "Blättere, bis alles an der Figur stimmt.",
   "@handgriff_klappbuch_auftrag": {
     "description": "Auftrag: ein Klappbuch mit drei Streifen, Gesicht, Kostüm, Beine"
@@ -17927,50 +18115,6 @@
   "handgriff_klappbuch_keins": "Hier passt noch gar nichts zusammen. Lustig ist es trotzdem.",
   "@handgriff_klappbuch_keins": {
     "description": "Falsche Mischung, kein Streifen passt zum anderen"
-  },
-  "handgriff_planrolle_auftrag": "Steck jeden Plan in seine Röhre.",
-  "@handgriff_planrolle_auftrag": {
-    "description": "Auftrag: zusammengerollte Baupläne ansehen und in die beschriftete Röhre stecken"
-  },
-  "handgriff_planrolle_hilfe": "Tipp eine Rolle an.",
-  "@handgriff_planrolle_hilfe": {
-    "description": "Erste Hilfe: eine der zusammengerollten Zeichnungen antippen"
-  },
-  "handgriff_planrolle_zieh": "Zieh die Rolle nach rechts auf.",
-  "@handgriff_planrolle_zieh": {
-    "description": "Zweite Hilfe: das Blatt auf dem Tisch aufziehen"
-  },
-  "handgriff_planrolle_beschwere": "Beschwer die Ecken, sonst rollt es sich wieder zu.",
-  "@handgriff_planrolle_beschwere": {
-    "description": "Dritte Hilfe: Gegenstände auf die Ecken des Blatts legen"
-  },
-  "handgriff_planrolle_rohr": "Und jetzt in die richtige Röhre damit.",
-  "@handgriff_planrolle_rohr": {
-    "description": "Vierte Hilfe: die passende Röhre antippen"
-  },
-  "handgriff_planrolle_rutscht": "Eins allein hält das nicht.",
-  "@handgriff_planrolle_rutscht": {
-    "description": "Ein einzelnes Gewicht ist abgerutscht, das Blatt rollt sich zu"
-  },
-  "handgriff_planrolle_voll": "Da steckt schon etwas drin.",
-  "@handgriff_planrolle_voll": {
-    "description": "Diese Röhre ist nicht frei"
-  },
-  "handgriff_planrolle_erst": "Leg zuerst einen Plan auf den Tisch.",
-  "@handgriff_planrolle_erst": {
-    "description": "Eine Röhre angetippt, obwohl kein Plan auf dem Tisch liegt"
-  },
-  "handgriff_planrolle_falsch1": "Einer steckt noch falsch.",
-  "@handgriff_planrolle_falsch1": {
-    "description": "Alle Pläne stecken, einer davon in der falschen Röhre"
-  },
-  "handgriff_planrolle_falsch2": "Zwei stecken noch falsch.",
-  "@handgriff_planrolle_falsch2": {
-    "description": "Alle Pläne stecken, zwei davon in der falschen Röhre"
-  },
-  "handgriff_planrolle_falschmehr": "Da stecken noch einige falsch.",
-  "@handgriff_planrolle_falschmehr": {
-    "description": "Alle Pläne stecken, mehr als zwei davon in der falschen Röhre"
   },
   "ankunft_ziehen_maus": "Zieh mit gedrückter Maustaste in Richtung {pfeil}, oder halte {pfeil} gedrückt.",
   "ankunft_ziehen_finger": "Zieh mit dem Finger in Richtung {pfeil}.",
@@ -18039,138 +18183,6 @@
   "ankunft_n9_fuehlen": "Nachfühlen",
   "ankunft_n9_zaehlen": "Schritte zählen",
   "ankunft_n9_niesen": "Niesen",
-  "handgriff_fleckenprobe_auftrag": "Mach denselben Fleck noch einmal.",
-  "@handgriff_fleckenprobe_auftrag": {
-    "description": "Auftrag: einen gefundenen Fleck mit dem richtigen Zeug und auf die richtige Art nachmachen"
-  },
-  "handgriff_fleckenprobe_probe": "DEINE PROBE",
-  "@handgriff_fleckenprobe_probe": {
-    "description": "Schildchen auf dem eigenen Stück Stoff"
-  },
-  "handgriff_fleckenprobe_hilfe": "Nimm dir etwas aus dem Regal.",
-  "@handgriff_fleckenprobe_hilfe": {
-    "description": "Erste Hilfe: eines der Dinge antippen, mit denen man Flecken macht"
-  },
-  "handgriff_fleckenprobe_wie": "Tippen tropft. Wischen reibt ein. Festhalten drückt auf.",
-  "@handgriff_fleckenprobe_wie": {
-    "description": "Die drei Arten, einen Fleck zu machen"
-  },
-  "handgriff_fleckenprobe_mehr": "Noch zu wenig. Da geht mehr.",
-  "@handgriff_fleckenprobe_mehr": {
-    "description": "Auf dem eigenen Stoff ist noch zu wenig, um etwas zu erkennen"
-  },
-  "handgriff_fleckenprobe_stoff": "Die Art stimmt. Das Zeug ist falsch.",
-  "@handgriff_fleckenprobe_stoff": {
-    "description": "Verglichen: richtig getropft oder gerieben, aber mit dem falschen Mittel"
-  },
-  "handgriff_fleckenprobe_art": "Das Zeug stimmt. Aber so kam es nicht dahin.",
-  "@handgriff_fleckenprobe_art": {
-    "description": "Verglichen: richtiges Mittel, aber auf die falsche Art"
-  },
-  "handgriff_fleckenprobe_beides": "Nein. Falsches Zeug, falsche Art.",
-  "@handgriff_fleckenprobe_beides": {
-    "description": "Verglichen: Mittel und Art sind falsch"
-  },
-  "handgriff_fleckenprobe_noch": "So weit richtig. Aber da ist noch etwas.",
-  "@handgriff_fleckenprobe_noch": {
-    "description": "Verglichen: Dieser Teil stimmt, der Fleck hat aber noch einen zweiten"
-  },
-  "handgriff_fleckenprobe_passt": "Genau so sieht er aus.",
-  "@handgriff_fleckenprobe_passt": {
-    "description": "Verglichen: Der eigene Fleck ist wie der gefundene"
-  },
-  "handgriff_fleckenprobe_getropft": "getropft",
-  "@handgriff_fleckenprobe_getropft": {
-    "description": "So kam es auf den Stoff, steht hinter dem Namen des Mittels"
-  },
-  "handgriff_fleckenprobe_gerieben": "eingerieben",
-  "@handgriff_fleckenprobe_gerieben": {
-    "description": "So kam es auf den Stoff, steht hinter dem Namen des Mittels"
-  },
-  "handgriff_fleckenprobe_gedrueckt": "aufgedrückt",
-  "@handgriff_fleckenprobe_gedrueckt": {
-    "description": "So kam es auf den Stoff, steht hinter dem Namen des Mittels"
-  },
-  "handgriff_papagei_auftrag": "Fang seine Wörter. Wen macht er nach?",
-  "@handgriff_papagei_auftrag": {
-    "description": "Auftrag: Ein Papagei redet mit mehreren Stimmen durcheinander"
-  },
-  "handgriff_papagei_zucker": "Er schielt nach dem Zucker. Halte ihm ein Stück hin.",
-  "@handgriff_papagei_zucker": {
-    "description": "Erste Hilfe: ein Stück Zucker aus der Schale zum Schnabel ziehen"
-  },
-  "handgriff_papagei_mehr": "Er hat noch mehr auf Lager. Noch ein Stück Zucker?",
-  "@handgriff_papagei_mehr": {
-    "description": "Vor jeder weiteren Runde: wieder Zucker geben"
-  },
-  "handgriff_papagei_fangen": "Gleiche Federn, gleiche Stimme. Fang ihren Satz der Reihe nach.",
-  "@handgriff_papagei_fangen": {
-    "description": "Während er redet: Wortfedern derselben Farbe und desselben Musters in der richtigen Reihenfolge antippen"
-  },
-  "handgriff_papagei_dinge": "Wer redet so? Nimm die Federn von der Schnur.",
-  "@handgriff_papagei_dinge": {
-    "description": "Der Satz ist fertig: jetzt die Federn dem richtigen Ding zuordnen"
-  },
-  "handgriff_papagei_wohin": "Und jetzt zu dem Ding, das zu dieser Stimme gehört.",
-  "@handgriff_papagei_wohin": {
-    "description": "Die Federn einer Stimme sind in der Hand"
-  },
-  "handgriff_papagei_frueh": "Dieselbe Stimme. Aber da fehlt noch ein Wort davor.",
-  "@handgriff_papagei_frueh": {
-    "description": "Die Feder gehört zum Satz, ist aber noch nicht an der Reihe"
-  },
-  "handgriff_papagei_eigen": "Das war er selbst. Das zählt nicht.",
-  "@handgriff_papagei_eigen": {
-    "description": "Ein Wort, das der Papagei von sich aus sagt, etwa Zucker"
-  },
-  "handgriff_papagei_falsch": "Er schüttelt den Kopf. So redet da niemand.",
-  "@handgriff_papagei_falsch": {
-    "description": "Die Stimme gehört nicht zu diesem Ding"
-  },
-  "handgriff_papagei_richtig": "Er nickt. Das ist die Stimme.",
-  "@handgriff_papagei_richtig": {
-    "description": "Die Stimme gehört zu diesem Ding"
-  },
-  "handgriff_gegenton_auftrag": "Schieb die Spuren übereinander, bis sie sich auslöschen.",
-  "@handgriff_gegenton_auftrag": {
-    "description": "Auftrag: eine Tonspur unter die Erinnerung schieben, gleiche Geräusche heben sich auf"
-  },
-  "handgriff_gegenton_oben": "WAS DU GEHÖRT HAST",
-  "@handgriff_gegenton_oben": {
-    "description": "Beschriftung der oberen Tonspur"
-  },
-  "handgriff_gegenton_unten": "WAS AUS DER BOX KAM",
-  "@handgriff_gegenton_unten": {
-    "description": "Beschriftung der unteren Tonspur, die man verschiebt, und Überschrift der Liste am Ende"
-  },
-  "handgriff_gegenton_uebrig": "WAS ÜBRIG BLEIBT",
-  "@handgriff_gegenton_uebrig": {
-    "description": "Beschriftung der dritten Linie: Erinnerung minus Tonspur"
-  },
-  "handgriff_gegenton_echt": "WIRKLICH PASSIERT",
-  "@handgriff_gegenton_echt": {
-    "description": "Überschrift der Liste am Ende: Geräusche, die nicht vom Band kamen"
-  },
-  "handgriff_gegenton_hilfe": "Schieb die blaue Spur, bis sie zur goldenen passt.",
-  "@handgriff_gegenton_hilfe": {
-    "description": "Erste Hilfe beim Übereinanderschieben"
-  },
-  "handgriff_gegenton_laut": "Der Ort stimmt. Jetzt noch die Lautstärke.",
-  "@handgriff_gegenton_laut": {
-    "description": "Die Spur liegt richtig, nun fehlt noch der Lautstärkeregler"
-  },
-  "handgriff_gegenton_sitzt": "Alles andere ist weg. Tipp an, was übrig bleibt.",
-  "@handgriff_gegenton_sitzt": {
-    "description": "Beide Spuren heben sich auf, nun die übrigen Geräusche antippen"
-  },
-  "handgriff_gegenton_erst": "Da geht noch zu viel durcheinander.",
-  "@handgriff_gegenton_erst": {
-    "description": "Auf die dritte Linie getippt, bevor die Spuren übereinanderliegen"
-  },
-  "handgriff_gegenton_band": "Das war nicht echt. Es ist schon weg.",
-  "@handgriff_gegenton_band": {
-    "description": "Etwas angetippt, das sich ausgelöscht hat"
-  },
   "ankunft_s2_atmen": "Durch die Nase atmen",
   "ankunft_s2_reden": "Weiter zuhören",
   "ankunft_s2_anbieten": "Kaffee hinüberschieben",
@@ -18378,6 +18390,121 @@
   "ein_marke": "Zu zweit, bis zu viert oder allein mit Oma",
   "ein_plakat_stand": "{n, plural, =1{Ein Ding ist zurück} other{{n} von zwölf Dingen sind zurück}}",
   "@ein_plakat_stand": {"placeholders": {"n": {"type": "int"}}},
+  "ankunft_af2_klopfen": "Klopfen",
+  "ankunft_af2_wiese": "Hinübergehen",
+  "ankunft_af2_quietsch": "quietsch",
+  "ankunft_af2_lauschen": "Mitlauschen",
+  "ankunft_af2_abreissen": "Jahre abreißen",
+  "ankunft_af2_warte": "Warteliste",
+  "ankunft_af2_umdrehen": "Umdrehen",
+  "ankunft_af3_tippen": "Darauf tippen",
+  "ankunft_af3_wischen": "Tinte verwischen",
+  "ankunft_af3_fragen": "Liste durchgehen",
+  "ankunft_af3_nicken": "Höflich nicken",
+  "ankunft_af3_zaehlen": "Stühle zählen",
+  "ankunft_af4_zudrehen": "Hahn zudrehen",
+  "ankunft_af4_lampen": "Lampen anknipsen",
+  "ankunft_af4_hand": "Hand halten",
+  "ankunft_af4_nachsehen": "Hinterhersehen",
+  "ankunft_af5_dazu": "Dazusetzen",
+  "ankunft_af5_wie": "Wie bitte?",
+  "ankunft_af5_vergleichen": "Vergleichen",
+  "ankunft_af5_stift": "Stift annehmen",
+  "ankunft_af5_schreiben": "Aufschreiben",
+  "ankunft_af6_horchen": "Hinhören",
+  "ankunft_af6_blaettern": "Blättern",
+  "ankunft_af6_pfeifen": "Unschuldig pfeifen",
+  "ankunft_af6_standhalten": "Dem Blick standhalten",
+  "ankunft_af6_nebeneinander": "Nebeneinanderlegen",
+  "ankunft_af7_spatzen": "Spatzen zusehen",
+  "ankunft_af7_butter": "Butter weiterreichen",
+  "ankunft_af7_folgen": "Ihrem Blick folgen",
+  "ankunft_af7_blatt": "Ein Blatt anheben",
+  "ankunft_af8_hinaus": "Hinausfahren",
+  "ankunft_af8_lupe": "Lupe darüberführen",
+  "ankunft_af8_kante": "Am Rand entlang",
+  "ankunft_af8_weg": "Hineingehen",
+  "ankunft_af9_erinnern": "Den Weg wissen",
+  "ankunft_af9_damals": "Zurückdenken",
+  "ankunft_af9_leeren": "In die Tasche greifen",
+  "ankunft_af9_zuknoepfen": "Zuknöpfen",
+  "ankunft_sg2_festhalten": "Festhalten",
+  "ankunft_sg2_auge": "Ein Auge öffnen",
+  "ankunft_sg2_loslassen": "Einen Finger lösen",
+  "ankunft_sg2_horchen": "Hinhören",
+  "ankunft_sg2_aufstehen": "Aufstehen",
+  "ankunft_sg3_schnuppern": "Schnuppern",
+  "ankunft_sg3_wind": "Nase in den Wind",
+  "ankunft_sg3_lampe": "Lampe hochdrehen",
+  "ankunft_sg3_schliessen": "Eins und eins",
+  "ankunft_sg4_zwinkern": "Zurückzwinkern",
+  "ankunft_sg4_aufheben": "Knopf für Knopf aufheben",
+  "ankunft_sg4_deckel": "Deckel zudrücken",
+  "ankunft_sg4_mithelfen": "Mit anpacken",
+  "ankunft_sg5_nachsehen": "Hassan nachsehen",
+  "ankunft_sg5_glas": "Glas hinhalten",
+  "ankunft_sg5_essen": "Erst mal essen",
+  "ankunft_sg5_umdrehen": "Umdrehen",
+  "ankunft_sg6_starren": "Zurückstarren",
+  "ankunft_sg6_abgehen": "Brot für Brot ansehen",
+  "ankunft_sg6_wind": "Dem Wind folgen",
+  "ankunft_sg6_nase": "Auch schnuppern",
+  "ankunft_sg7_auslaufen": "Auslaufen lassen",
+  "ankunft_sg7_abziehen": "Einen Streifen abziehen",
+  "ankunft_sg7_zusehen": "Clara zusehen",
+  "ankunft_sg7_erinnern": "Zurückdenken",
+  "ankunft_sg8_aufschlagen": "Aufschlagen",
+  "ankunft_sg8_unterstreichen": "Unterstreichen",
+  "ankunft_sg8_anzuenden": "Lampe anzünden",
+  "ankunft_sg8_weiterlesen": "Weiterlesen",
+  "ankunft_sg9_reiten": "Weiterreiten",
+  "ankunft_sg9_summen": "Mitsummen",
+  "ankunft_sg9_nicken": "Nicken",
+  "ankunft_sg9_festhalten": "Den Brief festhalten",
+  "ankunft_sg9_tragen": "Weitertragen",
+  "ankunft_zb2_aufziehen": "Das Tor aufziehen",
+  "ankunft_zb2_einrasten": "Einrasten lassen",
+  "ankunft_zb2_nachsehen": "Ihm nachsehen",
+  "ankunft_zb2_winken": "Zurückwinken",
+  "ankunft_zb3_tassen": "Tasse abstellen",
+  "ankunft_zb3_plaudern": "Weiterplaudern",
+  "ankunft_zb3_licht": "Ins Licht halten",
+  "ankunft_zb3_weitergehen": "Zur nächsten Tür",
+  "ankunft_zb3_verzeihung": "Verzeihung, Herr Igel.",
+  "ankunft_zb4_laeuten": "Leise läuten",
+  "ankunft_zb4_ding": "ding",
+  "ankunft_zb4_ansehen": "Zurücksehen",
+  "ankunft_zb4_vorstellen": "Sich das vorstellen",
+  "ankunft_zb4_ausstrecken": "Die Hand ausstrecken",
+  "ankunft_zb5_runde": "Die Runde anfangen",
+  "ankunft_zb5_hinaussehen": "Hinaussehen",
+  "ankunft_zb5_anzuenden": "Laterne anzünden",
+  "ankunft_zb5_mitgehen": "Mitgehen",
+  "ankunft_zb6_warten": "Warten",
+  "ankunft_zb6_eintauchen": "Feder eintauchen",
+  "ankunft_zb6_hinhoeren": "Genauer hinhören",
+  "ankunft_zb6_tick": "tick",
+  "ankunft_zb6_tack": "tack",
+  "ankunft_zb6_abwarten": "Ihn denken lassen",
+  "ankunft_zb7_pst": "Psst",
+  "ankunft_zb7_pssst": "psst",
+  "ankunft_zb7_waermen": "Warm werden lassen",
+  "ankunft_zb7_anheben": "Die Ecke anheben",
+  "ankunft_zb8_zaehlen": "Zählen",
+  "ankunft_zb8_nachschenken": "Nachschenken",
+  "ankunft_zb8_licht": "Kerzen anzünden",
+  "ankunft_zb8_bleiben": "Die bleiben.",
+  "ankunft_zb8_nocheine": "Gäbe es noch eine?",
+  "ankunft_zb9_aufmachen": "Aufmachen",
+  "ankunft_zb9_telegramm": "TELEGRAMM",
+  "ankunft_zb9_weiterlesen": "Weiterlesen",
+  "ankunft_zb9_postamt": "POSTAMT",
+  "ankunft_zb9_extra": "Kostet das extra?",
+  "ankunft_zb9_antwort": "Eine Antwort suchen",
+  "ankunft_zb9_also": "Also …",
+  "ankunft_zb9_nun": "Nun ja …",
+  "ankunft_zb9_tja": "Tja …",
+  "ankunft_zb9_hinsehen": "Hinsehen",
   "haende_titel": "Vier Hände",
   "haende_spaeter": "Später",
   "haende_neu": "{ding}. Dafür braucht es vier Hände.",

@@ -413,7 +413,7 @@ Das runde Kinn, die hohe Stirn. Ganz unten, klein wie ein Fingernagel, ist eine 
 = On the back
 Ein Stück sehr altes Papier, braune Tinte, englisch: „Keeper chooses the next“. Die Hüterin wählt die Nächste. Und dann ist es zu Ende.
 = A piece of very old paper, brown ink: “Keeper chooses the next”. And there it stops.
-+fund zacken was=kratzer x=52 y=74 gross=0.7 sicht=lupe
++fund zacken was=zacken x=52 y=74 gross=0.7 sicht=lupe
 # Unter dem Ärmel
 = Below the sleeve
 Der winzige Zacken. Du musst nicht einmal mehr danach suchen. Der Blick geht von allein hin.

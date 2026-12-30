@@ -2810,6 +2810,7 @@
     "verhoer:v_tisch8"
    ],
    "titel": "Er wartet im Flur",
+   "zu": "im_flur",
    "personen": {
     "kaspar": "im_flur"
    }
@@ -2840,6 +2841,10 @@
     "raetsel:r_kakao"
    ],
    "titel": "„Ist hier noch frei?“",
+   "zu": [
+    29.5,
+    14.5
+   ],
    "personen": {
     "eugenie": [
      23.5,

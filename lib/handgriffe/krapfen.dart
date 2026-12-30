@@ -78,6 +78,9 @@ class _KrapfenEssenState extends HandgriffZustand<KrapfenEssen> {
   }
 
   @override
+  Object? dingBei(Offset p) => _bei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   LookDef get _look {
@@ -320,7 +323,7 @@ class _Maler extends CustomPainter {
     if (s.glimmt case final i?) maleTippRing(c, p.platz(i), t, r: p.klein * 0.7);
     if (!z._begonnen) maleTippRing(c, p.platz(z._erster), t, r: p.klein * 0.7);
     if (s.scharf case final u?) Krapfenmaler.scharf(c, p.g, u);
-    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

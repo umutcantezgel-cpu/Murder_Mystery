@@ -25,7 +25,7 @@ class AnkunftDerFalsche extends Ankunftsbild {
       if (n == 20) Klang.instanz.spiele('tisch_glocke', varianten: 1, laut: 0.4);
     })),
     Augenblick(zeile: 1, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sk5_stuhl, Icons.chair_alt_outlined, mal: 4, ab: 0.8, pause: 0.55, klang: (_) => Klang.instanz.spiele('regung_stuhl', varianten: 2, laut: 0.6))),
-    Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_sk5_aushalten, Icons.hourglass_bottom_rounded, dauer: 5, ab: 0.8, klang: (n) {
+    Augenblick(zeile: 2, nach: 2.6, schnitt: true, klang: () => Klang.instanz.einmal('szene_ollisteht', laut: 0.9), tat: Tat.halten((l) => l.ankunft_sk5_aushalten, Icons.hourglass_bottom_rounded, dauer: 5, ab: 0.8, klang: (n) {
       if (n % 5 == 2) Klang.instanz.spiele('ticken', varianten: 2, laut: 0.3);
       if (n == 11) Klang.instanz.spiele('eigen_raeusper', varianten: 1, laut: 0.3);
     })),

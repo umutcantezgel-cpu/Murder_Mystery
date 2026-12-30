@@ -146,6 +146,8 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_dampfersaal': atmoDampfersaal,
   'atmo_dampfersturm': () => atmoDampfersaal(sturm: true),
   'atmo_dampfernebel': () => atmoDampfersaal(nebel: true),
+  'atmo_omakueche': atmoOmakueche,
+  'atmo_schlafhaus': atmoSchlafhaus,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.

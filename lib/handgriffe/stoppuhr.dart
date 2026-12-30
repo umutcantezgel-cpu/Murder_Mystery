@@ -63,6 +63,9 @@ class _StoppuhrState extends HandgriffZustand<Stoppuhr> {
   }
 
   @override
+  Object? dingBei(Offset p) => _bei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -325,7 +328,7 @@ class _Maler extends CustomPainter {
     }
     if (s.glimmt case final id?) maleTippRing(c, p.ort[s.werk(id).art]!.center, t, r: 8 * p.k);
     if (!z._begonnen) maleTippRing(c, p.ort[s.werke.first.art]!.center, t, r: 10 * p.k);
-    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

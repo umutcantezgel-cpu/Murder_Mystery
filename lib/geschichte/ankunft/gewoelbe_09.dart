@@ -31,7 +31,7 @@ class AnkunftInOrdnung extends Ankunftsbild {
     })),
     Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_gw9_kabel, Icons.phone_in_talk_outlined, dauer: 5.4, ab: 1.2, klang: (n) {
       if (n < 17 && n % 4 == 1) Klang.instanz.spiele('morse_kurz', varianten: 1, laut: 0.25, tonhoehe: 1 + 0.02 * n);
-      if (n == 19) Klang.instanz.spiele('bandtaste', varianten: 1, laut: 0.6);
+      if (n == 19) Klang.instanz.einmal('szene_anrufbeantworter', laut: 0.8);
     })),
     Augenblick(zeile: 3, nach: 2.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_gw9_melden, Icons.back_hand_outlined, mal: 2, ab: 2, pause: 1.2, klang: (n) => Klang.instanz.spiele(n == 1 ? 'regung_stoff' : 'pass_kartoffel', varianten: 1, laut: 0.7))),
   ];

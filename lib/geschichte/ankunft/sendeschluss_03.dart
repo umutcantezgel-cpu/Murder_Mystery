@@ -23,16 +23,15 @@ class AnkunftSechsStriche extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 1.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s3_strich, Icons.edit_outlined, mal: 6, ab: 0.8, pause: 0.32, klang: (_) => Klang.instanz.spiele('stift', varianten: 3, laut: 0.7))),
-    Augenblick(zeile: 1, nach: 2, schnitt: true, tat: Tat.halten((l) => l.ankunft_s3_hoeren, Icons.hearing_rounded, dauer: 4.8, ab: 1.6, klang: (n) {
-      if (n % 6 == 3) Klang.instanz.spiele('schritt_holz', varianten: 5, laut: 0.35 + 0.012 * n);
-    })),
+    Augenblick(zeile: 0, nach: 1.6, schnitt: true, klang: () => Klang.instanz.einmal('szene_heizluefter', laut: 0.8), tat: Tat.tippen((l) => l.ankunft_s3_strich, Icons.edit_outlined, mal: 6, ab: 0.8, pause: 0.32, klang: (_) => Klang.instanz.spiele('stift', varianten: 3, laut: 0.7))),
+    Augenblick(zeile: 1, nach: 2, schnitt: true, klang: () => Klang.instanz.einmal('szene_sechsschritte', laut: 0.9, nach: const Duration(milliseconds: 1500)), tat: Tat.halten((l) => l.ankunft_s3_hoeren, Icons.hearing_rounded, dauer: 4.8, ab: 1.6)),
     Augenblick(zeile: 2, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s3_wuenschen, Icons.cloud_outlined, mal: 3, ab: 0.8, pause: 0.8, klang: (n) {
       const was = ['bandtaste', 'ding_tasse', 'regung_geschirr'];
       Klang.instanz.spiele(was[n - 1], varianten: 2, laut: 0.6);
     })),
     Augenblick(zeile: 3, nach: 2.4, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_s3_schrank, Icons.door_sliding_outlined, dauer: 1.6, weg: 0.45, ab: 1, klang: (n) {
       if (n == 6) Klang.instanz.spiele('tuer_quietsch', varianten: 2, laut: 0.5);
+      if (n == 14) Klang.instanz.einmal('szene_tellerlos', laut: 0.9);
     })),
   ];
 

@@ -24,12 +24,16 @@ class AnkunftBrueckenstrasse extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 1.6, tat: Tat.treffen((l) => l.ankunft_s9_tropfen, Icons.water_drop_outlined, mal: 3, takt: 1.5, klang: (_) => Klang.instanz.spiele('hand_platsch', varianten: 2, laut: 0.35))),
-    Augenblick(zeile: 1, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s9_antworten, Icons.beach_access_rounded, mal: 1, ab: 4.4, klang: (_) => Klang.instanz.spiele('hand_blatt', varianten: 3, laut: 0.5))),
+    Augenblick(zeile: 0, nach: 1.6, klang: () => Klang.instanz.einmal('szene_tautropft', laut: 0.9), tat: Tat.treffen((l) => l.ankunft_s9_tropfen, Icons.water_drop_outlined, mal: 3, takt: 1.5, klang: (_) => Klang.instanz.spiele('hand_platsch', varianten: 2, laut: 0.35))),
+    Augenblick(zeile: 1, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s9_antworten, Icons.beach_access_rounded, mal: 1, ab: 4.4, klang: (_) {
+      Klang.instanz.spiele('hand_blatt', varianten: 3, laut: 0.5);
+      Klang.instanz.einmal('szene_urlaubsstempel', laut: 0.9, nach: const Duration(milliseconds: 300));
+    })),
     Augenblick(zeile: 2, nach: 2, schnitt: true, tat: Tat.halten((l) => l.ankunft_s9_gehen, Icons.directions_walk_rounded, dauer: 7, ab: 0.6, klang: (n) {
       if (n % 6 == 3) Klang.instanz.spiele('gang_leder', varianten: 4, laut: 0.35);
+      if (n == 10) Klang.instanz.einmal('szene_ausschnittbuero', laut: 0.8);
     })),
-    Augenblick(zeile: 3, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s9_klingeln, Icons.notifications_none_rounded, mal: 1, ab: 1.4, klang: (_) => Klang.instanz.spiele('tisch_glocke', varianten: 1, laut: 0.6))),
+    Augenblick(zeile: 3, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s9_klingeln, Icons.notifications_none_rounded, mal: 1, ab: 1.4, klang: (_) => Klang.instanz.einmal('szene_gefaengnisglocke', laut: 0.9))),
   ];
 
   late final _du = Fussgaenger(look, karton: false);

@@ -249,6 +249,7 @@ class _GeboteState extends AufgabeZustand<Gebote> {
       onZurueck: onZurueck,
       onTipp: ende || g == null ? null : tipp,
       onTaste: _taste,
+      tasten: HandgriffTaste.waehlen(l),
       meldung: meldung ?? (ende ? null : l.handgriff_gebote_hilfe),
       szene: LayoutBuilder(
         builder: (context, box) {

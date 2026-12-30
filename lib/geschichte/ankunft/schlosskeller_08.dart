@@ -19,9 +19,7 @@ class AnkunftEtwasFehlt extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 2.6, tat: Tat.halten((l) => l.ankunft_sk8_zuhoeren, Icons.hearing_rounded, dauer: 5, ab: 0.6, klang: (n) {
-      if (n % 3 == 1) Klang.instanz.spiele('schritt_kies', varianten: 4, laut: 0.25 + 0.03 * math.min(n, 20 - n), spuerbar: false);
-    })),
+    Augenblick(zeile: 0, nach: 2.6, klang: () => Klang.instanz.einmal('szene_streuwagen', laut: 0.9), tat: Tat.halten((l) => l.ankunft_sk8_zuhoeren, Icons.hearing_rounded, dauer: 5, ab: 0.6)),
     Augenblick(zeile: 1, nach: 2, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_sk8_bericht, Icons.description_outlined, richtung: AxisDirection.up, dauer: 2, weg: 0.45, ab: 0.6, klang: (n) {
       if (n == 4) Klang.instanz.spiele('zettel', varianten: 3, laut: 0.6);
     })),

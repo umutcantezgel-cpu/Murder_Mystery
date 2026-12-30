@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/game/game_view.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/game/ortslager.dart';
+import 'package:mordakte/game/scene/static_scene.dart';
 import 'package:mordakte/session/game_session.dart';
 import 'package:mordakte/stil/schonung.dart';
 import 'package:mordakte/stil/stil.dart';
@@ -56,6 +57,61 @@ void main() {
       }
     });
   }
+
+  for (final browser in [false, true]) {
+    testWidgets('Eine Aufgabe über dem Kapitel leiht sich dessen Haus${browser ? ' (Browser)' : ''}', (t) async {
+      Schonung.an = browser;
+      addTearDown(() => Schonung.an = false);
+      final daten = klassenDaten('ravensmoor');
+      final kapitel = ProbeSzene(daten), aufgabe = ProbeSzene(daten);
+      final oben = MordakteGame(session: aufgabe)..darfLeihen = true;
+      Future<void> zeige({required bool mitKapitel, required bool mitAufgabe}) async {
+        await t.pumpWidget(
+          MaterialApp(
+            theme: buildMordakteTheme(akte: AkteStil.fuer('ravensmoor')),
+            home: Stack(
+              children: [
+                if (mitKapitel) GameView(key: const Key('kapitel'), session: kapitel, verdeckt: mitAufgabe),
+                if (mitAufgabe) GameWidget(key: const Key('aufgabe'), game: oben),
+              ],
+            ),
+          ),
+        );
+        for (var i = 0; i < 40; i++) {
+          await t.pump(const Duration(milliseconds: 17));
+        }
+      }
+
+      await zeige(mitKapitel: true, mitAufgabe: false);
+      final unten = t.widget<GameWidget<MordakteGame>>(find.byType(GameWidget<MordakteGame>)).game!, haus = unten.ort;
+      await zeige(mitKapitel: true, mitAufgabe: true);
+      expect(oben.szenenGebacken, 0);
+      expect(oben.ort, same(haus));
+      expect(oben.ort, isNotNull);
+
+      // Zurück im Kapitel gehört ihm sein Haus wieder, mit seinen eigenen Türen.
+      oben.dispose();
+      await zeige(mitKapitel: true, mitAufgabe: false);
+      expect(unten.ort, same(haus));
+      expect(haus!.fremdeTueren, isFalse);
+      expect(unten.szenenGebacken, 1);
+      expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox());
+      kapitel.dispose();
+      aufgabe.dispose();
+    });
+  }
+
+  testWidgets('Wer sich ein Haus geliehen hat, behält es, auch wenn die Seite darunter schon fort ist', (t) async {
+    final s = klassenDaten('ravensmoor').szenario, ort = Ortslager.nimm(s, 2, () => StaticScene.build(s));
+    expect(Ortslager.leihe(s, 1), isNull, reason: 'die Schärfe passt nicht');
+    expect(Ortslager.leihe(s, 2), same(ort));
+    Ortslager.gib(ort);
+    expect(Ortslager.leihe(s, 2), isNull, reason: 'die Seite darunter ist fort');
+    expect(ort.drawables.first.picture!.debugDisposed, isFalse);
+    Ortslager.bringe(ort);
+    expect(ort.drawables.first.picture!.debugDisposed, isTrue);
+  });
 
   testWidgets('Im Browser gelten auch die fertigen Stücke des Bildes auf der nächsten Seite weiter', (t) async {
     Schonung.an = true;

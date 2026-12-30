@@ -24,11 +24,13 @@ class AnkunftBitteLeise extends Ankunftsbild {
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 1.4, tat: Tat.halten((l) => l.ankunft_s2_atmen, Icons.air_rounded, dauer: 4, ab: 0.8)),
-    Augenblick(zeile: 1, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s2_reden, Icons.tv_rounded, mal: 3, ab: 2.4, pause: 1.1, klang: (_) => Klang.instanz.spiele('eigen_raeusper', varianten: 2, laut: 0.5))),
+    Augenblick(zeile: 1, nach: 2, schnitt: true, klang: () => Klang.instanz.einmal('szene_ashcombe', laut: 0.9), tat: Tat.tippen((l) => l.ankunft_s2_reden, Icons.tv_rounded, mal: 3, ab: 2.4, pause: 1.1, klang: (_) => Klang.instanz.spiele('eigen_raeusper', varianten: 2, laut: 0.5))),
     Augenblick(zeile: 2, nach: 2.2, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_s2_anbieten, Icons.coffee_outlined, dauer: 1.6, weg: 0.45, ab: 1, klang: (n) {
-      if (n % 9 == 4) Klang.instanz.spiele('regung_geschirr', varianten: 2, laut: 0.4);
+      if (n == 1) Klang.instanz.einmal('szene_tasseschiebt', laut: 0.8);
     })),
-    Augenblick(zeile: 3, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s2_winken, Icons.waving_hand_outlined, mal: 3, ab: 2.2, pause: 0.7, klang: (_) => Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.35))),
+    Augenblick(zeile: 3, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s2_winken, Icons.waving_hand_outlined, mal: 3, ab: 2.2, pause: 0.7, klang: (n) {
+      if (n == 2) Klang.instanz.einmal('szene_stuhlpetzt', laut: 0.8);
+    })),
   ];
 
   late final _du = Fussgaenger(look, karton: false, schal: false);

@@ -25,6 +25,7 @@ import 'nacht.dart';
 import 'nachtspiel.dart';
 import 'stand.dart';
 import 'teile.dart';
+import 'stimme.dart';
 import 'vorrat.dart';
 
 enum EinbruchWo { anfang, naechte, album, foto, frei, keller, nacht }
@@ -82,6 +83,9 @@ class RueckwaertsSeiteState extends State<RueckwaertsSeite> with Inhaltholer<Rue
     if (_v != null) _anfang();
   }
 
+  /// Im Album erzählt Oma noch einmal.
+  final _stimmen = Nachtstimmen();
+
   bool _begonnen = false;
   void _anfang() {
     if (_begonnen) return;
@@ -92,6 +96,7 @@ class RueckwaertsSeiteState extends State<RueckwaertsSeite> with Inhaltholer<Rue
   @override
   void dispose() {
     if (tisch != null) Wachhalter.instanz.aus();
+    _stimmen.dispose();
     super.dispose();
   }
 
@@ -100,6 +105,7 @@ class RueckwaertsSeiteState extends State<RueckwaertsSeite> with Inhaltholer<Rue
   void geh(EinbruchWo wo) => setState(() {
     if (tisch != null) Wachhalter.instanz.aus();
     tisch = null;
+    _stimmen.still();
     _wo = wo;
   });
 
@@ -320,6 +326,7 @@ class RueckwaertsSeiteState extends State<RueckwaertsSeite> with Inhaltholer<Rue
   Widget _fotoseite(BuildContext context) {
     final l = L.of(context), a = _v!.auftrag(_v!.nacht(_foto, 0));
     final offen = [for (var i = 0; i < Nachtvorrat.naechte; i++) if (_stand.sterneFuer(i) > 0) i], bei = offen.indexOf(_foto);
+    _stimmen.seite(('foto', _foto), () => [('oma', a.foto), if (_stand.gefunden(_foto)) ('oma', a.mann), for (final x in a.warum) ('oma', x)]);
     void blaettere(int um) => setState(() => _foto = offen[(bei + um) % offen.length]);
     return Tischseite(
       key: ValueKey('einbruch-foto-seite-$_foto'),
@@ -332,7 +339,10 @@ class RueckwaertsSeiteState extends State<RueckwaertsSeite> with Inhaltholer<Rue
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Fotoblatt(key: ValueKey('einbruch-blatt-$_foto'), nr: _foto, text: a.foto, mann: a.mann, gefunden: _stand.gefunden(_foto), onFund: () => _stand.finde(_foto)),
+          Fotoblatt(key: ValueKey('einbruch-blatt-$_foto'), nr: _foto, text: a.foto, mann: a.mann, gefunden: _stand.gefunden(_foto), onFund: () {
+              _stimmen.sagt('oma', a.mann);
+              _stand.finde(_foto);
+            }),
           const SizedBox(height: MMass.s20),
           Omaworte(a.warum),
           const SizedBox(height: MMass.s24),

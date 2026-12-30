@@ -65,6 +65,9 @@ class _MaschineState extends HandgriffZustand<Maschine> {
   }
 
   @override
+  Object? dingBei(Offset p) => _bei(p);
+
+  @override
   Offset get zeiger => _maus;
 
   @override
@@ -475,7 +478,7 @@ class _Maler extends CustomPainter {
       final teil = s.teile.firstWhere((x) => !spiel.erledigt.contains(x)), traegt = z._lage.hand == teil;
       maleTippRing(c, traegt ? b.ort(teil, 1) : z._ort(teil), t, r: 8 * b.m);
     }
-    if (z.zeigerSichtbar && !spiel.geschafft) maleZeiger(c, z._maus);
+    if (z.zeigerSichtbar && !spiel.geschafft) maleZeiger(c, z._maus, an: z.dingBei(z._maus) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }
