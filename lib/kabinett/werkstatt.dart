@@ -16,6 +16,7 @@ import '../handgriffe/packen_spiel.dart' show PackSpiel, Packform;
 import '../handgriffe/pantomime_spiel.dart' show pantomimenKartei;
 import '../handgriffe/rohrpost_spiel.dart';
 import '../handgriffe/schritte_spiel.dart';
+import '../handgriffe/tuchprobe_spiel.dart' show Tuchart, Tuchgefuehl;
 
 part 'draussen.dart';
 part 'logik.dart';
@@ -135,6 +136,7 @@ class Werkstatt {
         'laermstreifen' => _laermstreifen(r, s, v),
         'kantenprobe' => _kantenprobe(r, s, v),
         'kastanien' => _kastanien(r, s, v),
+        'tuchprobe' => _tuchprobe(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -650,6 +652,26 @@ class Werkstatt {
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
     };
+  }
+
+  /// Drei bis sechs Tücher und zwei bis vier Zettel, die zusammen nur zu einem passen.
+  Json _tuchprobe(Rng r, int s, Json v) {
+    final viele = const [3, 4, 5, 6, 6][s], n = const [2, 2, 3, 3, 4][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name}, pool = v['saetze']! as Json;
+    while (true) {
+      final tuecher = ([...v['tuecher']! as List]..shuffleMit(r)).take(viele).cast<List>().toList(), wahl = ([...Tuchgefuehl.values]..shuffleMit(r)).take(n).toList();
+      final arten = [for (final t in tuecher) Tuchart.values.byName('${t[0]}')], das = r.pick(arten);
+      if (arten.where((x) => wahl.every((g) => x.wie(g) == das.wie(g))).length != 1) continue;
+      // Kein Zettel darf das Tuch schon allein verraten, solange es anders geht.
+      if (s > 0 && s < 4 && wahl.any((g) => arten.where((x) => x.wie(g) == das.wie(g)).length == 1)) continue;
+      return {
+        'tuecher': [for (final t in tuecher) {'art': t[0], 'name': _t(t[1] as List)}],
+        'saetze': [
+          for (final g in wahl..sort((a, b) => a.index - b.index)) {'gefuehl': g.name, 'soll': das.wie(g), 'text': _t(r.pick((pool[g.name]! as Json)[das.wie(g)]! as List) as List)},
+        ],
+        'anfang': _satz(r.pick(v['start']! as List), a),
+        'ende': _satz(r.pick(v['ende']! as List), a),
+      };
+    }
   }
 
   /// Drei bis sechs Kastanienfiguren und zwei bis vier Sätze, die zusammen nur zu einer passen.

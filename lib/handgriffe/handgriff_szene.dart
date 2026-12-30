@@ -89,6 +89,7 @@ import 'tonband.dart';
 import 'tragen.dart';
 import 'tresor.dart';
 import 'trocknen.dart';
+import 'tuchprobe.dart';
 import 'vermittlung.dart';
 import 'vorleser.dart';
 import 'waehlscheibe.dart';
@@ -229,6 +230,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.laermstreifen => Laermstreifen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kantenprobe => Kantenprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kastanien => Kastanien(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.tuchprobe => Tuchprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.haelften => Haelften(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

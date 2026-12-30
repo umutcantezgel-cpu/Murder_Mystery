@@ -17327,6 +17327,80 @@ class LEn extends L {
   String get handgriff_kastanien_tippfigur => 'Try this one for a change.';
 
   @override
+  String get handgriff_tuch_auftrag => 'Which cloth was it?';
+
+  @override
+  String get handgriff_tuch_los => 'Take a cloth.';
+
+  @override
+  String get handgriff_tuch_zieh =>
+      'Draw it slowly across the hand, right to the very end.';
+
+  @override
+  String get handgriff_tuch_schnell =>
+      'Slower. Like that you only feel the breeze.';
+
+  @override
+  String get handgriff_tuch_weiter => 'That wasn’t it. Try another one.';
+
+  @override
+  String get handgriff_tuch_ganz => 'That’s the one.';
+
+  @override
+  String get handgriff_tuch_tipp => 'Try this one for a change.';
+
+  @override
+  String get handgriff_tuch_warm => 'warm';
+
+  @override
+  String get handgriff_tuch_kuehl => 'cool';
+
+  @override
+  String get handgriff_tuch_leicht => 'barely there';
+
+  @override
+  String get handgriff_tuch_schwer => 'heavy';
+
+  @override
+  String get handgriff_tuch_federn => 'tickles';
+
+  @override
+  String get handgriff_tuch_glatt => 'quite smooth';
+
+  @override
+  String get handgriff_tuch_grob => 'coarse weave';
+
+  @override
+  String get handgriff_tuch_gedreht => 'twisted little worms';
+
+  @override
+  String get handgriff_tuch_rippen => 'ribs';
+
+  @override
+  String get handgriff_tuch_loecher => 'full of holes';
+
+  @override
+  String get handgriff_tuch_flor => 'like fur';
+
+  @override
+  String get handgriff_tuch_flaum => 'even more feathers';
+
+  @override
+  String get handgriff_tuch_saum => 'just a hem';
+
+  @override
+  String get handgriff_tuch_quaste => 'a tassel';
+
+  @override
+  String get handgriff_tuch_knoten => 'a knot';
+
+  @override
+  String get handgriff_tuch_bommel => 'a bobble';
+
+  @override
+  String get handgriff_tuch_bogen => 'little scallops';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

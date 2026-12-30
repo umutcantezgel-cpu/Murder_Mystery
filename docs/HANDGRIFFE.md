@@ -1014,6 +1014,21 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `tuchprobe`: was strich über die Hand?
+
+Eine Hand liegt flach auf dem Tisch, ihr Besitzer hat die Augen zu. Man nimmt ein Tuch aus dem Fach und zieht es langsam darüber: Jeder Faden folgt der vorderen
+Kante, schwere Tücher kommen träge nach, die Hand beult den Stoff aus. Der Reihe nach spürt die Hand Wärme, Gewicht, Fäden und das Ende; auf den Zetteln
+erscheinen dazu Haken und Kreuze. Zu schnell gezogen spürt sie nur den Wind. Geschafft ist es, wenn zu einem Tuch alle Zettel passen. Wie sich ein Tuch
+anfühlt, steht fest in `Tuchart`. Regeln: `tuchprobe_spiel.dart`, Hand und Stoffe: `bild/tuchprobe.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `tuecher` | zwei bis sechs: `art` (`boa`, `seide`, `tischdecke`, `stola`, `strickschal`, `spitze`, `samt`, `netz`), `name` (Schildchen, höchstens zwölf Zeichen), `text` (was man hört, wenn es das falsche war) |
+| `saetze` | zwei bis vier Zettel: `gefuehl`, `soll`, `text`, jedes Gefühl nur einmal |
+| `gefuehl` und `soll` | `waerme`: `warm`, `kuehl`. `gewicht`: `leicht`, `schwer`. `faden`: `federn`, `glatt`, `grob`, `gedreht`, `rippen`, `loecher`, `flor`. `ende`: `flaum`, `saum`, `quaste`, `knoten`, `bommel`, `bogen` |
+| `wer` | wem die Hand gehört; spricht `anfang`, `ganz` und die Sätze zu den Tüchern |
+| `anfang`, `ganz` | am Anfang (noch einmal zu lesen beim Antippen eines Zettels) und am Schluss |
+
 ## `kastanien`: von wem ist hier die Rede?
 
 Auf einer Bank im nächtlichen Garten stehen Figuren aus Kastanien, Eicheln und Nussschalen. Man fasst sie an: Auf den Kopf drücken, hochheben und fallen lassen,
