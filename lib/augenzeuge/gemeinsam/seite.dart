@@ -12,6 +12,7 @@ import '../../app/router.dart';
 import '../../app/wartebild.dart';
 import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
+import '../../grosse_buehne/saalseiten.dart';
 import '../../kabinett/siegerehrung.dart';
 import '../../klang/durchsage.dart';
 import '../../klang/klang.dart';
@@ -28,6 +29,7 @@ import '../gesicht.dart';
 import '../lauf.dart';
 import '../tischrunde.dart' show Schritte, tischsterne;
 import '../vorrat.dart';
+import 'gross.dart';
 import 'tisch.dart';
 
 /// „Der Augenzeuge“ mit einem Gerät für jeden (Route `/augenzeuge/runde`). Ohne Runde geht es dorthin, wo man sich trifft.
@@ -165,6 +167,23 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with Inhaltholer<Zeu
 
   String _namen(Iterable<int> plaetze) => [for (final i in plaetze) tisch.leute[i].name].join(', ');
   String _name(String id) => tisch.leute[tisch.platz(id)!].name;
+  // Für die große Bühne (`gross.dart`).
+  Zeugenvorrat get vorrat => _vorrat!;
+  Animation<double> get foto => _foto;
+  int get gemeinsam => _gemeinsam;
+  String nameVon(String id) => _name(id);
+  Widget kopfVon(String id, double groesse) => Kopf((look: lookVon(id), name: _name(id)), stiftVon(id), groesse: groesse, name: false);
+
+  /// Alle Bilder hängen auf der Bühne. Hier steht nur, wie gut das eigene getroffen ist.
+  Widget _blick(Zeugenrunde r) => handblick(
+    zeile: switch (r.bilder[meineId]) { null => null, final g => L.of(context).zeuge_treffer(g.treffer(r.ziel), Gesicht.hoechstens) },
+    dazu: tisch.zuZweit ? null : tisch.leute.elementAtOrNull(tisch.platz(meineId) ?? -1)?.dazu ?? 0,
+    punkte: neben == null && !tisch.zuZweit ? tisch.leute.elementAtOrNull(tisch.platz(meineId) ?? -1)?.punkte : null,
+  );
+
+  /// Weswegen jemand gesucht wurde, zu jedem Bild dasselbe.
+  String gesuchtwegen(Zeugenrunde r) => _vorrat!.gesucht[(r.ziel.kennung.hashCode + tisch.runde).abs() % _vorrat!.gesucht.length];
+
   Platz _platz(Mitzeuge m) => (look: lookVon(m.id), name: m.name);
 
   // --- Seiten ----------------------------------------------------------------------
@@ -172,6 +191,7 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with Inhaltholer<Zeu
   @override
   Widget build(BuildContext context) {
     if (_vorrat == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
+    if (runde.buehne) return MZurueck(onZurueck: raus, child: Zeugensaal(this));
     return MZurueck(onZurueck: raus, child: mitZuruf(context, tisch.leute.isEmpty || _stelltAuf ? _aufstellung(context) : _inhalt(context)));
   }
 
@@ -364,7 +384,7 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with Inhaltholer<Zeu
 
   Widget _galerie(BuildContext context) {
     final l = L.of(context), t = tisch, r = t.album.last, breit = MRahmen.doppelseite(context), f = MFarben.von(context), bereit = t.fertig(meineId), letzte = t.runde + 1 >= t.reihe.length;
-    final text = MSchrift.von(context).text.copyWith(fontSize: breit ? 21 : 17, height: 1.25), grund = _vorrat!.gesucht[(r.ziel.kennung.hashCode + t.runde).abs() % _vorrat!.gesucht.length];
+    final text = MSchrift.von(context).text.copyWith(fontSize: breit ? 21 : 17, height: 1.25), grund = gesuchtwegen(r);
     final bilder = r.bilder.entries.toList()..sort((a, b) => b.value.treffer(r.ziel) - a.value.treffer(r.ziel)), beste = bilder.first.value.treffer(r.ziel), eins = runde.einGeraet;
     return _seite(
       context,
@@ -375,7 +395,7 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with Inhaltholer<Zeu
         if (t.platz(meineId) != null && !bereit)
           MKnopf(key: const ValueKey('zeuge-weiter'), text: neben != null ? l.abend_weiter : letzte ? l.kab_turnier_zum_ende : l.zeuge_t_naechste, icon: neben != null ? Icons.arrow_forward_rounded : letzte ? Icons.emoji_events_rounded : Icons.train_rounded, onPressed: () => zieh('fertig')),
       ],
-      child: LayoutBuilder(
+      child: schautHoch ? _blick(r) : LayoutBuilder(
         builder: (context, box) {
           final spalten = breit ? (bilder.length > 5 ? 4 : math.max(bilder.length, 2)) : (bilder.length > 4 ? 3 : 2), b = math.min((box.maxWidth - (spalten - 1) * 14) / spalten, 230.0);
           return Column(
@@ -419,12 +439,16 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with Inhaltholer<Zeu
   int get _gemeinsam => tisch.album.fold(0, (n, r) => n + _beste(r).treffer(r.ziel));
   Gesicht _beste(Zeugenrunde r) => r.bilder.values.reduce((a, b) => b.treffer(r.ziel) > a.treffer(r.ziel) ? b : a);
 
+  /// Wer im Schnitt am genauesten war; bei nur einer Runde sagt das wenig, ist aber trotzdem schön zu lesen.
+  ({Mitzeuge? auge, Mitzeuge? zunge}) get ehren {
+    Mitzeuge? spitze(double Function(Mitzeuge) wert) => tisch.rangfolge.where((m) => wert(m) > 0).fold<Mitzeuge?>(null, (a, m) => a == null || wert(m) > wert(a) ? m : a);
+    return (auge: spitze((m) => m.gebautVon == 0 ? 0 : m.gebaut / m.gebautVon), zunge: spitze((m) => m.beschriebenVon == 0 ? 0 : m.beschrieben / m.beschriebenVon));
+  }
+
   Widget _ende(BuildContext context) {
     final l = L.of(context), t = tisch, rang = t.rangfolge, f = MFarben.von(context), breit = MRahmen.doppelseite(context), s = MSchrift.von(context), hoechstens = t.album.length * Gesicht.hoechstens, sterne = tischsterne(_gemeinsam, math.max(1, hoechstens));
     final text = s.text.copyWith(fontSize: breit ? 21 : 17.5, height: 1.25);
-    // Wer im Schnitt am genauesten war; bei nur einer Runde sagt das wenig, ist aber trotzdem schön zu lesen.
-    Mitzeuge? spitze(double Function(Mitzeuge) wert) => rang.where((m) => wert(m) > 0).fold<Mitzeuge?>(null, (a, m) => a == null || wert(m) > wert(a) ? m : a);
-    final auge = spitze((m) => m.gebautVon == 0 ? 0 : m.gebaut / m.gebautVon), zunge = spitze((m) => m.beschriebenVon == 0 ? 0 : m.beschrieben / m.beschriebenVon);
+    final (:auge, :zunge) = ehren;
     return _seite(
       context,
       key: const ValueKey('zeuge-ende'),

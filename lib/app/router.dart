@@ -21,6 +21,7 @@ import '../geruecht/seite.dart';
 import '../gesucht/gemeinsam/seite.dart';
 import '../gesucht/gesucht_seite.dart';
 import '../generalprobe/probe_seite.dart';
+import '../grosse_buehne/seite.dart';
 import '../hotel/gemeinsam/seite.dart';
 import '../hotel/hotel_seite.dart';
 import '../maulwurf/maulwurf_seite.dart';
@@ -237,6 +238,9 @@ abstract final class Routes {
 
   /// „Gemeinsam ermitteln“: Runde eröffnen, beitreten, Kapitel aufschlagen.
   static const gemeinsam = '/gemeinsam';
+
+  /// Ein großer Bildschirm für alle; gespielt wird auf den Handys (`lib/grosse_buehne/`).
+  static const grosseBuehne = '/buehne';
   static String gemeinsamMit(String code) => '/gemeinsam?raum=$code';
 
   /// Wohin es geht, wenn die Runde [id] aufschlägt: in ein Kapitel oder in eine Verhandlung.
@@ -422,6 +426,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.alibi, pageBuilder: (c, s) => _fade(c, s, AlibiSeite(zurueck: _woher(s), leute: _leute(s)))),
     GoRoute(path: Routes.augenzeuge, pageBuilder: (c, s) => _fade(c, s, AugenzeugeSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(path: Routes.zeugenrunde, pageBuilder: (c, s) => _fade(c, s, const ZeugenrundeSeite())),
+    GoRoute(path: Routes.grosseBuehne, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.detektei, BuehneSeite(raum: s.uri.queryParameters['raum'])))),
     GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
     GoRoute(path: Routes.bunterabendReihum, pageBuilder: (c, s) => _fade(c, s, BunterabendReihumSeite(leute: _leute(s)))),
     GoRoute(

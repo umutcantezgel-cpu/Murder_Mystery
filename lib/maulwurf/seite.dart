@@ -206,7 +206,7 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
 
   /// In einem Zimmer redet nur ein Gerät.
   void _sage(String? was, {Duration nach = Duration.zero}) {
-    if (was != null && (runde.einGeraet || runde.gastgeber)) _zentrale.sag([was], warte: nach);
+    if (was != null && (runde.einGeraet || runde.fuehrtKlang)) _zentrale.sag([was], warte: nach);
   }
 
   /// Was die Nachtzentrale zu dieser Stelle sagt. Auf jedem Gerät dasselbe, weil es sich aus der Saat ergibt.

@@ -46567,6 +46567,384 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{a} und {b} haben am Rand des Dienstbuchs etwas gefunden. Du kannst es im Archiv unter Randnotizen nachlesen.'**
   String haende_geschafft(String a, String b);
+
+  /// No description provided for @saal_mitspielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitspielen'**
+  String get saal_mitspielen;
+
+  /// No description provided for @saal_kamera.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit der Handykamera auf das Quadrat zielen oder den Code eingeben'**
+  String get saal_kamera;
+
+  /// No description provided for @saal_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier steht die Bühne. Eure Handys sind die Hände.'**
+  String get saal_unter;
+
+  /// No description provided for @saal_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ist die erste Reihe leer.'**
+  String get saal_niemand;
+
+  /// No description provided for @saal_stellt_ein.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} stellt am Handy alles ein und zieht dann den Vorhang auf.'**
+  String saal_stellt_ein(String name);
+
+  /// No description provided for @saal_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt alle einmal auf euer Handy, dann geht es weiter.'**
+  String get saal_weiter;
+
+  /// No description provided for @saal_vonuns_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt auf eurem Handy auf eine Person. Zwei Punkte, wenn die meisten so denken wie du.'**
+  String get saal_vonuns_text;
+
+  /// No description provided for @saal_blick.
+  ///
+  /// In de, this message translates to:
+  /// **'Blick zur Bühne'**
+  String get saal_blick;
+
+  /// No description provided for @saal_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Platz {platz}'**
+  String saal_platz(int platz);
+
+  /// No description provided for @saal_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'+{punkte}'**
+  String saal_dazu(int punkte);
+
+  /// No description provided for @saal_gleich.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich steht es auf der Bühne.'**
+  String get saal_gleich;
+
+  /// No description provided for @saal_noch_leute.
+  ///
+  /// In de, this message translates to:
+  /// **'{fehlen, plural, =1{Eine Person fehlt noch, dann kann es losgehen.} other{Noch {fehlen} Leute fehlen, dann kann es losgehen.}}'**
+  String saal_noch_leute(int fehlen);
+
+  /// No description provided for @saal_gesucht_fach.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht am Handy eine Schublade aus. Alle anderen lesen ihre Vorschrift.'**
+  String saal_gesucht_fach(String name);
+
+  /// No description provided for @saal_gesucht_ohren.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle anderen sehen das Wort auf dem Handy und beschreiben es. {name} spitzt die Ohren.'**
+  String saal_gesucht_ohren(String name);
+
+  /// No description provided for @saal_gesucht_augen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle anderen sehen das Wort auf dem Handy und spielen es vor. {name} schaut genau hin.'**
+  String saal_gesucht_augen(String name);
+
+  /// No description provided for @saal_erraten.
+  ///
+  /// In de, this message translates to:
+  /// **'erraten'**
+  String get saal_erraten;
+
+  /// No description provided for @saal_hotel_letzte.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Fragen sind gestellt. Sucht am Handy die richtige Erklärung aus.'**
+  String get saal_hotel_letzte;
+
+  /// No description provided for @saal_zeuge_bauen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle anderen setzen das Gesicht am Handy zusammen.'**
+  String get saal_zeuge_bauen;
+
+  /// No description provided for @saal_geruecht_malen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zeichnen'**
+  String get saal_geruecht_malen;
+
+  /// No description provided for @saal_geruecht_malen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf jedem Zettel steht ein anderer Satz. Schaut nicht bei den anderen.'**
+  String get saal_geruecht_malen_text;
+
+  /// No description provided for @saal_geruecht_raten.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle raten'**
+  String get saal_geruecht_raten;
+
+  /// No description provided for @saal_geruecht_raten_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zettel sind eins weiter. Was ist auf der Zeichnung zu sehen?'**
+  String get saal_geruecht_raten_text;
+
+  /// No description provided for @saal_geruecht_wahl.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Zeichnung kommt auf die Titelseite? Stimmt am Handy ab.'**
+  String get saal_geruecht_wahl;
+
+  /// No description provided for @saal_wette_wunsch.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht am Handy eine Schublade aus. Alle anderen dürfen sich etwas wünschen.'**
+  String saal_wette_wunsch(String name);
+
+  /// No description provided for @saal_unruh_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Schrank geht auf, wenn ihr redet'**
+  String get saal_unruh_los;
+
+  /// No description provided for @saal_unruh_wette.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Schränke, zwei Mannschaften'**
+  String get saal_unruh_wette;
+
+  /// No description provided for @saal_unruh_vorher.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person sieht am Handy den Schrank, alle anderen das Handbuch. Tippt auf „Ich bin bereit“.'**
+  String get saal_unruh_vorher;
+
+  /// No description provided for @saal_unruh_redet.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreibt euch, was ihr seht. Den Bildschirm der anderen schaut ihr nicht an.'**
+  String get saal_unruh_redet;
+
+  /// No description provided for @saal_unruh_sieg.
+  ///
+  /// In de, this message translates to:
+  /// **'{mannschaft} waren schneller'**
+  String saal_unruh_sieg(String mannschaft);
+
+  /// No description provided for @saal_alibi_karten.
+  ///
+  /// In de, this message translates to:
+  /// **'Lest eure Karte am Handy. Eine Person hat das falsche Alibi. Verratet nichts.'**
+  String get saal_alibi_karten;
+
+  /// No description provided for @saal_alibi_antworte.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} antwortet laut. Alle anderen hören genau hin.'**
+  String saal_alibi_antworte(String name);
+
+  /// No description provided for @saal_alibi_macht.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} macht es vor. Alle anderen schauen genau hin.'**
+  String saal_alibi_macht(String name);
+
+  /// No description provided for @saal_alibi_strich.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein einziger Strich am Handy, dann ist die nächste Person dran.'**
+  String get saal_alibi_strich;
+
+  /// No description provided for @saal_alibi_stimmt.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer erzählt Unsinn? Redet darüber und stimmt am Handy ab.'**
+  String get saal_alibi_stimmt;
+
+  /// No description provided for @saal_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Große Bühne'**
+  String get saal_titel;
+
+  /// No description provided for @saal_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Für den Fernseher und den PC'**
+  String get saal_marke;
+
+  /// No description provided for @saal_worum.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein großer Bildschirm zeigt das Spiel, eure Handys sind die Hände.'**
+  String get saal_worum;
+
+  /// No description provided for @saal_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffne diese Seite auf dem Bildschirm, den alle sehen, und bau die Bühne auf.'**
+  String get saal_1;
+
+  /// No description provided for @saal_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zielen mit der Handykamera auf das Quadrat. Eine Anmeldung braucht niemand.'**
+  String get saal_2;
+
+  /// No description provided for @saal_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt am Handy auf ein Spiel, dann geht oben der Vorhang auf.'**
+  String get saal_3;
+
+  /// No description provided for @saal_adresse.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Fernseher oder PC im Browser: {adresse}'**
+  String saal_adresse(String adresse);
+
+  /// No description provided for @saal_aufbauen.
+  ///
+  /// In de, this message translates to:
+  /// **'Bühne aufbauen'**
+  String get saal_aufbauen;
+
+  /// No description provided for @saal_dazukommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Als Bühne zu einer Runde'**
+  String get saal_dazukommen;
+
+  /// No description provided for @saal_dazukommen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jemand hat am Handy schon eine Runde offen? Dann gib hier den Code ein.'**
+  String get saal_dazukommen_text;
+
+  /// No description provided for @saal_schon.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Gerät spielt schon in einer Runde mit. Eine Bühne spielt nicht, sie zeigt nur.'**
+  String get saal_schon;
+
+  /// No description provided for @saal_zur_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zur Runde'**
+  String get saal_zur_runde;
+
+  /// No description provided for @saal_wuensche.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt am Handy auf ein Spiel, dann geht der Vorhang auf.'**
+  String get saal_wuensche;
+
+  /// No description provided for @saal_sucht.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht am Handy aus, was gespielt wird.'**
+  String saal_sucht(String name);
+
+  /// No description provided for @saal_nur_handys.
+  ///
+  /// In de, this message translates to:
+  /// **'Das spielt ihr ganz auf euren Handys. Danach geht es hier weiter.'**
+  String get saal_nur_handys;
+
+  /// No description provided for @saal_gast_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Such dir ein Spiel aus. Auf der Bühne sehen alle, was du möchtest.'**
+  String get saal_gast_text;
+
+  /// No description provided for @saal_vorhang_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorhang auf!'**
+  String get saal_vorhang_auf;
+
+  /// No description provided for @saal_klopft.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Bühne klopft an'**
+  String get saal_klopft;
+
+  /// No description provided for @saal_klopft_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Lasst sie am Handy herein, dann geht hier das Licht an.'**
+  String get saal_klopft_text;
+
+  /// No description provided for @saal_dazuholen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Fernseher oder PC wird es größer: Öffne dort {adresse} und gib den Code ein.'**
+  String saal_dazuholen(String adresse);
+
+  /// No description provided for @saal_haengt.
+  ///
+  /// In de, this message translates to:
+  /// **'Die große Bühne ist mit dabei.'**
+  String get saal_haengt;
+
+  /// No description provided for @saal_zeuge_schaut.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} schaut am Handy aus dem Fenster. Gleich hört ihr, wer dort saß.'**
+  String saal_zeuge_schaut(String name);
+
+  /// No description provided for @saal_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fernseher zeigt die Show, eure Handys spielen mit.'**
+  String get saal_zeile;
+
+  /// No description provided for @saal_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den großen Bildschirm'**
+  String get saal_zeigen;
+
+  /// No description provided for @saal_am_handy.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Handy mitspielen'**
+  String get saal_am_handy;
+
+  /// No description provided for @saal_handy_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Handy wird die Hand, nicht die Bühne. Öffne auf dem Fernseher oder am PC diese Adresse:'**
+  String get saal_handy_text;
+
+  /// No description provided for @saal_doch_handy.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Gerät ist die Bühne'**
+  String get saal_doch_handy;
+
+  /// No description provided for @saal_doch_handy_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt, wenn du seinen Bildschirm auf den Fernseher überträgst. Mitspielen kann es dann nicht.'**
+  String get saal_doch_handy_text;
+
+  /// No description provided for @kasse_saal.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Fernseher oder PC wird zur Bühne, ihr spielt am Handy.'**
+  String get kasse_saal;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

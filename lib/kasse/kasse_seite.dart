@@ -310,6 +310,7 @@ Kartendruck kartendruck(L l, Angebot a, Filmtitel f, Wunsch wunsch, {int? leute}
       _ when a.zusammen => l.kasse_zusammen,
       Angebot(weg: Routes.generalprobe) => l.probe_kasse,
       Angebot(film: 'bunterabend', womit: Womit.einGeraet) => l.kasse_bunt_reihum,
+      Angebot(weg: Routes.grosseBuehne) => l.kasse_saal,
       Angebot(:final spiel?) when name != f.titel => spiel.unter(l),
       _ => f.zeile,
     },

@@ -65,26 +65,26 @@ class RundenAblage {
       );
 
   /// Eröffnet die Runde dieses Geräts; war sie schon einmal offen, gilt derselbe Code.
-  Future<Ermittlungsrunde> oeffnen(String name, LookDef look) async {
-    final g = await Gruppe.oeffnen(relay: relayZumPruefen ?? relayFuerSeite(), geheim: geheim, profil: Ermittlungsrunde.profil(name, look), schluessel: schluessel, bekannt: bekannt);
+  Future<Ermittlungsrunde> oeffnen(String name, LookDef look, {bool buehne = false}) async {
+    final g = await Gruppe.oeffnen(relay: relayZumPruefen ?? relayFuerSeite(), geheim: geheim, profil: Ermittlungsrunde.profil(name, look, buehne: buehne), schluessel: schluessel, bekannt: bekannt);
     schluessel = g.schluessel;
     code = null;
-    return _halte(g, name, look);
+    return _halte(g, name, look, buehne);
   }
 
-  Future<Ermittlungsrunde> anklopfen(String raum, String name, LookDef look) async {
-    final g = await Gruppe.beitreten(raum, relay: relayZumPruefen ?? relayFuerSeite(), geheim: geheim, profil: Ermittlungsrunde.profil(name, look));
+  Future<Ermittlungsrunde> anklopfen(String raum, String name, LookDef look, {bool buehne = false}) async {
+    final g = await Gruppe.beitreten(raum, relay: relayZumPruefen ?? relayFuerSeite(), geheim: geheim, profil: Ermittlungsrunde.profil(name, look, buehne: buehne));
     code = raum;
-    return _halte(g, name, look);
+    return _halte(g, name, look, buehne);
   }
 
-  Ermittlungsrunde _halte(Gruppe g, String name, LookDef look) {
-    final r = Ermittlungsrunde(g, name: name, look: look);
+  Ermittlungsrunde _halte(Gruppe g, String name, LookDef look, bool buehne) {
+    final r = Ermittlungsrunde(g, name: name, look: look, buehne: buehne);
     var stand = '';
     void merke() {
       if (r.kapitel case final k? when r.gastgeber) zuletzt = k;
       if (r.gastgeber) bekannt.addAll(g.bekannt);
-      if (g.leuteJetzt.isNotEmpty) leute = [for (final m in g.leuteJetzt) m.profil];
+      if (g.leuteJetzt.isNotEmpty) leute = [for (final m in g.leuteJetzt) if (m.profil['b'] != 1) m.profil];
       final neu = '${zuletzt?.lauf} ${bekannt.length} ${leute.length} $code';
       if (neu == stand) return;
       stand = neu;
