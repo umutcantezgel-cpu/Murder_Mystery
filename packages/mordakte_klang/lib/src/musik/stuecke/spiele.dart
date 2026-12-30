@@ -1669,3 +1669,53 @@ Partitur spielElsternAbteil() {
   p.stimme('gleis', klang: gleisstoss, pegel: -34, hall: 0.2, lage: 0.05, locker: 0.006).muster('5.4..... ........', anzahl: 17, takteJeMuster: 2);
   return p;
 }
+
+/// „Fünf vor acht“: der Abreißkalender, morgens im Büro. Die Wanduhr geht, das Heizungsrohr wird warm, und am Ende schlägt es draußen acht.
+Partitur spielKalender() {
+  final p = Partitur(tempo: 98, zaehler: 4, takte: 38, swing: 0.57, raum: Raum.zimmer, samen: 811, glanz: 0.5);
+  const akkA = 'A3+C4+D4 A3+C4+F4 Bb3+D4+F4 Bb3+C4+E4 A3+C4+F4 A3+C4+F#4 Bb3+D4+F4/Bb3+Db4+G4 A3+C4+F4/G3+Bb3+E4';
+  const akkEnde = 'A3+C4+D4 A3+C4+F4 Bb3+D4+F4 Bb3+C4+E4 A3+C4+F4 A3+C4+F#4 Bb3+D4+F4/G3+Bb3+E4 A3+C4+F4';
+  const akkB = 'A3+D4+F4 Bb3+D4+G4 Bb3+E4+G4 A3+C4+F4 Bb3+D4+F4 G3+C#4+E4 A3+D4+F4/B3+D4+F4 Bb3+C4+E4';
+  const eins = 'C5:.5 D5:.5 F5:1 A5:1.5 G5:.5 | F5:1 D5:1 A4:2 | Bb4:.5 C5:.5 D5:1 F5:1.5 E5:.5 | D5:1 C5:1 G4:2 | C5:.5 D5:.5 F5:1 A5:1.5 C6:.5 | C6:1 A5:1 F#5:2 | ';
+  const weiter = 'G5:1 Bb5:1 Ab5:1 G5:1 | F5:2 r:1 C5:1 |', schluss = 'G5:1 A5:.5 Bb5:.5 E5:1 G5:1 | F5:3 r:1 |';
+  const weiseB = 'D5:1 F5:1 C#6:1 A5:1 | Bb5:2 A5:1 G5:1 | E5:1 G5:1 D6:1 Bb5:1 | A5:2 G5:1 F5:1 | D5:1 F5:1 A5:1 F5:1 | G5:2 E5:1 C#5:1 | D5:1 E5:1 F5:1 B4:1 | C5:3 r:1 |';
+  const bassA = 'F2:2 C2:2 | D2:2 A2:2 | G2:2 D2:2 | C2:2 G2:1 E2:1 | F2:2 C2:2 | D2:2 F#2:2 | G2:2 Bb2:1 Bb2:1 | ';
+  // Takte: 1 Wanduhr, 3 Weise, 11 mit Celesta, 19 der Blick aus dem Fenster, 27 noch einmal, 35 schlägt es acht.
+  p.stimme('klavier', klang: filzklavier, pegel: -21.5, hall: 0.2, lage: -0.1, locker: 0.012)
+    ..spiele('$eins$weiter', takt: 3, v: 0.46)
+    ..spiele('r:4 | r:2 A5:.5 G5:.5 F5:1 | r:4 | r:2 E5:.5 F5:.5 G5:1 | r:4 | r:2 F#5:.5 A5:.5 C6:1 | r:4 | r:1 A5:.5 G5:.5 F5:1 r:1 |', takt: 11, v: 0.3)
+    ..spiele('$eins$schluss', takt: 27, v: 0.46)
+    ..spiele('r:4 | r:2 C5:.5 D5:.5 F5:1 | r:4 | r:4 |', takt: 35, v: 0.3);
+  p.stimme('klarinette', linie: LinienArt.klarinette, pegel: -23.5, hall: 0.26, lage: 0.18, locker: 0.012)
+    ..spiele('$eins$schluss', takt: 11, v: 0.44)
+    ..spiele('r:4 | r:4 | r:2 G4:1 Bb4:1 | C5:3 r:1 | r:4 | r:2 A4:1 G4:1 | F4:2 D4:2 | E4:3 r:1 |', takt: 19, v: 0.36)
+    ..spiele('A4:4 | A4:2 F4:2 | D4:2 F4:2 | E4:4 | A4:4 | A4:2 C5:2 | Bb4:2 Bb4:2 | A4:3 r:1 |', takt: 27, v: 0.34);
+  p.stimme('celesta', klang: celesta, pegel: -28, hall: 0.36, lage: 0.4, locker: 0.012)
+    ..spiele(weiseB, takt: 19, v: 0.44)
+    ..spiele('C6:.5 r:3.5 | r:2 D6:.5 C6:.5 A5:1 | F6:.5 r:3.5 | r:2 E6:.5 D6:.5 C6:1 | A5:.5 r:3.5 | r:2 C6:.5 D6:.5 F#6:1 | r:4 | F6:1 r:3 |', takt: 27, v: 0.28);
+  p.stimme('zupfer', klang: pizzicato, pegel: -27, hall: 0.24, lage: -0.32, locker: 0.01)
+    ..begleite('A3+C4+F4 A3+C4+F4', const ['1:.5@.34 3:.5@.3'], v: 0.36)
+    ..begleite(akkA, const ['1:.5@.4 2.5:.4@.28 3:.5@.36'], takt: 3, v: 0.4)
+    ..begleite(akkEnde, const ['1:.5@.4 2.5:.4@.28 3:.5@.36', '.5:.4@.28 1:.5@.4 3:.5@.36'], takt: 11, v: 0.42)
+    ..begleite(akkEnde, const ['1:.5@.42 2.5:.4@.3 3:.5@.38'], takt: 27, v: 0.42);
+  p.stimme('decke', klang: gedaempfteStreicher, pegel: -28.5, hall: 0.4, lage: 0.05)
+    ..begleite(akkB, const ['0:3.9@.34'], takt: 19, v: 0.36)
+    ..begleite('A3+C4+F4 A3+C4+F4 A3+C4+F4 A3+C4+F4', const ['0:3.9@.24'], takt: 35, v: 0.28);
+  p.stimme('bass', klang: kontrabass, pegel: -24, hall: 0.08, lage: 0.04, locker: 0.01)
+    ..spiele('F2:3 r:1 | F2:2 C2:2 |', v: 0.42)
+    ..spiele('${bassA}F2:2 C2:2 |', takt: 3, v: 0.5)
+    ..spiele('${bassA.replaceAll('G2:2 Bb2:1 Bb2:1', 'G2:2 C2:2')}F2:3 C2:1 |', takt: 11, v: 0.52)
+    ..spiele('D2:4 | G2:4 | C2:4 | F2:4 | Bb1:4 | A1:4 | D2:2 G2:2 | C2:3 r:1 |', takt: 19, v: 0.44)
+    ..spiele('${bassA.replaceAll('G2:2 Bb2:1 Bb2:1', 'G2:2 C2:2')}F2:3 r:1 |', takt: 27, v: 0.52)
+    ..spiele('F2:4 | r:4 | F2:4 | F2:2 C2:2 |', takt: 35, v: 0.36);
+  // Die Wanduhr über dem Schreibtisch, zwei Schläge auf jeden Schlag des Stücks.
+  p.stimme('uhr', klang: uhrtick, pegel: -31, hall: 0.12, lage: 0.5, locker: 0.002).muster('5.4.5.4.', anzahl: 38);
+  p.stimme('besen', klang: besenTipp, pegel: -32, hall: 0.12, lage: 0.12, locker: 0.006)
+    ..muster('..5...54', takt: 11, anzahl: 8)
+    ..muster('..5...54', takt: 27, anzahl: 8);
+  // Die Heizung meldet sich auch zum Dienst.
+  p.stimme('rohr', klang: heizrohr, pegel: -33, hall: 0.5, lage: -0.55, locker: 0.02).spiele('r:2 F3:.5 F3:.5 r:1 | r:4 |', v: 0.4);
+  // Draußen schlägt es acht, zwei Schläge je Takt.
+  p.stimme('turm', klang: glockeRohr, pegel: -29.5, hall: 0.85, lage: -0.4, locker: 0.004, kette: [() => Filter.tief(1900)]).spiele('F4:2 F4:2 | F4:2 F4:2 | F4:2 F4:2 | F4:2 F4:2 |', takt: 35, v: 0.42);
+  return p;
+}

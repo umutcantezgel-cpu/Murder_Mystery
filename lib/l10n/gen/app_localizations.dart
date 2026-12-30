@@ -28197,6 +28197,78 @@ abstract class L {
   /// **'Sieh dir diese Zeile an.'**
   String get handgriff_stange_tippzeile;
 
+  /// Auftrag: auf einem bewegten Handyfoto einkreisen, was nicht stimmt
+  ///
+  /// In de, this message translates to:
+  /// **'Was ist auf diesem Bild seltsam?'**
+  String get handgriff_handyfoto_auftrag;
+
+  /// Man hat den Zeitstreifen unter dem Foto noch nicht benutzt
+  ///
+  /// In de, this message translates to:
+  /// **'Das Bild bewegt sich. Zieh den Streifen darunter hin und her.'**
+  String get handgriff_handyfoto_los;
+
+  /// Anleitung, solange noch nichts eingekreist ist
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen holt heran. Mal einen Kreis um alles, was seltsam ist.'**
+  String get handgriff_handyfoto_kreis;
+
+  /// Dieselbe Anleitung für Tasten und Controller, die Lupen sind Knöpfe auf dem Handy
+  ///
+  /// In de, this message translates to:
+  /// **'Die Lupen holen heran. Drück auf alles, was seltsam ist.'**
+  String get handgriff_handyfoto_tasten;
+
+  /// Der Kreis liegt um etwas Gesuchtes
+  ///
+  /// In de, this message translates to:
+  /// **'Eingekreist. Das ist wirklich seltsam.'**
+  String get handgriff_handyfoto_richtig;
+
+  /// Der Kreis liegt um etwas Gewöhnliches oder kommt zum falschen Zeitpunkt
+  ///
+  /// In de, this message translates to:
+  /// **'In diesem Augenblick ist daran nichts seltsam.'**
+  String get handgriff_handyfoto_nichts;
+
+  /// Im Kreis liegt nichts
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist nichts. Nur Wand.'**
+  String get handgriff_handyfoto_leer;
+
+  /// Der Kreis ist zu groß
+  ///
+  /// In de, this message translates to:
+  /// **'Da passt zu viel hinein. Geh näher heran.'**
+  String get handgriff_handyfoto_gross;
+
+  /// Der gemalte Strich ist kein Kreis
+  ///
+  /// In de, this message translates to:
+  /// **'Der Kreis ist noch offen. Mal ihn ganz herum.'**
+  String get handgriff_handyfoto_offen;
+
+  /// Hier ist schon ein Kreis
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist schon eingekreist.'**
+  String get handgriff_handyfoto_schon;
+
+  /// Tipp: Ein Stück des Zeitstreifens leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Halt den Streifen an, wo er leuchtet.'**
+  String get handgriff_handyfoto_tippzeit;
+
+  /// Tipp: eine Stelle im Foto ist umringt
+  ///
+  /// In de, this message translates to:
+  /// **'Hier. Geh ganz nah heran.'**
+  String get handgriff_handyfoto_tippstelle;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

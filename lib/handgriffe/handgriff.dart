@@ -53,6 +53,9 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Ein bewegtes Foto auf einem Handy vor und zurück spulen und einkreisen, was seltsam ist (`handyfoto_spiel.dart`).
+  handyfoto,
+
   /// Leere Kleiderbügel durchgehen und die Notizen an den Schildchen einer Quittung zuordnen, bis eines übrig bleibt (`kleiderstange_spiel.dart`).
   kleiderstange,
 

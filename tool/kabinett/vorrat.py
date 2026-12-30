@@ -104,6 +104,7 @@ FAECHER = {
     'kantenprobe': (['Schere oder Hand?', 'Scissors or hands?'], ['Schneide, reiß und falte selbst, bis deine Kante aussieht wie die alte.', 'Cut, tear and fold for yourself until your edge looks like the old one.'], 'schere', '3F6B57'),
     'kastanien': (['Kastanienleute', 'Chestnut people'], ['Stups sie an, leuchte ihnen ins Gesicht, läute an der Tür. Von wem ist hier die Rede?', 'Nudge them, shine a light in their faces, ring the bell. Who is it all about?'], 'glocke', '6B4A2E'),
     'tuchprobe': (['Mit geschlossenen Augen', 'With eyes closed'], ['Zieh Tücher ganz langsam über eine Hand. Welches war es, damals im Dunkeln?', 'Draw cloths very slowly across a hand. Which one was it, back there in the dark?'], 'koffer', '3F6B66'),
+    'handyfoto': (['Zwei Sekunden', 'Two seconds'], ['Ein Foto, das sich bewegt. Spul vor und zurück und kreis ein, was seltsam ist.', 'A picture that moves. Wind it back and forth and circle whatever is odd.'], 'handy', '2F5A58'),
     'kleiderstange': (['Leere Bügel', 'Empty hangers'], ['Schieb die Bügel auseinander und lies die Notizen. Ein Kostüm steht nicht auf der Quittung.', 'Push the hangers apart and read the notes. One costume isn’t on the receipt.'], 'handschuh', '4A5F5C'),
     'haelften': (['Halbe Sätze', 'Half sentences'], ['Links hört es zu früh auf. Rechts steht, wie es gemeint war.', 'On the left it stops too soon. On the right is what was meant.'], 'zettel', '4A5A48'),
     'kerbzettel': (['Der zerschnittene Bogen', 'The cut-up sheet'], ['In Wellen zerschnitten, und nur eine Kante passt.', 'Cut in waves, and only one edge fits.'], 'halbblatt', '6E5A3C'),
@@ -972,6 +973,36 @@ AUFGABEN['buecherwand'] = dict(
             [['Donner für Schreckhafte', 'Thunder for the Timid'], ['Such das Buch, das man leise aufschlagen sollte.', 'Find the book you should open quietly.'], ['Du schlägst es leise auf. Es hilft nicht.', 'You open it quietly. It doesn’t help.']],
         ]),
     ],
+)
+
+AUFGABEN['handyfoto'] = dict(
+    titel=[['Zwei Sekunden', 'Two seconds'], ['Da war doch was', 'Wasn’t there something?'], ['Bitte recht freundlich', 'Say cheese'], ['Noch einmal zurück', 'Wind it back']],
+    auftrag=['Kreis alles ein, was seltsam ist.', 'Circle everything that is odd.'],
+    hilfen=[['Lass es einmal laufen und schau nur nach hinten. Vorn wird bloß gestritten.', 'Let it run once and look only at the back. The front is just a quarrel.'], ['Manches sieht man nur für einen Augenblick. Zieh den Streifen ganz langsam.', 'Some things only show for a moment. Drag the strip very slowly.'], ['Hör hin. Wenn sich hinten etwas rührt, hört man es meistens auch.', 'Listen. When something stirs at the back, you can usually hear it too.']],
+    start=[['{A} und {B} streiten. Was hinter ihnen los war, hat keiner von beiden gemerkt.', '{A} and {B} are quarrelling. Neither of them noticed what was going on behind them.'], ['Das Bild sollte {A} von der besten Seite zeigen. Interessant ist es nur hinten.', 'The picture was meant to show {A} at their best. Only the back of it is interesting.'], ['{C} kommt dazu, als es gerade laut wird. Und nicht nur {C}.', '{C} turns up just as it is getting loud. And not only {C}.']],
+    ende=[['{A} und {B} streiten noch. Das Bild haben sie nie angesehen.', '{A} and {B} are still quarrelling. They never looked at the picture.'], ['Du zeigst {C} das Bild. {C} sagt lange nichts und möchte dann einen Abzug.', 'You show {C} the picture. {C} says nothing for a long time and then asks for a print.'], ['Später wird das Bild gerahmt. Es hängt neben dem Herrn in Öl.', 'Later the picture gets framed. It hangs next to the gentleman in oils.'], ['Zwei Sekunden, und kein einziger Mensch darauf lächelt. Bis auf einen.', 'Two seconds, and not a single person in it is smiling. Except for one.']],
+    maentel=['A23560', '3F6E8C', 'C07A2E', '5C7A3E', '6B4E8C', '2F7F76'],
+    seltsam=dict(
+        uhr=[['Der Sekundenzeiger läuft rückwärts. Nur kurz, aber mit Schwung.', 'The second hand is running backwards. Only briefly, but with vigour.'], ['Die Uhr hat es sich gerade anders überlegt.', 'The clock has just changed its mind.']],
+        gemaelde=[['Der Herr in Öl zwinkert. Er dachte, keiner schaut.', 'The gentleman in oils is winking. He thought nobody was looking.'], ['Dreihundert Jahre streng, und dann das.', 'Three hundred years of looking stern, and then this.']],
+        fenster=[['Von draußen schaut jemand herein. Draußen ist ein Burggraben.', 'Somebody is looking in from outside. Outside there is a moat.'], ['Eine Nase an der Scheibe. Der Rest traut sich nicht.', 'A nose against the pane. The rest doesn’t dare.']],
+        vorhang=[['Der Vorhang hat auf einmal Schuhe.', 'The curtain suddenly has shoes.'], ['Vorhänge atmen sonst nicht.', 'Curtains don’t usually breathe.']],
+        teller=[['Eine Hand von unten. Danach sind es zwei Kekse.', 'A hand from below. After that there are two biscuits.'], ['Unter der Theke sitzt jemand und hat Hunger.', 'There is somebody under the counter, and they are hungry.']],
+        tasche=[['Die Tasche zieht {C} die Schulter herunter. Da ist mehr drin als ein Taschentuch.', 'The bag is dragging {C}’s shoulder down. There is more in it than a handkerchief.'], ['So schwer ist kein Mitbringsel. Eher das, was man mitnimmt.', 'No present is that heavy. More like something you take away.']],
+        glitzer=[['Nur im Blitz: {C} glitzert. Mäntel tun das sonst nicht.', 'Only in the flash: {C} glitters. Coats don’t usually do that.'], ['Glitzer am Mantel. Der geht auch in der Wäsche nie wieder ab.', 'Glitter on the coat. That never comes off again, not even in the wash.']],
+    ),
+    normal=dict(
+        uhr=['Die Uhr geht richtig. Sie ist die Einzige hier.', 'The clock is right. It is the only one here that is.'],
+        gemaelde=['Ein Herr in Öl. Er hat schon lautere Feste gesehen.', 'A gentleman in oils. He has seen louder parties.'],
+        fenster=['Ein Kellerfenster. Draußen ist Nacht, wie es sich gehört.', 'A cellar window. It is night outside, as it should be.'],
+        vorhang=['Ein Vorhang. Er hängt. Mehr verlangt niemand von ihm.', 'A curtain. It hangs. Nobody asks any more of it.'],
+        teller=['Drei Kekse. Noch.', 'Three biscuits. For now.'],
+        tasche=['Eine kleine Tasche. Da passt kein Geheimnis hinein.', 'A small bag. No secret would fit in there.'],
+        gesicht=['{C} schaut zur Seite. Das ist bei Streit das Klügste.', '{C} is looking away. That is the wisest thing to do in a quarrel.'],
+        finger=['{A} hebt den Finger. Das ist bei {A} nichts Besonderes.', '{A} is raising a finger. That is nothing special for {A}.'],
+        umschlag=['{B} umarmt einen Umschlag. Das ist Privatsache.', '{B} is hugging an envelope. That is a private matter.'],
+        daumen=['Ein Daumen. Wer knipst, ist immer ein bisschen mit drauf.', 'A thumb. Whoever takes the picture is always in it a little.'],
+    ),
 )
 
 AUFGABEN['kleiderstange'] = dict(

@@ -208,6 +208,7 @@ def griffzeilen(k):
                   *([*({'text': x.get(w)} for x in h.get('saetze', ()) for w in ('text', 'danach')), *({'text': f.get(w)} for f in h.get('figuren', ()) for w in ('kopf', 'kippen', 'licht', 'rufen', 'streichen', 'bahn', 'hut')), *({'text': h.get(w)} for w in ('anfang', 'ganz'))] if h.get('handgriff') == 'kastanien' else ()),
                   *([*({'text': x.get('text'), 'sagt': h.get('wer')} for x in h.get('tuecher', ())), *({'text': h.get(w), 'sagt': h.get('wer')} for w in ('anfang', 'ganz'))] if h.get('handgriff') == 'tuchprobe' else ()),
                   *([*({'text': x.get('text'), 'sagt': h.get('wer')} for x in h.get('schilder', ())), *({'text': h.get(w)} for w in ('anfang', 'ganz'))] if h.get('handgriff') == 'kleiderstange' else ()),
+                  *([*({'text': x.get('text')} for x in h.get('dinge', ())), {'text': h.get('anfang')}] if h.get('handgriff') == 'handyfoto' else ()),
                   *([*({'text': k.get('text')} for k in h.get('kanten', ())), *({'text': x} for x in h.get('nochmal', ())), *({'text': h.get(w)} for w in ('anfang', 'nochwie', 'ganz'))] if h.get('handgriff') == 'kantenprobe' else ()),
                   *([*({'text': x} for l in h.get('laute', ()) for x in (l.get('zettel'), l.get('text'))), *({'text': h.get(w)} for w in ('anfang', 'frage', 'ganz'))] if h.get('handgriff') == 'laermstreifen' else ()),
                   *([{'text': h.get('bricht')}, *({'text': z} for z in h.get('zeilen', ()))] if h.get('handgriff') == 'streifen' else ()),
@@ -886,6 +887,20 @@ def elsternzeilen(repo):
 def elstern(repo, arbeit):
     """Die Stimmen der Elstern: Dienstzimmer, Geschichte, Abteil und Zeugen."""
     bandtexte(arbeit, elsternzeilen(repo))
+
+
+def kalenderzeilen(repo):
+    """Der Abreißkalender (content/kalender): Bruno Kolb liest vor, was er zu einem Fundstück notiert hat, und sagt am Ende, wem es gehört. Dazwischen reden die drei, die so etwas vermissen."""
+    rolle = BESETZUNG['kapitel']['altstadt']
+    z = []
+    for f in json.loads((repo / 'content/kalender/blaetter.json').read_text())['funde']:
+        z += [('kolb', f['text'][KURZ]), *((p['wer'], p[KURZ]) for p in f['leute']), ('kolb', f['warum'][KURZ])]
+    return {'kalender': [(wer, x, rolle[wer], []) for wer, x in z]}
+
+
+def kalender(repo, arbeit):
+    """Die Stimmen des Abreißkalenders."""
+    bandtexte(arbeit, kalenderzeilen(repo))
 
 
 ZAPF = ['mary', -2, 'telefon', 'alt']
@@ -1929,6 +1944,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in maulwurfzeilen(repo)}
     if kennung == 'tisch':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in tischzeilen(repo)}
+    if kennung == 'kalender':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in kalenderzeilen(repo)[kennung]}
     if kennung in ('elstern', 'elstern_zeugen'):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in elsternzeilen(repo)[kennung]}
     if kennung == 'stammrunde':
@@ -2011,4 +2028,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, elstern, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, elstern, kalender, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

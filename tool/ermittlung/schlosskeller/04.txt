@@ -472,27 +472,55 @@ $ loesung: "2700"
 ! Beide Rechnungen ergeben dasselbe. Auf den Euro genau. So genau rechnet nur jemand mit schlechtem Gewissen.
 = Both sums come to the same amount. To the last euro. Only somebody with a guilty conscience calculates that precisely.
 
-@raetsel r_foto art=auswahl gibt=m_foto_gelesen
+@raetsel r_foto art=handgriff gibt=m_foto_gelesen
 # Neun Minuten vor zwölf
 = Nine minutes to twelve
-Joanna hat auf den Auslöser gedrückt, ohne hinzusehen. Sieh du hin. Welche zwei Dinge auf dem Bild gehören nicht zu einem Streit über Miete?
-= Joanna pressed the button without looking. You look. Which two things in the picture have nothing to do with a quarrel about rent?
-$ loesung: [3, 4]
-+optionen
-Ahmets dicker Umschlag
-= Ahmet’s thick envelope
-Herr Schneiders erhobener Zeigefinger
-= Mr. Schneider’s raised forefinger
-Eine schwere Tasche im Hintergrund
-= A heavy bag in the background
-Ein Glitzern auf einem beerenroten Mantel
-= A glitter on a berry-red coat
+Zwei Dinge auf dem Bild sind seltsam.
+= Two things in the picture are odd.
+$ handgriff: "handyfoto"
+$ hinten: "fatma"
+$ vorn: ["schneider", "ahmet"]
+$ mantel: "#A23560"
+$ uhrzeit: "23:51"
 ? Der Streit ist im Vordergrund. Sieh weiter nach hinten.
 = The quarrel is in the foreground. Look further back.
 ? Hinten kommt Fatma aus dem Durchgang. Zwei Dinge an ihr sind seltsam.
 = In the background Fatma is coming out of the passage. Two things about her are odd.
 ! „Pailletten?“, fragt Joanna. Du sagst: „Vielleicht.“ Du schreibst es auf, ganz unten auf die Seite, und machst einen Kreis darum.
 = “Sequins?” asks Joanna. You say: “Perhaps.” You write it down, right at the bottom of the page, and draw a circle around it.
++anfang
+Joanna hat auf den Auslöser gedrückt, ohne hinzusehen. Sieh du hin.
+= Joanna pressed the button without looking. You look.
++ding art=finger
+Herr Schneiders Zeigefinger. Der hat zu allem eine Meinung.
+= Mr. Schneider’s forefinger. It has an opinion on everything.
++ding art=umschlag
+Ahmet umarmt einen Umschlag. Das ist traurig, aber um den geht der Streit.
+= Ahmet is hugging an envelope. That’s sad, but it’s what the quarrel is about.
++ding art=daumen
+Joannas Daumen. Er ist auf fast jedem Bild dabei.
+= Joanna’s thumb. It is in nearly every picture.
++ding art=uhr
+Neun Minuten vor zwölf. Die Uhr macht alles richtig.
+= Nine minutes to twelve. The clock is doing everything right.
++ding art=gemaelde
+Ein Herr in Öl. Er schaut streng, aber das tut er seit dreihundert Jahren.
+= A gentleman in oils. He looks stern, but he has done so for three hundred years.
++ding art=vorhang
+Ein Vorhang. Dahinter ist Wand. Du hast vorhin nachgesehen.
+= A curtain. There is wall behind it. You checked earlier.
++ding art=teller
+Drei Kekse. Auf einem späteren Bild wären es keine drei.
+= Three biscuits. In a later picture there wouldn’t be three.
++ding art=gesicht
+Fatma schaut zur Seite. Bei so einem Streit schaut jeder zur Seite.
+= Fatma is looking away. Anybody would look away from a quarrel like that.
++ding art=tasche von=34 bis=100 seltsam=ja
+Die Tasche zieht ihr die ganze Schulter herunter. Was trägt man auf einem Fest, das so schwer ist?
+= The bag is dragging her whole shoulder down. What would you carry at a party that is so heavy?
++ding art=glitzer von=50 bis=62 seltsam=ja
+Da, im Blitz! Auf dem beerenroten Mantel glitzert es. Mäntel glitzern sonst nicht.
+= There, in the flash! Something glitters on the berry-red coat. Coats don’t usually glitter.
 
 @stelle foto ort=ost_tafel_kopf wenn=f_foto
 # Joannas Handy auf der Tafel

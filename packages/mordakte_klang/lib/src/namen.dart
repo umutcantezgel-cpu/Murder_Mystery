@@ -154,6 +154,8 @@ const Map<String, int> geraeuschNamen = {
   'els_faehrt_an': 2,
   'els_faehrt_weg': 2,
   'els_bremst': 2,
+  'kal_abriss': 3,
+  'kal_nach': 4,
   'faden_ab': 2,
   'faden_reisst': 2,
   'karte_ab': 3,
