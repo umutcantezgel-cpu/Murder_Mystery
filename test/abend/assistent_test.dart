@@ -6,6 +6,7 @@
 import 'dart:convert';
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/services.dart';
@@ -137,6 +138,30 @@ void main() {
     await tippen(tester, 'Solo mit Bots');
     expect(find.text('Wie spielt ihr?'), findsOneWidget, reason: 'Einmal drücken wählt nur aus');
     await tippen(tester, 'Solo mit Bots');
+    expect(find.text('Schritt 3 von 4'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+  });
+
+  testWidgets('Nur mit der Taste E durch das Einrichten: Fehlt noch eine Wahl, steht sie auf der ersten Karte, nie auf Zurück', (tester) async {
+    final state = await oeffnen(tester);
+    Future<void> e() async {
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await warten(tester);
+    }
+
+    // Erst die Maus, dann die Taste: So kam man auf „Zurück“ heraus.
+    await tester.tap(find.text('Spuk im Gewölbe'), kind: PointerDeviceKind.mouse);
+    await warten(tester);
+    for (var i = 0; i < 2 && find.text('Schritt 2 von 4').evaluate().isEmpty; i++) {
+      await e();
+    }
+    expect(find.text('Schritt 2 von 4'), findsOneWidget);
+    for (var i = 0; i < 3 && find.text('Schritt 3 von 4').evaluate().isEmpty; i++) {
+      await e();
+      expect(find.text('Schritt 1 von 4'), findsNothing, reason: 'E führt nicht zurück');
+    }
     expect(find.text('Schritt 3 von 4'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
