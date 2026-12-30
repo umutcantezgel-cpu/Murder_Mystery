@@ -2967,6 +2967,13 @@ class MordakteGame extends Game with KeyboardEvents {
       if (_hasPos) SchleichZeichen.ich(canvas, Iso.toScreen(_px, _py).translate(0, -66 + 6 * _geduckt), s, _time, massstab: _zeichenMass, ruhig: _ruhigeZeichen);
     }
 
+    if (session case final SzenenGetuschel s) {
+      for (final n in w?.npcs ?? const <NpcView>[]) {
+        final tr = _tracks['n:${n.id}'], satz = tr == null || !n.alive || _nebelSicht(tr.x, tr.y) < 0.4 ? null : s.getuschelVon(n.id);
+        if (satz != null) SchleichZeichen.satz(canvas, Iso.toScreen(tr!.x, tr.y).translate(0, -68), satz, _text, massstab: _zeichenMass, platz: _freiesBild);
+      }
+    }
+
     // 5) Über der Dunkelheit: Augen, Pings, Notsignale
     if (!nurBild) _renderPostLight(canvas, scene, w, cv, cull);
     canvas.restore();
