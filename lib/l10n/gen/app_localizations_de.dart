@@ -25579,4 +25579,19 @@ class LDe extends L {
 
   @override
   String get ankunft_g13_geben => 'Ein halbes Blatt einpacken';
+
+  @override
+  String get ankunft_g14_beissen => 'Hineinbeißen';
+
+  @override
+  String get ankunft_g14_fragen => 'Jemanden fragen';
+
+  @override
+  String get ankunft_g14_werSindSie => 'Wer sind Sie?';
+
+  @override
+  String get ankunft_g14_hinauf => 'Hinaufgehen';
+
+  @override
+  String get ankunft_g14_walter => 'Zu Walter';
 }

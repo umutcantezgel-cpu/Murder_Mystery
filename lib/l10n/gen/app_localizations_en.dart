@@ -25502,4 +25502,19 @@ class LEn extends L {
 
   @override
   String get ankunft_g13_geben => 'Pack half a page';
+
+  @override
+  String get ankunft_g14_beissen => 'Take a bite';
+
+  @override
+  String get ankunft_g14_fragen => 'Ask somebody';
+
+  @override
+  String get ankunft_g14_werSindSie => 'Who are you?';
+
+  @override
+  String get ankunft_g14_hinauf => 'Go up the steps';
+
+  @override
+  String get ankunft_g14_walter => 'Over to Walter';
 }
