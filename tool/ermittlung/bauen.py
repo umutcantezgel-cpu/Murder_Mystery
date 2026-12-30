@@ -434,6 +434,34 @@ def handgriff(d, b, felder, kapitel):
                 raise Fehler(f'Zeile {t.nr}: `+glas` zeigt entweder jemanden (wer=) oder etwas (was=)')
             szene.setdefault('spiegel', []).append({'id': q, 'name': titel(t), 'text': zusammen(d, zeilen)} | {k: t.werte[k] for k in ('wer', 'was', 'sagt') if k in t.werte} | ({'ziel': True} if t.werte.get('ziel') == 'ja' else {}))
             continue
+        if t.typ in ('schicht', 'uebrig', 'marke', 'anfang', 'falsch', 'gerissen') and szene['handgriff'] == 'tapete':
+            # `+schicht damast muster=damast jahr=1762`, von oben nach unten, mit `# ` dem Zettel, darunter, was gesagt wird, wenn er hängt. Die letzte hat
+            # keinen Zettel, darunter steht, was man sieht. `+uebrig` mit `# ` und `! `, `+marke hoch=0.2` mit dem, was an der Wand steht
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+            elif t.typ in ('falsch', 'gerissen'):
+                szene.setdefault(t.typ, []).append(zusammen(d, zeilen))
+            elif t.typ == 'uebrig':
+                szene.setdefault('uebrig', []).append({'text': titel(t), 'falsch': zusammen(d, t.worte_text('!'))})
+            elif t.typ == 'marke':
+                hoch = float(t.werte.get('hoch', 0))
+                if not 0.12 <= hoch <= 0.86 or any(abs(m['hoch'] - hoch) < 0.14 for m in szene.get('marken', ())):
+                    raise Fehler(f'Zeile {t.nr}: `+marke` braucht hoch= zwischen 0.12 und 0.86, und zwischen zweien liegen mindestens 0.14')
+                szene.setdefault('marken', []).append({'hoch': hoch, 'text': zusammen(d, zeilen)})
+            else:
+                if t.werte.get('muster') not in ('damast', 'rosen', 'streifen', 'punkte', 'schiffe', 'papageien', 'sterne', 'kreise', 'karo', 'fische', 'noten', 'kakteen'):
+                    raise Fehler(f'Zeile {t.nr}: `+schicht` braucht muster= aus `docs/HANDGRIFFE.md`')
+                if any('zettel' not in x for x in szene.get('schichten', ())):
+                    raise Fehler(f'Zeile {t.nr}: Nur die letzte `+schicht` hat keinen Zettel')
+                x = {'id': t.id, 'muster': t.werte['muster']}
+                if t.worte_text('#'):
+                    x |= {'jahr': str(t.werte.get('jahr', '')), 'zettel': titel(t), 'gut': zusammen(d, zeilen)}
+                    if max(len(x['zettel']), len(d.en[x['zettel']])) > 64 or not x['jahr']:
+                        raise Fehler(f'Zeile {t.nr}: Ein Zettel hat höchstens 64 Zeichen, und auf das Fähnchen gehört ein jahr=')
+                else:
+                    szene['fund'] = zusammen(d, zeilen)
+                szene.setdefault('schichten', []).append(x)
+            continue
         if t.typ in ('puppe', 'anfang', 'schief', 'tief', 'sinkt') and szene['handgriff'] == 'schwimmprobe':
             # `+puppe patata art=kartoffel korken=3 lasten=saebel,stiefel` mit `# ` dem Namen, darunter, was man über sie weiß, und mit `! `, was gesagt wird,
             # wenn sie schwimmt. Wo was wiegt und ob es geht, rechnet `schwimmprobe_spiel.dart`, geprüft in `test/handgriffe/schwimmprobe_test.dart`

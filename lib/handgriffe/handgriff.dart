@@ -23,6 +23,9 @@ class HandgriffErgebnis {
 
 /// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
 enum HandgriffArt {
+  /// Dreißig Jahre Tapete Schicht für Schicht von der Wand ziehen, und zu jeder gehört eine Erinnerung.
+  tapete,
+
   /// Das Licht einer einzigen Kerze über drehbare Spiegel lenken, bis es in den richtigen Wandspiegel fällt.
   spiegellicht,
 

@@ -119,6 +119,8 @@ import 'package:mordakte/handgriffe/schwimmprobe.dart';
 import 'package:mordakte/handgriffe/schwimmprobe_spiel.dart';
 import 'package:mordakte/handgriffe/spiegellicht.dart';
 import 'package:mordakte/handgriffe/spiegellicht_spiel.dart';
+import 'package:mordakte/handgriffe/tapete.dart';
+import 'package:mordakte/handgriffe/tapete_spiel.dart';
 import 'package:mordakte/handgriffe/zuruf.dart';
 import 'package:mordakte/handgriffe/zuruf_spiel.dart';
 import 'package:mordakte/handgriffe/zwilling.dart';
@@ -722,6 +724,50 @@ void main() {
           await bild();
           await warte(260);
         }
+        await bild();
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'tapete') {
+        final zustand = t.state(find.byType(Tapete)) as dynamic, spiel = zustand.spiel as TapetenSpiel, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> bild() => _bild(t, '${id}_${'${n++}'.padLeft(2, '0')}');
+        Future<void> warte(int x) async {
+          for (var k = 0; k < x; k++) {
+            await t.pump(const Duration(milliseconds: 20));
+          }
+        }
+
+        await _ruhe(t, 40);
+        await bild();
+        while (!spiel.ganzUnten) {
+          final i = spiel.zettel.indexWhere((z) => z.schicht == spiel.oben), g = await t.startGesture((zustand.plaetze[i] as Rect).center * u);
+          final hin = (zustand.loch[spiel.oben] as Rect).center;
+          for (var k = 1; k <= 10; k++) {
+            await g.moveTo(Offset.lerp((zustand.plaetze[i] as Rect).center, hin, k / 10)! * u);
+            await warte(1);
+          }
+          if (spiel.oben == 0) await bild();
+          await g.up();
+          await warte(30);
+          if (spiel.oben == 0) await bild();
+          await warte(80);
+          await bild();
+          final b = spiel.bogen!, von = b.finger, z = b.feld.center * 2 - b.ecken, zug = await t.startGesture(von * u);
+          for (var k = 1; k <= 60 && spiel.lose; k++) {
+            await zug.moveTo(Offset.lerp(von, z, k / 60)! * u);
+            await warte(2);
+            if (k == 30) await bild();
+          }
+          final weiter = !spiel.lose;
+          await warte(12);
+          await zug.up();
+          if (spiel.oben < 3) await bild();
+          await warte(60);
+          if (!weiter) break;
+        }
+        await warte(260);
         await bild();
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));

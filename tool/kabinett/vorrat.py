@@ -143,6 +143,7 @@ FAECHER = {
     'zuruf': (['Über das Wasser', 'Across the water'], ['Jedes E und jedes I fällt ins Wasser. Ruf, was trocken ankommt, und warte auf die Windpause.', 'Every E and every I falls into the water. Shout what gets across dry, and wait for the wind to drop.'], 'sprachrohr', None),
     'schwimmprobe': (['Trocken hinter den Ohren', 'Dry behind the ears'], ['Steck Korken in die Weste und lass die Puppe ins Wasser. Die Nase muss oben bleiben.', 'Put corks in the waistcoat and lower the doll into the water. The nose has to stay up.'], 'korkweste', None),
     'spiegellicht': (['Eine einzige Kerze', 'A single candle'], ['Dreh die Spiegel und schick das Licht durch den dunklen Saal.', 'Turn the mirrors and send the light through the dark hall.'], 'stundenkerze', None),
+    'tapete': (['Dreißig Jahre Wand', 'Thirty years of wall'], ['Zu jeder Tapete gehört eine Erinnerung. Häng sie auf und zieh das Papier langsam ab.', 'Every wallpaper has a memory to go with it. Pin it up and peel the paper off slowly.'], 'halbblatt', '7A4654'),
     'kleiderstange': (['Leere Bügel', 'Empty hangers'], ['Schieb die Bügel auseinander und lies die Notizen. Ein Kostüm steht nicht auf der Quittung.', 'Push the hangers apart and read the notes. One costume isn’t on the receipt.'], 'handschuh', '4A5F5C'),
     'haelften': (['Halbe Sätze', 'Half sentences'], ['Links hört es zu früh auf. Rechts steht, wie es gemeint war.', 'On the left it stops too soon. On the right is what was meant.'], 'zettel', '4A5A48'),
     'kerbzettel': (['Der zerschnittene Bogen', 'The cut-up sheet'], ['In Wellen zerschnitten, und nur eine Kante passt.', 'Cut in waves, and only one edge fits.'], 'halbblatt', '6E5A3C'),
@@ -1569,6 +1570,35 @@ AUFGABEN['spiegellicht'] = dict(
         ['pokal', ['Ein Pokal', 'A trophy'], ['Ein Pokal für den dritten Platz im Verstecken.', 'A trophy for third place in hide-and-seek.']],
     ],
     leute=[['{A} steht da und tut, als wäre nichts.', '{A} is standing there as if nothing had happened.'], ['{A} winkt ins Licht. Das falsche Licht, aber sehr freundlich.', '{A} waves at the light. The wrong light, but very friendly.'], ['{A} hat sich gerade bequem hingestellt.', '{A} had just found a comfortable spot to stand.'], ['{A} fragt, ob das jetzt länger dauert.', '{A} asks whether this is going to take much longer.'], ['{A} hält sich die Hand vor die Augen.', '{A} puts a hand over both eyes.']],
+)
+
+# Je Muster der Zettel dazu: Er passt nur zu diesem einen. Unten: was dasteht, wenn die letzte Tapete frei ist, die Schrift an der Wand, und ob sie nach oben wächst.
+AUFGABEN['tapete'] = dict(
+    titel=[['Dreißig Jahre Wand', 'Thirty years of wall'], ['Unter der Tapete', 'Under the wallpaper'], ['Schicht für Schicht', 'Layer by layer'], ['Hier wird renoviert', 'Redecorating'], ['Was die Wand noch weiß', 'What the wall remembers']],
+    auftrag=['Häng an jede Tapete die passende Erinnerung und zieh sie ab.', 'Pin the right memory to each wallpaper, then peel it off.'],
+    anfang=[['Es sollte nur schnell gestrichen werden.', 'It was only supposed to be a quick coat of paint.'], ['Unter jeder Tapete klebt noch eine. Irgendwann muss doch eine Wand kommen.', 'Under every wallpaper there’s another one. Surely there has to be a wall at some point.'], ['Die Zettel lagen in einer Schachtel, auf der „Wohnzimmer“ stand.', 'The notes were in a box marked “Living room”.'], ['Vorsicht, das Papier ist älter als der Hund.', 'Careful, the paper is older than the dog.']],
+    hilfen=[['Lies die Zettel und such, was darauf vorkommt, auf der Wand.', 'Read the notes and look on the wall for the things they mention.'], ['Zieh langsam und quer zur anderen Ecke hinüber. Eiliges Papier reißt.', 'Pull slowly, right across to the opposite corner. Paper in a hurry tears.'], ['Manche Zettel gehören zu keiner Tapete. Die bleiben einfach übrig.', 'Some notes don’t belong to any wallpaper. They’re simply left over.']],
+    muster=[
+        ['damast', ['So viele Fächer, und im Sommer half keiner davon.', 'So many fans, and not one of them helped in summer.']],
+        ['rosen', ['Onkel Willi hat sie zwei Wochen lang gegossen.', 'Uncle Willi watered them for two whole weeks.']],
+        ['streifen', ['Davor war mein Schlafanzug unsichtbar. Nur der Kopf sah heraus.', 'My pyjamas were invisible in front of it. Only my head showed.']],
+        ['punkte', ['Der Arzt kam, sah die Wand an und verschrieb ihr Bettruhe.', 'The doctor came, looked at the wall and told it to stay in bed.']],
+        ['schiffe', ['Oma wurde seekrank, sobald sie sich aufs Sofa setzte.', 'Grandma got seasick as soon as she sat down on the sofa.']],
+        ['papageien', ['Ich habe jedem einzelnen „Guten Tag“ beigebracht.', 'I taught every single one of them to say “hello”.']],
+        ['sterne', ['Der Hund hat sie abends angeheult, auch wenn es regnete.', 'The dog howled at them every evening, even when it rained.']],
+        ['kreise', ['Mein Bruder hielt sie für Zielscheiben. Das Fenster auch.', 'My brother took them for targets. The window too.']],
+        ['karo', ['Wie ein Picknick, nur dass die Decke an der Wand hing.', 'Like a picnic, only the cloth was hanging on the wall.']],
+        ['fische', ['Die Katze saß davor und wartete, dass einer herausspringt.', 'The cat sat there waiting for one of them to jump out.']],
+        ['noten', ['Tante Hilde hat die ganze Wand vom Blatt gesungen.', 'Aunt Hilde sight-read the entire wall and sang it.']],
+        ['kakteen', ['Anlehnen wollte sich keiner, obwohl sie nur gemalt waren.', 'Nobody wanted to lean on them, though they were only painted.']],
+    ],
+    unten=[
+        [['Striche an der Wand. Hier ist jemand groß geworden.', 'Marks on the wall. Somebody grew up here.'], [['fünf Jahre', 'five years old'], ['sieben Jahre', 'seven years old'], ['zehn, mit Hut', 'ten, with hat'], ['kommt an die Kekse', 'can reach the biscuits']], 'hinauf'],
+        [['Jemand hat eine Nachricht hinterlassen.', 'Somebody has left a message.'], [['Wer das hier liest', 'If you’re reading this'], ['hat schön gezogen.', 'you’ve peeled well.'], ['Und jetzt bitte', 'And now please'], ['neu tapezieren.', 'put up a new one.']], 'hinab'],
+        [['Hier hat jemand mitgezählt, wie oft renoviert wurde.', 'Somebody has kept count of the redecorating.'], [['einmal reicht', 'once is enough'], ['also gut, noch einmal', 'all right, once more'], ['nie wieder', 'never again'], ['wieder', 'again']], 'hinab'],
+        [['Eine Einkaufsliste, direkt auf der Wand.', 'A shopping list, written right on the wall.'], [['Kleister', 'paste'], ['mehr Kleister', 'more paste'], ['ein Pflaster', 'a plaster'], ['Kuchen', 'cake']], 'hinab'],
+        [['Hier war schon einmal ein Detektiv.', 'There’s been a detective here before.'], [['Spur eins: Tapete', 'Clue one: wallpaper'], ['Spur zwei: Tapete', 'Clue two: wallpaper'], ['Spur drei: Wand', 'Clue three: wall']], 'hinab'],
+    ],
 )
 
 # Je Puppe: Art, Name, was man über sie weiß. Je Last ein Satz, der erste zählt.

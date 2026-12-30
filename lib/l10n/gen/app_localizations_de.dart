@@ -18023,6 +18023,26 @@ class LDe extends L {
       'An dieser Tasche muss sich etwas ändern.';
 
   @override
+  String get handgriff_tapete_zuerst =>
+      'Erst die Erinnerung, dann die Wand. Welcher Zettel gehört zu diesem Muster?';
+
+  @override
+  String get handgriff_tapete_zieh =>
+      'Eine Ecke hat sich gelöst. Zieh sie langsam ab.';
+
+  @override
+  String get handgriff_tapete_falsch => 'Der gehört zu einer anderen Tapete.';
+
+  @override
+  String get handgriff_tapete_ritsch => 'Ritsch. Langsamer, sie ist alt.';
+
+  @override
+  String get handgriff_tapete_dieser => 'Dieser Zettel gehört dazu.';
+
+  @override
+  String get handgriff_tapete_hilft => 'Zu zweit geht es leichter.';
+
+  @override
   String get handgriff_spiegellicht_fest =>
       'Der ist festgeschraubt. Dreh einen anderen.';
 

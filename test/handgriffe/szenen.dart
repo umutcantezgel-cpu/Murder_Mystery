@@ -862,6 +862,36 @@ const schwimmprobeSzene = <String, Object?>{
   'ende': 'Drei Puppen sind trocken hinter den Ohren.',
 };
 
+const tapeteSzene = <String, Object?>{
+  'handgriff': 'tapete',
+  'id': 'tapete',
+  'titel': 'Dreißig Jahre Wand',
+  'auftrag': 'Zu jeder Tapete gehört eine Erinnerung. Häng sie daran, dann löst sich eine Ecke.',
+  'wer': 'ginevra',
+  'anfang': 'Nur zu. Unter dieser war schon eine andere, als ich klein war.',
+  'schichten': [
+    {'id': 'rosen', 'muster': 'damast', 'jahr': '1762', 'zettel': 'Aurora sagte, eine Dichterin braucht Blumen, die nicht welken.', 'gut': 'Zwei Jahre alt. Die Tinte dort unten ist von mir.'},
+    {'id': 'gelb', 'muster': 'streifen', 'jahr': '1756', 'zettel': 'Ich war verliebt, und er trug Streifen.', 'gut': 'Er hieß Marco und roch nach Fisch.'},
+    {'id': 'masern', 'muster': 'punkte', 'jahr': '1745', 'zettel': 'Ich hatte die Masern und habe gezählt: Die Wand hatte mehr.', 'gut': 'Vierhundertelf zu dreihundertneun.'},
+    {'id': 'meer', 'muster': 'schiffe', 'jahr': '1741', 'zettel': 'Ich wollte zur See. Nach Murano war ihm schlecht.', 'gut': 'Er hat bis zuletzt behauptet, es sei der Fisch gewesen.'},
+    {'id': 'voegel', 'muster': 'papageien', 'jahr': '1737', 'zettel': 'Ich habe jeden einzeln begrüßt. Es dauerte bis zum Mittagessen.', 'gut': 'Guten Morgen, Alfonso.'},
+    {'id': 'blau', 'muster': 'sterne'},
+  ],
+  'uebrig': [
+    {'text': 'Die kenne ich nicht. Ich war noch nicht da.', 'falsch': 'Die hier kenne ich aber.'},
+  ],
+  'gerissen': ['Langsam. Sie ist älter als Bettina.'],
+  'falsch': ['Nein, da war ich älter.'],
+  'fund': 'Blau, mit goldenen Sternen. Und jemand hat Striche an die Wand gemacht.',
+  'marken': [
+    {'hoch': 0.2, 'text': 'fünf Jahre, zu klein'},
+    {'hoch': 0.36, 'text': 'sechs Jahre, zu klein'},
+    {'hoch': 0.54, 'text': 'acht Jahre, zu klein'},
+    {'hoch': 0.76, 'text': 'zwölf Jahre, genügt'},
+  ],
+  'ende': 'Das ist nicht Ginevras Wand gewesen.',
+};
+
 const spiegellichtSzene = <String, Object?>{
   'handgriff': 'spiegellicht',
   'id': 'spiegellicht',

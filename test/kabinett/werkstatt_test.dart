@@ -64,6 +64,7 @@ import 'package:mordakte/handgriffe/tanz_spiel.dart';
 import 'package:mordakte/handgriffe/statuen_spiel.dart';
 import 'package:mordakte/handgriffe/schwimmprobe_spiel.dart';
 import 'package:mordakte/handgriffe/spiegellicht_spiel.dart';
+import 'package:mordakte/handgriffe/tapete_spiel.dart';
 import 'package:mordakte/handgriffe/zuruf_spiel.dart';
 import 'package:mordakte/handgriffe/planrolle_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
@@ -643,6 +644,13 @@ void main() {
         expect(s.loese(w.id), isNotNull, reason: '$grund ${w.id}');
       }
       expect(s.kosten(s.loese(s.ziel.id)!), greaterThanOrEqualTo(const [2, 3, 4, 5, 6][stufe - 1]), reason: grund);
+    }
+    for (final (stufe, saat, szene) in alle('tapete')) {
+      final s = TapetenSpiel(szene), grund = '$stufe $saat', jahre = [for (final x in s.schichten.take(s.schichten.length - 1)) int.parse(x.jahr)];
+      expect((s.schichten.length, s.zettel.length), (const [4, 5, 5, 6, 7][stufe - 1], const [3, 4, 5, 7, 8][stufe - 1]), reason: grund);
+      expect((s.schichten.map((x) => x.muster).toSet().length, s.zettel.map((x) => x.text).toSet().length), (s.schichten.length, s.zettel.length), reason: grund);
+      expect(jahre, [...jahre]..sort((a, b) => b - a), reason: grund);
+      expect(s.marken.every((m) => m.hoch > 0.12 && m.hoch < 0.86 && m.text.isNotEmpty), isTrue, reason: grund);
     }
     for (final (stufe, saat, szene) in alle('zuruf')) {
       final s = ZurufSpiel(szene), grund = '$stufe $saat';

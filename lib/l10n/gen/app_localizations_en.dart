@@ -17969,6 +17969,27 @@ class LEn extends L {
       'Something has to change at this pocket.';
 
   @override
+  String get handgriff_tapete_zuerst =>
+      'First the memory, then the wall. Which note goes with this pattern?';
+
+  @override
+  String get handgriff_tapete_zieh =>
+      'A corner has come loose. Peel it off slowly.';
+
+  @override
+  String get handgriff_tapete_falsch =>
+      'That one goes with a different wallpaper.';
+
+  @override
+  String get handgriff_tapete_ritsch => 'Rrrip. Slower, it’s old.';
+
+  @override
+  String get handgriff_tapete_dieser => 'This note goes with it.';
+
+  @override
+  String get handgriff_tapete_hilft => 'It’s easier with two.';
+
+  @override
   String get handgriff_spiegellicht_fest =>
       'This one’s bolted down. Turn another.';
 

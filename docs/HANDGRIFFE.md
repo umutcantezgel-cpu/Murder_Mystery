@@ -1908,6 +1908,26 @@ Schirmen liegt der Saal gekippt, aus Reihen werden Spalten. Regeln: `spiegellich
 Zwölf mal sieben Kacheln füllen einen breiten Schirm gut. In der untersten Reihe hängt besser nichts, dort steht am PC die Meldung. `SpiegellichtSpiel.baue`
 baut Säle, die aufgehen, und `loese` sagt, wie man zu einem Wandspiegel kommt.
 
+## `tapete`: dreißig Jahre Wand
+
+An einer Wand kleben mehrere Tapeten übereinander. Neben ihr hängen Zettel mit Erinnerungen, zu jeder Tapete gehört eine. Hängt man die richtige an die
+oberste (hinziehen, oder antippen und dann die Wand), löst sich eine Ecke. Die fasst man an und zieht sie quer hinüber: Das Papier legt sich um, darunter
+kommt die nächste zum Vorschein, und ab der Hälfte fällt der Rest von allein. Wer zu schnell zieht, reißt ein Stück ab und fängt an der Kante neu an. Von
+jeder Tapete bleibt ringsum ein Rand mit einem Fähnchen stehen, darauf das Jahr. Unter der letzten steht etwas an der Wand. Der erste Tipp lässt den
+richtigen Zettel leuchten, der zweite hängt ihn auf, und beim Ziehen hilft jemand mit. Regeln: `tapete_spiel.dart`, Muster und Papier: `bild/tapeten.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `schichten` | von oben nach unten: `muster`, `jahr` (steht auf dem Fähnchen), `zettel` (die Erinnerung), `gut` (was gesagt wird, wenn er hängt). Die letzte hat nur `muster`, auf ihr steht die Schrift |
+| `uebrig` | Zettel, die zu keiner gehören: `text`, `falsch` (was gesagt wird, wenn man sie trotzdem hinhängt) |
+| `marken` | was unten an der Wand steht, in der Reihenfolge, in der es erscheint: `hoch` (0 unten bis 1 oben), `text`. Zwischen zweien mindestens 0.14 |
+| `wer`, `anfang` | wem die Wand gehört, was zuerst gesagt wird |
+| `falsch`, `gerissen` | Listen: was bei einem falschen Zettel und bei einem Riss gesagt wird |
+| `fund` | was dasteht, wenn die letzte Tapete zu sehen ist |
+
+Muster: `damast` (Fächer), `rosen`, `streifen`, `punkte`, `schiffe`, `papageien`, `sterne`, `kreise`, `karo`, `fische`, `noten`, `kakteen`. Vier bis sechs
+Schichten sind gut. Die Zettel sind kurz (höchstens 64 Zeichen), und jeder passt nur zu einem Muster, auf das man zeigen kann.
+
 ## `doppellupe`: zwei Schriften vergleichen
 
 Zwei Blätter liegen unter einem großen Glas mit einer Naht in der Mitte: links davon sieht man das eine, rechts davon das andere. Man schiebt

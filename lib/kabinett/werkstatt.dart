@@ -178,6 +178,7 @@ class Werkstatt {
         'statuen' => _statuen(r, s, v),
         'zuruf' => _zuruf(r, s, v),
         'schwimmprobe' => _schwimmprobe(r, s, v),
+        'tapete' => _tapete(r, s, v),
         'spiegellicht' => _spiegellicht(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
@@ -1216,6 +1217,27 @@ class Werkstatt {
           else
             {'id': String.fromCharCode(65 + i), 'wer': wer[i], 'name': leute[wer[i]]!.name, 'text': _satz(sagen[i], {'A': leute[wer[i]]!.name})},
         {'id': String.fromCharCode(64 + waende), 'was': ziel[0], 'name': _t(ziel[1]), 'text': _t(ziel[3]), 'ziel': true},
+      ],
+    };
+  }
+
+  /// Eine Wand mit Geschichte. Mit jeder Stufe kleben mehr Tapeten daran, und ab der dritten hängen Zettel dabei, die zu keiner gehören.
+  Json _tapete(Rng r, int s, Json v) {
+    final muster = [...(v['muster']! as List).cast<List<Object?>>()]..shuffleMit(r), n = const [3, 4, 4, 5, 6][s], mehr = const [0, 0, 1, 2, 2][s], unten = (r.pick(v['unten']! as List) as List<Object?>), marken = unten[1]! as List;
+    var jahr = 2004 + r.nextInt(12);
+    return {
+      'auftrag': _t(v['auftrag']),
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'schichten': [
+        for (final m in muster.take(n)) {'id': m[0], 'muster': m[0], 'jahr': '${jahr -= 6 + r.nextInt(9)}', 'zettel': _t(m[1])},
+        {'id': 'unten', 'muster': muster[n][0]},
+      ],
+      'uebrig': [
+        for (final m in muster.skip(n + 1).take(mehr)) {'text': _t(m[1])},
+      ],
+      'fund': _t(unten[0]),
+      'marken': [
+        for (final (i, m) in marken.indexed) {'hoch': unten[2] == 'hinauf' ? 0.2 + i * 0.58 / (marken.length - 1) : 0.78 - i * 0.58 / (marken.length - 1), 'text': _t(m)},
       ],
     };
   }

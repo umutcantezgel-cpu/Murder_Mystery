@@ -28989,6 +28989,42 @@ abstract class L {
   /// **'An dieser Tasche muss sich etwas ändern.'**
   String get handgriff_schwimmprobe_tipp;
 
+  /// Jemand tippt auf die Tapete, bevor ein Zettel daran hängt
+  ///
+  /// In de, this message translates to:
+  /// **'Erst die Erinnerung, dann die Wand. Welcher Zettel gehört zu diesem Muster?'**
+  String get handgriff_tapete_zuerst;
+
+  /// Der Zettel hängt richtig, jetzt darf man die Tapete abziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Ecke hat sich gelöst. Zieh sie langsam ab.'**
+  String get handgriff_tapete_zieh;
+
+  /// Ein Zettel passt nicht zum Muster an der Wand
+  ///
+  /// In de, this message translates to:
+  /// **'Der gehört zu einer anderen Tapete.'**
+  String get handgriff_tapete_falsch;
+
+  /// Zu schnell gezogen, ein Stück Tapete ist abgerissen
+  ///
+  /// In de, this message translates to:
+  /// **'Ritsch. Langsamer, sie ist alt.'**
+  String get handgriff_tapete_ritsch;
+
+  /// Erster Tipp: Der richtige Zettel leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Zettel gehört dazu.'**
+  String get handgriff_tapete_dieser;
+
+  /// Tipp beim Abziehen: Die Tapete kommt von selbst herunter
+  ///
+  /// In de, this message translates to:
+  /// **'Zu zweit geht es leichter.'**
+  String get handgriff_tapete_hilft;
+
   /// Ein Spiegel mit eisernem Fuß wurde angetippt, er lässt sich nicht drehen
   ///
   /// In de, this message translates to:
