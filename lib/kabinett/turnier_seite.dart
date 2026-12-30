@@ -172,7 +172,7 @@ class TurnierSeiteState extends State<TurnierSeite> {
     backgroundColor: MFarben.von(context).grund,
     body: Stack(
       children: [
-        MRahmen(marke: marke, titel: titel, untertitel: text, aktionen: knoepfe, child: child),
+        MRahmen(marke: marke, titel: titel, untertitel: text, aktionen: knoepfe, neben: 44, child: child),
         Positioned(top: MediaQuery.paddingOf(context).top + 8, right: 12, child: ZuKnopf(onZu: () => unawaited(zurueck()))),
       ],
     ),

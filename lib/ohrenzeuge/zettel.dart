@@ -18,6 +18,10 @@ class Zettel extends ChangeNotifier {
   final Map<int, int> antwort = {};
   final Map<int, List<int>> folge = {};
 
+  /// Die gewählte Stelle im Raum und das geschriebene Wort je Frage.
+  final Map<int, (double x, double y)> ort = {};
+  final Map<int, String> wort = {};
+
   /// Wessen Schuhe man in der Hand hat.
   String? hand;
 
@@ -54,15 +58,37 @@ class Zettel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void zeigeAuf(int frage, (double, double) stelle) {
+    ort[frage] = stelle;
+    falscheFragen = {...falscheFragen}..remove(frage);
+    notifyListeners();
+  }
+
+  void schreibe(int frage, String text) {
+    wort[frage] = text;
+    falscheFragen = {...falscheFragen}..remove(frage);
+    notifyListeners();
+  }
+
   bool get voll =>
       wer.length == spuren &&
-      [for (final (i, f) in band.fragen.indexed) f.art == Frageart.reihe ? (folge[i]?.length ?? 0) == f.antworten.length : antwort.containsKey(i)].every((b) => b);
+      [
+        for (final (i, f) in band.fragen.indexed)
+          switch (f.art) {
+            Frageart.reihe => (folge[i]?.length ?? 0) == f.antworten.length,
+            Frageart.ort => ort.containsKey(i),
+            Frageart.wort => (wort[i] ?? '').isNotEmpty,
+            _ => antwort.containsKey(i),
+          },
+      ].every((b) => b);
 
   bool _stimmt(int i) {
     final f = band.fragen[i];
     return switch (f.art) {
       Frageart.wahl || Frageart.zahl => antwort[i] == f.richtig,
       Frageart.stelle => ((antwort[i] ?? -99999) - f.richtig).abs() <= f.spiel,
+      Frageart.ort => ort[i] != null && (ort[i]!.$1 - f.ziel.$1).abs() <= f.nah && (ort[i]!.$2 - f.ziel.$2).abs() <= f.nah,
+      Frageart.wort => (wort[i] ?? '') == f.wort.replaceAll('J', 'I'),
       Frageart.reihe => listEquals([for (final x in folge[i] ?? const <int>[]) f.antworten[x].text.de], [for (final a in f.antworten) a.text.de]),
     };
   }

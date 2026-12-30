@@ -15,6 +15,7 @@ import 'package:mordakte/ohrenzeuge/band.dart';
 import 'package:mordakte/ohrenzeuge/band_seite.dart';
 import 'package:mordakte/ohrenzeuge/kisten.dart';
 import 'package:mordakte/ohrenzeuge/ohrenzeuge_seite.dart';
+import 'package:mordakte/ohrenzeuge/plan.dart';
 import 'package:mordakte/stil/stil.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -117,6 +118,13 @@ void main() {
               }
             case Frageart.stelle:
               await tippe('hier-$n');
+            case Frageart.ort:
+              final (c, r) = Raumplan.feld(f.ziel.$1, f.ziel.$2);
+              await tippe('plan-$n-$c-$r');
+            case Frageart.wort:
+              for (final b in f.wort.split('')) {
+                await tippe('klopf-$n-${b == 'J' ? 'I' : b}');
+              }
           }
         }
         await bild();

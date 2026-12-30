@@ -13,7 +13,9 @@ if [ "$signing" = test ]; then
   name=mordakte-testsigniert.aab
 fi
 flutter pub get
-args=(--release --build-number "${MORDAKTE_BUILD_NUMMER:-${GITHUB_RUN_NUMBER:-1}}")
+# Die Tabellen für lesbare Absturzberichte liegen neben dem Paket statt darin: Das macht den Download kleiner.
+# Lesen: siehe store/README.md, „Absturzberichte lesen“.
+args=(--release --split-debug-info=build/store/symbole --build-number "${MORDAKTE_BUILD_NUMMER:-${GITHUB_RUN_NUMBER:-1}}")
 while IFS= read -r zeile; do
   if [ -n "$zeile" ]; then args+=("$zeile"); fi
 done < <(bash tool/ci/dart_defines.sh)

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../klang/huellen.dart';
 import '../stil/stil.dart';
+import 'band.dart' show Schallart, Tonband;
 import 'geraet.dart';
 
 /// Das Band als Streifen: Wellen, wo etwas klingt, darunter, von wo bis wo jede Spur geht.
@@ -25,6 +26,7 @@ class Bandstreifen extends StatefulWidget {
 class _BandstreifenState extends State<Bandstreifen> with SingleTickerProviderStateMixin {
   late final AnimationController _bild = AnimationController(vsync: this, duration: const Duration(seconds: 1));
   late List<double> _wellen;
+  Tonband? _ton;
   bool _lief = false;
 
   @override
@@ -57,10 +59,10 @@ class _BandstreifenState extends State<Bandstreifen> with SingleTickerProviderSt
   /// Wie laut es an jeder Stelle ist, aus den Umrissen der einzelnen Klänge.
   List<double> _messen() {
     const n = 180;
-    final ton = widget.geraet.ton, aus = List.filled(n, 0.06);
+    final ton = _ton = widget.geraet.ton, aus = List.filled(n, 0.06);
     for (final s in ton.schall) {
       final umriss = huellen[s.datei]?.$2 ?? huellen[s.datei.replaceFirst(RegExp(r'\d+$'), '')]?.$2;
-      if (umriss == null || s.datei.startsWith('ding_pendel')) continue;
+      if (umriss == null || s.art == Schallart.echo || s.datei.contains('ding_pendel') || s.datei.contains('strab_stoss')) continue;
       final laut = s.laut * (s.art.name == 'schritt' ? 0.6 : 0.95) / (1 + 0.6 * s.y);
       final von = (s.ms / ton.dauer * n).floor(), bis = ((s.ms + s.dauer) / ton.dauer * n).ceil();
       for (var i = von; i < math.min(bis, n); i++) {
@@ -77,6 +79,8 @@ class _BandstreifenState extends State<Bandstreifen> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context), s = MSchrift.von(context);
+    // Nach dem Umwickeln liegt ein anderes Band auf.
+    if (!identical(_ton, widget.geraet.ton)) _wellen = _messen();
     return LayoutBuilder(
       builder: (context, box) => MouseRegion(
         cursor: SystemMouseCursors.resizeLeftRight,

@@ -12,7 +12,7 @@ NEUN AKTEN
 • Zartbitter 1908 – ein Toter mitten im Schokoladenboden, und nirgends eine Fußspur
 
 EINE LANGE GESCHICHTE
-„Die andere Hälfte“ ist ein Krimi in mehr als neunzig langen Kapiteln, jedes davon ein Abend für sich. Du durchsuchst Räume, belauschst Gespräche, öffnest Schlösser und Geheimschriften, legst Beweise vor und liest im Verhör in den Gesichtern. Spiel sie allein oder zu viert, jeder am eigenen Gerät: Was einer findet, wissen alle, und Entscheidungen trefft ihr zusammen. Ist eine Akte gelöst, geht es vor Gericht: Mit euren Beweisen überzeugt ihr zwölf Geschworene. Wer es schwerer mag, löst ein Kapitel unter goldenem Siegel: keine Hilfe, höchstens zwei Fehler.
+„Die andere Hälfte“ ist ein Krimi in mehr als neunzig langen Kapiteln, jedes davon ein Abend für sich. Du durchsuchst Räume, belauschst Gespräche, öffnest Schlösser und Geheimschriften, legst Beweise vor und liest im Verhör in den Gesichtern. Spiel sie allein oder zu viert, jeder am eigenen Gerät: Was einer findet, wissen alle, und Entscheidungen trefft ihr zusammen. Ist eine Akte gelöst, geht es vor Gericht: Mit euren Beweisen überzeugt ihr zwölf Geschworene.
 
 SO SPIELT IHR
 • Solo: Du ermittelst allein, Bots übernehmen die Gäste.
@@ -24,6 +24,7 @@ PARTYSPIELE FÜR ZWISCHENDURCH
 • Das falsche Alibi: Eine Person schwindelt. Wer merkt es?
 • Das Gerücht: stille Post mit Buntstiften
 • Gesucht!: Handy an die Stirn, alle anderen geben Tipps
+• Vogelfrei: Eine Person flieht quer durch Europa, die anderen jagen sie
 • Maulwurf im Haus: Bis zu zwölf Leute, mindestens zwei graben heimlich
 • Hotel Sonderbar: ein Portier, der nur Ja oder Nein sagt
 • Das Haus Unruh: eine Person am Schrank, die anderen am Handbuch
@@ -39,9 +40,10 @@ Jeder Fall ist lösbar. Acht der neun Akten haben vier mögliche Täter: Ein neu
 JEDEN TAG ETWAS NEUES
 • Der Laternenbote: deine Zeitung mit Kreuzworträtsel, Suchbild, Wochenkrimi und einem Roman, bei dem du mitschreibst
 • Der Fall des Tages: gelöst in zehn Minuten
-• Das Rätselkabinett: fünf Aufgaben für die Finger, vom Tresor bis zur Geheimschrift
+• Das Rätselkabinett: fünf Aufgaben für die Finger
 • Das Puppenhaus: 96 Nächte, und in jeder lügt eine Puppe
 • Der Ohrenzeuge: ein Tonband aus dem Dunkeln. Wer geht da?
+• Die Elstern: mit dem Nachtzug einer sehr höflichen Bande hinterher
 • Blinde Passagiere: Am Kapitänstisch lügt, wer keine Fahrkarte hat
 • Dein Büro: über hundert Möbel, und Leute aus deinen Fällen kommen zu Besuch
 
