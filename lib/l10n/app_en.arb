@@ -9664,5 +9664,14 @@
   "handgriff_treppenhaus_anfang": "Put your ear to a door. Or peek through the letter slot below.",
   "handgriff_treppenhaus_weiter": "Drag the next one to the door where somebody’s waiting for it.",
   "handgriff_treppenhaus_gut": "A hand takes it. Somebody inside is very pleased.",
-  "handgriff_treppenhaus_falsch": "The door opens. The door shuts. That wasn’t it."
+  "handgriff_treppenhaus_falsch": "The door opens. The door shuts. That wasn’t it.",
+  "umhoeren_titel": "Keep your ears open",
+  "umhoeren_zuhoeren": "Listen in",
+  "umhoeren_stand": "{gehoert} of {gesamt} conversations about the night heard",
+  "umhoeren_nacheinander": "Hear them one by one",
+  "umhoeren_selbst": "Walk around and listen",
+  "umhoeren_weiter": "Keep listening",
+  "umhoeren_genug": "That will do",
+  "tipp_umhoeren_titel": "Walk over and listen",
+  "tipp_umhoeren": "People are standing about in pairs. Where it glows gold, they are talking about the night. The small signs are just gossip. When two of them are done, each goes off to find someone else."
 }

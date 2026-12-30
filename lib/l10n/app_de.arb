@@ -18739,5 +18739,15 @@
   "handgriff_treppenhaus_falsch": "Die Tür geht auf. Die Tür geht zu. Das war es nicht.",
   "@handgriff_treppenhaus_falsch": {
     "description": "Das Ding gehört nicht hierher"
-  }
+  },
+  "umhoeren_titel": "Hör dich um",
+  "umhoeren_zuhoeren": "Zuhören",
+  "umhoeren_stand": "{gehoert} von {gesamt} Gesprächen über die Nacht gehört",
+  "umhoeren_nacheinander": "Nacheinander anhören",
+  "umhoeren_selbst": "Lieber selbst umhören",
+  "umhoeren_weiter": "Weiter umhören",
+  "umhoeren_genug": "Genug gehört",
+  "tipp_umhoeren_titel": "Geh hin und hör zu",
+  "tipp_umhoeren": "Überall stehen Leute zusammen. Wo es golden leuchtet, reden sie über die Nacht. Die kleinen Zeichen sind nur Geplauder. Sind zwei fertig, sucht sich jeder den Nächsten.",
+  "@umhoeren_stand": {"placeholders": {"gehoert": {"type": "int"}, "gesamt": {"type": "int"}}}
 }

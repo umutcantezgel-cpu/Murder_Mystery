@@ -28956,4 +28956,34 @@ class LEn extends L {
   @override
   String get handgriff_treppenhaus_falsch =>
       'The door opens. The door shuts. That wasn’t it.';
+
+  @override
+  String get umhoeren_titel => 'Keep your ears open';
+
+  @override
+  String get umhoeren_zuhoeren => 'Listen in';
+
+  @override
+  String umhoeren_stand(int gehoert, int gesamt) {
+    return '$gehoert of $gesamt conversations about the night heard';
+  }
+
+  @override
+  String get umhoeren_nacheinander => 'Hear them one by one';
+
+  @override
+  String get umhoeren_selbst => 'Walk around and listen';
+
+  @override
+  String get umhoeren_weiter => 'Keep listening';
+
+  @override
+  String get umhoeren_genug => 'That will do';
+
+  @override
+  String get tipp_umhoeren_titel => 'Walk over and listen';
+
+  @override
+  String get tipp_umhoeren =>
+      'People are standing about in pairs. Where it glows gold, they are talking about the night. The small signs are just gossip. When two of them are done, each goes off to find someone else.';
 }

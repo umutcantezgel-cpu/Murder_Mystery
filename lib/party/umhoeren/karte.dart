@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
-import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 
 import '../../game/nebenbei.dart';
 import '../../game/scene/figur_rig.dart' show Taetigkeit, fnv32;
@@ -29,6 +28,7 @@ class UmhoerKarte extends WeltSzene
       if (npc != null && !ruhende.containsKey(npc)) _gaeste[f.id] = _Gast(npc, f.x, f.y);
     }
     ordne(sofort: true);
+    _lasseLiegen();
     zeigeFall();
     zeigeWelt();
     _timer = Timer.periodic(const Duration(milliseconds: 100), (_) => zeigeWelt());
@@ -59,10 +59,14 @@ class UmhoerKarte extends WeltSzene
   Getuschel? get offen => _offen;
   Getuschel? _offen;
   set offen(Getuschel? g) {
-    _offen = g;
     if (g != null) stehAuf();
+    if (g == null && _offen != null) _lasseLiegen();
+    _offen = g;
     zeigeWelt();
   }
+
+  /// Wo der Detektiv steht.
+  (double, double) get wo => (detektivX, detektivY);
 
   /// Liegt sonst etwas über der Karte?
   bool verdeckt = false;
@@ -275,6 +279,29 @@ class UmhoerKarte extends WeltSzene
 
   @override
   bool besetzt(int x, int y) => _gaeste.values.any((g) => g.ort.dx.floor() == x && g.ort.dy.floor() == y);
+
+  /// Wo man gerade etwas angefasst oder zugehört hat und ab wann die Dinge dort Ruhe geben. Sonst rüttelte, wer nur
+  /// eine Taste drückt, ewig am selben Schrank, statt zum Nächsten zu gehen. Wer sich bewegt, darf wieder alles.
+  ({Offset ort, double ab})? _genug;
+
+  void _lasseLiegen({double noch = 0}) => _genug = (ort: Offset(detektivX, detektivY), ab: _zeit + noch);
+
+  bool get _liegtBrach {
+    final hier = Offset(detektivX, detektivY);
+    if (_genug case (:final ort, :final ab) when _zeit >= ab && (ort - hier).distance < 0.6) return true;
+    // Reden zwei ein paar Schritte weiter über die Nacht, geht das vor.
+    return _gerade.any((g) => g.pflicht && _angekommen(g) && (_mitte(g) - hier).distance < 2.8);
+  }
+
+  @override
+  ({String name, String aktion})? dingAktion(int x, int y) => _liegtBrach && !sitztAuf(x, y) ? null : super.dingAktion(x, y);
+
+  @override
+  void benutzeDing(int x, int y) {
+    super.benutzeDing(x, y);
+    // Wer weiterdrückt, spielt sein Lied zu Ende.
+    _lasseLiegen(noch: 1.6);
+  }
 
   @override
   String? npcAktion(String npcId) {

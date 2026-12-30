@@ -47,11 +47,13 @@ List<Getuschel> werGeradeRedet({
   return aus;
 }
 
-/// Fetzen aus einem Satz, wie man sie im Vorbeigehen aufschnappt.
+/// Fetzen aus dem Gesagten, wie man sie im Vorbeigehen aufschnappt: aus jedem Satz ein paar Worte, nie über das
+/// Satzende hinweg und nie genug, um sich das Hingehen zu sparen.
 List<String> fetzen(String text) {
-  final worte = text.replaceAll(RegExp(r'[„“”"»«]'), '').split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+  final saetze = text.replaceAll(RegExp(r'[„“”"»«]'), '').split(RegExp(r'(?<=[.!?…])\s+'));
   return [
-    for (var i = 0; i < worte.length; i += 7)
-      if (worte.skip(i).take(4).toList() case final teil when teil.length > 1) '… ${teil.join(' ').replaceAll(RegExp(r'[.,;:!?]+$'), '')} …',
+    for (final satz in saetze)
+      if (satz.trim().split(RegExp(r'\s+')) case final worte when worte.length > 2)
+        if (worte.length > 5 ? worte.sublist(worte.length ~/ 3).take(4) : worte.take(3) case final teil) '… ${teil.join(' ').replaceAll(RegExp(r'[.,;:!?…]+$'), '')} …',
   ];
 }

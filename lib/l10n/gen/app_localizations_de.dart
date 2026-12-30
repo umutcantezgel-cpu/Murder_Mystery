@@ -29032,4 +29032,34 @@ class LDe extends L {
   @override
   String get handgriff_treppenhaus_falsch =>
       'Die Tür geht auf. Die Tür geht zu. Das war es nicht.';
+
+  @override
+  String get umhoeren_titel => 'Hör dich um';
+
+  @override
+  String get umhoeren_zuhoeren => 'Zuhören';
+
+  @override
+  String umhoeren_stand(int gehoert, int gesamt) {
+    return '$gehoert von $gesamt Gesprächen über die Nacht gehört';
+  }
+
+  @override
+  String get umhoeren_nacheinander => 'Nacheinander anhören';
+
+  @override
+  String get umhoeren_selbst => 'Lieber selbst umhören';
+
+  @override
+  String get umhoeren_weiter => 'Weiter umhören';
+
+  @override
+  String get umhoeren_genug => 'Genug gehört';
+
+  @override
+  String get tipp_umhoeren_titel => 'Geh hin und hör zu';
+
+  @override
+  String get tipp_umhoeren =>
+      'Überall stehen Leute zusammen. Wo es golden leuchtet, reden sie über die Nacht. Die kleinen Zeichen sind nur Geplauder. Sind zwei fertig, sucht sich jeder den Nächsten.';
 }

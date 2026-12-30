@@ -46819,6 +46819,60 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Die Tür geht auf. Die Tür geht zu. Das war es nicht.'**
   String get handgriff_treppenhaus_falsch;
+
+  /// No description provided for @umhoeren_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Hör dich um'**
+  String get umhoeren_titel;
+
+  /// No description provided for @umhoeren_zuhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuhören'**
+  String get umhoeren_zuhoeren;
+
+  /// No description provided for @umhoeren_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{gehoert} von {gesamt} Gesprächen über die Nacht gehört'**
+  String umhoeren_stand(int gehoert, int gesamt);
+
+  /// No description provided for @umhoeren_nacheinander.
+  ///
+  /// In de, this message translates to:
+  /// **'Nacheinander anhören'**
+  String get umhoeren_nacheinander;
+
+  /// No description provided for @umhoeren_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber selbst umhören'**
+  String get umhoeren_selbst;
+
+  /// No description provided for @umhoeren_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter umhören'**
+  String get umhoeren_weiter;
+
+  /// No description provided for @umhoeren_genug.
+  ///
+  /// In de, this message translates to:
+  /// **'Genug gehört'**
+  String get umhoeren_genug;
+
+  /// No description provided for @tipp_umhoeren_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Geh hin und hör zu'**
+  String get tipp_umhoeren_titel;
+
+  /// No description provided for @tipp_umhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Überall stehen Leute zusammen. Wo es golden leuchtet, reden sie über die Nacht. Die kleinen Zeichen sind nur Geplauder. Sind zwei fertig, sucht sich jeder den Nächsten.'**
+  String get tipp_umhoeren;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
