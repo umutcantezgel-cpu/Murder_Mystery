@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'aufgabe.dart';
+import 'klaenge.dart';
 import 'pinsel.dart';
 
 /// Der Hauptgang eines Abends: länger als fünf Sekunden, dafür mit einem Zähler und mit drei Fehlern, die das Haus verzeiht.
@@ -424,15 +425,17 @@ class Flur extends Hauptgang {
 /// Die Polonaise: Pfeile fallen im Takt, unten fängt die Hand sie auf.
 class Polonaise extends Hauptgang {
   Polonaise(super.los) {
-    var w = 2.4;
+    var w = _vorlauf;
     Seite? alt;
+    var hopp = false;
     for (var i = 0; i < ziel; i++) {
       var s = eins(Seite.values);
       if (s == alt && z.nextBool()) s = eins(Seite.values);
       noten.add((wann: w, seite: s));
       alt = s;
-      // Meist ein Schlag, manchmal zwei schnelle hintereinander.
-      w += takt * (schwer > 0 && i % 8 > 5 && z.nextBool() ? 0.5 : (i % 8 == 7 ? 2 : 1));
+      // Acht Noten sind drei Takte. Meist ein Schlag, manchmal im zweiten Takt zwei schnelle hintereinander.
+      if (i % 8 == 0) hopp = schwer > 0 && z.nextBool();
+      w += takt * (hopp ? const [1, 1, 1, 0.5, 0.5, 2, 1, 2] : const [1, 1, 1, 1, 1, 1, 1, 2])[i % 8];
     }
     _ende = w;
   }
@@ -445,6 +448,7 @@ class Polonaise extends Hauptgang {
 
   double get takt => je(0.62, 0.54, 0.47);
   double get sturz => je(1.9, 1.6, 1.4);
+  static const _vorlauf = 2.4;
   static const fenster = 0.2;
   static const linie = 318.0;
   static const spur = {Seite.links: 74.0, Seite.runter: 158.0, Seite.hoch: 242.0, Seite.rechts: 326.0};
@@ -481,13 +485,25 @@ class Polonaise extends Hauptgang {
     erledigt[best] = true;
     kette++;
     schwung = t;
-    klang(const ['taste_klavier_57', 'taste_klavier_63', 'taste_klavier_69', 'taste_klavier_75'][s.index], 0.8);
+    klang(Tanzkapelle.ton(((noten[best].wann - _vorlauf) / takt + 0.01).floor()), 0.9);
     _treffer();
+    if (ausgang == true) {
+      for (final n in Tanzkapelle.schluss) {
+        klang(n, 0.9);
+      }
+    }
+  }
+
+  /// Die Kapelle zählt drei Schläge vor und spielt dann mit, egal wer tanzt.
+  void _kapelle(double dt) {
+    final jetzt = ((t - _vorlauf) / takt).floor(), eben = ((t - dt - _vorlauf) / takt).floor();
+    if (jetzt != eben && jetzt >= -3 && t < _ende) klang(Tanzkapelle.begleitung(jetzt < 0 ? jetzt + 3 : jetzt), jetzt < 0 ? 0.45 : 0.7);
   }
 
   @override
   void tick(double dt, Hand h) {
     if (!offen) return;
+    _kapelle(dt);
     for (final (i, n) in noten.indexed) {
       if (erledigt.containsKey(i) || t < n.wann + fenster) continue;
       erledigt[i] = false;
@@ -598,7 +614,7 @@ class Menue extends Hauptgang with Wahl {
   bool get darf => !zeigt;
 
   double get schlag => je(0.62, 0.52, 0.44);
-  static const _toene = ['taste_spieluhr_57', 'taste_spieluhr_63', 'taste_spieluhr_69', 'taste_spieluhr_75'];
+  static const _toene = ['butler_gericht_0', 'butler_gericht_1', 'butler_gericht_2', 'butler_gericht_3'];
 
   @override
   void waehle(int i) {

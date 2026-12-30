@@ -27,7 +27,7 @@ class AnkunftDreiSchloesser extends Ankunftsbild {
       schnitt: true,
       tat: Tat.halten((l) => l.ankunft_g3_zaehlen, Icons.stairs_rounded, dauer: 7, ab: 0.8, klang: (n) {
         if (n < 20) return Klang.instanz.spiele('stufe', varianten: 4, laut: 0.5, spuerbar: false);
-        Klang.instanz.spiele('ding_poch', varianten: 3, laut: 0.9, nach: const Duration(milliseconds: 420));
+        Klang.instanz.einmal('szene_bueste', laut: 0.9);
       }),
     ),
     Augenblick(
@@ -41,7 +41,7 @@ class AnkunftDreiSchloesser extends Ankunftsbild {
       nach: 2.2,
       schnitt: true,
       tat: Tat.wischen((l) => l.ankunft_g3_sender, Icons.radio_rounded, mal: 3, ab: 1.2, hin: const Rect.fromLTRB(0.3, 0.3, 0.7, 0.5), klang: (n) {
-        if (n % 4 == 1 && n < 20) Klang.instanz.spiele('regung_taste', varianten: 2, laut: 0.35, spuerbar: false);
+        if (const {1: 1, 8: 2, 14: 3, 20: 4}[n] case final s?) Klang.instanz.einmal('szene_sendersuche_$s', laut: 0.7);
         if (n == 20) Klang.instanz.einmal('szene_klick', laut: 0.9, nach: const Duration(milliseconds: 1900));
       }),
     ),
@@ -51,7 +51,7 @@ class AnkunftDreiSchloesser extends Ankunftsbild {
       schnitt: true,
       tat: Tat.wischen((l) => l.ankunft_g3_legen, Icons.compare_arrows_rounded, mal: 2, ab: 1.6, hin: const Rect.fromLTRB(0.3, 0.2, 0.7, 0.55), klang: (n) {
         if (n == 2 || n == 12) Klang.instanz.spiele('blatt', varianten: 4, laut: 0.5, spuerbar: false);
-        if (n == 20) Klang.instanz.spiele('stempel', varianten: 3, laut: 0.4);
+        if (n == 20) Klang.instanz.einmal('szene_muster', laut: 0.7);
       }),
     ),
     Augenblick(

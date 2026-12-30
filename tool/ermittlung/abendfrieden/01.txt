@@ -823,39 +823,62 @@ halm: Wer da? Paragraf elf! Lauschen nur am eigenen Zaun!
 ! Alle vier. Du weißt nicht, wen er meint. Er klang nicht wie jemand, der droht. Er klang wie jemand, der übt.
 = All four. You don’t know who he means. He didn’t sound like someone making a threat. He sounded like someone rehearsing.
 
-@raetsel r_stille art=zuordnen gibt=af_plaetze
+@raetsel r_stille art=handgriff gibt=af_plaetze
 # Zehn Minuten
 = Ten minutes
-Erst hörst du gar nichts. Dann die Grillen. Und dann, ganz langsam, hörst du alle.
-= At first you hear nothing at all. Then the crickets. And then, very slowly, you hear everyone.
-+links
-Klick, klick, klick, wie eine sehr kleine Uhr
-= Click, click, click, like a very small clock
-Ein Löffel, immer im Kreis
-= A spoon, round and round
-Ein Summen, aber eine Oktave zu tief
-= A hum, but an octave too low
-Ein leises Klimpern hinter dem offenen Fenster
-= A soft clinking behind the open window
-Eine Feder auf Papier, dann ein Strich
-= A pen on paper, then a crossing-out
-+rechts
-Gisela strickt
-= Gisela is knitting
-Hannes rührt
-= Hannes is stirring
-Rüdiger ist eingeschlafen
-= Rüdiger has fallen asleep
-Jutta rollt Münzen
-= Jutta is rolling coins
-Swantje schreibt Protokoll
-= Swantje is taking the minutes
+Wer macht welches Geräusch?
+= Who is making which sound?
 ? Fang mit dem Löffel an. Nur einer steht heute am Topf.
 = Start with the spoon. Only one person is standing at the pot tonight.
 ? Neben den Bienen liegt jemand in der Hängematte. Und am offenen Fenster vom Vereinsheim sitzen zwei.
 = Someone is lying in the hammock next to the bees. And two people are sitting by the open clubhouse window.
 ! Du sitzt mitten in einem Verein, der so tut, als wäre er nicht da. Es ist das Friedlichste, was du je gehört hast.
 = You are sitting in the middle of a club that is pretending not to be there. It is the most peaceful thing you have ever heard.
+$ handgriff: "querschnitt"
+$ form: "verein"
+$ dunkel: true
+$ saat: 7
++anfang
+Erst hörst du gar nichts. Dann die Grillen. Und dann, ganz langsam, hörst du alle.
+= At first you hear nothing at all. Then the crickets. And then, very slowly, you hear everyone.
++falsch
+Nein. Das klang anders.
+= No. That sounded different.
++platz raum=strickstuhl wer=gisela klang=szene_nadeln
+# Gisela
+= Gisela
+Klick, klick, klick, wie eine sehr kleine Uhr.
+= Click, click, click, like a very small clock.
+! Gisela strickt. Sie sieht dabei nicht einmal hin.
+= Gisela is knitting. She isn’t even looking at it.
++platz raum=suppentopf wer=hannes klang=szene_ruehren
+# Hannes
+= Hannes
+Ein Löffel, immer im Kreis.
+= A spoon, round and round.
+! Hannes rührt. Er macht es so leise, wie man Suppe rühren kann.
+= Hannes is stirring. He does it as quietly as soup can be stirred.
++platz raum=haengematte wer=ruediger klang=szene_schnarchen
+# Rüdiger
+= Rüdiger
+Ein Summen, aber eine Oktave zu tief.
+= A hum, but an octave too low.
+! Rüdiger ist eingeschlafen. Die Bienen nehmen Rücksicht.
+= Rüdiger has fallen asleep. The bees are being considerate.
++platz raum=kasse wer=jutta klang=szene_muenze
+# Jutta
+= Jutta
+Ein leises Klimpern hinter dem offenen Fenster.
+= A soft clinking behind the open window.
+! Jutta rollt Münzen. Jede bekommt einen kleinen Schubs.
+= Jutta is rolling coins. Each one gets a little push.
++platz raum=schreibtisch wer=swantje klang=szene_schriftkratzen
+# Swantje
+= Swantje
+Eine Feder auf Papier, dann ein Strich.
+= A pen on paper, then a crossing-out.
+! Swantje schreibt Protokoll. Bisher steht da: Nichts.
+= Swantje is taking the minutes. So far they say: Nothing.
 
 @stelle geraet1 ort=messgeraet wenn=f_laufzettel,!ereignis:e_plaetze
 # Das Messgerät

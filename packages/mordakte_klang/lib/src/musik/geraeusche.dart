@@ -15,6 +15,7 @@ part 'ankunft.dart';
 part 'auftakt.dart';
 part 'buehne.dart';
 part 'geruecht.dart';
+part 'butler.dart';
 part 'gesucht.dart';
 part 'passagiere.dart';
 part 'kalender.dart';
@@ -81,6 +82,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   ..._geruechte,
   ..._kino,
   ..._gesucht,
+  ..._butler,
   ..._passagiere,
   ..._maulwurf,
   ..._stammrunde,

@@ -27729,6 +27729,78 @@ abstract class L {
   /// **'Zackenrad'**
   String get handgriff_kantenprobe_zacken;
 
+  /// Werkzeug im Kasten: eine Schere in der Form eines Kranichs
+  ///
+  /// In de, this message translates to:
+  /// **'Kranichschere'**
+  String get handgriff_kantenprobe_kranich;
+
+  /// Werkzeug im Kasten: schwere Küchenschere für Fisch
+  ///
+  /// In de, this message translates to:
+  /// **'Fischschere'**
+  String get handgriff_kantenprobe_fisch;
+
+  /// Werkzeug im Kasten: kleine zierliche Schere
+  ///
+  /// In de, this message translates to:
+  /// **'Stickschere'**
+  String get handgriff_kantenprobe_stick;
+
+  /// Werkzeug im Kasten: man beißt das Papier ab
+  ///
+  /// In de, this message translates to:
+  /// **'Zähne'**
+  String get handgriff_kantenprobe_gebiss;
+
+  /// Vergleich falsch: die Probe ist mit der Fischschere gemacht
+  ///
+  /// In de, this message translates to:
+  /// **'An deiner Kante kleben Schuppen. An der alten nicht.'**
+  String get handgriff_kantenprobe_hatschuppen;
+
+  /// Vergleich falsch: das alte Papier wurde mit der Fischschere geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'An der alten Kante kleben Schuppen. An deiner nicht.'**
+  String get handgriff_kantenprobe_keineschuppen;
+
+  /// Vergleich falsch: die Probe ist abgebissen
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante sieht abgebissen aus. Die alte nicht.'**
+  String get handgriff_kantenprobe_hatbiss;
+
+  /// Vergleich falsch: das alte Papier wurde abgebissen
+  ///
+  /// In de, this message translates to:
+  /// **'Die alte Kante sieht abgebissen aus. Deine nicht.'**
+  String get handgriff_kantenprobe_keinbiss;
+
+  /// Vergleich falsch: die Probe ist mit der Stickschere gemacht
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante hat lauter kleine Bögen. Die alte nicht.'**
+  String get handgriff_kantenprobe_hatboegen;
+
+  /// Vergleich falsch: das alte Papier wurde mit der Stickschere geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'Die alte Kante hat lauter kleine Bögen. Deine nicht.'**
+  String get handgriff_kantenprobe_keineboegen;
+
+  /// Vergleich falsch: die Schere der Probe hat eine Scharte
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante hüpft an einer Stelle. Die alte nicht.'**
+  String get handgriff_kantenprobe_hatscharte;
+
+  /// Vergleich falsch: das alte Papier wurde mit einer Schere mit Scharte geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'Die alte Kante ist gerade und hüpft an einer einzigen Stelle. Deine nicht.'**
+  String get handgriff_kantenprobe_keinescharte;
+
   /// Vergleich falsch: die Probe hat keine Fasern, das alte Papier schon
   ///
   /// In de, this message translates to:
@@ -36423,6 +36495,90 @@ abstract class L {
   /// **'Neuer Hut'**
   String get hut_nochmal;
 
+  /// Auftrag: kleine Figuren in die Zimmer eines aufgeschnittenen Hauses stellen
+  ///
+  /// In de, this message translates to:
+  /// **'Wer war wo?'**
+  String get handgriff_querschnitt_auftrag;
+
+  /// Erste Hilfe: eine Figur nehmen und durch das dunkle Haus ziehen, ihr Licht zeigt die Zimmer
+  ///
+  /// In de, this message translates to:
+  /// **'Trag jemanden durch die dunklen Zimmer. Die Laterne geht mit.'**
+  String get handgriff_querschnitt_hilfe;
+
+  /// Erste Hilfe, wenn es kein Licht gibt: ein Zimmer antippen und das Geräusch darin hören
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf ein dunkles Zimmer und hör hin.'**
+  String get handgriff_querschnitt_horch;
+
+  /// Die Figur steht im falschen Zimmer
+  ///
+  /// In de, this message translates to:
+  /// **'Hier war jemand anders.'**
+  String get handgriff_querschnitt_falsch;
+
+  /// Im Zimmer steht schon eine Figur
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist schon jemand.'**
+  String get handgriff_querschnitt_besetzt;
+
+  /// Auftrag: halbe Sätze auf Papier mit dem zu Ende schreiben, was auf gefundenen Dingen steht
+  ///
+  /// In de, this message translates to:
+  /// **'Schreib die Sätze zu Ende.'**
+  String get handgriff_nachtragen_auftrag;
+
+  /// Erste Hilfe: erst den Strich unter dem Satz wegreiben, dann ein Fundstück darauf ziehen, der Stift schreibt es ab
+  ///
+  /// In de, this message translates to:
+  /// **'Radier den Strich weg. Dann zieh einen Fund an den Satz.'**
+  String get handgriff_nachtragen_hilfe;
+
+  /// Steht da, wenn das falsche Ende hingeschrieben wurde
+  ///
+  /// In de, this message translates to:
+  /// **'Der Satz stolpert. Radier das wieder weg.'**
+  String get handgriff_nachtragen_falsch;
+
+  /// Steht da, wenn man auf eine Zeile schreiben will, die noch nicht leer ist
+  ///
+  /// In de, this message translates to:
+  /// **'Da steht schon etwas. Radier es erst weg.'**
+  String get handgriff_nachtragen_erst;
+
+  /// Auftrag: Dinge vom Tisch nehmen und den Leuten geben, denen sie gehören
+  ///
+  /// In de, this message translates to:
+  /// **'Gib jedem, was ihm gehört.'**
+  String get handgriff_verteilen_auftrag;
+
+  /// Erste Hilfe: Ding antippen öffnet es, ziehen gibt es jemandem, Personen antippen lässt sie etwas sagen
+  ///
+  /// In de, this message translates to:
+  /// **'Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.'**
+  String get handgriff_verteilen_hilfe;
+
+  /// Steht da, wenn man jemandem das falsche Ding gibt
+  ///
+  /// In de, this message translates to:
+  /// **'Das gehört jemand anderem.'**
+  String get handgriff_verteilen_falsch;
+
+  /// Frage, wenn alles verteilt ist und eine Person nichts bekommen hat; man tippt sie an
+  ///
+  /// In de, this message translates to:
+  /// **'Wer steht noch mit leeren Händen da?'**
+  String get handgriff_verteilen_frage;
+
+  /// Steht da, wenn man bei der letzten Frage jemanden antippt, der sein Ding schon hat
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist schon etwas in der Hand.'**
+  String get handgriff_verteilen_hat;
+
   /// Auftrag: mit dem Bleistift mitschreiben, wann etwas zu hören ist
   ///
   /// In de, this message translates to:
@@ -40315,60 +40471,6 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Schaff vierzig Klingeln in einer Schicht Überstunden.'**
   String get abzeichen_dauerklingeln_text;
-
-  /// Auftrag: Dinge vom Tisch nehmen und den Leuten geben, denen sie gehören
-  ///
-  /// In de, this message translates to:
-  /// **'Gib jedem, was ihm gehört.'**
-  String get handgriff_verteilen_auftrag;
-
-  /// Erste Hilfe: Ding antippen öffnet es, ziehen gibt es jemandem, Personen antippen lässt sie etwas sagen
-  ///
-  /// In de, this message translates to:
-  /// **'Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.'**
-  String get handgriff_verteilen_hilfe;
-
-  /// Steht da, wenn man jemandem das falsche Ding gibt
-  ///
-  /// In de, this message translates to:
-  /// **'Das gehört jemand anderem.'**
-  String get handgriff_verteilen_falsch;
-
-  /// Frage, wenn alles verteilt ist und eine Person nichts bekommen hat; man tippt sie an
-  ///
-  /// In de, this message translates to:
-  /// **'Wer steht noch mit leeren Händen da?'**
-  String get handgriff_verteilen_frage;
-
-  /// Steht da, wenn man bei der letzten Frage jemanden antippt, der sein Ding schon hat
-  ///
-  /// In de, this message translates to:
-  /// **'Da ist schon etwas in der Hand.'**
-  String get handgriff_verteilen_hat;
-
-  /// Auftrag: halbe Sätze auf Papier mit dem zu Ende schreiben, was auf gefundenen Dingen steht
-  ///
-  /// In de, this message translates to:
-  /// **'Schreib die Sätze zu Ende.'**
-  String get handgriff_nachtragen_auftrag;
-
-  /// Erste Hilfe: erst den Strich unter dem Satz wegreiben, dann ein Fundstück darauf ziehen, der Stift schreibt es ab
-  ///
-  /// In de, this message translates to:
-  /// **'Radier den Strich weg. Dann zieh einen Fund an den Satz.'**
-  String get handgriff_nachtragen_hilfe;
-
-  /// Steht da, wenn das falsche Ende hingeschrieben wurde
-  ///
-  /// In de, this message translates to:
-  /// **'Der Satz stolpert. Radier das wieder weg.'**
-  String get handgriff_nachtragen_falsch;
-
-  /// Steht da, wenn man auf eine Zeile schreiben will, die noch nicht leer ist
-  ///
-  /// In de, this message translates to:
-  /// **'Da steht schon etwas. Radier es erst weg.'**
-  String get handgriff_nachtragen_erst;
 
   /// No description provided for @ankunft_g2_nageln.
   ///

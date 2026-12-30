@@ -25,15 +25,19 @@ class AnkunftAufSendung extends Ankunftsbild {
       zeile: 0,
       nach: 2,
       schnitt: true,
-      tat: Tat.tippen((l) => l.ankunft_g11_bonbon, Icons.sentiment_satisfied_alt_rounded, mal: 3, pause: 1, ab: 2.2, klang: (_) => Klang.instanz.spiele('eigen_bonbon', varianten: 2, laut: 0.6, nach: const Duration(milliseconds: 320))),
+      klang: () => Klang.instanz.einmal('szene_hustenreiz_1', laut: 0.7, nach: const Duration(milliseconds: 1450)),
+      tat: Tat.tippen((l) => l.ankunft_g11_bonbon, Icons.sentiment_satisfied_alt_rounded, mal: 3, pause: 1, ab: 2.2, klang: (n) {
+        Klang.instanz
+          ..spiele('eigen_bonbon', varianten: 2, laut: 0.5)
+          ..einmal('szene_bonbonmhm_$n', laut: 0.7, nach: const Duration(milliseconds: 300));
+        if (n < 3) Klang.instanz.einmal('szene_hustenreiz_${n + 1}', laut: 0.7, nach: const Duration(milliseconds: 1500));
+      }),
     ),
     Augenblick(
       zeile: 1,
       nach: 3,
       schnitt: true,
-      tat: Tat.tippen((l) => l.ankunft_g11_legen, Icons.join_full_outlined, mal: 4, pause: 0.7, ab: 1, klang: (n) {
-        Klang.instanz.spiele('zettel', laut: 0.6);
-      }),
+      tat: Tat.tippen((l) => l.ankunft_g11_legen, Icons.join_full_outlined, mal: 4, pause: 0.7, ab: 1, klang: (n) => Klang.instanz.einmal('szene_haelftenton_$n', laut: 0.8)),
     ),
     Augenblick(
       zeile: 2,
@@ -44,7 +48,8 @@ class AnkunftAufSendung extends Ankunftsbild {
       zeile: 3,
       nach: 1.4,
       tat: Tat.halten((l) => l.ankunft_g11_atem, Icons.air_rounded, dauer: 6, ab: 1.6, klang: (z) {
-        if (z == 1) Klang.instanz.einmal('szene_hundertatmen', laut: 0.6);
+        if (z == 1) Klang.instanz.einmal('szene_atemuhr', laut: 0.8);
+        if (z == 20) Klang.instanz.einmal('szene_atemlos', laut: 0.7);
       }),
     ),
   ];

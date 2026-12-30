@@ -362,7 +362,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
       child: !aufstellen && !t.ruht && !t.andereFassung && t.phase == Buntphase.nummer
           ? (_reihum == null ? _nummer(context) : _nummerReihum(context))
           : !aufstellen && _dient
-          ? AkteThema(akte: 'butler', child: SpielMusik(ort: butlerImDienst, child: mitZuruf(context, _klingelt(context))))
+          ? AkteThema(akte: 'butler', child: mitZuruf(context, _klingelt(context)))
           : MZurueck(onZurueck: raus, child: mitZuruf(context, aufstellen ? _aufstellung(context) : (_verdeckt != null ? _amTisch(context) : _inhalt(context)))),
     );
   }

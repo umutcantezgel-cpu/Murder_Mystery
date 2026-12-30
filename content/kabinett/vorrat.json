@@ -1158,6 +1158,18 @@
    "was": "bleistift",
    "farbe": "3E5C5A"
   },
+  "querschnitt": {
+   "name": [
+    "Stromausfall",
+    "Power cut"
+   ],
+   "text": [
+    "Trag alle mit der Laterne durchs dunkle Haus und stell sie dorthin, wo sie waren.",
+    "Carry everyone through the dark house by lantern light and put them where they were."
+   ],
+   "was": "grubenlampe",
+   "farbe": "4A4632"
+  },
   "nachtragen": {
    "name": [
     "Drei Punkte",
@@ -10747,6 +10759,922 @@
     [
      "Sonntag",
      "Sunday"
+    ]
+   ]
+  },
+  "querschnitt": {
+   "titel": [
+    [
+     "Als das Licht ausging",
+     "When the lights went out"
+    ],
+    [
+     "Wer war wo?",
+     "Who was where?"
+    ],
+    [
+     "Ein Haus ohne Vorderwand",
+     "A house with no front"
+    ],
+    [
+     "Fünf Minuten Stromausfall",
+     "Five minutes without power"
+    ]
+   ],
+   "auftrag": [
+    "Stell alle dorthin, wo sie waren.",
+    "Put everyone where they were."
+   ],
+   "horch": [
+    "Wer war wo? Hör hin.",
+    "Who was where? Listen."
+   ],
+   "hilfen": [
+    [
+     "Trag jemanden durch die dunklen Zimmer. Die Laterne geht mit.",
+     "Carry somebody through the dark rooms. The lantern goes along."
+    ],
+    [
+     "Alle erzählen, was sie gemacht haben. Nur nicht, wo.",
+     "They all say what they were doing. Just not where."
+    ],
+    [
+     "Fang mit denen an, bei denen es nur ein Zimmer sein kann.",
+     "Start with the ones who can only have been in one room."
+    ]
+   ],
+   "horchhilfen": [
+    [
+     "Tipp auf ein dunkles Zimmer und hör hin.",
+     "Tap a dark room and listen."
+    ],
+    [
+     "Nimm jemanden hoch, dann hörst du, was er gemacht hat.",
+     "Pick somebody up and they’ll tell you what they were doing."
+    ],
+    [
+     "Ein Geräusch und ein Satz gehören zusammen.",
+     "One sound and one sentence belong together."
+    ]
+   ],
+   "start": [
+    [
+     "Das Licht war weg, und alle waren irgendwo. Jetzt will es niemand gewesen sein.",
+     "The lights were out, and everyone was somewhere. Now nobody wants to say where."
+    ],
+    [
+     "Das Haus ist aufgeschnitten wie eine Torte. Nimm die Laterne mit.",
+     "The house is sliced open like a cake. Take the lantern along."
+    ],
+    [
+     "Alle erzählen etwas. Keiner sagt, wo.",
+     "They all have a story. Nobody says where."
+    ]
+   ],
+   "horchstart": [
+    [
+     "Hier brennt gar nichts mehr. Leg das Ohr an ein Zimmer.",
+     "There’s no light at all here. Put your ear to a room."
+    ],
+    [
+     "Stockdunkel. Aber still ist es nicht.",
+     "Pitch dark. But it isn’t quiet."
+    ]
+   ],
+   "falsch": [
+    [
+     "Kopfschütteln. Hier war es nicht.",
+     "A shake of the head. It wasn’t here."
+    ],
+    [
+     "„Hier? Um die Zeit? Nein.“",
+     "“Here? At that hour? No.”"
+    ],
+    [
+     "„Nett hier. Aber ich war woanders.“",
+     "“Nice place. But I was somewhere else.”"
+    ]
+   ],
+   "ganz": [
+    [
+     "Überall brennt wieder Licht.",
+     "The lights are back on everywhere."
+    ],
+    [
+     "Alle da. Man könnte klingeln.",
+     "All present. You could ring the bell."
+    ]
+   ],
+   "ende": [
+    [
+     "{A} bleibt gleich dort. Es ist gerade so gemütlich.",
+     "{A} is staying right there. It’s so cosy just now."
+    ],
+    [
+     "{A} dreht eine Sicherung hinein. Es war die ganze Zeit nur die Sicherung.",
+     "{A} screws in a fuse. It was only the fuse all along."
+    ],
+    [
+     "Das Licht geht an. {A} tut so, als wäre nichts gewesen.",
+     "The lights come on. {A} acts as if nothing had happened."
+    ]
+   ],
+   "raeume": [
+    [
+     "bett",
+     "schlafen",
+     [
+      "Im Bett",
+      "In bed"
+     ],
+     [
+      "Ich habe mir die Decke über die Ohren gezogen.",
+      "I pulled the covers up over my ears."
+     ],
+     [
+      "Ich habe geträumt, ich wäre wach.",
+      "I dreamt I was awake."
+     ]
+    ],
+    [
+     "haengematte",
+     "schlafen",
+     [
+      "In der Hängematte",
+      "In the hammock"
+     ],
+     [
+      "Ich lag zwischen zwei Bäumen.",
+      "I was lying between two trees."
+     ],
+     [
+      "Ich habe geschaukelt, ohne einen Fuß zu bewegen.",
+      "I was swinging without moving a foot."
+     ],
+     "szene_schnarchen",
+     [
+      "Etwas knarrt, und jemand schnarcht dazu.",
+      "Something creaks, and somebody snores along."
+     ]
+    ],
+    [
+     "sofa",
+     "schlafen",
+     [
+      "Auf dem Sofa",
+      "On the sofa"
+     ],
+     [
+      "Ich bin sehr tief eingesunken.",
+      "I sank in very deep."
+     ],
+     [
+      "Ich saß so weich, dass ich nicht mehr hochkam.",
+      "It was so soft that I couldn’t get up again."
+     ]
+    ],
+    [
+     "tuer",
+     "tuer",
+     [
+      "Vor der Tür",
+      "Outside the door"
+     ],
+     [
+      "Ich wollte gerade anklopfen.",
+      "I was just about to knock."
+     ],
+     [
+      "Ich stand davor und habe mich nicht getraut.",
+      "I stood in front of it and didn’t dare."
+     ]
+    ],
+    [
+     "pult",
+     "buecher",
+     [
+      "In der Bibliothek",
+      "In the library"
+     ],
+     [
+      "Um mich herum standen lauter Bücher.",
+      "There were books all around me."
+     ],
+     [
+      "Alle hatten etwas zu erzählen, und keiner hat geredet.",
+      "Everyone had a story to tell, and nobody said a word."
+     ]
+    ],
+    [
+     "fenster",
+     "fenster",
+     [
+      "Am Fenster",
+      "At the window"
+     ],
+     [
+      "Ich habe mir den Mond angesehen.",
+      "I was looking at the moon."
+     ],
+     [
+      "Ich war drinnen und habe nur draußen gesehen.",
+      "I was indoors and saw nothing but outdoors."
+     ]
+    ],
+    [
+     "kueche",
+     "kochen",
+     [
+      "In der Küche",
+      "In the kitchen"
+     ],
+     [
+      "Über mir hingen lauter Pfannen.",
+      "There were pans hanging above me."
+     ],
+     [
+      "Alles glänzte wie Kupfer, sogar ich.",
+      "Everything had a copper shine, even me."
+     ]
+    ],
+    [
+     "suppentopf",
+     "kochen",
+     [
+      "Am Suppentopf",
+      "At the soup pot"
+     ],
+     [
+      "Ich habe gerührt, damit nichts anbrennt.",
+      "I was stirring so that nothing would burn."
+     ],
+     [
+      "Ich bin nur im Kreis gefahren. Mit einem Löffel.",
+      "I just went round in circles. With a spoon."
+     ],
+     "szene_ruehren",
+     [
+      "Ein Löffel, immer im Kreis.",
+      "A spoon, round and round."
+     ]
+    ],
+    [
+     "speisekammer",
+     "zaehlen",
+     [
+      "In der Speisekammer",
+      "In the pantry"
+     ],
+     [
+      "Ich habe die Marmelade gezählt.",
+      "I was counting the jam."
+     ],
+     [
+      "Lauter Gläser, und keins zum Trinken.",
+      "Nothing but jars, and nothing to drink."
+     ]
+    ],
+    [
+     "keksdose",
+     "zaehlen",
+     [
+      "Bei den Keksen",
+      "With the biscuits"
+     ],
+     [
+      "Ich habe nur die zerbrochenen gegessen.",
+      "I only ate the broken ones."
+     ],
+     [
+      "Ich habe gezählt. Danach waren es weniger.",
+      "I was counting. Afterwards there were fewer."
+     ],
+     "scheppern",
+     [
+      "Ein Deckel klappert, dann knuspert es.",
+      "A lid rattles, then something crunches."
+     ]
+    ],
+    [
+     "kasse",
+     "zaehlen",
+     [
+      "An der Kasse",
+      "At the till"
+     ],
+     [
+      "Ich habe Münzen gerollt.",
+      "I was rolling coins."
+     ],
+     [
+      "Alles, was ich angefasst habe, hat geklimpert.",
+      "Everything I touched jingled."
+     ],
+     "szene_muenze",
+     [
+      "Ein leises Klimpern.",
+      "A soft clinking."
+     ]
+    ],
+    [
+     "karten",
+     "spielen",
+     [
+      "Am Kartentisch",
+      "At the card table"
+     ],
+     [
+      "Ich habe gegen mich selbst gespielt. Unentschieden.",
+      "I was playing against myself. It was a draw."
+     ],
+     [
+      "Zwei Könige und eine Dame waren auch da.",
+      "Two kings and a queen were there as well."
+     ]
+    ],
+    [
+     "haeuschen",
+     "garten",
+     [
+      "Im Gartenhaus",
+      "In the garden shed"
+     ],
+     [
+      "Ich habe den Blumen etwas vorgelesen.",
+      "I was reading to the flowers."
+     ],
+     [
+      "Ich war draußen und hatte trotzdem ein Dach.",
+      "I was outside and had a roof all the same."
+     ]
+    ],
+    [
+     "klavier",
+     "klavier",
+     [
+      "Am Klavier",
+      "At the piano"
+     ],
+     [
+      "Ich habe dieselben vier Takte geübt.",
+      "I was practising the same four bars."
+     ],
+     [
+      "Vor mir war alles schwarz und weiß.",
+      "Everything in front of me was black and white."
+     ],
+     "szene_viertakt",
+     [
+      "Vier Takte, eine Pause, dieselben vier Takte.",
+      "Four bars, a pause, the same four bars."
+     ]
+    ],
+    [
+     "praxis",
+     "praxis",
+     [
+      "Im Sprechzimmer",
+      "In the consulting room"
+     ],
+     [
+      "Neben mir stand jemand, der sehr dünn war.",
+      "Somebody very thin was standing next to me."
+     ],
+     [
+      "Ich wurde die ganze Zeit angegrinst. Ohne Lippen.",
+      "I was being grinned at the whole time. Without lips."
+     ],
+     "szene_skelett",
+     [
+      "Es klappert wie Holz, nur höflicher.",
+      "Something rattles like wood, only more politely."
+     ]
+    ],
+    [
+     "radiozimmer",
+     "radio",
+     [
+      "Am Radio",
+      "By the radio"
+     ],
+     [
+      "Ich habe den Wetterbericht gehört. Es gibt wieder welches.",
+      "I was listening to the forecast. There will be weather."
+     ],
+     [
+      "Eine Stimme hat mir alles erzählt. Fragen durfte ich nichts.",
+      "A voice told me everything. I wasn’t allowed to ask."
+     ],
+     "szene_zimmerradio",
+     [
+      "Da redet jemand und holt nie Luft.",
+      "Somebody is talking and never takes a breath."
+     ]
+    ],
+    [
+     "heizkeller",
+     "warm",
+     [
+      "Im Heizungskeller",
+      "In the boiler room"
+     ],
+     [
+      "Neben mir hat ein Kessel gebrummt.",
+      "A boiler was humming beside me."
+     ],
+     [
+      "Ich war ganz unten, und da ist es am wärmsten.",
+      "I was right at the bottom, and that’s where it’s warmest."
+     ],
+     "szene_fahrstuhl",
+     [
+      "Ein tiefes Brummen, das nie aufhört.",
+      "A deep humming that never stops."
+     ]
+    ],
+    [
+     "kaminbank",
+     "warm",
+     [
+      "Am Kamin",
+      "By the fire"
+     ],
+     [
+      "Neben mir hat es geknistert.",
+      "There was a crackling beside me."
+     ],
+     [
+      "Auf der einen Seite war mir heiß, auf der anderen kalt.",
+      "I was hot on one side and cold on the other."
+     ]
+    ],
+    [
+     "strickstuhl",
+     "stricken",
+     [
+      "Beim Stricken",
+      "Knitting"
+     ],
+     [
+      "Eine Masche rechts, eine Masche weg.",
+      "Knit one, lose one."
+     ],
+     [
+      "Erst war es ein Knäuel. Jetzt ist es fast ein Ärmel.",
+      "First it was a ball. Now it is nearly a sleeve."
+     ],
+     "szene_nadeln",
+     [
+      "Klick, klick, klick, wie eine sehr kleine Uhr.",
+      "Click, click, click, like a very small clock."
+     ]
+    ],
+    [
+     "maske",
+     "spiegel",
+     [
+      "Vor dem Schminkspiegel",
+      "At the make-up mirror"
+     ],
+     [
+      "Ich habe mir die Nase gepudert.",
+      "I was powdering my nose."
+     ],
+     [
+      "Gegenüber saß jemand, der alles nachgemacht hat.",
+      "Somebody opposite copied everything I did."
+     ]
+    ],
+    [
+     "eiskuebel",
+     "eis",
+     [
+      "Am Eiskübel",
+      "At the ice bucket"
+     ],
+     [
+      "Ich hatte sehr kalte Finger.",
+      "I had very cold fingers."
+     ],
+     [
+      "Eine Stunde später wäre es nur noch Wasser gewesen.",
+      "An hour later it would have been nothing but water."
+     ]
+    ],
+    [
+     "punkt",
+     "buehne",
+     [
+      "Auf der Bühne",
+      "On the stage"
+     ],
+     [
+      "Ich stand im Licht, und niemand hat geklatscht.",
+      "I stood in the light, and nobody clapped."
+     ],
+     [
+      "Ich stand auf einem Kreuz. Das war so abgemacht.",
+      "I stood on a cross. That was the arrangement."
+     ]
+    ],
+    [
+     "gepaeck",
+     "kisten",
+     [
+      "Im Gepäckraum",
+      "In the luggage room"
+     ],
+     [
+      "Um mich herum standen lauter Kisten.",
+      "There were crates all around me."
+     ],
+     [
+      "Auf allem stand „oben“, nur nicht auf mir.",
+      "Everything said “this way up”, except me."
+     ]
+    ]
+   ]
+  },
+  "kurve": {
+   "titel": [
+    [
+     "Die Nadel weiß alles",
+     "The needle knows"
+    ],
+    [
+     "Eine Linie erzählt",
+     "A line tells its story"
+    ],
+    [
+     "Rauf, runter, Kringel",
+     "Up, down, squiggle"
+    ],
+    [
+     "Der Streifen von gestern",
+     "Yesterday’s strip"
+    ]
+   ],
+   "auftrag": [
+    "Wann war es warm, wann kalt?",
+    "When was it warm, when cold?"
+   ],
+   "auftraglaut": [
+    "Was hat die Feder gehört?",
+    "What did the pen hear?"
+   ],
+   "hilfen": [
+    [
+     "Oben steht das Neueste. Je weiter du ziehst, desto früher wird es.",
+     "The latest is at the top. The further you pull, the earlier it gets."
+    ],
+    [
+     "Lies den Zettel laut vor. Dann hörst du, wie die Linie aussehen muss.",
+     "Read the slip aloud. Then you can hear what the line must look like."
+    ],
+    [
+     "Zähl mit. Drei Handschuhe machen drei Dellen, dreimal Klopfen macht drei Zacken.",
+     "Count along. Three gloves make three dents, three knocks make three spikes."
+    ]
+   ],
+   "ende": [
+    [
+     "{A} hat den Streifen gerahmt. Er hängt jetzt neben dem Thermometer.",
+     "{A} has framed the strip. It now hangs next to the thermometer."
+    ],
+    [
+     "{A} dreht seitdem nur noch an der Heizung, wenn niemand hinsieht.",
+     "Since then {A} only touches the heating when nobody is looking."
+    ],
+    [
+     "Die Nadel hat Feierabend. {A} hat ihr eine Decke gestrickt.",
+     "The needle is off duty. {A} has knitted it a blanket."
+    ]
+   ],
+   "endelaut": [
+    [
+     "{A} flüstert seitdem nur noch. Die Feder schreibt trotzdem mit.",
+     "Since then {A} only whispers. The pen writes it all down anyway."
+    ],
+    [
+     "Das leiseste Geräusch war {A}. Und das war Absicht.",
+     "The quietest sound was {A}. And that was on purpose."
+    ],
+    [
+     "{A} möchte den Streifen kaufen. Als Tapete.",
+     "{A} would like to buy the strip. As wallpaper."
+    ]
+   ],
+   "daneben": [
+    [
+     "Hier hat die Nadel an nichts gedacht.",
+     "The needle was thinking of nothing here."
+    ],
+    [
+     "Glatt wie frisch gebügelt.",
+     "As smooth as if freshly ironed."
+    ],
+    [
+     "Hübsch, aber hier war nichts.",
+     "Pretty, but nothing happened here."
+    ],
+    [
+     "Hier war nur Mittwoch.",
+     "This was just Wednesday."
+    ],
+    [
+     "Das ist nur die Linie. Sie übt.",
+     "That is just the line. It is practising."
+    ]
+   ],
+   "stillname": [
+    "Stille",
+    "Silence"
+   ],
+   "still": [
+    [
+     "Und wo war es am längsten still?",
+     "And where was it quiet for longest?"
+    ],
+    [
+     "Jetzt such die längste Pause.",
+     "Now look for the longest pause."
+    ]
+   ],
+   "stillgut": [
+    [
+     "Hier hätte man eine Feder fallen hören. Es fiel keine.",
+     "You could have heard a pin drop here. None did."
+    ],
+    [
+     "So viel Ruhe. Man möchte sich hineinlegen.",
+     "So much quiet. You could lie down in it."
+    ]
+   ],
+   "laut": [
+    [
+     "glocke",
+     [
+      "Glocke",
+      "Bell"
+     ],
+     [
+      "Ein großer Gong. Er schwingt noch lange nach.",
+      "One great gong. It goes on humming for a long time."
+     ],
+     [
+      "Ein Bogen, dann zittert er aus. Es gibt Essen.",
+      "One curve, then it trembles away. Dinner is served."
+     ],
+     1.3
+    ],
+    [
+     "klopfen",
+     [
+      "Klopfen",
+      "Knocking"
+     ],
+     [
+      "Dreimal klopfen, sehr höflich.",
+      "Three knocks, very polite."
+     ],
+     [
+      "Drei Zacken, einer wie der andere. Sehr gut erzogen.",
+      "Three spikes, each like the last. Very well brought up."
+     ],
+     0.9
+    ],
+    [
+     "ruehren",
+     [
+      "Rühren",
+      "Stirring"
+     ],
+     [
+      "{A} rührt im Tee. Immer im Kreis.",
+      "{A} stirs the tea. Round and round."
+     ],
+     [
+      "Welle auf Welle, und alle gleich groß.",
+      "Wave upon wave, and all the same size."
+     ],
+     2.2
+    ],
+    [
+     "niesen",
+     [
+      "Hatschi",
+      "Atishoo"
+     ],
+     [
+      "Jemand holt Luft, sehr lange. Und dann.",
+      "Somebody breathes in, for a very long time. And then."
+     ],
+     [
+      "Erst holt die Linie Luft, dann stürzt sie ab. Gesundheit.",
+      "First the line takes a breath, then it comes crashing down. Bless you."
+     ],
+     1.1
+    ],
+    [
+     "muenze",
+     [
+      "Münze",
+      "Coin"
+     ],
+     [
+      "Eine Münze tanzt auf dem Tisch, immer schneller, immer leiser.",
+      "A coin dances on the table, faster and faster, softer and softer."
+     ],
+     [
+      "Die Zacken rücken zusammen, und dann liegt sie. Zahl.",
+      "The spikes close up, and then it lies still. Tails."
+     ],
+     1.4
+    ],
+    [
+     "kichern",
+     [
+      "Kichern",
+      "Giggling"
+     ],
+     [
+      "Jemand kichert und hält sich dann den Mund zu.",
+      "Somebody giggles and then covers their mouth."
+     ],
+     [
+      "Lauter kleine Hügel. Am Ende sind sie kaum noch zu sehen.",
+      "Nothing but little hills. By the end you can hardly see them."
+     ],
+     1.4
+    ],
+    [
+     "plumps",
+     [
+      "Plumps",
+      "Thud"
+     ],
+     [
+      "Etwas Schweres fällt auf etwas Weiches. Einmal.",
+      "Something heavy falls on something soft. Once."
+     ],
+     [
+      "Ein runder Berg und ein rundes Tal. Es war der Sessel.",
+      "One round hill and one round valley. It was the armchair."
+     ],
+     1.2
+    ],
+    [
+     "quietschen",
+     [
+      "Tür",
+      "Door"
+     ],
+     [
+      "Eine Tür geht langsam auf und wird dabei immer höher.",
+      "A door opens slowly, getting higher and higher as it goes."
+     ],
+     [
+      "Die Wellen werden immer enger. Öl wäre auch eine Lösung.",
+      "The waves get tighter and tighter. Oil would be another solution."
+     ],
+     1.6
+    ],
+    [
+     "scheppern",
+     [
+      "Topf",
+      "Pot"
+     ],
+     [
+      "In der Küche fällt der ganze Stapel um. Auf einen Schlag.",
+      "In the kitchen the whole pile comes down. All in one go."
+     ],
+     [
+      "Sofort sehr laut, und dann rollt noch lange ein Deckel.",
+      "Very loud at once, and then a lid goes on rolling for ages."
+     ],
+     1.5
+    ]
+   ],
+   "warm": [
+    [
+     "dellen2",
+     [
+      "Socken",
+      "Socks"
+     ],
+     [
+      "Zwei nasse Socken auf dem Heizkörper, eine nach der anderen.",
+      "Two wet socks on the radiator, one after the other."
+     ],
+     [
+      "Zwei kleine Dellen. Jetzt sind sie trocken und riechen nach Heizung.",
+      "Two little dents. Now they are dry and smell of radiator."
+     ],
+     0.9,
+     0.18
+    ],
+    [
+     "dellen3",
+     [
+      "Fenster",
+      "Window"
+     ],
+     [
+      "Dreimal kurz gelüftet. Wegen der Zwiebeln.",
+      "Aired the room three times, briefly. Because of the onions."
+     ],
+     [
+      "Drei Dellen. Die Zwiebeln haben gewonnen.",
+      "Three dents. The onions won."
+     ],
+     1.3,
+     0.2
+    ],
+    [
+     "dellen5",
+     [
+      "Katze",
+      "Cat"
+     ],
+     [
+      "Die Katze wollte hinaus. Und herein. Fünfmal.",
+      "The cat wanted to go out. And in. Five times."
+     ],
+     [
+      "Fünf Dellen, eine für jede Meinung.",
+      "Five dents, one for each opinion."
+     ],
+     2,
+     0.18
+    ],
+    [
+     "tal",
+     [
+      "Haustür",
+      "Front door"
+     ],
+     [
+      "{A} verabschiedet sich an der offenen Tür. Das dauert.",
+      "{A} says goodbye at the open door. It takes a while."
+     ],
+     [
+      "Breit und flach, wie ein langer Abschied.",
+      "Broad and flat, like a long goodbye."
+     ],
+     1,
+     0.22
+    ],
+    [
+     "krakel",
+     [
+      "Staubtuch",
+      "Duster"
+     ],
+     [
+      "{A} hat das Kästchen abgestaubt.",
+      "{A} dusted the little box."
+     ],
+     [
+      "So sieht es aus, wenn eine Nadel kitzlig ist.",
+      "This is what it looks like when a needle is ticklish."
+     ],
+     0.6,
+     0.17
+    ],
+    [
+     "stufe",
+     [
+      "Heizung aus",
+      "Heating off"
+     ],
+     [
+      "Jemand dreht die Heizung zurück. Aus Sparsamkeit.",
+      "Somebody turns the heating down. To save money."
+     ],
+     [
+      "Eine Stufe hinunter, und dort bleibt es auch.",
+      "One step down, and there it stays."
+     ],
+     0.4,
+     0.13
+    ],
+    [
+     "absturz",
+     [
+      "Keller",
+      "Cellar"
+     ],
+     [
+      "Jemand hat die Kellertür aufgerissen und schnell wieder zugemacht.",
+      "Somebody flung open the cellar door and quickly shut it again."
+     ],
+     [
+      "Steil hinunter, steil hinauf. Im Keller war es wohl nicht schön.",
+      "Straight down, straight up. The cellar can’t have been nice."
+     ],
+     0.35,
+     0.34
     ]
    ]
   },

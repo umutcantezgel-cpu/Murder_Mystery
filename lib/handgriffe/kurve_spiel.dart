@@ -3,25 +3,28 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import 'handgriff.dart';
+import 'laermstreifen_spiel.dart' show klangformen;
 
 /// Was die Nadel gezeichnet hat: ein paar kleine Dellen, ein breites Tal, Gekrakel, eine Stufe
-/// oder einen Absturz, aus dem es genauso steil wieder hinaufgeht.
-enum Kurvenart { dellen, tal, krakel, stufe, absturz }
+/// oder einen Absturz, aus dem es genauso steil wieder hinaufgeht. Ein Lärmmesser zeichnet dazu
+/// Geräusche in ihrer eigenen Form ([klangformen]) und dort, wo es ganz still war, nur einen Strich.
+enum Kurvenart { dellen, tal, krakel, stufe, absturz, laut, glatt }
 
 /// Eine Stelle auf dem Papier. Ohne [text] sucht sie niemand, zu sagen hat sie trotzdem etwas.
 class Merkmal {
-  Merkmal(Map<String, Object?> j)
+  Merkmal(Map<String, Object?> j, [double k = 1])
     : id = j.text('id'),
       art = Kurvenart.values.firstWhere((a) => a.name == j.text('art'), orElse: () => Kurvenart.tal),
-      um = ((j['um'] as num?) ?? 0).toDouble(),
-      lang = ((j['lang'] as num?) ?? 0.5).toDouble(),
+      um = ((j['um'] as num?) ?? 0).toDouble() * k,
+      lang = ((j['lang'] as num?) ?? 0.5).toDouble() * k,
       tief = ((j['tief'] as num?) ?? 0.2).toDouble(),
       n = ((j['n'] as num?) ?? 3).toInt(),
+      form = j.text('form'),
       name = j.text('name'),
       text = j.text('text'),
       gut = j.text('gut');
 
-  final String id, name, text, gut;
+  final String id, name, text, gut, form;
   final Kurvenart art;
 
   /// Beginn und Dauer in Stunden, gezählt ab Mitternacht vor dem ersten Tag. Drei Uhr nachts ist 27.
@@ -51,6 +54,10 @@ class Merkmal {
         final rauf = um + lang;
         if (h <= um) return 0;
         return h < rauf ? tief * (1 - math.exp(-(h - um) / 0.045)) : tief * (1 - (h - rauf) / 0.05).clamp(0.0, 1.0);
+      case Kurvenart.laut:
+        return t <= 0 || t >= 1 ? 0 : -tief * (klangformen[form] ?? klangformen['zacken']!)(t);
+      case Kurvenart.glatt:
+        return 0;
     }
   }
 
@@ -71,11 +78,17 @@ class KurvenSpiel extends ChangeNotifier {
   KurvenSpiel(this.szene);
 
   final Map<String, Object?> szene;
-  late final double von = ((szene['von'] as num?) ?? 14).toDouble(), bis = ((szene['bis'] as num?) ?? 31).toDouble();
+
+  /// Ein Lärmmesser statt eines Thermometers. In der Akte zählen dann Minuten ab der vollen Stunde [uhr],
+  /// und auf dem Papier ist eine Minute so lang wie sonst vierundzwanzig.
+  late final bool laerm = szene['laerm'] == true;
+  late final int uhr = ((szene['uhr'] as num?) ?? 22).toInt();
+  late final double minute = laerm ? 0.4 : 1;
+  late final double von = ((szene['von'] as num?) ?? 14).toDouble() * minute, bis = ((szene['bis'] as num?) ?? 31).toDouble() * minute;
 
   /// Von dieser Stunde an ist es im Haus still, dann läuft die Linie wie am Lineal.
-  late final double ruhig = ((szene['ruhig'] as num?) ?? 22.5).toDouble();
-  late final merkmale = [for (final m in szene.liste('merkmale')) Merkmal(m)];
+  late final double ruhig = ((szene['ruhig'] as num?) ?? 22.5).toDouble() * minute;
+  late final merkmale = [for (final m in szene.liste('merkmale')) Merkmal(m, minute)];
   late final gesucht = [for (final m in merkmale) if (m.text.isNotEmpty) m];
 
   /// So viele Stunden ist das Papier zurückgewickelt. Null heißt: Oben steht jetzt.
@@ -93,8 +106,11 @@ class KurvenSpiel extends ChangeNotifier {
 
   /// Null ist kalt, eins ist warm.
   double wert(double h) {
-    final unruhe = h < ruhig || h > 30 ? 1.0 : 0.12;
-    var w = 0.68 + unruhe * (0.013 * math.sin(h * 5.3) + 0.008 * math.sin(h * 17.1 + 1) + 0.004 * math.sin(h * 43));
+    final still = merkmale.any((m) => m.art == Kurvenart.glatt && h >= m.um && h <= m.um + m.lang);
+    final unruhe = !still && (h < ruhig || !laerm && h > 30) ? 1.0 : (laerm ? 0.0 : 0.12);
+    var w = laerm
+        ? 0.5 + unruhe * (0.007 * math.sin(h * 71) + 0.005 * math.sin(h * 113 + 1))
+        : 0.68 + unruhe * (0.013 * math.sin(h * 5.3) + 0.008 * math.sin(h * 17.1 + 1) + 0.004 * math.sin(h * 43));
     for (final m in merkmale) {
       w -= m.kalt(h);
     }

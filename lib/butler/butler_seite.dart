@@ -13,8 +13,8 @@ import '../app/wartebild.dart';
 import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../kabinett/siegerehrung.dart' show Brustbild;
 import '../kabinett/verschicken.dart' show gibWeiter, spielAdresse;
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
-import '../klang/spielmusik.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../meta/meta_store.dart' hide Gast;
@@ -29,6 +29,7 @@ import 'aufgabe.dart';
 import 'bilder.dart';
 import 'buehne.dart';
 import 'dienst.dart';
+import 'klaenge.dart';
 import 'pinsel.dart';
 import 'spielwerk.dart';
 import 'stand.dart';
@@ -208,32 +209,35 @@ class ButlerSeiteState extends State<ButlerSeite> with Inhaltholer<ButlerSeite> 
   @override
   Widget build(BuildContext context) => AkteThema(
     akte: 'butler',
-    child: Builder(
-      builder: (context) {
-        if (_v == null) return wartebild(() => context.go(widget.zurueck));
-        if (_wo == ButlerWo.dienst || _wo == ButlerWo.runde) return _buehne(context);
-        return MZurueck(
-          onZurueck: _zurueck,
-          child: switch (_wo) {
-            ButlerWo.abende => _abende(context),
-            ButlerWo.vor => _vor(context),
-            ButlerWo.nach => _nach(context),
-            ButlerWo.schluss => _schluss(context),
-            ButlerWo.uebung => _uebung(context),
-            ButlerWo.reihum => _leute(context, duell: false),
-            ButlerWo.duell => _leute(context, duell: true),
-            ButlerWo.ehrung => _ehrung(context),
-            _ => _start(context),
-          },
-        );
-      },
+    child: Sprechbaender(
+      namen: const ['butler'],
+      child: Builder(
+        builder: (context) {
+          if (_v == null) return wartebild(() => context.go(widget.zurueck));
+          if (_wo == ButlerWo.dienst || _wo == ButlerWo.runde) return _buehne(context);
+          return MZurueck(
+            onZurueck: _zurueck,
+            child: switch (_wo) {
+              ButlerWo.abende => _abende(context),
+              ButlerWo.vor => _vor(context),
+              ButlerWo.nach => _nach(context),
+              ButlerWo.schluss => _schluss(context),
+              ButlerWo.uebung => _uebung(context),
+              ButlerWo.reihum => _leute(context, duell: false),
+              ButlerWo.duell => _leute(context, duell: true),
+              ButlerWo.ehrung => _ehrung(context),
+              _ => _start(context),
+            },
+          );
+        },
+      ),
     ),
   );
 
   Widget _buehne(BuildContext context) {
     final gruppe = _wo == ButlerWo.runde, l = L.of(context);
-    return SpielMusik(
-      ort: butlerImDienst,
+    return Dienstton(
+      werk: werk!,
       child: Butlerbuehne(
         key: ObjectKey(werk),
         werk: werk!,
@@ -407,7 +411,7 @@ class ButlerSeiteState extends State<ButlerSeite> with Inhaltholer<ButlerSeite> 
           const SizedBox(height: MMass.s12),
           Text(a.wer, style: _ueber(context)),
           const SizedBox(height: MMass.s8),
-          Blatt(child: Text(a.vor, style: papierschrift(context))),
+          Durchsage(zeilen: [(null, a.vor)], ruhe: const Duration(minutes: 10), child: Blatt(child: Text(a.vor, style: papierschrift(context)))),
           const SizedBox(height: MMass.s24),
         ],
       ),
@@ -465,7 +469,13 @@ class ButlerSeiteState extends State<ButlerSeite> with Inhaltholer<ButlerSeite> 
           if (a != null) ...[
             Butlerbild(malt: (c, r) => maleAnklage(c, r, a.wirt, a.nr, gut: gut), beschreibung: gut ? a.gut : a.schlecht),
             const SizedBox(height: MMass.s12),
-            Blatt(child: Text(gut ? a.gut : a.schlecht, style: papierschrift(context))),
+            // Erst der Beifall, dann die Geschichte.
+            Durchsage(
+              zeilen: [(null, gut ? a.gut : a.schlecht)],
+              nach: const Duration(milliseconds: 1400),
+              ruhe: const Duration(minutes: 3),
+              child: Blatt(child: Text(gut ? a.gut : a.schlecht, style: papierschrift(context))),
+            ),
             const SizedBox(height: MMass.s12),
             if (gut && a.ding.isNotEmpty)
               Row(
@@ -500,7 +510,13 @@ class ButlerSeiteState extends State<ButlerSeite> with Inhaltholer<ButlerSeite> 
         children: [
           Butlerbild(malt: maleSchluss, hoehe: 230, beschreibung: s.titel),
           const SizedBox(height: MMass.s16),
-          for (final t in s.text) Padding(padding: const EdgeInsets.only(bottom: 12), child: Blatt(child: Text(t, style: papierschrift(context)))),
+          Durchsage(
+            zeilen: [for (final t in s.text) (null, t)],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [for (final t in s.text) Padding(padding: const EdgeInsets.only(bottom: 12), child: Blatt(child: Text(t, style: papierschrift(context))))],
+            ),
+          ),
           const SizedBox(height: MMass.s24),
         ],
       ),

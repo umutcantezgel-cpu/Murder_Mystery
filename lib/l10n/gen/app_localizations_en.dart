@@ -17188,6 +17188,50 @@ class LEn extends L {
   String get handgriff_kantenprobe_zacken => 'Wheel';
 
   @override
+  String get handgriff_kantenprobe_kranich => 'Crane scissors';
+
+  @override
+  String get handgriff_kantenprobe_fisch => 'Fish scissors';
+
+  @override
+  String get handgriff_kantenprobe_stick => 'Embroidery scissors';
+
+  @override
+  String get handgriff_kantenprobe_gebiss => 'Teeth';
+
+  @override
+  String get handgriff_kantenprobe_hatschuppen =>
+      'There are fish scales on your edge. None on the old one.';
+
+  @override
+  String get handgriff_kantenprobe_keineschuppen =>
+      'There are fish scales on the old edge. None on yours.';
+
+  @override
+  String get handgriff_kantenprobe_hatbiss =>
+      'Your edge looks bitten off. The old one doesn’t.';
+
+  @override
+  String get handgriff_kantenprobe_keinbiss =>
+      'The old edge looks bitten off. Yours doesn’t.';
+
+  @override
+  String get handgriff_kantenprobe_hatboegen =>
+      'Your edge is all little curves. The old one isn’t.';
+
+  @override
+  String get handgriff_kantenprobe_keineboegen =>
+      'The old edge is all little curves. Yours isn’t.';
+
+  @override
+  String get handgriff_kantenprobe_hatscharte =>
+      'Your edge hops in one place. The old one doesn’t.';
+
+  @override
+  String get handgriff_kantenprobe_keinescharte =>
+      'The old edge is straight and hops in one single place. Yours doesn’t.';
+
+  @override
   String get handgriff_kantenprobe_zuglatt =>
       'Your edge is too smooth. The old one has fibres standing up.';
 
@@ -22713,6 +22757,54 @@ class LEn extends L {
   String get hut_nochmal => 'New hat';
 
   @override
+  String get handgriff_querschnitt_auftrag => 'Who was where?';
+
+  @override
+  String get handgriff_querschnitt_hilfe =>
+      'Carry someone through the dark rooms. The lantern goes along.';
+
+  @override
+  String get handgriff_querschnitt_horch => 'Tap a dark room and listen.';
+
+  @override
+  String get handgriff_querschnitt_falsch => 'Somebody else was here.';
+
+  @override
+  String get handgriff_querschnitt_besetzt => 'Somebody is here already.';
+
+  @override
+  String get handgriff_nachtragen_auftrag => 'Finish writing the sentences.';
+
+  @override
+  String get handgriff_nachtragen_hilfe =>
+      'Rub out the line. Then drag something you found onto the sentence.';
+
+  @override
+  String get handgriff_nachtragen_falsch =>
+      'The sentence trips over itself. Rub that out again.';
+
+  @override
+  String get handgriff_nachtragen_erst =>
+      'Something is written there already. Rub it out first.';
+
+  @override
+  String get handgriff_verteilen_auftrag => 'Give everyone what is theirs.';
+
+  @override
+  String get handgriff_verteilen_hilfe =>
+      'Tap to look inside, drag to hand over. You can ask people, too.';
+
+  @override
+  String get handgriff_verteilen_falsch => 'That belongs to somebody else.';
+
+  @override
+  String get handgriff_verteilen_frage =>
+      'Who is still standing there empty-handed?';
+
+  @override
+  String get handgriff_verteilen_hat => 'Those hands are already full.';
+
+  @override
   String get handgriff_mitschrift_auftrag => 'Write down what you hear.';
 
   @override
@@ -25164,38 +25256,6 @@ class LEn extends L {
   @override
   String get abzeichen_dauerklingeln_text =>
       'Answer forty bells in one shift of overtime.';
-
-  @override
-  String get handgriff_verteilen_auftrag => 'Give everyone what is theirs.';
-
-  @override
-  String get handgriff_verteilen_hilfe =>
-      'Tap to look inside, drag to hand over. You can ask people, too.';
-
-  @override
-  String get handgriff_verteilen_falsch => 'That belongs to somebody else.';
-
-  @override
-  String get handgriff_verteilen_frage =>
-      'Who is still standing there empty-handed?';
-
-  @override
-  String get handgriff_verteilen_hat => 'Those hands are already full.';
-
-  @override
-  String get handgriff_nachtragen_auftrag => 'Finish writing the sentences.';
-
-  @override
-  String get handgriff_nachtragen_hilfe =>
-      'Rub out the line. Then drag something you found onto the sentence.';
-
-  @override
-  String get handgriff_nachtragen_falsch =>
-      'The sentence trips over itself. Rub that out again.';
-
-  @override
-  String get handgriff_nachtragen_erst =>
-      'Something is written there already. Rub it out first.';
 
   @override
   String get ankunft_g2_nageln => 'Nail up the sign';

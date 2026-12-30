@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../klang/kapitelstimme.dart';
 import '../../klang/klang.dart';
 import '../../stil/schriften.dart';
 import '../auftakt/fussgaenger.dart';
@@ -21,13 +23,22 @@ class AnkunftAndereHaelfte extends Ankunftsbild {
   @override
   List<String> get atmo => const ['atmo_hundert', 'atmo_rotlicht', 'atmo_hundert'];
 
+  /// Die Stadt, die mitzählt (`werkstatt/menge.py`). Beim ersten Bild geholt, beim zweiten gebraucht.
+  late final _menge = Kapitelstimme.laden('menge');
+
+  void _ruft(String text, double laut) => unawaited(_menge.then((m) => switch (m.daten('menge', text)) {
+        final ton? => Klang.instanz.ruf('menge/$text', ton, laut: laut),
+        null => Klang.instanz.spiele('kino_raunt', varianten: 2, laut: 0.5),
+      }));
+
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(
       zeile: 0,
       nach: 2.2,
       schnitt: true,
-      tat: Tat.tippen((l) => l.ankunft_g12_ansehen, Icons.people_outline_rounded, mal: 3, pause: 0.9, ab: 2.4, klang: (_) => Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.6)),
+      klang: () => _menge,
+      tat: Tat.tippen((l) => l.ankunft_g12_ansehen, Icons.people_outline_rounded, mal: 3, pause: 0.9, ab: 2.4, klang: (_) => Klang.instanz.einmal('szene_aufblicken', laut: 0.7)),
     ),
     Augenblick(
       zeile: 1,
@@ -36,13 +47,21 @@ class AnkunftAndereHaelfte extends Ankunftsbild {
       klang: () => Klang.instanz.einmal('szene_allemikrofone', laut: 0.6),
       tat: Tat.halten((l) => l.ankunft_g12_horchen, Icons.hearing_rounded, dauer: 8, ab: 1.2, klang: (z) {
         if (z == 9 || z == 12 || z == 14) Klang.instanz.spiele('laterne_an', varianten: 3, laut: 0.35, spuerbar: false);
-        if (z == 13 || z == 16 || z == 19) Klang.instanz.spiele('kino_raunt', varianten: 2, laut: 0.5);
+        // Genau dann, wenn die Rufe auch zu lesen sind.
+        switch (z) {
+          case 13:
+            _ruft(l.ankunft_g12_zwoelf, 0.55);
+          case 16:
+            _ruft(l.ankunft_g12_elf, 0.75);
+          case 19:
+            _ruft(l.ankunft_g12_zehn, 1);
+        }
       }),
     ),
     Augenblick(
       zeile: 2,
       nach: 2.4,
-      tat: Tat.tippen((l) => l.ankunft_g12_glocke, Icons.notifications_none_rounded, mal: 1, ab: 2, klang: (_) => Klang.instanz.spiele('regung_stuhl', varianten: 2, laut: 0.6)),
+      tat: Tat.tippen((l) => l.ankunft_g12_glocke, Icons.notifications_none_rounded, mal: 1, ab: 2, klang: (_) => Klang.instanz.einmal('szene_glockegreifen', laut: 0.8)),
     ),
   ];
 

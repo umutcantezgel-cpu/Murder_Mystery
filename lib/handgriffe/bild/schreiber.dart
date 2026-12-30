@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../stil/stil.dart' show MSchriftFamilie;
 import '../kurve_spiel.dart';
+import 'geraet.dart' show maleHolz;
 import 'stift.dart';
 
 /// Wo Kästchen, Papier, Rad und Zettel sitzen.
@@ -94,6 +95,48 @@ abstract final class Schreiberbild {
     s.koerper(kreisPfad(warm, 0.95 * m), const Color(0xFFF3B24F), h: 0.1 * m, kante: 0.08 * m);
   }
 
+  /// Der Streifen eines Lärmmessers, auf ein Brett mit zwei Walzen gespannt: ein Gartentisch bei Nacht, unter der Lampe.
+  static void tisch(Canvas c, Size g, Schreiberplan p) {
+    final s = Stift(c, 134), z = MaterialZufall(134), m = p.m, alles = Offset.zero & g;
+    maleHolz(s, Path()..addRect(alles.inflate(1)), const Color(0xFF4B4136), h: 0);
+    for (var y = 5.0 * m; y < g.height; y += 13 * m) {
+      s
+        ..strich(Offset(0, y), Offset(g.width, y), const Color(0xB3100C08), 0.7 * m)
+        ..strich(Offset(0, y + 0.55 * m), Offset(g.width, y + 0.55 * m), const Color(0x26FFE7C2), 0.2 * m);
+    }
+    c.drawRect(
+      alles,
+      Paint()..shader = ui.Gradient.radial(Offset(p.papier.center.dx, p.papier.top + p.papier.height * 0.3), g.longestSide * 0.62, const [Color(0x59FFD48A), Color(0x1FFFC070), Color(0x00000000), Color(0xB3060A12)], const [0, 0.32, 0.55, 1]),
+    );
+    // Es regnet noch: Auf dem Holz stehen Tropfen.
+    for (var i = 0; i < 90; i++) {
+      final o = Offset(z.zwischen(0, g.width), z.zwischen(0, g.height)), r = z.zwischen(0.25, 0.95) * m;
+      if (p.kasten.inflate(1.4 * m).contains(o)) continue;
+      s
+        ..kreis(o + Offset(0.15, 0.25) * m, r, const Color(0x59000000))
+        ..kreis(o, r, const Color(0x338FA6B4))
+        ..kreis(o - Offset(r * 0.35, r * 0.4), r * 0.26, const Color(0xCCFFF2D4));
+    }
+    // Das Brett, oben und unten eine Walze aus Messing.
+    final k = Path()..addRRect(RRect.fromRectAndRadius(p.kasten, Radius.circular(1.6 * m)));
+    s.schatten(k, h: 2 * m, staerke: 0.6);
+    maleHolz(s, k, const Color(0xFF9A6B3F), h: 1.2 * m);
+    s.linie(Path()..addRRect(RRect.fromRectAndRadius(p.kasten.deflate(1 * m), Radius.circular(1.1 * m))), const Color(0x40FFE7C2), 0.22 * m);
+    s.koerper(Path()..addRect(p.papier.inflate(0.3 * m)), const Color(0xFF2B2823), h: 0, glanz: 0, tief: 0, kante: 0);
+    for (final y in [p.papier.top - 0.9 * m, p.papier.bottom + 0.9 * m]) {
+      s.metall(eckPfad(Offset(p.papier.center.dx, y), p.papier.width + 4 * m, 2 * m, 1 * m), const Color(0xFFC79C4B), h: 0.4 * m);
+    }
+    // Oben am Brett: in der Mitte ein Punkt für Stille, nach außen wird es laut.
+    final mitte = Offset(p.x(0.5), p.papier.top - 4.4 * m);
+    s.kreis(mitte, 0.55 * m, const Color(0xFF3A2414));
+    for (final v in const [1.0, -1.0]) {
+      for (var i = 1; i <= 5; i++) {
+        final r = (0.6 + i * 0.28) * m;
+        c.drawArc(Rect.fromCircle(center: mitte + Offset(v * (i * 3.1 - r / m) * m, 0), radius: r), v > 0 ? -0.9 : math.pi - 0.9, 1.8, false, Paint()..style = PaintingStyle.stroke..strokeCap = StrokeCap.round..strokeWidth = (0.2 + i * 0.07) * m..color = const Color(0xFF3A2414).withValues(alpha: 0.35 + i * 0.11));
+      }
+    }
+  }
+
   /// Das Papier mit Stunden, Linie und Fähnchen.
   static void papier(Canvas c, Schreiberplan p, KurvenSpiel spiel, double t) {
     final m = p.m, r = p.papier, s = Stift(c, 132);
@@ -107,7 +150,15 @@ abstract final class Schreiberbild {
       final x = links + (rechts - links) * i / 20;
       c.drawLine(Offset(x, r.top), Offset(x, r.bottom), i % 5 == 0 ? dick : duenn);
     }
-    for (var q = (unten * 6).ceil(); q <= (oben * 6).floor(); q++) {
+    if (spiel.laerm) {
+      // Alle fünf Minuten steht die Uhrzeit da.
+      for (var q = (unten / spiel.minute).ceil(); q <= (oben / spiel.minute).floor(); q++) {
+        final y = p.y(q * spiel.minute, spiel), um = spiel.uhr * 60 + q;
+        c.drawLine(Offset(links - (q % 5 == 0 ? 1 * m : 0), y), Offset(rechts, y), q % 5 == 0 ? dick : duenn);
+        if (q % 5 == 0) _ziffer(c, '${um ~/ 60 % 24}.${'${um % 60}'.padLeft(2, '0')}', Offset(r.left + 5.5 * m, y), 2.7 * m);
+      }
+    }
+    for (var q = (unten * 6).ceil(); q <= (oben * 6).floor() && !spiel.laerm; q++) {
       final y = p.y(q / 6, spiel);
       c.drawLine(Offset(links - (q % 6 == 0 ? 1.4 * m : 0), y), Offset(rechts, y), q % 6 == 0 ? dick : duenn);
       if (q % 6 == 0) _ziffer(c, '${(q ~/ 6) % 24}', Offset(r.left + 5.2 * m, y), 3.6 * m);
@@ -126,7 +177,7 @@ abstract final class Schreiberbild {
       c.drawRRect(RRect.fromRectAndRadius(a, Radius.circular(1.4 * m)), Paint()..color = Color.fromRGBO(255, 196, 92, 0.24 + 0.16 * math.sin(t * 5)));
     }
     final linie = Path();
-    const teil = 1 / 110;
+    final teil = spiel.laerm ? 1 / 300 : 1 / 110;
     var erster = true;
     for (var h = math.max(spiel.von, unten - 0.1); h <= math.min(spiel.bis, oben + 0.1); h += teil) {
       final o = Offset(p.x(spiel.wert(h)), p.y(h, spiel));
@@ -180,15 +231,17 @@ abstract final class Schreiberbild {
   static void nadel(Canvas c, Schreiberplan p, KurvenSpiel spiel, double t) {
     final m = p.m, s = Stift(c, 133), r = p.papier, hoch = math.min(1.0, spiel.rolle * 3), zittert = hoch > 0 ? 0.0 : 0.004 * math.sin(t * 9);
     final spitze = Offset(p.x(spiel.wert(spiel.bis) + zittert), p.nadel - 1.6 * m * hoch), fuss = Offset(r.center.dx + 3 * m, r.top - 1.6 * m), d = spitze - fuss, w = d.direction;
-    c
-      ..save()
-      ..clipRect(r.inflate(1 * m));
-    s
-      ..strich(fuss + Offset(0.8, 1) * m * (1 + hoch), spitze + Offset(0.8, 1) * m * (1 + hoch), const Color(0x55000000), 0.7 * m)
-      ..metall(gedreht(vieleck([Offset(0, -0.7 * m), Offset(d.distance - 1 * m, -0.24 * m), Offset(d.distance, 0), Offset(d.distance - 1 * m, 0.24 * m), Offset(0, 0.7 * m)]), w, fuss), const Color(0xFFB9BDBB), h: 0.2 * m)
-      ..kreis(spitze, 0.42 * m, _tinte);
-    c.restore();
-    s.metall(kreisPfad(fuss, 1.5 * m), const Color(0xFFC79C4B), h: 0.2 * m);
+    if (!spiel.laerm) {
+      c
+        ..save()
+        ..clipRect(r.inflate(1 * m));
+      s
+        ..strich(fuss + Offset(0.8, 1) * m * (1 + hoch), spitze + Offset(0.8, 1) * m * (1 + hoch), const Color(0x55000000), 0.7 * m)
+        ..metall(gedreht(vieleck([Offset(0, -0.7 * m), Offset(d.distance - 1 * m, -0.24 * m), Offset(d.distance, 0), Offset(d.distance - 1 * m, 0.24 * m), Offset(0, 0.7 * m)]), w, fuss), const Color(0xFFB9BDBB), h: 0.2 * m)
+        ..kreis(spitze, 0.42 * m, _tinte);
+      c.restore();
+      s.metall(kreisPfad(fuss, 1.5 * m), const Color(0xFFC79C4B), h: 0.2 * m);
+    }
     // Ein Streif Licht auf dem Glas.
     c
       ..save()

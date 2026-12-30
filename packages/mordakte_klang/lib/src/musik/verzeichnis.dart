@@ -1,9 +1,11 @@
+import '../namen.dart' show butlerGaenge;
 import 'partitur.dart';
 import 'stuecke/abendfrieden.dart';
 import 'stuecke/altstadt.dart';
 import 'stuecke/bahnhof.dart';
 import 'stuecke/blue_palm.dart';
 import 'stuecke/burg.dart';
+import 'stuecke/butler.dart';
 import 'stuecke/detektei.dart';
 import 'stuecke/finale.dart';
 import 'stuecke/gipfel.dart';
@@ -109,6 +111,9 @@ final Map<String, Partitur Function()> musikKatalog = {
   'spiel_vogelfrei': spielVogelfrei,
   'spiel_wartesaal': spielWartesaal,
   'spiel_kalender': spielKalender,
+  // „Der Butler war’s!“: vier Gänge für den Dienst, einer für danach
+  for (var g = 1; g <= butlerGaenge.length; g++) 'spiel_butler_$g': () => butlerDienst(g),
+  'spiel_butler': butlerFeierabend,
   'spiel_runde': spielRunde,
   // Vierte Stücke, mit viel Platz dazwischen
   'detektei_abend': detekteiAbend,

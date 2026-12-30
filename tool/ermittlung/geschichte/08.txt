@@ -534,39 +534,62 @@ marlies: Sind die da oben eigentlich alle zu Hause? Man hört ja gar nichts.
 # Das Ohr an den Schacht legen
 = Put your ear to the shaft
 
-@raetsel r_schacht8 art=zuordnen gibt=f_brummen8
+@raetsel r_schacht8 art=handgriff gibt=f_brummen8
 # Fünf Geräusche in einem Schacht
 = Five sounds in one shaft
 Alle Stockwerke auf einmal. Wer macht was?
 = All the floors at once. Who is doing what?
-+links
-Ein Blech klappert, und jemand zählt leise bis zweiundfünfzig
-= A baking tray rattles, and somebody quietly counts to fifty-two
-Vier Takte Klavier, eine Pause, dieselben vier Takte
-= Four bars of piano, a pause, the same four bars
-Jemand erklärt sehr höflich ein Schlüsselbein und bekommt keine Antwort
-= Somebody very politely explains a collarbone and gets no reply
-Ein Radio redet, und jemand sagt an den falschen Stellen „ja“
-= A radio is talking, and somebody says “yes” in the wrong places
-Ein tiefes Brummen, dann eine lange Liste von Werkzeugen
-= A deep humming, then a long list of tools
-+rechts
-Herr Petersen
-= Mr. Petersen
-Frau Sommerfeld
-= Mrs. Sommerfeld
-Frau Doktor Yilmaz
-= Dr. Yilmaz
-Milo
-= Milo
-Herr Kubin
-= Mr. Kubin
 ? Frau Doktor Yilmaz hat einen Mitbewohner, der nie widerspricht. Er trägt einen roten Schal.
 = Dr. Yilmaz has a flatmate who never disagrees. He wears a red scarf.
 ? Herr Petersen hat einmal ausgerechnet, wie viele Stück Kuchen er in einem Jahr verpasst hat.
 = Mr. Petersen once worked out how many slices of cake he had missed in a year.
 ! Sie sind alle da. Und jeder von ihnen redet mit etwas, das nicht antwortet. Nur das Brummen passt nicht. Es kommt nicht von unten. Es kommt aus der Wand, ungefähr auf Höhe deiner Knie.
 = They are all there. And every one of them is talking to something that doesn’t answer. Only the humming doesn’t fit. It isn’t coming from below. It is coming from the wall, at about the height of your knees.
+$ handgriff: "querschnitt"
+$ form: "schacht"
+$ dunkel: true
+$ saat: 3
++anfang
+Leg das Ohr an ein dunkles Zimmer. Dann stell jemanden hinein.
+= Put your ear to a dark room. Then put somebody in it.
++falsch
+Nein. Das klang anders.
+= No. That sounded different.
++platz raum=keksdose wer=petersen klang=scheppern
+# Herr Petersen
+= Mr. Petersen
+Ein Blech klappert, und jemand zählt leise bis zweiundfünfzig.
+= A baking tray rattles, and somebody quietly counts to fifty-two.
+! Herr Petersen zählt noch einmal nach. Einer fehlt immer.
+= Mr. Petersen counts them again. There is always one missing.
++platz raum=klavier wer=sommerfeld klang=szene_viertakt
+# Frau Sommerfeld
+= Mrs. Sommerfeld
+Vier Takte Klavier, eine Pause, dieselben vier Takte.
+= Four bars of piano, a pause, the same four bars.
+! Frau Sommerfeld nickt dem Klavier zu. Es nickt nicht zurück.
+= Mrs. Sommerfeld nods to the piano. It doesn’t nod back.
++platz raum=praxis wer=yilmaz klang=szene_skelett
+# Frau Doktor Yilmaz
+= Dr. Yilmaz
+Jemand erklärt sehr höflich ein Schlüsselbein und bekommt keine Antwort.
+= Somebody very politely explains a collarbone and gets no reply.
+! Frau Doktor Yilmaz hat einen sehr geduldigen Zuhörer.
+= Dr. Yilmaz has a very patient listener.
++platz raum=radiozimmer wer=milo klang=szene_zimmerradio
+# Milo
+= Milo
+Ein Radio redet, und jemand sagt an den falschen Stellen „ja“.
+= A radio is talking, and somebody says “yes” in the wrong places.
+! Milo sagt noch einmal ja. Es ging um das Wetter auf See.
+= Milo says yes once more. It was the weather at sea.
++platz raum=heizkeller wer=kubin klang=szene_fahrstuhl
+# Herr Kubin
+= Mr. Kubin
+Ein tiefes Brummen, dann eine lange Liste von Werkzeugen.
+= A deep humming, then a long list of tools.
+! Herr Kubin ist bei den Zangen angekommen.
+= Mr. Kubin has got as far as the pliers.
 
 @ereignis muetze8 wenn=raetsel:r_schacht8
 # Eine Mütze hinter Glas

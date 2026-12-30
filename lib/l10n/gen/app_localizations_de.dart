@@ -17239,6 +17239,50 @@ class LDe extends L {
   String get handgriff_kantenprobe_zacken => 'Zackenrad';
 
   @override
+  String get handgriff_kantenprobe_kranich => 'Kranichschere';
+
+  @override
+  String get handgriff_kantenprobe_fisch => 'Fischschere';
+
+  @override
+  String get handgriff_kantenprobe_stick => 'Stickschere';
+
+  @override
+  String get handgriff_kantenprobe_gebiss => 'Zähne';
+
+  @override
+  String get handgriff_kantenprobe_hatschuppen =>
+      'An deiner Kante kleben Schuppen. An der alten nicht.';
+
+  @override
+  String get handgriff_kantenprobe_keineschuppen =>
+      'An der alten Kante kleben Schuppen. An deiner nicht.';
+
+  @override
+  String get handgriff_kantenprobe_hatbiss =>
+      'Deine Kante sieht abgebissen aus. Die alte nicht.';
+
+  @override
+  String get handgriff_kantenprobe_keinbiss =>
+      'Die alte Kante sieht abgebissen aus. Deine nicht.';
+
+  @override
+  String get handgriff_kantenprobe_hatboegen =>
+      'Deine Kante hat lauter kleine Bögen. Die alte nicht.';
+
+  @override
+  String get handgriff_kantenprobe_keineboegen =>
+      'Die alte Kante hat lauter kleine Bögen. Deine nicht.';
+
+  @override
+  String get handgriff_kantenprobe_hatscharte =>
+      'Deine Kante hüpft an einer Stelle. Die alte nicht.';
+
+  @override
+  String get handgriff_kantenprobe_keinescharte =>
+      'Die alte Kante ist gerade und hüpft an einer einzigen Stelle. Deine nicht.';
+
+  @override
   String get handgriff_kantenprobe_zuglatt =>
       'Deine Kante ist zu glatt. An der alten stehen Fasern hoch.';
 
@@ -22785,6 +22829,55 @@ class LDe extends L {
   String get hut_nochmal => 'Neuer Hut';
 
   @override
+  String get handgriff_querschnitt_auftrag => 'Wer war wo?';
+
+  @override
+  String get handgriff_querschnitt_hilfe =>
+      'Trag jemanden durch die dunklen Zimmer. Die Laterne geht mit.';
+
+  @override
+  String get handgriff_querschnitt_horch =>
+      'Tippe auf ein dunkles Zimmer und hör hin.';
+
+  @override
+  String get handgriff_querschnitt_falsch => 'Hier war jemand anders.';
+
+  @override
+  String get handgriff_querschnitt_besetzt => 'Hier ist schon jemand.';
+
+  @override
+  String get handgriff_nachtragen_auftrag => 'Schreib die Sätze zu Ende.';
+
+  @override
+  String get handgriff_nachtragen_hilfe =>
+      'Radier den Strich weg. Dann zieh einen Fund an den Satz.';
+
+  @override
+  String get handgriff_nachtragen_falsch =>
+      'Der Satz stolpert. Radier das wieder weg.';
+
+  @override
+  String get handgriff_nachtragen_erst =>
+      'Da steht schon etwas. Radier es erst weg.';
+
+  @override
+  String get handgriff_verteilen_auftrag => 'Gib jedem, was ihm gehört.';
+
+  @override
+  String get handgriff_verteilen_hilfe =>
+      'Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.';
+
+  @override
+  String get handgriff_verteilen_falsch => 'Das gehört jemand anderem.';
+
+  @override
+  String get handgriff_verteilen_frage =>
+      'Wer steht noch mit leeren Händen da?';
+
+  @override
+  String get handgriff_verteilen_hat => 'Da ist schon etwas in der Hand.';
+
+  @override
   String get handgriff_mitschrift_auftrag => 'Schreib mit, was du hörst.';
 
   @override
@@ -25241,38 +25334,6 @@ class LDe extends L {
   @override
   String get abzeichen_dauerklingeln_text =>
       'Schaff vierzig Klingeln in einer Schicht Überstunden.';
-
-  @override
-  String get handgriff_verteilen_auftrag => 'Gib jedem, was ihm gehört.';
-
-  @override
-  String get handgriff_verteilen_hilfe =>
-      'Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.';
-
-  @override
-  String get handgriff_verteilen_falsch => 'Das gehört jemand anderem.';
-
-  @override
-  String get handgriff_verteilen_frage =>
-      'Wer steht noch mit leeren Händen da?';
-
-  @override
-  String get handgriff_verteilen_hat => 'Da ist schon etwas in der Hand.';
-
-  @override
-  String get handgriff_nachtragen_auftrag => 'Schreib die Sätze zu Ende.';
-
-  @override
-  String get handgriff_nachtragen_hilfe =>
-      'Radier den Strich weg. Dann zieh einen Fund an den Satz.';
-
-  @override
-  String get handgriff_nachtragen_falsch =>
-      'Der Satz stolpert. Radier das wieder weg.';
-
-  @override
-  String get handgriff_nachtragen_erst =>
-      'Da steht schon etwas. Radier es erst weg.';
 
   @override
   String get ankunft_g2_nageln => 'Schild annageln';

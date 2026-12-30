@@ -716,7 +716,7 @@ jedes Mal ein wenig langsamer.
 | `weg` | je Stück `art` (`gerade`, `links`, `rechts`, `stufe`, `tuer`, `beine`), `sek` und `text` |
 | `rutscht` | was jemand sagt, wenn sie an den Rand gerutscht ist, der Reihe nach |
 
-## `kurve`: ein Temperaturschreiber
+## `kurve`: ein Temperaturschreiber (oder ein Lärmmesser)
 
 Ein Kästchen mit einer Papierrolle, auf der eine Nadel Tag und Nacht aufzeichnet, wie warm es ist. Man zieht das Papier
 nach oben (oder dreht am Rad), dann läuft die Zeit zurück. Auf Zetteln steht, was an diesem Tag geschah, einer nach dem
@@ -729,6 +729,7 @@ anderen. Man sucht die Stelle, an der die Kurve so aussieht, und tippt darauf: D
 | `ruhig` | von wann an die Linie wie am Lineal läuft (sonst 22.5) |
 | `merkmale` | `id`, `art` (`dellen`, `tal`, `krakel`, `stufe`, `absturz`), `um`, `lang`, `tief` (bis etwa 0.5), `n` für die Zahl der Dellen, `name` für das Fähnchen, `text` für den Zettel, `gut` für den Fund. Ohne `text` wird die Stelle nicht gesucht, `gut` steht dann da, wenn jemand darauf tippt |
 | `falsch` | was man denkt, wenn an der Stelle nichts ist, der Reihe nach |
+| `laerm`, `uhr` | mit `laerm: true` ist es der Streifen eines Lärmmessers auf einem Brett unter der Lampe. `von`, `bis`, `um`, `lang` und `ruhig` zählen dann in Minuten ab der vollen Stunde `uhr`, und alle fünf Minuten steht die Uhrzeit da. Dazu passen `art` `laut` mit `form` (dieselben Formen wie bei `laermstreifen`, `lang` meist um eine Minute, `tief` um 0.45) und `glatt` (hier war es still, jede Stelle darin ist richtig) |
 
 ## `sicherungen`: ein alter Sicherungskasten
 
@@ -1030,6 +1031,26 @@ eigene Weg entsteht als zweiter Streifen unter dem gehörten. Ein Schritt zurüc
 | `wege` | was man zu einem Weg denkt: `von`, `nach`, `text`, dazu `klang`, wenn es nur für genau diesen gilt |
 | `person`, `anfang` | wer bei `P` sitzt und was dasteht, bis man etwas tut |
 
+## `querschnitt`: wer war wo?
+
+Ein Haus ohne Vorderwand, bei Nacht. In der Ablage warten kleine Figuren auf Holzfüßen. Wer eine nimmt, hört, was sie von sich erzählt, und trägt mit ihr eine Laterne durch
+die dunklen Zimmer: Wo ihr Licht hinfällt, sieht man, was das für ein Zimmer ist. Steht sie richtig, geht dort das Licht an, und sie macht, was sie in jener Nacht gemacht hat.
+Steht sie falsch, schüttelt sie den Kopf und geht wieder heim. Ein leeres Zimmer antippen leuchtet kurz hinein. Mit `dunkel` gibt es keine Laterne: Dann hört man beim
+Antippen, was in dem Zimmer vor sich geht, und stellt danach jemanden hinein. Statt zu ziehen kann man auch erst die Figur und dann das Zimmer antippen.
+Regeln: `querschnitt_spiel.dart`, Bild: `bild/querschnitt.dart`, alle Zimmer: `bild/raeume.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `form` | `haus` (Dach und Schornsteine), `zug` (Wagen im Schnee), `lager` (Zelte), `keller` (Zinnen), `schacht` (Mietshaus mit Fahrstuhlschacht und Hörrohr), `studio`, `verein` |
+| `plaetze` | drei bis acht: `raum` (siehe unten), `text` (was das für ein Zimmer ist), `wer` (ohne bleibt es leer), `sagt`, `von` (wer das sagt, wenn es nicht die Figur selbst ist; `niemand` steht nur da), `nein` (im falschen Zimmer), `da` (wenn sie richtig steht), `geste` (sonst die des Zimmers), `klang` und `hoert` für `dunkel`, `look` |
+| `schilder` | Namen für die Figuren, der Reihe nach. Sonst steht da der Name ohne Titel |
+| `dunkel` | ohne Laterne, nur nach Gehör |
+| `saat` | wie die Figuren in der Ablage stehen |
+| `anfang`, `falsch`, `ganz` | was zuerst dasteht, im falschen Zimmer (wenn sie selbst nichts sagt) und zum Schluss |
+
+Zimmer: `bett`, `tuer`, `pult`, `fenster`, `kueche`, `speisekammer`, `karten`, `haeuschen`, `gepaeck`, `uebergang`, `schreibabteil`, `etagenbett`, `abteil`, `sofa`, `zeichenzelt`, `teezelt`, `generatorzelt`, `funkzelt`, `salonzelt`, `amtszelt`, `vorratszelt`, `pressezelt`, `bogentuer`, `eiskuebel`, `buffet`, `kaminbank`, `regie`, `kamera`, `maske`, `kieskiste`, `punkt`, `keksdose`, `klavier`, `praxis`, `radiozimmer`, `heizkeller`, `strickstuhl`, `suppentopf`, `haengematte`, `kasse`, `schreibtisch`. Ein neues ist eine Zeile in `raumbilder` mit einem Maler für hinten und einem für vorn. Zwei Zimmer hintereinander in der Liste
+(das erste und zweite, das dritte und vierte) liegen immer nebeneinander.
+
 ## `nachtragen`: wie geht der Satz weiter?
 
 Auf dem Papier stehen halbe Sätze, die jemand für ganze gehalten hat. Darunter ist ein dicker Strich oder ein Ende, das sich jemand nur dazugedacht hat. Man reibt es mit
@@ -1223,7 +1244,7 @@ machen, und auf jedem Zettel steht etwas anderes. Regeln und Kanten: `kantenprob
 
 | Feld | Bedeutung |
 | --- | --- |
-| `werkzeuge` | drei bis sechs aus `schere`, `messer`, `lineal`, `hand`, `falz` (falten, glattstreichen, abreißen), `wasser` (nasser Pinsel), `zacken` (Rand wie an einer Briefmarke) |
+| `werkzeuge` | drei bis sechs aus `schere`, `messer`, `lineal`, `hand`, `falz` (falten, glattstreichen, abreißen), `wasser` (nasser Pinsel), `zacken` (Rand wie an einer Briefmarke), `kranich` (gerade, nur die Scharte hüpft, immer an derselben Stelle), `fisch` (krumm, mit Schuppen), `stick` (lauter kleine Bögen), `gebiss` (abgebissen) |
 | `kanten` | eine bis fünf, der Reihe nach: `art` (ein Werkzeug aus dem Kasten, jedes nur einmal), `name` (Schildchen), `zeile` (was auf dem alten Papier noch zu lesen ist, höchstens 24 Zeichen), `text` (was man liest, wenn die Probe passt) |
 | `nochmal`, `nochwie` | was auf den Zetteln steht, die man danach genauso macht, und die Bitte darum. Ohne `nochmal` ist nach der letzten Kante Schluss |
 | `anfang`, `ganz` | am Anfang und am Schluss |

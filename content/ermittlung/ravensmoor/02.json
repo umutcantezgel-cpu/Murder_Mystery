@@ -2751,11 +2751,9 @@
   },
   {
    "id": "r_plan",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Wer war wo?",
-   "text": [
-    "So haben sie es dir gesagt. Ob es stimmt, ist eine andere Frage. Trage erst einmal ein, was sie behaupten."
-   ],
+   "text": [],
    "hilfen": [
     "Lies die acht Aussagen im Notizbuch noch einmal.",
     "Zwei waren in der Bibliothek: eine am Pult, einer am Fenster. Zwei waren oben."
@@ -2763,26 +2761,80 @@
    "geloest": [
     "Acht Menschen, sechs Zimmer, und alle waren woanders. Jemand davon hat dir etwas Falsches gesagt."
    ],
-   "links": [
-    "Pell",
-    "Doktor Marsh",
-    "Mr Crane",
-    "Julian",
-    "Lady Constance",
-    "Tilly",
-    "Mrs Hobbs",
-    "Silas"
-   ],
-   "rechts": [
-    "Küche, beim Silber",
-    "Bibliothek, am Pult",
-    "Bibliothek, am Fenster",
-    "Salon, am Kartentisch",
-    "Oben, im Bett",
-    "Oben, vor der Tür der Lady",
-    "In der Speisekammer nebenan",
-    "In seinem Häuschen"
-   ]
+   "szene": {
+    "titel": "Wer war wo?",
+    "auftrag": "Stell alle dorthin, wo sie gewesen sein wollen.",
+    "handgriff": "querschnitt",
+    "form": "haus",
+    "anfang": "So haben sie es dir gesagt. Ob es stimmt, ist eine andere Frage.",
+    "plaetze": [
+     {
+      "raum": "bett",
+      "text": "Oben, im Bett",
+      "wer": "witwe",
+      "sagt": "Im Bett. Im Dunkeln. Mit schrecklichen Kopfschmerzen.",
+      "nein": "Das ist nicht mein Bett.",
+      "da": "Sie hat Kopfschmerzen. Der Tee riecht nach Wiese."
+     },
+     {
+      "raum": "tuer",
+      "text": "Oben, vor der Tür der Lady",
+      "wer": "zofe",
+      "sagt": "Vor der Tür von Mylady. Ich habe aufgepasst, dass niemand laut ist.",
+      "nein": "Hier darf ich gar nicht sein.",
+      "da": "Auf Zehenspitzen. Wer hier laut atmet, bekommt es mit ihr zu tun."
+     },
+     {
+      "raum": "pult",
+      "text": "Bibliothek, am Pult",
+      "wer": "aerztin",
+      "sagt": "Am Pult. Ich schrieb meinen Bericht. Als das Licht ausging, schrieb ich weiter.",
+      "nein": "Hier kann ich nicht schreiben.",
+      "da": "Sie schreibt weiter, auch im Dunkeln."
+     },
+     {
+      "raum": "fenster",
+      "text": "Bibliothek, am Fenster",
+      "wer": "anwalt",
+      "sagt": "Am Fenster. Ich hörte die Feder von Doktor Marsh, und sie hörte vermutlich meine Knie.",
+      "nein": "Streng genommen war ich hier nicht.",
+      "da": "Er wartet. Seine Knie sind deutlich zu hören."
+     },
+     {
+      "raum": "kueche",
+      "text": "Küche, beim Silber",
+      "wer": "butler",
+      "sagt": "In der Küche. Ich polierte das Silber. Das steht so im Tagesplan.",
+      "nein": "Hier habe ich um diese Zeit nichts zu tun.",
+      "da": "Er poliert. Es steht so im Tagesplan."
+     },
+     {
+      "raum": "speisekammer",
+      "text": "In der Speisekammer nebenan",
+      "wer": "koechin",
+      "sagt": "In der Speisekammer. Ich hab die Gläser festgehalten.",
+      "nein": "Und wer hält dann die Gläser fest?",
+      "da": "Kein Glas ist gesprungen. Sie hat Marmelade am Ellbogen."
+     },
+     {
+      "raum": "karten",
+      "text": "Salon, am Kartentisch",
+      "wer": "neffe",
+      "sagt": "Bei meinen Karten. Als das Licht ausging, habe ich weitergelegt. Man fühlt die Bilder.",
+      "nein": "Hier kann man nicht einmal Karten legen.",
+      "da": "Er schimpft mit dem Herzbuben. Der antwortet nicht."
+     },
+     {
+      "raum": "haeuschen",
+      "text": "In seinem Häuschen",
+      "wer": "gaertner",
+      "sagt": "In meinem Häuschen. Die ganze Nacht. Nicht einmal vor der Tür war ich.",
+      "nein": "Da ist mir zu viel Teppich.",
+      "da": "Da sitzt er, die ganze Nacht. Sagt er."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

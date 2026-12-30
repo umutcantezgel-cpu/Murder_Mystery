@@ -735,6 +735,7 @@ class Klang {
   /// Gesprächen. Dasselbe Stück läuft weiter und wird nur neu gepegelt.
   void musikSpielen(String? name, {bool zweispurig = false, double pegel = 1, double spannung = 0, Duration blende = const Duration(milliseconds: 2500)}) {
     final gleich = name == _musikName;
+    if (!gleich) _musikDreht = 1;
     _musikName = name;
     _musikMitSpannung = zweispurig;
     _musikPegel = pegel.clamp(0.0, 1.0);
@@ -747,6 +748,26 @@ class Klang {
   }
 
   String? get musikStueck => _musikName;
+
+  double _musikDreht = 1;
+
+  /// Dreht die Platte schneller (über 1) oder langsamer. Gilt, bis ein anderes Stück kommt.
+  void musikDrehen(double tempo) {
+    if ((tempo - _musikDreht).abs() < 0.002) return;
+    _musikDreht = tempo;
+    final l = _lauf;
+    if (l == null || !_bereit) return;
+    _versuche((s) {
+      for (final h in [l.basis, ...l.weitere]) {
+        s.setRelativePlaySpeed(h, tempo);
+      }
+    });
+  }
+
+  /// Holt das Stück [name] schon, damit es gleich ohne Lücke übernehmen kann.
+  void musikVorlegen(String name) {
+    if (_bereit && an.value) unawaited(_hole('musik_$name'));
+  }
 
   /// Unter der Vorlesestimme ist alles leiser.
   double _unterStimme = 1;
@@ -821,6 +842,7 @@ class Klang {
           s.setProtectVoice(h, true);
           // Auch die stumme Spannungsspur zählt mit, sonst liefen beide auseinander.
           s.setInaudibleBehavior(h, true, false);
+          if (_musikDreht != 1) s.setRelativePlaySpeed(h, _musikDreht);
         }
         _lauf = _Lauf(name, b, weitere);
         if (_verborgen) return;

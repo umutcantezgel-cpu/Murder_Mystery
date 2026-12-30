@@ -35,12 +35,12 @@ class AnkunftZeugen extends Ankunftsbild {
     Augenblick(
       zeile: 2,
       nach: 0.6,
-      tat: Tat.tippen((l) => l.ankunft_g10_waage, Icons.scale_outlined, mal: 1, ab: 1, klang: (_) => Klang.instanz.spiele('ding_waage', varianten: 2, laut: 0.9, nach: const Duration(milliseconds: 420))),
+      tat: Tat.tippen((l) => l.ankunft_g10_waage, Icons.scale_outlined, mal: 1, ab: 1, klang: (_) => Klang.instanz.einmal('szene_zeugenwaage', laut: 0.9)),
     ),
     Augenblick(
       nach: 4,
       schnitt: true,
-      tat: Tat.tippen((l) => l.ankunft_g10_nehmen, Icons.receipt_long_outlined, mal: 1, ab: 1.3, klang: (_) => Klang.instanz.spiele('karte', varianten: 3, laut: 0.8, nach: const Duration(milliseconds: 150))),
+      tat: Tat.tippen((l) => l.ankunft_g10_nehmen, Icons.receipt_long_outlined, mal: 1, ab: 1.3, klang: (_) => Klang.instanz.einmal('szene_frachtschein', laut: 0.8)),
     ),
     Augenblick(
       zeile: 3,
@@ -48,14 +48,15 @@ class AnkunftZeugen extends Ankunftsbild {
       klang: () => Klang.instanz.einmal('szene_gondelan', laut: 0.6),
       tat: Tat.halten((l) => l.ankunft_g10_hinauf, Icons.arrow_upward_rounded, dauer: 12, ab: 0.8, klang: (z) {
         if (z == 1) Klang.instanz.einmal('szene_seilsingt', laut: 0.5);
-        if (z == 10) Klang.instanz.einmal('szene_gondelschwankt', laut: 0.6);
-        if (z == 14) Klang.instanz.einmal('szene_gondelgeht', laut: 0.5);
+        if (z == 4 || z == 17) Klang.instanz.einmal('ankunft_stuetze', laut: 0.45);
+        if (z == 8) Klang.instanz.einmal('szene_inderhoehe', laut: 0.7);
+        if (z == 13) Klang.instanz.einmal('szene_gondelgeht', laut: 0.5);
       }),
     ),
     Augenblick(
       zeile: 4,
       nach: 2.6,
-      klang: () => Klang.instanz.einmal('szene_seilhalt', laut: 0.6, nach: const Duration(milliseconds: 500)),
+      klang: () => Klang.instanz.einmal('szene_bergstation', laut: 0.7),
       tat: Tat.tippen((l) => l.ankunft_g10_aussteigen, Icons.logout_rounded, mal: 1, ab: 2.6, klang: (_) => Klang.instanz.spiele('schritt_schnee', varianten: 5, laut: 0.7, nach: const Duration(milliseconds: 500))),
     ),
   ];

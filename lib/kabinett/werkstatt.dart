@@ -147,7 +147,9 @@ class Werkstatt {
         'schreibprobe' => _schreibprobe(r, s, v),
         'wochenplan' => _wochenplan(r, s, v),
         'zwilling' => _zwilling(r, s, v),
+        'kurve' => _kurve(r, s, v),
         'nachtragen' => _nachtragen(r, s, v),
+        'querschnitt' => _querschnitt(r, s, v),
         'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
@@ -669,6 +671,46 @@ class Werkstatt {
 
   /// Drei bis sechs Leute, und in jeder Tasche steckt, was zu einem davon passt. Ab Stufe drei hat jemand gar keine, und niemand sagt es mehr geradeheraus.
   /// Drei bis sechs böse halbe Sätze. Weiter oben steht schon ein falsches Ende da, und es liegen Enden herum, die zu einem ganz anderen Satz gehören.
+  /// Entweder hat eine Nadel aufgeschrieben, wie warm es war, oder eine Feder, wie laut. Weiter oben kommen die Zettel durcheinander.
+  Json _kurve(Rng r, int s, Json v) {
+    final laerm = r.nextInt(2) == 0, n = const [3, 4, 4, 5, 6][s], gruppen = <Object?>{}, a = ([...leute.values]..shuffleMit(r)).first.name;
+    final gewaehlt = [
+      for (final x in ([...v[laerm ? 'laut' : 'warm']! as List]..shuffleMit(r)).cast<List>())
+        if (gruppen.length < n && gruppen.add(x[0])) x,
+    ];
+    final still = laerm && s > 0 ? r.nextInt(n + 1) : -1;
+    var um = laerm ? -9.0 + r.nextInt(8) * 0.1 : 14.6 + r.nextInt(6) * 0.1;
+    final merkmale = <Json>[];
+    void lege(Json m, double lang, double luft) {
+      merkmale.add({...m, 'id': 'm${merkmale.length}', 'um': (um * 100).round() / 100, 'lang': (lang * 100).round() / 100});
+      um += lang + luft + r.nextInt(8) * 0.1;
+    }
+
+    for (var i = 0; i <= gewaehlt.length; i++) {
+      if (i == still) lege({'art': 'glatt', 'name': _t(v['stillname']), 'text': _t(r.pick(v['still']! as List)), 'gut': _t(r.pick(v['stillgut']! as List))}, 5.2, 0.5);
+      if (i == gewaehlt.length) break;
+      final x = gewaehlt[i], m = <String, Object?>{'name': _t(x[1]), 'text': _satz(x[2] as List, {'A': a}), 'gut': _t(x[3])};
+      if (laerm) {
+        lege({...m, 'art': 'laut', 'form': x[0], 'tief': x[0] == 'ruehren' ? 0.6 : 0.44}, (x[4] as num).toDouble(), 0.7);
+      } else {
+        final art = '${x[0]}'.startsWith('dellen') ? 'dellen' : '${x[0]}'.replaceAll('auf', '');
+        lege({...m, 'art': art, 'tief': x[5], if (art == 'dellen') 'n': int.parse('${x[0]}'.substring(6))}, (x[4] as num).toDouble(), 0.8);
+      }
+    }
+    final bis = um.ceil() + 1;
+    if (s > 1) merkmale.shuffleMit(r);
+    return {
+      'auftrag': _t(v[laerm ? 'auftraglaut' : 'auftrag']),
+      if (laerm) ...{'laerm': true, 'uhr': 19 + r.nextInt(5)},
+      'von': laerm ? -10 : 14,
+      'bis': bis,
+      'ruhig': bis,
+      'merkmale': merkmale,
+      'falsch': [for (final f in ([...v['daneben']! as List]..shuffleMit(r)).take(3)) _t(f)],
+      'ende': _satz(r.pick(v[laerm ? 'endelaut' : 'ende']! as List), {'A': a}),
+    };
+  }
+
   Json _nachtragen(Rng r, int s, Json v) {
     final n = const [3, 4, 4, 5, 6][s], alle = [...v['saetze']! as List]..shuffleMit(r), fremd = s > 2 ? 1 : 0, rest = [...v['uebrig']! as List]..shuffleMit(r);
     return {
@@ -689,6 +731,40 @@ class Werkstatt {
       'falsch': _t(r.pick(v['falsch']! as List)),
       'ganz': _t(r.pick(v['ganz']! as List)),
       'ende': _satz(r.pick(v['ende']! as List), {'A': ([...leute.values]..shuffleMit(r)).first.name}),
+    };
+  }
+
+  /// Wer war in welchem Zimmer? Je schwerer, desto mehr Leute, und desto weniger sagen sie es geradeheraus. Manchmal ist es stockdunkel, dann muss man horchen.
+  Json _querschnitt(Rng r, int s, Json v) {
+    final dunkel = s > 0 && r.nextInt(3) == 0, n = const [3, 4, 5, 6, 7][s], leer = dunkel ? 0 : (s.isEven ? 1 : 0), gruppen = <Object?>{};
+    final gewaehlt = [
+      for (final x in [...v['raeume']! as List]..shuffleMit(r))
+        if ((!dunkel || (x as List).length > 5) && gruppen.add((x as List)[1])) x,
+    ].take(n + leer).toList();
+    // Was unter freiem Himmel ist, liegt unten.
+    bool draussen(Object? x) => const {'haengematte', 'haeuschen'}.contains((x! as List)[0]);
+    final raeume = [for (final hinaus in const [false, true]) ...gewaehlt.where((x) => draussen(x) == hinaus)];
+    final wer = ([...leute.entries]..shuffleMit(r)).take(n).toList(), ohne = leer == 0 ? -1 : r.nextInt(n + 1);
+    var k = 0;
+    return {
+      'auftrag': _t(v[dunkel ? 'horch' : 'auftrag']),
+      'form': dunkel ? r.pick(const ['schacht', 'verein']) : r.pick(const ['haus', 'keller', 'verein']),
+      if (dunkel) 'dunkel': true,
+      'saat': r.nextInt(9999),
+      'plaetze': [
+        for (final (i, x) in raeume.indexed)
+          {
+            'raum': x[0],
+            'text': _t(x[2]),
+            if (dunkel) ...{'klang': x[5], 'hoert': _t(x[6])},
+            if (i != ohne) ...{'wer': wer[k].key, 'name': wer[k++].value.name, 'sagt': _t(x[s < 2 || s == 2 && i.isEven ? 3 : 4])},
+          },
+      ],
+      'anfang': _t(r.pick(v[dunkel ? 'horchstart' : 'start']! as List)),
+      'falsch': _t(r.pick(v['falsch']! as List)),
+      'ganz': _t(r.pick(v['ganz']! as List)),
+      'ende': _satz(r.pick(v['ende']! as List), {'A': wer.last.value.name}),
+      if (dunkel) 'hilfen': [for (final h in v['horchhilfen']! as List) _t(h)],
     };
   }
 
@@ -1168,7 +1244,8 @@ class Werkstatt {
   /// Zwei bis fünf alte Papiere, jedes mit etwas anderem abgetrennt. Erst weiter oben liegt auch Ähnliches im Kasten.
   Json _kantenprobe(Rng r, int s, Json v) {
     final n = const [2, 2, 3, 4, 5][s], viele = const [3, 4, 5, 6, 6][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name};
-    final leicht = ['schere', 'hand', 'zacken', 'wasser']..shuffleMit(r), alle = ['schere', 'messer', 'lineal', 'hand', 'falz', 'wasser', 'zacken']..shuffleMit(r);
+    final leicht = ['schere', 'hand', 'zacken', 'wasser', 'gebiss', 'fisch']..shuffleMit(r);
+    final alle = ['schere', 'messer', 'lineal', 'hand', 'falz', 'wasser', 'zacken', 'kranich', 'fisch', 'stick', 'gebiss']..shuffleMit(r);
     final werkzeuge = (s < 2 ? leicht : alle).take(viele).toList(), papiere = [...v['papiere']! as List]..shuffleMit(r), womit = [...werkzeuge]..shuffleMit(r);
     return {
       'werkzeuge': werkzeuge,

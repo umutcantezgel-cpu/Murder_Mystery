@@ -120,6 +120,9 @@ class Sprechbaender extends StatefulWidget {
   final List<String> namen;
   final Widget child;
 
+  /// Die Stimmen des Spiels, in dem [context] steckt, für alles, was nicht einfach vorgelesen wird.
+  static Szenenstimmen? von(BuildContext context) => context.getInheritedWidgetOfExactType<_Geliehen>()?.stimmen;
+
   @override
   State<Sprechbaender> createState() => _SprechbaenderState();
 }
