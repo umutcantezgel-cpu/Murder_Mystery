@@ -1487,6 +1487,13 @@ def handgriff(d, b, felder, kapitel):
         a, e = szene.get('taub', [99, 99])
         if any(bool(x.get('fehlt')) != (a <= x['minute'] - 0.4 and x['minute'] + 0.4 <= e) for x in w):
             raise Fehler(f'Zeile {b.nr}: Was fehlt, muss mitten in `+taub von=… bis=…` liegen, alles andere davor')
+    if szene['handgriff'] == 'kurve':
+        formen = set(re.findall(r"^  '(\w+)': _", (WURZEL / 'lib/handgriffe/laermstreifen_spiel.dart').read_text(encoding='utf-8'), re.M))
+        for x in szene.get('merkmale', []):
+            if x.get('art') not in ('dellen', 'tal', 'krakel', 'stufe', 'absturz', 'laut', 'glatt') or x['art'] == 'laut' and x.get('form') not in formen:
+                raise Fehler(f'Zeile {b.nr}: `+merkmal {x["id"]}` braucht `art=` (dellen, tal, krakel, stufe, absturz, laut, glatt), bei `laut` auch `form=` aus {", ".join(sorted(formen))}')
+            if not szene.get('von', 14) <= x['um'] <= x['um'] + x.get('lang', 0.5) <= szene.get('bis', 31):
+                raise Fehler(f'Zeile {b.nr}: `+merkmal {x["id"]}` liegt nicht auf dem Streifen')
     if szene['handgriff'] == 'kantenprobe':
         dart = (WURZEL / 'lib/handgriffe/kantenprobe_spiel.dart').read_text(encoding='utf-8')
         arten, w, k = set(re.findall(r'^  (\w+)\(krumm:', dart, re.M)), szene.get('werkzeuge', []), [x['art'] for x in szene.get('kanten', [])]

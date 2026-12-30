@@ -1730,11 +1730,9 @@
   },
   {
    "id": "r_scheren",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Wer schneidet wie?",
-   "text": [
-    "Vier Papiere, vier Werkzeuge. Was hat was zerschnitten?"
-   ],
+   "text": [],
    "hilfen": [
     "Schuppen kommen vom Fisch. Fetzen kommen vor dem Zahltag.",
     "Du hast vorhin selbst mit einer Schere geschnitten, die hüpft."
@@ -1742,18 +1740,45 @@
    "geloest": [
     "Du schiebst deinen Probeschnitt neben den Streifen. Hopser neben Hopser. Sie passen wie zwei Zähne eines Reißverschlusses, den noch keiner erfunden hat."
    ],
-   "links": [
-    "Der Streifen: gerade wie ein Lineal, mit einem winzigen Hopser",
-    "Das Käsepapier: krumm, mit Schuppen daran",
-    "Das Notenblatt: lauter zierliche kleine Bögen",
-    "Das Rennprogramm: feucht und in Fetzen"
-   ],
-   "rechts": [
-    "Die Kranichschere von Mr Crane",
-    "Die Fischschere von Mrs Hobbs",
-    "Die Stickschere von Lady Constance",
-    "Mr Julians Zähne"
-   ]
+   "szene": {
+    "titel": "Wer schneidet wie?",
+    "auftrag": "Vier Papiere. Schneide selbst.",
+    "handgriff": "kantenprobe",
+    "werkzeuge": [
+     "stick",
+     "gebiss",
+     "kranich",
+     "fisch"
+    ],
+    "anfang": "Drei Scheren hat man dir geliehen. Mr Julian leiht seine Zähne nicht her. Nimm deine.",
+    "kanten": [
+     {
+      "art": "fisch",
+      "name": "Das Käsepapier",
+      "zeile": "Cheddar. Finger weg!",
+      "text": "Krumm und mit Schuppen. So schneidet nur Mrs Hobbs. Auch den Käse."
+     },
+     {
+      "art": "stick",
+      "name": "Das Notenblatt",
+      "zeile": "leise, und mit Gefühl",
+      "text": "Lauter zierliche kleine Bögen. Lady Constance schneidet Noten aus wie andere Leute Blumen."
+     },
+     {
+      "art": "gebiss",
+      "name": "Das Rennprogramm",
+      "zeile": "Drittes Rennen. Sicher!",
+      "text": "Abgebissen. Mr Julian isst nach jedem Rennen sein Programm. Heute isst du mit."
+     },
+     {
+      "art": "kranich",
+      "name": "Der Streifen",
+      "zeile": "Pell ist nicht mein Sohn.",
+      "text": "Gerade wie ein Lineal, mit einem winzigen Hopser. Dieselbe Schere."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_koffer",
