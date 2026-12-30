@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'aufgabe.dart';
+import 'klaenge.dart';
 import 'pinsel.dart';
 
 /// Der Rahmen um das, was gerade gewählt ist: nur für Tasten und Controller.
@@ -156,7 +157,7 @@ class Klingeln extends Aufgabe with Wahl {
   @override
   void waehle(int i) {
     gedrueckt[i] = t;
-    klang('tisch_glocke', 0.7);
+    klang(zimmerklingel(i), 0.7);
     if (folge[bisher] != i) return schlecht();
     if (++bisher == folge.length) gut();
   }
@@ -173,7 +174,7 @@ class Klingeln extends Aufgabe with Wahl {
   void tick(double dt, Hand h) {
     tasten = h.tasten;
     final l = _laeutet();
-    if (l != null && l != _zuletzt) klang('klingel', 0.6);
+    if (l != null && l != _zuletzt) klang(zimmerklingel(l), 0.7);
     _zuletzt = l;
   }
 
