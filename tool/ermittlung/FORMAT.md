@@ -390,7 +390,7 @@ Was man daran versteht.
 - Etwas, das an einem Ding sitzt (Wachs auf einem Deckel, ein Zettel im Stiefel): `+ding dose was=blechdose …` und `+fund tropfen was=wachs auf=dose x=2 y=-1`; `x` und `y` zählen dann in den Einheiten des Dings, von seiner Mitte aus.
 - Im Nebel mit der Hand an einer warmen Leitung entlang: `$ handgriff: "leitung"`, dazu `+anfang`, viermal `+abdruck` mit dem Satz dazu (der Reihe nach), je falschem Rohr `+rohr kuehlraum` (`wasser`, `kuehlraum`, `kontor`, `probiersaal`) mit dem, woran man es merkt, `+heiss` und `+da`.
 - Ein Schwein statt der Schildkröte lockt man mit `$ handgriff: "locken"`, `$ tier: "schwein"`, `$ name: "Trüffel"`, `$ blaetter: 10` und `$ feld: [...]` (Zeichen: `docs/HANDGRIFFE.md`).
-- Ruhig bleiben gibt es auch vor einem Pudding: `$ handgriff: "stille"`, `$ bild: "pudding"`. Und an einer Tür, hinter der zwei stehen, die sich nicht trauen: `$ bild: "trennwand"`, `$ leute: ["eugenie", "philippa"]`.
+- Ruhig bleiben gibt es auch vor einem Pudding: `$ handgriff: "stille"`, `$ bild: "pudding"`. Und an einer Tür, hinter der zwei stehen, die sich nicht trauen: `$ bild: "trennwand"`, `$ leute: ["eugenie", "philippa"]`. Oder vor einem Kessel, dem alle helfen wollen: `$ bild: "kessel"`, dazu bis zu acht `$ leute:`.
 - Eine Sitzordnung als Liste (`art=gitter`) wird als `tischordnung` viel schöner: Die Hinweise werden zu `+regel`-Sätzen, Plätze mit Namen zu `+marke`. Marken lieber oben und an den Seiten, unten stehen die Gäste. Höchstens sechs kurze Regeln, sonst wird der Tisch auf dem Handy klein.
 - Schlussfrage von Funk, Wand, Geräuschen und Schritten: `+frage` mit einer Zeile, dann 2 bis 4 Mal `+antwort` (die eine mit `richtig=ja`), bei den falschen `! `, warum nicht.
 

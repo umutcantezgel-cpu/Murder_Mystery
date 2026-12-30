@@ -10,6 +10,7 @@ import 'aufzug.dart';
 import 'bandgeraet.dart';
 import 'bechertablett.dart';
 import 'bogentuer.dart';
+import 'eisrohr.dart';
 import 'erstehilfe.dart';
 import 'feuerklappe.dart';
 import 'grosserhahn.dart';
@@ -102,6 +103,8 @@ abstract class Maschinenbild {
     'schokoboden' => Schokoboden(frei, g),
     'grosserhahn' => GrosserHahn(frei, g),
     'feuerklappe' => Feuerklappe(frei, g),
+    'kesselbauch' => Kesselbauch(frei, g),
+    'eisrohr' => Eisrohr(frei, g),
     'schuhreihe' => Schuhreihe(frei, g),
     'rohrkiste' => Rohrkiste(frei, g),
     'zweiplaene' => Zweiplaene(frei, g),
@@ -135,6 +138,9 @@ abstract class Maschinenbild {
 
   /// Gibt es [teil] schon oder noch?
   bool da(String teil, MaschinenSpiel s) => true;
+
+  /// Ist mit [teil] schon alles getan? Beim Warten und Drücken bleibt der Wert kurz vor eins stehen, darum zählt auch der Stand.
+  static bool getan(String teil, MaschinenSpiel s) => s.wert(teil) >= 1 || s.schritte.take(s.stand).any((x) => x.teile.contains(teil));
 
   /// Wie es klingt, wenn [teil] sitzt oder darauf geklopft wird, und wie weit der Lappen reicht.
   String klang(String teil) => 'stufe';
