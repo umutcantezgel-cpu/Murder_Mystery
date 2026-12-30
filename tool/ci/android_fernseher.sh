@@ -36,7 +36,7 @@ druecke() {
       l) adb shell input keyevent KEYCODE_DPAD_LEFT ;;
       r) adb shell input keyevent KEYCODE_DPAD_RIGHT ;;
       o) adb shell input keyevent KEYCODE_DPAD_CENTER ;;
-      O) adb shell input keyevent --longpress KEYCODE_DPAD_CENTER ;;
+      O) adb shell input keyevent --duration 700 KEYCODE_DPAD_CENTER ;;
       z) adb shell input keyevent KEYCODE_BACK ;;
       *) sleep "$zeichen" ;;
     esac
@@ -77,7 +77,7 @@ druecke ooooo5
 bild geschichte-3
 druecke ooooo9
 bild kapitel
-druecke rrrr3
+druecke rrll3
 bild kapitel-gelaufen
 druecke O3
 bild kapitel-ok-gehalten

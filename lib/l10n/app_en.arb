@@ -9739,5 +9739,8 @@
   "saal_abbauen_weiter": "The phones carry on without the stage.",
   "saal_abbauen_ja": "Take it down",
   "saal_abbauen_nein": "Keep it up",
-  "boule_hilfe_fern": "Aim with the arrows. Then hold OK and let go when the ring is small and green."
+  "boule_hilfe_fern": "Aim with the arrows. Then hold OK and let go when the ring is small and green.",
+  "halten_pad": "Hold {pfeil}.",
+  "wischen_pad": "Press {taste} a few times.",
+  "treffen_pad": "Press {taste} when the light is in the middle."
 }

@@ -405,7 +405,7 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
         ),
         if (hinweis) ...[
           const SizedBox(height: MMass.s8),
-          Text(breit ? l.auftakt_hinweis_taste : l.auftakt_hinweis_finger, style: s.leise.copyWith(color: MFarben.von(context).akzentHell)),
+          Text(Eingabe.pad.value ? l.halten_pad('→') : (breit ? l.auftakt_hinweis_taste : l.auftakt_hinweis_finger), style: s.leise.copyWith(color: MFarben.von(context).akzentHell)),
         ],
       ],
     );

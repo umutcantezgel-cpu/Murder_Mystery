@@ -13,7 +13,6 @@ ersten Bild fest. Zum Ausprobieren ohne Fernseher: `--dart-define=MORDAKTE_FERNS
 | Knöpfe über der Spielwelt stehen oben im Bild, der Joystick fehlt (`Eingabe.ohneFinger`). | `lib/einsatz/kopf.dart`, `lib/game/game_view.dart` |
 | Partyspiele, bei denen man ein Handy herumreicht, führen auf die Große Bühne. | `Programm._imSaal`, `Angebot.zu` |
 | Statt Teilen und Kopieren kommt ein Quadrat, das die Handykamera liest. | `amHandyAbholen` in `lib/party/kopieren.dart` |
-| Bewegter Zierrat ist aus (`Schonung.an`), der Chip ist schwächer als im Handy. | `lib/main.dart` |
 | Der Bildschirm bleibt an, solange sich in der Runde etwas tut. | `lib/grosse_buehne/wach.dart` |
 
 ## Fernbedienung

@@ -18,7 +18,6 @@ import 'package:mordakte/geraet/fernseher.dart';
 import 'package:mordakte/geraet/steuerung.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/meta/meta_store.dart';
-import 'package:mordakte/stil/schonung.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/party_widgets/hilfe.dart';
@@ -37,7 +36,7 @@ void main() {
     rootBundle.clear();
     SharedPreferences.setMockInitialValues({});
     sprache.value = _spr;
-    Fernseher.ist = Schonung.an = true;
+    Fernseher.ist = true;
     // Android meldet am Fernseher 960 × 540 Einheiten mit doppelt so vielen Pixeln.
     t.view.physicalSize = const Size(1920, 1080);
     t.view.devicePixelRatio = 2;

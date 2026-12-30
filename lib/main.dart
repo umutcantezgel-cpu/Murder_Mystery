@@ -51,8 +51,6 @@ Future<void> main() async {
   await Fernseher.starten();
   Steuerung.starten();
   BuehneWach.starten();
-  // Der Chip im Fernseher ist schwächer als der im Handy.
-  if (Fernseher.ist) Schonung.an = true;
   final anzeige = Rechner.instanz.starten();
   // Telefone hochkant (alle Bildschirme sind dafür gestaltet), Tablets frei.
   if (!kIsWeb && !Rechner.aktiv && !Fernseher.ist) {
