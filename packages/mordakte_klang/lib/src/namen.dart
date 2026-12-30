@@ -446,6 +446,11 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
   'szene_hundantwortet', 'szene_friedaspringt', 'szene_flaggehoch', 'szene_eisenwand', 'szene_leinewurf', 'szene_eimerhinauf', 'szene_deckelriecht', 'szene_flockefort', 'szene_lampeda', 'szene_tonneblinkt', 'szene_megafon', 'szene_leiterherunter',
   'szene_schal', 'szene_wandvorbei', 'szene_einundvierzig', 'szene_gummiband', 'szene_walterpfeift', 'szene_bankdrei', 'szene_kinderlieder', 'szene_pfannezischt', 'szene_rucksackwecker', 'szene_tiefesc', 'szene_deckswinde', 'szene_glockeesperanza',
   'szene_kaibaum', 'szene_briefanfaenge', 'szene_rollschuhzwei', 'szene_tresorleer', 'szene_fahnenfach', 'szene_steuerrad', 'szene_vertragdurch', 'szene_fischeis', 'szene_einwortklapp',
+  // Die Schokoladenfabrik
+  'szene_ventilknall', 'szene_nebelpfeife', 'szene_rohrwandert', 'szene_laternenhaken', 'szene_hahnglocke', 'szene_hoftelefon', 'szene_drahtschnee', 'szene_flurzwoelf',
+  'szene_spiegelboden', 'szene_praline', 'szene_spachtelwalzer', 'szene_summenklingel', 'szene_loeffelglas', 'szene_haselnuss', 'szene_gurkenbiss', 'szene_dosengluckst',
+  'szene_wachloch', 'szene_tafelbricht', 'szene_tassenebenan', 'szene_klong', 'szene_torsechs', 'szene_kinderlachen', 'szene_tablettfaellt',
+  'szene_kohlengrunz', 'szene_bretterhusten', 'szene_kesselpling', 'szene_ersterkratzer', 'szene_leiseeins', 'szene_leisezwei', 'szene_hohlklopfen', 'szene_sprachrohr',
 };
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur

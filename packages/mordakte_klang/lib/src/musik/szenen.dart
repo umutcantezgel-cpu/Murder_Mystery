@@ -15,6 +15,7 @@ part 'szenen_buero.dart';
 part 'szenen_stadt.dart';
 part 'szenen_burg.dart';
 part 'szenen_freibad.dart';
+part 'szenen_fabrik.dart';
 part 'szenen_fruehling.dart';
 part 'szenen_garten.dart';
 part 'szenen_gericht.dart';
@@ -874,6 +875,37 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_vertragdurch': (_vertragdurch, -28),
   'szene_fischeis': (_fischeis, -30),
   'szene_einwortklapp': (_einwortklapp, -28),
+  'szene_ventilknall': (_ventilknall, -20),
+  'szene_nebelpfeife': (_nebelpfeife, -18),
+  'szene_rohrwandert': (_rohrwandert, -25),
+  'szene_laternenhaken': (_laternenhaken, -27),
+  'szene_hahnglocke': (_hahnglocke, -23),
+  'szene_hoftelefon': (_hoftelefon, -20),
+  'szene_drahtschnee': (_drahtschnee, -23),
+  'szene_flurzwoelf': (_flurzwoelf, -21),
+  'szene_spiegelboden': (_spiegelboden, -26),
+  'szene_praline': (_praline, -27),
+  'szene_spachtelwalzer': (_spachtelwalzer, -25),
+  'szene_summenklingel': (_summenklingel, -25),
+  'szene_loeffelglas': (_loeffelglas, -24),
+  'szene_haselnuss': (_haselnuss, -28),
+  'szene_gurkenbiss': (_gurkenbiss, -22),
+  'szene_dosengluckst': (_dosengluckst, -27),
+  'szene_wachloch': (_wachloch, -27),
+  'szene_tafelbricht': (_tafelbricht, -26),
+  'szene_tassenebenan': (_tassenebenan, -29),
+  'szene_klong': (_klong, -25),
+  'szene_torsechs': (_torsechs, -22),
+  'szene_kinderlachen': (_kinderlachen, -22),
+  'szene_tablettfaellt': (_tablettfaellt, -19),
+  'szene_kohlengrunz': (_kohlengrunz, -26),
+  'szene_bretterhusten': (_bretterhusten, -25),
+  'szene_kesselpling': (_kesselpling, -26),
+  'szene_ersterkratzer': (_ersterkratzer, -28),
+  'szene_leiseeins': (_leiseeins, -28),
+  'szene_leisezwei': (_leisezwei, -28),
+  'szene_hohlklopfen': (_hohlklopfen, -26),
+  'szene_sprachrohr': (_sprachrohr, -24),
 };
 
 int _n(double s) => (s * musikRate).round();

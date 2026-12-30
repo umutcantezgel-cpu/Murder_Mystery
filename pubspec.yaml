@@ -134,6 +134,10 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/bunterabend/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/elstern/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/elstern_zeugen/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gericht_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gericht_blue_palm/

@@ -494,6 +494,8 @@ ein kleiner Nieser (`maul_patzer`), drei Laternen, das Parkett, durch das ein H�
 `verhoer_rosalie` („Eine Hand auf der Klinke“, F-Dur), `verhoer_florentin` („Nur Anschlusszüge“, C-Dur), `verhoer_valentin` („Eins, zwei, drei“,
 D-Dur), `verhoer_philippa` („Vierzigmal kauen“, g-Moll), `verhoer_kaspar` („Muss heizen“, d-Moll). Dazu `zart_runde` („Filzschuhe“, B-Dur) und
 `zart_stunde` („Für eine Stunde“, D-Dur).
+`szenen_fabrik.dart`: einunddreißig Geräusche dazu von `szene_ventilknall` bis `szene_sprachrohr`, alle gerechnet, auch das Lachen der Kinder
+(`szene_kinderlachen`) und Valentins gesummter Walzer (`szene_spachtelwalzer`, eigene Weise).
 
 `musik/stammrunde.dart`: drei Klänge für „Die Stammrunde“, alle gerechnet: der Wanderpokal, wenn er über den Tisch geht (`stamm_pokal`) und wenn er
 hingestellt wird (`stamm_pokal_steht`), und ein einzelnes Klatschen von fünf Paar Händen (`stamm_klatscht`).
