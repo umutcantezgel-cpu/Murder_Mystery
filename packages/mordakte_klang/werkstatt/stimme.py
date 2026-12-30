@@ -283,7 +283,7 @@ def griffzeilen(k):
                 yield ('rede', x['sagt'], x['text']) if x.get('sagt') else ('fund', '', x['text'])
         # In einer Hörfolge ruft jemand selbst, und zwar jedes Mal, wenn man das Geräusch antippt.
         for x in h.get('bilder', ()):
-            if x.get('ruf'):
+            if isinstance(x, dict) and x.get('ruf'):
                 yield 'rede', x.get('wer', ''), x['ruf']
         for x in h.get('kinder', ()):
             if isinstance(x, dict) and x.get('antwort'):
