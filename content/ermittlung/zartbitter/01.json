@@ -393,7 +393,7 @@
    "ort": "am_grossen_kessel",
    "titel": "Der Hahn vom großen Kessel",
    "text": [
-    "Ein Hahn aus Messing, so lang wie dein Arm. Dahinter warten vierhundert Liter Schokolade auf den Montag. An der Seite hängt ein Glöckchen."
+    "Ein Rad aus Eisen an der Wand, gleich neben der Tür. In den Kessel dahinter passen vierhundert Liter Schokolade. Oben hängt ein Glöckchen."
    ],
    "wenn": [
     "ereignis:e_ferdinand"
@@ -406,7 +406,7 @@
       "Es macht einmal „Pling“. Valentin sieht sofort herüber.",
       {
        "wer": "valentin",
-       "text": "Es läutet, wenn man den Hahn aufdreht. Damit niemand mit den Schuhen darin steht. Bitte nur stupsen."
+       "text": "Es läutet, wenn man den Hahn aufdreht. Damit niemand mit den Schuhen darin steht. Um halb fünf füllen wir ihn. Sie bleibt die ganze Nacht warm und flüssig."
       }
      ],
      "gibt": [
@@ -417,7 +417,7 @@
      "id": "drehen",
      "text": "Am Hahn drehen",
      "zeilen": [
-      "Er rührt sich nicht. Man müsste sich mit dem ganzen Bauch dagegenstemmen. Du hast gerade erst angefangen zu naschen."
+      "Das Rad rührt sich nicht. Man müsste sich mit dem ganzen Bauch dagegenstemmen. Du hast gerade erst angefangen zu naschen."
      ]
     }
    ]
@@ -937,7 +937,7 @@
      "zeilen": [
       {
        "wer": "valentin",
-       "text": "Seit ich vierzehn war. Vierundzwanzig Jahre. Die erste Woche habe ich nur Säcke geschleppt."
+       "text": "Seit ich fünfzehn war. Dreiundzwanzig Jahre. Die erste Woche habe ich nur Säcke geschleppt."
       },
       "Er schabt eine lange, glatte Bahn.",
       {
@@ -1812,7 +1812,7 @@
        "wer": "ferdinand",
        "text": "Morgen gehört … Nein! Fast hätte ich es gesagt! Um Mitternacht. Um Mitternacht lese ich es allen vor."
       },
-      "Er klopft auf ein dickes blaues Buch unter seinem Arm. Zwischen den Seiten stehen lauter Papierstreifen heraus."
+      "Er klopft auf seine Westentasche. Darin steckt ein kleines blaues Buch mit goldenem Rand. Zwischen den Seiten stehen lauter Papierstreifen heraus."
      ]
     },
     {
@@ -1986,7 +1986,7 @@
   {
    "person": "ferdinand",
    "gruss": [
-    "Er steht am Kamin, das blaue Buch unter dem Arm. Der Feuerschein macht seinen Bart golden.",
+    "Er steht am Kamin, eine Hand auf der Westentasche. Der Feuerschein macht seinen Bart golden.",
     {
      "wer": "ferdinand",
      "text": "War es zu kurz? Ich hatte eine lange Rede. Dann habe ich sie angesehen, und da war sie auf einmal fort."
@@ -2159,7 +2159,7 @@
   {
    "person": "florentin",
    "gruss": [
-    "Er versucht, ein Stück Bart zu essen, und bleibt daran kleben.",
+    "An seinem Kinn klebt noch ein letztes Stück Bart. Er arbeitet daran.",
     {
      "wer": "florentin",
      "text": "In Paris hätte jetzt jemand geklatscht. Ich hätte klatschen sollen."
@@ -2582,7 +2582,7 @@
    "id": "l_loeffel",
    "titel": "Leise Worte am Kamin",
    "text": [
-    "Herr Himmelreich putzt den Goldenen Löffel. Balduin hält die Leiter. Sie haben dich nicht gehört."
+    "Herr Himmelreich putzt den Goldenen Löffel, heute schon zum zweiten Mal. Balduin hält die Leiter. Sie haben dich nicht gehört."
    ],
    "hilfen": [],
    "geloest": [
@@ -2950,7 +2950,7 @@
    "id": "z_letzt",
    "text": "Die Tafel ist aufgehoben. Setz dich noch einen Augenblick zu ihm.",
    "hilfen": [
-    "Er steht am Kamin, allein, mit dem blauen Buch unter dem Arm.",
+    "Er steht am Kamin, allein, und hält die Hand auf die Westentasche.",
     "Sprich mit Herrn Himmelreich über deinen Satz vom Preisausschreiben."
    ],
    "wenn": [
@@ -3148,6 +3148,7 @@
    "id": "e_kakao",
    "zeilen": [
     "Draußen wird es blau, dann dunkel. In der ganzen Fabrik gehen die Lampen an. Irgendwo ruft jemand auf Zehenspitzen: „Kakao!“",
+    "Im Marmorsaal niest jemand, sehr laut. Dann kommt ein Schneemann herein, und drei Leute wünschen ihm Gesundheit. Es ist Valentin. Er hat in den Puderzucker geniest.",
     "Alle kommen in den Probiersaal, sogar der Kessel darf kurz allein sein. Der Saal hat einen Kamin, zwei Palmen und einen Brunnen, aus dem Schokolade läuft."
    ],
    "wenn": [
@@ -3234,7 +3235,8 @@
    "id": "e_essen",
    "zeilen": [
     "Eugenie prüft den Bogen mit dem Lineal und legt ihn zu den Akten. „Gerade geschrieben“, sagt sie. Es ist das größte Lob, das sie hat.",
-    "Dann wird gegessen. Florentin kommt zu spät und hat einen Bart aus Zuckerwatte. Finchen reicht eine Praline herum, und niemand traut sich, außer einem.",
+    "Florentin kommt als Nikolaus, mit einem Bart aus Zuckerwatte. Alle klatschen. Vor dem ersten Gedicht hat er ihn aufgegessen.",
+    "Dann verteilt Finchen eine neue Praline. Die Füllung ist Senf. Nur einer nimmt eine zweite.",
     {
      "wer": "ferdinand",
      "text": "Interessant!"
@@ -3292,7 +3294,7 @@
   {
    "id": "e_rede",
    "zeilen": [
-    "Beim Nachtisch klopft er mit dem Goldenen Löffel an ein Glas. Er steigt auf einen Schemel und hält das blaue Buch hoch, mit beiden Händen.",
+    "Beim Nachtisch klopft er mit dem Goldenen Löffel an ein Glas. Er steigt auf einen Schemel, zieht das kleine blaue Buch aus der Weste und hält es hoch.",
     {
      "wer": "ferdinand",
      "text": "Meine Lieben! Um Mitternacht lese ich euch daraus vor. Dann wisst ihr, was ich euch neun Jahre lang verschwiegen habe."

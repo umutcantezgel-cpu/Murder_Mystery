@@ -33,7 +33,11 @@ enum Kuerzort {
   telefon,
   halle,
   amt,
-  besuch;
+  besuch,
+  wache;
+
+  /// Hier wird telefoniert.
+  bool get amApparat => this == telefon || this == wache;
 
   static Kuerzort von(String name) => values.asNameMap()[name] ?? telefon;
 }

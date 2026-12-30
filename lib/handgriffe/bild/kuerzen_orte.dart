@@ -9,12 +9,14 @@ import 'fundstuecke.dart' show maleFundstueck;
 import 'geraet.dart' show maleHolz;
 import 'kuerzen.dart';
 import 'mime.dart';
+import 'reihe_toene.dart' show Reihentoene;
 import 'stift.dart';
 
 double _s(double t, double hz, [double p = 0]) => math.sin((t * hz + p) * 2 * math.pi);
 
 /// Die drei Orte, an denen man ohne Telefon kürzt: die Halle hinter der offenen Tür, wo jemand so tut, als zähle er Handschuhe, das Pult mit
-/// dem Schlüsselbrett, an dem jemand zwei Brillen trägt, und der Tisch im Besuchsraum, an dem zwei Finger eine Schere sind.
+/// dem Schlüsselbrett, an dem jemand zwei Brillen trägt, und der Tisch im Besuchsraum, an dem zwei Finger eine Schere sind. Dazu die
+/// verschneite Wache von neunzehnhundertacht: Dort hängt das Telefon an der Wand.
 abstract final class Kuerzorte {
   static Color haut(LookDef l) => l.skin.length == 7 ? Color(0xFF000000 | (int.tryParse(l.skin.substring(1), radix: 16) ?? 0xE0B89A)) : const Color(0xFFE0B89A);
 
@@ -32,7 +34,7 @@ abstract final class Kuerzorte {
 
   static void raum(Canvas c, Kuerzplan p, Kuerzort ort) {
     final g = p.g, s = Stift(c, 971), alles = Rect.fromLTRB(-1, -1, g.width + 1, g.height + 1);
-    maleHolz(s, Path()..addRect(alles), switch (ort) { Kuerzort.halle => const Color(0xFF8E6E48), Kuerzort.amt => const Color(0xFF5A3A22), _ => const Color(0xFF9C8F7A) }, h: 0);
+    maleHolz(s, Path()..addRect(alles), switch (ort) { Kuerzort.halle => const Color(0xFF8E6E48), Kuerzort.amt => const Color(0xFF5A3A22), Kuerzort.wache => const Color(0xFF6B4630), _ => const Color(0xFF9C8F7A) }, h: 0);
     c.drawRect(alles, Paint()..shader = ui.Gradient.radial(p.gross.center, math.max(g.width, g.height) * 0.62, const [Color(0x00000000), Color(0xB0100804)]));
     final d = vieleck(p.drueben), r = d.getBounds();
     c
@@ -43,6 +45,8 @@ abstract final class Kuerzorte {
         _halle(c, p, r);
       case Kuerzort.amt:
         _amt(c, p, r);
+      case Kuerzort.wache:
+        _wache(c, p, r);
       default:
         _besuch(c, p, r);
     }
@@ -125,6 +129,51 @@ abstract final class Kuerzorte {
     }
   }
 
+  /// Eine kleine Wache im Winter: gekalkte Wand, eine Holzvertäfelung, hinter dem Fenster nur Schnee und eine Laterne.
+  static void _wache(Canvas c, Kuerzplan p, Rect r) {
+    final s = Stift(c, 977), z = MaterialZufall(978), oben = p.oben, sockel = oben + (p.hoch ? 23 : 38);
+    c.drawRect(r, Paint()..color = const Color(0xFFCDBE9C));
+    s.koernung(Path()..addRect(r), 320, const Color(0x30FFFFFF), const Color(0x24604020), r: 0.18);
+    for (var x = r.left; x < r.right + 4; x += 4.2) {
+      maleHolz(s, eckPfad(Offset(x + 2, sockel + 30), 4, 60, 0.2), const Color(0xFF6E4A2C), h: 0.2);
+    }
+    maleHolz(s, Path()..addRect(Rect.fromLTRB(r.left, sockel - 0.8, r.right, sockel + 1)), const Color(0xFF8A603A), h: 0.5);
+    // Das Fenster, halb zugeschneit.
+    final f = Rect.fromLTWH(r.left + r.width * (p.hoch ? 0.62 : 0.54), oben + 2, r.width * (p.hoch ? 0.3 : 0.36), p.hoch ? 16 : 25);
+    c.drawRect(f, Paint()..shader = ui.Gradient.linear(f.topCenter, f.bottomCenter, const [Color(0xFF17203A), Color(0xFF33456C)]));
+    final l = Offset(f.left + f.width * 0.3, f.top + f.height * 0.5);
+    c
+      ..save()
+      ..clipRect(f);
+    s
+      ..strich(l, Offset(l.dx, f.bottom), const Color(0xFF10131C), 0.5)
+      ..hauch(l, 7, const Color(0xAAFFC870))
+      ..kreis(l, 0.9, const Color(0xFFFFE6A8));
+    for (var i = 0; i < 70; i++) {
+      s.kreis(Offset(z.zwischen(f.left, f.right), z.zwischen(f.top, f.bottom)), z.zwischen(0.12, 0.34), Color.fromRGBO(240, 246, 255, z.zwischen(0.5, 1)));
+    }
+    s.koerper(Path()..moveTo(f.left, f.bottom)..lineTo(f.left, f.bottom - 4)..quadraticBezierTo(f.left + f.width * 0.3, f.bottom - 7, f.left + f.width * 0.6, f.bottom - 3)..quadraticBezierTo(f.right - 2, f.bottom - 1.6, f.right, f.bottom - 3.4)..lineTo(f.right, f.bottom)..close(), const Color(0xFFE9F0F8), h: 0.2);
+    c.restore();
+    for (final b in [Rect.fromLTRB(f.left - 0.9, f.top - 0.9, f.right + 0.9, f.top + 0.3), Rect.fromLTRB(f.left - 1.4, f.bottom - 0.3, f.right + 1.4, f.bottom + 1.1), Rect.fromLTRB(f.left - 0.9, f.top, f.left + 0.3, f.bottom), Rect.fromLTRB(f.right - 0.3, f.top, f.right + 0.9, f.bottom), Rect.fromLTRB(f.center.dx - 0.4, f.top, f.center.dx + 0.4, f.bottom), Rect.fromLTRB(f.left, f.center.dy - 2.4, f.right, f.center.dy - 1.6)]) {
+      maleHolz(s, Path()..addRect(b), const Color(0xFF7C5634), h: 0.4);
+    }
+    // Zwei Haken: ein Mantel mit Schnee auf den Schultern, daneben eine Trillerpfeife.
+    final h = Offset(r.left + r.width * (p.hoch ? 0.13 : 0.15), oben + (p.hoch ? 5 : 7));
+    s
+      ..koerper(Path()..moveTo(h.dx - 1.4, h.dy)..quadraticBezierTo(h.dx - 6, h.dy + 2, h.dx - 5.4, h.dy + 19)..lineTo(h.dx + 5.4, h.dy + 19)..quadraticBezierTo(h.dx + 6, h.dy + 2, h.dx + 1.4, h.dy)..close(), const Color(0xFF2F3E5C), h: 0.7)
+      ..linie(Path()..moveTo(h.dx, h.dy + 1)..lineTo(h.dx + 0.3, h.dy + 19), const Color(0x55101828), 0.3)
+      ..linie(Path()..moveTo(h.dx - 4.6, h.dy + 3)..quadraticBezierTo(h.dx - 2, h.dy + 0.4, h.dx, h.dy + 0.5)..quadraticBezierTo(h.dx + 2, h.dy + 0.4, h.dx + 4.6, h.dy + 3), const Color(0xEEF4F8FF), 0.9)
+      ..metall(kreisPfad(h, 0.6), const Color(0xFFD9B45C), h: 0.2);
+    for (var i = 0; i < 4; i++) {
+      s.metall(kreisPfad(Offset(h.dx - 1.3, h.dy + 5 + i * 3.4), 0.5), const Color(0xFFD9B45C), h: 0.15);
+    }
+    // Die Lampe steht auf dem Tisch, man sieht nur, was sie hell macht.
+    final a = Offset(r.left + r.width * 0.3, r.bottom - 6);
+    c.drawCircle(a, r.width * 0.8, Paint()
+      ..blendMode = BlendMode.plus
+      ..shader = ui.Gradient.radial(a, r.width * 0.8, const [Color(0x55FFC060), Color(0x00FFC060)]));
+  }
+
   /// Ein Schlüssel, so lang wie ein Suppenlöffel. Null ist der Haken.
   static void _schluessel(Stift s, int n) {
     final f = const [Color(0xFF8C8F92), Color(0xFFA38A55), Color(0xFF74777B)][n % 3];
@@ -201,6 +250,7 @@ abstract final class Kuerzorte {
     final (breit, farbe, hell) = switch (ort) {
       Kuerzort.halle => (2.4, const Color(0xFF7A5434), const Color(0x99E9C08A)),
       Kuerzort.amt => (1.5, const Color(0xFFB08A3E), const Color(0xCCFFE9A8)),
+      Kuerzort.wache => (1.3, const Color(0xFFF1EDE2), const Color(0xFFFFFFFF)),
       _ => (1.3, const Color(0xFFC6CBCB), const Color(0xCCFFFFFF)),
     };
     final n = Offset(-(b - a).dy, (b - a).dx) / (b - a).distance;
@@ -218,7 +268,7 @@ abstract final class Kuerzorte {
 
   // -------------------------------------------------------------------- Papier
 
-  /// Der Einkaufszettel aus der Küche, das Formular vom Pult oder ein Blatt aus Juttas Ordner.
+  /// Der Einkaufszettel aus der Küche, das Formular vom Pult, ein Pralinenpapier oder ein Blatt aus Juttas Ordner.
   static void blatt(Canvas c, Rect r, int nr, double masch, Kuerzort ort) {
     final s = Stift(c, 990 + nr), z = MaterialZufall(991 + nr), p = Paint()..strokeWidth = 0.12;
     switch (ort) {
@@ -248,6 +298,8 @@ abstract final class Kuerzorte {
           ..schrift(k, 1, const Color(0xBB2F4A40), breite: masch * 0.11, gedruckt: true)
           ..strich(Offset(k.left + k.width * 0.4, k.bottom + masch * 0.16), Offset(k.left + k.width * 0.66, k.bottom + masch * 0.1), const Color(0xFFC46A3A), masch * 0.09);
         c.drawCircle(Offset(r.right - masch * 1.7, r.top + masch * 0.9), masch * 0.42, f..strokeWidth = 0.12);
+      case Kuerzort.wache:
+        Reihentoene.pralinenpapier(s, r, nr, rand: math.min(1.3, masch * 0.62));
       default:
         s.papier(Path()..addRect(r), const Color(0xFFF0F5E8), h: 0.5);
         p.color = const Color(0x5574A06E);
@@ -459,6 +511,10 @@ abstract final class Kuerzorte {
         c.drawRect(r, Paint()
           ..blendMode = BlendMode.plus
           ..shader = ui.Gradient.linear(von, bis, [Color.fromRGBO(255, 190, 100, 0.26 + 0.02 * math.sin(t * 5)), const Color(0x00FFBE64)]));
+      case Kuerzort.wache:
+        c.drawRect(r, Paint()
+          ..blendMode = BlendMode.plus
+          ..shader = ui.Gradient.radial(r.bottomLeft, r.width * 0.9, [Color.fromRGBO(255, 190, 100, 0.16 + 0.02 * math.sin(t * 6) * math.sin(t * 2.3)), const Color(0x00FFBE64)]));
       case Kuerzort.amt:
         c.drawRect(r, Paint()
           ..blendMode = BlendMode.plus

@@ -40,7 +40,7 @@ Eine neue Art braucht außerdem eine Schublade im Rätselkabinett, siehe `docs/K
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende` | Überschrift, ein Satz, Text auf der letzten Karte (darf fehlen) |
-| `grund` | `schreibtisch`, `dielen`, `parkett`, `teppich`, `laeufer`, `erde`, `gras`, `stein`, `pflaster`, `fliesen`, `sand`, `schnee`, `asphalt`, `samt`, `leinen`, `metall`, `papier`, `kork`, `wasser`; als Ort: `fenster`, `eisfenster`, `fensterplatz` (Fenster mit Teppich davor), `klavier`, `schreibmaschine`, `schrank`, `regal`, `wand`, `uhrkasten`, `muenztelefon`, `sessel`, `steintuer`, `tor`, `kessel`, `hutschachtel`, `nische`, `liegestuhl`, `untermregal`, `jacke` (Innenseite, die Innentasche in der Mitte), `kittel` (auf dem Tisch ausgebreitet, Ärmel links und rechts), `helm` (von unten hineingeschaut), `tischchen`, `spieltisch` (Tuch mit Holzrand und Mulden) |
+| `grund` | `schreibtisch`, `dielen`, `parkett`, `teppich`, `laeufer`, `erde`, `gras`, `stein`, `pflaster`, `fliesen`, `sand`, `schnee`, `asphalt`, `samt`, `leinen`, `metall`, `papier`, `kork`, `wasser`, `schokolade` (fest und glatt wie ein Spiegel); als Ort: `fenster`, `eisfenster`, `fensterplatz` (Fenster mit Teppich davor), `klavier`, `schreibmaschine`, `schrank`, `regal`, `wand`, `uhrkasten`, `muenztelefon`, `sessel`, `steintuer`, `tor`, `kessel`, `hutschachtel`, `nische`, `liegestuhl`, `untermregal`, `jacke` (Innenseite, die Innentasche in der Mitte), `kittel` (auf dem Tisch ausgebreitet, Ärmel links und rechts), `helm` (von unten hineingeschaut), `tischchen`, `spieltisch` (Tuch mit Holzrand und Mulden) |
 | `grundfarbe` | andere Farbe für den Grund (bei Fenster, Schrank und Regal: das Holz) |
 | `rahmen` | `schublade`, `koffer`, `kiste`, `grube`, `kamin`, `ofen`, `handschuhfach`, `eimer` (oval mit Henkeln, von oben), `dose` (ohne Henkel), `tasche` (Stofftasche mit Riemen und Schnalle, in der `grundfarbe`) |
 | `licht` | `dunkel`: man sieht nur im Kegel der Lampe |
@@ -713,6 +713,7 @@ jedes Mal ein wenig langsamer.
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
 | `mit` | wer das andere Ende hält |
+| `was`, `anfang` | `eis`: statt der Torte ein Block Eis auf Stroh, und statt der Burg der Flur einer Fabrik. Dazu ein eigener erster Satz |
 | `weg` | je Stück `art` (`gerade`, `links`, `rechts`, `stufe`, `tuer`, `beine`), `sek` und `text` |
 | `rutscht` | was jemand sagt, wenn sie an den Rand gerutscht ist, der Reihe nach |
 
@@ -804,7 +805,7 @@ alles einmal richtig durch, zum Merken. Ohne Ton geht es auch: Zeichnung, Umriss
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id` | wie oben |
-| `bild` | `dunkel` (Linien aus Licht im Keller), `spur` (Schnipsel auf einem Rekorder), `tischtuch` (Filzstift auf Papierservietten) oder `notiz` (Bleistift im Dienstbuch, nachts im Speisewagen) |
+| `bild` | `dunkel` (Linien aus Licht im Keller), `spur` (Schnipsel auf einem Rekorder), `tischtuch` (Filzstift auf Papierservietten), `notiz` (Bleistift im Dienstbuch, nachts im Speisewagen) oder `nebel` (Buntstift auf Pralinenpapier, ringsum alles weiß) |
 | `bilder` | vier bis acht, in der richtigen Reihenfolge: `id` ist das Motiv, `text` steht darunter, wenn man es gehört hat |
 | `bilder.klang` | auf Wunsch andere Geräusche als die zum Motiv, mit Sekunden bis zum Einsatz: `szene_quietschen,klopfen1:0.8` |
 | `bilder.ruf`, `bilder.wer` | was dabei jemand ruft, und wer. Das spricht die Person selbst |
@@ -1481,7 +1482,7 @@ und am Tisch gegenüber sind zwei Finger eine Schere. Bilder dazu: `bild/kuerzen
 
 | Feld | Bedeutung |
 | --- | --- |
-| `ort` | `telefon` (sonst), `halle`, `amt`, `besuch` |
+| `ort` | `telefon` (sonst), `halle`, `amt`, `besuch`, `wache` (Telefon in einer verschneiten Wache um neunzehnhundert, die Zettel sind Pralinenpapiere) |
 | `beliebig` | `true`: Die Zettel gehen in jeder Reihenfolge |
 | `stumm` | `true`: Wer dort zuhört, sagt nichts. `gut`, `frueh`, `zulang` und `fehlt` werden dann erzählt |
 | `wer`, `aussehen` | wer am anderen Ende ist. `aussehen` wie `look` in den Akten, nur wenn die Person sonst nirgends vorkommt |
@@ -1720,7 +1721,7 @@ es an. Beim Zwiebelschneiden kommen die Tränen, dann sieht man eine Weile nicht
 | `anfang`, `tipps`, `rufe` | was zuerst dasteht, die Tipps der Reihe nach, und was jemand bei `eile`, `erst`, `brennt`, `weint`, `nachsehen`, `spaeter` sagt |
 
 Ein Schritt hat `id` (davon hängt das Bild ab: `zwiebeln`, `kurkuma`, `linsen`, `wasser`, `zitrone`, `koriander`, `harz`,
-`pulver`, `oel`, `mehl`, `tuch`, `platte`, `deckel`), `name`, `text`, `gut`, `frueh` und eine `tat`:
+`pulver`, `oel`, `mehl`, `milch`, `kakao`, `zucker`, `vanille`, `butter`, `salz`, `tuch`, `platte`, `deckel`), `name`, `text`, `gut`, `frueh` und eine `tat`:
 
 | `tat` | Was man tut |
 | --- | --- |

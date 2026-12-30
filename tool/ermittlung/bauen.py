@@ -1150,6 +1150,10 @@ def handgriff(d, b, felder, kapitel):
             # `+etappe links sek=4.5` (gerade, links, rechts, stufe, tuer, beine), darunter, was der andere dabei sagt
             szene.setdefault('weg', []).append({'art': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen) if zeilen else ''})
             continue
+        if t.typ == 'anfang' and szene['handgriff'] == 'tragen':
+            # der erste Satz, wenn es keine Torte ist
+            szene['anfang'] = zusammen(d, zeilen)
+            continue
         if t.typ == 'rutscht' and szene['handgriff'] == 'tragen':
             # was jemand sagt, wenn die Torte an den Rand gerutscht ist, der Reihe nach
             szene.setdefault('rutscht', []).append(zusammen(d, zeilen))

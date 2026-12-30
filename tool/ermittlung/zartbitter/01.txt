@@ -110,8 +110,8 @@ Du hast dein Notizbuch zu Hause gelassen. Dafür hast du die leere Pralinenschac
 @ziel z_letzt wenn=ereignis:e_rede fertig=wahl:e_frage=warten|wahl:e_frage=gleich
 # Die Tafel ist aufgehoben. Setz dich noch einen Augenblick zu ihm.
 = Dinner is over. Sit with him a moment longer.
-? Er steht am Kamin, allein, mit dem blauen Buch unter dem Arm.
-= He is standing by the fire, alone, with the blue book under his arm.
+? Er steht am Kamin, allein, und hält die Hand auf die Westentasche.
+= He is standing by the fire, alone, with his hand on his waistcoat pocket.
 ? Sprich mit Herrn Himmelreich über deinen Satz vom Preisausschreiben.
 = Talk to Mr Himmelreich about your sentence from the competition.
 
@@ -355,8 +355,8 @@ valentin: Seit meiner Lehrzeit. Es ist nichts, worüber man spricht. Jedenfalls 
 +thema meister wenn=thema:valentin_wer
 # Sind Sie schon lange hier?
 = Have you been here long?
-valentin: Seit ich vierzehn war. Vierundzwanzig Jahre. Die erste Woche habe ich nur Säcke geschleppt.
-= Since I was fourteen. Twenty-four years. The first week I did nothing but carry sacks.
+valentin: Seit ich fünfzehn war. Dreiundzwanzig Jahre. Die erste Woche habe ich nur Säcke geschleppt.
+= Since I was fifteen. Twenty-three years. The first week I did nothing but carry sacks.
 Er schabt eine lange, glatte Bahn.
 = He scrapes a long, smooth stroke.
 valentin: Man soll nicht denken, das sei schwer. Schwer ist es nur, wenn man wieder damit anfangen muss.
@@ -506,20 +506,20 @@ Zart und ein wenig bitter. Valentin hat sie gehört, aber nicht gekostet.
 @stelle schokohahn ort=am_grossen_kessel wenn=ereignis:e_ferdinand
 # Der Hahn vom großen Kessel
 = The tap of the big kettle
-Ein Hahn aus Messing, so lang wie dein Arm. Dahinter warten vierhundert Liter Schokolade auf den Montag. An der Seite hängt ein Glöckchen.
-= A brass tap as long as your arm. Behind it four hundred litres of chocolate are waiting for Monday. A little bell hangs at the side.
+Ein Rad aus Eisen an der Wand, gleich neben der Tür. In den Kessel dahinter passen vierhundert Liter Schokolade. Oben hängt ein Glöckchen.
+= An iron wheel on the wall, right beside the door. The kettle behind it holds four hundred litres of chocolate. A little bell hangs at the top.
 +griff gloeckchen gibt=za_gloeckchen
 # Das Glöckchen anstupsen
 = Nudge the little bell
 Es macht einmal „Pling“. Valentin sieht sofort herüber.
 = It goes “ping”, once. Valentin looks over at once.
-valentin: Es läutet, wenn man den Hahn aufdreht. Damit niemand mit den Schuhen darin steht. Bitte nur stupsen.
-= It rings when you open the tap. So that nobody is standing in it with their shoes on. Nudge only, please.
+valentin: Es läutet, wenn man den Hahn aufdreht. Damit niemand mit den Schuhen darin steht. Um halb fünf füllen wir ihn. Sie bleibt die ganze Nacht warm und flüssig.
+= It rings when you open the tap. So that nobody is standing in it with their shoes on. We fill it at half past four. She stays warm and runny all night.
 +griff drehen
 # Am Hahn drehen
 = Turn the tap
-Er rührt sich nicht. Man müsste sich mit dem ganzen Bauch dagegenstemmen. Du hast gerade erst angefangen zu naschen.
-= It doesn't budge. You would have to lean your whole stomach against it. You have only just started nibbling.
+Das Rad rührt sich nicht. Man müsste sich mit dem ganzen Bauch dagegenstemmen. Du hast gerade erst angefangen zu naschen.
+= The wheel doesn't budge. You would have to lean your whole stomach against it. You have only just started nibbling.
 @fakt za_gloeckchen ding bleibt amRand
 # Das Glöckchen am großen Hahn
 = The little bell on the big tap
@@ -1208,6 +1208,8 @@ Fahrpläne aus ganz Europa, auswendig gelernt. An den Rändern steht mit Bleisti
 = Cocoa for everyone
 Draußen wird es blau, dann dunkel. In der ganzen Fabrik gehen die Lampen an. Irgendwo ruft jemand auf Zehenspitzen: „Kakao!“
 = Outside it turns blue, then dark. All over the factory the lamps come on. Somewhere somebody on tiptoe calls: “Cocoa!”
+Im Marmorsaal niest jemand, sehr laut. Dann kommt ein Schneemann herein, und drei Leute wünschen ihm Gesundheit. Es ist Valentin. Er hat in den Puderzucker geniest.
+= In the marble hall somebody sneezes, very loudly. Then a snowman comes in, and three people say “bless you”. It is Valentin. He has sneezed into the icing sugar.
 Alle kommen in den Probiersaal, sogar der Kessel darf kurz allein sein. Der Saal hat einen Kamin, zwei Palmen und einen Brunnen, aus dem Schokolade läuft.
 = Everyone comes to the tasting room; even the boiler may be left alone for a moment. The room has a fireplace, two palms and a fountain flowing with chocolate.
 +personen ferdinand=am_kamin valentin=27.5/16.5 finchen=28.5/16.5 rosalie=27.5/12.5 kaspar=20.5/16.5 eugenie=24.5/16.5 florentin=29.5/13.5 balduin=22.5/17.5
@@ -1282,8 +1284,8 @@ Er betrachtet seine Zehen. Seine Zehen betrachten ihn.
 = You said tomorrow was an even bigger day.
 ferdinand: Morgen gehört … Nein! Fast hätte ich es gesagt! Um Mitternacht. Um Mitternacht lese ich es allen vor.
 = Tomorrow it all belongs … No! I nearly said it! At midnight. At midnight I shall read it out to everyone.
-Er klopft auf ein dickes blaues Buch unter seinem Arm. Zwischen den Seiten stehen lauter Papierstreifen heraus.
-= He pats a thick blue book under his arm. Strips of paper stick out from between the pages.
+Er klopft auf seine Westentasche. Darin steckt ein kleines blaues Buch mit goldenem Rand. Zwischen den Seiten stehen lauter Papierstreifen heraus.
+= He pats his waistcoat pocket. In it is a small blue book with a gold edge. Strips of paper stick out from between the pages.
 +thema traurig wenn=za_januar
 # Ein paar Ihrer Leute sind heute sehr still.
 = Some of your people are very quiet today.
@@ -1402,8 +1404,8 @@ Er hängt den Löffel wieder an den Haken und bläst ihn an, als wäre er heiß.
 @raetsel l_loeffel art=schleichen
 # Leise Worte am Kamin
 = Quiet words by the fire
-Herr Himmelreich putzt den Goldenen Löffel. Balduin hält die Leiter. Sie haben dich nicht gehört.
-= Mr Himmelreich is polishing the Golden Spoon. Balduin is holding the ladder. They haven't heard you.
+Herr Himmelreich putzt den Goldenen Löffel, heute schon zum zweiten Mal. Balduin hält die Leiter. Sie haben dich nicht gehört.
+= Mr Himmelreich is polishing the Golden Spoon, for the second time today. Balduin is holding the ladder. They haven't heard you.
 $ art: "belauschen"
 $ ort: "am_kamin"
 $ leute: ["ferdinand", "balduin"]
@@ -1647,8 +1649,10 @@ Vier Mitarbeiter haben ihren {was} zurückgenommen. Bitte prüfen.
 = A candyfloss beard
 Eugenie prüft den Bogen mit dem Lineal und legt ihn zu den Akten. „Gerade geschrieben“, sagt sie. Es ist das größte Lob, das sie hat.
 = Eugenie checks the form with her ruler and files it away. “Written straight,” she says. It is the highest praise she has.
-Dann wird gegessen. Florentin kommt zu spät und hat einen Bart aus Zuckerwatte. Finchen reicht eine Praline herum, und niemand traut sich, außer einem.
-= Then dinner is served. Florentin comes late and has a candyfloss beard. Finchen passes a chocolate round, and nobody dares except one.
+Florentin kommt als Nikolaus, mit einem Bart aus Zuckerwatte. Alle klatschen. Vor dem ersten Gedicht hat er ihn aufgegessen.
+= Florentin arrives as St Nicholas, with a beard of candyfloss. Everyone claps. He has eaten it before the first poem.
+Dann verteilt Finchen eine neue Praline. Die Füllung ist Senf. Nur einer nimmt eine zweite.
+= Then Finchen hands round a new chocolate. The filling is mustard. Only one person takes a second.
 ferdinand: Interessant!
 = Interesting!
 Diesmal sieht er dabei zu dir herüber. Er wird ein bisschen rot.
@@ -1658,8 +1662,8 @@ Diesmal sieht er dabei zu dir herüber. Er wird ein bisschen rot.
 @ereignis e_rede wenn=ereignis:e_essen gibt=za_rede
 # Eine Rede auf Zehenspitzen
 = A speech on tiptoe
-Beim Nachtisch klopft er mit dem Goldenen Löffel an ein Glas. Er steigt auf einen Schemel und hält das blaue Buch hoch, mit beiden Händen.
-= Over dessert he taps a glass with the Golden Spoon. He climbs on to a stool and holds the blue book up high, with both hands.
+Beim Nachtisch klopft er mit dem Goldenen Löffel an ein Glas. Er steigt auf einen Schemel, zieht das kleine blaue Buch aus der Weste und hält es hoch.
+= Over dessert he taps a glass with the Golden Spoon. He climbs on to a stool, takes the small blue book out of his waistcoat and holds it up high.
 ferdinand: Meine Lieben! Um Mitternacht lese ich euch daraus vor. Dann wisst ihr, was ich euch neun Jahre lang verschwiegen habe.
 = My dears! At midnight I shall read to you from this. Then you will know what I have been hiding from you for nine years.
 Er strahlt in die Runde. Er sieht lauter Leute, die sich freuen.
@@ -1674,8 +1678,8 @@ Du siehst etwas anderes. Valentin hört auf zu summen. Rosalie dreht einen Pinse
 = “At midnight I shall read to you from this. Then you will know what I have been hiding from you for nine years.” Four people were not smiling.
 
 @gespraech ferdinand wenn=ereignis:e_rede
-Er steht am Kamin, das blaue Buch unter dem Arm. Der Feuerschein macht seinen Bart golden.
-= He is standing by the fire, the blue book under his arm. The firelight turns his beard to gold.
+Er steht am Kamin, eine Hand auf der Westentasche. Der Feuerschein macht seinen Bart golden.
+= He is standing by the fire, one hand on his waistcoat pocket. The firelight turns his beard to gold.
 ferdinand: War es zu kurz? Ich hatte eine lange Rede. Dann habe ich sie angesehen, und da war sie auf einmal fort.
 = Was it too short? I had a long speech. Then I looked at them all, and suddenly it was gone.
 +thema satz
@@ -1743,8 +1747,8 @@ finchen: Ist das nicht aufregend? Ich halte das nie aus bis Mitternacht! Ich rü
 finchen: Mit Rosenkohl! Was meinen Sie?
 = With Brussels sprouts! What do you think?
 @gespraech florentin wenn=ereignis:e_rede
-Er versucht, ein Stück Bart zu essen, und bleibt daran kleben.
-= He is trying to eat a piece of his beard and has got stuck to it.
+An seinem Kinn klebt noch ein letztes Stück Bart. Er arbeitet daran.
+= A last piece of beard is still stuck to his chin. He is working on it.
 florentin: In Paris hätte jetzt jemand geklatscht. Ich hätte klatschen sollen.
 = In Paris somebody would have clapped. I should have clapped.
 +nichts

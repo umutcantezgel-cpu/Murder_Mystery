@@ -96,7 +96,8 @@
   "geschichte_22",
   "geschichte_23",
   "geschichte_24",
-  "zartbitter_01"
+  "zartbitter_01",
+  "zartbitter_02"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1165,6 +1166,17 @@
     "en": "December 1908. You have won something, for the first time in your life. It is a whole chocolate factory, for one day."
    },
    "minuten": 80
+  },
+  "zartbitter_02": {
+   "titel": {
+    "de": "Weiß",
+    "en": "White"
+   },
+   "untertitel": {
+    "de": "Um halb zehn steht die ganze Fabrik im Nebel. Zwanzig Minuten lang bleibt jeder, wo er ist. Fast jeder.",
+    "en": "At half past nine the whole factory is full of fog. For twenty minutes everybody stays where they are. Almost everybody."
+   },
+   "minuten": 70
   }
  },
  "bleibende": {
@@ -2174,7 +2186,25 @@
   "za_einladung": "zartbitter_01",
   "za_neunjahre": "zartbitter_01",
   "za_rede": "zartbitter_01",
-  "za_haken": "zartbitter_01"
+  "za_haken": "zartbitter_01",
+  "za_rotes_buch": "zartbitter_02",
+  "za_lebt": "zartbitter_02",
+  "za_glocke": "zartbitter_02",
+  "za_klopfen": "zartbitter_02",
+  "za_kittel": "zartbitter_02",
+  "za_ordnung": "zartbitter_02",
+  "za_spiegel": "zartbitter_02",
+  "za_zugedeckt": "zartbitter_02",
+  "za_loeffel_weg": "zartbitter_02",
+  "za_schon_weg": "zartbitter_02",
+  "za_lappen": "zartbitter_02",
+  "za_sechs": "zartbitter_02",
+  "za_balduin_laterne": "zartbitter_02",
+  "za_alibis": "zartbitter_02",
+  "za_rosalie_tuer": "zartbitter_02",
+  "za_schlag": "zartbitter_02",
+  "za_buch_weg": "zartbitter_02",
+  "za_streifen": "zartbitter_02"
  },
  "folgen": {
   "g_af_jutta_hilft": [
@@ -2362,6 +2392,21 @@
   ],
   "g_wojtek_spaeter": [
    "schlosskeller_09"
+  ],
+  "g_zart_bruecke": [
+   "zartbitter_02"
+  ],
+  "g_zart_gleich": [
+   "zartbitter_02"
+  ],
+  "g_zart_ofen": [
+   "zartbitter_02"
+  ],
+  "g_zart_sonntag": [
+   "zartbitter_02"
+  ],
+  "g_zart_warten": [
+   "zartbitter_02"
   ],
   "g_zb_bild_haengt": [
    "geschichte_24"
