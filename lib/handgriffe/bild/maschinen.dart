@@ -16,6 +16,7 @@ import 'feuerklappe.dart';
 import 'grosserhahn.dart';
 import 'handtuchschwan.dart';
 import 'kaminfeuer.dart';
+import 'kerzenprobe.dart';
 import 'kistenstapel.dart';
 import 'knopfnaht.dart';
 import 'marmortisch.dart';
@@ -97,6 +98,7 @@ abstract class Maschinenbild {
     'erstehilfe' => ErsteHilfe(frei, g),
     'neonschild' => Neonschild(frei, g),
     'maskentisch' => Maskentisch(frei, g),
+    'kerzenprobe' => Kerzenprobe(frei, g),
     'zuckerrose' => Zuckerrose(frei, g),
     'marmortisch' => Marmortisch(frei, g),
     'nikolausmuetze' => Nikolausmuetze(frei, g),
