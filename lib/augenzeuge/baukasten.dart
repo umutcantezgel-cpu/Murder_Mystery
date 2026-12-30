@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
@@ -377,7 +378,12 @@ class _VergleichState extends State<Vergleich> with SingleTickerProviderStateMix
               ],
             ),
             const SizedBox(height: MMass.s20),
-            Text(l.zeuge_gesucht, textAlign: TextAlign.center, style: MRohSchrift.knopf.copyWith(fontSize: breit ? 26 : 21, color: f.akzent)),
+            // Der Lautsprecher am Bahnsteig sucht noch, während das Bild schon Teil für Teil auskommt.
+            Durchsage(
+              zeilen: [('schaffner', alles ? widget.urteil : '${l.zeuge_gesucht}: ${widget.grund}')],
+              danach: true,
+              child: Text(l.zeuge_gesucht, textAlign: TextAlign.center, style: MRohSchrift.knopf.copyWith(fontSize: breit ? 26 : 21, color: f.akzent)),
+            ),
             const SizedBox(height: 4),
             Text(widget.grund, textAlign: TextAlign.center, style: text.copyWith(fontSize: breit ? 23 : 19, height: 1.3)),
             const SizedBox(height: MMass.s16),

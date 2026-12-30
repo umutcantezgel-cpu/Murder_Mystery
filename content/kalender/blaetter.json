@@ -1,0 +1,2185 @@
+{
+ "format": 1,
+ "funde": [
+  {
+   "titel": {
+    "de": "Ein Handschuh, einzeln",
+    "en": "One Glove, Single"
+   },
+   "leute": [
+    {
+     "wer": "gustl",
+     "de": "Meiner ist weg, seit ich die Ampel gefegt habe. Innen ist höchstens Laub.",
+     "en": "Mine has been gone since I swept the crossing. There’s nothing inside but leaves, at most."
+    },
+    {
+     "wer": "mila",
+     "de": "Ich hab auch einen verloren! In meinen hab ich Mehl getan, für Schnee.",
+     "en": "I lost one too! I put flour in mine, for snow."
+    },
+    {
+     "wer": "hedwig",
+     "de": "Den ziehe ich am Ofen aus und draußen wieder an. Meistens.",
+     "en": "I take it off at the oven and put it back on outside. Usually."
+    }
+   ],
+   "bild": "handschuh",
+   "text": {
+    "de": "Lag am Brunnen. Innen klebt Mehl, und er ist so groß, dass meine ganze Hand darin verschwindet.",
+    "en": "Found by the fountain. There is flour inside, and it is so large that my whole hand disappears in it."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Mehl hatten Hedwig und Mila darin. Aber in diesem Handschuh könnte Mila wohnen.",
+    "en": "Hedwig and Mila both had flour in theirs. But Mila could live in this glove."
+   }
+  },
+  {
+   "titel": {
+    "de": "Die Brille auf der Bank",
+    "en": "The Glasses on the Bench"
+   },
+   "leute": [
+    {
+     "wer": "ida",
+     "de": "Meine hängt an einer Kette, damit genau das nicht passiert. Die Kette ist auch weg.",
+     "en": "Mine hangs on a chain so that exactly this cannot happen. The chain is gone too."
+    },
+    {
+     "wer": "henk",
+     "de": "Geklebt habe ich sie selbst. Das hält hundert Jahre. Nur finden muss man sie.",
+     "en": "I glued it myself. It will last a hundred years. You just have to find it."
+    },
+    {
+     "wer": "oskar",
+     "de": "Ich habe sie beim Schach abgenommen. Ein Buch hatte ich nicht dabei.",
+     "en": "I took them off during a game of chess. I didn’t have a book with me."
+    }
+   ],
+   "bild": "brille",
+   "text": {
+    "de": "Steckte als Lesezeichen in einem Buch über Knoten. Ein Bügel ist mit Buchbinderleim geklebt.",
+    "en": "It was marking the page in a book about knots. One arm has been mended with bookbinder’s glue."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Keine Kette, aber ein Buch. Und wer sonst repariert eine Brille mit Buchbinderleim?",
+    "en": "No chain, but a book. And who else repairs glasses with bookbinder’s glue?"
+   }
+  },
+  {
+   "titel": {
+    "de": "Schlüssel ohne Schild",
+    "en": "A Key Without a Tag"
+   },
+   "leute": [
+    {
+     "wer": "wanda",
+     "de": "Der gehört zu meinen Laternen. Ohne ihn bekomme ich die Klappen nicht auf.",
+     "en": "It belongs to my lamps. Without it I can’t open the little doors."
+    },
+    {
+     "wer": "lotte",
+     "de": "Meiner sieht genauso aus, nur so rostig, dass er in der Tasche krümelt.",
+     "en": "Mine looks just the same, only so rusty that it crumbles in my pocket."
+    },
+    {
+     "wer": "emil",
+     "de": "Ich vermisse den vom Briefkasten am Markt. In der Domgasse war ich diese Woche nicht.",
+     "en": "I’m missing the one for the postbox at the market. I haven’t been in Cathedral Lane this week."
+    }
+   ],
+   "bild": "schluessel",
+   "text": {
+    "de": "Blank geputzt, gefunden unter einer Laterne in der Domgasse. Riecht nach Lampenöl.",
+    "en": "Polished bright, found under a lamp in Cathedral Lane. Smells of lamp oil."
+   },
+   "richtig": 0,
+   "warum": {
+    "de": "Blank statt rostig, und die Domgasse passt nicht zu Emil. Das Lampenöl passt sehr gut zu Wanda.",
+    "en": "Bright, not rusty, and Cathedral Lane rules out Emil. The lamp oil suits Wanda very well."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Paar Socken",
+    "en": "A Pair of Socks"
+   },
+   "leute": [
+    {
+     "wer": "hedwig",
+     "de": "Ich habe sie gestrickt, aber getragen hat sie jemand anders.",
+     "en": "I knitted them, but somebody else wore them."
+    },
+    {
+     "wer": "albert",
+     "de": "Zum Tanzen brauche ich dicke Socken. Meine Frau stickt mir den Namen hinein.",
+     "en": "I need thick socks for dancing. My wife embroiders my name on them."
+    },
+    {
+     "wer": "anton",
+     "de": "Sechsundvierzig, das bin ich. Mein Vorname fängt mit A an.",
+     "en": "Size eleven, that’s me. And my first name starts with an A."
+    }
+   ],
+   "bild": "socken",
+   "text": {
+    "de": "Selbst gestrickt, blau, Größe 46. Eingestickt sind zwei Buchstaben: A. S.",
+    "en": "Hand-knitted, blue, size eleven. Two letters are embroidered on them: A. S."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Der Professor heißt Feld, das wäre ein F. Und Hedwig sagt selbst, wem die Füße gehören.",
+    "en": "The professor’s surname is Feld, which would be an F. And Hedwig says herself whose feet they are not."
+   }
+  },
+  {
+   "titel": {
+    "de": "Der Pinsel im Regen",
+    "en": "The Brush in the Rain"
+   },
+   "leute": [
+    {
+     "wer": "irma",
+     "de": "Damit male ich den Holzvögeln die roten Schnäbel. Drei Haare? Es waren vier.",
+     "en": "I use it to paint red beaks on the wooden birds. Three hairs? It was four."
+    },
+    {
+     "wer": "viktor",
+     "de": "Meiner ist auch fein, für Puppenaugen. Rot benutze ich dafür nie.",
+     "en": "Mine is fine too, for puppet eyes. I never use red for those."
+    },
+    {
+     "wer": "pablo",
+     "de": "Ich streiche damit Leim auf Etiketten. Der ist breit wie mein Daumen.",
+     "en": "I use mine to put glue on labels. It’s as wide as my thumb."
+    }
+   ],
+   "bild": "pinsel",
+   "text": {
+    "de": "Ganz fein, drei Haare fehlen. Am Stiel klebt rote Farbe und ein Holzspan.",
+    "en": "Very fine, three hairs missing. Red paint and a wood shaving are stuck to the handle."
+   },
+   "richtig": 0,
+   "warum": {
+    "de": "Fein und rot, dazu ein Holzspan. Rote Puppenaugen gibt es bei Viktor zum Glück nicht.",
+    "en": "Fine and red, plus a wood shaving. Fortunately Viktor’s puppets do not have red eyes."
+   }
+  },
+  {
+   "titel": {
+    "de": "Eine verirrte Schachfigur",
+    "en": "A Stray Chess Piece"
+   },
+   "leute": [
+    {
+     "wer": "oskar",
+     "de": "Mir fehlt eine! Aber meine sind schwer und aus Holz, ohne Spielereien.",
+     "en": "I’m missing one! But mine are heavy and wooden, no gadgets."
+    },
+    {
+     "wer": "martha",
+     "de": "Ich spiele nur zu Hause am Fenster. Dort liegt sie dann wohl auch.",
+     "en": "I only play at home by the window. That’s probably where it is, then."
+    },
+    {
+     "wer": "anton",
+     "de": "In der Linie drei wackelt es. Ohne Magnet spielt man dort Mühle.",
+     "en": "The number three tram shakes. Without magnets you end up playing draughts."
+    }
+   ],
+   "bild": "schachfigur",
+   "text": {
+    "de": "Unten ist Filz, und darin steckt ein Magnet. Gefunden an der Haltestelle.",
+    "en": "There is felt underneath, and a magnet in the felt. Found at the tram stop."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Ein Magnet hält nur im Reisespiel, und an der Haltestelle wartet einer besonders oft.",
+    "en": "Magnets are for travelling sets, and one person waits at that stop more than anyone else."
+   }
+  },
+  {
+   "titel": {
+    "de": "Notizen in Bleistift",
+    "en": "Notes in Pencil"
+   },
+   "leute": [
+    {
+     "wer": "wieland",
+     "de": "Der Dackel bin ich. Also, meiner ist es. Aber ich schreibe nur Einkaufszettel.",
+     "en": "The dachshund is me. I mean, it’s mine. But I only write shopping lists."
+    },
+    {
+     "wer": "timo",
+     "de": "Das ist geheim! Ich übe für die Detektei. Haben Sie es gelesen?",
+     "en": "That’s secret! I’m practising for the agency. Did you read it?"
+    },
+    {
+     "wer": "marlies",
+     "de": "Unsere Notizen sind auch genau. Allerdings mit Tinte und ohne Marmelade.",
+     "en": "Our notes are precise too. In ink, though, and without jam."
+    }
+   ],
+   "bild": "notizbuch",
+   "text": {
+    "de": "Jede Seite hat eine Uhrzeit. „8.10 Tür auf. 8.12 Tür zu. 8.13 Dackel.“",
+    "en": "Every page has times on it. “8.10 door opens. 8.12 door shuts. 8.13 dachshund.”"
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Bleistift statt Tinte, und kein Wort von Einkäufen. Auf Seite neun steht übrigens: „9.40 Kolb guckt.“",
+    "en": "Pencil, not ink, and not a word about shopping. By the way, page nine says: “9.40 Kolb is looking.”"
+   }
+  },
+  {
+   "titel": {
+    "de": "Eine Perücke für wen?",
+    "en": "A Wig for Whom?"
+   },
+   "leute": [
+    {
+     "wer": "rosa",
+     "de": "Für den Kostümball hatte ich eine, schwarz und sehr ordentlich.",
+     "en": "I had one for the costume ball, black and very tidy."
+    },
+    {
+     "wer": "viktor",
+     "de": "Seine Majestät ist einen Meter zehn groß und aus Lindenholz. Er friert schon.",
+     "en": "His Majesty is three foot seven and made of limewood. He’s getting cold."
+    },
+    {
+     "wer": "albert",
+     "de": "Ach, ich dachte, ich hätte noch mehr Haare gehabt.",
+     "en": "Oh, I thought I used to have more hair."
+    }
+   ],
+   "bild": "peruecke",
+   "text": {
+    "de": "Eine Perücke, golden, mit Locken an den Seiten. Innen steht: „Bitte nicht kämmen, der König mag es wirr.“",
+    "en": "A wig, golden, with curls at the sides. Inside it says: “Please do not comb, the king likes it messy.”"
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Ein König, der es wirr mag, wohnt im Puppentheater. Albert hat nur nachgedacht, nicht verloren.",
+    "en": "A king who likes it messy lives in the puppet theatre. Albert was only thinking, not losing."
+   }
+  },
+  {
+   "titel": {
+    "de": "Der Kamm mit der Lücke",
+    "en": "The Comb with a Gap"
+   },
+   "leute": [
+    {
+     "wer": "lotte",
+     "de": "Meiner ist aus Horn, für silbernes Haar. Der hat alle Zinken.",
+     "en": "Mine is horn, for silver hair. It has all its teeth."
+    },
+    {
+     "wer": "wieland",
+     "de": "Er lässt sich nur sonntags kämmen. Dann aber sehr gründlich.",
+     "en": "He only lets himself be combed on Sundays. But then very thoroughly."
+    },
+    {
+     "wer": "aylin",
+     "de": "In der Praxis kämmen wir auch. Unsere Kämme hängen an der Wand, und es fehlt keiner.",
+     "en": "We comb animals at the surgery too. Our combs hang on the wall, and none is missing."
+    }
+   ],
+   "bild": "kamm",
+   "text": {
+    "de": "Zwei Zinken fehlen. Dazwischen hängen kurze Haare, braun und drahtig. Es sind keine von einem Menschen.",
+    "en": "Two teeth are missing. Short hairs hang in it, brown and wiry. They are not human."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Brauner Drahthaardackel, eindeutig. Bei Dr. Yıldız fehlt keiner, und Lotte hat silbernes Haar.",
+    "en": "A brown wire-haired dachshund, clearly. None is missing at Dr Yıldız’s, and Lotte has silver hair."
+   }
+  },
+  {
+   "titel": {
+    "de": "Eine Glocke ohne Tür",
+    "en": "A Bell Without a Door"
+   },
+   "leute": [
+    {
+     "wer": "ida",
+     "de": "Unsere hing über der Ladentür. An einer Kette, nicht an einem Griff.",
+     "en": "Ours hung above the shop door. On a chain, not on a handle."
+    },
+    {
+     "wer": "jonas",
+     "de": "Ich habe die Glocke an der Tür abgenommen, zum Putzen. Hat die etwa jemand mitgenommen?",
+     "en": "I took the bell down from the door to clean it. Has somebody walked off with it?"
+    },
+    {
+     "wer": "viktor",
+     "de": "Dreimal läuten, dann wird es still. Ohne sie fangen die Kinder nicht an zuzuhören.",
+     "en": "Ring three times and it goes quiet. Without it the children don’t start listening."
+    }
+   ],
+   "bild": "glocke",
+   "text": {
+    "de": "Klingt hell. Am Griff ein Rest blauer Faden, wie von einem Bühnenvorhang.",
+    "en": "Rings brightly. A scrap of blue thread on the handle, as if from a stage curtain."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Ida und Jonas suchen dieselbe Türglocke. Diese hier hat einen Griff und kommt vom Vorhang.",
+    "en": "Ida and Jonas are looking for the same doorbell. This one has a handle and comes from a curtain."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Fingerhut voll Sand",
+    "en": "A Thimble Full of Sand"
+   },
+   "leute": [
+    {
+     "wer": "irma",
+     "de": "Ich brauche ihn, wenn das Messer rutscht. Sand kommt mir nicht ins Haus.",
+     "en": "I need it when the knife slips. I won’t have sand in the house."
+    },
+    {
+     "wer": "henk",
+     "de": "Meiner ist aus Leder und hat keinen Boden. Buchbinder sind eigen.",
+     "en": "Mine is leather and has no bottom. Bookbinders are particular."
+    },
+    {
+     "wer": "mila",
+     "de": "Das ist der Eimer von meiner Sandburg! Für die ganz kleinen Leute.",
+     "en": "That’s the bucket for my sandcastle! For the very small people."
+    }
+   ],
+   "bild": "fingerhut",
+   "text": {
+    "de": "Rot lackiert, innen Sand. Auf dem Rand steht in Kinderschrift: „Eimer“.",
+    "en": "Painted red, with sand inside. On the rim it says, in a child’s writing: “bucket”."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Er ist rot lackiert, nicht aus Leder, und der Sand schließt Irma aus. Und beschriftet war er ja.",
+    "en": "It is painted, not leather, and the sand rules out Irma. And it was labelled, after all."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Brief ohne Marke",
+    "en": "A Letter Without a Stamp"
+   },
+   "leute": [
+    {
+     "wer": "emil",
+     "de": "Ich verliere keine Briefe. Ich bringe sie nur manchmal sehr langsam.",
+     "en": "I do not lose letters. I just deliver some of them very slowly."
+    },
+    {
+     "wer": "pablo",
+     "de": "Der lag zwischen den Rosen für die Domgasse. Er ist noch nicht fertig.",
+     "en": "It was in among the roses for Cathedral Lane. It isn’t finished yet."
+    },
+    {
+     "wer": "nora",
+     "de": "Ich schreibe auch Briefe für später. Meine klebe ich zu, sonst liest mein Onkel mit.",
+     "en": "I write letters for later too. I seal mine, or my uncle reads along."
+    }
+   ],
+   "bild": "brief",
+   "text": {
+    "de": "Nicht frankiert, nicht zugeklebt. Auf dem Umschlag steht nur: „Für später.“ Er roch nach Rosen.",
+    "en": "No stamp, not sealed. The envelope only says: “For later.” It smelled of roses."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Offen, also nicht von Nora. Und wer den ganzen Tag Rosen trägt, schreibt auch so.",
+    "en": "Unsealed, so not Nora’s. And if you carry roses all day, your letters smell like it."
+   }
+  },
+  {
+   "titel": {
+    "de": "Eine einzelne Karte",
+    "en": "A Single Playing Card"
+   },
+   "leute": [
+    {
+     "wer": "tilo",
+     "de": "Im Café fehlt uns eine Karte. Aber bei uns schreibt man auf den Block.",
+     "en": "We’re a card short at the café. But we keep score on the pad."
+    },
+    {
+     "wer": "oskar",
+     "de": "Mir fehlt auch eine. Elfmal gewonnen? Dann ist sie nicht von mir.",
+     "en": "I’m missing one too. Won eleven times? Then it isn’t mine."
+    },
+    {
+     "wer": "martha",
+     "de": "Elf? Es müssten zwölf sein. Bringen Sie bitte auch die Kreide mit.",
+     "en": "Eleven? It ought to be twelve. Please bring the chalk as well."
+    }
+   ],
+   "bild": "herzbube",
+   "text": {
+    "de": "Der Herzbube. Auf der Rückseite hat jemand mit Kreide „gewonnen“ notiert, elfmal.",
+    "en": "The jack of hearts. On the back somebody has chalked “won”, eleven times."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Oskar gibt es selbst zu, und im Café schreibt man auf Papier. Martha gewinnt meistens.",
+    "en": "Oskar admits it himself, and at the café they write on paper. Martha usually wins."
+   }
+  },
+  {
+   "titel": {
+    "de": "Der Knopf mit vier Löchern",
+    "en": "The Button with Four Holes"
+   },
+   "leute": [
+    {
+     "wer": "thea",
+     "de": "An meinem Regenmantel fehlt einer. Die sind aber alle gelb, damit man mich sieht.",
+     "en": "My raincoat is missing one. But they’re all yellow, so that people can see me."
+    },
+    {
+     "wer": "konrad",
+     "de": "Mir fehlt einer am Lodenmantel. Der ist aus Horn, und genäht habe ich ihn mit Grün.",
+     "en": "I’m missing one from my loden coat. It’s horn, and I sewed it on with green."
+    },
+    {
+     "wer": "wieland",
+     "de": "Der saß unten am Mantel. Genau da, wo Baron hinkommt.",
+     "en": "It was at the bottom of my coat. Exactly where Baron can reach."
+    }
+   ],
+   "bild": "knopf",
+   "text": {
+    "de": "Groß und braun. Der Faden daran ist dunkel und nicht gerissen. Er ist durchgekaut.",
+    "en": "Large and brown. The thread on it is dark, and it isn’t torn. It has been chewed through."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Weder gelb noch grün genäht. Und durchgekaute Fäden gibt es nur, wo ein Dackel wohnt.",
+    "en": "Neither yellow nor sewn with green. And you only find chewed thread where a dachshund lives."
+   }
+  },
+  {
+   "titel": {
+    "de": "Eine Streichholzschachtel",
+    "en": "A Matchbox"
+   },
+   "leute": [
+    {
+     "wer": "wanda",
+     "de": "Meine ist voll und trocken, sonst nützt sie bei den Laternen nichts.",
+     "en": "Mine is full and dry, or it’s no use for the lamps."
+    },
+    {
+     "wer": "timo",
+     "de": "Ich sammle auch in Schachteln. Bei mir sind es Schrauben.",
+     "en": "I collect things in boxes too. Mine has screws in it."
+    },
+    {
+     "wer": "mila",
+     "de": "Der kleinste heißt Herbert. Ist er noch da?",
+     "en": "The smallest one is called Herbert. Is he still there?"
+    }
+   ],
+   "bild": "streichholzschachtel",
+   "text": {
+    "de": "Darin liegen keine Streichhölzer, sondern sieben Kieselsteine, der Größe nach.",
+    "en": "There are no matches in it but seven pebbles, arranged by size."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Steine, keine Schrauben. Herbert ist da. Er hat auf dem Stempelkissen gewartet.",
+    "en": "Stones, not screws. Herbert is here. He has been waiting on the ink pad."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Notenblatt",
+    "en": "A Sheet of Music"
+   },
+   "leute": [
+    {
+     "wer": "rosa",
+     "de": "Ich lege eins auf das Klavier, damit es nicht staubt. Glatt wie ein Tanzboden.",
+     "en": "I put one over the piano to keep the dust off. Smooth as a dance floor."
+    },
+    {
+     "wer": "ilja",
+     "de": "Zwischen Kinn und Geige, jeden Abend. Es kennt alle Stücke besser als ich.",
+     "en": "Between my chin and the violin, every evening. It knows the pieces better than I do."
+    },
+    {
+     "wer": "nora",
+     "de": "Meins hat Noten, aber ich trage es im Haar, zum Knoten gebunden.",
+     "en": "Mine has notes on it, but I wear it in my hair, tied in a knot."
+    }
+   ],
+   "bild": "notentuch",
+   "text": {
+    "de": "Ein Tuch mit Noten darauf. Oben eine Falte, wie sie entsteht, wenn man es unter das Kinn klemmt.",
+    "en": "A cloth with notes printed on it. There is a crease at the top, the kind you get from tucking it under your chin."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Ein Knick vom Kinn, kein Knoten und nicht glatt. So hält man eine Geige.",
+    "en": "A crease from a chin, no knot, and not smooth. That is how you hold a violin."
+   }
+  },
+  {
+   "titel": {
+    "de": "Eine Fahrkarte, gelocht",
+    "en": "A Ticket, Punched"
+   },
+   "leute": [
+    {
+     "wer": "anton",
+     "de": "Um diese Zeit wartete ich noch. Und ich verrechne mich nicht.",
+     "en": "I was still waiting at that time. And I do not miscalculate."
+    },
+    {
+     "wer": "nora",
+     "de": "Ich habe ausgerechnet, wie lange mein Onkel schon wartet. Ist es wirklich falsch?",
+     "en": "I was working out how long my uncle has been waiting. Is it really wrong?"
+    },
+    {
+     "wer": "emil",
+     "de": "Ich fahre morgens mit der Drei. Abends tun mir die Füße zu weh zum Sitzen.",
+     "en": "I take the three in the morning. By evening my feet hurt too much to sit down."
+    }
+   ],
+   "bild": "fahrkarte",
+   "text": {
+    "de": "Linie drei, gelocht um 17.40 Uhr. Auf der Rückseite steht eine Rechnung mit einem Fehler.",
+    "en": "Number three tram, punched at 5.40 in the afternoon. There is a sum on the back with a mistake in it."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Nachmittags fuhr nur Nora. Es waren übrigens nicht vier Stunden, es waren fünf.",
+    "en": "Only Nora rode in the afternoon. And it wasn’t four hours, by the way, it was five."
+   }
+  },
+  {
+   "titel": {
+    "de": "Die Tasse vom Brunnenrand",
+    "en": "The Cup on the Fountain"
+   },
+   "leute": [
+    {
+     "wer": "tilo",
+     "de": "Jemand trinkt draußen und stellt sie auf den Brunnen. Jeden Mittwoch.",
+     "en": "Somebody drinks it outside and leaves it on the fountain. Every Wednesday."
+    },
+    {
+     "wer": "thea",
+     "de": "T., das bin ich! Aber aus so feinen Tassen trinke ich nur zu Hause.",
+     "en": "T., that’s me! But I only drink from cups as fine as that at home."
+    },
+    {
+     "wer": "timo",
+     "de": "Ich hab auch ein T. Und eine Tasse mit einem Bagger drauf.",
+     "en": "I’ve got a T too. And a cup with a digger on it."
+    }
+   ],
+   "bild": "tasse",
+   "text": {
+    "de": "Eine Tasse mit blauem Rand, noch halb voll. Unten klebt ein Zettel: „Eigentum. Zurückbringen. Danke. T.“",
+    "en": "A cup with a blue rim, still half full. A note is stuck underneath: “Property. Bring back. Thank you. T.”"
+   },
+   "richtig": 0,
+   "warum": {
+    "de": "Drei Leute mit T. Doch „Zurückbringen“ schreibt nur, wer Tassen an andere verteilt.",
+    "en": "Three people with a T. But only someone who hands cups to other people writes “bring back”."
+   }
+  },
+  {
+   "titel": {
+    "de": "Eine Schere für links",
+    "en": "Left-Handed Scissors"
+   },
+   "leute": [
+    {
+     "wer": "elli",
+     "de": "Alle greifen danach, keiner kommt damit zurecht. Außer mir.",
+     "en": "Everybody reaches for them and nobody can use them. Except me."
+    },
+    {
+     "wer": "pablo",
+     "de": "An meiner hängen auch Dornen. Ich schneide mit rechts, die geht mir falsch herum.",
+     "en": "There are thorns on mine too. But I cut with my right hand, these go the wrong way for me."
+    },
+    {
+     "wer": "jonas",
+     "de": "Ich bin Linkshänder! Aber ich schneide nur Papier.",
+     "en": "I’m left-handed! But I only cut paper."
+    }
+   ],
+   "bild": "schere",
+   "text": {
+    "de": "Die Klingen liegen andersherum. Zwischen ihnen klemmt ein Rosendorn.",
+    "en": "The blades are the other way round. A rose thorn is caught between them."
+   },
+   "richtig": 0,
+   "warum": {
+    "de": "Links und Rosen, beides zusammen gibt es nur einmal: am Blumenstand.",
+    "en": "Left-handed and roses: there is only one place with both, and that is the flower stall."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Taschentuch mit Karte",
+    "en": "A Handkerchief with a Map"
+   },
+   "leute": [
+    {
+     "wer": "gustl",
+     "de": "Ich fege da. Wenn einer gräbt, sehe ich das. Meins ist einfach kariert.",
+     "en": "I sweep there. If anybody digs, I see it. Mine is just checked."
+    },
+    {
+     "wer": "marlies",
+     "de": "Für einen Fall wäre das Taschentuch zu auffällig. Wir falten so etwas klein.",
+     "en": "Too conspicuous for a case. We fold that kind of thing up small."
+    },
+    {
+     "wer": "timo",
+     "de": "Dann hat Mila den Schatz noch nicht! Ich habe ihn extra tief gemacht.",
+     "en": "Then Mila hasn’t got the treasure yet! I made it extra deep."
+    }
+   ],
+   "bild": "taschentuch",
+   "text": {
+    "de": "Darauf gemalt ist ein Weg: „Brunnen, links, dritter Baum, graben.“ Die Schrift geht bergauf.",
+    "en": "A route is drawn on it: “Fountain, left, third tree, dig.” The writing runs uphill."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Kariert ist es nicht, und die Detektei schreibt gerade. Der Schatz ist ein Löffel, sagt Gustl.",
+    "en": "It isn’t checked, and the agency writes in straight lines. The treasure is a spoon, says Gustl."
+   }
+  },
+  {
+   "titel": {
+    "de": "Die Garnrolle",
+    "en": "The Reel of Thread"
+   },
+   "leute": [
+    {
+     "wer": "albert",
+     "de": "Ich nähe meine Tanzschuhe selbst. Schwarzer Zwirn, und beide Hände sind noch dran.",
+     "en": "I stitch my own dancing shoes. Black thread, and I still have both hands."
+    },
+    {
+     "wer": "viktor",
+     "de": "Der Räuber winkt seit gestern mit dem Ärmel. Jetzt weiß ich, warum.",
+     "en": "The robber has been waving an empty sleeve since yesterday. Now I know why."
+    },
+    {
+     "wer": "irma",
+     "de": "Ich schnitze auch Hände. Mit Garn habe ich es nicht so.",
+     "en": "I carve hands too. But I’m not much of a one for thread."
+    }
+   ],
+   "bild": "garnrolle",
+   "text": {
+    "de": "Blau, halb leer. In der Mitte steckt eine sehr kleine Hand aus Holz.",
+    "en": "Blue, half empty. A very small wooden hand is stuck in the middle."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Eine Holzhand und blaues Garn gehören zusammen, wenn jemand Puppen flickt.",
+    "en": "A wooden hand and blue thread belong together if you mend puppets."
+   }
+  },
+  {
+   "titel": {
+    "de": "Eine Postkarte von mir",
+    "en": "A Postcard from Me"
+   },
+   "leute": [
+    {
+     "wer": "emil",
+     "de": "Ich trage so etwas aus, ich schreibe es nicht. Obwohl. Nein.",
+     "en": "I deliver that sort of thing, I don’t write it. Although. No."
+    },
+    {
+     "wer": "lotte",
+     "de": "Freitags schreibe ich mir selbst. Dann hat Emil am Samstag einen Grund zu läuten.",
+     "en": "On Fridays I write to myself. Then Emil has a reason to ring the bell on Saturday."
+    },
+    {
+     "wer": "konrad",
+     "de": "Ich verschicke nur Karten mit Fotos. Diese hat hinten gar keins.",
+     "en": "I only send cards with photographs. This one hasn’t got one."
+    }
+   ],
+   "bild": "postkarte",
+   "text": {
+    "de": "„Mir geht es gut. Das Wetter ist schön. Gruß von mir.“ Abgestempelt in unserer Stadt.",
+    "en": "“I am well. The weather is lovely. Regards from me.” Postmarked in our own town."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Kein Foto, und Emil trägt nur aus. Er weiß es übrigens schon lange. Er läutet zweimal.",
+    "en": "No photograph, and Emil only delivers. He has known for a long time, by the way. He rings twice."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Zollstock mit Kerbe",
+    "en": "A Folding Rule with a Notch"
+   },
+   "leute": [
+    {
+     "wer": "henk",
+     "de": "Ich messe Bücher. Eulen sind keine darunter, höchstens gezeichnete.",
+     "en": "I measure books. No owls among them, except in the pictures."
+    },
+    {
+     "wer": "wanda",
+     "de": "Ich messe Laternen, und mein Zollstock ist aus Metall.",
+     "en": "I measure lamps, and my rule is made of metal."
+    },
+    {
+     "wer": "irma",
+     "de": "Bis dahin geht das Holz für die Eule. Für den Igel ist die Kerbe weiter unten.",
+     "en": "That’s how far the wood goes for the owl. The notch for the hedgehog is lower down."
+    }
+   ],
+   "bild": "zollstock",
+   "text": {
+    "de": "Aufgeklappt zwei Meter. Bei 31 Zentimetern ist eine Kerbe, daneben steht „Eule“.",
+    "en": "Two metres when unfolded. There is a notch at 31 centimetres, and next to it: “owl”."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Die Kerbe geht nur in Holz, und eine Eule misst man nur, wenn man sie schnitzt.",
+    "en": "You can only cut a notch in wood, and you only measure an owl if you’re carving it."
+   }
+  },
+  {
+   "titel": {
+    "de": "Der Topfdeckel",
+    "en": "The Saucepan Lid"
+   },
+   "leute": [
+    {
+     "wer": "hedwig",
+     "de": "Um halb drei backe ich. Meine Deckel sind alle da, ich habe gezählt.",
+     "en": "At half past two I’m baking. All my lids are here, I counted."
+    },
+    {
+     "wer": "berta",
+     "de": "Der vom Eintopf fehlt mir. Der hat aber noch nie eine Beule gehabt.",
+     "en": "I’m missing the one from the stew. But that has never had a dent."
+    },
+    {
+     "wer": "konrad",
+     "de": "Ich fotografiere den Mond. Das Ding hält den Regen vom Apparat ab. Meistens.",
+     "en": "I photograph the moon. That thing keeps the rain off the camera. Usually."
+    }
+   ],
+   "bild": "topfdeckel",
+   "text": {
+    "de": "Fiel um halb drei nachts vom Dach. Verbeult, aber in genau der gleichen Beule wie vom letzten Mal.",
+    "en": "Fell off a roof at half past two in the morning. Dented, with exactly the same dent as last time."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Hedwig hat alle, und Bertas Deckel ist glatt. Der Mond stand um halb drei übrigens sehr schön.",
+    "en": "Hedwig has all of hers, and Berta’s lid is smooth. The moon was very fine at half past two, by the way."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Buch mit Eselsohren",
+    "en": "A Book with Dog Ears"
+   },
+   "leute": [
+    {
+     "wer": "rosa",
+     "de": "Ich habe es geschrieben! Meins hat auf jeder Seite Notizen.",
+     "en": "I wrote it! Mine has notes on every page."
+    },
+    {
+     "wer": "albert",
+     "de": "Bis Schritt sechs geht es gut. Danach kommt eine Drehung.",
+     "en": "It goes well up to step six. After that there’s a turn."
+    },
+    {
+     "wer": "jonas",
+     "de": "Wir haben es im Laden, eingeschweißt. Von uns ist es nicht.",
+     "en": "We have it in the shop, shrink-wrapped. It isn’t one of ours."
+    }
+   ],
+   "bild": "buch",
+   "text": {
+    "de": "„Tango in zwölf Schritten“. Ab Schritt sieben ist es wie neu.",
+    "en": "“Tango in Twelve Steps”. From step seven on it is as good as new."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Ohne Notizen und schon gelesen. Rosa sagt, Schritt sieben ist der schönste.",
+    "en": "No notes, and it has been read. Rosa says step seven is the loveliest."
+   }
+  },
+  {
+   "titel": {
+    "de": "Eine Glühbirne in Watte",
+    "en": "A Light Bulb in Cotton Wool"
+   },
+   "leute": [
+    {
+     "wer": "wanda",
+     "de": "Die letzte vom Domplatz. Man wirft doch niemanden weg, der so lange gearbeitet hat.",
+     "en": "The last one from the cathedral square. You don’t throw out somebody who has worked that long."
+    },
+    {
+     "wer": "tilo",
+     "de": "Uns fehlt eine Birne in der Küche, eine neue. Sie sollte morgen hinein.",
+     "en": "We’re missing a bulb in the kitchen, a new one. It was meant to go in tomorrow."
+    },
+    {
+     "wer": "viktor",
+     "de": "Mein Mond auf der Bühne ist eine. Der leuchtet noch, ich brauche ihn heute Abend.",
+     "en": "My stage moon is one of those. It still works, I need it tonight."
+    }
+   ],
+   "bild": "gluehbirne",
+   "text": {
+    "de": "Kaputt, aber liebevoll eingepackt. Dazu ein Kärtchen: „Hat vierzehn Jahre für uns geleuchtet.“",
+    "en": "Broken, but lovingly packed. With a little card: “It shone for us for fourteen years.”"
+   },
+   "richtig": 0,
+   "warum": {
+    "de": "Weder neu noch heil. Und Kärtchen für Lampen schreibt nur eine.",
+    "en": "Neither new nor working. And only one person writes cards for lamps."
+   }
+  },
+  {
+   "titel": {
+    "de": "Der Löffel im Beet",
+    "en": "The Spoon in the Flower Bed"
+   },
+   "leute": [
+    {
+     "wer": "timo",
+     "de": "Den habe ich da vergraben, aber er war schon vorher weg. Also, von woanders.",
+     "en": "I buried it there, but it had already gone missing before. From somewhere else, I mean."
+    },
+    {
+     "wer": "mila",
+     "de": "Ich habe ihn ausgegraben! Darf ich ihn behalten?",
+     "en": "I dug it up! Can I keep it?"
+    },
+    {
+     "wer": "tilo",
+     "de": "Achtunddreißig Löffel im Kasten. Es waren einmal vierzig.",
+     "en": "Thirty-eight spoons in the drawer. There used to be forty."
+    }
+   ],
+   "bild": "loeffel",
+   "text": {
+    "de": "Steckte unter dem dritten Baum, sehr tief. Auf dem Stiel steht: „Café Krone“.",
+    "en": "It was under the third tree, very deep. The handle says: “Café Krone”."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Vergraben und Ausgraben macht einen Löffel nicht zum eigenen. Mila bekommt dafür ein Eis.",
+    "en": "Burying and digging up a spoon doesn’t make it yours. Mila gets an ice cream instead."
+   }
+  },
+  {
+   "titel": {
+    "de": "Der Schal in der Linde",
+    "en": "The Scarf in the Lime Tree"
+   },
+   "leute": [
+    {
+     "wer": "oskar",
+     "de": "Meiner ist rot und liegt auf meinem Stuhl. Damit ihn keiner nimmt. Den Stuhl.",
+     "en": "Mine is red and it’s on my chair. So nobody takes it. The chair."
+    },
+    {
+     "wer": "aylin",
+     "de": "Eine Ziege hat angefangen, eine Krähe wollte den Rest. Es war ein langer Dienstag.",
+     "en": "A goat started on it, and a crow wanted the rest. It was a long Tuesday."
+    },
+    {
+     "wer": "anton",
+     "de": "An meinem ist alles dran. Ich zähle die Fransen beim Warten.",
+     "en": "Mine has everything on it. I count the fringes while I wait."
+    }
+   ],
+   "bild": "schal",
+   "text": {
+    "de": "Hing drei Meter hoch im Baum. An einem Ende fehlen Fransen, angeknabbert.",
+    "en": "It hung ten feet up in the tree. The fringe is missing at one end, nibbled off."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Oskars Schal ist nicht weg, und dem Professor fehlt keine Franse. Tiere knabbern bei der Tierärztin.",
+    "en": "Oskar’s scarf isn’t lost, and the professor isn’t missing a single fringe. Animals nibble at the vet’s."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Rest Kerze",
+    "en": "The End of a Candle"
+   },
+   "leute": [
+    {
+     "wer": "albert",
+     "de": "Meine steht auf dem Kuchen. Da brennt sie nie so weit, ich puste zu schnell.",
+     "en": "Mine stands on the cake. It never burns down that far, I blow too soon."
+    },
+    {
+     "wer": "martha",
+     "de": "Ich zünde nur im Advent eine an. Da ist noch fast alles dran.",
+     "en": "I only light one in Advent. There’s nearly all of it left."
+    },
+    {
+     "wer": "wieland",
+     "de": "Die brennt bei mir jeden Abend. Damit man das Haus findet.",
+     "en": "Mine burns every evening. So that people can find the house."
+    }
+   ],
+   "bild": "kerze",
+   "text": {
+    "de": "Weit heruntergebrannt, auf einem Teller aus Messing. Darunter steht: „Fenster links“.",
+    "en": "Burned a long way down, on a little brass plate. Underneath it says: “Left window”."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "So weit brennt eine Kerze nur, wenn sie jeden Abend an ist. Ich habe eine neue dazugelegt.",
+    "en": "A candle only burns that far down if it is lit every evening. I have added a new one."
+   }
+  },
+  {
+   "titel": {
+    "de": "Eine Stimmgabel im Tuch",
+    "en": "A Tuning Fork in a Cloth"
+   },
+   "leute": [
+    {
+     "wer": "rosa",
+     "de": "Mein Klavier braucht keine. Es ist verstimmt, und wir haben uns daran gewöhnt.",
+     "en": "My piano doesn’t need one. It’s out of tune, and we’ve got used to that."
+    },
+    {
+     "wer": "jonas",
+     "de": "Ich habe eine, um zu hören, ob ein Regal hohl ist. Ein Tuch hatte ich nicht.",
+     "en": "I’ve got one to hear whether a shelf is hollow. I had no cloth, though."
+    },
+    {
+     "wer": "ilja",
+     "de": "Ohne sie fange ich zu tief an, und die Tauben gehen.",
+     "en": "Without it I start too low, and the pigeons leave."
+    }
+   ],
+   "bild": "stimmgabel",
+   "text": {
+    "de": "Schwingt auf A. Eingeschlagen in ein Tuch, das nach Kolophonium riecht.",
+    "en": "It hums an A. Wrapped in a cloth that smells of rosin."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Kolophonium ist für den Geigenbogen. Mit einem Regal hat es nichts zu tun.",
+    "en": "Rosin is for violin bows. It has nothing to do with shelves."
+   }
+  },
+  {
+   "titel": {
+    "de": "Fünf Schlüssel an einem Ring",
+    "en": "Five Keys on a Ring"
+   },
+   "leute": [
+    {
+     "wer": "gustl",
+     "de": "Mein Bund hat drei. Besenkammer, Handwagen, Weihnachtsstern.",
+     "en": "My ring has three. Broom cupboard, handcart, Christmas star."
+    },
+    {
+     "wer": "thea",
+     "de": "Ich habe mir das genau überlegt! Dann habe ich den Bund weggelegt.",
+     "en": "I thought it all out carefully! Then I put the keys down somewhere."
+    },
+    {
+     "wer": "emil",
+     "de": "Fünf habe ich auch, für die Briefkästen. Auf jedem steht eine Nummer.",
+     "en": "I have five as well, for the postboxes. Each has a number on it."
+    }
+   ],
+   "bild": "schluesselbund",
+   "text": {
+    "de": "Vier davon haben einen Zettel: „Nicht dieser.“ Der fünfte hat keinen.",
+    "en": "Four of them have a tag: “Not this one.” The fifth has none."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Fünf Schlüssel ohne eine einzige Nummer. Kluger Plan, Frau Morgen. Bis auf den Schluss.",
+    "en": "Five keys and not a single number. A clever plan, Ms Morgen. Apart from the end."
+   }
+  },
+  {
+   "titel": {
+    "de": "Zwei trockene Stiefel",
+    "en": "Two Dry Boots"
+   },
+   "leute": [
+    {
+     "wer": "gustl",
+     "de": "Meine sind auch braun. Aber von diesen passen vier hinein.",
+     "en": "Mine are brown too. But four of these would fit inside them."
+    },
+    {
+     "wer": "elli",
+     "de": "Das sind Vasen, seit sie ein Loch haben. Petersilie hält darin drei Wochen.",
+     "en": "They’ve been vases ever since they got a hole. Parsley lasts three weeks in there."
+    },
+    {
+     "wer": "nora",
+     "de": "Achtunddreißig, ja! Ich bin gestern damit durch den Kanal.",
+     "en": "Size five, yes! I walked through the canal in them yesterday."
+    }
+   ],
+   "bild": "stiefel",
+   "text": {
+    "de": "Ein Paar, Größe 38, innen trocken. In jedem steckt ein Bund Petersilie.",
+    "en": "A pair, size five, dry inside. There is a bunch of parsley in each."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Innen trocken heißt: nicht im Kanal gewesen. Und Petersilie verkauft man auf dem Markt.",
+    "en": "Dry inside means they haven’t been in the canal. And parsley is sold at the market."
+   }
+  },
+  {
+   "titel": {
+    "de": "Der Dolch aus Pappe",
+    "en": "The Cardboard Dagger"
+   },
+   "leute": [
+    {
+     "wer": "viktor",
+     "de": "Meine Dolche sind so lang wie ein Finger. Der hier wäre für den Räuber ein Ruder.",
+     "en": "My daggers are as long as a finger. For the robber, this would be an oar."
+    },
+    {
+     "wer": "timo",
+     "de": "Ich habe einen aus Holz. Der wackelt nicht, der splittert.",
+     "en": "I’ve got a wooden one. It doesn’t wobble, it splinters."
+    },
+    {
+     "wer": "rosa",
+     "de": "Beim Kostümball war ich die Räuberin am Kuchentisch. Er schneidet nicht einmal Biskuit.",
+     "en": "I was the bandit at the cake table at the costume ball. It won’t even cut sponge."
+    }
+   ],
+   "bild": "theaterdolch",
+   "text": {
+    "de": "Ein Dolch aus Pappe, versilbert. Die Klinge wackelt. Am Griff Kuchenkrümel.",
+    "en": "A dagger made of cardboard, painted silver. The blade wobbles. There are cake crumbs on the handle."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Pappe, kein Holz, und für eine Puppe zu groß. Der Rest ist Kuchen.",
+    "en": "Cardboard, not wood, and too big for a puppet. The rest is cake."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Kissen auf Reisen",
+    "en": "A Cushion on Its Travels"
+   },
+   "leute": [
+    {
+     "wer": "wieland",
+     "de": "Meins ist für den Dackel. Darauf steht nichts, darauf sind Haare.",
+     "en": "Mine is for the dachshund. There’s nothing written on it, only hair."
+    },
+    {
+     "wer": "anton",
+     "de": "Meine Nichte hat es gestickt. Man wartet darauf eine halbe Stunde länger.",
+     "en": "My niece embroidered it. You can wait half an hour longer on it."
+    },
+    {
+     "wer": "oskar",
+     "de": "Auf meinem Stuhl liegt auch eins. Deshalb gewinnt ja Martha, es ist zu bequem.",
+     "en": "There’s one on my chair too. That’s why Martha wins, it’s too comfortable."
+    }
+   ],
+   "bild": "kissen",
+   "text": {
+    "de": "Lag auf der Bank vor der Haltestelle. Hinten ist gestickt: „Linie 3, Geduld“.",
+    "en": "It lay on the bench at the tram stop. Embroidered on the back: “Number 3, patience”."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Es ist sauber und kennt die Linie drei beim Namen. Mehr muss man nicht wissen.",
+    "en": "It is clean and knows the number three by name. You don’t need to know any more."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein sehr kurzer Bleistift",
+    "en": "A Very Short Pencil"
+   },
+   "leute": [
+    {
+     "wer": "jonas",
+     "de": "Ich kaue nicht. Ich spitze nur sehr gern.",
+     "en": "I don’t chew. I just like sharpening."
+    },
+    {
+     "wer": "ida",
+     "de": "Meine sind lang und haben den Namen vom Laden. Kurze schenke ich Jonas.",
+     "en": "Mine are long and have the name of the shop on them. I give the short ones to Jonas."
+    },
+    {
+     "wer": "berta",
+     "de": "Damit rechne ich am Kiosk. Beim Kauen fällt mir das Wechselgeld ein.",
+     "en": "I do my sums with it at the kiosk. Chewing helps me remember the change."
+    }
+   ],
+   "bild": "stiftstummel",
+   "text": {
+    "de": "So kurz, dass man ihn kaum halten kann. An einem Ende Bissspuren, am anderen Zahlen.",
+    "en": "So short you can hardly hold it. Bite marks at one end, figures at the other."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Bissspuren schließen Jonas aus, und lang ist er wirklich nicht.",
+    "en": "Bite marks rule out Jonas, and nobody could call it long."
+   }
+  },
+  {
+   "titel": {
+    "de": "Der Ring mit dem grünen Stein",
+    "en": "The Ring with the Green Stone"
+   },
+   "leute": [
+    {
+     "wer": "mila",
+     "de": "Ich hab einen aus dem Automaten. Der geht nur am Daumen, und innen steht nichts.",
+     "en": "I’ve got one from a machine. It only fits my thumb, and there’s nothing written inside."
+    },
+    {
+     "wer": "lotte",
+     "de": "Den habe ich ihr dreißig Jahre lang angesteckt. Sie hat ihn jeden Abend verloren.",
+     "en": "I put it on her finger for thirty years. She lost it every single evening."
+    },
+    {
+     "wer": "rosa",
+     "de": "Meiner ist echt. Zum Tanzen nehme ich ihn ab, dann finde ich ihn nicht wieder.",
+     "en": "Mine is real. I take it off to dance, and then I can’t find it again."
+    }
+   ],
+   "bild": "ring",
+   "text": {
+    "de": "Das Gold blättert ab, der Stein ist aus Glas. Innen steht: „Königin, zweiter Akt“.",
+    "en": "The gold is flaking off, the stone is glass. Inside it says: “Queen, act two”."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Falsches Gold und eine Rolle darin: Das kommt aus dem Theater. Und an der Garderobe stand Lotte.",
+    "en": "False gold and a role inside: that comes from the theatre. And Lotte was in the cloakroom."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Foto mit drei Leuten",
+    "en": "A Photograph of Three People"
+   },
+   "leute": [
+    {
+     "wer": "marlies",
+     "de": "Von uns ist es nicht. Auf unseren Fotos weiß niemand, dass es eins gibt.",
+     "en": "It isn’t ours. In our photographs nobody knows there is one."
+    },
+    {
+     "wer": "albert",
+     "de": "Wir haben auch eins von einer Wiese. Zwei Leute, vier Füße, großes Durcheinander.",
+     "en": "We’ve got one in a meadow too. Two people, four feet, terrible muddle."
+    },
+    {
+     "wer": "konrad",
+     "de": "Fünfzig Jahre Bilder, und auf keinem bin ich drauf. Nur mein Schatten, manchmal.",
+     "en": "Fifty years of pictures and I’m not in a single one. Just my shadow, sometimes."
+    }
+   ],
+   "bild": "foto",
+   "text": {
+    "de": "Drei Leute auf einer Wiese, sie halten sehr still. Hinten steht: „Eine Person fehlt wieder.“",
+    "en": "Three people in a meadow, holding very still. On the back: “One person is missing again.”"
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Es sind drei, nicht zwei, und sie wussten Bescheid. Es fehlt immer die Person, die fotografiert.",
+    "en": "There are three of them, not two, and they knew about it. The one missing is always the one with the camera."
+   }
+  },
+  {
+   "titel": {
+    "de": "Eine Tüte Brötchen",
+    "en": "A Bag of Rolls"
+   },
+   "leute": [
+    {
+     "wer": "hedwig",
+     "de": "Den Zettel habe ich geschrieben. Die Tüte habe ich aber verschenkt, sie ist nicht mehr meine.",
+     "en": "I wrote the note. But I gave the bag away, so it isn’t mine any more."
+    },
+    {
+     "wer": "wieland",
+     "de": "Wir haben trotzdem geteilt. Er bekam beide.",
+     "en": "We shared anyway. He got both."
+    },
+    {
+     "wer": "albert",
+     "de": "Ich hole auch jeden Morgen eine Tüte. Einen Dackel habe ich nicht.",
+     "en": "I fetch a bag every morning too. But I haven’t got a dachshund."
+    }
+   ],
+   "bild": "broetchentuete",
+   "text": {
+    "de": "Leer bis auf Krümel und einen Zettel: „Eins für Sie. Eins für den Dackel. Nicht teilen.“",
+    "en": "Empty except for crumbs and a note: “One for you. One for the dachshund. No sharing.”"
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Geschenkt ist geschenkt. Der Dackel hat auf dem Fundschein unterschrieben, mit der Pfote.",
+    "en": "A gift is a gift. The dachshund signed the receipt with his paw."
+   }
+  },
+  {
+   "titel": {
+    "de": "Der rote Stein",
+    "en": "The Red Stone"
+   },
+   "leute": [
+    {
+     "wer": "irma",
+     "de": "Rot sind bei mir nur die Schnäbel. Glas ist mir zu kalt zum Festhalten.",
+     "en": "The only red things I have are the beaks. Glass is too cold for me to hold."
+    },
+    {
+     "wer": "mila",
+     "de": "Da ist ein Wasserdrache drin! Man sieht ihn aber nur bei Sonne.",
+     "en": "There’s a water dragon in it! But you can only see it in the sun."
+    },
+    {
+     "wer": "viktor",
+     "de": "Dem König fehlt ein Stein in der Krone. Blau, sonst streitet er mit der Königin.",
+     "en": "The king is missing a stone from his crown. Blue, or he quarrels with the queen."
+    }
+   ],
+   "bild": "glasstein",
+   "text": {
+    "de": "Aus Glas, geschliffen. Dazu ein Zettel: „Drachenei. Nicht schütteln.“",
+    "en": "Cut glass. With a note: “Dragon’s egg. Do not shake.”"
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Kein Holz und nicht blau. Bei Sonne sieht man wirklich etwas, ich habe nachgesehen.",
+    "en": "Not wood, and not blue. You really can see something in the sun. I checked."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Glas mit Sommer",
+    "en": "A Jar of Summer"
+   },
+   "leute": [
+    {
+     "wer": "hedwig",
+     "de": "Auf meinen steht Aprikose und das Jahr. Sonst isst Albert sie durcheinander.",
+     "en": "Mine say apricot and the year. Otherwise Albert eats them in the wrong order."
+    },
+    {
+     "wer": "elli",
+     "de": "Ich nehme Gläser für die Blumen. Ohne Deckel, die wollen atmen.",
+     "en": "I use jars for the flowers. No lids, they like to breathe."
+    },
+    {
+     "wer": "lotte",
+     "de": "Im Januar wird man so froh, wenn noch ein Stück davon da ist.",
+     "en": "In January it makes you so happy that there’s a piece of it left."
+    }
+   ],
+   "bild": "einmachglas",
+   "text": {
+    "de": "Fest verschraubt. Auf dem Etikett steht nur: „Sommer. Nicht öffnen vor Januar.“",
+    "en": "Screwed tight. The label only says: “Summer. Do not open before January.”"
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Ein Deckel ist darauf, und von Aprikosen steht da nichts. Ich habe nicht probiert. Ich habe daran gedacht.",
+    "en": "There is a lid, and it says nothing about apricots. I did not taste it. I thought about it."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Seil mit Knoten",
+    "en": "A Rope with Knots"
+   },
+   "leute": [
+    {
+     "wer": "gustl",
+     "de": "Mit meinem binde ich das Laub zusammen. Da ist ein einziger Knoten drin.",
+     "en": "I tie up the leaves with mine. There’s one single knot in it."
+    },
+    {
+     "wer": "jonas",
+     "de": "Ich lerne gerade Knoten aus einem Buch. Bei mir sehen alle verschieden aus.",
+     "en": "I’m learning knots from a book. All of mine look different."
+    },
+    {
+     "wer": "aylin",
+     "de": "Damit misst man, wie groß ein Pferd ist, ohne es zu erschrecken.",
+     "en": "You use it to measure how tall a horse is without startling it."
+    }
+   ],
+   "bild": "seil",
+   "text": {
+    "de": "Vier Meter, mit einem Knoten alle dreißig Zentimeter. Riecht nach Heu.",
+    "en": "Thirteen feet, with a knot every foot. Smells of hay."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Gleiche Knoten in gleichem Abstand, das ist ein Maß. Und Heu gibt es beim Pferd.",
+    "en": "The same knot at the same distance is a ruler. And where there’s hay, there’s a horse."
+   }
+  },
+  {
+   "titel": {
+    "de": "Der Spiegel mit Bart",
+    "en": "The Mirror with a Moustache"
+   },
+   "leute": [
+    {
+     "wer": "rosa",
+     "de": "Mein Spiegel ist drei Meter breit. Der steht im Tanzsaal, den ich noch nicht habe.",
+     "en": "My mirror is ten feet wide. It stands in the ballroom I haven’t got yet."
+    },
+    {
+     "wer": "timo",
+     "de": "Damit übe ich Verkleiden. Man muss nur stillhalten.",
+     "en": "I practise disguises with it. You just have to keep still."
+    },
+    {
+     "wer": "viktor",
+     "de": "An meinem Schminktisch hängt auch einer. Der hängt fest an der Wand, seit dem Umzug.",
+     "en": "There’s one at my dressing table too. It’s been fixed to the wall ever since we moved."
+    }
+   ],
+   "bild": "spiegel",
+   "text": {
+    "de": "Handlich, mit Griff. Auf dem Glas ist ein Schnurrbart gemalt, in Kopfhöhe eines Kindes.",
+    "en": "Small, with a handle. A moustache is painted on the glass, at a child’s height."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Mit Griff und in Kinderhöhe. Der Bart steht mir übrigens nicht.",
+    "en": "It has a handle and is at a child’s height. The moustache doesn’t suit me, by the way."
+   }
+  },
+  {
+   "titel": {
+    "de": "Die Uhr, die vorgeht",
+    "en": "The Watch That Runs Fast"
+   },
+   "leute": [
+    {
+     "wer": "anton",
+     "de": "Meine geht genau. Sonst würde das Warten ja gar nichts messen.",
+     "en": "Mine is exact. Otherwise my waiting wouldn’t measure anything."
+    },
+    {
+     "wer": "emil",
+     "de": "Dann bin ich zehn Minuten früher müde und trotzdem pünktlich.",
+     "en": "That way I get tired ten minutes earlier and still arrive on time."
+    },
+    {
+     "wer": "tilo",
+     "de": "Meine geht auch vor, seit sie in der Suppe lag. Das war aber keine Absicht.",
+     "en": "Mine runs fast too, since it fell in the soup. But that wasn’t on purpose."
+    }
+   ],
+   "bild": "armbanduhr",
+   "text": {
+    "de": "Geht zehn Minuten vor. Auf dem Band klebt ein Zettel: „Absicht!“",
+    "en": "Ten minutes fast. A note is stuck to the strap: “On purpose!”"
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Falsch, aber mit Absicht. Nur der Briefträger stellt die Uhr nach seinen Füßen.",
+    "en": "Wrong, but on purpose. Only the postman sets his watch by his feet."
+   }
+  },
+  {
+   "titel": {
+    "de": "Der Zinnsoldat mit Holzbein",
+    "en": "The Tin Soldier with a Wooden Leg"
+   },
+   "leute": [
+    {
+     "wer": "jonas",
+     "de": "Aus dem Schaufenster! Er bewacht die Märchen. Irma hat ihn gesund gemacht.",
+     "en": "From the shop window! He guards the fairy tales. Irma made him well again."
+    },
+    {
+     "wer": "irma",
+     "de": "Das Bein ist von mir. Der Soldat nicht, der war nur zur Kur bei mir.",
+     "en": "The leg is mine. The soldier isn’t, he only came to me to get better."
+    },
+    {
+     "wer": "timo",
+     "de": "Ich habe auch welche. Meine haben beide Beine und keine Lust.",
+     "en": "I’ve got some too. Mine have both legs and can’t be bothered."
+    }
+   ],
+   "bild": "zinnsoldat",
+   "text": {
+    "de": "Ein Bein ist neu, aus Lindenholz und angemalt. Man hört es nur, wenn man klopft.",
+    "en": "One leg is new, limewood, painted. You can only hear it if you tap."
+   },
+   "richtig": 0,
+   "warum": {
+    "de": "Zwei echte Beine hat er nicht, und Irma sagt selbst, dass er nur zu Besuch war.",
+    "en": "He hasn’t got two real legs, and Irma says herself that he was only visiting."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Teller für Montag",
+    "en": "A Plate for Monday"
+   },
+   "leute": [
+    {
+     "wer": "tilo",
+     "de": "Bei uns steht unten der Name vom Café. Krümel haben wir allerdings auch.",
+     "en": "Ours have the name of the café underneath. We do have crumbs, though."
+    },
+    {
+     "wer": "hedwig",
+     "de": "Meine sind ganz weiß. Beschriftet ist bei mir nur das Mehl.",
+     "en": "Mine are plain white. The only thing I label is the flour."
+    },
+    {
+     "wer": "martha",
+     "de": "Sieben Teller, sieben Tage. Montags gibt es Kuchen, sonst wäre es ja nur Montag.",
+     "en": "Seven plates, seven days. There’s cake on Mondays, or it would only be Monday."
+    }
+   ],
+   "bild": "teller",
+   "text": {
+    "de": "Weiß, mit blauem Rand und fünf Krümeln. Auf der Unterseite steht: „Montag“.",
+    "en": "White, with a blue rim and five crumbs. On the underside it says: “Monday”."
+   },
+   "richtig": 2,
+   "warum": {
+    "de": "Kein Café und nicht ganz weiß. Wer Tage auf Teller schreibt, hat gern etwas vor.",
+    "en": "Not a café, and not plain white. If you write days on your plates, you like having plans."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Einkaufszettel",
+    "en": "A Shopping List"
+   },
+   "leute": [
+    {
+     "wer": "nora",
+     "de": "Ich hatte an dem Tag eine Prüfung. Das Mehl brauche ich immer noch.",
+     "en": "I had an exam that day. I still need the flour."
+    },
+    {
+     "wer": "anton",
+     "de": "Meine Listen sind nach Regalen sortiert und haben ein Datum.",
+     "en": "My lists are arranged by shelf and dated."
+    },
+    {
+     "wer": "wieland",
+     "de": "Auf meinem Zettel steht nur Futter. Der Dackel schreibt praktisch mit.",
+     "en": "My list only says food. The dachshund practically dictates it."
+    }
+   ],
+   "bild": "zettel",
+   "text": {
+    "de": "„Milch. Mut. Mehl. Den mittleren streichen, hab ich schon.“ Die Schrift ist rund und eilig.",
+    "en": "“Milk. Courage. Flour. Cross out the middle one, got it already.” Round, hurried handwriting."
+   },
+   "richtig": 0,
+   "warum": {
+    "de": "Kein Datum, kein Futter. Und wer Mut auf die Liste schreibt, hat ihn meistens schon.",
+    "en": "No date and no dog food. And if you put courage on the list, you’ve usually got some already."
+   }
+  },
+  {
+   "titel": {
+    "de": "Mein eigener Stempel",
+    "en": "My Own Stamp"
+   },
+   "leute": [
+    {
+     "wer": "jonas",
+     "de": "Ich habe auch einen, für die Bücher. Auf dem steht „Ida Amsel“.",
+     "en": "I’ve got one too, for the books. It says “Ida Amsel” on it."
+    },
+    {
+     "wer": "thea",
+     "de": "Ich habe ihn mir geliehen, um ihn zurückzugeben. Sie freuen sich dann immer so.",
+     "en": "I borrowed it so that I could give it back. You’re always so pleased."
+    },
+    {
+     "wer": "emil",
+     "de": "Meiner macht runde Stempel mit Datum. Den gebe ich nicht aus der Hand.",
+     "en": "Mine makes round marks with the date. I never let go of it."
+    }
+   ],
+   "bild": "stempel",
+   "text": {
+    "de": "„Gefunden“. Lag vor meiner Tür, noch feucht. Seit Montag suche ich ihn.",
+    "en": "“Found”. It lay outside my door, still damp. I have been looking for it since Monday."
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Der Stempel gehört mir. Die Freude gehört Frau Morgen. Ich habe beides eingetragen.",
+    "en": "The stamp belongs to me. The pleasure belongs to Ms Morgen. I have entered both."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ein Schatten aus Pappe",
+    "en": "A Cardboard Silhouette"
+   },
+   "leute": [
+    {
+     "wer": "viktor",
+     "de": "Schattenfiguren habe ich viele. Alle an einem Stab, sonst können sie nicht laufen.",
+     "en": "I have plenty of shadow puppets. All on a stick, or they can’t walk."
+    },
+    {
+     "wer": "lotte",
+     "de": "Dreißig Jahre Garderobe. Ich kannte die Herren nur von der Seite, wenn sie ablegten.",
+     "en": "Thirty years in the cloakroom. I only knew the gentlemen from the side, as they took off their coats."
+    },
+    {
+     "wer": "konrad",
+     "de": "Von der Seite nehme ich auch jeden. Aber mit Licht, nicht mit der Schere.",
+     "en": "I take everyone from the side as well. But with light, not with scissors."
+    }
+   ],
+   "bild": "schattenriss",
+   "text": {
+    "de": "Ein Kopf im Profil, schwarz. Unten steht mit Bleistift: „Bitte ohne Hut.“",
+    "en": "A head in profile, black. Underneath, in pencil: “Without the hat, please.”"
+   },
+   "richtig": 1,
+   "warum": {
+    "de": "Kein Stab und kein Foto. Wer Leute ohne Hut bestellt, hat Hüte angenommen.",
+    "en": "No stick and no photograph. If you ask people to come without a hat, you used to look after hats."
+   }
+  }
+ ],
+ "tage": [
+  {
+   "wann": "ostern-48",
+   "name": {
+    "de": "Rosenmontag",
+    "en": "Carnival Monday"
+   },
+   "spruch": {
+    "de": "Sechs Nasen abgegeben, alle rot. Keine passt.",
+    "en": "Six noses handed in, all red. None of them fits."
+   }
+  },
+  {
+   "wann": "ostern-2",
+   "name": {
+    "de": "Karfreitag",
+    "en": "Good Friday"
+   },
+   "spruch": {
+    "de": "Geschlossen. Klopfen Sie leise, dann bin ich da.",
+    "en": "Closed. Knock softly and I’ll be in."
+   }
+  },
+  {
+   "wann": "ostern",
+   "name": {
+    "de": "Ostersonntag",
+    "en": "Easter Sunday"
+   },
+   "spruch": {
+    "de": "Wer heute etwas versteckt, sagt mir bitte vorher, wo.",
+    "en": "If you are hiding anything today, please tell me where first."
+   }
+  },
+  {
+   "wann": "ostern+1",
+   "name": {
+    "de": "Ostermontag",
+    "en": "Easter Monday"
+   },
+   "spruch": {
+    "de": "Elf Eier nachgereicht. Das zwölfte suchen wir im August noch.",
+    "en": "Eleven eggs handed in late. We’ll still be looking for the twelfth in August."
+   }
+  },
+  {
+   "wann": "ostern+39",
+   "name": {
+    "de": "Himmelfahrt",
+    "en": "Ascension Day"
+   },
+   "spruch": {
+    "de": "Ein Ballon ist weg. Ich glaube, ich weiß, wohin.",
+    "en": "A balloon is missing. I think I know which way it went."
+   }
+  },
+  {
+   "wann": "ostern+50",
+   "name": {
+    "de": "Pfingstmontag",
+    "en": "Whit Monday"
+   },
+   "spruch": {
+    "de": "Alle sind im Grünen. Morgen kommen die Picknickdecken.",
+    "en": "Everybody is out on the grass. Tomorrow the picnic blankets come in."
+   }
+  },
+  {
+   "wann": "01-01",
+   "name": {
+    "de": "Neujahr",
+    "en": "New Year’s Day"
+   },
+   "spruch": {
+    "de": "Ein neues Jahr. Die alten Schirme gelten weiter.",
+    "en": "A new year. The old umbrellas remain valid."
+   }
+  },
+  {
+   "wann": "01-06",
+   "name": {
+    "de": "Drei Könige",
+    "en": "Three Kings"
+   },
+   "spruch": {
+    "de": "Drei Herren suchten einen Stern. So etwas führe ich nicht.",
+    "en": "Three gentlemen were looking for a star. I don’t stock those."
+   }
+  },
+  {
+   "wann": "02-02",
+   "name": {
+    "de": "Murmeltiertag",
+    "en": "Groundhog Day"
+   },
+   "spruch": {
+    "de": "Diesen Tag hatten wir schon. Ich habe in den Büchern nachgesehen.",
+    "en": "We have had this day before. I checked the books."
+   }
+  },
+  {
+   "wann": "02-10",
+   "name": {
+    "de": "Tag des Regenschirms",
+    "en": "Umbrella Day"
+   },
+   "spruch": {
+    "de": "Im Regal stehen einundvierzig. Heute bekommt jeder einen Namen.",
+    "en": "There are forty-one on the shelf. Today each of them gets a name."
+   }
+  },
+  {
+   "wann": "02-14",
+   "name": {
+    "de": "Valentinstag",
+    "en": "Valentine’s Day"
+   },
+   "spruch": {
+    "de": "Ein Herz wurde abgegeben. Aus Lebkuchen, einmal angebissen.",
+    "en": "A heart was handed in. Gingerbread, one bite missing."
+   }
+  },
+  {
+   "wann": "02-29",
+   "name": {
+    "de": "Schalttag",
+    "en": "Leap Day"
+   },
+   "spruch": {
+    "de": "Ein Tag, den niemand vermisst hat. Er lag trotzdem hier.",
+    "en": "A day nobody had missed. It was lying here all the same."
+   }
+  },
+  {
+   "wann": "03-20",
+   "name": {
+    "de": "Frühlingsanfang",
+    "en": "First Day of Spring"
+   },
+   "spruch": {
+    "de": "Ab heute weniger Handschuhe und mehr Sonnenbrillen.",
+    "en": "From today, fewer gloves and more sunglasses."
+   }
+  },
+  {
+   "wann": "sommerzeit",
+   "name": {
+    "de": "Uhr vorstellen",
+    "en": "Clocks Go Forward"
+   },
+   "spruch": {
+    "de": "Eine Stunde fehlt. Bisher hat sie niemand abgegeben.",
+    "en": "An hour is missing. So far nobody has handed it in."
+   }
+  },
+  {
+   "wann": "04-01",
+   "name": {
+    "de": "Erster April",
+    "en": "April Fools’ Day"
+   },
+   "spruch": {
+    "de": "Heute nehme ich keine Elefanten an. Auch keine kleinen.",
+    "en": "No elephants accepted today. Not even small ones."
+   }
+  },
+  {
+   "wann": "04-23",
+   "name": {
+    "de": "Tag des Buches",
+    "en": "Book Day"
+   },
+   "spruch": {
+    "de": "In jedem gefundenen Buch steckt ein Lesezeichen. Einmal war es eine Scheibe Käse.",
+    "en": "Every book that turns up has a bookmark in it. Once it was a slice of cheese."
+   }
+  },
+  {
+   "wann": "05-01",
+   "name": {
+    "de": "Erster Mai",
+    "en": "May Day"
+   },
+   "spruch": {
+    "de": "Heute ruht die Arbeit. Gestern Abend lag sie noch auf dem Stuhl.",
+    "en": "Work is resting today. Last night it was still lying on the chair."
+   }
+  },
+  {
+   "wann": "05-09",
+   "name": {
+    "de": "Tag der verlorenen Socke",
+    "en": "Lost Sock Day"
+   },
+   "spruch": {
+    "de": "Mein höchster Feiertag. Bitte erscheinen Sie einzeln.",
+    "en": "My most important holiday. Please come singly."
+   }
+  },
+  {
+   "wann": "06-21",
+   "name": {
+    "de": "Der längste Tag",
+    "en": "The Longest Day"
+   },
+   "spruch": {
+    "de": "So lange ist es sonst nie hell genug zum Suchen.",
+    "en": "It never stays light enough to search for longer than this."
+   }
+  },
+  {
+   "wann": "07-17",
+   "name": {
+    "de": "Tag der Hosentasche",
+    "en": "Pocket Day"
+   },
+   "spruch": {
+    "de": "Bitte einmal umstülpen. Was herausfällt, gehört meistens Ihnen.",
+    "en": "Please turn them out once. Whatever falls out is usually yours."
+   }
+  },
+  {
+   "wann": "08-08",
+   "name": {
+    "de": "Tag der Katze",
+    "en": "Cat Day"
+   },
+   "spruch": {
+    "de": "Abgegeben wurde keine. Vorbeigekommen sind neun.",
+    "en": "None were handed in. Nine dropped by."
+   }
+  },
+  {
+   "wann": "08-13",
+   "name": {
+    "de": "Tag der Linkshänder",
+    "en": "Left-Handers Day"
+   },
+   "spruch": {
+    "de": "Die Schere von Haken drei darf heute auf die andere Seite.",
+    "en": "The scissors from hook three may hang on the other side today."
+   }
+  },
+  {
+   "wann": "09-19",
+   "name": {
+    "de": "Tag der Piraten",
+    "en": "Pirate Day"
+   },
+   "spruch": {
+    "de": "Ein Herr mit Augenklappe vermisst eine Insel. Ich habe es notiert.",
+    "en": "A gentleman with an eyepatch is missing an island. I’ve made a note."
+   }
+  },
+  {
+   "wann": "09-23",
+   "name": {
+    "de": "Herbstanfang",
+    "en": "First Day of Autumn"
+   },
+   "spruch": {
+    "de": "Die Schirme sind wieder da, wo sie hingehören: überall.",
+    "en": "The umbrellas are back where they belong: everywhere."
+   }
+  },
+  {
+   "wann": "winterzeit",
+   "name": {
+    "de": "Uhr zurückstellen",
+    "en": "Clocks Go Back"
+   },
+   "spruch": {
+    "de": "Die Stunde vom März ist aufgetaucht. Abzuholen heute Nacht.",
+    "en": "The hour from March has turned up. Collect it tonight."
+   }
+  },
+  {
+   "wann": "10-31",
+   "name": {
+    "de": "Halloween",
+    "en": "Halloween"
+   },
+   "spruch": {
+    "de": "Ein Gespenst hat sein Laken vergessen. Es passt auf jedes Bett.",
+    "en": "A ghost left its sheet behind. It fits any bed."
+   }
+  },
+  {
+   "wann": "11-11",
+   "name": {
+    "de": "Martinstag",
+    "en": "St Martin’s Day"
+   },
+   "spruch": {
+    "de": "Ein halber Mantel ist eingetroffen. Die andere Hälfte trägt jemand.",
+    "en": "Half a coat has come in. Somebody is wearing the other half."
+   }
+  },
+  {
+   "wann": "12-06",
+   "name": {
+    "de": "Nikolaus",
+    "en": "St Nicholas’ Day"
+   },
+   "spruch": {
+    "de": "Vor der Tür stehen lauter einzelne Stiefel. Alle gefüllt.",
+    "en": "There are boots outside the door, all of them single, all of them full."
+   }
+  },
+  {
+   "wann": "12-24",
+   "name": {
+    "de": "Heiligabend",
+    "en": "Christmas Eve"
+   },
+   "spruch": {
+    "de": "Heute liegt ein Päckchen im Fach, auf dem mein Name steht.",
+    "en": "There is a parcel on the shelf today with my name on it."
+   }
+  },
+  {
+   "wann": "12-25",
+   "name": {
+    "de": "Erster Weihnachtstag",
+    "en": "Christmas Day"
+   },
+   "spruch": {
+    "de": "Heute ging nichts verloren. Es waren alle zu Hause.",
+    "en": "Nothing got lost today. Everybody was at home."
+   }
+  },
+  {
+   "wann": "12-26",
+   "name": {
+    "de": "Zweiter Weihnachtstag",
+    "en": "Boxing Day"
+   },
+   "spruch": {
+    "de": "Die ersten Geschenke werden abgegeben. Aus Versehen, sagen alle.",
+    "en": "The first presents are being handed in. By mistake, they all say."
+   }
+  },
+  {
+   "wann": "12-31",
+   "name": {
+    "de": "Silvester",
+    "en": "New Year’s Eve"
+   },
+   "spruch": {
+    "de": "Ein ganzes Jahr ist liegen geblieben. Ich hebe es auf.",
+    "en": "A whole year has been left behind. I’ll look after it."
+   }
+  }
+ ],
+ "sprueche": [
+  {
+   "de": "Verloren wird rund um die Uhr. Gefunden auch.",
+   "en": "Things get lost around the clock. They get found, too."
+  },
+  {
+   "de": "Wer nichts sucht, findet trotzdem etwas.",
+   "en": "If you aren’t looking for anything, you’ll find something anyway."
+  },
+  {
+   "de": "Ein Handschuh allein ist kein Paar, aber ein Anfang.",
+   "en": "A single glove is not a pair, but it is a start."
+  },
+  {
+   "de": "Heute ist ein guter Tag, um in alte Taschen zu greifen.",
+   "en": "Today is a good day to reach into old pockets."
+  },
+  {
+   "de": "Was hinter dem Sofa liegt, hat es dort warm.",
+   "en": "Whatever is behind the sofa is warm there."
+  },
+  {
+   "de": "Der Schlüssel liegt immer dort, wo man zuletzt sucht. Danach sucht ja keiner mehr.",
+   "en": "The key is always in the last place you look. Nobody looks after that."
+  },
+  {
+   "de": "Ein aufgeräumter Tisch hat etwas zu verbergen.",
+   "en": "A tidy desk has something to hide."
+  },
+  {
+   "de": "Wer pünktlich kommt, wartet auf die anderen.",
+   "en": "If you arrive on time, you wait for everyone else."
+  },
+  {
+   "de": "Schirme verschwinden bei Sonne.",
+   "en": "Umbrellas disappear when the sun is out."
+  },
+  {
+   "de": "Man kann auch einmal links herum nach Hause gehen.",
+   "en": "You can go home the other way round for once."
+  },
+  {
+   "de": "Ein Stempel macht aus jedem Zettel eine Angelegenheit.",
+   "en": "One stamp turns any scrap of paper into a matter."
+  },
+  {
+   "de": "Die Katze war nie verloren. Sie war nur woanders.",
+   "en": "The cat was never lost. She was just elsewhere."
+  },
+  {
+   "de": "Wer leise geht, hört mehr.",
+   "en": "Walk softly and you hear more."
+  },
+  {
+   "de": "Ein guter Knoten geht auch wieder auf.",
+   "en": "A good knot also comes undone."
+  },
+  {
+   "de": "Fragen kostet nichts, und meistens gibt es noch einen Keks dazu.",
+   "en": "Asking costs nothing, and there’s usually a biscuit in it."
+  },
+  {
+   "de": "Alte Briefe wiegen mehr als neue.",
+   "en": "Old letters weigh more than new ones."
+  },
+  {
+   "de": "Manche Dinge verlieren sich, damit man anruft.",
+   "en": "Some things get lost so that you will call."
+  },
+  {
+   "de": "Der zweite Blick ist der erste, der etwas sieht.",
+   "en": "The second look is the first one that sees anything."
+  },
+  {
+   "de": "Heute bitte einmal nach oben schauen.",
+   "en": "Please look up once today."
+  },
+  {
+   "de": "Ein leerer Haken wartet auch.",
+   "en": "An empty hook is waiting, too."
+  },
+  {
+   "de": "Unter jedem Teppich liegt ein anderer Boden.",
+   "en": "Under every carpet there is a different floor."
+  },
+  {
+   "de": "Wer seine Socken zählt, ist noch nicht fertig.",
+   "en": "If you are counting your socks, you aren’t finished."
+  },
+  {
+   "de": "Ein Zettel im Mantel ist Post von früher.",
+   "en": "A note in your coat is mail from the past."
+  },
+  {
+   "de": "Nebel ist nur ein Vorhang. Man darf hindurchgehen.",
+   "en": "Fog is only a curtain. You’re allowed to walk through."
+  },
+  {
+   "de": "Wer winkt, hat meistens recht.",
+   "en": "If you wave, you’re usually right."
+  },
+  {
+   "de": "Aus Versehen ist auch ein Weg.",
+   "en": "By accident is also a way of getting there."
+  },
+  {
+   "de": "Die längste Schlange hat das beste Gebäck.",
+   "en": "The longest queue has the best pastries."
+  },
+  {
+   "de": "Was klappert, ist noch da.",
+   "en": "If it rattles, it’s still there."
+  },
+  {
+   "de": "Drei Leute, vier Meinungen, ein Regenschirm.",
+   "en": "Three people, four opinions, one umbrella."
+  },
+  {
+   "de": "Ein Loch in der Tasche ist ein Ausgang.",
+   "en": "A hole in your pocket is an exit."
+  },
+  {
+   "de": "Man muss nicht alles wissen. Man muss wissen, wer es weiß.",
+   "en": "You don’t have to know everything. You have to know who does."
+  },
+  {
+   "de": "Heute Abend ist es wieder früher dunkel oder später. Bitte nachsehen.",
+   "en": "Tonight it will be dark earlier again, or later. Please check."
+  },
+  {
+   "de": "Der Montag kann nichts dafür.",
+   "en": "It isn’t Monday’s fault."
+  },
+  {
+   "de": "Freitags sind die Lügen besser und der Kaffee stärker.",
+   "en": "On Fridays the lies are better and the coffee is stronger."
+  },
+  {
+   "de": "Auch eine Spur im Schnee hat irgendwo angefangen.",
+   "en": "Even a trail in the snow began somewhere."
+  },
+  {
+   "de": "Bitte nichts überstürzen. Außer Pudding.",
+   "en": "Please don’t rush anything. Except pudding."
+  },
+  {
+   "de": "Wer etwas abgibt, wird zweimal gegrüßt.",
+   "en": "Hand something in and you’ll be greeted twice."
+  },
+  {
+   "de": "Ein Rätsel ist eine Tür, die sich ziert.",
+   "en": "A riddle is a door being coy."
+  },
+  {
+   "de": "Ein Bleistift vergisst nichts, er wird nur kürzer.",
+   "en": "A pencil forgets nothing. It only gets shorter."
+  },
+  {
+   "de": "Man sieht dahin, wo man hinwill.",
+   "en": "You look where you want to go."
+  },
+  {
+   "de": "Auf dem Dach ist auch noch Platz für einen Gedanken.",
+   "en": "There’s room for a thought on the roof as well."
+  },
+  {
+   "de": "Wer zuhört, muss sich weniger ausdenken.",
+   "en": "If you listen, you have to make up less."
+  },
+  {
+   "de": "Heute etwas zurückgeben, das man längst vergessen hat.",
+   "en": "Give something back today that you had long forgotten."
+  },
+  {
+   "de": "Eine Lücke im Regal erzählt auch etwas.",
+   "en": "A gap on the shelf tells a story too."
+  },
+  {
+   "de": "Der kürzeste Weg führt am Bäcker vorbei.",
+   "en": "The shortest way leads past the baker’s."
+  },
+  {
+   "de": "Ohne Fehler gäbe es keine Spuren.",
+   "en": "Without mistakes there would be no clues."
+  },
+  {
+   "de": "Ein Fall ist erst zu Ende, wenn die Tassen gespült sind.",
+   "en": "A case isn’t over until the cups are washed."
+  },
+  {
+   "de": "Gegen Neugier hilft nur nachsehen.",
+   "en": "The only cure for curiosity is to look."
+  },
+  {
+   "de": "Manche Leute findet man, indem man stehen bleibt.",
+   "en": "Some people you find by standing still."
+  },
+  {
+   "de": "Ein Mantel weiß, wo man war.",
+   "en": "A coat knows where you have been."
+  },
+  {
+   "de": "Wer das Licht ausmacht, sieht den Mond.",
+   "en": "Turn off the light and you’ll see the moon."
+  },
+  {
+   "de": "Es gibt keine kleinen Dinge, nur große Taschen.",
+   "en": "There are no small things, only big pockets."
+  },
+  {
+   "de": "Heute bitte jemandem recht geben. Es muss nicht stimmen.",
+   "en": "Agree with somebody today. It needn’t be true."
+  },
+  {
+   "de": "Was man teilt, geht nicht verloren. Es geht spazieren.",
+   "en": "What you share isn’t lost. It’s gone for a walk."
+  },
+  {
+   "de": "Ein Geheimnis braucht mindestens zwei Stühle.",
+   "en": "A secret needs at least two chairs."
+  },
+  {
+   "de": "Die beste Ausrede ist ein Kuchen.",
+   "en": "The best excuse is a cake."
+  },
+  {
+   "de": "Wer alles aufhebt, muss sich oft bücken.",
+   "en": "If you keep everything, you do a lot of bending."
+  },
+  {
+   "de": "Zwischen zwei Seiten passt immer noch ein Zettel.",
+   "en": "There’s always room for a note between two pages."
+  },
+  {
+   "de": "Morgen ist auch noch ein Blatt.",
+   "en": "Tomorrow is another page."
+  },
+  {
+   "de": "Die Glocke lügt nicht. Sie ist nur manchmal zu spät.",
+   "en": "The bell doesn’t lie. It’s just late sometimes."
+  }
+ ]
+}

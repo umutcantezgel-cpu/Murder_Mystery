@@ -32,6 +32,10 @@ import 'package:mordakte/maulwurf/vorrat.dart';
 import 'package:mordakte/stammrunde/melden.dart';
 import 'package:mordakte/stammrunde/seite.dart';
 import 'package:mordakte/stammrunde/vorrat.dart';
+import 'package:mordakte/elstern/elstern_seite.dart';
+import 'package:mordakte/elstern/jagd.dart' show Fall, Sache;
+import 'package:mordakte/elstern/stand.dart' show Auftrag;
+import 'package:mordakte/elstern/vorrat.dart';
 import 'package:mordakte/passagiere/passagiere_seite.dart';
 import 'package:mordakte/passagiere/reise.dart' show Zeichen;
 import 'package:mordakte/passagiere/vorrat.dart';
@@ -55,7 +59,12 @@ import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/game/input/erste_schritte.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
+import 'package:mordakte/altstadt/stadt.dart' as altstadt show Stadt;
+import 'package:mordakte/kalender/kalender_seite.dart';
+import 'package:mordakte/kalender/tagewerk.dart';
+import 'package:mordakte/kalender/vorrat.dart';
 import 'package:mordakte/kasse/kasse_seite.dart';
+import 'package:mordakte/l10n/gen/app_localizations.dart' show lookupL;
 import 'package:mordakte/klang/kapitelstimme.dart';
 import 'package:mordakte/party/skript.dart';
 import 'package:mordakte/peilwagen/fahrt.dart' show Fahrt;
@@ -85,6 +94,7 @@ import 'package:mordakte/stummfilm/vorstellung.dart' show Vorstellung;
 import '../../test/auf_sendung/spieler.dart';
 import '../../test/bunterabend/mitspieler.dart';
 import '../../test/geschichte/bank_hilfe.dart';
+import '../../test/kalender/kalender_hilfe.dart';
 import '../../test/stammrunde/stamm_hilfe.dart' show fuelleBuch;
 import 'alibi_schnecke.dart';
 import 'store_werkbank.dart';
@@ -266,6 +276,20 @@ void main() {
       await w.zeige(const KasseSeite(zurueck: Routes.start, saat: 3));
       await w.laufe(const Duration(milliseconds: 900));
     });
+    // Ein Samstag im Januar, die erste Aufgabe ist erledigt: Das Blatt ist reif.
+    motiv('kalender', (w) async {
+      Nachtkalender.uhr = () => DateTime(2027, 1, 9);
+      addTearDown(() => Nachtkalender.uhr = DateTime.now);
+      final (vorrat, _) = (await w.t.runAsync(() async => (await Kalenderblaetter.laden(), await altstadt.Stadt.laden())))!;
+      for (var i = 0; i < 6; i++) {
+        w.meta.kalender.merkeAbgerissen('2027-01-0${i + 1}');
+        w.meta.kalender.merkeAntwort(i, vorrat.funde[i].richtig, stimmt: true);
+      }
+      w.meta.kalender.merkeGesehen('2027-01-09');
+      erledige(w.meta, Tagewerk.zettel(lookupL(Locale(sprache)), w.meta).first.id);
+      await w.zeige(const KalenderSeite(zurueck: Routes.start));
+      await w.laufe(const Duration(seconds: 1));
+    });
     // Ein paar Wochen nach dem ersten Abend: Das Zimmer füllt sich.
     motiv('stammrunde', (w) async {
       rundenuhr = () => DateTime(2027, 1, 9, 21);
@@ -385,6 +409,21 @@ void main() {
         ..schreibe(4, Zeichen.fraglich)
         ..waehle(2);
       await w.laufe(const Duration(seconds: 1));
+    });
+    // Paris am späten Nachmittag, zwei Zeugen sind schon gefragt.
+    motiv('elstern', (w) async {
+      final vorrat = (await w.t.runAsync(() => Elsternvorrat.laden(sprache)))!;
+      await w.zeige(ElsternSeite(zurueck: '/', vorrat: vorrat));
+      final seite = w.t.state<ElsternSeiteState>(find.byType(ElsternSeite))..stelleAuf(Auftrag.kapitel(0, 0));
+      final j = seite.jagd!
+        ..zeit = Fall.anfang + 9 * 60 + 20
+        ..sachen.addAll([Sache.brot, Sache.pfeife]);
+      j
+        ..betritt(0, j.netz.orte[j.stadt]![0])
+        ..frage(0, wohin: true)
+        ..frage(0, wohin: false);
+      seite.zurStadt();
+      await w.laufe(const Duration(seconds: 2));
     });
     // Der frische Steckbrief der Klinkenputzer.
     motiv('gesucht', (w) async {

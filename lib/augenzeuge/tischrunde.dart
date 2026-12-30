@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../alibi/auftritt.dart' show Bedenkzeit;
 import '../alibi/teile.dart' show Tischseite;
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../puppenhaus/knobel_seite.dart' show Sterne;
@@ -180,7 +181,7 @@ class TischrundeState extends State<Tischrunde> {
         ],
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: breit ? 60 : 28, horizontal: 4),
-          child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 560), child: Vorgabezettel(v.vorgaben[_vorgabe], gross: true))),
+          child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 560), child: Durchsage(zeilen: [('schaffner', v.vorgaben[_vorgabe])], child: Vorgabezettel(v.vorgaben[_vorgabe], gross: true)))),
         ),
       ),
       _Stelle.bauen => Tischseite(

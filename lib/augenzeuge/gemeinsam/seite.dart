@@ -13,6 +13,7 @@ import '../../app/wartebild.dart';
 import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
 import '../../kabinett/siegerehrung.dart';
+import '../../klang/durchsage.dart';
 import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
@@ -381,7 +382,10 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with Inhaltholer<Zeu
             children: [
               Entwicklung(r.ziel, stand: _foto, breite: breit ? 280 : 200, zeile: l.zeuge_echt, dreh: -0.012),
               const SizedBox(height: MMass.s12),
-              Text('${l.zeuge_gesucht}: $grund', textAlign: TextAlign.center, style: text.copyWith(color: f.akzentHell)),
+              Durchsage(
+                zeilen: [('schaffner', '${l.zeuge_gesucht}: $grund')],
+                child: Text('${l.zeuge_gesucht}: $grund', textAlign: TextAlign.center, style: text.copyWith(color: f.akzentHell)),
+              ),
               const SizedBox(height: MMass.s20),
               Wrap(
                 spacing: 14,

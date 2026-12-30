@@ -116,7 +116,9 @@ enum Abzeichen {
   briefpaar(Icons.mail_rounded, Abzeichengruppe.tisch),
   regal(Icons.casino_rounded, Abzeichengruppe.tisch),
   stammplatz(Icons.event_seat_rounded, Abzeichengruppe.tisch),
-  hinterzimmer(Icons.sports_bar_rounded, Abzeichengruppe.tisch);
+  hinterzimmer(Icons.sports_bar_rounded, Abzeichengruppe.tisch),
+  kalenderblatt(Icons.calendar_month_rounded, Abzeichengruppe.stadt),
+  finderlohn(Icons.umbrella_rounded, Abzeichengruppe.stadt);
 
   const Abzeichen(this.zeichen, this.gruppe);
 
@@ -155,6 +157,7 @@ enum Abzeichen {
         hausfriede || briefpaar => Routes.unruh,
         regal => Routes.kasse,
         stammplatz || hinterzimmer => Routes.stammrunde,
+        kalenderblatt || finderlohn => Routes.heute,
         _ => Routes.geschichte,
       };
 
@@ -233,6 +236,8 @@ enum Abzeichen {
         regal => l.abzeichen_regal,
         stammplatz => l.abzeichen_stammplatz,
         hinterzimmer => l.abzeichen_hinterzimmer,
+        kalenderblatt => l.abzeichen_kalenderblatt,
+        finderlohn => l.abzeichen_finderlohn,
       };
 
   String text(L l) => switch (this) {
@@ -310,6 +315,8 @@ enum Abzeichen {
         regal => l.abzeichen_regal_text,
         stammplatz => l.abzeichen_stammplatz_text,
         hinterzimmer => l.abzeichen_hinterzimmer_text,
+        kalenderblatt => l.abzeichen_kalenderblatt_text,
+        finderlohn => l.abzeichen_finderlohn_text,
       };
 }
 
@@ -402,6 +409,8 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.regal => zahl([m.alibi.spiele, m.augenzeuge.spiele, m.bunterabend.abende, m.geruecht.spiele, m.gesucht.spiele, m.maulwurf.spiele, m.unruh.geschafft, m.geschichteGetan(Abzeichen.reihum.tat) ? 1 : 0].where((n) => n > 0).length, 8),
         Abzeichen.stammplatz => zahl(m.stammrunde.runden.length, 10),
         Abzeichen.hinterzimmer => zahl(m.stammrunde.lauf.geschafft.length, 24),
+        Abzeichen.kalenderblatt => zahl(m.kalender.blaetter, 7),
+        Abzeichen.finderlohn => zahl(m.kalender.richtig.length, 24),
         _ => tat(a),
       },
   };

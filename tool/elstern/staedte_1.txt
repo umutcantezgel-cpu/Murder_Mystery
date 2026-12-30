@@ -1,0 +1,833 @@
+# Die Städte der Elstern, Teil eins: Westen und Norden.
+#
+# == kennung | Deutsch | Englisch | Länge Breite | danke auf Landessprache | was man am Himmel der Stadt sieht (lib/elstern/stadtbild.dart)
+# ort <art> | Deutsch | Englisch        drei Stellen, an denen jemand etwas gesehen haben kann (Arten und Öffnungszeiten: Ortsart in netz.dart)
+# beute <fundstück> | Deutsch | Englisch, darunter eine Zeile Deutsch und eine Zeile Englisch: was seitdem fehlt
+# +                                     ein Merkmal der Stadt, vier Zeilen: Reiseführer Deutsch, Englisch, dann der Satz, den jemand auf der Flucht gesagt hat, Deutsch, Englisch
+#
+# Keine Ziffern, keine Gedankenstriche, höchstens fünfundzwanzig Wörter je Satz. Was hier steht, muss stimmen.
+
+== lissabon | Lissabon | Lisbon | -9.14 38.71 | obrigado | huegel tram kuppel fluss palmen
+ort cafe | Café am Rossio | Café on the Rossio
+ort turm | Aufzug in die Oberstadt | Lift to the upper town
+ort hafen | Anleger am Tejo | Jetty on the Tagus
+beute glocke | die Klingel der steilsten Straßenbahn | the bell of the steepest tram
+Seitdem hört man die Bahn nicht mehr kommen, man hört sie nur noch schnaufen.
+Since then nobody hears the tram coming, they only hear it panting.
++
+Die Stadt liegt auf sieben Hügeln, und die gelben Straßenbahnen klettern über fast alle.
+The city sits on seven hills, and its yellow trams climb over most of them.
+Ob so eine gelbe Straßenbahn wirklich um jede Ecke passt?
+Will a yellow tram like that really fit round every corner?
++
+Ein eiserner Aufzug hebt die Leute aus der Unterstadt in die Oberstadt.
+An iron lift carries people from the lower town to the upper town.
+Dort nimmt man den Aufzug, um von einer Straße in die nächste zu kommen.
+Over there you take a lift to get from one street to the next.
++
+Hier mündet der Tejo, und er wird vorher so breit, dass man ihn Strohmeer nennt.
+The Tagus meets the ocean here, after growing so wide that people call it the Sea of Straw.
+Ich fahre an einen Fluss, der so breit ist, dass sie ihn für ein Meer halten.
+I am off to a river so wide that they take it for a sea.
++
+Zum Kaffee gibt es kleine Puddingtörtchen aus Blätterteig, am liebsten noch warm.
+With coffee you get small custard tarts in flaky pastry, best while still warm.
+Für ein warmes Puddingtörtchen fahre ich auch bis ans Ende der Schienen.
+For a warm custard tart I will ride to the very end of the rails.
++
+Abends singen sie den Fado, das sind Lieder über alles, was weggefahren ist.
+In the evening they sing fado, songs about everything that has sailed away.
+Heute Abend will ich Lieder hören, bei denen man Heimweh bekommt, obwohl man zu Hause ist.
+Tonight I want songs that make you homesick even when you are at home.
+
+== porto | Porto | Porto | -8.61 41.15 | obrigado | bogenbruecke huegel fluss spitzturm
+ort markt | Markthalle am Hang | Market hall on the slope
+ort laden | Buchhandlung mit der roten Treppe | Bookshop with the red staircase
+ort hafen | Kai der flachen Boote | Quay of the flat boats
+beute kachel | die letzte blaue Kachel aus der Bahnhofshalle | the last blue tile from the station hall
+Zwanzigtausend sind noch da, aber alle sehen nur die Lücke.
+Twenty thousand are still there, but everyone only sees the gap.
++
+Die Bahnhofshalle ist rundum mit blau bemalten Kacheln verkleidet, sie erzählen ganze Geschichten.
+The station hall is lined with blue painted tiles that tell whole stories.
+Ich steige dort aus, wo man im Bahnhof die Wände lesen kann.
+I will get off where you can read the walls of the station.
++
+Eine eiserne Brücke mit zwei Stockwerken spannt sich in einem Bogen über den Douro.
+An iron bridge with two decks arches over the Douro.
+Die Brücke dort hat zwei Stockwerke, ich nehme das obere.
+The bridge there has two decks, I shall take the upper one.
++
+Hier mündet der Douro in den Atlantik, und morgens steht oft Nebel zwischen den Ufern.
+The Douro meets the Atlantic here, and in the morning fog often stands between its banks.
+Der Fluss dort heißt der Goldene, hat jemand behauptet.
+Someone claimed that the river there is called the golden one.
++
+Eine Buchhandlung hat eine geschwungene rote Treppe, die berühmter ist als manches Buch darin.
+One bookshop has a curving red staircase that is more famous than some of its books.
+Ich kaufe mir ein Buch, aber eigentlich fahre ich wegen der Treppe im Laden.
+I shall buy a book, but really I am going for the staircase in the shop.
++
+Das Land hat von dieser Stadt seinen Namen, dabei heißt sie nur Hafen.
+The whole country took its name from this city, which is simply called harbour.
+Die Stadt heißt einfach Hafen, und das ganze Land heißt nach ihr.
+The city is just called harbour, and the whole country is named after it.
+
+== sevilla | Sevilla | Seville | -5.98 37.39 | gracias | glockenturm palmen rundbau fluss
+ort park | Orangenhof | Court of the orange trees
+ort turm | Giralda ohne Stufen | Giralda without steps
+ort theater | Hinterhof der Tänzer | Dancers' backyard
+beute tuch | das Sonnensegel über der Einkaufsgasse | the sun sail over the shopping lane
+Seitdem hat die Gasse zum ersten Mal Schatten im Sinn und keinen da.
+Ever since, the lane has shade on its mind and none overhead.
++
+Auf den Glockenturm führen keine Stufen, sondern Rampen, damit man hinaufreiten konnte.
+The bell tower has ramps instead of steps, so that people could ride up on horseback.
+Auf den Turm dort kommt man mit dem Pferd, hoffentlich auch mit Gepäck.
+You can take a horse up that tower, so luggage should be fine too.
++
+In den Straßen stehen Bäume voller bitterer Orangen, aus ihnen wird Marmelade.
+The streets are full of bitter orange trees, and the fruit becomes marmalade.
+Orangen mitten auf der Straße, aber bitter, steht in meinem Heft.
+Oranges right there in the street, but bitter, says my notebook.
++
+Im Hochsommer spannen sie Tücher von Dach zu Dach, damit die Gassen Schatten haben.
+In high summer they stretch cloth from roof to roof to shade the lanes.
+Dort bekommt sogar die Straße einen Sonnenschirm.
+Over there even the street gets a parasol.
++
+Von hier kommt der Flamenco, und ein Barbier aus einer Oper hatte hier seinen Laden.
+Flamenco is at home here, and a barber from an opera had his shop in town.
+Ich lasse mir die Haare schneiden, von einem Barbier aus einer Oper.
+I am getting a haircut from a barber out of an opera.
++
+Der Guadalquivir ist bis zur Stadt schiffbar, obwohl das Meer weit weg ist.
+Ships can sail up the Guadalquivir to the city, although the sea is far away.
+Ein Seehafen mitten im Land, das muss ich sehen.
+A seaport in the middle of the land, that I must see.
+
+== madrid | Madrid | Madrid | -3.70 40.42 | gracias | kuppel dach_kante torbogen park
+ort museum | Prado, Saal der Hofdamen | Prado, hall of the ladies in waiting
+ort park | Teich im Retiro | Lake in the Retiro
+ort cafe | Schokoladenstube, immer offen | Chocolate parlour, always open
+beute kissen | die Mittagsruhe, genau zwei Stunden | the siesta, exactly two hours
+Seitdem ist die ganze Stadt wach und sehr schlecht gelaunt.
+Since then the whole city has been awake and in a very bad mood.
++
+Keine Hauptstadt in weitem Umkreis liegt so hoch, der Winter ist kalt und der Himmel weit.
+No capital for a long way around lies so high up, with cold winters and a wide sky.
+Eine Hauptstadt so hoch oben, da packe ich eine Jacke ein.
+A capital that high up, I had better pack a jacket.
++
+Das Wappentier ist ein Bär, der sich an einem Erdbeerbaum aufrichtet.
+The city's emblem is a bear standing up against a strawberry tree.
+Ich treffe jemanden beim Bären, der am Baum nascht.
+I am meeting someone by the bear that is snacking on a tree.
++
+Man taucht hier noch weit nach Mitternacht Spritzgebäck in dicke heiße Schokolade.
+Long after midnight people still dip fried pastry into thick hot chocolate.
+Schokolade, in der der Löffel stehen bleibt, und das nachts um drei!
+Chocolate so thick the spoon stands up, and at three in the morning!
++
+An einem Platz, der Sonnentor heißt, fangen alle Landstraßen des Landes an zu zählen.
+At the square called the Gate of the Sun, all the country's roads begin to count.
+Ich fahre zum Punkt null, dort beginnen alle Landstraßen.
+I am going to point zero, where all the roads begin.
++
+Im Prado hängt ein Bild, auf dem der Maler sich selbst beim Malen gemalt hat.
+In the Prado hangs a picture in which the painter painted himself painting.
+Ich will das Bild sehen, aus dem der Maler einen anschaut.
+I want to see the picture where the painter looks back at you.
+
+== barcelona | Barcelona | Barcelona | 2.17 41.39 | gracias | tuermchen palmen meer huegel
+ort park | Park der bunten Echse | Park of the colourful lizard
+ort markt | Markt an der Rambla | Market on the Rambla
+ort hafen | Mole unter der Seilbahn | Pier beneath the cable car
+beute bank | eine Bank, auf der man in Wellen sitzt | a bench on which you sit in waves
+Seitdem stehen im Park die Leute und schauen auf ihre Füße.
+Since then people in the park have been standing about looking at their feet.
++
+An einer Kirche wird hier schon so lange gebaut, dass Enkel das Gerüst ihrer Großväter kennen.
+One church here has been under construction so long that grandchildren know their grandfathers' scaffolding.
+Ich schaue nach, ob die Kirche inzwischen fertig ist.
+I am going to check whether that church is finished yet.
++
+Im Park auf dem Hügel windet sich eine Bank aus lauter bunten Scherben.
+In the park on the hill a bench of bright broken tiles winds along.
+Ich setze mich auf eine Bank aus lauter Scherben, die ist bequem, sagen sie.
+I shall sit on a bench made of broken pieces, they say it is comfortable.
++
+Die Rambla führt unter Platanen vom großen Platz bis hinunter zum Hafen.
+The Rambla runs beneath plane trees from the big square down to the harbour.
+Unter den Platanen immer bergab, dann steht man am Meer.
+Downhill under the plane trees all the way, and you are standing by the sea.
++
+An einem Tag im Frühling schenken sich hier alle Bücher und Rosen.
+On one day in spring everybody here gives each other books and roses.
+Dort tauschen sie Rosen gegen Bücher, ich habe beides nicht dabei.
+They swap roses for books there, and I have brought neither.
++
+An Festtagen bauen sie hier Türme aus Menschen, und ganz nach oben klettert ein Kind.
+On feast days they build towers out of people, and a child climbs to the very top.
+Die bauen dort Türme aus Leuten, ich bleibe lieber unten.
+They build towers out of people there, I would rather stay at the bottom.
+
+== bordeaux | Bordeaux | Bordeaux | -0.58 44.84 | merci | glockenturm torbogen fluss giebel_glatt
+ort laden | Konditorei mit den kleinen Kupferformen | Pastry shop with the little copper moulds
+ort hafen | Kai am Halbmond | Quay on the crescent
+ort theater | Großes Theater, Säulengang | Grand Theatre, colonnade
+beute thermometer | ein Thermometer, das nur angenehmes Wetter zeigt | a thermometer that only shows pleasant weather
+Seitdem ist es am Kai mal zu warm und mal zu kalt, wie überall.
+Since then the quay has been too warm or too cold, like everywhere else.
++
+Der Hafen liegt in einer Flussbiegung, deshalb heißt er Hafen des Mondes.
+The harbour lies in a bend of the river, so it is called the Port of the Moon.
+Der Hafen dort heißt nach dem Mond, weil der Fluss so krumm ist.
+The harbour there is named after the moon because the river is so bent.
++
+Die Bäcker machen kleine dunkle Kuchen in Kupferformen, außen knusprig und innen weich.
+Bakers make small dark cakes in copper moulds, crisp outside and soft inside.
+Kleine Kuchen, außen fast schwarz und innen weich, die gibt es nur dort.
+Little cakes, nearly black outside and soft inside, you only get them there.
++
+Die Garonne ist hier braun vom Lehm, und die Flut drückt sie manchmal rückwärts.
+The Garonne is brown with clay here, and the tide sometimes pushes it backwards.
+Der Fluss fließt dort manchmal rückwärts, das passt zu mir.
+The river sometimes flows backwards there, that suits me.
++
+Eine alte Steinbrücke hat siebzehn Bögen, so viele wie der Name ihres Bauherrn Buchstaben.
+An old stone bridge has seventeen arches, one for each letter in its builder's name.
+Siebzehn Bögen hat die Brücke, ich habe es mir auf den Ärmel geschrieben.
+Seventeen arches, that bridge has, I wrote it on my sleeve.
++
+Westlich der Stadt wandert die höchste Düne weit und breit langsam in den Wald.
+West of the city the highest dune for miles is slowly walking into the forest.
+In der Nähe verschluckt eine Düne einen ganzen Wald, ganz langsam.
+Nearby a dune is swallowing a whole forest, very slowly.
+
+== paris | Paris | Paris | 2.35 48.86 | merci | eisenturm kuppel fluss bogenbruecke
+ort cafe | Café an der Ecke, Tisch zur Straße | Corner café, table facing the street
+ort turm | Treppen von Montmartre | Steps of Montmartre
+ort laden | Bücherkisten an der Seine | Book boxes on the Seine
+beute lippenstift | der Abschiedskuss von Gleis sieben | the farewell kiss from platform seven
+Seitdem winken dort alle nur noch, und die Züge fahren viel zu pünktlich.
+Since then everyone just waves, and the trains leave far too punctually.
++
+Ein Turm aus Eisen sollte nach zwanzig Jahren wieder weg, dann hat sich die Stadt an ihn gewöhnt.
+An iron tower was meant to go after twenty years, but the city got used to it.
+Der Turm sollte längst wieder abgebaut sein, ich beeile mich lieber.
+That tower was meant to be taken down long ago, I had better hurry.
++
+An den Ufern der Seine verkaufen Händler alte Bücher aus grünen Kisten.
+On the banks of the Seine, dealers sell old books from green boxes.
+Ich suche ein altes Buch, am Fluss, in einer grünen Kiste.
+I am looking for an old book, by the river, in a green box.
++
+Unter der Stadt liegt eine zweite aus alten Steinbrüchen, Gänge und noch mehr Gänge.
+Beneath the city lies a second one made of old quarries, tunnel after tunnel.
+Die halbe Stadt ist unten hohl, da kann man sich gut verlaufen.
+Half the city is hollow underneath, a fine place to get lost.
++
+Auf dem höchsten Hügel stehen eine weiße Kirche, ein Weinberg und sehr viele Staffeleien.
+On the highest hill stand a white church, a vineyard and a great many easels.
+Ich lasse mich malen, auf dem Hügel mit der weißen Kirche.
+I am having my portrait painted, on the hill with the white church.
++
+In einem ehemaligen Schloss lächelt eine Dame, und niemand weiß genau warum.
+In a former palace a lady is smiling, and nobody knows exactly why.
+Ich besuche eine Dame, die lächelt seit Jahrhunderten über denselben Witz.
+I am visiting a lady who has been smiling at the same joke for centuries.
+
+== marseille | Marseille | Marseille | 5.37 43.30 | merci | huegel glockenturm meer palmen
+ort hafen | Alter Hafen, Fischstand | Old Port, fish stall
+ort laden | Seifenladen | Soap shop
+ort turm | Kirche mit der goldenen Figur | Church with the golden figure
+beute trichter | das Nebelhorn vom Alten Hafen | the foghorn from the Old Port
+Seitdem rufen die Fischer selbst in den Nebel, und der Nebel ruft zurück.
+Since then the fishermen shout into the fog themselves, and the fog shouts back.
++
+Seeleute aus Griechenland haben den Hafen gegründet, er ist der älteste im ganzen Land.
+Greek sailors founded the harbour, and it is the oldest in the whole country.
+Der älteste Hafen im Land, und immer noch Fisch auf dem Tisch.
+The oldest harbour in the country, and still fish on the table.
++
+Hier wird Seife aus Olivenöl gekocht und in schweren Würfeln verkauft.
+Soap is boiled from olive oil here and sold in heavy cubes.
+Ich brauche einen Würfel Seife, so groß wie ein Pflasterstein.
+I need a cube of soap as big as a paving stone.
++
+Auf einer Felseninsel vor der Küste steht eine Burg, aus der ein Graf im Roman entkommt.
+On a rocky island off the coast stands a castle from which a count escapes in a novel.
+Vor der Küste liegt die Insel, von der im Roman ein Graf entkommen ist.
+Off the coast lies the island a count escaped from in a novel.
++
+Der Mistral fegt die Wolken weg, danach ist der Himmel blau und der Hut verschwunden.
+The mistral sweeps the clouds away, and then the sky is blue and your hat is gone.
+Ich halte meinen Kopf fest, dort weht der Mistral.
+I am holding on to my head, the mistral blows there.
++
+In die Fischsuppe kommt alles, was am Morgen nicht verkauft wurde, und sie ist berühmt.
+Whatever is not sold in the morning goes into the fish soup, and the soup is famous.
+Suppe aus allem, was die Fischer nicht losgeworden sind, zweimal bitte.
+Soup made of everything the fishermen could not sell, two bowls please.
+
+== london | London | London | -0.13 51.51 | thank you | uhrturm bruecke_tuerme fluss kuppel
+ort cafe | Teestube am Bahnhof | Tea room by the station
+ort museum | Museum mit dem blauen Wal | Museum with the blue whale
+ort park | Park, Ecke der Redner | Park, speakers' corner
+beute ladenschild | das Schild mit dem Wort Vorsicht | the sign with the word mind
+Seitdem fallen alle in den Spalt und entschuldigen sich bei ihm.
+Since then everyone falls into the gap and apologises to it.
++
+Hier fuhr die erste Bahn unter der Erde, am Anfang noch mit Dampf.
+The first underground railway ran here, in the beginning still with steam.
+Ich fahre mit dem ältesten Zug, der freiwillig unter der Erde bleibt.
+I am taking the oldest train that stays underground by choice.
++
+In der alten Festung am Fluss wohnen Raben, und ohne sie, heißt es, fällt das Reich.
+Ravens live in the old fortress by the river, and without them, they say, the realm will fall.
+Die Raben dort haben einen eigenen Pfleger, so etwas fehlt uns noch.
+The ravens there have their own keeper, we could do with one of those.
++
+Durch einen Park läuft eine gedachte Linie, an der die Zeit für die ganze Welt anfängt.
+Through one park runs an imaginary line where the time for the whole world begins.
+Ich stelle meine Uhr dort, wo die Zeit anfängt.
+I shall set my watch at the place where time begins.
++
+Wer an der Haltestelle steht, steht in der Schlange, auch wenn er allein ist.
+Anyone at a bus stop is standing in a queue, even when they are alone.
+Dort stellt man sich an, auch wenn niemand vor einem steht.
+Over there you queue up even when nobody is ahead of you.
++
+Eine Brücke klappt in der Mitte hoch, wenn auf der Themse ein hohes Schiff kommt.
+One bridge folds up in the middle when a tall ship comes along the Thames.
+Wenn ein Schiff kommt, macht die Brücke dort Männchen.
+When a ship comes by, the bridge over there sits up and begs.
+
+== edinburgh | Edinburgh | Edinburgh | -3.19 55.95 | thank you | burgfels spitzturm giebel_glatt berge
+ort turm | Burg auf dem Vulkan | Castle on the volcano
+ort laden | Tuchhandlung mit allen Karos | Cloth shop with every tartan
+ort cafe | Haferkeksstube in der Gasse | Oatcake parlour in the close
+beute uhr | die drei Minuten, die die Hoteluhr vorgeht | the three minutes the hotel clock runs fast
+Seitdem geht die Uhr richtig, und alle verpassen ihren Zug.
+Since then the clock has been right, and everybody misses their train.
++
+Die Uhr am großen Hotel geht mit Absicht drei Minuten vor, damit niemand den Zug verpasst.
+The clock on the big hotel runs three minutes fast on purpose, so nobody misses a train.
+Dort gehen die Uhren vor, damit man den Zug erwischt, sehr rücksichtsvoll.
+The clocks run fast there so that you catch your train, most considerate.
++
+Die Burg steht auf dem Rest eines Vulkans, der seit sehr langer Zeit schläft.
+The castle stands on what is left of a volcano that has been asleep for ages.
+Eine Burg auf einem Vulkan, hoffentlich schläft er noch.
+A castle on a volcano, I do hope it is still asleep.
++
+Jeden Tag um eins schießt eine Kanone, und alle in der Straße tun, als wäre nichts.
+Every day at one a cannon fires, and everyone in the street pretends nothing happened.
+Um eins knallt es dort, und niemand zuckt, nur die Besucher.
+There is a bang at one o'clock, and nobody flinches except visitors.
++
+Der Bahnhof ist nach einem Roman benannt, und sein Dichter hat ein Denkmal wie ein Kirchturm.
+The station is named after a novel, and its author has a monument like a church spire.
+Mein Bahnhof heißt nach einem Roman, ich habe ihn nicht gelesen.
+My station is named after a novel, which I have not read.
++
+Vor einem Friedhof steht ein kleiner Hund aus Bronze, der seinem Herrn treu geblieben ist.
+By a churchyard stands a little bronze dog that stayed faithful to its master.
+Ich besuche einen kleinen Hund aus Bronze, der hat lange gewartet.
+I am visiting a little bronze dog, he waited a long time.
+
+== dublin | Dublin | Dublin | -6.26 53.35 | go raibh maith agat | giebel_glatt fluss bogenbruecke glockenturm
+ort museum | Bibliothek mit dem alten Buch | Library with the old book
+ort cafe | Stube mit der Harfe | Parlour with the harp
+ort laden | Haustür in Gelb | Front door in yellow
+beute klinke | die Türklinke der gelbsten Haustür | the handle of the yellowest front door
+Seitdem steht die Tür offen, und die Nachbarn kommen nicht mehr nach Hause.
+Since then the door has stood open, and the neighbours never go home.
++
+Die Haustüren sind rot, gelb, blau und grün, und keine Nachbarin hat die gleiche Farbe.
+The front doors are red, yellow, blue and green, and no two neighbours match.
+Ich klopfe an die gelbe Tür zwischen der roten und der blauen.
+I shall knock at the yellow door between the red one and the blue one.
++
+In einer Bibliothek liegt ein Buch, das Mönche vor über tausend Jahren bunt ausgemalt haben.
+In a library lies a book that monks painted in bright colours over a thousand years ago.
+Von dem Buch dort blättern sie jeden Tag nur eine Seite um.
+They only ever turn one page of that book at a time.
++
+Eine Harfe ist das Zeichen des Landes, man findet sie auf Münzen und über Türen.
+A harp is the sign of the country, you find it on coins and above doors.
+Im Wappen haben sie dort eine Harfe, das nenne ich friedlich.
+They have a harp in their coat of arms there, I call that peaceful.
++
+Über den Liffey führt eine schmale weiße Brücke, für die man früher einen halben Penny zahlte.
+A narrow white bridge crosses the Liffey, and people once paid a halfpenny to use it.
+Die Brücke kostete einen halben Penny, für mich ist das genau richtig.
+The bridge used to cost a halfpenny, exactly my price range.
++
+Alle Straßenschilder tragen zwei Sprachen, und die obere spricht kaum ein Besucher richtig aus.
+All street signs carry two languages, and hardly any visitor can pronounce the upper one.
+Auf jedem Straßenschild stehen zwei Sprachen, und die Insel ist grün.
+Every street sign there has two languages, and the island is green.
+
+== bruessel | Brüssel | Brussels | 4.35 50.85 | merci und dank je | giebel spitzturm kuppel
+ort markt | Großer Platz, goldene Häuser | Grand Square, golden houses
+ort laden | Pralinenladen | Chocolate shop
+ort theater | Marionettenkeller | Puppet cellar
+beute broetchentuete | der Waffelduft vom Südbahnhof | the smell of waffles from the south station
+Seitdem riecht es dort nach Bahnhof, und niemand kommt mehr zu früh.
+Since then it has smelled of station there, and nobody arrives early any more.
++
+Ein kleiner Junge aus Bronze pinkelt in einen Brunnen und besitzt Hunderte von Anzügen.
+A little bronze boy pees into a fountain and owns hundreds of suits.
+Der Kleine am Brunnen hat mehr Anzüge als wir alle zusammen.
+The little fellow at the fountain has more suits than all of us put together.
++
+Auf den großen Platz schauen Zunfthäuser mit goldenen Giebeln, eins schmaler als das andere.
+Guildhalls with golden gables look onto the big square, each narrower than the next.
+Ein Platz mit so viel Gold an den Häusern, da schaut niemand auf mein Gepäck.
+A square with so much gold on its houses, nobody will look at my luggage.
++
+Pommes frites isst man hier aus der Tüte, und die Einheimischen sagen, sie hätten sie erfunden.
+People eat chips from a paper cone here, and the locals say they invented them.
+Ich hole mir Pommes, bei den Leuten, die sagen, sie waren es zuerst.
+I am getting chips from the people who say they were first.
++
+Alles steht hier in zwei Sprachen, sogar die Straßen haben zwei Namen.
+Everything is written in two languages here, even the streets have two names.
+Jede Straße dort hat zwei Namen, das kenne ich von mir selbst.
+Every street there has two names, just like me.
++
+Die Pralinen kommen aus dieser Stadt, ein Apotheker soll sie sich ausgedacht haben.
+Filled chocolates come from this city, a chemist is said to have thought them up.
+Schokolade aus der Apotheke, dort haben sie die gefüllten erfunden.
+Chocolate from the chemist, that is where they invented the filled ones.
+
+== amsterdam | Amsterdam | Amsterdam | 4.90 52.37 | dank je wel | giebel kanal windmuehle
+ort hafen | Hausboot mit Geranien | Houseboat with geraniums
+ort markt | Schwimmender Blumenmarkt | Floating flower market
+ort museum | Saal der großen Nachtwache | Hall of the great night watch
+beute kette | ein Fahrradständer samt Fahrrädern | a bicycle rack with all its bicycles
+Neunhundert Leute sind zu Fuß nach Hause gegangen und haben ihre Nachbarn kennengelernt.
+Nine hundred people walked home and got to know their neighbours.
++
+Die Häuser stehen auf Pfählen, und viele lehnen sich ein wenig an den Nachbarn.
+The houses stand on wooden piles, and many lean a little on their neighbours.
+Dort lehnen sich die Häuser aneinander, wie wir nach der Nachtschicht.
+The houses lean on each other there, like us after the night shift.
++
+Mehr als hundert Grachten teilen die Stadt in lauter kleine Inseln.
+More than a hundred canals divide the city into small islands.
+Wasser vor der Tür, Wasser hinter der Tür, ich nehme Gummistiefel mit.
+Water at the front door, water at the back door, I am taking wellingtons.
++
+Am Giebel jedes Hauses steckt ein Haken, denn durch das Treppenhaus passt kein Schrank.
+Every gable has a hook, because no wardrobe fits up the stairs.
+Möbel kommen dort durchs Fenster, das macht mir die Arbeit leicht.
+Furniture goes in through the window there, which makes my work easy.
++
+Es gibt mehr Fahrräder als Menschen, und jedes Jahr fischt man Tausende aus dem Wasser.
+There are more bicycles than people, and every year thousands are fished out of the water.
+Die angeln dort Fahrräder, im Ernst.
+They go fishing for bicycles there, honestly.
++
+Auf einem Markt schwimmen die Blumenstände auf Booten, im Frühling sind es vor allem Tulpen.
+At one market the flower stalls float on boats, with tulips above all in spring.
+Tulpen vom Boot, das bringt man seiner Tante doch gern mit.
+Tulips straight from the boat, a nice thing to bring one's aunt.
+
+== koeln | Köln | Cologne | 6.96 50.94 | danke | doppelspitze bruecke_bogen fluss
+ort turm | Dom, Treppe zum Glockenstuhl | Cathedral, stairs to the belfry
+ort laden | Duftwasserladen mit der Hausnummer | Scented water shop with the house number
+ort theater | Puppentheater in der Altstadt | Puppet theatre in the old town
+beute lautsprecher | das Echo aus der Bahnhofshalle | the echo from the station hall
+Seitdem sagt die Halle jeden Satz nur noch einmal, und niemand versteht ihn.
+Since then the hall says every sentence only once, and nobody understands it.
++
+Der Dom steht gleich neben dem Bahnhof und hat zwei Türme, an denen Jahrhunderte gebaut wurde.
+The cathedral stands right beside the station and has two towers that took centuries.
+Ich steige aus und stehe direkt vor zwei Türmen, da kann man sich nicht verlaufen.
+I step off the train right in front of two towers, no way to get lost.
++
+Von hier kommt ein Duftwasser, das in der halben Welt nach der Stadt heißt.
+A scented water comes from here that half the world calls after the city.
+Ich brauche neues Duftwasser, und zwar aus der Stadt, nach der es heißt.
+I need new scented water, from the city it is named after.
++
+In den tollen Tagen vor der Fastenzeit regnet es hier Bonbons von den Wagen.
+In the mad days before Lent it rains sweets from the floats here.
+Dort regnet es im Winter Bonbons, ich nehme den Schirm verkehrt herum.
+It rains sweets there in winter, I hold my umbrella upside down.
++
+Früher machten kleine Hausgeister nachts die ganze Arbeit, bis jemand neugierig wurde.
+Little house spirits used to do all the work at night, until somebody got curious.
+Nachts haben dort früher Zwerge gearbeitet, leider hat jemand Erbsen gestreut.
+Little folk used to do the night work there, sadly someone scattered peas.
++
+Über den Rhein führt eine Eisenbahnbrücke, auf der sich die Züge direkt auf den Dom zubewegen.
+A railway bridge crosses the Rhine, and the trains head straight for the cathedral.
+Der Zug fährt über den Rhein und dann beinahe in eine Kirche.
+The train crosses the Rhine and then nearly drives into a church.
+
+== hamburg | Hamburg | Hamburg | 9.99 53.55 | danke | kran speicher meer spitzturm
+ort hafen | Landungsbrücken | Landing stages
+ort markt | Fischmarkt vor Sonnenaufgang | Fish market before sunrise
+ort laden | Teekontor in der Speicherstadt | Tea merchant in the warehouse district
+beute windmaschine | die steife Brise von den Landungsbrücken | the stiff breeze from the landing stages
+Seitdem hängen die Fahnen herunter, und die Leute reden aus Versehen miteinander.
+Since then the flags have hung limp, and people talk to each other by accident.
++
+Der Hafen liegt an der Elbe und weit weg vom Meer, trotzdem schreien hier Möwen.
+The harbour lies on the Elbe far from the sea, and still the gulls cry here.
+Ein Hafen ohne Meer, aber mit Möwen, haben sie mir gesagt.
+A harbour without a sea but with gulls, so I was told.
++
+Hier stehen Lagerhäuser aus rotem Backstein auf Eichenpfählen, es riecht nach Kaffee und Tee.
+Red brick warehouses stand on oak piles here, and the air smells of coffee and tea.
+Rote Speicher auf Holzbeinen, und in jedem riecht es nach Tee.
+Red warehouses on wooden legs, and every one smells of tea.
++
+Sonntags früh verkaufen Marktschreier Aale und Bananen, lauter als jeder Zug.
+Early on Sunday, hawkers sell eels and bananas, louder than any train.
+Dort schreit einen am Sonntag jemand mit einem Aal in der Hand an.
+On Sundays someone holding an eel will shout at you there.
++
+Die Stadt hat mehr Brücken als Venedig, darauf weist sie gern hin.
+The city has more bridges than Venice and likes to mention it.
+Mehr Brücken als Venedig, das erzählen sie einem dort sofort.
+More bridges than Venice, they tell you that straight away.
++
+Zum Frühstück gibt es Franzbrötchen, plattgedrückt, mit Zimt und Zucker.
+Breakfast means a flattened pastry with cinnamon and sugar called a Franzbrötchen.
+Ich hole mir so ein plattes Gebäck mit Zimt, das aussieht wie unter den Zug geraten.
+I am getting one of those flat cinnamon pastries that look as if a train ran over them.
+
+== berlin | Berlin | Berlin | 13.40 52.52 | danke | tor kuppel fluss dach_kante
+ort museum | Insel mit fünf Museen | Island with five museums
+ort park | Tiergarten, Parkbank | Tiergarten, park bench
+ort laden | Bude mit Buletten | Stall with meatballs
+beute holzgesicht | die schlechte Laune von Schalter vier | the bad mood from counter four
+Seitdem ist Schalter vier freundlich, und die Reisenden fragen nach dem Haken.
+Since then counter four has been friendly, and travellers ask where the catch is.
++
+Durch ein Tor mit einer Kutsche obendrauf wollten schon viele, jetzt steht es einfach offen.
+Many have wanted to pass through the gate with a chariot on top, now it simply stands open.
+Oben auf dem Tor stehen vier Pferde, ich gehe unten durch.
+There are four horses on top of the gate, I shall walk underneath.
++
+Mitten im Fluss liegt eine Insel, auf der fast nur Museen stehen.
+In the middle of the river lies an island with hardly anything but museums on it.
+Eine Insel voller Museen, da fällt ein Koffer mehr nicht auf.
+An island full of museums, one more suitcase will not be noticed.
++
+Das Wappentier ist ein Bär, und ein gefülltes Gebäck heißt überall sonst nach der Stadt.
+The city's animal is a bear, and a jam doughnut is named after the city everywhere else.
+Das Gebäck heißt überall nach der Stadt, nur dort selbst heißt es anders.
+The doughnut is named after the city everywhere, except in the city itself.
++
+Wer hier freundlich angeknurrt wird, ist willkommen, das nennt man Schnauze mit Herz.
+If someone growls at you kindly here, you are welcome, they call it a heart behind the bark.
+Wenn sie einen dort anraunzen, ist das nett gemeint.
+When they bark at you there, they mean it kindly.
++
+Rund um die Stadt liegen so viele Seen, dass man an der Endstation schwimmen gehen kann.
+There are so many lakes around the city that you can go swimming at the last stop.
+Badehose nicht vergessen, an der Endstation ist ein See.
+Remember to pack swimming things, there is a lake at the last stop.
+
+== muenchen | München | Munich | 11.58 48.14 | danke | doppelkuppel berge spitzturm
+ort markt | Viktualienmarkt | Food market in the old town
+ort park | Garten mit dem Holzturm | Garden with the wooden tower
+ort museum | Museum mit der echten Lokomotive | Museum with the real locomotive
+beute blatt | der Schatten unter der großen Kastanie | the shade beneath the big chestnut
+Seitdem sitzen alle in der Sonne, werden rot und bleiben länger.
+Since then everyone sits in the sun, turns red and stays longer.
++
+Der Dom hat zwei Türme mit runden grünen Hauben, sie sehen aus wie Pfefferstreuer.
+The cathedral has two towers with round green caps that look like pepper pots.
+Zwei Türme mit grünen Mützen, die sieht man schon vom Zug.
+Two towers with green caps, you can see them from the train.
++
+Am Rathaus tanzen mittags Figuren im Glockenspiel, und unten legen alle den Kopf in den Nacken.
+At noon figures dance in the town hall's chimes, and everyone below tips their head back.
+Um elf schauen dort alle nach oben, da kann man unten gut arbeiten.
+At eleven everybody there looks up, a good time to work down below.
++
+Wenn der Föhn weht, sieht man die Alpen, und alle haben Kopfweh.
+When the warm wind blows you can see the Alps, and everybody has a headache.
+Bei gutem Wind sieht man die Berge, aber man bekommt Kopfschmerzen davon.
+With the right wind you can see the mountains, but it gives you a headache.
++
+Vor Mittag isst man hier weiße Würste mit süßem Senf, später gilt es als ungehörig.
+Before noon people eat white sausages with sweet mustard, any later is frowned upon.
+Ich muss vor zwölf dort sein, danach gibt es keine weiße Wurst mehr.
+I must get there before twelve, after that there is no white sausage.
++
+Auf der Isar treiben Flöße mit Musik, und im Park reiten Leute auf einer stehenden Welle.
+Rafts with music drift down the Isar, and in the park people ride a standing wave.
+Mitten im Park steht eine Welle, die nie irgendwo ankommt.
+In the middle of the park there is a wave that never arrives anywhere.
+
+== zuerich | Zürich | Zurich | 8.54 47.38 | merci vielmal | doppelturm berge see
+ort laden | Uhrmacher in der Bahnhofstraße | Watchmaker in Station Street
+ort hafen | Dampfersteg am See | Steamer pier on the lake
+ort amt | Fundbüro, sehr ordentlich | Lost property office, very tidy
+beute armbanduhr | die Pünktlichkeit, die ganze | punctuality, all of it
+Der Vorsteher sagt, er merke fast nichts, nur dass er seit gestern weint.
+The stationmaster says he hardly notices, except that he has been crying since yesterday.
++
+Am See entlang fahren Raddampfer, und an klaren Tagen stehen die Alpen dahinter Schlange.
+Paddle steamers run along the lake, and on clear days the Alps queue up behind it.
+Ein See vor der Stadt, Berge hinter dem See, sehr aufgeräumt.
+A lake in front of the city, mountains behind the lake, all very tidy.
++
+Ein Kirchturm hat eines der größten Zifferblätter überhaupt, größer als bei der Schwester in London.
+One church tower has one of the largest clock faces anywhere, bigger than its sister in London.
+Dort hat ein Kirchturm eine Uhr, die man vom anderen Ufer lesen kann.
+A church tower there has a clock you can read from the far shore.
++
+Zum Frühstück rührt man hier geriebenen Apfel und Haferflocken zusammen, ein Arzt hat es erfunden.
+For breakfast they stir grated apple into oats, a doctor invented it.
+Haferflocken mit Apfel, von einem Arzt erfunden, das esse ich dort auch.
+Oats with apple, invented by a doctor, that is what I shall eat there.
++
+Im Frühling verbrennen sie einen Schneemann aus Watte, und je schneller sein Kopf knallt, desto schöner der Sommer.
+In spring they burn a cotton wool snowman, and the faster his head bangs, the finer the summer.
+Die lassen dort im Frühling einen Schneemann platzen, wegen des Wetters.
+They blow up a snowman there every spring, because of the weather.
++
+Das Trinkwasser läuft aus über tausend Brunnen, und man darf aus jedem trinken.
+Drinking water runs from more than a thousand fountains, and you may drink from each one.
+Mehr als tausend Brunnen, und aus jedem darf man trinken.
+More than a thousand fountains, and you may drink from every one.
+
+== kopenhagen | Kopenhagen | Copenhagen | 12.57 55.68 | tak | drehturm giebel kanal windmuehle
+ort hafen | Bunte Häuser am neuen Hafen | Coloured houses by the new harbour
+ort park | Vergnügungspark mit Laternen | Pleasure garden with lanterns
+ort turm | Runder Turm ohne Treppe | Round tower without stairs
+beute zinnsoldat | der Zinnsoldat, der das Fundbüro bewacht | the tin soldier who guards the lost property office
+Er stand auf einem Bein, deshalb hat ihn erst niemand vermisst.
+He stood on one leg, which is why nobody missed him at first.
++
+Am Wasser sitzt eine kleine Meerjungfrau auf einem Stein, und alle sind überrascht, wie klein sie ist.
+A little mermaid sits on a stone by the water, and everyone is surprised how little she is.
+Ich besuche eine Dame mit Fischschwanz, sie soll kleiner sein, als man denkt.
+I am visiting a lady with a fish tail, they say she is smaller than you think.
++
+Die Turmspitze der alten Börse ist aus vier Drachen gedreht, deren Schwänze sich umeinander winden.
+The spire of the old exchange is twisted from four dragons whose tails wind round each other.
+Auf einem Dach dort haben sich vier Drachen verknotet.
+On one roof there, four dragons have tied themselves in a knot.
++
+Der Märchendichter mit dem hässlichen Entlein hat hier gewohnt, gleich am bunten Hafen.
+The storyteller of the ugly duckling lived here, right by the colourful harbour.
+Dort hat einer gewohnt, der Entlein, Erbsen und Zinnsoldaten berühmt gemacht hat.
+Someone lived there who made ducklings, peas and tin soldiers famous.
++
+Mitten in der Stadt liegt ein Vergnügungspark mit Pantomime und Tausenden von Laternen.
+In the middle of the city lies a pleasure garden with pantomime and thousands of lanterns.
+Achterbahn neben dem Bahnhof, das nenne ich eine gute Verbindung.
+A roller coaster beside the station, now that is what I call a good connection.
++
+Belegte Brote bestellt man hier mit dem Bleistift auf einer sehr langen Liste.
+Open sandwiches are ordered here by pencil on a very long list.
+Ich will ein Butterbrot, das man mit Messer und Gabel essen muss.
+I want a sandwich you have to eat with a knife and fork.
+
+== oslo | Oslo | Oslo | 10.75 59.91 | takk | berge kirche_holz meer dach_kante
+ort museum | Halle der alten Schiffe | Hall of the old ships
+ort hafen | Fjordkai | Fjord quay
+ort turm | Sprungschanze über der Stadt | Ski jump above the city
+beute feder | die Stille von Gleis neunzehn | the silence from platform nineteen
+Seitdem hört man dort alles, sogar die Leute, die höflich schweigen.
+Since then you can hear everything there, even people who are politely silent.
++
+Die Stadt liegt am Ende eines langen Fjords, und auf drei Seiten beginnt gleich der Wald.
+The city lies at the end of a long fjord, and on three sides the forest begins at once.
+Am Ende des Fjords links, dahinter ist nur noch Wald.
+At the end of the fjord turn left, beyond that there is only forest.
++
+In einem Museum stehen alte Schiffe, die jemand unter Hügeln ausgegraben hat.
+A museum holds old ships that somebody dug out from beneath mounds.
+Die haben dort Schiffe aus der Erde gegraben, mit Drachenkopf.
+They dug ships out of the ground there, with dragon heads.
++
+In einem Park stehen über zweihundert Figuren eines einzigen Bildhauers, die berühmteste ist wütend und sehr klein.
+One park holds over two hundred figures by a single sculptor, the most famous is angry and very small.
+Ich besuche ein trotziges Kind aus Bronze, es stampft seit Jahren mit dem Fuß.
+I am visiting a sulking bronze child who has been stamping his foot for years.
++
+Man kann mit der Straßenbahn bis zum Skihang fahren, die Skier dürfen mit.
+You can ride the tram all the way to the ski slope, and your skis may come too.
+Dort steigen die Leute mit Skiern in die Straßenbahn.
+People get on the tram there with their skis.
++
+Ein Maler von hier hat einen Schrei gemalt, den man hört, wenn man nur hinsieht.
+A painter from here painted a scream you can hear just by looking.
+Ich will das Bild sehen, auf dem jemand schreit und man die Ohren zuhält.
+I want to see the picture where someone screams and you cover your ears.
+
+== bergen | Bergen | Bergen | 5.32 60.39 | takk | giebel_holz berge meer regen
+ort markt | Fischmarkt am Hafen | Fish market at the harbour
+ort turm | Standseilbahn, Bergstation | Funicular, top station
+ort laden | Schirmladen, größter im Land | Umbrella shop, biggest in the country
+beute eimer | der Regen vom Dienstag | Tuesday's rain
+Die Leute standen mit offenem Schirm im Trockenen und wussten nicht, wohin mit sich.
+People stood in the dry under open umbrellas and did not know what to do with themselves.
++
+Hier regnet es an mehr als zweihundert Tagen im Jahr, an den anderen wird darüber geredet.
+It rains here on more than two hundred days a year, on the others people talk about it.
+Schirm brauche ich nicht zu kaufen, dort bekommt man ihn vermutlich zur Geburt.
+No need to buy an umbrella, there you probably get one at birth.
++
+Am Hafen stehen bunte Holzhäuser der Hansekaufleute, so schief, dass sie sich gegenseitig halten.
+Colourful wooden houses of the old Hanse merchants line the harbour, so crooked they hold each other up.
+Bunte Holzhäuser, alle schief, und Kaufleute aus Lübeck haben darin gefroren.
+Colourful wooden houses, all crooked, and merchants from Lübeck used to freeze in them.
++
+Sieben Berge stehen um die Stadt, und auf einen fährt eine Bahn am Seil.
+Seven mountains stand around the city, and a railway on a cable climbs one of them.
+Eine Stadt zwischen sieben Bergen, und eine Bahn, die am Seil hängt.
+A city between seven mountains, and a railway hanging on a cable.
++
+Die Bahn hierher fährt über eine Hochebene, auf der auch im Sommer Schnee liegt.
+The railway to this city crosses a high plateau where snow lies even in summer.
+Die Strecke dahin geht durch Schnee, sogar im Sommer.
+The line there runs through snow, even in summer.
++
+Von hier fahren die Postschiffe die Küste hinauf, bis dahin, wo die Sonne nicht untergeht.
+Mail ships leave from here up the coast, to where the sun does not set.
+Dort legen die Postschiffe ab, die immer nach Norden fahren.
+That is where the mail ships leave, always heading north.
+
+== stockholm | Stockholm | Stockholm | 18.07 59.33 | tack | kronturm meer giebel fluss
+ort museum | Halle mit dem versunkenen Schiff | Hall with the sunken ship
+ort park | Freilichtmuseum mit Elchen | Open air museum with elk
+ort cafe | Zimtschneckenstube | Cinnamon bun parlour
+beute sonnenanhaenger | die Mitternachtssonne aus dem Nachtzug | the midnight sun from the night train
+Seitdem ist es im Nachtzug nachts dunkel, und die Leute schlafen ein, bevor sie winken können.
+Since then the night train has been dark at night, and people nod off before they can wave.
++
+Die Stadt liegt auf vierzehn Inseln, dazwischen fährt man mit der Fähre zur Arbeit.
+The city lies on fourteen islands, and people take the ferry to work between them.
+Vierzehn Inseln, und ich habe mir den Knöchel auf der dritten verstaucht, letztes Mal.
+Fourteen islands, and last time I twisted my ankle on the third.
++
+Auf dem Rathausturm glänzen drei goldene Kronen, das Zeichen des Landes.
+Three golden crowns shine on the town hall tower, the sign of the country.
+Drei goldene Kronen auf einem Turm, leider sehr gut festgeschraubt.
+Three golden crowns on a tower, sadly very well screwed on.
++
+Ein Kriegsschiff sank hier auf seiner ersten Fahrt, noch bevor es aus dem Hafen war.
+A warship sank here on its maiden voyage, before it had even left the harbour.
+Dort haben sie ein Schiff gebaut, das nach ein paar Minuten unterging.
+They once built a ship there that sank after a few minutes.
++
+Im Dezember geht ein Mädchen mit Kerzen auf dem Kopf durch die dunklen Straßen und singt.
+In December a girl with candles on her head walks singing through the dark streets.
+Im Dezember tragen sie dort Kerzen auf dem Kopf, wegen der Dunkelheit.
+In December they wear candles on their heads there, because of the dark.
++
+Zum Kaffee gehört eine Zimtschnecke, und die Pause dafür hat einen eigenen Namen.
+Coffee comes with a cinnamon bun, and the break for it has a name of its own.
+Kaffeepause mit Zimtschnecke ist dort eine Pflicht, der ich nachkomme.
+A coffee break with a cinnamon bun is a duty there, and I do my duty.
+
+== helsinki | Helsinki | Helsinki | 24.94 60.17 | kiitos | steinriesen kuppel meer
+ort hafen | Marktplatz am Wasser | Market square by the water
+ort park | Insel mit der alten Festung | Island with the old fortress
+ort laden | Buchhandlung mit den hohen Fenstern | Bookshop with the tall windows
+beute lampe | die runden Laternen der steinernen Riesen | the round lamps of the stone giants
+Seitdem halten die Riesen vor dem Bahnhof nichts und sehen etwas verlegen aus.
+Since then the giants in front of the station have been holding nothing and look a little embarrassed.
++
+Vor dem Bahnhof stehen vier steinerne Riesen mit runden Laternen in den Händen.
+Four stone giants with round lamps in their hands stand outside the station.
+Am Bahnhof halten dort Riesen das Licht, die nehmen es sehr ernst.
+Giants hold the lights at the station there, they take it very seriously.
++
+Im tiefen Winter friert das Meer zu, und Eisbrecher halten den Hafen offen.
+In deep winter the sea freezes over, and icebreakers keep the harbour open.
+Im Winter kann man dort über das Meer spazieren, ich nehme trotzdem die Fähre.
+In winter you can walk across the sea there, I shall take the ferry all the same.
++
+Fast jedes Haus hat eine Sauna, und dort werden die wichtigsten Dinge besprochen.
+Almost every house has a sauna, and that is where the important things are discussed.
+Geschäfte macht man dort in der Sauna, da gibt es keine Taschen zum Durchsuchen.
+Business is done in the sauna there, with no pockets to search.
++
+Über dem Hafen leuchtet ein schneeweißer Dom mit grünen Kuppeln am Ende einer riesigen Treppe.
+Above the harbour gleams a snow white cathedral with green domes, atop an enormous flight of steps.
+Eine weiße Kirche auf einer Treppe, auf der die halbe Stadt sitzen kann.
+A white church on a staircase where half the city can sit.
++
+Die Sprache hier hat fünfzehn Fälle und kein Wort für bitte, aber alle sind höflich.
+The language here has fifteen cases and no word for please, yet everybody is polite.
+Fünfzehn Fälle hat die Sprache dort, ich komme schon mit vieren nicht zurecht.
+The language there has fifteen cases, and I cannot even manage four.
+
+== tallinn | Tallinn | Tallinn | 24.75 59.44 | aitäh | stadtmauer spitzturm meer
+ort turm | Mauerturm mit dem Spitznamen | Wall tower with the nickname
+ort laden | Apotheke am Rathausplatz | Pharmacy on Town Hall Square
+ort hafen | Fährkai | Ferry quay
+beute wetterfahne | der Wetterhahn, der gar kein Hahn ist | the weathercock that is not a cock at all
+Es war ein alter Stadtknecht aus Blech, und seitdem weiß der Wind nicht mehr, woher er kommt.
+It was an old town guard made of tin, and the wind no longer knows where it is coming from.
++
+Auf dem Rathaus dreht sich ein Stadtknecht als Wetterfahne, alle nennen ihn den Alten Thomas.
+A town guard turns as a weathervane on the town hall, and everyone calls him Old Thomas.
+Der alte Mann auf dem Rathaus zeigt dort den Wind an, bei jedem Wetter.
+The old man on the town hall shows the wind there, whatever the weather.
++
+Eine der ältesten Apotheken der Welt steht am Rathausplatz und hat immer noch geöffnet.
+One of the oldest pharmacies in the world stands on the square and is still open.
+Ich brauche Hustensaft, aus einer Apotheke, die älter ist als der Husten.
+I need cough syrup from a pharmacy older than the cough itself.
++
+Um die Altstadt läuft eine Mauer mit vielen Türmen, sie tragen alle rote Zipfelmützen.
+A wall with many towers runs round the old town, and they all wear red pointed hats.
+Lauter Türme mit roten Zipfelmützen, und alle gucken aufs Meer.
+Nothing but towers in red pointed hats, all looking out to sea.
++
+Man schaut über die Bucht und ahnt an klaren Tagen die Nachbarhauptstadt am anderen Ufer.
+You look across the gulf and on clear days can almost make out the neighbouring capital.
+Von dort ist die nächste Hauptstadt nur eine kurze Fahrt mit dem Schiff entfernt.
+From there the next capital is only a short boat ride away.
++
+Zehntausende singen hier gemeinsam auf einer Wiese, alle paar Jahre, und es klingt nach einem einzigen Atem.
+Every few years tens of thousands sing together on a meadow here, and it sounds like one breath.
+Dort steht ein ganzes Land auf der Wiese und singt.
+A whole country stands on a meadow there and sings.
+
+== riga | Riga | Riga | 24.11 56.95 | paldies | spitzturm giebel fluss
+ort markt | Markt in den Luftschiffhallen | Market in the airship hangars
+ort cafe | Café unter der schwarzen Katze | Café beneath the black cat
+ort laden | Bernsteinhändler | Amber dealer
+beute katze | die schwarze Katze vom Dach | the black cat from the roof
+Seitdem dreht sich niemand mehr um, wenn er dort geht, und die Mäuse sehen sich um.
+Since then nobody turns round when walking past, and the mice look about them.
++
+Auf einem Dach macht eine schwarze Katze einen Buckel, sie sollte einst einen Nachbarn beleidigen.
+On one roof a black cat arches its back, once put there to insult a neighbour.
+Auf dem Dach sitzt dort eine Katze, und zwar aus Bosheit.
+A cat sits on the roof there, purely out of spite.
++
+Der große Markt steht in Hallen, die für Luftschiffe gebaut wurden.
+The great market stands in halls that were built for airships.
+Gurken kauft man dort, wo früher Luftschiffe geparkt haben.
+You buy your gherkins there where they used to park airships.
++
+Ganze Straßen sind voller Fassaden mit Masken, Löwen und steinernen Gesichtern, die zuschauen.
+Whole streets are lined with façades of masks, lions and stone faces, all watching.
+Dort gucken einen die Häuser an, lauter Gesichter an der Wand.
+The houses look at you there, nothing but faces on the walls.
++
+An der Mündung der Düna findet man nach Stürmen Bernstein im Sand.
+Near the mouth of the Daugava you can find amber in the sand after a storm.
+Nach dem Sturm sammelt man dort goldene Steine am Strand, ganz ohne Alarm.
+After a storm you pick up golden stones on the beach there, with no alarm at all.
++
+Der erste geschmückte Weihnachtsbaum soll hier gestanden haben, sagen die Leute, und zeigen den Pflasterstein.
+The first decorated Christmas tree is said to have stood here, and people show you the paving stone.
+Angeblich stand dort der allererste Weihnachtsbaum, sie haben sogar die Stelle markiert.
+Supposedly the very first Christmas tree stood there, they even marked the spot.

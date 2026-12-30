@@ -27,6 +27,12 @@ const Map<String, Klangbild> spielKlang = {
   passagiereAmTisch: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_dampfersaal', pausen: true),
   passagiereImSturm: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_dampfersturm', pausen: true),
   passagiereImNebel: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.4, atmosphaere: 'atmo_dampfernebel', pausen: true),
+  // Quer durch Europa: das Dienstzimmer am Bahnhof, die Straßen, der Speisewagen und der Bahnsteig, wenn es ernst wird.
+  '/elstern': Klangbild(musik: 'spiel_elstern', zweispurig: true, pegel: 0.55, atmosphaere: 'atmo_bahnhof', pausen: true, wechsel: ['raetsel_2']),
+  elsternInDerStadt: Klangbild(musik: 'spiel_elstern', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_altstadt', pausen: true, wechsel: ['raetsel_3', 'spiel_zeitung']),
+  elsternImZug: Klangbild(musik: 'spiel_elstern_abteil', pegel: 0.45, atmosphaere: 'atmo_zug', pausen: true),
+  elsternAufDemSchiff: Klangbild(musik: 'spiel_elstern_abteil', pegel: 0.45, atmosphaere: 'atmo_dampfer', pausen: true),
+  elsternAmGleis: Klangbild(musik: 'spiel_elstern', zweispurig: true, pegel: 0.55, spannung: 0.7, atmosphaere: 'atmo_bahnsteig'),
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
   '/hotel': Klangbild(musik: 'spiel_hotel', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   '/kabinett/runde': _wette,
@@ -47,6 +53,10 @@ const Map<String, Klangbild> spielKlang = {
   // Das Hinterzimmer: Ofen, Uhr und Leute, die reden.
   // Erst spielt nur das Radio neben dem Kachelofen, später sitzt die Kapelle mit im Zimmer ([Musikregie.spieldruck]).
   '/stammrunde': Klangbild(musik: 'spiel_stammrunde', zweispurig: true, pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
+  // Morgens an der Bürowand; ein eigenes Stück kommt noch.
+  '/heute': Klangbild(musik: 'spiel_kalender', pegel: 0.42, pausen: true, wechsel: ['spiel_buero'], atmosphaere: 'atmo_buero'),
+  // Der Weg durch den Regen vor dem ersten Kapitel.
+  auftaktImRegen: Klangbild(musik: 'geschichte', pegel: 0.5, atmosphaere: 'atmo_altstadt_regen'),
   '/kasse': Klangbild(musik: 'spiel_kasse', pegel: 0.6, atmosphaere: null),
   // Einlass und Gespräche; sobald der Film läuft, spielt nur noch, wer am Klavier sitzt.
   '/stummfilm': Klangbild(musik: 'spiel_kino', pegel: 0.5, atmosphaere: null),
@@ -57,6 +67,9 @@ const bunteAnsage = 'bunterabend:ansage';
 
 /// Hinter dem Vorhang, wo jemand allein durch das Theater schleicht und am Ende alle reden.
 const bunteKulisse = 'bunterabend:kulisse';
+
+/// Der Auftakt der großen Geschichte: allein im Regen, mit einem Karton im Arm.
+const auftaktImRegen = 'auftakt:regen';
 
 /// Im Haus Unruh, solange die Uhr läuft: ganz leise, denn alle müssen reden. Wie weit die Zeit
 /// drängt, sagt [Musikregie.spieldruck].
@@ -69,6 +82,9 @@ const gesuchtAnDerStirn = 'gesucht:stirn';
 /// „Blinde Passagiere“, abends am Kapitänstisch, je nach Wetter. Die zweite Spur kommt dazu, wenn die Kapitänin kaum
 /// noch Geduld hat ([Musikregie.spieldruck]).
 const passagiereAmTisch = 'passagiere:tisch', passagiereImSturm = 'passagiere:sturm', passagiereImNebel = 'passagiere:nebel';
+
+/// „Die Elstern“: unterwegs in einer Stadt, im Zug, auf dem Schiff und am Gleis, wo es auf Minuten ankommt.
+const elsternInDerStadt = 'elstern:stadt', elsternImZug = 'elstern:zug', elsternAufDemSchiff = 'elstern:schiff', elsternAmGleis = 'elstern:gleis';
 
 const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);

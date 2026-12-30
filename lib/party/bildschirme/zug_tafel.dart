@@ -400,12 +400,15 @@ class NachDemWurf extends StatelessWidget {
   final Wurf? wurf;
   final Widget child;
 
+  /// So lange fallen die Würfel, bis das Ergebnis dasteht.
+  static Duration wann(BuildContext context, Wurf? wurf) =>
+      wurf == null || _geklungen[wurf] == true || MediaQuery.disableAnimationsOf(context) || MediaQuery.accessibleNavigationOf(context) ? Duration.zero : _flug + const Duration(milliseconds: 350);
+
   @override
   Widget build(BuildContext context) {
-    final sofort = wurf == null || _geklungen[wurf!] == true || MediaQuery.disableAnimationsOf(context) || MediaQuery.accessibleNavigationOf(context);
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: sofort ? Duration.zero : _flug + const Duration(milliseconds: 350),
+      duration: wann(context, wurf),
       curve: const Interval(0.72, 1, curve: Curves.easeOutCubic),
       builder: (context, t, kind) => Opacity(
         opacity: t,

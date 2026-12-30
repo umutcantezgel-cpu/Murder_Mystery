@@ -36,10 +36,12 @@ import '../detektei/titelbild.dart';
 import '../geraet/schnellstart.dart';
 import '../geraet/weiter_seite.dart';
 import '../krimidinner/gewoelbe_seite.dart';
+import '../kalender/kalender_seite.dart';
 import '../kasse/kasse_seite.dart';
 import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../klang/spielmusik.dart';
+import '../elstern/elstern_seite.dart';
 import '../passagiere/passagiere_seite.dart';
 import '../peilwagen/jagd_haus.dart';
 import '../peilwagen/jagd_runde.dart';
@@ -110,6 +112,9 @@ abstract final class Routes {
   /// Alter Hub der klassischen Fälle (nur `?screen=hub`).
   static const klassik = '/hub';
 
+  /// Der Abreißkalender: drei Aufgaben am Tag, auf der Rückseite ein Fundstück.
+  static const heute = '/heute';
+
   /// Die Abendkasse: Leute, Zeit und Laune sagen, drei Spiele zur Auswahl bekommen.
   static const kasse = '/kasse';
 
@@ -168,6 +173,7 @@ abstract final class Routes {
   static const geruechtTreffen = '/gemeinsam?ziel=${RundenKapitel.geruecht}';
   static const gesucht = '/gesucht';
   static const passagiere = '/passagiere';
+  static const elstern = '/elstern';
   static const hotel = '/hotel';
   static const hotelRunde = '/hotel?runde=1';
   static const unruh = '/unruh';
@@ -294,7 +300,7 @@ CustomTransitionPage<void> _fade(BuildContext context, GoRouterState state, Widg
 /// Wie viele heute mitspielen, wenn es an der Abendkasse schon jemand gesagt hat (`?leute=5`).
 int? _leute(GoRouterState s) => int.tryParse(s.uri.queryParameters['leute'] ?? '');
 
-String _woher(GoRouterState s) => switch (s.uri.queryParameters['aus']) { 'geschichte' => Routes.geschichte, 'zeitung' => Routes.zeitung, _ => Routes.detektei };
+String _woher(GoRouterState s) => switch (s.uri.queryParameters['aus']) { 'geschichte' => Routes.geschichte, 'zeitung' => Routes.zeitung, 'heute' => Routes.heute, _ => Routes.detektei };
 
 Widget _zurueckNach(String ziel, Widget seite) => Builder(
   builder: (context) => PopScope(
@@ -342,6 +348,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     ),
     GoRoute(path: Routes.buero, pageBuilder: (c, s) => _fade(c, s, const BueroSeite())),
     GoRoute(path: Routes.altstadt, pageBuilder: (c, s) => _fade(c, s, const AltstadtSeite())),
+    GoRoute(path: Routes.heute, pageBuilder: (c, s) => _fade(c, s, const KalenderSeite(zurueck: Routes.detektei))),
     GoRoute(path: Routes.kasse, pageBuilder: (c, s) => _fade(c, s, const KasseSeite(zurueck: Routes.detektei))),
     GoRoute(path: Routes.puppenrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, const PuppenrundeSeite()))),
     GoRoute(
@@ -405,6 +412,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
         return _fade(c, s, PassagiereSeite(key: ValueKey(tag), zurueck: _woher(s), tag: tag == null ? null : (Nachtkalender.lies(tag) ?? Nachtkalender.heute)));
       },
     ),
+    GoRoute(
+      path: Routes.elstern,
+      pageBuilder: (c, s) {
+        final tag = s.uri.queryParameters['tag'], los = s.uri.queryParameters['los'];
+        return _fade(c, s, ElsternSeite(key: ValueKey('$tag $los'), zurueck: _woher(s), tag: tag == null ? null : (Nachtkalender.lies(tag) ?? Nachtkalender.heute), los: ElsternSeite.lies(los)));
+      },
+    ),
     GoRoute(path: Routes.hotel, pageBuilder: (c, s) => _fade(c, s, HotelSeite(key: ValueKey(s.uri.queryParameters['runde']), zurueck: _woher(s), runde: s.uri.queryParameters['runde'] == '1'))),
     GoRoute(path: Routes.unruh, pageBuilder: (c, s) => _fade(c, s, UnruhSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(
@@ -418,7 +432,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       path: Routes.zeitung,
       pageBuilder: (c, s) {
         final q = s.uri.queryParameters;
-        return _fade(c, s, ZeitungSeite(key: ValueKey((q['tag'], q['raetsel'])), tag: q['tag'], spiel: q['raetsel'], zurueck: q['aus'] == 'buero' ? Routes.buero : Routes.detektei));
+        return _fade(c, s, ZeitungSeite(key: ValueKey((q['tag'], q['raetsel'])), tag: q['tag'], spiel: q['raetsel'], zurueck: switch (q['aus']) { 'buero' => Routes.buero, 'heute' => Routes.heute, _ => Routes.detektei }));
       },
     ),
     GoRoute(
