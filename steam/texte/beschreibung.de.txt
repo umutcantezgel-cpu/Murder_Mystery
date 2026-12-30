@@ -11,7 +11,7 @@ Hör zu, sieh ins Gesicht und hak nach. Ein Satz stimmt nicht. Leg den richtigen
 
 [h2]Such mit eigenen Händen[/h2]
 [img]{STEAM_APP_IMAGE}/extras/haende.gif[/img]
-Jeder Fall beginnt damit, dass du ankommst: Du bittest das Moor höflich um deine Kutsche oder fährst mit der Materialseilbahn durch den Eisregen. Pinsle Sand von einer Scherbe, öffne Schlösser, setz zerrissene Briefe zusammen und hör ein altes Tonband ab. Nachts schleichst du an Wachen vorbei, am Tag folgst du jemandem durch die Altstadt, ohne gesehen zu werden.
+Jedes Kapitel beginnt damit, dass du selbst ankommst: Du bittest das Moor höflich um deine Kutsche oder zündest im leeren Saal die Kerzen an. Pinsle Sand von einer Scherbe, öffne Schlösser, setz zerrissene Briefe zusammen und hör ein altes Tonband ab. Nachts schleichst du an Wachen vorbei, am Tag folgst du jemandem durch die Altstadt, ohne gesehen zu werden.
 
 [h2]Zieh die Fäden zusammen[/h2]
 [img]{STEAM_APP_IMAGE}/extras/fallwand.gif[/img]
@@ -50,9 +50,10 @@ Im Hinterzimmer tagt die Stammrunde. Ihr sagt einmal, wer da ist, und jedes Spie
 [*][b]Vogelfrei:[/b] Eine Elster flieht unsichtbar quer durch Europa, die anderen jagen sie über das Brett. Zwei bis sechs Leute, oder allein.
 [*][b]Der Butler war’s![/b] Es klingelt, ein Wort steht da, und du hast fünf Sekunden. Allein, reihum oder im Duell.
 [*][b]Das falsche Alibi:[/b] Alle waren am selben Ort, nur eine Person weiß nicht, an welchem. Fragt, zeichnet und stimmt ab. Für drei bis acht Leute.
-[*][b]Das Gerücht:[/b] stille Post mit Buntstiften für zwei bis acht Leute. Du zeichnest einen Satz, die Nächsten raten ihn. Was übrig ist, kommt in die Zeitung.
-[*][b]Das Haus Unruh:[/b] Du stehst vor einem verschlossenen Schrank, die anderen haben das Handbuch dazu. Die Uhr läuft. Für zwei bis acht Leute.
-[*][b]Hotel Sonderbar:[/b] Nachts um drei hat der Portier Geschichten. Er sagt nur Ja oder Nein. 49 Zimmer, allein oder zu vielen.
+[*][b]Das Gerücht:[/b] stille Post mit Buntstiften für zwei bis acht Leute. Du zeichnest einen Satz, die Nächsten raten. Der Rest kommt in die Zeitung.
+[*][b]Das Haus Unruh:[/b] Du stehst vor einem verschlossenen Schrank, die anderen haben das Handbuch dazu. Die Uhr läuft.
+[*][b]Einbruch rückwärts:[/b] Heimlich bringt ihr zurück, was Oma früher stahl, und jede Person sieht nur das halbe Zimmer. Zu zweit bis viert oder mit Oma am Funkgerät.
+[*][b]Hotel Sonderbar:[/b] Nachts um drei hat der Portier Geschichten. Er sagt nur Ja oder Nein. 49 Zimmer.
 [*][b]Der bunte Abend:[/b] alle Partyspiele in einem Programm, für zwei bis acht Leute am eigenen Handy oder reihum an einem Gerät.
 [/list]
 
@@ -60,15 +61,15 @@ Im Hinterzimmer tagt die Stammrunde. Ihr sagt einmal, wer da ist, und jedes Spie
 [list]
 [*][b]Das Puppenhaus:[/b] Etwas ist verschwunden, und alle Puppen erzählen von ihrem Abend. Nur eine lügt. 96 Nächte, und du kannst selbst einen Diebstahl planen.
 [*][b]Der Laternenbote:[/b] jeden Tag eine neue Zeitung mit Kreuzworträtsel und Suchbild, einem Wochenkrimi, dem jeden Tag eine Spur dazukommt, und einem Fortsetzungsroman, bei dem du mitentscheidest.
-[*][b]Der Augenzeuge:[/b] Ein Zug fährt vorbei, hinter einem hellen Fenster sitzt jemand. Bau das Gesicht aus dem Kopf nach. In der Runde beschreibt es eine Person, und die anderen bauen.
-[*][b]Kurbel und Klavier:[/b] Wien, 1928. Der Film ist stumm, und du sitzt am Klavier darunter. Auf der Leinwand läuft alles so schnell, wie du spielst. Zwölf Abende, allein oder zu zweit.
+[*][b]Der Augenzeuge:[/b] Ein Zug fährt vorbei, hinter einem hellen Fenster sitzt jemand. Bau das Gesicht aus dem Kopf nach.
+[*][b]Kurbel und Klavier:[/b] Wien, 1928. Der Film ist stumm, und du sitzt am Klavier darunter. Auf der Leinwand läuft alles so schnell, wie du spielst. Zwölf Abende.
 [*][b]Die Elstern:[/b] Eine höfliche Bande stiehlt quer durch Europa die seltsamsten Dinge und nimmt den nächsten Zug. Frag dich durch 42 Städte und klopf am richtigen Abteil an. Dreißig Jagden und jeden Tag eine neue.
 [*][b]Blinde Passagiere:[/b] Am Tisch der Kapitänin sitzen Leute ohne Fahrkarte, und wer keine hat, lügt. Jeder Tisch geht ohne Raten auf. Vier Überfahrten.
 [*][b]Auf Sendung:[/b] Wien, Ende der Fünfziger, zwanzig Hörspiele live im Funkhaus. Du machst die Geräusche: Kokosnüsse werden Pferde, trockene Erbsen werden Regen. Allein oder zu viert.
 [*][b]Der Peilwagen:[/b] Wien, 1959. Irgendwo funkt jemand ohne Genehmigung. Du drehst den Rahmen, bis es still wird, und ziehst einen Strich auf dem Stadtplan, sechzehn Nächte lang.
 [*][b]Ohrenzeuge:[/b] Ein Tonband, ein dunkler Raum, und du hörst nur Schritte. Erkenne die Leute am Gang und finde heraus, was passiert ist. 48 Bänder.
 [*][b]Das Rätselkabinett:[/b] ein alter Schrank mit einer Schublade für jede Art Rätsel, vom Tresor bis zur Geheimschrift. Jeden Tag eine neue Runde, dazu ein Turnier für zwei bis sechs Leute.
-[*][b]Nachteinsätze:[/b] leise durch dunkle Häuser, vorbei an Taschenlampen und über knarrende Dielen.
+[*][b]Nachteinsätze:[/b] leise durch dunkle Häuser, vorbei an Taschenlampen.
 [*][b]Beschattungen:[/b] zehn Aufträge am hellen Tag. Folgen, nicht auffallen und im richtigen Moment auf den Auslöser drücken.
 [*][b]Dein Büro:[/b] Gelöste Fälle bringen Sterne. Damit richtest du die Detektei ein, wie sie dir gefällt, und wer in deinen Fällen vorkam, sieht vorbei.
 [*][b]Die freie Altstadt:[/b] spazieren gehen, Leute kennenlernen, Gefallen tun und am Ende gemeinsam feiern.
