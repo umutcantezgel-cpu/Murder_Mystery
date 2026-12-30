@@ -18914,5 +18914,8 @@
   "begruessen_selbst": "Lieber selbst begrüßen",
   "begruessen_freut_mich": "Freut mich",
   "@begruessen_stand": {"placeholders": {"begruesst": {"type": "int"}, "gesamt": {"type": "int"}}},
-  "begruessen_zurueck": "Willkommen! Schön, dass alle da sind."
+  "begruessen_zurueck": "Willkommen! Schön, dass alle da sind.",
+  "anklage_selbst": "Lieber selbst hingehen",
+  "anklage_nebeneinander": "Alle nebeneinander ansehen",
+  "anklage_hingehen": "Geh zu der Person, die es war. Du hast nur diesen einen Versuch."
 }

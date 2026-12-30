@@ -9767,5 +9767,8 @@
   "begruessen_nacheinander": "Meet them one after another",
   "begruessen_selbst": "Rather greet them yourself",
   "begruessen_freut_mich": "Pleased to meet you",
-  "begruessen_zurueck": "Welcome! So glad everyone could come."
+  "begruessen_zurueck": "Welcome! So glad everyone could come.",
+  "anklage_selbst": "Rather walk up to them",
+  "anklage_nebeneinander": "See them side by side",
+  "anklage_hingehen": "Walk up to the person who did it. You only get this one try."
 }

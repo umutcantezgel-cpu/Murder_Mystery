@@ -29447,4 +29447,14 @@ class LDe extends L {
 
   @override
   String get begruessen_zurueck => 'Willkommen! Schön, dass alle da sind.';
+
+  @override
+  String get anklage_selbst => 'Lieber selbst hingehen';
+
+  @override
+  String get anklage_nebeneinander => 'Alle nebeneinander ansehen';
+
+  @override
+  String get anklage_hingehen =>
+      'Geh zu der Person, die es war. Du hast nur diesen einen Versuch.';
 }

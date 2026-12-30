@@ -29368,4 +29368,14 @@ class LEn extends L {
 
   @override
   String get begruessen_zurueck => 'Welcome! So glad everyone could come.';
+
+  @override
+  String get anklage_selbst => 'Rather walk up to them';
+
+  @override
+  String get anklage_nebeneinander => 'See them side by side';
+
+  @override
+  String get anklage_hingehen =>
+      'Walk up to the person who did it. You only get this one try.';
 }

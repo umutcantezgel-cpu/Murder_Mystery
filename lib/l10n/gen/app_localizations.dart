@@ -47437,6 +47437,24 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Willkommen! Schön, dass alle da sind.'**
   String get begruessen_zurueck;
+
+  /// No description provided for @anklage_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber selbst hingehen'**
+  String get anklage_selbst;
+
+  /// No description provided for @anklage_nebeneinander.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle nebeneinander ansehen'**
+  String get anklage_nebeneinander;
+
+  /// No description provided for @anklage_hingehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Geh zu der Person, die es war. Du hast nur diesen einen Versuch.'**
+  String get anklage_hingehen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
