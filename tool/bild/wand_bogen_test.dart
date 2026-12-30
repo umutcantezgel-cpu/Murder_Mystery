@@ -80,6 +80,7 @@ import 'package:mordakte/handgriffe/bild/kantenprobe.dart';
 import 'package:mordakte/handgriffe/bild/handyfoto.dart';
 import 'package:mordakte/handgriffe/bild/hausordnung.dart';
 import 'package:mordakte/handgriffe/bild/kastanien.dart';
+import 'package:mordakte/handgriffe/bild/wochenplan.dart';
 import 'package:mordakte/handgriffe/bild/schreibprobe.dart';
 import 'package:mordakte/handgriffe/bild/laufweg.dart';
 import 'package:mordakte/handgriffe/bild/kleiderstange.dart';
@@ -105,6 +106,8 @@ import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
 import 'package:mordakte/handgriffe/hausordnung.dart';
 import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
+import 'package:mordakte/handgriffe/wochenplan.dart';
+import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
 import 'package:mordakte/handgriffe/schreibprobe.dart';
 import 'package:mordakte/handgriffe/schreibprobe_spiel.dart';
 import 'package:mordakte/handgriffe/laufweg.dart';
@@ -1523,6 +1526,51 @@ void main() {
           await knips();
         }
         await _ruhe(t, 40);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'wochenplan') {
+        final zustand = t.state(find.byType(Wochenplan)) as dynamic, spiel = zustand.spiel as WochenplanSpiel, plan = zustand.plan as Wochenbogen, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        for (var i = 0; i < spiel.funde.length; i++) {
+          final ziel = plan.kasten(spiel.funde[i].tag).center, f = await t.startGesture(plan.ort(i) * u);
+          await _ruhe(t, 2);
+          await f.moveTo(Offset.lerp(plan.ort(i), ziel, 0.5)! * u);
+          await f.moveTo(ziel * u);
+          await _ruhe(t, 4);
+          if (i == 0) await knips();
+          await f.up();
+          await _ruhe(t, 60);
+          await knips();
+        }
+        for (var y = 0; y < spiel.wochen; y++) {
+          final x = spiel.offen.where((x) => x.y == y).toList();
+          if (x.isEmpty) continue;
+          final a = plan.kasten(x.first), b = plan.kasten(x.last);
+          final f = await t.startGesture(a.topLeft.translate(a.width * 0.1, a.height * 0.2) * u);
+          for (var i = 1; i <= (b.right - a.left) / a.width * 4; i++) {
+            await f.moveTo((a.topLeft + Offset(a.width * (0.1 + i * 0.22), a.height * (i.isEven ? 0.2 : 0.8))) * u);
+            await _ruhe(t, 1);
+            if (y == x.first.y && i == 9) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 40);
+          await knips();
+        }
+        for (final x in spiel.offen.toList()) {
+          await t.tapAt(plan.kasten(x).center * u);
+          await _ruhe(t, 24);
+        }
+        await _ruhe(t, 30);
+        await knips();
+        await t.tapAt(plan.kasten(spiel.loesung).center * u);
+        await _ruhe(t, 12);
+        await knips();
+        await _ruhe(t, 50);
         await knips();
         expect(spiel.fertig, isTrue);
         return;

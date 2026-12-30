@@ -8178,5 +8178,19 @@
   "handgriff_schreibprobe_gegenprobe": "And now another note, just to be sure.",
   "handgriff_schreibprobe_tipp": "Take the note that’s glowing.",
   "abzeichen_heimweg": "No Commercial Value",
-  "abzeichen_heimweg_text": "Label every tape in “A Suitcase Full of Vienna”."
+  "abzeichen_heimweg_text": "Label every tape in “A Suitcase Full of Vienna”.",
+  "handgriff_wochenplan_auftrag": "Which day was it?",
+  "handgriff_wochenplan_kopf": "Duty roster",
+  "handgriff_wochenplan_tage": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
+  "handgriff_wochenplan_monate": "January,February,March,April,May,June,July,August,September,October,November,December",
+  "handgriff_wochenplan_hilfe": "Drag the finds onto their day.",
+  "handgriff_wochenplan_falsch": "It wasn’t that day.",
+  "handgriff_wochenplan_reib": "Now the pencil: rub over the days that are left.",
+  "handgriff_wochenplan_stern": "A star, rubbed out. Nothing worked that day.",
+  "handgriff_wochenplan_letzter": "Only one day is left. Tap it.",
+  "handgriff_wochenplan_offen": "Other days still fit. Keep rubbing.",
+  "handgriff_wochenplan_erst": "Put the finds on their days first.",
+  "handgriff_wochenplan_vorbei": "That day is already ruled out.",
+  "handgriff_wochenplan_niemand": "Nobody was on duty that day.",
+  "handgriff_wochenplan_andere": "{name} was on duty that day."
 }

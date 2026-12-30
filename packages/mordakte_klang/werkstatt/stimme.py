@@ -212,6 +212,7 @@ def griffzeilen(k):
                   *([*({'text': x.get('text')} for x in h.get('regeln', ())), *({'text': t, 'sagt': h.get('wer')} for x in h.get('regeln', ()) for t in (x.get('gut'), x.get('nein'), *x.get('fragen', ()))), *({'text': t, 'sagt': h.get('wer')} for w in ('falschding', 'falschzeichen', 'stimmtnicht') for t in h.get(w, ())), *({'text': t} for t in (h.get('sehen') or {}).values()), {'text': h.get('anfang')}] if h.get('handgriff') == 'hausordnung' else ()),
                   *([*({'text': x.get('text')} for x in h.get('wege', ())), {'text': h.get('fehlt')}, {'text': h.get('anfang')}] if h.get('handgriff') == 'laufweg' else ()),
                   *([*({'text': x.get('gut')} for x in h.get('zettel', ())), {'text': h.get('anfang')}] if h.get('handgriff') == 'schreibprobe' else ()),
+                  *([*({'text': x.get('falsch')} for x in h.get('funde', ())), {'text': h.get('anfang')}, {'text': h.get('stern')}] if h.get('handgriff') == 'wochenplan' else ()),
                   *([*({'text': k.get('text')} for k in h.get('kanten', ())), *({'text': x} for x in h.get('nochmal', ())), *({'text': h.get(w)} for w in ('anfang', 'nochwie', 'ganz'))] if h.get('handgriff') == 'kantenprobe' else ()),
                   *([*({'text': x} for l in h.get('laute', ()) for x in (l.get('zettel'), l.get('text'))), *({'text': h.get(w)} for w in ('anfang', 'frage', 'ganz'))] if h.get('handgriff') == 'laermstreifen' else ()),
                   *([{'text': h.get('bricht')}, *({'text': z} for z in h.get('zeilen', ()))] if h.get('handgriff') == 'streifen' else ()),
@@ -513,22 +514,23 @@ def wachen(repo, arbeit, *nur):
 
 
 def ohrzeilen(repo):
-    """Was Poldi zu seinen Tonbändern sagt: aus den acht Kisten und aus dem Würfel für die losen Bänder."""
+    """Was Poldi zu seinen Tonbändern sagt, und was Ida schreibt und sagt (`brief`, `@ida`): aus den Kisten und aus dem Würfel für die losen Bänder."""
     paare = []
     for f in sorted((repo / 'content/ohrenzeuge').glob('*.txt')):
         for z in f.read_text().splitlines():
-            if m := re.match(r'(vor|tipp|nach|schluss) (.+?) \| (.+)', z):
+            if m := re.match(r'(brief|vor|tipp|nach|schluss) (.+?) \| (.+)', z):
                 paare.append(m.groups())
     wuerfel = (repo / 'lib/ohrenzeuge/wuerfel.dart').read_text()
     for wo, block in re.findall(r'const _(vor|tipp|nach) = \[(.*?)\n  \];', wuerfel, re.S):
         paare += [(wo, *m) for m in re.findall(r"Satz\('((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'\)", block)]
     paare += [('tipp', *m) for m in re.findall(r"tipp: .*?Satz\('((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'\)", wuerfel)]
-    return [(wo, (de if KURZ == 'de' else en).replace("\\'", "'").strip()) for wo, de, en in paare]
+    zeilen = [(wo, (de if KURZ == 'de' else en).replace("\\'", "'").strip()) for wo, de, en in paare]
+    return [(wo, 'ida' if wo == 'brief' or t.startswith('@ida ') else 'poldi', t.removeprefix('@ida ')) for wo, t in zeilen]
 
 
 def ohrenzeuge(repo, arbeit):
     """Poldi erzählt zu seinen Bändern, ein Band `ohrenzeuge` wie bei den Kapiteln."""
-    t = {f"{wo}|poldi|{i}|{json.dumps(BESETZUNG['ohrenzeuge']['poldi'])}": text for i, (wo, text) in enumerate(ohrzeilen(repo))}
+    t = {f"{wo}|{wer}|{i}|{json.dumps(BESETZUNG['ohrenzeuge'][wer])}": text for i, (wo, wer, text) in enumerate(ohrzeilen(repo))}
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps({'kapitel/ohrenzeuge': t}, ensure_ascii=False, indent=1))
     print(len(t), 'Zeilen,', sum(len(x.split()) for x in t.values()), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
@@ -1928,7 +1930,7 @@ def bandinhalt(datei):
 def gueltig(repo, kennung):
     """Prüfsummen aller Zeilen, die das Kapitel heute hat, in der Sprache dieses Laufs."""
     if kennung == 'ohrenzeuge':
-        return {str(pruefsumme(f'poldi: {t}')) for _, t in ohrzeilen(repo)}
+        return {str(pruefsumme(f'{wer}: {t}')) for _, wer, t in ohrzeilen(repo)}
     if kennung == 'bunterabend':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in buntzeilen(repo)}
     if kennung in ('buero', 'buero_besuch'):

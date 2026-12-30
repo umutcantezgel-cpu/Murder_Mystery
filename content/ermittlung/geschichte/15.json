@@ -2924,11 +2924,9 @@
   },
   {
    "id": "r_dienst15",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Zwischen Tannennadeln und Gold",
-   "text": [
-    "Die Tüte lag über dem Adventskranz und unter den Luftschlangen. Welcher Eintrag passt?"
-   ],
+   "text": [],
    "hilfen": [
     "Der vierte Advent war ein Sonntag. Vorher kann die Tüte nicht dort gelegen haben.",
     "Bis Neujahr kam niemand mehr durch. Es bleibt nur ein einziger Tag."
@@ -2939,15 +2937,62 @@
    "gibt": [
     "f_wann15"
    ],
-   "loesung": [
-    1
-   ],
-   "optionen": [
-    "Samstag, neunzehnter Dezember: Immel. Alles zugestellt.",
-    "Montag, einundzwanzigster Dezember: Immel. Alles zugestellt.",
-    "Bis Neujahr: Straße gesperrt wegen Schnee. Keine Zustellung.",
-    "Zweite Januarwoche: Vertretung Dombrowsky. Zwei Beschwerden."
-   ]
+   "szene": {
+    "titel": "Zwischen Tannennadeln und Gold",
+    "auftrag": "An welchem Tag kam die Tüte dorthin?",
+    "handgriff": "wochenplan",
+    "von": "12-7",
+    "bis": "1-10",
+    "frei": [
+     "12-25",
+     "12-26",
+     "1-1"
+    ],
+    "sterne": [
+     "12-22:12-31"
+    ],
+    "kritzel": {
+     "12-9": "schneemann",
+     "1-6": "dackel"
+    },
+    "anfang": "Unten Nadeln, oben Gold. Zieh beides auf seinen Tag.",
+    "stern": "Ein Stern, ausradiert. Ein Schneetag. Da kam niemand durch.",
+    "dienst": [
+     {
+      "wer": "Immel",
+      "von": "12-7",
+      "bis": "1-2"
+     },
+     {
+      "wer": "Dombrowsky",
+      "von": "1-4",
+      "bis": "1-9"
+     }
+    ],
+    "mitte": {
+     "bild": "broetchentuete",
+     "name": "Tüte"
+    },
+    "funde": [
+     {
+      "name": "Kranz",
+      "bild": "adventskranz",
+      "tag": "12-20",
+      "seite": "nach",
+      "text": "Der Adventskranz der Konditorei. Er flog am vierten Advent hinaus.",
+      "falsch": "Der vierte Advent ist der letzte Sonntag vor Heiligabend."
+     },
+     {
+      "name": "Luftschlangen",
+      "bild": "luftschlangen",
+      "tag": "12-31",
+      "seite": "vor",
+      "text": "Goldene Luftschlangen, von Silvester.",
+      "falsch": "Silvester ist der letzte Tag im Dezember."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_wand15",

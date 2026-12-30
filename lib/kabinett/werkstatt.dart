@@ -19,6 +19,7 @@ import '../handgriffe/pantomime_spiel.dart' show pantomimenKartei;
 import '../handgriffe/rohrpost_spiel.dart';
 import '../handgriffe/schritte_spiel.dart';
 import '../handgriffe/tuchprobe_spiel.dart' show Tuchart, Tuchgefuehl;
+import '../handgriffe/wochenplan_spiel.dart' show WochenplanSpiel;
 
 part 'draussen.dart';
 part 'logik.dart';
@@ -144,6 +145,7 @@ class Werkstatt {
         'hausordnung' => _hausordnung(r, s, v),
         'laufweg' => _laufweg(r, s, v),
         'schreibprobe' => _schreibprobe(r, s, v),
+        'wochenplan' => _wochenplan(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -658,6 +660,74 @@ class Werkstatt {
       'anfang': _satz(r.pick(v['start']! as List), a),
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Ein Monat, zwei oder drei Fundstücke mit einem Rätsel um ihren Tag, und so viele ausradierte Sterne, dass genau ein Tag übrig bleibt.
+  Json _wochenplan(Rng r, int s, Json v) {
+    final monat = 1 + r.nextInt(12), n = WochenplanSpiel.laenge[monat - 1], ab = r.nextInt(math.min(7, 36 - n)), namen = ([...leute.values.map((l) => l.name)]..shuffleMit(r)).where((x) => x.length <= 10).take(3).toList(), einer = s < 2;
+    int wt(int d) => (ab + d - 1) % 7;
+    // Der Dienst wechselt alle zwei oder drei Tage, bei den leichten ist immer jemand da.
+    final wer = List.filled(n + 1, namen.first);
+    if (!einer) {
+      for (var d = 1, i = r.nextInt(2); d <= n; i++) {
+        for (var k = 2 + r.nextInt(2); k > 0 && d <= n; k--) {
+          wer[d++] = namen[i % (s > 3 ? 3 : 2)];
+        }
+      }
+    }
+    bool zaehlt(int d) => wt(d) < 6 && wer[d] == namen.first;
+    final tag = r.pick([for (var d = 9; d <= n - 8; d++) if (zaehlt(d)) d]);
+    final unten = <int>[tag - 2 - r.nextInt(5)], oben = <int>[tag + 2 + r.nextInt(5)];
+    if (s > 2) r.nextInt(2) == 0 ? unten.insert(0, math.max(1, unten.first - 1 - r.nextInt(3))) : oben.add(math.min(n, oben.first + 1 + r.nextInt(3)));
+
+    String am(int d) => _satz(v['am'], {'n': _t((v['wievielter']! as List)[d + 7 > n && d > 21 ? 4 : (d - 1) ~/ 7]), 'w': _t((v['wochentage']! as List)[wt(d)])});
+    String klein(String t) => t[0].toLowerCase() + t.substring(1);
+    // Je schwerer, desto mehr Umwege zu einem Tag.
+    String wann(int d) {
+      final wege = <String>[if (s < 3) am(d)];
+      if (s > 0) {
+        for (final w in v['weg']! as List) {
+          final um = (w as List)[0] as int, von = d - um;
+          if (von < 1 || von > n || (um.abs() == 7 && s < 3)) continue;
+          wege.add(_satz(w[1], {'n': _t((v['wievielter']! as List)[von + 7 > n && von > 21 ? 4 : (von - 1) ~/ 7]), 'w': _t((v['wochentage']! as List)[wt(von)])}));
+        }
+      }
+      if (s > 2) {
+        final k = 2 + r.nextInt(3);
+        if (d - k >= 1 && d + k <= n) wege.add(_satz(v['zwischen'], {'x': _t((v['tage']! as List)[d - k - 1]), 'y': _t((v['tage']! as List)[d + k - 1])}));
+      }
+      return klein(r.pick(wege));
+    }
+
+    final dinge = [...v['funde']! as List]..shuffleMit(r), mitte = r.pick(v['mitte']! as List) as List, a = {'A': namen.first};
+    final sterne = {
+      for (var d = unten.last; d <= oben.first; d++) if (d != tag && zaehlt(d)) d,
+      // Ein paar Sterne mehr, damit man nicht nach ihnen gehen kann.
+      for (var i = 0; i < 4 + s; i++) r.pick([for (var d = 1; d <= n; d++) if (d != tag) d]),
+    };
+    final leer = [for (var d = 1; d <= n; d++) if (d != tag && !sterne.contains(d)) d]..shuffleMit(r);
+    return {
+      'von': '$monat-1',
+      'bis': '$monat-$n',
+      'wochentag': ab + 1,
+      'auftrag': _satz(mitte[einer ? 2 : 3], a),
+      if (!einer) 'wer': namen.first,
+      'dienst': [for (var d = 1; d <= n; d++) {'wer': wer[d], 'von': '$monat-$d', 'bis': '$monat-$d'}],
+      'sterne': [for (final d in sterne) '$monat-$d'],
+      'kritzel': {for (final d in leer.take(3)) '$monat-$d': r.pick(const ['schneemann', 'dackel', 'herz', 'mond', 'fisch', 'krone', 'gesicht'])},
+      'stapel': r.pick(const ['schnee', 'laub', 'sand', 'papier']),
+      'mitte': {'bild': mitte[0], 'name': _t(mitte[1])},
+      'funde': [
+        for (final (i, d) in [...unten, ...oben].indexed)
+          () {
+            final p = {'P': wann(d)}, f = dinge[i] as List;
+            return {'name': _t(f[1]), 'bild': f[0], 'tag': '$monat-$d', 'seite': i < unten.length ? 'nach' : 'vor', 'text': _satz(f[2], p), 'falsch': _satz(v['falsch'], p)};
+          }(),
+      ],
+      'stern': _t(r.pick(v['stern']! as List)),
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'ende': _satz(r.pick(v['ende']! as List), a),
     };
   }
 

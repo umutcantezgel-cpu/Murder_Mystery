@@ -23675,4 +23675,52 @@ class LEn extends L {
   @override
   String get abzeichen_heimweg_text =>
       'Label every tape in “A Suitcase Full of Vienna”.';
+
+  @override
+  String get handgriff_wochenplan_auftrag => 'Which day was it?';
+
+  @override
+  String get handgriff_wochenplan_kopf => 'Duty roster';
+
+  @override
+  String get handgriff_wochenplan_tage => 'Mon,Tue,Wed,Thu,Fri,Sat,Sun';
+
+  @override
+  String get handgriff_wochenplan_monate =>
+      'January,February,March,April,May,June,July,August,September,October,November,December';
+
+  @override
+  String get handgriff_wochenplan_hilfe => 'Drag the finds onto their day.';
+
+  @override
+  String get handgriff_wochenplan_falsch => 'It wasn’t that day.';
+
+  @override
+  String get handgriff_wochenplan_reib =>
+      'Now the pencil: rub over the days that are left.';
+
+  @override
+  String get handgriff_wochenplan_stern =>
+      'A star, rubbed out. Nothing worked that day.';
+
+  @override
+  String get handgriff_wochenplan_letzter => 'Only one day is left. Tap it.';
+
+  @override
+  String get handgriff_wochenplan_offen =>
+      'Other days still fit. Keep rubbing.';
+
+  @override
+  String get handgriff_wochenplan_erst => 'Put the finds on their days first.';
+
+  @override
+  String get handgriff_wochenplan_vorbei => 'That day is already ruled out.';
+
+  @override
+  String get handgriff_wochenplan_niemand => 'Nobody was on duty that day.';
+
+  @override
+  String handgriff_wochenplan_andere(String name) {
+    return '$name was on duty that day.';
+  }
 }

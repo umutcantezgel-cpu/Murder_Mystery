@@ -1184,6 +1184,26 @@ const schreibprobeSzene = <String, Object?>{
   ],
 };
 
+const wochenplanSzene = <String, Object?>{
+  'handgriff': 'wochenplan',
+  'id': 'wochenplan',
+  'titel': 'Wann war das?',
+  'von': '12-14',
+  'bis': '1-10',
+  'dienst': [
+    {'wer': 'Immel', 'von': '12-14', 'bis': '1-2'},
+    {'wer': 'Dombrowsky', 'von': '1-4', 'bis': '1-9'},
+  ],
+  'frei': ['12-25', '12-26', '1-1'],
+  'sterne': ['12-22:12-31'],
+  'kritzel': {'12-16': 'schneemann', '1-5': 'dackel'},
+  'mitte': {'bild': 'broetchentuete', 'name': 'Tüte'},
+  'funde': [
+    {'name': 'Kranz', 'bild': 'adventskranz', 'tag': '12-20', 'seite': 'nach', 'text': 'Der Kranz flog am vierten Advent hinaus.', 'falsch': 'Das ist der letzte Sonntag vor Heiligabend.'},
+    {'name': 'Luftschlangen', 'bild': 'luftschlangen', 'tag': '12-31', 'seite': 'vor', 'text': 'Die sind von Silvester.', 'falsch': 'Silvester ist der letzte Tag im Jahr.'},
+  ],
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',
