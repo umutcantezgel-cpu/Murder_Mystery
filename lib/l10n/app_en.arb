@@ -8701,5 +8701,9 @@
   "ankunft_g16_tafel": "2 · Hamburg",
   "ankunft_g16_karte": "Hamburg",
   "ankunft_g16_einfach": "Single",
-  "ankunft_g16_schild": "Breakfast for two"
+  "ankunft_g16_schild": "Breakfast for two",
+  "ankunft_g17_abreissen": "Tear off a page",
+  "ankunft_g17_sitzen": "Sit for nine months",
+  "ankunft_g17_brot": "Another sandwich",
+  "ankunft_g17_graben": "Dig"
 }

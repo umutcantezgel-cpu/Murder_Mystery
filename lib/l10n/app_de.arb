@@ -16397,5 +16397,9 @@
   "ankunft_g16_tafel": "2 · Hamburg",
   "ankunft_g16_karte": "Hamburg",
   "ankunft_g16_einfach": "Einfache Fahrt",
-  "ankunft_g16_schild": "Frühstück für zwei"
+  "ankunft_g16_schild": "Frühstück für zwei",
+  "ankunft_g17_abreissen": "Blatt abreißen",
+  "ankunft_g17_sitzen": "Neun Monate sitzen",
+  "ankunft_g17_brot": "Noch ein Brot",
+  "ankunft_g17_graben": "Umgraben"
 }

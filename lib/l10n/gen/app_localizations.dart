@@ -41167,6 +41167,30 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Frühstück für zwei'**
   String get ankunft_g16_schild;
+
+  /// No description provided for @ankunft_g17_abreissen.
+  ///
+  /// In de, this message translates to:
+  /// **'Blatt abreißen'**
+  String get ankunft_g17_abreissen;
+
+  /// No description provided for @ankunft_g17_sitzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Neun Monate sitzen'**
+  String get ankunft_g17_sitzen;
+
+  /// No description provided for @ankunft_g17_brot.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ein Brot'**
+  String get ankunft_g17_brot;
+
+  /// No description provided for @ankunft_g17_graben.
+  ///
+  /// In de, this message translates to:
+  /// **'Umgraben'**
+  String get ankunft_g17_graben;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

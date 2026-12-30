@@ -25678,4 +25678,16 @@ class LDe extends L {
 
   @override
   String get ankunft_g16_schild => 'Frühstück für zwei';
+
+  @override
+  String get ankunft_g17_abreissen => 'Blatt abreißen';
+
+  @override
+  String get ankunft_g17_sitzen => 'Neun Monate sitzen';
+
+  @override
+  String get ankunft_g17_brot => 'Noch ein Brot';
+
+  @override
+  String get ankunft_g17_graben => 'Umgraben';
 }

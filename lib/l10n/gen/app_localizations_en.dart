@@ -25600,4 +25600,16 @@ class LEn extends L {
 
   @override
   String get ankunft_g16_schild => 'Breakfast for two';
+
+  @override
+  String get ankunft_g17_abreissen => 'Tear off a page';
+
+  @override
+  String get ankunft_g17_sitzen => 'Sit for nine months';
+
+  @override
+  String get ankunft_g17_brot => 'Another sandwich';
+
+  @override
+  String get ankunft_g17_graben => 'Dig';
 }
