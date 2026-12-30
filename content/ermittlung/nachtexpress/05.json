@@ -1529,11 +1529,9 @@
   },
   {
    "id": "r_stempel",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Neunzehn Sprachen",
-   "text": [
-    "Nagl hat eine Liste aus der Lehrzeit im Kopf. Hilf ihm, die Stempel zuzuordnen."
-   ],
+   "text": [],
    "hilfen": [
     "Wer die Annahme verweigert, schiebt den Brief von sich fort.",
     "Alle vier Umschläge der Gräfin tragen den blauen Stempel."
@@ -1541,18 +1539,67 @@
    "geloest": [
     "Blau. Alle vier sind blau. Ein Haus und ein Pfeil."
    ],
-   "links": [
-    "Blauer Stempel, darauf ein Haus und ein Pfeil, der davon wegzeigt",
-    "Roter Stempel, darauf eine Hand, die einen Brief wegschiebt",
-    "Schwarzer Stempel, darauf ein Kreuz",
-    "Grüner Stempel, darauf eine leere Münze"
-   ],
-   "rechts": [
-    "Empfänger verzogen",
-    "Annahme verweigert",
-    "Empfänger verstorben",
-    "Porto fehlt"
-   ]
+   "szene": {
+    "titel": "Neunzehn Sprachen",
+    "auftrag": "Nagls erster Winter als Briefträger. Klingle an jeder Tür und such den Stempel, der dazu passt.",
+    "handgriff": "zustellen",
+    "wer": "nagl",
+    "tueren": [
+     {
+      "was": "zurueck",
+      "name": "Frau Sedlak",
+      "klingelt": "Dreimal hinein, dreimal heraus. Der Brief war von ihrer Schwester. Beide hatten denselben Dickkopf.",
+      "danach": "Annahme verweigert. Im Frühling hat sie dann einen behalten. Ich habe so getan, als sähe ich es nicht."
+     },
+     {
+      "was": "porto",
+      "name": "Professor Lindner",
+      "klingelt": "Der Herr Professor. Er hat jede Tasche umgedreht. In einer war ein Knopf. Den hatte er schon lange gesucht.",
+      "danach": "Porto fehlt. Ich habe es ihm ausgelegt. Das ist verboten. Bitte vergessen Sie das wieder."
+     },
+     {
+      "was": "trauer",
+      "name": "Herr Wessely",
+      "klingelt": "Ich habe zweimal geläutet. Da läutet man nicht zweimal. Die Schleife sah ich erst danach.",
+      "danach": "Empfänger verstorben. Den drückt man leise."
+     },
+     {
+      "was": "umzug",
+      "name": "Familie Marek",
+      "klingelt": "Hören Sie, wie das hallt? Das tut es nur ohne Teppich. Und die Nachbarin wusste, wohin.",
+      "danach": "Empfänger verzogen. Den mag ich am liebsten. Da ist noch jemand, nur eben woanders."
+     }
+    ],
+    "stempel": [
+     {
+      "was": "umzug",
+      "wort": "Empfänger verzogen",
+      "falsch": "Dann wären hier die Zimmer leer. Sind sie aber nicht."
+     },
+     {
+      "was": "zurueck",
+      "wort": "Annahme verweigert",
+      "falsch": "Geschoben hat hier niemand etwas. Dafür muss erst einmal jemand schieben."
+     },
+     {
+      "was": "trauer",
+      "wort": "Empfänger verstorben",
+      "falsch": "Um Himmels willen, nein! Stellen Sie sich vor, der liest das."
+     },
+     {
+      "was": "porto",
+      "wort": "Porto fehlt",
+      "falsch": "Eine Marke klebt aber drauf. Am Geld liegt es hier nicht."
+     }
+    ],
+    "frage": {
+     "was": "umzug",
+     "zahl": 4,
+     "text": "Und die vier von der Gräfin? Vor welcher Tür stand der Kollege in Riga, zwölf Jahre lang?",
+     "nein": "Nein. Sehen Sie das kleine Haus an. Und dann den Pfeil."
+    }
+   },
+   "funde": {}
   }
  ],
  "ziele": [

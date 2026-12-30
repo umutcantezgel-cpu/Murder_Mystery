@@ -2485,7 +2485,7 @@
   "@ton_als_text": {
     "description": "Profil: Schalter, der Geräusche wie Donner oder Turmuhr als Zeile einblendet, für alle, die nicht hören oder ohne Ton spielen"
   },
-  "klangtext": "{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} regung_stuhl{Ein Stuhl knarrt} regung_stoff{Ein Ärmel wird glatt gestrichen} regung_finger{Finger trommeln auf den Tisch} regung_ring{Ein Ring schlägt an die Tischkante} regung_fuss{Ein Schuh scharrt unter dem Tisch} regung_uhr{Eine Taschenuhr tickt} regung_geschirr{Geschirr klappert} regung_seide{Seide raschelt} regung_taste{Eine Schreibmaschine klackt} regung_schere{Eine kleine Schere klappt zu} regung_glas{Ein Glas wird verschoben} regung_gans{Im Kasten schnattert es} regung_summen{Zwei Töne lang wird gesummt} regung_stoppuhr{Eine Stoppuhr klickt} fern_turm{Vom Kirchturm schlägt es} fern_pfau{Irgendwo im Garten schreit der Pfau} fern_gondel{Unten auf dem Kanal ruft ein Gondoliere} quelle_geige{Irgendwo spielt jemand Geige} quelle_fegen{Jemand fegt und pfeift dazu} quelle_kasper{Eine Klatsche knallt, Kinder rufen} quelle_walzerschritte{Jemand zählt leise bis drei} quelle_kinder{Kinder hüpfen über Kreidestriche} quelle_tippen{Weiter hinten tippt jemand} quelle_gans{Aus einem Kasten schnattert es} quelle_klavier{Nebenan spielt jemand Klavier} quelle_klaviertief{Nebenan spielt jemand sehr leise Klavier} quelle_schnarchen{Jemand schnarcht} quelle_bleche{Ein Blech klappert, und jemand zählt leise} quelle_viertakt{Vier Takte Klavier, dann eine Pause} quelle_schluesselbein{Jemand erklärt etwas sehr höflich und bekommt keine Antwort} quelle_radiokind{Ein Radio redet, und jemand sagt „ja“} quelle_brummer{Jemand brummt und zählt dann Werkzeuge auf} quelle_summen{Jemand summt beim Rühren} quelle_hauskonzert{Drei Hände, ein Akkordeon, und alle singen} quelle_fahrstuhl{Der Fahrstuhl fährt. „Ping.“} quelle_foyer{Im Foyer reden alle über denselben halben Satz} quelle_huestuhr{Eine Standuhr holt aus und hustet} quelle_naehmaschine{Eine Nähmaschine rattert los und bleibt stehen} quelle_rohrklopfen{Unten klopft es an ein Rohr: drei Mal, Pause, drei Mal} quelle_hoererpendelt{Irgendwo tutet ein Hörer, der noch schwingt} quelle_einzeltoene{Jemand schlägt einzelne Töne an, einer ist verstimmt} quelle_marcyszimmer{Ein Radio flüstert in einem leeren Zimmer} quelle_rohrwand{In den Rohren atmet das ganze Haus} quelle_vermittlung{Eine Vermittlung summt, und an jeder Leitung wartet jemand} quelle_notstrom{Ein Aggregat hustet und brummt weiter} quelle_schlafradio{Ein kleines Radio sendet, wie hundert Leute schlafen} quelle_rositippt{Eine Schreibmaschine: fünf Anschläge, Pause, zwei Anschläge, ein Punkt} other{}}",
+  "klangtext": "{name, select, quelle_gemurmel_paar{Zwei reden leise miteinander} quelle_gemurmel_frauen{Zwei Frauen reden leise miteinander} quelle_gemurmel_maenner{Zwei Männer reden leise miteinander} donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} regung_stuhl{Ein Stuhl knarrt} regung_stoff{Ein Ärmel wird glatt gestrichen} regung_finger{Finger trommeln auf den Tisch} regung_ring{Ein Ring schlägt an die Tischkante} regung_fuss{Ein Schuh scharrt unter dem Tisch} regung_uhr{Eine Taschenuhr tickt} regung_geschirr{Geschirr klappert} regung_seide{Seide raschelt} regung_taste{Eine Schreibmaschine klackt} regung_schere{Eine kleine Schere klappt zu} regung_glas{Ein Glas wird verschoben} regung_gans{Im Kasten schnattert es} regung_summen{Zwei Töne lang wird gesummt} regung_stoppuhr{Eine Stoppuhr klickt} fern_turm{Vom Kirchturm schlägt es} fern_pfau{Irgendwo im Garten schreit der Pfau} fern_gondel{Unten auf dem Kanal ruft ein Gondoliere} quelle_geige{Irgendwo spielt jemand Geige} quelle_fegen{Jemand fegt und pfeift dazu} quelle_kasper{Eine Klatsche knallt, Kinder rufen} quelle_walzerschritte{Jemand zählt leise bis drei} quelle_kinder{Kinder hüpfen über Kreidestriche} quelle_tippen{Weiter hinten tippt jemand} quelle_gans{Aus einem Kasten schnattert es} quelle_klavier{Nebenan spielt jemand Klavier} quelle_klaviertief{Nebenan spielt jemand sehr leise Klavier} quelle_schnarchen{Jemand schnarcht} quelle_bleche{Ein Blech klappert, und jemand zählt leise} quelle_viertakt{Vier Takte Klavier, dann eine Pause} quelle_schluesselbein{Jemand erklärt etwas sehr höflich und bekommt keine Antwort} quelle_radiokind{Ein Radio redet, und jemand sagt „ja“} quelle_brummer{Jemand brummt und zählt dann Werkzeuge auf} quelle_summen{Jemand summt beim Rühren} quelle_hauskonzert{Drei Hände, ein Akkordeon, und alle singen} quelle_fahrstuhl{Der Fahrstuhl fährt. „Ping.“} quelle_foyer{Im Foyer reden alle über denselben halben Satz} quelle_huestuhr{Eine Standuhr holt aus und hustet} quelle_naehmaschine{Eine Nähmaschine rattert los und bleibt stehen} quelle_rohrklopfen{Unten klopft es an ein Rohr: drei Mal, Pause, drei Mal} quelle_hoererpendelt{Irgendwo tutet ein Hörer, der noch schwingt} quelle_einzeltoene{Jemand schlägt einzelne Töne an, einer ist verstimmt} quelle_marcyszimmer{Ein Radio flüstert in einem leeren Zimmer} quelle_rohrwand{In den Rohren atmet das ganze Haus} quelle_vermittlung{Eine Vermittlung summt, und an jeder Leitung wartet jemand} quelle_notstrom{Ein Aggregat hustet und brummt weiter} quelle_schlafradio{Ein kleines Radio sendet, wie hundert Leute schlafen} quelle_rositippt{Eine Schreibmaschine: fünf Anschläge, Pause, zwei Anschläge, ein Punkt} other{}}",
   "@klangtext": {
     "description": "Untertitel für Geräusche, kurz, ohne Punkt",
     "placeholders": {
@@ -9210,23 +9210,23 @@
   "@altstadt_titel": {"description": "Name der freien Altstadt."},
   "altstadt_stand": "{gefallen} von {alleGefallen} Gefallen, {bilder} von {alleBilder} Bildern",
   "@altstadt_stand": {"description": "Stand auf der Karte.", "placeholders": {"gefallen": {"type": "int"}, "alleGefallen": {"type": "int"}, "bilder": {"type": "int"}, "alleBilder": {"type": "int"}}},
-  "handgriff_locken_hilfe": "{tier, select, schwein{Tippe auf eine Stelle und leg eine schiefe Praline hin. {name} schaut nur geradeaus.} other{Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.}}",
+  "handgriff_locken_hilfe": "{tier, select, schwein{Tippe auf eine Stelle und leg eine schiefe Praline hin. {name} schaut nur geradeaus.} pfau{Tippe auf eine Stelle und leg ein Stück Krapfen hin. {name} schaut nur geradeaus.} other{Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.}}",
   "@handgriff_locken_hilfe": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"tier": {"type": "String"}, "name": {"type": "String"}}},
-  "handgriff_locken_blind": "{tier, select, schwein{Das sieht {name} von dort nicht. Tippe die Praline an, dann nimmst du sie wieder.} other{Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.}}",
+  "handgriff_locken_blind": "{tier, select, schwein{Das sieht {name} von dort nicht. Tippe die Praline an, dann nimmst du sie wieder.} pfau{Das sieht {name} von dort nicht. Tippe das Stück an, dann nimmst du es wieder.} other{Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.}}",
   "@handgriff_locken_blind": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"tier": {"type": "String"}, "name": {"type": "String"}}},
-  "handgriff_locken_beere": "{tier, select, schwein{Kartoffeln! {name} hat alles andere vergessen. Du trägst es zurück. Es ist schwerer, als es aussieht.} other{Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.}}",
+  "handgriff_locken_beere": "{tier, select, schwein{Kartoffeln! {name} hat alles andere vergessen. Du trägst es zurück. Es ist schwerer, als es aussieht.} pfau{Eine Taube! {name} schlägt ein Rad und hat alles andere vergessen. Du trägst ihn zurück. Er lässt es gnädig geschehen.} other{Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.}}",
   "@handgriff_locken_beere": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"tier": {"type": "String"}, "name": {"type": "String"}}},
   "handgriff_locken_neu": "{name} sitzt wieder am Anfang und tut, als wäre nichts gewesen.",
   "@handgriff_locken_neu": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_locken_eilt": "{name} beeilt sich schon.",
   "@handgriff_locken_eilt": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
-  "handgriff_locken_tipp": "{tier, select, schwein{Das sieht es. Und Kartoffeln sieht {name} von dort keine.} other{Das sieht er. Und Erdbeeren sieht {name} von dort keine.}}",
+  "handgriff_locken_tipp": "{tier, select, schwein{Das sieht es. Und Kartoffeln sieht {name} von dort keine.} pfau{Das sieht er. Und Tauben sieht {name} von dort keine.} other{Das sieht er. Und Erdbeeren sieht {name} von dort keine.}}",
   "@handgriff_locken_tipp": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"tier": {"type": "String"}, "name": {"type": "String"}}},
   "handgriff_locken_vorn": "Von vorn",
   "@handgriff_locken_vorn": {"description": "Handgriff Locken (Schildkröte)"},
-  "handgriff_locken_rest": "{tier, select, schwein{{n} Pralinen} other{{n} Blätter}}",
+  "handgriff_locken_rest": "{tier, select, schwein{{n} Pralinen} pfau{{n} Stück Krapfen} other{{n} Blätter}}",
   "@handgriff_locken_rest": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"tier": {"type": "String"}, "n": {"type": "int"}}},
-  "handgriff_locken_feld": "{tier, select, schwein{Reihe {reihe}, Feld {feld}: Hier sieht es eine Praline.} other{Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.}}",
+  "handgriff_locken_feld": "{tier, select, schwein{Reihe {reihe}, Feld {feld}: Hier sieht es eine Praline.} pfau{Reihe {reihe}, Feld {feld}: Hier sieht er ein Stück Krapfen.} other{Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.}}",
   "@handgriff_locken_feld": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"tier": {"type": "String"}, "reihe": {"type": "int"}, "feld": {"type": "int"}}},
   "handgriff_lampen_hilfe": "Tippe auf den Gang und häng eine Lampe auf. Sie scheint geradeaus bis zum Fels.",
   "@handgriff_lampen_hilfe": {"description": "Handgriff Lampen (Grubenlampen im Stollen)"},
@@ -13007,6 +13007,36 @@
   "@handgriff_zeitraffer_frueh": {"description": "Falsche Hand gewählt"},
   "handgriff_zeitraffer_tipp": "Diese Hand war es.",
   "@handgriff_zeitraffer_tipp": {"description": "Tipp beim Zeitraffer"},
+  "handgriff_statuen_wer": "Und wer ist das? Nimm eine Karte.",
+  "@handgriff_statuen_wer": {"description": "Eine Gestalt in Maske ist angetippt, jetzt fehlt ihr Name"},
+  "handgriff_statuen_daneben": "Leuchte nicht auf sie, leuchte daneben. Im Dämmerlicht hält es gleich jemand nicht mehr aus.",
+  "@handgriff_statuen_daneben": {"description": "Erster Tipp bei den Statuen"},
+  "handgriff_statuen_karte": "Hier zappelt jemand. Diese Karte passt dazu.",
+  "@handgriff_statuen_karte": {"description": "Zweiter Tipp bei den Statuen, Gestalt und Karte leuchten"},
+  "handgriff_zuruf_waehle": "Nimm zuerst ein Wort.",
+  "@handgriff_zuruf_waehle": {"description": "Am Sprachrohr gedrückt, bevor ein Wort gewählt ist"},
+  "handgriff_zuruf_halten": "Halten heißt Luft holen. Loslassen heißt rufen.",
+  "@handgriff_zuruf_halten": {"description": "Das Sprachrohr nur kurz angetippt"},
+  "handgriff_zuruf_leise": "Zu wenig Luft. Das hat höchstens eine Ente gehört.",
+  "@handgriff_zuruf_leise": {"description": "Zu früh losgelassen, der Ruf fällt ins Wasser"},
+  "handgriff_zuruf_luft": "Länger kannst du die Luft nicht anhalten. Noch einmal.",
+  "@handgriff_zuruf_luft": {"description": "Zu lange gewartet"},
+  "handgriff_zuruf_still": "Der Wind legt sich eine Weile. Achte darauf, welche Buchstaben ins Wasser fallen.",
+  "@handgriff_zuruf_still": {"description": "Erster Tipp am Sprachrohr"},
+  "handgriff_zuruf_trocken": "Nur dieses Wort kommt trocken hinüber. Halten, dann loslassen.",
+  "@handgriff_zuruf_trocken": {"description": "Zweiter Tipp am Sprachrohr"},
+  "handgriff_tanz_zusehen": "Sieh zu, wohin die Füße gehen. Gleich bist du dran.",
+  "@handgriff_tanz_zusehen": {"description": "Auftrag beim Tanzenlernen, solange jemand vortanzt"},
+  "handgriff_tanz_frueh": "Hoppla. Warte auf den Ring.",
+  "@handgriff_tanz_frueh": {"description": "Zu früh getreten oder mit dem falschen Fuß"},
+  "handgriff_tanz_daneben": "Tritt auf den goldenen Schuh.",
+  "@handgriff_tanz_daneben": {"description": "Neben den goldenen Schuh getippt"},
+  "handgriff_tanz_kurz": "Tiefer verbeugen. Bleib unten, bis der Kreis sich schließt.",
+  "@handgriff_tanz_kurz": {"description": "Beim Verbeugen zu früh losgelassen"},
+  "handgriff_tanz_langsam": "Die Spieluhr läuft jetzt langsamer. Beim nächsten Tipp wirst du geführt.",
+  "@handgriff_tanz_langsam": {"description": "Erster Tipp beim Tanzenlernen"},
+  "handgriff_tanz_gefuehrt": "Jemand nimmt dich an der Hand. Diese Figur geht von allein.",
+  "@handgriff_tanz_gefuehrt": {"description": "Zweiter Tipp beim Tanzenlernen"},
   "handgriff_doppellupe_auftrag": "Leg links und rechts denselben Buchstaben unter das Glas.",
   "@handgriff_doppellupe_auftrag": {"description": "Auftrag an der Doppellupe"},
   "handgriff_doppellupe_frage": "Dieselbe Schrift? Schieb die Naht darüber.",
@@ -15213,6 +15243,10 @@
   "@handgriff_verteilen_falsch": {"description": "Steht da, wenn man jemandem das falsche Ding gibt"},
   "handgriff_verteilen_frage": "Wer steht noch mit leeren Händen da?",
   "@handgriff_verteilen_frage": {"description": "Frage, wenn alles verteilt ist und eine Person nichts bekommen hat; man tippt sie an"},
+  "handgriff_verteilen_bleibt": "Eins bleibt übrig. Dreh es um.",
+  "@handgriff_verteilen_bleibt": {"description": "Alles ist verteilt, ein Ding gehört niemandem; man tippt es an und dreht es um"},
+  "handgriff_verteilen_rest": "Auf der Rückseite steht nichts.",
+  "@handgriff_verteilen_rest": {"description": "Die Rückseite des letzten Dings ist leer"},
   "handgriff_verteilen_hat": "Da ist schon etwas in der Hand.",
   "@handgriff_verteilen_hat": {"description": "Steht da, wenn man bei der letzten Frage jemanden antippt, der sein Ding schon hat"},
   "handgriff_mitschrift_auftrag": "Schreib mit, was du hörst.",
@@ -17934,6 +17968,102 @@
   "@handgriff_fleckenprobe_gerieben": {"description": "So kam es auf den Stoff, steht hinter dem Namen des Mittels"},
   "handgriff_fleckenprobe_gedrueckt": "aufgedrückt",
   "@handgriff_fleckenprobe_gedrueckt": {"description": "So kam es auf den Stoff, steht hinter dem Namen des Mittels"},
+  "handgriff_stricken_auftrag": "Strick zu jeder Stunde das Stück, das dabei entstanden ist.",
+  "@handgriff_stricken_auftrag": {"description": "Auftrag: einen Schal Stück für Stück nachstricken"},
+  "handgriff_stricken_anfang": "Halt ein Knäuel fest, dann klappern die Nadeln. Nah an den Nadeln wird es locker, weit weg wird es fest.",
+  "@handgriff_stricken_anfang": {"description": "Erste Hilfe: Knäuel festhalten, Abstand bestimmt, wie fest gestrickt wird"},
+  "handgriff_stricken_los": "Kurz losgelassen, und eine Masche fällt. Ganz losgelassen, und das Stück ist zu Ende.",
+  "@handgriff_stricken_los": {"description": "Erklärung beim ersten Loslassen"},
+  "handgriff_stricken_faellt": "Hoppla. Eine Masche ist gefallen.",
+  "@handgriff_stricken_faellt": {"description": "Eine Masche ist von der Nadel gerutscht"},
+  "handgriff_stricken_anders": "So ein Stück gibt es im Schal. Aber das war eine andere Stunde.",
+  "@handgriff_stricken_anders": {"description": "Die Probe gleicht einem anderen Stück"},
+  "handgriff_stricken_farbe": "Genau so gestrickt. Nur die Wolle ist die falsche.",
+  "@handgriff_stricken_farbe": {"description": "Die Machart stimmt, die Farbe nicht"},
+  "handgriff_stricken_wellig": "Mal locker, mal fest. Halt die Hand ganz ruhig.",
+  "@handgriff_stricken_wellig": {"description": "Elf Reihen, aber ungleichmäßig"},
+  "handgriff_stricken_kurz": "Zu kurz, daran erkennt man noch nichts. Halt länger fest.",
+  "@handgriff_stricken_kurz": {"description": "Die Probe hat zu wenige Reihen"},
+  "handgriff_stricken_nichts": "Ein schönes Stück. Nur gibt es im Schal keins, das so aussieht.",
+  "@handgriff_stricken_nichts": {"description": "Die Probe gleicht keinem Stück im Schal"},
+  "handgriff_stricken_tipp": "Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.",
+  "@handgriff_stricken_tipp": {"description": "Tipp: das gesuchte Stück leuchtet"},
+  "handgriff_dirigieren_auftrag": "Leg dem Chor das Lied hin, das die Frage beantwortet, und dirigier es.",
+  "@handgriff_dirigieren_auftrag": {"description": "Auftrag: ein Lied aussuchen und dirigieren, der Chor antwortet nur mit Liedern"},
+  "handgriff_dirigieren_anfang": "Such unten ein Lied aus, das auf die Frage passt.",
+  "@handgriff_dirigieren_anfang": {"description": "Erste Hilfe: ein Notenblatt antippen"},
+  "handgriff_dirigieren_punkte": "Führ den Taktstock von Punkt zu Punkt. Sie summen so schnell wie deine Hand.",
+  "@handgriff_dirigieren_punkte": {"description": "Zweite Hilfe: mit gedrücktem Finger von Punkt zu Punkt fahren"},
+  "handgriff_dirigieren_schnell": "Nicht so schnell! Da kommt keiner mit.",
+  "@handgriff_dirigieren_schnell": {"description": "Zu schnell dirigiert"},
+  "handgriff_dirigieren_licht": "Da kommt ein Licht. Halt den Taktstock still!",
+  "@handgriff_dirigieren_licht": {"description": "Jemand kommt mit einer Laterne vorbei, jetzt nicht dirigieren"},
+  "handgriff_dirigieren_ertappt": "Alle sehen in die Sterne. Ganz zufällig.",
+  "@handgriff_dirigieren_ertappt": {"description": "Man hat weiterdirigiert, obwohl die Laterne da war"},
+  "handgriff_dirigieren_weiter": "Das Licht ist fort. Weiter im Takt!",
+  "@handgriff_dirigieren_weiter": {"description": "Die Laterne ist vorbei, man darf weiterdirigieren"},
+  "handgriff_dirigieren_falsch": "Ein schönes Lied. Aber keine Antwort.",
+  "@handgriff_dirigieren_falsch": {"description": "Das Lied passt nicht zur Frage"},
+  "handgriff_dirigieren_tipp": "Das Blatt, das gerade leuchtet. Das passt zur Frage.",
+  "@handgriff_dirigieren_tipp": {"description": "Tipp: das passende Notenblatt leuchtet"},
+  "handgriff_nachstellen_auftrag": "Spiel jedes Geständnis nach und sieh hin, was geschieht.",
+  "@handgriff_nachstellen_auftrag": {"description": "Auftrag: falsche Geständnisse in einem Schlafwagen nachspielen"},
+  "handgriff_nachstellen_anfang": "Halt gedrückt und lass los. Je länger, desto kräftiger. Unten suchst du aus, wer dran ist.",
+  "@handgriff_nachstellen_anfang": {"description": "Erste Hilfe: gedrückt halten sammelt Kraft, loslassen führt es aus, die Zettel unten wählen die Person"},
+  "handgriff_nachstellen_zurueck": "Losgelassen rutscht alles wieder zurück. Halt durch.",
+  "@handgriff_nachstellen_zurueck": {"description": "Zu früh losgelassen, die Kisten rutschen zurück"},
+  "handgriff_nachstellen_tipp": "Kurz halten ist sacht, lange halten ist kräftig. Probier beides aus.",
+  "@handgriff_nachstellen_tipp": {"description": "Tipp: beide Stärken ausprobieren"},
+  "handgriff_nachstellen_tippdauer": "Hier zählt nicht die Kraft. Halt gedrückt, bis es zu Ende ist.",
+  "@handgriff_nachstellen_tippdauer": {"description": "Tipp: gedrückt halten, bis die Szene zu Ende ist"},
+  "handgriff_zustellen_auftrag": "Klingle an jeder Tür und such den Stempel, der dazu passt.",
+  "@handgriff_zustellen_auftrag": {"description": "Auftrag: als Briefträger klingeln, hinsehen und den Brief stempeln"},
+  "handgriff_zustellen_anfang": "Zieh an der Klingel und sieh hin, was geschieht. Dann zieh den passenden Stempel auf den Brief.",
+  "@handgriff_zustellen_anfang": {"description": "Erste Hilfe: Klingel antippen, danach einen Stempel auf den Brief ziehen"},
+  "handgriff_zustellen_erst": "Erst klingeln, dann stempeln. So viel Zeit muss sein.",
+  "@handgriff_zustellen_erst": {"description": "Ein Stempel wurde benutzt, bevor geklingelt wurde"},
+  "handgriff_zustellen_falsch": "Das ist hier nicht passiert. Zum Glück geht die Farbe wieder ab.",
+  "@handgriff_zustellen_falsch": {"description": "Der falsche Stempel auf dem Brief"},
+  "handgriff_zustellen_frage": "Und dieser Brief? Vor welcher Tür hat er gelegen?",
+  "@handgriff_zustellen_frage": {"description": "Am Ende: ein Brief mit fremdem Stempel, man tippt auf das passende Haus"},
+  "handgriff_zustellen_nein": "Dort war es anders. Sieh dir das Bild auf dem Stempel an.",
+  "@handgriff_zustellen_nein": {"description": "Am Ende: das falsche Haus gewählt"},
+  "handgriff_zustellen_tipp": "Der Stempel, der gerade leuchtet. Sieh dir sein Bild an und dann die Tür.",
+  "@handgriff_zustellen_tipp": {"description": "Tipp: der passende Stempel leuchtet"},
+  "handgriff_zustellen_tipptuer": "Das Haus, das gerade leuchtet. Dort ist genau das geschehen.",
+  "@handgriff_zustellen_tipptuer": {"description": "Tipp am Ende: das passende Haus leuchtet"},
+  "handgriff_kerzen_auftrag": "Dreh die Zeit zurück und lösch jede Kerze, sobald sie wieder ganz ist.",
+  "@handgriff_kerzen_auftrag": {"description": "Auftrag: Kerzen mit Kerben, die Zeit läuft rückwärts"},
+  "handgriff_kerzen_anfang": "Dreh die Zeiger rückwärts oder halt den linken Knopf. Dann wachsen die Kerzen wieder.",
+  "@handgriff_kerzen_anfang": {"description": "Erste Hilfe: Taschenuhr zurückdrehen"},
+  "handgriff_kerzen_neu": "Neu",
+  "@handgriff_kerzen_neu": {"description": "Schild an der unbenutzten Kerze zum Vergleichen, sehr kurz"},
+  "handgriff_kerzen_kurz": "Die ist noch zu kurz. Sie hat da schon gebrannt.",
+  "@handgriff_kerzen_kurz": {"description": "Eine Kerze gelöscht, obwohl noch etwas fehlt"},
+  "handgriff_kerzen_lang": "So lang war sie nie. Dreh wieder ein Stück vor.",
+  "@handgriff_kerzen_lang": {"description": "Eine Kerze ist länger als eine neue"},
+  "handgriff_kerzen_vorwaerts": "Und jetzt derselbe Abend, richtig herum.",
+  "@handgriff_kerzen_vorwaerts": {"description": "Alle Kerzen sind ganz, die Zeit läuft wieder vorwärts"},
+  "handgriff_kerzen_tipp": "Die ist als Nächste wieder ganz. Zähl ihre Kerben und vergleich sie mit der neuen.",
+  "@handgriff_kerzen_tipp": {"description": "Tipp: die nächste Kerze leuchtet"},
+  "handgriff_kerzen_ganz": "Eine neue Kerze. Sie hat {zahl, plural, one{einen Abschnitt} other{{zahl} Abschnitte}}, einen über dem anderen.",
+  "@handgriff_kerzen_ganz": {"description": "Beim Antippen der neuen Kerze: wie viele Abschnitte zwischen den Kerben", "placeholders": {"zahl": {"type": "int"}}},
+  "handgriff_doppelsinn_auftrag": "Finde für jede Nachricht den Satz, den nur einer versteht.",
+  "@handgriff_doppelsinn_auftrag": {"description": "Auftrag: eine Durchsage mit doppeltem Sinn wählen"},
+  "handgriff_doppelsinn_anfang": "Unten auf dem gelben Zettel steht, was ankommen soll. Zieh einen Satz ans Mikrofon.",
+  "@handgriff_doppelsinn_anfang": {"description": "Erste Hilfe: Satzzettel ans Mikrofon ziehen"},
+  "handgriff_doppelsinn_gut": "Eine Person versteht. Die andere lächelt nur.",
+  "@handgriff_doppelsinn_gut": {"description": "Der Satz wirkt wie gewünscht"},
+  "handgriff_doppelsinn_klar": "Viel zu deutlich. Jetzt wissen es beide.",
+  "@handgriff_doppelsinn_klar": {"description": "Der Satz verrät die Nachricht"},
+  "handgriff_doppelsinn_wirr": "Das versteht niemand. Nicht einmal du.",
+  "@handgriff_doppelsinn_wirr": {"description": "Der Satz ist sinnlos"},
+  "handgriff_doppelsinn_anders": "Schön gesagt. Aber es kommt etwas anderes an.",
+  "@handgriff_doppelsinn_anders": {"description": "Ein guter Satz, aber für eine andere Nachricht"},
+  "handgriff_doppelsinn_ganz": "Und so klingt das Ganze:",
+  "@handgriff_doppelsinn_ganz": {"description": "Überschrift am Ende über allen Sätzen der fertigen Durchsage"},
+  "handgriff_doppelsinn_tipp": "Der Zettel, der gerade leuchtet. Lies ihn mit zwei Köpfen.",
+  "@handgriff_doppelsinn_tipp": {"description": "Tipp: der passende Satzzettel leuchtet"},
   "handgriff_regiebuch_auftrag": "Finde heraus, was die Zeichen am Rand bedeuten.",
   "@handgriff_regiebuch_auftrag": {"description": "Auftrag: Zeichen in einem Souffleurbuch durch Ausprobieren verstehen"},
   "handgriff_regiebuch_anfang": "Oben wird gespielt. Beim Zeichen bist du dran.",
@@ -18508,22 +18638,55 @@
   "haende_titel": "Vier Hände",
   "haende_spaeter": "Später",
   "haende_neu": "{ding}. Dafür braucht es vier Hände.",
-  "@haende_neu": {"placeholders": {"ding": {"type": "String"}}},
+  "@haende_neu": {
+    "placeholders": {
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
   "haende_anpacken": "Anpacken",
   "haende_rufen": "Die anderen rufen",
   "haende_wartet": "Dein Ruf ist draußen. Wer zuerst kommt, packt mit an.",
   "haende_ruft": "{name} braucht noch zwei Hände: {ding}.",
-  "@haende_ruft": {"placeholders": {"name": {"type": "String"}, "ding": {"type": "String"}}},
+  "@haende_ruft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
   "haende_komme": "Ich komme",
   "haende_nicht": "Gerade nicht",
   "haende_hilft": "Mit {name}",
-  "@haende_hilft": {"placeholders": {"name": {"type": "String"}}},
+  "@haende_hilft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "haende_allein": "{name} steht zufällig in der Nähe und hat gerade nichts zu tun.",
-  "@haende_allein": {"placeholders": {"name": {"type": "String"}}},
+  "@haende_allein": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "haende_zusammen": "Du kannst rufen, wer sonst noch hier unterwegs ist.",
   "haende_keiner": "Gerade ist sonst niemand in diesem Kapitel.",
   "haende_weg": "{name} ist gerade nicht mehr da. Ihr könnt es später noch einmal versuchen.",
-  "@haende_weg": {"placeholders": {"name": {"type": "String"}}},
+  "@haende_weg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "haende_lassen": "Den Rest überspringen",
   "haende_rand": "Am Rand des Dienstbuchs",
   "haende_zu": "Zuklappen",
@@ -18536,7 +18699,16 @@
   "haende_sammlung_text": "Lenz schreibt mit Bleistift, Marlies himmelblau. Beide glaubten, das liest sonst niemand.",
   "haende_leer": "Noch steht nichts am Rand. In jedem Kapitel gibt es eine Stelle, an der man allein nicht weiterkommt. Dahinter wird es lesenswert.",
   "haende_zahl": "{da} von {alle} gefunden",
-  "@haende_zahl": {"placeholders": {"da": {"type": "int"}, "alle": {"type": "int"}}},
+  "@haende_zahl": {
+    "placeholders": {
+      "da": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
   "haende_fehlt": "Hier fehlt noch eine Notiz.",
   "haende_deine": "Darunter steht",
   "abzeichen_haende": "Vier Hände",
@@ -18544,9 +18716,27 @@
   "abzeichen_randnotiz": "Bis an den Rand gelesen",
   "abzeichen_randnotiz_text": "Finde alle Notizen, die Lenz und Marlies an den Rand geschrieben haben.",
   "haende_besetzt": "{a} und {b} haben hier gerade alle Hände voll zu tun.",
-  "@haende_besetzt": {"placeholders": {"a": {"type": "String"}, "b": {"type": "String"}}},
+  "@haende_besetzt": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "haende_geschafft": "{a} und {b} haben am Rand des Dienstbuchs etwas gefunden. Du kannst es im Archiv unter Randnotizen nachlesen.",
-  "@haende_geschafft": {"placeholders": {"a": {"type": "String"}, "b": {"type": "String"}}},
+  "@haende_geschafft": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "handgriff_zuzweit_auftrag": "Bring zusammen, wer zusammengehört.",
   "@handgriff_zuzweit_auftrag": {
     "description": "Auftrag: auf einem Fest Leute zu Paaren zusammenführen"
@@ -18786,6 +18976,31 @@
   "@saal_maul_lesen": {"placeholders": {}},
   "vog_fertig_heute": "Fertig für heute",
   "@vog_fertig_heute": {"placeholders": {}},
+  "umhoeren_titel": "Hör dich um",
+  "umhoeren_zuhoeren": "Zuhören",
+  "umhoeren_stand": "{gehoert} von {gesamt} Gesprächen über die Nacht gehört",
+  "@umhoeren_stand": {"placeholders": {"gehoert": {"type": "int"}, "gesamt": {"type": "int"}}},
+  "umhoeren_nacheinander": "Nacheinander anhören",
+  "umhoeren_selbst": "Lieber selbst umhören",
+  "umhoeren_weiter": "Weiter umhören",
+  "umhoeren_genug": "Genug gehört",
+  "tipp_umhoeren_titel": "Geh hin und hör zu",
+  "tipp_umhoeren": "Überall stehen Leute zusammen. Wo es golden leuchtet, reden sie über die Nacht. Die kleinen Zeichen sind nur Geplauder. Sind zwei fertig, sucht sich jeder den Nächsten.",
+  "begruessen_titel": "Sag allen Hallo",
+  "begruessen_hallo": "Hallo sagen",
+  "begruessen_anfang": "Geh hin, zu wem du magst. Wer dich sieht, winkt dir zu.",
+  "begruessen_stand": "{begruesst} von {gesamt} kennst du schon",
+  "@begruessen_stand": {"placeholders": {"begruesst": {"type": "int"}, "gesamt": {"type": "int"}}},
+  "begruessen_nacheinander": "Nacheinander vorstellen lassen",
+  "begruessen_selbst": "Lieber selbst begrüßen",
+  "begruessen_freut_mich": "Freut mich",
+  "begruessen_zurueck": "Willkommen! Schön, dass alle da sind.",
+  "anklage_selbst": "Lieber selbst hingehen",
+  "anklage_nebeneinander": "Alle nebeneinander ansehen",
+  "anklage_hingehen": "Geh zu der Person, die es war. Du hast nur diesen einen Versuch.",
+  "haus_laedt_begruessen": "Alle kommen nach und nach herein …",
+  "haus_laedt_umhoeren": "Die Leute verteilen sich im Haus …",
+  "haus_laedt_anklage": "Die vier treten vor …",
   "saal_ohne_handys": "Ohne Handys spielen",
   "@saal_ohne_handys": {"placeholders": {}},
   "saal_tv_1": "Drück OK auf „Bühne aufbauen“. Dann erscheint hier ein Quadrat zum Scannen.",

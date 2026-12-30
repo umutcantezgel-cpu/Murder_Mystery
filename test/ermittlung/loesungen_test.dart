@@ -17,7 +17,8 @@ import '../handgriffe/probe.dart';
 
 void main() {
   final akten = <String, List<(String, Map<String, Object?>)>>{};
-  for (final k in ((jsonDecode(File('content/ermittlung/index.json').readAsStringSync()) as Map)['kapitel'] as List).cast<String>()) {
+  final index = jsonDecode(File('content/ermittlung/index.json').readAsStringSync()) as Map;
+  for (final k in {...(index['kapitel'] as List).cast<String>(), ...(index['wartet'] as Map? ?? const {}).values.cast<String>()}) {
     final i = k.lastIndexOf('_'), akte = k.substring(0, i), datei = 'content/ermittlung/$akte/${k.substring(i + 1)}.json';
     for (final r in ((jsonDecode(File(datei).readAsStringSync()) as Map)['raetsel'] as List? ?? const []).cast<Map<String, Object?>>()) {
       if (raetselSzene(r['art']! as String, r) != null) (akten[akte] ??= []).add((k, r));

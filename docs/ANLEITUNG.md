@@ -225,7 +225,7 @@ entscheiden die Würfel.
 
 ### 3.2 Nachteinsätze und Beschattungen
 
-**Nachteinsätze:** In jedem der neun Häuser gibt es drei Nächte. Du schleichst hinein, erledigst deinen Auftrag und
+**Nachteinsätze:** In jedem der zehn Häuser gibt es drei Nächte. Du schleichst hinein, erledigst deinen Auftrag und
 kommst ungesehen wieder hinaus. Geduckt hört dich niemand, im Dunkeln sehen Wachen nur halb so weit, und ein Radio
 oder eine geworfene Münze lockt sie fort. Erkannt? Lauf um die Ecke und versteck dich.
 
@@ -525,6 +525,13 @@ Bei einem Abend am eigenen Gerät legst du die Zahl der Rollen erst in der Lobby
 
 Du ermittelst allein. Bots spielen alle Gäste.
 
+- Du spielst den ganzen Abend zu Fuß. Zuerst sagst du allen **Hallo**: Wer dich sieht, winkt dir zu und stellt
+  sich vor. In jeder Runde gehst du dorthin, wo Leute zusammenstehen, und **hörst zu**. Ein goldenes Zeichen heißt:
+  Hier geht es um die Nacht. Hast du alle goldenen gehört, beginnt die Ermittlung. Die kleinen Zeichen sind
+  Geplauder, das kannst du auch lassen.
+- Bei der **Anklage** treten die vier Verdächtigen vor, und du gehst zu der Person, die es war.
+- Lieber lesen statt laufen? **Nacheinander anhören** (Taste L) zeigt dieselben Texte Seite für Seite. Mit
+  Bildschirmleser ist das von Anfang an so.
 - Die Dossiers der Bot-Rollen bleiben **verschlossen**. Du hörst in jeder Runde ihre öffentlichen Aussagen
   als Sprechblasen. Behauptungen können falsch sein. Die Sprechblasen bleiben im **Notizbuch**.
 - Die Bots wählen in der Gruppenwahl verdeckt. Sie arbeiten mit einer Wahrscheinlichkeit von 70 Prozent mit
@@ -931,7 +938,8 @@ Randnotiz, die noch fehlt, etwa nach einem Umweg.
   **Notizbuch** und auf dem **Ermittlungsbogen** nachschlagen.
 - **Finale.** Eine Rückblende spielt die Nacht nach. Danach liest der Erzähler den Schluss. Mit „Dein Moment“
   liest er vorher einen Satz zum Tischbonus, wenn es einen gibt (Abschnitt 7).
-- **Auflösung.** Zu jeder Rolle steht, was sie wirklich getan hat. Mit „Dein Moment“ kommt mehr dazu
+- **Auflösung.** Alle stehen noch zusammen. Eine Person nach der anderen tritt vor, und du erfährst, was sie wirklich
+  getan hat. Mit „Dein Moment“ kommt mehr dazu
   (Abschnitt 7).
 
 ---

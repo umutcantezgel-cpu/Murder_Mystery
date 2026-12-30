@@ -83,7 +83,7 @@ class Verteilmaler {
     for (final (i, m) in mimen.indexed) {
       if (m == null) continue;
       final r = p.plaetze[i], d = m.masse;
-      k = math.min(k, math.min((r.height - Verteilplan.brett - 0.5) / (d.schulterY + _rand - d.oben), r.width * 1.06 / (d.schulter * 2 + 6)));
+      k = math.min(k, math.min((r.height - Verteilplan.brett - (p.bretter.length > 1 ? 2.8 : 0.5)) / (d.schulterY + _rand - d.oben), r.width * 1.06 / (d.schulter * 2 + 6)));
     }
     mass = k;
     for (final (i, m) in mimen.indexed) {
@@ -96,6 +96,16 @@ class Verteilmaler {
     }
     for (final (i, d) in s.dinge.indexed) {
       dinge.add(_ding(d, p.dingplaetze[i]));
+    }
+    if (s.rest case final d?) {
+      final g = dinge[d.nr].aussen;
+      rueck = rastere(g * dichte, (c) {
+        c
+          ..scale(dichte)
+          ..translate(g.width / 2, g.height / 2);
+        final st = Stift(c, 90);
+        st.papier(st.blatt(g.width - 3, g.height - 3), parseHex('#${d.farbe}') ?? const Color(0xFFEDE3CC));
+      });
     }
     if (s.szene['preis'] == true) {
       // Ein Kind hat die Preise gemalt. Alles kostet einen Knopf.
@@ -128,7 +138,7 @@ class Verteilmaler {
   final VerteilenSpiel s;
   final double dichte;
   late final ui.Image grund;
-  ui.Image? stuhl, preis;
+  ui.Image? stuhl, preis, rueck;
   final bretter = <ui.Image>[];
   final mimen = <Mime?>[];
 
@@ -141,6 +151,7 @@ class Verteilmaler {
     grund.dispose();
     stuhl?.dispose();
     preis?.dispose();
+    rueck?.dispose();
     for (final b in bretter) {
       b.dispose();
     }
@@ -464,6 +475,19 @@ class Verteilmaler {
     }
 
     if (!d.haube && !d.duftet && d.auf > 0.03) drin();
+    if (d.dreht > 0) {
+      // Umgedreht: Hinten ist nur Papier.
+      final hin = d.dreht < 0.5;
+      c
+        ..save()
+        ..scale(math.max(0.02, math.cos(math.pi * d.dreht).abs()), 1);
+      if (hin) bild(c, b.zu, Rect.fromCenter(center: Offset.zero, width: a.width, height: a.height));
+      if (!hin) bild(c, rueck!, Rect.fromCenter(center: Offset.zero, width: a.width, height: a.height));
+      c
+        ..restore()
+        ..restore();
+      return;
+    }
     bild(c, b.zu, Rect.fromCenter(center: Offset.zero, width: a.width, height: a.height));
     if (d.haube) {
       if (d.auf > 0.03) drin();

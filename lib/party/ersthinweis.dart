@@ -9,6 +9,7 @@ import '../stil/stil.dart';
 /// im gespeicherten Stand ([MetaStore.hinweisOffen]).
 enum Ersthinweis {
   zuhoeren,
+  umhoeren,
   fragen,
   gespraech,
   karte,
@@ -86,6 +87,7 @@ class _ErstHinweisState extends State<ErstHinweis> {
 
   static (String, String) _text(L l, Ersthinweis h, String solo) => switch (h) {
     Ersthinweis.zuhoeren => (l.tipp_zuhoeren_titel, l.tipp_zuhoeren),
+    Ersthinweis.umhoeren => (l.tipp_umhoeren_titel, l.tipp_umhoeren),
     Ersthinweis.fragen => (l.tipp_fragen_titel, l.tipp_fragen),
     Ersthinweis.gespraech => (l.tipp_gespraech_titel, l.tipp_gespraech),
     Ersthinweis.karte => (l.tipp_karte_titel, l.tipp_karte(solo)),

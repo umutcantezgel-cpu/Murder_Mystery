@@ -7,7 +7,7 @@
 Ein Stück läuft zweimal: erst ruhig, beim zweiten Mal kommt die Spannungsspur
 dazu, wie im Lauf eines Abends. Die ruhigen Fassungen laufen einmal, ebenso lange Stücke ohne Spannungsspur. Am Anfang und am Ende hört man den Ort der Akte.
 Teil 1 ist die Musik der acht Akten, Teil 2 die der langen Geschichte und der
-Altstadt, Teil 3 die des zweiten Buchs.
+Altstadt, Teil 3 die des zweiten Buchs, Teil 4 die der langen Fälle.
 Heraus kommen MP3 (für Steam Pflicht) und FLAC, mit Tags und Titelbild.
 """
 import subprocess
@@ -19,7 +19,7 @@ import pyloudnorm
 import soundfile as sf
 
 INTERPRET, JAHR = 'Mordakte', '2027'
-NAMEN = {1: 'Mordakte. Musik zum Spiel', 2: 'Mordakte. Die andere Hälfte', 3: 'Mordakte. Zwölf Karten'}
+NAMEN = {1: 'Mordakte. Musik zum Spiel', 2: 'Mordakte. Die andere Hälfte', 3: 'Mordakte. Zwölf Karten', 4: 'Mordakte. Lange Nächte'}
 
 # Stück, Titel, Atmosphäre.
 LISTEN = {1: [
@@ -98,6 +98,31 @@ LISTEN = {1: [
     ('laengste_nacht', 'Die längste Nacht', None),
     ('laengsseits', 'Längsseits', None),
     ('zwoelf_karten', 'Zwölf Karten', None),
+], 4: [
+    ('neunzehn_loeffel', 'Neunzehn Löffel', None),
+    ('zwoelftes_brot', 'Das zwölfte Brot', None),
+    ('zuckerguss', 'Rosa wie Zuckerguss', None),
+    ('zwanzig_decken', 'Zwanzig Decken', None),
+    ('spiegelverkehrt', 'Spiegelverkehrt', None),
+    ('sieben_spuren', 'Sieben Spuren', None),
+    ('vier_minuten_ei', 'Ein Ei, vier Minuten', None),
+    ('gassenhauer', 'Der Tellertrockner', None),
+    ('silas_rudert', 'Silas rudert', None),
+    ('bis_an_die_fenster', 'Bis an die Fenster', None),
+    ('veilchen', 'Veilchen', None),
+    ('er_rollt', 'Er rollt', None),
+    ('vierzig_schwaene', 'Vierzig Schwäne', None),
+    ('frisch_gewaschen', 'Frisch gewaschen', None),
+    ('pelikan', 'Der Pelikan bleibt', None),
+    ('klebeband_viereck', 'Ein Viereck aus Klebeband', None),
+    ('leere_buegel', 'Leere Bügel', None),
+    ('suppe_um_eins', 'Suppe um eins', None),
+    ('keine_glocke', 'Keine Glocke', None),
+    ('himmelblau', 'Himmelblau', None),
+    ('lehmofen', 'Sonntag am Lehmofen', None),
+    ('vanille', 'Vanille', None),
+    ('einmal_je_minute', 'Einmal in der Minute', None),
+    ('zwei_doerfer', 'Zwei Dörfer weiter', None),
 ]}
 AUFTAKT, AUSKLANG = 5.0, 14.0
 

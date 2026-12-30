@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/klang/geschichte.dart';
+import 'package:mordakte/klang/klang.dart';
 import 'package:mordakte/klang/klangtext.dart';
 import 'package:mordakte/klang/quellen.dart';
 import 'package:mordakte/klang/regie.dart';
@@ -21,6 +22,20 @@ class _Dateien extends CachingAssetBundle {
 }
 
 void main() {
+  test('Jeder Fall und die große Geschichte haben ein eigenes „geschafft“ und „daneben“', () {
+    final k = Klang.instanz;
+    addTearDown(() => k.farbe = null);
+    for (final akte in [...akteKlang.keys, 'geschichte']) {
+      k.farbe = akte;
+      expect(k.farbe, akte);
+      for (final was in ['erfolg', 'pech']) {
+        expect(geraeuschNamen, contains('${was}_$akte'));
+      }
+    }
+    k.farbe = 'gibt_es_nicht';
+    expect(k.farbe, isNull);
+  });
+
   test('Zu jeder Szene eines Kapitels gibt es Musik und Atmosphäre, in jeder Akte und ohne', () {
     // Am PC sind auch die vierten Stücke dabei.
     debugDefaultTargetPlatformOverride = TargetPlatform.windows;

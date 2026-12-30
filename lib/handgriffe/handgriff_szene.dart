@@ -41,6 +41,7 @@ import 'haelften.dart';
 import 'handgriff.dart';
 import 'kastanien.dart';
 import 'kerbzettel.dart';
+import 'kerzen.dart';
 import 'kette.dart';
 import 'klavier.dart';
 import 'kleiderstange.dart';
@@ -62,6 +63,7 @@ import 'magnettafel.dart';
 import 'maschine.dart';
 import 'milchglas.dart';
 import 'mitschrift.dart';
+import 'nachstellen.dart';
 import 'nachtragen.dart';
 import 'hausstrom.dart';
 import 'querschnitt.dart';
@@ -72,7 +74,10 @@ import 'handyfoto.dart';
 import 'hausordnung.dart';
 import 'kantenprobe.dart';
 import 'kasse.dart';
+import 'dirigieren.dart';
 import 'doppellupe.dart';
+import 'doppelsinn.dart';
+import 'tanz.dart';
 import 'entlasten.dart';
 import 'fleckenprobe.dart';
 import 'gegenton.dart';
@@ -122,11 +127,15 @@ import 'wand.dart';
 import 'wenden.dart';
 import 'wochenplan.dart';
 import 'wunderkerzen.dart';
+import 'zustellen.dart';
 import 'zahlenschloss.dart';
 import 'zeitraffer.dart';
+import 'zuruf.dart';
 import 'zwerge.dart';
+import 'statuen.dart';
 import 'stofflupe.dart';
 import 'stoppuhr.dart';
+import 'stricken.dart';
 import 'tastenplan.dart';
 import 'tischdecken.dart';
 import 'tischrunde.dart';
@@ -248,6 +257,9 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.blitz => Blitzkamera(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dunkelgang => Dunkelgang(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.protokoll => Protokolltippen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.statuen => Statuen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.zuruf => ZurufSzene(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.tanz => Tanz(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.doppellupe => Doppellupe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.fragestreifen => Fragestreifen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.steckdosen => Steckdosen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
@@ -282,6 +294,12 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.entlasten => Entlasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.fleckenprobe => Fleckenprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zuzweit => Zuzweit(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
+        HandgriffArt.kerzen => Kerzen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.zustellen => Zustellen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.dirigieren => Dirigieren(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.nachstellen => Nachstellen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.stricken => Stricken(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.doppelsinn => Doppelsinn(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.ausprobieren => Ausprobieren(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.treppenhaus => Treppenhaus(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.regiebuch => Regiebuch(szene: szene, onFertig: onFertig, onZurueck: zurueck),

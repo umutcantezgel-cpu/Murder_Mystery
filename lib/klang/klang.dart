@@ -6,7 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart' show HardwareKeyboard, KeyEvent, MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
-import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, kinotastenMitte, liederMitWorten, musikDatei, musikSchichten, tastenMitte, weitereSpuren;
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, kinotastenMitte, liederMitWorten, musikDatei, musikSchichten, summtastenMitte, tastenMitte, weitereSpuren;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'aufnahmen.dart';
@@ -165,7 +165,7 @@ class Klang {
   void halteBereit(String wo) {
     if (!kIsWeb || !_gestartet || !an.value) return;
     // Zuletzt Gewünschtes zuerst: Dort ist man gerade.
-    final neu = {...?geraeuschVorrat[wo]}..removeAll(_geraeusche.keys);
+    final neu = {if (hatFarbe(wo)) ...['erfolg_$wo', 'pech_$wo'], ...?geraeuschVorrat[wo]}..removeAll(_geraeusche.keys);
     if (neu.isEmpty) return;
     final alt = {..._gewuenscht};
     _gewuenscht
@@ -208,7 +208,7 @@ class Klang {
     // Wer eine Taste anschlägt, schlägt gleich die nächste an.
     if (name.startsWith('taste_')) {
       final art = name.substring(0, name.lastIndexOf('_') + 1);
-      for (final m in art == 'taste_kino_' ? kinotastenMitte : tastenMitte) {
+      for (final m in _mitten(art.substring(6, art.length - 1))) {
         if (geraeuschNamen.containsKey('$art$m')) unawaited(_geraeusch('$art$m'));
       }
     }
@@ -364,6 +364,19 @@ class Klang {
   int tonart = 0;
 
   static const _musikalisch = {'erfolg', 'pech', 'aufhorchen'};
+
+  /// Der Fall, in dem gerade gespielt wird (`ravensmoor`, bei der großen Geschichte `geschichte`). „Geschafft“ und
+  /// „daneben“ klingen dann nach seiner Musik, sonst nach Harfe und Klarinette.
+  static bool hatFarbe(String? akte) => geraeuschNamen.containsKey('erfolg_$akte');
+  String? get farbe => _farbe;
+  String? _farbe;
+  set farbe(String? akte) {
+    final neu = hatFarbe(akte) ? akte : null;
+    if (neu == _farbe) return;
+    _farbe = neu;
+    if (neu != null) halteBereit(neu);
+  }
+
   final Map<String, int> _zuletzt = {};
 
   /// Spielt einen kurzen Klang. Gibt es mehrere Fassungen, wechselt er
@@ -384,9 +397,9 @@ class Klang {
     // Wo jemand spricht, tippt niemand mit, und der Rest tritt zurück.
     final spricht = _unterStimme < 1;
     if (spricht && name == 'tippen') return;
-    final fassungen = _geraeusche[name];
-    if (fassungen == null) return _geraeuschNach(name, () => _spiele(name, laut, streuung, tonhoehe, lage));
-    _spiele(name, laut, streuung, tonhoehe, lage);
+    final klingt = _farbe != null && (name == 'erfolg' || name == 'pech') ? '${name}_$_farbe' : name;
+    if (_geraeusche[klingt] == null) return _geraeuschNach(klingt, () => _spiele(klingt, laut, streuung, tonhoehe, lage));
+    _spiele(klingt, laut, streuung, tonhoehe, lage);
   }
 
   void _spiele(String name, double laut, double streuung, double tonhoehe, double lage) {
@@ -402,11 +415,17 @@ class Klang {
     });
   }
 
+  static List<int> _mitten(String art) => switch (art) {
+    'kino' => kinotastenMitte,
+    'summen' => summtastenMitte,
+    _ => tastenMitte,
+  };
+
   /// Eine Taste anschlagen: [midi] ist der Ton (69 ist A4), [art] `klavier`,
-  /// `spieluhr` oder `faden`. Gut zwischen 54 und 90; das Kinoklavier (`kino`) geht von
+  /// `spieluhr`, `faden` oder `summen` (fünf Herren, 34 bis 64). Gut zwischen 54 und 90; das Kinoklavier (`kino`) geht von
   /// 30 bis 98. [nach] wartet.
   void taste(int midi, {String art = 'klavier', double laut = 1, double lage = 0, Duration nach = Duration.zero}) {
-    final mitte = (art == 'kino' ? kinotastenMitte : tastenMitte).reduce((a, b) => (midi - a).abs() <= (midi - b).abs() ? a : b);
+    final mitte = _mitten(art).reduce((a, b) => (midi - a).abs() <= (midi - b).abs() ? a : b);
     spiele('taste_${art}_$mitte', laut: laut, streuung: 0, tonhoehe: math.pow(2, (midi - mitte) / 12).toDouble(), lage: lage, nach: nach, spuerbar: false);
   }
 

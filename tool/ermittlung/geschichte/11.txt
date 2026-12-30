@@ -428,51 +428,132 @@ Himmelblaue Tinte, und bei jedem Zettel ist der Punkt am Ende sehr fest gesetzt.
 # Überlegen, wer was sagen muss
 = Work out who has to say what
 
-@raetsel r_stimmen11 art=zuordnen gibt=f_stimmen11
+@raetsel r_stimmen11 art=handgriff gibt=f_stimmen11
 # Wer war dabei?
 = Who was there?
-Zu jeder Lücke gehört ein Mensch, der sie füllen kann.
-= To every gap belongs a person who can fill it.
-+links
-Mr Crane auf dem sechsten Stuhl
-= Mr Crane on the sixth chair
-Der fehlende Donnerstag mit Miss Wren
-= The missing Thursday with Miss Wren
-Greta Falk hat das Telegramm getippt
-= Greta Falk typed the telegram
-Die dritte Zeile auf Quasts letztem Blatt
-= The third line on Quast’s last page
-Beleg vierhundertzwölf
-= Receipt four hundred and twelve
-Wer in der Woche davor im Schloss war
-= Who had been at the castle the week before
-Aufgabe neunzig und der zweite Zettel
-= Challenge ninety and the second note
-Vier Minuten in Florida
-= Four minutes in Florida
-+rechts
-Milo. Er hat zweimal gezählt
-= Milo. He counted twice
-Herr Nachtweih. Ihm hat selbst einer gefehlt
-= Mr. Nachtweih. He was missing one himself
-Frank. Es ging um seine Mutter
-= Frank. It was about his mother
-Marlies. Sie hat den Umschlag getragen
-= Marlies. She carried the envelope
-Jutta. Sie überspringt nie eine Zahl
-= Jutta. She never skips a number
-Herr Schneider. Er hat die Tür aufgemacht
-= Mr. Schneider. He opened the door
-Rojda. Sie hat beide hingelegt
-= Rojda. She put both of them there
-Hier fällt dir niemand ein
-= Nobody comes to mind here
+Gib jeden Zettel dem Menschen, der die Lücke füllen kann.
+= Give each slip to the person who can fill the gap.
 ? Zu einem Zettel passt niemand im ganzen Haus. Leg ihn zuletzt.
 = There is one slip that nobody in the whole house fits. Leave it till last.
 ? Das Telegramm hieß: „Ruth Kowalski gefunden.“ Einer im Studio heißt auch so.
 = The telegram said: “Ruth Kowalski found.” Somebody in the studio has the same name.
 ! Sieben Zettel bekommen einen Namen. Den achten drehst du um. Hinten steht nichts. „Der bleibt erst einmal liegen“, sagst du. Hedda sieht auf die Stoppuhr neben dem Pult. Sie steht bei vier Minuten.
 = Seven slips are given a name. You turn over the eighth. There is nothing on the back. “We’ll leave that one for now,” you say. Hedda looks at the stopwatch next to the desk. It has stopped at four minutes.
+$ handgriff: "verteilen"
+$ ort: "nacht"
+$ tisch: "4A3A30"
++anfang
+Stell dir vor, sie stehen alle schon hier. Tipp die Zettel an, und hör dir an, was die Leute sagen.
+= Imagine they are all standing here already. Tap the slips, and listen to what people have to say.
++ding bild=zettel wem=marlies farbe=9CC7E4 drin=halbblatt
+# Lücke vier
+= Gap four
+Die dritte Zeile auf Quasts letztem Blatt.
+= The third line on Quast’s last page.
++ding bild=zettel wem=milo farbe=9CC7E4 drin=namensliste
+# Lücke eins
+= Gap one
+Mr Crane auf dem sechsten Stuhl.
+= Mr. Crane on the sixth chair.
++ding bild=zettel farbe=9CC7E4 drin=armbanduhr
+# Lücke acht
+= Gap eight
+Vier Minuten in Florida.
+= Four minutes in Florida.
++ding bild=zettel wem=schneider farbe=9CC7E4 drin=schluessel
+# Lücke sechs
+= Gap six
+Wer in der Woche davor im Schloss war.
+= Who was in the castle the week before.
++ding bild=zettel wem=frank farbe=9CC7E4 drin=telegramm
+# Lücke drei
+= Gap three
+Greta Falk hat das Telegramm getippt.
+= Greta Falk typed the telegram.
++ding bild=zettel wem=rojda farbe=9CC7E4 drin=briefblock
+# Lücke sieben
+= Gap seven
+Aufgabe neunzig und der zweite Zettel.
+= Puzzle ninety and the second slip.
++ding bild=zettel wem=nachtweih farbe=9CC7E4 drin=backkalender
+# Lücke zwei
+= Gap two
+Der fehlende Donnerstag mit Miss Wren.
+= The missing Thursday with Miss Wren.
++ding bild=zettel wem=jutta farbe=9CC7E4 drin=quittung
+# Lücke fünf
+= Gap five
+Beleg vierhundertzwölf.
+= Receipt four hundred and twelve.
++person milo
+# Milo
+= Milo
+Sechs. Hab ich doch gesagt.
+= Six. I told you.
+? Ich zähl Stühle immer zweimal. Beim ersten Mal lügen sie.
+= I always count chairs twice. The first time they fib.
+! Das ist nichts zum Zählen.
+= That isn’t anything you can count.
++person nachtweih
+# Herr Nachtweih
+= Mr. Nachtweih
+Mein Donnerstag! Ich habe überall gesucht!
+= My Thursday! I looked for it everywhere!
+? Mir hat einmal ein ganzer Tag gefehlt. Ich hatte ihn nicht einmal ausgeliehen.
+= I once had a whole day missing. I hadn’t even lent it to anybody.
+! Im Dienst nehme ich nichts an. Und bei mir war das auch nicht.
+= I don’t accept anything on duty. And it didn’t happen on my watch either.
++person frank
+# Frank
+= Frank
+Ja. Das gehört zu meiner Mutter. Also zu mir.
+= Yeah. That belongs to my mother. So it belongs to me.
+? Meine Mutter hat Klavier gespielt. Den Rest hab ich aus einem Koffer.
+= My mother played the piano. The rest I got out of a suitcase.
+! Nee. Glaub ich. Nee.
+= Nope. I think. Nope.
++person marlies
+# Marlies
+= Marlies
+Die dritte Zeile. Die kann ich auswendig.
+= The third line. I know that one by heart.
+? Ich habe einmal einen Umschlag getragen. Er war ganz leicht. Das hat getäuscht.
+= I once carried an envelope. It was very light. That was misleading.
+! Das ist nicht durch meine Hände gegangen. Das wüsste ich.
+= That didn’t pass through my hands. I would know.
++person jutta
+# Jutta
+= Jutta
+Na also. Jetzt stimmt die Reihe wieder.
+= There we are. Now the numbers add up again.
+? Nach vierhundertelf kommt vierhundertzwölf. Da kann kommen, wer will.
+= After four hundred and eleven comes four hundred and twelve. I don’t care who is calling.
+! Das hat keine Nummer. Damit kann ich nichts anfangen.
+= That has no number. I can’t do anything with it.
++person schneider
+# Herr Schneider
+= Mr. Schneider
+Darüber spreche ich gern. Und zwar bis zum Schluss.
+= I shall be glad to talk about that. Right to the very end.
+? Wenn es klingelt, mache ich auf. Und ich merke mir, wer davorsteht.
+= When the bell rings, I open the door. And I remember who is standing there.
+! Darüber könnte ich viel sagen. Aber es wäre alles falsch.
+= I could say a great deal about that. But all of it would be wrong.
++person rojda
+# Rojda
+= Rojda
+Der zweite Zettel. Ja, ja. Ich sag’s ja schon.
+= The second slip. All right, all right. I’m telling you.
+? Es waren zwei Zettel. Ich hab beide hingelegt. Gesagt hab ich nur was von einem.
+= There were two slips. I put them both down. I only mentioned one of them.
+! Nicht von mir. Meine Zettel haben Kaffeeflecken.
+= Not mine. My slips have coffee stains.
++frage
+Für den letzten fällt dir niemand ein. Dreh ihn um. Vielleicht steht hinten etwas.
+= Nobody comes to mind for the last one. Turn it over. Perhaps there is something on the back.
++rest
+Nichts. Kein Name, kein Punkt, kein einziges Wort.
+= Nothing. No name, no full stop, not a single word.
 @fakt f_stimmen11 gedanke
 # Sieben Namen und ein leerer Zettel
 = Seven names and one blank slip

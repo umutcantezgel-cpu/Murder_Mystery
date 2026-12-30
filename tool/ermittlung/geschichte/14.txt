@@ -9,7 +9,7 @@
 Es ist Faschingsdonnerstag. Der Kuchen in der Detektei fällt aus, weil er heute rund ist, eine Füllung hat und im Theater steht.
 = It is carnival Thursday. There is no cake at the agency because today’s cake is round, has a filling and is at the theatre.
 Die Kammerspiele am Markt laden zum Ball. An der Kasse hängt eine einzige Regel: „Bis Mitternacht bleibt jede Maske auf. Wer jemanden fragt, wer er ist, muss mit ihm tanzen.“
-= The Kammerspiele on the market square are giving a ball. There is only one rule, and it hangs by the box office: “Every mask stays on until midnight. Anybody who asks who somebody is must dance with them.”
+= The Little Playhouse on the market square is giving a ball. There is only one rule, and it hangs by the box office: “Every mask stays on until midnight. Anybody who asks who somebody is must dance with them.”
 Du hast lange überlegt, als was du gehst. Jetzt trägst du deinen Mantel, deinen Hut und deine Brille. Auf der Treppe hat dir schon jemand auf die Schulter geklopft: „Ein sehr gutes Kostüm.“
 = You thought for a long time about what to go as. Now you are wearing your coat, your hat and your glasses. On the steps somebody has already slapped you on the shoulder: “Very good costume.”
 Es ist zwanzig vor zehn, und du kommst spät. Walter wartet schon. Er hat keine Maske. Er hat etwas zuzustellen.
@@ -147,7 +147,7 @@ Buch neunundsiebzig, vierter Eintrag. Drei Spalten, die vierte fehlt.
 - Was: vier Zeilen, davon eine über eine Krone
 = What: four lines, one of them about a crown
 - Wem: Gero Pfannstiel, Kammerspiele
-= Whose: Gero Pfannstiel, Kammerspiele
+= Whose: Gero Pfannstiel, Little Playhouse
 - Wo: Tannenhöhe, Regal acht
 = Where: Fir Hill, shelf eight
 

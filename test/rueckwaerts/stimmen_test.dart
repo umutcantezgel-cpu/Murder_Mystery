@@ -18,7 +18,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'mitspieler.dart';
 
 void main() {
-  for (final s in ['de']) {
+  for (final s in ['de', 'en']) {
     final ordner = 'assets/klang/stimme/${s == 'de' ? '' : 'en/'}';
     Kapitelstimme band(String n) => Kapitelstimme.aus(n, File('$ordner$n/zeilen.band').readAsBytesSync());
     final v = Nachtvorrat(jsonDecode(File('content/rueckwaerts/vorrat.json').readAsStringSync()) as Map<String, Object?>, s);

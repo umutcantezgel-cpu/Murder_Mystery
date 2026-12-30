@@ -34,11 +34,11 @@ Alles, was du weißt, hängt an deiner Fallwand. Verbinde zwei Funde, die zusamm
 
 [h2]Ein Krimiabend für 1 bis 20 Leute[/h2]
 [img]{STEAM_APP_IMAGE}/extras/anklage.gif[/img]
-Jede Akte gibt es auch als Abend für die ganze Runde. Ihr spielt die Gäste, eine Person ist es gewesen, und bis zum Morgen muss es heraus. Meistens wechselt der Täter von Abend zu Abend.
+Jede Akte gibt es auch als Abend für die ganze Runde. Ihr spielt die Gäste, eine Person ist es gewesen, und bis zum Morgen muss es heraus. Meist ist es jedes Mal jemand anderes.
 [list]
-[*][b]Allein:[/b] Du ermittelst, Bots übernehmen die Gäste.
+[*][b]Allein:[/b] Geh durchs Haus, hör den Gästen zu und klag selbst an. Bots spielen mit.
 [*][b]Ein Gerät reihum:[/b] Jede Person liest ihre Rolle verdeckt und gibt weiter.
-[*][b]Jeder am eigenen Gerät:[/b] Der PC steht am Fernseher, die anderen scannen den QR-Code und spielen am Handy im Browser mit. Nur eine Person braucht das Spiel. Wer weiter weg wohnt, tritt mit dem Raumcode bei.
+[*][b]Jeder am eigenen Gerät:[/b] Der PC steht am Fernseher, die anderen scannen den QR-Code und spielen am Handy im Browser mit. Nur eine Person braucht das Spiel. Von fern hilft der Raumcode.
 [*][b]Auf Papier:[/b] Jede Akte lässt sich ausdrucken und ganz ohne Bildschirm am Tisch spielen, ab 6 Personen. Den Schlosskeller auch als Kammerspiel für bis zu 20.
 [/list]
 

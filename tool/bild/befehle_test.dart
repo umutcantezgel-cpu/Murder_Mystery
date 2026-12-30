@@ -1,6 +1,7 @@
 // Was ein Bild der Spielwelt im Browser kostet: zählt die Zeichenbefehle eines lebenden Bildes nach Herkunft.
 //   KAPITEL=nachtexpress_08 flutter test --no-pub tool/bild/befehle_test.dart
 // KAPITEL=altstadt BEI=bank_brunnen zeigt die freie Altstadt an dieser Stelle. NACH=20 wartet zwanzig Sekunden. Mit GEHT=1 läuft die eigene Figur. Im Browser ist jeder Pfad teuer, ein Bild fast umsonst.
+// EREIGNISSE=hinauf24,neun24 lässt sie erst geschehen, ORT=11.5/18.5 stellt den Detektiv auf diese Kachel.
 // ignore_for_file: invalid_use_of_visible_for_testing_member, invalid_use_of_protected_member
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -11,6 +12,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/altstadt/karte.dart';
+import 'package:mordakte/ermittlung/kapitel.dart' show Platz;
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
@@ -112,7 +114,12 @@ void main() {
       } else {
         final g = (await t.runAsync(() async => alle.lade(id, mitgenommen: const {})))!;
         final s = stand = ErmittlungsStand(g.kapitel, gemeinsam: const {'m_vorspann'}, mitgebracht: g.mitgebracht);
-        karte = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) {});
+        for (final e in (env['EREIGNISSE'] ?? '').split(',').where((e) => e.isNotEmpty)) {
+          s.geschieht(g.kapitel.ereignisse.firstWhere((x) => x.id == e));
+        }
+        final k = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) {});
+        if (env['ORT']?.split('/') case [final x, final y]) k.versetze(Platz.kachel(double.parse(x), double.parse(y)));
+        karte = k;
       }
       final game = MordakteGame(session: karte);
       await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(key: ValueKey(id), game: game)));

@@ -352,7 +352,7 @@
    "handgriffe": [
     {
      "id": "laeuten13",
-     "text": "Klingeln",
+     "text": "Bei Herrn Petersen klingeln",
      "zeilen": [
       "Drinnen steht jemand auf. Dann ist es kurz still, und du weißt, dass er gerade seinen Scheitel nachzieht. „Guten Tag“, sagt Herr Petersen. Er sagt es sehr laut, weil er sich vorgenommen hat, damit anzufangen."
      ],
@@ -2839,11 +2839,9 @@
  "raetsel": [
   {
    "id": "r_vier13",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Wem fehlt das?",
-   "text": [
-    "Zu jedem halben Blatt gehört jemand, der die obere Hälfte schon hat."
-   ],
+   "text": [],
    "hilfen": [
     "Fang mit den Tieren an.",
     "Wer steht oben? Jemand, der auf Dächern arbeitet."
@@ -2854,18 +2852,108 @@
    "gibt": [
     "f_vier13"
    ],
-   "links": [
-    "… aber bring die Leiter mit, ich stehe noch oben.",
-    "… erst wenn die Kröten alle drüben sind.",
-    "… bis auf den Pudel. Der Pudel darf bleiben.",
-    "… bei mir stört es keinen. Es ist warm, und ich habe zwei Stühle."
-   ],
-   "rechts": [
-    "Dachdecker Wolters, seit neun Jahren böse auf seinen Bruder",
-    "Frau Amsel vom Straßenbauamt, die nie bauen durfte",
-    "Hundesalon Fein, am Tag danach geschlossen",
-    "Herr Petersen, erster Stock links"
-   ]
+   "szene": {
+    "titel": "Wem fehlt das?",
+    "auftrag": "Gib jedes halbe Blatt dem Menschen, der die obere Hälfte schon hat.",
+    "handgriff": "verteilen",
+    "ort": "tapete",
+    "wand": "7A6A50",
+    "anfang": "So stellt Walter sich die vier vor. Tipp jemanden an, dann hörst du, was auf der oberen Hälfte steht.",
+    "falsch": "Zusammen ergibt das leider gar nichts.",
+    "dinge": [
+     {
+      "bild": "halbblatt",
+      "wem": "amsel",
+      "name": "Ein halbes Blatt, kariert",
+      "text": "Unten steht: Aber erst, wenn die Kröten alle drüben sind.",
+      "drin": [
+       "bauplan"
+      ],
+      "farbe": "EDE3CC"
+     },
+     {
+      "bild": "halbblatt",
+      "wem": "petersen",
+      "name": "Ein halbes Blatt, sehr ordentlich gefaltet",
+      "text": "Unten steht: Bei mir stört es keinen. Es ist warm, und ich habe zwei Stühle.",
+      "drin": [
+       "tasse"
+      ],
+      "farbe": "E3E6DA"
+     },
+     {
+      "bild": "halbblatt",
+      "wem": "wolters",
+      "name": "Ein halbes Blatt mit Ruß",
+      "text": "Unten steht: Aber bring die Leiter mit, ich stehe noch oben.",
+      "drin": [
+       "scherbe"
+      ],
+      "farbe": "F1DDB8"
+     },
+     {
+      "bild": "halbblatt",
+      "wem": "fein",
+      "name": "Ein halbes Blatt mit Pfotenabdruck",
+      "text": "Unten steht: Bis auf den Pudel. Der Pudel darf bleiben.",
+      "drin": [
+       "kamm"
+      ],
+      "farbe": "F2D5D3"
+     }
+    ],
+    "leute": [
+     {
+      "wer": "wolters",
+      "name": "Dachdecker Wolters",
+      "dank": "Die Leiter? Ach du meine Güte. Die steht bei mir im Keller.",
+      "vor": "Mein Bruder schrieb: Du brauchst nicht mehr zu kommen. Das ist neun Jahre her. Da bin ich eben nicht mehr gekommen.",
+      "look": {
+       "coat": "#5C5148",
+       "hair": "#6b5442",
+       "hat": "cap",
+       "build": "broad",
+       "outfit": "suit",
+       "gender": "m"
+      }
+     },
+     {
+      "wer": "amsel",
+      "name": "Frau Amsel",
+      "dank": "Nach den Kröten. Das ist ja gar kein Nein. Das ist ein Termin!",
+      "vor": "Straßenbauamt. Bei mir steht: Die neue Brücke wird nicht gebaut. Ich hatte schon den Bleistift gespitzt.",
+      "look": {
+       "coat": "#6B7F45",
+       "hair": "#d9d3c8",
+       "hat": "bun",
+       "build": "small",
+       "outfit": "suit",
+       "gender": "w"
+      }
+     },
+     {
+      "wer": "fein",
+      "name": "Hundesalon Fein",
+      "dank": "Bis auf den Pudel? Das hätte man ruhig größer schreiben können.",
+      "vor": "Vom Vermieter kam: Alle Hunde müssen sofort hinaus. Am Tag danach habe ich zugemacht.",
+      "look": {
+       "coat": "#C25A6A",
+       "hair": "#c98a3c",
+       "hat": "none",
+       "build": "normal",
+       "outfit": "dress",
+       "gender": "w"
+      }
+     },
+     {
+      "wer": "petersen",
+      "name": "Herr Petersen",
+      "dank": "Zwei Stühle? Davon stand bei mir nichts.",
+      "vor": "Ich habe einmal einen Zettel bekommen. Seitdem bin ich abends sehr leise."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_brief13",

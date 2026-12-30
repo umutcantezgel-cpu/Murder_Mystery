@@ -55,7 +55,7 @@ extension _ImBrowser on MordakteGame {
       final items = <_Ding>[
         if (leben)
           for (final d in dinge)
-            if (d.feld.overlaps(feld) && (!nurRuhe || _ruhende.contains(d.malen))) d,
+            if (d.feld.overlaps(feld) && (!nurRuhe || _ruhende.containsKey(d.malen))) d,
         for (final d in stehend)
           if (d.feld.overlaps(feld)) (tiefe: d.depth, rang: 0, feld: d.feld, malen: (c) => _drawStatic(c, d, scene, ruhig: !leben)),
       ]..sort((a, b) {
@@ -83,7 +83,7 @@ extension _ImBrowser on MordakteGame {
     final amBoden = [..._bodenFelder(scene, cv, ruht: true)];
     void gleicheAb({int? hoechstens}) {
       for (final d in dinge) {
-        sb.bewegt(d.feld, ruht: _ruhende.contains(d.malen));
+        sb.bewegt(d.feld, ruht: _ruhende.containsKey(d.malen));
       }
       _bodenFelder(scene, cv, ruht: false).forEach(sb.bewegt);
       for (final r in amBoden) {
@@ -133,7 +133,7 @@ extension _ImBrowser on MordakteGame {
     _anlauf.vorrat = sb.vorrat..ohneMeldung = !_anlauf._lauscht;
     gleicheAb();
     sb.vorrat.bilder.forEach(vorzeichnen);
-    _standfelder.beginne(_anlauf.zeichnet, geht: _unterwegs);
+    _standfelder.beginne(_anlauf.zeichnet, geht: _unterwegs, felder: _standfiguren.felderDran);
 
     // Erst alle, die nur dastehen, dann darüber die Stellen, an denen jemand geht: Die malen alles selbst.
     final rege = sb.felder(), ruhig = [
@@ -141,10 +141,28 @@ extension _ImBrowser on MordakteGame {
         if (!rege.any((r) => r.expandToInclude(f.intersect(view)) == r)) f,
     ];
     final nachtlicht = _lighting!, lampe = _lampenfeld(scene, view, [...rege, ...ruhig]);
+    final gedraenge = _ruhende.values.where((r) => r.wer != null).length > 2 * Standfiguren.gedraenge;
     void malFeld(Rect feld, {required bool ruht, required bool hell}) {
       if (ruht) {
-        void still(Canvas c) => _standfiguren.direkt(() => male(c, feld, scene.drawables, nurRuhe: true));
-        if (_standfelder.zeige(canvas, feld, _feldStand(scene, feld, dinge, amBoden), sb.dichte, still, licht: hell ? (stand: nachtlicht.festStand, lege: nachtlicht.legeFestes) : null)) return;
+        final leute = [
+          for (final d in dinge)
+            if (d.rang == 2 && d.feld.overlaps(feld)) ?_ruhende[d.malen],
+        ];
+        // Wo sich jemand dreht, kommt das Feld als nächstes an die Reihe.
+        final voll = leute.length >= Standfiguren.gedraenge || gedraenge;
+        final dreht = {
+          if (voll)
+            for (final l in leute)
+              if (_standfiguren.willSichDrehen(l.wer, l.blick)) l.wer!,
+        };
+        if (dreht.isNotEmpty) _standfelder.eilt(feld);
+        void still(Canvas c) {
+          void alle() => male(c, feld, scene.drawables, nurRuhe: true);
+          voll ? _standfiguren.imFeld(sb.dichte, alle, wer: [for (final l in leute) ?l.wer], dreht: dreht) : _standfiguren.direkt(alle);
+        }
+
+        final da = _standfelder.zeige(canvas, feld, _feldStand(scene, feld, dinge, amBoden, mitBlick: !voll), sb.dichte, still, licht: hell ? (stand: nachtlicht.festStand, lege: nachtlicht.legeFestes) : null);
+        if (da) return;
       }
       canvas.save();
       canvas.clipRect(feld, doAntiAlias: false);
@@ -167,7 +185,7 @@ extension _ImBrowser on MordakteGame {
       malFelder((_) => true, hell: false);
       // Nachts kommt das Licht hier erst danach über alles.
       final nebel = nachtlicht.tagesschleier, sonne = _sonne;
-      _legeAufsBild(canvas, scene, view, auf, farbe: !tag ? null : sonne == null ? (_) => Morgensonne.tageslicht(schleier, nebel) : (o) => sonne.licht(o, schleier, nebel));
+      _legeAufsBild(canvas, scene, view, auf, farbe: !tag ? null : sonne == null ? (_) => Morgensonne.tageslicht(schleier, nebel) : (o) => sonne.licht(o, schleier, nebel), schneelicht: !tag || sonne == null ? null : (o) => sonne.schneelicht(o, schleier, nebel));
       return true;
     }
     // Nachts liegt das feste Licht schon auf allem. Nur um die Taschenlampe entsteht das Bild wie sonst: erst dunkel, dann ihr Licht.
@@ -212,10 +230,10 @@ extension _ImBrowser on MordakteGame {
   }
 
   /// Was in [feld] ruht und wie es gerade aussieht. Wer dort geht oder sich bewegt, zählt nicht: Er kommt darüber.
-  List<Object?> _feldStand(StaticScene scene, Rect feld, List<_Ding> dinge, List<Rect> amBoden) => [
+  List<Object?> _feldStand(StaticScene scene, Rect feld, List<_Ding> dinge, List<Rect> amBoden, {required bool mitBlick}) => [
     _phase,
     for (final d in dinge)
-      if (d.feld.overlaps(feld) && _ruhende.contains(d.malen)) ...[d.feld, d.tiefe],
+      if (_ruhende[d.malen] case final r? when d.feld.overlaps(feld)) ...[d.feld, d.tiefe, r.stand, if (mitBlick) (r.blick / 0.3).round()],
     for (final r in amBoden)
       if (r.overlaps(feld)) r,
     for (final d in scene.drawables)

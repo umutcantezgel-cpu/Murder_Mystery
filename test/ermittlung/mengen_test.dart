@@ -1,5 +1,7 @@
 // Viele Leute auf einmal: Sie sind da, solange der Text von ihnen erzählt, sitzen auf freien Stühlen und stehen niemandem
 // im Weg, der einen Namen hat.
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
@@ -17,7 +19,13 @@ void main() {
       final gibt = {for (final e in k.ereignisse) 'ereignis:${e.id}', for (final r in k.raetsel) 'raetsel:${r.id}'};
       for (final m in gruppen) {
         for (final w in m.wenn.expand((w) => w.split('|'))) {
-          expect(gibt, contains(w.replaceFirst('!', '')), reason: id);
+          final merkmal = w.replaceFirst('!', '');
+          if (merkmal.startsWith('wahl:')) {
+            final [ereignis, antwort] = merkmal.substring(5).split('=');
+            expect(k.ereignisse.firstWhere((e) => e.id == ereignis).wahl!.optionen.map((o) => o.id), contains(antwort), reason: id);
+          } else {
+            expect(gibt, contains(merkmal), reason: id);
+          }
         }
       }
       // Die Geschichte einmal von vorn bis hinten.
@@ -38,9 +46,14 @@ void main() {
     for (final MapEntry(key: id, value: gruppen) in mengen.entries) {
       final g = await alle.lade(id, mitgenommen: const {});
       final s = ErmittlungsStand(g.kapitel, gemeinsam: {'m_vorspann'}, mitgebracht: g.mitgebracht), karte = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) {});
-      final plan = karte.laufkarte, sitze = {for (final p in plan.props) if (p.type == 'chair' || p.gestalt == 'schul_tisch' || p.gestalt == 'klappstuhl') (p.x, p.y)}, fest = {for (final p in plan.props) (p.x, p.y)};
+      final plan = karte.laufkarte, sitze = {for (final p in plan.props) if (p.type == 'chair' || p.gestalt == 'theatersitze' || p.gestalt == 'schul_tisch' || p.gestalt == 'klappstuhl') (p.x, p.y)}, fest = {for (final p in plan.props) (p.x, p.y)};
+      final (links, oben, rechts, unten) = [
+        for (var x = 0; x < plan.width; x++)
+          for (var y = 0; y < plan.height; y++)
+            if (plan.roomAt(x, y) != null) (x, y, x + 1, y + 1),
+      ].reduce((a, b) => (math.min(a.$1, b.$1), math.min(a.$2, b.$2), math.max(a.$3, b.$3), math.max(a.$4, b.$4)));
       for (final m in gruppen.expand((m) => m.leute)) {
-        final ort = (m.x.floor(), m.y.floor()), innen = m.x > 0 && m.y > 0 && m.x < plan.width - 1 && m.y < plan.height - 1;
+        final ort = (m.x.floor(), m.y.floor()), innen = m.x > links && m.y > oben && m.x < rechts && m.y < unten;
         if (!innen) continue;
         if (plan.roomAt(ort.$1, ort.$2) == null) {
           falsch.add('$id: ${m.x}/${m.y} steckt in einer Wand');

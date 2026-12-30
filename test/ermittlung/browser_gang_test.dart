@@ -9,6 +9,7 @@ import 'package:flame/game.dart' show Vector2;
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/altstadt/stand.dart';
+import 'package:mordakte/ermittlung/kapitel.dart' show Platz;
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
@@ -36,12 +37,18 @@ void main() {
     Schonung.an = false;
   });
 
-  for (final id in ['nachtexpress_08', 'gewoelbe_06']) {
+  // Am Kai steht die ganze Klasse in der Sonne auf dem Schnee.
+  const kai = ['hinauf24', 'abend24', 'neun24', 'einwurf24', 'barfuss24', 'aufbruch24', 'auftrag24', 'aufstellen24'];
+  for (final (id, ereignisse) in [('nachtexpress_08', const <String>[]), ('gewoelbe_06', const <String>[]), ('geschichte_24', kai)]) {
     test('$id: Mitten im Schritt sieht das Bild aus wie frisch gemalt', () async {
       Schonung.an = true;
       final g = await (await Ermittlungen.verzeichnis()).lade(id, mitgenommen: const {});
       final stand = ErmittlungsStand(g.kapitel, gemeinsam: const {'m_vorspann'}, mitgebracht: g.mitgebracht);
+      for (final e in ereignisse) {
+        stand.geschieht(g.kapitel.ereignisse.firstWhere((x) => x.id == e));
+      }
       final karte = ErmittlungsKarte(g.daten, stand, onZiel: ({stelle, person}) {});
+      if (ereignisse.isNotEmpty) karte.versetze(Platz.kachel(13.5, 17.5));
       final game = MordakteGame(session: karte)..onGameResize(Vector2(_b * 1.0, _h * 1.0));
       Future<void> laufe(int bilder) async {
         for (var i = 0; i < bilder; i++) {
@@ -62,6 +69,12 @@ void main() {
         final hier = game.eigenePosition;
         await laufe(1);
         if ((game.eigenePosition - hier).distance > 0.03) gegangen++;
+        // Wo viele beieinander stehen, dreht sich einer nach dem anderen um. Die Zeit steht, bis alle dran waren.
+        for (var i = 0; i < 24; i++) {
+          final rec = ui.PictureRecorder();
+          game.render(ui.Canvas(rec));
+          rec.endRecording().dispose();
+        }
         final mit = await _bild(game);
         MordakteGame.mitStandbild = Schonung.an = false;
         final ohne = await _bild(game);
@@ -75,8 +88,9 @@ void main() {
             File('$ordner/${id}_${lauf.dx.round()}_${lauf.dy.round()}_$n.png').writeAsBytesSync((await bild.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
           }
         }
-        // Schritte, Atem und Licht laufen im Browser in Stufen und kleiner gemalt.
-        expect(mittel, lessThan(1.8), reason: '$lauf');
+        // Schritte, Atem und Licht laufen im Browser in Stufen und kleiner gemalt. Das Pflaster am Kai hat im Schneelicht
+        // viele feine Kanten.
+        expect(mittel, lessThan(ereignisse.isEmpty ? 1.8 : 3.2), reason: '$lauf');
         expect(grob, lessThan(_b * _h * 0.002), reason: '$lauf');
         mit.dispose();
         ohne.dispose();

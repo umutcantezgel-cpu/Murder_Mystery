@@ -31,6 +31,7 @@ final Map<String, (Bus Function(int v), double)> _griffe = {
     'taste_klavier_$m': ((v) => _taste(barklavier, m, 1.9), -21),
     'taste_spieluhr_$m': ((v) => _taste(spieluhr, m, 1.7), -23),
   },
+  for (final m in summtastenMitte) 'taste_summen_$m': ((v) => chorton(m), -23),
   for (final m in tastenMitte) 'taste_faden_$m': ((v) => _taste(zwirn, m, 1.1), -22),
   // Ein Rohr klingt eine Oktave tiefer, als seine Taste heißt: So hängt es im Treppenhaus.
   for (final m in tastenMitte) 'taste_rohr_$m': ((v) => _taste(heizrohr, m - 12, 1.6), -22),

@@ -1018,7 +1018,7 @@
     "de": "Silvester, eine Minute vor elf. Hundert Leute sind still, und eine Lampe ist noch aus.",
     "en": "New Year’s Eve, one minute to eleven. A hundred people are quiet, and one lamp is still off."
    },
-   "minuten": 145
+   "minuten": 150
   },
   "geschichte_12": {
    "titel": {
@@ -1040,7 +1040,7 @@
     "de": "Die erste andere Hälfte wird zugestellt. Sie geht über einen Flur und kommt nicht an.",
     "en": "The first other half is delivered. It only has to cross a landing, and it doesn’t arrive."
    },
-   "minuten": 90
+   "minuten": 95
   },
   "geschichte_14": {
    "titel": {
@@ -2603,6 +2603,69 @@
   "g_zb_zettel_pflanzen": [
    "geschichte_24"
   ]
+ },
+ "wartet": {
+  "lt_einladung": "maskenball_01",
+  "lt_immer": "maskenball_01",
+  "lt_nachbar": "maskenball_01",
+  "lt_tuch": "maskenball_01",
+  "lt_stufe": "maskenball_01",
+  "lt_schritt": "maskenball_01",
+  "lt_rosinen": "maskenball_01",
+  "lt_gold": "maskenball_01",
+  "lt_maske": "maskenball_01",
+  "lt_loewe": "maskenball_01",
+  "lt_brauch": "maskenball_01",
+  "lt_huepfer": "maskenball_01",
+  "lt_spiegeltuer": "maskenball_01",
+  "lt_zettel": "maskenball_01",
+  "lt_puder": "maskenball_01",
+  "lt_haelfte": "maskenball_01",
+  "lt_orangen": "maskenball_01",
+  "lt_rot": "maskenball_01",
+  "lt_rede": "maskenball_01",
+  "lt_vier": "maskenball_01",
+  "lt_du": "maskenball_01",
+  "lt_kissen": "maskenball_01",
+  "lt_kerze": "maskenball_01",
+  "lt_loewe_fort": "maskenball_01",
+  "lt_umhang": "maskenball_01",
+  "lt_sonne": "maskenball_01",
+  "lt_zwanzig": "maskenball_01",
+  "lt_buch_fort": "maskenball_02",
+  "lt_zwei_glaeser": "maskenball_02",
+  "lt_goldschuhe": "maskenball_02",
+  "lt_striche": "maskenball_02",
+  "lt_wachs_fort": "maskenball_02",
+  "lt_loewe_regal": "maskenball_02",
+  "lt_alter_platz": "maskenball_02",
+  "lt_durchdruck": "maskenball_02",
+  "lt_tatzen": "maskenball_02",
+  "lt_statuen": "maskenball_02",
+  "lt_nicht_graf": "maskenball_02",
+  "lt_tau": "maskenball_02",
+  "lt_riegel": "maskenball_02",
+  "lt_sonne_nass": "maskenball_02",
+  "lt_goldspur": "maskenball_02",
+  "lt_halbmonde": "maskenball_02",
+  "lt_stiefel": "maskenball_02",
+  "lt_eusebio": "maskenball_02",
+  "lt_zappel": "maskenball_03",
+  "lt_vier_puppen": "maskenball_03",
+  "lt_staender": "maskenball_03",
+  "lt_feder": "maskenball_03",
+  "lt_wade": "maskenball_03",
+  "lt_schrank": "maskenball_03",
+  "lt_halb_tazio": "maskenball_03",
+  "lt_bueste": "maskenball_03",
+  "lt_seegras": "maskenball_03",
+  "lt_esel": "maskenball_03",
+  "lt_truhe": "maskenball_03",
+  "lt_boot": "maskenball_03",
+  "lt_dageblieben": "maskenball_03",
+  "lt_halb_fiammetta": "maskenball_03",
+  "lt_abgerissen": "maskenball_03",
+  "lt_zerrissen": "maskenball_03"
  },
  "orte": [
   "bahnhof",
