@@ -25196,4 +25196,295 @@ class LEn extends L {
   @override
   String get abzeichen_dauerklingeln_text =>
       'Answer forty bells in one shift of overtime.';
+
+  @override
+  String get ankunft_g2_nageln => 'Nail up the sign';
+
+  @override
+  String get ankunft_g2_zeichnen => 'Draw a candlestick';
+
+  @override
+  String get ankunft_g2_geben => 'Hand it over';
+
+  @override
+  String get ankunft_g2_tasche => 'Reach into your pocket';
+
+  @override
+  String get ankunft_g3_zaehlen => 'Count the steps';
+
+  @override
+  String get ankunft_g3_verzeihung => 'I beg your pardon.';
+
+  @override
+  String get ankunft_g3_oeffnen => 'Open the door';
+
+  @override
+  String get ankunft_g3_schild => 'Agency';
+
+  @override
+  String get ankunft_g3_sender => 'Find the station';
+
+  @override
+  String get ankunft_g3_legen => 'Put them side by side';
+
+  @override
+  String get ankunft_g3_spitzen => 'Sharpen a pencil';
+
+  @override
+  String get ankunft_g4_blaettern => 'Turn the page';
+
+  @override
+  String get ankunft_g4_taschentuch => 'Hand over a handkerchief';
+
+  @override
+  String get ankunft_g4_lauschen => 'Listen';
+
+  @override
+  String get ankunft_g4_ausschalten => 'Switch it off';
+
+  @override
+  String get ankunft_g4_abstauben => 'Dust it';
+
+  @override
+  String get ankunft_g4_kaffee => 'Pour coffee';
+
+  @override
+  String get ankunft_g5_stapfen => 'Trudge through the snow';
+
+  @override
+  String get ankunft_g5_leuchten => 'Shine the torch';
+
+  @override
+  String get ankunft_g5_umdrehen => 'Turn it over';
+
+  @override
+  String get ankunft_g5_doch => 'Oh yes.';
+
+  @override
+  String get ankunft_g5_klopfen => 'Knock';
+
+  @override
+  String get ankunft_g5_museum => 'MUSEUM';
+
+  @override
+  String get ankunft_g5_gruss => 'Good evening, snow.';
+
+  @override
+  String get ankunft_g6_halten => 'Hold the crate';
+
+  @override
+  String get ankunft_g6_kiste => 'GOLDLEAF';
+
+  @override
+  String get ankunft_g6_fragen => 'Look it up';
+
+  @override
+  String get ankunft_g6_schalter => 'WINDOW 1';
+
+  @override
+  String get ankunft_g6_kilo => '38 kg';
+
+  @override
+  String get ankunft_g6_verboten => 'Is that forbidden?';
+
+  @override
+  String get ankunft_g6_nein => 'No.';
+
+  @override
+  String get ankunft_g6_warum => 'Ask why';
+
+  @override
+  String get ankunft_g6_schnell => 'Imstayingheresafetravels!';
+
+  @override
+  String get ankunft_g6_wa => 'Wh…';
+
+  @override
+  String get ankunft_g6_waru => 'Why d…';
+
+  @override
+  String get ankunft_g6_warumleise => '… not?';
+
+  @override
+  String get ankunft_g6_wischen => 'Wipe the window';
+
+  @override
+  String get ankunft_g6_aussteigen => 'Get off';
+
+  @override
+  String get ankunft_g7_zuklappen => 'Close the book';
+
+  @override
+  String get ankunft_g7_einschenken => 'Pour the coffee';
+
+  @override
+  String get ankunft_g7_frage => 'Will you tell me?';
+
+  @override
+  String get ankunft_g7_nehmen => 'Take the ticket';
+
+  @override
+  String get ankunft_g7_haus => 'LITTLE PLAYHOUSE';
+
+  @override
+  String get ankunft_g7_reihe => 'Row two, centre';
+
+  @override
+  String get ankunft_g7_datum => 'Thursday, 17 December';
+
+  @override
+  String get ankunft_g7_dazu => 'More people';
+
+  @override
+  String get ankunft_g7_naalso => 'There we are.';
+
+  @override
+  String get ankunft_g7_anstehen => 'Queue up';
+
+  @override
+  String get ankunft_g7_abwischen => 'Wipe off the snow';
+
+  @override
+  String get ankunft_g8_heben => 'Lift the cup';
+
+  @override
+  String get ankunft_g8_stellen => 'Put it back';
+
+  @override
+  String get ankunft_g8_recht => 'That suits me';
+
+  @override
+  String get ankunft_g8_leise => 'Suits me.';
+
+  @override
+  String get ankunft_g8_laut => 'Suits me!';
+
+  @override
+  String get ankunft_g8_gehen => 'Fetch the gloves';
+
+  @override
+  String get ankunft_g8_hinauf => 'Up the stairs';
+
+  @override
+  String get ankunft_g8_schild => 'Agency';
+
+  @override
+  String get ankunft_g9_kleben => 'Stick on a stamp';
+
+  @override
+  String get ankunft_g9_kontor => 'COUNTING HOUSE';
+
+  @override
+  String get ankunft_g9_fehlt => '2 cents short';
+
+  @override
+  String get ankunft_g9_absender => 'H. S.\nHillside House\nWard three';
+
+  @override
+  String get ankunft_g9_schneiden => 'Cut';
+
+  @override
+  String get ankunft_g9_gehen => 'Walk the rest';
+
+  @override
+  String get ankunft_g9_tee => 'A sip of tea';
+
+  @override
+  String get ankunft_g9_hinterher => 'After her';
+
+  @override
+  String get ankunft_g9_haus => 'Hillside House';
+
+  @override
+  String get ankunft_g10_vorbei => 'Walk to the front';
+
+  @override
+  String get ankunft_g10_anstupsen => 'Nudge them';
+
+  @override
+  String get ankunft_g10_aeh => 'Er …';
+
+  @override
+  String get ankunft_g10_also => 'So …';
+
+  @override
+  String get ankunft_g10_schnee => 'Nice snow.';
+
+  @override
+  String get ankunft_g10_waage => 'Onto the scales';
+
+  @override
+  String get ankunft_g10_nehmen => 'Take the note';
+
+  @override
+  String get ankunft_g10_rampe => 'Loading ramp 2';
+
+  @override
+  String get ankunft_g10_schein => 'Freight note';
+
+  @override
+  String get ankunft_g10_zerbrechlich => 'fragile';
+
+  @override
+  String get ankunft_g10_verderblich => 'perishable';
+
+  @override
+  String get ankunft_g10_fragt => 'asks questions';
+
+  @override
+  String get ankunft_g10_hinauf => 'Ride up';
+
+  @override
+  String get ankunft_g10_sekunden => 'seconds';
+
+  @override
+  String get ankunft_g10_hoechstens => '2 persons, 160 kg';
+
+  @override
+  String get ankunft_g10_hoehe => 'Fir Hill';
+
+  @override
+  String get ankunft_g10_aussteigen => 'Step out';
+
+  @override
+  String get ankunft_g11_bonbon => 'Pass a cough drop';
+
+  @override
+  String get ankunft_g11_mmh => 'Mhm.';
+
+  @override
+  String get ankunft_g11_legen => 'Join the halves';
+
+  @override
+  String get ankunft_g11_gehen => 'Walk to the back';
+
+  @override
+  String get ankunft_g11_studio => 'Studio';
+
+  @override
+  String get ankunft_g11_regie => 'Control room';
+
+  @override
+  String get ankunft_g11_atem => 'Hold your breath';
+
+  @override
+  String get ankunft_g11_sendung => 'On the air';
+
+  @override
+  String get ankunft_g12_ansehen => 'Look at each other';
+
+  @override
+  String get ankunft_g12_horchen => 'Listen to the valley';
+
+  @override
+  String get ankunft_g12_zwoelf => 'Twelve!';
+
+  @override
+  String get ankunft_g12_elf => 'Eleven!';
+
+  @override
+  String get ankunft_g12_zehn => 'Ten!';
+
+  @override
+  String get ankunft_g12_glocke => 'Reach for the bell';
 }

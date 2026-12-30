@@ -121,6 +121,17 @@ void schnee(Canvas c, Buehne b, double zeit, {int flocken = 90, double wind = 6,
     ..drawPoints(ui.PointMode.points, gross, strich(farbe, 0.95));
 }
 
+/// Rückt eine kleine Szene am PC [g]-mal näher heran, um [m] auf dem Boden.
+void heran(Canvas c, double m, double g, void Function() male) {
+  c
+    ..save()
+    ..translate(m, 1)
+    ..scale(g)
+    ..translate(-m, 0);
+  male();
+  c.restore();
+}
+
 /// Ein Bein mit zwei gleich langen Knochen von [huefte] nach [fuss]; [vor] sagt, ob das Knie nach vorn zeigt.
 void bein(Canvas c, Offset huefte, Offset fuss, double knochen, Paint p, {bool vor = true}) {
   final d = fuss - huefte, l = math.min(d.distance, knochen * 1.99), raus = math.sqrt(math.max(0, knochen * knochen - l * l / 4)), quer = Offset(-d.dy, d.dx) / math.max(0.01, d.distance);

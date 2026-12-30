@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../../ermittlung/kapitel.dart';
+import '../../handgriffe/rahmen.dart' show handgriffDruck;
 import '../../klang/kapitelstimme.dart';
 import '../../klang/klang.dart';
 import '../../klang/regie.dart';
@@ -235,6 +236,7 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
     if (_tuer.gelaeutet >= 2 || _teil != _Teil.tuer) return;
     // Zwischen beiden Malen muss man es hören können.
     if (_tuer.zeit - _tuer.zuletzt < 0.35) return;
+    _hier.requestFocus();
     _tuer.laeute();
     Klang.instanz.einmal('klingel_alt${_tuer.gelaeutet}', laut: 0.9);
     setState(() => _wartet = 0);
@@ -266,6 +268,11 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
   }
 
   KeyEventResult _tasten(FocusNode _, KeyEvent e) {
+    // Solange kein Knopf gewählt ist, gilt der Druck dem Hauptknopf, und ist gerade keiner da, gilt er nichts.
+    if (_hier.hasPrimaryFocus && handgriffDruck.contains(e.logicalKey)) {
+      if (e is KeyDownEvent) _druck();
+      return KeyEventResult.handled;
+    }
     if (_teil != _Teil.strasse || e.logicalKey != LogicalKeyboardKey.arrowRight && e.logicalKey != LogicalKeyboardKey.keyD) return KeyEventResult.ignored;
     if (e is KeyDownEvent) setState(() => _taste = true);
     if (e is KeyUpEvent) setState(() => _taste = false);
@@ -366,7 +373,13 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
     if (kurz && _amHalt && !_gelesen) _oeffne();
   }
 
-  Widget? _hauptknopf(L l) => switch (_teil) {
+  void _druck() {
+    // Wer im Takt weiterdrückt, soll den Titel wenigstens gelesen haben.
+    if (_teil == _Teil.titel) return _titelZeit > 1.6 ? _fertig() : null;
+    if (_hauptknopf(L.of(context)) case MKnopf(:final onPressed?)) onPressed();
+  }
+
+  MKnopf? _hauptknopf(L l) => switch (_teil) {
     _Teil.strasse when _hin != null => null,
     _Teil.strasse when _amHalt && !_gelesen => MKnopf(key: const ValueKey('auftakt-brief'), text: l.auftakt_brief_auf, taste: 'E', icon: Icons.mail_outline_rounded, onPressed: _oeffne),
     _Teil.strasse when !_geht && !_taste => MKnopf(key: const ValueKey('auftakt-los'), text: l.auftakt_losgehen, taste: 'E', icon: Icons.directions_walk_rounded, onPressed: _los),
