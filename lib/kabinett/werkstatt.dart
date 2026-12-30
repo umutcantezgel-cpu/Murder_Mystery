@@ -682,7 +682,8 @@ class Werkstatt {
     }
 
     double abstand(List<double> a, List<double> b) {
-      final lang = folge.fold(0.0, (n, x) => n + x.abs());
+      double dauer(List<double> f) => f.fold(0.0, (n, x) => n + x.abs());
+      final lang = math.max(dauer(a), dauer(b));
       var weg = 0.0;
       for (var t = 0.05; t < lang; t += 0.1) {
         if (laut(a, t) != laut(b, t)) weg += 0.1;
@@ -692,7 +693,7 @@ class Werkstatt {
 
     final alle = <List<double>>[folge];
     for (var versuch = 0; alle.length < zettel; versuch++) {
-      final f = [...folge], art = r.nextInt(3), i = 1 + 2 * r.nextInt(n - 1), um = (5 + r.nextInt(12)) / 10 * (r.nextInt(2) == 0 ? 1 : -1);
+      final f = [...folge], art = versuch > 60 ? 3 : r.nextInt(3), i = 1 + 2 * r.nextInt(n - 1), um = (5 + r.nextInt(12)) / 10 * (r.nextInt(2) == 0 ? 1 : -1);
       if (art == 0) {
         // Die Pause kommt früher oder später.
         f[i - 1] += um;
@@ -701,6 +702,10 @@ class Werkstatt {
         // Die Pause ist länger oder kürzer.
         f[i] -= um;
         f[i + 1] -= um;
+      } else if (art == 3) {
+        // Notfalls dauert etwas einfach länger. Das geht immer.
+        final k = r.nextInt(f.length);
+        f[k] += f[k].sign * (0.9 + r.nextInt(8) / 10);
       } else {
         // Zwei Geräusche sind vertauscht.
         final k = 2 * r.nextInt(n), merk = f[k];
@@ -709,7 +714,7 @@ class Werkstatt {
       }
       if (f.indexed.any((x) => x.$1.isEven ? x.$2 < 0.8 : x.$2 > -0.8)) continue;
       // Findet sich lange nichts, darf es auch etwas ähnlicher sein.
-      final genug = math.max(0.9, anders - versuch / 200);
+      final genug = versuch > 400 ? 0.4 : math.max(0.8, anders - versuch / 200);
       if (alle.every((x) => abstand(x, f) >= genug)) alle.add([for (final x in f) zehntel(x)]);
     }
     final reihe = [for (var i = 0; i < zettel; i++) i]..shuffleMit(r), tage = ([for (var i = 0; i < 7; i++) i]..shuffleMit(r)).take(zettel).toList()..sort(), treffer = reihe.indexOf(0);
