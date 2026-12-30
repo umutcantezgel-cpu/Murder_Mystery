@@ -734,6 +734,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_siegel/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/wachen_zartbitter/
+      platforms: [web, windows, linux, macos]
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/
     - content/party/akten.json

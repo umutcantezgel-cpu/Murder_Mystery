@@ -32,7 +32,7 @@
 "blue_palm_09":{"zeilen.band":[3142088,3950201254]},
 "buero":{"zeilen.band":[1751103,4260607844]},
 "buero_besuch":{"zeilen.band":[4560176,3662162117]},
-"bunterabend":{"zeilen.band":[2730761,842548681]},
+"bunterabend":{"zeilen.band":[2945095,2166835683]},
 "butler":{"zeilen.band":[1095459,2303816598]},
 "elstern":{"zeilen.band":[6170354,1079174416]},
 "elstern_zeugen":{"zeilen.band":[5396380,2734406353]},
@@ -53,7 +53,7 @@
 "geschichte_06":{"zeilen.band":[5573057,2241622312]},
 "geschichte_07":{"zeilen.band":[5832127,89969443]},
 "geschichte_08":{"zeilen.band":[6738268,40125642]},
-"geschichte_09":{"zeilen.band":[6787505,2605777287]},
+"geschichte_09":{"zeilen.band":[6903416,2028881503]},
 "geschichte_10":{"zeilen.band":[8108342,113315553]},
 "geschichte_11":{"zeilen.band":[9543511,1719942056]},
 "geschichte_12":{"zeilen.band":[7771049,527786441]},
@@ -93,7 +93,7 @@
 "menge":{"zeilen.band":[29750,3457369244]},
 "nachtexpress_01":{"zeilen.band":[2488694,2838903251]},
 "nachtexpress_02":{"zeilen.band":[2076782,4094773719]},
-"nachtexpress_03":{"zeilen.band":[1962473,2749014610]},
+"nachtexpress_03":{"zeilen.band":[2097425,1124299535]},
 "nachtexpress_04":{"zeilen.band":[2243235,3331675695]},
 "nachtexpress_05":{"zeilen.band":[1933312,3406409964]},
 "nachtexpress_06":{"zeilen.band":[2016236,2251351283]},
@@ -207,7 +207,7 @@
 "en/beschattung":{"zeilen.band":[2505666,1215779107]},
 "en/buero":{"zeilen.band":[1759106,577002757]},
 "en/buero_besuch":{"zeilen.band":[4734469,3765868024]},
-"en/bunterabend":{"zeilen.band":[2782264,1367228773]},
+"en/bunterabend":{"zeilen.band":[3007562,1814170554]},
 "en/butler":{"zeilen.band":[1196548,866277423]},
 "en/gericht_abendfrieden":{"zeilen.band":[1680035,806262913]},
 "en/gericht_blue_palm":{"zeilen.band":[1751830,3328741922]},
@@ -285,5 +285,6 @@
 "en/wachen_ravensmoor":{"zeilen.band":[277789,904742801]},
 "en/wachen_schlosskeller":{"zeilen.band":[255201,3076042573]},
 "en/wachen_sendeschluss":{"zeilen.band":[323514,2409955518]},
-"en/wachen_siegel":{"zeilen.band":[353107,2772861090]}
+"en/wachen_siegel":{"zeilen.band":[353107,2772861090]},
+"en/wachen_zartbitter":{"zeilen.band":[366686,3184929767]}
 }
