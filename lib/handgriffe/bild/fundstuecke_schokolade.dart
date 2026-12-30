@@ -168,6 +168,26 @@ final Map<String, Fundstueck> _schokolade = {
     s.koerper(ovalPfad(const Offset(12.4, 0), 2, 6.8), const Color(0xFF1E1D20), h: 0, kante: 0.3);
     s.koernung(p, 80, const Color(0x22FFFFFF), const Color(0x44000000));
   }, deckt: true),
+  // Eine kleine eiserne Feuertür, hinter der nichts mehr brennt: Reif am Rand, Eiszapfen an der Unterkante.
+  'eisklappe': Fundstueck(17, 15, (s) {
+    final f = s.wahl(const Color(0xFF3A3D42));
+    s
+      ..koerper(eckPfad(const Offset(0, -1), 16, 12.6, 2), f, h: 0.6, glanz: 0.3)
+      ..koerper(eckPfad(const Offset(0.6, -1), 10.4, 7.4, 1.2), const Color(0xFF1B1E24), h: 0.2)
+      ..strich(const Offset(-6.6, -2.6), const Offset(-6.6, 0.6), const Color(0xFFB9BDC2), 0.8);
+    for (var i = 0; i < 4; i++) {
+      s.strich(Offset(-3 + i * 2.4, -3.8), Offset(-3 + i * 2.4, 1.8), const Color(0xFF50555E), 0.6);
+    }
+    final reif = Paint()..color = const Color(0xCCEAF3FA);
+    for (var i = 0; i < 90; i++) {
+      final oben = i % 3 != 0, x = s.z.zwischen(-8, 8);
+      s.c.drawCircle(oben ? Offset(x, -7.2 + s.z.zwischen(0, 1) * s.z.zwischen(0, 2.6)) : Offset(x, 5.1 - s.z.zwischen(0, 1.2)), s.z.zwischen(0.14, 0.5), reif);
+    }
+    for (var i = 0; i < 9; i++) {
+      final x = -7 + i * 1.75, l = s.z.zwischen(0.8, 2.3);
+      s.c.drawPath(vieleck([Offset(x - 0.5, 5.1), Offset(x + 0.5, 5.1), Offset(x, 5.1 + l)]), reif);
+    }
+  }, deckt: true),
   // Turm aus Marzipan mit Zinnen und Fähnchen.
   'marzipanturm': Fundstueck(11, 19, (s) {
     final f = s.wahl(_marzipan);

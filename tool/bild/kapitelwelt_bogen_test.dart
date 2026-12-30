@@ -112,7 +112,7 @@ void _bleibt(String nur) {
         for (var i = 0; i < 90; i++) {
           await t.pump(const Duration(milliseconds: 33));
         }
-        final k = karte.kleines.firstOrNull;
+        final k = karte.kleines.where((k) => k.id.startsWith('${b.nach}/')).firstOrNull;
         final mitte = k == null ? groesse.center(Offset.zero) : game.worldToScreen(k.x, k.y, k.z);
         await t.runAsync(() async => bilder.add(('$kapitel ${b.was}', await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 3), mitte)));
         await t.pumpWidget(const SizedBox());

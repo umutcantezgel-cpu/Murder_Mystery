@@ -17,14 +17,17 @@ void main() {
     for (final MapEntry(key: kapitel, value: liste) in bleibendes.entries) {
       final g = await alle.lade(kapitel, mitgenommen: const {});
       final stand = ErmittlungsStand(g.kapitel, mitgebracht: g.mitgebracht), karte = ErmittlungsKarte(g.daten, stand, onZiel: ({stelle, person}) {});
-      // Die Tiere im Freien sind immer da.
-      expect(karte.kleines.where((k) => !k.id.startsWith('tier/')), isEmpty, reason: '$kapitel: Vorher steht noch nichts da');
+      // Die Tiere im Freien sind immer da, und was mit `!` beginnt, bis der Handgriff getan ist.
+      expect(karte.kleines.where((k) => !k.id.startsWith('tier/') && !k.id.startsWith('!')), isEmpty, reason: '$kapitel: Vorher steht noch nichts da');
       final griffe = {for (final s in g.kapitel.stellen) for (final h in s.handgriffe) 'griff:${s.id}.${h.id}'};
       for (final b in liste) {
-        expect(griffe, contains(b.nach), reason: kapitel);
+        final weg = b.nach.startsWith('!'), griff = b.nach.substring(weg ? 1 : 0);
+        expect(griffe, contains(griff), reason: kapitel);
         expect(Kleintiere.arten.contains(b.was) || fundstuecke.containsKey(b.was), isTrue, reason: '$kapitel: ${b.was} ist nicht gezeichnet');
-        stand.merke(b.nach);
-        expect(karte.kleines.where((k) => k.id.startsWith('${b.nach}/${b.was}/')).length, b.zahl, reason: '$kapitel: ${b.was} hat keinen Platz');
+        int da() => karte.kleines.where((k) => k.id.startsWith('${b.nach}/${b.was}/')).length;
+        if (weg) expect(da(), b.zahl, reason: '$kapitel: ${b.was} hat keinen Platz');
+        stand.merke(griff);
+        expect(da(), weg ? 0 : b.zahl, reason: '$kapitel: ${b.was} ${weg ? 'bleibt liegen' : 'hat keinen Platz'}');
       }
       for (final k in karte.kleines) {
         expect(g.daten.kanon.graph.raumAn(k.x, k.y), isNotNull, reason: '$kapitel: ${k.id} steht in keinem Raum');
