@@ -9842,5 +9842,14 @@
   "anklage_hingehen": "Walk up to the person who did it. You only get this one try.",
   "haus_laedt_begruessen": "Everyone is drifting in …",
   "haus_laedt_umhoeren": "People are spreading out through the house …",
-  "haus_laedt_anklage": "The four step forward …"
+  "haus_laedt_anklage": "The four step forward …",
+  "handgriff_giessen_hilfe": "Press and hold to pour. Hard soil needs time to drink.",
+  "handgriff_giessen_daneben": "That missed. Aim for the soil.",
+  "handgriff_giessen_ueber": "Slowly. It’s already running over the rim.",
+  "handgriff_giessen_leer": "The can is empty. You fetch another one.",
+  "handgriff_giessen_satt": "Now it’s drinking. And something is peeping out of the soil.",
+  "handgriff_giessen_tipp": "The soil is still dry over there.",
+  "handgriff_giessen_tipp_fund": "There’s something stuck in the soil. Pick it up.",
+  "handgriff_tasten_giessen": "hold to pour",
+  "handgriff_tasten_zielen": "aim"
 }

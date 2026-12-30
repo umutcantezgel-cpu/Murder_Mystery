@@ -17,10 +17,14 @@ void main() {
     for (final MapEntry(key: kapitel, value: liste) in bleibendes.entries) {
       final g = await alle.lade(kapitel, mitgenommen: const {});
       final stand = ErmittlungsStand(g.kapitel, mitgebracht: g.mitgebracht), karte = ErmittlungsKarte(g.daten, stand, onZiel: ({stelle, person}) {});
-      // Die Tiere im Freien sind immer da, und was mit `!` beginnt, bis der Handgriff getan ist.
-      expect(karte.kleines.where((k) => !k.id.startsWith('tier/') && !k.id.startsWith('!')), isEmpty, reason: '$kapitel: Vorher steht noch nichts da');
-      final griffe = {for (final s in g.kapitel.stellen) for (final h in s.handgriffe) 'griff:${s.id}.${h.id}'};
+      // Die Tiere im Freien und die Ente im Becken sind immer da, und was mit `!` beginnt, bis der Handgriff getan ist.
+      expect(karte.kleines.where((k) => !k.id.startsWith('tier/') && !RegExp('^(umbau|!|/)').hasMatch(k.id)), isEmpty, reason: '$kapitel: Vorher steht noch nichts da');
+      final griffe = {
+        for (final s in g.kapitel.stellen) ...{'stelle:${s.id}', for (final h in s.handgriffe) 'griff:${s.id}.${h.id}'},
+        for (final e in g.kapitel.ereignisse) 'ereignis:${e.id}',
+      };
       for (final b in liste) {
+        if (b.nach.isEmpty) continue;
         final weg = b.nach.startsWith('!'), griff = b.nach.substring(weg ? 1 : 0);
         expect(griffe, contains(griff), reason: kapitel);
         expect(Kleintiere.arten.contains(b.was) || fundstuecke.containsKey(b.was), isTrue, reason: '$kapitel: ${b.was} ist nicht gezeichnet');

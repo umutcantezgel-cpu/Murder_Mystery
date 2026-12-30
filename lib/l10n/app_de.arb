@@ -19465,5 +19465,41 @@
   "anklage_hingehen": "Geh zu der Person, die es war. Du hast nur diesen einen Versuch.",
   "haus_laedt_begruessen": "Alle kommen nach und nach herein …",
   "haus_laedt_umhoeren": "Die Leute verteilen sich im Haus …",
-  "haus_laedt_anklage": "Die vier treten vor …"
+  "haus_laedt_anklage": "Die vier treten vor …",
+  "handgriff_giessen_hilfe": "Halt gedrückt, dann gießt du. Harte Erde braucht Zeit zum Trinken.",
+  "@handgriff_giessen_hilfe": {
+    "description": "Handgriff Gießen (eine vertrocknete Pflanze mit der Gießkanne gießen)"
+  },
+  "handgriff_giessen_daneben": "Das ging daneben. Ziel auf die Erde.",
+  "@handgriff_giessen_daneben": {
+    "description": "Handgriff Gießen (eine vertrocknete Pflanze mit der Gießkanne gießen)"
+  },
+  "handgriff_giessen_ueber": "Langsam. Es läuft schon über den Rand.",
+  "@handgriff_giessen_ueber": {
+    "description": "Handgriff Gießen (eine vertrocknete Pflanze mit der Gießkanne gießen)"
+  },
+  "handgriff_giessen_leer": "Die Kanne ist leer. Du holst noch eine.",
+  "@handgriff_giessen_leer": {
+    "description": "Handgriff Gießen (eine vertrocknete Pflanze mit der Gießkanne gießen)"
+  },
+  "handgriff_giessen_satt": "Jetzt trinkt sie. Und da schaut etwas aus der Erde.",
+  "@handgriff_giessen_satt": {
+    "description": "Handgriff Gießen: die Erde ist nass, und das Wasser hat etwas freigespült"
+  },
+  "handgriff_giessen_tipp": "Dort ist die Erde noch trocken.",
+  "@handgriff_giessen_tipp": {
+    "description": "Handgriff Gießen: Tipp, die Kanne gießt kurz von allein an der trockensten Stelle"
+  },
+  "handgriff_giessen_tipp_fund": "Da steckt etwas in der Erde. Heb es auf.",
+  "@handgriff_giessen_tipp_fund": {
+    "description": "Handgriff Gießen: Tipp, wenn nur noch ein Fund aufzuheben ist"
+  },
+  "handgriff_tasten_giessen": "halten zum Gießen",
+  "@handgriff_tasten_giessen": {
+    "description": "Tastenhilfe, nach der Taste E: gedrückt halten, um zu gießen"
+  },
+  "handgriff_tasten_zielen": "zielen",
+  "@handgriff_tasten_zielen": {
+    "description": "Tastenhilfe, nach den Pfeiltasten: bestimmen, wohin das Wasser fällt"
+  }
 }

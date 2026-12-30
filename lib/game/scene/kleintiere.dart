@@ -14,7 +14,7 @@ abstract final class Kleintiere {
     'dohle', 'rotkehlchen', 'hase', 'maus', 'springmaus', 'eidechse', 'frosch', //
     'hut', 'ball', 'ballon', 'papierboot', 'schneemann', 'drachen', 'laterne', 'blumentisch', 'buehne', 'lichterbaum', 'lichterkette', //
     'badeente', 'rosenblaetter', 'treibgut', //
-    'kaktus', 'tasse', 'topf', 'kerze', 'angelwinde', 'schrottreiher', 'kugelkiste',
+    'kaktus', 'tomatentopf', 'tomatentopf_schlaff', 'tasse', 'topf', 'kerze', 'angelwinde', 'schrottreiher', 'kugelkiste',
   };
 
   /// Was gemalt wird, passt hier hinein.
@@ -849,6 +849,10 @@ abstract final class Kleintiere {
       switch (k.art) {
         case 'kaktus':
           _kaktus(c);
+        case 'tomatentopf':
+          _tomatentopf(c, t, steht: true);
+        case 'tomatentopf_schlaff':
+          _tomatentopf(c, t, steht: false);
         case 'tasse':
           _tasse(c, k.farbe ?? const [Color(0xFFF2EEE4), Color(0xFFD9E4EA), Color(0xFFF1DDB8)][k.id.hashCode % 3], t);
         case 'topf':
@@ -882,6 +886,67 @@ abstract final class Kleintiere {
   // Was auf Möbeln steht, ist zehn Einheiten hoch gezeichnet, die Standfläche um den Nullpunkt.
 
   static void _schattenklecks(Canvas c, double breit) => c.drawOval(Rect.fromCenter(center: const Offset(0.8, 0.1), width: breit, height: breit * 0.42), Paint()..color = const Color(0x4D000000));
+
+  /// Eine junge Tomate im Tontopf mit ihrem Schild. Gegossen steht sie, sonst hängt alles.
+  static void _tomatentopf(Canvas c, double t, {required bool steht}) {
+    _schattenklecks(c, 8.4);
+    const ton = Color(0xFFB4623C);
+    final topf = Path()
+      ..moveTo(-3.3, -4)
+      ..lineTo(-2.4, 0)
+      ..quadraticBezierTo(0, 1, 2.4, 0)
+      ..lineTo(3.3, -4)
+      ..close();
+    c
+      ..drawPath(topf, Paint()..shader = Gradient.linear(const Offset(-3, 0), const Offset(3, 0), [mix(ton, const Color(0xFFFFFFFF), 0.18), shade(ton, -0.35)]))
+      ..drawOval(const Rect.fromLTRB(-3.8, -5.3, 3.8, -3), Paint()..color = mix(ton, const Color(0xFFFFFFFF), 0.12))
+      ..drawOval(const Rect.fromLTRB(-3, -4.9, 3, -3.4), Paint()..color = steht ? const Color(0xFF33231A) : const Color(0xFF9A8061));
+    final gruen = steht ? const Color(0xFF5B9A41) : const Color(0xFF7F8B48), wind = math.sin(t * 0.9) * 0.12;
+    final stiel = Paint()
+      ..color = shade(gruen, -0.2)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.6
+      ..strokeCap = StrokeCap.round;
+    final spitze = steht ? Offset(0.4 + wind * 2, -12.4) : Offset(2.6 + wind, -9.6);
+    c.drawPath(
+      Path()
+        ..moveTo(0.2, -4.2)
+        ..quadraticBezierTo(steht ? 0.6 : -0.6, -9, spitze.dx, spitze.dy),
+      stiel,
+    );
+    void blatt(Offset o, double w, double l) {
+      c.save();
+      c.translate(o.dx, o.dy);
+      c.rotate(w);
+      final p = Path()
+        ..moveTo(0, 0)
+        ..quadraticBezierTo(l * 0.4, -l * 0.36, l, 0)
+        ..quadraticBezierTo(l * 0.4, l * 0.36, 0, 0)
+        ..close();
+      c
+        ..drawPath(p, Paint()..shader = Gradient.linear(Offset(0, -l * 0.3), Offset(0, l * 0.3), [mix(gruen, const Color(0xFFFFFFFF), 0.24), shade(gruen, -0.28)]))
+        ..drawLine(Offset.zero, Offset(l * 0.9, 0), Paint()..color = const Color(0x66E2F2B0)..strokeWidth = 0.16);
+      c.restore();
+    }
+
+    for (final (i, s) in const [0.35, 0.5, 0.65, 0.8, 0.95].indexed) {
+      final o = Offset.lerp(const Offset(0.2, -4.2), spitze, s)!, rechts = i.isOdd;
+      // Steht sie, zeigen die Blätter schräg nach oben, sonst geradewegs hinunter.
+      final w = steht ? (rechts ? -0.45 : math.pi + 0.45) + wind : (rechts ? 1.15 : math.pi - 1.15) + wind * 0.4;
+      blatt(o, w, 4.4 - i * 0.3);
+      blatt(o + Offset(math.cos(w), math.sin(w)) * 1.3, w + (rechts ? 0.7 : -0.7), 2.4);
+    }
+    if (steht) c.drawCircle(spitze + const Offset(-0.7, 0.3), 0.7, Paint()..color = const Color(0xFFF4D03C));
+    // Das Schild, erst nach dem Gießen wieder gerade.
+    c
+      ..save()
+      ..translate(-1.7, -3.7)
+      ..rotate(steht ? 0.03 : -0.4)
+      ..drawRect(const Rect.fromLTRB(-0.22, -2.4, 0.22, 0.2), Paint()..color = const Color(0xFFB98A54))
+      ..drawRRect(RRect.fromLTRBR(-1.2, -4.4, 1.2, -2, const Radius.circular(0.3)), Paint()..color = const Color(0xFFF0E9D6))
+      ..drawCircle(const Offset(0, -3.4), 0.5, Paint()..color = const Color(0xFFD2402E))
+      ..restore();
+  }
 
   /// Kleiner Kugelkaktus im Tontopf, mit einer Blüte obenauf.
   static void _kaktus(Canvas c) {

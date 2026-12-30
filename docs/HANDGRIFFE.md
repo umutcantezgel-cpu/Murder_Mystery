@@ -2344,6 +2344,24 @@ selbst an und dreht die Kurbel dreimal herum.
 | `anschluesse` | je `id`, `name` (leer: kein Schild), `falsch` (was dort ein falscher Anrufer auslöst) |
 | `kurbel` | was jemand sagt, bevor man kurbelt; ohne gibt es keine Kurbel |
 
+## `giessen`: eine vertrocknete Pflanze retten
+
+Ein Tontopf mit harter, rissiger Erde, darin eine Tomate, die alles hängen lässt. Gedrückt halten gießt
+dorthin, wo der Zeiger ist. Trockene Erde nimmt zuerst kaum Wasser an: Es steht, läuft in die Senken und
+sinkt langsam ein. Je feuchter sie ist, desto schneller trinkt sie. Wer zu lange auf eine Stelle gießt,
+gießt über den Rand, und wer nur noch Schlamm gießt, hört, dass es woanders trocken ist. Klumpen zerfallen
+im Wasser, unter dem Strahl schneller. Ist alles satt, richtet sich die Pflanze auf und blüht, und was in
+der Erde steckt, liegt frei. Dann tippt man es an. Scheitern kann man nicht. Ein Tipp gießt ein paar
+Sekunden von allein an der trockensten Stelle.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `funde` | je `id`, `was`, `titel`, `text`, `gross`, `farbe` wie bei der Nahaufnahme; `x`, `y` von 0 bis 100 auf der Erde |
+| `funde[].klumpen` | liegt unter einem Klumpen und kommt heraus, sobald er zerfällt |
+| `funde[].schief` | ein Schild, das von Anfang an schief in der Erde steckt und gerade steht, sobald man es gelesen hat |
+| `funde[].noetig` | `false`: darf man übersehen |
+
 ## `schleifen`: eine Schere stumpf machen
 
 Ein Schleifstein mit Pedal. Man tritt ein paarmal, bis der Stein läuft, drückt die Schere von oben darauf

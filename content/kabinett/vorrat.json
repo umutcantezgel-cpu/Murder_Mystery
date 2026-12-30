@@ -794,6 +794,17 @@
    ],
    "was": "teetasse"
   },
+  "giessen": {
+   "name": [
+    "Gießkanne",
+    "Watering can"
+   ],
+   "text": [
+    "Harte Erde trinkt langsam. Dafür verrät sie, was in ihr steckt.",
+    "Hard soil drinks slowly. In return it gives away what’s in it."
+   ],
+   "was": "giesskanne"
+  },
   "zwinkern": {
    "name": [
     "Nicht zwinkern",

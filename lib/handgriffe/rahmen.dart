@@ -555,7 +555,8 @@ class _HandgriffAuflageState extends State<HandgriffAuflage> {
     final inhalt = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (widget.bild != null) SizedBox(height: widget.bildHoehe, width: double.infinity, child: widget.bild),
+        // Auf einem quer gehaltenen Handy bleibt so unter dem Bild Platz für Text und Knopf.
+        if (widget.bild != null) SizedBox(height: math.min(widget.bildHoehe, MediaQuery.sizeOf(context).height * 0.36), width: double.infinity, child: widget.bild),
         const SizedBox(height: MMass.s16),
         Text(widget.titel, textAlign: TextAlign.center, style: schrift.titel),
         if (widget.text.isNotEmpty) ...[const SizedBox(height: MMass.s12), Text(widget.text, textAlign: TextAlign.center, style: schrift.text)],

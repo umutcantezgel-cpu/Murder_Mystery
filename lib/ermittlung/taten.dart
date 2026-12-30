@@ -50,9 +50,6 @@ const taten = <String, Map<String, Tat>>{
     'jutta@wahl:e_bahnen=lassen': Tat(tut: 'keine'),
     'jutta@wahl:e_bahnen=rufen': Tat(tut: 'keine'),
   },
-  'abendfrieden_07': {
-    'jutta#2': Tat(sitzt: 'hocker'),
-  },
   'abendfrieden_08': {
     'hilde': Tat(tut: 'stricken'),
     'swantje': Tat(sitzt: 'hocker'),

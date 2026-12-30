@@ -47887,6 +47887,60 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Die vier treten vor …'**
   String get haus_laedt_anklage;
+
+  /// Handgriff Gießen (eine vertrocknete Pflanze mit der Gießkanne gießen)
+  ///
+  /// In de, this message translates to:
+  /// **'Halt gedrückt, dann gießt du. Harte Erde braucht Zeit zum Trinken.'**
+  String get handgriff_giessen_hilfe;
+
+  /// Handgriff Gießen (eine vertrocknete Pflanze mit der Gießkanne gießen)
+  ///
+  /// In de, this message translates to:
+  /// **'Das ging daneben. Ziel auf die Erde.'**
+  String get handgriff_giessen_daneben;
+
+  /// Handgriff Gießen (eine vertrocknete Pflanze mit der Gießkanne gießen)
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam. Es läuft schon über den Rand.'**
+  String get handgriff_giessen_ueber;
+
+  /// Handgriff Gießen (eine vertrocknete Pflanze mit der Gießkanne gießen)
+  ///
+  /// In de, this message translates to:
+  /// **'Die Kanne ist leer. Du holst noch eine.'**
+  String get handgriff_giessen_leer;
+
+  /// Handgriff Gießen: die Erde ist nass, und das Wasser hat etwas freigespült
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt trinkt sie. Und da schaut etwas aus der Erde.'**
+  String get handgriff_giessen_satt;
+
+  /// Handgriff Gießen: Tipp, die Kanne gießt kurz von allein an der trockensten Stelle
+  ///
+  /// In de, this message translates to:
+  /// **'Dort ist die Erde noch trocken.'**
+  String get handgriff_giessen_tipp;
+
+  /// Handgriff Gießen: Tipp, wenn nur noch ein Fund aufzuheben ist
+  ///
+  /// In de, this message translates to:
+  /// **'Da steckt etwas in der Erde. Heb es auf.'**
+  String get handgriff_giessen_tipp_fund;
+
+  /// Tastenhilfe, nach der Taste E: gedrückt halten, um zu gießen
+  ///
+  /// In de, this message translates to:
+  /// **'halten zum Gießen'**
+  String get handgriff_tasten_giessen;
+
+  /// Tastenhilfe, nach den Pfeiltasten: bestimmen, wohin das Wasser fällt
+  ///
+  /// In de, this message translates to:
+  /// **'zielen'**
+  String get handgriff_tasten_zielen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

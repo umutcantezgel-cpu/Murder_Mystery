@@ -245,7 +245,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   (double, double)? _personPlatz(Platz p) => p.ort == null && _sitze.contains(Pt(p.x.floor(), p.y.floor())) ? (p.x.floor() + 0.5, p.y.floor() + 0.5) : platz(p);
 
   late final Set<Pt> _sitze = {
-    for (final m in daten.szenario.map.props)
+    for (final m in laufkarte.props)
       if (Sitzplatz.auf(m, east: false, rueck: false) != null) Pt(m.x, m.y),
   };
 
@@ -892,7 +892,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   List<Kleines> get kleines => [
         ...super.kleines,
         for (final b in bleibendes[stand.kapitel.id] ?? const <Bleibt>[])
-          if (gilt([b.nach], stand.weiss))
+          if (b.nach.isEmpty || gilt([b.nach], stand.weiss))
             if (_ortZu(b) case final o?)
               for (var i = 0; i < b.zahl; i++) _aufstellen(b, o, i),
         for (final (was, x, y) in _umbau?.treibt ?? const <(String, double, double)>[]) Kleines('umbau/$was', was, x, y, z: Becken.spiegel),

@@ -10,7 +10,7 @@ class Bleibt {
   const Bleibt(this.was, this.nach, {this.bei, this.wo, this.dx = 0, this.dy = 0, this.z, this.gross = 9, this.liegt = false, this.dreh = 0, this.farbe, this.zahl = 1, this.reihe = 0.16, this.richtung = -math.pi / 4});
   final String was;
 
-  /// Merkmal des Stands, meist `griff:<Stelle>.<Handgriff>`; mit `!` davor umgekehrt.
+  /// Merkmal des Stands, meist `griff:<Stelle>.<Handgriff>`, auch `stelle:` oder `ereignis:`; mit `!` davor umgekehrt. Leer: immer.
   final String nach;
 
   /// Kennung der Stelle, auf deren Möbel es steht; ohne Angabe die aus [nach].
@@ -50,7 +50,22 @@ class Bleibt {
 }
 
 const bleibendes = <String, List<Bleibt>>{
+  // Halms letztes Geschenk: erst frisch umgetopft im Trockenen, später mit hängenden Blättern, denn immer kommt etwas dazwischen.
+  'abendfrieden_02': [
+    Bleibt('tomatentopf', 'ereignis:e_chefin', wo: (8.8, 5.0), z: 0, gross: 19),
+    Bleibt('stiefel', 'ereignis:e_chefin', wo: (8.8, 5.0), z: 0, gross: 15, zahl: 2, reihe: 0.8, farbe: '3E6B4A'),
+  ],
   'abendfrieden_03': [Bleibt('schal', 'griff:theke3.lesen3', gross: 17, liegt: true)],
+  'abendfrieden_06': [Bleibt('tomatentopf_schlaff', '', wo: (8.8, 5.0), z: 0, gross: 19)],
+  // Die Tomate für Parzelle dreizehn steht den ganzen Morgen neben dem Klappstuhl, bis jemand sie gießt.
+  'abendfrieden_07': [
+    Bleibt('tomatentopf_schlaff', '!griff:topf7.giessen7', wo: (12.15, 13.9), z: 0, gross: 19),
+    Bleibt('tomatentopf', 'griff:topf7.giessen7', wo: (12.15, 13.9), z: 0, gross: 19),
+    // Vor dem leeren Stuhl steht ein Gedeck, und später Kasimir.
+    Bleibt('teller', '', wo: (16.2, 13.5), gross: 13, liegt: true),
+    Bleibt('tasse', '', wo: (16.25, 13.2), gross: 7),
+    Bleibt('gartenzwerg', 'ereignis:e_tisch', wo: (17.0, 13.2), gross: 25),
+  ],
   'abendfrieden_08': [Bleibt('zettel', 'griff:zettel8.vergleich8', wo: (10.5, 4.5), gross: 8, liegt: true, zahl: 5)],
   'blue_palm_01': [Bleibt('tasse', 'griff:kaffeekanne.zwei', zahl: 2, gross: 7, reihe: 0.3), Bleibt('tasse', 'griff:kaffeekanne.warten', zahl: 2, gross: 7, reihe: 0.3, dy: 0.3)],
   'blue_palm_02': [Bleibt('tasse', 'griff:kanne2.kochen', zahl: 7, gross: 7, reihe: 0.2)],

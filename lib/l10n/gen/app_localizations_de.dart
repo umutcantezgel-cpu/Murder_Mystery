@@ -29732,4 +29732,37 @@ class LDe extends L {
 
   @override
   String get haus_laedt_anklage => 'Die vier treten vor …';
+
+  @override
+  String get handgriff_giessen_hilfe =>
+      'Halt gedrückt, dann gießt du. Harte Erde braucht Zeit zum Trinken.';
+
+  @override
+  String get handgriff_giessen_daneben =>
+      'Das ging daneben. Ziel auf die Erde.';
+
+  @override
+  String get handgriff_giessen_ueber =>
+      'Langsam. Es läuft schon über den Rand.';
+
+  @override
+  String get handgriff_giessen_leer =>
+      'Die Kanne ist leer. Du holst noch eine.';
+
+  @override
+  String get handgriff_giessen_satt =>
+      'Jetzt trinkt sie. Und da schaut etwas aus der Erde.';
+
+  @override
+  String get handgriff_giessen_tipp => 'Dort ist die Erde noch trocken.';
+
+  @override
+  String get handgriff_giessen_tipp_fund =>
+      'Da steckt etwas in der Erde. Heb es auf.';
+
+  @override
+  String get handgriff_tasten_giessen => 'halten zum Gießen';
+
+  @override
+  String get handgriff_tasten_zielen => 'zielen';
 }
