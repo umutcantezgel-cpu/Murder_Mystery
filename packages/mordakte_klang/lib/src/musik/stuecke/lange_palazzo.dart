@@ -224,3 +224,68 @@ Partitur verhoerFiammetta() {
   p.stimme('truhe', klang: harfe, stamm: 'spannung', pegel: -27, hall: 0.3, lage: -0.15, locker: 0.01).zerlege(still, '0.1.2.1.', takt: 25, v: 0.36);
   return p;
 }
+
+/// Verhör „Eins, zwei, und“ auf G: Der Tanzmeister zählt alles mit, auch die Fragen. Was er nicht zählen kann, singt die Flöte.
+Partitur verhoerTazio() {
+  final p = Partitur(tempo: 126, zaehler: 3, takte: 56, raum: Raum.saal, samen: 1806, glanz: 1.1);
+  const akk = 'G3+Bb3+D4 F#3+A3+D4 G3+Bb3+D4 G3+C4+Eb4 A3+C4+Eb4 G3+Bb3+D4 F#3+C4+D4 G3+Bb3+D4';
+  const weit = 'F3+Bb3+D4 F3+A3+C4 G3+Bb3+Eb4 F3+Bb3+D4 G3+C4+Eb4 F3+Bb3+D4 G3+C#4+E4 F#3+A3+D4';
+  const schritte = 'D5:.4 r:.6 D5:.4 r:.6 Eb5:.5 D5:.5 | C5:.4 r:.6 A4:.4 r:.6 D5:.6 r:.4 | Bb4:.4 r:.6 Bb4:.4 r:.6 C5:.5 Bb4:.5 | G4:.4 r:.6 C5:.4 r:.6 Eb5:.6 r:.4 | '
+      'G5:.5 F5:.5 Eb5:.5 D5:.5 C5:.5 A4:.5 | Bb4:.4 r:.6 D5:.4 r:.6 G4:.6 r:.4 | A4:.5 Bb4:.5 C5:.5 A4:.5 F#4:.5 D4:.5 | G4:1 r:2 |';
+  const singt = 'F5:2 D5:.9 r:.1 | C5:2 F5:.9 r:.1 | G5:2 Eb5:.9 r:.1 | D5:2.6 r:.4 | Eb5:2 G5:.9 r:.1 | F5:2 D5:.9 r:.1 | E5:2 C#5:.9 r:.1 | D5:2.6 r:.4 |';
+  const bass = 'G2:.8 r:2.2 | D3:.8 r:2.2 | G2:.8 r:2.2 | C3:.8 r:2.2 | A2:.8 r:2.2 | G2:.8 r:2.2 | D3:.8 r:.2 A2:.8 r:.2 F#2:.8 r:.2 | G2:.8 r:2.2 |';
+  const bassWeit = 'Bb2:1.8 F2:.8 r:.4 | F2:1.8 C3:.8 r:.4 | Eb3:1.8 Bb2:.8 r:.4 | Bb2:1.8 F2:.8 r:.4 | C3:1.8 G2:.8 r:.4 | Bb2:1.8 D3:.8 r:.4 | A2:1.8 E3:.8 r:.4 | D3:1.8 D2:.8 r:.4 |';
+  p.stimme('bass', klang: kontrabass, pegel: -22.5, hall: 0.12, locker: 0.005)
+    ..spiele(bass, v: 0.5)
+    ..spiele(bass, takt: 9, v: 0.52)
+    ..spiele(bassWeit, takt: 17, v: 0.46)
+    ..spiele(bass, takt: 25, v: 0.54)
+    ..spiele(bassWeit, takt: 33, v: 0.48)
+    ..spiele(bass, takt: 41, v: 0.54)
+    ..spiele(bass, takt: 49, v: 0.58);
+  p.stimme('geige', linie: LinienArt.geige, pegel: -21.5, hall: 0.2, lage: -0.15, locker: 0.008)
+    ..spiele(schritte, takt: 9, v: 0.5)
+    ..spiele(schritte, takt: 25, v: 0.52)
+    ..spiele(schritte, takt: 49, um: 12, v: 0.46);
+  p.stimme('zupfer', klang: pizzicato, pegel: -23, hall: 0.18, lage: 0.2, locker: 0.005)
+    ..spiele(schritte, v: 0.46)
+    ..begleite(akk, const ['1:.4@.4 2:.4@.36'], takt: 9, v: 0.42)
+    ..begleite(akk, const ['1:.4@.4 2:.4@.36'], takt: 25, v: 0.42)
+    ..spiele(schritte, takt: 41, v: 0.5)
+    ..begleite(akk, const ['1:.4@.4 2:.4@.36'], takt: 49, v: 0.46);
+  p.stimme('floete', linie: LinienArt.altflote, pegel: -20.5, hall: 0.34, lage: 0.1, locker: 0.014)
+    ..spiele(singt, takt: 17, v: 0.48)
+    ..spiele(singt, takt: 33, v: 0.5);
+  p.stimme('harfe', klang: harfe, pegel: -26.5, hall: 0.28, lage: -0.35, locker: 0.008)
+    ..zerlege(weit, '012121', takt: 17, v: 0.38)
+    ..zerlege(weit, '012121', takt: 33, v: 0.4);
+  // Der Stock auf dem Parkett. Beim vorletzten Mal zählt er sich selbst aus dem Takt.
+  p.stimme('stock', klang: trommelTek, pegel: -26.5, hall: 0.26, lage: 0.3, locker: 0.002)
+    ..muster('7.5.56', anzahl: 16)
+    ..muster('7.5.56', takt: 25, anzahl: 6)
+    ..muster('7..5.6', takt: 31, anzahl: 1)
+    ..muster('7.....', takt: 41, anzahl: 7)
+    ..muster('7.5.56', takt: 49, anzahl: 8);
+  p.stimme('cembalo', klang: cembalo, pegel: -28, hall: 0.2, lage: -0.4, locker: 0.005).begleite(akk, const ['0:.6@.42 1:.4@.32 2:.4@.32'], takt: 49, v: 0.42);
+
+  // --- Spannung: Jemand hat getanzt, und er weiß, wer nicht ---
+  p.stimme('cello', linie: LinienArt.cello, stamm: 'spannung', pegel: -24, hall: 0.28, lage: 0.1, locker: 0.014)
+    ..spiele('G3:2.8 r:.2 | F#3:2.8 r:.2 | G3:2.8 r:.2 | Eb3:2.8 r:.2 | C3:2.8 r:.2 | D3:2.8 r:.2 | D3:2.8 r:.2 | G2:2 r:1 |', takt: 9, v: 0.42)
+    ..spiele('Bb3:2.8 r:.2 | A3:2.8 r:.2 | G3:2.8 r:.2 | F3:2.8 r:.2 | Eb3:2.8 r:.2 | D3:2.8 r:.2 | C#3:2.8 r:.2 | D3:2 r:1 |', takt: 17, v: 0.4)
+    ..spiele('G3:2.8 r:.2 | F#3:2.8 r:.2 | G3:2.8 r:.2 | Eb3:2.8 r:.2 | C3:2.8 r:.2 | D3:2.8 r:.2 | D3:2.8 r:.2 | G2:2 r:1 |', takt: 25, v: 0.46)
+    ..spiele('Bb3:2.8 r:.2 | A3:2.8 r:.2 | G3:2.8 r:.2 | F3:2.8 r:.2 | Eb3:2.8 r:.2 | D3:2.8 r:.2 | C#3:2.8 r:.2 | D3:2 r:1 |', takt: 33, v: 0.44)
+    // Die vier Töne: g, b, fis, d.
+    ..spiele('G3:2.8 r:.2 | D3:2.8 r:.2 | G3:1.4 Bb3:1.4 r:.2 | C4:2.8 r:.2 | A3:2.8 r:.2 | Bb3:2.8 r:.2 | F#3:1.4 D3:1.4 r:.2 | G2:2 r:1 |', takt: 41, v: 0.5)
+    ..spiele('G3:2.8 r:.2 | F#3:2.8 r:.2 | G3:2.8 r:.2 | Eb3:2.8 r:.2 | C3:2.8 r:.2 | D3:2.8 r:.2 | D3:2.8 r:.2 | G2:2 r:1 |', takt: 49, v: 0.48);
+  p.stimme('zitter', klang: zitterstreicher, stamm: 'spannung', pegel: -28, hall: 0.3, lage: -0.35)
+    ..spiele('D5:3 | D5:3 | D5:3 | Eb5:3 | Eb5:3 | D5:3 | C5:3 | Bb4:2 r:1 |', v: 0.32)
+    ..spiele('F5:3 | F5:3 | Eb5:3 | D5:3 | Eb5:3 | F5:3 | E5:3 | D5:2 r:1 |', takt: 17, v: 0.36)
+    ..spiele('F5:3 | F5:3 | Eb5:3 | D5:3 | Eb5:3 | F5:3 | E5:3 | D5:2 r:1 |', takt: 33, v: 0.4)
+    ..spiele('G5:3 | F#5:3 | G5:3 | G5:3 | Eb5:3 | D5:3 | C5:3 | D5:2 r:1 |', takt: 41, v: 0.46)
+    ..spiele('D5:3 | D5:3 | D5:3 | Eb5:3 | Eb5:3 | D5:3 | C5:3 | Bb4:2 r:1 |', takt: 49, v: 0.44);
+  p.stimme('herz', klang: herzschlag, stamm: 'spannung', pegel: -26, hall: 0.08, locker: 0)
+    ..muster('8.....', takt: 9, anzahl: 24, dauer: 0.45)
+    ..muster('8.7...', takt: 33, anzahl: 24, dauer: 0.42);
+  p.stimme('zeiger', klang: uhrtick, stamm: 'spannung', pegel: -33, hall: 0.12, lage: 0.4, locker: 0).muster('5.4.4.', anzahl: 56);
+  return p;
+}

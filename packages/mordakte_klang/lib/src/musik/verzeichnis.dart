@@ -177,6 +177,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'verhoer_florentin': verhoerFlorentin,
   'verhoer_valentin': verhoerValentin,
   'verhoer_fiammetta': verhoerFiammetta,
+  'verhoer_tazio': verhoerTazio,
   'verhoer_philippa': verhoerPhilippa,
   'verhoer_kaspar': verhoerKaspar,
   'zart_runde': zartRunde,

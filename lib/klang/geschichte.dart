@@ -129,7 +129,8 @@ const Map<String, String> kapitelVerhoer = {
   'zartbitter_05': 'verhoer_philippa',
   'zartbitter_06': 'verhoer_kaspar',
   'zartbitter_08': 'verhoer_kaspar',
-  // Fiammetta redet, solange der Pinsel läuft. In den Pausen meldet sich ein Esel.
+  // Tazio zählt alles mit, auch die Fragen. Fiammetta redet, solange der Pinsel läuft, und in den Pausen meldet sich ein Esel.
+  'maskenball_02': 'verhoer_tazio',
   'maskenball_03': 'verhoer_fiammetta',
 };
 

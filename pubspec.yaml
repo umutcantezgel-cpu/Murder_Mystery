@@ -463,6 +463,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_gewoelbe/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/wachen_maskenball/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_nachtexpress/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_ravensmoor/
@@ -560,6 +562,8 @@ flutter:
     - path: assets/klang/stimme/en/geschichte_04/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/geschichte_05/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/geschichte_06/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/gewoelbe_01/
       platforms: [windows, linux, macos]
@@ -786,6 +790,8 @@ flutter:
     - path: assets/klang/stimme/en/wachen_blue_palm/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/wachen_maskenball/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_nachtexpress/
       platforms: [web, windows, linux, macos]
