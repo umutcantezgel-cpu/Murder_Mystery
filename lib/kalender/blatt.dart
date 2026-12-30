@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../handgriffe/bild/fundstuecke.dart';
@@ -312,10 +313,17 @@ class _AbreisskalenderState extends State<Abreisskalender> with TickerProviderSt
       excludeSemantics: true,
       child: MTipp(
         onTap: widget.ab ? null : _reisse,
-        child: GestureDetector(
-          onVerticalDragUpdate: widget.ab ? null : _zieh,
-          onVerticalDragEnd: widget.ab ? null : (_) => _lass(),
-          onVerticalDragCancel: widget.ab ? null : _lass,
+        child: RawGestureDetector(
+          gestures: {
+            if (!widget.ab)
+              _Hinunter: GestureRecognizerFactoryWithHandlers<_Hinunter>(
+                () => _Hinunter(debugOwner: this),
+                (g) => g
+                  ..onUpdate = _zieh
+                  ..onEnd = ((_) => _lass())
+                  ..onCancel = _lass,
+              ),
+          },
           child: SizedBox(
             width: b,
             height: h,
@@ -363,6 +371,14 @@ class _AbreisskalenderState extends State<Abreisskalender> with TickerProviderSt
       ),
     );
   }
+}
+
+/// Zieht nur nach unten: Wer am Handy über den Kalender hinweg nach oben wischt, rollt die Seite.
+class _Hinunter extends VerticalDragGestureRecognizer {
+  _Hinunter({super.debugOwner});
+
+  @override
+  bool hasSufficientGlobalDistanceToAccept(PointerDeviceKind pointerDeviceKind, double? deviceTouchSlop) => globalDistanceMoved > 0 && super.hasSufficientGlobalDistanceToAccept(pointerDeviceKind, deviceTouchSlop);
 }
 
 /// Die Pappe hinter dem Block, mit Nagel, Schnur, Kopf und den Blättern, die noch kommen.

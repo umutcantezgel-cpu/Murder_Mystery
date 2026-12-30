@@ -23406,4 +23406,10 @@ class LEn extends L {
   @override
   String get abzeichen_finderlohn_text =>
       'Return twenty-four finds to the right person at the first try.';
+
+  @override
+  String get kal_kurz => 'Calendar sheet';
+
+  @override
+  String get kal_kurz_dazu => 'Three small tasks for today';
 }

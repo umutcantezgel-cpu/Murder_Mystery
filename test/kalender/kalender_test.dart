@@ -145,6 +145,16 @@ void main() {
         expect(pfad(t), Routes.heute);
         final blatt = find.byType(Abreisskalender);
         final ort = t.getCenter(blatt) + const Offset(0, 20);
+        if (groesse.width < 600) {
+          // Nach oben gewischt rollt die Seite, auch über dem Kalender.
+          final vorher = t.getTopLeft(blatt).dy;
+          await t.dragFrom(ort, const Offset(0, -120));
+          await warte(t, 6);
+          expect(t.getTopLeft(blatt).dy, lessThan(vorher - 60));
+          await t.dragFrom(const Offset(195, 760), const Offset(0, 300));
+          await warte(t, 6);
+          expect(t.getTopLeft(blatt).dy, closeTo(vorher, 1));
+        }
         await t.dragFrom(ort, const Offset(0, 260));
         await warte(t);
         expect(meta.kalender.blaetter, 0, reason: 'noch nichts erledigt');

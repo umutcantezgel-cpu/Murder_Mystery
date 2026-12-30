@@ -23465,4 +23465,10 @@ class LDe extends L {
   @override
   String get abzeichen_finderlohn_text =>
       'Gib vierundzwanzig Fundstücke gleich beim ersten Versuch richtig zurück.';
+
+  @override
+  String get kal_kurz => 'Kalenderblatt';
+
+  @override
+  String get kal_kurz_dazu => 'Drei kleine Aufgaben für heute';
 }

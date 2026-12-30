@@ -37585,6 +37585,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Gib vierundzwanzig Fundstücke gleich beim ersten Versuch richtig zurück.'**
   String get abzeichen_finderlohn_text;
+
+  /// No description provided for @kal_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Kalenderblatt'**
+  String get kal_kurz;
+
+  /// No description provided for @kal_kurz_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei kleine Aufgaben für heute'**
+  String get kal_kurz_dazu;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

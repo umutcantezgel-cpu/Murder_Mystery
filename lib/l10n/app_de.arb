@@ -15141,5 +15141,7 @@
   "abzeichen_kalenderblatt": "Eine Woche dünner",
   "abzeichen_kalenderblatt_text": "Reiß sieben Blätter vom Abreißkalender.",
   "abzeichen_finderlohn": "Finderlohn",
-  "abzeichen_finderlohn_text": "Gib vierundzwanzig Fundstücke gleich beim ersten Versuch richtig zurück."
+  "abzeichen_finderlohn_text": "Gib vierundzwanzig Fundstücke gleich beim ersten Versuch richtig zurück.",
+  "kal_kurz": "Kalenderblatt",
+  "kal_kurz_dazu": "Drei kleine Aufgaben für heute"
 }
