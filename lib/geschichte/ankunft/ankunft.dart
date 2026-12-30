@@ -43,6 +43,12 @@ import 'nachtexpress.dart';
 import 'ravensmoor.dart';
 import 'ravensmoor_02.dart';
 import 'ravensmoor_03.dart';
+import 'ravensmoor_04.dart';
+import 'ravensmoor_05.dart';
+import 'ravensmoor_06.dart';
+import 'ravensmoor_07.dart';
+import 'ravensmoor_08.dart';
+import 'ravensmoor_09.dart';
 import 'schlosskeller.dart';
 import 'sendeschluss.dart';
 import 'siegel.dart';
@@ -70,6 +76,12 @@ class Ankunft extends StatefulWidget {
     'ravensmoor_01': AnkunftRavensmoor.new,
     'ravensmoor_02': AnkunftZehnNachElf.new,
     'ravensmoor_03': AnkunftEinLied.new,
+    'ravensmoor_04': AnkunftDieDiele.new,
+    'ravensmoor_05': AnkunftDieFlasche.new,
+    'ravensmoor_06': AnkunftVierKerben.new,
+    'ravensmoor_07': AnkunftJedeTasse.new,
+    'ravensmoor_08': AnkunftDerRand.new,
+    'ravensmoor_09': AnkunftFuerAmbrose.new,
     'nachtexpress_01': AnkunftNachtexpress.new,
     'siegel_01': AnkunftSiegel.new,
     'blue_palm_01': AnkunftBluePalm.new,

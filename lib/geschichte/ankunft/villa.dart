@@ -322,6 +322,31 @@ abstract final class Villa {
     }
   }
 
+  /// Ein Bücherregal von [l] bis [r], [n] Bretter hoch. Die Buchrücken bleiben immer dieselben.
+  static void regal(Canvas c, double l, double r, int n, {double hell = 0}) {
+    final holz = eiche(hell), oben = -9.0 * n - 2;
+    c
+      ..drawRect(Rect.fromLTRB(l, oben, r, 0), Paint()..color = mische(holz, Colors.black, 0.35))
+      ..drawRect(Rect.fromLTRB(l - 1, oben - 1.4, r + 1, oben + 0.2), Paint()..color = holz);
+    const farben = [Color(0xFF7A2E3A), Color(0xFF2F5A4C), Color(0xFF3A4A6E), Color(0xFF8A6A34), Color(0xFF5A3A52), Color(0xFFB79A62)];
+    for (var i = 0; i < n; i++) {
+      final y = -9.0 * i - 1.2;
+      for (var x = l + 1.2, k = 0; x < r - 2.4; k++) {
+        final z = wuerfel(i * 31 + k + l), w = 1.3 + 1.5 * z, h = 5.4 + 2 * wuerfel(i * 17 + k * 3 + l);
+        if (z < 0.93) {
+          final f = farben[(z * 97).floor() % farben.length];
+          c.drawRect(Rect.fromLTRB(x, y - h, x + w - 0.2, y), Paint()..color = _ton(mische(f, _tief, 0.5), f, hell));
+          if (z > 0.4) c.drawRect(Rect.fromLTRB(x, y - h + 1.2, x + w - 0.2, y - h + 1.7), Paint()..color = messing.withValues(alpha: 0.3 + 0.4 * hell));
+        }
+        x += w;
+      }
+      c.drawRect(Rect.fromLTRB(l, y, r, y + 1.2), Paint()..color = holz);
+    }
+    for (final x in [l, r - 1.2]) {
+      c.drawRect(Rect.fromLTRB(x, oben, x + 1.2, 0), Paint()..color = holz);
+    }
+  }
+
   // ------------------------------------------------------------------ Draußen
 
   /// Das Moor unter Wasser, am Horizont ein Streifen Heide. [hell] 0 Nacht, 1 Morgen. [frei]: Kerben am Pegel über Wasser.
@@ -360,8 +385,10 @@ abstract final class Villa {
     c
       ..save()
       ..translate(o.dx, o.dy + 0.4 * math.sin(zeit * 1.9))
-      ..rotate(w);
+      ..rotate(w)
+      ..save();
     leute(c);
+    c.restore();
     const holz = Color(0xFF6B4A32);
     c
       ..drawPath(
@@ -382,12 +409,15 @@ abstract final class Villa {
       ..drawLine(Offset(3 + 2.6 * math.cos(a), -11), spitze, strich(const Color(0xFFB98B5C), 0.8))
       ..drawOval(Rect.fromCenter(center: spitze, width: 4.6, height: 1.9), Paint()..color = const Color(0xFFB98B5C))
       ..restore();
-    // Das Wasser schwappt vor dem Rumpf.
-    final p = Path()..moveTo(o.dx - 32, o.dy + 4);
+    // Das Wasser schwappt vor dem Rumpf und verläuft an den Seiten.
+    final p = Path()..moveTo(o.dx - 32, o.dy + 0.4);
     for (var x = -32.0; x <= 32; x += 2) {
       p.lineTo(o.dx + x, o.dy + 0.4 + 0.45 * math.sin(x * 0.4 + zeit * 2.2));
     }
-    c.drawPath(p..lineTo(o.dx + 32, o.dy + 4)..close(), Paint()..color = wasser);
+    p
+      ..quadraticBezierTo(o.dx, o.dy + 8, o.dx - 32, o.dy + 0.4)
+      ..close();
+    c.drawPath(p, Paint()..shader = ui.Gradient.linear(Offset(o.dx - 32, 0), Offset(o.dx + 32, 0), [wasser.withValues(alpha: 0), wasser, wasser, wasser.withValues(alpha: 0)], const [0, 0.2, 0.8, 1]));
   }
 
   static void nebel(Canvas c, Buehne b, double y, double h, double schub, double wie, {Color farbe = const Color(0xFFDDE0E4)}) {
