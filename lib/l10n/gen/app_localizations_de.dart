@@ -27335,6 +27335,44 @@ class LDe extends L {
       'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.';
 
   @override
+  String get handgriff_kerzen_auftrag =>
+      'Dreh die Zeit zurück und lösch jede Kerze, sobald sie wieder ganz ist.';
+
+  @override
+  String get handgriff_kerzen_anfang =>
+      'Dreh die Zeiger rückwärts oder halt den linken Knopf. Dann wachsen die Kerzen wieder.';
+
+  @override
+  String get handgriff_kerzen_neu => 'Neu';
+
+  @override
+  String get handgriff_kerzen_kurz =>
+      'Die ist noch zu kurz. Sie hat da schon gebrannt.';
+
+  @override
+  String get handgriff_kerzen_lang =>
+      'So lang war sie nie. Dreh wieder ein Stück vor.';
+
+  @override
+  String get handgriff_kerzen_vorwaerts =>
+      'Und jetzt derselbe Abend, richtig herum.';
+
+  @override
+  String get handgriff_kerzen_tipp =>
+      'Die ist als Nächste wieder ganz. Zähl ihre Kerben und vergleich sie mit der neuen.';
+
+  @override
+  String handgriff_kerzen_ganz(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: '$zahl Abschnitte',
+      one: 'einen Abschnitt',
+    );
+    return 'Eine neue Kerze. Sie hat $_temp0, einen über dem anderen.';
+  }
+
+  @override
   String get handgriff_doppelsinn_auftrag =>
       'Finde für jede Nachricht den Satz, den nur einer versteht.';
 

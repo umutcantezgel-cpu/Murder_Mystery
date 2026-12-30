@@ -1308,6 +1308,21 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const kerbkerzenSzene = <String, Object?>{
+  'handgriff': 'kerzen',
+  'id': 'kerzen',
+  'titel': 'Kerzen lügen nicht',
+  'jetzt': '1:30',
+  'strom': '23:10',
+  'gewitter': true,
+  'kerzen': [
+    {'um': '22:30', 'halter': 'griff', 'name': 'Lady Constance', 'zeit': 'halb elf', 'danach': 'Halb elf. Alle sind wieder ganz.'},
+    {'um': '23:10', 'halter': 'leuchter', 'name': 'Kartentisch', 'zeit': 'zehn nach elf'},
+    {'um': '0:30', 'halter': 'tasse', 'name': 'Küche', 'zeit': 'halb eins'},
+    {'um': '1:00', 'halter': 'teller', 'name': 'Speisesaal', 'zeit': 'ein Uhr', 'danach': 'Ein Uhr. Genau wie gesagt.'},
+  ],
+};
+
 const strickenSzene = <String, Object?>{
   'handgriff': 'stricken',
   'id': 'stricken',

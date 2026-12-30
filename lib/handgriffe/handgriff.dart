@@ -116,6 +116,9 @@ enum HandgriffArt {
   /// Einen Schal lesen: zu jeder Stunde dasselbe Stück nachstricken, locker, fest, mit gefallener Masche (`stricken_spiel.dart`).
   stricken,
 
+  /// Kerzen mit Kerben: die Zeit zurückdrehen und jede löschen, sobald sie wieder ganz ist (`kerzen_spiel.dart`).
+  kerzen,
+
   /// Einen gefundenen Fleck selbst noch einmal machen: tropfen, reiben, aufdrücken (`fleckenprobe_spiel.dart`).
   fleckenprobe,
 

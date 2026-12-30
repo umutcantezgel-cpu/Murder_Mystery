@@ -48,6 +48,7 @@ import 'package:mordakte/handgriffe/tischrunde_spiel.dart';
 import 'package:mordakte/handgriffe/ausprobieren_spiel.dart';
 import 'package:mordakte/handgriffe/doppelsinn_spiel.dart';
 import 'package:mordakte/handgriffe/stricken_spiel.dart';
+import 'package:mordakte/handgriffe/kerzen_spiel.dart';
 import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
 import 'package:mordakte/handgriffe/zuzweit_spiel.dart';
 import 'package:mordakte/handgriffe/bild/doppelsinn.dart' show Funkmaler;
@@ -376,6 +377,21 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('kerzen')) {
+      final s = KerzenSpiel(szene), grund = '$stufe $saat';
+      expect(s.kerzen.length, const [2, 3, 4, 4, 5][stufe - 1], reason: grund);
+      expect({for (final k in s.kerzen) k.zeit}, hasLength(s.kerzen.length), reason: grund);
+      expect(s.kerzen.every((k) => k.brennt >= s.kerbe / 3 && k.brennt <= s.kerbe * 5), isTrue, reason: grund);
+      for (var i = 0; i < 2000 && !s.fertig; i++) {
+        if (s.lage == Kerzenlage.dreht && !s.geschafft) {
+          s
+            ..drehe(s.naechste!.brennt - s.zurueck, (_, _) {})
+            ..loesche(s.naechste!.nr, (_, _) {});
+        }
+        s.schritt(0.05, (_, _) {});
+      }
+      expect((s.fertig, s.irrtum, s.ergebnis.guete), (true, 0, 3), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('stricken')) {
       final s = StrickenSpiel(szene), grund = '$stufe $saat';
