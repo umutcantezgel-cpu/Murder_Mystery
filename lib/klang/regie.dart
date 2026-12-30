@@ -573,6 +573,7 @@ class _AbendMusikState extends State<AbendMusik> {
   @override
   void initState() {
     super.initState();
+    const ['game', 'party', 'abend'].forEach(Klang.instanz.halteBereit);
     widget.sitzung.addListener(_folge);
     _folge();
   }

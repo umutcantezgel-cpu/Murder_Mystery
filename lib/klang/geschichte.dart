@@ -1101,6 +1101,9 @@ class _KapitelMusikState extends State<KapitelMusik> {
     _offen.add(this);
     _geraeteStellen();
     _stellen();
+    for (final wo in [widget.akte, if (widget.szene == Kapitelszene.schleichen) 'einsatz', if (widget.kapitel?.contains(RegExp(r'_\d')) ?? false) 'ermittlung']) {
+      if (wo != null) Klang.instanz.halteBereit(wo);
+    }
   }
 
   @override

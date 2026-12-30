@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../ermittlung/gemeinsam/runde.dart';
+import 'klang.dart';
 import 'regie.dart';
 
 /// Was in den Spielteilen außerhalb der Akten läuft, je Adresse der Seite. Ohne Eintrag bleibt
@@ -114,6 +115,8 @@ class _SpielMusikState extends State<SpielMusik> {
   void initState() {
     super.initState();
     _folge();
+    // `/auf-sendung/runde` liegt in `lib/auf_sendung`.
+    Klang.instanz.halteBereit(widget.ort.split(RegExp('[/:]')).firstWhere((t) => t.isNotEmpty).replaceAll('-', '_'));
     Ermittlungsrunde.laufend.addListener(_folge);
     Musikregie.instanz.gastHoert.addListener(_folge);
   }

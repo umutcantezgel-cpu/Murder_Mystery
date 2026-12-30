@@ -16,6 +16,7 @@ import 'klang_umgebung.dart';
 import 'klangtext.dart';
 import 'quellen.dart';
 import 'tonwerk.dart';
+import 'vorrat.dart';
 
 /// Ton der App (M7): kurze Klänge der Bedienung und der Welt, eine Atmosphäre
 /// je Akte und Musik in zwei Spuren. Alles ist per Code erzeugt
@@ -146,11 +147,43 @@ class Klang {
         await _geraeusch(name);
         if (kIsWeb) await Future<void>.delayed(const Duration(milliseconds: 120));
       }
+      unawaited(_holeVorrat());
     } catch (e) {
       debugPrint('Ton bleibt aus: $e');
       _bereit = false;
       _start = null;
     }
+  }
+
+  final Set<String> _gewuenscht = {};
+  bool _holt = false;
+
+  /// Im Browser kommt jedes Geräusch erst durchs Netz, und beim ersten Mal wäre sein Augenblick
+  /// vorbei. Wer einen Spielteil oder eine Handarbeit aufmacht, holt darum gleich, was dort
+  /// erklingen kann ([geraeuschVorrat]); überall sonst ist es längst geladen.
+  void halteBereit(String wo) {
+    if (!kIsWeb || !_gestartet || !an.value) return;
+    // Zuletzt Gewünschtes zuerst: Dort ist man gerade.
+    final neu = {...?geraeuschVorrat[wo]}..removeAll(_geraeusche.keys);
+    if (neu.isEmpty) return;
+    final alt = {..._gewuenscht};
+    _gewuenscht
+      ..clear()
+      ..addAll(neu)
+      ..addAll(alt);
+    if (_bereit) unawaited(_holeVorrat());
+  }
+
+  Future<void> _holeVorrat() async {
+    if (_holt) return;
+    _holt = true;
+    while (_gewuenscht.isNotEmpty) {
+      final name = _gewuenscht.first;
+      _gewuenscht.remove(name);
+      await _geraeusch(name);
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+    }
+    _holt = false;
   }
 
   static const _bedienung = ['knopf', 'blatt', 'karte', 'tippen', 'glocke', 'stempel', 'siegel', 'feder', 'tuer'];
