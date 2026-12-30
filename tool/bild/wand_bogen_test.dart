@@ -208,6 +208,9 @@ import 'package:mordakte/handgriffe/doppelsinn_spiel.dart';
 import 'package:mordakte/handgriffe/bild/stricken.dart';
 import 'package:mordakte/handgriffe/stricken.dart';
 import 'package:mordakte/handgriffe/stricken_spiel.dart';
+import 'package:mordakte/handgriffe/bild/kerzen.dart';
+import 'package:mordakte/handgriffe/kerzen.dart';
+import 'package:mordakte/handgriffe/kerzen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/zuzweit.dart';
 import 'package:mordakte/handgriffe/bild/papagei.dart';
 import 'package:mordakte/handgriffe/bild/planrolle.dart';
@@ -1872,6 +1875,47 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'kerzen') {
+        final zustand = t.state(find.byType(Kerzen)) as dynamic, spiel = zustand.spiel as KerzenSpiel, plan = zustand.plan as Kerzenplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_00');
+        await t.tapAt(plan.feld(1).center * u);
+        await _ruhe(t, 10);
+        await knips();
+        while (!spiel.geschafft) {
+          final k = spiel.naechste!, f = await t.startGesture((plan.uhr + Offset(0, -plan.radius * 0.8)) * u);
+          var w = -math.pi / 2;
+          while (spiel.zurueck < k.brennt + (k.nr == 0 ? 0 : -0.5)) {
+            w -= math.min(0.35, math.max(0.02, (k.brennt - spiel.zurueck) / 60 * 2 * math.pi));
+            await f.moveTo((plan.uhr + Offset.fromDirection(w, plan.radius * 0.8)) * u);
+            await _ruhe(t, 1);
+          }
+          await f.up();
+          await _ruhe(t, 5);
+          await knips();
+          await t.tapAt(plan.feld(k.nr + 1).center * u);
+          await _ruhe(t, 9);
+          if (k.nr == 0 || k.nr == 2) await knips();
+          await _ruhe(t, 22);
+        }
+        for (var i = 0; i < 400 && spiel.lage != Kerzenlage.vorwaerts; i++) {
+          await _ruhe(t, 1);
+        }
+        for (final z in const [0.8, 0.62, 0.3]) {
+          for (var i = 0; i < 400 && spiel.zurueck > spiel.grenze * z; i++) {
+            await _ruhe(t, 1);
+          }
+          await knips();
+        }
+        for (var i = 0; i < 400 && !spiel.fertig; i++) {
+          await _ruhe(t, 1);
+        }
+        await _ruhe(t, 30);
+        await knips();
         return;
       }
       if (s['handgriff'] == 'stricken') {

@@ -27217,6 +27217,44 @@ class LEn extends L {
       'This is the piece you want. One more tip and you’ll see how it’s knitted.';
 
   @override
+  String get handgriff_kerzen_auftrag =>
+      'Turn back time and put out each candle as soon as it’s whole again.';
+
+  @override
+  String get handgriff_kerzen_anfang =>
+      'Turn the hands backwards or hold the left button. The candles will grow again.';
+
+  @override
+  String get handgriff_kerzen_neu => 'New';
+
+  @override
+  String get handgriff_kerzen_kurz =>
+      'That one’s still too short. It was already burning by then.';
+
+  @override
+  String get handgriff_kerzen_lang =>
+      'It was never that long. Turn forward a little.';
+
+  @override
+  String get handgriff_kerzen_vorwaerts =>
+      'And now the same evening, the right way round.';
+
+  @override
+  String get handgriff_kerzen_tipp =>
+      'This is the next one to be whole again. Count its notches and compare it with the new one.';
+
+  @override
+  String handgriff_kerzen_ganz(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: '$zahl sections',
+      one: 'one section',
+    );
+    return 'A new candle. It has $_temp0, one above the other.';
+  }
+
+  @override
   String get handgriff_doppelsinn_auftrag =>
       'Find a line for each message that only one of them will understand.';
 

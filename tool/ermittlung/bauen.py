@@ -926,6 +926,10 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ == 'kerze' and szene['handgriff'] == 'kerzen':
+            # `+kerze lady um=22:30 halter=griff`: Name auf dem Schild, die Uhrzeit in Worten, dazu, was man dabei merkt.
+            szene.setdefault('kerzen', []).append({'um': t.werte.get('um', ''), 'halter': t.werte.get('halter', 'leuchter'), **{k: zusammen(d, [z]) for k, z in zip(('name', 'zeit', 'danach'), zeilen)}})
+            continue
         if t.typ in ('garn', 'stueck') and szene['handgriff'] == 'stricken':
             # `+garn rosa farbe=E493AC`: ein Knäuel. `+stueck ring garn=rosa art=locker`: die Stunde, wie das Stück aussieht, dazu, was man dann sieht. Das älteste Stück zuerst.
             if t.typ == 'garn':
@@ -1847,6 +1851,14 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'kerzen':
+        def wann(x):
+            m = re.fullmatch(r'(\d\d?):(\d\d)', x or '')
+            return int(m[1]) * 60 + int(m[2]) if m else None
+        kerzen, jetzt, kerbe, kerben = szene.get('kerzen', []), wann(szene.get('jetzt')), szene.get('kerbe', 60), szene.get('kerben', 6)
+        brennt = [None if wann(x['um']) is None or jetzt is None else (jetzt - wann(x['um'])) % 1440 for x in kerzen]
+        if not 2 <= len(kerzen) <= 5 or None in brennt or len(set(brennt)) < len(brennt) or not all(kerbe / 6 < b <= kerbe * (kerben - 0.5) for b in brennt) or any('zeit' not in x or x['halter'] not in ('leuchter', 'tasse', 'griff', 'laterne', 'teller') for x in kerzen):
+            raise Fehler(f'Zeile {b.nr}: `kerzen` braucht `$ jetzt: "1:30"` und zwei bis fünf `+kerze … um=22:30 halter=leuchter|tasse|griff|laterne|teller` mit Name und Uhrzeit in Worten, keine zwei zur selben Zeit und keine länger als eine ganze Kerze')
     if szene['handgriff'] == 'stricken':
         garne, stuecke = {x['id'] for x in szene.get('garne', [])}, szene.get('stuecke', [])
         paare = [(x.get('garn'), x.get('art')) for x in stuecke]

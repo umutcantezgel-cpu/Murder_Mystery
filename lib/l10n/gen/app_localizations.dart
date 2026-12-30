@@ -43688,6 +43688,54 @@ abstract class L {
   /// **'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.'**
   String get handgriff_stricken_tipp;
 
+  /// Auftrag: Kerzen mit Kerben, die Zeit läuft rückwärts
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh die Zeit zurück und lösch jede Kerze, sobald sie wieder ganz ist.'**
+  String get handgriff_kerzen_auftrag;
+
+  /// Erste Hilfe: Taschenuhr zurückdrehen
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh die Zeiger rückwärts oder halt den linken Knopf. Dann wachsen die Kerzen wieder.'**
+  String get handgriff_kerzen_anfang;
+
+  /// Schild an der unbenutzten Kerze zum Vergleichen, sehr kurz
+  ///
+  /// In de, this message translates to:
+  /// **'Neu'**
+  String get handgriff_kerzen_neu;
+
+  /// Eine Kerze gelöscht, obwohl noch etwas fehlt
+  ///
+  /// In de, this message translates to:
+  /// **'Die ist noch zu kurz. Sie hat da schon gebrannt.'**
+  String get handgriff_kerzen_kurz;
+
+  /// Eine Kerze ist länger als eine neue
+  ///
+  /// In de, this message translates to:
+  /// **'So lang war sie nie. Dreh wieder ein Stück vor.'**
+  String get handgriff_kerzen_lang;
+
+  /// Alle Kerzen sind ganz, die Zeit läuft wieder vorwärts
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt derselbe Abend, richtig herum.'**
+  String get handgriff_kerzen_vorwaerts;
+
+  /// Tipp: die nächste Kerze leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Die ist als Nächste wieder ganz. Zähl ihre Kerben und vergleich sie mit der neuen.'**
+  String get handgriff_kerzen_tipp;
+
+  /// Beim Antippen der neuen Kerze: wie viele Abschnitte zwischen den Kerben
+  ///
+  /// In de, this message translates to:
+  /// **'Eine neue Kerze. Sie hat {zahl, plural, one{einen Abschnitt} other{{zahl} Abschnitte}}, einen über dem anderen.'**
+  String handgriff_kerzen_ganz(int zahl);
+
   /// Auftrag: eine Durchsage mit doppeltem Sinn wählen
   ///
   /// In de, this message translates to:
