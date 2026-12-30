@@ -163,8 +163,7 @@ abstract final class Motel {
       ..translate(o.dx, o.dy)
       ..scale(g);
     schein(c, const Offset(0, -20), 30, bogen[lied % 4], 0.3 + 0.4 * puls);
-    c
-      ..drawPath(Path()..moveTo(-12, 1)..lineTo(-12, -22)..arcToPoint(const Offset(12, -22), radius: const Radius.circular(12))..lineTo(12, 1)..close(), Paint()..color = const Color(0xFF6A2F3E));
+    c.drawPath(Path()..moveTo(-12, 1)..lineTo(-12, -22)..arcToPoint(const Offset(12, -22), radius: const Radius.circular(12))..lineTo(12, 1)..close(), Paint()..color = const Color(0xFF6A2F3E));
     for (var i = 0; i < 4; i++) {
       final r = 11.0 - i * 1.4, f = bogen[(i + lied + (t * 1.5).floor()) % 4];
       c.drawPath(Path()..moveTo(-r, -3)..lineTo(-r, -22)..arcToPoint(Offset(r, -22), radius: Radius.circular(r))..lineTo(r, -3), strich(mische(f, Colors.white, 0.3 * puls), 1.1));

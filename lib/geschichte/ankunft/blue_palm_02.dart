@@ -173,7 +173,7 @@ class AnkunftZimmerSieben extends Ankunftsbild {
 
   void _maleTasse(Canvas c, Buehne b0, Ankunftsstand a) {
     c.save();
-    final weit = b0.breit > 100, b = Villa.naeher(c, b0, weit ? 1.15 : 0.95), m = b.breit / 2, t = a.zeit, n = a.mal, da = a.her(_tasse), f = a.fertigHer(_tasse), tippt = n > 0 ? stoss(a.seit, 0.6) : 0.0;
+    final weit = b0.breit > 100, b = Villa.naeher(c, b0, weit ? 1.15 : 0.95), m = b.breit / 2, n = a.mal, da = a.her(_tasse), f = a.fertigHer(_tasse), tippt = n > 0 ? stoss(a.seit, 0.6) : 0.0;
     // Von oben: die Theke, eine Untertasse, eine Tasse, die niemand angerührt hat.
     c.drawRect(Rect.fromLTRB(-2, -b.hoch - 2, b.breit + 2, b.tief + 2), Paint()..color = const Color(0xFFD9C7BC));
     for (var i = 0; i < 60; i++) {

@@ -27495,4 +27495,79 @@ class LEn extends L {
 
   @override
   String get ankunft_s9_detektei => 'DETECTIVE AGENCY';
+
+  @override
+  String get ankunft_bp2_serviette => 'Hand over a napkin';
+
+  @override
+  String get ankunft_bp2_zuhoeren => 'Listen';
+
+  @override
+  String get ankunft_bp2_lauschen => 'Listen to the wind';
+
+  @override
+  String get ankunft_bp2_haut => 'Poke the coffee';
+
+  @override
+  String get ankunft_bp3_lied => 'Pick a song';
+
+  @override
+  String get ankunft_bp3_kreis => 'Circle a name';
+
+  @override
+  String get ankunft_bp3_zaehlen => 'Count along';
+
+  @override
+  String get ankunft_bp4_waten => 'Wade in';
+
+  @override
+  String get ankunft_bp4_anstupsen => 'Nudge a swan';
+
+  @override
+  String get ankunft_bp4_angeln => 'Pull the bag in';
+
+  @override
+  String get ankunft_bp5_abwarten => 'Wait it out';
+
+  @override
+  String get ankunft_bp5_hinsehen => 'Look';
+
+  @override
+  String get ankunft_bp5_abwinken => 'Wave it away';
+
+  @override
+  String get ankunft_bp6_hoch => 'Look up';
+
+  @override
+  String get ankunft_bp6_warten => 'Wait';
+
+  @override
+  String get ankunft_bp6_nagel => 'Hit the nail';
+
+  @override
+  String get ankunft_bp7_reichen => 'Hand over the cup';
+
+  @override
+  String get ankunft_bp7_wischen => 'Wipe the windscreen';
+
+  @override
+  String get ankunft_bp7_schweigen => 'Say nothing';
+
+  @override
+  String get ankunft_bp8_fenster => 'Open the window';
+
+  @override
+  String get ankunft_bp8_taste => 'Press e';
+
+  @override
+  String get ankunft_bp8_oeffnen => 'Open the door';
+
+  @override
+  String get ankunft_bp9_gruessen => 'Greet the pelican';
+
+  @override
+  String get ankunft_bp9_zusehen => 'Watch';
+
+  @override
+  String get ankunft_bp9_nachlesen => 'Read them again';
 }

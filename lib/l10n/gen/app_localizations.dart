@@ -44251,6 +44251,156 @@ abstract class L {
   /// In de, this message translates to:
   /// **'DETEKTEI'**
   String get ankunft_s9_detektei;
+
+  /// No description provided for @ankunft_bp2_serviette.
+  ///
+  /// In de, this message translates to:
+  /// **'Serviette reichen'**
+  String get ankunft_bp2_serviette;
+
+  /// No description provided for @ankunft_bp2_zuhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuhören'**
+  String get ankunft_bp2_zuhoeren;
+
+  /// No description provided for @ankunft_bp2_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den Wind hören'**
+  String get ankunft_bp2_lauschen;
+
+  /// No description provided for @ankunft_bp2_haut.
+  ///
+  /// In de, this message translates to:
+  /// **'Kaffee anstupsen'**
+  String get ankunft_bp2_haut;
+
+  /// No description provided for @ankunft_bp3_lied.
+  ///
+  /// In de, this message translates to:
+  /// **'Lied drücken'**
+  String get ankunft_bp3_lied;
+
+  /// No description provided for @ankunft_bp3_kreis.
+  ///
+  /// In de, this message translates to:
+  /// **'Einkreisen'**
+  String get ankunft_bp3_kreis;
+
+  /// No description provided for @ankunft_bp3_zaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitzählen'**
+  String get ankunft_bp3_zaehlen;
+
+  /// No description provided for @ankunft_bp4_waten.
+  ///
+  /// In de, this message translates to:
+  /// **'Hineinwaten'**
+  String get ankunft_bp4_waten;
+
+  /// No description provided for @ankunft_bp4_anstupsen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwan anstupsen'**
+  String get ankunft_bp4_anstupsen;
+
+  /// No description provided for @ankunft_bp4_angeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Tasche heranziehen'**
+  String get ankunft_bp4_angeln;
+
+  /// No description provided for @ankunft_bp5_abwarten.
+  ///
+  /// In de, this message translates to:
+  /// **'Abwarten'**
+  String get ankunft_bp5_abwarten;
+
+  /// No description provided for @ankunft_bp5_hinsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinsehen'**
+  String get ankunft_bp5_hinsehen;
+
+  /// No description provided for @ankunft_bp5_abwinken.
+  ///
+  /// In de, this message translates to:
+  /// **'Abwinken'**
+  String get ankunft_bp5_abwinken;
+
+  /// No description provided for @ankunft_bp6_hoch.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach oben sehen'**
+  String get ankunft_bp6_hoch;
+
+  /// No description provided for @ankunft_bp6_warten.
+  ///
+  /// In de, this message translates to:
+  /// **'Warten'**
+  String get ankunft_bp6_warten;
+
+  /// No description provided for @ankunft_bp6_nagel.
+  ///
+  /// In de, this message translates to:
+  /// **'Nagel treffen'**
+  String get ankunft_bp6_nagel;
+
+  /// No description provided for @ankunft_bp7_reichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tasse reichen'**
+  String get ankunft_bp7_reichen;
+
+  /// No description provided for @ankunft_bp7_wischen.
+  ///
+  /// In de, this message translates to:
+  /// **'Scheibe wischen'**
+  String get ankunft_bp7_wischen;
+
+  /// No description provided for @ankunft_bp7_schweigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schweigen'**
+  String get ankunft_bp7_schweigen;
+
+  /// No description provided for @ankunft_bp8_fenster.
+  ///
+  /// In de, this message translates to:
+  /// **'Fenster öffnen'**
+  String get ankunft_bp8_fenster;
+
+  /// No description provided for @ankunft_bp8_taste.
+  ///
+  /// In de, this message translates to:
+  /// **'e drücken'**
+  String get ankunft_bp8_taste;
+
+  /// No description provided for @ankunft_bp8_oeffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tür öffnen'**
+  String get ankunft_bp8_oeffnen;
+
+  /// No description provided for @ankunft_bp9_gruessen.
+  ///
+  /// In de, this message translates to:
+  /// **'Pelikan grüßen'**
+  String get ankunft_bp9_gruessen;
+
+  /// No description provided for @ankunft_bp9_zusehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusehen'**
+  String get ankunft_bp9_zusehen;
+
+  /// No description provided for @ankunft_bp9_nachlesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachlesen'**
+  String get ankunft_bp9_nachlesen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

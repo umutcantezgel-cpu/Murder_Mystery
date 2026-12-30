@@ -27572,4 +27572,79 @@ class LDe extends L {
 
   @override
   String get ankunft_s9_detektei => 'DETEKTEI';
+
+  @override
+  String get ankunft_bp2_serviette => 'Serviette reichen';
+
+  @override
+  String get ankunft_bp2_zuhoeren => 'Zuhören';
+
+  @override
+  String get ankunft_bp2_lauschen => 'Auf den Wind hören';
+
+  @override
+  String get ankunft_bp2_haut => 'Kaffee anstupsen';
+
+  @override
+  String get ankunft_bp3_lied => 'Lied drücken';
+
+  @override
+  String get ankunft_bp3_kreis => 'Einkreisen';
+
+  @override
+  String get ankunft_bp3_zaehlen => 'Mitzählen';
+
+  @override
+  String get ankunft_bp4_waten => 'Hineinwaten';
+
+  @override
+  String get ankunft_bp4_anstupsen => 'Schwan anstupsen';
+
+  @override
+  String get ankunft_bp4_angeln => 'Tasche heranziehen';
+
+  @override
+  String get ankunft_bp5_abwarten => 'Abwarten';
+
+  @override
+  String get ankunft_bp5_hinsehen => 'Hinsehen';
+
+  @override
+  String get ankunft_bp5_abwinken => 'Abwinken';
+
+  @override
+  String get ankunft_bp6_hoch => 'Nach oben sehen';
+
+  @override
+  String get ankunft_bp6_warten => 'Warten';
+
+  @override
+  String get ankunft_bp6_nagel => 'Nagel treffen';
+
+  @override
+  String get ankunft_bp7_reichen => 'Tasse reichen';
+
+  @override
+  String get ankunft_bp7_wischen => 'Scheibe wischen';
+
+  @override
+  String get ankunft_bp7_schweigen => 'Schweigen';
+
+  @override
+  String get ankunft_bp8_fenster => 'Fenster öffnen';
+
+  @override
+  String get ankunft_bp8_taste => 'e drücken';
+
+  @override
+  String get ankunft_bp8_oeffnen => 'Tür öffnen';
+
+  @override
+  String get ankunft_bp9_gruessen => 'Pelikan grüßen';
+
+  @override
+  String get ankunft_bp9_zusehen => 'Zusehen';
+
+  @override
+  String get ankunft_bp9_nachlesen => 'Nachlesen';
 }

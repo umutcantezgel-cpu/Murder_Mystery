@@ -15,6 +15,14 @@ import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
 import 'abendfrieden.dart';
 import 'blue_palm.dart';
+import 'blue_palm_02.dart';
+import 'blue_palm_03.dart';
+import 'blue_palm_04.dart';
+import 'blue_palm_05.dart';
+import 'blue_palm_06.dart';
+import 'blue_palm_07.dart';
+import 'blue_palm_08.dart';
+import 'blue_palm_09.dart';
 import 'geschichte_02.dart';
 import 'geschichte_03.dart';
 import 'geschichte_04.dart';
@@ -109,6 +117,14 @@ class Ankunft extends StatefulWidget {
     'nachtexpress_09': AnkunftDreissigSchritte.new,
     'siegel_01': AnkunftSiegel.new,
     'blue_palm_01': AnkunftBluePalm.new,
+    'blue_palm_02': AnkunftZimmerSieben.new,
+    'blue_palm_03': AnkunftEineStrophe.new,
+    'blue_palm_04': AnkunftSchwaene.new,
+    'blue_palm_05': AnkunftPfefferminz.new,
+    'blue_palm_06': AnkunftDasAuge.new,
+    'blue_palm_07': AnkunftBeifahrer.new,
+    'blue_palm_08': AnkunftKleinesE.new,
+    'blue_palm_09': AnkunftBisNeun.new,
     'schlosskeller_01': AnkunftSchlosskeller.new,
     'gewoelbe_01': AnkunftGewoelbe.new,
     'sendeschluss_01': AnkunftSendeschluss.new,
