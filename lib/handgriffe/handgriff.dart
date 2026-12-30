@@ -134,6 +134,9 @@ enum HandgriffArt {
   /// Falsche Geständnisse nachspielen: halten, loslassen und sehen, wer aufwacht und was herunterfällt (`nachstellen_spiel.dart`).
   nachstellen,
 
+  /// Scherenschnitte aus dem Sand ziehen und jeden vor das richtige Zelt hängen (`waescheleine_spiel.dart`).
+  waescheleine,
+
   /// Bilderschrift, die mitspielt: ein Zeichen auf ein anderes ziehen (`zauberwand_spiel.dart`).
   zauberwand,
 

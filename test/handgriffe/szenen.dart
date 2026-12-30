@@ -1390,6 +1390,31 @@ const kerbkerzenSzene = <String, Object?>{
   ],
 };
 
+const waescheleineSzene = <String, Object?>{
+  'handgriff': 'waescheleine',
+  'id': 'waescheleine',
+  'titel': 'Vier Gesichter im Sand',
+  'leute': [
+    {'wer': 'adelheid', 'name': 'Adelheid', 'vor': 'Ich habe gelacht.', 'dank': 'Mein Hut!', 'nein': 'So sehe ich nicht aus.'},
+    {'wer': 'idris', 'name': 'Idris', 'vor': 'Sie bat mich um Geduld.', 'dank': 'Sieben Quasten.', 'nein': 'Ein gutes Gesicht.'},
+    {'wer': 'konrad', 'name': 'Konrad', 'dank': 'Zwei Klammern.', 'nein': 'Falsches Teil.'},
+    {'wer': 'pip', 'name': 'Pip', 'dank': 'Das bin ja ich!'},
+  ],
+  'bilder': [
+    {'wer': 'pip', 'text': 'Ein Pflaster auf der Nase.'},
+    {'wer': 'adelheid', 'text': 'Ein Fächer.'},
+    {'wer': 'konrad', 'text': 'Eine Schutzbrille auf der Stirn.'},
+    {'wer': 'idris', 'text': 'Ein Schal mit Quasten.'},
+  ],
+};
+
+/// Zuerst umdrehen, dann bläst der Wind sie herunter.
+final rueckseitenSzene = <String, Object?>{
+  ...waescheleineSzene,
+  'id': 'rueckseiten',
+  'umdrehen': true,
+};
+
 const zauberwandSzene = <String, Object?>{
   'handgriff': 'zauberwand',
   'id': 'zauberwand',

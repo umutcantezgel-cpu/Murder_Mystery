@@ -136,7 +136,7 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn das Häufchen gezählt ist
         if zeichen == '!' and teil.typ == 'ding' and any(w == 'handgriff' and 'faust' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er das falsche noch einmal bekommt
-        if zeichen in '!?' and teil.typ == 'person' and any(w == 'handgriff' and 'verteilen' in t for _, w, t in b.texte):
+        if zeichen in '!?' and teil.typ == 'person' and any(w == 'handgriff' and ('verteilen' in t or 'waescheleine' in t) for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er das Falsche bekommt, und was er von sich erzählt
         if zeichen in '!?' and teil.typ == 'platz' and any(w == 'handgriff' and 'querschnitt' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er im falschen Zimmer steht, und was dasteht, wenn er im richtigen ist
@@ -971,6 +971,22 @@ def handgriff(d, b, felder, kapitel):
                 else:
                     x['text'] = zusammen(d, zeilen)
                 szene.setdefault({'schloss': 'schloesser'}.get(t.typ, t.typ), []).append(x)
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('anfang', 'boe', 'wieder', 'person', 'riss') and szene['handgriff'] == 'waescheleine':
+            # `+person konrad` mit `# ` (Name), darunter, was er zu seinem Bild sagt; `? ` davor: was er von sich aus erzählt, `! `: zu einem fremden Bild.
+            # `+riss konrad`: sein Scherenschnitt, darunter, was man darauf sieht, mit `$ umdrehen: true`: was hinten steht. In dieser Reihenfolge liegen sie im Sand.
+            if t.typ == 'person':
+                p = {'wer': t.id, 'name': titel(t)}
+                if zeilen:
+                    p['dank'] = zusammen(d, zeilen)
+                for zeichen, feld in (('?', 'vor'), ('!', 'nein')):
+                    if t.worte_text(zeichen):
+                        p[feld] = zusammen(d, t.worte_text(zeichen))
+                szene.setdefault('leute', []).append(p)
+            elif t.typ == 'riss':
+                szene.setdefault('bilder', []).append({'wer': t.id, 'text': zusammen(d, zeilen)})
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
@@ -1980,6 +1996,10 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'waescheleine':
+        wer, risse = [p['wer'] for p in szene.get('leute', [])], [x['wer'] for x in szene.get('bilder', [])]
+        if not 2 <= len(wer) <= 8 or len(set(wer)) != len(wer) or sorted(wer) != sorted(risse):
+            raise Fehler(f'Zeile {b.nr}: `waescheleine` braucht zwei bis acht `+person` und zu jeder genau einen `+riss` mit derselben Kennung')
     if szene['handgriff'] == 'zauberwand':
         texte, zeichen, n = szene.pop('glyphen', {}), [], {}
         for y, reihe in enumerate(szene.pop('wand', '').split('/')):

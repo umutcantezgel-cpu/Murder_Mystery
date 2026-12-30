@@ -2807,11 +2807,9 @@
   },
   {
    "id": "r_profile",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Acht Gesichter im Sand",
-   "text": [
-    "Wer ist wer? Sieh dir an, was jeder auf seinem Bild bei sich hat."
-   ],
+   "text": [],
    "hilfen": [
     "Zwei haben einen Bleistift am Kopf. Einer trägt dazu eine Schutzbrille, die andere einen Hut.",
     "Quasten trägt nur Idris. Ein Pflaster trägt nur Pip."
@@ -2819,26 +2817,105 @@
    "geloest": [
     "Die Kanten sind sauber geschnitten. Nur an jedem Bild ist unten ein winziger Zacken, immer an derselben Stelle der Schere."
    ],
-   "links": [
-    "Kinn hoch, Hut mit Schleier, ein aufgeklappter Fächer.",
-    "Ein Stift quer zwischen den Zähnen.",
-    "Ein Schal mit sieben Quasten. Der Kopf ist ein wenig geneigt, als hörte er zu.",
-    "Kräftiger Nacken, Schutzbrille auf der Stirn, ein Bleistift hinter dem Ohr.",
-    "Ein Tuch um das Haar, die Nase sehr gerade.",
-    "Zu langer Hals, Pflaster auf der Nase, der Mund steht offen.",
-    "Ein Kopfhörer auf einem Ohr, das Kinn wippt sogar auf dem Papier.",
-    "Ein Bleistift im Hutband, der ganze Kopf ein Fragezeichen."
-   ],
-   "rechts": [
-    "Adelheid",
-    "Clara",
-    "Idris",
-    "Konrad",
-    "Nadia",
-    "Pip",
-    "Yusuf",
-    "Harriet"
-   ]
+   "szene": {
+    "titel": "Acht Gesichter im Sand",
+    "auftrag": "Wer ist wer? Sieh dir an, was jeder auf seinem Bild bei sich hat.",
+    "handgriff": "waescheleine",
+    "anfang": "Der Wind war gründlich. Zieh ein Bild aus dem Sand und häng es vor das Zelt, vor das es gehört.",
+    "leute": [
+     {
+      "wer": "adelheid",
+      "name": "Adelheid",
+      "dank": "Mein Hut! Selbst im Sand hat er Haltung bewahrt.",
+      "vor": "Sie hat meinen Hut in einem Zug geschnitten. Sie sagte, von der Seite sähe man, was ein Mensch zählt, wenn er nicht schlafen kann. Ich habe gelacht.",
+      "nein": "Junger Mensch, so sehe ich nicht einmal montags aus."
+     },
+     {
+      "wer": "clara",
+      "name": "Clara",
+      "dank": "Habe ich wirklich immer einen Stift zwischen den Zähnen? Ja. Jetzt gerade auch.",
+      "vor": "Sie konnte es mit der Schere so schnell wie ich mit dem Stift. Sie sagte: „Sie zeichnen, was da ist. Ich schneide weg, was nicht dazugehört.“",
+      "nein": "Nein. Die Nase stimmt nicht. Nasen merke ich mir."
+     },
+     {
+      "wer": "idris",
+      "name": "Idris",
+      "dank": "Sieben Quasten. Der Sand hat keine behalten. Gut.",
+      "vor": "Sie bat mich um ein Glas Tee und um meine Geduld. Mein Bild ist gut. Nur die Quasten hat sie gezählt. Laut.",
+      "nein": "Ein gutes Gesicht. Aber es gehört jemand anderem."
+     },
+     {
+      "wer": "konrad",
+      "name": "Konrad",
+      "dank": "Das bin ich. Nehmen Sie zwei Klammern, dann hält es.",
+      "vor": "Sie hat zwölf Minuten gebraucht. Ich habe mitgezählt. Die Schere hatte einen kleinen Fehler in der Schneide. Ich wollte sie schleifen. Sie sagte: „Bloß nicht.“",
+      "nein": "Falsches Teil. Passt nicht."
+     },
+     {
+      "wer": "nadia",
+      "name": "Nadia",
+      "dank": "Diese Person ist mir bekannt. Ich bestätige: Das bin ich.",
+      "vor": "Eine höfliche Dame. Ihr Pass war in Ordnung. Beruf: Schneiderin. Ich habe gefragt, ob für Kleider. Sie sagte: „Nein.“",
+      "nein": "Diese Person ist mir bekannt. Ich bin es nicht."
+     },
+     {
+      "wer": "pip",
+      "name": "Pip",
+      "dank": "Das bin ja ich! Sogar mit Pflaster! Ich wollte sie noch etwas fragen. Ach, nichts, nichts.",
+      "vor": "Sie hat gesagt, von mir müsse man fast gar nichts wegschneiden. Ist das ein Kompliment?",
+      "nein": "Das wäre schön! Aber mein Hals ist länger."
+     },
+     {
+      "wer": "yusuf",
+      "name": "Yusuf",
+      "dank": "Empfang klar und deutlich. Das bin ich.",
+      "vor": "Sie wollte wissen, wie lange eine Nachricht nach London braucht. Vier Stunden, sage ich. Sie sagt: „Das ist reichlich Zeit.“",
+      "nein": "Negativ. Falscher Empfänger. Bitte weitersuchen."
+     },
+     {
+      "wer": "harriet",
+      "name": "Harriet",
+      "dank": "Sehen Sie? Sogar mein Schatten will etwas wissen.",
+      "vor": "Die hatte Geschichten! Sie war überall. In Kairo, in Paris, einmal in einem Haus im Moor. Fragen Sie mich nicht, was sie erzählt hat. Ich glaube, geredet habe nur ich.",
+      "nein": "Das bin ich nicht. Aber erzählen Sie mir gern, wer es ist!"
+     }
+    ],
+    "bilder": [
+     {
+      "wer": "pip",
+      "text": "Zu langer Hals, Pflaster auf der Nase, der Mund steht offen."
+     },
+     {
+      "wer": "konrad",
+      "text": "Kräftiger Nacken, Schutzbrille auf der Stirn, ein Bleistift hinter dem Ohr."
+     },
+     {
+      "wer": "adelheid",
+      "text": "Kinn hoch, Hut mit Schleier, ein aufgeklappter Fächer."
+     },
+     {
+      "wer": "yusuf",
+      "text": "Ein Kopfhörer auf einem Ohr, das Kinn wippt sogar auf dem Papier."
+     },
+     {
+      "wer": "nadia",
+      "text": "Ein Tuch um das Haar, die Nase sehr gerade."
+     },
+     {
+      "wer": "harriet",
+      "text": "Ein Bleistift im Hutband, der ganze Kopf ein Fragezeichen."
+     },
+     {
+      "wer": "clara",
+      "text": "Ein Stift quer zwischen den Zähnen."
+     },
+     {
+      "wer": "idris",
+      "text": "Ein Schal mit sieben Quasten. Der Kopf ist ein wenig geneigt, als hörte er zu."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_zepter",

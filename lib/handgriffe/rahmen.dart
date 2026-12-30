@@ -283,9 +283,14 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                             if (widget.stand != null)
                               Padding(
                                 padding: const EdgeInsets.only(left: MMass.s12, top: 12),
-                                child: Text(
-                                  widget.stand!,
-                                  style: schrift.marke.copyWith(fontSize: 15, color: f.akzentHell, shadows: schatten),
+                                // So breit wie seine breiteste Zahl, sonst springt beim Weiterzählen der Text daneben.
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(minWidth: widget.stand!.length * 9.6),
+                                  child: Text(
+                                    widget.stand!,
+                                    textAlign: TextAlign.right,
+                                    style: schrift.marke.copyWith(fontSize: 15, color: f.akzentHell, shadows: schatten),
+                                  ),
                                 ),
                               ),
                           ],

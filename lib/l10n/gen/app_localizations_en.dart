@@ -27323,6 +27323,29 @@ class LEn extends L {
       'This is the piece you want. One more tip and you’ll see how it’s knitted.';
 
   @override
+  String get handgriff_waescheleine_auftrag =>
+      'Hang each picture in front of the right tent.';
+
+  @override
+  String get handgriff_waescheleine_anfang =>
+      'The wind was thorough. Pull a picture out of the sand and hang it up.';
+
+  @override
+  String get handgriff_waescheleine_wind =>
+      'The wind only ever turns them halfway. Tap a picture and turn it all the way round.';
+
+  @override
+  String get handgriff_waescheleine_boe =>
+      'A gust! Now they’re all lying at your feet, writing side up.';
+
+  @override
+  String get handgriff_waescheleine_wieder =>
+      'Hang each one back in front of the right tent. If you’re not sure, tap it again to see who it is.';
+
+  @override
+  String get handgriff_waescheleine_nein => 'That’s somebody else.';
+
+  @override
   String get handgriff_zauberwand_auftrag =>
       'The wall plays along. Find out what belongs together.';
 

@@ -43850,6 +43850,42 @@ abstract class L {
   /// **'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.'**
   String get handgriff_stricken_tipp;
 
+  /// Auftrag: Scherenschnitte aus dem Sand ziehen und an die Wäscheleine hängen
+  ///
+  /// In de, this message translates to:
+  /// **'Häng jedes Bild vor das richtige Zelt.'**
+  String get handgriff_waescheleine_auftrag;
+
+  /// Erste Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Der Wind war gründlich. Zieh ein Bild aus dem Sand und häng es auf.'**
+  String get handgriff_waescheleine_anfang;
+
+  /// Erste Hilfe, wenn die Bilder zuerst umgedreht werden
+  ///
+  /// In de, this message translates to:
+  /// **'Der Wind dreht sie immer nur halb. Tipp ein Bild an und dreh es ganz herum.'**
+  String get handgriff_waescheleine_wind;
+
+  /// Der Wind reißt die Bilder von der Leine
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Böe! Jetzt liegen alle vor deinen Füßen, mit der Schrift nach oben.'**
+  String get handgriff_waescheleine_boe;
+
+  /// Hilfe nach der Böe: ein Bild in der Hand noch einmal antippen dreht es um
+  ///
+  /// In de, this message translates to:
+  /// **'Häng jedes wieder vor das richtige Zelt. Wer nicht sicher ist, tippt noch einmal darauf und sieht nach, wer es ist.'**
+  String get handgriff_waescheleine_wieder;
+
+  /// Das Bild hängt vor dem falschen Zelt
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist jemand anderes.'**
+  String get handgriff_waescheleine_nein;
+
   /// Auftrag: Zeichen aufeinanderziehen, bis alle Zeilen im Heft stehen
   ///
   /// In de, this message translates to:

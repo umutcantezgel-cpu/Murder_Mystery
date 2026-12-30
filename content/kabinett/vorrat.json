@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "waescheleine": {
+   "name": [
+    "Die Wäscheleine",
+    "The washing line"
+   ],
+   "text": [
+    "Schwarze Gesichter aus Papier liegen im Sand. Häng jedes vor das richtige Zelt. Später steht hinten etwas drauf, und dann kommt auch noch Wind.",
+    "Black paper faces are lying in the sand. Hang each one in front of the right tent. Later there’s something written on the back, and then the wind picks up too."
+   ],
+   "was": "schattenriss",
+   "farbe": "8A4F3E"
+  },
   "zauberwand": {
    "name": [
     "Bilderschrift",
@@ -11970,6 +11982,390 @@
      ]
     }
    }
+  },
+  "waescheleine": {
+   "leute": [
+    {
+     "name": "Alma",
+     "coat": "#7a3f4e",
+     "skin": "#f0cdb4",
+     "hair": "#c98a3c",
+     "hat": "none",
+     "build": "normal",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Bruno",
+     "coat": "#3e5f6b",
+     "skin": "#8a5a3c",
+     "hair": "#1d1512",
+     "hat": "none",
+     "build": "broad",
+     "outfit": "suit",
+     "gender": "m"
+    },
+    {
+     "name": "Coco",
+     "coat": "#d08a3a",
+     "skin": "#d9a47e",
+     "hair": "#2a1a14",
+     "hat": "beret",
+     "headColor": "#3e6f73",
+     "build": "slim",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Dietz",
+     "coat": "#5b5148",
+     "skin": "#f0c7a8",
+     "hair": "#9a9a9a",
+     "hat": "bowler",
+     "build": "small",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Schnurrbart"
+    },
+    {
+     "name": "Edda",
+     "coat": "#6b7f45",
+     "skin": "#efc9ab",
+     "hair": "#d9d3c8",
+     "hat": "bun",
+     "build": "small",
+     "outfit": "dress",
+     "gender": "w",
+     "feature": "Brille"
+    },
+    {
+     "name": "Falk",
+     "coat": "#2f4a6b",
+     "skin": "#e6bd9c",
+     "hair": "#b5522b",
+     "hat": "none",
+     "build": "tall",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Vollbart"
+    },
+    {
+     "name": "Greta",
+     "coat": "#8a4a8a",
+     "skin": "#c98f6b",
+     "hair": "#3b2a20",
+     "hat": "cloche",
+     "build": "normal",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Holm",
+     "coat": "#a0522d",
+     "skin": "#e3b493",
+     "hair": "#6b5442",
+     "hat": "cap",
+     "build": "broad",
+     "outfit": "suit",
+     "gender": "m"
+    },
+    {
+     "name": "Ida",
+     "coat": "#c25a6a",
+     "skin": "#5e3b26",
+     "hair": "#1b1212",
+     "hat": "bun",
+     "build": "slim",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Jupp",
+     "coat": "#4b5d52",
+     "skin": "#e8c9b0",
+     "hair": "#d9d3c8",
+     "hat": "fedora",
+     "build": "normal",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Brille"
+    },
+    {
+     "name": "Kira",
+     "coat": "#3a7a6a",
+     "skin": "#e0b89a",
+     "hair": "#7a2f22",
+     "hat": "none",
+     "build": "tall",
+     "outfit": "suit",
+     "gender": "w",
+     "feature": "Sommersprossen"
+    },
+    {
+     "name": "Ludo",
+     "coat": "#c9a23c",
+     "skin": "#d9aa83",
+     "hair": "#2b1d16",
+     "hat": "none",
+     "build": "slim",
+     "outfit": "suit",
+     "gender": "m"
+    }
+   ],
+   "titel": [
+    [
+     "Gesichter im Sand",
+     "Faces in the sand"
+    ],
+    [
+     "Windige Verwandtschaft",
+     "A windy family"
+    ],
+    [
+     "Lauter schwarze Köpfe",
+     "Nothing but black heads"
+    ],
+    [
+     "Große Wäsche",
+     "Washing day"
+    ],
+    [
+     "Von der Seite betrachtet",
+     "Seen from the side"
+    ]
+   ],
+   "auftrag": [
+    "Häng jedes Bild vor das richtige Zelt.",
+    "Hang each picture in front of the right tent."
+   ],
+   "merken": [
+    "Dreh alle um und merk dir jeden Satz.",
+    "Turn them all over and remember each line."
+   ],
+   "hilfen": [
+    [
+     "Hut, Brille, Bart und Dutt sieht man auch von der Seite.",
+     "You can see hats, glasses, beards and buns from the side too."
+    ],
+    [
+     "Haare verraten mehr als Nasen.",
+     "Hair gives away more than noses."
+    ],
+    [
+     "Wer zwei verwechselt, sieht sich das Kinn an.",
+     "If you mix two of them up, look at the chin."
+    ]
+   ],
+   "hilfen_merken": [
+    [
+     "Lies jeden Satz einmal laut und sieh dabei die Person an.",
+     "Read each line out loud once and look at the person while you do."
+    ],
+    [
+     "Stell dir vor, wie jemand es gerade tut. Das vergisst man nicht.",
+     "Imagine them doing it. You won’t forget that."
+    ],
+    [
+     "In der Hand noch einmal antippen: Dann siehst du, wer es ist.",
+     "Tap it again in your hand and you’ll see who it is."
+    ]
+   ],
+   "ende": [
+    [
+     "Alle hängen. Von der Seite sind wir uns alle ein bisschen ähnlich.",
+     "They’re all up. From the side we all look a little alike."
+    ],
+    [
+     "Der Wind schaut sich die Reihe an und lässt sie hängen. Vorerst.",
+     "The wind takes a look at the line and leaves it be. For now."
+    ],
+    [
+     "Kein Bild fehlt, und niemand ist beleidigt. Das ist selten.",
+     "No picture missing, and nobody’s offended. That’s rare."
+    ]
+   ],
+   "ende_merken": [
+    [
+     "Jetzt hängt es für alle zum Lesen da. Und keiner hängt es ab.",
+     "Now it’s there for everybody to read. And nobody takes theirs down."
+    ],
+    [
+     "Alle lesen, was bei den anderen steht. Bei sich selbst liest keiner.",
+     "Everybody’s reading what it says about the others. Nobody’s reading their own."
+    ],
+    [
+     "Morgen dreht der Wind sie wieder um. Das ist auch besser so.",
+     "Tomorrow the wind will turn them round again. Just as well."
+    ]
+   ],
+   "dank": [
+    [
+     "Von der Seite sehe ich klüger aus.",
+     "I look cleverer from the side."
+    ],
+    [
+     "Das bin ich. Die Nase habe ich von Tante Rosa.",
+     "That’s me. I’ve got my aunt Rosa’s nose."
+    ],
+    [
+     "Ganz gut getroffen. Zu gut.",
+     "A good likeness. Too good."
+    ],
+    [
+     "Hängt es auch gerade?",
+     "Is it hanging straight?"
+    ],
+    [
+     "Schwarz steht mir.",
+     "Black suits me."
+    ],
+    [
+     "So steht meine Frisur sonst nie.",
+     "My hair never sits this well."
+    ],
+    [
+     "Darf ich es meiner Mutter schicken?",
+     "Can I send it to my mum?"
+    ],
+    [
+     "Bitte die Klammer nicht ins Gesicht.",
+     "Not the peg in my face, please."
+    ]
+   ],
+   "dank_merken": [
+    [
+     "Das hat jemand gesehen?",
+     "Somebody saw that?"
+    ],
+    [
+     "Stimmt. Aber muss das jeder lesen?",
+     "True. But does everybody have to read it?"
+    ],
+    [
+     "Das war ein Mal!",
+     "That was once!"
+    ],
+    [
+     "Wer hat da geplaudert?",
+     "Who’s been talking?"
+    ],
+    [
+     "Gut. Jetzt wissen es alle.",
+     "Right. Now everybody knows."
+    ],
+    [
+     "Ich streite es nicht ab.",
+     "I’m not denying it."
+    ],
+    [
+     "Darüber reden wir noch.",
+     "We’ll talk about this later."
+    ],
+    [
+     "Hängen Sie es bitte ein bisschen höher.",
+     "Please hang it a bit higher."
+    ]
+   ],
+   "nein": [
+    [
+     "Die Nase ist nicht von mir.",
+     "That’s not my nose."
+    ],
+    [
+     "Kalt.",
+     "Cold."
+    ],
+    [
+     "Schön wär’s.",
+     "I wish."
+    ],
+    [
+     "Das ist jemand mit mehr Kinn.",
+     "That’s somebody with more chin."
+    ],
+    [
+     "Nebenan vielleicht?",
+     "Next door, maybe?"
+    ],
+    [
+     "So steht mein Haar nur bei Sturm.",
+     "My hair only looks like that in a storm."
+    ],
+    [
+     "Nein. Aber grüßen Sie schön.",
+     "No. But do say hello from me."
+    ],
+    [
+     "Das bin ich nicht. Ganz sicher. Fast.",
+     "That’s not me. Definitely. Almost."
+    ]
+   ],
+   "hinten": [
+    [
+     "„Singt beim Abwasch. Zweite Stimme.“",
+     "“Sings while washing up. Second voice.”"
+    ],
+    [
+     "„Nimmt immer das letzte Stück. Entschuldigt sich.“",
+     "“Always takes the last piece. Says sorry.”"
+    ],
+    [
+     "„Hat zwei linke Handschuhe.“",
+     "“Owns two left-hand gloves.”"
+    ],
+    [
+     "„Grüßt Tauben. Mit Namen.“",
+     "“Says hello to pigeons. By name.”"
+    ],
+    [
+     "„Weiß, wo der Ersatzschlüssel liegt.“",
+     "“Knows where the spare key is.”"
+    ],
+    [
+     "„Lacht eine Sekunde zu spät.“",
+     "“Laughs one second too late.”"
+    ],
+    [
+     "„Zählt Treppenstufen. Laut.“",
+     "“Counts the stairs. Out loud.”"
+    ],
+    [
+     "„Kommt nie ohne Regenschirm. Nie.“",
+     "“Never comes without an umbrella. Never.”"
+    ],
+    [
+     "„Hat den Kuchen probiert. Von unten.“",
+     "“Has tried the cake. From below.”"
+    ],
+    [
+     "„Schreibt Briefe an sich selbst.“",
+     "“Writes letters to themselves.”"
+    ],
+    [
+     "„Schläft bei Gewitter am besten.“",
+     "“Sleeps best in a thunderstorm.”"
+    ],
+    [
+     "„Verliert beim Mau-Mau. Mit Absicht.“",
+     "“Loses at cards. On purpose.”"
+    ],
+    [
+     "„Trägt die Socken vom Vortag links.“",
+     "“Wears yesterday’s socks inside out.”"
+    ],
+    [
+     "„Kann Geheimnisse behalten. Außer dieses.“",
+     "“Can keep a secret. Except this one.”"
+    ],
+    [
+     "„Hat Angst vor Gänsen. Verständlich.“",
+     "“Afraid of geese. Understandable.”"
+    ],
+    [
+     "„Pfeift, wenn etwas schiefgeht.“",
+     "“Whistles when something goes wrong.”"
+    ]
+   ]
   },
   "zauberwand": {
    "titel": [

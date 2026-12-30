@@ -6,6 +6,7 @@ import 'package:flutter/painting.dart' show Offset;
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:mordakte_core/mordakte_core.dart' show LookDef, Rng;
 
+import '../handgriffe/bild/profile.dart' show risszeichen;
 import '../handgriffe/bild/reihe_toene.dart' show Reihentoene;
 import '../handgriffe/faehrte_spiel.dart' show FaehrteSpiel, Spur;
 import '../handgriffe/hausordnung_spiel.dart' show Zimmer;
@@ -176,6 +177,7 @@ class Werkstatt {
         'sprechstunde' => _sprechstunde(r, s, v),
         'schlupfloch' => _schlupfloch(r, s, v),
         'zauberwand' => _zauberwand(r, s, v),
+        'waescheleine' => _waescheleine(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'tanz' => _tanz(r, s, v),
         'statuen' => _statuen(r, s, v),
@@ -801,6 +803,29 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Vier bis acht Schattenrisse. Ab der dritten Stufe steht hinten etwas, und nach der Böe muss man noch wissen, bei wem.
+  Json _waescheleine(Rng r, int s, Json v) {
+    final n = const [4, 6, 4, 6, 8][s], merken = s > 1, wer = <Json>[], risse = <String>{};
+    for (final p in [...(v['leute']! as List).cast<Json>()]..shuffleMit(r)) {
+      if (wer.length < n && risse.add(risszeichen(LookDef.fromJson(p)))) wer.add(p);
+    }
+    List<Object?> aus(String k) => [...v[k]! as List]..shuffleMit(r);
+    final dank = aus(merken ? 'dank_merken' : 'dank'), nein = aus('nein'), hinten = aus('hinten'), hilfen = v[merken ? 'hilfen_merken' : 'hilfen']! as List;
+    return {
+      'auftrag': _t(v[merken ? 'merken' : 'auftrag']),
+      'zeit': r.pick(const ['tag', 'abend']),
+      if (merken) 'umdrehen': true,
+      'leute': [
+        for (final (i, p) in wer.indexed) {'wer': p['name'], 'name': p['name'], 'aussehen': p, 'dank': _t(dank[i % dank.length]! as List), 'nein': _t(nein[i % nein.length]! as List)},
+      ],
+      'bilder': [
+        for (final i in [for (var i = 0; i < n; i++) i]..shuffleMit(r)) {'wer': wer[i]['name'], if (merken) 'text': _t(hinten[i]! as List)},
+      ],
+      'hilfen': [for (final h in hilfen) _t(h as List)],
+      'ende': _t(r.pick(v[merken ? 'ende_merken' : 'ende']! as List)),
+    };
+  }
+
   /// Zwei bis fünf Sprüche auf einer Wand, dazu Zeichen, die zu nichts gut sind. Kein Spruch braucht etwas, das ein anderer verändert, und je schwerer, desto weniger verrät das Heft.
   Json _zauberwand(Rng r, int s, Json v) {
     final alle = [...(v['sprueche']! as List).cast<Json>()]..shuffleMit(r), n = const [2, 3, 3, 4, 5][s], falsch = const [1, 1, 2, 2, 2][s];

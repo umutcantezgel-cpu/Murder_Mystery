@@ -27400,6 +27400,29 @@ class LDe extends L {
       'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.';
 
   @override
+  String get handgriff_waescheleine_auftrag =>
+      'Häng jedes Bild vor das richtige Zelt.';
+
+  @override
+  String get handgriff_waescheleine_anfang =>
+      'Der Wind war gründlich. Zieh ein Bild aus dem Sand und häng es auf.';
+
+  @override
+  String get handgriff_waescheleine_wind =>
+      'Der Wind dreht sie immer nur halb. Tipp ein Bild an und dreh es ganz herum.';
+
+  @override
+  String get handgriff_waescheleine_boe =>
+      'Eine Böe! Jetzt liegen alle vor deinen Füßen, mit der Schrift nach oben.';
+
+  @override
+  String get handgriff_waescheleine_wieder =>
+      'Häng jedes wieder vor das richtige Zelt. Wer nicht sicher ist, tippt noch einmal darauf und sieht nach, wer es ist.';
+
+  @override
+  String get handgriff_waescheleine_nein => 'Das ist jemand anderes.';
+
+  @override
   String get handgriff_zauberwand_auftrag =>
       'Die Wand spielt mit. Finde heraus, was zusammengehört.';
 

@@ -1099,6 +1099,22 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `waescheleine`: schwarze Gesichter an der Leine
+
+Eine Wäscheleine vor lauter Zelten, davor stehen die Leute, und im Sand liegen halb zugeweht ihre Scherenschnitte. Man zieht einen heraus (der Sand rieselt herunter, dabei liest man, was darauf zu sehen ist) und hängt ihn vor das richtige Zelt. Wer will, tippt ihn nur an und danach die Person. Eine Person ohne Bild in der Hand angetippt erzählt etwas von sich (`vor`).
+
+Mit `umdrehen: true` hängen alle schon, und der Wind dreht sie immer nur halb. Man dreht jeden ganz herum und liest, was hinten steht. Sind alle gelesen, reißt eine Böe sie herunter, sie liegen mit der Schrift nach oben im Sand, und man hängt sie wieder auf. Noch einmal auf das Bild in der Hand getippt zeigt, wer es ist (das zählt wie ein Tipp).
+
+| Feld | Bedeutung |
+|---|---|
+| `leute` | zwei bis acht: `wer`, `name`, dazu `dank` (zum eigenen Bild), `nein` (zu einem fremden, sonst `vor`), `vor` (von sich aus), `aussehen`, wenn die Person im Kapitel nicht vorkommt |
+| `bilder` | zu jeder Person eines: `wer`, `text` (was man sieht, mit `umdrehen`: was hinten steht). In dieser Reihenfolge liegen sie im Sand |
+| `umdrehen`, `ernst` | erst wenden; niemand freut sich über das, was hinten steht |
+| `zeit` | `abend` (sonst) oder `tag` |
+| `anfang`, `boe`, `wieder` | erste Hilfe, wenn die Böe kommt, und danach |
+
+Die acht aus dem Lager am Grab stehen in `lib/handgriffe/bild/profile.dart` (`lagerbilder`). Alle anderen schneidet `seitenbildVon` nach ihrem Aussehen: Hut, Haar, Bart, Brille, Statur. Sehen zwei von der Seite gleich aus, haben sie dasselbe `risszeichen`.
+
 ## `zauberwand`: Bilderschrift, die mitspielt
 
 Eine Wand voller gemeißelter Zeichen und daneben ein Heft mit leeren Zeilen. Zieht man ein Zeichen auf ein anderes, das etwas damit zu tun hat, werden beide lebendig und bekommen ihre Farbe zurück: Das Messer teilt die Zwiebel, die Zwiebel bringt das Auge zum Weinen, die Hände kneten. Manches muss man danach noch antippen, manches öfter. Passt es, schreibt sich die Zeile ins Heft. Die Richtung ist gleich (Messer auf Zwiebel oder Zwiebel auf Messer), und wer sich irrt, bekommt nur eine trockene Bemerkung. Regeln: `zauberwand_spiel.dart`, Bild: `bild/zauberwand.dart` (die Zeichen aus `bilderschrift.dart` und dazu, was aus ihnen wird).

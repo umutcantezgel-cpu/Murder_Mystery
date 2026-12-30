@@ -225,6 +225,9 @@ import 'package:mordakte/handgriffe/bild/dirigieren.dart';
 import 'package:mordakte/handgriffe/bild/herauslocken.dart';
 import 'package:mordakte/handgriffe/bild/schlupfloch.dart';
 import 'package:mordakte/handgriffe/bild/zauberwand.dart';
+import 'package:mordakte/handgriffe/bild/waescheleine.dart';
+import 'package:mordakte/handgriffe/waescheleine.dart';
+import 'package:mordakte/handgriffe/waescheleine_spiel.dart';
 import 'package:mordakte/handgriffe/zauberwand.dart';
 import 'package:mordakte/handgriffe/zauberwand_spiel.dart';
 import 'package:mordakte/handgriffe/bild/sprechstunde.dart';
@@ -2036,6 +2039,49 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'waescheleine') {
+        final zustand = t.state(find.byType(Waescheleine)) as dynamic, spiel = zustand.spiel as LeinenSpiel, plan = zustand.plan as Leinenplan, u = zustand.einheit as double;
+        var n = 0;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 14);
+        await knips();
+        if (spiel.umdrehen) {
+          for (final q in spiel.leute) {
+            await t.tapAt((zustand.haengtBei(q.nr) as Offset) * u);
+            await _ruhe(t, 8);
+            if (q.nr < 2) await knips();
+            await _ruhe(t, 20);
+          }
+          await knips();
+          await _ruhe(t, 108);
+          for (var i = 0; i < 3; i++) {
+            await knips();
+            await _ruhe(t, 16);
+          }
+          await _ruhe(t, 40);
+          await knips();
+        }
+        for (final b in [...spiel.bilder]) {
+          final a = plan.plaetze[b.nr].center, z = plan.zellen[spiel.gast(b).nr].center;
+          final f = await t.startGesture(a * u);
+          await f.moveTo((a + const Offset(0, -3)) * u);
+          await _ruhe(t, 7);
+          if (b.nr < 2) await knips();
+          await f.moveTo((Offset.lerp(a, z, 0.7)! + Offset(0, plan.karte * 0.8)) * u);
+          await _ruhe(t, 7);
+          if (b.nr < 2) await knips();
+          await f.moveTo((z + Offset(0, plan.karte * 0.4)) * u);
+          await _ruhe(t, 7);
+          if (b.nr == 1) await knips();
+          await f.up();
+          await _ruhe(t, 14);
+          if (b.nr.isOdd) await knips();
+          await _ruhe(t, 40);
+        }
+        await _ruhe(t, 50);
+        await knips();
         return;
       }
       if (s['handgriff'] == 'zauberwand') {
