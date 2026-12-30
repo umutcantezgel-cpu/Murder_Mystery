@@ -331,6 +331,22 @@ class Programm {
     );
   }
 
+  /// „Vogelfrei“: eine Person flieht über die große Europakarte, die anderen jagen sie. Geht auch allein, auf beiden Seiten.
+  Filmtitel _vogelfrei(BuildContext context, L l, MetaStore meta) {
+    final stand = meta.vogelfrei, gespielt = stand.partien + stand.runden;
+    return Filmtitel(
+      id: 'vogelfrei',
+      titel: l.vog_titel,
+      zeile: l.vog_zeile,
+      marke: l.vog_marke,
+      spielen: () => context.go(Routes.vogelfrei),
+      spielenText: l.vog_hin,
+      ansehen: (stand.tag(Nachtkalender.schreibe(Nachtkalender.heute)) ?? 0) == 0 ? () => context.go('${Routes.vogelfrei}?tag=heute') : null,
+      ansehenText: l.vog_tag,
+      vermerk: gespielt == 0 ? null : l.vog_plakat_stand(gespielt),
+    );
+  }
+
   /// „Die Stammrunde“: das Hinterzimmer, in dem alle Partyspiele zusammenlaufen.
   Filmtitel _stammrunde(BuildContext context, L l, MetaStore meta) {
     final stand = meta.stammrunde, halter = stand.lauf.halter;
@@ -446,7 +462,7 @@ class Programm {
           _kabinett(context, l, meta),
         ],
       ),
-      (l.detektei_reihe_party, [_stammrunde(context, l, meta), _gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
+      (l.detektei_reihe_party, [_stammrunde(context, l, meta), _vogelfrei(context, l, meta), _gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
     ])
       if (gruppe.$2.isNotEmpty) gruppe,
   ];

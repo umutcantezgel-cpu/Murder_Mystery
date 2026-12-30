@@ -14,6 +14,8 @@ import '../game/schleich_plan.dart';
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../geschichte/abzeichen.dart';
+import '../geschichte/ankunft/ankunft.dart';
+import '../geschichte/ankunft/stand.dart' show Ankunftsbild;
 import '../geschichte/auftakt/auftakt.dart';
 import '../geschichte/kartei.dart';
 import '../geschichte/wege.dart';
@@ -96,16 +98,25 @@ class _LadenState extends State<_Laden> {
 
   void _raus() => context.go(Routes.detektei);
 
-  /// Der Auftakt zum Selberspielen läuft vor dem allerersten Kapitel. Er hat den Vorspann dann schon erzählt.
+  /// Vor dem allerersten Kapitel läuft der Auftakt zum Selberspielen, vor dem ersten Kapitel eines Falls die Ankunft. Beide
+  /// haben den Vorspann dann schon erzählt.
   late bool _auftakt = widget.runde == null && context.read<MetaStore>().ermittlungsStand(widget.kapitel) == null;
   bool _erzaehlt = false;
 
-  Widget _inhalt(GeladenesKapitel g) => _auftakt && Auftakt.passt(context, g.kapitel)
-      ? Auftakt(kapitel: g.kapitel, look: detektivAussehen(context.read<MetaStore>()), onRaus: _raus, onFertig: () => setState(() {
-          _auftakt = false;
-          _erzaehlt = true;
-        }))
-      : _Spiel(g, runde: widget.runde, erzaehlt: _erzaehlt);
+  Ankunftsbild? _bild;
+
+  void _angekommen() => setState(() {
+    _auftakt = false;
+    _erzaehlt = true;
+  });
+
+  Widget _inhalt(GeladenesKapitel g) {
+    if (!_auftakt) return _Spiel(g, runde: widget.runde, erzaehlt: _erzaehlt);
+    final k = g.kapitel, look = detektivAussehen(context.read<MetaStore>());
+    if (Auftakt.passt(context, k)) return Auftakt(kapitel: k, look: look, onRaus: _raus, onFertig: _angekommen);
+    if (_bild ??= Ankunft.zu(context, k, look) case final bild?) return Ankunft(kapitel: k, bild: bild, onRaus: _raus, onFertig: _angekommen);
+    return _Spiel(g, runde: widget.runde, erzaehlt: _erzaehlt);
+  }
 
   static Widget _kulisse(Kapitel k, Widget child) {
     final (:akte, :bild) = titelkulisse(k);
@@ -141,7 +152,7 @@ class _Spiel extends StatefulWidget {
   const _Spiel(this.geladen, {this.runde, this.erzaehlt = false});
   final GeladenesKapitel geladen;
 
-  /// Den Vorspann hat schon der [Auftakt] erzählt.
+  /// Den Vorspann hat schon der [Auftakt] oder die [Ankunft] erzählt.
   final bool erzaehlt;
 
   /// Wer das Kapitel mitspielt; `null`, wenn man allein ermittelt.

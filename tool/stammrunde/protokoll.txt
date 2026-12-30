@@ -76,6 +76,12 @@ Ein ganzer Krimiabend. Am Büfett standen Verdächtige und nahmen sich zweimal. 
 Es wurde ermittelt, verhört und verdächtigt. Danach gab es Nachtisch, auch für die Verdächtigen. | There was investigating, questioning and suspecting. Then came pudding, for the suspects as well.
 Ein Krimiabend mit verteilten Rollen. Manche haben ihre bis zum Mantelanziehen nicht abgelegt. | A crime evening with roles for all. Some did not drop theirs until they had their coats on.
 
+[spiel.vogelfrei]
+Jemand war vogelfrei und fuhr durch halb Europa. Der Tisch fuhr hinterher, mit dem Finger auf der Karte. | Somebody was a flight risk and crossed half of Europe. The table gave chase, one finger on the map.
+Gejagt wurde eine Elster. Zweimal stand sie im selben Bahnhof wie die Polizei und grüßte sogar. | A magpie was hunted. Twice she stood in the same station as the police, and even said good evening.
+Bei Vogelfrei hat jemand den ganzen Abend sehr unschuldig geschaut. Es war genau die Person. | In Flight Risk somebody looked very innocent all evening. It was precisely that person.
+Verfolgt wurde quer über die Landkarte. Verlaufen haben sich nur die Verfolger. | The chase went right across the map. The only ones to get lost were the pursuers.
+
 [spiel.fuchsjagd]
 Gejagt wurde ein Fuchs mit einem Sender. Er war näher, als alle dachten. | The quarry was a fox with a transmitter. It was closer than anyone thought.
 Die Fuchsjagd ging quer durch die Stadt, ohne dass jemand den Stuhl verlassen hätte. | The fox hunt went right across town without anyone leaving their chair.

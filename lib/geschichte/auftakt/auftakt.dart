@@ -7,8 +7,10 @@ import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../../ermittlung/kapitel.dart';
+import '../../handgriffe/rahmen.dart' show handgriffDruck;
 import '../../klang/kapitelstimme.dart';
 import '../../klang/klang.dart';
+import '../../klang/regie.dart';
 import '../../klang/spielmusik.dart';
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
@@ -156,10 +158,14 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
     if (tritte != _tritte) {
       _tritte = tritte;
       final nass = Strassenplan.pfuetzen.any((p) => x > p.$1 && x < p.$1 + p.$2);
-      Klang.instanz.spiele(nass ? 'hand_platsch' : 'schritt_stein', varianten: nass ? 2 : 5, laut: nass ? 0.22 : 0.4, streuung: 0.08, spuerbar: false);
+      Klang.instanz.spiele('schritt_nass', laut: 0.42, streuung: 0.08, spuerbar: false);
+      if (nass) Klang.instanz.spiele('hand_platsch', laut: 0.2, streuung: 0.08, spuerbar: false);
     }
-    for (final (lx, _) in Strassenplan.laternen) {
-      if (vorher < lx - 30 && x >= lx - 30) Klang.instanz.spiele('schalter', varianten: 3, laut: 0.3, spuerbar: false);
+    for (final (i, (lx, _)) in Strassenplan.laternen.indexed) {
+      if (vorher >= lx - 30 || x < lx - 30) continue;
+      Klang.instanz.spiele('laterne_an', laut: 0.5, lage: 0.35, spuerbar: false);
+      // Mit jeder Laterne kommt eine Stimme dazu.
+      _musik(i + 1);
     }
     if (vorher < Strassenplan.garten - 46 && x >= Strassenplan.garten - 46) _sag(1);
     if (_amHalt && !am) {
@@ -175,6 +181,9 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
       if (_ruhe > 6 && _still && _zeile >= 0) am ? _oeffne() : _los();
     }
   }
+
+  /// So viele der fünf Schichten über dem Klavier klingen gerade.
+  void _musik(int schichten) => Musikregie.instanz.spieldruck(schichten / Strassenplan.laternen.length);
 
   void _los() {
     _hier.requestFocus();
@@ -193,7 +202,14 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
       _teil = hin;
       if (hin == _Teil.tuer) _zeile = -1;
     });
-    if (hin == _Teil.tuer) Klang.instanz.spiele('tuer', varianten: 3, laut: 0.6);
+    if (hin == _Teil.tuer) {
+      Klang.instanz
+        ..spiele('tuer', laut: 0.6)
+        ..stichBereit('stich_titelbild');
+      // Vor der Tür bleiben Klavier und Bass allein.
+      _musik(1);
+    }
+    if (hin == _Teil.titel) Klang.instanz.stich('stich_titelbild', weichen: 0);
   }
 
   // ------------------------------------------------------------------ Handlungen
@@ -220,13 +236,16 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
     if (_tuer.gelaeutet >= 2 || _teil != _Teil.tuer) return;
     // Zwischen beiden Malen muss man es hören können.
     if (_tuer.zeit - _tuer.zuletzt < 0.35) return;
+    _hier.requestFocus();
     _tuer.laeute();
-    Klang.instanz.einmal('szene_klingel', laut: 0.9);
+    Klang.instanz.einmal('klingel_alt${_tuer.gelaeutet}', laut: 0.9);
     setState(() => _wartet = 0);
     if (_tuer.gelaeutet == 2) {
       Timer(const Duration(milliseconds: 900), () {
         if (!mounted) return;
         _tuer.kommt = true;
+        Klang.instanz.spiele('schritte_innen', laut: 0.9, streuung: 0, spuerbar: false);
+        _musik(3);
         _sag(3);
       });
     }
@@ -236,6 +255,7 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
     if (_tuer.geht || _tuer.gelaeutet < 2) return;
     _hier.requestFocus();
     setState(() => _tuer.geht = true);
+    _musik(5);
     Klang.instanz.spiele('tuer_quietsch', varianten: 2, laut: 0.45);
   }
 
@@ -248,6 +268,11 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
   }
 
   KeyEventResult _tasten(FocusNode _, KeyEvent e) {
+    // Solange kein Knopf gewählt ist, gilt der Druck dem Hauptknopf, und ist gerade keiner da, gilt er nichts.
+    if (_hier.hasPrimaryFocus && handgriffDruck.contains(e.logicalKey)) {
+      if (e is KeyDownEvent) _druck();
+      return KeyEventResult.handled;
+    }
     if (_teil != _Teil.strasse || e.logicalKey != LogicalKeyboardKey.arrowRight && e.logicalKey != LogicalKeyboardKey.keyD) return KeyEventResult.ignored;
     if (e is KeyDownEvent) setState(() => _taste = true);
     if (e is KeyUpEvent) setState(() => _taste = false);
@@ -348,7 +373,13 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
     if (kurz && _amHalt && !_gelesen) _oeffne();
   }
 
-  Widget? _hauptknopf(L l) => switch (_teil) {
+  void _druck() {
+    // Wer im Takt weiterdrückt, soll den Titel wenigstens gelesen haben.
+    if (_teil == _Teil.titel) return _titelZeit > 1.6 ? _fertig() : null;
+    if (_hauptknopf(L.of(context)) case MKnopf(:final onPressed?)) onPressed();
+  }
+
+  MKnopf? _hauptknopf(L l) => switch (_teil) {
     _Teil.strasse when _hin != null => null,
     _Teil.strasse when _amHalt && !_gelesen => MKnopf(key: const ValueKey('auftakt-brief'), text: l.auftakt_brief_auf, taste: 'E', icon: Icons.mail_outline_rounded, onPressed: _oeffne),
     _Teil.strasse when !_geht && !_taste => MKnopf(key: const ValueKey('auftakt-los'), text: l.auftakt_losgehen, taste: 'E', icon: Icons.directions_walk_rounded, onPressed: _los),

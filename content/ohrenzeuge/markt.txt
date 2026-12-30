@@ -1,0 +1,207 @@
+kiste markt | Der Naschmarkt | The Naschmarkt
+unter Was es gibt, sieht jeder. Wo es ist, hört man. | Anyone can see what there is. You hear where it is.
+jahr Juni 1961
+atmo atmo_altstadt 0.36
+brief Lieber Herr Navratil, zweiundzwanzig. Sagen Sie dem Fredi, er hat recht, und er soll trotzdem nicht zwei auf einmal nehmen. Am Naschmarkt hab ich mich nie verlaufen, und das kann nicht jeder von sich sagen, der etwas sieht. Links war die Waage, rechts die Obstkisten, dahinter ein Vogel. Bitte sagen Sie mir nicht, was es jetzt gibt. Sagen Sie mir, wo. | Dear Mr Navratil, twenty-two. Tell Fredi he is right, and that he still shouldn't take two at a time. I never once got lost at the Naschmarkt, and not everyone with eyes can say that. On the left there was the scale, on the right the fruit crates, behind them a bird. Please don't tell me what there is now. Tell me where.
+vor Ab jetzt genügt es nicht mehr, wer und was. Sie will wissen, wo. Also hab ich einen Plan gezeichnet, und Sie tippen mir auf die Stelle. Links ist links, rechts ist rechts, und was leise ist, ist weiter hinten. Mehr weiß ein Mikrofon auch nicht. | From now on, who and what won't do. She wants to know where. So I have drawn a plan, and you tap the spot for me. Left is left, right is right, and whatever is quiet is further back. A microphone doesn't know any more than that either.
+schluss Ich hab der Frau Kornfeld den ganzen Markt geschickt, ohne ein einziges Mal Gemüse zu sagen. Die Frau Blaha hat noch ein Kilo Erdäpfel dazugelegt. Für Montevideo. Ich hab es nicht übers Herz gebracht. Wir haben sie gegessen. | I sent Mrs Kornfeld the whole market without saying the word vegetable once. Mrs Blaha added a kilo of potatoes. For Montevideo. I didn't have the heart to tell her. We ate them.
+tuer gasse -0.94,0.5 - | Zur Stiege | To the steps
+tuer zeile 0.94,0.5 - | Zur Wienzeile | To the Wienzeile
+tuer lager 0.12,0.97 tuer_schieb | Rollladen | Roller shutter
+ding waage -0.58,0.66 ding_waage bild=waage | Waage | Scale
+ding kiste 0.6,0.3 ding_kiste bild=truhe | Obstkisten | Fruit crates
+ding lade 0.02,0.6 ding_lade bild=kasse | Geldlade | Cash drawer
+boden stroh laub -0.35,0 0.35,0.36 | Stroh | Straw
+sache vogel sache_vogel 1.9 bild=vogel | Der Kanarienvogel | The canary
+sache schelle sache_schelle 0.95 bild=glocke | Die Schelle | The little bell
+sache wecker sache_tick 0.5 bild=uhr | Der Wecker | The alarm clock
+person blaha | Frau Blaha | Mrs Blaha | Holzschuhe. Hier ist sie zu Hause. Sie summt. | Clogs. This is where she belongs. She hums.
+gang holz 470 #b0603f eigen=summt figur=frau
+person tuchmann | Amtsrat Tuchmann | Councillor Tuchmann | Gummisohlen, bedächtig. Kauft seit April jeden Tag genau einen Apfel. | Rubber soles, deliberate. Since April he has bought exactly one apple every day.
+gang gummi 600 #5a5f78 eigen=zeitung
+person fredi | Fredi | Fredi | Elf Jahre, Sandalen. Pfeift. In seiner Schultasche ist ein Mikrofon und manchmal ein Wecker. | Eleven years old, sandals. Whistles. In his school bag there is a microphone and sometimes an alarm clock.
+gang sandale 260 #e0a83c eigen=pfiff figur=kind laut=0.85
+person karli | Karli | Karli | Der Gepäckträger vom Westbahnhof. Liefert jetzt auch Vögel aus. Der Wagen quietscht. | The porter from the West Station. Delivers birds now, too. The cart squeaks.
+gang rad 480 #d8a13a eigen=pfiff figur=kind hoehe=1.06
+person zlato | Herr Zlatohlavek | Mr Zlatohlavek | Hat drei Becher und eine Schelle. Schleift die Sohlen, klimpert mit fremdem Kleingeld. | Has three cups and a little bell. Drags his soles, jingles other people's small change.
+gang schlurf 560 #7a4d92 eigen=kleingeld
+
+band Stand an Stand | Stall by Stall
+vor Sechs in der Früh. Die Frau Blaha macht auf. Die Waage, die Lade und die Kisten stehen auf dem Plan. Wer dazwischen steht, steht nicht drauf. | Six in the morning. Mrs Blaha opens up. The scale, the drawer and the crates are on the plan. Whoever is standing in between is not.
+ohneringe
+  blaha kommt lager lade
+  blaha macht lade
+  blaha zu waage
+  blaha macht waage
+  tuchmann kommt zeile kiste
+  tuchmann eigen
+  still 0.4
+  blaha eigen
+? Wo steht Frau Blaha, als sie summt? | Where is Mrs Blaha when she hums?
+* blaha ende
+? Wo steht der Amtsrat mit seiner Zeitung? | Where is the councillor with his newspaper?
+* tuchmann ende
+? Wer kommt von der Wienzeile? | Who comes from the Wienzeile?
+= tuchmann
+- blaha
+- fredi
+tipp Die Waage und die Kisten verraten Ihnen links und rechts. Wer sich dort zuletzt gerührt hat, steht noch da. | The scale and the crates tell you left and right. Whoever moved there last is still standing there.
+nach Er hat einen Apfel genommen, hat ihn auf die Waage legen lassen und hat gefragt, wie spät es ist. Seine Uhr, hat er gesagt, ist ihm im April abhandengekommen. | He took an apple, had it put on the scale and asked what time it was. His clock, he said, had gone astray in April.
+
+band Der Vogel wird geliefert | Bird on Delivery
+vor Der Karli bringt einen Käfig. Er weiß nicht, wohin damit, und stellt ihn überall einmal hin. Der Vogel hat dazu eine Meinung. | Karli brings a cage. He doesn't know where to put it, so he tries every place once. The bird has opinions about that.
+ohneringe
+  karli hat vogel
+  karli kommt zeile kiste
+  karli stellt vogel kiste
+  karli eigen
+  still 1.6
+  karli nimmt vogel
+  karli zu waage
+  karli stellt vogel waage
+  karli macht waage
+  still 1.6
+  karli nimmt vogel
+  karli zu 0.42,0.82
+  karli stellt vogel 0.42,0.82
+  karli geht zeile
+  still 2.4
+? Wo steht der Käfig am Schluss? | Where does the cage end up?
+* vogel ende
+? Wohin hat ihn der Karli dazwischen gestellt? | Where did Karli put it in between?
+- kiste
+= waage
+- lade
+? Wer oder was singt? | Who or what is singing?
+= vogel
+- schelle
+- karli
+tipp Lassen Sie den Wagen hinausfahren und hören Sie erst dann hin. Der Vogel bleibt. | Let the cart roll away and only then listen. The bird stays.
+nach Er wiegt achtzehn Gramm, der Vogel. Die Waage hat gar nicht gemerkt, dass er da ist. Die Kundschaft schon. | The bird weighs eighteen grams. The scale didn't even notice he was there. The customers did.
+
+band Drei Becher | Three Cups
+vor Der Herr Zlatohlavek hat drei Becher auf einer Obstkiste. Unter einem ist eine Schelle, und er schiebt sie herum, bis keiner mehr weiß, wo. Alle schauen auf seine Hände. Das ist der Fehler. | Mr Zlatohlavek has three cups on a fruit crate. Under one of them there is a little bell, and he pushes them round until nobody knows where. Everyone is watching his hands. That is the mistake.
+ohneringe
+  zlato da 0,0.35
+  fredi da 0.1,0.5
+  schelle da -0.75,0.2
+  zlato eigen
+  still 1.2
+  zlato nimmt schelle
+  zlato stellt schelle 0.75,0.2
+  klang hand_becher 0,0.3 0.8
+  still 1.6
+  zlato nimmt schelle
+  zlato stellt schelle 0,0.2
+  klang hand_becher 0,0.3 0.8
+  still 1.6
+  zlato nimmt schelle
+  zlato stellt schelle 0.75,0.2
+  klang hand_becher 0,0.3 0.8
+  still 1.8
+  zlato eigen
+  still 1
+  fredi eigen
+? Unter welchem Becher ist die Schelle zum Schluss? | Which cup is the bell under at the end?
+- Links | On the left
+- In der Mitte | In the middle
+= Rechts | On the right
+? Und wo war sie am Anfang? | And where was it at the beginning?
+= Links | On the left
+- In der Mitte | In the middle
+- Rechts | On the right
+? Wie oft schiebt er die Becher? | How many times does he push the cups?
+# 3
+! zaehl hand_becher
+tipp Er klimpert, damit Sie wegschauen. Weghören hat er nicht bedacht. | He jingles so that you look away. He never thought about listening.
+nach Der Fredi hat elfmal hintereinander gewonnen, mit dem Gesicht zur Wand. Beim zwölften Mal hat der Herr Zlatohlavek die Becher eingepackt und gefragt, ob der Bub Arbeit sucht. | Fredi won eleven times in a row, with his face to the wall. The twelfth time, Mr Zlatohlavek packed up his cups and asked whether the boy was looking for work.
+
+band Der Wecker kommt heim | The Clock Comes Home
+vor Der Fredi hat ein schlechtes Gewissen, und es tickt. Er will den Wecker zurückgeben, ohne dass es jemand merkt. Der Amtsrat hat eine Einkaufstasche, und sie steht offen. | Fredi has a guilty conscience, and it ticks. He wants to give the clock back without anybody noticing. The councillor has a shopping bag, and it is open.
+  tuchmann da 0.55,0.45
+  blaha da lade
+  tuchmann eigen
+  fredi hat wecker
+  fredi leise 0.7
+  fredi kommt gasse 0.3,0.45
+  still 0.5
+  fredi gibt wecker tuchmann
+  still 0.4
+  fredi geht gasse
+  blaha eigen
+  blaha macht lade
+  tuchmann geht zeile
+  still 1
+  blaha eigen 0.8
+? Wer hat den Wecker, als der Fredi davonläuft? | Who has the clock when Fredi runs off?
+= tuchmann
+- blaha
+- fredi
+! hat wecker gibt
+? In welche Richtung verschwindet das Ticken? | In which direction does the ticking disappear?
+- Zur Stiege | To the steps
+= Zur Wienzeile | To the Wienzeile
+- Hinter den Rollladen | Behind the shutter
+tipp Zuerst tickt es in Sandalen, dann tickt es in Gummisohlen. | First it ticks in sandals, then it ticks in rubber soles.
+nach Am nächsten Tag war er wieder da, ganz blass. Er war beim Arzt. Er hat gesagt, es tickt in ihm. Der Arzt hat ihm die Einkaufstasche abgenommen, und da war es weg. | The next day he was back, quite pale. He had been to see a doctor. He said something was ticking inside him. The doctor took his shopping bag off him, and it was gone.
+
+band Im Stroh | In the Straw
+vor Kurz vor eins, sie räumen zusammen. Jemand hat Stroh verschüttet. Einer lässt etwas fallen, einer hebt es auf, und beide tun, als wär nichts gewesen. | Just before one, they are clearing up. Somebody has spilled straw. One of them drops something, one of them picks it up, and both pretend nothing happened.
+ohneringe
+  wecker da kiste
+  blaha da -0.6,0.4
+  tuchmann hat schelle
+  tuchmann kommt zeile 0.05,0.24
+  tuchmann stellt schelle 0.05,0.2
+  tuchmann zu lade
+  tuchmann eigen
+  blaha zu 0,0.24
+  blaha nimmt schelle
+  blaha eigen
+  blaha zu -0.58,0.5
+  still 1.6
+? Wer lässt die Schelle ins Stroh fallen? | Who drops the little bell in the straw?
+= tuchmann
+- blaha
+- zlato
+? Wo ist sie am Ende? | Where is it at the end?
+* schelle ende
+? Und wo steht der Wecker? | And where is the alarm clock?
+- waage
+- lade
+= kiste
+tipp Zwei Dinge klingen von selbst. Eines rührt sich nicht vom Fleck. | Two things make sounds of their own accord. One of them never moves.
+nach Eine Schelle, für den Stand, damit sie hört, wenn Kundschaft kommt. Er hat sie dem Zlatohlavek abgekauft und hat sie hingelegt wie einer, der etwas verliert. Sie hat sie aufgehoben wie eine, die etwas findet. | A little bell for the stall, so that she can hear when a customer comes. He bought it from Zlatohlavek and put it down like someone losing something. She picked it up like someone finding something.
+
+band Ein Korb für Montevideo | A Basket for Montevideo
+vor Ich geh mit dem Korb durch und kauf ein. Keine Ware, nur Klänge. Sie schreiben auf den Zettel, was drin ist, sonst glaubt es mir der Zoll nicht. | I am going round with my basket, shopping. No goods, only sounds. You write on the label what is in it, or customs won't believe me.
+  vogel da 0.42,0.82
+  blaha da waage
+  fredi kommt gasse waage
+  blaha macht waage
+  fredi eigen
+  fredi zu lade
+  fredi macht lade 1 x2/0.7
+  fredi zu 0.42,0.7
+  fredi nimmt vogel
+  fredi zu kiste
+  fredi macht kiste
+  fredi geht zeile
+  still 0.8
+  blaha eigen
+? Was kommt der Reihe nach in den Korb? | What goes into the basket, in order?
+> waage
+> lade
+> vogel
+> kiste
+? Was fehlt am Markt, als der Fredi weg ist? | What is missing from the market once Fredi has gone?
+= vogel
+- waage
+- lade
+? Wer ist zum Schluss noch am Stand? | Who is still at the stall at the end?
+= blaha
+- fredi
+- Niemand | Nobody
+! allein ende
+tipp Hören Sie zuerst die Dinge und dann, wo die Sandalen dazwischen hinlaufen. | Listen to the things first, then to where the sandals run in between.
+nach Er sollte den Vogel aufnehmen, nicht mitnehmen. Das hab ich vielleicht nicht deutlich genug gesagt. | He was supposed to pick up the sound of the bird, not the bird. Perhaps I didn't make that clear enough.

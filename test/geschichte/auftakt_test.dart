@@ -97,6 +97,24 @@ void main() {
     expect(a.fertig(), 1);
   });
 
+  testWidgets('Wer nur im Takt E drückt, kommt durch und überspringt nichts', (t) async {
+    final a = await auf(t, const Size(1280, 720)), da = <String>{};
+    var druck = 0;
+    for (; druck < 160 && a.fertig() == 0; druck++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+      for (var i = 0; i < 3; i++) {
+        await a.warte(0.2);
+        for (final z in kapitel.kapitel.vorspann) {
+          if (find.text(z.text).evaluate().isNotEmpty) da.add(z.text);
+        }
+        if (find.byType(AuftaktBrief).evaluate().isNotEmpty) da.add(kapitel.kapitel.vorspann[2].text);
+      }
+      expect(t.takeException(), isNull);
+    }
+    expect(a.fertig(), 1);
+    expect(da, hasLength(4));
+  });
+
   testWidgets('Mit doppelter Schrift am kleinen Handy läuft nichts über', (t) async {
     t.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);

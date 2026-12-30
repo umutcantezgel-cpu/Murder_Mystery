@@ -1124,11 +1124,9 @@
  "raetsel": [
   {
    "id": "r_handy",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Wessen Handy?",
-   "text": [
-    "Dunkelgrüner Hintergrund, drei Prozent Akku, vierzehn nach elf in der Nacht. Vier Leute sind in der Gruppe. Wer hat das Bild gemacht?"
-   ],
+   "text": [],
    "hilfen": [
     "Drei Prozent. Wem passiert das?",
     "Ahmet hat Angst vor leeren Akkus. Frau Ebert schläft um elf. Bleibt einer, der Leuchtfarbe mag."
@@ -1139,15 +1137,78 @@
    "gibt": [
     "f_wer_schnitt"
    ],
-   "loesung": [
-    3
-   ],
-   "optionen": [
-    "Herr Schneider, sein Handy hat noch Tasten",
-    "Frau Ebert, sie geht um neun ins Bett und schreibt in Großbuchstaben",
-    "Ahmet, er lädt sein Handy, sobald es unter neunzig fällt",
-    "Can, sein Akku ist seit der Schulzeit leer"
-   ]
+   "szene": {
+    "titel": "Wessen Handy?",
+    "auftrag": "Baut die Leiste nach, bis die Naht verschwindet.",
+    "handgriff": "zwilling",
+    "wer": "fatma",
+    "uhr": "23:14",
+    "dunkel": true,
+    "tasten": true,
+    "anfang": "Oben ihr Bild, unten euer Nachbau. Dreh die Sonne hoch.",
+    "helltext": "Siehst du? Nicht schwarz. Such du die Farbe, ich halte still.",
+    "farbe": {
+     "grad": 152.0,
+     "stark": 36.0
+    },
+    "farbtext": "Dunkelgrün. Fast, als sollte es leuchten.",
+    "frage": "Vier Leute sind in der Gruppe. Wer von denen hat so ein Handy?",
+    "regler": [
+     {
+      "was": "schrift",
+      "von": 4.0,
+      "ziel": 66.0
+     },
+     {
+      "was": "akku",
+      "von": 99.0,
+      "ziel": 3.0
+     }
+    ],
+    "leute": [
+     {
+      "wer": "schneider",
+      "name": "Herr Schneider",
+      "was": "schrift",
+      "ab": 0.0,
+      "bis": 14.0,
+      "text": "Klötzchen? So sieht es bei Herrn Schneider aus. Sein Handy hat noch Tasten.",
+      "falsch": "Herr Schneider? Der sucht heute noch den Knopf für Fotos."
+     },
+     {
+      "wer": "ebert",
+      "name": "Frau Ebert",
+      "was": "schrift",
+      "ab": 18.0,
+      "bis": 32.0,
+      "text": "So riesig? Das ist Frau Ebert. Sie schreibt auch so.",
+      "falsch": "Frau Ebert geht um neun ins Bett. Um vierzehn nach elf schläft sogar ihr Handy.",
+      "look": {
+       "coat": "#4c5a4a",
+       "hair": "#c9c4bb",
+       "hat": "none",
+       "build": "small",
+       "outfit": "suit",
+       "gender": "w"
+      }
+     },
+     {
+      "wer": "ahmet",
+      "name": "Ahmet",
+      "was": "akku",
+      "ab": 86.0,
+      "bis": 100.0,
+      "text": "Fast voll? Das ist Ahmet. Er lädt, sobald es unter neunzig fällt.",
+      "falsch": "Ahmet und drei Prozent? Da wäre er längst umgefallen."
+     },
+     {
+      "wer": "can",
+      "name": "Can",
+      "richtig": true
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_zeile",

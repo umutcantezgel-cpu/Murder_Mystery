@@ -14,6 +14,7 @@ import '../puppenhaus/knobel_seite.dart' show Sterne;
 import '../stil/stil.dart';
 import 'band.dart';
 import 'geraet.dart';
+import 'plan.dart';
 import 'poldi.dart';
 import 'raum_bild.dart';
 import 'schuh_bild.dart';
@@ -22,7 +23,7 @@ import 'zettel.dart';
 
 /// Ein Band zum Beschriften: der dunkle Raum, das Gerät, Poldis Schuhregal und der Zettel.
 class BandSeite extends StatefulWidget {
-  const BandSeite({super.key, required this.kiste, required this.band, required this.titel, this.kennung, this.onGeloest, this.poldi, this.vorweg, this.schluss, this.onWeiter, this.onSchicken, required this.onZu, this.licht = false});
+  const BandSeite({super.key, required this.kiste, required this.band, required this.titel, this.kennung, this.onGeloest, this.poldi, this.brief, this.vorweg, this.schluss, this.onWeiter, this.onSchicken, required this.onZu, this.licht = false});
   final Kiste kiste;
   final Band band;
   final String titel;
@@ -33,6 +34,9 @@ class BandSeite extends StatefulWidget {
 
   /// Seine Stimme; ohne sie liest man selbst.
   final Poldi? poldi;
+
+  /// Was Ida auf einer kleinen Spule geschickt hat, ehe Poldi etwas sagt.
+  final Satz? brief;
 
   /// Was Poldi zur ganzen Kiste sagt, bevor ihr erstes Band läuft.
   final Satz? vorweg;
@@ -58,7 +62,8 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
   late final Zettel _z = Zettel(widget.band, _ton)..addListener(_neu);
   late final AnimationController _licht = AnimationController(vsync: this, duration: const Duration(milliseconds: 1600), value: widget.licht ? 1 : 0);
   final ScrollController _rolle = ScrollController();
-  bool _kreise = true, _rat = false;
+  late bool _kreise = !widget.band.ohneRinge;
+  bool _rat = false;
 
   /// Lief das Band je mit Ringen? Dann gibt es kein goldenes Ohr.
   bool _gesehen = false;
@@ -71,12 +76,13 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
     _g.ruhe = widget.poldi?.still;
     if (widget.licht) {
       _z.geloest = true;
+      _g.wickleUm();
     } else {
       widget.poldi?.sag(_anfang, warte: const Duration(milliseconds: 900));
     }
   }
 
-  List<Satz> get _anfang => [?widget.vorweg, widget.band.vor];
+  List<Satz> get _anfang => [?widget.brief, ?widget.vorweg, widget.band.vor];
   List<Satz> get _schluss => [widget.band.nach, ?widget.schluss];
 
   @override
@@ -102,7 +108,8 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
     }
     _g
       ..halt()
-      ..springe(0);
+      ..springe(0)
+      ..wickleUm();
     Klang.instanz.spiele('schalter');
     Klang.instanz.spiele('erfolg', laut: 0.7, nach: const Duration(milliseconds: 500));
     MBewegung.ruhig(context) ? _licht.value = 1 : unawaited(_licht.forward());
@@ -245,7 +252,7 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
           decreasedValue: '${(math.max(0, _g.stelle - 2000) / 1000).round()} s',
           onIncrease: () => _g.springe(_g.stelle + 2000),
           onDecrease: () => _g.springe(_g.stelle - 2000),
-          child: Bandstreifen(geraet: _g, marke: _marke, farben: {for (final MapEntry(:key, :value) in _z.wer.entries) key: widget.kiste.leute[value]!.schuh.farbe}),
+          child: Bandstreifen(geraet: _g, marke: _marke, farben: _z.geloest ? {for (final (i, x) in _g.ton.spuren.indexed) i: widget.kiste.leute[x.person]!.schuh.farbe} : {for (final MapEntry(:key, :value) in _z.wer.entries) key: widget.kiste.leute[value]!.schuh.farbe}),
         ),
         if (stumm || Klang.instanz.alsText.value) _Untertitel(geraet: _g, breit: breit),
         const SizedBox(height: 6),
@@ -291,6 +298,17 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
             ),
           ],
         ),
+        if (!_z.geloest && (widget.band.verkehrt || widget.band.ohneRinge))
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Row(
+              children: [
+                Icon(widget.band.verkehrt ? Icons.u_turn_left_rounded : Icons.hearing_rounded, size: 22, color: f.akzentHell),
+                const SizedBox(width: 8),
+                Expanded(child: Text(widget.band.verkehrt ? l.ohr_verkehrt : l.ohr_ohneringe, style: s.leise.copyWith(fontSize: breit ? 17 : 15, color: f.akzentHell))),
+              ],
+            ),
+          ),
         if (stumm) Padding(padding: const EdgeInsets.only(top: 6), child: Text(l.ohr_kein_ton, style: s.leise.copyWith(fontSize: breit ? 16 : 14))),
       ],
     );
@@ -362,7 +380,7 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PoldiSagt(widget.poldi, _anfang, groesse: groesse, kopf: breit ? 92 : 68, vorher: _g.halt),
+        PoldiSagt(widget.poldi, _anfang, groesse: groesse, kopf: breit ? 92 : 68, vorher: _g.halt, brief: widget.brief != null),
         const SizedBox(height: 12),
         if (regal != null && _z.spuren > 0) ...[regal, const SizedBox(height: 14)],
         Container(
@@ -527,6 +545,10 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
             k('mehr-$i', Icons.add_rounded, l.ohr_mehr, (n ?? 0) >= 60 ? null : () => _z.antworte(i, (n ?? 0) + 1)),
           ],
         );
+      case Frageart.ort:
+        return Raumplan(kiste: widget.kiste, frage: i, stelle: _z.ort[i], onStelle: (o) => _z.zeigeAuf(i, o), breit: breit);
+      case Frageart.wort:
+        return Klopftafel(frage: i, wort: _z.wort[i] ?? '', onWort: (w) => _z.schreibe(i, w), breit: breit);
       case Frageart.stelle:
         final n = _z.antwort[i];
         return Wrap(
@@ -642,9 +664,15 @@ class _UntertitelState extends State<_Untertitel> {
     if (!widget.geraet.laeuft) return;
     final l = L.of(context), jetzt = widget.geraet.stelle, da = <String>{};
     for (final s in widget.geraet.ton.schall) {
-      if (s.ms > jetzt || s.ms < jetzt - 900 || s.datei.startsWith('ding_pendel')) continue;
-      final m = RegExp(r'^(gang_|)([a-z]+)').firstMatch(s.datei)!;
-      final wort = l.ohr_klang(s.datei.startsWith('gang_') || m[2] == 'stock' || s.art == Schallart.tuer ? (s.art == Schallart.tuer ? 'tuer' : m[2]!) : 'ding');
+      if (s.schlag > jetzt || s.schlag < jetzt - 900 || s.art == Schallart.echo || s.datei.contains('ding_pendel') || s.datei.contains('strab_stoss')) continue;
+      final k = widget.geraet.ton.kiste;
+      if (s.wovon case final w?) {
+        final name = (k.sachen[w]?.name ?? k.boeden[w]?.name)?.text;
+        if (name != null) da.add(s.spur == null ? name : '${l.ohr_spur(s.spur! + 1)}: $name');
+        continue;
+      }
+      final m = RegExp(r'^(?:um_)?(gang_|)([a-z]+)').firstMatch(s.datei)!;
+      final wort = l.ohr_klang(m[1] == 'gang_' || m[2]!.contains('stock') || s.art == Schallart.tuer ? (s.art == Schallart.tuer ? 'tuer' : m[2]!) : 'ding');
       da.add(s.spur == null ? wort : '${l.ohr_spur(s.spur! + 1)}: $wort');
     }
     final neu = da.join(' · ');

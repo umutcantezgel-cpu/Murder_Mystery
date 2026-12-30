@@ -42,6 +42,8 @@ import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../klang/spielmusik.dart';
 import '../elstern/elstern_seite.dart';
+import '../vogelfrei/runde_seite.dart';
+import '../vogelfrei/vogelfrei_seite.dart';
 import '../passagiere/passagiere_seite.dart';
 import '../peilwagen/jagd_haus.dart';
 import '../peilwagen/jagd_runde.dart';
@@ -174,6 +176,9 @@ abstract final class Routes {
   static const gesucht = '/gesucht';
   static const passagiere = '/passagiere';
   static const elstern = '/elstern';
+  static const vogelfrei = '/vogelfrei';
+  static const vogelfreirunde = '/vogelfrei/runde';
+  static const vogelfreiTreffen = '/gemeinsam?ziel=${RundenKapitel.vogelfrei}';
   static const hotel = '/hotel';
   static const hotelRunde = '/hotel?runde=1';
   static const unruh = '/unruh';
@@ -400,11 +405,19 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
     GoRoute(path: Routes.bunterabendReihum, pageBuilder: (c, s) => _fade(c, s, BunterabendReihumSeite(leute: _leute(s)))),
     GoRoute(path: Routes.stammrunde, pageBuilder: (c, s) => _fade(c, s, StammrundeSeite(zurueck: _woher(s), spiel: s.uri.queryParameters['spiel']))),
+    GoRoute(
+      path: Routes.vogelfrei,
+      pageBuilder: (c, s) {
+        final tag = s.uri.queryParameters['tag'];
+        return _fade(c, s, VogelfreiSeite(key: ValueKey(tag), zurueck: _woher(s), heute: _leute(s), tag: tag == null ? null : (Nachtkalender.lies(tag) ?? Nachtkalender.heute)));
+      },
+    ),
+    GoRoute(path: Routes.vogelfreirunde, pageBuilder: (c, s) => _fade(c, s, const VogelrundeSeite())),
     GoRoute(path: Routes.maulwurf, pageBuilder: (c, s) => _fade(c, s, MaulwurfSeite(zurueck: _woher(s), heute: _leute(s)))),
     GoRoute(path: Routes.maulwurfrunde, pageBuilder: (c, s) => _fade(c, s, const MaulwurfrundeSeite())),
     GoRoute(path: Routes.geruecht, pageBuilder: (c, s) => _fade(c, s, GeruechtSeite(zurueck: _woher(s), heute: _leute(s)))),
     GoRoute(path: Routes.geruechtrunde, pageBuilder: (c, s) => _fade(c, s, const GeruechtrundeSeite())),
-    GoRoute(path: Routes.gesucht, pageBuilder: (c, s) => _fade(c, s, GesuchtSeite(zurueck: _woher(s), heute: _leute(s)))),
+    GoRoute(path: Routes.gesucht, pageBuilder: (c, s) => _fade(c, s, GesuchtSeite(zurueck: _woher(s), hut: s.uri.queryParameters['hut'] == '1', heute: _leute(s)))),
     GoRoute(
       path: Routes.passagiere,
       pageBuilder: (c, s) {

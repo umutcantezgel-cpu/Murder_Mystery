@@ -12620,7 +12620,7 @@ class LDe extends L {
   String get ohr_unter => 'Du siehst nichts. Du hörst alles.';
 
   @override
-  String get ohr_marke => 'Acht Kisten Tonband';
+  String get ohr_marke => 'Sechzehn Kisten Tonband';
 
   @override
   String get ohr_beginnen => 'Band einlegen';
@@ -17595,6 +17595,67 @@ class LDe extends L {
   String get handgriff_hausordnung_tage => 'Mo,Di,Mi,Do,Fr,Sa,So';
 
   @override
+  String get ohr_plan =>
+      'Der Raum von oben. Tippe auf das Feld, in dem es war.';
+
+  @override
+  String ohr_plan_feld(int r, int c) {
+    return 'Reihe $r, Feld $c';
+  }
+
+  @override
+  String get ohr_tafel =>
+      'Das Klopfalphabet: Zähle erst die Reihe, dann den Platz darin. Zweimal und fünfmal ist ein K.';
+
+  @override
+  String ohr_tafel_feld(String b, int r, int c) {
+    return '$b: Reihe $r, Platz $c';
+  }
+
+  @override
+  String get ohr_tafel_weg => 'Letzten Buchstaben löschen';
+
+  @override
+  String get ohr_verkehrt =>
+      'Falsch herum aufgewickelt: Das Ende kommt zuerst, und jeder Klang läuft rückwärts.';
+
+  @override
+  String get ohr_ohneringe =>
+      'Dieses Band beginnt ohne Ringe. Hör es so, wie Ida es hört.';
+
+  @override
+  String get ohr_brief => 'Ida, auf einer kleinen Spule aus Montevideo';
+
+  @override
+  String get ohr_ida => 'Ida';
+
+  @override
+  String get ohr_staffel_eins => 'Poldis acht Kisten';
+
+  @override
+  String get ohr_koffer => 'Ein Koffer voll Wien';
+
+  @override
+  String get ohr_koffer_text =>
+      'Ida Kornfeld ist blind und lebt seit 1938 in Montevideo. Poldi soll ihr den Weg nach Hause aufnehmen, vom Westbahnhof bis zur Tür Nummer elf. Der Zoll will zu jedem Band einen Zettel. Den schreibst du.';
+
+  @override
+  String ohr_koffer_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Stationen sind im Koffer',
+      one: 'Eine Station ist im Koffer',
+      zero: 'Der Koffer ist noch leer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_koffer_fertig =>
+      'Inhalt: eine Stadt, gebraucht. Kein Handelswert.';
+
+  @override
   String get handgriff_laufweg_auftrag => 'Klopf den Weg nach, der so klingt.';
 
   @override
@@ -17666,6 +17727,92 @@ class LDe extends L {
 
   @override
   String get handgriff_schreibprobe_tipp => 'Nimm den Zettel, der leuchtet.';
+
+  @override
+  String get abzeichen_heimweg => 'Kein Handelswert';
+
+  @override
+  String get abzeichen_heimweg_text =>
+      'Beschrifte alle Bänder in „Ein Koffer voll Wien“.';
+
+  @override
+  String get handgriff_wochenplan_auftrag => 'Welcher Tag war es?';
+
+  @override
+  String get handgriff_wochenplan_kopf => 'Dienstplan';
+
+  @override
+  String get handgriff_wochenplan_tage => 'Mo,Di,Mi,Do,Fr,Sa,So';
+
+  @override
+  String get handgriff_wochenplan_monate =>
+      'Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember';
+
+  @override
+  String get handgriff_wochenplan_hilfe => 'Zieh die Fundstücke auf ihren Tag.';
+
+  @override
+  String get handgriff_wochenplan_falsch => 'An dem Tag war das nicht.';
+
+  @override
+  String get handgriff_wochenplan_reib =>
+      'Jetzt der Bleistift: Reib über die Tage, die noch übrig sind.';
+
+  @override
+  String get handgriff_wochenplan_stern =>
+      'Ein ausradierter Stern. An dem Tag ging gar nichts.';
+
+  @override
+  String get handgriff_wochenplan_letzter =>
+      'Nur ein Tag bleibt übrig. Tipp ihn an.';
+
+  @override
+  String get handgriff_wochenplan_offen =>
+      'Andere Tage passen auch noch. Reib weiter.';
+
+  @override
+  String get handgriff_wochenplan_erst =>
+      'Leg erst die Fundstücke auf ihren Tag.';
+
+  @override
+  String get handgriff_wochenplan_vorbei => 'Der Tag scheidet schon aus.';
+
+  @override
+  String get handgriff_wochenplan_niemand => 'An dem Tag hatte niemand Dienst.';
+
+  @override
+  String handgriff_wochenplan_andere(String name) {
+    return 'An dem Tag hatte $name Dienst.';
+  }
+
+  @override
+  String get handgriff_zwilling_auftrag =>
+      'Bau die Leiste nach, bis die Naht verschwindet.';
+
+  @override
+  String get handgriff_zwilling_vorlage => 'Das Bild';
+
+  @override
+  String get handgriff_zwilling_bau => 'Dein Nachbau';
+
+  @override
+  String get handgriff_zwilling_hilfe =>
+      'Oben ist das Bild, darunter dein Nachbau. Misch zuerst die Farbe.';
+
+  @override
+  String get handgriff_zwilling_dunkel =>
+      'So dunkel sieht alles gleich aus. Dreh die Sonne hoch.';
+
+  @override
+  String get handgriff_zwilling_frage =>
+      'Kein Unterschied mehr. Wessen Handy sieht so aus?';
+
+  @override
+  String get handgriff_zwilling_erst =>
+      'Von diesem Handy weißt du noch nichts.';
+
+  @override
+  String get handgriff_zwilling_falsch => 'So sieht dieses Handy nicht aus.';
 
   @override
   String get handgriff_krapfen_auftrag =>
@@ -22347,6 +22494,325 @@ class LDe extends L {
   String get stamm_wer_gewann_seite => 'Tippt an, wer in der Siegerbande war.';
 
   @override
+  String get vog_zeile =>
+      'Eine Person ist die Elster und fährt unsichtbar durch Europa. Die anderen stellen das Netz.';
+
+  @override
+  String get vog_marke => 'Zwei bis sechs Leute oder allein';
+
+  @override
+  String vog_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Partien gespielt',
+      one: 'Eine Partie gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abzeichen_elster => 'Höflich abgeführt';
+
+  @override
+  String get abzeichen_elster_text =>
+      'Erwische zehn Leute aus der Bande der Elstern.';
+
+  @override
+  String get abzeichen_kursbuch => 'Das Kursbuch auswendig';
+
+  @override
+  String get abzeichen_kursbuch_text =>
+      'Bring in „Die Elstern“ alle zehn Kapitel ans Ziel.';
+
+  @override
+  String get abzeichen_wartesaal => 'Zwölf Abende im Wartesaal';
+
+  @override
+  String get abzeichen_wartesaal_text =>
+      'Gewinn in „Vogelfrei“ jeden der zwölf Winterabende.';
+
+  @override
+  String get abzeichen_federn => 'Mit fremden Federn';
+
+  @override
+  String get abzeichen_federn_text =>
+      'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.';
+
+  @override
+  String get hut_titel => 'Der Hut';
+
+  @override
+  String get hut_unter =>
+      'Alle schreiben Zettel. Dieselben Zettel kommen dann in jeder Runde wieder dran: erst erzählen, dann ein Wort, dann nur noch vormachen.';
+
+  @override
+  String get hut_karte_text =>
+      'Eure eigenen Zettel, dreimal hintereinander. Und jedes Mal dürft ihr weniger sagen.';
+
+  @override
+  String get hut_aufstellen => 'Hut aufstellen';
+
+  @override
+  String get hut_fortsetzen => 'Mit dem Hut weiter';
+
+  @override
+  String hut_drin(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Zettel im Hut',
+      one: 'Ein Zettel im Hut',
+      zero: 'Der Hut ist leer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_feld => 'Schreib es auf';
+
+  @override
+  String get hut_rein => 'In den Hut';
+
+  @override
+  String get hut_anstoss_neu => 'Andere Idee';
+
+  @override
+  String hut_von_dir(int n, int m) {
+    return 'Dein Zettel $n von $m';
+  }
+
+  @override
+  String get hut_doppelt =>
+      'Liegt schon drin. Zwei Leute, ein Gedanke. Schreib etwas anderes.';
+
+  @override
+  String get hut_voll => 'Mehr passt nicht hinein.';
+
+  @override
+  String get hut_weitergeben => 'Deine drei sind drin.';
+
+  @override
+  String get hut_weitergeben_text =>
+      'Jetzt schreibt die nächste Person. Was du geschrieben hast, sieht sie nicht.';
+
+  @override
+  String get hut_naechste => 'Ich bin dran';
+
+  @override
+  String get hut_noch_einer => 'Noch einer von mir';
+
+  @override
+  String get hut_ziehen => 'Überraschung dazu';
+
+  @override
+  String hut_gezogen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n fremde Zettel liegen drin. Die kennt noch niemand.',
+      one: 'Ein fremder Zettel liegt drin. Den kennt noch niemand.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hut_auffuellen(int n) {
+    return 'Auf $n auffüllen';
+  }
+
+  @override
+  String get hut_aus_schublade => 'Aus eurer Schublade';
+
+  @override
+  String hut_alte_drin(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n alte Zettel von euch sind wieder dabei.',
+      one: 'Ein alter Zettel von euch ist wieder dabei.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_schublade => 'Eure Schublade';
+
+  @override
+  String get hut_schublade_text =>
+      'Was ihr selbst geschrieben habt. Es bleibt auf diesem Gerät.';
+
+  @override
+  String get hut_schublade_zeig => 'Schublade ansehen';
+
+  @override
+  String get hut_schublade_leer =>
+      'Alles weg. Eure nächsten Zettel landen wieder hier.';
+
+  @override
+  String get hut_weg => 'Zettel wegwerfen';
+
+  @override
+  String hut_fehlen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Zettel, dann geht es los.',
+      one: 'Noch ein Zettel, dann geht es los.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_genug =>
+      'Ihr könnt anfangen. Zwanzig Zettel sind gut, dreißig sind besser.';
+
+  @override
+  String get hut_los => 'Hut schütteln';
+
+  @override
+  String get hut_leeren => 'Hut ausleeren';
+
+  @override
+  String get hut_leeren_ja => 'Wirklich alle Zettel weg?';
+
+  @override
+  String get hut_zugabe => 'Zugabe: nur Geräusche';
+
+  @override
+  String get hut_zugabe_text =>
+      'Eine vierte Runde. Dann wird nur noch gequakt, gequietscht und gebrummt.';
+
+  @override
+  String get hut_art_einwort => 'Jede Person nur ein Wort';
+
+  @override
+  String hut_runde(int n, int m) {
+    return 'Runde $n von $m';
+  }
+
+  @override
+  String get hut_r_erklaeren => 'Erzählen';
+
+  @override
+  String get hut_r_einwort => 'Ein Wort';
+
+  @override
+  String get hut_r_vormachen => 'Vormachen';
+
+  @override
+  String get hut_r_geraeusche => 'Geräusche';
+
+  @override
+  String get hut_t_erklaeren =>
+      'Sagt alles, was euch einfällt, nur nicht das, was auf dem Zettel steht.';
+
+  @override
+  String get hut_t_einwort =>
+      'Jede Person sagt genau ein Wort. Dieselben Zettel wie eben, also erinnert euch gut.';
+
+  @override
+  String get hut_t_vormachen =>
+      'Kein Ton mehr. Es gibt nur noch Hände, Füße und Gesichter.';
+
+  @override
+  String get hut_t_geraeusche =>
+      'Keine Wörter, keine Hände. Quakt, quietscht und brummt.';
+
+  @override
+  String get hut_neu => 'Der Hut war leer. Jetzt sind alle Zettel wieder drin.';
+
+  @override
+  String hut_rest(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Sekunden sind noch übrig. Ihr fangt damit an.',
+      one: 'Eine Sekunde ist noch übrig. Ihr fangt damit an.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_leer => 'Hut leer!';
+
+  @override
+  String get hut_ende => 'Der Hut ist leer';
+
+  @override
+  String get hut_ende_text =>
+      'Immer dieselben Zettel, und trotzdem hat jemand gefragt, was das sein soll.';
+
+  @override
+  String hut_ende_allein(int n) {
+    return 'Jeden Zettel in jeder Runde erraten. Gebraucht habt ihr dafür $n Anläufe.';
+  }
+
+  @override
+  String get hut_abend => 'Zettel des Abends';
+
+  @override
+  String get hut_zaeh => 'Der hartnäckigste';
+
+  @override
+  String hut_zaeh_text(int n) {
+    return 'Zusammen $n Sekunden lang oben';
+  }
+
+  @override
+  String get hut_flink => 'Der schnellste';
+
+  @override
+  String hut_flink_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Erraten in $n Sekunden',
+      one: 'Erraten in einer Sekunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_wander => 'Der anhänglichste';
+
+  @override
+  String hut_wander_text(int n) {
+    return '$n-mal zurück in den Hut geflogen';
+  }
+
+  @override
+  String get hut_nochmal => 'Neuer Hut';
+
+  @override
+  String get handgriff_mitschrift_auftrag => 'Schreib mit, was du hörst.';
+
+  @override
+  String get handgriff_mitschrift_hilfe =>
+      'Halt den Stift gedrückt, solange du etwas hörst. Ist es still, heb ihn an.';
+
+  @override
+  String get handgriff_mitschrift_heb => 'Still. Heb den Stift.';
+
+  @override
+  String get handgriff_mitschrift_zuviel =>
+      'Dein Strich hat keine Pausen, dabei war es zwischendurch still. Noch einmal.';
+
+  @override
+  String get handgriff_mitschrift_luecke =>
+      'Da fehlt etwas. Halt den Stift gedrückt, solange du etwas hörst.';
+
+  @override
+  String get handgriff_mitschrift_deiner => 'Deiner';
+
+  @override
+  String get handgriff_mitschrift_frage =>
+      'Welcher Zettel klingt genauso wie deiner?';
+
+  @override
+  String get handgriff_mitschrift_falsch => 'Der klingt anders.';
+
+  @override
   String get els_titel => 'Die Elstern';
 
   @override
@@ -23220,6 +23686,655 @@ class LDe extends L {
       'Was du weißt, sieht man nicht. Klopf an und hör genau hin.';
 
   @override
+  String get vog_titel => 'Vogelfrei';
+
+  @override
+  String get vog_w_klar => 'klar';
+
+  @override
+  String get vog_w_sturm => 'Sturm';
+
+  @override
+  String get vog_w_schnee => 'Schnee';
+
+  @override
+  String get vog_w_nebel => 'Nebel';
+
+  @override
+  String get vog_w_mond => 'Vollmond';
+
+  @override
+  String get vog_w_klar_text => 'Klare Nacht, alles fährt.';
+
+  @override
+  String get vog_w_sturm_text => 'Sturm auf See, kein Schiff fährt.';
+
+  @override
+  String get vog_w_schnee_text => 'Schnee, die weißen Strecken sind zu.';
+
+  @override
+  String get vog_w_nebel_text => 'Nebel, niemand sieht, womit sie fährt.';
+
+  @override
+  String get vog_w_mond_text =>
+      'Vollmond, man sieht, in welche Richtung sie fährt.';
+
+  @override
+  String get vog_k_maske => 'Verkleidung';
+
+  @override
+  String get vog_k_tauch => 'Untertauchen';
+
+  @override
+  String get vog_k_taube => 'Taube';
+
+  @override
+  String get vog_k_feder => 'Falsche Feder';
+
+  @override
+  String get vog_k_karte => 'Falsche Fahrkarte';
+
+  @override
+  String get vog_k_zeitung => 'Zeitung aufgekauft';
+
+  @override
+  String get vog_k_maske_text =>
+      'Wer morgen in deine Stadt kommt, erkennt dich nicht.';
+
+  @override
+  String get vog_k_tauch_text => 'Du bleibst diese Nacht, wo du bist.';
+
+  @override
+  String get vog_k_taube_text =>
+      'Die Taube holt das Stück aus der Stadt nebenan. Alle glauben, du wärst dort gewesen.';
+
+  @override
+  String get vog_k_feder_text =>
+      'In einer Stadt deiner Wahl heißt es, du wärst gestern dort gewesen.';
+
+  @override
+  String get vog_k_karte_text =>
+      'Am Schalter heißt es Schiff statt Bahn und Bahn statt Schiff.';
+
+  @override
+  String get vog_k_zeitung_text =>
+      'Der Diebstahl steht erst einen Tag später in der Zeitung.';
+
+  @override
+  String get vog_gestern => 'gestern Nacht';
+
+  @override
+  String vog_vor(int n) {
+    return 'vor $n Nächten';
+  }
+
+  @override
+  String get vog_s_nebel =>
+      'Nebel am Bahnhof. Niemand hat gesehen, womit sie fuhr.';
+
+  @override
+  String get vog_s_bahn =>
+      'Am Schalter: Sie hat die Bahn genommen, eine Strecke weit.';
+
+  @override
+  String get vog_s_schiff =>
+      'Am Schalter: Sie hat das Schiff genommen, eine Strecke weit.';
+
+  @override
+  String get vog_s_nachtzug =>
+      'Am Schalter: Sie saß im Nachtzug, zwei Strecken weit.';
+
+  @override
+  String get vog_s_nirgends =>
+      'Keine Fahrkarte verkauft. Sie ist geblieben, wo sie war.';
+
+  @override
+  String get vog_s_sprung =>
+      'Niemand weiß, wo sie jetzt ist. Bis zu drei Strecken kann sie geschafft haben.';
+
+  @override
+  String vog_s_richtung(String richtung) {
+    return 'Im Mondlicht sah man sie nach $richtung fahren.';
+  }
+
+  @override
+  String vog_vorhersage(String was) {
+    return 'Nächste Nacht: $was';
+  }
+
+  @override
+  String vog_nacht_von(int n, int alle) {
+    return 'Nacht $n von $alle';
+  }
+
+  @override
+  String vog_beute_von(int n, int alle) {
+    return '$n von $alle Stücken gestohlen';
+  }
+
+  @override
+  String vog_entwischt_noch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n-mal kann sie noch entwischen',
+      one: 'Einmal kann sie noch entwischen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vog_blatt => 'Die Frühpost';
+
+  @override
+  String vog_nach_nacht(int n) {
+    return 'nach Nacht $n';
+  }
+
+  @override
+  String vog_fehlt(String stadt, String was) {
+    return 'In $stadt fehlt $was.';
+  }
+
+  @override
+  String get vog_ans_brett => 'Ans Brett';
+
+  @override
+  String get vog_sucht_linie => 'Welche Strecke soll zu sein?';
+
+  @override
+  String get vog_sucht_stadt => 'Welche Stadt soll nachsehen?';
+
+  @override
+  String vog_steht(String wer, String stadt) {
+    return '$wer steht in $stadt. Wohin?';
+  }
+
+  @override
+  String vog_ist_da(String wer, String stadt) {
+    return '$wer ist in $stadt.';
+  }
+
+  @override
+  String get vog_alle_da => 'Alle sind angekommen.';
+
+  @override
+  String get vog_doch_nicht => 'Doch nicht';
+
+  @override
+  String get vog_schranke_zu => 'Schranke zu';
+
+  @override
+  String get vog_telegramm => 'Telegramm';
+
+  @override
+  String vog_telegramm_nach(String stadt) {
+    return 'Telegramm nach $stadt';
+  }
+
+  @override
+  String vog_nach(String stadt) {
+    return 'Nach $stadt';
+  }
+
+  @override
+  String vog_nach_greif(String stadt) {
+    return 'Nach $stadt und zugreifen';
+  }
+
+  @override
+  String vog_sonderzug(String stadt) {
+    return 'Sonderzug nach $stadt';
+  }
+
+  @override
+  String vog_nachtzug(String stadt) {
+    return 'Nachtzug nach $stadt';
+  }
+
+  @override
+  String get vog_bleiben => 'Hier warten';
+
+  @override
+  String get vog_nacht_werden => 'Es wird Nacht';
+
+  @override
+  String get vog_notizbuch => 'Notizbuch: Wo kann sie sein?';
+
+  @override
+  String get vog_sucht_feder => 'Wo soll die Feder liegen?';
+
+  @override
+  String get vog_spring => 'Um ein Haar! Wohin über die Dächer?';
+
+  @override
+  String get vog_spring_text =>
+      'Dein letztes Stück ist weg. Bis zu drei Strecken kommst du jetzt ungesehen.';
+
+  @override
+  String vog_spring_los(String stadt) {
+    return 'Über die Dächer nach $stadt';
+  }
+
+  @override
+  String get vog_erster => 'Wo schlägst du zuerst zu?';
+
+  @override
+  String vog_erster_los(String stadt) {
+    return 'Zuerst nach $stadt';
+  }
+
+  @override
+  String vog_wohin(String stadt) {
+    return 'Du bist in $stadt. Wohin heute Nacht?';
+  }
+
+  @override
+  String vog_gefahr(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Figuren können morgen hier sein.',
+      one: 'Eine Figur kann morgen hier sein.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vog_zugreifen(String was) {
+    return 'Zugreifen: $was';
+  }
+
+  @override
+  String get vog_aermel => 'Im Ärmel, jedes einmal';
+
+  @override
+  String vog_karten(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Nachtzugkarten: zwei Strecken auf einmal',
+      one: 'Noch eine Nachtzugkarte: zwei Strecken auf einmal',
+      zero: 'Keine Nachtzugkarte mehr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vog_feder_wo => 'Stadt antippen';
+
+  @override
+  String vog_feder_nach(String stadt) {
+    return 'Feder nach $stadt';
+  }
+
+  @override
+  String get vog_waehle => 'Stadt antippen';
+
+  @override
+  String get vog_unter =>
+      'Eine Elster, ganz Europa und die Bahnpolizei hinterher.';
+
+  @override
+  String get vog_1 =>
+      'Eine Person ist die Elster. Sie zieht jede Nacht heimlich weiter und holt sich, was glänzt.';
+
+  @override
+  String get vog_2 =>
+      'Die Bahnpolizei zieht am Tag und hört sich um: Wann war sie hier? Womit ist sie gefahren?';
+
+  @override
+  String get vog_3 =>
+      'Wer in dieselbe Stadt kommt, hat sie. Hat sie alle Stücke, hat sie gewonnen.';
+
+  @override
+  String get vog_hin => 'Karte ausbreiten';
+
+  @override
+  String get vog_weiter => 'Weiterspielen';
+
+  @override
+  String get vog_erster_abend => 'Der erste Winterabend';
+
+  @override
+  String get vog_naechster_abend => 'Der nächste Winterabend';
+
+  @override
+  String get vog_abende => 'Zwölf Winterabende';
+
+  @override
+  String vog_abende_text(int n, int alle) {
+    return 'Eingeschneit im Wartesaal, $n von $alle Abenden gespielt';
+  }
+
+  @override
+  String get vog_abende_unter =>
+      'Der Zug steckt im Schnee fest, und im Fundbüro lag ein altes Brettspiel.';
+
+  @override
+  String vog_abend_nr(int n) {
+    return '$n. Abend';
+  }
+
+  @override
+  String get vog_abend_zu => 'Kommt nach dem Abend davor.';
+
+  @override
+  String vog_du_elster(String wer) {
+    return 'Du bist die Elster, gegen $wer';
+  }
+
+  @override
+  String vog_du_polizei(String wer) {
+    return 'Du führst die Bahnpolizei, gegen $wer';
+  }
+
+  @override
+  String get vog_nachlesen => 'Noch einmal nachlesen';
+
+  @override
+  String vog_seite_elster(int beute, int naechte) {
+    return 'sitzt dir gegenüber. Du bist die Elster und brauchst $beute Stücke in $naechte Nächten.';
+  }
+
+  @override
+  String vog_seite_polizei(int n, int beute) {
+    return 'spielt die Elster und will $beute Stücke. Du führst $n Leute von der Bahnpolizei.';
+  }
+
+  @override
+  String get vog_tag => 'Brett des Tages';
+
+  @override
+  String get vog_tag_elster => 'Heute für alle dasselbe. Du bist die Elster.';
+
+  @override
+  String get vog_tag_polizei =>
+      'Heute für alle dasselbe. Du führst die Polizei.';
+
+  @override
+  String get vog_tag_fertig => 'Für heute gespielt. Noch einmal geht immer.';
+
+  @override
+  String get vog_frei => 'Freies Brett';
+
+  @override
+  String get vog_frei_text =>
+      'Jedes Mal neu ausgelost, auf der Seite, die du magst.';
+
+  @override
+  String get vog_gruppe => 'Zusammen spielen';
+
+  @override
+  String get vog_gruppe_text =>
+      'Zwei bis sechs Leute, an einem Gerät oder jeder am eigenen';
+
+  @override
+  String get vog_gruppe_unter =>
+      'Eine Person flieht, alle anderen beraten sich laut.';
+
+  @override
+  String get vog_ein_text =>
+      'Das Gerät liegt in der Mitte. Nur nachts bekommt es die Elster, und alle anderen schauen weg.';
+
+  @override
+  String get vog_deine_seite => 'Deine Seite';
+
+  @override
+  String get vog_polizei => 'Bahnpolizei';
+
+  @override
+  String get vog_elster => 'Elster';
+
+  @override
+  String get vog_wie_viele => 'Figuren der Polizei';
+
+  @override
+  String get vog_wie_schlau => 'Wie gut spielt die andere Seite?';
+
+  @override
+  String get vog_schlau_0 => 'verträumt';
+
+  @override
+  String get vog_schlau_1 => 'wach';
+
+  @override
+  String get vog_schlau_2 => 'gerissen';
+
+  @override
+  String get vog_schlau_3 => 'mit allen Wassern gewaschen';
+
+  @override
+  String get vog_wer_elster => 'Wer ist die Elster?';
+
+  @override
+  String get vog_das_los => 'Das Los entscheidet';
+
+  @override
+  String get vog_leichter => 'Wer soll es leichter haben?';
+
+  @override
+  String get vog_leicht_elster => 'die Elster';
+
+  @override
+  String get vog_leicht_niemand => 'niemand';
+
+  @override
+  String get vog_leicht_polizei => 'die Polizei';
+
+  @override
+  String get vog_mit_notizbuch => 'Notizbuch erlaubt: zeigt, wo sie sein kann';
+
+  @override
+  String vog_ist_elster(String wer) {
+    return '$wer ist die Elster';
+  }
+
+  @override
+  String get vog_ruht_text =>
+      'Ohne Elster oder ohne Polizei geht es nicht weiter. Kommt jemand zurück, spielt ihr weiter.';
+
+  @override
+  String get vog_polizei_zieht => 'Die Bahnpolizei ist unterwegs';
+
+  @override
+  String vog_elster_zieht(String wer) {
+    return '$wer zieht durch die Nacht';
+  }
+
+  @override
+  String vog_wartet_auf(String wer) {
+    return 'Noch unterwegs: $wer';
+  }
+
+  @override
+  String get vog_nochmal => 'Noch einmal';
+
+  @override
+  String get vog_neues_brett => 'Neues Brett';
+
+  @override
+  String get vog_verschicken => 'Verschicken';
+
+  @override
+  String vog_teilen(String tag, String seite, String sterne, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Nächte',
+      one: 'eine Nacht',
+    );
+    return 'Vogelfrei, Brett vom $tag: $seite $sterne, $_temp0. Und du?';
+  }
+
+  @override
+  String get vog_gewonnen => 'Gewonnen!';
+
+  @override
+  String get vog_verloren => 'Diesmal nicht';
+
+  @override
+  String get vog_a_gefasst => 'Gefasst!';
+
+  @override
+  String get vog_a_umstellt => 'Umstellt!';
+
+  @override
+  String get vog_a_entkommen => 'Davongeflogen!';
+
+  @override
+  String get vog_a_verstrichen => 'Der Winter ist um';
+
+  @override
+  String vog_a_gefasst_text(String stadt, int n) {
+    return 'In $stadt war Schluss, in Nacht $n.';
+  }
+
+  @override
+  String vog_a_umstellt_text(String stadt) {
+    return 'Aus $stadt führte kein Weg mehr hinaus.';
+  }
+
+  @override
+  String vog_a_entkommen_text(int n) {
+    return 'Alle Stücke beisammen, in Nacht $n.';
+  }
+
+  @override
+  String vog_a_verstrichen_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Der Elster fehlten noch $n Stücke.',
+      one: 'Der Elster fehlte noch ein Stück.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vog_f_anfang(String stadt) {
+    return 'Es beginnt in $stadt.';
+  }
+
+  @override
+  String vog_f_bleibt(String stadt) {
+    return 'Sie taucht in $stadt unter.';
+  }
+
+  @override
+  String vog_f_nachtzug(String ueber, String stadt) {
+    return 'Mit dem Nachtzug über $ueber nach $stadt.';
+  }
+
+  @override
+  String vog_f_sprung(String stadt) {
+    return 'Über die Dächer nach $stadt.';
+  }
+
+  @override
+  String vog_f_schiff(String stadt) {
+    return 'Mit dem Schiff nach $stadt.';
+  }
+
+  @override
+  String vog_f_bahn(String stadt) {
+    return 'Mit der Bahn nach $stadt.';
+  }
+
+  @override
+  String vog_f_nimmt(String was) {
+    return 'Weg ist: $was.';
+  }
+
+  @override
+  String vog_f_kniff(String was) {
+    return 'Aus dem Ärmel: $was.';
+  }
+
+  @override
+  String get vog_f_fast => 'Und um ein Haar gefasst!';
+
+  @override
+  String get vog_f_zurueck => 'Eine Nacht zurück';
+
+  @override
+  String get vog_f_vor => 'Eine Nacht weiter';
+
+  @override
+  String get vog_f_halt => 'Anhalten';
+
+  @override
+  String get vog_f_spiel => 'Abspielen';
+
+  @override
+  String vog_z_km(int km) {
+    return '$km Kilometer quer durch Europa';
+  }
+
+  @override
+  String vog_z_knapp(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'In $n Nächten schlief jemand von der Polizei gleich nebenan.',
+      one: 'In einer Nacht schlief jemand von der Polizei gleich nebenan.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vog_z_feder(String wer) {
+    return '$wer ist auf die falsche Feder hereingefallen.';
+  }
+
+  @override
+  String get vog_rat_p1 =>
+      'Tipp auf eine helle Stadt, dann auf den Knopf. Rückt dorthin, wo sie zuletzt war.';
+
+  @override
+  String get vog_rat_p2 =>
+      'Die Fähnchen zeigen, in welcher Nacht sie dort war. Wo jemand ankommt, wird nachgefragt.';
+
+  @override
+  String get vog_rat_p3 =>
+      'Jede Figur kann etwas, und das zweimal. Das Notizbuch zeigt, wo sie sein könnte.';
+
+  @override
+  String get vog_rat_p4 =>
+      'Verteilt euch: Eine Figur neben jeder Stadt, in die sie fliehen könnte.';
+
+  @override
+  String get vog_rat_e1 =>
+      'Fang dort an, wo niemand in der Nähe ist. Der erste Diebstahl steht morgen in der Zeitung.';
+
+  @override
+  String get vog_rat_e2 =>
+      'Jetzt wissen alle, wo du warst. Schnell weg, am besten mit dem Nachtzug.';
+
+  @override
+  String get vog_rat_e3 =>
+      'Wo ein Warnzeichen steht, kann morgen jemand ankommen. Geh lieber einen Umweg.';
+
+  @override
+  String get vog_rat_e4 =>
+      'Nicht überall gleich zugreifen: Ohne Diebstahl weiß niemand, wo du bist.';
+
+  @override
+  String get vog_ruf_hierher => 'Alle zu mir!';
+
+  @override
+  String get vog_ruf_norden => 'Ich glaube, Norden';
+
+  @override
+  String get vog_ruf_sueden => 'Ich glaube, Süden';
+
+  @override
+  String get vog_ruf_spur => 'Die Spur ist heiß';
+
+  @override
+  String get vog_ruf_feder => 'Falsche Feder!';
+
+  @override
   String get altstadt_buch_leute =>
       'Such dir links jemanden aus. Hier steht dann, was du schon weißt.';
 
@@ -23393,7 +24508,7 @@ class LDe extends L {
 
   @override
   String get abzeichen_regal_text =>
-      'Spiel jedes der acht Spiele für den Tisch mindestens einmal.';
+      'Spiel acht verschiedene Spiele für den Tisch.';
 
   @override
   String get abzeichen_stammplatz => 'Stammplatz';
@@ -23669,4 +24784,125 @@ class LDe extends L {
 
   @override
   String get auftakt_ueberspringen => 'Überspringen';
+
+  @override
+  String get ankunft_weiter => 'Weiter';
+
+  @override
+  String get ankunft_halten_taste =>
+      'Halte D oder → gedrückt, oder halte die Maustaste.';
+
+  @override
+  String get ankunft_halten_finger => 'Halte den Finger auf das Bild.';
+
+  @override
+  String get ankunft_wischen_maus =>
+      'Zieh mit gedrückter Maustaste über das Bild.';
+
+  @override
+  String get ankunft_wischen_finger => 'Wisch mit dem Finger über das Bild.';
+
+  @override
+  String get ankunft_rm_bitten => 'Höflich bitten';
+
+  @override
+  String get ankunft_rm_bitte =>
+      'Bitte.|Bitte recht freundlich.|Liebes Moor, bitte!';
+
+  @override
+  String get ankunft_rm_umdrehen => 'Karte umdrehen';
+
+  @override
+  String get ankunft_rm_scheibe => 'Scheibe freiwischen';
+
+  @override
+  String get ankunft_ne_warten => 'Warten';
+
+  @override
+  String get ankunft_ne_niesen => 'Niesen';
+
+  @override
+  String get ankunft_sg_prospekt => 'Prospekt aufschlagen';
+
+  @override
+  String get ankunft_sg_sieben => 'Sand sieben';
+
+  @override
+  String get ankunft_sg_wegsehen => 'Wegsehen';
+
+  @override
+  String get ankunft_bp_koffer => 'Koffer öffnen';
+
+  @override
+  String get ankunft_bp_klopfen => 'Gegen das Schild klopfen';
+
+  @override
+  String get ankunft_gw_hinauf => 'Hinaufsteigen';
+
+  @override
+  String get ankunft_gw_winken => 'Zurückwinken';
+
+  @override
+  String get ankunft_gw_lupe => 'Unter die Lupe nehmen';
+
+  @override
+  String get ankunft_gw_glueckauf => '„Glück auf“ sagen';
+
+  @override
+  String get ankunft_sk_umschlag => 'Umschlag öffnen';
+
+  @override
+  String get ankunft_sk_hut => 'Hut abbürsten';
+
+  @override
+  String get ankunft_sk_teller => 'Noch ein Teller';
+
+  @override
+  String get ankunft_sk_fragen => 'Endlich fragen';
+
+  @override
+  String get ankunft_sk_frage => 'Sagen Sie, warum bin ich eigentlich …';
+
+  @override
+  String get ankunft_ss_einsteigen => 'Einsteigen';
+
+  @override
+  String get ankunft_ss_hinauf => 'Hinauffahren';
+
+  @override
+  String get ankunft_ss_raten => 'Einen Rat geben';
+
+  @override
+  String get ankunft_ss_stuhl => 'Klappstuhl aufstellen';
+
+  @override
+  String get ankunft_ss_rat1 => 'Den Hörer nur mit Handschuhen anfassen.';
+
+  @override
+  String get ankunft_ss_rat2 => 'Am Tatort wird nicht gegessen.';
+
+  @override
+  String get ankunft_ss_rat3 => 'Und die Fußspuren bleiben liegen.';
+
+  @override
+  String get ankunft_ss_dunkel => 'Haben Sie Angst im Dunkeln?';
+
+  @override
+  String get ankunft_af_mappe => 'Mappe aufschlagen';
+
+  @override
+  String get ankunft_af_preis => 'Preisschild abmachen';
+
+  @override
+  String get ankunft_af_still => 'Stillhalten';
+
+  @override
+  String get ankunft_af_schild => 'Abendfrieden';
+
+  @override
+  String get ankunft_af_betrag => '9,90';
+
+  @override
+  String get vog_tag_text =>
+      'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.';
 }

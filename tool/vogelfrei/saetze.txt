@@ -1,0 +1,170 @@
+# Was man zu hören bekommt. [Anlass], darunter je Zeile Deutsch | Englisch. {stadt}, {wann} und {wohin} werden ersetzt.
+
+[umhoeren nie]
+In {stadt} hat sie niemand gesehen. | Nobody in {stadt} has seen her.
+Eine Elster? In {stadt}? Da müsste ich wohl lange geschlafen haben. | A magpie? In {stadt}? I must have slept a long time.
+Hier war sie nicht. Dafür gibt es frische Brötchen. | She was not here. But there are fresh rolls.
+Nein, in {stadt} ist noch alles da, sogar die Regenschirme. | No, everything is still here in {stadt}, even the umbrellas.
+Hier war seit Wochen niemand, der so höflich grüßt. | For weeks nobody here has said good morning that politely.
+Hier? Nein. Aber der Stationsvorsteher von {stadt} hat eine sehr ähnliche Schwägerin. | Here? No. But the stationmaster of {stadt} has a sister-in-law who looks a lot like her.
+In {stadt} fehlt nichts, außer vielleicht etwas Schwung. | Nothing is missing in {stadt}, except perhaps a little spirit.
+Die Gepäckträger von {stadt} schwören, dass sie nie hier war. Sie schwören gern. | The porters of {stadt} swear she was never here. They enjoy swearing.
+Keine Feder, kein Koffer, kein Gruß. Hier war sie nicht. | No feather, no suitcase, no greeting. She was not here.
+Am Kiosk in {stadt} kennt man sie nur aus der Zeitung. | At the kiosk in {stadt} they only know her from the paper.
+Drei Zeugen, drei Meinungen, und alle drei sagen nein. | Three witnesses, three opinions, and all three say no.
+In {stadt} hat nur ein Kater Handschuhe getragen. Von ihr keine Spur. | In {stadt} only a tomcat was wearing gloves. No trace of her.
+Hier war sie nie. Der Wirt hätte sich das Trinkgeld gemerkt. | She was never here. The landlord would have remembered the tip.
+Die Bahnhofsuhr von {stadt} geht nach, aber sonst ist alles in Ordnung. | The station clock of {stadt} is slow, but otherwise all is well.
+Nein. Das letzte Aufregende in {stadt} war eine Hochzeit. | No. The last exciting thing in {stadt} was a wedding.
+In {stadt} weiß man von nichts, und davon sehr viel. | In {stadt} they know nothing, and a great deal of it.
+Hier ist nur eine Möwe eingestiegen. Sie hatte keine Fahrkarte. | Only a seagull boarded here. It had no ticket.
+Der Nachtwächter von {stadt} hat jede Nacht gezählt: null Elstern. | The night watchman of {stadt} has counted every night: no magpies at all.
+Eine Dame mit Koffer? In {stadt} fährt man mit Rucksack. | A lady with a suitcase? In {stadt} people travel with rucksacks.
+Die Zimmerfrau von {stadt} hat unter jedes Bett geschaut. Nur Pantoffeln. | The chambermaid of {stadt} looked under every bed. Nothing but slippers.
+Hier hat sie niemand gesehen, und in {stadt} sieht man alles. | Nobody saw her here, and in {stadt} they see everything.
+Im Fundbüro von {stadt} liegen vierzehn Schirme, aber keine Feder. | In the lost property office of {stadt} there are fourteen umbrellas, but no feather.
+Nein, und fragen Sie bitte leiser. In {stadt} ist Mittagsruhe. | No, and please ask more quietly. It is nap time in {stadt}.
+Der Bäcker von {stadt} steht um drei Uhr auf. Er hat nur den Mond gesehen. | The baker of {stadt} gets up at three. He has seen nothing but the moon.
+In {stadt} war sie nicht. Man hat extra Kuchen gebacken, für alle Fälle. | She was not in {stadt}. They baked a cake specially, just in case.
+Die Vitrinen von {stadt} sind voll, die Wärter sind wach. Fast alle. | The display cases of {stadt} are full, the guards are awake. Nearly all of them.
+Hier nicht. Der Schaffner hätte so gute Manieren gemeldet. | Not here. The guard would have reported manners as good as hers.
+In {stadt} zeigt man auf eine Krähe. Das zählt nicht. | In {stadt} they point at a crow. That does not count.
+Nichts. In {stadt} hat es nur geschneit, und zwar ohne Fußspuren. | Nothing. In {stadt} it only snowed, and without any footprints.
+Das Gästebuch von {stadt} ist leer bis auf einen Kaffeefleck. | The guest book of {stadt} is empty except for a coffee stain.
+Hier war sie nicht, sagt das Stubenmädchen. Der Papagei sagt dasselbe. | She was not here, says the chambermaid. The parrot says the same.
+Die Blumenfrau am Bahnhof von {stadt} schüttelt den Kopf und verkauft Ihnen eine Nelke. | The flower seller at {stadt} station shakes her head and sells you a carnation.
+In {stadt} hat man alle Damen mit Hut gefragt. Keine war es. | In {stadt} they asked every lady with a hat. It was none of them.
+Hier hat nur der Wind gestohlen: zwei Mützen und ein Taschentuch. | Only the wind has been stealing here: two caps and a handkerchief.
+Nein, nein und nein. {stadt} hat sehr entschiedene Hausmeister. | No, no and no. {stadt} has very firm caretakers.
+
+[umhoeren gestern]
+Gestern Nacht! Der Tee auf dem Fensterbrett ist noch lauwarm. | Last night! The tea on the window sill is still lukewarm.
+Gerade erst fort. Der Portier winkt noch. | Only just gone. The porter is still waving.
+Letzte Nacht war sie in {stadt}. Das Bett ist gemacht, auf dem Kissen liegt eine Feder. | Last night she was in {stadt}. The bed is made, and there is a feather on the pillow.
+Knapp! Der Bahnsteig riecht noch nach ihrem Reisekoffer. | Close! The platform still smells of her suitcase.
+Gestern Nacht war sie hier. Der Schlafwagenschaffner hat ihr noch den Koffer gehoben und stöhnt. | She was here last night. The sleeping car attendant lifted her suitcase and is still groaning.
+Eben noch! In {stadt} dreht sich die Drehtür. | A moment ago! In {stadt} the revolving door is still turning.
+Letzte Nacht. Sie hat sich für das weiche Kissen bedankt, schriftlich. | Last night. She said thank you for the soft pillow, in writing.
+Gestern! In {stadt} spricht man von nichts anderem, nicht einmal vom Wetter. | Yesterday! In {stadt} they talk of nothing else, not even the weather.
+Eine Nacht zu spät. Auf dem Nachttisch liegt ein Bonbonpapier, sauber gefaltet. | One night too late. A sweet wrapper lies on the bedside table, neatly folded.
+Gestern Nacht hat sie in {stadt} nach dem Fahrplan gefragt und alle Seiten gelesen. | Last night she asked for the timetable in {stadt} and read every page.
+Noch warm, sagt der Heizer, und meint die Fährte. | Still warm, says the stoker, and he means the trail.
+Der Hoteldiener von {stadt} hält ihr noch die Tür auf. Seit gestern Nacht. | The bellboy of {stadt} is still holding the door for her. Since last night.
+
+[umhoeren frueher]
+Ja, die war hier. Das war {wann}. | Yes, she was here. That was {wann}.
+Eine sehr nette Dame. Sie hat {wann} hier übernachtet und Trinkgeld gegeben. | A very nice lady. She stayed here {wann} and left a tip.
+Die Spur in {stadt} ist kalt. Sie war {wann} hier. | The trail in {stadt} is cold. She was here {wann}.
+Im Gästebuch steht ein schwarzer Fleck mit Schnabel. Der ist von {wann}. | In the guest book there is a black smudge with a beak. It is from {wann}.
+Der Zimmerschlüssel hängt wieder am Brett. Sie war {wann} in {stadt}. | The room key is back on its hook. She was in {stadt} {wann}.
+{stadt} erinnert sich gern: {wann}, ein Tee, ein Lächeln, ein Loch in der Vitrine. | {stadt} remembers fondly: {wann}, a cup of tea, a smile, a gap in the display case.
+Im Schnee von {stadt} sind noch Spuren. Der Wind sagt: {wann}. | There are still tracks in the snow of {stadt}. The wind says: {wann}.
+Das war {wann}. Der Portier hat sich die Uhrzeit notiert und den Hut. | That was {wann}. The porter noted down the time, and the hat.
+Ja, {wann}. Sie hat hier Ansichtskarten gekauft und keine abgeschickt. | Yes, {wann}. She bought postcards here and did not send a single one.
+Die Feder im Blumentopf ist schon staubig. Sie war {wann} hier. | The feather in the flower pot is already dusty. She was here {wann}.
+In {stadt} hat sie {wann} den ganzen Speisewagen zum Lachen gebracht. | In {stadt} she had the whole dining car laughing {wann}.
+Der Kellner von {stadt} rechnet nach: {wann}, Tisch am Fenster, bar bezahlt. | The waiter of {stadt} works it out: {wann}, table by the window, paid in cash.
+
+[telegramm nie]
+In {stadt} nichts gesehen stop Wetter schön stop | Nothing seen in {stadt} stop lovely weather stop
+{stadt} meldet keine Elster stop nur Tauben stop | {stadt} reports no magpie stop only pigeons stop
+Haben überall gesucht stop auch unter dem Teppich stop nichts stop | Searched everywhere stop even under the carpet stop nothing stop
+{stadt} kennt keine solche Dame stop bedauert das sehr stop | {stadt} knows no such lady stop regrets this very much stop
+Nur eine Krähe gesehen stop hatte Alibi stop | Only saw a crow stop had an alibi stop
+Alles ruhig in {stadt} stop zu ruhig stop aber wirklich ruhig stop | All quiet in {stadt} stop too quiet stop but really quiet stop
+Kein Schnabel in {stadt} stop bitte nicht mehr nachts telegrafieren stop | No beak in {stadt} stop please do not telegraph at night stop
+
+[telegramm da]
+Sie ist hier stop kommen Sie schnell stop | She is here stop come quickly stop
+Sitzt gerade im Bahnhofscafé von {stadt} stop isst Kuchen stop | Sitting in the station café in {stadt} right now stop eating cake stop
+Schwarzweißes Kleid am Nebentisch stop {stadt} hält den Atem an stop | Black and white dress at the next table stop {stadt} is holding its breath stop
+Sie wohnt hier stop Zimmer mit Aussicht stop bitte leise kommen stop | She is staying here stop room with a view stop please come quietly stop
+Glauben Sie es oder nicht stop sie füttert Tauben vor dem Rathaus stop | Believe it or not stop she is feeding the pigeons outside the town hall stop
+
+[telegramm frueher]
+War {wann} in {stadt} stop sehr höflich stop | Was in {stadt} {wann} stop very polite stop
+{stadt} hat sie {wann} gesehen stop danach nicht mehr stop | {stadt} saw her {wann} stop not since stop
+Dame mit Koffer war {wann} hier stop hat sich bedankt stop | Lady with suitcase was here {wann} stop said thank you stop
+{stadt} erinnert sich stop {wann} stop Trinkgeld war großzügig stop | {stadt} remembers stop {wann} stop tip was generous stop
+Leider zu spät stop sie war {wann} in {stadt} stop Kuchen ist auch weg stop | Too late I fear stop she was in {stadt} {wann} stop the cake is gone too stop
+
+[dackel wohin]
+Knödel schnuppert zweimal, niest und zieht nach {wohin}. | Dumpling sniffs twice, sneezes and pulls towards {wohin}.
+Knödel bellt den Fahrplan an, und zwar die Zeile mit {wohin}. | Dumpling barks at the timetable, at the line that says {wohin}.
+Knödel läuft dreimal im Kreis und bleibt vor dem Zug nach {wohin} stehen. | Dumpling runs round in circles three times and stops at the train to {wohin}.
+Knödel will unbedingt nach {wohin}. Dort war er noch nie, also muss es stimmen. | Dumpling absolutely wants to go to {wohin}. He has never been there, so it must be true.
+Die Nase am Boden, der Schwanz wie ein Zeiger: {wohin}! | Nose to the ground, tail like a clock hand: {wohin}!
+Knödel findet erst ein Wurstbrot und dann die Fährte. Sie führt nach {wohin}. | Dumpling first finds a sausage sandwich and then the trail. It leads to {wohin}.
+
+[dackel verlegen]
+Knödel schnuppert, setzt sich hin und schaut verlegen weg. Hier stimmt etwas nicht. | Dumpling sniffs, sits down and looks away, embarrassed. Something is wrong here.
+Knödel gräbt eine Feder aus und schämt sich. Sie riecht nach gar nichts. | Dumpling digs up a feather and is ashamed. It smells of nothing at all.
+Knödel legt den Kopf schief. Diese Spur hat jemand hingelegt. | Dumpling tilts his head. Somebody put this trail here.
+
+[fernrohr ja]
+Da! Etwas Schwarzweißes, höchstens zwei Strecken von {stadt}. | There! Something black and white, no more than two lines from {stadt}.
+Auf einem Dach blitzt ein Koffergriff. Sie ist höchstens zwei Strecken von {stadt}. | A suitcase handle flashes on a rooftop. She is no more than two lines from {stadt}.
+Das Fernrohr zittert vor Freude: Sie ist nah, höchstens zwei Strecken von {stadt}. | The telescope trembles with joy: she is close, no more than two lines from {stadt}.
+Dort hinten winkt jemand zurück! Höchstens zwei Strecken von {stadt}. | Somebody over there is waving back! No more than two lines from {stadt}.
+
+[fernrohr nein]
+Rund um {stadt} ist nichts zu sehen als Dampf und Schafe. | There is nothing to be seen around {stadt} but steam and sheep.
+Weit und breit nichts. Um {stadt} herum glänzt heute nur der Schnee. | Nothing far and wide. Only the snow is glittering around {stadt} today.
+Zwei Strecken rund um {stadt}: ein Heuwagen, ein Pfarrer, keine Elster. | Two lines around {stadt}: a hay cart, a vicar, no magpie.
+Das Fernrohr sieht bis zum nächsten Dienstag, aber keine Elster bei {stadt}. | The telescope can see as far as next Tuesday, but no magpie near {stadt}.
+
+[blatt nord]
+Extrablatt! Sie ist nördlich von {stadt}. | Extra, extra! She is north of {stadt}.
+Letzte Meldung: Elster nördlich von {stadt}, Druckerschwärze noch feucht. | Latest news: magpie north of {stadt}, ink still wet.
+Der Leser aus dem Norden hat recht: Sie ist oberhalb von {stadt}. | The reader from the north is right: she is above {stadt} on the map.
+
+[blatt sued]
+Extrablatt! Sie ist südlich von {stadt}. | Extra, extra! She is south of {stadt}.
+Letzte Meldung: Elster südlich von {stadt}, Druckerschwärze noch feucht. | Latest news: magpie south of {stadt}, ink still wet.
+Der Leser aus dem Süden hat recht: Sie ist unterhalb von {stadt}. | The reader from the south is right: she is below {stadt} on the map.
+
+[fast]
+Da war sie! Ein Koffer klappt, ein Fenster steht offen, und schon ist sie über die Dächer. | There she was! A suitcase snaps shut, a window stands open, and she is off across the roofs.
+Um ein Haar! In der Hand bleibt nur eine lange, schwarze Feder. | By a hair! All that is left in the hand is one long black feather.
+Die Tür geht auf, das Fenster geht zu. Auf dem Tisch dampft noch ihr Tee. | The door opens, the window closes. Her tea is still steaming on the table.
+„Verzeihung“, sagt sie noch, und dann ist nur der Vorhang da. | “Do excuse me,” she says, and then there is only the curtain.
+Beinahe! Sie lässt das Stück fallen und nimmt dafür die Regenrinne. | Nearly! She drops the piece and takes the drainpipe instead.
+
+[zeitung ruhig]
+Eine ruhige Nacht | A quiet night
+Nichts gestohlen, niemand weiß warum | Nothing stolen, nobody knows why
+Die Museen haben gut geschlafen | The museums slept well
+Wo steckt die Elster? | Where is the magpie?
+Elster macht Pause, Polizei auch? | Magpie takes a break, police too?
+Heute nur Wetter und Kochrezepte | Only weather and recipes today
+Nachtwächter langweilt sich, lobt Suppe | Night watchman bored, praises soup
+Bahnhofskatze wieder da | Station cat is back
+Ganz Europa zählt seine Löffel | All of Europe counts its spoons
+Alles noch da, wir haben nachgesehen | Everything still there, we have checked
+Schaffner sieht Schatten, es war sein eigener | Guard sees shadow, it was his own
+Verdächtige Stille auf allen Gleisen | Suspicious silence on every platform
+Leserfrage: Schläft sie auch einmal? | Reader asks: does she ever sleep?
+Dame mit Koffer gesucht, Finderlohn Kuchen | Lady with suitcase wanted, reward: cake
+
+[zeitung dieb]
+Die Elster war da! | The magpie was here!
+Schon wieder die Elster! | The magpie again!
+Leere Vitrine, höflicher Zettel | Empty case, polite note
+Alle Türen zu, und trotzdem weg | Every door locked, and yet it is gone
+Sie hat sich sogar die Schuhe abgetreten | She even wiped her shoes
+Museum weint, Direktor auch | Museum in tears, so is the director
+Wächter schlief nur ganz kurz | Guard only dozed for a moment
+Diebin bittet schriftlich um Verzeihung | Thief sends written apology
+Vitrine leer, Blumenstrauß da | Case empty, bouquet in its place
+Europa staunt über gute Manieren | Europe marvels at good manners
+Polizei verspricht: Morgen aber wirklich | Police promise: tomorrow, honestly
+Weg ist weg, meldet der Nachtdienst | Gone is gone, reports the night shift
+Glas heil, Schloss heil, Stück fort | Glass intact, lock intact, piece gone
+Ein Nagel ohne Bild ist auch schön | A nail without a picture has charm too
+
+[zeitung sprung]
+Um ein Haar gefasst! | Caught by a hair!
+Über alle Dächer davon! | Away across the roofs!
+Nur die Feder blieb zurück | Only the feather was left
+Sie fiel aus dem Fenster und in keine Hand | She dropped from the window into nobody's hands
+Dachdecker grüßt flüchtende Dame | Roofer greets fleeing lady

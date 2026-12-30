@@ -2,6 +2,7 @@
 /// Je Ding 16 Zeilen zu 16 Feldern. Was fehlt, füllt sein Rechteck fast aus.
 const Map<String, String> umrisse = {
   'absperrrad': '07e01ff8399c718e61864183f99fcff3c3c3c3c3c6636426781e381c1ff807e0',
+  'adventskranz': '00000ff81ff81ff83e7c781e781e781e781e783e783e3e7c3ff81ff807f00340',
   'ahornblatt': '0180018007e07ffa7ffe7ffeffff7ffe1ff81ff8018000800080008000400040',
   'angelfliege': '7e007fc0ffe03f800e0104030fcf3ffb7ffc07c0000200020022000400180000',
   'anhaenger': '00000ffe1ffe3ffe3ffe7ffe7ffefffe7ffe7ffe7ffe3ffe3ffe1ffe8ffe0000',
@@ -73,6 +74,7 @@ const Map<String, String> umrisse = {
   'leuchter': '4000e000f0035003080308074807ffffffff4807080708035003f003e0034000',
   'loeffel': '000c001e001e003e003f003ffffffffffffffffff83f003f003e001e001e000c',
   'loewenzahn': '030003000308031803f83ff03fe00ff00ff807fc0ffc1fc018c010c000c00000',
+  'luftschlangen': '008001c03bc27fe077e07fe03fe01ff00ff61ff837f877e27f003c0014000000',
   'marzipanigel': '000001f007fc0ffe0ffe1fff3fff7fffffffffff7ffe7ffe1ffc03f000000000',
   'marzipanturm': '00e000f037ec77ee7ffe7ffe3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc1ff8',
   'mehrfachsteckdose': '0000000000007ffcfffcfffcfffcfffefffefffdfffdfffd7ffd0020007e008c',

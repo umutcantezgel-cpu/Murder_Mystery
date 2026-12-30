@@ -492,3 +492,73 @@ Partitur stichZeit() {
   p.stimme('streicher', klang: gedaempfteStreicher, pegel: -28, hall: 0.45).spiele('r:4 | A3+D4+E4:4 |', v: 0.45);
   return p;
 }
+
+/// Der gespielte Anfang der Geschichte: durch den Regen, von Laterne zu Laterne. Unten geht allein das Klavier und
+/// spielt nur die linke Hälfte des Motivs (D F). Mit jeder Laterne kommt eine Schicht dazu: Bass, Streicher, Zupfen,
+/// Cello, und erst mit der fünften die rechte Hälfte (Cis A). Zusammen klingen beide erst am Titelbild ([stichTitelbild]).
+Partitur geschichteAuftakt() {
+  final p = Partitur(tempo: 74, zaehler: 4, takte: 12, raum: Raum.saal, samen: 431, glanz: 1);
+
+  final klavier = p.stimme('klavier', klang: pedalklavier, pegel: -22, hall: 0.42, lage: -0.35, locker: 0.014);
+  klavier.spiele(
+      'D4:.5 F4:3.5 | F4:.5 A4:3.5@.5 | D4:.5 F4:2.5 G4:1@.42 | A4:1.5 G4:.5@.45 F4:2 | '
+      'D4:.5 F4:.5 Bb4:3 | A4:1.5 G4:.5@.45 D4:2 | D4:.5 E4:.5 G4:3 | F4:1 E4:3@.45 | '
+      'D4:.5 F4:3.5 | D4:.5 F4:.5 A4:3 | Bb4:1.5 A4:.5@.45 G4:2 | F4:1 E4:1@.45 r:2 |',
+      v: 0.58);
+  // Ein paar tiefe Töne, damit es auch allein trägt.
+  final tief = p.stimme('klavier_tief', klang: filzklavier, pegel: -27, hall: 0.4, lage: -0.45, locker: 0.012);
+  tief.spiele('r:1 A3:3 | r:1 A3:3 | r:1 A3:3 | r:1 B3:3 | r:2 F3:2 | r:2 Bb3:2 | r:2 D4:2 | r:2 C#4:2 | r:1 A3:3 | r:2 D4:2 | r:2 D4:2 | r:2 C#4:2 |', v: 0.4);
+
+  final bass = p.stimme('bass', klang: kontrabass, pegel: -23, hall: 0.08, locker: 0.01, stamm: 's1');
+  bass.spiele(
+      'D2:3 A1:1@.5 | C#2:3 A1:1@.5 | C2:3 F1:1@.5 | B1:3 G1:1@.5 | Bb1:3 F2:1@.5 | G1:3 D2:1@.5 | A1:3 E2:1@.5 | A1:2 C#2:2@.55 | '
+      'D2:3 D2:1@.4 | Bb1:3 F1:1@.5 | E2:3 Bb1:1@.5 | A1:2 A1:1@.5 C#2:1@.55 |',
+      v: 0.68);
+
+  final flaeche = p.stimme('streicher', klang: gedaempfteStreicher, pegel: -25.5, hall: 0.45, lage: 0.08, stamm: 's2');
+  flaeche.spiele(
+      'D3+A3+F4:4 | C#3+A3+F4:4 | C3+A3+F4:4 | B2+G3+F4:4 | Bb2+F3+D4:4 | G2+D3+Bb3:4 | A2+G3+D4:4 | A2+G3+C#4:4 | '
+      'D3+A3+F4:4 | Bb2+A3+D4:4 | E3+Bb3+D4:4 | A2+G3+C#4:4 |',
+      v: 0.5,
+      laenge: 1.03);
+
+  final zupf = p.stimme('zupf', klang: pizzicato, pegel: -25, hall: 0.24, lage: 0.28, locker: 0.006, stamm: 's3');
+  zupf.zerlege(
+      'D3+A3+D4+F4 C#3+A3+C#4+F4 C3+A3+D4+F4 B2+G3+D4+F4 Bb2+F3+Bb3+D4 G2+D3+Bb3+D4 A2+E3+G3+D4 A2+E3+G3+C#4 '
+      'D3+A3+D4+F4 Bb2+F3+A3+D4 E3+G3+Bb3+D4 A2+E3+G3+C#4',
+      '0.21.312',
+      v: 0.46);
+  final besen = p.stimme('besen', klang: besenKreis, pegel: -35, hall: 0.15, lage: 0.15, stamm: 's3');
+  besen.muster('5.4.', dauer: 1.9, anzahl: 12);
+
+  final cello = p.stimme('cello', linie: LinienArt.cello, pegel: -22.5, hall: 0.4, lage: -0.08, locker: 0.02, stamm: 's4');
+  cello.spiele(
+      'r:2 A3:1 D4:1 | C#4:3 A3:1 | C4:3 A3:1 | B3:2.5 G3:.5 D4:1 | D4:2 C4:1 Bb3:1 | Bb3:3 G3:1 | A3:2 D4:2 | C#4:3 E3:1 | '
+      'F3:1 A3:1 D4:2 | D4:3 C4:1 | Bb3:2 G3:1 E3:1 | C#4:2 E4:1 C#4:1 |',
+      v: 0.6);
+
+  // Die andere Hälfte: von rechts, einen Schlag zu spät.
+  final celesta_ = p.stimme('celesta', klang: celesta, pegel: -24, hall: 0.55, lage: 0.6, locker: 0.012, stamm: 's5');
+  celesta_.spiele(
+      'r:4 | r:1 C#5:.5 A4:2.5 | r:4 | r:2 D5:.5 B4:1.5 | r:4 | r:2 D5:.5 Bb4:1.5 | r:4 | r:1.5 C#5:.5 A4:2 | '
+      'r:4 | r:1 F5:.5 D5:2.5 | r:4 | r:1 C#5:.5 A4:1 E5:1.5@.4 |',
+      v: 0.52);
+  final geigen = p.stimme('geigen', klang: streicher, pegel: -27, hall: 0.5, lage: 0.2, stamm: 's5');
+  geigen.spiele('F5:4 | F5:4 | A5:4 | G5:4 | F5:4 | D5:4 | D5:4 | E5:4 | F5:4 | F5:4 | G5:4 | E5:4 |', v: 0.42, laenge: 1.03);
+  return p;
+}
+
+/// Das Titelbild geht auf: links D und F, rechts Cis und A, zum ersten Mal in einem Atemzug.
+Partitur stichTitelbild() {
+  final p = Partitur(tempo: 74, zaehler: 4, takte: 3, raum: Raum.saal, ring: false, nachklang: 4.2, samen: 432, glanz: 1);
+  p.stimme('klavier', klang: pedalklavier, pegel: -20.5, hall: 0.35, lage: -0.4).spiele('D3+D4:.5 F3+F4:.5 r:3 | r:4 | D2+A2+D3:4 |', v: 0.74);
+  p.stimme('celesta', klang: celesta, pegel: -22, hall: 0.5, lage: 0.5).spiele('r:1 C#5+C#6:3@.8 | A4+A5:4@.7 | r:1 E5:.5@.4 A5:2.5@.45 |', v: 0.7);
+  p.stimme('geigen', klang: streicher, pegel: -20.5, hall: 0.42, lage: -0.12).spiele('D4+D5:.5 F4+F5:.5 C#5+C#6:3@.85 | A4+A5:4 | A4+E5+A5:4@.6 |', v: 0.74, laenge: 1.04);
+  p.stimme('streicher', klang: gedaempfteStreicher, pegel: -24, hall: 0.42, lage: 0.05).spiele('D3+A3+F4:4 | Bb2+F3+D4:4 | D3+A3+E4:4 |', v: 0.6, laenge: 1.04);
+  p.stimme('hoerner', klang: blech, pegel: -26, hall: 0.4, lage: 0.3, kette: [() => Filter.tief(2300)]).spiele('D3+A3:4 | Bb2+F3:4 | D3+A3:4@.4 |', v: 0.56);
+  p.stimme('bass', klang: kontrabass, pegel: -22, hall: 0.1).spiele('D2:4 | Bb1:4 | D1+D2:4 |', v: 0.8);
+  p.stimme('pauke', klang: pauke, pegel: -26, hall: 0.3, lage: 0.12).spiele('D2:4 | Bb1:3 A1:1@.4 | D2:4@.6 |', v: 0.75);
+  p.stimme('wirbel', klang: beckenwirbel, pegel: -33, hall: 0.4, lage: 0.2).spiele('A4:1 r:3 | r:2 A4:2@.4 | r:4 |', v: 0.75);
+  p.stimme('becken', klang: becken, pegel: -32, hall: 0.4, lage: 0.2).spiele('r:1 A4:3 | r:4 | A4:4@.5 |', v: 0.7);
+  return p;
+}

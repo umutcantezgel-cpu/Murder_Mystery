@@ -6,11 +6,22 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 /// Wer da durch den Regen kommt: du selbst von der Seite, mit einem Karton voller Sachen vor dem Bauch.
 /// Der Boden liegt bei null, die Figur ist rund 26 Einheiten hoch und schaut nach rechts.
+///
+/// Ohne [karton] sind die Hände frei: Sie schlenkern beim Gehen oder greifen dahin, wo man sie braucht.
 class Fussgaenger {
-  Fussgaenger(LookDef look) : _mantel = _farbe(look.coat), _haut = _farbe(look.skin), _haar = _farbe(look.hair), _hut = look.hat, _kleid = look.outfit == 'dress';
+  Fussgaenger(LookDef look, {this.karton = true, this.schal = true})
+    : _mantel = _farbe(look.coat),
+      _haut = _farbe(look.skin),
+      _haar = _farbe(look.hair),
+      _hut = look.hat,
+      _tuch = look.hat == 'kopftuch' ? _farbe(look.headColor ?? look.coat) : null,
+      _kleid = look.outfit == 'dress';
+
+  final bool karton, schal;
 
   final Color _mantel, _haut, _haar;
   final String _hut;
+  final Color? _tuch;
   final bool _kleid;
 
   /// Weg für einen ganzen Schritt links und rechts.
@@ -22,7 +33,28 @@ class Fussgaenger {
   static Color _heller(Color c, double um) => Color.lerp(c, const Color(0xFFFFE9B8), um)!;
 
   /// [weg]: wie weit man gegangen ist, [tempo] 0 bis 1, [licht] 0 bis 1 (unter einer Laterne), [zeit] in Sekunden.
-  void male(Canvas c, {required double weg, required double tempo, required double licht, required double zeit}) {
+  ///
+  /// [hand] und [andere]: wohin vordere und hintere Hand greifen (Schulter etwa bei -0,4/-19,8). [inDerHand] malt, was sie
+  /// hält, mit der Hand im Nullpunkt; [amKopf] malt etwas ins Gesicht (Mitte des Kopfs im Nullpunkt), [hutDafuer] einen
+  /// anderen Hut über das Haar. [nickt] neigt den
+  /// Kopf nach vorn, [beugt] den ganzen Oberkörper.
+  void male(
+    Canvas c, {
+    required double weg,
+    required double tempo,
+    required double licht,
+    required double zeit,
+    Offset? hand,
+    Offset? andere,
+    double nickt = 0,
+    double beugt = 0,
+    bool augenZu = false,
+    bool ohneHut = false,
+    void Function(Canvas c)? inDerHand,
+    void Function(Canvas c)? inDerAnderen,
+    void Function(Canvas c)? amKopf,
+    void Function(Canvas c)? hutDafuer,
+  }) {
     final phase = (weg / schritt) % 1, weite = 4.4 * tempo;
     final wippt = -0.45 * tempo * math.sin(phase * 4 * math.pi).abs() - 0.1 * math.sin(zeit * 1.7) * (1 - tempo);
     Color ton(Color f) => _dunkler(f, 0.44 * (1 - licht));
@@ -34,6 +66,15 @@ class Fussgaenger {
       ..translate(0, wippt);
     _bein(c, (phase + 0.5) % 1, weite, wippt, ton(_dunkler(_hose, 0.3)), ton(_schuh));
     _bein(c, phase, weite, wippt, ton(_hose), ton(_schuh));
+
+    if (beugt != 0) {
+      c
+        ..translate(0, -11)
+        ..rotate(beugt)
+        ..translate(0, 11);
+    }
+    final pendelt = math.sin(phase * 2 * math.pi) * 3.6 * tempo;
+    if (!karton) _arm(c, andere ?? Offset(0.6 - pendelt, -10.4), _dunkler(ton(_mantel), 0.38), _dunkler(ton(_haut), 0.2), inDerAnderen);
 
     // Der Mantel schwingt mit den Beinen.
     final schwung = math.sin(phase * 2 * math.pi) * weite * 0.28, saum = _kleid ? -6.2 : -7.6;
@@ -72,10 +113,44 @@ class Fussgaenger {
       )
       ..restore();
 
-    _kopf(c, ton, licht);
-    _schalMalen(c, ton, tempo, zeit);
-    _kartonMalen(c, ton, licht, phase, tempo);
+    _kopf(c, ton, licht, nickt, augenZu, ohneHut || hutDafuer != null, amKopf, hutDafuer);
+    if (schal) _schalMalen(c, ton, tempo, zeit);
+    if (karton) {
+      _kartonMalen(c, ton, licht, phase, tempo);
+    } else {
+      _arm(c, hand ?? Offset(0.6 + pendelt, -10.2), _dunkler(ton(_mantel), 0.16), ton(_haut), inDerHand);
+    }
     c.restore();
+  }
+
+  /// Ein Arm von der Schulter bis zur Hand, der Ellbogen zeigt nach unten.
+  static void _arm(Canvas c, Offset hand, Color stoff, Color haut, void Function(Canvas c)? haelt) {
+    const schulter = Offset(-0.4, -19.6), knochen = 5.2;
+    var d = hand - schulter;
+    if (d.distance > knochen * 1.98) d = d / d.distance * knochen * 1.98;
+    final raus = math.sqrt(math.max(0, knochen * knochen - d.distanceSquared / 4)), quer = Offset(-d.dy, d.dx) / math.max(0.01, d.distance);
+    final elle = schulter + d * 0.5 + (quer.dy > 0 || quer.dy == 0 && quer.dx < 0 ? quer : -quer) * raus, ende = schulter + d;
+    if (haelt != null) {
+      c
+        ..save()
+        ..translate(ende.dx, ende.dy);
+      haelt(c);
+      c.restore();
+    }
+    c
+      ..drawPath(
+        Path()
+          ..moveTo(schulter.dx, schulter.dy)
+          ..lineTo(elle.dx, elle.dy)
+          ..lineTo(ende.dx, ende.dy),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.4
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round
+          ..color = stoff,
+      )
+      ..drawCircle(ende + d / math.max(0.01, d.distance) * 0.8, 1, Paint()..color = haut);
   }
 
   static void _bein(Canvas c, double p, double weite, double wippt, Color stoff, Color schuh) {
@@ -117,11 +192,13 @@ class Fussgaenger {
       ..restore();
   }
 
-  void _kopf(Canvas c, Color Function(Color) ton, double licht) {
+  void _kopf(Canvas c, Color Function(Color) ton, double licht, double nickt, bool augenZu, bool ohneHut, void Function(Canvas c)? amKopf, void Function(Canvas c)? hutDafuer) {
     final haut = ton(_haut), haar = ton(_haar), hut = ton(_dunkler(_mantel, 0.55));
     c
       ..save()
-      ..translate(0.5, -23.6)
+      ..translate(0.5, -21.6)
+      ..rotate(nickt)
+      ..translate(0, -2)
       ..drawRect(const Rect.fromLTRB(-1, 0.8, 0.9, 3), Paint()..color = _dunkler(haut, 0.25))
       // Hinterkopf, dann das Gesicht mit Nase und Kinn.
       ..drawOval(const Rect.fromLTRB(-2.7, -2.7, 1.9, 2.1), Paint()..color = haar)
@@ -136,12 +213,45 @@ class Fussgaenger {
           ..close(),
         Paint()..color = _heller(haut, 0.1 * licht),
       )
-      ..drawCircle(const Offset(1.5, -0.35), 0.27, Paint()..color = const Color(0xFF17131A))
       ..drawOval(const Rect.fromLTRB(-1.0, -0.6, -0.2, 0.7), Paint()..color = _dunkler(haut, 0.12));
+    if (augenZu) {
+      c.drawArc(const Rect.fromLTRB(1.05, -0.8, 1.95, 0), 0.2, 2.6, false, Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.2
+        ..color = const Color(0xFF17131A));
+    } else {
+      c.drawCircle(const Offset(1.5, -0.35), 0.27, Paint()..color = const Color(0xFF17131A));
+    }
+    amKopf?.call(c);
     final p = Paint()..color = hut, band = Paint()..color = _dunkler(hut, 0.5);
-    switch (_hut) {
+    switch (ohneHut ? 'none' : _hut) {
       case 'none':
         c.drawPath(Path()..addArc(const Rect.fromLTRB(-2.8, -3.2, 2.3, 1.2), math.pi * 0.95, math.pi * 1.0)..close(), Paint()..color = haar);
+      case 'kopftuch':
+        // Liegt um Haar und Hals, nur das Gesicht schaut heraus.
+        final tuch = ton(_tuch!);
+        c
+          ..drawPath(
+            Path()
+              ..moveTo(1.7, -2.2)
+              ..cubicTo(0.6, -4, -3.2, -3.8, -3.2, -0.4)
+              ..cubicTo(-3.2, 1.6, -2.8, 2.8, -2.4, 3.9)
+              ..quadraticBezierTo(0, 4.7, 1.9, 3.9)
+              ..quadraticBezierTo(1.9, 2.8, 1.3, 2.4)
+              ..quadraticBezierTo(-0.5, 2.2, -0.5, 0)
+              ..quadraticBezierTo(-0.4, -1.7, 1.7, -2.2)
+              ..close(),
+            Paint()..color = tuch,
+          )
+          ..drawPath(
+            Path()
+              ..moveTo(-2.9, 0.8)
+              ..quadraticBezierTo(-1.4, 2.6, 1.5, 3),
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 0.3
+              ..color = _dunkler(tuch, 0.25),
+          );
       case 'bun':
         c
           ..drawPath(Path()..addArc(const Rect.fromLTRB(-2.8, -3.2, 2.3, 1.2), math.pi * 0.95, math.pi * 1.0)..close(), Paint()..color = haar)
@@ -189,6 +299,7 @@ class Fussgaenger {
             p,
           );
     }
+    hutDafuer?.call(c);
     c.restore();
   }
 

@@ -20552,7 +20552,7 @@ abstract class L {
   /// No description provided for @ohr_marke.
   ///
   /// In de, this message translates to:
-  /// **'Acht Kisten Tonband'**
+  /// **'Sechzehn Kisten Tonband'**
   String get ohr_marke;
 
   /// No description provided for @ohr_beginnen.
@@ -28359,6 +28359,90 @@ abstract class L {
   /// **'Mo,Di,Mi,Do,Fr,Sa,So'**
   String get handgriff_hausordnung_tage;
 
+  /// No description provided for @ohr_plan.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Raum von oben. Tippe auf das Feld, in dem es war.'**
+  String get ohr_plan;
+
+  /// No description provided for @ohr_plan_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'Reihe {r}, Feld {c}'**
+  String ohr_plan_feld(int r, int c);
+
+  /// No description provided for @ohr_tafel.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Klopfalphabet: Zähle erst die Reihe, dann den Platz darin. Zweimal und fünfmal ist ein K.'**
+  String get ohr_tafel;
+
+  /// No description provided for @ohr_tafel_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'{b}: Reihe {r}, Platz {c}'**
+  String ohr_tafel_feld(String b, int r, int c);
+
+  /// No description provided for @ohr_tafel_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Letzten Buchstaben löschen'**
+  String get ohr_tafel_weg;
+
+  /// No description provided for @ohr_verkehrt.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsch herum aufgewickelt: Das Ende kommt zuerst, und jeder Klang läuft rückwärts.'**
+  String get ohr_verkehrt;
+
+  /// No description provided for @ohr_ohneringe.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Band beginnt ohne Ringe. Hör es so, wie Ida es hört.'**
+  String get ohr_ohneringe;
+
+  /// No description provided for @ohr_brief.
+  ///
+  /// In de, this message translates to:
+  /// **'Ida, auf einer kleinen Spule aus Montevideo'**
+  String get ohr_brief;
+
+  /// No description provided for @ohr_ida.
+  ///
+  /// In de, this message translates to:
+  /// **'Ida'**
+  String get ohr_ida;
+
+  /// No description provided for @ohr_staffel_eins.
+  ///
+  /// In de, this message translates to:
+  /// **'Poldis acht Kisten'**
+  String get ohr_staffel_eins;
+
+  /// No description provided for @ohr_koffer.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Koffer voll Wien'**
+  String get ohr_koffer;
+
+  /// No description provided for @ohr_koffer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ida Kornfeld ist blind und lebt seit 1938 in Montevideo. Poldi soll ihr den Weg nach Hause aufnehmen, vom Westbahnhof bis zur Tür Nummer elf. Der Zoll will zu jedem Band einen Zettel. Den schreibst du.'**
+  String get ohr_koffer_text;
+
+  /// No description provided for @ohr_koffer_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Der Koffer ist noch leer} =1{Eine Station ist im Koffer} other{{n} Stationen sind im Koffer}}'**
+  String ohr_koffer_stand(int n);
+
+  /// No description provided for @ohr_koffer_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Inhalt: eine Stadt, gebraucht. Kein Handelswert.'**
+  String get ohr_koffer_fertig;
+
   /// Auftrag: mit einem Schuh in der Hand über einen Boden klopfen
   ///
   /// In de, this message translates to:
@@ -28478,6 +28562,150 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Nimm den Zettel, der leuchtet.'**
   String get handgriff_schreibprobe_tipp;
+
+  /// No description provided for @abzeichen_heimweg.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Handelswert'**
+  String get abzeichen_heimweg;
+
+  /// No description provided for @abzeichen_heimweg_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschrifte alle Bänder in „Ein Koffer voll Wien“.'**
+  String get abzeichen_heimweg_text;
+
+  /// Auftrag: auf einem Dienstplan den gesuchten Tag finden
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Tag war es?'**
+  String get handgriff_wochenplan_auftrag;
+
+  /// Überschrift auf dem gezeichneten Dienstplan
+  ///
+  /// In de, this message translates to:
+  /// **'Dienstplan'**
+  String get handgriff_wochenplan_kopf;
+
+  /// Kurze Wochentage ab Montag, mit Komma getrennt, ohne Leerzeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Mo,Di,Mi,Do,Fr,Sa,So'**
+  String get handgriff_wochenplan_tage;
+
+  /// Monatsnamen ab Januar, mit Komma getrennt, ohne Leerzeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember'**
+  String get handgriff_wochenplan_monate;
+
+  /// Anleitung: Dinge aus einem Haufen auf den Tag im Plan legen, von dem sie sind
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Fundstücke auf ihren Tag.'**
+  String get handgriff_wochenplan_hilfe;
+
+  /// Das Fundstück liegt auf dem falschen Tag
+  ///
+  /// In de, this message translates to:
+  /// **'An dem Tag war das nicht.'**
+  String get handgriff_wochenplan_falsch;
+
+  /// Alle Fundstücke liegen, jetzt ausradierte Zeichen mit dem flachen Bleistift freireiben
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt der Bleistift: Reib über die Tage, die noch übrig sind.'**
+  String get handgriff_wochenplan_reib;
+
+  /// Unter dem Bleistift kommt ein ausradierter Stern hervor, der Tag scheidet aus
+  ///
+  /// In de, this message translates to:
+  /// **'Ein ausradierter Stern. An dem Tag ging gar nichts.'**
+  String get handgriff_wochenplan_stern;
+
+  /// Alle anderen Tage scheiden aus
+  ///
+  /// In de, this message translates to:
+  /// **'Nur ein Tag bleibt übrig. Tipp ihn an.'**
+  String get handgriff_wochenplan_letzter;
+
+  /// Man tippt auf einen Tag, aber andere sind noch nicht ausgeschlossen
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Tage passen auch noch. Reib weiter.'**
+  String get handgriff_wochenplan_offen;
+
+  /// Man tippt auf einen Tag, aber es liegen noch nicht alle Fundstücke
+  ///
+  /// In de, this message translates to:
+  /// **'Leg erst die Fundstücke auf ihren Tag.'**
+  String get handgriff_wochenplan_erst;
+
+  /// Man tippt auf einen Tag, der schon ausgeschlossen ist
+  ///
+  /// In de, this message translates to:
+  /// **'Der Tag scheidet schon aus.'**
+  String get handgriff_wochenplan_vorbei;
+
+  /// Man tippt auf einen Tag ohne Dienst
+  ///
+  /// In de, this message translates to:
+  /// **'An dem Tag hatte niemand Dienst.'**
+  String get handgriff_wochenplan_niemand;
+
+  /// Man tippt auf einen Tag, an dem jemand anders Dienst hatte
+  ///
+  /// In de, this message translates to:
+  /// **'An dem Tag hatte {name} Dienst.'**
+  String handgriff_wochenplan_andere(String name);
+
+  /// Auftrag: die obere Leiste eines Bildschirmfotos nachbauen, bis kein Unterschied mehr zu sehen ist
+  ///
+  /// In de, this message translates to:
+  /// **'Bau die Leiste nach, bis die Naht verschwindet.'**
+  String get handgriff_zwilling_auftrag;
+
+  /// Beschriftung über der Leiste, die man nachbauen soll
+  ///
+  /// In de, this message translates to:
+  /// **'Das Bild'**
+  String get handgriff_zwilling_vorlage;
+
+  /// Beschriftung unter der Leiste, die man selbst einstellt
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Nachbau'**
+  String get handgriff_zwilling_bau;
+
+  /// Anleitung: oben das Vorbild, darunter die eigene Leiste, die Farbe in der runden Scheibe suchen
+  ///
+  /// In de, this message translates to:
+  /// **'Oben ist das Bild, darunter dein Nachbau. Misch zuerst die Farbe.'**
+  String get handgriff_zwilling_hilfe;
+
+  /// Man sucht eine Farbe, aber der Bildschirm ist noch zu dunkel eingestellt (Regler mit einer Sonne)
+  ///
+  /// In de, this message translates to:
+  /// **'So dunkel sieht alles gleich aus. Dreh die Sonne hoch.'**
+  String get handgriff_zwilling_dunkel;
+
+  /// Alles stimmt überein, jetzt eines der Gesichter antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Unterschied mehr. Wessen Handy sieht so aus?'**
+  String get handgriff_zwilling_frage;
+
+  /// Man tippt ein Gesicht an, bevor der Nachbau fertig ist
+  ///
+  /// In de, this message translates to:
+  /// **'Von diesem Handy weißt du noch nichts.'**
+  String get handgriff_zwilling_erst;
+
+  /// Man hat das falsche Gesicht angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'So sieht dieses Handy nicht aus.'**
+  String get handgriff_zwilling_falsch;
 
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
@@ -35787,6 +36015,462 @@ abstract class L {
   /// **'Tippt an, wer in der Siegerbande war.'**
   String get stamm_wer_gewann_seite;
 
+  /// No description provided for @vog_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person ist die Elster und fährt unsichtbar durch Europa. Die anderen stellen das Netz.'**
+  String get vog_zeile;
+
+  /// No description provided for @vog_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis sechs Leute oder allein'**
+  String get vog_marke;
+
+  /// No description provided for @vog_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Eine Partie gespielt} other{{n} Partien gespielt}}'**
+  String vog_plakat_stand(int n);
+
+  /// No description provided for @abzeichen_elster.
+  ///
+  /// In de, this message translates to:
+  /// **'Höflich abgeführt'**
+  String get abzeichen_elster;
+
+  /// No description provided for @abzeichen_elster_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Erwische zehn Leute aus der Bande der Elstern.'**
+  String get abzeichen_elster_text;
+
+  /// No description provided for @abzeichen_kursbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Kursbuch auswendig'**
+  String get abzeichen_kursbuch;
+
+  /// No description provided for @abzeichen_kursbuch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring in „Die Elstern“ alle zehn Kapitel ans Ziel.'**
+  String get abzeichen_kursbuch_text;
+
+  /// No description provided for @abzeichen_wartesaal.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Abende im Wartesaal'**
+  String get abzeichen_wartesaal;
+
+  /// No description provided for @abzeichen_wartesaal_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewinn in „Vogelfrei“ jeden der zwölf Winterabende.'**
+  String get abzeichen_wartesaal_text;
+
+  /// No description provided for @abzeichen_federn.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit fremden Federn'**
+  String get abzeichen_federn;
+
+  /// No description provided for @abzeichen_federn_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.'**
+  String get abzeichen_federn_text;
+
+  /// No description provided for @hut_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Hut'**
+  String get hut_titel;
+
+  /// No description provided for @hut_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle schreiben Zettel. Dieselben Zettel kommen dann in jeder Runde wieder dran: erst erzählen, dann ein Wort, dann nur noch vormachen.'**
+  String get hut_unter;
+
+  /// No description provided for @hut_karte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure eigenen Zettel, dreimal hintereinander. Und jedes Mal dürft ihr weniger sagen.'**
+  String get hut_karte_text;
+
+  /// No description provided for @hut_aufstellen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut aufstellen'**
+  String get hut_aufstellen;
+
+  /// No description provided for @hut_fortsetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit dem Hut weiter'**
+  String get hut_fortsetzen;
+
+  /// No description provided for @hut_drin.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Der Hut ist leer} one{Ein Zettel im Hut} other{{n} Zettel im Hut}}'**
+  String hut_drin(int n);
+
+  /// No description provided for @hut_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'Schreib es auf'**
+  String get hut_feld;
+
+  /// No description provided for @hut_rein.
+  ///
+  /// In de, this message translates to:
+  /// **'In den Hut'**
+  String get hut_rein;
+
+  /// No description provided for @hut_anstoss_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Idee'**
+  String get hut_anstoss_neu;
+
+  /// No description provided for @hut_von_dir.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Zettel {n} von {m}'**
+  String hut_von_dir(int n, int m);
+
+  /// No description provided for @hut_doppelt.
+  ///
+  /// In de, this message translates to:
+  /// **'Liegt schon drin. Zwei Leute, ein Gedanke. Schreib etwas anderes.'**
+  String get hut_doppelt;
+
+  /// No description provided for @hut_voll.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr passt nicht hinein.'**
+  String get hut_voll;
+
+  /// No description provided for @hut_weitergeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine drei sind drin.'**
+  String get hut_weitergeben;
+
+  /// No description provided for @hut_weitergeben_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt schreibt die nächste Person. Was du geschrieben hast, sieht sie nicht.'**
+  String get hut_weitergeben_text;
+
+  /// No description provided for @hut_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich bin dran'**
+  String get hut_naechste;
+
+  /// No description provided for @hut_noch_einer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einer von mir'**
+  String get hut_noch_einer;
+
+  /// No description provided for @hut_ziehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Überraschung dazu'**
+  String get hut_ziehen;
+
+  /// No description provided for @hut_gezogen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Ein fremder Zettel liegt drin. Den kennt noch niemand.} other{{n} fremde Zettel liegen drin. Die kennt noch niemand.}}'**
+  String hut_gezogen(int n);
+
+  /// No description provided for @hut_auffuellen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf {n} auffüllen'**
+  String hut_auffuellen(int n);
+
+  /// No description provided for @hut_aus_schublade.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus eurer Schublade'**
+  String get hut_aus_schublade;
+
+  /// No description provided for @hut_alte_drin.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Ein alter Zettel von euch ist wieder dabei.} other{{n} alte Zettel von euch sind wieder dabei.}}'**
+  String hut_alte_drin(int n);
+
+  /// No description provided for @hut_schublade.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure Schublade'**
+  String get hut_schublade;
+
+  /// No description provided for @hut_schublade_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Was ihr selbst geschrieben habt. Es bleibt auf diesem Gerät.'**
+  String get hut_schublade_text;
+
+  /// No description provided for @hut_schublade_zeig.
+  ///
+  /// In de, this message translates to:
+  /// **'Schublade ansehen'**
+  String get hut_schublade_zeig;
+
+  /// No description provided for @hut_schublade_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles weg. Eure nächsten Zettel landen wieder hier.'**
+  String get hut_schublade_leer;
+
+  /// No description provided for @hut_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel wegwerfen'**
+  String get hut_weg;
+
+  /// No description provided for @hut_fehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Noch ein Zettel, dann geht es los.} other{Noch {n} Zettel, dann geht es los.}}'**
+  String hut_fehlen(int n);
+
+  /// No description provided for @hut_genug.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr könnt anfangen. Zwanzig Zettel sind gut, dreißig sind besser.'**
+  String get hut_genug;
+
+  /// No description provided for @hut_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut schütteln'**
+  String get hut_los;
+
+  /// No description provided for @hut_leeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut ausleeren'**
+  String get hut_leeren;
+
+  /// No description provided for @hut_leeren_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Wirklich alle Zettel weg?'**
+  String get hut_leeren_ja;
+
+  /// No description provided for @hut_zugabe.
+  ///
+  /// In de, this message translates to:
+  /// **'Zugabe: nur Geräusche'**
+  String get hut_zugabe;
+
+  /// No description provided for @hut_zugabe_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine vierte Runde. Dann wird nur noch gequakt, gequietscht und gebrummt.'**
+  String get hut_zugabe_text;
+
+  /// No description provided for @hut_art_einwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Person nur ein Wort'**
+  String get hut_art_einwort;
+
+  /// No description provided for @hut_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {n} von {m}'**
+  String hut_runde(int n, int m);
+
+  /// No description provided for @hut_r_erklaeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Erzählen'**
+  String get hut_r_erklaeren;
+
+  /// No description provided for @hut_r_einwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Wort'**
+  String get hut_r_einwort;
+
+  /// No description provided for @hut_r_vormachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vormachen'**
+  String get hut_r_vormachen;
+
+  /// No description provided for @hut_r_geraeusche.
+  ///
+  /// In de, this message translates to:
+  /// **'Geräusche'**
+  String get hut_r_geraeusche;
+
+  /// No description provided for @hut_t_erklaeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Sagt alles, was euch einfällt, nur nicht das, was auf dem Zettel steht.'**
+  String get hut_t_erklaeren;
+
+  /// No description provided for @hut_t_einwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Person sagt genau ein Wort. Dieselben Zettel wie eben, also erinnert euch gut.'**
+  String get hut_t_einwort;
+
+  /// No description provided for @hut_t_vormachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Ton mehr. Es gibt nur noch Hände, Füße und Gesichter.'**
+  String get hut_t_vormachen;
+
+  /// No description provided for @hut_t_geraeusche.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Wörter, keine Hände. Quakt, quietscht und brummt.'**
+  String get hut_t_geraeusche;
+
+  /// No description provided for @hut_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Hut war leer. Jetzt sind alle Zettel wieder drin.'**
+  String get hut_neu;
+
+  /// No description provided for @hut_rest.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Eine Sekunde ist noch übrig. Ihr fangt damit an.} other{{n} Sekunden sind noch übrig. Ihr fangt damit an.}}'**
+  String hut_rest(int n);
+
+  /// No description provided for @hut_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut leer!'**
+  String get hut_leer;
+
+  /// No description provided for @hut_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Hut ist leer'**
+  String get hut_ende;
+
+  /// No description provided for @hut_ende_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Immer dieselben Zettel, und trotzdem hat jemand gefragt, was das sein soll.'**
+  String get hut_ende_text;
+
+  /// No description provided for @hut_ende_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeden Zettel in jeder Runde erraten. Gebraucht habt ihr dafür {n} Anläufe.'**
+  String hut_ende_allein(int n);
+
+  /// No description provided for @hut_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel des Abends'**
+  String get hut_abend;
+
+  /// No description provided for @hut_zaeh.
+  ///
+  /// In de, this message translates to:
+  /// **'Der hartnäckigste'**
+  String get hut_zaeh;
+
+  /// No description provided for @hut_zaeh_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusammen {n} Sekunden lang oben'**
+  String hut_zaeh_text(int n);
+
+  /// No description provided for @hut_flink.
+  ///
+  /// In de, this message translates to:
+  /// **'Der schnellste'**
+  String get hut_flink;
+
+  /// No description provided for @hut_flink_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Erraten in einer Sekunde} other{Erraten in {n} Sekunden}}'**
+  String hut_flink_text(int n);
+
+  /// No description provided for @hut_wander.
+  ///
+  /// In de, this message translates to:
+  /// **'Der anhänglichste'**
+  String get hut_wander;
+
+  /// No description provided for @hut_wander_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n}-mal zurück in den Hut geflogen'**
+  String hut_wander_text(int n);
+
+  /// No description provided for @hut_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuer Hut'**
+  String get hut_nochmal;
+
+  /// Auftrag: mit dem Bleistift mitschreiben, wann etwas zu hören ist
+  ///
+  /// In de, this message translates to:
+  /// **'Schreib mit, was du hörst.'**
+  String get handgriff_mitschrift_auftrag;
+
+  /// Anleitung: gedrückt halten, solange ein Geräusch klingt, loslassen in den Pausen
+  ///
+  /// In de, this message translates to:
+  /// **'Halt den Stift gedrückt, solange du etwas hörst. Ist es still, heb ihn an.'**
+  String get handgriff_mitschrift_hilfe;
+
+  /// Es ist still, aber der Finger drückt noch
+  ///
+  /// In de, this message translates to:
+  /// **'Still. Heb den Stift.'**
+  String get handgriff_mitschrift_heb;
+
+  /// Der Strich geht durch die Pausen hindurch, noch einmal versuchen
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Strich hat keine Pausen, dabei war es zwischendurch still. Noch einmal.'**
+  String get handgriff_mitschrift_zuviel;
+
+  /// Der Strich hat Lücken, wo etwas zu hören war, noch einmal versuchen
+  ///
+  /// In de, this message translates to:
+  /// **'Da fehlt etwas. Halt den Stift gedrückt, solange du etwas hörst.'**
+  String get handgriff_mitschrift_luecke;
+
+  /// Beschriftung auf dem eigenen Zettel
+  ///
+  /// In de, this message translates to:
+  /// **'Deiner'**
+  String get handgriff_mitschrift_deiner;
+
+  /// Einen von mehreren Zetteln antippen, der dieselben Striche und Pausen hat
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Zettel klingt genauso wie deiner?'**
+  String get handgriff_mitschrift_frage;
+
+  /// Man hat den falschen Zettel angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Der klingt anders.'**
+  String get handgriff_mitschrift_falsch;
+
   /// No description provided for @els_titel.
   ///
   /// In de, this message translates to:
@@ -37130,6 +37814,978 @@ abstract class L {
   /// **'Was du weißt, sieht man nicht. Klopf an und hör genau hin.'**
   String get els_klopf_an;
 
+  /// No description provided for @vog_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Vogelfrei'**
+  String get vog_titel;
+
+  /// No description provided for @vog_w_klar.
+  ///
+  /// In de, this message translates to:
+  /// **'klar'**
+  String get vog_w_klar;
+
+  /// No description provided for @vog_w_sturm.
+  ///
+  /// In de, this message translates to:
+  /// **'Sturm'**
+  String get vog_w_sturm;
+
+  /// No description provided for @vog_w_schnee.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnee'**
+  String get vog_w_schnee;
+
+  /// No description provided for @vog_w_nebel.
+  ///
+  /// In de, this message translates to:
+  /// **'Nebel'**
+  String get vog_w_nebel;
+
+  /// No description provided for @vog_w_mond.
+  ///
+  /// In de, this message translates to:
+  /// **'Vollmond'**
+  String get vog_w_mond;
+
+  /// No description provided for @vog_w_klar_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Klare Nacht, alles fährt.'**
+  String get vog_w_klar_text;
+
+  /// No description provided for @vog_w_sturm_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Sturm auf See, kein Schiff fährt.'**
+  String get vog_w_sturm_text;
+
+  /// No description provided for @vog_w_schnee_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnee, die weißen Strecken sind zu.'**
+  String get vog_w_schnee_text;
+
+  /// No description provided for @vog_w_nebel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Nebel, niemand sieht, womit sie fährt.'**
+  String get vog_w_nebel_text;
+
+  /// No description provided for @vog_w_mond_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Vollmond, man sieht, in welche Richtung sie fährt.'**
+  String get vog_w_mond_text;
+
+  /// No description provided for @vog_k_maske.
+  ///
+  /// In de, this message translates to:
+  /// **'Verkleidung'**
+  String get vog_k_maske;
+
+  /// No description provided for @vog_k_tauch.
+  ///
+  /// In de, this message translates to:
+  /// **'Untertauchen'**
+  String get vog_k_tauch;
+
+  /// No description provided for @vog_k_taube.
+  ///
+  /// In de, this message translates to:
+  /// **'Taube'**
+  String get vog_k_taube;
+
+  /// No description provided for @vog_k_feder.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsche Feder'**
+  String get vog_k_feder;
+
+  /// No description provided for @vog_k_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsche Fahrkarte'**
+  String get vog_k_karte;
+
+  /// No description provided for @vog_k_zeitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeitung aufgekauft'**
+  String get vog_k_zeitung;
+
+  /// No description provided for @vog_k_maske_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer morgen in deine Stadt kommt, erkennt dich nicht.'**
+  String get vog_k_maske_text;
+
+  /// No description provided for @vog_k_tauch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bleibst diese Nacht, wo du bist.'**
+  String get vog_k_tauch_text;
+
+  /// No description provided for @vog_k_taube_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Taube holt das Stück aus der Stadt nebenan. Alle glauben, du wärst dort gewesen.'**
+  String get vog_k_taube_text;
+
+  /// No description provided for @vog_k_feder_text.
+  ///
+  /// In de, this message translates to:
+  /// **'In einer Stadt deiner Wahl heißt es, du wärst gestern dort gewesen.'**
+  String get vog_k_feder_text;
+
+  /// No description provided for @vog_k_karte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Schalter heißt es Schiff statt Bahn und Bahn statt Schiff.'**
+  String get vog_k_karte_text;
+
+  /// No description provided for @vog_k_zeitung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Diebstahl steht erst einen Tag später in der Zeitung.'**
+  String get vog_k_zeitung_text;
+
+  /// No description provided for @vog_gestern.
+  ///
+  /// In de, this message translates to:
+  /// **'gestern Nacht'**
+  String get vog_gestern;
+
+  /// No description provided for @vog_vor.
+  ///
+  /// In de, this message translates to:
+  /// **'vor {n} Nächten'**
+  String vog_vor(int n);
+
+  /// No description provided for @vog_s_nebel.
+  ///
+  /// In de, this message translates to:
+  /// **'Nebel am Bahnhof. Niemand hat gesehen, womit sie fuhr.'**
+  String get vog_s_nebel;
+
+  /// No description provided for @vog_s_bahn.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Schalter: Sie hat die Bahn genommen, eine Strecke weit.'**
+  String get vog_s_bahn;
+
+  /// No description provided for @vog_s_schiff.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Schalter: Sie hat das Schiff genommen, eine Strecke weit.'**
+  String get vog_s_schiff;
+
+  /// No description provided for @vog_s_nachtzug.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Schalter: Sie saß im Nachtzug, zwei Strecken weit.'**
+  String get vog_s_nachtzug;
+
+  /// No description provided for @vog_s_nirgends.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Fahrkarte verkauft. Sie ist geblieben, wo sie war.'**
+  String get vog_s_nirgends;
+
+  /// No description provided for @vog_s_sprung.
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand weiß, wo sie jetzt ist. Bis zu drei Strecken kann sie geschafft haben.'**
+  String get vog_s_sprung;
+
+  /// No description provided for @vog_s_richtung.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Mondlicht sah man sie nach {richtung} fahren.'**
+  String vog_s_richtung(String richtung);
+
+  /// No description provided for @vog_vorhersage.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Nacht: {was}'**
+  String vog_vorhersage(String was);
+
+  /// No description provided for @vog_nacht_von.
+  ///
+  /// In de, this message translates to:
+  /// **'Nacht {n} von {alle}'**
+  String vog_nacht_von(int n, int alle);
+
+  /// No description provided for @vog_beute_von.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle} Stücken gestohlen'**
+  String vog_beute_von(int n, int alle);
+
+  /// No description provided for @vog_entwischt_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einmal kann sie noch entwischen} other{{n}-mal kann sie noch entwischen}}'**
+  String vog_entwischt_noch(int n);
+
+  /// No description provided for @vog_blatt.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Frühpost'**
+  String get vog_blatt;
+
+  /// No description provided for @vog_nach_nacht.
+  ///
+  /// In de, this message translates to:
+  /// **'nach Nacht {n}'**
+  String vog_nach_nacht(int n);
+
+  /// No description provided for @vog_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'In {stadt} fehlt {was}.'**
+  String vog_fehlt(String stadt, String was);
+
+  /// No description provided for @vog_ans_brett.
+  ///
+  /// In de, this message translates to:
+  /// **'Ans Brett'**
+  String get vog_ans_brett;
+
+  /// No description provided for @vog_sucht_linie.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Strecke soll zu sein?'**
+  String get vog_sucht_linie;
+
+  /// No description provided for @vog_sucht_stadt.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Stadt soll nachsehen?'**
+  String get vog_sucht_stadt;
+
+  /// No description provided for @vog_steht.
+  ///
+  /// In de, this message translates to:
+  /// **'{wer} steht in {stadt}. Wohin?'**
+  String vog_steht(String wer, String stadt);
+
+  /// No description provided for @vog_ist_da.
+  ///
+  /// In de, this message translates to:
+  /// **'{wer} ist in {stadt}.'**
+  String vog_ist_da(String wer, String stadt);
+
+  /// No description provided for @vog_alle_da.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle sind angekommen.'**
+  String get vog_alle_da;
+
+  /// No description provided for @vog_doch_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Doch nicht'**
+  String get vog_doch_nicht;
+
+  /// No description provided for @vog_schranke_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Schranke zu'**
+  String get vog_schranke_zu;
+
+  /// No description provided for @vog_telegramm.
+  ///
+  /// In de, this message translates to:
+  /// **'Telegramm'**
+  String get vog_telegramm;
+
+  /// No description provided for @vog_telegramm_nach.
+  ///
+  /// In de, this message translates to:
+  /// **'Telegramm nach {stadt}'**
+  String vog_telegramm_nach(String stadt);
+
+  /// No description provided for @vog_nach.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach {stadt}'**
+  String vog_nach(String stadt);
+
+  /// No description provided for @vog_nach_greif.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach {stadt} und zugreifen'**
+  String vog_nach_greif(String stadt);
+
+  /// No description provided for @vog_sonderzug.
+  ///
+  /// In de, this message translates to:
+  /// **'Sonderzug nach {stadt}'**
+  String vog_sonderzug(String stadt);
+
+  /// No description provided for @vog_nachtzug.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachtzug nach {stadt}'**
+  String vog_nachtzug(String stadt);
+
+  /// No description provided for @vog_bleiben.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier warten'**
+  String get vog_bleiben;
+
+  /// No description provided for @vog_nacht_werden.
+  ///
+  /// In de, this message translates to:
+  /// **'Es wird Nacht'**
+  String get vog_nacht_werden;
+
+  /// No description provided for @vog_notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Notizbuch: Wo kann sie sein?'**
+  String get vog_notizbuch;
+
+  /// No description provided for @vog_sucht_feder.
+  ///
+  /// In de, this message translates to:
+  /// **'Wo soll die Feder liegen?'**
+  String get vog_sucht_feder;
+
+  /// No description provided for @vog_spring.
+  ///
+  /// In de, this message translates to:
+  /// **'Um ein Haar! Wohin über die Dächer?'**
+  String get vog_spring;
+
+  /// No description provided for @vog_spring_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein letztes Stück ist weg. Bis zu drei Strecken kommst du jetzt ungesehen.'**
+  String get vog_spring_text;
+
+  /// No description provided for @vog_spring_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Über die Dächer nach {stadt}'**
+  String vog_spring_los(String stadt);
+
+  /// No description provided for @vog_erster.
+  ///
+  /// In de, this message translates to:
+  /// **'Wo schlägst du zuerst zu?'**
+  String get vog_erster;
+
+  /// No description provided for @vog_erster_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuerst nach {stadt}'**
+  String vog_erster_los(String stadt);
+
+  /// No description provided for @vog_wohin.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist in {stadt}. Wohin heute Nacht?'**
+  String vog_wohin(String stadt);
+
+  /// No description provided for @vog_gefahr.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Eine Figur kann morgen hier sein.} other{{n} Figuren können morgen hier sein.}}'**
+  String vog_gefahr(int n);
+
+  /// No description provided for @vog_zugreifen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zugreifen: {was}'**
+  String vog_zugreifen(String was);
+
+  /// No description provided for @vog_aermel.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Ärmel, jedes einmal'**
+  String get vog_aermel;
+
+  /// No description provided for @vog_karten.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Keine Nachtzugkarte mehr} =1{Noch eine Nachtzugkarte: zwei Strecken auf einmal} other{Noch {n} Nachtzugkarten: zwei Strecken auf einmal}}'**
+  String vog_karten(int n);
+
+  /// No description provided for @vog_feder_wo.
+  ///
+  /// In de, this message translates to:
+  /// **'Stadt antippen'**
+  String get vog_feder_wo;
+
+  /// No description provided for @vog_feder_nach.
+  ///
+  /// In de, this message translates to:
+  /// **'Feder nach {stadt}'**
+  String vog_feder_nach(String stadt);
+
+  /// No description provided for @vog_waehle.
+  ///
+  /// In de, this message translates to:
+  /// **'Stadt antippen'**
+  String get vog_waehle;
+
+  /// No description provided for @vog_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Elster, ganz Europa und die Bahnpolizei hinterher.'**
+  String get vog_unter;
+
+  /// No description provided for @vog_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person ist die Elster. Sie zieht jede Nacht heimlich weiter und holt sich, was glänzt.'**
+  String get vog_1;
+
+  /// No description provided for @vog_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Bahnpolizei zieht am Tag und hört sich um: Wann war sie hier? Womit ist sie gefahren?'**
+  String get vog_2;
+
+  /// No description provided for @vog_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer in dieselbe Stadt kommt, hat sie. Hat sie alle Stücke, hat sie gewonnen.'**
+  String get vog_3;
+
+  /// No description provided for @vog_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte ausbreiten'**
+  String get vog_hin;
+
+  /// No description provided for @vog_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterspielen'**
+  String get vog_weiter;
+
+  /// No description provided for @vog_erster_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'Der erste Winterabend'**
+  String get vog_erster_abend;
+
+  /// No description provided for @vog_naechster_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'Der nächste Winterabend'**
+  String get vog_naechster_abend;
+
+  /// No description provided for @vog_abende.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Winterabende'**
+  String get vog_abende;
+
+  /// No description provided for @vog_abende_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eingeschneit im Wartesaal, {n} von {alle} Abenden gespielt'**
+  String vog_abende_text(int n, int alle);
+
+  /// No description provided for @vog_abende_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zug steckt im Schnee fest, und im Fundbüro lag ein altes Brettspiel.'**
+  String get vog_abende_unter;
+
+  /// No description provided for @vog_abend_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'{n}. Abend'**
+  String vog_abend_nr(int n);
+
+  /// No description provided for @vog_abend_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Kommt nach dem Abend davor.'**
+  String get vog_abend_zu;
+
+  /// No description provided for @vog_du_elster.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist die Elster, gegen {wer}'**
+  String vog_du_elster(String wer);
+
+  /// No description provided for @vog_du_polizei.
+  ///
+  /// In de, this message translates to:
+  /// **'Du führst die Bahnpolizei, gegen {wer}'**
+  String vog_du_polizei(String wer);
+
+  /// No description provided for @vog_nachlesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal nachlesen'**
+  String get vog_nachlesen;
+
+  /// No description provided for @vog_seite_elster.
+  ///
+  /// In de, this message translates to:
+  /// **'sitzt dir gegenüber. Du bist die Elster und brauchst {beute} Stücke in {naechte} Nächten.'**
+  String vog_seite_elster(int beute, int naechte);
+
+  /// No description provided for @vog_seite_polizei.
+  ///
+  /// In de, this message translates to:
+  /// **'spielt die Elster und will {beute} Stücke. Du führst {n} Leute von der Bahnpolizei.'**
+  String vog_seite_polizei(int n, int beute);
+
+  /// No description provided for @vog_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Brett des Tages'**
+  String get vog_tag;
+
+  /// No description provided for @vog_tag_elster.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute für alle dasselbe. Du bist die Elster.'**
+  String get vog_tag_elster;
+
+  /// No description provided for @vog_tag_polizei.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute für alle dasselbe. Du führst die Polizei.'**
+  String get vog_tag_polizei;
+
+  /// No description provided for @vog_tag_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute gespielt. Noch einmal geht immer.'**
+  String get vog_tag_fertig;
+
+  /// No description provided for @vog_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Freies Brett'**
+  String get vog_frei;
+
+  /// No description provided for @vog_frei_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes Mal neu ausgelost, auf der Seite, die du magst.'**
+  String get vog_frei_text;
+
+  /// No description provided for @vog_gruppe.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusammen spielen'**
+  String get vog_gruppe;
+
+  /// No description provided for @vog_gruppe_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis sechs Leute, an einem Gerät oder jeder am eigenen'**
+  String get vog_gruppe_text;
+
+  /// No description provided for @vog_gruppe_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person flieht, alle anderen beraten sich laut.'**
+  String get vog_gruppe_unter;
+
+  /// No description provided for @vog_ein_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Gerät liegt in der Mitte. Nur nachts bekommt es die Elster, und alle anderen schauen weg.'**
+  String get vog_ein_text;
+
+  /// No description provided for @vog_deine_seite.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Seite'**
+  String get vog_deine_seite;
+
+  /// No description provided for @vog_polizei.
+  ///
+  /// In de, this message translates to:
+  /// **'Bahnpolizei'**
+  String get vog_polizei;
+
+  /// No description provided for @vog_elster.
+  ///
+  /// In de, this message translates to:
+  /// **'Elster'**
+  String get vog_elster;
+
+  /// No description provided for @vog_wie_viele.
+  ///
+  /// In de, this message translates to:
+  /// **'Figuren der Polizei'**
+  String get vog_wie_viele;
+
+  /// No description provided for @vog_wie_schlau.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie gut spielt die andere Seite?'**
+  String get vog_wie_schlau;
+
+  /// No description provided for @vog_schlau_0.
+  ///
+  /// In de, this message translates to:
+  /// **'verträumt'**
+  String get vog_schlau_0;
+
+  /// No description provided for @vog_schlau_1.
+  ///
+  /// In de, this message translates to:
+  /// **'wach'**
+  String get vog_schlau_1;
+
+  /// No description provided for @vog_schlau_2.
+  ///
+  /// In de, this message translates to:
+  /// **'gerissen'**
+  String get vog_schlau_2;
+
+  /// No description provided for @vog_schlau_3.
+  ///
+  /// In de, this message translates to:
+  /// **'mit allen Wassern gewaschen'**
+  String get vog_schlau_3;
+
+  /// No description provided for @vog_wer_elster.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer ist die Elster?'**
+  String get vog_wer_elster;
+
+  /// No description provided for @vog_das_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Los entscheidet'**
+  String get vog_das_los;
+
+  /// No description provided for @vog_leichter.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer soll es leichter haben?'**
+  String get vog_leichter;
+
+  /// No description provided for @vog_leicht_elster.
+  ///
+  /// In de, this message translates to:
+  /// **'die Elster'**
+  String get vog_leicht_elster;
+
+  /// No description provided for @vog_leicht_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'niemand'**
+  String get vog_leicht_niemand;
+
+  /// No description provided for @vog_leicht_polizei.
+  ///
+  /// In de, this message translates to:
+  /// **'die Polizei'**
+  String get vog_leicht_polizei;
+
+  /// No description provided for @vog_mit_notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Notizbuch erlaubt: zeigt, wo sie sein kann'**
+  String get vog_mit_notizbuch;
+
+  /// No description provided for @vog_ist_elster.
+  ///
+  /// In de, this message translates to:
+  /// **'{wer} ist die Elster'**
+  String vog_ist_elster(String wer);
+
+  /// No description provided for @vog_ruht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Elster oder ohne Polizei geht es nicht weiter. Kommt jemand zurück, spielt ihr weiter.'**
+  String get vog_ruht_text;
+
+  /// No description provided for @vog_polizei_zieht.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Bahnpolizei ist unterwegs'**
+  String get vog_polizei_zieht;
+
+  /// No description provided for @vog_elster_zieht.
+  ///
+  /// In de, this message translates to:
+  /// **'{wer} zieht durch die Nacht'**
+  String vog_elster_zieht(String wer);
+
+  /// No description provided for @vog_wartet_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch unterwegs: {wer}'**
+  String vog_wartet_auf(String wer);
+
+  /// No description provided for @vog_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get vog_nochmal;
+
+  /// No description provided for @vog_neues_brett.
+  ///
+  /// In de, this message translates to:
+  /// **'Neues Brett'**
+  String get vog_neues_brett;
+
+  /// No description provided for @vog_verschicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Verschicken'**
+  String get vog_verschicken;
+
+  /// No description provided for @vog_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vogelfrei, Brett vom {tag}: {seite} {sterne}, {n, plural, =1{eine Nacht} other{{n} Nächte}}. Und du?'**
+  String vog_teilen(String tag, String seite, String sterne, int n);
+
+  /// No description provided for @vog_gewonnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewonnen!'**
+  String get vog_gewonnen;
+
+  /// No description provided for @vog_verloren.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal nicht'**
+  String get vog_verloren;
+
+  /// No description provided for @vog_a_gefasst.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefasst!'**
+  String get vog_a_gefasst;
+
+  /// No description provided for @vog_a_umstellt.
+  ///
+  /// In de, this message translates to:
+  /// **'Umstellt!'**
+  String get vog_a_umstellt;
+
+  /// No description provided for @vog_a_entkommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Davongeflogen!'**
+  String get vog_a_entkommen;
+
+  /// No description provided for @vog_a_verstrichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Winter ist um'**
+  String get vog_a_verstrichen;
+
+  /// No description provided for @vog_a_gefasst_text.
+  ///
+  /// In de, this message translates to:
+  /// **'In {stadt} war Schluss, in Nacht {n}.'**
+  String vog_a_gefasst_text(String stadt, int n);
+
+  /// No description provided for @vog_a_umstellt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus {stadt} führte kein Weg mehr hinaus.'**
+  String vog_a_umstellt_text(String stadt);
+
+  /// No description provided for @vog_a_entkommen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Stücke beisammen, in Nacht {n}.'**
+  String vog_a_entkommen_text(int n);
+
+  /// No description provided for @vog_a_verstrichen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Der Elster fehlte noch ein Stück.} other{Der Elster fehlten noch {n} Stücke.}}'**
+  String vog_a_verstrichen_text(int n);
+
+  /// No description provided for @vog_f_anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Es beginnt in {stadt}.'**
+  String vog_f_anfang(String stadt);
+
+  /// No description provided for @vog_f_bleibt.
+  ///
+  /// In de, this message translates to:
+  /// **'Sie taucht in {stadt} unter.'**
+  String vog_f_bleibt(String stadt);
+
+  /// No description provided for @vog_f_nachtzug.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit dem Nachtzug über {ueber} nach {stadt}.'**
+  String vog_f_nachtzug(String ueber, String stadt);
+
+  /// No description provided for @vog_f_sprung.
+  ///
+  /// In de, this message translates to:
+  /// **'Über die Dächer nach {stadt}.'**
+  String vog_f_sprung(String stadt);
+
+  /// No description provided for @vog_f_schiff.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit dem Schiff nach {stadt}.'**
+  String vog_f_schiff(String stadt);
+
+  /// No description provided for @vog_f_bahn.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit der Bahn nach {stadt}.'**
+  String vog_f_bahn(String stadt);
+
+  /// No description provided for @vog_f_nimmt.
+  ///
+  /// In de, this message translates to:
+  /// **'Weg ist: {was}.'**
+  String vog_f_nimmt(String was);
+
+  /// No description provided for @vog_f_kniff.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus dem Ärmel: {was}.'**
+  String vog_f_kniff(String was);
+
+  /// No description provided for @vog_f_fast.
+  ///
+  /// In de, this message translates to:
+  /// **'Und um ein Haar gefasst!'**
+  String get vog_f_fast;
+
+  /// No description provided for @vog_f_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Nacht zurück'**
+  String get vog_f_zurueck;
+
+  /// No description provided for @vog_f_vor.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Nacht weiter'**
+  String get vog_f_vor;
+
+  /// No description provided for @vog_f_halt.
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get vog_f_halt;
+
+  /// No description provided for @vog_f_spiel.
+  ///
+  /// In de, this message translates to:
+  /// **'Abspielen'**
+  String get vog_f_spiel;
+
+  /// No description provided for @vog_z_km.
+  ///
+  /// In de, this message translates to:
+  /// **'{km} Kilometer quer durch Europa'**
+  String vog_z_km(int km);
+
+  /// No description provided for @vog_z_knapp.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{In einer Nacht schlief jemand von der Polizei gleich nebenan.} other{In {n} Nächten schlief jemand von der Polizei gleich nebenan.}}'**
+  String vog_z_knapp(int n);
+
+  /// No description provided for @vog_z_feder.
+  ///
+  /// In de, this message translates to:
+  /// **'{wer} ist auf die falsche Feder hereingefallen.'**
+  String vog_z_feder(String wer);
+
+  /// No description provided for @vog_rat_p1.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf eine helle Stadt, dann auf den Knopf. Rückt dorthin, wo sie zuletzt war.'**
+  String get vog_rat_p1;
+
+  /// No description provided for @vog_rat_p2.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Fähnchen zeigen, in welcher Nacht sie dort war. Wo jemand ankommt, wird nachgefragt.'**
+  String get vog_rat_p2;
+
+  /// No description provided for @vog_rat_p3.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Figur kann etwas, und das zweimal. Das Notizbuch zeigt, wo sie sein könnte.'**
+  String get vog_rat_p3;
+
+  /// No description provided for @vog_rat_p4.
+  ///
+  /// In de, this message translates to:
+  /// **'Verteilt euch: Eine Figur neben jeder Stadt, in die sie fliehen könnte.'**
+  String get vog_rat_p4;
+
+  /// No description provided for @vog_rat_e1.
+  ///
+  /// In de, this message translates to:
+  /// **'Fang dort an, wo niemand in der Nähe ist. Der erste Diebstahl steht morgen in der Zeitung.'**
+  String get vog_rat_e1;
+
+  /// No description provided for @vog_rat_e2.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt wissen alle, wo du warst. Schnell weg, am besten mit dem Nachtzug.'**
+  String get vog_rat_e2;
+
+  /// No description provided for @vog_rat_e3.
+  ///
+  /// In de, this message translates to:
+  /// **'Wo ein Warnzeichen steht, kann morgen jemand ankommen. Geh lieber einen Umweg.'**
+  String get vog_rat_e3;
+
+  /// No description provided for @vog_rat_e4.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht überall gleich zugreifen: Ohne Diebstahl weiß niemand, wo du bist.'**
+  String get vog_rat_e4;
+
+  /// No description provided for @vog_ruf_hierher.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zu mir!'**
+  String get vog_ruf_hierher;
+
+  /// No description provided for @vog_ruf_norden.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich glaube, Norden'**
+  String get vog_ruf_norden;
+
+  /// No description provided for @vog_ruf_sueden.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich glaube, Süden'**
+  String get vog_ruf_sueden;
+
+  /// No description provided for @vog_ruf_spur.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Spur ist heiß'**
+  String get vog_ruf_spur;
+
+  /// No description provided for @vog_ruf_feder.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsche Feder!'**
+  String get vog_ruf_feder;
+
   /// Leere rechte Seite im Notizbuch, Blatt Leute.
   ///
   /// In de, this message translates to:
@@ -37433,7 +39089,7 @@ abstract class L {
   /// No description provided for @abzeichen_regal_text.
   ///
   /// In de, this message translates to:
-  /// **'Spiel jedes der acht Spiele für den Tisch mindestens einmal.'**
+  /// **'Spiel acht verschiedene Spiele für den Tisch.'**
   String get abzeichen_regal_text;
 
   /// No description provided for @abzeichen_stammplatz.
@@ -37933,6 +39589,240 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Überspringen'**
   String get auftakt_ueberspringen;
+
+  /// No description provided for @ankunft_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get ankunft_weiter;
+
+  /// No description provided for @ankunft_halten_taste.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte D oder → gedrückt, oder halte die Maustaste.'**
+  String get ankunft_halten_taste;
+
+  /// No description provided for @ankunft_halten_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte den Finger auf das Bild.'**
+  String get ankunft_halten_finger;
+
+  /// No description provided for @ankunft_wischen_maus.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh mit gedrückter Maustaste über das Bild.'**
+  String get ankunft_wischen_maus;
+
+  /// No description provided for @ankunft_wischen_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Wisch mit dem Finger über das Bild.'**
+  String get ankunft_wischen_finger;
+
+  /// No description provided for @ankunft_rm_bitten.
+  ///
+  /// In de, this message translates to:
+  /// **'Höflich bitten'**
+  String get ankunft_rm_bitten;
+
+  /// No description provided for @ankunft_rm_bitte.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte.|Bitte recht freundlich.|Liebes Moor, bitte!'**
+  String get ankunft_rm_bitte;
+
+  /// No description provided for @ankunft_rm_umdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte umdrehen'**
+  String get ankunft_rm_umdrehen;
+
+  /// No description provided for @ankunft_rm_scheibe.
+  ///
+  /// In de, this message translates to:
+  /// **'Scheibe freiwischen'**
+  String get ankunft_rm_scheibe;
+
+  /// No description provided for @ankunft_ne_warten.
+  ///
+  /// In de, this message translates to:
+  /// **'Warten'**
+  String get ankunft_ne_warten;
+
+  /// No description provided for @ankunft_ne_niesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Niesen'**
+  String get ankunft_ne_niesen;
+
+  /// No description provided for @ankunft_sg_prospekt.
+  ///
+  /// In de, this message translates to:
+  /// **'Prospekt aufschlagen'**
+  String get ankunft_sg_prospekt;
+
+  /// No description provided for @ankunft_sg_sieben.
+  ///
+  /// In de, this message translates to:
+  /// **'Sand sieben'**
+  String get ankunft_sg_sieben;
+
+  /// No description provided for @ankunft_sg_wegsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wegsehen'**
+  String get ankunft_sg_wegsehen;
+
+  /// No description provided for @ankunft_bp_koffer.
+  ///
+  /// In de, this message translates to:
+  /// **'Koffer öffnen'**
+  String get ankunft_bp_koffer;
+
+  /// No description provided for @ankunft_bp_klopfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gegen das Schild klopfen'**
+  String get ankunft_bp_klopfen;
+
+  /// No description provided for @ankunft_gw_hinauf.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinaufsteigen'**
+  String get ankunft_gw_hinauf;
+
+  /// No description provided for @ankunft_gw_winken.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückwinken'**
+  String get ankunft_gw_winken;
+
+  /// No description provided for @ankunft_gw_lupe.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter die Lupe nehmen'**
+  String get ankunft_gw_lupe;
+
+  /// No description provided for @ankunft_gw_glueckauf.
+  ///
+  /// In de, this message translates to:
+  /// **'„Glück auf“ sagen'**
+  String get ankunft_gw_glueckauf;
+
+  /// No description provided for @ankunft_sk_umschlag.
+  ///
+  /// In de, this message translates to:
+  /// **'Umschlag öffnen'**
+  String get ankunft_sk_umschlag;
+
+  /// No description provided for @ankunft_sk_hut.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut abbürsten'**
+  String get ankunft_sk_hut;
+
+  /// No description provided for @ankunft_sk_teller.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ein Teller'**
+  String get ankunft_sk_teller;
+
+  /// No description provided for @ankunft_sk_fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Endlich fragen'**
+  String get ankunft_sk_fragen;
+
+  /// No description provided for @ankunft_sk_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Sagen Sie, warum bin ich eigentlich …'**
+  String get ankunft_sk_frage;
+
+  /// No description provided for @ankunft_ss_einsteigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einsteigen'**
+  String get ankunft_ss_einsteigen;
+
+  /// No description provided for @ankunft_ss_hinauf.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinauffahren'**
+  String get ankunft_ss_hinauf;
+
+  /// No description provided for @ankunft_ss_raten.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Rat geben'**
+  String get ankunft_ss_raten;
+
+  /// No description provided for @ankunft_ss_stuhl.
+  ///
+  /// In de, this message translates to:
+  /// **'Klappstuhl aufstellen'**
+  String get ankunft_ss_stuhl;
+
+  /// No description provided for @ankunft_ss_rat1.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Hörer nur mit Handschuhen anfassen.'**
+  String get ankunft_ss_rat1;
+
+  /// No description provided for @ankunft_ss_rat2.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Tatort wird nicht gegessen.'**
+  String get ankunft_ss_rat2;
+
+  /// No description provided for @ankunft_ss_rat3.
+  ///
+  /// In de, this message translates to:
+  /// **'Und die Fußspuren bleiben liegen.'**
+  String get ankunft_ss_rat3;
+
+  /// No description provided for @ankunft_ss_dunkel.
+  ///
+  /// In de, this message translates to:
+  /// **'Haben Sie Angst im Dunkeln?'**
+  String get ankunft_ss_dunkel;
+
+  /// No description provided for @ankunft_af_mappe.
+  ///
+  /// In de, this message translates to:
+  /// **'Mappe aufschlagen'**
+  String get ankunft_af_mappe;
+
+  /// No description provided for @ankunft_af_preis.
+  ///
+  /// In de, this message translates to:
+  /// **'Preisschild abmachen'**
+  String get ankunft_af_preis;
+
+  /// No description provided for @ankunft_af_still.
+  ///
+  /// In de, this message translates to:
+  /// **'Stillhalten'**
+  String get ankunft_af_still;
+
+  /// No description provided for @ankunft_af_schild.
+  ///
+  /// In de, this message translates to:
+  /// **'Abendfrieden'**
+  String get ankunft_af_schild;
+
+  /// No description provided for @ankunft_af_betrag.
+  ///
+  /// In de, this message translates to:
+  /// **'9,90'**
+  String get ankunft_af_betrag;
+
+  /// No description provided for @vog_tag_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.'**
+  String get vog_tag_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
