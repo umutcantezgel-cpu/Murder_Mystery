@@ -98,6 +98,9 @@ class Brettstand {
   bool schneller = false;
   String schnell = '';
 
+  /// Steht auf einem kleinen Schild, solange die Glocke auf einen Druck wartet.
+  String weiter = '';
+
   /// Steht statt [zahl] groß auf einem Schild: wer dran ist.
   String ruf = '';
 
@@ -242,9 +245,22 @@ void _vorn(Canvas c, Rect ganz, Brettstand b) {
     c.kasten(Rect.fromLTRB(4, y - 44, 84, y + 44), const Color(0xFF3B2550), 8);
     if (b.griff case final g?) griffbild(c, g, Offset(46, y + 4), t, 0.92);
     schrift(c, b.wie, Offset(240, y), 18.5, Bunt.tinte, breit: 294);
+    _weiter(c, Offset(342, y - 46), b);
   } else {
-    schrift(c, b.satz, Offset(200, math.min(ganz.bottom - 40, 392)), 22, const Color(0xFFFFF2D6), breit: 380);
+    final y = math.min(ganz.bottom - 40, 392.0);
+    schrift(c, b.satz, Offset(200, y), 22, const Color(0xFFFFF2D6), breit: 380);
+    _weiter(c, Offset(200, math.min(ganz.bottom - 14, y + 42)), b);
   }
+}
+
+/// Wer gerade liest, soll sehen, dass nichts drängt und wie es weitergeht.
+void _weiter(Canvas c, Offset o, Brettstand b) {
+  if (b.weiter.isEmpty || b.t < 1.2) return;
+  c.um(o, 0, gross: hoppla((b.t - 1.2) * 2.4) * (1 + 0.03 * schwing(b.t, 0.8)), () {
+    c.kasten(Rect.fromCenter(center: Offset.zero, width: 104, height: 30), Bunt.goldHell, 15);
+    schrift(c, b.weiter, const Offset(-8, 0), 16, Bunt.tinte, breit: 74);
+    c.zug(Path()..moveTo(34, -5)..lineTo(39, 0)..lineTo(34, 5), 2.4, Bunt.tinte);
+  });
 }
 
 /// Auf hohen Bildschirmen rücken Befehl und Kerze ein Stück von der Aufgabe weg.

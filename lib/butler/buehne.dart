@@ -175,7 +175,7 @@ class ButlerbuehneState extends State<Butlerbuehne> with SingleTickerProviderSta
 
   /// Nach der Lage auf der Tastatur, damit es auch auf anderen Belegungen links, rechts, hoch und runter ist.
   static final _linkeHand = {PhysicalKeyboardKey.keyA: Seite.links, PhysicalKeyboardKey.keyD: Seite.rechts, PhysicalKeyboardKey.keyW: Seite.hoch, PhysicalKeyboardKey.keyS: Seite.runter};
-  static final _ok = {LogicalKeyboardKey.enter, LogicalKeyboardKey.numpadEnter, LogicalKeyboardKey.space, LogicalKeyboardKey.gameButtonA};
+  static final _ok = {LogicalKeyboardKey.enter, LogicalKeyboardKey.numpadEnter, LogicalKeyboardKey.space, LogicalKeyboardKey.keyE, LogicalKeyboardKey.gameButtonA};
 
   KeyEventResult _taste(FocusNode n, KeyEvent e) {
     if (_pause || !(ModalRoute.of(context)?.isCurrent ?? true)) return KeyEventResult.ignored;
@@ -189,7 +189,7 @@ class ButlerbuehneState extends State<Butlerbuehne> with SingleTickerProviderSta
       return KeyEventResult.handled;
     }
     if (_ok.contains(e.logicalKey)) {
-      final i = zwei && e.logicalKey != LogicalKeyboardKey.space ? 1 : 0;
+      final i = zwei && e.logicalKey != LogicalKeyboardKey.space && e.logicalKey != LogicalKeyboardKey.keyE ? 1 : 0;
       if (e is KeyDownEvent) werk.druck(i, null);
       if (e is KeyUpEvent) werk.los(i);
       return KeyEventResult.handled;
@@ -243,7 +243,7 @@ class ButlerbuehneState extends State<Butlerbuehne> with SingleTickerProviderSta
                         child: CustomPaint(
                           size: box.biggest,
                           willChange: true,
-                          painter: _Maler(werk, _felder, _kulissen, widget.duellbrett, MediaQuery.devicePixelRatioOf(context), _uhr),
+                          painter: _Maler(werk, _felder, _kulissen, widget.duellbrett, MediaQuery.devicePixelRatioOf(context), l.but_weiter, _uhr),
                         ),
                       );
                     },
@@ -336,12 +336,13 @@ class _Kulisse {
 }
 
 class _Maler extends CustomPainter {
-  _Maler(this.werk, this.felder, this.kulissen, this.duellbrett, this.dichte, Listenable uhr) : super(repaint: uhr);
+  _Maler(this.werk, this.felder, this.kulissen, this.duellbrett, this.dichte, this.weiter, Listenable uhr) : super(repaint: uhr);
   final Spielwerk werk;
   final List<Feld> felder;
   final List<_Kulisse> kulissen;
   final Duellmaler? duellbrett;
   final double dichte;
+  final String weiter;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -357,7 +358,7 @@ class _Maler extends CustomPainter {
       if (b == null) return;
       if (duellbrett case final d?) return d(c, f.ganz, i, b.brett);
       kulissen[i].lege(c, 'brett', f, dichte, maleBrettHinten);
-      return maleBrett(c, f.ganz, b.brett);
+      return maleBrett(c, f.ganz, b.brett..weiter = b.wartet ? weiter : '');
     }
     final a = p.a!;
     kulissen[i].lege(c, a, f, dichte, a.maleHinten);
