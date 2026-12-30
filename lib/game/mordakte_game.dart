@@ -4621,6 +4621,19 @@ class MordakteGame extends Game with KeyboardEvents {
       final ruhe = _ext?.ruheAnimation == true && (tr.move < 0.3 || _strasse?.tutGerade(n.id) == 'tanz') ? _time * (1.1 + (n.id.hashCode % 7) * 0.08) + n.id.hashCode % 13 : 0.0;
       final (tat, grad, tz, rede) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);
       final blick = tat == Taetigkeit.umsehen ? tr.facing + math.sin(tz * 0.6) * 0.7 * grad : tr.facing;
+      // Wer schwimmt, zieht seine Bahnen durch das ganze Becken, und nur der Kopf schaut heraus.
+      if (tat == Taetigkeit.schwimmen) {
+        if (scene.becken.where((b) => b.tiefe(tr.x, tr.y) > 0).firstOrNull?.bahn(_time) case (:final ort, blick: final wohin, :final zug)?) {
+          final p = Iso.toScreen(ort.dx, ort.dy);
+          items.add((
+            tiefe: ort.dx + ort.dy,
+            rang: 2,
+            feld: Rect.fromLTRB(p.dx - 52, p.dy - 44, p.dx + 52, p.dy + 36),
+            malen: (c) => Becken.schwimmt(c, p, wohin, zug, _time, () => _fig.standing(c, p, look, facing: wohin, shadow: false)),
+          ));
+          continue;
+        }
+      }
       final liegt = _haltungen[n.id]?.liegt ?? 0;
       if (liegt < 0.5) _merkeSchatten(scene, 'n:${n.id}', tr.x, tr.y, look, blick, ruht: tr.move < 0.02);
       final platz = tr.move < 0.3 && liegt == 0 ? scene.sitzplatz(tr.x, tr.y) : null;

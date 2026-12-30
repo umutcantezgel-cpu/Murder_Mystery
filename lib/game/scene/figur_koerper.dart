@@ -273,7 +273,7 @@ extension _Koerper on FigurRig {
     final vor = p.vorX * 5.0;
     final halte = -gestenSeite;
     switch (p.taetigkeit) {
-      case Taetigkeit.keine || Taetigkeit.umsehen || Taetigkeit.zuhoeren || Taetigkeit.schlafen || Taetigkeit.lauschen:
+      case Taetigkeit.keine || Taetigkeit.umsehen || Taetigkeit.zuhoeren || Taetigkeit.schlafen || Taetigkeit.lauschen || Taetigkeit.schwimmen:
         return null;
       case Taetigkeit.putzen:
         // Eine Hand hält das gute Stück, die andere reibt mit dem Tuch im Kreis.

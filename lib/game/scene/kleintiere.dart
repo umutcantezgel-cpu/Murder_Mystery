@@ -4,6 +4,7 @@ import 'dart:ui';
 import '../../handgriffe/bild/fundstuecke.dart';
 import '../iso_math.dart';
 import '../szenen_erweiterung.dart';
+import 'menge.dart';
 import 'palette.dart';
 
 /// Tiere und kleine Dinge auf der Straße ([Kleines]). Alles ist in Pixeln um
@@ -13,11 +14,13 @@ abstract final class Kleintiere {
     'katze', 'dackel', 'gans', 'taube', 'moewe', 'reiher', 'eichhorn', 'igel', 'ente', 'entenfamilie', 'spatz', //
     'dohle', 'rotkehlchen', 'hase', 'maus', 'springmaus', 'eidechse', 'frosch', //
     'hut', 'ball', 'ballon', 'papierboot', 'schneemann', 'drachen', 'laterne', 'blumentisch', 'buehne', 'lichterbaum', 'lichterkette', //
+    'badeente', 'rosenblaetter', 'treibgut', 'menge', //
     'kaktus', 'tasse', 'topf', 'kerze', 'angelwinde', 'schrottreiher', 'kugelkiste',
   };
 
   /// Was gemalt wird, passt hier hinein.
   static Rect feld(Offset o, Kleines k) {
+    if (k.art == 'menge') return Menge.feld(o);
     final (b, h) = switch (k.art) { 'reiher' => (22.0, 44.0), 'schneemann' => (24.0, 54.0), 'ballon' || 'drachen' => (26.0, 60.0), 'entenfamilie' => (46.0, 26.0), 'blumentisch' => (36.0, 44.0), 'buehne' => (44.0, 104.0), 'lichterbaum' => (48.0, 132.0), 'angelwinde' => (34.0, 34.0), 'schrottreiher' => (44.0, 116.0), _ => (22.0, 34.0) };
     final fuss = o.translate(0, -k.z * Iso.unitZ);
     if (k.bis case (final x, final y, final z)) return Rect.fromPoints(fuss, Iso.toScreen(x, y, z)).inflate(_durchhang + 8);
@@ -25,13 +28,14 @@ abstract final class Kleintiere {
   }
 
   static void male(Canvas c, Offset o, Kleines k, double zeit) {
+    if (k.art == 'menge') return Menge.male(c, o, k.schritt.toInt(), zeit);
     final r = Iso.facingToScreen(k.blick).dx >= 0 ? 1.0 : -1.0;
     final t = zeit + k.id.hashCode % 17;
     if (k.bis != null) return _lichterkette(c, o.translate(0, -k.z * Iso.unitZ), k, t);
     if (k.gross != null) return _aufgestellt(c, o.translate(0, -k.z * Iso.unitZ), k, t);
     // Wer auf einem Möbel sitzt, wirft den Schatten dort.
     final boden = k.stuetze == null ? o : o.translate(0, -k.z * Iso.unitZ);
-    if (k.art != 'papierboot' && k.art != 'ente' && k.art != 'entenfamilie') _schatten(c, boden, switch (k.art) { 'dackel' || 'gans' => 13, 'schneemann' => 15, 'laterne' => 6, 'blumentisch' => 26, 'buehne' => 32, 'lichterbaum' => 22, 'angelwinde' => 8, 'kugelkiste' => 16, 'schrottreiher' => k.schritt < 1 ? 0 : 11, 'taube' || 'spatz' || 'dohle' || 'rotkehlchen' || 'frosch' || 'maus' || 'springmaus' => 5, 'eidechse' => 7, _ => 9 }, k.stuetze == null ? k.z : 0);
+    if (!const {'papierboot', 'ente', 'entenfamilie', 'badeente', 'rosenblaetter', 'treibgut'}.contains(k.art)) _schatten(c, boden, switch (k.art) { 'dackel' || 'gans' => 13, 'schneemann' => 15, 'laterne' => 6, 'blumentisch' => 26, 'buehne' => 32, 'lichterbaum' => 22, 'angelwinde' => 8, 'kugelkiste' => 16, 'schrottreiher' => k.schritt < 1 ? 0 : 11, 'taube' || 'spatz' || 'dohle' || 'rotkehlchen' || 'frosch' || 'maus' || 'springmaus' => 5, 'eidechse' => 7, _ => 9 }, k.stuetze == null ? k.z : 0);
     c.save();
     c.translate(o.dx, o.dy - k.z * Iso.unitZ);
     if (k.art.startsWith('ding:')) {
@@ -75,6 +79,12 @@ abstract final class Kleintiere {
         _igel(c, k, t);
       case 'ente':
         _ente(c, t, 1, const Color(0xFF2F6B4C));
+      case 'badeente':
+        _badeente(c, t);
+      case 'rosenblaetter':
+        _treibgut(c, t, mais: false);
+      case 'treibgut':
+        _treibgut(c, t, mais: true);
       case 'entenfamilie':
         for (var i = 3; i >= 1; i--) {
           c.save();
@@ -423,6 +433,55 @@ abstract final class Kleintiere {
       ..drawCircle(const Offset(6.6, -8.2), 2.8, _f(kopf))
       ..drawLine(const Offset(9, -7.8), const Offset(11.4, -7.2), _s(const Color(0xFFE0A030), 1.7))
       ..drawCircle(const Offset(7.4, -8.8), 0.6, _f(const Color(0xFF14181C)));
+    c.restore();
+  }
+
+  /// Gelb, aus Gummi, und sie sieht sehr zufrieden aus. Sie treibt langsam hin und her.
+  static void _badeente(Canvas c, double t) {
+    const gelb = Color(0xFFFFCF3A);
+    c.save();
+    c.translate(math.sin(t * 0.23) * 7, math.cos(t * 0.31) * 2.6 + math.sin(t * 1.7) * 0.5);
+    c.rotate(math.sin(t * 1.1) * 0.05);
+    for (var i = 0; i < 2; i++) {
+      final k = (t * 0.35 + i * 0.5) % 1.0;
+      c.drawOval(Rect.fromCenter(center: const Offset(0, 0.8), width: 15 + k * 12, height: 5 + k * 5), _s(withAlpha(const Color(0xFFF2FCFF), 0.6 * (1 - k)), 1));
+    }
+    c
+      ..drawPath(Path()..moveTo(-8, -4.4)..quadraticBezierTo(-7.6, 1.6, -1, 1.6)..quadraticBezierTo(6.4, 1.6, 6.6, -3.4)..quadraticBezierTo(3, -6, -1, -5)..quadraticBezierTo(-5, -4, -8, -6.6)..close(), _f(gelb))
+      ..drawPath(Path()..moveTo(-7.6, -2)..quadraticBezierTo(-6, 1.6, -1, 1.6)..quadraticBezierTo(5.4, 1.6, 6.4, -2)..quadraticBezierTo(0, 0.4, -7.6, -2)..close(), _f(shade(gelb, -0.2)))
+      ..drawPath(Path()..moveTo(-4.4, -3.6)..quadraticBezierTo(-1, 0, 2.4, -3)..quadraticBezierTo(-1, -4.6, -4.4, -3.6)..close(), _f(shade(gelb, -0.12)))
+      ..drawCircle(const Offset(4, -7.6), 3.9, _f(gelb))
+      ..drawCircle(const Offset(3, -8.8), 1.3, _f(const Color(0x66FFFFFF)))
+      ..drawPath(Path()..moveTo(7.2, -7.8)..quadraticBezierTo(10.6, -7.4, 10.4, -6.4)..quadraticBezierTo(8.6, -5.4, 7, -6.2)..close(), _f(const Color(0xFFE8702A)))
+      ..drawCircle(const Offset(5.4, -8.4), 0.85, _f(const Color(0xFF1C1A18)));
+    c.restore();
+  }
+
+  /// Drei Rosenblätter, nach dem Sturm auch ein abgenagter Maiskolben.
+  static void _treibgut(Canvas c, double t, {required bool mais}) {
+    for (final (i, (x, y, f)) in const [(-13.0, -3.0, Color(0xFFD8405A)), (3.0, 3.5, Color(0xFFE8738A)), (14.0, -5.0, Color(0xFFC9304C))].indexed) {
+      c.save();
+      c.translate(x + math.sin(t * 0.27 + i * 2) * 4, y + math.cos(t * 0.21 + i) * 1.8);
+      c.rotate(math.sin(t * 0.3 + i) * 0.5);
+      c
+        ..drawPath(Path()..moveTo(-3.4, 0)..quadraticBezierTo(-1.4, -2.6, 2, -1.9)..quadraticBezierTo(4.2, -0.2, 2, 1.4)..quadraticBezierTo(-1.2, 2.2, -3.4, 0)..close(), _f(f))
+        ..drawLine(const Offset(-2.4, 0), const Offset(1.8, -0.4), _s(const Color(0x55FFFFFF), 0.7));
+      c.restore();
+    }
+    if (!mais) return;
+    c.save();
+    c.translate(-3 + math.sin(t * 0.19) * 5, -8 + math.cos(t * 0.24) * 1.6);
+    c.rotate(0.3 + math.sin(t * 0.2) * 0.2);
+    c
+      ..drawOval(Rect.fromCenter(center: const Offset(0, 1), width: 19, height: 5), _s(const Color(0x59F2FCFF), 1))
+      ..drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(-7, -1.9, 6, 1.9), const Radius.circular(1.9)), _f(const Color(0xFFD9C08A)));
+    for (var x = -5.6; x < 5; x += 2.1) {
+      c.drawCircle(Offset(x, -0.6), 0.55, _f(const Color(0xFFA98B52)));
+      c.drawCircle(Offset(x + 1, 0.8), 0.55, _f(const Color(0xFFA98B52)));
+    }
+    c
+      ..drawCircle(const Offset(4.6, -0.8), 1.1, _f(const Color(0xFFF2C234)))
+      ..drawCircle(const Offset(5.2, 0.7), 1, _f(const Color(0xFFF2C234)));
     c.restore();
   }
 

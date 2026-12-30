@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../../stil/schonung.dart';
 import '../iso_math.dart';
 import 'becken.dart';
+import 'delfinbecken.dart';
 import 'ding_oeffnung.dart';
 import 'ding_painter.dart' show DingPainter, Freibad, Museum, Schule;
 import 'floor_painter.dart';
@@ -247,7 +248,7 @@ class StaticScene {
 
   /// Begehbares Dekor, flach im Boden gezeichnet. Der Ascheneimer gehört dazu:
   /// Er ist ein Suchort, aber kein Hindernis, und soll auch nicht so aussehen.
-  static const decorTypes = {'rug', 'bloodstain', 'papers', 'puddle', 'becken', 'party_ascheneimer'};
+  static const decorTypes = {'rug', 'bloodstain', 'papers', 'puddle', 'becken', Delfinbecken.typZu, 'party_ascheneimer'};
 
   /// [resolution] gilt für die Böden, [bogenAufloesung] für Wände und Möbel
   /// (0 lässt sie als Pictures, etwa für den Druck).
@@ -468,6 +469,7 @@ class StaticScene {
       if (spec.light) lightProps.add(p);
     }
     for (final b in becken) {
+      if (b.delfin != null) continue;
       final x = b.feld.right.round(), y = b.feld.center.dy.floor();
       final d = StaticDrawable(
         kind: StaticKind.prop,
