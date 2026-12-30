@@ -41,7 +41,8 @@ class _FotoblattState extends State<Fotoblatt> {
 
   void _finde() {
     if (_da) return;
-    Klang.instanz.spiele(nachtklang('fund'), laut: 0.8);
+    final fund = nachtklang('fund');
+    Klang.instanz.spiele(fund, laut: 0.8);
     setState(() => _da = true);
     widget.onFund?.call();
   }

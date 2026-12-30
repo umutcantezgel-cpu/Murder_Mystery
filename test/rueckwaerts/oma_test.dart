@@ -4,8 +4,12 @@ import 'package:mordakte/rueckwaerts/aufgabe.dart';
 import 'package:mordakte/rueckwaerts/aufgaben/foto.dart';
 import 'package:mordakte/rueckwaerts/aufgaben/telefon.dart';
 import 'package:mordakte/rueckwaerts/gespann.dart';
+import 'package:mordakte/rueckwaerts/klaenge.dart';
 import 'package:mordakte/rueckwaerts/werkstatt.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschNamen;
+
+import 'mitspieler.dart';
 
 /// Ein Gespräch, wie es im Vorrat steht.
 final gespraech = (
@@ -36,7 +40,7 @@ final gespraech = (
     wirt: gaeste.first,
   );
   // Beim Foto redet sie in Sätzen. Die versteht nur ein Mensch.
-  zweite.add(g.posten is FotoPosten ? _Fotomensch(g.posten as FotoPosten, saat) : baueKopf(g.posten, saat + 1));
+  zweite.add(g.posten is FotoPosten ? Fotomensch(g.posten as FotoPosten, saat) : baueKopf(g.posten, saat + 1));
   var t = 0.0;
   while (!a.fertig && t < hoechstens) {
     g.vergeht(1 / 60);
@@ -46,40 +50,9 @@ final gespraech = (
   return (zeit: t, laerm: laerm);
 }
 
-class _Fotomensch extends Kopf {
-  _Fotomensch(this.p, super.saat);
-  @override
-  final FotoPosten p;
-  double _wann = 2;
-  late final _reihe = [for (var i = 0; i < Foto.plaetze; i++) if (p.aufgabe.soll[i] >= 0) i];
-  int _bei = -1;
-
-  @override
-  void gerufen(String ruf) {
-    final a = p.aufgabe;
-    if (p.rolle == 0 && ruf == 'muster') p.funk.rufe(a.stuecke[a.soll[_reihe[_bei]]].muster.name);
-  }
-
-  @override
-  void denke(double dt) {
-    final a = p.aufgabe;
-    if (t < _wann || a.fertig) return;
-    _wann = t + 3;
-    if (p.rolle == 0) {
-      if (a.falsch == 0) return p.funk.rufe('stimmt');
-      _bei = _reihe.indexWhere((i) => a.ist[i] != a.soll[i]);
-      return p.tippe(_reihe[_bei]);
-    }
-    if (a.falsch == 0) return p.tippe(9);
-    if (p.gezeigt case final i? when a.ist[i] != a.soll[i]) {
-      p
-        ..tippe(a.ist.indexOf(a.soll[i]))
-        ..tippe(i);
-    }
-  }
-}
-
 void main() {
+  test('Hinter jedem Augenblick steckt ein Geräusch, das es gibt', () => expect(nachtKlaenge.values.toSet().difference(geraeuschNamen.keys.toSet()), isEmpty));
+
   for (final art in Art.values) {
     test('Oma und Oma schaffen es: ${art.name}', () {
       final zeilen = <String>[];

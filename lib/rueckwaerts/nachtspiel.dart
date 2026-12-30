@@ -96,7 +96,7 @@ class NachtspielState extends State<Nachtspiel> {
     super.dispose();
   }
 
-  void _klinge(String name, double laut) => Klang.instanz.spiele(nachtklang(name), laut: laut);
+  void _klang(String name, double laut) => Klang.instanz.spiele(nachtklang(name), laut: laut);
 
   void neu() {
     if (!mounted) return;
@@ -120,7 +120,7 @@ class NachtspielState extends State<Nachtspiel> {
       final vorher = s.geschafft;
       s.pruefe();
       if (!vorher && s.geschafft) {
-        _klinge('geschafft', 0.9);
+        _klang('geschafft', 0.9);
         if (t.allein) s.omaSagt('geschafft');
       }
     }
@@ -129,15 +129,15 @@ class NachtspielState extends State<Nachtspiel> {
       _nachhallUhr?.cancel();
       _nachhallUhr = Timer(nachhall, () {
         if (!mounted) return;
-        _klinge('ruhe', 0.6);
+        _klang('ruhe', 0.6);
         setState(() => _nachhall = null);
       });
     } else if (_zuletzt != Nachtphase.wach && t.phase == Nachtphase.wach) {
-      _klinge('wach', 0.9);
+      _klang('wach', 0.9);
     }
     _zuletzt = t.phase;
     if (t.phase == Nachtphase.spiel && schicht == null) {
-      final neue = schicht = Schicht(vorrat: widget.vorrat, tisch: widget.tisch, platz: widget.platz, looks: widget.looks, auftrag: auftrag, zieh: widget.zieh, winke: widget.winke, klang: _klinge);
+      final neue = schicht = Schicht(vorrat: widget.vorrat, tisch: widget.tisch, platz: widget.platz, looks: widget.looks, auftrag: auftrag, zieh: widget.zieh, winke: widget.winke, klang: _klang);
       if (t.allein) neue.omaSagt('los');
     }
   }
@@ -209,7 +209,7 @@ class NachtspielState extends State<Nachtspiel> {
         onPressed: fertig
             ? null
             : () {
-                _klinge('ruf', 0.6);
+                _klang('ruf', 0.6);
                 _zieh('bereit');
               },
       ),
