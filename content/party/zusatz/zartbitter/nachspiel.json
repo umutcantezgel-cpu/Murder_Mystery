@@ -1,0 +1,54 @@
+{
+  "format": "nachspiel/1",
+  "akte": "zartbitter",
+  "wahrheiten": [
+    {
+      "pfad": "valentin",
+      "art": "brief",
+      "datum": "Schokoladenschule Mandelbruck, am 6. Dezember 1909",
+      "titel": "Der freie Stuhl",
+      "zeilen": [
+        "Liebe Detektei! Unsere Schule hat jetzt elf Schüler und einen leeren Stuhl. Auf dem Schild daran steht: „Direktor Brückner“. Darunter steht: „Gurken erlaubt“. Ich habe das Schild selbst gemalt. Es sind also nicht alle Buchstaben gleich groß.",
+        "Valentin schreibt mir jede Woche aus dem Gefängnis. Es sind immer Aufgaben für den Unterricht. Letzte Woche stand da nur: „Mach Klumpen. Dann mach sie wieder weg.“ Wir haben drei Tage gebraucht. Jetzt kann es sogar der kleine Emil, und der ist erst zwölf.",
+        "Den Zettel haben wir gerahmt, beide Hälften, mit der Klebestelle in der Mitte. Bei uns gilt seitdem eine Regel. Wer ein halbes Blatt findet, sucht zuerst die andere Hälfte. Erst danach darf man traurig sein. Meistens braucht man es dann nicht mehr."
+      ],
+      "satz": "Ihr Finchen, zweites Lehrjahr. Anbei Pralinen mit Senf. Diese hier sind wirklich gut. Fast alle haben überlebt, sogar die Hühner."
+    },
+    {
+      "pfad": "rosalie",
+      "art": "brief",
+      "datum": "Weltausstellung Brüssel, im Mai 1910",
+      "titel": "Ganz unten am Rand",
+      "zeilen": [
+        "Geschätzte Detektei! Ich schreibe Ihnen aus Brüssel, und diesmal stimmt es. Der Zug fuhr wirklich hierher. Ich habe aus dem Fenster gesehen und die ganze Zeit gestaunt. In Wahrheit ist alles viel größer als in meinen Berichten. Es riecht auch anders.",
+        "Unsere Rose hat den ersten Preis bekommen. Auf dem Schild stand: „Entwurf: Rosalie Ambach“. Ein Herr wollte wissen, welche Maschine das gemalt hat. Ich habe gesagt: gar keine. Er wollte es nicht glauben. Da habe ich ihm den Fingerabdruck auf dem dritten Blatt gezeigt.",
+        "Ich habe Rosalie eine Postkarte geschickt, mit genau dieser Rose. Sie hat sie mir aus dem Gefängnis zurückgeschickt. Unten am Rand hatte sie etwas verbessert, winzig klein. Es war kein Blatt. Es war ihr Name. Man findet ihn nur, wenn man wirklich hinschaut."
+      ],
+      "satz": "Ihr Florentin Wunderlich. In Paris steige ich auf dem Rückweg um. Drücken Sie mir die Daumen, ich bin sehr aufgeregt."
+    },
+    {
+      "pfad": "kaspar",
+      "art": "meldung",
+      "datum": "Pförtnerhaus, Nachtbuch, 1. Mai 1909",
+      "titel": "Das neue Kesselhaus",
+      "zeilen": [
+        "Heute wurde das neue Kesselhaus eröffnet. Es hat sechs große Fenster, wie auf dem Plan. Am Nachmittag scheint die Sonne bis zum Kessel. Er glänzt jetzt den ganzen Tag, und ich glaube, er ist ein bisschen eitel geworden.",
+        "Gleich daneben steht der Stall. Trüffel ist am Vormittag eingezogen, mit eigenem Kissen und zwei Koffern voller Stroh. Danach hat das Schwein eine Stunde lang aus dem Fenster geschaut. Um vier wollte es wieder zurück zu den Kohlen. Wir haben eine Klappe in die Wand gesägt. Nun wohnt es überall.",
+        "Kaspar hat einen Brief geschickt. Darin lag Bindfaden, zwei Meter, für die Stalltür. Er schrieb dazu: „Man hätte mich fragen können. Ich hätte aber auch fragen können.“ Den Faden haben wir genommen. Die Tür hält. Den Brief habe ich dem Kessel vorgelesen."
+      ],
+      "satz": "Balduin Nachtigall, Nachtwache. Keine besonderen Vorkommnisse, außer Frühling. Druck gut, Schwein gut, Kakao steht auf dem Ofen."
+    },
+    {
+      "pfad": "eugenie",
+      "art": "brief",
+      "datum": "Prinz Schokoladen, am ersten Freitag im Februar 1909",
+      "titel": "Himmelreich und Schwester",
+      "zeilen": [
+        "Sehr geehrte Detektei! Der Notar war hier. Die Fabrik gehört jetzt siebenundneunzig Leuten, und jeder hat genau einen Anteil. Einer davon steht auf Eugenies Namen. Man hat lange darüber gestritten. Dann hat das Mädchen mit dem Kochlöffel gesagt: „Aber sie steht doch im Buch.“ Damit war es entschieden.",
+        "Eugenies Rezept ist auf der ersten Seite, noch vor allen anderen. Es ist Nougat. Sie hat es mit sieben Jahren erfunden, und ihr Bruder hat es ein Leben lang für sie aufgehoben. Ich habe es nachgemacht. Es ist besser als meines. Bitte sagen Sie das niemandem.",
+        "Freitags fahre ich zum Gefängnis. Drei Pfund sind dort nicht erlaubt, also bringe ich ein Stück. Eugenie bricht es genau in der Mitte durch, mit dem neuen Lineal. Dann essen wir und reden über das Wetter. Neulich haben wir über etwas anderes geredet. Es ging auch."
+      ],
+      "satz": "Philippa Prinz. Im Kassenbuch steht seit Januar kein Mäusefraß mehr. Dort steht jetzt: „Für mich.“"
+    }
+  ]
+}

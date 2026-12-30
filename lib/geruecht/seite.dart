@@ -22,6 +22,8 @@ import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../puppenhaus/knobel_seite.dart' show Sterne;
 import '../puppenhaus/tage.dart' show Nachtkalender;
+import '../stammrunde/melden.dart';
+import '../stammrunde/stand.dart' show Glanz;
 import '../stil/stil.dart';
 import 'kritzelei.dart';
 import 'teile.dart';
@@ -173,6 +175,13 @@ class GeruechtrundeTischState extends State<GeruechtrundeTisch> with Inhaltholer
       case Geruechtphase.ende:
         klang.spiele('erfolg', laut: 0.8);
         if (neben == null) meta.geruecht.merkeEnde(Nachtkalender.schreibe(Nachtkalender.heute));
+        final rang = t.rangfolge, zusammen = t.einGeraet || t.leute.length == 2;
+        insBuch(
+          [for (final m in rang) (m.id, m.name)],
+          sieger: zusammen ? const [] : spitze(rang, (m) => m.punkte).take(1),
+          geschafft: zusammen ? tischsterne(t.heil, math.max(1, t.haette)) > 0 : null,
+          glanz: {Glanz.feder: spitze(rang, (m) => m.gezeichnet), Glanz.auge: spitze(rang, (m) => m.geraten)},
+        );
     }
   }
 
@@ -641,6 +650,7 @@ class GeruechtrundeTischState extends State<GeruechtrundeTisch> with Inhaltholer
                 ),
               ),
           ],
+          pokalzeile,
           const SizedBox(height: MMass.s24),
           LayoutBuilder(
             builder: (context, box) {

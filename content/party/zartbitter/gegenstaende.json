@@ -1,0 +1,555 @@
+{
+  "settingId": "zartbitter",
+  "hinweis": "Gegenstände und Indizien. Lage = wo der Gegenstand während der Ermittlungsrunden ist; sie ist in allen Pfaden gleich (Regel K-1), außer bei dem versteckten blauen Rezeptbuch. Jede Spur nennt, in welchen Pfaden sie entsteht (entstehtWenn: immer oder pfade), was sie dort zeigt und was in den anderen Pfaden zu sehen ist (harmlos). Das Rezeptbuch ist nie ein Kartenmarker; seine vier möglichen Verstecke gibt es in allen Pfaden als gleiche Untersuchungsziele.",
+  "nebendelikte": [
+    {
+      "id": "nd_gurken",
+      "person": "valentin",
+      "text": "Der Schokoladenmeister mag keine Schokolade. In der Dose mit der Aufschrift „Politur“ liegen saure Gurken.",
+      "duText": "Du bist Schokoladenmeister und magst keine Schokolade. In deiner Dose mit der Aufschrift „Politur“ liegen saure Gurken."
+    },
+    {
+      "id": "nd_sprueche",
+      "person": "rosalie",
+      "text": "Steckt heimlich kleine Sprüche in die Pralinen. Auf einem steht: „Ihr Nachbar schnarcht. Heiraten Sie ihn trotzdem.“",
+      "duText": "Du steckst heimlich kleine Sprüche in die Pralinen. Auf einem steht: „Ihr Nachbar schnarcht. Heiraten Sie ihn trotzdem.“"
+    },
+    {
+      "id": "nd_schwein",
+      "person": "kaspar",
+      "text": "Versteckt hinter den Kohlen ein Schwein. Es heißt Trüffel und bekommt alle Pralinen, die schief geworden sind.",
+      "duText": "Du versteckst hinter den Kohlen ein Schwein. Es heißt Trüffel und bekommt alle Pralinen, die schief geworden sind."
+    },
+    {
+      "id": "nd_maeuse",
+      "person": "eugenie",
+      "text": "Nascht heimlich Nougat von der Konkurrenz. Im Kassenbuch steht das jeden Monat unter „Mäusefraß“.",
+      "duText": "Du naschst heimlich Nougat von der Konkurrenz. Im Kassenbuch steht das jeden Monat unter „Mäusefraß“."
+    },
+    {
+      "id": "nd_ohren",
+      "person": "finchen",
+      "text": "Hat die Formen verwechselt. Unter dem weißen Tuch im Kühlraum stehen sechzig Nikoläuse mit Hasenohren.",
+      "duText": "Du hast die Formen verwechselt. Unter dem weißen Tuch im Kühlraum stehen sechzig Nikoläuse mit Hasenohren."
+    },
+    {
+      "id": "nd_paris",
+      "person": "florentin",
+      "text": "War noch nie in Paris. Seine berühmten Reiseberichte schreibt er im Bahnhofscafé, zwei Straßen weiter.",
+      "duText": "Du warst noch nie in Paris. Deine berühmten Reiseberichte schreibst du im Bahnhofscafé, zwei Straßen weiter."
+    },
+    {
+      "id": "nd_dunkel",
+      "person": "balduin",
+      "text": "Der Nachtwächter fürchtet sich im Dunkeln. Darum singt er auf jeder Runde, und zwar alle Strophen.",
+      "duText": "Du bist Nachtwächter und fürchtest dich im Dunkeln. Darum singst du auf jeder Runde, und zwar alle Strophen."
+    },
+    {
+      "id": "nd_bart",
+      "person": "philippa",
+      "text": "Kauft jeden Freitag heimlich Himmelreich-Schokolade, mit einem falschen Bart im Gesicht.",
+      "duText": "Du kaufst jeden Freitag heimlich Himmelreich-Schokolade, mit einem falschen Bart im Gesicht."
+    }
+  ],
+  "gegenstaende": [
+    {
+      "id": "grosser_kessel",
+      "name": "Hahn vom großen Kessel",
+      "beschreibung": "Ein Rad aus Eisen an der Wand, gleich neben der Tür. Wer daran dreht, lässt die Schokolade laufen, und oben bimmelt eine kleine Glocke.",
+      "lage": {
+        "einrichtung": "schokohahn",
+        "ort": "am_grossen_kessel",
+        "stelle": "im Gießsaal, gleich neben der Tür"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_kessel_boden",
+          "stelle": "Boden unter dem Hahn",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Hebt man die Schokolade vorsichtig ab, sind darunter Fußspuren. Jemand ging hinein und wieder hinaus und drehte erst dann den Hahn auf. Darum war der Boden so glatt.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        },
+        {
+          "id": "spur_kessel_kaspar",
+          "stelle": "hinter dem Rad",
+          "entstehtWenn": {
+            "pfade": [
+              "kaspar"
+            ]
+          },
+          "zeigt": "Hinter dem Rad liegt ein Messingknopf mit einer kleinen Flamme. An Kaspars Weste fehlt genau so einer.",
+          "harmlos": "Hinter dem Rad liegt eine Haselnuss. Sie sieht aus, als hätte sie alles gesehen.",
+          "rolle": {
+            "kaspar": "schluesselbeweis"
+          }
+        },
+        {
+          "id": "spur_kessel_valentin",
+          "stelle": "Speichen des Rades",
+          "entstehtWenn": {
+            "pfade": [
+              "valentin"
+            ]
+          },
+          "zeigt": "Zwischen den Speichen steckt eine abgebrochene Ecke aus Stahl. An Valentins Spachtel fehlt genau diese Ecke.",
+          "harmlos": "Zwischen den Speichen hängt ein Bindfaden. Kaspar hält damit die halbe Fabrik zusammen.",
+          "rolle": {
+            "valentin": "schluesselbeweis"
+          }
+        },
+        {
+          "id": "spur_kessel_eugenie",
+          "stelle": "Spalt unter dem Rad",
+          "entstehtWenn": {
+            "pfade": [
+              "eugenie"
+            ]
+          },
+          "zeigt": "Im Spalt klemmt ein Holzsplitter mit den Zahlen zwölf und dreizehn. Eugenies Lineal hört seit heute Abend bei elf auf.",
+          "harmlos": "Im Spalt klemmt ein Zettel: „Bitte nicht ablecken!“ Er ist angeleckt.",
+          "rolle": {
+            "eugenie": "schluesselbeweis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "malschuerze",
+      "name": "Rosalies Malschürze",
+      "beschreibung": "Eine lange Schürze mit Klecksen in allen Farben. Rosalie trägt sie den ganzen Abend.",
+      "lage": {
+        "traeger": "rosalie",
+        "stelle": "über Rosalies Kleid"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_schuerze_braun",
+          "stelle": "Saum",
+          "entstehtWenn": {
+            "pfade": [
+              "rosalie"
+            ]
+          },
+          "zeigt": "Im Saum klebt dunkle Schokolade, frisch und noch weich. Rosalie malt mit allen Farben, nur nie mit Braun. So floss die Schokolade heute nur im Gießsaal.",
+          "harmlos": "Im Saum klebt das Blatt einer Zuckerrose. Es ist so dünn, dass man hindurchsehen kann.",
+          "rolle": {
+            "rosalie": "schluesselbeweis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "politurdose",
+      "name": "Dose mit der Aufschrift „Politur“",
+      "beschreibung": "Eine runde Blechdose im Schrank mit den Putzmitteln. Sie steht als einzige in Griffhöhe.",
+      "lage": {
+        "einrichtung": "putzbord",
+        "ort": "am_putzbord",
+        "stelle": "im Marmorsaal"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_dose_gurken",
+          "stelle": "unter dem Deckel",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "In der Dose liegen elf saure Gurken im eigenen Saft. Darauf angesprochen gibt Valentin zu: Er mag keine Schokolade, schon seit seiner Lehrzeit nicht mehr.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_gurken",
+          "widerlegt": [
+            "luege_valentin_dose"
+          ]
+        },
+        {
+          "id": "spur_dose_zettel",
+          "stelle": "unter den Gurken",
+          "entstehtWenn": {
+            "pfade": [
+              "valentin"
+            ]
+          },
+          "zeigt": "Unter den Gurken steckt ein Zettel des Fabrikanten: „Valentin wird ab Januar nicht mehr gebraucht“. Dahinter ist das Papier abgerissen.",
+          "harmlos": "Unter den Gurken steckt ein Rezept. Es ist für noch mehr Gurken.",
+          "rolle": {
+            "valentin": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blechkasten",
+      "name": "Rosalies Blechkasten",
+      "beschreibung": "Ein flacher Kasten mit einem kleinen Schloss. Obendrauf sitzt ein Igel aus Marzipan und schaut streng.",
+      "lage": {
+        "einrichtung": "blechkastenbord",
+        "ort": "am_blechkasten",
+        "stelle": "in der Malstube"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_kasten_sprueche",
+          "stelle": "im Kasten",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Im Kasten liegen zweihundert winzige Papierrollen. Auf der obersten steht: „Seien Sie tapfer. Das war die letzte.“ Darauf angesprochen gibt Rosalie zu: Sie steckt die Sprüche heimlich in die Pralinen.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_sprueche",
+          "widerlegt": [
+            "luege_rosalie_kasten"
+          ]
+        },
+        {
+          "id": "spur_kasten_schein",
+          "stelle": "Innenseite des Deckels",
+          "entstehtWenn": {
+            "pfade": [
+              "rosalie"
+            ]
+          },
+          "zeigt": "Im Deckel klemmt ein Bestellschein für eine Malmaschine aus Chicago: „Malt tausend Rosen in der Stunde“. Dahinter ist das Papier abgerissen.",
+          "harmlos": "Im Deckel klemmt der Brief einer Kundin. Sie hat ihren Nachbarn wirklich geheiratet.",
+          "rolle": {
+            "rosalie": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bretterwand",
+      "name": "Bretterwand hinter den Kohlen",
+      "beschreibung": "Eine schiefe Wand aus alten Brettern. Dahinter schnauft etwas, und es klingt gemütlich.",
+      "lage": {
+        "einrichtung": "bretterwand",
+        "ort": "an_der_bretterwand",
+        "stelle": "im Kesselhaus"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_wand_schwein",
+          "stelle": "hinter den Brettern",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Hinter den Brettern liegt ein Schwein auf einem Kissen und kaut eine schiefe Praline. Darauf angesprochen gibt Kaspar zu: Es heißt Trüffel und wohnt seit dem Sommer hier.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_schwein",
+          "widerlegt": [
+            "luege_kaspar_grunzen"
+          ]
+        },
+        {
+          "id": "spur_wand_plan",
+          "stelle": "Nagel an der Wand",
+          "entstehtWenn": {
+            "pfade": [
+              "kaspar"
+            ]
+          },
+          "zeigt": "An einem Nagel hängt ein Bauplan. Auf dem Kesselhaus steht in der Schrift des Fabrikanten: „Abreißen“. Der Rest der Zeile ist angefressen.",
+          "harmlos": "An einem Nagel hängt eine Medaille aus Pappe. Darauf steht: „Schönstes Schwein der Stadt“.",
+          "rolle": {
+            "kaspar": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kassenbuch",
+      "name": "Kassenbuch auf Eugenies Schreibtisch",
+      "beschreibung": "Das Kassenbuch für dieses Jahr. Es liegt so gerade, dass man den Tisch danach ausrichten könnte.",
+      "lage": {
+        "einrichtung": "kontortisch",
+        "ort": "am_schreibtisch",
+        "stelle": "im Kontor"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_buch_maeuse",
+          "stelle": "Spalte mit dem Mäusefraß",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Beim Mäusefraß steht jeden Monat dieselbe Summe, und auf der Seite klebt ein Krümel Nougat. Darauf angesprochen gibt Eugenie zu: Die Mäuse, das ist sie.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_maeuse",
+          "widerlegt": [
+            "luege_eugenie_maeuse"
+          ]
+        },
+        {
+          "id": "spur_buch_brief",
+          "stelle": "zwischen den Seiten",
+          "entstehtWenn": {
+            "pfade": [
+              "eugenie"
+            ]
+          },
+          "zeigt": "Zwischen den Seiten steckt ein Briefentwurf des Fabrikanten an den Notar: „Leider hat meine Schwester keinen Anteil“. Dahinter ist das Papier abgerissen.",
+          "harmlos": "Zwischen den Seiten steckt ein altes Foto von zwei Kindern mit Schokolade im Gesicht. Hinten steht: „Eugenie und ich“.",
+          "rolle": {
+            "eugenie": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "marzipanschloss",
+      "name": "Schloss aus Marzipan",
+      "beschreibung": "Ein Schloss mit neun Türmen, Zugbrücke und einem Burggraben aus Sirup. Ein Turm steht ein wenig schief.",
+      "lage": {
+        "einrichtung": "marzipanschloss",
+        "ort": "am_marzipanschloss",
+        "stelle": "in der Malstube"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_schloss_buch",
+          "stelle": "der schiefe Turm",
+          "entstehtWenn": {
+            "pfade": [
+              "rosalie"
+            ]
+          },
+          "zeigt": "Unter dem schiefen Turm ist ein Loch. Darin steckt das blaue Rezeptbuch, sauber in Pergament gewickelt.",
+          "harmlos": "Unter dem schiefen Turm wohnt eine Prinzessin aus Zucker. Sie hat Rosalies Frisur.",
+          "rolle": {
+            "rosalie": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rohrkiste",
+      "name": "Kiste mit den Ofenrohren",
+      "beschreibung": "Eine Kiste voller alter Rohre. Wer sie nur leicht anstößt, weckt die ganze Fabrik.",
+      "lage": {
+        "einrichtung": "rohrkiste",
+        "ort": "an_der_rohrkiste",
+        "stelle": "im Kakaolager"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_rohr_buch",
+          "stelle": "das dickste Rohr",
+          "entstehtWenn": {
+            "pfade": [
+              "kaspar"
+            ]
+          },
+          "zeigt": "Im dicksten Rohr steckt das blaue Rezeptbuch. Jemand hat es in einen Putzlappen gewickelt.",
+          "harmlos": "Im dicksten Rohr steckt eine halbe Möhre. Jemand hebt sie für jemanden auf.",
+          "rolle": {
+            "kaspar": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kakaosack",
+      "name": "Kakaosack mit der Nummer sieben",
+      "beschreibung": "Ein Sack aus Übersee, so groß wie ein Schulkind. Oben ist er mit einer Schleife zugebunden.",
+      "lage": {
+        "einrichtung": "kakaosaecke",
+        "ort": "an_den_saecken",
+        "stelle": "im Kakaolager"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_sack_buch",
+          "stelle": "tief unten",
+          "entstehtWenn": {
+            "pfade": [
+              "valentin"
+            ]
+          },
+          "zeigt": "Tief unten zwischen den Kakaobohnen liegt das blaue Rezeptbuch.",
+          "harmlos": "Tief unten liegt eine einzelne Kaffeebohne. Sie tut so, als wäre nichts.",
+          "rolle": {
+            "valentin": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kassenbuchregal",
+      "name": "Regal mit den Kassenbüchern",
+      "beschreibung": "Dreiundvierzig blaue Bücher in einer Reihe, eines für jedes Jahr. Eines ist viel kleiner als die anderen.",
+      "lage": {
+        "einrichtung": "buecherregal",
+        "ort": "an_den_kassenbuechern",
+        "stelle": "im Kontor"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_regal_buch",
+          "stelle": "das kleinste Buch",
+          "entstehtWenn": {
+            "pfade": [
+              "eugenie"
+            ]
+          },
+          "zeigt": "Das kleinste blaue Buch ist gar kein Kassenbuch. Es ist das Rezeptbuch des Fabrikanten.",
+          "harmlos": "Das kleinste blaue Buch ist Eugenies Kassenbuch aus der Schulzeit. Sie bekam zehn Pfennige und gab neun für Nougat aus.",
+          "rolle": {
+            "eugenie": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rezeptbuch",
+      "name": "Das blaue Rezeptbuch",
+      "beschreibung": "Ein kleines blaues Buch mit goldenem Rand. Der Fabrikant trug es immer in der Westentasche. Seit dem Nebel ist es verschwunden.",
+      "lage": {
+        "versteckt": true
+      },
+      "sichtbar": false,
+      "versteckJePfad": {
+        "rosalie": {
+          "einrichtung": "marzipanschloss",
+          "ort": "am_marzipanschloss",
+          "stelle": "im Schloss aus Marzipan in der Malstube"
+        },
+        "kaspar": {
+          "einrichtung": "rohrkiste",
+          "ort": "an_der_rohrkiste",
+          "stelle": "in der Kiste mit den Ofenrohren im Kakaolager"
+        },
+        "valentin": {
+          "einrichtung": "kakaosaecke",
+          "ort": "an_den_saecken",
+          "stelle": "in einem Kakaosack im Kakaolager"
+        },
+        "eugenie": {
+          "einrichtung": "buecherregal",
+          "ort": "an_den_kassenbuechern",
+          "stelle": "zwischen den Kassenbüchern im Kontor"
+        }
+      }
+    },
+    {
+      "id": "goldloeffel",
+      "name": "Goldener Löffel",
+      "beschreibung": "Der Preis der großen Weltausstellung, so lang wie ein Unterarm. Er ist schwerer, als er aussieht.",
+      "lage": {
+        "einrichtung": "loeffelbrett",
+        "ort": "an_den_loeffeln",
+        "stelle": "im Gießsaal, zwischen den Rührlöffeln"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_loeffel_stiel",
+          "stelle": "Stiel",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Der Goldene Löffel ist blank geputzt und hängt ordentlich zwischen den Holzlöffeln. Er gehört aber über den Kamin im Probiersaal, und dort kam heute jeder vorbei.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "toruhr",
+      "name": "Uhrwerk am Fabriktor",
+      "beschreibung": "Ein Uhrwerk, so groß wie ein Wagenrad. Abends wird es aufgezogen, und dann öffnet es das Tor erst um sechs.",
+      "lage": {
+        "einrichtung": "fabriktor",
+        "ort": "am_tor",
+        "stelle": "am Fabriktor"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_tor_schnee",
+          "stelle": "Mauer neben dem Tor",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Das Uhrwerk läuft seit neun Uhr ohne Pause. Oben auf der Mauer liegt der Schnee ganz glatt, dort kletterte niemand. Der Täter ist einer von uns.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "postkarte_rosalie",
+      "name": "Rosalies Postkarte",
+      "beschreibung": "Eine Postkarte von der großen Ausstellung in Brüssel. Darauf ist eine Praline mit einer Rose.",
+      "lage": {
+        "traeger": "rosalie",
+        "stelle": "in Rosalies Schürzentasche"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_postkarte",
+          "stelle": "Rückseite",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Auf der Rückseite steht: „Erster Preis. Entwurf: Ferdinand Himmelreich.“ Daneben steht in Rosalies Schrift: „Meine!“ Der Strich darunter geht durch das ganze Papier.",
+          "rolle": {
+            "alle": "motiv"
+          },
+          "belastet": [
+            "rosalie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schachteldeckel_eugenie",
+      "name": "Eugenies Schachteldeckel",
+      "beschreibung": "Der Deckel einer Pralinenschachtel, klein zusammengefaltet. Er war einmal sehr schön.",
+      "lage": {
+        "traeger": "eugenie",
+        "stelle": "in Eugenies Ärmelschoner"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_deckel",
+          "stelle": "goldene Schrift",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Auf dem Deckel steht: „Himmelreich und Sohn“. Das Wort „Sohn“ ist durchgestrichen, mit dem Lineal. Darüber steht siebenmal „Schwester“, und jedes Mal größer.",
+          "rolle": {
+            "alle": "motiv"
+          },
+          "belastet": [
+            "eugenie"
+          ]
+        }
+      ]
+    }
+  ]
+}

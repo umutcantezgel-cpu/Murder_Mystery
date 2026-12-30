@@ -1,0 +1,285 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 3, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_eugenie_3_1",
+      "rolle": "eugenie",
+      "runde": 3,
+      "nr": 1,
+      "partner": "finchen",
+      "thema": "Nur ein Deckel",
+      "ziel": "Ich will wissen, ob jemand über die Schachteln redet.",
+      "preisgabe": [
+        "luege:luege_eugenie_sohn"
+      ],
+      "text": "Was auf der Schachtel steht, ist mir gleich. Die Hauptsache ist, dass die Summe stimmt. Wer behauptet etwas anderes?"
+    },
+    {
+      "id": "g_eugenie_3_2",
+      "rolle": "eugenie",
+      "runde": 3,
+      "nr": 2,
+      "partner": "philippa",
+      "thema": "Wand an Wand",
+      "ziel": "Ich will wissen, was die andere Person dem Kommissar erzählt.",
+      "preisgabe": [],
+      "text": "In der Schule hast du neben mir gesessen, und heute Abend auch wieder, nur mit einer Wand dazwischen. Was hast du über mich erzählt?"
+    },
+    {
+      "id": "g_eugenie_3_3",
+      "rolle": "eugenie",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Unter dem Strich",
+      "ziel": "Ich will wissen, ob der Kommissar sich entschieden hat.",
+      "preisgabe": [],
+      "text": "Unter jeder Rechnung steht am Ende ein Strich, und darunter eine Zahl. Bei Ihnen steht dort gleich ein Name. Haben Sie nachgerechnet?"
+    },
+    {
+      "id": "g_kaspar_3_1",
+      "rolle": "kaspar",
+      "runde": 3,
+      "nr": 1,
+      "partner": "florentin",
+      "thema": "Kein Wort von Bauen",
+      "ziel": "Ich will wissen, wer über den Umbau redet.",
+      "preisgabe": [
+        "luege:luege_kaspar_plan"
+      ],
+      "text": "Von einem Umbau weiß ich nichts. Hier steht alles gut, und was wackelt, das binde ich fest. Wer hat davon angefangen?"
+    },
+    {
+      "id": "g_kaspar_3_2",
+      "rolle": "kaspar",
+      "runde": 3,
+      "nr": 2,
+      "partner": "finchen",
+      "thema": "Als es bimmelte",
+      "ziel": "Ich will wissen, wo die andere Person beim Bimmeln war.",
+      "preisgabe": [],
+      "text": "Sechs Minuten nach dem Anfang vom Nebel hat am großen Kessel die Glocke gebimmelt. Das hört man bis zu deinem Herd. Was hast du da gerade gemacht?"
+    },
+    {
+      "id": "g_kaspar_3_3",
+      "rolle": "kaspar",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Druck ablassen",
+      "ziel": "Ich will wissen, wie viele noch verdächtig sind.",
+      "preisgabe": [],
+      "text": "Wenn zu viel Druck da ist, muss man langsam drehen und nicht auf einmal. Das gilt für Kessel und für Leute. Wie viele haben Sie noch auf dem Zettel?"
+    },
+    {
+      "id": "g_valentin_3_1",
+      "rolle": "valentin",
+      "runde": 3,
+      "nr": 1,
+      "partner": "balduin",
+      "thema": "Im neuen Jahr",
+      "ziel": "Ich will wissen, was man über den Januar erzählt.",
+      "preisgabe": [
+        "luege:luege_valentin_januar"
+      ],
+      "text": "Auf den Januar freue ich mich. Da ist es ruhig, und die Schokolade gelingt besser. Hast du etwas anderes gehört?"
+    },
+    {
+      "id": "g_valentin_3_2",
+      "rolle": "valentin",
+      "runde": 3,
+      "nr": 2,
+      "partner": "eugenie",
+      "thema": "Alles steht gerade",
+      "ziel": "Ich will wissen, was die andere Person nach dem Nebel tat.",
+      "preisgabe": [],
+      "text": "Nach so einem Schreck räumt jeder erst einmal auf. Ich habe Säcke getragen, obwohl sie niemand brauchte. Was hast du gemacht?"
+    },
+    {
+      "id": "g_valentin_3_3",
+      "rolle": "valentin",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Noch einmal umrühren",
+      "ziel": "Ich will wissen, ob der Kommissar jemanden im Blick hat.",
+      "preisgabe": [],
+      "text": "Wer zu früh aus der Form nimmt, hat am Ende einen Nikolaus ohne Kopf. Lassen Sie sich Zeit. Wen haben Sie im Blick?"
+    },
+    {
+      "id": "g_rosalie_3_1",
+      "rolle": "rosalie",
+      "runde": 3,
+      "nr": 1,
+      "partner": "valentin",
+      "thema": "Eine Rose in Brüssel",
+      "ziel": "Ich will wissen, was man über den Preis erzählt.",
+      "preisgabe": [
+        "luege:luege_rosalie_entwurf"
+      ],
+      "text": "Wer die Rose entworfen hat, ist doch gleich. Hauptsache, sie hat den Leuten gefallen. Was hast du darüber gehört?"
+    },
+    {
+      "id": "g_rosalie_3_2",
+      "rolle": "rosalie",
+      "runde": 3,
+      "nr": 2,
+      "partner": "balduin",
+      "thema": "Um sechs geht das Tor auf",
+      "ziel": "Ich will wissen, wie die andere Person das Ende erwartet.",
+      "preisgabe": [],
+      "text": "Um sechs öffnet dein Tor, und dann geht einer von uns nicht nach Hause. Machst du es trotzdem auf wie immer? Oder kann man das langsamer machen?"
+    },
+    {
+      "id": "g_rosalie_3_3",
+      "rolle": "rosalie",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Genau hinsehen",
+      "ziel": "Ich will wissen, wohin der Kommissar schaut.",
+      "preisgabe": [],
+      "text": "Sie sehen seit einer Stunde auf meine Schürze. Jeder Fleck darauf war einmal eine Blume. Soll ich Ihnen sagen, welche?"
+    },
+    {
+      "id": "g_philippa_3_1",
+      "rolle": "philippa",
+      "runde": 3,
+      "nr": 1,
+      "partner": "florentin",
+      "thema": "Schon gerade",
+      "ziel": "Ich will wissen, was die andere Person davon hält.",
+      "preisgabe": [
+        "beobachtung:b_philippa_danach"
+      ],
+      "text": "Nach dem Nebel hat Eugenie ihre Kassenbücher neu aufgestellt. Dabei standen sie schon vorher auf den Millimeter genau. Räumst du auf, was schon aufgeräumt ist?"
+    },
+    {
+      "id": "g_philippa_3_2",
+      "rolle": "philippa",
+      "runde": 3,
+      "nr": 2,
+      "partner": "valentin",
+      "thema": "Ein Angebot",
+      "ziel": "Ich will wissen, wie es der anderen Person geht.",
+      "preisgabe": [],
+      "text": "Ein Wort von dir, und du fängst am Montag bei mir an. Das sage ich seit zehn Jahren, und du lächelst seit zehn Jahren. Würdest du heute auch lächeln?"
+    },
+    {
+      "id": "g_philippa_3_3",
+      "rolle": "philippa",
+      "runde": 3,
+      "nr": 3,
+      "partner": "kaspar",
+      "thema": "Wem gehört das alles",
+      "ziel": "Ich will wissen, was aus der Fabrik wird.",
+      "preisgabe": [],
+      "text": "Eine Fabrik ohne Fabrikant ist wie eine Praline ohne Füllung. Man merkt es erst, wenn man hineinbeißt. Wer soll es denn jetzt machen?"
+    },
+    {
+      "id": "g_finchen_3_1",
+      "rolle": "finchen",
+      "runde": 3,
+      "nr": 1,
+      "partner": "philippa",
+      "thema": "„Interessant“",
+      "ziel": "Ich will wissen, wem die andere Person vertraut.",
+      "preisgabe": [],
+      "text": "Zu jeder meiner Pralinen hat er gesagt: „Interessant.“ Nie „scheußlich“, nicht einmal bei Fichtennadel. Kennst du noch jemanden, der so nett lügt?"
+    },
+    {
+      "id": "g_finchen_3_2",
+      "rolle": "finchen",
+      "runde": 3,
+      "nr": 2,
+      "partner": "rosalie",
+      "thema": "Du malst gar nicht",
+      "ziel": "Ich will prüfen, ob die andere Person die Wahrheit sagt.",
+      "preisgabe": [],
+      "text": "Du malst sonst auf alles eine Rose, sogar auf mein Butterbrot. Heute hast du den Pinsel noch nicht angefasst. Woran denkst du?"
+    },
+    {
+      "id": "g_finchen_3_3",
+      "rolle": "finchen",
+      "runde": 3,
+      "nr": 3,
+      "partner": "florentin",
+      "thema": "Bitte nicht du",
+      "ziel": "Ich will wissen, wen die andere Person im Verdacht hat.",
+      "preisgabe": [],
+      "text": "Gleich fällt ein Name, und ich mag hier wirklich jeden. Sogar den Igel. Hast du schon einen im Kopf?"
+    },
+    {
+      "id": "g_florentin_3_1",
+      "rolle": "florentin",
+      "runde": 3,
+      "nr": 1,
+      "partner": "balduin",
+      "thema": "Ein Turm um Mitternacht",
+      "ziel": "Ich will wissen, wo die anderen nach dem Nebel waren.",
+      "preisgabe": [
+        "beobachtung:b_florentin_danach"
+      ],
+      "text": "Nach dem Nebel hat Rosalie ihrem Marzipanschloss noch einen Turm aufgesetzt. Aus der Malstube kam sie erst, als alle den Fabrikanten suchten. Und wo waren die anderen?"
+    },
+    {
+      "id": "g_florentin_3_2",
+      "rolle": "florentin",
+      "runde": 3,
+      "nr": 2,
+      "partner": "rosalie",
+      "thema": "Ohne Sprachrohr",
+      "ziel": "Ich will wissen, ob die andere Person mir noch vertraut.",
+      "preisgabe": [],
+      "text": "Durch das Rohr sagst du mir immer alles, und wenn ich vor dir stehe, nichts. Soll ich wieder hinübergehen? Oder reden wir einmal so?"
+    },
+    {
+      "id": "g_florentin_3_3",
+      "rolle": "florentin",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Die letzte Station",
+      "ziel": "Ich will wissen, ob der Kommissar noch Fragen hat.",
+      "preisgabe": [],
+      "text": "Auf jeder Reise kommt der Punkt, an dem man die Karte weglegt und einfach geht. Haben Sie Ihre schon weggelegt?"
+    },
+    {
+      "id": "g_balduin_3_1",
+      "rolle": "balduin",
+      "runde": 3,
+      "nr": 1,
+      "partner": "finchen",
+      "thema": "Zwei Säcke",
+      "ziel": "Ich will wissen, wer nach dem Nebel wo war.",
+      "preisgabe": [
+        "beobachtung:b_balduin_danach"
+      ],
+      "text": "Nach dem Nebel haben Kaspar und Valentin Säcke ins Kakaolager getragen. Zwei Säcke, und beide blieben länger, als man dafür braucht. Hast du sie herauskommen sehen?"
+    },
+    {
+      "id": "g_balduin_3_2",
+      "rolle": "balduin",
+      "runde": 3,
+      "nr": 2,
+      "partner": "eugenie",
+      "thema": "Alle Schlüssel",
+      "ziel": "Ich will wissen, wie die andere Person morgen weitermacht.",
+      "preisgabe": [],
+      "text": "An meinem Bund hängt noch sein Schlüssel, der kleine für den Gießsaal. Ich weiß nicht, wem ich den geben soll. Möchtest du ihn?"
+    },
+    {
+      "id": "g_balduin_3_3",
+      "rolle": "balduin",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Bevor es hell wird",
+      "ziel": "Ich will wissen, ob der Kommissar das Wachbuch sehen will.",
+      "preisgabe": [],
+      "text": "In meinem Wachbuch steht jede Minute dieses Abends. Wo „gesungen“ steht, blättern Sie bitte schnell weiter. Wollen Sie es sehen, bevor Sie jemanden anklagen?"
+    }
+  ]
+}

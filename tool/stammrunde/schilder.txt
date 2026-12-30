@@ -1,0 +1,15 @@
+# kennung | Titel deutsch | Titel englisch | wofür deutsch | wofür englisch
+spuernase | Spürnase vom Dienst | Bloodhound on Duty | Findet am häufigsten heraus, wer lügt. | Most often finds out who is lying.
+unschuld | Unschuldsmiene | Butter Wouldn't Melt | Kommt am häufigsten mit einer Lüge davon. | Most often gets away with a fib.
+pech | Der übliche Verdacht | The Usual Suspect | Wird am häufigsten zu Unrecht beschuldigt. | Most often wrongly accused.
+auge | Adlerauge | Eagle Eye | Erkennt am häufigsten, was andere übersehen. | Most often spots what others miss.
+zunge | Silberzunge | Silver Tongue | Beschreibt so, dass es alle vor sich sehen. | Describes things so that everyone can see them.
+feder | Goldener Stift | Golden Pencil | Zeichnet so, dass man es erkennt. | Draws so that you can tell what it is.
+geheim | Stilles Wasser | Still Waters | Weiß es längst und verrät sich nicht. | Has known all along and gives nothing away.
+buehne | Rampenlicht | Limelight | Gewinnt die meisten Nummern im bunten Abend. | Wins the most acts in the variety show.
+beliebt | Stadtgespräch | Talk of the Town | Ist gemeint, wenn es heißt: Wer von uns? | Is the one we mean when we ask: which one of us?
+flink | Schnelldenker am Platz | Quickest Thinker in Town | Ist beim Knobeln am häufigsten zuerst fertig. | Is most often first to crack the puzzle.
+sauber | Ohne Netz und Hilfe | No Net, No Hints | Löst am häufigsten ganz ohne Hinweis. | Most often solves things without a single hint.
+treu | Stammplatz | Regular Seat | War bei den meisten Spielen dabei. | Has been there for the most games.
+wacht | Pokalwache | Keeper of the Cup | Hat den Pokal am längsten hintereinander verteidigt. | Has defended the cup for the longest run.
+reise | Überall dabei | In on Everything | Hat die meisten verschiedenen Spiele gespielt. | Has played the most different games.

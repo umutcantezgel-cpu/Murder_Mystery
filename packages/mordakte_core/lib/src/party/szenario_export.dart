@@ -49,6 +49,7 @@ Map<String, dynamic> partySzenarioJson(Kanon kanon, Map<String, dynamic> vorlage
     'weather': welt?['wetter'] ?? darstellung['wetter'] ?? 'none',
     'lightning': darstellung['blitze'] ?? false,
     'backdrop': welt?['kulisse'] ?? 'none',
+    if (welt?['kutschen'] == true) 'kutschen': true,
     'dayAmbient': darstellung['tagLicht'] ?? 0.62,
     'nightAmbient': darstellung['nachtLicht'] ?? 0.06,
   };

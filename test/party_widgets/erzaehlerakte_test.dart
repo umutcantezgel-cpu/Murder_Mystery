@@ -104,7 +104,7 @@ void main() {
     }
     expect(partyDaten.erzaehlerakte, isNull, reason: 'Ohne Eintrag in akten.json');
     expect(rundgangDaten.erzaehlerakte, isNull, reason: 'Ohne Datei');
-    for (final fall in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
+    for (final fall in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter']) {
       expect(akteDaten(fall).erzaehlerakte, isNull, reason: fall);
     }
   });

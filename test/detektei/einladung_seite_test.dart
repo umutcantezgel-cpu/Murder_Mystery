@@ -62,7 +62,7 @@ void main() {
   testWidgets('In jeder Akte passt die volle Karte, auf Deutsch und Englisch', (t) async {
     await t.runAsync(_schriften);
     final akten = (await t.runAsync(AktenKatalog.laden))!;
-    expect(akten, hasLength(8));
+    expect(akten, hasLength(9));
     for (final akte in akten) {
       final z = Gastgeberzettel.ausJson(jsonDecode(File('content/party/zusatz/${akte.id}/gastgeber.json').readAsStringSync()) as Map<String, Object?>);
       final tafel = (jsonDecode(File('content/sprachen/en/${akte.id}.json').readAsStringSync()) as Map)['texte'] as Map;

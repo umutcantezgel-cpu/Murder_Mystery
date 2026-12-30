@@ -1,0 +1,79 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "wahl",
+  "hinweis": "Gruppenwahl der vier Kernrollen, mit Sabotage.",
+  "eintraege": [
+    {
+      "id": "gw_eugenie_1",
+      "a": "Ich gestehe dem Kommissar, dass eine Spalte in meinem Kassenbuch nicht ganz stimmt. Welche, sage ich noch nicht.",
+      "b": "Ich schweige und lege das Lineal auf das Kassenbuch. Genau in die Mitte.",
+      "sabotage": "Ich halte mich zurück und erkläre lieber, wie man eine Quittung richtig faltet. Es gibt drei Arten."
+    },
+    {
+      "id": "gw_eugenie_2",
+      "a": "Ich sage dem Kommissar, dass Rosalie die Tür zum Gießsaal als Erste geöffnet hat. Damit bringe ich sie in eine schwierige Lage.",
+      "b": "Rosalie hat mir ein Lineal auf eine Praline gemalt, und es stimmte auf den Millimeter. Ich halte zu ihr und sage nichts.",
+      "sabotage": "Ich lese dem Kommissar lieber die Einnahmen vom Oktober vor. Alle, auch die Pfennige."
+    },
+    {
+      "id": "gw_eugenie_3",
+      "a": "Ich sage offen: Die Mäuse, das bin ich. Es war Nougat, und er war von Prinz.",
+      "b": "Ich halte dicht. Vierzig Jahre lang war ich streng, da fange ich heute nicht mit Naschen an.",
+      "sabotage": "Ich halte mich zurück und prüfe lieber, ob die Stühle in einer Reihe stehen. Zweimal."
+    },
+    {
+      "id": "gw_kaspar_1",
+      "a": "Ich deute dem Kommissar an, dass ein Kessel keine Pralinen frisst. Mehr bringe ich nicht heraus.",
+      "b": "Ich schweige und huste jedes Mal, wenn es hinter den Kohlen grunzt.",
+      "sabotage": "Ich halte mich zurück und stelle dem Kommissar lieber jedes Ventil einzeln vor. Mit Namen."
+    },
+    {
+      "id": "gw_kaspar_2",
+      "a": "Ich sage dem Kommissar, dass Balduin am Zeiger sehen konnte, ob ich drehe. Damit bringe ich ihn in eine schwierige Lage.",
+      "b": "Balduin trinkt jede Nacht einen Kakao mit mir und fragt nie, wer da schnarcht. Ich halte zu ihm und sage nichts.",
+      "sabotage": "Ich binde lieber noch einmal alle Tischbeine fest. Der Bindfaden reicht für zwei Tische."
+    },
+    {
+      "id": "gw_kaspar_3",
+      "a": "Ich gebe zu: Es ist ein Schwein. Es heißt Trüffel, und bitte erschrecken Sie es nicht.",
+      "b": "Ich halte dicht. Trüffel übrigens auch, der hat gerade den Mund voll.",
+      "sabotage": "Ich halte mich zurück und wärme dem Kommissar lieber die Handschuhe am Kessel. Einzeln."
+    },
+    {
+      "id": "gw_valentin_1",
+      "a": "Ich sage dem Kommissar, dass meine Politur nicht nur für den Marmor ist. Den Rest muss er selbst finden.",
+      "b": "Ich schabe weiter und sage nichts. Bei mir fällt das niemandem auf.",
+      "sabotage": "Ich halte mich zurück und erkläre dem Kommissar lieber, warum Schokolade glänzt. Das dauert."
+    },
+    {
+      "id": "gw_valentin_2",
+      "a": "Ich sage dem Kommissar, dass Finchen im Nebel meinen Spachtel hören konnte. Damit bringe ich sie in eine schwierige Lage.",
+      "b": "Finchen hat mir die Senfpraline gewidmet. Ich halte zu ihr und sage nichts.",
+      "sabotage": "Ich lasse den Kommissar lieber zwölf Sorten Kakao riechen. Mit verbundenen Augen."
+    },
+    {
+      "id": "gw_valentin_3",
+      "a": "Ich gebe zu: Ich mag keine Schokolade. So, jetzt ist es heraus, und die Decke hält noch.",
+      "b": "Ich schweige. Ein Schokoladenmeister mit Gurken, das glaubt mir ohnehin niemand.",
+      "sabotage": "Ich halte mich zurück und summe dem Kommissar lieber den ganzen Walzer vor. Mit Wiederholung."
+    },
+    {
+      "id": "gw_rosalie_1",
+      "a": "Ich deute dem Kommissar an, dass in dem Kasten nicht nur Pinsel sind. Mehr sage ich nicht.",
+      "b": "Der Igel bleibt sitzen. Ich lächle und wasche einen Pinsel aus.",
+      "sabotage": "Ich halte mich zurück und erkläre dem Kommissar lieber siebzehn Sorten Rosa."
+    },
+    {
+      "id": "gw_rosalie_2",
+      "a": "Ich sage dem Kommissar, dass Florentin gehört hat, wie gut ich geantwortet habe. Damit bringe ich ihn in eine schwierige Lage.",
+      "b": "Florentin sagt in jeder Stadt, wer die Rosen gemalt hat. Ich halte zu ihm und sage nichts.",
+      "sabotage": "Ich male dem Kommissar lieber eine Rose auf das Notizbuch. Mit allen Dornen."
+    },
+    {
+      "id": "gw_rosalie_3",
+      "a": "Ich sage es laut, damit es alle hören: Die Sprüche in den Pralinen sind von mir. Auch der mit dem Nachbarn.",
+      "b": "Ich schweige. Ein Spruch wirkt nur, wenn niemand weiß, woher er kommt.",
+      "sabotage": "Ich halte mich zurück und lasse den Kommissar lieber raten, welche Blume welcher Fleck war."
+    }
+  ]
+}

@@ -89,6 +89,7 @@ void main() {
     expect(s.uebergaben.length, 4, reason: 'alle hatten das Gerät einmal');
     expect(s.zeigt('bunt-ende'), isTrue);
     expect(meta.bunterabend.abende, 1);
+    expect((meta.stammrunde.runden.single.spiel, meta.stammrunde.runden.single.leute.length), ('bunterabend', 4), reason: 'die einzelnen Nummern zählen nicht für sich');
     expect(meta.ermittlungsStand(rundenPlatz(RundenKapitel.bunterabend)), isNull, reason: 'ein fertiger Abend liegt nicht mehr herum');
     await s.tippe('bunt-nochmal');
     expect(s.tisch.laeuft, isTrue);

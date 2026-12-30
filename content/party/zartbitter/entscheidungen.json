@@ -1,0 +1,906 @@
+{
+  "settingId": "zartbitter",
+  "hinweis": "Die neun Entscheidungen des Kommissars (E-024). Eine Option deckt Fakten auf; ein Fakt erscheint in einem Pfad nur, wenn seine Quelle dort entsteht (Beobachtung mit pfade, Spur mit entstehtWenn). Sonst zeigt die Option die harmlose Fassung der Spur. Die Restverdächtigen folgen allein aus den Regeln und den aufgedeckten Fakten; Bonus-Hinweise zählen nicht (W-1).",
+  "regeln": [
+    {
+      "id": "R-ENTLASTET",
+      "wenn": [
+        "alibi",
+        "nebendelikt"
+      ],
+      "folge": "entlastet",
+      "text": "Wer im Nebel nachweislich an seinem Platz war und zusätzlich eine bewiesene Heimlichtuerei hat, scheidet aus. Beides muss zusammenkommen. Der Nebel sind die zwanzig Minuten ab halb zehn, in denen niemand seinen Platz verlassen durfte."
+    },
+    {
+      "id": "R-UEBERFUEHRT",
+      "wenn": [
+        "schluesselbeweis",
+        "fundort"
+      ],
+      "folge": "ueberfuehrt",
+      "text": "Ein Schlüsselbeweis überführt eine Person, wenn man auch das blaue Rezeptbuch an ihrem Versteck findet. Alle anderen scheiden aus."
+    }
+  ],
+  "fakten": [
+    {
+      "id": "f_alibi_valentin",
+      "typ": "alibi",
+      "personen": [
+        "valentin"
+      ],
+      "quelle": {
+        "beobachtung": "b_finchen_nebel_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_valentin",
+      "typ": "spaetankunft",
+      "personen": [
+        "valentin"
+      ],
+      "quelle": {
+        "beobachtung": "b_finchen_nebel_spaet"
+      }
+    },
+    {
+      "id": "f_borsten_valentin",
+      "typ": "spaetankunft",
+      "personen": [
+        "valentin"
+      ],
+      "quelle": {
+        "beobachtung": "b_finchen_nebel_borsten"
+      }
+    },
+    {
+      "id": "f_alibi_rosalie",
+      "typ": "alibi",
+      "personen": [
+        "rosalie"
+      ],
+      "quelle": {
+        "beobachtung": "b_florentin_nebel_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_rosalie",
+      "typ": "spaetankunft",
+      "personen": [
+        "rosalie"
+      ],
+      "quelle": {
+        "beobachtung": "b_florentin_nebel_spaet"
+      }
+    },
+    {
+      "id": "f_alibi_kaspar",
+      "typ": "alibi",
+      "personen": [
+        "kaspar"
+      ],
+      "quelle": {
+        "beobachtung": "b_balduin_nebel_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_kaspar",
+      "typ": "spaetankunft",
+      "personen": [
+        "kaspar"
+      ],
+      "quelle": {
+        "beobachtung": "b_balduin_nebel_spaet"
+      }
+    },
+    {
+      "id": "f_einladung",
+      "typ": "ausgangslage",
+      "personen": [],
+      "quelle": {
+        "beobachtung": "b_philippa_einladung"
+      }
+    },
+    {
+      "id": "f_deckel",
+      "typ": "motiv",
+      "personen": [
+        "eugenie"
+      ],
+      "quelle": {
+        "spur": "spur_deckel"
+      }
+    },
+    {
+      "id": "f_postkarte",
+      "typ": "motiv",
+      "personen": [
+        "rosalie"
+      ],
+      "quelle": {
+        "spur": "spur_postkarte"
+      }
+    },
+    {
+      "id": "f_nd_valentin",
+      "typ": "nebendelikt",
+      "personen": [
+        "valentin"
+      ],
+      "quelle": {
+        "spur": "spur_dose_gurken"
+      }
+    },
+    {
+      "id": "f_z_valentin",
+      "typ": "zusatzindiz",
+      "personen": [
+        "valentin"
+      ],
+      "quelle": {
+        "spur": "spur_dose_zettel"
+      }
+    },
+    {
+      "id": "f_nd_eugenie",
+      "typ": "nebendelikt",
+      "personen": [
+        "eugenie"
+      ],
+      "quelle": {
+        "spur": "spur_buch_maeuse"
+      }
+    },
+    {
+      "id": "f_z_eugenie",
+      "typ": "zusatzindiz",
+      "personen": [
+        "eugenie"
+      ],
+      "quelle": {
+        "spur": "spur_buch_brief"
+      }
+    },
+    {
+      "id": "f_nd_rosalie",
+      "typ": "nebendelikt",
+      "personen": [
+        "rosalie"
+      ],
+      "quelle": {
+        "spur": "spur_kasten_sprueche"
+      }
+    },
+    {
+      "id": "f_z_rosalie",
+      "typ": "zusatzindiz",
+      "personen": [
+        "rosalie"
+      ],
+      "quelle": {
+        "spur": "spur_kasten_schein"
+      }
+    },
+    {
+      "id": "f_nd_kaspar",
+      "typ": "nebendelikt",
+      "personen": [
+        "kaspar"
+      ],
+      "quelle": {
+        "spur": "spur_wand_schwein"
+      }
+    },
+    {
+      "id": "f_z_kaspar",
+      "typ": "zusatzindiz",
+      "personen": [
+        "kaspar"
+      ],
+      "quelle": {
+        "spur": "spur_wand_plan"
+      }
+    },
+    {
+      "id": "f_tor",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_tor_schnee"
+      }
+    },
+    {
+      "id": "f_loeffel",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_loeffel_stiel"
+      }
+    },
+    {
+      "id": "f_fundort_rosalie",
+      "typ": "fundort",
+      "personen": [
+        "rosalie"
+      ],
+      "quelle": {
+        "spur": "spur_schloss_buch"
+      }
+    },
+    {
+      "id": "f_fundort_kaspar",
+      "typ": "fundort",
+      "personen": [
+        "kaspar"
+      ],
+      "quelle": {
+        "spur": "spur_rohr_buch"
+      }
+    },
+    {
+      "id": "f_fundort_valentin",
+      "typ": "fundort",
+      "personen": [
+        "valentin"
+      ],
+      "quelle": {
+        "spur": "spur_sack_buch"
+      }
+    },
+    {
+      "id": "f_fundort_eugenie",
+      "typ": "fundort",
+      "personen": [
+        "eugenie"
+      ],
+      "quelle": {
+        "spur": "spur_regal_buch"
+      }
+    },
+    {
+      "id": "f_boden",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_kessel_boden"
+      }
+    },
+    {
+      "id": "f_k_kaspar",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "kaspar"
+      ],
+      "quelle": {
+        "spur": "spur_kessel_kaspar"
+      }
+    },
+    {
+      "id": "f_k_eugenie",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "eugenie"
+      ],
+      "quelle": {
+        "spur": "spur_kessel_eugenie"
+      }
+    },
+    {
+      "id": "f_k_valentin",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "valentin"
+      ],
+      "quelle": {
+        "spur": "spur_kessel_valentin"
+      }
+    },
+    {
+      "id": "f_k_rosalie",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "rosalie"
+      ],
+      "quelle": {
+        "spur": "spur_schuerze_braun"
+      }
+    },
+    {
+      "id": "f_nd_valentin_finchen",
+      "typ": "nebendelikt",
+      "personen": [
+        "valentin"
+      ],
+      "quelle": {
+        "beobachtung": "b_finchen_gurken"
+      }
+    },
+    {
+      "id": "f_nd_eugenie_philippa",
+      "typ": "nebendelikt",
+      "personen": [
+        "eugenie"
+      ],
+      "quelle": {
+        "beobachtung": "b_philippa_nougat"
+      }
+    }
+  ],
+  "entscheidungen": [
+    {
+      "id": "e1_1",
+      "runde": 1,
+      "nr": 1,
+      "art": "person",
+      "frage": "Wer weiß, wo Valentin im Nebel war?",
+      "optionen": [
+        {
+          "id": "e1_1_philippa",
+          "ziel": {
+            "person": "philippa"
+          },
+          "text": "Philippa nach ihrer Einladung fragen",
+          "fakten": [
+            "f_einladung"
+          ]
+        },
+        {
+          "id": "e1_1_finchen",
+          "ziel": {
+            "person": "finchen"
+          },
+          "text": "Finchen befragen",
+          "fakten": [
+            "f_alibi_valentin",
+            "f_spaet_valentin",
+            "f_borsten_valentin"
+          ]
+        }
+      ],
+      "richtig": {
+        "rosalie": "e1_1_finchen",
+        "kaspar": "e1_1_finchen",
+        "valentin": "e1_1_finchen",
+        "eugenie": "e1_1_finchen"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_finchen_marmor",
+            "beobachtung:b_detektiv_nebel"
+          ],
+          "text": "Finchen stand neben dem Marmorsaal, nur eine dünne Wand weiter. Ein Spachtel auf Marmor kratzt, und sie weiß, wie lange er gekratzt hat."
+        }
+      }
+    },
+    {
+      "id": "e1_2",
+      "runde": 1,
+      "nr": 2,
+      "art": "person",
+      "frage": "Wer weiß, was Rosalie im Nebel tat?",
+      "optionen": [
+        {
+          "id": "e1_2_florentin",
+          "ziel": {
+            "person": "florentin"
+          },
+          "text": "Florentin befragen",
+          "fakten": [
+            "f_alibi_rosalie",
+            "f_spaet_rosalie"
+          ]
+        },
+        {
+          "id": "e1_2_eugenie",
+          "ziel": {
+            "person": "eugenie"
+          },
+          "text": "Eugenie nach ihrem Schachteldeckel fragen",
+          "fakten": [
+            "f_deckel"
+          ]
+        }
+      ],
+      "richtig": {
+        "rosalie": "e1_2_florentin",
+        "kaspar": "e1_2_florentin",
+        "valentin": "e1_2_florentin",
+        "eugenie": "e1_2_florentin"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_florentin_rohr",
+            "beobachtung:b_detektiv_nebel"
+          ],
+          "text": "Florentin saß am anderen Ende vom Sprachrohr. Stadt, Land, Fluss spielt man zu zweit, und er weiß, ob jemand geantwortet hat."
+        }
+      }
+    },
+    {
+      "id": "e1_3",
+      "runde": 1,
+      "nr": 3,
+      "art": "person",
+      "frage": "Wer weiß, was Kaspar im Nebel tat?",
+      "optionen": [
+        {
+          "id": "e1_3_rosalie",
+          "ziel": {
+            "person": "rosalie"
+          },
+          "text": "Rosalie nach ihrer Postkarte fragen",
+          "fakten": [
+            "f_postkarte"
+          ]
+        },
+        {
+          "id": "e1_3_balduin",
+          "ziel": {
+            "person": "balduin"
+          },
+          "text": "Balduin befragen",
+          "fakten": [
+            "f_alibi_kaspar",
+            "f_spaet_kaspar"
+          ]
+        }
+      ],
+      "richtig": {
+        "rosalie": "e1_3_balduin",
+        "kaspar": "e1_3_balduin",
+        "valentin": "e1_3_balduin",
+        "eugenie": "e1_3_balduin"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_balduin_rad",
+            "beobachtung:b_detektiv_nebel"
+          ],
+          "text": "Der Zeiger am Druckmesser zeigt jede Drehung am großen Rad. Balduin saß davor und hat gesehen, wie lange Kaspar gedreht hat."
+        }
+      }
+    },
+    {
+      "id": "e2_1",
+      "runde": 2,
+      "nr": 1,
+      "art": "gegenstand",
+      "frage": "Wessen Heimlichtuerei klärst du jetzt?",
+      "optionen": [
+        {
+          "id": "e2_1_dose",
+          "ziel": {
+            "gegenstand": "politurdose"
+          },
+          "text": "Die Dose mit der Politur im Marmorsaal untersuchen",
+          "fakten": [
+            "f_nd_valentin",
+            "f_z_valentin"
+          ]
+        },
+        {
+          "id": "e2_1_kassenbuch",
+          "ziel": {
+            "gegenstand": "kassenbuch"
+          },
+          "text": "Eugenies Kassenbuch untersuchen",
+          "fakten": [
+            "f_nd_eugenie",
+            "f_z_eugenie"
+          ]
+        }
+      ],
+      "richtig": {
+        "rosalie": "e2_1_dose",
+        "kaspar": "e2_1_dose",
+        "valentin": "e2_1_dose",
+        "eugenie": "e2_1_kassenbuch"
+      },
+      "begruendung": {
+        "rosalie": {
+          "kette": [
+            "fakt:f_alibi_valentin",
+            "beobachtung:b_finchen_essig",
+            "luege:luege_valentin_dose"
+          ],
+          "text": "Valentin schabte im Nebel Schokolade, die ganze Zeit. Klärst du auch noch sein Geheimnis, scheidet er aus. Und Politur, nach der man zufrieden aussieht, gibt es nicht."
+        },
+        "kaspar": {
+          "kette": [
+            "fakt:f_alibi_valentin",
+            "beobachtung:b_finchen_essig",
+            "luege:luege_valentin_dose"
+          ],
+          "text": "Valentin schabte im Nebel Schokolade, die ganze Zeit. Klärst du auch noch sein Geheimnis, scheidet er aus. Und Politur, nach der man zufrieden aussieht, gibt es nicht."
+        },
+        "valentin": {
+          "kette": [
+            "fakt:f_spaet_valentin",
+            "beobachtung:b_finchen_essig",
+            "luege:luege_valentin_dose"
+          ],
+          "text": "Valentins Spachtel war im Nebel lange still. Und dreimal am Tag geht er an eine Dose mit Politur, nach der man zufrieden aussieht. So eine Politur gibt es nicht."
+        },
+        "eugenie": {
+          "kette": [
+            "fakt:f_borsten_valentin",
+            "fakt:f_alibi_rosalie",
+            "fakt:f_alibi_kaspar",
+            "beobachtung:b_philippa_maeuse",
+            "karte:kassenbuch"
+          ],
+          "text": "Rosalie und Kaspar waren an ihren Plätzen. Valentins Borsten kommen von einem Tier und nicht aus dem Gießsaal. Bleibt Eugenie, und die schreibt Mäuse auf, die niemand je gesehen hat."
+        }
+      }
+    },
+    {
+      "id": "e2_2",
+      "runde": 2,
+      "nr": 2,
+      "art": "gegenstand",
+      "frage": "Was untersuchst du als Nächstes?",
+      "optionen": [
+        {
+          "id": "e2_2_blechkasten",
+          "ziel": {
+            "gegenstand": "blechkasten"
+          },
+          "text": "Rosalies Blechkasten untersuchen",
+          "fakten": [
+            "f_nd_rosalie",
+            "f_z_rosalie"
+          ]
+        },
+        {
+          "id": "e2_2_tor",
+          "ziel": {
+            "gegenstand": "toruhr"
+          },
+          "text": "Das Uhrwerk am Fabriktor untersuchen",
+          "fakten": [
+            "f_tor"
+          ]
+        }
+      ],
+      "richtig": {
+        "rosalie": "e2_2_blechkasten",
+        "kaspar": "e2_2_blechkasten",
+        "valentin": "e2_2_blechkasten",
+        "eugenie": "e2_2_blechkasten"
+      },
+      "begruendung": {
+        "rosalie": {
+          "kette": [
+            "fakt:f_spaet_rosalie",
+            "beobachtung:b_florentin_igel"
+          ],
+          "text": "Aus Rosalies Sprachrohr kam im Nebel nur ein Pfeifen, und elfmal gab sie keine Antwort. Und auf ihren Blechkasten hat sie einen Wachigel gesetzt."
+        },
+        "kaspar": {
+          "kette": [
+            "fakt:f_alibi_rosalie",
+            "beobachtung:b_florentin_igel",
+            "luege:luege_rosalie_kasten"
+          ],
+          "text": "Rosalie hat im Nebel siebenmal gewonnen. Doch auf ihrem Blechkasten sitzt ein Wachigel. Klärst du ihr Geheimnis, scheidet sie aus."
+        },
+        "valentin": {
+          "kette": [
+            "fakt:f_alibi_rosalie",
+            "beobachtung:b_florentin_igel",
+            "luege:luege_rosalie_kasten"
+          ],
+          "text": "Rosalie hat im Nebel siebenmal gewonnen. Doch auf ihrem Blechkasten sitzt ein Wachigel. Klärst du ihr Geheimnis, scheidet sie aus."
+        },
+        "eugenie": {
+          "kette": [
+            "fakt:f_alibi_rosalie",
+            "beobachtung:b_florentin_igel",
+            "luege:luege_rosalie_kasten"
+          ],
+          "text": "Rosalie hat im Nebel siebenmal gewonnen. Doch auf ihrem Blechkasten sitzt ein Wachigel. Klärst du ihr Geheimnis, scheidet sie aus."
+        }
+      }
+    },
+    {
+      "id": "e2_3",
+      "runde": 2,
+      "nr": 3,
+      "art": "gegenstand",
+      "frage": "Was nimmst du dir als Nächstes vor?",
+      "optionen": [
+        {
+          "id": "e2_3_loeffel",
+          "ziel": {
+            "gegenstand": "goldloeffel"
+          },
+          "text": "Den Goldenen Löffel untersuchen",
+          "fakten": [
+            "f_loeffel"
+          ]
+        },
+        {
+          "id": "e2_3_bretterwand",
+          "ziel": {
+            "gegenstand": "bretterwand"
+          },
+          "text": "Die Bretterwand im Kesselhaus untersuchen",
+          "fakten": [
+            "f_nd_kaspar",
+            "f_z_kaspar"
+          ]
+        }
+      ],
+      "richtig": {
+        "rosalie": "e2_3_bretterwand",
+        "kaspar": "e2_3_bretterwand",
+        "valentin": "e2_3_bretterwand",
+        "eugenie": "e2_3_bretterwand"
+      },
+      "begruendung": {
+        "kaspar": {
+          "kette": [
+            "fakt:f_spaet_kaspar",
+            "beobachtung:b_balduin_grunzen"
+          ],
+          "text": "Der Zeiger blieb im Nebel lange stehen, also stand auch das Rad. Und hinter Kaspars Kohlen schmatzt angeblich der Kessel. Den Goldenen Löffel dagegen hatte jemand lange genug, um ihn zu putzen."
+        },
+        "rosalie": {
+          "kette": [
+            "fakt:f_alibi_kaspar",
+            "beobachtung:b_balduin_grunzen",
+            "luege:luege_kaspar_grunzen"
+          ],
+          "text": "Kaspar hat zwanzig Minuten lang am Rad gedreht. Doch hinter seinen Kohlen schmatzt angeblich der Kessel. Klärst du sein Geheimnis, scheidet er aus."
+        },
+        "valentin": {
+          "kette": [
+            "fakt:f_alibi_kaspar",
+            "beobachtung:b_balduin_grunzen",
+            "luege:luege_kaspar_grunzen"
+          ],
+          "text": "Kaspar hat zwanzig Minuten lang am Rad gedreht. Doch hinter seinen Kohlen schmatzt angeblich der Kessel. Klärst du sein Geheimnis, scheidet er aus."
+        },
+        "eugenie": {
+          "kette": [
+            "fakt:f_alibi_kaspar",
+            "beobachtung:b_balduin_grunzen",
+            "luege:luege_kaspar_grunzen"
+          ],
+          "text": "Kaspar hat zwanzig Minuten lang am Rad gedreht. Doch hinter seinen Kohlen schmatzt angeblich der Kessel. Klärst du sein Geheimnis, scheidet er aus."
+        }
+      }
+    },
+    {
+      "id": "e3_1",
+      "runde": 3,
+      "nr": 1,
+      "art": "ort",
+      "frage": "Wo suchst du nach dem blauen Rezeptbuch?",
+      "optionen": [
+        {
+          "id": "e3_1_malstube",
+          "ziel": {
+            "raum": "malstube",
+            "ort": "am_marzipanschloss"
+          },
+          "text": "In der Malstube am Marzipanschloss suchen",
+          "fakten": [
+            "f_fundort_rosalie"
+          ]
+        },
+        {
+          "id": "e3_1_kakaolager",
+          "ziel": {
+            "raum": "kakaolager",
+            "ort": "im_lager_mitte"
+          },
+          "text": "Im Kakaolager suchen",
+          "fakten": [
+            "f_fundort_kaspar",
+            "f_fundort_valentin"
+          ]
+        },
+        {
+          "id": "e3_1_kontor",
+          "ziel": {
+            "raum": "kontor",
+            "ort": "an_den_kassenbuechern"
+          },
+          "text": "Im Kontor an den Kassenbüchern suchen",
+          "fakten": [
+            "f_fundort_eugenie"
+          ]
+        }
+      ],
+      "richtig": {
+        "rosalie": "e3_1_malstube",
+        "kaspar": "e3_1_kakaolager",
+        "valentin": "e3_1_kakaolager",
+        "eugenie": "e3_1_kontor"
+      },
+      "begruendung": {
+        "rosalie": {
+          "kette": [
+            "fakt:f_spaet_rosalie",
+            "fakt:f_z_rosalie",
+            "beobachtung:b_florentin_danach",
+            "karte:marzipanschloss"
+          ],
+          "text": "Eine Maschine sollte Rosalies Rosen malen. Nach dem Nebel blieb sie in der Malstube und baute an ihrem Schloss. Wer baut mitten in der Aufregung einen Turm, und warum steht er schief?"
+        },
+        "kaspar": {
+          "kette": [
+            "fakt:f_spaet_kaspar",
+            "fakt:f_z_kaspar",
+            "beobachtung:b_balduin_danach",
+            "karte:rohrkiste"
+          ],
+          "text": "Auf Kaspars Zuhause steht das Wort „Abreißen“. Nach dem Nebel war er im Kakaolager, länger als nötig. Dort steht eine Kiste mit Ofenrohren, und die braucht außer ihm niemand."
+        },
+        "valentin": {
+          "kette": [
+            "fakt:f_spaet_valentin",
+            "fakt:f_z_valentin",
+            "beobachtung:b_balduin_danach",
+            "karte:kakaosack"
+          ],
+          "text": "Valentin glaubt, dass ihn ab Januar niemand mehr braucht. Nach dem Nebel war er im Kakaolager, länger als nötig. Er trug einen Sack hinein, und in einen Sack passt mehr als Kakao."
+        },
+        "eugenie": {
+          "kette": [
+            "fakt:f_z_eugenie",
+            "beobachtung:b_philippa_danach",
+            "karte:kassenbuchregal"
+          ],
+          "text": "Der Brief an den Notar klingt nach Verrat. Nach dem Nebel stellte Eugenie ihre Kassenbücher neu auf, obwohl sie schon gerade standen. Alle sind blau, und das Rezeptbuch ist es auch."
+        }
+      }
+    },
+    {
+      "id": "e3_2",
+      "runde": 3,
+      "nr": 2,
+      "art": "gegenstand",
+      "frage": "Was untersuchst du jetzt?",
+      "optionen": [
+        {
+          "id": "e3_2_kessel",
+          "ziel": {
+            "gegenstand": "grosser_kessel"
+          },
+          "text": "Den Hahn vom großen Kessel untersuchen",
+          "fakten": [
+            "f_boden",
+            "f_k_kaspar",
+            "f_k_eugenie",
+            "f_k_valentin"
+          ]
+        },
+        {
+          "id": "e3_2_schuerze",
+          "ziel": {
+            "gegenstand": "malschuerze"
+          },
+          "text": "Rosalies Malschürze untersuchen",
+          "fakten": [
+            "f_k_rosalie"
+          ]
+        }
+      ],
+      "richtig": {
+        "rosalie": "e3_2_schuerze",
+        "kaspar": "e3_2_kessel",
+        "valentin": "e3_2_kessel",
+        "eugenie": "e3_2_kessel"
+      },
+      "begruendung": {
+        "rosalie": {
+          "kette": [
+            "fakt:f_spaet_rosalie",
+            "fakt:f_z_rosalie",
+            "beobachtung:b_valentin_kessel",
+            "merkmal:rosalie"
+          ],
+          "text": "Rosalie war im Nebel nicht am Sprachrohr. Wer den Hahn aufdreht, dem fließen vierhundert Liter Schokolade vor die Füße. Eine lange Schürze ist dann nicht schnell genug."
+        },
+        "kaspar": {
+          "kette": [
+            "fakt:f_z_kaspar",
+            "merkmal:kaspar",
+            "karte:grosser_kessel"
+          ],
+          "text": "Der Bauplan ist ein starkes Motiv. Nach dem Nebel stand Kaspars Weste offen, und das passiert ihm sonst nie. Wer sich gegen ein schweres Rad stemmt, verliert leicht einen Knopf."
+        },
+        "valentin": {
+          "kette": [
+            "fakt:f_spaet_valentin",
+            "fakt:f_z_valentin",
+            "merkmal:valentin",
+            "karte:grosser_kessel"
+          ],
+          "text": "An Valentins Spachtel fehlt eine Ecke. Der Hahn vom großen Kessel klemmt oft, und dann nimmt man, was am Gürtel hängt."
+        },
+        "eugenie": {
+          "kette": [
+            "fakt:f_z_eugenie",
+            "merkmal:eugenie",
+            "karte:grosser_kessel"
+          ],
+          "text": "Der Brief an den Notar ist ein starkes Motiv. Eugenie legt ihr Lineal nie aus der Hand. Der Hahn vom großen Kessel klemmt oft, und Holz bricht leicht."
+        }
+      }
+    },
+    {
+      "id": "e3_3",
+      "runde": 3,
+      "nr": 3,
+      "art": "person",
+      "frage": "Mit wem sprichst du zuletzt?",
+      "optionen": [
+        {
+          "id": "e3_3_finchen",
+          "ziel": {
+            "person": "finchen"
+          },
+          "text": "Finchen zu Valentins Politur fragen",
+          "fakten": [
+            "f_nd_valentin_finchen"
+          ]
+        },
+        {
+          "id": "e3_3_philippa",
+          "ziel": {
+            "person": "philippa"
+          },
+          "text": "Philippa zu Eugenies Mäusen fragen",
+          "fakten": [
+            "f_nd_eugenie_philippa"
+          ]
+        }
+      ],
+      "richtig": {
+        "rosalie": "e3_3_philippa",
+        "kaspar": "e3_3_philippa",
+        "valentin": "e3_3_philippa",
+        "eugenie": "e3_3_finchen"
+      },
+      "begruendung": {
+        "rosalie": {
+          "kette": [
+            "fakt:f_nd_valentin",
+            "beobachtung:b_philippa_maeuse",
+            "luege:luege_eugenie_maeuse"
+          ],
+          "text": "Valentins Dose ist geklärt, Eugenies Mäuse sind es nicht. Philippa kennt sie seit der Schule und hat hier noch nie eine Maus gesehen."
+        },
+        "kaspar": {
+          "kette": [
+            "fakt:f_nd_valentin",
+            "beobachtung:b_philippa_maeuse",
+            "luege:luege_eugenie_maeuse"
+          ],
+          "text": "Valentins Dose ist geklärt, Eugenies Mäuse sind es nicht. Philippa kennt sie seit der Schule und hat hier noch nie eine Maus gesehen."
+        },
+        "valentin": {
+          "kette": [
+            "fakt:f_nd_valentin",
+            "beobachtung:b_philippa_maeuse",
+            "luege:luege_eugenie_maeuse"
+          ],
+          "text": "Valentins Dose ist geklärt, Eugenies Mäuse sind es nicht. Philippa kennt sie seit der Schule und hat hier noch nie eine Maus gesehen."
+        },
+        "eugenie": {
+          "kette": [
+            "fakt:f_nd_eugenie",
+            "fakt:f_borsten_valentin",
+            "beobachtung:b_finchen_essig"
+          ],
+          "text": "Eugenies Mäuse sind geklärt, Valentins Politur ist es nicht. Finchen arbeitet nebenan und weiß, wonach er riecht."
+        }
+      }
+    }
+  ]
+}

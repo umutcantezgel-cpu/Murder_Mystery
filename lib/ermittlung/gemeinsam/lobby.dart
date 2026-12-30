@@ -138,6 +138,9 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
     }
     try {
       final r = await los(a, name);
+      // Wer beim Verbinden zurückgegangen ist, sitzt nicht heimlich mit im Raum: Sonst risse einen das erste Kapitel der
+      // anderen mitten aus dem, was er inzwischen tut.
+      if (!mounted) return await r.verlassen();
       r.beiKapitel = (k) => weg.go(Routes.rundeIn(k.id));
     } on AbendFehler {
       if (mounted) setState(() => _fehler = l.online_fehler_relay);

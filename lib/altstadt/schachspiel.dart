@@ -39,7 +39,7 @@ class SchachspielState extends State<Schachspiel> {
 
   /// Die Aufgabe aus dem Rätselheft: das Brett, wie viele Züge noch bleiben.
   Brett? _aufgabe;
-  int _rest = 0;
+  int _rest = 0, _nummer = 0;
 
   final _brett = GlobalKey<SchachbrettState>();
   int _stand = 0, _reihe = 0;
@@ -74,6 +74,16 @@ class SchachspielState extends State<Schachspiel> {
     setState(() => heft = h);
     _amKiosk ? _neueAufgabe() : _neuePartie();
   }
+
+  /// Wer mit Tasten spielt, hat das Brett gleich unter den Fingern.
+  void _zumBrett() => WidgetsBinding.instance.addPostFrameCallback((_) => _brett.currentState?.fokus.requestFocus());
+
+  /// Was die Taste E tut, solange auf dem Brett nichts zu ziehen ist: weiter zuhören oder noch einmal von vorn.
+  VoidCallback? get _naechstes => _saetze.length > 1
+      ? _weiter
+      : !_aus || _amKiosk && _heftLeer
+      ? null
+      : (_amKiosk ? _neueAufgabe : _neuePartie);
 
   @override
   void dispose() {
@@ -120,6 +130,7 @@ class SchachspielState extends State<Schachspiel> {
       _stand++;
     });
     _sage([p.gegner.satz('start', _schach.gespielt(widget.wer))], miene: PortraitStimmung.freundlich);
+    _zumBrett();
     // Auf den Kopf gestellt sitzt niemand gern: Das Brett dreht sich mit der Farbe.
     if (!p.amZug) unawaited(_antworte());
   }
@@ -224,12 +235,14 @@ class SchachspielState extends State<Schachspiel> {
     final a = heft!.aufgaben[n];
     setState(() {
       _aufgabe = Brett.aus(a.fen);
+      _nummer = n + 1;
       _rest = a.matt;
       _aus = false;
       _rat = null;
       _denkt = false;
       _stand++;
     });
+    _zumBrett();
   }
 
   Future<void> _loese(Zug z) async {
@@ -284,6 +297,8 @@ class SchachspielState extends State<Schachspiel> {
         // Zwischen Brett und Knöpfen hin und her, auch mit dem Controller (X).
         final b = _brett.currentState?.fokus;
         b == null || !b.hasPrimaryFocus ? b?.requestFocus() : b.nextFocus();
+      case final k when SchachbrettState.druck(k) && _naechstes != null && (_brett.currentState?.fokus.hasPrimaryFocus ?? false):
+        _naechstes!();
       default:
         return KeyEventResult.ignored;
     }
@@ -388,6 +403,7 @@ class SchachspielState extends State<Schachspiel> {
         rat: _rat,
         onZug: _denkt || _aus || !(partie?.amZug ?? true) ? null : (z) => unawaited(_zug(z)),
         onGewaehlt: _erklaere,
+        ruht: _naechstes != null,
         beschreibung: '${l.schach_brett}. ${_dran(l)}',
         name: (f, weiss, feld) => l.schach_stein(f.name, weiss ? 'weiss' : 'schwarz', feld),
         verwandeln: l.schach_verwandeln,
@@ -448,7 +464,7 @@ class SchachspielState extends State<Schachspiel> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(_amKiosk ? l.schach_ecke : m.name, style: t.zwischentitel.copyWith(color: f.akzentHell)),
-              if (!klein) Text(_amKiosk ? l.schach_nummer(math.min(_schach.geloest + 1, heft!.aufgaben.length), heft!.aufgaben.length) : heft!.gegner[widget.wer]!.art, style: t.leise),
+              if (!klein) Text(_amKiosk ? l.schach_nummer(_nummer, heft!.aufgaben.length) : heft!.gegner[widget.wer]!.art, style: t.leise),
               const SizedBox(height: MMass.s4),
               MTipp(
                 onTap: mehr ? _weiter : null,
@@ -469,7 +485,7 @@ class SchachspielState extends State<Schachspiel> {
                   ),
                 ),
               ),
-              if (mehr) Padding(padding: const EdgeInsets.only(top: MMass.s4), child: MKnopf(key: const ValueKey('schach-weiter'), text: l.beschattung_weiter, icon: Icons.chevron_right_rounded, onPressed: _weiter)),
+              if (mehr) Padding(padding: const EdgeInsets.only(top: MMass.s4), child: MKnopf(key: const ValueKey('schach-weiter'), text: l.beschattung_weiter, icon: Icons.chevron_right_rounded, taste: 'E', onPressed: _weiter)),
             ],
           ),
         ),
@@ -511,6 +527,7 @@ class SchachspielState extends State<Schachspiel> {
             text: _amKiosk ? l.schach_naechste : l.schach_noch,
             icon: Icons.replay_rounded,
             art: reden ? MKnopfArt.zweit : MKnopfArt.haupt,
+            taste: reden ? null : 'E',
             onPressed: _amKiosk ? _neueAufgabe : _neuePartie,
           ),
         if (!_aus) MKnopf(key: const ValueKey('schach-rat'), text: l.schach_rat, icon: Icons.lightbulb_outline_rounded, art: MKnopfArt.zweit, taste: 'N', onPressed: frei ? () => unawaited(_frageRat()) : null),

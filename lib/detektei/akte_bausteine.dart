@@ -110,6 +110,8 @@ class _TatortMaler extends CustomPainter {
         _kleingarten(canvas, w, h, z);
       case 'siegel':
         _wuestengrab(canvas, w, h, z);
+      case 'zartbitter':
+        _schokoladenfabrik(canvas, w, h, z);
       default:
         _praegung(canvas, w, h);
     }
@@ -665,6 +667,87 @@ class _TatortMaler extends CustomPainter {
     canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: lampe.translate(0, -m * 0.035), width: m * 0.036, height: m * 0.06), Radius.circular(m * 0.012)), Paint()..color = Color.lerp(_licht, Colors.white, 0.5)!);
     canvas.drawRect(Rect.fromCenter(center: lampe, width: m * 0.055, height: m * 0.016), Paint()..color = _schatten);
     canvas.drawRect(Rect.fromCenter(center: lampe.translate(0, -m * 0.07), width: m * 0.045, height: m * 0.014), Paint()..color = _schatten);
+  }
+
+  /// Schokoladenfabrik: ein leerer Probierstuhl mitten im glatten Boden, dahinter Kupferkessel und Schnee.
+  void _schokoladenfabrik(Canvas canvas, double w, double h, MaterialZufall z) {
+    final m = math.min(w, h), karamell = stil.akzent2 ?? stil.akzentHell, boden = h * 0.66;
+    const kakao = Color(0xFF2A140C), kupfer = Color(0xFFC46F3E);
+    // Hohe Bogenfenster, dahinter die Nacht und der Schnee.
+    for (final x in [w * 0.5 - m * 0.62, w * 0.5, w * 0.5 + m * 0.62]) {
+      final f = Rect.fromCenter(center: Offset(x, h * 0.27), width: m * 0.34, height: h * 0.4);
+      final glas = Path()..addRRect(RRect.fromRectAndCorners(f, topLeft: Radius.circular(m * 0.17), topRight: Radius.circular(m * 0.17)));
+      canvas.drawPath(glas, Paint()..shader = ui.Gradient.linear(f.topCenter, f.bottomCenter, [const Color(0xFF1C3140), Color.lerp(const Color(0xFF3C5E6B), stil.akzent, 0.25)!]));
+      canvas.save();
+      canvas.clipPath(glas);
+      final flocke = Paint();
+      for (var i = 0; i < 26; i++) {
+        flocke.color = Colors.white.withValues(alpha: z.zwischen(0.35, 0.9));
+        canvas.drawCircle(Offset(f.left + z.naechste() * f.width, f.top + z.naechste() * f.height), m * z.zwischen(0.003, 0.009), flocke);
+      }
+      canvas.restore();
+      final sprosse = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1, m * 0.012)
+        ..color = _schatten;
+      canvas.drawPath(glas, sprosse);
+      canvas.drawLine(f.topCenter, f.bottomCenter, sprosse);
+      canvas.drawLine(Offset(f.left, f.center.dy), Offset(f.right, f.center.dy), sprosse);
+    }
+    // Der Boden aus Schokolade: glatt wie ein Spiegel.
+    canvas.drawRect(Rect.fromLTRB(0, boden, w, h), Paint()..shader = ui.Gradient.linear(Offset(0, boden), Offset(0, h), [Color.lerp(kakao, karamell, 0.22)!, kakao]));
+    _schein(canvas, Offset(w * 0.5, h * 0.8), m * 0.62, karamell, 0.3);
+    // Zwei Kupferkessel mit Deckel, Bauch und Hahn; ihr Spiegelbild liegt im Boden.
+    void kessel(double x, double g) {
+      final bauch = Rect.fromCenter(center: Offset(x, boden - g * 0.42), width: g * 1.1, height: g * 0.92);
+      canvas.drawOval(Rect.fromCenter(center: Offset(x, boden + g * 0.3), width: g * 1.0, height: g * 0.5), Paint()..color = kupfer.withValues(alpha: 0.16));
+      canvas.drawRect(Rect.fromLTRB(x - g * 0.4, boden - g * 0.12, x + g * 0.4, boden + g * 0.03), Paint()..color = _schatten);
+      canvas.drawOval(
+        bauch,
+        Paint()..shader = ui.Gradient.radial(bauch.center.translate(-g * 0.2, -g * 0.18), g * 0.85, [Color.lerp(kupfer, Colors.white, 0.5)!, kupfer, Color.lerp(kupfer, _schatten, 0.78)!], const [0, 0.38, 1]),
+      );
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, bauch.top + g * 0.13), width: g * 0.84, height: g * 0.09), Radius.circular(g * 0.045)), Paint()..color = Color.lerp(kupfer, Colors.white, 0.28)!);
+      canvas.drawRect(Rect.fromCenter(center: Offset(x, bauch.top - g * 0.22), width: g * 0.1, height: g * 0.5), Paint()..color = Color.lerp(kupfer, _schatten, 0.35)!);
+      final hahn = Offset(x + (x < w / 2 ? 1 : -1) * g * 0.5, boden - g * 0.28);
+      canvas.drawCircle(hahn, g * 0.075, Paint()..color = stil.akzentHell);
+      canvas.drawRect(Rect.fromLTWH(hahn.dx - g * 0.025, hahn.dy, g * 0.05, g * 0.14), Paint()..color = stil.akzent);
+    }
+
+    kessel(w * 0.5 - m * 0.46, m * 0.42);
+    kessel(w * 0.5 + m * 0.47, m * 0.36);
+    // Lampenkegel auf den leeren Stuhl.
+    final fuss = Offset(w * 0.5, h * 0.82), g = m * 0.36;
+    canvas.drawPath(
+      Path()
+        ..moveTo(w * 0.5 - m * 0.04, 0)
+        ..lineTo(w * 0.5 + m * 0.04, 0)
+        ..lineTo(w * 0.5 + m * 0.4, fuss.dy)
+        ..lineTo(w * 0.5 - m * 0.4, fuss.dy)
+        ..close(),
+      Paint()..shader = ui.Gradient.linear(Offset(0, 0), Offset(0, fuss.dy), [_licht.withValues(alpha: 0.34), _licht.withValues(alpha: 0)]),
+    );
+    canvas.drawOval(Rect.fromCenter(center: fuss, width: g * 1.7, height: g * 0.34), Paint()..color = _licht.withValues(alpha: 0.3));
+    void stuhl(double richtung, double deckkraft) {
+      final holz = Paint()..color = Color.lerp(_schatten, Colors.black, 0.4)!.withValues(alpha: deckkraft);
+      double y(double v) => fuss.dy - richtung * g * v;
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromPoints(Offset(fuss.dx - g * 0.26, y(1.12)), Offset(fuss.dx + g * 0.26, y(0.56))), Radius.circular(g * 0.12)), holz);
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromPoints(Offset(fuss.dx - g * 0.19, y(1.04)), Offset(fuss.dx + g * 0.19, y(0.62))), Radius.circular(g * 0.08)), Paint()..color = stil.signal.withValues(alpha: 0.85 * deckkraft));
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromPoints(Offset(fuss.dx - g * 0.32, y(0.5)), Offset(fuss.dx + g * 0.32, y(0.38))), Radius.circular(g * 0.05)), holz);
+      for (final x in const [-0.28, 0.2]) {
+        canvas.drawRect(Rect.fromPoints(Offset(fuss.dx + g * x, y(0.4)), Offset(fuss.dx + g * (x + 0.08), y(0))), holz);
+      }
+    }
+
+    stuhl(-1, 0.28);
+    stuhl(1, 1);
+    // Glanzlichter auf dem Boden, der noch niemanden kennt.
+    final glanz = Paint()
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = math.max(1, m * 0.008)
+      ..color = Colors.white.withValues(alpha: 0.2);
+    for (final (x, y, l) in const [(-0.56, 0.75, 0.16), (0.36, 0.77, 0.2), (-0.34, 0.92, 0.22), (0.18, 0.95, 0.26)]) {
+      canvas.drawLine(Offset(w * 0.5 + m * x, h * y), Offset(w * 0.5 + m * (x + l), h * y), glanz);
+    }
   }
 
   /// Sendeschluss: der Fernseher mit dem Testbild im dunklen Studio, davor ein

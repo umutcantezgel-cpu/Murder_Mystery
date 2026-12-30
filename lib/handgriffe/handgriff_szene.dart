@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../ermittlung/bausteine.dart' show Sprecher;
 import '../klang/kapitelstimme.dart';
+import '../klang/klang.dart';
 import '../party/daten.dart';
 import 'abdruck.dart';
 import 'augen.dart';
@@ -166,9 +167,11 @@ class HandgriffSzene extends StatelessWidget {
       onAbgeben!();
     }
 
+    final art = HandgriffArt.von(szene['handgriff']);
+    if (art != null) Klang.instanz.halteBereit('handgriff/${art.name}');
     final spiel = Material(
       type: MaterialType.transparency,
-      child: switch (HandgriffArt.von(szene['handgriff'])) {
+      child: switch (art) {
         HandgriffArt.brief => ZerrissenerBrief(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.abdruck => Fingerabdruck(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tathergang when daten != null => Tathergang(szene: szene, daten: daten!, onFertig: onFertig, onZurueck: zurueck),

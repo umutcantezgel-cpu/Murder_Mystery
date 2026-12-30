@@ -90,6 +90,9 @@ void main() {
     expect((s.tisch.phase, s.seite.meineId, s.zeigt('reihum-ich')), (Maulwurfphase.wahl, s.tisch.leute[s.tisch.leiter].id, false));
     await s.spiele();
     expect((s.zeigt('maul-nochmal'), meta.maulwurf.spiele, meta.maulwurf.sterne), (true, 1, 3));
+    final buch = meta.stammrunde.runden.single, gut = s.tisch.laterneSiegt!;
+    expect((buch.spiel, buch.jeder), ('maulwurf', false));
+    expect({for (final id in buch.sieger) meta.stammrunde.nameVon(id)}, {for (var i = 0; i < 6; i++) if (s.tisch.rollen[i].graebt != gut) s.tisch.leute[i].name});
 
     final orte = {...meta.maulwurf.orte};
     await s.tippe('maul-nochmal');
@@ -136,7 +139,7 @@ void main() {
       if (s.tisch.laeuft) expect(s.zeigt('reihum-ich'), isFalse);
     }
     await s.warte(6);
-    expect((s.zeigt('maul-nochmal'), meta.maulwurf.spiele), (true, 1));
+    expect((s.zeigt('maul-nochmal'), meta.maulwurf.spiele, meta.stammrunde.runden.single.jeder), (true, 1, true));
     for (final g in gaeste) {
       expect((g.tisch.laterneSiegt, g.tisch.gejagt), (s.tisch.laterneSiegt, s.tisch.gejagt));
     }

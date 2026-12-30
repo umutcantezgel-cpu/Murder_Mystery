@@ -54,11 +54,13 @@ class _OnlineRueckkehrState extends State<OnlineRueckkehr> {
     setState(() => _laeuft = true);
     try {
       final dienst = await GastDienst.beitreten(code: g.code, name: g.name);
+      // Wer inzwischen etwas anderes spielt, wird nicht herausgerissen; der Platz bleibt für später gemerkt.
+      if (!mounted) return unawaited(dienst.trennen().whenComplete(dienst.dispose));
       halter.uebernehmeGast(dienst);
       router.go(Routes.gast);
     } catch (e) {
       debugPrint('ONLINE rueckkehr fehler $e');
-      messenger.showSnackBar(SnackBar(content: Text(l.online_rueckkehr_fehler)));
+      if (mounted) messenger.showSnackBar(SnackBar(content: Text(l.online_rueckkehr_fehler)));
     } finally {
       if (mounted) setState(() => _laeuft = false);
     }
