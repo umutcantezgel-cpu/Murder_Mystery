@@ -122,7 +122,13 @@ jobs:
           export ANDROID_AVD_HOME="$HOME/.android/avd"
           mkdir -p "$ANDROID_AVD_HOME" build/geraetestart
           abbild="system-images;android-35;google_apis;x86_64"
-          sdkmanager --install emulator platform-tools "$abbild" </dev/null >/dev/null
+          # Das Systemabbild kommt manchmal beschädigt an („Error on ZipFile unknown archive“). Dann noch einmal laden.
+          for versuch in 1 2 3; do
+            if sdkmanager --install emulator platform-tools "$abbild" </dev/null >/dev/null; then break; fi
+            if [ "$versuch" = 3 ]; then exit 1; fi
+            rm -rf "$ANDROID_HOME/.temp" "$ANDROID_HOME/system-images/android-35"
+            sleep $((versuch * 10))
+          done
           avdmanager create avd --name handy --package "$abbild" --device pixel_6 </dev/null
           nohup bash -c '"$ANDROID_HOME/emulator/emulator" -avd handy -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096; echo "Emulator beendet mit $?"' \
             >build/geraetestart/emulator.txt 2>&1 &

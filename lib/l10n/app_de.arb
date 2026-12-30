@@ -18848,5 +18848,269 @@
   "handgriff_zustellen_tipptuer": "Das Haus, das gerade leuchtet. Dort ist genau das geschehen.",
   "@handgriff_zustellen_tipptuer": {
     "description": "Tipp am Ende: das passende Haus leuchtet"
+  },
+  "saal_mitspielen": "Mitspielen",
+  "saal_kamera": "Mit der Handykamera auf das Quadrat zielen oder den Code eingeben",
+  "saal_unter": "Hier steht die Bühne. Eure Handys sind die Hände.",
+  "saal_niemand": "Noch ist die erste Reihe leer.",
+  "saal_stellt_ein": "{name} stellt am Handy alles ein und zieht dann den Vorhang auf.",
+  "@saal_stellt_ein": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saal_weiter": "Tippt alle einmal auf euer Handy, dann geht es weiter.",
+  "saal_vonuns_text": "Tippt auf eurem Handy auf eine Person. Zwei Punkte, wenn die meisten so denken wie du.",
+  "saal_blick": "Blick zur Bühne",
+  "saal_platz": "Platz {platz}",
+  "@saal_platz": {
+    "placeholders": {
+      "platz": {
+        "type": "int"
+      }
+    }
+  },
+  "saal_dazu": "+{punkte}",
+  "@saal_dazu": {
+    "placeholders": {
+      "punkte": {
+        "type": "int"
+      }
+    }
+  },
+  "saal_gleich": "Gleich steht es auf der Bühne.",
+  "saal_noch_leute": "{fehlen, plural, =1{Eine Person fehlt noch, dann kann es losgehen.} other{Noch {fehlen} Leute fehlen, dann kann es losgehen.}}",
+  "@saal_noch_leute": {
+    "placeholders": {
+      "fehlen": {
+        "type": "int"
+      }
+    }
+  },
+  "saal_gesucht_fach": "{name} sucht am Handy eine Schublade aus. Alle anderen lesen ihre Vorschrift.",
+  "@saal_gesucht_fach": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saal_gesucht_ohren": "Alle anderen sehen das Wort auf dem Handy und beschreiben es. {name} spitzt die Ohren.",
+  "@saal_gesucht_ohren": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saal_gesucht_augen": "Alle anderen sehen das Wort auf dem Handy und spielen es vor. {name} schaut genau hin.",
+  "@saal_gesucht_augen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saal_erraten": "erraten",
+  "saal_hotel_letzte": "Alle Fragen sind gestellt. Sucht am Handy die richtige Erklärung aus.",
+  "saal_zeuge_bauen": "Alle anderen setzen das Gesicht am Handy zusammen.",
+  "saal_geruecht_malen": "Alle zeichnen",
+  "saal_geruecht_malen_text": "Auf jedem Zettel steht ein anderer Satz. Schaut nicht bei den anderen.",
+  "saal_geruecht_raten": "Alle raten",
+  "saal_geruecht_raten_text": "Die Zettel sind eins weiter. Was ist auf der Zeichnung zu sehen?",
+  "saal_geruecht_wahl": "Welche Zeichnung kommt auf die Titelseite? Stimmt am Handy ab.",
+  "saal_wette_wunsch": "{name} sucht am Handy eine Schublade aus. Alle anderen dürfen sich etwas wünschen.",
+  "@saal_wette_wunsch": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saal_unruh_los": "Der Schrank geht auf, wenn ihr redet",
+  "@saal_unruh_los": {
+    "placeholders": {}
+  },
+  "saal_unruh_wette": "Zwei Schränke, zwei Mannschaften",
+  "@saal_unruh_wette": {
+    "placeholders": {}
+  },
+  "saal_unruh_vorher": "Eine Person sieht am Handy den Schrank, alle anderen das Handbuch. Tippt auf „Ich bin bereit“.",
+  "@saal_unruh_vorher": {
+    "placeholders": {}
+  },
+  "saal_unruh_redet": "Beschreibt euch, was ihr seht. Den Bildschirm der anderen schaut ihr nicht an.",
+  "@saal_unruh_redet": {
+    "placeholders": {}
+  },
+  "saal_unruh_sieg": "{mannschaft} waren schneller",
+  "@saal_unruh_sieg": {
+    "placeholders": {
+      "mannschaft": {
+        "type": "String"
+      }
+    }
+  },
+  "saal_alibi_karten": "Lest eure Karte am Handy. Eine Person hat das falsche Alibi. Verratet nichts.",
+  "@saal_alibi_karten": {
+    "placeholders": {}
+  },
+  "saal_alibi_antworte": "{name} antwortet laut. Alle anderen hören genau hin.",
+  "@saal_alibi_antworte": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saal_alibi_macht": "{name} macht es vor. Alle anderen schauen genau hin.",
+  "@saal_alibi_macht": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saal_alibi_strich": "Ein einziger Strich am Handy, dann ist die nächste Person dran.",
+  "@saal_alibi_strich": {
+    "placeholders": {}
+  },
+  "saal_alibi_stimmt": "Wer erzählt Unsinn? Redet darüber und stimmt am Handy ab.",
+  "@saal_alibi_stimmt": {
+    "placeholders": {}
+  },
+  "saal_titel": "Große Bühne",
+  "@saal_titel": {
+    "placeholders": {}
+  },
+  "saal_marke": "Für den Fernseher und den PC",
+  "@saal_marke": {
+    "placeholders": {}
+  },
+  "saal_worum": "Ein großer Bildschirm zeigt das Spiel, eure Handys sind die Hände.",
+  "@saal_worum": {
+    "placeholders": {}
+  },
+  "saal_1": "Öffne diese Seite auf dem Bildschirm, den alle sehen, und bau die Bühne auf.",
+  "@saal_1": {
+    "placeholders": {}
+  },
+  "saal_2": "Alle zielen mit der Handykamera auf das Quadrat. Eine Anmeldung braucht niemand.",
+  "@saal_2": {
+    "placeholders": {}
+  },
+  "saal_3": "Tippt am Handy auf ein Spiel, dann geht oben der Vorhang auf.",
+  "@saal_3": {
+    "placeholders": {}
+  },
+  "saal_adresse": "Am Fernseher oder PC im Browser: {adresse}",
+  "@saal_adresse": {
+    "placeholders": {
+      "adresse": {
+        "type": "String"
+      }
+    }
+  },
+  "saal_aufbauen": "Bühne aufbauen",
+  "@saal_aufbauen": {
+    "placeholders": {}
+  },
+  "saal_dazukommen": "Als Bühne zu einer Runde",
+  "@saal_dazukommen": {
+    "placeholders": {}
+  },
+  "saal_dazukommen_text": "Jemand hat am Handy schon eine Runde offen? Dann gib hier den Code ein.",
+  "@saal_dazukommen_text": {
+    "placeholders": {}
+  },
+  "saal_schon": "Dieses Gerät spielt schon in einer Runde mit. Eine Bühne spielt nicht, sie zeigt nur.",
+  "@saal_schon": {
+    "placeholders": {}
+  },
+  "saal_zur_runde": "Zurück zur Runde",
+  "@saal_zur_runde": {
+    "placeholders": {}
+  },
+  "saal_wuensche": "Tippt am Handy auf ein Spiel, dann geht der Vorhang auf.",
+  "@saal_wuensche": {
+    "placeholders": {}
+  },
+  "saal_sucht": "{name} sucht am Handy aus, was gespielt wird.",
+  "@saal_sucht": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saal_nur_handys": "Das spielt ihr ganz auf euren Handys. Danach geht es hier weiter.",
+  "@saal_nur_handys": {
+    "placeholders": {}
+  },
+  "saal_gast_text": "Such dir ein Spiel aus. Auf der Bühne sehen alle, was du möchtest.",
+  "@saal_gast_text": {
+    "placeholders": {}
+  },
+  "saal_vorhang_auf": "Vorhang auf!",
+  "@saal_vorhang_auf": {
+    "placeholders": {}
+  },
+  "saal_klopft": "Die Bühne klopft an",
+  "@saal_klopft": {
+    "placeholders": {}
+  },
+  "saal_klopft_text": "Lasst sie am Handy herein, dann geht hier das Licht an.",
+  "@saal_klopft_text": {
+    "placeholders": {}
+  },
+  "saal_dazuholen": "Mit Fernseher oder PC wird es größer: Öffne dort {adresse} und gib den Code ein.",
+  "@saal_dazuholen": {
+    "placeholders": {
+      "adresse": {
+        "type": "String"
+      }
+    }
+  },
+  "saal_haengt": "Die große Bühne ist mit dabei.",
+  "@saal_haengt": {
+    "placeholders": {}
+  },
+  "saal_zeuge_schaut": "{name} schaut am Handy aus dem Fenster. Gleich hört ihr, wer dort saß.",
+  "@saal_zeuge_schaut": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saal_zeile": "Der Fernseher zeigt die Show, eure Handys spielen mit.",
+  "@saal_zeile": {
+    "placeholders": {}
+  },
+  "saal_zeigen": "Auf den großen Bildschirm",
+  "@saal_zeigen": {
+    "placeholders": {}
+  },
+  "saal_am_handy": "Am Handy mitspielen",
+  "@saal_am_handy": {
+    "placeholders": {}
+  },
+  "saal_handy_text": "Dein Handy wird die Hand, nicht die Bühne. Öffne auf dem Fernseher oder am PC diese Adresse:",
+  "@saal_handy_text": {
+    "placeholders": {}
+  },
+  "saal_doch_handy": "Dieses Gerät ist die Bühne",
+  "@saal_doch_handy": {
+    "placeholders": {}
+  },
+  "saal_doch_handy_text": "Das passt, wenn du seinen Bildschirm auf den Fernseher überträgst. Mitspielen kann es dann nicht.",
+  "@saal_doch_handy_text": {
+    "placeholders": {}
+  },
+  "kasse_saal": "Ein Fernseher oder PC wird zur Bühne, ihr spielt am Handy.",
+  "@kasse_saal": {
+    "placeholders": {}
   }
 }

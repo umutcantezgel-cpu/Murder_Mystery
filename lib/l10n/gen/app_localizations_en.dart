@@ -29029,4 +29029,253 @@ class LEn extends L {
   @override
   String get handgriff_zustellen_tipptuer =>
       'It’s the house that’s glowing. That’s exactly what happened there.';
+
+  @override
+  String get saal_mitspielen => 'Join in';
+
+  @override
+  String get saal_kamera =>
+      'Point your phone camera at the square or type in the code';
+
+  @override
+  String get saal_unter => 'This is the stage. Your phones are the hands.';
+
+  @override
+  String get saal_niemand => 'The front row is still empty.';
+
+  @override
+  String saal_stellt_ein(String name) {
+    return '$name sets everything up on their phone and then raises the curtain.';
+  }
+
+  @override
+  String get saal_weiter => 'Tap your phones once, all of you, and on we go.';
+
+  @override
+  String get saal_vonuns_text =>
+      'Tap a person on your phone. Two points if most people think like you.';
+
+  @override
+  String get saal_blick => 'Eyes on the stage';
+
+  @override
+  String saal_platz(int platz) {
+    return 'Place $platz';
+  }
+
+  @override
+  String saal_dazu(int punkte) {
+    return '+$punkte';
+  }
+
+  @override
+  String get saal_gleich => 'The stage will show it in a moment.';
+
+  @override
+  String saal_noch_leute(int fehlen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      fehlen,
+      locale: localeName,
+      other: '$fehlen more people, then we can start.',
+      one: 'One more person, then we can start.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saal_gesucht_fach(String name) {
+    return '$name is picking a drawer on their phone. Everyone else reads their secret rule.';
+  }
+
+  @override
+  String saal_gesucht_ohren(String name) {
+    return 'Everyone else sees the word on their phone and describes it. $name is all ears.';
+  }
+
+  @override
+  String saal_gesucht_augen(String name) {
+    return 'Everyone else sees the word on their phone and acts it out. $name watches closely.';
+  }
+
+  @override
+  String get saal_erraten => 'guessed';
+
+  @override
+  String get saal_hotel_letzte =>
+      'All questions have been asked. Pick the right explanation on your phone.';
+
+  @override
+  String get saal_zeuge_bauen =>
+      'Everyone else puts the face together on their phone.';
+
+  @override
+  String get saal_geruecht_malen => 'Everybody draws';
+
+  @override
+  String get saal_geruecht_malen_text =>
+      'Every note has a different sentence. No peeking at the others.';
+
+  @override
+  String get saal_geruecht_raten => 'Everybody guesses';
+
+  @override
+  String get saal_geruecht_raten_text =>
+      'The notes have moved on by one. What does the drawing show?';
+
+  @override
+  String get saal_geruecht_wahl =>
+      'Which drawing goes on the front page? Vote on your phone.';
+
+  @override
+  String saal_wette_wunsch(String name) {
+    return '$name picks a drawer on the phone. Everyone else may make a wish.';
+  }
+
+  @override
+  String get saal_unruh_los => 'Talk, and the cabinet will open';
+
+  @override
+  String get saal_unruh_wette => 'Two cabinets, two teams';
+
+  @override
+  String get saal_unruh_vorher =>
+      'One person sees the cabinet on their phone, everyone else the manual. Tap “I am ready”.';
+
+  @override
+  String get saal_unruh_redet =>
+      'Describe what you see. No peeking at the others’ screens.';
+
+  @override
+  String saal_unruh_sieg(String mannschaft) {
+    return '$mannschaft were faster';
+  }
+
+  @override
+  String get saal_alibi_karten =>
+      'Read your card on your phone. One person has the false alibi. Give nothing away.';
+
+  @override
+  String saal_alibi_antworte(String name) {
+    return '$name answers out loud. Everyone else listens closely.';
+  }
+
+  @override
+  String saal_alibi_macht(String name) {
+    return '$name acts it out. Everyone else watches closely.';
+  }
+
+  @override
+  String get saal_alibi_strich =>
+      'A single stroke on the phone, then it is the next person’s turn.';
+
+  @override
+  String get saal_alibi_stimmt =>
+      'Who is making it up? Talk it over and vote on your phones.';
+
+  @override
+  String get saal_titel => 'Big Stage';
+
+  @override
+  String get saal_marke => 'For your TV or computer';
+
+  @override
+  String get saal_worum =>
+      'One big screen shows the game, your phones are the hands.';
+
+  @override
+  String get saal_1 =>
+      'Open this page on the screen everyone can see and set the stage.';
+
+  @override
+  String get saal_2 =>
+      'Everyone points their phone camera at the square. Nobody needs an account.';
+
+  @override
+  String get saal_3 => 'Tap a game on your phone and the curtain goes up.';
+
+  @override
+  String saal_adresse(String adresse) {
+    return 'On your TV or computer, in the browser: $adresse';
+  }
+
+  @override
+  String get saal_aufbauen => 'Set the stage';
+
+  @override
+  String get saal_dazukommen => 'Join a group as the stage';
+
+  @override
+  String get saal_dazukommen_text =>
+      'Someone already has a group open on their phone? Then enter the code here.';
+
+  @override
+  String get saal_schon =>
+      'This device is already playing in a group. A stage does not play, it only shows.';
+
+  @override
+  String get saal_zur_runde => 'Back to the group';
+
+  @override
+  String get saal_wuensche =>
+      'Tap a game on your phone and the curtain goes up.';
+
+  @override
+  String saal_sucht(String name) {
+    return '$name is choosing the game on the phone.';
+  }
+
+  @override
+  String get saal_nur_handys =>
+      'You play this one entirely on your phones. After that, the show goes on here.';
+
+  @override
+  String get saal_gast_text =>
+      'Pick a game. Everyone can see your wish on the stage.';
+
+  @override
+  String get saal_vorhang_auf => 'Raise the curtain!';
+
+  @override
+  String get saal_klopft => 'The stage is knocking';
+
+  @override
+  String get saal_klopft_text =>
+      'Let it in on the phone and the lights go on here.';
+
+  @override
+  String saal_dazuholen(String adresse) {
+    return 'Make it bigger with a TV or computer: open $adresse there and enter the code.';
+  }
+
+  @override
+  String get saal_haengt => 'The big stage is with you.';
+
+  @override
+  String saal_zeuge_schaut(String name) {
+    return '$name is looking out of the window on the phone. Soon you will hear who sat there.';
+  }
+
+  @override
+  String get saal_zeile => 'The telly shows the show, your phones play along.';
+
+  @override
+  String get saal_zeigen => 'On the big screen';
+
+  @override
+  String get saal_am_handy => 'Play on this phone';
+
+  @override
+  String get saal_handy_text =>
+      'Your phone is the hand, not the stage. Open this address on the telly or the PC:';
+
+  @override
+  String get saal_doch_handy => 'This device is the stage';
+
+  @override
+  String get saal_doch_handy_text =>
+      'This works if you are mirroring its screen to the telly. It cannot play as well.';
+
+  @override
+  String get kasse_saal =>
+      'A telly or PC becomes the stage, you play on your phones.';
 }
