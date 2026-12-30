@@ -28977,6 +28977,36 @@ abstract class L {
   /// **'Hier zappelt jemand. Diese Karte passt dazu.'**
   String get handgriff_statuen_karte;
 
+  /// Alle Korken stecken schon in der Weste, es wurde noch eine Tasche angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Der Korb ist leer. Nimm einen Korken aus einer anderen Tasche.'**
+  String get handgriff_schwimmprobe_leer;
+
+  /// Tipp: Eine Tasche der Weste leuchtet, dort kommt ein Korken hinein oder heraus
+  ///
+  /// In de, this message translates to:
+  /// **'An dieser Tasche muss sich etwas ändern.'**
+  String get handgriff_schwimmprobe_tipp;
+
+  /// Ein Spiegel mit eisernem Fuß wurde angetippt, er lässt sich nicht drehen
+  ///
+  /// In de, this message translates to:
+  /// **'Der ist festgeschraubt. Dreh einen anderen.'**
+  String get handgriff_spiegellicht_fest;
+
+  /// Erster Tipp: Ein Spiegel leuchtet, der noch gedreht werden muss
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Spiegel steht noch falsch.'**
+  String get handgriff_spiegellicht_falsch;
+
+  /// Zweiter Tipp: Der leuchtende Spiegel wurde gedreht
+  ///
+  /// In de, this message translates to:
+  /// **'So steht er richtig.'**
+  String get handgriff_spiegellicht_gedreht;
+
   /// Am Sprachrohr gedrückt, bevor ein Wort gewählt ist
   ///
   /// In de, this message translates to:

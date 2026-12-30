@@ -101,7 +101,8 @@ void _bleibt(String nur) {
         final stand = ErmittlungsStand(g.kapitel, gemeinsam: {'m_vorspann', b.nach}, mitgebracht: g.mitgebracht);
         final karte = ErmittlungsKarte(g.daten, stand, onZiel: ({stelle, person}) {});
         final stelle = g.kapitel.stellen.where((s) => s.id == b.stelle).firstOrNull;
-        if (stelle == null) debugPrint('$kapitel: ${b.stelle} fehlt');
+        if (stelle == null && b.wo == null) debugPrint('$kapitel: ${b.stelle} fehlt');
+        if (stelle == null) if (b.wo case (final x, final y)) karte.versetze(Platz.kachel(x - 1.2, y + 0.2));
         if (stelle != null) karte.versetze(stelle.platz);
         final m = karte.wo;
         debugPrint('$kapitel ${b.was}: ${m.dx}/${m.dy} → ${[for (final k in karte.kleines) '${k.x.toStringAsFixed(1)}/${k.y.toStringAsFixed(1)}/${k.z}'].join(' ')}  ${[for (final p in g.daten.szenario.map.props) if ((p.x - m.dx).abs() + (p.y - m.dy).abs() < 4) '${p.type}${p.gestalt == null ? '' : ':${p.gestalt}'} ${p.x},${p.y}'].join('  ')}');

@@ -17961,6 +17961,24 @@ class LEn extends L {
       'Somebody’s fidgeting here. This card fits.';
 
   @override
+  String get handgriff_schwimmprobe_leer =>
+      'The basket is empty. Take a cork out of another pocket.';
+
+  @override
+  String get handgriff_schwimmprobe_tipp =>
+      'Something has to change at this pocket.';
+
+  @override
+  String get handgriff_spiegellicht_fest =>
+      'This one’s bolted down. Turn another.';
+
+  @override
+  String get handgriff_spiegellicht_falsch => 'This mirror isn’t right yet.';
+
+  @override
+  String get handgriff_spiegellicht_gedreht => 'Now it’s right.';
+
+  @override
   String get handgriff_zuruf_waehle => 'Pick a word first.';
 
   @override

@@ -844,6 +844,51 @@ const zurufSzene = <String, Object?>{
   'ende': 'Drüben setzt sich einer auf seinen Hut.',
 };
 
+const schwimmprobeSzene = <String, Object?>{
+  'handgriff': 'schwimmprobe',
+  'id': 'schwimmprobe',
+  'titel': 'Sieben Westen',
+  'auftrag': 'Steck die Korken so in die Weste, dass die Puppe aufrecht schwimmt.',
+  'anfang': 'Im Bootshaus steht ein Zuber voll Wasser. Daneben hängt eine Puppe am Seil.',
+  'wer': 'nico',
+  'schief': 'Er liegt auf der Seite. So schläft man, so schwimmt man nicht.',
+  'tief': 'Der Hut ist trocken. Die Nase nicht.',
+  'sinkt': 'Er steht unten. Er sieht sich um.',
+  'puppen': [
+    {'art': 'kartoffel', 'name': 'Signor Patata', 'text': 'Das ist Signor Patata. Er hat Angst vor Wasser.', 'gut': 'Er schwimmt! Er lächelt sogar!', 'korken': 4},
+    {'art': 'holz', 'name': 'Der Hauptmann', 'text': 'Der Hauptmann nimmt seinen Säbel nie ab.', 'gut': 'Aufrecht wie bei der Parade.', 'korken': 3, 'lasten': ['saebel']},
+    {'art': 'sack', 'name': 'Der Gondoliere', 'text': 'Hohe Stiefel und eine Laterne.', 'gut': 'Und die Laterne brennt noch.', 'korken': 3, 'lasten': ['laterne', 'stiefel']},
+  ],
+  'ende': 'Drei Puppen sind trocken hinter den Ohren.',
+};
+
+const spiegellichtSzene = <String, Object?>{
+  'handgriff': 'spiegellicht',
+  'id': 'spiegellicht',
+  'titel': 'Eine Kerze im Spiegelgang',
+  'auftrag': 'Dreh die Spiegel, bis das Licht auf die neunte Maske fällt.',
+  'anfang': 'Alle Kerzen sind aus. Nur deine brennt noch.',
+  'verschwindet': true,
+  'karte': [
+    '###F##E#####',
+    '#.#2..0.3.0#',
+    'D.3........A',
+    '>.0.#......#',
+    '#.....#.d..B',
+    'C.2.......0#',
+    '############',
+  ],
+  'spiegel': [
+    {'id': 'A', 'wer': 'tazio', 'name': 'Tazio', 'text': 'Tazio verbeugt sich vor dem Licht.', 'haar': '2a1a12'},
+    {'id': 'B', 'was': 'krapfen', 'name': 'Ein Krapfen', 'text': 'Ein Krapfen. Er war es nicht.'},
+    {'id': 'C', 'wer': 'aurora', 'name': 'Aurora', 'text': 'Nicht ins Gesicht, Liebling.', 'sagt': 'aurora', 'haar': 'b0202a'},
+    {'id': 'D', 'wer': 'oreste', 'name': 'Oreste', 'text': 'Oreste zählt den Puls einer Palme.', 'haar': '6a6a6a'},
+    {'id': 'E', 'wer': 'nico', 'name': 'Nico', 'text': 'Nico hält sich an einem Vorhang fest.', 'haar': '3a2a1a'},
+    {'id': 'F', 'was': 'neunter', 'name': 'Die neunte Maske', 'text': 'Da steht jemand. Er hat die Maske noch auf.', 'ziel': true},
+  ],
+  'ende': 'Er hat genickt wie ein Gastgeber. Dann war der Spiegel leer.',
+};
+
 const doppellupeSzene = <String, Object?>{
   'handgriff': 'doppellupe',
   'id': 'doppellupe',

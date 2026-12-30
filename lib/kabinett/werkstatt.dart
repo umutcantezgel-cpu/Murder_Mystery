@@ -19,6 +19,7 @@ import '../handgriffe/pantomime_spiel.dart' show pantomimenKartei;
 import '../handgriffe/rohrpost_spiel.dart';
 import '../handgriffe/schluesselbund_spiel.dart';
 import '../handgriffe/schritte_spiel.dart';
+import '../handgriffe/spiegellicht_spiel.dart' show SpiegellichtSpiel;
 import '../handgriffe/tuchprobe_spiel.dart' show Tuchart, Tuchgefuehl;
 import '../handgriffe/wochenplan_spiel.dart' show WochenplanSpiel;
 
@@ -176,6 +177,8 @@ class Werkstatt {
         'tanz' => _tanz(r, s, v),
         'statuen' => _statuen(r, s, v),
         'zuruf' => _zuruf(r, s, v),
+        'schwimmprobe' => _schwimmprobe(r, s, v),
+        'spiegellicht' => _spiegellicht(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
         'verteilen' => _verteilen(r, s, v),
@@ -1195,6 +1198,56 @@ class Werkstatt {
         for (final (i, x) in zappelt.indexed) {...wer(i, x, 4), 'art': x[1], 'merkmal': _t(x[2]), 'gut': _t(x[3])},
         for (final (i, x) in ruhig.take(const [3, 3, 4, 4, 3][s]).indexed) {...wer(20 + i, x, 1), 'art': 'still'},
       ]..shuffleMit(r),
+    };
+  }
+
+  /// Ein dunkler Saal und eine Kerze. Mit jeder Stufe wird der Weg länger, und mehr Spiegel stehen nur so herum.
+  Json _spiegellicht(Rng r, int s, Json v) {
+    final waende = const [3, 3, 4, 5, 6][s], ziele = [...(v['ziele']! as List).cast<List<Object?>>()]..shuffleMit(r), dinge = [...(v['dinge']! as List).cast<List<Object?>>()]..shuffleMit(r), wer = leute.keys.toList()..shuffleMit(r);
+    final ziel = ziele.first, andere = dinge.where((d) => d[0] != ziel[0]).toList(), sagen = [...v['leute']! as List]..shuffleMit(r);
+    return {
+      'auftrag': _t(ziel[2]),
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'karte': SpiegellichtSpiel.baue(r.nextInt, b: const [8, 9, 10, 11, 12][s], t: const [6, 6, 7, 7, 7][s], knicke: const [2, 3, 4, 5, 6][s], mehr: const [1, 2, 3, 3, 3][s], waende: waende, saeulen: const [1, 1, 2, 3, 3][s], fest: const [0, 0, 1, 1, 1][s]),
+      'spiegel': [
+        for (var i = 0; i < waende - 1; i++)
+          if (i.isEven)
+            {'id': String.fromCharCode(65 + i), 'was': andere[i][0], 'name': _t(andere[i][1]), 'text': _t(andere[i][2])}
+          else
+            {'id': String.fromCharCode(65 + i), 'wer': wer[i], 'name': leute[wer[i]]!.name, 'text': _satz(sagen[i], {'A': leute[wer[i]]!.name})},
+        {'id': String.fromCharCode(64 + waende), 'was': ziel[0], 'name': _t(ziel[1]), 'text': _t(ziel[3]), 'ziel': true},
+      ],
+    };
+  }
+
+  /// Puppen im Zuber. Erst hängt nichts daran, dann ein Ding, dann zwei, zuletzt drei. Jede dieser Verteilungen geht auf (`werkstatt_test.dart`).
+  Json _schwimmprobe(Rng r, int s, Json v) {
+    const eins = [('saebel', 3), ('laterne', 3), ('fernrohr', 3)], zwei = [('saebel,stiefel', 3), ('laterne,stiefel', 3), ('eimer,fernrohr', 3), ('saebel,orden', 3), ('stiefel,fernrohr', 3), ('fernrohr,orden', 3)];
+    const knapp = [('eimer', 3), ('laterne,orden', 3), ('saebel,laterne', 4), ('saebel,fernrohr', 4), ('laterne,eimer', 4)];
+    const eng = [('stiefel,eimer', 4), ('laterne,fernrohr', 4), ('saebel,laterne,eimer', 4), ('laterne,stiefel,fernrohr', 4), ('saebel,stiefel,eimer', 4), ('laterne,stiefel,eimer', 4)];
+    List<(String, int)> aus(List<(String, int)> l, int n) => ([...l]..shuffleMit(r)).take(n).toList();
+    final plan = switch (s) {
+      0 => [('', 4), ...aus(eins, 1)],
+      1 => [('stiefel', 4), ...aus(eins, 2)],
+      2 => [...aus(eins, 1), ...aus(zwei, 2)],
+      3 => [...aus(zwei, 1), ...aus(knapp, 2)],
+      _ => [...aus(knapp, 1), ...aus(eng, 2)],
+    };
+    final leute = [...(v['puppen']! as List).cast<List<Object?>>()]..shuffleMit(r), gut = [...v['gut']! as List]..shuffleMit(r), dinge = v['lasten']! as Map;
+    return {
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      for (final w in const ['schief', 'tief', 'sinkt']) w: _t(r.pick(v[w]! as List)),
+      'puppen': [
+        for (final (i, (l, korken)) in plan.indexed)
+          {
+            'art': leute[i][0],
+            'name': _t(leute[i][1]),
+            'text': [_t(leute[i][2]), if (l.isNotEmpty) _t(dinge[l.split(',').first])].join(' '),
+            'gut': _t(gut[i]),
+            'korken': korken,
+            if (l.isNotEmpty) 'lasten': l.split(','),
+          },
+      ],
     };
   }
 

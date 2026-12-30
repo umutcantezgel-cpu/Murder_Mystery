@@ -20,7 +20,10 @@ enum Hausform {
   keller(dach: 2.6),
   schacht(dach: 2.4, spalt: 5.4),
   studio(dach: 2.2),
-  verein(dach: 0.6);
+  verein(dach: 0.6),
+
+  /// Ein Palazzo, bei dem das Wasser vor der Tür steht.
+  palazzo(dach: 3.2);
 
   const Hausform({this.dach = 0, this.kopf = 0.5, this.fuss = 0.5, this.spalt = 0});
 
@@ -276,6 +279,7 @@ class Querschnittmaler {
       Hausform.schacht => (const Color(0xFF181C2C), const Color(0xFF3E4256)),
       Hausform.studio => (const Color(0xFF17171C), const Color(0xFF2C2A2E)),
       Hausform.verein => (const Color(0xFF14202E), const Color(0xFF2F4A44)),
+      Hausform.palazzo => (const Color(0xFF141C38), const Color(0xFF3E6076)),
     };
     final s = Stift(c, 3);
     c.drawRect(Offset.zero & g, Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(0, g.height), [oben, unten]));
@@ -308,21 +312,29 @@ class Querschnittmaler {
   void _aussen(Canvas c) {
     final s = Stift(c, 9), h = p.haus, form = p.form;
     switch (form) {
-      case Hausform.haus || Hausform.schacht || Hausform.keller || Hausform.studio || Hausform.verein:
+      case Hausform.haus || Hausform.schacht || Hausform.keller || Hausform.studio || Hausform.verein || Hausform.palazzo:
         final drin = [for (final x in this.s.plaetze) if (!(raumbilder[x.raum]?.draussen ?? false)) p.zellen[x.nr]];
         final putz = switch (form) {
           Hausform.haus => const Color(0xFF7E776C),
           Hausform.schacht => const Color(0xFF9A6A52),
           Hausform.keller => const Color(0xFF6E6A64),
           Hausform.studio => const Color(0xFF4A4C52),
+          Hausform.palazzo => const Color(0xFFB4766A),
           _ => const Color(0xFF6A5038),
         };
         // Boden, auf dem alles steht.
         c.drawPath(Stift.weich([Offset(-6, h.bottom - 0.6), Offset(p.g.width * 0.5, h.bottom - 1.6), Offset(p.g.width + 6, h.bottom - 0.6), Offset(p.g.width + 6, p.g.height + 8), Offset(-6, p.g.height + 8)]), Paint()..color = switch (form) {
           Hausform.haus || Hausform.verein => const Color(0xFF24332C),
           Hausform.schacht => const Color(0xFF3A3C48),
+          Hausform.palazzo => const Color(0xFF1F4A5C),
           _ => const Color(0xFF232226),
         });
+        if (form == Hausform.palazzo) {
+          for (var i = 0; i < 26; i++) {
+            final o = Offset(s.z.zwischen(0, p.g.width), s.z.zwischen(h.bottom - 0.4, math.max(h.bottom + 0.6, p.g.height)));
+            s.strich(o, o + Offset(s.z.zwischen(1, 3.4), 0), const Color(0x44A8E0E4), 0.12);
+          }
+        }
         final w = Path();
         for (final r in drin) {
           w.addRect(r.inflate(0.25));
@@ -413,6 +425,24 @@ class Querschnittmaler {
             ..koerper(vieleck([Offset(x - 0.6, h.top + 0.9), Offset(x + 0.6, h.top + 0.9), Offset(x + 1, oben - 0.1), Offset(x - 1, oben - 0.1)]), const Color(0xFF3A3C42), h: 0.2)
             ..hauch(Offset(x, oben), 1.4, const Color(0x80FFF0B8));
         }
+      case Hausform.palazzo:
+        // Flaches Ziegeldach, ein Gesims mit Zinnen wie Spitzen, zwei Trichterschornsteine und ein Fähnchen.
+        for (final x in [l + (r - l) * 0.2, l + (r - l) * 0.8]) {
+          s
+            ..koerper(_eck(x - 0.7, h.top + 0.6, x + 0.7, oben), const Color(0xFF9A5E52), h: 0.3)
+            ..koerper(vieleck([Offset(x - 1.7, h.top - 0.6), Offset(x + 1.7, h.top - 0.6), Offset(x + 0.8, h.top + 0.9), Offset(x - 0.8, h.top + 0.9)]), const Color(0xFFB4766A), h: 0.3);
+        }
+        s
+          ..koerper(vieleck([Offset(l - 0.8, oben), Offset(l + 2.4, h.top + 1.3), Offset(r - 2.4, h.top + 1.3), Offset(r + 0.8, oben)]), const Color(0xFFA2543A), h: 0.4)
+          ..koerper(_eck(l - 0.7, oben - 0.7, r + 0.7, oben + 0.25), const Color(0xFFE8DEC8), h: 0.3);
+        for (var x = l + 0.4; x < r; x += 1.7) {
+          s.koerper(vieleck([Offset(x - 0.4, oben - 0.6), Offset(x, oben - 1.9), Offset(x + 0.4, oben - 0.6)]), const Color(0xFFF1E9D8), h: 0.12, kante: 0.05);
+        }
+        final m = (l + r) / 2;
+        s
+          ..strich(Offset(m, h.top + 1.4), Offset(m, h.top - 1.4), const Color(0xFFD2A24A), 0.2)
+          ..koerper(vieleck([Offset(m, h.top - 1.4), Offset(m + 3.4, h.top - 1), Offset(m + 2.4, h.top - 0.4), Offset(m + 3.4, h.top + 0.2), Offset(m, h.top + 0.2)]), const Color(0xFFB2403A), h: 0.15)
+          ..kreis(Offset(m + 1.2, h.top - 0.6), 0.34, const Color(0xFFE2B23E));
       case _:
         break;
     }

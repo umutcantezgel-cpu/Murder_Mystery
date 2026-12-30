@@ -141,6 +141,8 @@ FAECHER = {
     'tanz': (['Tanzstunde', 'Dancing lesson'], ['Sieh zu, wie es geht, und tritt dann genau im Takt auf.', 'Watch how it’s done, then put your foot down right on the beat.'], 'tanzschuh', None),
     'statuen': (['Bitte nicht bewegen', 'Please don’t move'], ['Alle tragen dieselbe Maske, und nur manche können stillstehen. Leuchte daneben und sieh genau hin.', 'They’re all wearing the same mask, and only some of them can keep still. Shine your light next to them and watch closely.'], 'weissmaske', None),
     'zuruf': (['Über das Wasser', 'Across the water'], ['Jedes E und jedes I fällt ins Wasser. Ruf, was trocken ankommt, und warte auf die Windpause.', 'Every E and every I falls into the water. Shout what gets across dry, and wait for the wind to drop.'], 'sprachrohr', None),
+    'schwimmprobe': (['Trocken hinter den Ohren', 'Dry behind the ears'], ['Steck Korken in die Weste und lass die Puppe ins Wasser. Die Nase muss oben bleiben.', 'Put corks in the waistcoat and lower the doll into the water. The nose has to stay up.'], 'korkweste', None),
+    'spiegellicht': (['Eine einzige Kerze', 'A single candle'], ['Dreh die Spiegel und schick das Licht durch den dunklen Saal.', 'Turn the mirrors and send the light through the dark hall.'], 'stundenkerze', None),
     'kleiderstange': (['Leere Bügel', 'Empty hangers'], ['Schieb die Bügel auseinander und lies die Notizen. Ein Kostüm steht nicht auf der Quittung.', 'Push the hangers apart and read the notes. One costume isn’t on the receipt.'], 'handschuh', '4A5F5C'),
     'haelften': (['Halbe Sätze', 'Half sentences'], ['Links hört es zu früh auf. Rechts steht, wie es gemeint war.', 'On the left it stops too soon. On the right is what was meant.'], 'zettel', '4A5A48'),
     'kerbzettel': (['Der zerschnittene Bogen', 'The cut-up sheet'], ['In Wellen zerschnitten, und nur eine Kante passt.', 'Cut in waves, and only one edge fits.'], 'halbblatt', '6E5A3C'),
@@ -1537,6 +1539,67 @@ AUFGABEN['zuruf'] = dict(
         [['Dir ist etwas über Bord gefallen. Sag, was.', 'You’ve dropped something overboard. Tell them what.'], ['„Die Enten haben es schon! Sie sagen danke!“', '“The ducks have got it! They say thank you!”'], ['BROT', 'FOOD'], [[['BRÖTCHEN', 'THE CHEESE'], ['„Ein Kätzchen?! Wir springen!“', '“The chess? Whose move is it?”']], [['SEMMELN', 'SANDWICHES'], ['„Hammel? Können die schwimmen?“', '“Sand witches? How many?”']], [['PROVIANT', 'PICNIC'], ['„Ein Elefant?! Wo?“', '“Panic? We are panicking!”']]]],
         [['Was sollen sie mitbringen?', 'What should they bring?'], ['„Haben wir! Ein Ende halten wir schon fest!“', '“We’ve got that! We’re already holding one end!”'], ['TAU', 'CORD'], [[['SEIL', 'A ROPE'], ['„Salz? Wie viel denn?“', '“Soap? Are you dirty?”']], [['LEINE', 'STRING'], ['„Linsen? Für wie viele Leute?“', '“A song? Which one?”']], [['EINEN FADEN', 'A LINE'], ['„Ein Bad? Jetzt?“', '“A lion?! Certainly not!”']]]],
         [['Wie ist das Wetter auf deiner Seite?', 'What’s the weather like on your side?'], ['„Bei uns auch! So ein Zufall!“', '“Same here! What a coincidence!”'], ['NASS', 'DAMP'], [[['REGEN', 'RAINING'], ['„Segen? Danke, gleichfalls!“', '“Training? At this hour?”']], [['ES GIESST', 'DRIZZLE'], ['„Es niest? Gesundheit!“', '“A grizzly?! Run!”']], [['ES SCHÜTTET', 'WET'], ['„Es schüttelt euch? Dann zieht euch an!“', '“A vet? Who’s ill?”']]]],
+    ],
+)
+
+# Ziele: Ding, Name, Auftrag, was dasteht, wenn das Licht darauf fällt. Dinge: Ding, Name, was dasteht.
+AUFGABEN['spiegellicht'] = dict(
+    titel=[['Eine einzige Kerze', 'A single candle'], ['Um die Ecke gedacht', 'Round the corner'], ['Licht auf Umwegen', 'Light by a roundabout route'], ['Der dunkle Saal', 'The dark hall'], ['Spieglein, Spieglein', 'Mirror, mirror']],
+    auftrag=['Lenk das Kerzenlicht in den richtigen Spiegel.', 'Guide the candlelight into the right mirror.'],
+    anfang=[['Der Strom ist weg. Zum Glück hat jemand eine Kerze und sehr viele Spiegel.', 'The power’s out. Luckily somebody has a candle and a great many mirrors.'], ['Es ist stockdunkel. Irgendwo raschelt es.', 'It’s pitch-dark. Something is rustling somewhere.'], ['Eine Kerze reicht, wenn man sie weiterreicht.', 'One candle is enough if you pass it on.']],
+    hilfen=[['Fang bei der Kerze an und folge dem Licht mit dem Finger.', 'Start at the candle and follow the light with your finger.'], ['Schräg gestellt schickt ein Spiegel das Licht um die Ecke. Längs gestellt lässt er es vorbei.', 'Set at an angle, a mirror sends the light round the corner. Set lengthwise, it lets it pass.'], ['Geh vom Ziel rückwärts: Welcher Spiegel steht davor in derselben Reihe?', 'Work backwards from the goal: which mirror stands in front of it in the same row?']],
+    ziele=[
+        ['silberloewe', ['Der Löwe', 'The lion'], ['Irgendwo im Dunkeln steht der silberne Löwe. Leuchte ihn an.', 'The silver lion is standing somewhere in the dark. Shine the light on it.'], ['Da steht er und blinzelt. Löwen mögen es dunkel.', 'There it is, blinking. Lions like it dark.']],
+        ['torte', ['Die Torte', 'The cake'], ['Die Torte ist im Dunkeln verschwunden. Finde sie, bevor es jemand anders tut.', 'The cake has vanished in the dark. Find it before somebody else does.'], ['Noch ganz. Es kann also nicht lange dunkel sein.', 'Still whole. So it can’t have been dark for long.']],
+        ['uhr', ['Die Uhr', 'The clock'], ['Alle hören sie ticken, keiner sieht sie. Leuchte die Uhr an.', 'Everyone can hear it ticking, nobody can see it. Shine the light on the clock.'], ['Zehn nach irgendwas. Jetzt weiß man es genau.', 'Ten past something. Now we know for sure.']],
+        ['gartenzwerg', ['Der Zwerg', 'The gnome'], ['Jemand hat im Saal einen Gartenzwerg versteckt. Leuchte ihn an.', 'Somebody has hidden a garden gnome in the hall. Shine the light on it.'], ['Er lächelt. Er hat die ganze Zeit gelächelt.', 'It’s smiling. It’s been smiling all along.']],
+        ['schildkroete', ['Die Schildkröte', 'The tortoise'], ['Die Schildkröte ist fortgelaufen, wenn auch nicht weit. Leuchte sie an.', 'The tortoise has run away, though not very far. Shine the light on it.'], ['Gefunden. Sie wollte gerade losrennen.', 'Found. It was just about to start running.']],
+        ['schluesselbund', ['Die Schlüssel', 'The keys'], ['Ohne Schlüssel kommt hier keiner hinaus. Leuchte sie an.', 'Nobody gets out of here without the keys. Shine the light on them.'], ['Da hängen sie, wo sie immer hängen. Dort sucht ja keiner.', 'There they are, right where they always hang. Nobody ever looks there.']],
+        ['neunter', ['Wer ist das?', 'Who’s that?'], ['Im Saal steht jemand, der nicht eingeladen ist. Leuchte ihm ins Gesicht.', 'There’s somebody in the hall who wasn’t invited. Shine the light in their face.'], ['Eine weiße Maske und ein sehr alter Umhang. Guten Abend.', 'A white mask and a very old cloak. Good evening.']],
+    ],
+    dinge=[
+        ['krapfen', ['Ein Krapfen', 'A doughnut'], ['Ein Krapfen. Er war es nicht.', 'A doughnut. It wasn’t the one.']],
+        ['besenfigur', ['Ein Besen', 'A broom'], ['Ein Besen in Verkleidung. Er grüßt nicht.', 'A broom in disguise. It doesn’t say hello.']],
+        ['holzente', ['Eine Ente', 'A duck'], ['Eine Ente aus Holz. Sie schaut beleidigt weg.', 'A wooden duck. It looks away, offended.']],
+        ['giesskanne', ['Eine Gießkanne', 'A watering can'], ['Eine Gießkanne. Niemand hat hier Blumen.', 'A watering can. Nobody has any flowers here.']],
+        ['flamingo', ['Ein Flamingo', 'A flamingo'], ['Ein Flamingo auf einem Bein. Das andere sucht er noch.', 'A flamingo on one leg. It’s still looking for the other one.']],
+        ['gurke', ['Eine Gurke', 'A cucumber'], ['Eine Gurke. Sie hat für alles eine Erklärung, sagt sie aber nicht.', 'A cucumber. It has an explanation for everything, but it isn’t telling.']],
+        ['papierkranich', ['Ein Kranich', 'A crane'], ['Ein Kranich aus Papier. Er hält ganz still.', 'A paper crane. It’s keeping perfectly still.']],
+        ['strohhut', ['Ein Strohhut', 'A straw hat'], ['Ein Strohhut. Darunter ist niemand.', 'A straw hat. There’s nobody under it.']],
+        ['pokal', ['Ein Pokal', 'A trophy'], ['Ein Pokal für den dritten Platz im Verstecken.', 'A trophy for third place in hide-and-seek.']],
+    ],
+    leute=[['{A} steht da und tut, als wäre nichts.', '{A} is standing there as if nothing had happened.'], ['{A} winkt ins Licht. Das falsche Licht, aber sehr freundlich.', '{A} waves at the light. The wrong light, but very friendly.'], ['{A} hat sich gerade bequem hingestellt.', '{A} had just found a comfortable spot to stand.'], ['{A} fragt, ob das jetzt länger dauert.', '{A} asks whether this is going to take much longer.'], ['{A} hält sich die Hand vor die Augen.', '{A} puts a hand over both eyes.']],
+)
+
+# Je Puppe: Art, Name, was man über sie weiß. Je Last ein Satz, der erste zählt.
+AUFGABEN['schwimmprobe'] = dict(
+    titel=[['Trocken hinter den Ohren', 'Dry behind the ears'], ['Nase nach oben', 'Nose up'], ['Sechs Taschen', 'Six pockets'], ['Alle Mann ins Wasser', 'All hands in the water'], ['Was oben bleibt', 'What stays up']],
+    auftrag=['Verteil die Korken so, dass die Puppe aufrecht schwimmt.', 'Spread the corks so that the doll floats upright.'],
+    anfang=[['Der Zuber ist voll, das Wasser ist kalt. Die Puppen haben sich freiwillig gemeldet.', 'The tub is full, the water is cold. The dolls volunteered.'], ['Heute wird geschwommen. Niemand fragt, warum.', 'Today is a day for swimming. Nobody asks why.'], ['Sechs Taschen, wenig Korken und eine Kurbel. Mehr braucht die Wissenschaft nicht.', 'Six pockets, a few corks and a crank. Science needs nothing more.']],
+    hilfen=[['Wo etwas Schweres hängt, gehört ein Korken in die Nähe.', 'Wherever something heavy hangs, a cork belongs nearby.'], ['Je höher die Korken sitzen, desto ruhiger schwimmt die Puppe.', 'The higher the corks sit, the steadier the doll floats.'], ['Oben zwei Korken und einer auf der schweren Seite: Das ist oft ein guter Anfang.', 'Two corks at the top and one on the heavy side: that’s often a good start.']],
+    schief=[['Die Puppe liegt auf der Seite, als hätte sie ein Sofa gefunden.', 'The doll is lying on its side as if it had found a sofa.'], ['Schief. Sie sieht jetzt mit einem Auge die Fische.', 'Lopsided. One eye is now looking at the fish.'], ['Eine Schulter schwimmt, die andere nicht.', 'One shoulder is floating, the other isn’t.']],
+    tief=[['Aufrecht, aber zu tief. Die Nase macht Blasen.', 'Upright, but too low. The nose is making bubbles.'], ['Oben schaut noch der Hut heraus. Er grüßt.', 'Only the top of the head is showing. It sends its regards.']],
+    sinkt=[['Die Puppe steht auf dem Grund und tut, als wäre das so gedacht.', 'The doll is standing on the bottom, pretending it was meant to be that way.'], ['Unten angekommen. Dort ist es sehr ruhig.', 'It has arrived at the bottom. It’s very quiet down there.']],
+    gut=[['Aufrecht, trockene Nase, stolzer Blick. Bestanden.', 'Upright, dry nose, proud look. Passed.'], ['Sie schwimmt und schaut, als hätte sie das immer gekonnt.', 'It floats and looks as if it had always known how.'], ['Man könnte ihr jetzt eine Tasse Tee hinausbringen.', 'You could take it a cup of tea out there now.'], ['Kerzengerade. Die Enten sind beeindruckt.', 'Straight as a candle. The ducks are impressed.'], ['So bleibt man oben. Die Puppe winkt fast.', 'That’s how you stay up. The doll is almost waving.']],
+    lasten=dict(
+        saebel=['Der Säbel bleibt dran. Er ist aus echtem Eisen.', 'The sabre stays on. It’s made of real iron.'],
+        laterne=['Ohne Laterne geht hier niemand aus dem Haus.', 'Nobody leaves the house without a lantern here.'],
+        stiefel=['Die Stiefel sind neu und sehr schwer.', 'The boots are new and very heavy.'],
+        eimer=['Der Eimer ist voll. Niemand weiß, womit.', 'The bucket is full. Nobody knows what of.'],
+        fernrohr=['Das Fernrohr ist für die Aussicht.', 'The telescope is for the view.'],
+        orden=['Der Orden ist fürs Schwimmen, aber nur ehrenhalber.', 'The medal is for swimming, but only an honorary one.'],
+    ),
+    puppen=[
+        ['kartoffel', ['Käpt’n Knolle', 'Captain Spud'], ['Das ist Käpt’n Knolle. Er war noch nie auf See.', 'This is Captain Spud. He’s never been to sea.']],
+        ['kartoffel', ['Herr Püree', 'Mr Mash'], ['Herr Püree badet nur, wenn man ihn darum bittet.', 'Mr Mash only takes a bath when asked.']],
+        ['kartoffel', ['Tante Erdmute', 'Aunt Tatty'], ['Tante Erdmute hat ihren besten Hut auf.', 'Aunt Tatty is wearing her best hat.']],
+        ['ruebe', ['Fräulein Rübsal', 'Miss Turnip'], ['Fräulein Rübsal wollte eigentlich in die Suppe.', 'Miss Turnip was really hoping for the soup.']],
+        ['ruebe', ['Der rote Rudi', 'Red Rudy'], ['Der rote Rudi wird im Wasser immer ganz blass.', 'Red Rudy always goes pale in the water.']],
+        ['ruebe', ['Professor Bete', 'Professor Beet'], ['Professor Bete hat über das Schwimmen ein Buch geschrieben. Gelesen hat er keins.', 'Professor Beet has written a book on swimming. He’s never read one.']],
+        ['sack', ['Der stille Stefan', 'Silent Stephen'], ['Der stille Stefan ist mit Stroh gefüllt und mit Zuversicht.', 'Silent Stephen is stuffed with straw and confidence.']],
+        ['sack', ['Onkel Jute', 'Uncle Sackcloth'], ['Onkel Jute rudert seit Jahren. Hineingefallen ist er noch nie.', 'Uncle Sackcloth has been rowing for years. He’s never fallen in.']],
+        ['holz', ['Major Kiefer', 'Major Pine'], ['Major Kiefer ist aus Holz. Er findet diese Prüfung lächerlich.', 'Major Pine is made of wood. He finds this test ridiculous.']],
+        ['holz', ['Der steife Emil', 'Stiff Emil'], ['Der steife Emil steht immer gerade. An Land.', 'Stiff Emil always stands up straight. On land.']],
     ],
 )
 

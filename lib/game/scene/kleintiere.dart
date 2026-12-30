@@ -21,6 +21,8 @@ abstract final class Kleintiere {
   static Rect feld(Offset o, Kleines k) {
     final (b, h) = switch (k.art) { 'reiher' => (22.0, 44.0), 'schneemann' => (24.0, 54.0), 'ballon' || 'drachen' => (26.0, 60.0), 'entenfamilie' => (46.0, 26.0), 'blumentisch' => (36.0, 44.0), 'buehne' => (44.0, 104.0), 'lichterbaum' => (48.0, 132.0), 'angelwinde' => (34.0, 34.0), 'schrottreiher' => (44.0, 116.0), _ => (22.0, 34.0) };
     final fuss = o.translate(0, -k.z * Iso.unitZ);
+    // Was so groß ist wie ein Mensch (der Besen im Umhang), würde sonst oben abgeschnitten.
+    if (k.gross case final g? when g > 30) return Rect.fromLTRB(o.dx - g * 0.7, fuss.dy - g - 4, o.dx + g * 0.7, o.dy + 10);
     if (k.bis case (final x, final y, final z)) return Rect.fromPoints(fuss, Iso.toScreen(x, y, z)).inflate(_durchhang + 8);
     return Rect.fromLTRB(o.dx - b, fuss.dy - h, o.dx + b, o.dy + 10);
   }

@@ -258,9 +258,25 @@ abstract final class Knuellmaler {
         );
       }
     }
+    final alt = p.spiel.szene['stil'] == 'palazzo';
     _glas(c, p.hoch ? Offset(g.width * 0.9, g.height * 0.725) : Offset(g.width * 0.955, g.height * 0.24), 5.2);
-    // Ein Bleistiftstummel, ein Radiergummi und was davon übrig ist.
+    // Ein Radiergummi und was davon übrig ist. In alten Fällen eine Streubüchse mit Löschsand.
     final o = p.hoch ? Offset(g.width * 0.115, g.height * 0.735) : Offset(g.width * 0.93, g.height * 0.72);
+    if (alt) {
+      for (var i = 0; i < 150; i++) {
+        s.kreis(o + Offset(s.z.zwischen(-8, 7), s.z.zwischen(-2, 8)), s.z.zwischen(0.1, 0.22), const Color(0xCCE8CF98));
+      }
+      final m = o + const Offset(0, 1);
+      s.metall(kreisPfad(m, 3.3), const Color(0xFFC79A4B), h: 1.1);
+      s.linie(kreisPfad(m, 2.75), const Color(0x88704A1A), 0.18);
+      s.koerper(kreisPfad(m, 2.4), const Color(0xFFD9B266), h: 0.3);
+      for (final (n, r) in [(1, 0.0), (6, 0.85), (11, 1.65)]) {
+        for (var i = 0; i < n; i++) {
+          s.kreis(m + Offset.fromDirection(i * math.pi * 2 / n, r), 0.17, const Color(0xFF5A3A16));
+        }
+      }
+      return;
+    }
     for (var i = 0; i < 26; i++) {
       final q = o + Offset(s.z.zwischen(-6, 6), s.z.zwischen(-4, 7));
       s.strich(q, q + Offset(s.z.zwischen(-0.6, 0.6), s.z.zwischen(-0.3, 0.3)), const Color(0xAA8D8A93), 0.28);
@@ -299,11 +315,36 @@ abstract final class Knuellmaler {
       ..save()
       ..translate(o.dx, o.dy - hebt * 1.6)
       ..rotate((p.hoch ? 1.15 : 1.35) - hebt * 0.55);
+    if (p.spiel.szene['stil'] == 'palazzo') {
+      _gaensekiel(s, hebt);
+      c.restore();
+      return;
+    }
     s.koerper(eckPfad(Offset.zero, 13, 1.25, 0.2), rot, h: 0.5 + hebt * 1.6, glanz: 0.3);
     c.drawPath(vieleck(const [Offset(6.5, -0.62), Offset(8.7, 0), Offset(6.5, 0.62)]), Paint()..color = const Color(0xFFE2C196));
     c.drawPath(vieleck(const [Offset(7.9, -0.24), Offset(8.8, 0), Offset(7.9, 0.24)]), Paint()..color = const Color(0xFF8E2A22));
     s.strich(const Offset(-6.3, -0.25), const Offset(6.3, -0.25), const Color(0x66FFFFFF), 0.18);
     c.restore();
+  }
+
+  /// Ein Gänsekiel mit violetter Spitze, statt des roten Stifts.
+  static void _gaensekiel(Stift s, double hebt) {
+    final fahne = Path()
+      ..moveTo(-8.6, -0.5)
+      ..quadraticBezierTo(-6, -2.5, -1, -1.6)
+      ..quadraticBezierTo(1.6, -1.1, 2.6, -0.2)
+      ..quadraticBezierTo(0.6, 1.2, -2.4, 1.5)
+      ..quadraticBezierTo(-6.6, 1.9, -8.6, -0.5)
+      ..close();
+    s.koerper(fahne, const Color(0xFFF2EDE2), h: 0.4 + hebt * 1.6);
+    for (var i = 0; i < 13; i++) {
+      final x = -7.4 + i * 0.72;
+      s.strich(Offset(x, -0.12), Offset(x - 0.9, -1.15), const Color(0x44857A66), 0.12);
+      s.strich(Offset(x, -0.12), Offset(x - 0.9, 0.95), const Color(0x44857A66), 0.12);
+    }
+    s.strich(const Offset(-8.4, -0.45), const Offset(7.4, 0.1), const Color(0xFFD9C79C), 0.42);
+    s.strich(const Offset(-8.2, -0.5), const Offset(7.2, 0), const Color(0x99FFFFFF), 0.12);
+    s.c.drawPath(vieleck(const [Offset(6.8, -0.24), Offset(8.7, 0.16), Offset(6.8, 0.36)]), Paint()..color = const Color(0xFF4A2A6E));
   }
 
   // ------------------------------------------------------------------ Papier

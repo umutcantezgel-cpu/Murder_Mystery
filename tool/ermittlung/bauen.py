@@ -184,6 +184,8 @@ class Drehbuch:
             return teil  # was gesagt wird, wenn der Satz noch nicht dran ist
         if zeichen in '!?' and teil.typ == 'satz' and any(w == 'handgriff' and 'diktat' in t for _, w, t in b.texte):
             return teil  # was gefragt wird, wenn der Satz noch nicht dran ist, und was davon ankommt
+        if zeichen == '!' and teil.typ == 'puppe' and any(w == 'handgriff' and 'schwimmprobe' in t for _, w, t in b.texte):
+            return teil  # was gesagt wird, wenn sie schwimmt
         if zeichen == '!' and teil.typ == 'blatt' and any(w == 'handgriff' and 'knuell' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn der Satz im Brief zu früh kommt
         if zeichen == '!' and teil.typ == 'gang' and any(w == 'handgriff' and 'blitz' in t for _, w, t in b.texte):
@@ -418,6 +420,32 @@ def handgriff(d, b, felder, kapitel):
             if (art == 'still') == bool(x['merkmal'] and x['gut']):
                 raise Fehler(f'Zeile {t.nr}: Wer zappelt, braucht ein Merkmal für die Karte und mit `> `, was er sagt, wenn man ihn erkennt. Wer stillsteht, braucht beides nicht')
             szene.setdefault('statuen', []).append(x)
+            continue
+        if t.typ in ('glas', 'anfang') and szene['handgriff'] == 'spiegellicht':
+            # `+glas f was=neunter ziel=ja` mit `# ` dem Namen auf dem Schild und darunter, was man sieht (mit `sagt=aurora` spricht das jemand). In `$ karte`
+            # hängt der Spiegel dort, wo sein Buchstabe groß steht. Ob das Licht überall hinkommt, prüft `test/handgriffe/spiegellicht_test.dart`
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+                continue
+            q, zahl = t.id.upper(), ''.join(szene.get('karte', ())).count(t.id.upper())
+            if zahl != 1:
+                raise Fehler(f'Zeile {t.nr}: Der Buchstabe {q} steht in `$ karte` {zahl}-mal, nicht einmal')
+            if not ('wer' in t.werte) ^ ('was' in t.werte):
+                raise Fehler(f'Zeile {t.nr}: `+glas` zeigt entweder jemanden (wer=) oder etwas (was=)')
+            szene.setdefault('spiegel', []).append({'id': q, 'name': titel(t), 'text': zusammen(d, zeilen)} | {k: t.werte[k] for k in ('wer', 'was', 'sagt') if k in t.werte} | ({'ziel': True} if t.werte.get('ziel') == 'ja' else {}))
+            continue
+        if t.typ in ('puppe', 'anfang', 'schief', 'tief', 'sinkt') and szene['handgriff'] == 'schwimmprobe':
+            # `+puppe patata art=kartoffel korken=3 lasten=saebel,stiefel` mit `# ` dem Namen, darunter, was man über sie weiß, und mit `! `, was gesagt wird,
+            # wenn sie schwimmt. Wo was wiegt und ob es geht, rechnet `schwimmprobe_spiel.dart`, geprüft in `test/handgriffe/schwimmprobe_test.dart`
+            if t.typ != 'puppe':
+                szene[t.typ] = zusammen(d, zeilen)
+                continue
+            lasten = [x for x in str(t.werte.get('lasten', '')).split(',') if x]
+            if t.werte.get('art') not in ('kartoffel', 'ruebe', 'sack', 'holz') or set(lasten) - {'saebel', 'laterne', 'stiefel', 'eimer', 'fernrohr', 'orden'}:
+                raise Fehler(f'Zeile {t.nr}: `+puppe` braucht art=kartoffel, ruebe, sack oder holz, und lasten=saebel, laterne, stiefel, eimer, fernrohr oder orden')
+            if not t.worte_text('!'):
+                raise Fehler(f'Zeile {t.nr}: Mit `! ` steht da, was gesagt wird, wenn die Puppe schwimmt')
+            szene.setdefault('puppen', []).append({'art': t.werte['art'], 'name': titel(t), 'text': zusammen(d, zeilen), 'gut': zusammen(d, t.worte_text('!')), 'korken': int(t.werte.get('korken', 4))} | ({'lasten': lasten} if lasten else {}))
             continue
         if t.typ in ('ruf', 'anfang', 'verweht') and szene['handgriff'] == 'zuruf':
             # `+ruf was` mit `# ` was drüben ankommen soll, `> ` was sie antworten, wenn es ankommt, je Wort `++wort graf richtig=ja` mit dem Wort
@@ -1297,6 +1325,14 @@ def handgriff(d, b, felder, kapitel):
             if t.typ == 'anfang':
                 szene['anfang'] = zusammen(d, zeilen)
                 continue
+            if szene.get('ort') in ('tablett', 'silbertablett'):
+                # `+ding ring was=inselkringel platz=3 dreh=20 wann=damals`: auf dem Tablett zählt `platz` ab eins, bis `$ felder: 12`
+                if 'was' not in t.werte or not 1 <= int(t.werte.get('platz', 0)) <= szene.get('felder', 9) or t.werte.get('wann', 'immer') not in ('immer', 'damals', 'jetzt') or not zeilen:
+                    raise Fehler(f'Zeile {t.nr}: `+ding` auf dem Tablett braucht `was=`, `platz=` von eins bis `$ felder`, dazu `wann=damals` oder `wann=jetzt`, und einen Text')
+                if any(x['platz'] == int(t.werte['platz']) - 1 for x in szene.get('dinge', [])):
+                    raise Fehler(f'Zeile {t.nr}: Auf Platz {t.werte["platz"]} liegt schon etwas')
+                szene.setdefault('dinge', []).append({'id': t.id, 'was': t.werte['was'], 'platz': int(t.werte['platz']) - 1, 'dreh': int(t.werte.get('dreh', 0)), 'wann': t.werte.get('wann', 'immer'), 'text': zusammen(d, zeilen)})
+                continue
             orte = {'arbeitszimmer': ('hirsch', 'soldaten', 'soldat', 'oeffner', 'kerzen', 'feuer', 'lampe', 'tinte', 'kassette', 'brief', 'buch', 'siegellack', 'fenster')}
             if t.id not in orte.get(szene.get('ort'), ()) or t.werte.get('wann', 'immer') not in ('immer', 'damals', 'jetzt') or not zeilen:
                 raise Fehler(f'Zeile {t.nr}: `+ding` braucht ein Ding vom Ort „{szene.get("ort")}“ ({", ".join(orte.get(szene.get("ort"), ()))}), dazu `wann=damals` oder `wann=jetzt`, und einen Text')
@@ -1893,9 +1929,9 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `hausordnung` braucht drei bis zehn `+regel` mit verschiedenen Nummern')
     if szene['handgriff'] == 'laufweg':
         x, t = szene['boden'], [y['nr'] for y in szene.get('tueren', [])]
-        if len({len(z) for z in x}) != 1 or not re.fullmatch(r'[ptsdwg.SFKTLCP0-9]+', ''.join(x)) or sorted(t) != sorted(int(z) for z in ''.join(x) if z.isdigit()) or t != list(range(1, len(t) + 1)):
+        if len({len(z) for z in x}) != 1 or not re.fullmatch(r'[ptsdwgku.SFKTLCP0-9]+', ''.join(x)) or sorted(t) != sorted(int(z) for z in ''.join(x) if z.isdigit()) or t != list(range(1, len(t) + 1)):
             raise Fehler(f'Zeile {b.nr}: `boden` braucht gleich lange Zeilen aus bekannten Zeichen, und zu jeder Ziffer eine `+tuer`, von 1 an')
-        if any(z.isdigit() for y in x[1:-1] for z in y) or not re.fullmatch(r'[ptsdwg.]*\|[ptsdwg.]*', szene['gehoert']) or x[szene['ziel'][1]][szene['ziel'][0]] not in 'ptsdwg.':
+        if any(z.isdigit() for y in x[1:-1] for z in y) or not re.fullmatch(r'[ptsdwgku.]*\|[ptsdwgku.]*', szene['gehoert']) or x[szene['ziel'][1]][szene['ziel'][0]] not in 'ptsdwgku.':
             raise Fehler(f'Zeile {b.nr}: Türen liegen in der ersten oder letzten Zeile, `gehoert` hat genau eine Pause `|`, und am `ziel` steht nichts')
     if szene['handgriff'] == 'schreibprobe':
         x, eigen, arten = szene.get('zettel', []), szene['maschine'], {'fehlt', 'hoch', 'tief', 'schief', 'blass', 'voll', 'doppelt'}
