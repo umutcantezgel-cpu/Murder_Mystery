@@ -59,6 +59,9 @@ def main() -> int:
         fehler.append("Zwei Fächer heißen gleich")
     auftraege = [paar(z.strip(), "auftraege.txt", fehler) for z in (HIER / "auftraege.txt").read_text("utf-8").splitlines() if z.strip() and not z.startswith("#")]
     anstoesse = [paar(z.strip(), "anstoesse.txt", fehler) for z in (HIER / "anstoesse.txt").read_text("utf-8").splitlines() if z.strip() and not z.startswith("#")]
+    vorschriften = [paar(z.strip(), "vorschriften.txt", fehler) for z in (HIER / "vorschriften.txt").read_text("utf-8").splitlines() if z.strip() and not z.startswith("#")]
+    if len(vorschriften) < 16:
+        fehler.append("vorschriften.txt: braucht wenigstens sechzehn, sonst bekommen zwei Leute dieselbe")
     steckbrief: dict[str, list[dict[str, str]]] = {}
     for nr, roh in enumerate((HIER / "steckbrief.txt").read_text("utf-8").splitlines(), 1):
         zeile = roh.strip()
@@ -75,8 +78,8 @@ def main() -> int:
     for f in faecher:
         f["begriffe"] = {s: [b[s] for b in f["begriffe"]] for s in ("de", "en")}
     ZIEL.parent.mkdir(parents=True, exist_ok=True)
-    ZIEL.write_text(json.dumps({"faecher": faecher, "auftraege": auftraege, "anstoesse": anstoesse, **steckbrief}, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
-    print(f"{len(faecher)} Fächer, {sum(len(f['begriffe']['de']) for f in faecher)} Begriffe, {len(auftraege)} Sonderaufträge, {len(anstoesse)} Anstöße, {ZIEL.stat().st_size // 1024} KB")
+    ZIEL.write_text(json.dumps({"faecher": faecher, "auftraege": auftraege, "anstoesse": anstoesse, "vorschriften": vorschriften, **steckbrief}, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
+    print(f"{len(faecher)} Fächer, {sum(len(f['begriffe']['de']) for f in faecher)} Begriffe, {len(auftraege)} Sonderaufträge, {len(anstoesse)} Anstöße, {len(vorschriften)} Vorschriften, {ZIEL.stat().st_size // 1024} KB")
     return 0
 
 

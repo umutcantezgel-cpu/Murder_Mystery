@@ -1,5 +1,6 @@
 import 'hut.dart';
 import 'spiel.dart';
+import 'vorrat.dart' show Fach;
 
 /// Was von „Gesucht!“ bleibt: Bestleistungen, schon gesehene Begriffe und wie zuletzt gespielt wurde. Liegt als eine Angabe
 /// im Spielstand (`MetaStore.gesucht`).
@@ -86,6 +87,15 @@ class Gesuchtstand {
       ..._j,
       'gesehen': {..._fach(_j['gesehen']), fach.id: neu.length >= fach.begriffe.length ? const <int>[] : [...neu]},
       if (b.richtige > best) 'bestes': {..._fach(_j['bestes']), '${fach.id}.$sekunden': b.richtige},
+    });
+  }
+
+  /// Was am eigenen Gerät mitgelesen wurde, kommt so bald nicht wieder. Bestleistungen gibt es dafür nicht.
+  void merkeGesehen(Fach fach, Iterable<int> nr) {
+    final neu = {...gesehen(fach.id), ...nr};
+    _sichern?.call({
+      ..._j,
+      'gesehen': {..._fach(_j['gesehen']), fach.id: neu.length >= fach.begriffe.length ? const <int>[] : [...neu]},
     });
   }
 

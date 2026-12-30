@@ -41125,6 +41125,192 @@ abstract class L {
   /// In de, this message translates to:
   /// **'bis {n} Leute'**
   String treff_bis(int n);
+
+  /// No description provided for @fahnd_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person rät, alle anderen sehen das Wort auf dem eigenen Schirm. Dumm nur: Alle haben eine heimliche Vorschrift und dürfen nur singen, nur flüstern oder nur Fragen stellen.'**
+  String get fahnd_text;
+
+  /// No description provided for @fahnd_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle sehen das Wort, nur eine Person nicht. Und beim Beschreiben gelten seltsame Regeln.'**
+  String get fahnd_unter;
+
+  /// No description provided for @fahnd_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Fahndung beginnen'**
+  String get fahnd_hin;
+
+  /// No description provided for @fahnd_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person rät und sucht sich eine Schublade aus. Alle anderen sehen das Wort und beschreiben es.'**
+  String get fahnd_1;
+
+  /// No description provided for @fahnd_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Beschreiben hast du eine heimliche Vorschrift. Halte dich daran, auch wenn es albern wird.'**
+  String get fahnd_2;
+
+  /// No description provided for @fahnd_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Ist das Wort heraus, tippt jemand auf „Richtig“. Am Ende geht ein Stern an die besten Hinweise.'**
+  String get fahnd_3;
+
+  /// No description provided for @fahnd_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes erratene Wort bringt einen Punkt, der Stern zwei.'**
+  String get fahnd_punkte;
+
+  /// No description provided for @fahnd_schalter.
+  ///
+  /// In de, this message translates to:
+  /// **'Heimliche Vorschriften'**
+  String get fahnd_schalter;
+
+  /// No description provided for @fahnd_schalter_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle bekommen eine andere: nur singen, nur flüstern, nur Fragen stellen.'**
+  String get fahnd_schalter_text;
+
+  /// No description provided for @fahnd_zug.
+  ///
+  /// In de, this message translates to:
+  /// **'Zug {n} von {ganz}'**
+  String fahnd_zug(int n, int ganz);
+
+  /// No description provided for @fahnd_du_raetst.
+  ///
+  /// In de, this message translates to:
+  /// **'Du rätst!'**
+  String get fahnd_du_raetst;
+
+  /// No description provided for @fahnd_du_raetst_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Such dir eine Schublade aus. Dann sehen alle das Wort, nur du nicht.'**
+  String get fahnd_du_raetst_text;
+
+  /// No description provided for @fahnd_raet.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} rät'**
+  String fahnd_raet(String name);
+
+  /// No description provided for @fahnd_raet_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich siehst du das Wort. Beschreibe es, aber sag es nicht.'**
+  String get fahnd_raet_text;
+
+  /// No description provided for @fahnd_vorschrift.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur für dich'**
+  String get fahnd_vorschrift;
+
+  /// No description provided for @fahnd_vorschrift_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Das gilt, sobald geredet werden darf. Verrate es nicht.'**
+  String get fahnd_vorschrift_text;
+
+  /// No description provided for @fahnd_stern_ging.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Stern ging an {name}.'**
+  String fahnd_stern_ging(String name);
+
+  /// No description provided for @fahnd_stern_dir.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Stern ging an dich!'**
+  String get fahnd_stern_dir;
+
+  /// No description provided for @fahnd_ohren.
+  ///
+  /// In de, this message translates to:
+  /// **'Spitz die Ohren!'**
+  String get fahnd_ohren;
+
+  /// No description provided for @fahnd_schwer.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu schwer'**
+  String get fahnd_schwer;
+
+  /// No description provided for @fahnd_stern.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hatte die besten Hinweise?'**
+  String get fahnd_stern;
+
+  /// No description provided for @fahnd_stern_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt siehst du, was alle durften. Tippe jemanden an, der Stern zählt zwei Punkte.'**
+  String get fahnd_stern_text;
+
+  /// No description provided for @fahnd_stern_andere.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} vergibt den Stern'**
+  String fahnd_stern_andere(String name);
+
+  /// No description provided for @fahnd_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Stern'**
+  String get fahnd_niemand;
+
+  /// No description provided for @fahnd_woerter.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Wörter waren es'**
+  String get fahnd_woerter;
+
+  /// No description provided for @fahnd_ruht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Raten braucht es wenigstens zwei Leute.'**
+  String get fahnd_ruht_text;
+
+  /// No description provided for @fahnd_ehre_ohr.
+  ///
+  /// In de, this message translates to:
+  /// **'Hat am meisten erraten'**
+  String get fahnd_ehre_ohr;
+
+  /// No description provided for @fahnd_ehre_stern.
+  ///
+  /// In de, this message translates to:
+  /// **'Die schönsten Hinweise'**
+  String get fahnd_ehre_stern;
+
+  /// No description provided for @fahnd_stern_nur.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe jemanden an. Der Stern zählt zwei Punkte.'**
+  String get fahnd_stern_nur;
+
+  /// No description provided for @fahnd_augen.
+  ///
+  /// In de, this message translates to:
+  /// **'Augen auf!'**
+  String get fahnd_augen;
+
+  /// No description provided for @fahnd_stirn_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Such dir eine Schublade aus. Danach sehen alle das Wort, nur du nicht.'**
+  String get fahnd_stirn_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

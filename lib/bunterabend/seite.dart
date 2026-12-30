@@ -33,6 +33,8 @@ import '../stammrunde/melden.dart';
 import '../stammrunde/stand.dart' show Glanz;
 import '../stil/stil.dart';
 import '../geruecht/seite.dart' show GeruechtrundeTisch;
+import '../gesucht/gemeinsam/seite.dart' show FahndungsrundeTisch;
+import '../gesucht/gemeinsam/tisch.dart' show Fahndungstisch;
 import '../unruh/runde.dart' show UnruhrundeTisch;
 import 'ansagerin.dart';
 import 'buehne.dart';
@@ -251,7 +253,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
     _glasWeg = false;
   }
 
-  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], tisch.vorrat.fassung, sprache.value, _staffel ? _gewaehlt : -1, runde.einGeraet ? 1 : 0]);
+  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], Fahndungstisch.packe([for (final f in _v!.gesucht.faecher) meta.gesucht.gesehen(f.id)]), tisch.vorrat.fassung, sprache.value, _staffel ? _gewaehlt : -1, runde.einGeraet ? 1 : 0]);
 
   int get _gewaehlt => _folge ?? meta.bunterabend.naechsteFolge(_v!.staffel.folgen.length);
   Folge? get _folgeJetzt => switch (tisch.folge) { final f? => _v!.staffel.folgen[f], null => null };
@@ -404,7 +406,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
     final name = t.art.alibi == null ? t.art.titel(l) : l.alibi_titel;
     final neben = Nebentisch(folge: _nummernfolge, marke: '${l.bunt_nummer(t.nr + 1, t.programm.length)} · $name', raus: raus);
     // Zu jedem Spiel läuft seine eigene Musik.
-    final musik = switch (t.art) { Nummernart.zug => Routes.zeugenrunde, Nummernart.wette => Routes.wettrunde, Nummernart.unruh => Routes.unruhRunde, Nummernart.geruecht => Routes.geruechtrunde, _ => Routes.alibirunde };
+    final musik = switch (t.art) { Nummernart.zug => Routes.zeugenrunde, Nummernart.wette => Routes.wettrunde, Nummernart.unruh => Routes.unruhRunde, Nummernart.geruecht => Routes.geruechtrunde, Nummernart.gesucht => Routes.gesuchtrunde, _ => Routes.alibirunde };
     return AkteThema(
       akte: t.art.akte,
       child: SpielMusik(ort: musik, child: switch (t.art) {
@@ -412,6 +414,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
         Nummernart.wette => WettrundeTisch(key: schluessel, runde: runde, werkstatt: _v!.werkstatt, sekunden: widget.sekunden, neben: neben),
         Nummernart.unruh => UnruhrundeTisch(key: schluessel, runde: runde, vorrat: _v!.unruh, neben: neben),
         Nummernart.geruecht => GeruechtrundeTisch(key: schluessel, runde: runde, vorrat: _v!.geruecht, neben: neben),
+        Nummernart.gesucht => FahndungsrundeTisch(key: schluessel, runde: runde, vorrat: _v!.gesucht, neben: neben),
         _ => AlibirundeTisch(key: schluessel, runde: runde, vorrat: _v!.alibi, neben: neben),
       }),
     );

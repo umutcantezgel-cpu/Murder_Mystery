@@ -311,6 +311,12 @@ heißt weiter. Ihr spielt mit bis zu vier Banden gegeneinander oder alle zusamme
 eine Person mit dem Rücken zum Bildschirm, und die anderen drücken Pfeil nach rechts oder links. Ab zwei Leuten, nach oben
 offen.
 
+**Gesucht! mit eigenem Gerät** geht über **Jeder am eigenen Gerät** oder „Gemeinsam ermitteln“, für zwei bis zwölf Leute, im
+selben Zimmer oder am Telefon. Eine Person rät und sucht die Schublade aus, alle anderen sehen das Wort auf ihrem eigenen
+Schirm. Dazu bekommt jede eine heimliche **Vorschrift**: nur singen, nur Fragen stellen, reden wie in den Nachrichten. Ist das
+Wort heraus, tippt jemand auf **Richtig**. Am Ende kommen die Vorschriften auf den Tisch, und wer geraten hat, gibt einen
+Stern für die besten Hinweise. Jedes Wort bringt einen Punkt, der Stern zwei.
+
 **Der Hut** steht in „Gesucht!“ gleich neben den Schubladen. Reihum schreibt jeder drei eigene Zettel: Leute, die alle
 kennen, Orte, Dinge, Sätze aus dem letzten Urlaub. Fällt dir nichts ein, hilft die Zeile über dem Schreibfeld. Dann kommen
 dieselben Zettel in jeder Runde wieder dran. In der ersten wird erzählt, in der zweiten sagt jeder nur ein einziges Wort, in
@@ -340,9 +346,9 @@ Wilhelmines. Dazu gibt es frische Schränke in vier Stufen und einen **Schrank d
 
 **Der bunte Abend:** Alle Partyspiele in einem Programm, für zwei bis acht Leute, jeder am eigenen Handy. Ihr trefft euch
 über einen Rundencode oder QR-Code und wählt fünf, acht oder zwölf Nummern. Philomena Samt sagt jede an. Große Nummern
-sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge**, **Das Gerücht** oder **Um die Wette** und ein Schrank aus
-dem **Haus Unruh**. Ab drei Leuten geht es auch an einem einzigen Gerät: Es wandert reihum, und oben steht, wer dran ist.
-Dazwischen kommen kurze:
+sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge**, **Das Gerücht**, **Gesucht!** oder **Um die Wette** und ein
+Schrank aus dem **Haus Unruh**. Ab drei Leuten geht es auch an einem einzigen Gerät: Es wandert reihum, und oben steht,
+wer dran ist. Dazwischen kommen kurze:
 
 - **Wer von uns?** Eine Frage, alle tippen auf eine Person. Punkte bekommt, wer mit den meisten einer Meinung ist.
 - **Das volle Glas.** Ein paar Sekunden hinsehen, dann schätzen, wie viele Knöpfe darin waren.

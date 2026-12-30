@@ -30,6 +30,7 @@ import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/meta/meta_store.dart' show MetaStore;
 import 'package:mordakte/stil/thema.dart';
 import 'package:mordakte/geruecht/seite.dart';
+import 'package:mordakte/gesucht/gemeinsam/seite.dart';
 import 'package:mordakte/unruh/runde.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
@@ -143,7 +144,7 @@ void main() {
       await bild('vorhang_wahl_unten');
     }
     final seite = t.state<BunterabendTischState>(find.byType(BunterabendTisch)), ich = b.ben.ich;
-    seite.ziehFrei(['los', saat, int.parse(_umgebung['LAENGE'] ?? '1'), 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, _spr, int.parse(_umgebung['FOLGE'] ?? '0') - 1, 0]);
+    seite.ziehFrei(['los', saat, int.parse(_umgebung['LAENGE'] ?? '1'), 1, <String>[], <int>[], <int>[], <String>[], vorrat.regeln.fassung, _spr, int.parse(_umgebung['FOLGE'] ?? '0') - 1, 0]);
     await warte(10);
     while (seite.tisch.laeuft && seite.tisch.nr < int.parse(_umgebung['BIS'] ?? '99')) {
       final tisch = seite.tisch, art = tisch.art.name, schritt = tisch.schritt;
@@ -232,6 +233,7 @@ void main() {
               Nummernart.wette => t.state<WettrundeTischState>(find.byType(WettrundeTisch)).ziehFrei,
               Nummernart.unruh => t.state<UnruhrundeTischState>(find.byType(UnruhrundeTisch)).ziehFrei,
               Nummernart.geruecht => t.state<GeruechtrundeTischState>(find.byType(GeruechtrundeTisch)).ziehFrei,
+              Nummernart.gesucht => t.state<FahndungsrundeTischState>(find.byType(FahndungsrundeTisch)).ziehFrei,
               _ => t.state<AlibirundeTischState>(find.byType(AlibirundeTisch)).ziehFrei,
             };
             if (zugFuer(seite.tisch.nummer!, ich, w) case final was?) zieh(was);

@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../alibi/teile.dart' show Tischseite;
 import '../alibi/vorrat.dart';
+import '../app/router.dart';
 import '../app/wartebild.dart';
 import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../geraet/schwerkraft.dart';
@@ -242,6 +243,8 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
           Fahndungswand(leute: _leute!),
           const SizedBox(height: MMass.s20),
           Schritte([anDieStirn ? l.gesucht_1 : l.gesucht_1_pc, l.gesucht_2, anDieStirn ? l.gesucht_3 : l.gesucht_3_pc]),
+          const SizedBox(height: MMass.s16),
+          MKnopf(key: const ValueKey('gesucht-jeder'), text: l.alibi_jeder, art: MKnopfArt.zweit, icon: Icons.phonelink_ring_rounded, onPressed: () => context.go(Routes.gesuchtTreffen)),
           const SizedBox(height: MMass.s16),
           _Hutkarte(weiter: context.watch<MetaStore>().gesucht.hutlauf != null, onTap: () => setState(() => _wo = _Wo.hut)),
           const SizedBox(height: MMass.s24),

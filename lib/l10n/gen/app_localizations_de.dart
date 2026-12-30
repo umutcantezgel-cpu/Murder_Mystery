@@ -25672,4 +25672,118 @@ class LDe extends L {
   String treff_bis(int n) {
     return 'bis $n Leute';
   }
+
+  @override
+  String get fahnd_text =>
+      'Eine Person rät, alle anderen sehen das Wort auf dem eigenen Schirm. Dumm nur: Alle haben eine heimliche Vorschrift und dürfen nur singen, nur flüstern oder nur Fragen stellen.';
+
+  @override
+  String get fahnd_unter =>
+      'Alle sehen das Wort, nur eine Person nicht. Und beim Beschreiben gelten seltsame Regeln.';
+
+  @override
+  String get fahnd_hin => 'Fahndung beginnen';
+
+  @override
+  String get fahnd_1 =>
+      'Eine Person rät und sucht sich eine Schublade aus. Alle anderen sehen das Wort und beschreiben es.';
+
+  @override
+  String get fahnd_2 =>
+      'Beim Beschreiben hast du eine heimliche Vorschrift. Halte dich daran, auch wenn es albern wird.';
+
+  @override
+  String get fahnd_3 =>
+      'Ist das Wort heraus, tippt jemand auf „Richtig“. Am Ende geht ein Stern an die besten Hinweise.';
+
+  @override
+  String get fahnd_punkte =>
+      'Jedes erratene Wort bringt einen Punkt, der Stern zwei.';
+
+  @override
+  String get fahnd_schalter => 'Heimliche Vorschriften';
+
+  @override
+  String get fahnd_schalter_text =>
+      'Alle bekommen eine andere: nur singen, nur flüstern, nur Fragen stellen.';
+
+  @override
+  String fahnd_zug(int n, int ganz) {
+    return 'Zug $n von $ganz';
+  }
+
+  @override
+  String get fahnd_du_raetst => 'Du rätst!';
+
+  @override
+  String get fahnd_du_raetst_text =>
+      'Such dir eine Schublade aus. Dann sehen alle das Wort, nur du nicht.';
+
+  @override
+  String fahnd_raet(String name) {
+    return '$name rät';
+  }
+
+  @override
+  String get fahnd_raet_text =>
+      'Gleich siehst du das Wort. Beschreibe es, aber sag es nicht.';
+
+  @override
+  String get fahnd_vorschrift => 'Nur für dich';
+
+  @override
+  String get fahnd_vorschrift_text =>
+      'Das gilt, sobald geredet werden darf. Verrate es nicht.';
+
+  @override
+  String fahnd_stern_ging(String name) {
+    return 'Der Stern ging an $name.';
+  }
+
+  @override
+  String get fahnd_stern_dir => 'Der Stern ging an dich!';
+
+  @override
+  String get fahnd_ohren => 'Spitz die Ohren!';
+
+  @override
+  String get fahnd_schwer => 'Zu schwer';
+
+  @override
+  String get fahnd_stern => 'Wer hatte die besten Hinweise?';
+
+  @override
+  String get fahnd_stern_text =>
+      'Jetzt siehst du, was alle durften. Tippe jemanden an, der Stern zählt zwei Punkte.';
+
+  @override
+  String fahnd_stern_andere(String name) {
+    return '$name vergibt den Stern';
+  }
+
+  @override
+  String get fahnd_niemand => 'Kein Stern';
+
+  @override
+  String get fahnd_woerter => 'Diese Wörter waren es';
+
+  @override
+  String get fahnd_ruht_text => 'Zum Raten braucht es wenigstens zwei Leute.';
+
+  @override
+  String get fahnd_ehre_ohr => 'Hat am meisten erraten';
+
+  @override
+  String get fahnd_ehre_stern => 'Die schönsten Hinweise';
+
+  @override
+  String get fahnd_stern_nur =>
+      'Tippe jemanden an. Der Stern zählt zwei Punkte.';
+
+  @override
+  String get fahnd_augen => 'Augen auf!';
+
+  @override
+  String get fahnd_stirn_text =>
+      'Such dir eine Schublade aus. Danach sehen alle das Wort, nur du nicht.';
 }
