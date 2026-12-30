@@ -121,6 +121,8 @@ const ansichten = [
   ['43-karte-zartbitter', abend('zartbitter', 'entscheidungen'), 24000, karte],
   ['44-elstern', '#/elstern', 14000, ['e', 3500, 'e', 5000], { ...fertig, elstern }],
   ['45-abreisskalender', '#/heute', 14000, [], { ...fertig, kalender }],
+  // Der allererste Weg: durch den Regen bis vor das Fenster mit der Parzelle.
+  ['46-auftakt', '#/ermittlung/geschichte/01', 16000, ['e', 5200], {}],
   // Vorgespräch überspringen, das erste Blatt aufs Pult, dann spielt das Walzenklavier von selbst.
   ['38-stummfilm', '#/stummfilm?los=1', 14000, [[1748, 1018], 3500, '1', 24000], { ...fertig, stummfilm: { selbst: true, filme: 1 } }],
 ];

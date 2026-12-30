@@ -182,12 +182,27 @@ class Tuermaler extends CustomPainter {
       ..scale(g);
     // Drei Lagen übereinander sind so gut wie weichgezeichnet und kosten fast nichts.
     for (final (w, a) in const [(1.9, 0.18), (0.9, 0.3), (0.0, 0.5)]) {
+      // Dutt, Kopf, Hals mit Kragen, abfallende Schultern, schmale Taille: eine kleine, sehr gerade Dame.
       c.drawPath(
         Path()
-          ..addOval(Rect.fromCircle(center: const Offset(0, -34), radius: 7 + w))
-          ..addOval(Rect.fromCircle(center: const Offset(1.4, -44.4), radius: 4.3 + w))
-          ..addRRect(RRect.fromLTRBAndCorners(-14 - w, -24.6 - w, 14 + w, 24, topLeft: const Radius.circular(11), topRight: const Radius.circular(11)))
-          ..addRect(Rect.fromLTRB(-3 - w, -29, 3 + w, -22)),
+          ..addOval(Rect.fromCenter(center: const Offset(1.6, -43.6), width: 7.4 + 2 * w, height: 6.2 + 2 * w))
+          ..addOval(Rect.fromCenter(center: const Offset(0, -35), width: 11.8 + 2 * w, height: 13.6 + 2 * w))
+          ..addPath(
+            Path()
+              ..moveTo(-2.6 - w, -30)
+              ..lineTo(2.6 + w, -30)
+              ..cubicTo(2.8 + w, -26.5, 4 + w, -25.4 - w * 0.5, 7 + w * 0.8, -24.2 - w * 0.8)
+              ..cubicTo(11 + w, -22.6 - w * 0.6, 12.2 + w, -19, 12.4 + w, -14)
+              ..cubicTo(12.8 + w, -6, 12.2 + w, 2, 11.4 + w, 10)
+              ..lineTo(12.6 + w, 30)
+              ..lineTo(-12.6 - w, 30)
+              ..lineTo(-11.4 - w, 10)
+              ..cubicTo(-12.2 - w, 2, -12.8 - w, -6, -12.4 - w, -14)
+              ..cubicTo(-12.2 - w, -19, -11 - w, -22.6 - w * 0.6, -7 - w * 0.8, -24.2 - w * 0.8)
+              ..cubicTo(-4 - w, -25.4 - w * 0.5, -2.8 - w, -26.5, -2.6 - w, -30)
+              ..close(),
+            Offset.zero,
+          ),
         Paint()..color = const Color(0xFF2B1A17).withValues(alpha: a * (0.35 + 0.65 * naeher)),
       );
     }

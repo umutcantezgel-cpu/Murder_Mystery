@@ -46,6 +46,8 @@ enum _Teil { strasse, brief, tuer, titel }
 
 class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
   late final Ticker _uhr = createTicker(_takt);
+  /// Verschwindet der Hauptknopf nach einem Druck, kommt die Tastatur hierher zurück und nicht zum Überspringen.
+  final _hier = FocusNode(debugLabel: 'Auftakt');
   final _strasse = Strassenstand(), _tuer = Tuerstand(), _brief = GlobalKey<AuftaktBriefState>();
   late final _figur = Fussgaenger(widget.look);
   late final List<String> _schild = widget.kapitel.faktVon['f_schild']?.zeilen ?? const [];
@@ -89,6 +91,7 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
     _stimme?.dispose();
     _strasse.dispose();
     _tuer.dispose();
+    _hier.dispose();
     super.dispose();
   }
 
@@ -181,10 +184,13 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
   /// So viele der fünf Schichten über dem Klavier klingen gerade.
   void _musik(int schichten) => Musikregie.instanz.spieldruck(schichten / Strassenplan.laternen.length);
 
-  void _los() => setState(() {
-    _geht = true;
-    _ruhe = 0;
-  });
+  void _los() {
+    _hier.requestFocus();
+    setState(() {
+      _geht = true;
+      _ruhe = 0;
+    });
+  }
 
   void _ab(_Teil hin) => _hin ??= hin;
 
@@ -209,11 +215,13 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
 
   void _oeffne() {
     if (_teil != _Teil.strasse || !_amHalt || _gelesen) return;
+    _hier.requestFocus();
     setState(() => _teil = _Teil.brief);
   }
 
   void _steckEin() {
     if (_brief.currentState case final b? when !_briefFertig) return b.sofort();
+    _hier.requestFocus();
     setState(() {
       _teil = _Teil.strasse;
       _gelesen = true;
@@ -243,6 +251,7 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
 
   void _tritt() {
     if (_tuer.geht || _tuer.gelaeutet < 2) return;
+    _hier.requestFocus();
     setState(() => _tuer.geht = true);
     _musik(5);
     Klang.instanz.spiele('tuer_quietsch', varianten: 2, laut: 0.45);
@@ -273,6 +282,7 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
       child: MZurueck(
         onZurueck: widget.onRaus,
         child: Focus(
+          focusNode: _hier,
           autofocus: true,
           skipTraversal: true,
           onKeyEvent: _tasten,
@@ -322,7 +332,20 @@ class AuftaktState extends State<Auftakt> with SingleTickerProviderStateMixin {
                   MFilmszene(
                     durchsichtig: true,
                     text: _text(context, breit),
-                    aktionen: [MKnopf(key: const ValueKey('auftakt-ueberspringen'), text: l.auftakt_ueberspringen, art: MKnopfArt.leise, onPressed: _fertig), ?_hauptknopf(l)],
+                    aktionen: [?_hauptknopf(l)],
+                  ),
+                // Oben in der Ecke, damit ein zweiter Druck auf den Hauptknopf nie aus Versehen alles überspringt.
+                if (_teil != _Teil.titel)
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: SafeArea(
+                      minimum: EdgeInsets.all(breit ? MMass.s24 : MMass.s8),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(color: const Color(0x8A0C0B0D), borderRadius: BorderRadius.circular(3)),
+                        child: MKnopf(key: const ValueKey('auftakt-ueberspringen'), text: l.auftakt_ueberspringen, art: MKnopfArt.leise, onPressed: _fertig),
+                      ),
+                    ),
                   ),
               ],
             ),
