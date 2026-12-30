@@ -353,17 +353,27 @@ Wilhelmines. Dazu gibt es frische Schränke in vier Stufen und einen **Schrank d
 
 **Der bunte Abend:** Alle Partyspiele in einem Programm, für zwei bis acht Leute, jeder am eigenen Handy. Ihr trefft euch
 über einen Rundencode oder QR-Code und wählt fünf, acht oder zwölf Nummern. Philomena Samt sagt jede an. Große Nummern
-sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge**, **Das Gerücht**, **Gesucht!** oder **Um die Wette** und ein
-Schrank aus dem **Haus Unruh**. Ab drei Leuten geht es auch an einem einzigen Gerät: Es wandert reihum, und oben steht,
-wer dran ist. Dazwischen kommen kurze:
+sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge**, **Das Gerücht**, **Gesucht!** oder **Um die Wette**, ein
+Zimmer aus dem **Hotel Sonderbar** und ein Schrank aus dem **Haus Unruh**. Ab drei Leuten geht es auch an einem einzigen
+Gerät: Es wandert reihum, und oben steht, wer dran ist. Dazwischen kommen kurze:
 
 - **Wer von uns?** Eine Frage, alle tippen auf eine Person. Punkte bekommt, wer mit den meisten einer Meinung ist.
 - **Das volle Glas.** Ein paar Sekunden hinsehen, dann schätzen, wie viele Knöpfe darin waren.
 - **Punkt zwölf.** Der Zeiger läuft los, dann geht das Licht aus. Tippe, wenn er wieder oben steht.
 - **Auf frischer Tat.** Neun dunkle Fenster. Tippe auf den Einbrecher, nicht auf die Großmutter.
 - **Der Butler war’s!** Acht Klingeln hintereinander, für alle dieselben acht kleinen Aufgaben. Bei Gleichstand zählt die Zeit.
+- **Gerecht geteilt.** Eine schiefe Torte und ein einziger Schnitt. Wessen Stücke am ehesten gleich groß sind, gewinnt.
+- **Was fehlt?** Ein Tisch voller Sachen, der Vorhang geht zu, und danach ist etwas weg. Dreimal, mit immer mehr Sachen.
+- **Das Monokel.** Ein Kreis in einem einzigen Zug. Je runder er wird, desto besser sitzt das Glas.
+- **Der Applaus.** Philomena klatscht einen Takt vor, ihr klatscht ihn nach.
 
 Die letzte Nummer zählt doppelt. Wer später kommt, macht bei der nächsten Nummer mit.
+
+**Die Generalprobe:** Die kurzen Nummern gibt es auch für dich allein. Jeden Tag stehen sechs davon auf dem Zettel, für alle
+dieselben. Im Saal sitzen nur Mäuse: Zu jeder Nummer sind es zehn, und je besser du warst, desto mehr davon klatschen. Am
+Ende schreibt das Käseblatt eine Kritik. Zwölf Stammgäste kommen mit der Zeit dazu, von Tante Brösel bis zu jemandem mit
+angeklebten Ohren. Daneben gibt es freie Proben und jede Nummer einzeln zum Üben. Zu finden am Plakat vom bunten Abend unter
+**Allein proben**.
 
 Mit **Hinter dem Vorhang** wird daraus eine Geschichte in zwölf Abenden: Im Theater Nadelöhr verschwindet jedes Mal etwas,
 und eine Person aus dem Haus war es. Wer eine Nummer gewinnt, sieht sich hinter der Bühne um und zeigt den Fund allen oder

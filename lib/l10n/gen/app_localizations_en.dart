@@ -26710,4 +26710,391 @@ class LEn extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bunt_teilen => 'Fair Shares';
+
+  @override
+  String get bunt_teilen_text =>
+      'One single cut, and both pieces should be the same size.';
+
+  @override
+  String get bunt_teilen_zieh => 'Draw the knife right across the cake';
+
+  @override
+  String get bunt_teilen_tasten => 'Arrows move and turn, Enter cuts';
+
+  @override
+  String get bunt_teilen_pad => 'The D-pad moves and turns, A cuts';
+
+  @override
+  String get bunt_teilen_torte => 'A lopsided cake, seen from above';
+
+  @override
+  String get bunt_teilen_genau => 'Exact to the crumb!';
+
+  @override
+  String get bunt_teilen_gut => 'Almost perfect!';
+
+  @override
+  String get bunt_teilen_geht => 'Nobody will complain';
+
+  @override
+  String get bunt_teilen_streit => 'That will cause trouble';
+
+  @override
+  String get bunt_teilen_daneben => 'That missed the cake. Try again!';
+
+  @override
+  String bunt_teilen_wert(String klein, String gross) {
+    return '$klein to $gross';
+  }
+
+  @override
+  String get bunt_teilen_loesung => 'Right down the middle?';
+
+  @override
+  String get bunt_teilen_loesung_text =>
+      'Three points for the fairest cut, then two and one. Exactly half earns one extra.';
+
+  @override
+  String get bunt_fehlt => 'What Is Missing?';
+
+  @override
+  String get bunt_fehlt_text =>
+      'Remember what is lying on the table. Then the curtain closes, and after that something is gone. That happens three times.';
+
+  @override
+  String get bunt_fehlt_los => 'Curtain up';
+
+  @override
+  String get bunt_fehlt_merk => 'Remember everything!';
+
+  @override
+  String get bunt_fehlt_loesung => 'The sharpest eyes in the house';
+
+  @override
+  String bunt_sache(String was) {
+    String _temp0 = intl.Intl.selectLogic(was, {
+      'pokal': 'Trophy',
+      'krone': 'Crown',
+      'maske': 'Mask',
+      'akkordeon': 'Accordion',
+      'strohhut': 'Straw hat',
+      'melone': 'Bowler hat',
+      'flamingo': 'Flamingo',
+      'koffer': 'Suitcase',
+      'telefon': 'Telephone',
+      'uhr': 'Pocket watch',
+      'brille': 'Glasses',
+      'lupe': 'Magnifying glass',
+      'giesskanne': 'Watering can',
+      'rose': 'Rose',
+      'apfel': 'Apple',
+      'zitrone': 'Lemon',
+      'osterei': 'Easter egg',
+      'papierlaterne': 'Lantern',
+      'glocke': 'Bell',
+      'schachfigur': 'Chess knight',
+      'zinnsoldat': 'Tin soldier',
+      'teetasse': 'Teacup',
+      'torte': 'Cake',
+      'schluessel': 'Key',
+      'brautstrauss': 'Bouquet',
+      'schildkroete': 'Tortoise',
+      'muschel': 'Shell',
+      'gartenzwerg': 'Garden gnome',
+      'stiefel': 'Boots',
+      'socken': 'Socks',
+      'peruecke': 'Wig',
+      'bart': 'False beard',
+      'mikrofon': 'Microphone',
+      'garnrolle': 'Reel of thread',
+      'filmkamera': 'Film camera',
+      'spieluhr': 'Music box',
+      'schreibmaschine': 'Typewriter',
+      'papierkranich': 'Paper crane',
+      'moehre': 'Carrot',
+      'kokosnuss': 'Coconut',
+      'honigglas': 'Jar of honey',
+      'zahnrad': 'Cogwheel',
+      'schere': 'Scissors',
+      'eimer': 'Bucket',
+      'other': 'Button',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bunt_monokel => 'The Monocle';
+
+  @override
+  String get bunt_monokel_text =>
+      'Draw a circle in a single stroke. The rounder it is, the better the lens fits.';
+
+  @override
+  String get bunt_monokel_mal => 'Draw a circle on the mirror';
+
+  @override
+  String get bunt_monokel_tasten =>
+      'Enter starts, the arrows keep the circle round';
+
+  @override
+  String get bunt_monokel_pad => 'A starts, the D-pad keeps the circle round';
+
+  @override
+  String get bunt_monokel_halte =>
+      'Right makes it wider, left makes it tighter';
+
+  @override
+  String get bunt_monokel_offen => 'The circle is still open. Try again!';
+
+  @override
+  String get bunt_monokel_klein =>
+      'That would not fit any eye. Bigger, please!';
+
+  @override
+  String get bunt_monokel_spiegel => 'A dressing mirror with Philomena Samt';
+
+  @override
+  String bunt_monokel_wert(String prozent) {
+    return '$prozent% round';
+  }
+
+  @override
+  String get bunt_monokel_genau => 'As if made on a lathe!';
+
+  @override
+  String get bunt_monokel_gut => 'A perfect fit!';
+
+  @override
+  String get bunt_monokel_geht => 'Nearly round';
+
+  @override
+  String get bunt_monokel_ei => 'A lovely egg';
+
+  @override
+  String get bunt_monokel_loesung => 'Who wears it best?';
+
+  @override
+  String get bunt_monokel_loesung_text =>
+      'Everyone wears what they drew. Three points for the roundest lens, then two and one.';
+
+  @override
+  String get bunt_applaus => 'The Applause';
+
+  @override
+  String get bunt_applaus_text =>
+      'Philomena claps first. Clap it back exactly the same, three times.';
+
+  @override
+  String get bunt_applaus_los => 'Show me';
+
+  @override
+  String get bunt_applaus_hoer => 'Listen closely';
+
+  @override
+  String get bunt_applaus_du => 'Your turn! Tap in time';
+
+  @override
+  String get bunt_applaus_tasten => 'Your turn! Enter claps';
+
+  @override
+  String get bunt_applaus_pad => 'Your turn! A claps';
+
+  @override
+  String get bunt_applaus_weiter => 'Keep going';
+
+  @override
+  String get bunt_applaus_genau => 'Spot on!';
+
+  @override
+  String get bunt_applaus_frueh => 'A little early';
+
+  @override
+  String get bunt_applaus_spaet => 'A little late';
+
+  @override
+  String get bunt_applaus_fehlt => 'Something was missing';
+
+  @override
+  String get bunt_applaus_flaeche => 'Clap';
+
+  @override
+  String bunt_applaus_wert(String sekunden) {
+    return '$sekunden s off';
+  }
+
+  @override
+  String get bunt_applaus_loesung => 'Who has rhythm?';
+
+  @override
+  String get probe_titel => 'The Dress Rehearsal';
+
+  @override
+  String get probe_unter =>
+      'Six short acts and not a human in the house. Only the mice are watching, and they never clap out of politeness.';
+
+  @override
+  String get probe_gruss =>
+      'Just the two of us, six acts and an empty house. Almost empty. Something is rustling in the stalls.';
+
+  @override
+  String get probe_wieder =>
+      'There you are! The mice are already seated, I put out some crumbs.';
+
+  @override
+  String get probe_schon =>
+      'We have already done today’s programme. But I can always think of something else.';
+
+  @override
+  String get probe_ende_0 =>
+      'This is exactly what a dress rehearsal is for. By tomorrow nobody will remember.';
+
+  @override
+  String get probe_ende_1 =>
+      'A few of them stayed awake. Not every tenor manages that.';
+
+  @override
+  String get probe_ende_2 =>
+      'That was decent. The third row even stopped chewing.';
+
+  @override
+  String get probe_ende_3 =>
+      'Do you hear that? That is the sound of a great many small paws making an effort.';
+
+  @override
+  String get probe_ende_4 =>
+      'They are standing on their seats! Take a deep bow, or they will not see your face.';
+
+  @override
+  String get probe_heute => 'Today’s programme';
+
+  @override
+  String get probe_los => 'Start rehearsal';
+
+  @override
+  String get probe_frei => 'Free rehearsal';
+
+  @override
+  String get probe_auf => 'Curtain up';
+
+  @override
+  String get probe_einzeln => 'Practise one act';
+
+  @override
+  String get probe_einzeln_text =>
+      'Does not count, but your best applause stays up.';
+
+  @override
+  String get probe_nie => 'not yet';
+
+  @override
+  String probe_von_zehn(int n) {
+    return '$n of 10';
+  }
+
+  @override
+  String get probe_stamm => 'Regulars';
+
+  @override
+  String probe_stamm_bis(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more mice have to clap before someone new turns up.',
+      one: 'Just one more mouse has to clap before someone new turns up.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get probe_stamm_alle =>
+      'Everyone is here. The front row has never been in better company.';
+
+  @override
+  String get probe_stamm_wer => 'Who might be sitting here?';
+
+  @override
+  String probe_nr(int n, int m) {
+    return 'Act $n of $m';
+  }
+
+  @override
+  String get probe_uebung => 'Practice';
+
+  @override
+  String probe_klatschen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n out of 10 mice are clapping.',
+      one: 'A single mouse claps. But how!',
+      zero: 'Nobody claps. Somebody coughs.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get probe_klatschen_alle => 'All ten mice are clapping!';
+
+  @override
+  String get probe_schluss => 'Final applause';
+
+  @override
+  String probe_ergebnis(int n, int m) {
+    return '$n of $m mice';
+  }
+
+  @override
+  String get probe_zettel => 'Back to the programme';
+
+  @override
+  String get probe_neu => 'New in the front row';
+
+  @override
+  String get probe_teilen => 'Share';
+
+  @override
+  String probe_teilen_heute(String tag, String muster, int n, int m) {
+    return 'Dress rehearsal, $tag: $muster\n$n of $m mice clapped. How about you?';
+  }
+
+  @override
+  String probe_teilen_frei(int n, int m) {
+    return 'At my dress rehearsal $n of $m mice clapped. How about you?';
+  }
+
+  @override
+  String get probe_schein => 'Six short acts, with sixty mice looking on.';
+
+  @override
+  String get probe_kasse =>
+      'Six short acts all to yourself. The house is full of mice.';
+
+  @override
+  String get probe_hin => 'Rehearse alone';
+
+  @override
+  String probe_heute_war(int n, int m) {
+    return 'Today $n of $m mice clapped.';
+  }
+
+  @override
+  String get probe_nochmal => 'Once more';
+
+  @override
+  String probe_weiter(int n) {
+    return 'Continue with act $n';
+  }
+
+  @override
+  String probe_tag_vom(String tag) {
+    return 'Programme of $tag';
+  }
+
+  @override
+  String probe_getippt(int n) {
+    return 'You guessed $n.';
+  }
 }

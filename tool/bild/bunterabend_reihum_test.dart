@@ -66,7 +66,7 @@ void main() {
     await s.tippe('reihum-los');
     await s.warte(8);
     await bild('programm');
-    s.seite.ziehFrei(['los', saat, folge < 0 ? int.parse(_umgebung['LAENGE'] ?? '1') : Abendlaenge.staffel.index, 1, <String>[], <int>[], <int>[], <String>[], vorrat.regeln.fassung, _spr, folge, 1]);
+    s.seite.ziehFrei(['los', saat, folge < 0 ? int.parse(_umgebung['LAENGE'] ?? '1') : Abendlaenge.staffel.index, 1, <String>[], <int>[], <int>[], <String>[], <int>[], vorrat.regeln.fassung, _spr, folge, 1]);
     await s.warte(4);
     await s.spiele();
     await bild('ende');

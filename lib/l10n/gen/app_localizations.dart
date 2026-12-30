@@ -42943,6 +42943,558 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{n, plural, =1{Hat schon geklingelt: {namen}} other{Haben schon geklingelt: {namen}}}'**
   String spaet_geklingelt(int n, String namen);
+
+  /// No description provided for @bunt_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerecht geteilt'**
+  String get bunt_teilen;
+
+  /// No description provided for @bunt_teilen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein einziger Schnitt, und beide Stücke sollen gleich groß sein.'**
+  String get bunt_teilen_text;
+
+  /// No description provided for @bunt_teilen_zieh.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Messer quer über die Torte'**
+  String get bunt_teilen_zieh;
+
+  /// No description provided for @bunt_teilen_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Pfeile schieben und drehen, Eingabe schneidet'**
+  String get bunt_teilen_tasten;
+
+  /// No description provided for @bunt_teilen_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Kreuz schiebt und dreht, A schneidet'**
+  String get bunt_teilen_pad;
+
+  /// No description provided for @bunt_teilen_torte.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine schiefe Torte von oben'**
+  String get bunt_teilen_torte;
+
+  /// No description provided for @bunt_teilen_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den Krümel genau!'**
+  String get bunt_teilen_genau;
+
+  /// No description provided for @bunt_teilen_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast perfekt!'**
+  String get bunt_teilen_gut;
+
+  /// No description provided for @bunt_teilen_geht.
+  ///
+  /// In de, this message translates to:
+  /// **'Da meckert niemand'**
+  String get bunt_teilen_geht;
+
+  /// No description provided for @bunt_teilen_streit.
+  ///
+  /// In de, this message translates to:
+  /// **'Das gibt Streit'**
+  String get bunt_teilen_streit;
+
+  /// No description provided for @bunt_teilen_daneben.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ging an der Torte vorbei. Noch einmal!'**
+  String get bunt_teilen_daneben;
+
+  /// No description provided for @bunt_teilen_wert.
+  ///
+  /// In de, this message translates to:
+  /// **'{klein} zu {gross}'**
+  String bunt_teilen_wert(String klein, String gross);
+
+  /// No description provided for @bunt_teilen_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau in der Mitte?'**
+  String get bunt_teilen_loesung;
+
+  /// No description provided for @bunt_teilen_loesung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Punkte für den gerechtesten Schnitt, danach zwei und einer. Genau die Hälfte bringt einen dazu.'**
+  String get bunt_teilen_loesung_text;
+
+  /// No description provided for @bunt_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Was fehlt?'**
+  String get bunt_fehlt;
+
+  /// No description provided for @bunt_fehlt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Merk dir, was auf dem Tisch liegt. Dann geht der Vorhang zu, und danach ist etwas weg. Das geht dreimal so.'**
+  String get bunt_fehlt_text;
+
+  /// No description provided for @bunt_fehlt_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorhang auf'**
+  String get bunt_fehlt_los;
+
+  /// No description provided for @bunt_fehlt_merk.
+  ///
+  /// In de, this message translates to:
+  /// **'Merk dir alles!'**
+  String get bunt_fehlt_merk;
+
+  /// No description provided for @bunt_fehlt_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Die besten Augen im Haus'**
+  String get bunt_fehlt_loesung;
+
+  /// No description provided for @bunt_sache.
+  ///
+  /// In de, this message translates to:
+  /// **'{was, select, pokal{Pokal} krone{Krone} maske{Maske} akkordeon{Akkordeon} strohhut{Strohhut} melone{Melone} flamingo{Flamingo} koffer{Koffer} telefon{Telefon} uhr{Taschenuhr} brille{Brille} lupe{Lupe} giesskanne{Gießkanne} rose{Rose} apfel{Apfel} zitrone{Zitrone} osterei{Osterei} papierlaterne{Laterne} glocke{Glocke} schachfigur{Schachpferd} zinnsoldat{Zinnsoldat} teetasse{Teetasse} torte{Torte} schluessel{Schlüssel} brautstrauss{Blumenstrauß} schildkroete{Schildkröte} muschel{Muschel} gartenzwerg{Gartenzwerg} stiefel{Stiefel} socken{Socken} peruecke{Perücke} bart{Falscher Bart} mikrofon{Mikrofon} garnrolle{Garnrolle} filmkamera{Filmkamera} spieluhr{Spieluhr} schreibmaschine{Schreibmaschine} papierkranich{Papierkranich} moehre{Möhre} kokosnuss{Kokosnuss} honigglas{Honigglas} zahnrad{Zahnrad} schere{Schere} eimer{Eimer} other{Knopf}}'**
+  String bunt_sache(String was);
+
+  /// No description provided for @bunt_monokel.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Monokel'**
+  String get bunt_monokel;
+
+  /// No description provided for @bunt_monokel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Male einen Kreis in einem Zug. Je runder, desto besser sitzt das Glas.'**
+  String get bunt_monokel_text;
+
+  /// No description provided for @bunt_monokel_mal.
+  ///
+  /// In de, this message translates to:
+  /// **'Male einen Kreis auf den Spiegel'**
+  String get bunt_monokel_mal;
+
+  /// No description provided for @bunt_monokel_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Eingabe setzt an, Pfeile halten den Kreis rund'**
+  String get bunt_monokel_tasten;
+
+  /// No description provided for @bunt_monokel_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'A setzt an, das Kreuz hält den Kreis rund'**
+  String get bunt_monokel_pad;
+
+  /// No description provided for @bunt_monokel_halte.
+  ///
+  /// In de, this message translates to:
+  /// **'Rechts macht weiter, links macht enger'**
+  String get bunt_monokel_halte;
+
+  /// No description provided for @bunt_monokel_offen.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Kreis ist noch offen. Noch einmal!'**
+  String get bunt_monokel_offen;
+
+  /// No description provided for @bunt_monokel_klein.
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt auf kein Auge. Größer, bitte!'**
+  String get bunt_monokel_klein;
+
+  /// No description provided for @bunt_monokel_spiegel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Schminkspiegel mit Philomena Samt'**
+  String get bunt_monokel_spiegel;
+
+  /// No description provided for @bunt_monokel_wert.
+  ///
+  /// In de, this message translates to:
+  /// **'{prozent} % rund'**
+  String bunt_monokel_wert(String prozent);
+
+  /// No description provided for @bunt_monokel_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie gedrechselt!'**
+  String get bunt_monokel_genau;
+
+  /// No description provided for @bunt_monokel_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Das sitzt!'**
+  String get bunt_monokel_gut;
+
+  /// No description provided for @bunt_monokel_geht.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast rund'**
+  String get bunt_monokel_geht;
+
+  /// No description provided for @bunt_monokel_ei.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein schönes Ei'**
+  String get bunt_monokel_ei;
+
+  /// No description provided for @bunt_monokel_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer sieht damit am besten aus?'**
+  String get bunt_monokel_loesung;
+
+  /// No description provided for @bunt_monokel_loesung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Person trägt, was sie gemalt hat. Drei Punkte für das rundeste Glas, danach zwei und einer.'**
+  String get bunt_monokel_loesung_text;
+
+  /// No description provided for @bunt_applaus.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Applaus'**
+  String get bunt_applaus;
+
+  /// No description provided for @bunt_applaus_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Philomena klatscht vor. Klatsch es genauso nach, dreimal.'**
+  String get bunt_applaus_text;
+
+  /// No description provided for @bunt_applaus_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorklatschen'**
+  String get bunt_applaus_los;
+
+  /// No description provided for @bunt_applaus_hoer.
+  ///
+  /// In de, this message translates to:
+  /// **'Hör genau zu'**
+  String get bunt_applaus_hoer;
+
+  /// No description provided for @bunt_applaus_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt du! Tippe im Takt'**
+  String get bunt_applaus_du;
+
+  /// No description provided for @bunt_applaus_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt du! Eingabe klatscht'**
+  String get bunt_applaus_tasten;
+
+  /// No description provided for @bunt_applaus_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt du! A klatscht'**
+  String get bunt_applaus_pad;
+
+  /// No description provided for @bunt_applaus_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter so'**
+  String get bunt_applaus_weiter;
+
+  /// No description provided for @bunt_applaus_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau!'**
+  String get bunt_applaus_genau;
+
+  /// No description provided for @bunt_applaus_frueh.
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas früh'**
+  String get bunt_applaus_frueh;
+
+  /// No description provided for @bunt_applaus_spaet.
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas spät'**
+  String get bunt_applaus_spaet;
+
+  /// No description provided for @bunt_applaus_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Da fehlte noch etwas'**
+  String get bunt_applaus_fehlt;
+
+  /// No description provided for @bunt_applaus_flaeche.
+  ///
+  /// In de, this message translates to:
+  /// **'Klatschen'**
+  String get bunt_applaus_flaeche;
+
+  /// No description provided for @bunt_applaus_wert.
+  ///
+  /// In de, this message translates to:
+  /// **'{sekunden} s daneben'**
+  String bunt_applaus_wert(String sekunden);
+
+  /// No description provided for @bunt_applaus_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hat den Takt?'**
+  String get bunt_applaus_loesung;
+
+  /// No description provided for @probe_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Generalprobe'**
+  String get probe_titel;
+
+  /// No description provided for @probe_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Sechs kurze Nummern, und kein Mensch im Saal. Nur die Mäuse schauen zu, und die klatschen nie aus Höflichkeit.'**
+  String get probe_unter;
+
+  /// No description provided for @probe_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur wir beide, sechs Nummern und ein leerer Saal. Fast leer. Im Parkett raschelt es.'**
+  String get probe_gruss;
+
+  /// No description provided for @probe_wieder.
+  ///
+  /// In de, this message translates to:
+  /// **'Da bist du ja! Die Mäuse sitzen schon, ich habe Krümel gestreut.'**
+  String get probe_wieder;
+
+  /// No description provided for @probe_schon.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Programm von heute hatten wir schon. Mir fällt aber immer noch etwas ein.'**
+  String get probe_schon;
+
+  /// No description provided for @probe_ende_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau dafür ist eine Generalprobe da. Morgen weiß das niemand mehr.'**
+  String get probe_ende_0;
+
+  /// No description provided for @probe_ende_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein paar sind wach geblieben. Das schafft nicht jeder Tenor.'**
+  String get probe_ende_1;
+
+  /// No description provided for @probe_ende_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Das war ordentlich. Die dritte Reihe hat sogar aufgehört zu kauen.'**
+  String get probe_ende_2;
+
+  /// No description provided for @probe_ende_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Hörst du das? So klingt es, wenn sich sehr viele kleine Pfoten Mühe geben.'**
+  String get probe_ende_3;
+
+  /// No description provided for @probe_ende_4.
+  ///
+  /// In de, this message translates to:
+  /// **'Sie stehen auf den Sitzen! Verbeug dich tief, sonst sehen sie dein Gesicht nicht.'**
+  String get probe_ende_4;
+
+  /// No description provided for @probe_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Programm von heute'**
+  String get probe_heute;
+
+  /// No description provided for @probe_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Probe beginnen'**
+  String get probe_los;
+
+  /// No description provided for @probe_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Freie Probe'**
+  String get probe_frei;
+
+  /// No description provided for @probe_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorhang auf'**
+  String get probe_auf;
+
+  /// No description provided for @probe_einzeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Nummer üben'**
+  String get probe_einzeln;
+
+  /// No description provided for @probe_einzeln_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zählt nicht mit, aber der beste Beifall bleibt stehen.'**
+  String get probe_einzeln_text;
+
+  /// No description provided for @probe_nie.
+  ///
+  /// In de, this message translates to:
+  /// **'noch nie'**
+  String get probe_nie;
+
+  /// No description provided for @probe_von_zehn.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 10'**
+  String probe_von_zehn(int n);
+
+  /// No description provided for @probe_stamm.
+  ///
+  /// In de, this message translates to:
+  /// **'Stammgäste'**
+  String get probe_stamm;
+
+  /// No description provided for @probe_stamm_bis.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Nur noch eine Maus muss klatschen, dann kommt jemand Neues.} other{Noch {n} Mäuse müssen klatschen, dann kommt jemand Neues.}}'**
+  String probe_stamm_bis(int n);
+
+  /// No description provided for @probe_stamm_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle sind da. Die erste Reihe war noch nie so gut besetzt.'**
+  String get probe_stamm_alle;
+
+  /// No description provided for @probe_stamm_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hier wohl sitzt?'**
+  String get probe_stamm_wer;
+
+  /// No description provided for @probe_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Nummer {n} von {m}'**
+  String probe_nr(int n, int m);
+
+  /// No description provided for @probe_uebung.
+  ///
+  /// In de, this message translates to:
+  /// **'Übung'**
+  String get probe_uebung;
+
+  /// No description provided for @probe_klatschen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Niemand klatscht. Jemand hustet.} =1{Eine einzige Maus klatscht. Aber wie!} other{{n} von 10 Mäusen klatschen.}}'**
+  String probe_klatschen(int n);
+
+  /// No description provided for @probe_klatschen_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zehn Mäuse klatschen!'**
+  String get probe_klatschen_alle;
+
+  /// No description provided for @probe_schluss.
+  ///
+  /// In de, this message translates to:
+  /// **'Schlussapplaus'**
+  String get probe_schluss;
+
+  /// No description provided for @probe_ergebnis.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m} Mäusen'**
+  String probe_ergebnis(int n, int m);
+
+  /// No description provided for @probe_zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Programm'**
+  String get probe_zettel;
+
+  /// No description provided for @probe_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu in der ersten Reihe'**
+  String get probe_neu;
+
+  /// No description provided for @probe_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitersagen'**
+  String get probe_teilen;
+
+  /// No description provided for @probe_teilen_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Generalprobe am {tag}: {muster}\n{n} von {m} Mäusen haben geklatscht. Und bei dir?'**
+  String probe_teilen_heute(String tag, String muster, int n, int m);
+
+  /// No description provided for @probe_teilen_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Bei meiner Generalprobe haben {n} von {m} Mäusen geklatscht. Und bei dir?'**
+  String probe_teilen_frei(int n, int m);
+
+  /// No description provided for @probe_schein.
+  ///
+  /// In de, this message translates to:
+  /// **'Sechs kurze Nummern, und sechzig Mäuse schauen zu.'**
+  String get probe_schein;
+
+  /// No description provided for @probe_kasse.
+  ///
+  /// In de, this message translates to:
+  /// **'Sechs kurze Nummern für dich allein. Im Saal sitzen nur Mäuse.'**
+  String get probe_kasse;
+
+  /// No description provided for @probe_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein proben'**
+  String get probe_hin;
+
+  /// No description provided for @probe_heute_war.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute haben {n} von {m} Mäusen geklatscht.'**
+  String probe_heute_war(int n, int m);
+
+  /// No description provided for @probe_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get probe_nochmal;
+
+  /// No description provided for @probe_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter mit Nummer {n}'**
+  String probe_weiter(int n);
+
+  /// No description provided for @probe_tag_vom.
+  ///
+  /// In de, this message translates to:
+  /// **'Programm vom {tag}'**
+  String probe_tag_vom(String tag);
+
+  /// No description provided for @probe_getippt.
+  ///
+  /// In de, this message translates to:
+  /// **'Getippt hast du {n}.'**
+  String probe_getippt(int n);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

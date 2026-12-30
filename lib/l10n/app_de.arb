@@ -17482,5 +17482,367 @@
         "type": "String"
       }
     }
+  },
+  "bunt_teilen": "Gerecht geteilt",
+  "@bunt_teilen": {
+    "placeholders": {}
+  },
+  "bunt_teilen_text": "Ein einziger Schnitt, und beide Stücke sollen gleich groß sein.",
+  "@bunt_teilen_text": {
+    "placeholders": {}
+  },
+  "bunt_teilen_zieh": "Zieh das Messer quer über die Torte",
+  "@bunt_teilen_zieh": {
+    "placeholders": {}
+  },
+  "bunt_teilen_tasten": "Pfeile schieben und drehen, Eingabe schneidet",
+  "@bunt_teilen_tasten": {
+    "placeholders": {}
+  },
+  "bunt_teilen_pad": "Das Kreuz schiebt und dreht, A schneidet",
+  "@bunt_teilen_pad": {
+    "placeholders": {}
+  },
+  "bunt_teilen_torte": "Eine schiefe Torte von oben",
+  "@bunt_teilen_torte": {
+    "placeholders": {}
+  },
+  "bunt_teilen_genau": "Auf den Krümel genau!",
+  "@bunt_teilen_genau": {
+    "placeholders": {}
+  },
+  "bunt_teilen_gut": "Fast perfekt!",
+  "@bunt_teilen_gut": {
+    "placeholders": {}
+  },
+  "bunt_teilen_geht": "Da meckert niemand",
+  "@bunt_teilen_geht": {
+    "placeholders": {}
+  },
+  "bunt_teilen_streit": "Das gibt Streit",
+  "@bunt_teilen_streit": {
+    "placeholders": {}
+  },
+  "bunt_teilen_daneben": "Das ging an der Torte vorbei. Noch einmal!",
+  "@bunt_teilen_daneben": {
+    "placeholders": {}
+  },
+  "bunt_teilen_wert": "{klein} zu {gross}",
+  "@bunt_teilen_wert": {
+    "placeholders": {
+      "klein": {
+        "type": "String"
+      },
+      "gross": {
+        "type": "String"
+      }
+    }
+  },
+  "bunt_teilen_loesung": "Genau in der Mitte?",
+  "@bunt_teilen_loesung": {
+    "placeholders": {}
+  },
+  "bunt_teilen_loesung_text": "Drei Punkte für den gerechtesten Schnitt, danach zwei und einer. Genau die Hälfte bringt einen dazu.",
+  "@bunt_teilen_loesung_text": {
+    "placeholders": {}
+  },
+  "bunt_fehlt": "Was fehlt?",
+  "@bunt_fehlt": {
+    "placeholders": {}
+  },
+  "bunt_fehlt_text": "Merk dir, was auf dem Tisch liegt. Dann geht der Vorhang zu, und danach ist etwas weg. Das geht dreimal so.",
+  "@bunt_fehlt_text": {
+    "placeholders": {}
+  },
+  "bunt_fehlt_los": "Vorhang auf",
+  "@bunt_fehlt_los": {
+    "placeholders": {}
+  },
+  "bunt_fehlt_merk": "Merk dir alles!",
+  "@bunt_fehlt_merk": {
+    "placeholders": {}
+  },
+  "bunt_fehlt_loesung": "Die besten Augen im Haus",
+  "@bunt_fehlt_loesung": {
+    "placeholders": {}
+  },
+  "bunt_sache": "{was, select, pokal{Pokal} krone{Krone} maske{Maske} akkordeon{Akkordeon} strohhut{Strohhut} melone{Melone} flamingo{Flamingo} koffer{Koffer} telefon{Telefon} uhr{Taschenuhr} brille{Brille} lupe{Lupe} giesskanne{Gießkanne} rose{Rose} apfel{Apfel} zitrone{Zitrone} osterei{Osterei} papierlaterne{Laterne} glocke{Glocke} schachfigur{Schachpferd} zinnsoldat{Zinnsoldat} teetasse{Teetasse} torte{Torte} schluessel{Schlüssel} brautstrauss{Blumenstrauß} schildkroete{Schildkröte} muschel{Muschel} gartenzwerg{Gartenzwerg} stiefel{Stiefel} socken{Socken} peruecke{Perücke} bart{Falscher Bart} mikrofon{Mikrofon} garnrolle{Garnrolle} filmkamera{Filmkamera} spieluhr{Spieluhr} schreibmaschine{Schreibmaschine} papierkranich{Papierkranich} moehre{Möhre} kokosnuss{Kokosnuss} honigglas{Honigglas} zahnrad{Zahnrad} schere{Schere} eimer{Eimer} other{Knopf}}",
+  "@bunt_sache": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "bunt_monokel": "Das Monokel",
+  "@bunt_monokel": {
+    "placeholders": {}
+  },
+  "bunt_monokel_text": "Male einen Kreis in einem Zug. Je runder, desto besser sitzt das Glas.",
+  "@bunt_monokel_text": {
+    "placeholders": {}
+  },
+  "bunt_monokel_mal": "Male einen Kreis auf den Spiegel",
+  "@bunt_monokel_mal": {
+    "placeholders": {}
+  },
+  "bunt_monokel_tasten": "Eingabe setzt an, Pfeile halten den Kreis rund",
+  "@bunt_monokel_tasten": {
+    "placeholders": {}
+  },
+  "bunt_monokel_pad": "A setzt an, das Kreuz hält den Kreis rund",
+  "@bunt_monokel_pad": {
+    "placeholders": {}
+  },
+  "bunt_monokel_halte": "Rechts macht weiter, links macht enger",
+  "@bunt_monokel_halte": {
+    "placeholders": {}
+  },
+  "bunt_monokel_offen": "Der Kreis ist noch offen. Noch einmal!",
+  "@bunt_monokel_offen": {
+    "placeholders": {}
+  },
+  "bunt_monokel_klein": "Das passt auf kein Auge. Größer, bitte!",
+  "@bunt_monokel_klein": {
+    "placeholders": {}
+  },
+  "bunt_monokel_spiegel": "Ein Schminkspiegel mit Philomena Samt",
+  "@bunt_monokel_spiegel": {
+    "placeholders": {}
+  },
+  "bunt_monokel_wert": "{prozent} % rund",
+  "@bunt_monokel_wert": {
+    "placeholders": {
+      "prozent": {
+        "type": "String"
+      }
+    }
+  },
+  "bunt_monokel_genau": "Wie gedrechselt!",
+  "@bunt_monokel_genau": {
+    "placeholders": {}
+  },
+  "bunt_monokel_gut": "Das sitzt!",
+  "@bunt_monokel_gut": {
+    "placeholders": {}
+  },
+  "bunt_monokel_geht": "Fast rund",
+  "@bunt_monokel_geht": {
+    "placeholders": {}
+  },
+  "bunt_monokel_ei": "Ein schönes Ei",
+  "@bunt_monokel_ei": {
+    "placeholders": {}
+  },
+  "bunt_monokel_loesung": "Wer sieht damit am besten aus?",
+  "@bunt_monokel_loesung": {
+    "placeholders": {}
+  },
+  "bunt_monokel_loesung_text": "Jede Person trägt, was sie gemalt hat. Drei Punkte für das rundeste Glas, danach zwei und einer.",
+  "@bunt_monokel_loesung_text": {
+    "placeholders": {}
+  },
+  "bunt_applaus": "Der Applaus",
+  "@bunt_applaus": {
+    "placeholders": {}
+  },
+  "bunt_applaus_text": "Philomena klatscht vor. Klatsch es genauso nach, dreimal.",
+  "@bunt_applaus_text": {
+    "placeholders": {}
+  },
+  "bunt_applaus_los": "Vorklatschen",
+  "@bunt_applaus_los": {
+    "placeholders": {}
+  },
+  "bunt_applaus_hoer": "Hör genau zu",
+  "@bunt_applaus_hoer": {
+    "placeholders": {}
+  },
+  "bunt_applaus_du": "Jetzt du! Tippe im Takt",
+  "@bunt_applaus_du": {
+    "placeholders": {}
+  },
+  "bunt_applaus_tasten": "Jetzt du! Eingabe klatscht",
+  "@bunt_applaus_tasten": {
+    "placeholders": {}
+  },
+  "bunt_applaus_pad": "Jetzt du! A klatscht",
+  "@bunt_applaus_pad": {
+    "placeholders": {}
+  },
+  "bunt_applaus_weiter": "Weiter so",
+  "@bunt_applaus_weiter": {
+    "placeholders": {}
+  },
+  "bunt_applaus_genau": "Genau!",
+  "@bunt_applaus_genau": {
+    "placeholders": {}
+  },
+  "bunt_applaus_frueh": "Etwas früh",
+  "@bunt_applaus_frueh": {
+    "placeholders": {}
+  },
+  "bunt_applaus_spaet": "Etwas spät",
+  "@bunt_applaus_spaet": {
+    "placeholders": {}
+  },
+  "bunt_applaus_fehlt": "Da fehlte noch etwas",
+  "@bunt_applaus_fehlt": {
+    "placeholders": {}
+  },
+  "bunt_applaus_flaeche": "Klatschen",
+  "@bunt_applaus_flaeche": {
+    "placeholders": {}
+  },
+  "bunt_applaus_wert": "{sekunden} s daneben",
+  "@bunt_applaus_wert": {
+    "placeholders": {
+      "sekunden": {
+        "type": "String"
+      }
+    }
+  },
+  "bunt_applaus_loesung": "Wer hat den Takt?",
+  "@bunt_applaus_loesung": {
+    "placeholders": {}
+  },
+  "probe_titel": "Die Generalprobe",
+  "probe_unter": "Sechs kurze Nummern, und kein Mensch im Saal. Nur die Mäuse schauen zu, und die klatschen nie aus Höflichkeit.",
+  "probe_gruss": "Nur wir beide, sechs Nummern und ein leerer Saal. Fast leer. Im Parkett raschelt es.",
+  "probe_wieder": "Da bist du ja! Die Mäuse sitzen schon, ich habe Krümel gestreut.",
+  "probe_schon": "Das Programm von heute hatten wir schon. Mir fällt aber immer noch etwas ein.",
+  "probe_ende_0": "Genau dafür ist eine Generalprobe da. Morgen weiß das niemand mehr.",
+  "probe_ende_1": "Ein paar sind wach geblieben. Das schafft nicht jeder Tenor.",
+  "probe_ende_2": "Das war ordentlich. Die dritte Reihe hat sogar aufgehört zu kauen.",
+  "probe_ende_3": "Hörst du das? So klingt es, wenn sich sehr viele kleine Pfoten Mühe geben.",
+  "probe_ende_4": "Sie stehen auf den Sitzen! Verbeug dich tief, sonst sehen sie dein Gesicht nicht.",
+  "probe_heute": "Programm von heute",
+  "probe_los": "Probe beginnen",
+  "probe_frei": "Freie Probe",
+  "probe_auf": "Vorhang auf",
+  "probe_einzeln": "Eine Nummer üben",
+  "probe_einzeln_text": "Zählt nicht mit, aber der beste Beifall bleibt stehen.",
+  "probe_nie": "noch nie",
+  "probe_von_zehn": "{n} von 10",
+  "@probe_von_zehn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "probe_stamm": "Stammgäste",
+  "probe_stamm_bis": "{n, plural, =1{Nur noch eine Maus muss klatschen, dann kommt jemand Neues.} other{Noch {n} Mäuse müssen klatschen, dann kommt jemand Neues.}}",
+  "@probe_stamm_bis": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "probe_stamm_alle": "Alle sind da. Die erste Reihe war noch nie so gut besetzt.",
+  "probe_stamm_wer": "Wer hier wohl sitzt?",
+  "probe_nr": "Nummer {n} von {m}",
+  "@probe_nr": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "probe_uebung": "Übung",
+  "probe_klatschen": "{n, plural, =0{Niemand klatscht. Jemand hustet.} =1{Eine einzige Maus klatscht. Aber wie!} other{{n} von 10 Mäusen klatschen.}}",
+  "@probe_klatschen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "probe_klatschen_alle": "Alle zehn Mäuse klatschen!",
+  "probe_schluss": "Schlussapplaus",
+  "probe_ergebnis": "{n} von {m} Mäusen",
+  "@probe_ergebnis": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "probe_zettel": "Zum Programm",
+  "probe_neu": "Neu in der ersten Reihe",
+  "probe_teilen": "Weitersagen",
+  "probe_teilen_heute": "Generalprobe am {tag}: {muster}\n{n} von {m} Mäusen haben geklatscht. Und bei dir?",
+  "@probe_teilen_heute": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "muster": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "probe_teilen_frei": "Bei meiner Generalprobe haben {n} von {m} Mäusen geklatscht. Und bei dir?",
+  "@probe_teilen_frei": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "probe_schein": "Sechs kurze Nummern, und sechzig Mäuse schauen zu.",
+  "probe_kasse": "Sechs kurze Nummern für dich allein. Im Saal sitzen nur Mäuse.",
+  "probe_hin": "Allein proben",
+  "probe_heute_war": "Heute haben {n} von {m} Mäusen geklatscht.",
+  "@probe_heute_war": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "probe_nochmal": "Noch einmal",
+  "probe_weiter": "Weiter mit Nummer {n}",
+  "@probe_weiter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "probe_tag_vom": "Programm vom {tag}",
+  "@probe_tag_vom": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "probe_getippt": "Getippt hast du {n}.",
+  "@probe_getippt": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -385,7 +385,7 @@ class HotelrundeTischState extends State<HotelrundeTisch> with Inhaltholer<Hotel
           if (t.klingeln.isNotEmpty) _geklingelt(context),
           const SizedBox(height: MMass.s16),
           if (fragt) ...[
-            Text(l.spaet_du_fragst, style: _ueber(context)),
+            Text(runde.einGeraet ? l.reihum_dran(t.leute[t.dran].name) : l.spaet_du_fragst, style: _ueber(context)),
             const SizedBox(height: 10),
             for (final i in t.angebot) Padding(padding: const EdgeInsets.only(bottom: 8), child: Fragekarte(key: ValueKey('spaet-frage-$i'), frage: _z.fragen[i], gestellt: false, neu: _z.fragen[i].nach.isNotEmpty, onTap: () => zieh('frag', i))),
           ] else if (!raet)
