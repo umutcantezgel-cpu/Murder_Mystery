@@ -152,7 +152,7 @@ void _schriftLizenzen() {
       'Modell: https://huggingface.co/kyutai/pocket-tts, Creative Commons Namensnennung 4.0 International '
       '(https://creativecommons.org/licenses/by/4.0/deed.de).\n'
       'Die Aufnahmen wurden geschnitten, im Klang bearbeitet und in der Lautstärke angeglichen.\n\n'
-      'Stimme: gespendet im Unmute Voice Donation Project, CC0 1.0.',
+      'Stimmen: gespendet im Unmute Voice Donation Project, CC0 1.0.',
     );
     yield const LicenseEntryWithLineBreaks(
       ['Stimmen der Figuren (Pocket TTS)'],
