@@ -8173,6 +8173,12 @@ class LDe extends L {
   String get gericht_schnitt => 'Hier wurde abgeschnitten.';
 
   @override
+  String get gericht_riss => 'Hier wurde abgerissen.';
+
+  @override
+  String get gericht_biss => 'Hier wurde abgebissen.';
+
+  @override
   String get gericht_aufgabe =>
       'Welcher Beweis bringt die andere Hälfte zurück?';
 

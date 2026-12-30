@@ -8145,6 +8145,12 @@ class LEn extends L {
   String get gericht_schnitt => 'It was cut off here.';
 
   @override
+  String get gericht_riss => 'It was torn off here.';
+
+  @override
+  String get gericht_biss => 'It was bitten off here.';
+
+  @override
   String get gericht_aufgabe =>
       'Which piece of evidence brings back the other half?';
 

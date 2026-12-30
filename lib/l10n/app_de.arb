@@ -7613,6 +7613,14 @@
   "@gericht_schnitt": {
     "description": "Verhandlung nach einer gelösten Akte"
   },
+  "gericht_riss": "Hier wurde abgerissen.",
+  "@gericht_riss": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_biss": "Hier wurde abgebissen.",
+  "@gericht_biss": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
   "gericht_aufgabe": "Welcher Beweis bringt die andere Hälfte zurück?",
   "@gericht_aufgabe": {
     "description": "Verhandlung nach einer gelösten Akte"
