@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../bild/store_werkbank.dart';
 import 'einblendung.dart';
+import 'kapitelanfaenge.dart';
 import 'partyspiele.dart';
 import 'spielszenen.dart';
 import 'szenen.dart';
@@ -36,9 +37,9 @@ void main() {
   setUpAll(() => werkbankEinrichten(sprache));
 
   for (final name in namen) {
-    final szene = szenen[name] ?? spielszenen[name] ?? partyspiele[name];
+    final szene = szenen[name] ?? spielszenen[name] ?? partyspiele[name] ?? kapitelanfaenge[name];
     testWidgets('Aufnahme $name', timeout: const Timeout(Duration(minutes: 20)), (t) async {
-      if (szene == null) fail('SZENE fehlt oder ist unbekannt: ${[...szenen.keys, ...spielszenen.keys, ...partyspiele.keys].join(', ')}');
+      if (szene == null) fail('SZENE fehlt oder ist unbekannt: ${[...szenen.keys, ...spielszenen.keys, ...partyspiele.keys, ...kapitelanfaenge.keys].join(', ')}');
       // Wie das Windows-Programm: vergrößerte Oberfläche, Tasten statt Joystick.
       debugDefaultTargetPlatformOverride = TargetPlatform.windows;
       // Vor der Aufnahme negativ: Dann steht noch keine Zeile im Bild.
