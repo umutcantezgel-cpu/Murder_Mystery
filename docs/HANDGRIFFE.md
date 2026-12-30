@@ -56,6 +56,10 @@ Einheiten von der Mitte aus, etwa ein Tropfen auf einem Deckel) und `sicht`: `of
 Streiflicht), `uv` (nur unter UV-Licht), `pinsel` (unter dem Belag). Die Werkzeuge
 in der Leiste ergeben sich daraus.
 
+Gibt es einen `belag`, liegt nur darunter, was `sicht` `pinsel` hat oder `unter: true` (im Skript `unter=ja`, für
+Winziges an einem Ding, das selbst erst freigepinselt wird). Alles andere liegt oben auf dem Staub, denn der ist alt
+und die Spur von heute Nacht.
+
 Mit `lampe` wird ein Abdruck zur Vertiefung im Streiflicht. Was wirklich daliegt (Schlüssel, Zettel) oder eigene
 Farbe hat (Eis, Fleck, Pulver, in den Fundstücken `eben: true`), sieht im Licht aus wie es selbst. Ziehen oder langes
 Drücken an einem Fund gilt wie Antippen.

@@ -87,6 +87,25 @@ void main() {
     await t.sendKeyEvent(LogicalKeyboardKey.escape);
     await p.warte();
     expect(find.byType(Boulespiel), findsNothing);
+    // Nach dem letzten Satz kommt die Musik erst nach einer Weile zurück.
+    await t.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('Beginnt der andere, hört man trotzdem erst seine Begrüßung; spannend wird die Musik erst, wenn es knapp ist', (t) async {
+    groesse(t, const Size(1280, 720));
+    final p = await Altstadtprobe.oeffne(t, tastatur: true);
+    await p.hinaus();
+    p.seite.leben!.stand.boule.mit('rosa')[1] = 1;
+    p.seite.spieleBoule('rosa');
+    await bis(p, () => t.any(find.byType(Boulespiel)) && spiel(t).phase == Boulephase.denkt);
+    final s = spiel(t), punkte = s.partie!.punkte;
+    expect(t.widget<Text>(find.byKey(const ValueKey('boule-satz'))).data, s.gegner.satz('start', 1));
+    for (final (ich, er, wie) in const [(0, 0, 0.0), (3, 3, 0.0), (6, 6, 1.0), (6, 2, 0.0), (5, 4, 0.5)]) {
+      punkte[Seite.ich] = ich;
+      punkte[Seite.gegner] = er;
+      expect(s.knapp, closeTo(wie, 0.001), reason: '$ich zu $er');
+    }
+    await p.warte(60);
   });
 
   testWidgets('Mit der Maus: an der Kiste jemanden wählen, zielen, halten, loslassen; nach einer Runde später weiter', (t) async {
@@ -121,6 +140,8 @@ void main() {
     p.seite.spieleBoule('mila');
     await bis(p, () => t.any(find.byType(Boulespiel)) && spiel(t).partie != null);
     expect(spiel(t).partie!.punkte, punkte);
+    // Nach dem letzten Satz kommt die Musik erst nach einer Weile zurück.
+    await t.pump(const Duration(seconds: 1));
   });
 
   for (final (name, s) in const [('hoch', Size(390, 844)), ('quer', Size(844, 390)), ('klein', Size(320, 568))]) {

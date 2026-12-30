@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../geraet/stimmlager.dart' show WartetAufStimmen;
 import '../l10n/lookup.dart';
 import '../party/stimme.dart';
 import '../stil/stil.dart';
@@ -47,7 +48,7 @@ class TagesfallStimme extends StatefulWidget {
   State<TagesfallStimme> createState() => _TagesfallStimmeState();
 }
 
-class _TagesfallStimmeState extends State<TagesfallStimme> {
+class _TagesfallStimmeState extends State<TagesfallStimme> with WartetAufStimmen {
   static const _akte = 'tagesfall';
 
   /// Wer gerade liest. Fällt der Verdacht mitten im Vorlesen, hört der Fall auf und die Auflösung beginnt.
@@ -56,7 +57,8 @@ class _TagesfallStimmeState extends State<TagesfallStimme> {
   late final Stimme _stimme = Stimme.erzeugen();
   bool _spricht = false;
 
-  bool get _da => widget.folge.every((t) => Aufnahmen.instanz.datei(_akte, t.$1, t.$2) != null);
+  @override
+  bool get stimmenDa => widget.folge.every((t) => Aufnahmen.instanz.datei(_akte, t.$1, t.$2) != null);
 
   @override
   void initState() {
@@ -64,7 +66,7 @@ class _TagesfallStimmeState extends State<TagesfallStimme> {
     _ort();
     if (!widget.gleich) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _da) unawaited(_sprich());
+      if (mounted && stimmenDa) unawaited(_sprich());
     });
   }
 
@@ -112,7 +114,7 @@ class _TagesfallStimmeState extends State<TagesfallStimme> {
 
   @override
   Widget build(BuildContext context) {
-    if (!widget.knopf || !_da) return const SizedBox.shrink();
+    if (!widget.knopf || !stimmenDa) return const SizedBox.shrink();
     final l = L.of(context);
     return Align(
       alignment: Alignment.centerLeft,

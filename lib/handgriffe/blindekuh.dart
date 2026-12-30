@@ -287,6 +287,7 @@ class _BlindeKuhState extends AufgabeZustand<BlindeKuh> {
       onZurueck: onZurueck,
       onTipp: ende ? null : tipp,
       onTaste: _taste,
+      tasten: g != null ? null : [HandgriffTaste(l.handgriff_tasten_bewegen('').trim())],
       meldung: g != null ? null : meldung,
       werkzeuge: [
         if (g != null)

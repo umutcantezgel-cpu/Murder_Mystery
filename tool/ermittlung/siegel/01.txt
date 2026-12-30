@@ -1350,12 +1350,12 @@ $ belag: "sand"
 = A long handle with a round bowl
 Sehr königlich. Man könnte damit regieren. Man könnte damit auch Linsen umrühren.
 = Very regal. You could rule with it. You could also stir lentils with it.
-+fund stempel was=kratzer x=72 y=24 gross=0.9 sicht=lupe
++fund stempel was=kratzer x=72 y=24 gross=0.9 sicht=lupe unter=ja
 # Ein kleiner Stempel im Stiel
 = A small stamp in the handle
 „Rostfrei. Größe vier. Solingen.“ Das alte Ägypten hatte erstaunlich gute Beziehungen.
 = “Stainless. Size four. Solingen.” Ancient Egypt had surprisingly good connections.
-+fund rot was=wachs x=26 y=70 gross=1 farbe=a83224 sicht=lupe
++fund rot was=wachs x=26 y=70 gross=1 farbe=a83224 sicht=lupe unter=ja
 # Etwas Rotes am Rand der Schale
 = Something red on the rim of the bowl
 Hart, glatt und rot wie ein Briefkasten. Davon hast du heute einen ganzen Eimer gerührt. Dieses hier ist aber älter.

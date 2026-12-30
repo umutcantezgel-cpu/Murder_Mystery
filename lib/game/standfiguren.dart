@@ -42,6 +42,17 @@ class Standfiguren {
 
   bool _direkt = false;
 
+  /// Licht für alles, was gerade gelegt wird: Am Tag kommen Gehende oben auf das fertig beleuchtete Bild.
+  ColorFilter? farbe;
+
+  /// [malen] ohne aufgehobenes Bild, aber im selben Licht.
+  void _frisch(Canvas c, Rect feld, void Function(Canvas c) malen) {
+    if (farbe == null) return malen(c);
+    c.saveLayer(feld.inflate(1), Paint()..colorFilter = farbe);
+    malen(c);
+    c.restore();
+  }
+
   /// Was in [malen] an Figuren vorkommt, wird gemalt statt aus aufgehobenen Bildern gelegt: Es wird selbst aufgehoben
   /// ([Standfelder]).
   void direkt(void Function() malen) {
@@ -95,7 +106,7 @@ class Standfiguren {
     _ging[id] = (blick, _bild);
     final dreht = wann == _bild ? _dreht.contains(id) : wann != _bild - 1 || !((vorher - blick).abs() < 0.012);
     dreht ? _dreht.add(id) : _dreht.remove(id);
-    if (dreht) return malen(c, walk);
+    if (dreht) return _frisch(c, feld, (c) => malen(c, walk));
     final takt = (walk / (2 * math.pi) * schritte).round() % schritte, was = (id, stand, (blick / 0.05).round(), takt);
     var f = _gang.remove(was);
     if (f == null || (f.mass / _mass - 1).abs() > 0.02) {
@@ -103,7 +114,7 @@ class Standfiguren {
       void figur(Canvas c) => malen(c, takt * 2 * math.pi / schritte);
       final (neu, ecke) = _aufnahme(feld, figur);
       gemalt++;
-      if (neu == null) return figur(c);
+      if (neu == null) return _frisch(c, feld, figur);
       f = _Standfigur()
         ..bild = neu
         ..versatz = ecke - o
@@ -139,14 +150,14 @@ class Standfiguren {
     }
   }
 
-  static void _lege(Canvas c, _Standfigur f, Offset o) {
+  void _lege(Canvas c, _Standfigur f, Offset o) {
     final b = f.bild!;
     final ecke = o + f.versatz;
     c.drawImageRect(
       b,
       Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()),
       Rect.fromLTWH(ecke.dx, ecke.dy, b.width / f.mass, b.height / f.mass),
-      _farbe,
+      _farbe..colorFilter = farbe,
     );
   }
 

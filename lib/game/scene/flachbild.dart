@@ -29,10 +29,15 @@ class Flachbild {
   }();
 
   /// Legt das Bild auf [c], wie es dort gerade steht.
-  void lege(Canvas c, {double deckung = 1, FilterQuality guete = FilterQuality.medium}) {
+  void lege(Canvas c, {double deckung = 1, FilterQuality guete = FilterQuality.medium, ColorFilter? licht}) {
     final b = _bild, farbe = Color.fromRGBO(0, 0, 0, deckung.clamp(0.0, 1.0));
     if (b == null) {
-      c.saveLayer(feld, Paint()..color = farbe);
+      c.saveLayer(
+        feld,
+        Paint()
+          ..color = farbe
+          ..colorFilter = licht,
+      );
       malen(c);
       c.restore();
       return;
@@ -43,6 +48,7 @@ class Flachbild {
       feld,
       Paint()
         ..color = farbe
+        ..colorFilter = licht
         ..filterQuality = guete,
     );
   }

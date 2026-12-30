@@ -88,13 +88,14 @@ const _schattenFeld = Rect.fromLTRB(-0.1, -1.5, 1.14, 1.5);
 final _schattenBild = Flachbild(_schattenFeld, _maleFigurSchatten, dichte: const Offset(200, 50));
 
 /// Legt den Schatten einer Figur bei ([x], [y]) auf den Boden (Canvas mit
-/// `Iso.applyGround`). [breite] ist die halbe Schulterbreite in Kacheln.
-void figurSchatten(Canvas c, double x, double y, Wurf w, double breite) {
+/// `Iso.applyGround`). [breite] ist die halbe Schulterbreite in Kacheln, [farbe] das Licht, wenn
+/// der Boden schon beleuchtet ist.
+void figurSchatten(Canvas c, double x, double y, Wurf w, double breite, {ColorFilter? farbe}) {
   c.save();
   c.translate(x, y);
   c.rotate(math.atan2(w.dy, w.dx));
   c.scale(w.laenge, breite);
-  _schattenBild.lege(c, deckung: w.kraft, guete: FilterQuality.low);
+  _schattenBild.lege(c, deckung: w.kraft, guete: FilterQuality.low, licht: farbe);
   c.restore();
 }
 

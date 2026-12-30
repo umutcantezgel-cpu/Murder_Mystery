@@ -177,6 +177,7 @@ class _StilleState extends AufgabeZustand<Stille> {
       onZurueck: onZurueck,
       onTipp: ende ? null : tipp,
       onTaste: _taste,
+      tasten: const [],
       werkzeuge: [
         if (knopf.isNotEmpty && _ruhe > 0.8) HandgriffWerkzeug(knopf, Icons.touch_app_outlined, gewaehlt: false, onTap: _stoere),
       ],
