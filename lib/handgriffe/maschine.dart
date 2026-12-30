@@ -141,6 +141,7 @@ class _MaschineState extends HandgriffZustand<Maschine> {
     if (_spiel.schritte.every((s) => !s.teile.contains(teil))) {
       _lage.wackelt[teil] = 1;
       Haptics.medium();
+      if (_bild.rohrton(teil) case final t?) Klang.instanz.taste(t, art: 'rohr', laut: 0.7);
       return _sage(teil, L.of(context).handgriff_maschine_fremd);
     }
     final (:was, :schritt) = _spiel.fasse(teil);

@@ -491,6 +491,10 @@ def handgriff(d, b, felder, kapitel):
         if t.typ == 'anfang' and szene['handgriff'] in ('kochen', 'maschine', 'handwerk', 'chemie'):
             szene['anfang'] = zusammen(d, zeilen)
             continue
+        if t.typ == 'zettel' and szene['handgriff'] == 'handwerk':
+            # `+zettel`, darunter mit `- ` die Zeilen, die im Bild auf Papier stehen (`zweiplaene`, `zettelriss`)
+            szene['zeilen'] = t.worte_text('-')
+            continue
         if t.typ == 'schritt' and szene['handgriff'] == 'taschenuhr':
             # `+schritt krone` (krone, deckel, feder, schrauben, werk), darunter der Zettel dazu (kommt als Tipp)
             # und mit `! `, was man denkt, wenn es gelungen ist

@@ -16,12 +16,14 @@ import 'grosserhahn.dart';
 import 'handtuchschwan.dart';
 import 'kaminfeuer.dart';
 import 'kistenstapel.dart';
+import 'knopfnaht.dart';
 import 'marmortisch.dart';
 import 'neonschild.dart';
 import 'nikolausmuetze.dart';
 import 'rasierspiegel.dart';
 import 'notstrom.dart';
 import 'ritterhelm.dart';
+import 'rohrkiste.dart';
 import 'schokoboden.dart';
 import 'schuhreihe.dart';
 import 'seilbahn.dart';
@@ -29,7 +31,9 @@ import 'stift.dart';
 import 'sturmlaken.dart';
 import 'uhrwerk.dart';
 import 'waechteruhr.dart';
+import 'zettelriss.dart';
 import 'zuckerrose.dart';
+import 'zweiplaene.dart';
 
 /// Ein Teil, das man anfassen kann: wo der Griff sitzt, wohin er sich schieben lässt und wie nah man heranmuss.
 class Maschinenteil {
@@ -99,6 +103,10 @@ abstract class Maschinenbild {
     'grosserhahn' => GrosserHahn(frei, g),
     'feuerklappe' => Feuerklappe(frei, g),
     'schuhreihe' => Schuhreihe(frei, g),
+    'rohrkiste' => Rohrkiste(frei, g),
+    'zweiplaene' => Zweiplaene(frei, g),
+    'zettelriss' => Zettelriss(frei, g),
+    'knopfnaht' => Knopfnaht(frei, g),
     _ => Notstrom(frei, g),
   };
 
@@ -137,6 +145,9 @@ abstract class Maschinenbild {
 
   /// Wie es klingt, wenn [teil] noch nicht dran ist.
   String antwort(String teil) => 'ruettel';
+
+  /// Der Ton von [teil], wenn es zu keinem Schritt gehört und man trotzdem daran klopft.
+  int? rohrton(String teil) => null;
 
   /// Alles, was sich nicht bewegt. Gezeichnet in m, der Nullpunkt ist die Ecke; die Fläche reicht darüber hinaus.
   void hinten(Canvas c, Rect alles);

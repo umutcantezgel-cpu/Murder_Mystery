@@ -7,11 +7,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/bild/maschinen.dart';
 import 'package:mordakte/handgriffe/maschine_spiel.dart';
 
+import '../../test/schriften.dart';
+
 /// Bildwerkstatt: ein Bild aus `handwerk` in jeder Stufe, vor und mitten in jedem Schritt, quer und am Handy.
 /// Keine Behauptungen; nur zum Ansehen.
 /// Aufruf: SZENE='content/ermittlung/zartbitter/04.json|r_marmor' flutter test tool/bild/handwerk_stufen_test.dart
 ///   →  build/bild/zz_stufen_quer.png und zz_stufen_hoch.png
 void main() {
+  setUpAll(ladeSchriften);
   testWidgets('Stufen', (t) async {
     final [datei, id] = (Platform.environment['SZENE'] ?? '').split('|');
     final kapitel = jsonDecode(File(datei).readAsStringSync()) as Map<String, Object?>;
@@ -28,11 +31,15 @@ void main() {
             ..translate((n % spalten) * g.width * px, (n ~/ spalten) * g.height * px)
             ..clipRect(Offset.zero & g * px)
             ..scale(px)
+            ..save()
             ..translate(bild.ecke.dx, bild.ecke.dy)
             ..scale(bild.m);
+          final lage = Maschinenlage()..ruhig = true..lampe = frei.center;
           bild
             ..hinten(c, bild.alles)
-            ..vorn(c, spiel, Maschinenlage()..ruhig = true..lampe = frei.center);
+            ..vorn(c, spiel, lage);
+          c.restore();
+          bild.licht(c, spiel, lage);
           c.restore();
         }
 

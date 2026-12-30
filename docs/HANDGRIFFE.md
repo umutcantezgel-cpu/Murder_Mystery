@@ -653,7 +653,7 @@ einen hellen Strich, bis dorthin soll sie voll sein. Ist sie zu voll, tippt man 
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
 | `tassen` | `id`, `name` (Schild davor, darf fehlen), `ziel` (0.2 bis 0.95, eins ist der Rand), `text`, wenn sie stimmt |
-| `was` | `kaffee` (sonst) oder `tee` |
+| `was` | `kaffee` (sonst), `tee` oder `kakao` |
 | `kalt` | `true`: dunkler Tee, und es dampft nicht |
 | `gefaess` | `glas` für geschwungene Teegläser, `glaeschen` für eine Probe, sonst Becher |
 | `kanne`, `farbe` | `glas` oder Blech in `creme`, `blau`, `gruen`, `messing`, `silber` |
@@ -1816,10 +1816,14 @@ sonst „Das gehört nicht dazu“.
 | `grosserhahn` | der große Hahn am Schokoladenkessel: `rad` (drehen, `mal=0.5`), `laterne` (tragen), `waerme` (druecken), `knopf` (tragen: auf das Tuch), `reiben` (wischen), `wenden` (klopfen, `mal=1`); `glocke` klingelt immer |
 | `feuerklappe` | die Feuerung vom Dampfkessel, für zwei: `klappe` (ziehen, zum Schließen noch einmal mit `nach=0`), `kohle1` bis `kohle4` (tragen: eine Schaufel du), `er1` bis `er4` (`warten`: eine Schaufel er), `zug` (drehen). Der Zeiger steigt mit jeder Schaufel |
 | `schuhreihe` | acht Paar Schuhe im Flur, von oben: `valentin`, `rosalie`, `kaspar`, `eugenie`, `finchen`, `florentin`, `balduin`, `philippa` (klopfen, `mal=1`: umdrehen und die Sohlen ansehen) |
+| `rohrkiste` | eine Kiste voller Ofenrohre: `dick` (klopfen, `mal=1`: das eine, das nicht klingt), `lappen` (ziehen), `buendel` (tragen: auf den Sack), `schnur`, `zipfel1`, `zipfel2` (ziehen), `russ` (wischen: ein blaues Buch); `rohr1` bis `rohr8` klingen beim Anfassen, jedes anders (am Handy sind es sieben) |
+| `zweiplaene` | zwei Baupläne vor einem Fenster: `vorhang`, `falte1`, `falte2` (ziehen), `neu`, `alt` (tragen: an die Scheibe), `sonne` (`warten`, etwa `sek=6`: die Sonne geht auf und zeigt, was zusammengehört), `stall` (klopfen, `mal=1`). `sonne` und `stall` müssen auch so heißen. `+zettel` mit vier Zeilen: was auf dem alten Plan steht und drei von dem neuen |
+| `zettelriss` | ein Brief, den man in der Mitte durchreißt: `falz` (ziehen, später noch einmal mit `nach=0`), `daumen` (ziehen), `riss` (ziehen, `langsam=ja`), `wenden` (klopfen, `mal=1`), `feder` (tragen: ins Tintenglas), `zeile1`, `zeile2` (ziehen: schreiben). `+zettel` mit sechs Zeilen: zwei oben, zwei unten, zwei auf der Rückseite |
+| `knopfnaht` | eine Weste, der ein Knopf fehlt: `faden` (tragen: ins Nadelöhr), `knopf` (tragen), `stich` (klopfen, `mal=4`), `wickeln` (drehen), `fest` (ziehen), `ab` (klopfen, `mal=1`: abbeißen), `zu` (ziehen: zuknöpfen) |
 
 Neues Bild: wie bei `maschine`. In `Maschinenteil` stehen `weg` (wohin), `naehe` (wie genau man trifft) und `flecken` (was
 wegmuss). Dazu gibt es `da` (gibt es das Teil schon oder noch), `statt` (Wer den Pinsel nimmt, meint die Platte), `klang`,
-`antwort` (wie es klingt, wenn es zu früh ist) und `dauer` (was weiterläuft). Jede Stufe eines Bildes ansehen: `SZENE='content/ermittlung/…/04.json|r_x' flutter test tool/bild/handwerk_stufen_test.dart`. `test/handgriffe/handwerk_test.dart` spielt
+`antwort` (wie es klingt, wenn es zu früh ist), `rohrton` (ein Ton für Teile, die nicht dazugehören) und `dauer` (was weiterläuft). Jede Stufe eines Bildes ansehen: `SZENE='content/ermittlung/…/04.json|r_x' flutter test tool/bild/handwerk_stufen_test.dart`. `test/handgriffe/handwerk_test.dart` spielt
 jedes Handwerk aus den Kapiteln von selbst durch, mit der Hand und nur mit Antippen, am Handy und am PC.
 
 ## `chemie`: eine Probe im Reagenzglas
