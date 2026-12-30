@@ -41,6 +41,7 @@ import 'package:mordakte/party/datei_knopf.dart';
 import 'package:mordakte/party/gespraechsbuehne.dart' show Antwortbalken;
 import 'package:mordakte/party/personenkachel.dart';
 import 'package:mordakte/stil/stil.dart';
+import 'package:mordakte/vierhaendig/fenster.dart' show Haendefenster;
 
 import '../../test/ermittlung/kapitel_test.dart' show spiele;
 import '../ermittlung/wege.dart';
@@ -526,6 +527,7 @@ class _Spieler {
         await _liesAus();
       }
     }
+    await _haende(karte);
     if (k.verhoere.firstOrNull case final v?) await _verhoer(karte, v);
     spiele(stand);
     await _warten(1000);
@@ -540,6 +542,29 @@ class _Spieler {
     GoRouter.of(find.byType(EndeFenster).evaluate().first).go('/');
     await _bis(find.byType(MKnopf), 'Die Detektei');
     await _warten(2500);
+  }
+
+  /// Packt an der Stelle für zwei mit an, sieht sich die Aufgabe ein paar Sekunden lang an und geht wieder.
+  Future<void> _haende(ErmittlungsKarte karte) async {
+    for (var i = 0; karte.stand.fortschritt < ErmittlungsKarte.haendeAb; i++) {
+      karte.stand.merke('m_probe_$i');
+    }
+    await _liesAus();
+    final (x, y) = karte.haendeKachel!;
+    karte.versetze(Platz.kachel(x + 0.5, y + 1.2));
+    karte.onHaende!();
+    await _bis(find.byType(Haendefenster), 'Die Stelle für vier Hände');
+    await _warten(800);
+    await _bild('kapitel-haende');
+    if (!await _tippen(find.byKey(const ValueKey('haende-los')), 'jemand hilft')) throw StateError('Niemand hilft');
+    if (!await _tippen(find.byKey(const ValueKey('haende-bereit')), 'anpacken')) throw StateError('Die Aufgabe beginnt nicht');
+    await _warten(3500);
+    await _bild('kapitel-haende-aufgabe');
+    final fenster = _hand.widget<Haendefenster>(find.byType(Haendefenster));
+    if (fenster.v.schicht == null) throw StateError('Die Aufgabe läuft nicht');
+    fenster.v.gehe();
+    fenster.onZu();
+    await _warten(800);
   }
 
   /// Zieht in jeder Runde den passenden Beweis auf den falschen Satz.
