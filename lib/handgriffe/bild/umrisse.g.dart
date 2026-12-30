@@ -7,7 +7,7 @@ const Map<String, String> umrisse = {
   'angelfliege': '7e007fc0ffe03f800e0104030fcf3ffb7ffc07c0000200020022000400180000',
   'anhaenger': '00000ffe1ffe3ffe3ffe7ffe7ffefffe7ffe7ffe7ffe3ffe3ffe1ffe8ffe0000',
   'armbanduhr': '1ff81ff81ff81ff81ff80ff87ffe7ffe7fff7ffe0ff81ff81ff81ff81ff81ff8',
-  'bart': '000000000000000004603ffc3ffc7ffe7ffe3ffc3ffc1ff81ff81ff80ff00ff0',
+  'bart': '0000000016683ffc3ffc7ffe7ffe3ffc3ffc1ff81ff81ff80ff007e003c00000',
   'basilikum': '00e001e003f007f03ff0fff8fffcfffe7fff3fff1fff0ffc0fe00fc007800700',
   'beschlag': '00000018003c003c007c007c78fc7ff8fffefffe7ffc73800000000000000000',
   'blatt': '00000000000007e01ff83ffc7ffe7ffefffcfffc3ff81fe00380000000000000',

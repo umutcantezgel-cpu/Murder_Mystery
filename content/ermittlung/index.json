@@ -99,7 +99,8 @@
   "zartbitter_01",
   "zartbitter_02",
   "zartbitter_03",
-  "zartbitter_04"
+  "zartbitter_04",
+  "zartbitter_05"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1201,6 +1202,17 @@
     "en": "The Golden Spoon smells of polish, and one man has eleven tins of it. Not one of them contains what it says."
    },
    "minuten": 55
+  },
+  "zartbitter_05": {
+   "titel": {
+    "de": "Herr Schmidt",
+    "en": "Mr Schmidt"
+   },
+   "untertitel": {
+    "de": "Er kommt jeden Freitag, er hat einen Bart wie ein Besen, und im ganzen Haus will ihn keiner kennen.",
+    "en": "He comes every Friday, he has a beard like a broom, and nobody in the whole house admits to knowing him."
+   },
+   "minuten": 70
   }
  },
  "bleibende": {
@@ -2247,7 +2259,19 @@
   "za_seife": "zartbitter_04",
   "za_schreibt": "zartbitter_04",
   "za_muetzen": "zartbitter_04",
-  "za_barthaar": "zartbitter_04"
+  "za_barthaar": "zartbitter_04",
+  "za_absatz": "zartbitter_05",
+  "za_waechteruhr": "zartbitter_05",
+  "za_hufe": "zartbitter_05",
+  "za_schmidt": "zartbitter_05",
+  "za_handschuh": "zartbitter_05",
+  "za_keine_fallen": "zartbitter_05",
+  "za_maeuse": "zartbitter_05",
+  "za_dose_abends": "zartbitter_05",
+  "za_vierzig": "zartbitter_05",
+  "za_halb_eugenie": "zartbitter_05",
+  "za_gewusst": "zartbitter_05",
+  "za_schal": "zartbitter_05"
  },
  "folgen": {
   "g_af_jutta_hilft": [

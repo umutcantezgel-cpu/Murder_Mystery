@@ -1,0 +1,1598 @@
+// Zartbitter 1908, Kapitel 5: Philippa und Eugenie. Ein Herr, den es nur freitags gibt, und eine Wand, durch die man kauen hört.
+@kapitel minuten=70 start=am_druckmesser zeit=nacht tot=ferdinand ende=ereignis:e_schal braucht=za_barthaar,za_echte_dose,za_tatloeffel,za_halb_rosalie,za_halb_valentin,za_alibis,za_ordnung,za_streifen nimmt=za_strich,za_gleicher_riss,za_schreibt,za_links,za_glanz,za_sohn,za_lebt,za_fund_rosalie,za_wunsch
+# Herr Schmidt
+= Mr Schmidt
+* Er kommt jeden Freitag, er hat einen Bart wie ein Besen, und im ganzen Haus will ihn keiner kennen.
+= He comes every Friday, he has a beard like a broom, and nobody in the whole house admits to knowing him.
+
+@vorspann
+Es schlägt zwei. Balduin Nachtigall setzt die Mütze auf und nimmt seine Laterne vom Haken. Dann hängt er sie wieder hin.
+= The clock strikes two. Balduin Nachtigall puts on his cap and takes his lantern off its hook. Then he hangs it up again.
+„Meine Runde“, sagt er. „Um zwei. Seit dreißig Jahren.“ Er sieht zur Tür. „Heute ist sehr viel Dunkelheit draußen.“
+= “My round,” he says. “At two. For thirty years.” He looks at the door. “There's a great deal of darkness out there tonight.”
+Vier Laternen hatte er. Drei davon stehen jetzt am Gießsaal und passen auf jemanden auf. Mit nur einer war er noch nie unterwegs.
+= He used to have four lanterns. Three of them are now standing by the moulding hall, looking after somebody. He has never gone out with only one before.
+„Man könnte“, sagt Balduin zu seinen Filzschuhen, „auch zu zweit gehen.“
+= “One could,” says Balduin to his felt shoes, “also go as a pair.”
+
+@personen balduin=4.5/24.5 eugenie=an_der_rechenmaschine philippa=im_salon valentin=am_marmortisch finchen=20.5/4.5 rosalie=am_maltisch florentin=im_flur kaspar=am_grossen_rad ferdinand=13.5/3.5
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_runde fertig=ereignis:e_schritte
+# Balduin traut sich nicht allein hinaus. Geh die Runde um zwei mit.
+= Balduin doesn't dare go out alone. Do the two o'clock round with him.
+? Sprich mit Balduin. Er steht direkt neben dir im Pförtnerhaus.
+= Talk to Balduin. He is right beside you in the gatehouse.
+? Die erste Station ist das Fabriktor, ganz links im Hof.
+= The first stop is the factory gate, on the far left of the yard.
+? Die zweite Station ist der Christbaum in der Mitte vom Hof.
+= The second stop is the Christmas tree in the middle of the yard.
+@ziel z_spur wenn=ereignis:e_schritte fertig=raetsel:r_faehrte
+# Da sind Schritte im Schnee. Lies sie, solange sie frisch sind.
+= There are footprints in the snow. Read them while they are fresh.
+? Bück dich bei Balduin im Hof. Die Abdrücke liegen gleich neben ihm.
+= Bend down beside Balduin in the yard. The prints are right next to him.
+? Geh jeder Spur mit der Laterne nach. Wo sich zwei kreuzen, liegt die jüngere oben.
+= Follow each trail with the lantern. Where two of them cross, the newer one is on top.
+@ziel z_bauch wenn=raetsel:r_faehrte fertig=raetsel:r_bauch
+# Der Schneemann ist heute Nacht dicker geworden.
+= The snowman has put on weight tonight.
+? Frag Balduin nach dem Schneemann. Er kennt ihn besser als jeder andere.
+= Ask Balduin about the snowman. He knows him better than anybody else.
+? Dort ist die Dame lange stehen geblieben. Sieh dir seinen Bauch an.
+= That is where the lady stood for a long time. Take a look at his belly.
+? Nimm den Pinsel und fege den Schnee zur Seite. Es liegt mehr darunter als nur ein Ding.
+= Take the brush and sweep the snow aside. There is more than one thing underneath.
+@ziel z_fragen wenn=raetsel:r_bauch fertig=ereignis:e_schweigen
+# Wer ist Herr Schmidt? Frag Eugenie, Philippa und Valentin.
+= Who is Mr Schmidt? Ask Eugenie, Philippa and Valentin.
+? Eugenie sitzt im Kontor, Philippa gleich nebenan im Salon.
+= Eugenie is in the office, Philippa right next door in the drawing room.
+? Valentin steht im Marmorsaal. Durch seinen Saal läuft Herr Schmidt jeden Freitag.
+= Valentin is in the marble hall. Mr Schmidt walks through it every Friday.
+@ziel z_bart wenn=ereignis:e_schweigen fertig=raetsel:r_bart
+# Keiner sagt, wer Herr Schmidt ist. Dann sei es selbst.
+= Nobody will say who Mr Schmidt is. So be him yourself.
+? Dazu brauchst du einen Spiegel. Frag Balduin im Pförtnerhaus.
+= You need a mirror for that. Ask Balduin in the gatehouse.
+? Der Rasierspiegel hängt unten beim Feldbett.
+= The shaving mirror is hanging down by the camp bed.
+? Erst den Spiegel frei wischen, dann Leim auf die Lippe, dann der Bart.
+= First wipe the mirror clear, then glue on the lip, then the beard.
+@ziel z_freitag wenn=raetsel:r_bart fertig=raetsel:r_freitag
+# Balduin hat versprochen, kein Wort zu sagen. Von Zeigen war nicht die Rede.
+= Balduin promised not to say a word. Nobody mentioned showing.
+? Bleib am Spiegel und lass dir vormachen, was Herr Schmidt freitags tut.
+= Stay by the mirror and let him act out what Mr Schmidt does on Fridays.
+@ziel z_kontor wenn=raetsel:r_freitag fertig=ereignis:e_maeuse
+# Geh als Herr Schmidt ins Kontor. Und klopf richtig an.
+= Go to the office as Mr Schmidt. And knock the right way.
+? Die Tür zum Kontor ist unten im Hof, gleich rechts neben dem Pförtnerhaus.
+= The door to the office is at the bottom of the yard, just to the right of the gatehouse.
+? Klopf dreimal, wie Balduin es gezeigt hat.
+= Knock three times, the way Balduin showed you.
+@ziel z_philippa wenn=ereignis:e_maeuse fertig=verhoer:v_philippa
+# Wer hat damals das Tintenfass umgeworfen? Stell Herrn Schmidt zur Rede.
+= Who knocked over that inkwell back then? Confront Mr Schmidt.
+? Feine Handschuhe, schmale Absätze, Nougat aus der besten Fabrik der Konkurrenz. So jemand sitzt im Salon.
+= Fine gloves, narrow heels, nougat from the competition's best factory. Somebody like that is sitting in the drawing room.
+? Sprich Philippa an und wähle „Zur Rede stellen“.
+= Talk to Philippa and choose “Confront”.
+? Silberpapier, Absätze im Schnee, ein Handschuh, der riecht. Für jede Runde hast du etwas.
+= Silver paper, heel prints in the snow, a glove that smells. You have something for every round.
+@ziel z_wand wenn=verhoer:v_philippa fertig=za_vierzig
+# Philippa hat im Nebel gezählt. Hat nebenan auch jemand gezählt?
+= Philippa was counting in the fog. Was somebody next door counting, too?
+? Frag Eugenie, was sie beim Rechnen getan hat.
+= Ask Eugenie what she was doing while she worked.
+? Leg im Notizbuch beides zusammen: ein Stück bei jedem Klingeln und das Echo hinter der Wand.
+= Put both together in your notebook: a piece with every ring and the echo behind the wall.
+@ziel z_tuer wenn=za_vierzig fertig=ereignis:e_tuer
+# Zwischen Kontor und Salon ist eine Tür. Stell dich daneben, und tu gar nichts.
+= There is a door between the office and the drawing room. Stand beside it and do nothing at all.
+? Es ist die Verbindungstür unten zwischen den beiden Zimmern.
+= It is the connecting door at the bottom between the two rooms.
+? Drück auf keinen Knopf, auch wenn er noch so freundlich fragt.
+= Don't press any button, however nicely it asks.
+@ziel z_halb wenn=ereignis:e_tuer fertig=ereignis:e_anteil
+# Eugenie hat ihren Wunsch auch durchgestrichen. Frag sie, warum.
+= Eugenie crossed out her wish, too. Ask her why.
+? Frag Eugenie nach dem Januar.
+= Ask Eugenie about January.
+? Sie hebt schlimme Dinge dort auf, wo keiner nachsieht. Es ist die Spalte mit den Mäusen.
+= She keeps bad things where nobody looks. It is the column with the mice.
+@ziel z_paket wenn=ereignis:e_anteil fertig=ereignis:e_paket
+# Auf dem Packtisch liegt etwas für nächsten Freitag.
+= There is something for next Friday on the packing table.
+? Der Packtisch steht oben rechts, hinter dem Kühlraum.
+= The packing table is at the top right, behind the cold room.
+? Bring das Päckchen Philippa. Sie sitzt jetzt im Kontor.
+= Take the parcel to Philippa. She is in the office now.
+@ziel z_papier wenn=ereignis:e_paket fertig=bericht
+# Das vierte Pralinenpapier. Es stehen bald mehr Namen darauf als draußen.
+= The fourth chocolate wrapper. Soon there will be more names on it than off it.
+? Tippe oben auf „Bericht“. Es geht um Herrn Schmidt, um vierzig Stück Süßes und um eine Dose.
+= Tap “Report” at the top. It is about Mr Schmidt, forty sweet pieces and a tin.
+@ziel z_schal wenn=bericht fertig=ereignis:e_schal
+# Balduin sitzt noch im Hof. Bring ihn nach Hause.
+= Balduin is still sitting in the yard. Take him home.
+? Sprich mit Balduin. Er steht neben dem Schneemann.
+= Talk to Balduin. He is standing next to the snowman.
+? Im Pförtnerhaus ist etwas zugedeckt, das man sonst nie zudeckt.
+= Something in the gatehouse has been covered up that nobody ever covers up.
+
+// ---------------------------------------------------------------- Die Runde um zwei
+
+@gespraech balduin wenn=!ereignis:e_schritte
+Er hat einen Schal um, noch einen Schal darüber und darüber die Uhr an einem Riemen.
+= He is wearing a scarf, another scarf over it, and over that the clock on its strap.
++thema runde wenn=!ereignis:e_los
+# Gehen wir zu zweit?
+= Shall we go together?
+balduin: Zu zweit! Das ist etwas anderes. Zu zweit ist es ja kaum noch Nacht. Es ist dann eher ein langer Abend.
+= Together! That's another matter. With two of us it's hardly even night. It's more of a long evening.
++thema uhr gibt=za_waechteruhr
+# Was hängt da an Ihrem Riemen?
+= What's that on your strap?
+balduin: Meine Wächteruhr. An jeder Station hängt ein Schlüssel an einer Kette. Den stecke ich hier hinein, dreh, und sie sticht ein Loch in einen Papierstreifen. Dann glaubt mir jeder, dass ich da war.
+= My watchman's clock. There's a key on a chain at every stop. I put it in here, turn it, and it punches a hole in a strip of paper. Then everybody believes I was there.
+ich: Und im Pförtnerhaus hängt auch einer?
+= And is there one in the gatehouse, too?
+balduin: Ja. Den drehe ich, wenn ich Angst habe. Dann hat die Uhr auch welche, und wir sind zu zweit.
+= Yes. I turn that one when I'm frightened. Then the clock is frightened as well, and there are two of us.
++thema geist wenn=ereignis:e_los
+# Wovor fürchten Sie sich eigentlich?
+= What are you actually afraid of?
+balduin: Vor nichts. Nichts ist das Schlimmste. Etwas kann man wenigstens anleuchten.
+= Of nothing. Nothing is the worst. At least you can shine a light on something.
++nichts
+balduin: Das besprechen wir draußen. Oder drinnen. Drinnen wäre schöner.
+= We'll talk about that outside. Or inside. Inside would be nicer.
+
+@ereignis e_los wenn=thema:balduin_runde
+# Zwei Leute, eine Laterne
+= Two people, one lantern
+balduin: Es gibt zwei Aufgaben. Einer trägt das Licht. Einer singt. Allein muss ich immer beides machen, und dann wackelt entweder die Laterne oder die Melodie.
+= There are two jobs. One carries the light. One sings. On my own I always have to do both, and then either the lantern wobbles or the tune does.
++wahl
+# Wer macht was?
+= Who does what?
+++option licht gibt=g_zart_runde_licht
+# Ich trage das Licht. Sie singen.
+= I'll carry the light. You sing.
+Er gibt sie dir mit beiden Händen, wie man jemandem ein Baby gibt. Dann holt er tief Luft.
+= He hands it to you with both hands, the way you hand somebody a baby. Then he takes a deep breath.
+balduin: „Der Mond steht tief, die Nacht ist lang, und Geister hassen den Gesang!“
+= “The moon hangs low, the night is long, and ghosts can't stand a cheerful song!”
+++option lied gibt=g_zart_runde_lied
+# Sie tragen das Licht. Ich singe.
+= You carry the light. I'll sing.
+Du singst. Nach drei Tönen bleibt er stehen und hört ergriffen zu. Nach sechs Tönen sagt er etwas.
+= You sing. After three notes he stops and listens, deeply moved. After six notes he says something.
+balduin: Sehr schön. Damit halten Sie nicht nur die Geister fern.
+= Very beautiful. That will keep more than ghosts away.
+++option still gibt=g_zart_runde_still
+# Keiner singt. Wir hören einfach einmal zu.
+= Nobody sings. For once we'll just listen.
+Er sieht dich an, als hättest du vorgeschlagen, barfuß zu gehen. Dann nickt er sehr tapfer.
+= He looks at you as if you had suggested going barefoot. Then he nods very bravely.
+Ihr hört den Schnee. Ihr hört das Räderwerk im Tor. Und dann hört ihr noch etwas, ganz weit hinten. Es klingt wie vier kleine Löffel auf Stein. Dann ist es fort.
+= You can hear the snow. You can hear the clockwork in the gate. And then you can hear something else, far away at the back. It sounds like four little spoons on stone. Then it's gone.
+balduin: Genau deshalb singe ich.
+= That is exactly why I sing.
++personen balduin=4.5/21.5
+
+@stelle tor5 ort=fabriktor wenn=ereignis:e_los
+# Das Fabriktor um zwei
+= The factory gate at two o'clock
+Durch das Schlüsselloch kommt ein dünner Faden Licht. Draußen stehen die beiden Schutzleute und teilen sich ein Paar Handschuhe.
+= A thin thread of light is coming through the keyhole. The two policemen are standing outside, sharing one pair of gloves.
++griff schluessel wenn=!ereignis:e_schritte
+# Den Schlüssel in die Wächteruhr stecken
+= Put the key in the watchman's clock
+Es knackt. Im Papier ist jetzt ein Loch, so groß wie ein Stecknadelkopf. Balduin atmet aus. Diese Stelle ist erledigt. Hier kann bis drei Uhr nichts mehr passieren.
+= It clicks. There is now a hole in the paper the size of a pinhead. Balduin breathes out. This spot is done. Nothing more can happen here until three.
+@ereignis e_tor5 wenn=griff:tor5.schluessel
+# Erste Station
+= First stop
+balduin: Zweimal klopfen heißt „Alles gut“. Das hören die da draußen gern.
+= Two knocks means “All's well”. The ones outside like to hear that.
+Er klopft zweimal. Von draußen klopft es dreimal zurück. Das heißt „Uns ist kalt“.
+= He knocks twice. Three knocks come back from outside. That means “We're cold”.
++personen balduin=14.5/20.5
+
+@stelle baum5 ort=hofbaum wenn=ereignis:e_tor5
+# Der Christbaum im Hof
+= The Christmas tree in the yard
+Rosalie hat ihn mit Zuckersternen geschmückt. Bis zur Höhe von einem Schneemann fehlen sie schon.
+= Rosalie decorated it with sugar stars. Up to about the height of a snowman they are already missing.
++griff schluessel wenn=!ereignis:e_schritte
+# Den Schlüssel in die Wächteruhr stecken
+= Put the key in the watchman's clock
+Es knackt. Balduin will schon ausatmen. Dann hält er die Luft an und behält sie.
+= It clicks. Balduin is about to breathe out. Then he holds his breath and keeps it.
+@ereignis e_schritte wenn=griff:baum5.schluessel
+# Er geht um
+= He is walking
+balduin: Da!
+= There!
+Er zeigt mit dem Kinn, weil seine Hände die Uhr festhalten.
+= He points with his chin, because his hands are clutching the clock.
+balduin: Schritte. Mit Absatz. Es gibt in diesem Haus nur einen Mann, der Absätze trägt. Und der liegt im Gießsaal unter einem Spitzentuch.
+= Footprints. With a heel. There's only one man in this house who wears heels. And he's lying in the moulding hall under a lace cloth.
+ich: Herr Himmelreich?
+= Mr Himmelreich?
+balduin: Er geht um. Er sieht nach, ob ich meine Runde mache. Und ich bin sieben Minuten zu spät!
+= He's walking. He's checking whether I'm doing my round. And I'm seven minutes late!
++personen balduin=13.5/20.5
+
+// ---------------------------------------------------------------- Spuren im Schnee
+
+@stelle spur5 ort=im_hof wenn=ereignis:e_schritte
+# Abdrücke im frischen Schnee
+= Prints in the fresh snow
+Um drei viertel zwei hat es aufgehört zu schneien. Alles, was älter ist, liegt zugedeckt darunter. Auch Florentins sieben Runden. Was man hier sieht, ist keine Viertelstunde alt.
+= It stopped snowing at a quarter to two. Everything older is covered up below. Even Florentin's seven laps. Whatever you can see here is less than fifteen minutes old.
++griff lesen raetsel=r_faehrte
+# Den Spuren mit der Laterne nachgehen
+= Follow the trails with the lantern
+Du richtest dich wieder auf. Balduin hat inzwischen den Schneemann vor sich geschoben. Er hat es jedenfalls versucht.
+= You straighten up again. In the meantime Balduin has pushed the snowman in front of himself. At least he has tried to.
+@raetsel r_faehrte art=handgriff gibt=za_absatz
+# Wer war im Hof?
+= Who was in the yard?
+Geh den Spuren nach, eine nach der anderen. Der Schnee hat sich alles gemerkt.
+= Follow the trails, one after the other. The snow has remembered everything.
+? Fang rechts oben bei der Tür vom Probiersaal an. Dort beginnt die breite Spur aus Filz.
+= Start at the top right, at the tasting room door. That is where the wide felt trail begins.
+? Die schmale Spur mit den Absätzen kommt unten aus dem Salon und geht zuerst zum Tor.
+= The narrow trail with the heels comes from the drawing room at the bottom and goes to the gate first.
+? Wo sich beide treffen, liegt der Absatz auf dem Filz. Erst kam Balduin, dann die Dame, und sie ging zurück in den Salon.
+= Where the two meet, the heel is on top of the felt. Balduin came first, then the lady, and she went back to the drawing room.
+! Kein Gespenst. Gespenster frieren nicht an den Füßen, und diese hier haben am Schluss getrippelt.
+= Not a ghost. Ghosts don't get cold feet, and these ones were scurrying by the end.
+$ handgriff: "faehrte"
+$ boden: "schnee"
+$ hof: "fabrik"
+$ start: "pfoertner"
+$ folge: ["rund","dame"]
+$ wo: "salon"
++anfang
+Im Licht der Laterne bekommt jeder Abdruck einen kleinen Schatten. Such dir einen aus und geh ihm nach.
+= In the light of the lantern every print gets a little shadow. Pick one and follow it.
++spur rund art=filz wer=balduin gross=1.15 schritt=2.7 punkte=60.5,16.5;53,25;45,30.5;34.5,35.2;22,38;11.5,43.4
+Vom Probiersaal quer durch den Hof zum Pförtnerhaus. Sehr weite Schritte. „Ich bin nicht gerannt“, sagt Balduin. „Ich bin zügig nach Hause gegangen.“
+= From the tasting room straight across the yard to the gatehouse. Very long strides. “I didn't run,” says Balduin. “I walked home briskly.”
+++lupe
+Rund und weich, ohne Absatz. So einen Schuh hört man nicht. Darum singt er wohl.
+= Round and soft, with no heel. You can't hear a shoe like that. That must be why he sings.
++spur huf art=huf muss=0 gross=0.9 punkte=62.4,17.4;54.6,26.4;46,32.4;35,37.2;23,40;13.6,44
+Neben Balduins Spur läuft noch eine, die ganze Strecke lang. Vier Füße, jeder in zwei Hälften. „Da war etwas hinter mir“, flüstert Balduin. „Es hat getrippelt.“
+= Another trail runs beside Balduin's, the whole way across. Four feet, each of them split in two. “There was something behind me,” whispers Balduin. “It pattered.”
+++lupe
+Ein Reh? In einem Fabrikhof, hinter einem verschlossenen Tor? Du schreibst es auf und malst ein Fragezeichen dahinter.
+= A deer? In a factory yard, behind a locked gate? You write it down and draw a question mark after it.
++spur dame art=absatz gross=0.8 schritt=2.4 punkte=39,43.4;32,40;20,34.4;10,30.6*5;18,27;24,27.4*9;31,33.8;40.2,43.4
+Aus dem Salon zum Tor, vom Tor zum Schneemann und dann schnell wieder in den Salon. Wer so läuft, will etwas loswerden.
+= From the drawing room to the gate, from the gate to the snowman and then quickly back to the drawing room. Anyone who walks like that is trying to get rid of something.
+++halt
+Hier ist jemand lange von einem Fuß auf den anderen getreten. So steht man, wenn man mit beiden Händen etwas zu tun hat.
+= Somebody shifted from one foot to the other here for a long time. That is how you stand when both your hands are busy.
+++lupe
+Schmal und spitz, mit einem Absatz wie ein Fingerhut. Herrn Himmelreichs Absätze sind breit wie Bauklötze.
+= Narrow and pointed, with a heel like a thimble. Mr Himmelreich's heels are as wide as building blocks.
++gereiht
+Der Absatz steht mitten im Filz. Sie kam also nach ihm. Balduin, das war vor zehn Minuten.
+= The heel is right in the middle of the felt. So she came after him. Balduin, that was ten minutes ago.
++falsch
+Sieh dir die Stelle an, wo sich beide treffen. Wer oben liegt, kam später.
+= Look at the place where the two meet. Whoever is on top came later.
++frage
+Und wo ist sie jetzt? Zeig auf die Tür.
+= And where is she now? Point at the door.
++da
+Im Salon. Unter der Tür liegt noch ein bisschen Schnee. Er ist noch nicht einmal geschmolzen.
+= In the drawing room. There is still a little snow under the door. It hasn't even melted yet.
++nein
+Dorthin führt kein einziger Absatz.
+= Not a single heel print leads there.
+@fakt za_absatz ding bleibt
+# Absätze wie Fingerhüte
+= Heels like thimbles
+Kurz vor zwei ging jemand mit schmalen, spitzen Absätzen aus dem Salon zum Tor, dann zum Schneemann und wieder in den Salon. Ferdinands Schuhe waren das nicht.
+= Shortly before two somebody with narrow, pointed heels walked from the drawing room to the gate, then to the snowman and back to the drawing room. Those weren't Ferdinand's shoes.
+@fakt za_waechteruhr ding bleibt amRand
+# Balduins Wächteruhr
+= Balduin's watchman's clock
+An jeder Station hängt ein Schlüssel. Dreht Balduin ihn um, sticht die Uhr ein Loch in einen Papierstreifen. Im Pförtnerhaus dreht er ihn immer dann, wenn er Angst hat.
+= There is a key at every stop. When Balduin turns it, the clock punches a hole in a strip of paper. In the gatehouse he turns it whenever he is frightened.
+@fakt za_hufe ding bleibt amRand
+# Vier kleine Füße
+= Four little feet
+Neben Balduins Spur lief etwas mit vier kleinen Hufen, den ganzen Weg über den Hof. Balduin dreht sich auf seiner Runde niemals um.
+= Something with four little hooves ran beside Balduin's trail, all the way across the yard. Balduin never turns round on his rounds.
+
+@gespraech balduin wenn=ereignis:e_schritte,!raetsel:r_bauch
+Er steht so dicht hinter dem Schneemann, dass man nur eine Mütze und zwei Augen sieht.
+= He is standing so close behind the snowman that all you can see is a cap and two eyes.
++thema trippeln wenn=raetsel:r_faehrte gibt=za_hufe
+# Was hat hinter Ihnen getrippelt?
+= What was pattering behind you?
+balduin: Ein Gespenst mit vier Füßen. Es kommt jede Nacht mit. Es bleibt stehen, wenn ich stehen bleibe, und wenn ich singe, dann schnauft es.
+= A ghost with four feet. It comes along every night. It stops when I stop, and when I sing it snuffles.
+ich: Haben Sie sich nie umgedreht?
+= Did you never turn round?
+balduin: Umdrehen? Auf einer Runde? Das ist die wichtigste Regel. Wer sich nicht umdreht, der hat auch nichts gesehen.
+= Turn round? On a round? That's the most important rule. If you don't turn round, you haven't seen anything.
++thema dicker wenn=raetsel:r_faehrte
+# War der Schneemann gestern auch schon so dick?
+= Was the snowman this fat yesterday?
+balduin: Nein. Er war immer schlank. Er hat ja auch nichts von uns bekommen außer der Nase.
+= No. He's always been slim. He never got anything from us except his nose.
++nichts
+balduin: Fragen Sie es ihn. Ich stehe hier nur dahinter.
+= Ask him. I'm only standing behind him.
+
+// ---------------------------------------------------------------- Der Bauch vom Schneemann
+
+@stelle bauch5 ort=schneemann wenn=thema:balduin_dicker
+# Der Schneemann mit dem Zylinder
+= The snowman in the top hat
+Er lächelt mit sieben Haselnüssen. Sein Bauch hängt vorn ein Stück über, und die Knöpfe sitzen nicht mehr in einer Reihe. Jemand hat ihn heute Nacht aufgemacht und wieder zugeklopft.
+= He is smiling with seven hazelnuts. His belly hangs over a little at the front, and his buttons are no longer in line. Somebody opened him up tonight and patted him shut again.
++griff fegen raetsel=r_bauch
+# Den Schnee von seinem Bauch fegen
+= Brush the snow off his belly
+Du klopfst ihn wieder zu. Er sieht erleichtert aus. Er hat das nicht gern allein mit sich herumgetragen.
+= You pat him shut again. He looks relieved. He didn't enjoy carrying that around on his own.
+@raetsel r_bauch art=handgriff gibt=za_schmidt
+# Was hat er gegessen?
+= What has he eaten?
+Feg vorsichtig. Er soll es nicht merken.
+= Brush carefully. He mustn't notice.
+? Nimm den Pinsel und zieh ihn über den ganzen Bauch.
+= Take the brush and draw it across his whole belly.
+? Es sind fünf Dinge. Das größte ist rund und schwarz, das haarigste ist rot.
+= There are five things. The biggest is round and black, the hairiest is red.
+! Fünf Dinge liegen im Schnee. Zusammen sehen sie aus wie ein Herr, der sehr schnell weggehen musste.
+= Five things are lying in the snow. Together they look like a gentleman who had to leave in a great hurry.
+$ handgriff: "nahaufnahme"
+$ grund: "schnee"
+$ belag: "schnee"
++fund bart5 was=bart x=50 y=52 gross=1.5 dreh=-6 sicht=pinsel
+# Ein Bart
+= A beard
+Fuchsrot und aus Rosshaar. An der Oberlippe klebt noch Leim. Er ist innen ganz warm gefüttert, mit Seide.
+= Fox red and made of horsehair. There is still glue on the upper lip. On the inside it is warmly lined with silk.
++fund hut5 was=melone x=24 y=30 gross=1.4 dreh=-14 sicht=pinsel
+# Eine Melone
+= A bowler hat
+Innen ist Zeitungspapier eingelegt, drei Lagen. Der Kopf, der sonst darin steckt, ist viel kleiner als der Hut.
+= It is stuffed with newspaper, three layers of it. The head that usually goes inside is much smaller than the hat.
++fund hand5 was=handschuh farbe=e9e2d2 x=78 y=34 gross=1.2 dreh=24 sicht=pinsel gibt=za_handschuh
+# Ein feiner Handschuh
+= A fine glove
+Ziegenleder, mit einem Perlmuttknopf. Du riechst daran. Lavendel. Und darunter, an zwei Fingern: Politur für Kupfer.
+= Kid leather, with a mother-of-pearl button. You sniff it. Lavender. And underneath, on two of the fingers: copper polish.
++fund karte5 was=visitenkarte x=76 y=74 gross=1.2 dreh=-10 sicht=pinsel gibt=f_karte
+# Eine Visitenkarte
+= A visiting card
+„E. Schmidt, Mausefallen. Besuche nur freitags.“ Auf der Rückseite steht eine Einkaufsliste. „Fünf zartbitter. Nichts sagen, nur zeigen.“
+= “E. Schmidt, Mousetraps. Calls on Fridays only.” There is a shopping list on the back. “Five dark. Don't speak, just point.”
++fund silber5 was=silberpapier x=26 y=74 gross=1.3 dreh=12 sicht=pinsel gibt=f_silber
+# Fünf Silberpapiere
+= Five pieces of silver paper
+Glatt gestrichen, gefaltet und ordentlich gestapelt. In jedes ist eine kleine Krone geprägt. Himmelreich, zartbitter. Alle fünf sind leer.
+= Smoothed flat, folded and neatly stacked. Each one is stamped with a little crown. Himmelreich, dark. All five are empty.
+@fakt za_schmidt ding bleibt
+# Herr Schmidt in Einzelteilen
+= Mr Schmidt in pieces
+Im Bauch vom Schneemann steckten ein roter Bart, eine ausgestopfte Melone, ein feiner Handschuh, eine Visitenkarte und fünf leere Silberpapiere. Ein Mann war nicht dabei.
+= Inside the snowman's belly there were a red beard, a stuffed bowler hat, a fine glove, a visiting card and five empty pieces of silver paper. There was no man among them.
+@fakt za_handschuh ding bleibt
+# Ein Handschuh, der nach Politur riecht
+= A glove that smells of polish
+An zwei Fingern von Herrn Schmidts Handschuh ist Politur für Kupfer. Dieselbe, mit der jemand den Goldenen Löffel geputzt hat.
+= There is copper polish on two fingers of Mr Schmidt's glove. The same kind that somebody used to clean the Golden Spoon.
+@fakt f_karte schrift
+# E. Schmidt, Mausefallen
+= E. Schmidt, Mousetraps
+„Besuche nur freitags.“ Und hinten, in einer sehr geraden Schrift: „Fünf zartbitter. Nichts sagen, nur zeigen.“
+= “Calls on Fridays only.” And on the back, in very straight handwriting: “Five dark. Don't speak, just point.”
+@fakt f_silber ding
+# Fünf leere Tafeln
+= Five empty bars
+Fünf Silberpapiere mit der Krone von Himmelreich, sauber gefaltet. Jede Tafel hat acht Stücke.
+= Five pieces of silver paper with the Himmelreich crown, neatly folded. Every bar has eight pieces.
+
+@ereignis e_geschmolzen wenn=raetsel:r_bauch
+# Ein trauriger Fund
+= A sad discovery
+Balduin sieht den Bart. Er sieht den Hut. Dann nimmt er die Mütze ab.
+= Balduin sees the beard. He sees the hat. Then he takes off his cap.
+balduin: Herr Schmidt ist geschmolzen.
+= Mr Schmidt has melted.
+ich: Balduin.
+= Balduin.
+balduin: Jeden Freitag habe ich ihm das Tor aufgemacht! Er hat immer genickt. Und ich habe noch gedacht: Der Mann ist aber blass.
+= I opened the gate for him every Friday! He always nodded. And I thought to myself: my word, that man is pale.
++personen balduin=4.5/26.5
+
+// ---------------------------------------------------------------- Wer ist Herr Schmidt?
+
+@gespraech balduin wenn=raetsel:r_bauch,!raetsel:r_bart
+Er ist vorausgegangen und hat im Pförtnerhaus alle Haken gezählt. Es sind noch alle da.
+= He has gone on ahead and counted all the hooks in the gatehouse. They are all still there.
++thema schmidt5a
+# Was wissen Sie über Herrn Schmidt?
+= What do you know about Mr Schmidt?
+balduin: Nichts darf ich sagen. Er hat mich vor vier Jahren darum gebeten, mit dem Finger vor dem Bart. Kein Wort, zu niemandem. Ich habe genickt. Wer genickt hat, der hat genickt.
+= I'm not allowed to say anything. He asked me four years ago, with a finger to his beard. Not a word, to anyone. I nodded. Once you've nodded, you've nodded.
++thema spiegel5a wenn=ereignis:e_schweigen
+# Haben Sie einen Spiegel für mich?
+= Do you have a mirror I could use?
+balduin: Zum Rasieren. Unten beim Bett. Aber Sie haben doch gar keinen …
+= For shaving. Down by the bed. But you don't even have a …
+Er sieht den Bart in deiner Hand. Dann sieht er dein Gesicht an. Dann wird er sehr aufgeregt.
+= He looks at the beard in your hand. Then he looks at your face. Then he gets very excited.
++nichts
+balduin: Ich habe genickt. Mehr war nicht.
+= I nodded. That's all it was.
+
+@gespraech eugenie wenn=!m_bart
+Sie hat die Bleistifte schlafen gelegt, alle in eine Schachtel. Nur einer muss noch aufbleiben.
+= She has put the pencils to bed, all in one box. Only one has to stay up.
++thema schmidt5b wenn=raetsel:r_bauch
+# Kennen Sie diese Visitenkarte?
+= Do you know this visiting card?
+eugenie: „Mausefallen.“ Da steht es doch. Ich habe Ihnen vorhin nichts anderes gesagt.
+= “Mousetraps.” There you are. I told you exactly the same thing earlier.
+ich: Haben Sie je eine bei ihm gekauft?
+= Have you ever bought one from him?
+eugenie: Nein. Wir sind noch in Verhandlungen.
+= No. We are still in negotiations.
+ich: Seit wann?
+= Since when?
+eugenie: Seit vier Jahren.
+= For four years.
++thema sums5
+# Warum sitzen Sie noch hier?
+= Why are you still sitting here?
+eugenie: Weil hier alles stimmt. Draußen stimmt heute gar nichts.
+= Because everything adds up in here. Nothing adds up out there tonight.
++nichts
+eugenie: Dafür habe ich im Augenblick keine Spalte.
+= I have no column for that at the moment.
+
+@gespraech philippa wenn=!m_bart,!verhoer:v_philippa
+Ihre Schuhe stehen neben dem Kachelofen. Sie sitzt in Strümpfen da und tut, als wäre das in Hamburg so üblich.
+= Her shoes are standing by the tiled stove. She is sitting there in her stockings, acting as if that were quite usual in Hamburg.
++thema schmidt5c wenn=raetsel:r_bauch gibt=m_rot
+# Sagt Ihnen der Name Schmidt etwas?
+= Does the name Schmidt mean anything to you?
+philippa: Schmidt? Nie gehört. Und wer trägt denn heute noch rote Bärte?
+= Schmidt? Never heard of him. And who still wears red beards nowadays?
+ich: Ich habe nichts von einem roten Bart gesagt.
+= I didn't say anything about a red beard.
+philippa: Ein Schmidt hat immer einen roten Bart. Das ist reine Erfahrung. Von der ich allerdings keine habe.
+= A Schmidt always has a red beard. That's simply experience. Of which I have none, however.
++thema schuhe5 wenn=raetsel:r_faehrte
+# Ihre Schuhe sind nass.
+= Your shoes are wet.
+philippa: Sie weinen. Es sind sehr treue Schuhe.
+= They're crying. They are very loyal shoes.
++nichts
+philippa: Dazu müsste ich meinen Anwalt fragen, und der schläft um diese Zeit. Ich beneide ihn.
+= I'd have to ask my lawyer about that, and he's asleep at this hour. I envy him.
+
+@gespraech valentin wenn=!m_bart,!ereignis:e_tuer
+Er putzt den Marmor. Es ist schon der dritte Durchgang.
+= He is cleaning the marble. It is already the third time.
++thema schmidt5d wenn=raetsel:r_bauch
+# Sieht so der Herr Schmidt aus?
+= Is this what Mr Schmidt looks like?
+Du hältst den Bart hoch. Valentin betrachtet ihn lange, von oben, wie er alles betrachtet.
+= You hold up the beard. Valentin studies it for a long time, from above, the way he studies everything.
+valentin: Ja. Nur war sonst jemand drin.
+= Yes. Only there was usually somebody in it.
+ich: Und wer?
+= And who was it?
+valentin: Ich weiß es nicht. Und wenn ich es wüsste, dann wüsste ich es nicht. Er hat einmal eine Tafel von mir gegessen und dabei die Augen zugemacht. So jemanden verrät man nicht.
+= I don't know. And if I did know, I wouldn't know. He once ate a bar of mine and closed his eyes. You don't give away somebody like that.
++thema klappern5
+# Die echte Dose Politur: Hört man es, wenn sie jemand nimmt?
+= The real tin of polish: would you hear it if somebody took it?
+valentin: Ob man es hört? Die steht zwischen zehn leeren. Wer sie herausnimmt, spielt die ganze Tonleiter. Im Nebel hätte ich das gehört, ich stand drei Schritte daneben.
+= Would you hear it? It stands between ten empty ones. Anyone who takes it out plays the whole scale. I'd have heard it in the fog, I was standing three steps away.
++nichts
+valentin: Damit kenne ich mich nicht aus. Ich kann nur Schokolade und Gurken.
+= I don't know about things like that. I only know chocolate and gherkins.
+
+@ereignis e_schweigen wenn=thema:eugenie_schmidt5b,thema:philippa_schmidt5c,thema:valentin_schmidt5d
+# Dreimal nichts
+= Three times nothing
+Eugenie verhandelt. Philippa hat noch nie von ihm gehört. Valentin wüsste es nicht, wenn er es wüsste. So viel Schweigen hast du selten auf einem Haufen gesehen, und alle haben dabei ihre Schuhe angesehen.
+= Eugenie is negotiating. Philippa has never heard of him. Valentin wouldn't know if he knew. You have rarely seen so much silence in one heap, and all of them looked at their shoes.
+Du drehst den Bart in der Hand. Er ist weich. Er riecht nach Vanille.
+= You turn the beard over in your hand. It is soft. It smells of vanilla.
+Wenn einem niemand sagt, wer Herr Schmidt ist, dann muss Herr Schmidt eben noch einmal vorbeikommen.
+= If nobody will tell you who Mr Schmidt is, then Mr Schmidt will just have to call again.
+
+// ---------------------------------------------------------------- Vor dem Rasierspiegel
+
+@stelle spiegel5 ort=pfoertnerbett wenn=thema:balduin_spiegel5a
+# Balduins Ecke
+= Balduin's corner
+Ein Feldbett, eine Decke mit Sternen, die jemand daraufgenäht hat, und ein runder Spiegel an der Wand. Der Ofen hat ihn beschlagen.
+= A camp bed, a blanket with stars that somebody has sewn on, and a round mirror on the wall. The stove has steamed it up.
++griff bart raetsel=r_bart
+# Den Bart ankleben
+= Glue on the beard
+Aus dem Spiegel sieht dich ein kleiner Vertreter an. Er hat einen sehr großen Bart und verkauft nichts. „Hrrm“, sagst du zur Probe, ganz tief. Er sagt es auch. Man könnte ihm beinahe eine Mausefalle abkaufen.
+= A little salesman is looking at you out of the mirror. He has a very big beard and isn't selling anything. “Harrumph,” you say to try it out, very deep. He says it, too. You could almost buy a mousetrap from him.
++griff zeigen wenn=raetsel:r_bart raetsel=r_freitag
+# Balduin zeigen lassen, was Herr Schmidt freitags tut
+= Let Balduin show you what Mr Schmidt does on Fridays
+balduin: Kein Wort habe ich gesagt!
+= I didn't say a single word!
+Er ist ganz außer Atem und sehr stolz.
+= He is quite out of breath and very proud.
+@raetsel r_bart art=handgriff gibt=m_bart
+# Herr Schmidt zieht sich an
+= Mr Schmidt gets dressed
+Mach es der Reihe nach. Ein schiefer Bart glaubt sich selbst nicht.
+= Do it in the right order. A crooked beard doesn't believe itself.
+? Der Spiegel ist beschlagen. Wisch ihn erst frei.
+= The mirror is steamed up. Wipe it clear first.
+? Ohne Leim hält kein Bart. Der Pinsel steckt im Topf.
+= No beard will stay on without glue. The brush is in the pot.
+? Am Schluss noch die Spitzen zwirbeln, nach oben.
+= Finally twirl the tips, upwards.
+! Balduin hat hinter dir geleuchtet und sich dabei immer kleiner gemacht. Bei den Augenbrauen war er schon nicht mehr zu sehen.
+= Balduin was holding the light behind you and making himself smaller and smaller. By the time you got to the eyebrows he was out of sight.
+$ handgriff: "handwerk"
+$ bild: "rasierspiegel"
++anfang
+„Ich leuchte“, sagt Balduin. „Hinschauen muss ich ja nicht.“
+= “I'll hold the light,” says Balduin. “I don't have to look.”
++schritt wischen teil=glas art=wischen
+Den Spiegel frei wischen
+= Wipe the mirror clear
+! „Da ist jemand!“, sagt Balduin. „Ach so. Das sind Sie.“
+= “There's somebody there!” says Balduin. “Oh. It's you.”
++schritt leim teil=pinsel art=tragen
+Leim auf die Oberlippe streichen
+= Brush glue on the upper lip
+! Er ist kalt und kitzelt. Man darf jetzt auf keinen Fall niesen.
+= It is cold and it tickles. Whatever happens, you mustn't sneeze now.
+> „Erst wischen. Sonst kleben Sie ihn dem Falschen an.“
+= “Wipe first. Or you'll stick it on the wrong person.”
++schritt bart teil=bart art=tragen
+Den Bart ansetzen
+= Put the beard on
+! Er hängt links ein bisschen. „Er sieht müde aus“, sagt Balduin. „Kein Wunder. Er war ja geschmolzen.“
+= It droops a little on the left. “He looks tired,” says Balduin. “No wonder. He'd melted, after all.”
+> „Der fällt so ab. Da muss erst Leim hin.“
+= “It'll fall off like that. You need glue there first.”
++schritt fest teil=fest art=druecken sek=1.5
+Fest andrücken und langsam zählen
+= Press firmly and count slowly
+! Er hält. Du kannst sprechen, aber alles klingt jetzt wie durch ein Kissen.
+= It's holding. You can speak, but everything now sounds as if it were coming through a cushion.
++schritt brauen teil=braue1,braue2 art=tragen
+Die beiden Augenbrauen ankleben
+= Stick on both eyebrows
+! Jetzt siehst du streng aus. Und ein kleines bisschen überrascht.
+= Now you look stern. And a tiny bit surprised.
++schritt hut teil=hut art=tragen
+Die Melone aufsetzen
+= Put on the bowler hat
+! Sie passt. Das Zeitungspapier hast du drin gelassen, es wärmt die Ohren.
+= It fits. You left the newspaper in, it keeps your ears warm.
+> „Der Hut kommt zuletzt. Ein Herr setzt sich nie einen Hut auf ein halbes Gesicht.“
+= “The hat comes last. A gentleman never puts a hat on half a face.”
++schritt zwirbeln teil=zwirbel art=ziehen
+Die Spitze nach oben zwirbeln
+= Twirl the tip upwards
+! „Guten Abend, Herr Schmidt“, sagt Balduin von irgendwo unter dem Bett.
+= “Good evening, Mr Schmidt,” says Balduin from somewhere under the bed.
++ruf los
+„Nicht loslassen! Er rutscht Ihnen in den Kragen!“
+= “Don't let go! It'll slide down your collar!”
++ruf laterne
+„Die Laterne brauche ich. Die ist heute alles, was ich habe.“
+= “I need that lantern. It's all I've got tonight.”
++ruf seife
+„Die Seife ist für danach. Man bekommt ihn sonst drei Tage nicht ab.“
+= “The soap is for afterwards. Without it you won't get it off for three days.”
+
+@raetsel r_freitag art=handgriff
+# Ein Freitag ohne Worte
+= A Friday without words
+Balduin hat genickt und darf nichts sagen. Schau ihm auf die Hände.
+= Balduin nodded and isn't allowed to say anything. Watch his hands.
+? Zu jeder Geste muss die Karte passen, nicht nur zu einer.
+= The card has to match every gesture, not just one of them.
+? Hereinkommen: Er klopft, und er zählt dabei.
+= Coming in: he knocks, and he counts while he does it.
+? Er riecht daran, er isst, und dann schaut er verliebt. Eine Rose kann man nicht essen.
+= He sniffs it, he eats it, and then he looks lovesick. You can't eat a rose.
+! Jetzt weißt du, wie ein Freitag geht. Man klopft dreimal, man bringt etwas Süßes, man bekommt eine Quittung, und wenn man Angst hat, streicht man sich den Bart glatt.
+= Now you know how a Friday works. You knock three times, you bring something sweet, you get a receipt, and when you are frightened you smooth down your beard.
+$ handgriff: "pantomime"
+$ wer: "balduin"
++anfang
+Er stellt sich vor dich hin, zieht die Handschuhe zurecht und wird Herr Schmidt. Man erkennt ihn sofort.
+= He plants himself in front of you, straightens his gloves and becomes Mr Schmidt. You recognise him at once.
++runde klopf gesten=klopfen,ohr,zaehlen klang=klopfen1:0.7
+Zuerst steht er vor der Tür vom Kontor. Wie kommt er hinein?
+= First he is standing outside the office door. How does he get in?
+! Dreimal klopfen. Balduin hält drei Finger hoch und legt sich dann einen davon auf den Mund. Es ist geheim.
+= Knock three times. Balduin holds up three fingers and then puts one of them to his lips. It's a secret.
++runde nougat gesten=essen,schnuppern,verliebt
+Drinnen stellt er etwas auf den Tisch. Was ist es?
+= Inside he puts something on the table. What is it?
+! Nougat! Balduin leckt sich noch einmal die Finger ab, obwohl gar nichts daran ist.
+= Nougat! Balduin licks his fingers once more, although there is nothing on them at all.
++runde quittung gesten=schreiben,lesen,zaehlen
+Und was bekommt er dafür?
+= And what does he get for it?
+! Eine Quittung. Balduin unterschreibt in der Luft, ganz gerade und mit einem sehr geraden Punkt.
+= A receipt. Balduin signs in the air, perfectly straight and with a very straight full stop.
++runde bart gesten=kaemmen,blick,wickeln
+Dann hört er Schritte im Flur und erschrickt. Was tut er?
+= Then he hears footsteps in the corridor and gets a fright. What does he do?
+! Er streicht sich den Bart glatt. Balduin hat keinen so großen, also streicht er sich den Schal glatt.
+= He smooths down his beard. Balduin doesn't have one that big, so he smooths down his scarf.
++karte klopf was=klinke passt=klopfen,ohr,zaehlen
+# Dreimal klopfen
+= Knock three times
++karte nougat was=praline passt=essen,schnuppern,verliebt
+# Nougat
+= Nougat
++karte quittung was=quittung passt=schreiben,lesen,zaehlen
+# Eine Quittung
+= A receipt
++karte bart was=bart passt=kaemmen,blick,wickeln
+# Den Bart
+= The beard
++karte rose was=rose
+# Eine Rose
+= A rose
+Er wird rot bis unter die Mütze. So einer ist Herr Schmidt nicht. Oder doch? Nein.
+= He blushes right up to his cap. Mr Schmidt isn't that sort. Or is he? No.
++karte brot was=stulle
+# Ein Käsebrot
+= A cheese sandwich
+Er sieht dich mitleidig an. In einer Schokoladenfabrik?
+= He gives you a pitying look. In a chocolate factory?
++karte geld was=geldschein
+# Geld
+= Money
+Er lacht ohne Ton. Fräulein Himmelreich und Geld hergeben? Er muss sich setzen.
+= He laughs without a sound. Miss Himmelreich, hand over money? He has to sit down.
++karte schal was=schal
+# Einen Schal
+= A scarf
+Das ist sein eigener. Er fragt mit den Augen, ob du ihn brauchst.
+= That's his own. He asks with his eyes whether you need it.
++daneben
+Er schüttelt den Kopf so lange, bis die Mütze schief sitzt. Dann fängt er noch einmal an.
+= He shakes his head until his cap is crooked. Then he starts again.
++daneben
+Fast. Oder gar nicht. Er wackelt mit der Hand.
+= Nearly. Or not at all. He wobbles his hand.
+
+// ---------------------------------------------------------------- Unterwegs als Herr Schmidt
+
+@gespraech balduin wenn=raetsel:r_bart,!ereignis:e_paket
+balduin: Guten Abend, Herr Schmidt. Sie sehen erholt aus.
+= Good evening, Mr Schmidt. You're looking rested.
+Er sagt es mit einem Auge zu. Das andere traut der Sache nicht.
+= He says it with one eye closed. The other doesn't trust the whole business.
++nichts
+balduin: Ich weiß von nichts. Ich habe es nur gezeigt.
+= I know nothing. I only showed it.
+
+@gespraech valentin wenn=m_bart,!verhoer:v_philippa
+valentin: Der Ausgang ist dort drüben, Herr Schmidt. Wie jeden Freitag.
+= The way out is over there, Mr Schmidt. As it is every Friday.
+Dann beugt er sich zu dir herunter. Das dauert ein bisschen.
+= Then he bends down to you. It takes a moment.
+valentin: Links sitzt er ein bisschen hoch. Ich sage nichts.
+= It's a bit high on the left. I won't say anything.
++thema freitag5
+# Hrrm. Ich vergesse immer den Weg.
+= Harrumph. I always forget the way.
+valentin: Das macht nichts. Sie gehen ja nie weg, ohne einmal am Kessel zu riechen. Der Chef hat gesagt: Lasst ihn riechen. Riechen kostet nichts.
+= Never mind. You never leave without sniffing the kettle once. The boss said: Let him sniff. Sniffing costs nothing.
++thema paket5
+# Hrrm. War etwas für mich da?
+= Harrumph. Was there anything for me?
+valentin: Für nächsten Freitag? Das liegt schon auf dem Packtisch. Das hat er heute Mittag noch selbst gepackt. Er lässt da niemanden ran.
+= For next Friday? It's already on the packing table. He packed it himself at noon today. He never lets anyone else near it.
+Er hört, was er gesagt hat. Dann putzt er weiter, sehr langsam.
+= He hears what he has just said. Then he goes on cleaning, very slowly.
++nichts
+valentin: Dafür müssten Sie am Freitag kommen, Herr Schmidt.
+= You'd have to come on Friday for that, Mr Schmidt.
+
+@gespraech finchen wenn=!m_bart
+Vierzig Nikoläuse tragen schon eine Mütze. Zwanzig warten noch und sehen neidisch aus.
+= Forty St Nicholases are already wearing hats. Twenty are still waiting and looking envious.
++thema schmidt5e wenn=raetsel:r_bauch
+# Kennst du einen Herrn Schmidt?
+= Do you know a Mr Schmidt?
+finchen: Den Mausefallenmann? Der ist sehr nett! Er hat mal meinen Rosenkohl probiert! Und dann hat er gefragt, ob ich mich nicht verändern möchte. Nach Hamburg!
+= The mousetrap man? He's very nice! He once tried my Brussels sprouts! And then he asked if I wouldn't like a change. In Hamburg!
++nichts
+finchen: Gleich! Ich muss nur noch zwanzig Ohrenpaare verstecken!
+= In a minute! I've only got twenty more pairs of ears to hide!
+
+@gespraech finchen wenn=m_bart,!verhoer:v_philippa
+finchen: Herr Schmidt! Um diese Zeit! Haben Sie unseren Gast gesehen? So groß wie Sie, ohne Bart und sehr nett!
+= Mr Schmidt! At this hour! Have you seen our guest? The same height as you, no beard and very nice!
++thema gast5
+# Hrrm. Nein. Aber ich richte etwas aus.
+= Harrumph. No. But I'll pass on a message.
+finchen: Dann sagen Sie bitte, dass die Mützen fast fertig sind! Und dass hier heute alle ein bisschen weniger traurig sind, weil jemand immer weiterfragt!
+= Then please say that the hats are nearly finished! And that everybody here is a little less sad tonight because somebody keeps on asking questions!
+Der Bart kratzt plötzlich sehr. Vor allem unter den Augen.
+= The beard is suddenly very itchy. Especially just below the eyes.
++nichts
+finchen: Haben Sie wieder keine Falle dabei? Sie haben nie eine dabei!
+= Haven't you brought a trap again? You never bring one!
+
+@gespraech rosalie wenn=!m_bart
+Sie malt sich Punkte auf die Fingernägel, für jede Stunde einen. Der dritte ist noch nass.
+= She is painting dots on her fingernails, one for every hour. The third is still wet.
++thema schmidt5f wenn=raetsel:r_bauch
+# Haben Sie diesen Bart schon einmal gesehen?
+= Have you seen this beard before?
+rosalie: Fuchsrot. Ein Hauch zu viel Karotte. Ich wollte ihn immer nachmalen, aber er hält nie still. Der Herr, meine ich. Der Bart auch nicht.
+= Fox red. A touch too much carrot. I always wanted to paint it, but it never keeps still. The gentleman, I mean. Nor does the beard.
++nichts
+rosalie: Fragen Sie mich, wenn die Farbe trocken ist.
+= Ask me when the paint is dry.
+
+@gespraech rosalie wenn=m_bart,!verhoer:v_philippa
+rosalie: Halt! Nicht bewegen! Endlich!
+= Stop! Don't move! At last!
+Sie hat schon den Pinsel in der Hand. Dann sieht sie genauer hin und fängt an zu lachen. Es ist heute das erste Mal.
+= She already has the brush in her hand. Then she takes a closer look and starts to laugh. It is the first time today.
+rosalie: Das sind ja Sie. Bleiben Sie trotzdem so. Sie sehen endlich aus wie jemand, der etwas zu verbergen hat.
+= Oh, it's you. Stay like that anyway. At last you look like somebody with something to hide.
++nichts
+rosalie: Nicht reden. Beim Reden wackelt er.
+= Don't talk. It wobbles when you talk.
+
+@gespraech florentin wenn=!m_bart
+Er sitzt auf der Flurbank und übt, keine Geschichten zu erzählen. Er hält es ungefähr eine Minute aus.
+= He is sitting on the bench in the corridor, practising not telling stories. He can manage about a minute.
++thema schmidt5g wenn=raetsel:r_bauch
+# Kennen Sie Herrn Schmidt?
+= Do you know Mr Schmidt?
+florentin: Den kenne ich aus Liss…
+= I know him from Lisb…
+Er macht den Mund zu. Man sieht, wie es weh tut.
+= He shuts his mouth. You can see how much it hurts.
+florentin: Vom Flur. Er grüßt immer sehr höflich. Und er weiß erstaunlich viel über Nougat.
+= From the corridor. He always says a very polite hello. And he knows an astonishing amount about nougat.
++nichts
+florentin: Dazu sage ich die Wahrheit: Ich weiß es nicht. Entsetzlich, oder?
+= I'll tell you the truth about that: I don't know. Dreadful, isn't it?
+
+@gespraech florentin wenn=m_bart,!verhoer:v_philippa
+florentin: Herr Schmidt! Alter Reisender! Wie waren die Fallen in Wien?
+= Mr Schmidt! My fellow traveller! How were the traps in Vienna?
++thema wien5
+# Hrrm. Kalt.
+= Harrumph. Cold.
+florentin: Ja. Man müsste einmal hinfahren.
+= Yes. One really ought to go there some time.
+Ihr nickt beide. Es ist ein sehr ehrliches Gespräch zwischen zwei Leuten, die nicht da waren.
+= You both nod. It is a very honest conversation between two people who weren't there.
++nichts
+florentin: Von Kollege zu Kollege: Ihr Hut sitzt gut.
+= As one professional to another: your hat suits you.
+
+@gespraech kaspar wenn=!m_bart
+Er sitzt auf der Kesselbank und hält eine kleine Schüssel auf den Knien. Als er dich sieht, stellt er sie unter die Bank.
+= He is sitting on the boiler bench with a little bowl on his knees. When he sees you he puts it under the bench.
++thema schmidt5h wenn=raetsel:r_bauch
+# Kommt Herr Schmidt auch zu Ihnen?
+= Does Mr Schmidt come to see you as well?
+kaspar: Nein. Und das ist gut so.
+= No. And that's just as well.
++thema schuessel5
+# Was ist in der Schüssel?
+= What's in the bowl?
+kaspar: Kartoffeln.
+= Potatoes.
+ich: Haben Sie noch Hunger?
+= Are you still hungry?
+Hinter den Brettern raschelt es. Kaspar hustet, bis es aufhört.
+= Something rustles behind the boards. Kaspar coughs until it stops.
+kaspar: Ja.
+= Yes.
++nichts
+kaspar: Weiß ich nicht. Ich bin nur für warm zuständig.
+= Don't know. I'm only in charge of warm.
+
+@gespraech kaspar wenn=m_bart,!verhoer:v_philippa
+Er springt auf und stellt sich vor die Bretterwand, mit ausgebreiteten Armen.
+= He jumps up and stands in front of the wall of boards with his arms spread wide.
+kaspar: Hier nicht!
+= Not here!
++thema fallen5 gibt=za_keine_fallen
+# Hrrm. Ich wollte nur eine kleine Falle aufstellen.
+= Harrumph. I only wanted to set one little trap.
+kaspar: Hier sind keine Mäuse. Hier ist gar nichts. Und falls doch etwas hier ist, dann ist es viel zu groß für eine Falle und hat keinem was getan.
+= There aren't any mice here. There's nothing here at all. And if there is something here, then it's far too big for a trap and never hurt anybody.
+So viele Sätze hast du von ihm noch nie am Stück gehört. Er hat Angst. Nicht um sich.
+= You have never heard so many sentences from him in one go. He is afraid. Not for himself.
++nichts
+kaspar: Nehmen Sie Ihre Fallen und gehen Sie. Bitte.
+= Take your traps and go. Please.
+@fakt za_keine_fallen aussage bleibt amRand
+# Keine Fallen im Kesselhaus
+= No traps in the boiler house
+Kaspar stellte sich mit ausgebreiteten Armen vor die Bretterwand, als Herr Schmidt kam. Dort sei nichts. Und falls doch, dann sei es viel zu groß für eine Falle.
+= Kaspar stood in front of the wall of boards with his arms spread wide when Mr Schmidt came. There was nothing there, he said. And if there was, it was far too big for a trap.
+
+@gespraech philippa wenn=m_bart,!ereignis:e_maeuse
+Sie sieht auf und hört auf zu atmen. Dann fängt sie sehr würdevoll wieder damit an.
+= She looks up and stops breathing. Then she starts again in a very dignified way.
+philippa: Der Herr wünschen?
+= What can I do for you, sir?
++thema bart5
+# Hrrm. Kennen wir uns?
+= Harrumph. Have we met?
+philippa: Auf keinen Fall. Und die linke Seite gehört tiefer. Nehme ich an.
+= Certainly not. And the left side should be lower. I should imagine.
++nichts
+philippa: Heute ist nicht Freitag. Das weiß man als Außenstehende.
+= It isn't Friday today. Even an outsider knows that.
+
+@gespraech eugenie wenn=m_bart,!ereignis:e_kontor
+Sie hebt nicht einmal den Kopf.
+= She doesn't even raise her head.
+eugenie: Herr Schmidt klopft. Dreimal, und an der Tür zum Hof. Gehen Sie bitte noch einmal hinaus und kommen Sie richtig herein.
+= Mr Schmidt knocks. Three times, and on the door to the yard. Please go out again and come in properly.
++nichts
+eugenie: Erst klopfen.
+= Knock first.
+
+// ---------------------------------------------------------------- Herr Schmidt kommt an einem Sonntag
+
+@stelle klopf5 ort=kontor_tuer wenn=raetsel:r_freitag
+# Die Tür zum Kontor
+= The door to the office
+Dahinter hört man eine Maschine klappern und klingeln. Auf Augenhöhe ist die Farbe an einer Stelle blank geklopft. Es ist eine ziemlich niedrige Augenhöhe.
+= Behind it you can hear a machine rattling and ringing. At eye level the paint has been knocked bare in one spot. It is a rather low eye level.
++griff dreimal wenn=!ereignis:e_kontor
+# Dreimal klopfen
+= Knock three times
+Die Maschine bleibt mitten in einer Zahl stehen.
+= The machine stops in the middle of a number.
++griff einmal wenn=!ereignis:e_kontor
+# Einmal klopfen
+= Knock once
+„Wir kaufen nichts!“, ruft es von drinnen. Also dreimal.
+= “We're not buying anything!” somebody calls from inside. Three times, then.
+@ereignis e_kontor wenn=griff:klopf5.dreimal
+# Ein Freitag am Sonntag
+= A Friday on a Sunday
+eugenie: Es ist Sonntag. Sie kommen freitags.
+= It's Sunday. You come on Fridays.
+Sie sieht nicht auf. Aber sie schiebt den linken Stuhl zurecht, den für Besucher. Darauf liegt ein Kissen. Bei dir lag da keins.
+= She doesn't look up. But she straightens the left-hand chair, the one for visitors. There is a cushion on it. There wasn't one for you.
+eugenie: Setz dich. Du musst ja ganz durchgefroren sein.
+= Sit down. You must be frozen stiff.
++wahl
+# Was tut Herr Schmidt?
+= What does Mr Schmidt do?
+++option bart
+# Den Bart glatt streichen
+= Smooth down the beard
+eugenie: Hier ist niemand. Du musst dir keine Sorgen um den Bart machen. Es kommt keiner mehr, der über uns lacht.
+= There's nobody here. You needn't worry about the beard. Nobody is coming who would laugh at us any more.
+Ihre Stimme geht am Ende vom Satz ein kleines bisschen auseinander. Sie räuspert sich, bis sie wieder gerade ist.
+= Her voice comes apart a tiny bit at the end of the sentence. She clears her throat until it is straight again.
+++option maeuse
+# „Hrrm. Was machen die Mäuse?“
+= “Harrumph. How are the mice?”
+eugenie: Sie haben heute vierzig Stück gefressen. Sie schämen sich. Es waren keine leichten Rechnungen.
+= They ate forty pieces today. They are ashamed of themselves. It wasn't easy arithmetic.
+++option schublade
+# Auf die Schublade zeigen
+= Point at the drawer
+eugenie: Ja, es ist noch etwas da. Bei dem Wetter bekommt man ja nichts Vernünftiges nach Hause geliefert.
+= Yes, there's still some left. In this weather you can't get anything decent delivered.
+Bei dem Wort „nach Hause“ hält sie kurz inne. Dann zieht sie die Schublade auf.
+= She pauses for a second. Then she pulls open the drawer.
+
+@ereignis e_maeuse wenn=ereignis:e_kontor gibt=za_maeuse
+# Die Maus
+= The mouse
+In der Schublade liegt ein Pfund Nougat. Auf dem Papier steht „Schokolade Prinz“, sehr klein und sehr gerade durchgestrichen.
+= There is a pound of nougat in the drawer. On the paper it says “Prinz Chocolate”, crossed out very small and very straight.
+Dann sieht Eugenie Himmelreich endlich auf. Sie sieht dir ins Gesicht. Der Bleistift bleibt in der Luft stehen.
+= Then at last Eugenie Himmelreich looks up. She looks you in the face. The pencil stops in mid-air.
+eugenie: Das ist nicht Ihr Bart.
+= That is not your beard.
+ich: Nein. Ich habe ihn im Schneemann gefunden.
+= No. I found it in the snowman.
+eugenie: Dann haben Sie jetzt alles gehört. Drei Pfund im Monat. Ich buche sie als Mäusefraß. Es gibt in diesem Haus keine Mäuse. Die Maus bin ich.
+= Then you've heard everything now. Three pounds a month. I enter them as damage by mice. There are no mice in this house. The mouse is me.
+ich: Und wer bringt den Nougat?
+= And who brings the nougat?
+eugenie: Das erfahren Sie nicht von mir. Ich verrate sie nicht. Ich habe sie auch damals nicht verraten, als das Tintenfass umfiel.
+= You won't find that out from me. I'm not giving her away. I didn't give her away back then, either, when the inkwell fell over.
+Es wird still. Sie hört ihren eigenen Satz noch einmal. Dann nimmt sie das Lineal und legt es ganz gerade vor sich hin.
+= It goes quiet. She hears her own sentence all over again. Then she takes the ruler and lays it down perfectly straight in front of her.
+eugenie: Ich habe Tintenfass gesagt, nicht wahr?
+= I said inkwell, didn't I?
+@fakt za_maeuse aussage bleibt
+# Eine Maus mit drei Schals
+= A mouse with three scarves
+Der „Mäusefraß“ in den Büchern ist Nougat von der Konkurrenz. Eugenie isst ihn selbst. Herr Schmidt bringt ihn freitags. Wer das ist, sagt sie nicht. Es ist jemand, für den sie schon einmal wegen eines Tintenfasses geschwiegen hat.
+= The “damage by mice” in the books is nougat from the competition. Eugenie eats it herself. Mr Schmidt brings it on Fridays. She won't say who he is. It is somebody she once kept quiet for over an inkwell.
+
+// ---------------------------------------------------------------- Zwei Herren Schmidt
+
+@gespraech philippa wenn=ereignis:e_maeuse,!verhoer:v_philippa
+Vor ihr steht Herr Schmidt. Sie sieht ihn an wie einen Spiegel, der frech geworden ist.
+= Mr Schmidt is standing in front of her. She looks at him as if he were a mirror that had got cheeky.
++thema tinte5
+# Wer hat damals das Tintenfass umgeworfen?
+= Who knocked over that inkwell back then?
+philippa: Eugenie Himmelreich. So steht es im Klassenbuch.
+= Eugenie Himmelreich. That's what it says in the class register.
+ich: Und wer war es wirklich?
+= And who was it really?
+Sie dreht einen Ring an ihrem Finger, einmal ganz herum.
+= She turns a ring on her finger, once all the way round.
+philippa: Stellen Sie Ihre Fragen lieber im Sitzen. Mir wird sonst schwindlig von dem Bart.
+= You'd better sit down to ask your questions. That beard is making me dizzy.
++nichts
+philippa: Das sage ich nicht zu einem Bart.
+= I'm not saying that to a beard.
+
+@verhoer v_philippa person=philippa wenn=ereignis:e_maeuse gibt=za_dose_abends,f_stuecke geduld=5
+# Zwei Herren Schmidt
+= Two Mr Schmidts
++runde
+? Sie ist die Konkurrenz. Sie isst hier nichts, sagt sie.
+= She is the competition. She doesn't eat anything here, she says.
+philippa: Fangen Sie an. Aber nuscheln Sie bitte nicht in den Bart. Das ist ein Anfängerfehler.
+= Go ahead. But please don't mumble into the beard. That's a beginner's mistake.
+++satz
+# Ich leite eine Fabrik mit achtzig Leuten.
+= I run a factory with eighty people.
+> philippa: Und einem Kessel, der funktioniert. Es ist sehr einsam mit einem Kessel, der funktioniert.
+= And a boiler that works. It's very lonely with a boiler that works.
+++satz bricht=f_silber
+# Seine Schokolade rühre ich nicht an. Seit zwanzig Jahren.
+= I don't touch his chocolate. I haven't for twenty years.
+> philippa: Zu viel Haselnuss am Schluss. Das weiß man, auch ohne sie gegessen zu haben. Man … hört es.
+= Too much hazelnut at the end. One knows that without having eaten it. One … hears it.
+! Du legst fünf Silberpapiere auf den Tisch, eins neben das andere. Sie streckt die Hand aus und rückt das dritte gerade. Sie merkt es zu spät.
+= You lay five pieces of silver paper on the table, one beside the other. She reaches out and straightens the third one. She notices too late.
+++satz
+# Eugenie saß in der Schule neben mir.
+= Eugenie sat next to me at school.
+> philippa: Dritte Bank am Fenster. Sie hatte schon damals ein Lineal.
+= Third desk by the window. She had a ruler even then.
++falsch
+philippa: Das beweist höchstens, dass Sie gern Dinge herumzeigen.
+= All that proves is that you like showing people things.
++falsch
+philippa: Nein. Und Ihre Augenbraue löst sich.
+= No. And your eyebrow is coming off.
++abbruch
+Sie steht auf und legt Holz nach, obwohl der Ofen glüht. Dann setzt sie sich und sagt: „Noch einmal. Diesmal mit weniger Bart.“
+= She gets up and puts more wood in the stove, although it is glowing. Then she sits down and says: “Once more. This time with less beard.”
++ende
+philippa: Fünf Tafeln. Das ist mein Vorrat für eine ganze Woche. Ich habe sie im Nebel gegessen. Alle. Es war ein sehr langer Nebel.
+= Five bars. That's my supply for a whole week. I ate them in the fog. All of them. It was a very long fog.
+ich: Und wie waren sie?
+= And how were they?
+philippa: Schreiben Sie das nicht auf. Besser als meine.
+= Don't write this down. Better than mine.
++runde
+? Sie war die ganze Nacht im Warmen, sagt sie.
+= She has been in the warm all night, she says.
+philippa: Schön. Ich nasche. Dafür kommt man in Hamburg nicht ins Gefängnis.
+= Very well. I have a sweet tooth. You don't go to prison for that in Hamburg.
+++satz
+# Von diesem Fenster aus sieht man das Tor.
+= You can see the gate from this window.
+> philippa: Es geht um sechs auf. Vorher ist es sehr hoch. Vermute ich.
+= It opens at six. Before that it's very high. I imagine.
+++satz
+# Ich friere leicht an den Händen.
+= My hands get cold easily.
+> philippa: Darum trage ich Handschuhe. Meistens zwei.
+= That's why I wear gloves. Two of them, as a rule.
+++satz bricht=za_absatz
+# In den Hof habe ich heute Nacht keinen Fuß gesetzt.
+= I haven't set foot in the yard tonight.
+> philippa: Bei diesem Schnee? In diesen Schuhen?
+= In this snow? In these shoes?
+! Du nimmst einen ihrer Schuhe vom Ofen. Der Absatz ist so schmal wie ein Fingerhut. Er passt genau in die Zeichnung in deinem Notizbuch.
+= You pick up one of her shoes from beside the stove. The heel is as narrow as a thimble. It fits exactly into the drawing in your notebook.
++falsch
+philippa: Das war ein Schuss in den Schnee.
+= That was a shot in the snow.
++falsch
+philippa: Nein. Aber ich bewundere, wie Sie mit der Oberlippe sprechen.
+= No. But I do admire the way you talk with your upper lip.
++abbruch
+philippa: Eine Pause. Der Bart hält nämlich nur vierzig Minuten. Fragen Sie nicht, woher ich das weiß.
+= Let's take a break. That beard only holds for forty minutes, you see. Don't ask me how I know.
++ende
+philippa: Sie haben im Putzschrank ein rotes Haar gefunden. So etwas spricht sich in einem kleinen Haus herum. Da dachte ich: Jetzt durchsuchen sie die Taschen.
+= You found a red hair in the cleaning cupboard. In a small house word of that kind of thing gets around. So I thought: now they'll search the bags.
+philippa: Ich wollte ihn über das Tor werfen. Es war zu hoch. Und da stand dieser Schneemann und sah so verständnisvoll aus.
+= I meant to throw him over the gate. It was too high. And there was that snowman, looking so understanding.
++runde
+? Am Handschuh ist Politur. Am Goldenen Löffel auch.
+= There is polish on the glove. There is polish on the Golden Spoon, too.
+Jetzt sieht sie nicht mehr aus wie eine Fabrikbesitzerin. Sie sieht aus wie jemand vor einem umgekippten Tintenfass.
+= She no longer looks like a factory owner. She looks like somebody standing in front of an overturned inkwell.
+++satz
+# Bei uns putzt man das Kupfer mit Zitrone.
+= At our factory they clean the copper with lemon.
+> philippa: Es wird nie richtig blank. Ich habe es zwanzig Jahre lang auf das Wetter geschoben.
+= It never gets really bright. I've been blaming the weather for twenty years.
+++satz bricht=za_handschuh
+# Eure Politur habe ich nie auch nur angefasst.
+= I've never so much as touched your polish.
+> philippa: Was sollte ich auch damit? Ich besitze keinen goldenen Löffel. Nur silberne.
+= What would I want with it? I don't own a golden spoon. Only silver ones.
+! Du hältst ihr den Handschuh hin, mit den zwei Fingern nach oben. Lavendel und Kupferglanz. Sie muss gar nicht daran riechen.
+= You hold out the glove to her with the two fingers pointing up. Lavender and Copper Gleam. She doesn't even need to sniff it.
+++satz
+# Ich wünschte, ich hätte ihm heute Abend zugehört.
+= I wish I had listened to him tonight.
+> philippa: Er hat mir beim Essen etwas erzählt. Ich habe gesagt: Ja, ja. Er hat gesagt: „Philippa, du hörst nicht zu.“ Das war alles.
+= He was telling me something at dinner. I said: Yes, yes. He said: “Philippa, you're not listening.” That was all.
++falsch
+philippa: Es riecht nicht. Suchen Sie etwas, das riecht.
+= It doesn't smell. Look for something that does.
++falsch
+philippa: Nein. Das hat er mir nicht angetan. Etwas anderes schon.
+= No. That's not what gives me away. Something else does.
++abbruch
+Sie zieht die Schuhe an, merkt, dass sie nass sind, und zieht sie wieder aus. Ihr fangt noch einmal an.
+= She puts on her shoes, notices that they are wet and takes them off again. You start once more.
++ende
+philippa: Am Freitag. Ich habe sie aufgemacht, zwei Finger hineingesteckt und wieder zugemacht. Das ist Spionage, aber eine sehr kleine.
+= On Friday. I opened it, stuck two fingers in and closed it again. It's espionage, but only very small.
+ich: Und heute?
+= And today?
+philippa: Heute habe ich nur hingesehen. Kurz vor dem Essen stand sie da, rechts unten. Um zehn ging ich wieder dort vorbei, zum Kakao. Da war nur noch der Kreis.
+= Today I only looked. Shortly before dinner it was there, bottom right. At ten I walked past again on my way to the cocoa. Only the circle was left.
+Im Nebel stand Valentin drei Schritte daneben. Er hätte zehn leere Dosen klappern hören. Es muss danach gewesen sein, in den zehn Minuten, in denen alle aufgeräumt haben.
+= In the fog Valentin was standing three steps away. He would have heard ten empty tins rattling. It must have been afterwards, in the ten minutes when everybody was tidying up.
+philippa: Darf ich noch etwas sagen? Ich war hier. Die ganzen zwanzig Minuten. Nebenan hat es vierzigmal geklingelt, und bei jedem Klingeln habe ich ein Stück gegessen. Damit man es nicht hört.
+= May I say one more thing? I was here. The whole twenty minutes. It rang forty times next door, and with every ring I ate a piece. So that nobody would hear.
+@fakt za_dose_abends aussage bleibt
+# Die Dose fehlt erst seit dem Aufräumen
+= The tin has only been missing since the tidying up
+Kurz vor dem Essen stand die echte Politur noch im Putzschrank, um zehn war sie fort. Im Nebel stand Valentin daneben und hörte nichts. Jemand hat sie also in den zehn Minuten nach dem Nebel geholt.
+= Shortly before dinner the real polish was still in the cleaning cupboard, at ten it was gone. In the fog Valentin was standing beside it and heard nothing. So somebody fetched it in the ten minutes after the fog.
+@fakt f_stuecke aussage
+# Bei jedem Klingeln ein Stück
+= A piece with every ring
+Philippa saß im Nebel im Salon. Nebenan klingelte die Rechenmaschine vierzigmal. Bei jedem Klingeln aß sie ein Stück Himmelreich, zartbitter. Fünf Tafeln, acht Stücke, macht vierzig.
+= Philippa was in the drawing room during the fog. The adding machine next door rang forty times. With every ring she ate a piece of Himmelreich, dark. Five bars, eight pieces each, makes forty.
+
+@ereignis e_ab wenn=verhoer:v_philippa
+# Der Bart kommt ab
+= The beard comes off
+philippa: Halten Sie still. Man muss ihn von unten lösen. Sonst nimmt er die Lippe mit.
+= Hold still. You have to loosen it from below. Otherwise it takes your lip with it.
+Sie macht es sehr vorsichtig, mit zwei Fingern, wie jemand, der das oft vor einem kleinen Spiegel getan hat. Dann legt sie den Bart auf ihre Knie und streicht ihn glatt.
+= She does it very carefully, with two fingers, like somebody who has often done it in front of a small mirror. Then she lays the beard on her knees and smooths it down.
+philippa: Als Prinz kann ich hier nicht hereinkommen. Die Konkurrenz kommt nicht zum Plaudern. Ein Herr mit Mausefallen darf das.
+= I can't come in here as Prinz. The competition doesn't drop by for a chat. A gentleman with mousetraps can.
+ich: Vier Jahre lang?
+= For four years?
+philippa: Jeden Freitag eine Viertelstunde. Wir reden nie darüber, wer ich bin. Es ist die schönste Viertelstunde der Woche.
+= A quarter of an hour every Friday. We never talk about who I am. It's the nicest quarter of an hour in the week.
+
+// ---------------------------------------------------------------- Das Echo
+
+@gespraech eugenie wenn=verhoer:v_philippa,!ereignis:e_tuer
+Sie rechnet nicht. Sie hat nur die Hände auf der Maschine, wie auf einem warmen Tier.
+= She isn't working. She just has her hands on the machine, as if on a warm animal.
++thema stueck5 gibt=f_echo
+# Was haben Sie im Nebel gemacht, außer zu rechnen?
+= What did you do in the fog, apart from adding up?
+eugenie: Nach jedem Posten ein Stück Nougat. Sonst hätte ich mich gefürchtet. Vierzig Posten, vierzig Stück.
+= A piece of nougat after every entry. Otherwise I'd have been frightened. Forty entries, forty pieces.
+ich: Hat das jemand gehört?
+= Did anybody hear it?
+eugenie: Ich habe leise gekaut. Nur war da ein Echo. Jedes Mal, wenn ich gekaut habe, kaute es hinter der Wand auch. Ein sehr wohlerzogenes Echo.
+= I chewed quietly. Only there was an echo. Every time I chewed, something behind the wall chewed as well. A very well-mannered echo.
++thema schmidt5i
+# Ich habe mit Herrn Schmidt gesprochen.
+= I've spoken to Mr Schmidt.
+eugenie: Dann wissen Sie, warum ich die Buchstaben zähle, bevor ich etwas sage. Ein Wort zu viel, und es gibt keinen Freitag mehr.
+= Then you know why I count the letters before I say anything. One word too many and there won't be a Friday any more.
++nichts
+eugenie: Ich höre gerade auf etwas. Es ist nebenan. Es ist nichts.
+= I'm just listening to something. It's next door. It's nothing.
+@fakt f_echo aussage
+# Ein Echo, das kaut
+= An echo that chews
+Eugenie aß im Nebel nach jedem Posten ein Stück Nougat. Hinter der Wand kaute es jedes Mal mit. Sie hielt es für ein Echo.
+= Eugenie ate a piece of nougat after every entry in the fog. Every time, something behind the wall chewed along. She took it for an echo.
+
+@gespraech philippa wenn=verhoer:v_philippa,!ereignis:e_tuer
+Sie hat den Bart zusammengerollt wie eine schlafende Katze.
+= She has rolled up the beard like a sleeping cat.
++thema gehoert5
+# Haben Sie von nebenan etwas gehört?
+= Did you hear anything from next door?
+philippa: Nur die Glocke. Und danach jedes Mal mich selbst. Es hallt hier schrecklich.
+= Only the bell. And then myself, every time. It echoes dreadfully in here.
+ich: Es hallt?
+= It echoes?
+philippa: Ich kaue, und einen Augenblick später kaut es noch einmal. Bei Ihnen nicht?
+= I chew, and a moment later it chews again. Doesn't it do that with you?
++nichts
+philippa: Still. Sie hat aufgehört zu rechnen. Warum hat sie aufgehört?
+= Quiet. She's stopped adding up. Why has she stopped?
+
+@schluss f_stuecke,f_echo gibt=za_vierzig
+Es war kein Echo. Es waren zwei. Bei jedem Klingeln hat auf jeder Seite der Wand jemand gekaut und sich dabei für allein gehalten. Vierzigmal hat jede die andere gehört. Ein besseres Alibi gibt es nicht. Und ein traurigeres auch nicht.
+= It wasn't an echo. There were two of them. With every ring somebody chewed on each side of the wall and thought she was alone. Each heard the other forty times. There is no better alibi. And no sadder one.
+@fakt za_vierzig gedanke bleibt
+# Vierzigmal zu zweit
+= Together forty times
+Im Nebel aß Eugenie im Kontor vierzig Stück Nougat und Philippa im Salon vierzig Stück Schokolade, immer im selben Augenblick. Jede hörte die andere und hielt sie für ein Echo. Keine von beiden war auch nur eine halbe Minute fort.
+= In the fog Eugenie ate forty pieces of nougat in the office and Philippa forty pieces of chocolate in the drawing room, always at the same moment. Each heard the other and took her for an echo. Neither of them was gone for even half a minute.
+
+// ---------------------------------------------------------------- Nichts tun
+
+@stelle tuer5 ort=kontor_salon wenn=za_vierzig
+# Die Tür zwischen den beiden
+= The door between the two of them
+Sie ist nicht abgeschlossen. Der Schlüssel steckt sogar, auf beiden Seiten einer. Benutzt hat sie seit vier Jahren niemand, denn dann müsste ja eine von beiden zugeben, dass die andere da ist.
+= It isn't locked. There is even a key in it, one on each side. Nobody has used it for four years, because then one of them would have to admit that the other was there.
++griff warten raetsel=r_tuer
+# Dich danebenstellen und gar nichts tun
+= Stand beside it and do nothing at all
+Du bist ein sehr guter Türstopper. Es hat dich niemand bemerkt.
+= You make a very good doorstop. Nobody noticed you.
+@raetsel r_tuer art=handgriff
+# Zwei Stühle rücken
+= Two chairs move
+Nicht helfen. Nicht einmal ein bisschen.
+= Don't help. Not even a little.
+? Lass die Finger von dem Knopf. Er will nur nett sein.
+= Keep your fingers off the button. It only wants to be nice.
+? Es geschieht von allein, wenn niemand es eilig hat.
+= It happens all by itself if nobody is in a hurry.
+! Es klopft dreimal. Es klopft auf beiden Seiten, im selben Augenblick.
+= There are three knocks. They come from both sides, at the same moment.
+$ handgriff: "stille"
+$ bild: "trennwand"
+$ leute: ["eugenie","philippa"]
++moment rechnet
+# Dich räuspern
+= Clear your throat
+Eugenie schreibt eine Zahl auf. Nebenan klirrt eine Tasse.
+= Eugenie writes down a number. A cup clinks next door.
++moment steht klang=klopfen2
+# „Nur zu“ sagen
+= Say “Go on”
+Zwei Stühle rücken, im selben Augenblick. Beide bleiben sofort stehen.
+= Two chairs move, at the same moment. Both stop at once.
++moment schritt
+# Auf die Tür zeigen
+= Point at the door
+Vier Schuhe, sehr leise. Zwei davon sind nass.
+= Four shoes, very quiet. Two of them are wet.
++moment fast
+# Selbst anklopfen
+= Knock yourself
+Zwei Hände wollen klopfen. Beide überlegen es sich.
+= Two hands are about to knock. Both think better of it.
++moment ohr
+# Alles erklären
+= Explain everything
+Zwei Ohren an einer Tür. Dazwischen sind zwei Zentimeter Holz und vierzig Jahre.
+= Two ears against one door. Between them are two centimetres of wood and forty years.
++schreck
+Beide fahren zurück und tun, als hätten sie nur gelüftet. Lass ihnen Zeit.
+= Both of them jump back and act as if they had only been getting some air. Give them time.
+@ereignis e_tuer wenn=raetsel:r_tuer
+# Kein Echo
+= Not an echo
+Die Tür steht offen. Eine hält ein Stück Nougat in der Hand. Die andere hält ein Stück Zartbitter in der Hand. Keine weiß, wohin damit.
+= The door is open. One of them is holding a piece of nougat. The other is holding a piece of dark chocolate. Neither knows what to do with it.
+philippa: Du hast gekaut.
+= You were chewing.
+eugenie: Du auch.
+= So were you.
+philippa: Vierzigmal.
+= Forty times.
+eugenie: Du hast gezählt?
+= You counted?
+philippa: Ich zähle alles, was mich nichts angeht.
+= I count everything that is none of my business.
+Eugenie Himmelreich macht ein Geräusch, das du von ihr noch nicht kennst. Es dauert einen Augenblick, bis du es erkennst. Sie kichert.
+= Eugenie Himmelreich makes a sound you haven't heard from her before. It takes you a moment to recognise it. She is giggling.
+eugenie: Komm herein, Philippa. Es zieht.
+= Come in, Philippa. There's a draught.
+Es ist das erste Mal seit vier Jahren, dass sie den Namen sagt.
+= It is the first time in four years that she has said the name.
++personen philippa=9.5/24.5 eugenie=10.5/24.5
+
+// ---------------------------------------------------------------- Eine Schwester ohne Anteil
+
+@gespraech eugenie wenn=ereignis:e_tuer
+Auf dem Tisch liegen Nougat und Zartbitter durcheinander. Sie hat es noch nicht sortiert. Sie sieht es an und sortiert es immer noch nicht.
+= Nougat and dark chocolate are lying all mixed up on the table. She hasn't sorted it yet. She looks at it and still doesn't sort it.
++thema januar5 wenn=!ereignis:e_anteil gibt=m_spalte
+# Warum haben Sie Ihren Wunsch durchgestrichen?
+= Why did you cross out your wish?
+eugenie: Weil ich am Donnerstag etwas gefunden habe. Ich habe es abgeheftet.
+= Because I found something on Thursday. I filed it.
+ich: Wo?
+= Where?
+eugenie: Unter „Mäusefraß“. Da sieht außer mir niemand nach.
+= Under “damage by mice”. Nobody but me ever looks there.
++thema bruder5 wenn=ereignis:e_anteil
+# Hat er gewusst, dass es Ihr Nougat war?
+= Did he know that the nougat was yours?
+eugenie: Er wusste immer alles und hat nie etwas gesagt. Das ist die ärgerlichste Art, freundlich zu sein.
+= He always knew everything and never said anything. It's the most annoying way of being kind.
++zeige za_streifen
+eugenie: Das ist seine Schrift. Und das ist ein Lieferschein vom November. Darum fehlt mir der untere Teil.
+= That's his handwriting. And that's a delivery note from November. So that's why I'm missing the bottom part.
++zeige za_halb_rosalie,za_halb_valentin
+eugenie: Auch abgerissen. Er hat immer gerissen. Ich habe ihm Scheren geschenkt.
+= Torn off as well. He always tore things. I gave him scissors.
++nichts
+eugenie: Morgen. Heute sitze ich hier einmal nur.
+= Tomorrow. Tonight, for once, I'm just sitting here.
+
+@stelle buch5 ort=buecherregal_2 wenn=m_spalte
+# Das Kassenbuch vom Dezember
+= The December account book
+Jede Zahl steht an ihrem Platz. Nur eine Seite ist ein wenig wellig, als wäre ein Tropfen daraufgefallen. Oder drei.
+= Every number is in its place. Only one page is a little wavy, as if a drop had fallen on it. Or three.
++griff blaettern raetsel=r_mausefrass
+# Unter „Mäusefraß“ nachsehen
+= Look under “damage by mice”
+Philippa liest über deine Schulter mit. Sie sagt nichts. Bei ihr ist das sehr laut.
+= Philippa is reading over your shoulder. She says nothing. With her that is very loud.
+@raetsel r_mausefrass art=handgriff
+# Die Spalte, in der keiner nachsieht
+= The column where nobody looks
+Schieb die Bücher beiseite. Sie hat gründlich aufgeräumt.
+= Push the books aside. She has tidied up thoroughly.
+? Das Papier liegt unter dem dicken Buch in der Mitte.
+= The paper is under the thick book in the middle.
+? Unter dem anderen Buch liegt ein Deckel aus Pappe. Den hat sie auch versteckt.
+= There is a cardboard lid under the other book. She hid that as well.
+$ handgriff: "nahaufnahme"
+$ grund: "schreibtisch"
++fund brief5 was=halbblatt x=46 y=52 gross=1.3 dreh=-7 gibt=za_halb_eugenie
+# Ein halber Brief an den Notar
+= Half a letter to the solicitor
+„Leider hat meine Schwester keinen Anteil“, steht darauf, in brauner Tinte und bergauf. Dann kommt der Riss.
+= “Unfortunately my sister has no share” is written on it, in brown ink and going uphill. Then comes the tear.
++fund deckel5 was=schachteldeckel x=74 y=38 gross=1.2 dreh=9
+# Ein Schachteldeckel
+= The lid of a box
+„Himmelreich und Sohn.“ Der „Sohn“ ist durchgestrichen, mit dem Lineal. Darüber steht „Schwester“, siebenmal, und jedes Mal ein bisschen größer.
+= “Himmelreich and Son.” The “Son” has been crossed out with a ruler. Above it is “Sister”, seven times, a little bigger each time.
++fund kruemel5 was=kruemel x=22 y=34 gross=1 noetig=nein
+# Ein Beweisstück
+= A piece of evidence
+Nougat. Daneben steht in winziger Schrift: „Verlust: ein Krümel.“
+= Nougat. Beside it, in tiny writing: “Loss: one crumb.”
++ding was=buch x=46 y=50 gross=2.2 dreh=4 lose=ja ueber=brief5
++ding was=buch x=73 y=38 gross=1.9 dreh=-12 lose=ja ueber=deckel5
++ding was=lineal x=30 y=76 gross=1.4 dreh=2 lose=ja
++ding was=bleistift x=62 y=78 gross=1.1 dreh=8 lose=ja
++ding was=brille x=86 y=70 gross=1.1 dreh=-14 lose=ja
+@fakt za_halb_eugenie schrift bleibt
+# Der halbe Brief an den Notar
+= The half letter to the solicitor
+„Leider hat meine Schwester keinen Anteil“, in Ferdinands Schrift. Kniff, Daumennagel, Riss. Hinten endet ein brauner Strich genau an der Kante. Es ist schon das dritte halbe Blatt.
+= “Unfortunately my sister has no share,” in Ferdinand's handwriting. A crease, a thumbnail, a tear. On the back a brown stroke ends exactly at the edge. It is already the third half sheet.
+
+@ereignis e_anteil wenn=za_halb_eugenie
+# Wie schmeckt der Nougat?
+= How does the nougat taste?
+eugenie: Vierzig Jahre habe ich gerechnet. Jede Bohne. Und dann liegt das auf meinem Löschblatt.
+= I did the sums for forty years. Every single bean. And then I find that on my blotter.
+ich: War er kurz vorher da?
+= Had he been there just before?
+eugenie: Ja. Er kam herein und fragte, wie der Nougat schmeckt. Ich sagte: Welcher Nougat? Da hat er einfach gewartet. Er konnte sehr gut warten.
+= Yes. He came in and asked how the nougat tasted. I said: What nougat? So he just waited. He was very good at waiting.
+ich: Und was haben Sie gesagt?
+= And what did you say?
+Sie sieht Philippa nicht an.
+= She doesn't look at Philippa.
+eugenie: Ich habe gesagt: Er schmeckt, als hätte jemand den ganzen Nachmittag Zeit für einen.
+= I said: It tastes as if somebody had the whole afternoon for you.
+philippa: Das muss auf die Packung.
+= That has to go on the packet.
+Dann putzt sie sich die Nase, sehr lange, mit Herrn Schmidts Taschentuch.
+= Then she blows her nose, for a very long time, on Mr Schmidt's handkerchief.
+philippa: Er hat es gewusst. Die ganze Zeit. Im Laden lag freitags immer schon etwas für mich bereit. Die Verkäuferin sagte: Zufall. Vier Jahre lang.
+= He knew. The whole time. There was always something waiting for me in the shop on Fridays. The shop girl said: coincidence. For four years.
+
+// ---------------------------------------------------------------- Für nächsten Freitag
+
+@stelle paket5 ort=packtisch wenn=ereignis:e_anteil
+# Der Packtisch
+= The packing table
+Schleifen, Bindfaden, ein Stapel Päckchen für Montag. Ganz am Rand liegt eins für sich allein. Die Schleife ist schief. Jemand hat sie mit sehr viel Mühe und ohne jedes Talent gebunden.
+= Ribbons, string, a pile of parcels for Monday. Right at the edge there is one all on its own. The bow is crooked. Somebody tied it with a great deal of effort and no talent whatsoever.
++griff nehmen wenn=!za_gewusst gibt=za_gewusst
+# Das Päckchen mit der schiefen Schleife nehmen
+= Take the parcel with the crooked bow
+Am Band hängt ein Zettel, braune Tinte, bergauf. „Für den netten Herrn mit den Damenschuhen.“ Darunter steht das Datum vom nächsten Freitag.
+= A note is hanging from the ribbon, brown ink, uphill. “For the nice gentleman in the ladies' shoes.” Below it is the date of next Friday.
+Du liest es zweimal. Dann hältst du das Päckchen so, dass es nicht wackelt.
+= You read it twice. Then you hold the parcel so that it doesn't shake.
+@fakt za_gewusst schrift bleibt
+# „Für den netten Herrn mit den Damenschuhen“
+= “For the nice gentleman in the ladies' shoes”
+Ferdinand wusste seit Jahren, wer Herr Schmidt ist. Jeden Freitag ließ er die frischeste Tafel zurücklegen. Die für nächste Woche hat er heute Mittag noch selbst eingepackt.
+= Ferdinand had known for years who Mr Schmidt was. Every Friday he had the freshest bar put aside. He wrapped the one for next week himself at noon today.
+
+@gespraech philippa wenn=ereignis:e_tuer
+Sie sitzt auf dem Stuhl für Mahnungen. Eugenie hat ihr das Kissen daraufgelegt.
+= She is sitting on the chair for reminders. Eugenie has put the cushion on it for her.
++thema paket5b wenn=za_gewusst,!ereignis:e_paket
+# Das ist für Sie.
+= This is for you.
+Sie erkennt die Schrift, bevor sie die Schleife erkennt.
+= She recognises the handwriting before she recognises the bow.
++thema abend5 wenn=ereignis:e_paket
+# Was hat er Ihnen beim Essen erzählen wollen?
+= What was he trying to tell you at dinner?
+philippa: Dass ich mich ab morgen nicht mehr verkleiden muss. Ich dachte, er meint das Kleid.
+= That from tomorrow I wouldn't have to dress up any more. I thought he meant the dress.
++nichts
+philippa: Fragen Sie Herrn Schmidt. Der weiß immer alles. Er ist nur gerade nicht im Haus.
+= Ask Mr Schmidt. He always knows everything. It's just that he isn't in at the moment.
+@ereignis e_paket wenn=thema:philippa_paket5b
+# Eine Tafel für zwei
+= One bar for two
+philippa: Lesen Sie es mir vor. Ich habe meine Brille … ich habe gerade etwas im Auge.
+= Read it to me. I haven't got my glasses … I've got something in my eye.
++wahl
+# Was liest du?
+= What do you read?
+++option genau gibt=g_zart_schuhe_genau
+# Genau das, was dasteht
+= Exactly what it says
+„Für den netten Herrn mit den Damenschuhen.“
+= “For the nice gentleman in the ladies' shoes.”
+Philippa sieht auf ihre Füße. Dann sieht sie Eugenie an.
+= Philippa looks at her feet. Then she looks at Eugenie.
+philippa: Der Bart war aus Paris. Der Hut war aus London. Und an die Schuhe habe ich nicht gedacht.
+= The beard was from Paris. The hat was from London. And I never thought about the shoes.
+++option kurz gibt=g_zart_schuhe_kurz
+# „Für Philippa“
+= “For Philippa”
+Sie nickt. Dann nimmt sie dir den Zettel aus der Hand und liest ihn selbst, denn sie ist nicht von gestern.
+= She nods. Then she takes the note from your hand and reads it herself, because she wasn't born yesterday.
+philippa: Danke. Aber das hier ist schöner.
+= Thank you. But this is nicer.
+@ereignis e_tafel5 wenn=ereignis:e_paket
+# In der Mitte
+= In the middle
+Sie macht die Schleife nicht ab. Sie schiebt das Papier nur zur Seite. Dann bricht sie die Tafel in der Mitte durch, und jede hat danach ein ganzes Stück.
+= She doesn't undo the bow. She only pushes the paper aside. Then she breaks the bar in the middle, and after that each of them has a whole piece.
+Eugenie beißt hinein. Sie kaut leise. Aus dem Salon kommt kein Echo mehr.
+= Eugenie takes a bite. She chews quietly. There is no echo from the drawing room any more.
++personen balduin=13.5/20.5
+
+// ---------------------------------------------------------------- Bericht
+
+@bericht wenn=ereignis:e_paket
+# Das vierte Pralinenpapier
+= The fourth chocolate wrapper
+Herr Schmidt verkauft keine Mausefallen. Herr Schmidt ist {wer} und bringt freitags {was}.
+= Mr Schmidt doesn't sell mousetraps. Mr Schmidt is {wer} and brings {was} on Fridays.
+Im Nebel klingelte es {mal}. Jedes Mal kauten zwei, und jede hielt die andere für {echo}.
+= In the fog it rang {mal}. Every time two people chewed, and each took the other for {echo}.
+Die echte Politur fehlt erst seit {wann}.
+= The real polish has only been missing since {wann}.
+? Fünf Tafeln mit acht Stücken, und jeder Posten klingelt einmal.
+= Five bars with eight pieces each, and every entry rings once.
+? Vor dem Essen stand die Dose noch da, und im Nebel hat nichts geklappert.
+= The tin was still there before dinner, and nothing rattled in the fog.
++liste wer wer=2
+- Florentin Wunderlich
+= Florentin Wunderlich
+- Philippa Prinz
+= Philippa Prinz
+- ein Vetter von Kaspar
+= a cousin of Kaspar's
++liste was was=1
+- drei Pfund Nougat im Monat
+= three pounds of nougat a month
+- frische Gurken
+= fresh gherkins
+- rote Bärte
+= red beards
++liste mal mal=3
+- sieben Mal
+= seven times
+- zwanzig Mal
+= twenty times
+- vierzig Mal
+= forty times
++liste echo echo=1
+- ein Echo
+= an echo
+- eine Maus
+= a mouse
+- Balduin
+= Balduin
++liste wann wann=3
+- Donnerstag
+= Thursday
+- dem Mittagessen
+= lunch
+- dem Aufräumen nach dem Nebel
+= the tidying up after the fog
+
+// ---------------------------------------------------------------- Der Schal
+
+@gespraech balduin wenn=ereignis:e_paket
+Er steht beim Schneemann und hat ihm die Mütze gerichtet. Es ist allerdings ein Zylinder.
+= He is standing by the snowman and has straightened his cap for him. It is a top hat, however.
++thema heim5 wenn=bericht
+# Kommen Sie mit hinein. Es ist kalt.
+= Come inside with me. It's cold.
+balduin: Gleich. Hier ist es ruhiger. Drinnen sieht er mich immer so an.
+= In a minute. It's quieter out here. Inside he keeps looking at me.
+ich: Wer?
+= Who?
+balduin: Na, der Druckmesser.
+= The pressure gauge, of course.
++thema herr5
+# Herr Schmidt ist nicht geschmolzen.
+= Mr Schmidt hasn't melted.
+balduin: Nicht? Gott sei Dank! Dann hat er sich nur ausgezogen!
+= Hasn't he? Thank goodness! So he only got undressed!
++nichts
+balduin: Der Schneemann weiß es auch nicht. Ich habe ihn schon gefragt.
+= The snowman doesn't know either. I've already asked him.
+@ereignis e_heim5 wenn=thema:balduin_heim5
+# Nach Hause
+= Going home
+Ihr geht zusammen über den Hof. Hinter euch trippelt etwas. Balduin singt lauter. Du drehst dich um. Es ist nichts zu sehen außer Schnee und einem Christbaum, dem schon wieder ein Zuckerstern fehlt.
+= You cross the yard together. Something is pattering behind you. Balduin sings louder. You turn round. There is nothing to be seen but snow and a Christmas tree that has just lost another sugar star.
++personen balduin=4.5/24.5
+@stelle schal5 ort=druckmesser wenn=ereignis:e_heim5
+# Der Druckmesser
+= The pressure gauge
+Das große Messinggesicht, das Balduin jede Nacht ansieht, ist nicht zu sehen. Es trägt einen Schal, zweimal herumgewickelt und mit einer Schleife.
+= The big brass face that Balduin looks at every night is nowhere to be seen. It is wearing a scarf, wound round twice and tied in a bow.
++griff heben gibt=za_schal
+# Den Schal anheben
+= Lift the scarf
+Eine Hand legt sich auf deine. Sie ist aus Wolle und zittert.
+= A hand comes down on yours. It is made of wool and it is trembling.
+@fakt za_schal ding bleibt
+# Ein Druckmesser mit Schal
+= A pressure gauge wearing a scarf
+Balduin hat den Druckmesser zugedeckt. Er sagt, dem Zeiger sei kalt. An diesem Zeiger hängt Kaspars Alibi.
+= Balduin has covered up the pressure gauge. He says the needle is cold. Kaspar's alibi depends on that needle.
+@ereignis e_schal wenn=za_schal
+# Ihm ist kalt
+= It's cold
+balduin: Nicht. Ihm ist kalt.
+= Don't. It's cold.
+ich: Dem Druckmesser?
+= The pressure gauge?
+balduin: Er hat so gezittert. Vorhin. Im Nebel. Und dann hat er …
+= It was trembling so much. Earlier. In the fog. And then it …
+Er macht den Mund zu. Dann nimmt er den Schlüssel, der hier an der Kette hängt, steckt ihn in seine Uhr und dreht. Es knackt. Er dreht noch einmal. Es knackt noch einmal.
+= He shuts his mouth. Then he takes the key that hangs on its chain here, puts it in his clock and turns it. It clicks. He turns it again. It clicks again.
+balduin: Fragen Sie mich morgen. Morgen ist es hell.
+= Ask me tomorrow. It will be light tomorrow.
+
+@abspann
+Auf deinem Zettel stehen jetzt sechs Namen. Hinter Philippa hast du einen Bart gemalt. Hinter Eugenie eine Maus mit drei Schals.
+= There are now six names on your list. You have drawn a beard after Philippa's. After Eugenie's, a mouse with three scarves.
+Im Kontor brennt noch Licht. Man hört zwei Leute reden, beide gleichzeitig. Es klingt, als hätten sie vier Jahre Freitage nachzuholen.
+= The light is still on in the office. You can hear two people talking, both at the same time. It sounds as if they had four years of Fridays to catch up on.
+Zwei Namen fehlen. Der eine hat im Nebel am großen Rad gedreht. Der andere hat dabei auf eine Nadel gesehen. Mehr Zeugen gibt es nicht, nur diese Nadel.
+= Two names are missing. One of them was turning the big wheel in the fog. The other was watching a needle while he did it. There are no other witnesses, only that needle.
+Und die hat jetzt einen Schal um, damit sie nichts sagt.
+= And now it is wearing a scarf so that it won't say anything.
+
+// ---------------------------------------------------------------- Die anderen danach
+
+@gespraech valentin wenn=verhoer:v_philippa
+valentin: Der Bart ist ab. Schade. Er hat Ihnen etwas Ernstes gegeben.
+= The beard's gone. Pity. It made you look serious.
++thema wusste5
+# Sie wussten, wer Herr Schmidt ist.
+= You knew who Mr Schmidt was.
+valentin: Eine Dame, die beim Riechen die Augen zumacht. Mehr wusste ich nicht. Mehr muss man auch nicht wissen.
+= A lady who closes her eyes when she sniffs. That's all I knew. That's all you need to know.
++nichts
+valentin: Da bin ich der Falsche.
+= I'm the wrong person for that.
+@gespraech finchen wenn=verhoer:v_philippa
+finchen: Herr Schmidt war da! Mitten in der Nacht! Er hatte ganz nasse Augen! Ich glaube, das kommt von den Fallen.
+= Mr Schmidt was here! In the middle of the night! His eyes were all wet! I think it's because of the traps.
++nichts
+finchen: Ich klebe gerade! Fragen Sie den Nikolaus links!
+= I'm gluing! Ask the St Nicholas on the left!
+@gespraech rosalie wenn=verhoer:v_philippa
+rosalie: Ich habe ihn aus dem Kopf gemalt. Den Bart, meine ich. Sehen Sie? So sieht Freundschaft aus, wenn sie sich verkleiden muss.
+= I painted it from memory. The beard, I mean. See? That's what friendship looks like when it has to dress up.
++nichts
+rosalie: Das ist eine Frage für jemanden mit Uhr.
+= That's a question for somebody with a watch.
+@gespraech florentin wenn=verhoer:v_philippa
+florentin: Man hört Gelächter aus dem Kontor. Aus dem Kontor! Ich habe erst gedacht, es sind die Rohre.
+= There's laughter coming from the office. From the office! At first I thought it was the pipes.
++nichts
+florentin: Eine ehrliche Antwort habe ich nicht. Eine schöne hätte ich.
+= I don't have an honest answer. I do have a nice one.
+@gespraech kaspar wenn=verhoer:v_philippa
+Er sitzt wieder auf der Bank. Die Schüssel ist leer. Er hat bestimmt nichts davon gegessen.
+= He is back on the bench. The bowl is empty. He certainly didn't eat any of it.
++thema fort5 wenn=za_keine_fallen
+# Herr Schmidt kommt nicht mehr. Er stellt keine Fallen auf.
+= Mr Schmidt won't be back. He doesn't set any traps.
+Kaspar atmet aus. Es ist, als ob ein Ventil aufgeht.
+= Kaspar breathes out. It is like a valve opening.
+kaspar: Gut. Das ist gut.
+= Good. That's good.
++nichts
+kaspar: Muss heizen.
+= Got to see to the fire.
+
+// ---------------------------------------------------------------- Kleine Überraschungen
+
+@ding schneemann
+Ein Schneemann mit Zylinder und einer Nase aus Marzipan. Er sieht aus, als hätte er etwas gegessen, das ihm nicht bekommt.
+= A snowman with a top hat and a marzipan nose. He looks as if he had eaten something that doesn't agree with him.
+@ding pfoertnerbett
+Balduins Feldbett. Auf die Decke hat jemand Sterne genäht, damit es darunter nicht so dunkel ist.
+= Balduin's camp bed. Somebody has sewn stars onto the blanket so that it isn't so dark underneath.
+@ding schluesselbrett
+Zwölf Haken, zwölf Schlüssel. Unter dem letzten steht: „Für nirgends. Aber er ist schön.“
+= Twelve hooks, twelve keys. Under the last one it says: “For nowhere. But it's pretty.”
+@ding pfoertnerofen
+Auf dem Ofen liegen zwei Paar Filzschuhe zum Wärmen. Eins davon ist sehr klein. „Für die Laternen“, sagt Balduin. „Die haben auch kalte Füße.“
+= Two pairs of felt shoes are warming up on the stove. One of them is very small. “For the lanterns,” says Balduin. “They get cold feet as well.”
+@ding lieferschlitten
+Der Schlitten ist für morgen beladen. Auf dem obersten Paket sitzt ein Handschuh aus Schnee und hält die Adresse fest.
+= The sledge is loaded for tomorrow. On the topmost parcel there is a handful of snow, holding down the address.
+@ding salonspiegel
+Ein Ankleidespiegel. In Kopfhöhe klebt ein winziger Tropfen Leim am Glas. Hier hat sich schon öfter jemand verwandelt.
+= A dressing mirror. There is a tiny drop of glue on the glass at head height. Somebody has changed into someone else here more than once.
+@ding kontortresor
+Der Tresor steht einen Spalt offen. Darin liegen zwölf Mark, eine Milchzahnschachtel und ein Zettel: „Nicht versichert. F.“
+= The safe is open a crack. Inside are twelve marks, a box of milk teeth and a note: “Not insured. F.”
+@ding handkarren
+Vierzehn Pakete für das Waisenhaus. Auf der Rechnung steht: „Bezahlt mit einem Lied.“ Eugenie hat es abgehakt.
+= Fourteen parcels for the orphanage. The bill says: “Paid for with a song.” Eugenie has ticked it off.
+@ding paketwaage
+Die Waage zeigt immer ein halbes Pfund zu wenig an. Daneben hängt ein Schild: „Nicht reparieren. Der Kunde soll sich freuen.“
+= The scales always show half a pound too little. A sign hangs next to them: “Do not repair. The customer should be pleased.”
+@ding salonofen
+Grüne Kacheln, auf jeder ein Vogel. Vor der Klappe liegt ein Häufchen geschmolzener Schnee in der Form von zwei Schuhen.
+= Green tiles, each with a bird on it. In front of the little door there is some melted snow in the shape of two shoes.

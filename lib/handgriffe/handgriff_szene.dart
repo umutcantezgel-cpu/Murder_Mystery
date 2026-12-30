@@ -205,7 +205,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.blicke => Blicke(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.gebote => Gebote(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
         HandgriffArt.fernrohr => Fernrohr(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
-        HandgriffArt.stille => Stille(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.stille => Stille(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.daneben => Daneben(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.schraffur => Schraffur(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.aufschneiden => Aufschneiden(szene: szene, onFertig: onFertig, onZurueck: zurueck),

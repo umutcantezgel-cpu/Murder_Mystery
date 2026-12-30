@@ -1,0 +1,3171 @@
+{
+ "format": "ermittlung/1",
+ "id": "zartbitter_05",
+ "akte": "zartbitter",
+ "nr": 5,
+ "titel": "Herr Schmidt",
+ "untertitel": "Er kommt jeden Freitag, er hat einen Bart wie ein Besen, und im ganzen Haus will ihn keiner kennen.",
+ "minuten": 70,
+ "start": "am_druckmesser",
+ "zeit": "nacht",
+ "braucht": [
+  "za_barthaar",
+  "za_echte_dose",
+  "za_tatloeffel",
+  "za_halb_rosalie",
+  "za_halb_valentin",
+  "za_alibis",
+  "za_ordnung",
+  "za_streifen"
+ ],
+ "nimmt": [
+  "za_strich",
+  "za_gleicher_riss",
+  "za_schreibt",
+  "za_links",
+  "za_glanz",
+  "za_sohn",
+  "za_lebt",
+  "za_fund_rosalie",
+  "za_wunsch"
+ ],
+ "ende": [
+  "ereignis:e_schal"
+ ],
+ "tot": [
+  "ferdinand"
+ ],
+ "vorspann": [
+  "Es schlägt zwei. Balduin Nachtigall setzt die Mütze auf und nimmt seine Laterne vom Haken. Dann hängt er sie wieder hin.",
+  "„Meine Runde“, sagt er. „Um zwei. Seit dreißig Jahren.“ Er sieht zur Tür. „Heute ist sehr viel Dunkelheit draußen.“",
+  "Vier Laternen hatte er. Drei davon stehen jetzt am Gießsaal und passen auf jemanden auf. Mit nur einer war er noch nie unterwegs.",
+  "„Man könnte“, sagt Balduin zu seinen Filzschuhen, „auch zu zweit gehen.“"
+ ],
+ "abspann": [
+  "Auf deinem Zettel stehen jetzt sechs Namen. Hinter Philippa hast du einen Bart gemalt. Hinter Eugenie eine Maus mit drei Schals.",
+  "Im Kontor brennt noch Licht. Man hört zwei Leute reden, beide gleichzeitig. Es klingt, als hätten sie vier Jahre Freitage nachzuholen.",
+  "Zwei Namen fehlen. Der eine hat im Nebel am großen Rad gedreht. Der andere hat dabei auf eine Nadel gesehen. Mehr Zeugen gibt es nicht, nur diese Nadel.",
+  "Und die hat jetzt einen Schal um, damit sie nichts sagt."
+ ],
+ "personen": {
+  "balduin": [
+   4.5,
+   24.5
+  ],
+  "eugenie": "an_der_rechenmaschine",
+  "philippa": "im_salon",
+  "valentin": "am_marmortisch",
+  "finchen": [
+   20.5,
+   4.5
+  ],
+  "rosalie": "am_maltisch",
+  "florentin": "im_flur",
+  "kaspar": "am_grossen_rad",
+  "ferdinand": [
+   13.5,
+   3.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "za_absatz",
+   "titel": "Absätze wie Fingerhüte",
+   "text": "Kurz vor zwei ging jemand mit schmalen, spitzen Absätzen aus dem Salon zum Tor, dann zum Schneemann und wieder in den Salon. Ferdinands Schuhe waren das nicht.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "za_waechteruhr",
+   "titel": "Balduins Wächteruhr",
+   "text": "An jeder Station hängt ein Schlüssel. Dreht Balduin ihn um, sticht die Uhr ein Loch in einen Papierstreifen. Im Pförtnerhaus dreht er ihn immer dann, wenn er Angst hat.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "za_hufe",
+   "titel": "Vier kleine Füße",
+   "text": "Neben Balduins Spur lief etwas mit vier kleinen Hufen, den ganzen Weg über den Hof. Balduin dreht sich auf seiner Runde niemals um.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "za_schmidt",
+   "titel": "Herr Schmidt in Einzelteilen",
+   "text": "Im Bauch vom Schneemann steckten ein roter Bart, eine ausgestopfte Melone, ein feiner Handschuh, eine Visitenkarte und fünf leere Silberpapiere. Ein Mann war nicht dabei.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "za_handschuh",
+   "titel": "Ein Handschuh, der nach Politur riecht",
+   "text": "An zwei Fingern von Herrn Schmidts Handschuh ist Politur für Kupfer. Dieselbe, mit der jemand den Goldenen Löffel geputzt hat.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_karte",
+   "titel": "E. Schmidt, Mausefallen",
+   "text": "„Besuche nur freitags.“ Und hinten, in einer sehr geraden Schrift: „Fünf zartbitter. Nichts sagen, nur zeigen.“",
+   "art": "schrift"
+  },
+  {
+   "id": "f_silber",
+   "titel": "Fünf leere Tafeln",
+   "text": "Fünf Silberpapiere mit der Krone von Himmelreich, sauber gefaltet. Jede Tafel hat acht Stücke.",
+   "art": "ding"
+  },
+  {
+   "id": "za_keine_fallen",
+   "titel": "Keine Fallen im Kesselhaus",
+   "text": "Kaspar stellte sich mit ausgebreiteten Armen vor die Bretterwand, als Herr Schmidt kam. Dort sei nichts. Und falls doch, dann sei es viel zu groß für eine Falle.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "za_maeuse",
+   "titel": "Eine Maus mit drei Schals",
+   "text": "Der „Mäusefraß“ in den Büchern ist Nougat von der Konkurrenz. Eugenie isst ihn selbst. Herr Schmidt bringt ihn freitags. Wer das ist, sagt sie nicht. Es ist jemand, für den sie schon einmal wegen eines Tintenfasses geschwiegen hat.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "za_dose_abends",
+   "titel": "Die Dose fehlt erst seit dem Aufräumen",
+   "text": "Kurz vor dem Essen stand die echte Politur noch im Putzschrank, um zehn war sie fort. Im Nebel stand Valentin daneben und hörte nichts. Jemand hat sie also in den zehn Minuten nach dem Nebel geholt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_stuecke",
+   "titel": "Bei jedem Klingeln ein Stück",
+   "text": "Philippa saß im Nebel im Salon. Nebenan klingelte die Rechenmaschine vierzigmal. Bei jedem Klingeln aß sie ein Stück Himmelreich, zartbitter. Fünf Tafeln, acht Stücke, macht vierzig.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_echo",
+   "titel": "Ein Echo, das kaut",
+   "text": "Eugenie aß im Nebel nach jedem Posten ein Stück Nougat. Hinter der Wand kaute es jedes Mal mit. Sie hielt es für ein Echo.",
+   "art": "aussage"
+  },
+  {
+   "id": "za_vierzig",
+   "titel": "Vierzigmal zu zweit",
+   "text": "Im Nebel aß Eugenie im Kontor vierzig Stück Nougat und Philippa im Salon vierzig Stück Schokolade, immer im selben Augenblick. Jede hörte die andere und hielt sie für ein Echo. Keine von beiden war auch nur eine halbe Minute fort.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "za_halb_eugenie",
+   "titel": "Der halbe Brief an den Notar",
+   "text": "„Leider hat meine Schwester keinen Anteil“, in Ferdinands Schrift. Kniff, Daumennagel, Riss. Hinten endet ein brauner Strich genau an der Kante. Es ist schon das dritte halbe Blatt.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "za_gewusst",
+   "titel": "„Für den netten Herrn mit den Damenschuhen“",
+   "text": "Ferdinand wusste seit Jahren, wer Herr Schmidt ist. Jeden Freitag ließ er die frischeste Tafel zurücklegen. Die für nächste Woche hat er heute Mittag noch selbst eingepackt.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "za_schal",
+   "titel": "Ein Druckmesser mit Schal",
+   "text": "Balduin hat den Druckmesser zugedeckt. Er sagt, dem Zeiger sei kalt. An diesem Zeiger hängt Kaspars Alibi.",
+   "art": "ding",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "tor5",
+   "ort": "fabriktor",
+   "titel": "Das Fabriktor um zwei",
+   "text": [
+    "Durch das Schlüsselloch kommt ein dünner Faden Licht. Draußen stehen die beiden Schutzleute und teilen sich ein Paar Handschuhe."
+   ],
+   "wenn": [
+    "ereignis:e_los"
+   ],
+   "handgriffe": [
+    {
+     "id": "schluessel",
+     "text": "Den Schlüssel in die Wächteruhr stecken",
+     "zeilen": [
+      "Es knackt. Im Papier ist jetzt ein Loch, so groß wie ein Stecknadelkopf. Balduin atmet aus. Diese Stelle ist erledigt. Hier kann bis drei Uhr nichts mehr passieren."
+     ],
+     "wenn": [
+      "!ereignis:e_schritte"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baum5",
+   "ort": "hofbaum",
+   "titel": "Der Christbaum im Hof",
+   "text": [
+    "Rosalie hat ihn mit Zuckersternen geschmückt. Bis zur Höhe von einem Schneemann fehlen sie schon."
+   ],
+   "wenn": [
+    "ereignis:e_tor5"
+   ],
+   "handgriffe": [
+    {
+     "id": "schluessel",
+     "text": "Den Schlüssel in die Wächteruhr stecken",
+     "zeilen": [
+      "Es knackt. Balduin will schon ausatmen. Dann hält er die Luft an und behält sie."
+     ],
+     "wenn": [
+      "!ereignis:e_schritte"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spur5",
+   "ort": "im_hof",
+   "titel": "Abdrücke im frischen Schnee",
+   "text": [
+    "Um drei viertel zwei hat es aufgehört zu schneien. Alles, was älter ist, liegt zugedeckt darunter. Auch Florentins sieben Runden. Was man hier sieht, ist keine Viertelstunde alt."
+   ],
+   "wenn": [
+    "ereignis:e_schritte"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen",
+     "text": "Den Spuren mit der Laterne nachgehen",
+     "zeilen": [
+      "Du richtest dich wieder auf. Balduin hat inzwischen den Schneemann vor sich geschoben. Er hat es jedenfalls versucht."
+     ],
+     "raetsel": "r_faehrte"
+    }
+   ]
+  },
+  {
+   "id": "bauch5",
+   "ort": "schneemann",
+   "titel": "Der Schneemann mit dem Zylinder",
+   "text": [
+    "Er lächelt mit sieben Haselnüssen. Sein Bauch hängt vorn ein Stück über, und die Knöpfe sitzen nicht mehr in einer Reihe. Jemand hat ihn heute Nacht aufgemacht und wieder zugeklopft."
+   ],
+   "wenn": [
+    "thema:balduin_dicker"
+   ],
+   "handgriffe": [
+    {
+     "id": "fegen",
+     "text": "Den Schnee von seinem Bauch fegen",
+     "zeilen": [
+      "Du klopfst ihn wieder zu. Er sieht erleichtert aus. Er hat das nicht gern allein mit sich herumgetragen."
+     ],
+     "raetsel": "r_bauch"
+    }
+   ]
+  },
+  {
+   "id": "spiegel5",
+   "ort": "pfoertnerbett",
+   "titel": "Balduins Ecke",
+   "text": [
+    "Ein Feldbett, eine Decke mit Sternen, die jemand daraufgenäht hat, und ein runder Spiegel an der Wand. Der Ofen hat ihn beschlagen."
+   ],
+   "wenn": [
+    "thema:balduin_spiegel5a"
+   ],
+   "handgriffe": [
+    {
+     "id": "bart",
+     "text": "Den Bart ankleben",
+     "zeilen": [
+      "Aus dem Spiegel sieht dich ein kleiner Vertreter an. Er hat einen sehr großen Bart und verkauft nichts. „Hrrm“, sagst du zur Probe, ganz tief. Er sagt es auch. Man könnte ihm beinahe eine Mausefalle abkaufen."
+     ],
+     "raetsel": "r_bart"
+    },
+    {
+     "id": "zeigen",
+     "text": "Balduin zeigen lassen, was Herr Schmidt freitags tut",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Kein Wort habe ich gesagt!"
+      },
+      "Er ist ganz außer Atem und sehr stolz."
+     ],
+     "wenn": [
+      "raetsel:r_bart"
+     ],
+     "raetsel": "r_freitag"
+    }
+   ]
+  },
+  {
+   "id": "klopf5",
+   "ort": "kontor_tuer",
+   "titel": "Die Tür zum Kontor",
+   "text": [
+    "Dahinter hört man eine Maschine klappern und klingeln. Auf Augenhöhe ist die Farbe an einer Stelle blank geklopft. Es ist eine ziemlich niedrige Augenhöhe."
+   ],
+   "wenn": [
+    "raetsel:r_freitag"
+   ],
+   "handgriffe": [
+    {
+     "id": "dreimal",
+     "text": "Dreimal klopfen",
+     "zeilen": [
+      "Die Maschine bleibt mitten in einer Zahl stehen."
+     ],
+     "wenn": [
+      "!ereignis:e_kontor"
+     ]
+    },
+    {
+     "id": "einmal",
+     "text": "Einmal klopfen",
+     "zeilen": [
+      "„Wir kaufen nichts!“, ruft es von drinnen. Also dreimal."
+     ],
+     "wenn": [
+      "!ereignis:e_kontor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tuer5",
+   "ort": "kontor_salon",
+   "titel": "Die Tür zwischen den beiden",
+   "text": [
+    "Sie ist nicht abgeschlossen. Der Schlüssel steckt sogar, auf beiden Seiten einer. Benutzt hat sie seit vier Jahren niemand, denn dann müsste ja eine von beiden zugeben, dass die andere da ist."
+   ],
+   "wenn": [
+    "za_vierzig"
+   ],
+   "handgriffe": [
+    {
+     "id": "warten",
+     "text": "Dich danebenstellen und gar nichts tun",
+     "zeilen": [
+      "Du bist ein sehr guter Türstopper. Es hat dich niemand bemerkt."
+     ],
+     "raetsel": "r_tuer"
+    }
+   ]
+  },
+  {
+   "id": "buch5",
+   "ort": "buecherregal_2",
+   "titel": "Das Kassenbuch vom Dezember",
+   "text": [
+    "Jede Zahl steht an ihrem Platz. Nur eine Seite ist ein wenig wellig, als wäre ein Tropfen daraufgefallen. Oder drei."
+   ],
+   "wenn": [
+    "m_spalte"
+   ],
+   "handgriffe": [
+    {
+     "id": "blaettern",
+     "text": "Unter „Mäusefraß“ nachsehen",
+     "zeilen": [
+      "Philippa liest über deine Schulter mit. Sie sagt nichts. Bei ihr ist das sehr laut."
+     ],
+     "raetsel": "r_mausefrass"
+    }
+   ]
+  },
+  {
+   "id": "paket5",
+   "ort": "packtisch",
+   "titel": "Der Packtisch",
+   "text": [
+    "Schleifen, Bindfaden, ein Stapel Päckchen für Montag. Ganz am Rand liegt eins für sich allein. Die Schleife ist schief. Jemand hat sie mit sehr viel Mühe und ohne jedes Talent gebunden."
+   ],
+   "wenn": [
+    "ereignis:e_anteil"
+   ],
+   "handgriffe": [
+    {
+     "id": "nehmen",
+     "text": "Das Päckchen mit der schiefen Schleife nehmen",
+     "zeilen": [
+      "Am Band hängt ein Zettel, braune Tinte, bergauf. „Für den netten Herrn mit den Damenschuhen.“ Darunter steht das Datum vom nächsten Freitag.",
+      "Du liest es zweimal. Dann hältst du das Päckchen so, dass es nicht wackelt."
+     ],
+     "gibt": [
+      "za_gewusst"
+     ],
+     "wenn": [
+      "!za_gewusst"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schal5",
+   "ort": "druckmesser",
+   "titel": "Der Druckmesser",
+   "text": [
+    "Das große Messinggesicht, das Balduin jede Nacht ansieht, ist nicht zu sehen. Es trägt einen Schal, zweimal herumgewickelt und mit einer Schleife."
+   ],
+   "wenn": [
+    "ereignis:e_heim5"
+   ],
+   "handgriffe": [
+    {
+     "id": "heben",
+     "text": "Den Schal anheben",
+     "zeilen": [
+      "Eine Hand legt sich auf deine. Sie ist aus Wolle und zittert."
+     ],
+     "gibt": [
+      "za_schal"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "balduin",
+   "gruss": [
+    "Er hat einen Schal um, noch einen Schal darüber und darüber die Uhr an einem Riemen."
+   ],
+   "themen": [
+    {
+     "id": "balduin_runde",
+     "frage": "Gehen wir zu zweit?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Zu zweit! Das ist etwas anderes. Zu zweit ist es ja kaum noch Nacht. Es ist dann eher ein langer Abend."
+      }
+     ],
+     "wenn": [
+      "!ereignis:e_los"
+     ]
+    },
+    {
+     "id": "balduin_uhr",
+     "frage": "Was hängt da an Ihrem Riemen?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Meine Wächteruhr. An jeder Station hängt ein Schlüssel an einer Kette. Den stecke ich hier hinein, dreh, und sie sticht ein Loch in einen Papierstreifen. Dann glaubt mir jeder, dass ich da war."
+      },
+      {
+       "wer": "ich",
+       "text": "Und im Pförtnerhaus hängt auch einer?"
+      },
+      {
+       "wer": "balduin",
+       "text": "Ja. Den drehe ich, wenn ich Angst habe. Dann hat die Uhr auch welche, und wir sind zu zweit."
+      }
+     ],
+     "gibt": [
+      "za_waechteruhr"
+     ]
+    },
+    {
+     "id": "balduin_geist",
+     "frage": "Wovor fürchten Sie sich eigentlich?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Vor nichts. Nichts ist das Schlimmste. Etwas kann man wenigstens anleuchten."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_los"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "balduin",
+     "text": "Das besprechen wir draußen. Oder drinnen. Drinnen wäre schöner."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_schritte"
+   ]
+  },
+  {
+   "person": "balduin",
+   "gruss": [
+    "Er steht so dicht hinter dem Schneemann, dass man nur eine Mütze und zwei Augen sieht."
+   ],
+   "themen": [
+    {
+     "id": "balduin_trippeln",
+     "frage": "Was hat hinter Ihnen getrippelt?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Ein Gespenst mit vier Füßen. Es kommt jede Nacht mit. Es bleibt stehen, wenn ich stehen bleibe, und wenn ich singe, dann schnauft es."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie sich nie umgedreht?"
+      },
+      {
+       "wer": "balduin",
+       "text": "Umdrehen? Auf einer Runde? Das ist die wichtigste Regel. Wer sich nicht umdreht, der hat auch nichts gesehen."
+      }
+     ],
+     "gibt": [
+      "za_hufe"
+     ],
+     "wenn": [
+      "raetsel:r_faehrte"
+     ]
+    },
+    {
+     "id": "balduin_dicker",
+     "frage": "War der Schneemann gestern auch schon so dick?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Nein. Er war immer schlank. Er hat ja auch nichts von uns bekommen außer der Nase."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_faehrte"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "balduin",
+     "text": "Fragen Sie es ihn. Ich stehe hier nur dahinter."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_schritte",
+    "!raetsel:r_bauch"
+   ],
+   "id": "balduin#2"
+  },
+  {
+   "person": "balduin",
+   "gruss": [
+    "Er ist vorausgegangen und hat im Pförtnerhaus alle Haken gezählt. Es sind noch alle da."
+   ],
+   "themen": [
+    {
+     "id": "balduin_schmidt5a",
+     "frage": "Was wissen Sie über Herrn Schmidt?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Nichts darf ich sagen. Er hat mich vor vier Jahren darum gebeten, mit dem Finger vor dem Bart. Kein Wort, zu niemandem. Ich habe genickt. Wer genickt hat, der hat genickt."
+      }
+     ]
+    },
+    {
+     "id": "balduin_spiegel5a",
+     "frage": "Haben Sie einen Spiegel für mich?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Zum Rasieren. Unten beim Bett. Aber Sie haben doch gar keinen …"
+      },
+      "Er sieht den Bart in deiner Hand. Dann sieht er dein Gesicht an. Dann wird er sehr aufgeregt."
+     ],
+     "wenn": [
+      "ereignis:e_schweigen"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "balduin",
+     "text": "Ich habe genickt. Mehr war nicht."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_bauch",
+    "!raetsel:r_bart"
+   ],
+   "id": "balduin#3"
+  },
+  {
+   "person": "eugenie",
+   "gruss": [
+    "Sie hat die Bleistifte schlafen gelegt, alle in eine Schachtel. Nur einer muss noch aufbleiben."
+   ],
+   "themen": [
+    {
+     "id": "eugenie_schmidt5b",
+     "frage": "Kennen Sie diese Visitenkarte?",
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "„Mausefallen.“ Da steht es doch. Ich habe Ihnen vorhin nichts anderes gesagt."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie je eine bei ihm gekauft?"
+      },
+      {
+       "wer": "eugenie",
+       "text": "Nein. Wir sind noch in Verhandlungen."
+      },
+      {
+       "wer": "ich",
+       "text": "Seit wann?"
+      },
+      {
+       "wer": "eugenie",
+       "text": "Seit vier Jahren."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_bauch"
+     ]
+    },
+    {
+     "id": "eugenie_sums5",
+     "frage": "Warum sitzen Sie noch hier?",
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Weil hier alles stimmt. Draußen stimmt heute gar nichts."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "eugenie",
+     "text": "Dafür habe ich im Augenblick keine Spalte."
+    }
+   ],
+   "wenn": [
+    "!m_bart"
+   ]
+  },
+  {
+   "person": "philippa",
+   "gruss": [
+    "Ihre Schuhe stehen neben dem Kachelofen. Sie sitzt in Strümpfen da und tut, als wäre das in Hamburg so üblich."
+   ],
+   "themen": [
+    {
+     "id": "philippa_schmidt5c",
+     "frage": "Sagt Ihnen der Name Schmidt etwas?",
+     "zeilen": [
+      {
+       "wer": "philippa",
+       "text": "Schmidt? Nie gehört. Und wer trägt denn heute noch rote Bärte?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ich habe nichts von einem roten Bart gesagt."
+      },
+      {
+       "wer": "philippa",
+       "text": "Ein Schmidt hat immer einen roten Bart. Das ist reine Erfahrung. Von der ich allerdings keine habe."
+      }
+     ],
+     "gibt": [
+      "m_rot"
+     ],
+     "wenn": [
+      "raetsel:r_bauch"
+     ]
+    },
+    {
+     "id": "philippa_schuhe5",
+     "frage": "Ihre Schuhe sind nass.",
+     "zeilen": [
+      {
+       "wer": "philippa",
+       "text": "Sie weinen. Es sind sehr treue Schuhe."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_faehrte"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "philippa",
+     "text": "Dazu müsste ich meinen Anwalt fragen, und der schläft um diese Zeit. Ich beneide ihn."
+    }
+   ],
+   "wenn": [
+    "!m_bart",
+    "!verhoer:v_philippa"
+   ]
+  },
+  {
+   "person": "valentin",
+   "gruss": [
+    "Er putzt den Marmor. Es ist schon der dritte Durchgang."
+   ],
+   "themen": [
+    {
+     "id": "valentin_schmidt5d",
+     "frage": "Sieht so der Herr Schmidt aus?",
+     "zeilen": [
+      "Du hältst den Bart hoch. Valentin betrachtet ihn lange, von oben, wie er alles betrachtet.",
+      {
+       "wer": "valentin",
+       "text": "Ja. Nur war sonst jemand drin."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wer?"
+      },
+      {
+       "wer": "valentin",
+       "text": "Ich weiß es nicht. Und wenn ich es wüsste, dann wüsste ich es nicht. Er hat einmal eine Tafel von mir gegessen und dabei die Augen zugemacht. So jemanden verrät man nicht."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_bauch"
+     ]
+    },
+    {
+     "id": "valentin_klappern5",
+     "frage": "Die echte Dose Politur: Hört man es, wenn sie jemand nimmt?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Ob man es hört? Die steht zwischen zehn leeren. Wer sie herausnimmt, spielt die ganze Tonleiter. Im Nebel hätte ich das gehört, ich stand drei Schritte daneben."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Damit kenne ich mich nicht aus. Ich kann nur Schokolade und Gurken."
+    }
+   ],
+   "wenn": [
+    "!m_bart",
+    "!ereignis:e_tuer"
+   ]
+  },
+  {
+   "person": "balduin",
+   "gruss": [
+    {
+     "wer": "balduin",
+     "text": "Guten Abend, Herr Schmidt. Sie sehen erholt aus."
+    },
+    "Er sagt es mit einem Auge zu. Das andere traut der Sache nicht."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "balduin",
+     "text": "Ich weiß von nichts. Ich habe es nur gezeigt."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_bart",
+    "!ereignis:e_paket"
+   ],
+   "id": "balduin#4"
+  },
+  {
+   "person": "valentin",
+   "gruss": [
+    {
+     "wer": "valentin",
+     "text": "Der Ausgang ist dort drüben, Herr Schmidt. Wie jeden Freitag."
+    },
+    "Dann beugt er sich zu dir herunter. Das dauert ein bisschen.",
+    {
+     "wer": "valentin",
+     "text": "Links sitzt er ein bisschen hoch. Ich sage nichts."
+    }
+   ],
+   "themen": [
+    {
+     "id": "valentin_freitag5",
+     "frage": "Hrrm. Ich vergesse immer den Weg.",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Das macht nichts. Sie gehen ja nie weg, ohne einmal am Kessel zu riechen. Der Chef hat gesagt: Lasst ihn riechen. Riechen kostet nichts."
+      }
+     ]
+    },
+    {
+     "id": "valentin_paket5",
+     "frage": "Hrrm. War etwas für mich da?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Für nächsten Freitag? Das liegt schon auf dem Packtisch. Das hat er heute Mittag noch selbst gepackt. Er lässt da niemanden ran."
+      },
+      "Er hört, was er gesagt hat. Dann putzt er weiter, sehr langsam."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Dafür müssten Sie am Freitag kommen, Herr Schmidt."
+    }
+   ],
+   "wenn": [
+    "m_bart",
+    "!verhoer:v_philippa"
+   ],
+   "id": "valentin#2"
+  },
+  {
+   "person": "finchen",
+   "gruss": [
+    "Vierzig Nikoläuse tragen schon eine Mütze. Zwanzig warten noch und sehen neidisch aus."
+   ],
+   "themen": [
+    {
+     "id": "finchen_schmidt5e",
+     "frage": "Kennst du einen Herrn Schmidt?",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Den Mausefallenmann? Der ist sehr nett! Er hat mal meinen Rosenkohl probiert! Und dann hat er gefragt, ob ich mich nicht verändern möchte. Nach Hamburg!"
+      }
+     ],
+     "wenn": [
+      "raetsel:r_bauch"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "finchen",
+     "text": "Gleich! Ich muss nur noch zwanzig Ohrenpaare verstecken!"
+    }
+   ],
+   "wenn": [
+    "!m_bart"
+   ]
+  },
+  {
+   "person": "finchen",
+   "gruss": [
+    {
+     "wer": "finchen",
+     "text": "Herr Schmidt! Um diese Zeit! Haben Sie unseren Gast gesehen? So groß wie Sie, ohne Bart und sehr nett!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "finchen_gast5",
+     "frage": "Hrrm. Nein. Aber ich richte etwas aus.",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Dann sagen Sie bitte, dass die Mützen fast fertig sind! Und dass hier heute alle ein bisschen weniger traurig sind, weil jemand immer weiterfragt!"
+      },
+      "Der Bart kratzt plötzlich sehr. Vor allem unter den Augen."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "finchen",
+     "text": "Haben Sie wieder keine Falle dabei? Sie haben nie eine dabei!"
+    }
+   ],
+   "wenn": [
+    "m_bart",
+    "!verhoer:v_philippa"
+   ],
+   "id": "finchen#2"
+  },
+  {
+   "person": "rosalie",
+   "gruss": [
+    "Sie malt sich Punkte auf die Fingernägel, für jede Stunde einen. Der dritte ist noch nass."
+   ],
+   "themen": [
+    {
+     "id": "rosalie_schmidt5f",
+     "frage": "Haben Sie diesen Bart schon einmal gesehen?",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Fuchsrot. Ein Hauch zu viel Karotte. Ich wollte ihn immer nachmalen, aber er hält nie still. Der Herr, meine ich. Der Bart auch nicht."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_bauch"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rosalie",
+     "text": "Fragen Sie mich, wenn die Farbe trocken ist."
+    }
+   ],
+   "wenn": [
+    "!m_bart"
+   ]
+  },
+  {
+   "person": "rosalie",
+   "gruss": [
+    {
+     "wer": "rosalie",
+     "text": "Halt! Nicht bewegen! Endlich!"
+    },
+    "Sie hat schon den Pinsel in der Hand. Dann sieht sie genauer hin und fängt an zu lachen. Es ist heute das erste Mal.",
+    {
+     "wer": "rosalie",
+     "text": "Das sind ja Sie. Bleiben Sie trotzdem so. Sie sehen endlich aus wie jemand, der etwas zu verbergen hat."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rosalie",
+     "text": "Nicht reden. Beim Reden wackelt er."
+    }
+   ],
+   "wenn": [
+    "m_bart",
+    "!verhoer:v_philippa"
+   ],
+   "id": "rosalie#2"
+  },
+  {
+   "person": "florentin",
+   "gruss": [
+    "Er sitzt auf der Flurbank und übt, keine Geschichten zu erzählen. Er hält es ungefähr eine Minute aus."
+   ],
+   "themen": [
+    {
+     "id": "florentin_schmidt5g",
+     "frage": "Kennen Sie Herrn Schmidt?",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Den kenne ich aus Liss…"
+      },
+      "Er macht den Mund zu. Man sieht, wie es weh tut.",
+      {
+       "wer": "florentin",
+       "text": "Vom Flur. Er grüßt immer sehr höflich. Und er weiß erstaunlich viel über Nougat."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_bauch"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "florentin",
+     "text": "Dazu sage ich die Wahrheit: Ich weiß es nicht. Entsetzlich, oder?"
+    }
+   ],
+   "wenn": [
+    "!m_bart"
+   ]
+  },
+  {
+   "person": "florentin",
+   "gruss": [
+    {
+     "wer": "florentin",
+     "text": "Herr Schmidt! Alter Reisender! Wie waren die Fallen in Wien?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "florentin_wien5",
+     "frage": "Hrrm. Kalt.",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Ja. Man müsste einmal hinfahren."
+      },
+      "Ihr nickt beide. Es ist ein sehr ehrliches Gespräch zwischen zwei Leuten, die nicht da waren."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "florentin",
+     "text": "Von Kollege zu Kollege: Ihr Hut sitzt gut."
+    }
+   ],
+   "wenn": [
+    "m_bart",
+    "!verhoer:v_philippa"
+   ],
+   "id": "florentin#2"
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er sitzt auf der Kesselbank und hält eine kleine Schüssel auf den Knien. Als er dich sieht, stellt er sie unter die Bank."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_schmidt5h",
+     "frage": "Kommt Herr Schmidt auch zu Ihnen?",
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Nein. Und das ist gut so."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_bauch"
+     ]
+    },
+    {
+     "id": "kaspar_schuessel5",
+     "frage": "Was ist in der Schüssel?",
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Kartoffeln."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie noch Hunger?"
+      },
+      "Hinter den Brettern raschelt es. Kaspar hustet, bis es aufhört.",
+      {
+       "wer": "kaspar",
+       "text": "Ja."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Weiß ich nicht. Ich bin nur für warm zuständig."
+    }
+   ],
+   "wenn": [
+    "!m_bart"
+   ]
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er springt auf und stellt sich vor die Bretterwand, mit ausgebreiteten Armen.",
+    {
+     "wer": "kaspar",
+     "text": "Hier nicht!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "kaspar_fallen5",
+     "frage": "Hrrm. Ich wollte nur eine kleine Falle aufstellen.",
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Hier sind keine Mäuse. Hier ist gar nichts. Und falls doch etwas hier ist, dann ist es viel zu groß für eine Falle und hat keinem was getan."
+      },
+      "So viele Sätze hast du von ihm noch nie am Stück gehört. Er hat Angst. Nicht um sich."
+     ],
+     "gibt": [
+      "za_keine_fallen"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Nehmen Sie Ihre Fallen und gehen Sie. Bitte."
+    }
+   ],
+   "wenn": [
+    "m_bart",
+    "!verhoer:v_philippa"
+   ],
+   "id": "kaspar#2"
+  },
+  {
+   "person": "philippa",
+   "gruss": [
+    "Sie sieht auf und hört auf zu atmen. Dann fängt sie sehr würdevoll wieder damit an.",
+    {
+     "wer": "philippa",
+     "text": "Der Herr wünschen?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "philippa_bart5",
+     "frage": "Hrrm. Kennen wir uns?",
+     "zeilen": [
+      {
+       "wer": "philippa",
+       "text": "Auf keinen Fall. Und die linke Seite gehört tiefer. Nehme ich an."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "philippa",
+     "text": "Heute ist nicht Freitag. Das weiß man als Außenstehende."
+    }
+   ],
+   "wenn": [
+    "m_bart",
+    "!ereignis:e_maeuse"
+   ],
+   "id": "philippa#2"
+  },
+  {
+   "person": "eugenie",
+   "gruss": [
+    "Sie hebt nicht einmal den Kopf.",
+    {
+     "wer": "eugenie",
+     "text": "Herr Schmidt klopft. Dreimal, und an der Tür zum Hof. Gehen Sie bitte noch einmal hinaus und kommen Sie richtig herein."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "eugenie",
+     "text": "Erst klopfen."
+    }
+   ],
+   "wenn": [
+    "m_bart",
+    "!ereignis:e_kontor"
+   ],
+   "id": "eugenie#2"
+  },
+  {
+   "person": "philippa",
+   "gruss": [
+    "Vor ihr steht Herr Schmidt. Sie sieht ihn an wie einen Spiegel, der frech geworden ist."
+   ],
+   "themen": [
+    {
+     "id": "philippa_tinte5",
+     "frage": "Wer hat damals das Tintenfass umgeworfen?",
+     "zeilen": [
+      {
+       "wer": "philippa",
+       "text": "Eugenie Himmelreich. So steht es im Klassenbuch."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wer war es wirklich?"
+      },
+      "Sie dreht einen Ring an ihrem Finger, einmal ganz herum.",
+      {
+       "wer": "philippa",
+       "text": "Stellen Sie Ihre Fragen lieber im Sitzen. Mir wird sonst schwindlig von dem Bart."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "philippa",
+     "text": "Das sage ich nicht zu einem Bart."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_maeuse",
+    "!verhoer:v_philippa"
+   ],
+   "id": "philippa#3"
+  },
+  {
+   "person": "eugenie",
+   "gruss": [
+    "Sie rechnet nicht. Sie hat nur die Hände auf der Maschine, wie auf einem warmen Tier."
+   ],
+   "themen": [
+    {
+     "id": "eugenie_stueck5",
+     "frage": "Was haben Sie im Nebel gemacht, außer zu rechnen?",
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Nach jedem Posten ein Stück Nougat. Sonst hätte ich mich gefürchtet. Vierzig Posten, vierzig Stück."
+      },
+      {
+       "wer": "ich",
+       "text": "Hat das jemand gehört?"
+      },
+      {
+       "wer": "eugenie",
+       "text": "Ich habe leise gekaut. Nur war da ein Echo. Jedes Mal, wenn ich gekaut habe, kaute es hinter der Wand auch. Ein sehr wohlerzogenes Echo."
+      }
+     ],
+     "gibt": [
+      "f_echo"
+     ]
+    },
+    {
+     "id": "eugenie_schmidt5i",
+     "frage": "Ich habe mit Herrn Schmidt gesprochen.",
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Dann wissen Sie, warum ich die Buchstaben zähle, bevor ich etwas sage. Ein Wort zu viel, und es gibt keinen Freitag mehr."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "eugenie",
+     "text": "Ich höre gerade auf etwas. Es ist nebenan. Es ist nichts."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_philippa",
+    "!ereignis:e_tuer"
+   ],
+   "id": "eugenie#3"
+  },
+  {
+   "person": "philippa",
+   "gruss": [
+    "Sie hat den Bart zusammengerollt wie eine schlafende Katze."
+   ],
+   "themen": [
+    {
+     "id": "philippa_gehoert5",
+     "frage": "Haben Sie von nebenan etwas gehört?",
+     "zeilen": [
+      {
+       "wer": "philippa",
+       "text": "Nur die Glocke. Und danach jedes Mal mich selbst. Es hallt hier schrecklich."
+      },
+      {
+       "wer": "ich",
+       "text": "Es hallt?"
+      },
+      {
+       "wer": "philippa",
+       "text": "Ich kaue, und einen Augenblick später kaut es noch einmal. Bei Ihnen nicht?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "philippa",
+     "text": "Still. Sie hat aufgehört zu rechnen. Warum hat sie aufgehört?"
+    }
+   ],
+   "wenn": [
+    "verhoer:v_philippa",
+    "!ereignis:e_tuer"
+   ],
+   "id": "philippa#4"
+  },
+  {
+   "person": "eugenie",
+   "gruss": [
+    "Auf dem Tisch liegen Nougat und Zartbitter durcheinander. Sie hat es noch nicht sortiert. Sie sieht es an und sortiert es immer noch nicht."
+   ],
+   "themen": [
+    {
+     "id": "eugenie_januar5",
+     "frage": "Warum haben Sie Ihren Wunsch durchgestrichen?",
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Weil ich am Donnerstag etwas gefunden habe. Ich habe es abgeheftet."
+      },
+      {
+       "wer": "ich",
+       "text": "Wo?"
+      },
+      {
+       "wer": "eugenie",
+       "text": "Unter „Mäusefraß“. Da sieht außer mir niemand nach."
+      }
+     ],
+     "gibt": [
+      "m_spalte"
+     ],
+     "wenn": [
+      "!ereignis:e_anteil"
+     ]
+    },
+    {
+     "id": "eugenie_bruder5",
+     "frage": "Hat er gewusst, dass es Ihr Nougat war?",
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Er wusste immer alles und hat nie etwas gesagt. Das ist die ärgerlichste Art, freundlich zu sein."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_anteil"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_streifen"
+     ],
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Das ist seine Schrift. Und das ist ein Lieferschein vom November. Darum fehlt mir der untere Teil."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "za_halb_rosalie",
+      "za_halb_valentin"
+     ],
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Auch abgerissen. Er hat immer gerissen. Ich habe ihm Scheren geschenkt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "eugenie",
+     "text": "Morgen. Heute sitze ich hier einmal nur."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_tuer"
+   ],
+   "id": "eugenie#4"
+  },
+  {
+   "person": "philippa",
+   "gruss": [
+    "Sie sitzt auf dem Stuhl für Mahnungen. Eugenie hat ihr das Kissen daraufgelegt."
+   ],
+   "themen": [
+    {
+     "id": "philippa_paket5b",
+     "frage": "Das ist für Sie.",
+     "zeilen": [
+      "Sie erkennt die Schrift, bevor sie die Schleife erkennt."
+     ],
+     "wenn": [
+      "za_gewusst",
+      "!ereignis:e_paket"
+     ]
+    },
+    {
+     "id": "philippa_abend5",
+     "frage": "Was hat er Ihnen beim Essen erzählen wollen?",
+     "zeilen": [
+      {
+       "wer": "philippa",
+       "text": "Dass ich mich ab morgen nicht mehr verkleiden muss. Ich dachte, er meint das Kleid."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_paket"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "philippa",
+     "text": "Fragen Sie Herrn Schmidt. Der weiß immer alles. Er ist nur gerade nicht im Haus."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_tuer"
+   ],
+   "id": "philippa#5"
+  },
+  {
+   "person": "balduin",
+   "gruss": [
+    "Er steht beim Schneemann und hat ihm die Mütze gerichtet. Es ist allerdings ein Zylinder."
+   ],
+   "themen": [
+    {
+     "id": "balduin_heim5",
+     "frage": "Kommen Sie mit hinein. Es ist kalt.",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Gleich. Hier ist es ruhiger. Drinnen sieht er mich immer so an."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer?"
+      },
+      {
+       "wer": "balduin",
+       "text": "Na, der Druckmesser."
+      }
+     ],
+     "wenn": [
+      "bericht"
+     ]
+    },
+    {
+     "id": "balduin_herr5",
+     "frage": "Herr Schmidt ist nicht geschmolzen.",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Nicht? Gott sei Dank! Dann hat er sich nur ausgezogen!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "balduin",
+     "text": "Der Schneemann weiß es auch nicht. Ich habe ihn schon gefragt."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_paket"
+   ],
+   "id": "balduin#5"
+  },
+  {
+   "person": "valentin",
+   "gruss": [
+    {
+     "wer": "valentin",
+     "text": "Der Bart ist ab. Schade. Er hat Ihnen etwas Ernstes gegeben."
+    }
+   ],
+   "themen": [
+    {
+     "id": "valentin_wusste5",
+     "frage": "Sie wussten, wer Herr Schmidt ist.",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Eine Dame, die beim Riechen die Augen zumacht. Mehr wusste ich nicht. Mehr muss man auch nicht wissen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Da bin ich der Falsche."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_philippa"
+   ],
+   "id": "valentin#3"
+  },
+  {
+   "person": "finchen",
+   "gruss": [
+    {
+     "wer": "finchen",
+     "text": "Herr Schmidt war da! Mitten in der Nacht! Er hatte ganz nasse Augen! Ich glaube, das kommt von den Fallen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "finchen",
+     "text": "Ich klebe gerade! Fragen Sie den Nikolaus links!"
+    }
+   ],
+   "wenn": [
+    "verhoer:v_philippa"
+   ],
+   "id": "finchen#3"
+  },
+  {
+   "person": "rosalie",
+   "gruss": [
+    {
+     "wer": "rosalie",
+     "text": "Ich habe ihn aus dem Kopf gemalt. Den Bart, meine ich. Sehen Sie? So sieht Freundschaft aus, wenn sie sich verkleiden muss."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rosalie",
+     "text": "Das ist eine Frage für jemanden mit Uhr."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_philippa"
+   ],
+   "id": "rosalie#3"
+  },
+  {
+   "person": "florentin",
+   "gruss": [
+    {
+     "wer": "florentin",
+     "text": "Man hört Gelächter aus dem Kontor. Aus dem Kontor! Ich habe erst gedacht, es sind die Rohre."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "florentin",
+     "text": "Eine ehrliche Antwort habe ich nicht. Eine schöne hätte ich."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_philippa"
+   ],
+   "id": "florentin#3"
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er sitzt wieder auf der Bank. Die Schüssel ist leer. Er hat bestimmt nichts davon gegessen."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_fort5",
+     "frage": "Herr Schmidt kommt nicht mehr. Er stellt keine Fallen auf.",
+     "zeilen": [
+      "Kaspar atmet aus. Es ist, als ob ein Ventil aufgeht.",
+      {
+       "wer": "kaspar",
+       "text": "Gut. Das ist gut."
+      }
+     ],
+     "wenn": [
+      "za_keine_fallen"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Muss heizen."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_philippa"
+   ],
+   "id": "kaspar#3"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_philippa",
+   "person": "philippa",
+   "titel": "Zwei Herren Schmidt",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "philippa",
+       "text": "Fangen Sie an. Aber nuscheln Sie bitte nicht in den Bart. Das ist ein Anfängerfehler."
+      }
+     ],
+     "hilfe": "Sie ist die Konkurrenz. Sie isst hier nichts, sagt sie.",
+     "behauptungen": [
+      {
+       "text": "Ich leite eine Fabrik mit achtzig Leuten.",
+       "mehr": [
+        {
+         "wer": "philippa",
+         "text": "Und einem Kessel, der funktioniert. Es ist sehr einsam mit einem Kessel, der funktioniert."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Seine Schokolade rühre ich nicht an. Seit zwanzig Jahren.",
+       "mehr": [
+        {
+         "wer": "philippa",
+         "text": "Zu viel Haselnuss am Schluss. Das weiß man, auch ohne sie gegessen zu haben. Man … hört es."
+        }
+       ],
+       "bruch": [
+        "Du legst fünf Silberpapiere auf den Tisch, eins neben das andere. Sie streckt die Hand aus und rückt das dritte gerade. Sie merkt es zu spät."
+       ],
+       "bricht": [
+        "f_silber"
+       ]
+      },
+      {
+       "text": "Eugenie saß in der Schule neben mir.",
+       "mehr": [
+        {
+         "wer": "philippa",
+         "text": "Dritte Bank am Fenster. Sie hatte schon damals ein Lineal."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "philippa",
+       "text": "Fünf Tafeln. Das ist mein Vorrat für eine ganze Woche. Ich habe sie im Nebel gegessen. Alle. Es war ein sehr langer Nebel."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wie waren sie?"
+      },
+      {
+       "wer": "philippa",
+       "text": "Schreiben Sie das nicht auf. Besser als meine."
+      },
+      {
+       "wer": "philippa",
+       "text": "Schön. Ich nasche. Dafür kommt man in Hamburg nicht ins Gefängnis."
+      }
+     ],
+     "hilfe": "Sie war die ganze Nacht im Warmen, sagt sie.",
+     "behauptungen": [
+      {
+       "text": "Von diesem Fenster aus sieht man das Tor.",
+       "mehr": [
+        {
+         "wer": "philippa",
+         "text": "Es geht um sechs auf. Vorher ist es sehr hoch. Vermute ich."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich friere leicht an den Händen.",
+       "mehr": [
+        {
+         "wer": "philippa",
+         "text": "Darum trage ich Handschuhe. Meistens zwei."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "In den Hof habe ich heute Nacht keinen Fuß gesetzt.",
+       "mehr": [
+        {
+         "wer": "philippa",
+         "text": "Bei diesem Schnee? In diesen Schuhen?"
+        }
+       ],
+       "bruch": [
+        "Du nimmst einen ihrer Schuhe vom Ofen. Der Absatz ist so schmal wie ein Fingerhut. Er passt genau in die Zeichnung in deinem Notizbuch."
+       ],
+       "bricht": [
+        "za_absatz"
+       ]
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "philippa",
+       "text": "Sie haben im Putzschrank ein rotes Haar gefunden. So etwas spricht sich in einem kleinen Haus herum. Da dachte ich: Jetzt durchsuchen sie die Taschen."
+      },
+      {
+       "wer": "philippa",
+       "text": "Ich wollte ihn über das Tor werfen. Es war zu hoch. Und da stand dieser Schneemann und sah so verständnisvoll aus."
+      },
+      "Jetzt sieht sie nicht mehr aus wie eine Fabrikbesitzerin. Sie sieht aus wie jemand vor einem umgekippten Tintenfass."
+     ],
+     "hilfe": "Am Handschuh ist Politur. Am Goldenen Löffel auch.",
+     "behauptungen": [
+      {
+       "text": "Bei uns putzt man das Kupfer mit Zitrone.",
+       "mehr": [
+        {
+         "wer": "philippa",
+         "text": "Es wird nie richtig blank. Ich habe es zwanzig Jahre lang auf das Wetter geschoben."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Eure Politur habe ich nie auch nur angefasst.",
+       "mehr": [
+        {
+         "wer": "philippa",
+         "text": "Was sollte ich auch damit? Ich besitze keinen goldenen Löffel. Nur silberne."
+        }
+       ],
+       "bruch": [
+        "Du hältst ihr den Handschuh hin, mit den zwei Fingern nach oben. Lavendel und Kupferglanz. Sie muss gar nicht daran riechen."
+       ],
+       "bricht": [
+        "za_handschuh"
+       ]
+      },
+      {
+       "text": "Ich wünschte, ich hätte ihm heute Abend zugehört.",
+       "mehr": [
+        {
+         "wer": "philippa",
+         "text": "Er hat mir beim Essen etwas erzählt. Ich habe gesagt: Ja, ja. Er hat gesagt: „Philippa, du hörst nicht zu.“ Das war alles."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "ereignis:e_maeuse"
+   ],
+   "gibt": [
+    "za_dose_abends",
+    "f_stuecke"
+   ],
+   "falsch": [
+    {
+     "wer": "philippa",
+     "text": "Das beweist höchstens, dass Sie gern Dinge herumzeigen."
+    },
+    {
+     "wer": "philippa",
+     "text": "Nein. Und Ihre Augenbraue löst sich."
+    },
+    {
+     "wer": "philippa",
+     "text": "Das war ein Schuss in den Schnee."
+    },
+    {
+     "wer": "philippa",
+     "text": "Nein. Aber ich bewundere, wie Sie mit der Oberlippe sprechen."
+    },
+    {
+     "wer": "philippa",
+     "text": "Es riecht nicht. Suchen Sie etwas, das riecht."
+    },
+    {
+     "wer": "philippa",
+     "text": "Nein. Das hat er mir nicht angetan. Etwas anderes schon."
+    }
+   ],
+   "abbruch": [
+    "Sie zieht die Schuhe an, merkt, dass sie nass sind, und zieht sie wieder aus. Ihr fangt noch einmal an."
+   ],
+   "ende": [
+    {
+     "wer": "philippa",
+     "text": "Am Freitag. Ich habe sie aufgemacht, zwei Finger hineingesteckt und wieder zugemacht. Das ist Spionage, aber eine sehr kleine."
+    },
+    {
+     "wer": "ich",
+     "text": "Und heute?"
+    },
+    {
+     "wer": "philippa",
+     "text": "Heute habe ich nur hingesehen. Kurz vor dem Essen stand sie da, rechts unten. Um zehn ging ich wieder dort vorbei, zum Kakao. Da war nur noch der Kreis."
+    },
+    "Im Nebel stand Valentin drei Schritte daneben. Er hätte zehn leere Dosen klappern hören. Es muss danach gewesen sein, in den zehn Minuten, in denen alle aufgeräumt haben.",
+    {
+     "wer": "philippa",
+     "text": "Darf ich noch etwas sagen? Ich war hier. Die ganzen zwanzig Minuten. Nebenan hat es vierzigmal geklingelt, und bei jedem Klingeln habe ich ein Stück gegessen. Damit man es nicht hört."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_faehrte",
+   "art": "handgriff",
+   "titel": "Wer war im Hof?",
+   "text": [],
+   "hilfen": [
+    "Fang rechts oben bei der Tür vom Probiersaal an. Dort beginnt die breite Spur aus Filz.",
+    "Die schmale Spur mit den Absätzen kommt unten aus dem Salon und geht zuerst zum Tor.",
+    "Wo sich beide treffen, liegt der Absatz auf dem Filz. Erst kam Balduin, dann die Dame, und sie ging zurück in den Salon."
+   ],
+   "geloest": [
+    "Kein Gespenst. Gespenster frieren nicht an den Füßen, und diese hier haben am Schluss getrippelt."
+   ],
+   "gibt": [
+    "za_absatz"
+   ],
+   "szene": {
+    "titel": "Wer war im Hof?",
+    "auftrag": "Geh den Spuren nach, eine nach der anderen. Der Schnee hat sich alles gemerkt.",
+    "handgriff": "faehrte",
+    "boden": "schnee",
+    "hof": "fabrik",
+    "start": "pfoertner",
+    "folge": [
+     "rund",
+     "dame"
+    ],
+    "wo": "salon",
+    "anfang": "Im Licht der Laterne bekommt jeder Abdruck einen kleinen Schatten. Such dir einen aus und geh ihm nach.",
+    "spuren": [
+     {
+      "id": "rund",
+      "art": "filz",
+      "wer": "balduin",
+      "gross": 1.15,
+      "schritt": 2.7,
+      "punkte": "60.5,16.5;53,25;45,30.5;34.5,35.2;22,38;11.5,43.4",
+      "text": "Vom Probiersaal quer durch den Hof zum Pförtnerhaus. Sehr weite Schritte. „Ich bin nicht gerannt“, sagt Balduin. „Ich bin zügig nach Hause gegangen.“",
+      "lupe": "Rund und weich, ohne Absatz. So einen Schuh hört man nicht. Darum singt er wohl."
+     },
+     {
+      "id": "huf",
+      "art": "huf",
+      "muss": 0.0,
+      "gross": 0.9,
+      "punkte": "62.4,17.4;54.6,26.4;46,32.4;35,37.2;23,40;13.6,44",
+      "text": "Neben Balduins Spur läuft noch eine, die ganze Strecke lang. Vier Füße, jeder in zwei Hälften. „Da war etwas hinter mir“, flüstert Balduin. „Es hat getrippelt.“",
+      "lupe": "Ein Reh? In einem Fabrikhof, hinter einem verschlossenen Tor? Du schreibst es auf und malst ein Fragezeichen dahinter."
+     },
+     {
+      "id": "dame",
+      "art": "absatz",
+      "gross": 0.8,
+      "schritt": 2.4,
+      "punkte": "39,43.4;32,40;20,34.4;10,30.6*5;18,27;24,27.4*9;31,33.8;40.2,43.4",
+      "text": "Aus dem Salon zum Tor, vom Tor zum Schneemann und dann schnell wieder in den Salon. Wer so läuft, will etwas loswerden.",
+      "halt": "Hier ist jemand lange von einem Fuß auf den anderen getreten. So steht man, wenn man mit beiden Händen etwas zu tun hat.",
+      "lupe": "Schmal und spitz, mit einem Absatz wie ein Fingerhut. Herrn Himmelreichs Absätze sind breit wie Bauklötze."
+     }
+    ],
+    "gereiht": "Der Absatz steht mitten im Filz. Sie kam also nach ihm. Balduin, das war vor zehn Minuten.",
+    "falsch": "Sieh dir die Stelle an, wo sich beide treffen. Wer oben liegt, kam später.",
+    "frage": "Und wo ist sie jetzt? Zeig auf die Tür.",
+    "da": "Im Salon. Unter der Tür liegt noch ein bisschen Schnee. Er ist noch nicht einmal geschmolzen.",
+    "nein": "Dorthin führt kein einziger Absatz."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_bauch",
+   "art": "handgriff",
+   "titel": "Was hat er gegessen?",
+   "text": [],
+   "hilfen": [
+    "Nimm den Pinsel und zieh ihn über den ganzen Bauch.",
+    "Es sind fünf Dinge. Das größte ist rund und schwarz, das haarigste ist rot."
+   ],
+   "geloest": [
+    "Fünf Dinge liegen im Schnee. Zusammen sehen sie aus wie ein Herr, der sehr schnell weggehen musste."
+   ],
+   "gibt": [
+    "za_schmidt"
+   ],
+   "szene": {
+    "titel": "Was hat er gegessen?",
+    "auftrag": "Feg vorsichtig. Er soll es nicht merken.",
+    "handgriff": "nahaufnahme",
+    "grund": "schnee",
+    "belag": "schnee",
+    "funde": [
+     {
+      "was": "bart",
+      "x": 50,
+      "y": 52,
+      "gross": 1.5,
+      "dreh": -6,
+      "sicht": "pinsel",
+      "id": "bart5",
+      "name": "Ein Bart",
+      "text": "Fuchsrot und aus Rosshaar. An der Oberlippe klebt noch Leim. Er ist innen ganz warm gefüttert, mit Seide."
+     },
+     {
+      "was": "melone",
+      "x": 24,
+      "y": 30,
+      "gross": 1.4,
+      "dreh": -14,
+      "sicht": "pinsel",
+      "id": "hut5",
+      "name": "Eine Melone",
+      "text": "Innen ist Zeitungspapier eingelegt, drei Lagen. Der Kopf, der sonst darin steckt, ist viel kleiner als der Hut."
+     },
+     {
+      "was": "handschuh",
+      "farbe": "e9e2d2",
+      "x": 78,
+      "y": 34,
+      "gross": 1.2,
+      "dreh": 24,
+      "sicht": "pinsel",
+      "id": "hand5",
+      "name": "Ein feiner Handschuh",
+      "text": "Ziegenleder, mit einem Perlmuttknopf. Du riechst daran. Lavendel. Und darunter, an zwei Fingern: Politur für Kupfer."
+     },
+     {
+      "was": "visitenkarte",
+      "x": 76,
+      "y": 74,
+      "gross": 1.2,
+      "dreh": -10,
+      "sicht": "pinsel",
+      "id": "karte5",
+      "name": "Eine Visitenkarte",
+      "text": "„E. Schmidt, Mausefallen. Besuche nur freitags.“ Auf der Rückseite steht eine Einkaufsliste. „Fünf zartbitter. Nichts sagen, nur zeigen.“"
+     },
+     {
+      "was": "silberpapier",
+      "x": 26,
+      "y": 74,
+      "gross": 1.3,
+      "dreh": 12,
+      "sicht": "pinsel",
+      "id": "silber5",
+      "name": "Fünf Silberpapiere",
+      "text": "Glatt gestrichen, gefaltet und ordentlich gestapelt. In jedes ist eine kleine Krone geprägt. Himmelreich, zartbitter. Alle fünf sind leer."
+     }
+    ]
+   },
+   "funde": {
+    "hand5": [
+     "za_handschuh"
+    ],
+    "karte5": [
+     "f_karte"
+    ],
+    "silber5": [
+     "f_silber"
+    ]
+   }
+  },
+  {
+   "id": "r_bart",
+   "art": "handgriff",
+   "titel": "Herr Schmidt zieht sich an",
+   "text": [],
+   "hilfen": [
+    "Der Spiegel ist beschlagen. Wisch ihn erst frei.",
+    "Ohne Leim hält kein Bart. Der Pinsel steckt im Topf.",
+    "Am Schluss noch die Spitzen zwirbeln, nach oben."
+   ],
+   "geloest": [
+    "Balduin hat hinter dir geleuchtet und sich dabei immer kleiner gemacht. Bei den Augenbrauen war er schon nicht mehr zu sehen."
+   ],
+   "gibt": [
+    "m_bart"
+   ],
+   "szene": {
+    "titel": "Herr Schmidt zieht sich an",
+    "auftrag": "Mach es der Reihe nach. Ein schiefer Bart glaubt sich selbst nicht.",
+    "handgriff": "handwerk",
+    "bild": "rasierspiegel",
+    "anfang": "„Ich leuchte“, sagt Balduin. „Hinschauen muss ich ja nicht.“",
+    "schritte": [
+     {
+      "id": "wischen",
+      "teil": "glas",
+      "art": "wischen",
+      "text": "Den Spiegel frei wischen",
+      "gut": "„Da ist jemand!“, sagt Balduin. „Ach so. Das sind Sie.“"
+     },
+     {
+      "id": "leim",
+      "teil": "pinsel",
+      "art": "tragen",
+      "text": "Leim auf die Oberlippe streichen",
+      "gut": "Er ist kalt und kitzelt. Man darf jetzt auf keinen Fall niesen.",
+      "frueh": "„Erst wischen. Sonst kleben Sie ihn dem Falschen an.“"
+     },
+     {
+      "id": "bart",
+      "teil": "bart",
+      "art": "tragen",
+      "text": "Den Bart ansetzen",
+      "gut": "Er hängt links ein bisschen. „Er sieht müde aus“, sagt Balduin. „Kein Wunder. Er war ja geschmolzen.“",
+      "frueh": "„Der fällt so ab. Da muss erst Leim hin.“"
+     },
+     {
+      "id": "fest",
+      "teil": "fest",
+      "art": "druecken",
+      "sek": 1.5,
+      "text": "Fest andrücken und langsam zählen",
+      "gut": "Er hält. Du kannst sprechen, aber alles klingt jetzt wie durch ein Kissen."
+     },
+     {
+      "id": "brauen",
+      "teil": "braue1,braue2",
+      "art": "tragen",
+      "text": "Die beiden Augenbrauen ankleben",
+      "gut": "Jetzt siehst du streng aus. Und ein kleines bisschen überrascht."
+     },
+     {
+      "id": "hut",
+      "teil": "hut",
+      "art": "tragen",
+      "text": "Die Melone aufsetzen",
+      "gut": "Sie passt. Das Zeitungspapier hast du drin gelassen, es wärmt die Ohren.",
+      "frueh": "„Der Hut kommt zuletzt. Ein Herr setzt sich nie einen Hut auf ein halbes Gesicht.“"
+     },
+     {
+      "id": "zwirbeln",
+      "teil": "zwirbel",
+      "art": "ziehen",
+      "text": "Die Spitze nach oben zwirbeln",
+      "gut": "„Guten Abend, Herr Schmidt“, sagt Balduin von irgendwo unter dem Bett."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "los",
+      "text": "„Nicht loslassen! Er rutscht Ihnen in den Kragen!“"
+     },
+     {
+      "id": "laterne",
+      "text": "„Die Laterne brauche ich. Die ist heute alles, was ich habe.“"
+     },
+     {
+      "id": "seife",
+      "text": "„Die Seife ist für danach. Man bekommt ihn sonst drei Tage nicht ab.“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_freitag",
+   "art": "handgriff",
+   "titel": "Ein Freitag ohne Worte",
+   "text": [],
+   "hilfen": [
+    "Zu jeder Geste muss die Karte passen, nicht nur zu einer.",
+    "Hereinkommen: Er klopft, und er zählt dabei.",
+    "Er riecht daran, er isst, und dann schaut er verliebt. Eine Rose kann man nicht essen."
+   ],
+   "geloest": [
+    "Jetzt weißt du, wie ein Freitag geht. Man klopft dreimal, man bringt etwas Süßes, man bekommt eine Quittung, und wenn man Angst hat, streicht man sich den Bart glatt."
+   ],
+   "szene": {
+    "titel": "Ein Freitag ohne Worte",
+    "auftrag": "Balduin hat genickt und darf nichts sagen. Schau ihm auf die Hände.",
+    "handgriff": "pantomime",
+    "wer": "balduin",
+    "anfang": "Er stellt sich vor dich hin, zieht die Handschuhe zurecht und wird Herr Schmidt. Man erkennt ihn sofort.",
+    "runden": [
+     {
+      "id": "klopf",
+      "gesten": "klopfen,ohr,zaehlen",
+      "klang": "klopfen1:0.7",
+      "text": "Zuerst steht er vor der Tür vom Kontor. Wie kommt er hinein?",
+      "gut": "Dreimal klopfen. Balduin hält drei Finger hoch und legt sich dann einen davon auf den Mund. Es ist geheim."
+     },
+     {
+      "id": "nougat",
+      "gesten": "essen,schnuppern,verliebt",
+      "text": "Drinnen stellt er etwas auf den Tisch. Was ist es?",
+      "gut": "Nougat! Balduin leckt sich noch einmal die Finger ab, obwohl gar nichts daran ist."
+     },
+     {
+      "id": "quittung",
+      "gesten": "schreiben,lesen,zaehlen",
+      "text": "Und was bekommt er dafür?",
+      "gut": "Eine Quittung. Balduin unterschreibt in der Luft, ganz gerade und mit einem sehr geraden Punkt."
+     },
+     {
+      "id": "bart",
+      "gesten": "kaemmen,blick,wickeln",
+      "text": "Dann hört er Schritte im Flur und erschrickt. Was tut er?",
+      "gut": "Er streicht sich den Bart glatt. Balduin hat keinen so großen, also streicht er sich den Schal glatt."
+     }
+    ],
+    "karten": [
+     {
+      "id": "klopf",
+      "was": "klinke",
+      "passt": "klopfen,ohr,zaehlen",
+      "name": "Dreimal klopfen"
+     },
+     {
+      "id": "nougat",
+      "was": "praline",
+      "passt": "essen,schnuppern,verliebt",
+      "name": "Nougat"
+     },
+     {
+      "id": "quittung",
+      "was": "quittung",
+      "passt": "schreiben,lesen,zaehlen",
+      "name": "Eine Quittung"
+     },
+     {
+      "id": "bart",
+      "was": "bart",
+      "passt": "kaemmen,blick,wickeln",
+      "name": "Den Bart"
+     },
+     {
+      "id": "rose",
+      "was": "rose",
+      "name": "Eine Rose",
+      "falsch": "Er wird rot bis unter die Mütze. So einer ist Herr Schmidt nicht. Oder doch? Nein."
+     },
+     {
+      "id": "brot",
+      "was": "stulle",
+      "name": "Ein Käsebrot",
+      "falsch": "Er sieht dich mitleidig an. In einer Schokoladenfabrik?"
+     },
+     {
+      "id": "geld",
+      "was": "geldschein",
+      "name": "Geld",
+      "falsch": "Er lacht ohne Ton. Fräulein Himmelreich und Geld hergeben? Er muss sich setzen."
+     },
+     {
+      "id": "schal",
+      "was": "schal",
+      "name": "Einen Schal",
+      "falsch": "Das ist sein eigener. Er fragt mit den Augen, ob du ihn brauchst."
+     }
+    ],
+    "falsch": [
+     "Er schüttelt den Kopf so lange, bis die Mütze schief sitzt. Dann fängt er noch einmal an.",
+     "Fast. Oder gar nicht. Er wackelt mit der Hand."
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tuer",
+   "art": "handgriff",
+   "titel": "Zwei Stühle rücken",
+   "text": [],
+   "hilfen": [
+    "Lass die Finger von dem Knopf. Er will nur nett sein.",
+    "Es geschieht von allein, wenn niemand es eilig hat."
+   ],
+   "geloest": [
+    "Es klopft dreimal. Es klopft auf beiden Seiten, im selben Augenblick."
+   ],
+   "szene": {
+    "titel": "Zwei Stühle rücken",
+    "auftrag": "Nicht helfen. Nicht einmal ein bisschen.",
+    "handgriff": "stille",
+    "bild": "trennwand",
+    "leute": [
+     "eugenie",
+     "philippa"
+    ],
+    "momente": [
+     {
+      "text": "Eugenie schreibt eine Zahl auf. Nebenan klirrt eine Tasse.",
+      "knopf": "Dich räuspern"
+     },
+     {
+      "text": "Zwei Stühle rücken, im selben Augenblick. Beide bleiben sofort stehen.",
+      "knopf": "„Nur zu“ sagen",
+      "klang": "klopfen2"
+     },
+     {
+      "text": "Vier Schuhe, sehr leise. Zwei davon sind nass.",
+      "knopf": "Auf die Tür zeigen"
+     },
+     {
+      "text": "Zwei Hände wollen klopfen. Beide überlegen es sich.",
+      "knopf": "Selbst anklopfen"
+     },
+     {
+      "text": "Zwei Ohren an einer Tür. Dazwischen sind zwei Zentimeter Holz und vierzig Jahre.",
+      "knopf": "Alles erklären"
+     }
+    ],
+    "schreck": "Beide fahren zurück und tun, als hätten sie nur gelüftet. Lass ihnen Zeit."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_mausefrass",
+   "art": "handgriff",
+   "titel": "Die Spalte, in der keiner nachsieht",
+   "text": [],
+   "hilfen": [
+    "Das Papier liegt unter dem dicken Buch in der Mitte.",
+    "Unter dem anderen Buch liegt ein Deckel aus Pappe. Den hat sie auch versteckt."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Die Spalte, in der keiner nachsieht",
+    "auftrag": "Schieb die Bücher beiseite. Sie hat gründlich aufgeräumt.",
+    "handgriff": "nahaufnahme",
+    "grund": "schreibtisch",
+    "funde": [
+     {
+      "was": "halbblatt",
+      "x": 46,
+      "y": 52,
+      "gross": 1.3,
+      "dreh": -7,
+      "id": "brief5",
+      "name": "Ein halber Brief an den Notar",
+      "text": "„Leider hat meine Schwester keinen Anteil“, steht darauf, in brauner Tinte und bergauf. Dann kommt der Riss."
+     },
+     {
+      "was": "schachteldeckel",
+      "x": 74,
+      "y": 38,
+      "gross": 1.2,
+      "dreh": 9,
+      "id": "deckel5",
+      "name": "Ein Schachteldeckel",
+      "text": "„Himmelreich und Sohn.“ Der „Sohn“ ist durchgestrichen, mit dem Lineal. Darüber steht „Schwester“, siebenmal, und jedes Mal ein bisschen größer."
+     },
+     {
+      "was": "kruemel",
+      "x": 22,
+      "y": 34,
+      "gross": 1,
+      "noetig": false,
+      "id": "kruemel5",
+      "name": "Ein Beweisstück",
+      "text": "Nougat. Daneben steht in winziger Schrift: „Verlust: ein Krümel.“"
+     }
+    ],
+    "dinge": [
+     {
+      "was": "buch",
+      "x": 46,
+      "y": 50,
+      "gross": 2.2,
+      "dreh": 4,
+      "lose": true,
+      "ueber": "brief5"
+     },
+     {
+      "was": "buch",
+      "x": 73,
+      "y": 38,
+      "gross": 1.9,
+      "dreh": -12,
+      "lose": true,
+      "ueber": "deckel5"
+     },
+     {
+      "was": "lineal",
+      "x": 30,
+      "y": 76,
+      "gross": 1.4,
+      "dreh": 2,
+      "lose": true
+     },
+     {
+      "was": "bleistift",
+      "x": 62,
+      "y": 78,
+      "gross": 1.1,
+      "dreh": 8,
+      "lose": true
+     },
+     {
+      "was": "brille",
+      "x": 86,
+      "y": 70,
+      "gross": 1.1,
+      "dreh": -14,
+      "lose": true
+     }
+    ]
+   },
+   "funde": {
+    "brief5": [
+     "za_halb_eugenie"
+    ]
+   }
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_stuecke",
+    "f_echo"
+   ],
+   "zeilen": [
+    "Es war kein Echo. Es waren zwei. Bei jedem Klingeln hat auf jeder Seite der Wand jemand gekaut und sich dabei für allein gehalten. Vierzigmal hat jede die andere gehört. Ein besseres Alibi gibt es nicht. Und ein traurigeres auch nicht."
+   ],
+   "gibt": [
+    "za_vierzig"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_runde",
+   "text": "Balduin traut sich nicht allein hinaus. Geh die Runde um zwei mit.",
+   "hilfen": [
+    "Sprich mit Balduin. Er steht direkt neben dir im Pförtnerhaus.",
+    "Die erste Station ist das Fabriktor, ganz links im Hof.",
+    "Die zweite Station ist der Christbaum in der Mitte vom Hof."
+   ],
+   "fertig": [
+    "ereignis:e_schritte"
+   ]
+  },
+  {
+   "id": "z_spur",
+   "text": "Da sind Schritte im Schnee. Lies sie, solange sie frisch sind.",
+   "hilfen": [
+    "Bück dich bei Balduin im Hof. Die Abdrücke liegen gleich neben ihm.",
+    "Geh jeder Spur mit der Laterne nach. Wo sich zwei kreuzen, liegt die jüngere oben."
+   ],
+   "wenn": [
+    "ereignis:e_schritte"
+   ],
+   "fertig": [
+    "raetsel:r_faehrte"
+   ]
+  },
+  {
+   "id": "z_bauch",
+   "text": "Der Schneemann ist heute Nacht dicker geworden.",
+   "hilfen": [
+    "Frag Balduin nach dem Schneemann. Er kennt ihn besser als jeder andere.",
+    "Dort ist die Dame lange stehen geblieben. Sieh dir seinen Bauch an.",
+    "Nimm den Pinsel und fege den Schnee zur Seite. Es liegt mehr darunter als nur ein Ding."
+   ],
+   "wenn": [
+    "raetsel:r_faehrte"
+   ],
+   "fertig": [
+    "raetsel:r_bauch"
+   ]
+  },
+  {
+   "id": "z_fragen",
+   "text": "Wer ist Herr Schmidt? Frag Eugenie, Philippa und Valentin.",
+   "hilfen": [
+    "Eugenie sitzt im Kontor, Philippa gleich nebenan im Salon.",
+    "Valentin steht im Marmorsaal. Durch seinen Saal läuft Herr Schmidt jeden Freitag."
+   ],
+   "wenn": [
+    "raetsel:r_bauch"
+   ],
+   "fertig": [
+    "ereignis:e_schweigen"
+   ]
+  },
+  {
+   "id": "z_bart",
+   "text": "Keiner sagt, wer Herr Schmidt ist. Dann sei es selbst.",
+   "hilfen": [
+    "Dazu brauchst du einen Spiegel. Frag Balduin im Pförtnerhaus.",
+    "Der Rasierspiegel hängt unten beim Feldbett.",
+    "Erst den Spiegel frei wischen, dann Leim auf die Lippe, dann der Bart."
+   ],
+   "wenn": [
+    "ereignis:e_schweigen"
+   ],
+   "fertig": [
+    "raetsel:r_bart"
+   ]
+  },
+  {
+   "id": "z_freitag",
+   "text": "Balduin hat versprochen, kein Wort zu sagen. Von Zeigen war nicht die Rede.",
+   "hilfen": [
+    "Bleib am Spiegel und lass dir vormachen, was Herr Schmidt freitags tut."
+   ],
+   "wenn": [
+    "raetsel:r_bart"
+   ],
+   "fertig": [
+    "raetsel:r_freitag"
+   ]
+  },
+  {
+   "id": "z_kontor",
+   "text": "Geh als Herr Schmidt ins Kontor. Und klopf richtig an.",
+   "hilfen": [
+    "Die Tür zum Kontor ist unten im Hof, gleich rechts neben dem Pförtnerhaus.",
+    "Klopf dreimal, wie Balduin es gezeigt hat."
+   ],
+   "wenn": [
+    "raetsel:r_freitag"
+   ],
+   "fertig": [
+    "ereignis:e_maeuse"
+   ]
+  },
+  {
+   "id": "z_philippa",
+   "text": "Wer hat damals das Tintenfass umgeworfen? Stell Herrn Schmidt zur Rede.",
+   "hilfen": [
+    "Feine Handschuhe, schmale Absätze, Nougat aus der besten Fabrik der Konkurrenz. So jemand sitzt im Salon.",
+    "Sprich Philippa an und wähle „Zur Rede stellen“.",
+    "Silberpapier, Absätze im Schnee, ein Handschuh, der riecht. Für jede Runde hast du etwas."
+   ],
+   "wenn": [
+    "ereignis:e_maeuse"
+   ],
+   "fertig": [
+    "verhoer:v_philippa"
+   ]
+  },
+  {
+   "id": "z_wand",
+   "text": "Philippa hat im Nebel gezählt. Hat nebenan auch jemand gezählt?",
+   "hilfen": [
+    "Frag Eugenie, was sie beim Rechnen getan hat.",
+    "Leg im Notizbuch beides zusammen: ein Stück bei jedem Klingeln und das Echo hinter der Wand."
+   ],
+   "wenn": [
+    "verhoer:v_philippa"
+   ],
+   "fertig": [
+    "za_vierzig"
+   ]
+  },
+  {
+   "id": "z_tuer",
+   "text": "Zwischen Kontor und Salon ist eine Tür. Stell dich daneben, und tu gar nichts.",
+   "hilfen": [
+    "Es ist die Verbindungstür unten zwischen den beiden Zimmern.",
+    "Drück auf keinen Knopf, auch wenn er noch so freundlich fragt."
+   ],
+   "wenn": [
+    "za_vierzig"
+   ],
+   "fertig": [
+    "ereignis:e_tuer"
+   ]
+  },
+  {
+   "id": "z_halb",
+   "text": "Eugenie hat ihren Wunsch auch durchgestrichen. Frag sie, warum.",
+   "hilfen": [
+    "Frag Eugenie nach dem Januar.",
+    "Sie hebt schlimme Dinge dort auf, wo keiner nachsieht. Es ist die Spalte mit den Mäusen."
+   ],
+   "wenn": [
+    "ereignis:e_tuer"
+   ],
+   "fertig": [
+    "ereignis:e_anteil"
+   ]
+  },
+  {
+   "id": "z_paket",
+   "text": "Auf dem Packtisch liegt etwas für nächsten Freitag.",
+   "hilfen": [
+    "Der Packtisch steht oben rechts, hinter dem Kühlraum.",
+    "Bring das Päckchen Philippa. Sie sitzt jetzt im Kontor."
+   ],
+   "wenn": [
+    "ereignis:e_anteil"
+   ],
+   "fertig": [
+    "ereignis:e_paket"
+   ]
+  },
+  {
+   "id": "z_papier",
+   "text": "Das vierte Pralinenpapier. Es stehen bald mehr Namen darauf als draußen.",
+   "hilfen": [
+    "Tippe oben auf „Bericht“. Es geht um Herrn Schmidt, um vierzig Stück Süßes und um eine Dose."
+   ],
+   "wenn": [
+    "ereignis:e_paket"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_schal",
+   "text": "Balduin sitzt noch im Hof. Bring ihn nach Hause.",
+   "hilfen": [
+    "Sprich mit Balduin. Er steht neben dem Schneemann.",
+    "Im Pförtnerhaus ist etwas zugedeckt, das man sonst nie zudeckt."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "fertig": [
+    "ereignis:e_schal"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "schneemann",
+   "zeilen": [
+    "Ein Schneemann mit Zylinder und einer Nase aus Marzipan. Er sieht aus, als hätte er etwas gegessen, das ihm nicht bekommt."
+   ]
+  },
+  {
+   "id": "pfoertnerbett",
+   "zeilen": [
+    "Balduins Feldbett. Auf die Decke hat jemand Sterne genäht, damit es darunter nicht so dunkel ist."
+   ]
+  },
+  {
+   "id": "schluesselbrett",
+   "zeilen": [
+    "Zwölf Haken, zwölf Schlüssel. Unter dem letzten steht: „Für nirgends. Aber er ist schön.“"
+   ]
+  },
+  {
+   "id": "pfoertnerofen",
+   "zeilen": [
+    "Auf dem Ofen liegen zwei Paar Filzschuhe zum Wärmen. Eins davon ist sehr klein. „Für die Laternen“, sagt Balduin. „Die haben auch kalte Füße.“"
+   ]
+  },
+  {
+   "id": "lieferschlitten",
+   "zeilen": [
+    "Der Schlitten ist für morgen beladen. Auf dem obersten Paket sitzt ein Handschuh aus Schnee und hält die Adresse fest."
+   ]
+  },
+  {
+   "id": "salonspiegel",
+   "zeilen": [
+    "Ein Ankleidespiegel. In Kopfhöhe klebt ein winziger Tropfen Leim am Glas. Hier hat sich schon öfter jemand verwandelt."
+   ]
+  },
+  {
+   "id": "kontortresor",
+   "zeilen": [
+    "Der Tresor steht einen Spalt offen. Darin liegen zwölf Mark, eine Milchzahnschachtel und ein Zettel: „Nicht versichert. F.“"
+   ]
+  },
+  {
+   "id": "handkarren",
+   "zeilen": [
+    "Vierzehn Pakete für das Waisenhaus. Auf der Rechnung steht: „Bezahlt mit einem Lied.“ Eugenie hat es abgehakt."
+   ]
+  },
+  {
+   "id": "paketwaage",
+   "zeilen": [
+    "Die Waage zeigt immer ein halbes Pfund zu wenig an. Daneben hängt ein Schild: „Nicht reparieren. Der Kunde soll sich freuen.“"
+   ]
+  },
+  {
+   "id": "salonofen",
+   "zeilen": [
+    "Grüne Kacheln, auf jeder ein Vogel. Vor der Klappe liegt ein Häufchen geschmolzener Schnee in der Form von zwei Schuhen."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_los",
+   "zeilen": [
+    {
+     "wer": "balduin",
+     "text": "Es gibt zwei Aufgaben. Einer trägt das Licht. Einer singt. Allein muss ich immer beides machen, und dann wackelt entweder die Laterne oder die Melodie."
+    }
+   ],
+   "wenn": [
+    "thema:balduin_runde"
+   ],
+   "titel": "Zwei Leute, eine Laterne",
+   "wahl": {
+    "frage": "Wer macht was?",
+    "optionen": [
+     {
+      "id": "licht",
+      "text": "Ich trage das Licht. Sie singen.",
+      "zeilen": [
+       "Er gibt sie dir mit beiden Händen, wie man jemandem ein Baby gibt. Dann holt er tief Luft.",
+       {
+        "wer": "balduin",
+        "text": "„Der Mond steht tief, die Nacht ist lang, und Geister hassen den Gesang!“"
+       }
+      ],
+      "gibt": [
+       "g_zart_runde_licht"
+      ]
+     },
+     {
+      "id": "lied",
+      "text": "Sie tragen das Licht. Ich singe.",
+      "zeilen": [
+       "Du singst. Nach drei Tönen bleibt er stehen und hört ergriffen zu. Nach sechs Tönen sagt er etwas.",
+       {
+        "wer": "balduin",
+        "text": "Sehr schön. Damit halten Sie nicht nur die Geister fern."
+       }
+      ],
+      "gibt": [
+       "g_zart_runde_lied"
+      ]
+     },
+     {
+      "id": "still",
+      "text": "Keiner singt. Wir hören einfach einmal zu.",
+      "zeilen": [
+       "Er sieht dich an, als hättest du vorgeschlagen, barfuß zu gehen. Dann nickt er sehr tapfer.",
+       "Ihr hört den Schnee. Ihr hört das Räderwerk im Tor. Und dann hört ihr noch etwas, ganz weit hinten. Es klingt wie vier kleine Löffel auf Stein. Dann ist es fort.",
+       {
+        "wer": "balduin",
+        "text": "Genau deshalb singe ich."
+       }
+      ],
+      "gibt": [
+       "g_zart_runde_still"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "balduin": [
+     4.5,
+     21.5
+    ]
+   }
+  },
+  {
+   "id": "e_tor5",
+   "zeilen": [
+    {
+     "wer": "balduin",
+     "text": "Zweimal klopfen heißt „Alles gut“. Das hören die da draußen gern."
+    },
+    "Er klopft zweimal. Von draußen klopft es dreimal zurück. Das heißt „Uns ist kalt“."
+   ],
+   "wenn": [
+    "griff:tor5.schluessel"
+   ],
+   "titel": "Erste Station",
+   "personen": {
+    "balduin": [
+     14.5,
+     20.5
+    ]
+   }
+  },
+  {
+   "id": "e_schritte",
+   "zeilen": [
+    {
+     "wer": "balduin",
+     "text": "Da!"
+    },
+    "Er zeigt mit dem Kinn, weil seine Hände die Uhr festhalten.",
+    {
+     "wer": "balduin",
+     "text": "Schritte. Mit Absatz. Es gibt in diesem Haus nur einen Mann, der Absätze trägt. Und der liegt im Gießsaal unter einem Spitzentuch."
+    },
+    {
+     "wer": "ich",
+     "text": "Herr Himmelreich?"
+    },
+    {
+     "wer": "balduin",
+     "text": "Er geht um. Er sieht nach, ob ich meine Runde mache. Und ich bin sieben Minuten zu spät!"
+    }
+   ],
+   "wenn": [
+    "griff:baum5.schluessel"
+   ],
+   "titel": "Er geht um",
+   "personen": {
+    "balduin": [
+     13.5,
+     20.5
+    ]
+   }
+  },
+  {
+   "id": "e_geschmolzen",
+   "zeilen": [
+    "Balduin sieht den Bart. Er sieht den Hut. Dann nimmt er die Mütze ab.",
+    {
+     "wer": "balduin",
+     "text": "Herr Schmidt ist geschmolzen."
+    },
+    {
+     "wer": "ich",
+     "text": "Balduin."
+    },
+    {
+     "wer": "balduin",
+     "text": "Jeden Freitag habe ich ihm das Tor aufgemacht! Er hat immer genickt. Und ich habe noch gedacht: Der Mann ist aber blass."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_bauch"
+   ],
+   "titel": "Ein trauriger Fund",
+   "personen": {
+    "balduin": [
+     4.5,
+     26.5
+    ]
+   }
+  },
+  {
+   "id": "e_schweigen",
+   "zeilen": [
+    "Eugenie verhandelt. Philippa hat noch nie von ihm gehört. Valentin wüsste es nicht, wenn er es wüsste. So viel Schweigen hast du selten auf einem Haufen gesehen, und alle haben dabei ihre Schuhe angesehen.",
+    "Du drehst den Bart in der Hand. Er ist weich. Er riecht nach Vanille.",
+    "Wenn einem niemand sagt, wer Herr Schmidt ist, dann muss Herr Schmidt eben noch einmal vorbeikommen."
+   ],
+   "wenn": [
+    "thema:eugenie_schmidt5b",
+    "thema:philippa_schmidt5c",
+    "thema:valentin_schmidt5d"
+   ],
+   "titel": "Dreimal nichts"
+  },
+  {
+   "id": "e_kontor",
+   "zeilen": [
+    {
+     "wer": "eugenie",
+     "text": "Es ist Sonntag. Sie kommen freitags."
+    },
+    "Sie sieht nicht auf. Aber sie schiebt den linken Stuhl zurecht, den für Besucher. Darauf liegt ein Kissen. Bei dir lag da keins.",
+    {
+     "wer": "eugenie",
+     "text": "Setz dich. Du musst ja ganz durchgefroren sein."
+    }
+   ],
+   "wenn": [
+    "griff:klopf5.dreimal"
+   ],
+   "titel": "Ein Freitag am Sonntag",
+   "wahl": {
+    "frage": "Was tut Herr Schmidt?",
+    "optionen": [
+     {
+      "id": "bart",
+      "text": "Den Bart glatt streichen",
+      "zeilen": [
+       {
+        "wer": "eugenie",
+        "text": "Hier ist niemand. Du musst dir keine Sorgen um den Bart machen. Es kommt keiner mehr, der über uns lacht."
+       },
+       "Ihre Stimme geht am Ende vom Satz ein kleines bisschen auseinander. Sie räuspert sich, bis sie wieder gerade ist."
+      ]
+     },
+     {
+      "id": "maeuse",
+      "text": "„Hrrm. Was machen die Mäuse?“",
+      "zeilen": [
+       {
+        "wer": "eugenie",
+        "text": "Sie haben heute vierzig Stück gefressen. Sie schämen sich. Es waren keine leichten Rechnungen."
+       }
+      ]
+     },
+     {
+      "id": "schublade",
+      "text": "Auf die Schublade zeigen",
+      "zeilen": [
+       {
+        "wer": "eugenie",
+        "text": "Ja, es ist noch etwas da. Bei dem Wetter bekommt man ja nichts Vernünftiges nach Hause geliefert."
+       },
+       "Bei dem Wort „nach Hause“ hält sie kurz inne. Dann zieht sie die Schublade auf."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_maeuse",
+   "zeilen": [
+    "In der Schublade liegt ein Pfund Nougat. Auf dem Papier steht „Schokolade Prinz“, sehr klein und sehr gerade durchgestrichen.",
+    "Dann sieht Eugenie Himmelreich endlich auf. Sie sieht dir ins Gesicht. Der Bleistift bleibt in der Luft stehen.",
+    {
+     "wer": "eugenie",
+     "text": "Das ist nicht Ihr Bart."
+    },
+    {
+     "wer": "ich",
+     "text": "Nein. Ich habe ihn im Schneemann gefunden."
+    },
+    {
+     "wer": "eugenie",
+     "text": "Dann haben Sie jetzt alles gehört. Drei Pfund im Monat. Ich buche sie als Mäusefraß. Es gibt in diesem Haus keine Mäuse. Die Maus bin ich."
+    },
+    {
+     "wer": "ich",
+     "text": "Und wer bringt den Nougat?"
+    },
+    {
+     "wer": "eugenie",
+     "text": "Das erfahren Sie nicht von mir. Ich verrate sie nicht. Ich habe sie auch damals nicht verraten, als das Tintenfass umfiel."
+    },
+    "Es wird still. Sie hört ihren eigenen Satz noch einmal. Dann nimmt sie das Lineal und legt es ganz gerade vor sich hin.",
+    {
+     "wer": "eugenie",
+     "text": "Ich habe Tintenfass gesagt, nicht wahr?"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_kontor"
+   ],
+   "gibt": [
+    "za_maeuse"
+   ],
+   "titel": "Die Maus"
+  },
+  {
+   "id": "e_ab",
+   "zeilen": [
+    {
+     "wer": "philippa",
+     "text": "Halten Sie still. Man muss ihn von unten lösen. Sonst nimmt er die Lippe mit."
+    },
+    "Sie macht es sehr vorsichtig, mit zwei Fingern, wie jemand, der das oft vor einem kleinen Spiegel getan hat. Dann legt sie den Bart auf ihre Knie und streicht ihn glatt.",
+    {
+     "wer": "philippa",
+     "text": "Als Prinz kann ich hier nicht hereinkommen. Die Konkurrenz kommt nicht zum Plaudern. Ein Herr mit Mausefallen darf das."
+    },
+    {
+     "wer": "ich",
+     "text": "Vier Jahre lang?"
+    },
+    {
+     "wer": "philippa",
+     "text": "Jeden Freitag eine Viertelstunde. Wir reden nie darüber, wer ich bin. Es ist die schönste Viertelstunde der Woche."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_philippa"
+   ],
+   "titel": "Der Bart kommt ab"
+  },
+  {
+   "id": "e_tuer",
+   "zeilen": [
+    "Die Tür steht offen. Eine hält ein Stück Nougat in der Hand. Die andere hält ein Stück Zartbitter in der Hand. Keine weiß, wohin damit.",
+    {
+     "wer": "philippa",
+     "text": "Du hast gekaut."
+    },
+    {
+     "wer": "eugenie",
+     "text": "Du auch."
+    },
+    {
+     "wer": "philippa",
+     "text": "Vierzigmal."
+    },
+    {
+     "wer": "eugenie",
+     "text": "Du hast gezählt?"
+    },
+    {
+     "wer": "philippa",
+     "text": "Ich zähle alles, was mich nichts angeht."
+    },
+    "Eugenie Himmelreich macht ein Geräusch, das du von ihr noch nicht kennst. Es dauert einen Augenblick, bis du es erkennst. Sie kichert.",
+    {
+     "wer": "eugenie",
+     "text": "Komm herein, Philippa. Es zieht."
+    },
+    "Es ist das erste Mal seit vier Jahren, dass sie den Namen sagt."
+   ],
+   "wenn": [
+    "raetsel:r_tuer"
+   ],
+   "titel": "Kein Echo",
+   "personen": {
+    "philippa": [
+     9.5,
+     24.5
+    ],
+    "eugenie": [
+     10.5,
+     24.5
+    ]
+   }
+  },
+  {
+   "id": "e_anteil",
+   "zeilen": [
+    {
+     "wer": "eugenie",
+     "text": "Vierzig Jahre habe ich gerechnet. Jede Bohne. Und dann liegt das auf meinem Löschblatt."
+    },
+    {
+     "wer": "ich",
+     "text": "War er kurz vorher da?"
+    },
+    {
+     "wer": "eugenie",
+     "text": "Ja. Er kam herein und fragte, wie der Nougat schmeckt. Ich sagte: Welcher Nougat? Da hat er einfach gewartet. Er konnte sehr gut warten."
+    },
+    {
+     "wer": "ich",
+     "text": "Und was haben Sie gesagt?"
+    },
+    "Sie sieht Philippa nicht an.",
+    {
+     "wer": "eugenie",
+     "text": "Ich habe gesagt: Er schmeckt, als hätte jemand den ganzen Nachmittag Zeit für einen."
+    },
+    {
+     "wer": "philippa",
+     "text": "Das muss auf die Packung."
+    },
+    "Dann putzt sie sich die Nase, sehr lange, mit Herrn Schmidts Taschentuch.",
+    {
+     "wer": "philippa",
+     "text": "Er hat es gewusst. Die ganze Zeit. Im Laden lag freitags immer schon etwas für mich bereit. Die Verkäuferin sagte: Zufall. Vier Jahre lang."
+    }
+   ],
+   "wenn": [
+    "za_halb_eugenie"
+   ],
+   "titel": "Wie schmeckt der Nougat?"
+  },
+  {
+   "id": "e_paket",
+   "zeilen": [
+    {
+     "wer": "philippa",
+     "text": "Lesen Sie es mir vor. Ich habe meine Brille … ich habe gerade etwas im Auge."
+    }
+   ],
+   "wenn": [
+    "thema:philippa_paket5b"
+   ],
+   "titel": "Eine Tafel für zwei",
+   "wahl": {
+    "frage": "Was liest du?",
+    "optionen": [
+     {
+      "id": "genau",
+      "text": "Genau das, was dasteht",
+      "zeilen": [
+       "„Für den netten Herrn mit den Damenschuhen.“",
+       "Philippa sieht auf ihre Füße. Dann sieht sie Eugenie an.",
+       {
+        "wer": "philippa",
+        "text": "Der Bart war aus Paris. Der Hut war aus London. Und an die Schuhe habe ich nicht gedacht."
+       }
+      ],
+      "gibt": [
+       "g_zart_schuhe_genau"
+      ]
+     },
+     {
+      "id": "kurz",
+      "text": "„Für Philippa“",
+      "zeilen": [
+       "Sie nickt. Dann nimmt sie dir den Zettel aus der Hand und liest ihn selbst, denn sie ist nicht von gestern.",
+       {
+        "wer": "philippa",
+        "text": "Danke. Aber das hier ist schöner."
+       }
+      ],
+      "gibt": [
+       "g_zart_schuhe_kurz"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_tafel5",
+   "zeilen": [
+    "Sie macht die Schleife nicht ab. Sie schiebt das Papier nur zur Seite. Dann bricht sie die Tafel in der Mitte durch, und jede hat danach ein ganzes Stück.",
+    "Eugenie beißt hinein. Sie kaut leise. Aus dem Salon kommt kein Echo mehr."
+   ],
+   "wenn": [
+    "ereignis:e_paket"
+   ],
+   "titel": "In der Mitte",
+   "personen": {
+    "balduin": [
+     13.5,
+     20.5
+    ]
+   }
+  },
+  {
+   "id": "e_heim5",
+   "zeilen": [
+    "Ihr geht zusammen über den Hof. Hinter euch trippelt etwas. Balduin singt lauter. Du drehst dich um. Es ist nichts zu sehen außer Schnee und einem Christbaum, dem schon wieder ein Zuckerstern fehlt."
+   ],
+   "wenn": [
+    "thema:balduin_heim5"
+   ],
+   "titel": "Nach Hause",
+   "personen": {
+    "balduin": [
+     4.5,
+     24.5
+    ]
+   }
+  },
+  {
+   "id": "e_schal",
+   "zeilen": [
+    {
+     "wer": "balduin",
+     "text": "Nicht. Ihm ist kalt."
+    },
+    {
+     "wer": "ich",
+     "text": "Dem Druckmesser?"
+    },
+    {
+     "wer": "balduin",
+     "text": "Er hat so gezittert. Vorhin. Im Nebel. Und dann hat er …"
+    },
+    "Er macht den Mund zu. Dann nimmt er den Schlüssel, der hier an der Kette hängt, steckt ihn in seine Uhr und dreht. Es knackt. Er dreht noch einmal. Es knackt noch einmal.",
+    {
+     "wer": "balduin",
+     "text": "Fragen Sie mich morgen. Morgen ist es hell."
+    }
+   ],
+   "wenn": [
+    "za_schal"
+   ],
+   "titel": "Ihm ist kalt"
+  }
+ ],
+ "bericht": {
+  "titel": "Das vierte Pralinenpapier",
+  "saetze": [
+   "Herr Schmidt verkauft keine Mausefallen. Herr Schmidt ist {wer} und bringt freitags {was}.",
+   "Im Nebel klingelte es {mal}. Jedes Mal kauten zwei, und jede hielt die andere für {echo}.",
+   "Die echte Politur fehlt erst seit {wann}."
+  ],
+  "hilfen": [
+   "Fünf Tafeln mit acht Stücken, und jeder Posten klingelt einmal.",
+   "Vor dem Essen stand die Dose noch da, und im Nebel hat nichts geklappert."
+  ],
+  "luecken": {
+   "wer": {
+    "liste": "wer",
+    "wort": 1
+   },
+   "was": {
+    "liste": "was",
+    "wort": 0
+   },
+   "mal": {
+    "liste": "mal",
+    "wort": 2
+   },
+   "echo": {
+    "liste": "echo",
+    "wort": 0
+   },
+   "wann": {
+    "liste": "wann",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "wer": [
+    {
+     "text": "Florentin Wunderlich"
+    },
+    {
+     "text": "Philippa Prinz"
+    },
+    {
+     "text": "ein Vetter von Kaspar"
+    }
+   ],
+   "was": [
+    {
+     "text": "drei Pfund Nougat im Monat"
+    },
+    {
+     "text": "frische Gurken"
+    },
+    {
+     "text": "rote Bärte"
+    }
+   ],
+   "mal": [
+    {
+     "text": "sieben Mal"
+    },
+    {
+     "text": "zwanzig Mal"
+    },
+    {
+     "text": "vierzig Mal"
+    }
+   ],
+   "echo": [
+    {
+     "text": "ein Echo"
+    },
+    {
+     "text": "eine Maus"
+    },
+    {
+     "text": "Balduin"
+    }
+   ],
+   "wann": [
+    {
+     "text": "Donnerstag"
+    },
+    {
+     "text": "dem Mittagessen"
+    },
+    {
+     "text": "dem Aufräumen nach dem Nebel"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:e_paket"
+  ]
+ }
+}

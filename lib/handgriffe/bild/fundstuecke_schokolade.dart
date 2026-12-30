@@ -296,8 +296,11 @@ final Map<String, Fundstueck> _schokolade = {
       s.hauch(Offset(x, 0.4), 0.6, const Color(0x55E0605A));
     }
   }),
-  // Eine frisch gestrichene Platte auf einem Bogen Papier, noch nicht in Tafeln gebrochen.
-  'bart': Fundstueck(23, 17, (s) => maleFalschenBart(s, 1)),
+  // Zum Umhängen, mit einem Gummi hinter den Ohren.
+  'bart': Fundstueck(23, 18, (s) {
+    s.c.translate(0, -2.6);
+    maleFalschenBart(s, 1);
+  }),
   'melone': Fundstueck(28, 18, (s) => maleMelone(s, const Offset(0, 4.4), 1)),
   // Silberpapier, erst zerknüllt und dann wieder glatt gestrichen, weil es zu schade zum Wegwerfen ist.
   'silberpapier': Fundstueck(17, 14, (s) {
@@ -401,6 +404,7 @@ final Map<String, Fundstueck> _schokolade = {
     s.koerper(vieleck([for (var i = 0; i < 6; i++) Offset(math.cos(i * math.pi / 3), math.sin(i * math.pi / 3)) * 1.7]), _stahl, h: 0.3);
   }),
   // Ein großes Stück vom Schokoladenboden, zum Abheben.
+  // Eine frisch gestrichene Platte auf einem Bogen Papier, noch nicht in Tafeln gebrochen.
   'schokoplatte': Fundstueck(26, 20, (s) {
     final f = s.wahl(_kakao);
     final p = s.klecks(Offset.zero, 12.6, 9.6, ecken: 11, unruhe: 0.12, eckig: true);

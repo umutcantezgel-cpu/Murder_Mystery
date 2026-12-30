@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../ermittlung/bausteine.dart' show Sprecher;
+import '../game/scene/figure_painter.dart' show FigureLook;
 import '../klang/klang.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../ui/haptics.dart';
@@ -12,6 +14,7 @@ import 'bild/ahornbank.dart';
 import 'bild/pudding.dart';
 import 'bild/reling.dart';
 import 'bild/sessel.dart';
+import 'bild/trennwand.dart';
 import 'bild/zehner.dart';
 import 'handgriff.dart';
 import 'rahmen.dart';
@@ -23,11 +26,13 @@ import 'rahmen.dart';
 /// Mit `bild: sessel` sitzt dort Hedda und sieht aus dem Fenster: Sie dreht sich
 /// nur um, wenn man nach seiner Frage wirklich nichts mehr sagt. Mit `bild: reling`
 /// steht Arne an Deck und liest ein Wort; wer ihn lässt, dem antwortet er mit der Lampe.
-/// Mit `bild: pudding` steht dort ein Pudding, den man nur ansehen darf.
+/// Mit `bild: pudding` steht dort ein Pudding, den man nur ansehen darf. Mit `bild: trennwand` stehen zwei
+/// (`leute`) in zwei Zimmern und kommen einer Tür näher, solange sich niemand einmischt.
 class Stille extends StatefulWidget {
-  const Stille({super.key, required this.szene, required this.onFertig, required this.onZurueck});
+  const Stille({super.key, required this.szene, required this.onFertig, required this.onZurueck, this.leute});
 
   final Map<String, Object?> szene;
+  final Sprecher? Function(String id)? leute;
   final ValueChanged<HandgriffErgebnis> onFertig;
   final VoidCallback onZurueck;
 
@@ -48,7 +53,7 @@ class _StilleState extends AufgabeZustand<Stille> {
   late final double _weile = szene.zahl('weile', 5.5);
   late final String _wer = szene.text('bild');
   late final bool _bank = _wer == 'bank';
-  double get _flugzeit => switch (_wer) { 'sessel' => 3.4, 'pudding' => 2.6, 'reling' => 6.4, _ => 5.2 };
+  double get _flugzeit => switch (_wer) { 'sessel' => 3.4, 'pudding' => 2.6, 'reling' => 6.4, 'trennwand' => 5.6, _ => 5.2 };
 
   @override
   Map<String, Object?> get szene => widget.szene;
@@ -102,6 +107,10 @@ class _StilleState extends AufgabeZustand<Stille> {
       if (_wer == 'reling') {
         // Einmal lang, zweimal kurz. Kurz, lang. Die Lampe klingt im selben Takt, in dem sie leuchtet.
         if (vor == 0) Klang.instanz.einmal('szene_lampeda', laut: 0.9);
+      } else if (_wer == 'trennwand') {
+        // Beide klopfen im selben Augenblick, dann geht die Tür auf.
+        if (vor == 0) Klang.instanz.einmal('klopfen1', laut: 0.8);
+        if (vor < 0.09 && _flug >= 0.09) Klang.instanz.einmal('tuer2', laut: 0.7);
       } else if (vor < 0.3 && _flug >= 0.3) {
         Klang.instanz.spiele('blatt', laut: 0.7);
       }
@@ -143,6 +152,12 @@ class _StilleState extends AufgabeZustand<Stille> {
     return true;
   }
 
+  late final List<FigureLook> _looks = [
+    for (final id in [for (final x in szene['leute'] as List? ?? const []) '$x'])
+      switch (widget.leute?.call(id)?.look) { final l? => FigureLook.fromLook(l), _ => FigureLook.detective(id.length, 'none', id) },
+  ];
+  FigureLook _look(int i) => i < _looks.length ? _looks[i] : FigureLook.detective(i + 2, 'none', '$i');
+
   double get _geduckt => _schreck < 1.6 ? math.min(1, _schreck * 6) * (1 - math.max(0, _schreck - 1) / 0.6).clamp(0.0, 1.0) : 0;
 
   @override
@@ -170,6 +185,7 @@ class _StilleState extends AufgabeZustand<Stille> {
               'pudding' => _PuddingMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, weg: _geduckt, fall: _flug),
               'reling' => _RelingMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, weg: (2.2 - _schreck).clamp(0.0, 1.0), gibt: _flug),
               'sessel' => _SesselMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, weg: (2.2 - _schreck).clamp(0.0, 1.0), gibt: _flug),
+              'trennwand' => _TrennwandMaler(links: _look(0), rechts: _look(1), wo: _wo, uhr: ruhig ? 0 : _uhr, weg: _geduckt, auf: _flug),
               _ => _StilleMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, duckt: _geduckt, flug: _flug, sorge: ruhig ? 0 : _ruhe / _weile),
             },
           ),
@@ -268,6 +284,29 @@ class _RelingMaler extends CustomPainter {
 
   @override
   bool shouldRepaint(_RelingMaler alt) => alt.wo != wo || alt.uhr != uhr || alt.weg != weg || alt.gibt != gibt;
+}
+
+class _TrennwandMaler extends CustomPainter {
+  _TrennwandMaler({required this.links, required this.rechts, required this.wo, required this.uhr, required this.weg, required this.auf});
+
+  final FigureLook links, rechts;
+  final double wo, uhr, weg, auf;
+
+  @override
+  void paint(Canvas c, Size s) {
+    final quer = s.width > s.height, k = quer ? math.max(s.width / 100, s.height / 66) : s.width / 52;
+    c
+      ..save()
+      ..clipRect(Offset.zero & s)
+      ..translate(s.width / 2, s.height * (quer ? 0.5 : 0.47))
+      ..scale(k)
+      ..translate(-Trennwandbild.mitte.dx, -Trennwandbild.mitte.dy);
+    Trennwandbild.male(c, uhr, links, rechts, wo: wo, weg: weg, auf: auf);
+    c.restore();
+  }
+
+  @override
+  bool shouldRepaint(_TrennwandMaler alt) => alt.wo != wo || alt.uhr != uhr || alt.weg != weg || alt.auf != auf;
 }
 
 class _PuddingMaler extends CustomPainter {
