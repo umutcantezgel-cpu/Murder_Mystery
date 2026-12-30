@@ -10,8 +10,10 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import '../boule/kunst.dart';
 import '../boule/partie.dart';
 import '../boule/platz_bild.dart';
+import '../boule/platz_leute.dart';
 import '../boule/regeln.dart';
 import '../einsatz/bausteine.dart' show RundKnopf;
+import '../game/scene/figur_rig.dart' show Taetigkeit;
 import '../game/scene/figure_painter.dart' show FigureLook;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
@@ -71,7 +73,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
   Blick _blickZiel = Blick.werfen;
   Kugel? _wurf;
   Wurfziel? _gewollt;
-  double _armZiel = 0, _seit = 0, _ruhe = 0;
+  double _armZiel = 0, _seit = 0, _ruhe = 0, _atem = 0, _gansZeit = 4;
 
   /// Die beste Kugel des anderen vor dem Wurf: Wurde sie weggeschossen?
   (Kugel, double, double)? _vorher;
@@ -139,6 +141,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     bild
       ..er = (aermel: er.coat, haut: er.skin)
       ..welt = p.welt;
+    _stelleAuf(er, mit);
     _raeume();
     _sage(gegner.satz('start', _stand.gespielt(mit)), PortraitStimmung.freundlich);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -147,6 +150,33 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     _reihum();
   }
 
+  /// Wer daneben steht: Der andere wartet, zwei Nachbarn sitzen auf der Bank, und die Gans ist sowieso da.
+  Platzgast? _gast, _selbst;
+  void _stelleAuf(FigureLook er, String mit) {
+    final leute = widget.leben.stadt.leute, andere = [for (final n in Bouleheft.spieler) if (n != mit && leute.containsKey(n)) n], um = _stand.gespielt(mit) + mit.length;
+    bild.gaeste
+      ..clear()
+      ..addAll([
+        _gast = Platzgast(er, x: Platzgast.wartet.$1, y: Platzgast.wartet.$2),
+        _selbst = Platzgast(FigureLook.fromLook(widget.ich), x: Platzgast.vorn.$1, y: Platzgast.vorn.$2, versatz: 2.1),
+        for (final (i, x) in const [(0, 3.05), (1, 4.15)]) Platzgast(FigureLook.fromLook(leute[andere[(um + i * 2) % andere.length]]!.look), x: x, y: 10.12, sitzt: true, versatz: 4.0 + i * 1.7)
+            ..blickX = -0.45
+            ..blickY = 0.85,
+        _gans(),
+      ]);
+  }
+
+  static Platzgast _gans() => Platzgast.gans(x: -4.3, y: 9.9)..tempo = 0.55;
+
+  /// Wer wirft, geht nach vorn. Der andere stellt sich daneben.
+  void _tauscheAus() {
+    final gleich = _still;
+    _gast?.geh(partie!.dran == Seite.gegner ? Platzgast.vorn : Platzgast.wartet, gleich: gleich);
+    _selbst?.geh(partie!.dran == Seite.ich ? Platzgast.vorn : Platzgast.wartet, gleich: gleich);
+  }
+
+  bool get _still => MBewegung.ruhig(context);
+
   // --- Emils Karten ------------------------------------------------------------------------
 
   /// Nimmt eine Karte vom Stapel: [k], sonst die erste, die noch nicht geschafft ist.
@@ -154,6 +184,10 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     final alle = heft!.kunst;
     kunst = k ?? alle.firstWhere((x) => !_stand.kunst.contains(x.id), orElse: () => alle.first);
     wer = null;
+    _gast = _selbst = null;
+    bild.gaeste
+      ..clear()
+      ..add(_gans());
     versuch = 1;
     _brief = false;
     _saetze.clear();
@@ -268,6 +302,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
   void _reihum() {
     final p = partie!;
     _naechster?.cancel();
+    _tauscheAus();
     bild
       ..hand = p.dran
       ..handSau = p.ohneSau
@@ -369,6 +404,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
       ..neu();
     String? satz;
     var miene = PortraitStimmung.ruhig;
+    var toll = false;
     if (k.istSau) {
       _meldung = gut ? null : l.boule_sau_kurz;
     } else {
@@ -377,15 +413,21 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
       _n++;
       if (weg && st.seite == k.seite) {
         satz = gegner.satz(ich ? 'weg' : 'schuss', _n);
+        toll = true;
         miene = ich ? PortraitStimmung.erschrocken : PortraitStimmung.freundlich;
       } else if (vorn && (weit < 0.35 || _n.isEven)) {
         satz = gegner.satz(ich ? 'lob' : 'gut', _n);
+        toll = true;
         miene = PortraitStimmung.freundlich;
       } else if (weit > 1.1 || !vorn && !ich && _n % 3 == 0) {
         satz = gegner.satz(ich ? 'trost' : 'schlecht', _n);
         miene = ich ? PortraitStimmung.freundlich : PortraitStimmung.erschrocken;
       }
       _meldung = st.seite == Seite.ich ? l.boule_vorn_ich : l.boule_vorn_er(_name);
+    }
+    if (toll) {
+      (ich ? _selbst : _gast)?.reagiert(Taetigkeit.hurra);
+      _bankFreut(vielleicht: true);
     }
     setState(() => phase = Boulephase.liegt);
     if (satz != null) _sage(satz, miene);
@@ -409,6 +451,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
       _stand.mit(wer!)[gewonnen ? 0 : 1]++;
       _stand.partie = null;
       setState(() => phase = Boulephase.aus);
+      _naechster = Timer(const Duration(milliseconds: 2600), () => _schlussbild(gewonnen));
       _sageAlle([gegner.satz(gewonnen ? 'gewonnen' : 'verloren', n), if (n < gegner.geschichten.length) ...gegner.geschichten[n], if (neu != null) '# ${l.boule_kugeln_neu(neu.name)}'], PortraitStimmung.freundlich);
     } else {
       _stand.partie = (gegner: wer!, ich: p.punkte[Seite.ich]!, er: p.punkte[Seite.gegner]!, anwurf: p.anwurf, runde: p.runde + 1);
@@ -416,6 +459,29 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
       _sage(eng ? gegner.satz('messen', p.runde) : gegner.satz(z.seite == Seite.ich ? 'runde_ich' : 'runde_er', p.runde), PortraitStimmung.freundlich);
     }
     widget.leben.gesichert();
+  }
+
+  /// Am Ende stehen beide auf dem Platz, und die Bank klatscht.
+  void _schlussbild(bool gewonnen) {
+    if (!mounted || phase != Boulephase.aus) return;
+    _blickZiel = Blick.werfen;
+    bild.band = null;
+    for (final (g, x) in [(_selbst, -0.62), (_gast, 0.62)]) {
+      g
+        ?..x = x * 2.2
+        ..y = 4.4
+        ..geh((x, 5.7), gleich: _still)
+        ..ruheX = -x
+        ..ruheY = 0.9
+        ..reagiert((g == _selbst) == gewonnen ? Taetigkeit.hurra : Taetigkeit.winken, 5);
+    }
+    _bankFreut();
+  }
+
+  void _bankFreut({bool vielleicht = false}) {
+    for (final g in bild.gaeste) {
+      if (g.sitzt && (!vielleicht || _r.nextBool())) g.reagiert(_r.nextBool() ? Taetigkeit.lachen : Taetigkeit.winken, 2.8);
+    }
   }
 
   /// Weiter zuhören, die nächste Runde oder noch eine Partie.
@@ -489,6 +555,24 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     final b = bild.blick, z = _nah && (phase == Boulephase.zielen || phase == Boulephase.holtAus) ? Blick.auf(zielX, zielY) : _blickZiel;
     if ((b.y - z.y).abs() + (b.z - z.z).abs() + (b.x - z.x).abs() + (b.neig - z.neig).abs() > 0.004) {
       bild.blick = Blick.zwischen(b, z, 1 - math.exp(-dt * 5));
+      neu = true;
+    }
+    var regt = false;
+    for (final g in bild.gaeste) {
+      if (g.look == null && !_still && g.gang == 0 && (_gansZeit -= dt) < 0) {
+        _gansZeit = 5 + _r.nextDouble() * 9;
+        g.geh((-5.4 + _r.nextDouble() * 2.6, 8.4 + _r.nextDouble() * 2.2));
+      }
+      regt = g.weiter(dt) || regt;
+    }
+    // Atmen sieht man auch mit zehn Bildern in der Sekunde. Wer es still mag, sieht sie still stehen.
+    if (bild.gaeste.isNotEmpty && !_still) {
+      bild.zeit += dt;
+      if ((_atem += dt) > 0.1 || regt) {
+        _atem = 0;
+        neu = true;
+      }
+    } else if (regt) {
       neu = true;
     }
     if (bild.staub.isNotEmpty) {
@@ -848,11 +932,16 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     };
   }
 
-  Widget _leiste(BuildContext context, bool klein) => Container(
-    padding: EdgeInsets.all(klein ? MMass.s8 : MMass.s12),
-    decoration: BoxDecoration(color: MFarben.von(context).flaeche.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(MMass.r10)),
-    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [..._ansage(context, klein), ..._griffe(context)]),
-  );
+  Widget _leiste(BuildContext context, bool klein) {
+    final griffe = _griffe(context);
+    // Gibt es nichts zu sagen und nichts zu drücken, steht dort auch kein leeres Kästchen.
+    if (griffe.isEmpty && _dran(L.of(context)).isEmpty) return const SizedBox.shrink();
+    return Container(
+      padding: EdgeInsets.all(klein ? MMass.s8 : MMass.s12),
+      decoration: BoxDecoration(color: MFarben.von(context).flaeche.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(MMass.r10)),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [..._ansage(context, klein), ...griffe]),
+    );
+  }
 
   bool get _zielt => phase == Boulephase.zielen || phase == Boulephase.holtAus;
 

@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import 'platz_leute.dart';
 import 'regeln.dart';
 
 /// Von wo man auf den Platz sieht: [y] und [z] ist die Stelle der Kamera, [neig] wie weit sie nach unten schaut (Bogenmaß).
@@ -34,6 +35,9 @@ class Auge {
   final double c, n, f;
 
   double get mitte => s.height * 0.46;
+
+  /// Hochkant.
+  bool get schmal => s.width < s.height * 0.9;
   double tief(double y, double z) => (y - b.y) * c - (z - b.z) * n;
 
   /// Wo ein Punkt zu sehen ist. Was hinter der Kamera liegt, rückt an ihren Rand.
@@ -277,6 +281,10 @@ class Platzbild extends ChangeNotifier {
   bool handSau = false;
   double arm = 0;
 
+  /// Wer daneben steht oder auf der Bank sitzt, und die Uhr, nach der sie atmen.
+  final List<Platzgast> gaeste = [];
+  double zeit = 0;
+
   void neu() => notifyListeners();
 }
 
@@ -308,7 +316,13 @@ class Platzmaler extends CustomPainter {
       ..clipRect(Offset.zero & s);
     _boden(c, a, l);
     _kulisse(c, a);
+    _wiese(c, a, l);
     _platz(c, a, l);
+    _bank(c, a, l);
+    final leute = [...b.gaeste]..sort((p, q) => q.y.compareTo(p.y)), drauf = [for (final g in leute) if (g.x.abs() < Platz.breite / 2) g];
+    for (final g in leute) {
+      if (!drauf.contains(g)) g.male(c, a, l, b.zeit);
+    }
     _spuren(c, a, l);
     final w = b.welt;
     if (w != null) {
@@ -320,8 +334,14 @@ class Platzmaler extends CustomPainter {
       }
       if (b.ziel case final z?) _ziel(c, a, w, z);
       for (final k in reihe) {
+        while (drauf.isNotEmpty && drauf.first.y > k.y) {
+          drauf.removeAt(0).male(c, a, l, b.zeit);
+        }
         _kugel(c, a, k, l);
       }
+    }
+    for (final g in drauf) {
+      g.male(c, a, l, b.zeit);
     }
     _staub(c, a, l);
     if (b.hand case final h?) _arm(c, s, h, l);
@@ -344,6 +364,117 @@ class Platzmaler extends CustomPainter {
     c.drawImageRect(bild, Rect.fromLTWH(0, 0, bild.width.toDouble(), bild.height.toDouble()), r, Paint()..filterQuality = FilterQuality.medium);
     // Der Schatten der Hecke auf dem Rasen.
     c.drawRect(Rect.fromLTWH(0, r.bottom - 1, a.s.width, 0.5 * m * 0.3), Paint()..color = const Color(0x33101A0C));
+  }
+
+  /// Büschel und Blumen: x, y, Größe, Art.
+  static final List<(double, double, double, int)> _gras = () {
+    final r = math.Random(21), aus = <(double, double, double, int)>[];
+    while (aus.length < 760) {
+      final x = (r.nextDouble() - 0.5) * 17, y = -0.4 + math.pow(r.nextDouble(), 0.8) * 13.6;
+      // Auf dem Kies und im Teich wächst nichts.
+      if (x.abs() < Platz.breite / 2 + 0.2 && y < Platz.laenge + 0.25 || _imTeich(x, y, 1.08)) continue;
+      aus.add((x, y, 0.5 + r.nextDouble() * 0.7, r.nextInt(100)));
+    }
+    return aus;
+  }();
+
+  static const _teich = (x: -6.6, y: 11.0, b: 2.5, t: 1.25);
+  static bool _imTeich(double x, double y, [double mal = 1]) => math.pow((x - _teich.x) / _teich.b, 2) + math.pow((y - _teich.y) / _teich.t, 2) < mal * mal;
+
+  /// Was um den Platz herum wächst: Schatten der Bäume, der Teich, Gras und Gänseblümchen.
+  void _wiese(Canvas c, Auge a, Platzlicht l) {
+    final s = a.s, dunkel = Color.lerp(l.rasen, const Color(0xFF16220F), 0.5)!, hell = Color.lerp(l.rasen, l.schnee ? Colors.white : const Color(0xFFD9E08A), l.abend ? 0.1 : 0.34)!;
+    Path fleck(double x, double y, double b, double t, int nr) {
+      final p = Path();
+      for (var i = 0; i <= 26; i++) {
+        final w = i * math.pi / 13, g = 1 + math.sin(w * 3 + nr) * 0.06 + math.sin(w * 5 + nr * 2) * 0.04, o = a.p(x + math.cos(w) * b * g, y + math.sin(w) * t * g);
+        i == 0 ? p.moveTo(o.dx, o.dy) : p.lineTo(o.dx, o.dy);
+      }
+      return p;
+    }
+
+    final schatten = Paint()..color = const Color(0x22101A0C);
+    for (final (i, (x, y, b, t)) in const [(-4.6, 7.6, 1.7, 1.1), (4.4, 10.4, 2.0, 1.0), (5.4, 6.4, 1.6, 1.2), (-3.6, 3.6, 1.0, 0.9), (3.4, 3.0, 1.1, 0.8)].indexed) {
+      if (a.tief(y - t, 0) > 0.6) c.drawPath(fleck(x, y, b, t, i), schatten);
+    }
+    final um = a.p(_teich.x + _teich.b, _teich.y);
+    if (um.dx > 0 && a.p(0, _teich.y - _teich.t).dy > 0) {
+      final o = a.p(_teich.x, _teich.y + _teich.t), u = a.p(_teich.x, _teich.y - _teich.t);
+      c
+        ..drawPath(fleck(_teich.x, _teich.y, _teich.b * 1.05, _teich.t * 1.12, 3), Paint()..color = Color.lerp(dunkel, l.faerbe(const Color(0xFF5B4A33)), 0.6)!)
+        ..drawPath(fleck(_teich.x, _teich.y, _teich.b, _teich.t, 3), Paint()..shader = ui.Gradient.linear(o, u, [Color.lerp(l.himmelUnten, l.faerbe(const Color(0xFF4F7F88)), 0.35)!, l.faerbe(const Color(0xFF3F6B75))]));
+      final glanz = Paint()
+        ..color = Colors.white.withValues(alpha: l.abend ? 0.12 : 0.34)
+        ..strokeWidth = math.max(1, a.mass(_teich.y) * 0.02)
+        ..strokeCap = StrokeCap.round;
+      for (final (x, y, w) in const [(-5.6, 10.7, 0.5), (-6.4, 11.3, 0.7), (-5.2, 11.2, 0.3), (-7.2, 10.8, 0.6), (-6.0, 10.3, 0.4)]) {
+        c.drawLine(a.p(x, y), a.p(x + w, y), glanz);
+      }
+    }
+    // Gras in drei Tönen und drei Stärken, je ein Zeichenbefehl. Blumen kommen danach als Punkte.
+    final halme = List.generate(9, (_) => <Offset>[]), blumen = List.generate(6, (_) => <Offset>[]);
+    for (final (x, y, g, art) in _gras) {
+      if (a.tief(y, 0) < 0.7) continue;
+      final m = a.mass(y), o = a.p(x, y);
+      if (o.dx < -20 || o.dx > s.width + 20 || o.dy > s.height + 30 || o.dy < 0) continue;
+      final h = g * m * 0.11, stark = m < 110 ? 0 : (m < 210 ? 1 : 2);
+      if (art >= 84 && !l.schnee) {
+        blumen[stark * 2 + (art >= 95 ? 1 : 0)].add(o.translate(0, -h * 0.9));
+        if (stark > 0) halme[stark * 3 + 1]..add(o)..add(o.translate(0, -h * 0.9));
+        continue;
+      }
+      halme[stark * 3 + art % 3]
+        ..add(o)
+        ..add(o.translate(-h * 0.42, -h * 0.8))
+        ..add(o)
+        ..add(o.translate(h * 0.08, -h))
+        ..add(o)
+        ..add(o.translate(h * 0.5, -h * 0.7));
+    }
+    for (final (i, t) in halme.indexed) {
+      if (t.isEmpty) continue;
+      c.drawPoints(
+        ui.PointMode.lines,
+        t,
+        Paint()
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = const [1.3, 2.2, 3.6][i ~/ 3]
+          ..color = [dunkel, Color.lerp(dunkel, l.rasen, 0.5)!, hell][i % 3],
+      );
+    }
+    for (final (i, t) in blumen.indexed) {
+      if (t.isEmpty) continue;
+      final b = const [4.2, 7.5, 13.0][i ~/ 2];
+      c
+        ..drawPoints(ui.PointMode.points, t, Paint()..strokeCap = StrokeCap.round..strokeWidth = b..color = l.faerbe(i.isEven ? const Color(0xFFFBF8EE) : const Color(0xFFF2C53A)))
+        ..drawPoints(ui.PointMode.points, t, Paint()..strokeCap = StrokeCap.round..strokeWidth = b * 0.42..color = l.faerbe(i.isEven ? const Color(0xFFEDB62E) : const Color(0xFFC98A1C)));
+    }
+  }
+
+  /// Die Bank am Denkmal, von der aus man zusieht.
+  void _bank(Canvas c, Auge a, Platzlicht l) {
+    final (dx, dy) = a.schmal ? Platzgast.bankSchmal : (0.0, 0.0);
+    final x0 = 2.5 + dx, x1 = 4.75 + dx, y0 = 10.0 + dy, y1 = 10.45 + dy;
+    if (a.p(x0, y0).dx > a.s.width || a.p(x0, y0).dy < 0) return;
+    final holz = l.faerbe(l.schnee ? const Color(0xFFC9CDCB) : const Color(0xFF9A6A3C)), tief = Color.lerp(holz, const Color(0xFF1C120A), 0.45)!, eisen = l.faerbe(const Color(0xFF2B3134)), m = a.mass(y0);
+    Path flaeche(List<(double, double, double)> e) => Path()..addPolygon([for (final (x, y, z) in e) a.p(x, y, z)], true);
+    c.drawPath(flaeche([(x0 - 0.05, y0 - 0.15, 0), (x1 + 0.2, y0 - 0.15, 0), (x1 + 0.3, y1 + 0.2, 0), (x0, y1 + 0.2, 0)]), Paint()..color = const Color(0x44101608));
+    final bein = Paint()
+      ..color = eisen
+      ..strokeWidth = m * 0.055
+      ..strokeCap = StrokeCap.round;
+    for (final x in [x0 + 0.2, x1 - 0.2]) {
+      c
+        ..drawLine(a.p(x, y1), a.p(x, y1 + 0.08, 0.92), bein)
+        ..drawLine(a.p(x, y0 + 0.05), a.p(x, y0 + 0.05, 0.44), bein);
+    }
+    for (final z in const [0.56, 0.75]) {
+      c.drawPath(flaeche([(x0, y1 + 0.04, z), (x1, y1 + 0.04, z), (x1, y1 + 0.06, z + 0.14), (x0, y1 + 0.06, z + 0.14)]), Paint()..color = Color.lerp(holz, Colors.white, 0.08)!);
+    }
+    for (final y in [y0 + 0.32, y0 + 0.16, y0]) {
+      c.drawPath(flaeche([(x0, y, 0.46), (x1, y, 0.46), (x1, y + 0.13, 0.46), (x0, y + 0.13, 0.46)]), Paint()..color = holz);
+    }
+    c.drawPath(flaeche([(x0, y0, 0.4), (x1, y0, 0.4), (x1, y0, 0.46), (x0, y0, 0.46)]), Paint()..color = tief);
   }
 
   void _platz(Canvas c, Auge a, Platzlicht l) {
@@ -417,7 +548,7 @@ class Platzmaler extends CustomPainter {
     if (l.abend || l.daemmert) {
       // Laternen links und rechts, ihr Licht liegt auf dem Kies.
       for (final (x, y) in const [(-2.5, 8.2), (2.5, 5.2)]) {
-        final o = a.p(x, y, 2.6), m = a.mass(y, 2.6);
+        final o = Offset(a.p(x, y).dx, a.p(x, y, 2.6).dy), m = a.mass(y, 2.6);
         c
           ..drawCircle(a.p(x * 0.5, y), m * 1.9, Paint()..shader = ui.Gradient.radial(a.p(x * 0.5, y), m * 1.9, [Color(l.abend ? 0x66FFC875 : 0x33FFC875), const Color(0x00FFC875)]))
           ..drawLine(a.p(x, y), o, Paint()..color = const Color(0xFF23262B)..strokeWidth = m * 0.06)
