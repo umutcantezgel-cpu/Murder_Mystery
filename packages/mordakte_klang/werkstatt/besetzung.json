@@ -188,6 +188,7 @@
   "gericht_nachtexpress": {"richterin": ["mary", -1], "anklage": ["michael", -3]},
   "gericht_ravensmoor": {"richter": ["george", -3], "anklage": ["michael", -3]},
   "gericht_sendeschluss": {"richter": ["charles", -3], "anklage": ["george", -2]},
+  "gericht_zartbitter": {"richter": ["michael", 1, "alt"], "anklage": ["george", -2, "backe"], "diener": ["paul", 1], "putzer": ["george", 3, "wand"]},
   "gericht_siegel": {"richter": ["michael", -2.5], "anklage": ["george", -2], "sabri": ["azelma", 0]},
   "geschichte_24": {
    "kessler": ["michael", -1, "alt"], "kessler@aufbruch24": ["michael", -1, "alt", "nah"], "kessler@kessler#2": ["michael", -1, "alt", "leise"], "kessler@kessler#7": ["michael", -1, "alt", "nah"], "kessler@einwurf24": ["michael", -1, "alt", "leise"],

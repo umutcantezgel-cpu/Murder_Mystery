@@ -1,4 +1,5 @@
 """„Zartbitter 1908“, Kapitel 9: Acht Leute sagen „Ich.“, und am Ende kommt es von überall her: „Danke!“
+Vor Gericht wissen sieben von ihnen sofort, was da gegrunzt hat: „Das ist die Heizung.“
 
 Es sind die Stimmen, mit denen die acht im ganzen Kapitel reden (besetzung.json). Jede sagt es ein paarmal, und aus den
 Aufnahmen wird ein ziemlich schiefer Chor. Er tritt an die Stelle der Person `chor` aus kapitelzitate.json.
@@ -19,7 +20,8 @@ import stimme as S
 from menge import band
 
 LEUTE = 'valentin rosalie eugenie finchen florentin philippa balduin schutz_klein'.split()
-WORTE = {'de': {'ich': 'Ich.', 'danke': 'Danke!'}, 'en': {'ich': 'Me.', 'danke': 'Thanks!'}}
+WORTE = {'de': {'ich': 'Ich.', 'danke': 'Danke!', 'heizung': 'Das ist die Heizung.'}, 'en': {'ich': 'Me.', 'danke': 'Thanks!', 'heizung': "That's the heating."}}
+SAETZE = {'heizung'}
 MAL = 3
 # Diese Stimmen sagen etwas anderes, wenn sie das Wort allein sagen sollen (nachgehört mit Whisper).
 VERSPROCHEN = {('de', 'ich', 'azelma'): 'Eis'}
@@ -36,8 +38,10 @@ def sprechen(arbeit):
         probe = modell.get_state_for_audio_prompt(stimme)
         for was, wort in WORTE[S.KURZ].items():
             for k in range(5):
+                if (arbeit / f'{S.KURZ}_{was}_{stimme}_{k}.wav').exists():
+                    continue
                 torch.manual_seed(1906 + 17 * k)
-                sf.write(arbeit / f'{S.KURZ}_{was}_{stimme}_{k}.wav', modell.generate_audio(probe, ' '.join([wort] * MAL)).numpy(), S.RATE)
+                sf.write(arbeit / f'{S.KURZ}_{was}_{stimme}_{k}.wav', modell.generate_audio(probe, ' '.join([wort] * (1 if was in SAETZE else MAL))).numpy(), S.RATE)
 
 
 def teile(x):
@@ -52,6 +56,11 @@ def teile(x):
             stuecke.append([i, i])
     stuecke = [(a, b) for a, b in stuecke if b - a >= 12]
     return [x[max(0, a - 2) * h:(b + 5) * h] for a, b in stuecke] if len(stuecke) == MAL else []
+
+
+def ganz(x):
+    laut = np.flatnonzero(np.abs(x) > 0.05 * np.abs(x).max())
+    return [x[max(0, laut[0] - 400):laut[-1] + 1200]]
 
 
 def _lage(x, halbtoene):
@@ -73,7 +82,7 @@ def _aufnahmen(arbeit, was):
         stimme, halb = S.BESETZUNG['zartbitter'][w][:2]
         if (S.KURZ, was, stimme) in VERSPROCHEN:
             continue
-        rufe = [y for f in sorted(arbeit.glob(f'{S.KURZ}_{was}_{stimme}_?.wav')) for y in teile(sf.read(f)[0])]
+        rufe = [y for f in sorted(arbeit.glob(f'{S.KURZ}_{was}_{stimme}_?.wav')) for y in (ganz if was in SAETZE else teile)(sf.read(f)[0])]
         if rufe:
             mitte = np.median([len(y) for y in rufe])
             rufe.sort(key=lambda y: abs(len(y) - mitte))
@@ -90,6 +99,18 @@ def ich(leute, z):
         y = y[:len(x) - ab]
         x[ab:ab + len(y)] += y * (0.8 if spaet else z.uniform(0.75, 1.1))
     return x + 0.28 * _hall(x, 0.28, 200, 3200, z)
+
+
+def heizung(leute, z):
+    """Sieben Leute gleichzeitig, sehr sicher."""
+    x = np.zeros(int(4.0 * S.RATE))
+    lang = np.median([len(r[0]) for r in leute.values()])
+    for k, (w, rufe) in enumerate((w, r) for w, r in leute.items() if w != 'schutz_klein'):
+        y = min(rufe, key=lambda y: abs(len(y) - lang))
+        ab = int((0.05 + 0.02 * ((k * 3) % 7)) * S.RATE)
+        y = y[:len(x) - ab]
+        x[ab:ab + len(y)] += y * z.uniform(0.75, 1.1)
+    return x + 0.3 * _hall(x, 0.32, 180, 3000, z)
 
 
 def danke(leute, z):
@@ -115,10 +136,10 @@ def mischen(arbeit, ordner):
     stand = ordner / 'stand_lied.json'
     sofort = json.loads(stand.read_text()) if stand.exists() else {}
     for zeile, (s, st) in S._liste(ordner).items():
-        was = next((w for w, wort in WORTE[S.KURZ].items() if s.strip('„“”" ') == wort), None)
+        was = next((w for w, wort in WORTE[S.KURZ].items() if s.strip('„“”" ').rstrip('.!,') == wort.rstrip('.!')), None)
         if was and st == S.BESETZUNG['zartbitter']['chor'][0]:
             leute = _aufnahmen(arbeit, was)
-            x = {'ich': ich, 'danke': danke}[was](leute, z)
+            x = {'ich': ich, 'danke': danke, 'heizung': heizung}[was](leute, z)
             ende = np.flatnonzero(np.abs(x) > 0.004 * np.abs(x).max())[-1]
             x = x[:ende + 1]
             x[-S.RATE // 5:] *= np.linspace(1, 0, S.RATE // 5)

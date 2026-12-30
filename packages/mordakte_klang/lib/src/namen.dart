@@ -512,6 +512,8 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
   'szene_schwarzpapier', 'szene_bueste', 'szene_sendersuche_1', 'szene_sendersuche_2', 'szene_sendersuche_3', 'szene_sendersuche_4', 'szene_muster', 'szene_radioaus', 'szene_bilddreht', 'szene_zeugenwaage', 'szene_frachtschein', 'szene_inderhoehe', 'szene_bergstation', 'szene_hustenreiz_1', 'szene_hustenreiz_2', 'szene_hustenreiz_3', 'szene_bonbonmhm_1', 'szene_bonbonmhm_2', 'szene_bonbonmhm_3', 'szene_haelftenton_1', 'szene_haelftenton_2', 'szene_haelftenton_3', 'szene_haelftenton_4', 'szene_atemuhr', 'szene_atemlos', 'szene_glockegreifen', 'szene_aufblicken',
   // Zartbitter 9
   'szene_kohlenklappe', 'szene_kreidequietscht', 'szene_dreipaar', 'szene_streichholzhoeflich', 'szene_dreirohre', 'szene_klonkfern', 'szene_klonkhaus', 'szene_schmatzen', 'szene_rohrlacht', 'szene_wasserziel', 'szene_bohneteller', 'szene_scheinfrisst', 'szene_kauenstoppt', 'szene_stadtpfiff', 'szene_klonkzuletzt', 'szene_spanfeuer', 'szene_eistaut', 'szene_sternsinger', 'szene_kakaoscheibe', 'szene_ruehrholz', 'szene_neunatmen',
+  // Mandelbruck gegen Kaspar Lohmann
+  'szene_lappen', 'szene_lappenhalt', 'szene_nurlappen', 'szene_scheibekratzt', 'szene_heizunggrunzt', 'szene_grunztleise', 'szene_zeugegrunzt', 'szene_grunztempoert', 'szene_valentinlacht', 'szene_dreiklatscht', 'szene_zahnfaden', 'szene_tuerfliegt', 'szene_zahnplopp', 'szene_letztescheibe',
 };
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur

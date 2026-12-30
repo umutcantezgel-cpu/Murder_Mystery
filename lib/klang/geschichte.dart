@@ -964,7 +964,7 @@ Klangbild gerichtKlang(String saal, double druck) => Klangbild(
   zweispurig: true,
   pegel: 0.6,
   spannung: 0.8 * druck,
-  atmosphaere: const {'ventilator': 'atmo_kairo', 'regen': 'atmo_regen', 'studio': 'atmo_studio', 'palme': 'atmo_pool', 'eisblumen': 'atmo_tauwetter', 'lichter': 'atmo_keller', 'eichentuer': 'atmo_burgjuni'}[saal] ?? 'atmo_saalstill',
+  atmosphaere: const {'ventilator': 'atmo_kairo', 'regen': 'atmo_regen', 'studio': 'atmo_studio', 'palme': 'atmo_pool', 'eisblumen': 'atmo_tauwetter', 'lichter': 'atmo_keller', 'eichentuer': 'atmo_burgjuni', 'russfenster': 'atmo_russfenster'}[saal] ?? 'atmo_saalstill',
   ortGilt: true,
   pausen: true,
   wechsel: const ['raetsel_3'],

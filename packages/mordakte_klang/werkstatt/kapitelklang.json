@@ -14794,5 +14794,126 @@
    "laut": 0.8,
    "halt": 1700
   }
+ ],
+ "gericht_zartbitter": [
+  {
+   "de": "Da quietscht es",
+   "en": "Then something squeaks",
+   "klang": "szene_lappen",
+   "laut": 0.9,
+   "halt": 4400
+  },
+  {
+   "de": "kurz auf zu quietschen",
+   "en": "stops squeaking for a moment",
+   "klang": "szene_lappenhalt",
+   "laut": 0.9,
+   "halt": 2800
+  },
+  {
+   "de": "grunzt es, ziemlich laut",
+   "en": "something grunts, rather loudly",
+   "klang": "szene_heizunggrunzt",
+   "laut": 0.8,
+   "halt": 1700
+  },
+  {
+   "de": "Von hinten kommt ein leises Grunzen",
+   "en": "From the back comes a quiet grunt",
+   "klang": "szene_grunztleise",
+   "laut": 0.9,
+   "halt": 1200
+  },
+  {
+   "de": "Trüffel grunzt",
+   "en": "Truffle grunts",
+   "klang": "szene_zeugegrunzt",
+   "laut": 0.8,
+   "halt": 2100
+  },
+  {
+   "de": "Hinten grunzt jemand empört",
+   "en": "At the back somebody grunts indignantly",
+   "klang": "szene_grunztempoert",
+   "laut": 0.8,
+   "halt": 900
+  },
+  {
+   "de": "kratzt der Fensterputzer an einer schwierigen Stelle",
+   "en": "the window cleaner is scraping at a difficult spot",
+   "klang": "szene_scheibekratzt",
+   "laut": 0.9,
+   "halt": 2300
+  },
+  {
+   "de": "machen sehr vorsichtig die Tür hinter sich zu",
+   "en": "very carefully close the door behind them",
+   "klang": "szene_zahnfaden",
+   "laut": 0.9,
+   "halt": 6400
+  },
+  {
+   "de": "zwölf Leute wollen gleichzeitig herein",
+   "en": "twelve people all want to come in at once",
+   "klang": "szene_tuerfliegt",
+   "laut": 0.9,
+   "halt": 2100
+  },
+  {
+   "de": "„Plopp“, macht es",
+   "en": "“Pop,” it goes",
+   "klang": "szene_zahnplopp",
+   "laut": 1,
+   "halt": 2500
+  },
+  {
+   "de": "läuft die letzte Scheibe hinunter",
+   "en": "runs down the last pane",
+   "klang": "szene_letztescheibe",
+   "laut": 0.8,
+   "halt": 4200
+  },
+  {
+   "de": "Valentin am längsten",
+   "en": "Valentin laughs the longest",
+   "klang": "szene_valentinlacht",
+   "laut": 0.8,
+   "halt": 4400
+  },
+  {
+   "de": "Auf der Bank räuspert sich jemand",
+   "en": "On the bench somebody clears their throat",
+   "klang": "szene_raeuspern",
+   "laut": 0.8,
+   "halt": 900
+  },
+  {
+   "de": "merkt es erst beim dritten Mal",
+   "en": "only notices at the third clap",
+   "klang": "szene_dreiklatscht",
+   "laut": 0.9,
+   "halt": 1900
+  },
+  {
+   "de": "Durch die Tür hört man sie reden",
+   "en": "You can hear them talking through the door",
+   "klang": "szene_zwoelfreden",
+   "laut": 0.4,
+   "halt": 4600
+  },
+  {
+   "de": "hört man nur den Lappen am Fenster",
+   "en": "you can hear only the cloth on the window",
+   "klang": "szene_nurlappen",
+   "laut": 1,
+   "halt": 5600
+  },
+  {
+   "de": "Der Faden wird straff",
+   "en": "The string goes tight",
+   "klang": "taste_faden_57",
+   "laut": 0.8,
+   "halt": 900
+  }
  ]
 }

@@ -1265,17 +1265,21 @@ def gerichtszeilen(repo, akte):
         wer = sprecher(text, namen, None, davor) if not sitz else [f"bank_{sitz['look'].get('gender', 'm')}"] * len(ZITAT.findall(text))
         for i, rede in enumerate(ZITAT.findall(text)):
             for z in KAPITELZITATE.get(kennung, ()):
-                if z['de'] in rede and z.get('im', '') in text:
+                if 'wer' in z and z['de'] in rede and z.get('im', '') in text:
                     wer[i] = z['wer']
                     break
         return wer
+
+    def anders(text):
+        """Eine einzelne Zeile, die jemand anders sagt als sonst, etwa ohne Zahnweh (`zeile` in kapitelzitate.json)."""
+        return next((z['zeile'] for z in KAPITELZITATE.get(kennung, ()) if 'zeile' in z and z['de'] in text), None)
 
     def zeilen(wo, liste):
         davor = []
         for wer, *t in liste or ():
             if wer != 'ich':
                 reden = [rolle(p) if p else None for p in redner(t[0], davor[-6:])] if not wer else []
-                yield wo, wer or '', t[n], [STIMME, 0] if not wer else rolle(wer), reden if any(reden) and len(ZITAT.findall(t[n])) == len(reden) else []
+                yield wo, wer or '', t[n], [STIMME, 0] if not wer else anders(t[0]) or rolle(wer), reden if any(reden) and len(ZITAT.findall(t[n])) == len(reden) else []
             davor.append((wer or '', t[0]))
 
     for szene in v['szenen'].values():
@@ -1752,6 +1756,8 @@ HERKUNFT = {
     # Eine Wache nachts im Haus: Die Rufe werfen die Wände zurück, das Brummen bleibt bei ihr.
     'ruft': 'highpass=f=110,equalizer=f=2300:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=3:attack=4:release=90:makeup=2,aecho=0.85:0.75:29|47|83|131:0.2|0.15|0.1|0.06',
     'brummt': 'highpass=f=80,highshelf=f=3000:g=-4,aecho=0.9:0.6:23|41|67:0.14|0.1|0.06',
+    # Zahnweh: Der Mund geht nur halb auf, und eine Backe ist dicker als die andere.
+    'backe': 'highpass=f=100,lowpass=f=2300:p=1,equalizer=f=380:t=q:w=1:g=6,equalizer=f=1500:t=q:w=1.1:g=-6,lowpass=f=4200,aecho=0.9:0.6:13|23|37:0.10|0.07|0.05',
     'leise': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=3,highshelf=f=2600:g=-5',
     # Ein Lautsprecher über dem Wasser: Die Speicher drüben sagen es noch einmal, und dann der Strom.
     'hafen': 'highpass=f=300,lowpass=f=3500,equalizer=f=1250:t=q:w=0.9:g=4,acompressor=threshold=-26dB:ratio=4:attack=4:release=110:makeup=3,asoftclip=type=tanh,aecho=0.85:0.8:190|410|730:0.26|0.15|0.07',
@@ -1789,8 +1795,8 @@ def klangbild(x, halbtoene=None):
         kette = 'highpass=f=90,equalizer=f=2800:t=q:w=1:g=1.5,aecho=0.9:0.6:13|23|37:0.10|0.07|0.05'
         kette = next((HERKUNFT[a] for a in art if a in HERKUNFT), kette)
         langsam = {'alt', 'leise', 'langsam', 'geklebt'} & {*art}
-        if halbtoene or langsam:
-            kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:tempo={0.93 if langsam else 1}:formant=shifted,' + kette
+        if halbtoene or langsam or 'flink' in art:
+            kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:tempo={0.93 if langsam else 1.14 if 'flink' in art else 1}:formant=shifted,' + kette
         if 'teppich' in art:
             kette = 'lowpass=f=1900,aecho=0.8:0.9:5|9|14|21:0.42|0.34|0.26|0.18,' + kette
         # Beides vor der Tonlage: Hinter rubberband läuft vibrato aus dem Ruder.

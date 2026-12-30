@@ -44,6 +44,7 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_schokonebel': atmoSchokonebel,
   'atmo_schokofrueh': atmoSchokofrueh,
   'atmo_schokokalt': atmoSchokokalt,
+  'atmo_russfenster': atmoRussfenster,
   'atmo_morgen': atmoMorgen,
   'atmo_moor': atmoMoor,
   'atmo_schnee': atmoSchnee,

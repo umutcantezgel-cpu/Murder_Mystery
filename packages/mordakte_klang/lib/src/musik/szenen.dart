@@ -5,7 +5,7 @@ import '../namen.dart';
 import '../zufall.dart';
 import 'atmosphaeren.dart' show murmeln;
 import 'grund.dart';
-import 'instrumente.dart' show blech, schreibtaste, LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, harmonium, kontrabass, linie, pizzicato, spieluhr, streicher;
+import 'instrumente.dart' show blech, schreibtaste, LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, gedaempfteStreicher, harmonium, kontrabass, linie, pizzicato, spieluhr, streicher;
 import 'menge.dart';
 import 'pult.dart';
 import 'rubylied.dart';
@@ -36,6 +36,7 @@ part 'szenen_sendung.dart';
 part 'szenen_studio.dart';
 part 'szenen_theater.dart';
 part 'szenen_winter.dart';
+part 'szenen_zahnweh.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
 /// Ruck“, und es gibt einen. Wann sie fallen, steht in
@@ -956,6 +957,20 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_kakaoscheibe': (_kakaoscheibe, -25),
   'szene_ruehrholz': (_ruehrholz, -25),
   'szene_neunatmen': (_neunatmen, -29),
+  'szene_lappen': (_lappen, -25),
+  'szene_lappenhalt': (_lappenhalt, -26),
+  'szene_nurlappen': (_nurlappen, -29),
+  'szene_scheibekratzt': (_scheibekratzt, -26),
+  'szene_heizunggrunzt': (_heizunggrunzt, -23),
+  'szene_grunztleise': (_grunztleise, -29),
+  'szene_zeugegrunzt': (_zeugegrunzt, -24),
+  'szene_grunztempoert': (_grunztempoert, -23),
+  'szene_valentinlacht': (_valentinlacht, -23),
+  'szene_dreiklatscht': (_dreiklatscht, -25),
+  'szene_zahnfaden': (_zahnfaden, -28),
+  'szene_tuerfliegt': (_tuerfliegt, -21),
+  'szene_zahnplopp': (_zahnplopp, -24),
+  'szene_letztescheibe': (_letztescheibe, -24),
 };
 
 int _n(double s) => (s * musikRate).round();
