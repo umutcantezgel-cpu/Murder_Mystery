@@ -2248,9 +2248,10 @@ class MordakteGame extends Game with KeyboardEvents {
     // Etablierungsschwenk (M5): Beim ersten Betreten einer Akte zeigt die
     // Kamera den ganzen Schauplatz samt Kulisse, hält kurz und fährt dann zum
     // Detektiv. Eigene Eingabe, ruhige Bewegung oder feste Kamera brechen ab.
+    // Im Browser liegt so lange der Vorhang davor: Niemand sähe den Flug, und für ihn entstünde erst die ganze Karte.
     if (_introOffen && _hasPos) {
       _introOffen = false;
-      if (_ext != null && festeKamera == null && !ruhig && sitzung is! SzenenBuehne && _introGespielt.add(_scenarioId ?? '')) {
+      if (!Schonung.an && _ext != null && festeKamera == null && !ruhig && sitzung is! SzenenBuehne && _introGespielt.add(_scenarioId ?? '')) {
         _intro = 0;
         _introZeit = 0;
         _introUhr

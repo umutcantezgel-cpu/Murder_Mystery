@@ -114,10 +114,9 @@ extension _ImBrowser on MordakteGame {
           // Was eine andere Seite schon gezeichnet hat, ist da.
           final (:bild, :kosten) = vorarbeit.current;
           if (scene.gezeichnet.contains(bild)) continue;
-          _anlauf.unfertig.add(bild);
+          _anlauf.nimm(bild);
           rest -= kosten + 500;
         }
-        _anlauf.neu += _anlauf.unfertig.length;
         if (_anlauf.vorbereitet && _anlauf.neu < 40) _anlauf.kraft = math.max(_anlauf.kraft, 120000);
       }
       _anlauf.unfertig.forEach(vorzeichnen);
@@ -125,7 +124,7 @@ extension _ImBrowser on MordakteGame {
       gleicheAb(hoechstens: darf && _anlauf.vorbereitet ? (_anlauf.kraft / 6000).ceil() : 0);
       sb.zeichne(canvas);
       // Erst wenn auch die letzten Stücke wirklich gezeichnet sind, geht der Vorhang auf.
-      if (darf && sb.fehlen == 0 && sb.gemalt == gemalt) _bereitFuer = sb;
+      if (darf && _anlauf.allein && sb.fehlen == 0 && sb.gemalt == gemalt) _bereitFuer = sb;
       return false;
     }
 
@@ -388,17 +387,23 @@ class Anlauf {
   /// jeder Schritt weniger spart eine Zehntelsekunde: Öfter meldet sich der Browser nicht.
   int neu = 0;
 
-  /// Bilder des laufenden Schritts. Sie werden gezeichnet, bis der Schritt bestätigt ist: Unter
+  /// Die Schritte, die unterwegs sind, und ihre Bilder. Sie werden gezeichnet, bis der Schritt bestätigt ist: Unter
   /// Last lässt der Browser einzelne Bilder aus.
-  final List<Image> unfertig = [];
+  final List<({int seit, double um, List<Image> bilder})> _schritte = [];
+  Iterable<Image> get unfertig => _schritte.expand((s) => s.bilder);
+
+  /// Der Browser sagt nur etwa zehnmal in der Sekunde, was fertig ist. Wartet jeder Schritt darauf, steht der
+  /// Zeichenfaden mehr als die Hälfte der Zeit still. Deshalb liegt ein zweiter schon bereit, außer davor liest jemand.
+  int get _zugleich => sanft ? 1 : 2;
 
   Standbild? _fuer;
-  int? _seit;
-  double _losgeschickt = 0;
   bool _lauscht = false;
 
-  /// Ein Schritt ist unterwegs, seine Meldung steht noch aus.
-  bool get offen => _seit != null;
+  /// Es ist genug unterwegs, die Meldung steht noch aus.
+  bool get offen => _schritte.length >= _zugleich;
+
+  /// Außer dem letzten Schritt ist nichts mehr unterwegs.
+  bool get allein => _schritte.length <= 1;
 
   /// Ruft, sobald der nächste Schritt an der Reihe ist.
   VoidCallback? weiter;
@@ -410,25 +415,30 @@ class Anlauf {
     an ? SchedulerBinding.instance.addTimingsCallback(_fertig) : SchedulerBinding.instance.removeTimingsCallback(_fertig);
   }
 
-  /// Ist das letzte Bild da? Bleibt die Meldung aus, geht es nach drei Sekunden trotzdem weiter.
+  /// Darf der nächste Schritt los? Bleibt die Meldung aus, geht es nach drei Sekunden trotzdem weiter.
   bool darf(Standbild sb, double zeit) {
     if (!identical(sb, _fuer)) {
       _fuer = sb;
-      _seit = vorarbeit = null;
+      vorarbeit = null;
       vorbereitet = false;
       neu = 0;
-      unfertig.clear();
+      _schritte.clear();
     }
-    if (_seit != null && (zeit - _losgeschickt).abs() < 3) return false;
-    sb.scene.gezeichnet.addAll(unfertig);
-    unfertig.clear();
-    return true;
+    if (_schritte.isNotEmpty && (!_lauscht || (zeit - _schritte.first.um).abs() >= 3)) _bestaetigt();
+    return !offen;
   }
 
+  void _bestaetigt() => _fuer?.scene.gezeichnet.addAll(_schritte.removeAt(0).bilder);
+
   void unterwegs(double zeit) {
-    _losgeschickt = zeit;
-    _seit = _lauscht ? SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds : null;
+    _schritte.add((seit: _lauscht ? SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds : 0, um: zeit, bilder: []));
     if (!_lauscht) kraft = 1e6; // Ohne Fenster (Tests) meldet niemand etwas.
+  }
+
+  /// Dieses Bild entsteht mit dem Schritt, der gerade losgeht.
+  void nimm(Image bild) {
+    neu++;
+    _schritte.last.bilder.add(bild);
   }
 
   /// So viele Millisekunden zeichnet der Browser zurzeit an einem Bild.
@@ -439,6 +449,9 @@ class Anlauf {
 
   /// Ein Schritt soll kaum auffallen: Davor liest jemand, und Text und Gesichter teilen sich denselben Zeichenfaden.
   bool sanft = false;
+
+  /// So lange dauert ein Bild, in dem nichts Neues entsteht (in Millisekunden).
+  double _grund = 12;
 
   int? _laeuftSeit, _vorher;
 
@@ -464,15 +477,22 @@ class Anlauf {
         _vorher = fertig;
       }
     }
-    final seit = _seit;
-    if (seit == null) return;
+    if (_schritte.isEmpty) return;
+    var gemeldet = false;
     for (final z in zeiten) {
-      if (z.timestampInMicroseconds(FramePhase.buildStart) < seit) continue;
-      final ms = (z.timestampInMicroseconds(FramePhase.rasterFinish) - z.timestampInMicroseconds(FramePhase.buildStart)) / 1000;
-      kraft = (kraft * ((sanft ? 20 : 85) / math.max(ms, 1)).clamp(0.3, 2.0)).clamp(Vorrat.happen / 2, 1e6);
-      _seit = null;
-      weiter?.call();
-      return;
+      final gebaut = z.timestampInMicroseconds(FramePhase.buildStart), ms = z.rasterDuration.inMicroseconds / 1000;
+      if (_schritte.isEmpty || gebaut < _schritte.first.seit) {
+        _grund += (ms - _grund) * (ms < _grund ? 0.5 : 0.03);
+        continue;
+      }
+      // Ließ der Browser das Bild eines Schritts aus, brachte erst ein späteres seine Stücke mit.
+      while (_schritte.isNotEmpty && gebaut >= _schritte.first.seit) {
+        _bestaetigt();
+        gemeldet = true;
+      }
+      // Was das Bild ohnehin kostet, zählt nicht: Sonst schrumpft jeder Schritt auf einem langsamen Rechner bis auf nichts.
+      kraft = (kraft * ((sanft ? 26 : 95) / math.max(ms - _grund, 1)).clamp(0.3, 2.0)).clamp(Vorrat.happen / 2, 1e6);
     }
+    if (gemeldet) weiter?.call();
   }
 }
