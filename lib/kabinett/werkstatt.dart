@@ -148,6 +148,7 @@ class Werkstatt {
         'wochenplan' => _wochenplan(r, s, v),
         'zwilling' => _zwilling(r, s, v),
         'nachtragen' => _nachtragen(r, s, v),
+        'querschnitt' => _querschnitt(r, s, v),
         'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
@@ -689,6 +690,40 @@ class Werkstatt {
       'falsch': _t(r.pick(v['falsch']! as List)),
       'ganz': _t(r.pick(v['ganz']! as List)),
       'ende': _satz(r.pick(v['ende']! as List), {'A': ([...leute.values]..shuffleMit(r)).first.name}),
+    };
+  }
+
+  /// Wer war in welchem Zimmer? Je schwerer, desto mehr Leute, und desto weniger sagen sie es geradeheraus. Manchmal ist es stockdunkel, dann muss man horchen.
+  Json _querschnitt(Rng r, int s, Json v) {
+    final dunkel = s > 0 && r.nextInt(3) == 0, n = const [3, 4, 5, 6, 7][s], leer = dunkel ? 0 : (s.isEven ? 1 : 0), gruppen = <Object?>{};
+    final gewaehlt = [
+      for (final x in [...v['raeume']! as List]..shuffleMit(r))
+        if ((!dunkel || (x as List).length > 5) && gruppen.add((x as List)[1])) x,
+    ].take(n + leer).toList();
+    // Was unter freiem Himmel ist, liegt unten.
+    bool draussen(Object? x) => const {'haengematte', 'haeuschen'}.contains((x! as List)[0]);
+    final raeume = [for (final hinaus in const [false, true]) ...gewaehlt.where((x) => draussen(x) == hinaus)];
+    final wer = ([...leute.entries]..shuffleMit(r)).take(n).toList(), ohne = leer == 0 ? -1 : r.nextInt(n + 1);
+    var k = 0;
+    return {
+      'auftrag': _t(v[dunkel ? 'horch' : 'auftrag']),
+      'form': dunkel ? r.pick(const ['schacht', 'verein']) : r.pick(const ['haus', 'keller', 'verein']),
+      if (dunkel) 'dunkel': true,
+      'saat': r.nextInt(9999),
+      'plaetze': [
+        for (final (i, x) in raeume.indexed)
+          {
+            'raum': x[0],
+            'text': _t(x[2]),
+            if (dunkel) ...{'klang': x[5], 'hoert': _t(x[6])},
+            if (i != ohne) ...{'wer': wer[k].key, 'name': wer[k++].value.name, 'sagt': _t(x[s < 2 || s == 2 && i.isEven ? 3 : 4])},
+          },
+      ],
+      'anfang': _t(r.pick(v[dunkel ? 'horchstart' : 'start']! as List)),
+      'falsch': _t(r.pick(v['falsch']! as List)),
+      'ganz': _t(r.pick(v['ganz']! as List)),
+      'ende': _satz(r.pick(v['ende']! as List), {'A': wer.last.value.name}),
+      if (dunkel) 'hilfen': [for (final h in v['horchhilfen']! as List) _t(h)],
     };
   }
 

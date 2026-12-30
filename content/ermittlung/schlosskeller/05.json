@@ -1587,11 +1587,9 @@
   },
   {
    "id": "r_weg",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Ollis acht Minuten",
-   "text": [
-    "Vier Zeiten, vier Orte. Wojtek, Marek, Azra und der Ruß auf der Bank haben dir gesagt, wo er war."
-   ],
+   "text": [],
    "hilfen": [
     "Zuerst holte er Eis, danach wurde es dunkel.",
     "Der Ruß zeigt: Auf der Bank saß er erst ganz zum Schluss.",
@@ -1603,18 +1601,56 @@
    "gibt": [
     "f_olli_weg"
    ],
-   "links": [
-    "Acht Minuten vor zwölf",
-    "Drei Minuten vor zwölf",
-    "Als es schepperte",
-    "Nachdem das Licht wieder anging"
-   ],
-   "rechts": [
-    "An der Bogentür, bei Wojtek",
-    "Am Eiskübel",
-    "Hinter dem rechten Buffettisch",
-    "Auf der Bank im Kaminsaal"
-   ]
+   "szene": {
+    "titel": "Ollis acht Minuten",
+    "auftrag": "Viermal Olli. Wann war er wo?",
+    "handgriff": "querschnitt",
+    "form": "keller",
+    "saat": 2,
+    "anfang": "Vier Zeiten, vier Orte. Wojtek, Marek, Azra und der Ruß auf der Bank haben dir gesagt, wo er war.",
+    "falsch": "Zu dieser Zeit stand er woanders.",
+    "schilder": [
+     "Acht vor zwölf",
+     "Drei vor zwölf",
+     "Beim Scheppern",
+     "Licht wieder an"
+    ],
+    "plaetze": [
+     {
+      "raum": "bogentuer",
+      "text": "An der Bogentür, bei Wojtek",
+      "wer": "olli",
+      "von": "kaan",
+      "sagt": "Ich hab mir den Finger geklemmt. Er sagte: Ich hol dir Eis.",
+      "da": "Acht Minuten vor zwölf. Olli pustet auf einen fremden Finger."
+     },
+     {
+      "raum": "eiskuebel",
+      "text": "Am Eiskübel",
+      "wer": "olli",
+      "von": "murat",
+      "sagt": "Er nimmt Eis, mit der bloßen Hand. Er hat so fest zugedrückt, dass es geknackt hat.",
+      "da": "Drei Minuten vor zwölf. Das Eis verliert."
+     },
+     {
+      "raum": "buffet",
+      "text": "Hinter dem rechten Buffettisch",
+      "wer": "olli",
+      "von": "dilara",
+      "sagt": "Als es schepperte, hab ich seine Hand gehalten. Sie war eiskalt und hat getropft.",
+      "da": "Es scheppert. Unter dem Tisch hält jemand eine sehr kalte Hand."
+     },
+     {
+      "raum": "kaminbank",
+      "text": "Auf der Bank im Kaminsaal",
+      "wer": "olli",
+      "von": "niemand",
+      "sagt": "Eine einzige breite Spur im Ruß, und die ist frisch.",
+      "da": "Das Licht ist wieder an. Der Ruß hat nur auf ihn gewartet."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_probe",

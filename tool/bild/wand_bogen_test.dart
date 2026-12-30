@@ -180,6 +180,7 @@ import 'package:mordakte/handgriffe/bild/souffleur.dart';
 import 'package:mordakte/handgriffe/tasten_spiel.dart';
 import 'package:mordakte/handgriffe/bild/tastuhr.dart';
 import 'package:mordakte/handgriffe/bild/nachtragen.dart';
+import 'package:mordakte/handgriffe/bild/querschnitt.dart';
 import 'package:mordakte/handgriffe/bild/verteilen.dart';
 import 'package:mordakte/handgriffe/taschenuhr_spiel.dart';
 import 'package:mordakte/handgriffe/sicherungen.dart';
@@ -191,7 +192,9 @@ import 'package:mordakte/handgriffe/souffleur_spiel.dart';
 import 'package:mordakte/handgriffe/tragen.dart';
 import 'package:mordakte/handgriffe/tragen_spiel.dart';
 import 'package:mordakte/handgriffe/nachtragen.dart';
+import 'package:mordakte/handgriffe/querschnitt.dart';
 import 'package:mordakte/handgriffe/nachtragen_spiel.dart';
+import 'package:mordakte/handgriffe/querschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/verteilen.dart';
 import 'package:mordakte/handgriffe/verteilen_spiel.dart';
 import 'package:mordakte/handgriffe/zwerge.dart';
@@ -1671,6 +1674,45 @@ void main() {
           await knips();
         }
         await _ruhe(t, 40);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'querschnitt') {
+        final zustand = t.state(find.byType(Querschnitt)) as dynamic, spiel = zustand.spiel as QuerschnittSpiel, plan = zustand.plan as Querschnittplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        Future<void> trage(Puppe q, Hausplatz p, {bool bilder = false}) async {
+          final a = plan.warten[q.nr].center, b = plan.zellen[p.nr].center + Offset(0, plan.u), f = await t.startGesture(a * u);
+          for (var k = 1; k <= 12; k++) {
+            await f.moveTo(Offset.lerp(a, b, k / 12)! * u);
+            await _ruhe(t, 1);
+            if (bilder && k == 8) await knips();
+          }
+          await _ruhe(t, 8);
+          if (bilder) await knips();
+          await f.up();
+          await _ruhe(t, 16);
+          if (bilder) await knips();
+        }
+
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await t.tapAt(plan.zellen[1].center * u);
+        await _ruhe(t, 14);
+        await knips();
+        await _ruhe(t, 70);
+        final erste = spiel.wartende.first;
+        await trage(erste, spiel.plaetze.firstWhere((p) => p.nr != erste.platz), bilder: true);
+        await _ruhe(t, 50);
+        for (final (i, q) in [...spiel.wartende].indexed) {
+          await trage(q, spiel.plaetze[q.platz], bilder: i == 1);
+          await _ruhe(t, 10);
+          if (i == spiel.puppen.length ~/ 2) await knips();
+        }
+        await _ruhe(t, 30);
+        await knips();
+        await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
         return;

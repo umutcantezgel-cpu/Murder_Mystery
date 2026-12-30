@@ -22785,6 +22785,55 @@ class LDe extends L {
   String get hut_nochmal => 'Neuer Hut';
 
   @override
+  String get handgriff_querschnitt_auftrag => 'Wer war wo?';
+
+  @override
+  String get handgriff_querschnitt_hilfe =>
+      'Trag jemanden durch die dunklen Zimmer. Die Laterne geht mit.';
+
+  @override
+  String get handgriff_querschnitt_horch =>
+      'Tippe auf ein dunkles Zimmer und hör hin.';
+
+  @override
+  String get handgriff_querschnitt_falsch => 'Hier war jemand anders.';
+
+  @override
+  String get handgriff_querschnitt_besetzt => 'Hier ist schon jemand.';
+
+  @override
+  String get handgriff_nachtragen_auftrag => 'Schreib die Sätze zu Ende.';
+
+  @override
+  String get handgriff_nachtragen_hilfe =>
+      'Radier den Strich weg. Dann zieh einen Fund an den Satz.';
+
+  @override
+  String get handgriff_nachtragen_falsch =>
+      'Der Satz stolpert. Radier das wieder weg.';
+
+  @override
+  String get handgriff_nachtragen_erst =>
+      'Da steht schon etwas. Radier es erst weg.';
+
+  @override
+  String get handgriff_verteilen_auftrag => 'Gib jedem, was ihm gehört.';
+
+  @override
+  String get handgriff_verteilen_hilfe =>
+      'Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.';
+
+  @override
+  String get handgriff_verteilen_falsch => 'Das gehört jemand anderem.';
+
+  @override
+  String get handgriff_verteilen_frage =>
+      'Wer steht noch mit leeren Händen da?';
+
+  @override
+  String get handgriff_verteilen_hat => 'Da ist schon etwas in der Hand.';
+
+  @override
   String get handgriff_mitschrift_auftrag => 'Schreib mit, was du hörst.';
 
   @override

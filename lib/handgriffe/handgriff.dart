@@ -59,6 +59,9 @@ enum HandgriffArt {
   /// Einen Strich wegradieren und den halben Satz darüber zu Ende schreiben (`nachtragen_spiel.dart`).
   nachtragen,
 
+  /// Kleine Figuren mit einer Laterne durch ein aufgeschnittenes Haus tragen und dorthin stellen, wo sie waren (`querschnitt_spiel.dart`).
+  querschnitt,
+
   /// Mit dem Bleistift mitschreiben, solange etwas zu hören ist, und die Zettel vergleichen (`mitschrift_spiel.dart`).
   mitschrift,
 
