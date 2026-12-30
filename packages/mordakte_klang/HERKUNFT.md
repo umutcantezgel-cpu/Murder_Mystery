@@ -538,6 +538,10 @@ gerechnet, keine Aufnahme.
 `szene_fadenstraff` und der Saal mit dem Fensterputzer vor den Scheiben. Alles gerechnet.
 `werkstatt/acht.py`: „Ich.“, „Danke!“ und „Das ist die Heizung.“ sagen acht Leute auf einmal. Es sind die Stimmen der Figuren (siehe Stimmen), gemischt mit eigenem Hall.
 
+`szenen_vorher.dart`: 51 Geräusche für die gespielten Anfänge von Abendfrieden, Siegel und Zartbitter ab Kapitel 2, von
+`szene_scheibeklopf` bis `szene_schornsteinleer`. Schläfer, Kamele, die Flüsterrunde am Schlüsselloch und das Lied beim Wischen sind
+gerechnete Stimmen ohne Worte, die Zeile ist eigene.
+
 `szenen_funkhaus.dart`: 27 Geräusche für die gespielten Anfänge von Sendeschluss ab Kapitel 2, von `szene_ashcombe` bis
 `szene_gefaengnisglocke`: der Lord im Fernseher, sechs Schritte auf Holz, ein Bügel zu wenig, Marlies im Lauf, zwölf Meter Maßband,
 ein Haus voller Schläfer, Tauwetter. Alles gerechnet.

@@ -22,14 +22,15 @@ class AnkunftKnoepfeAllerArt extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 1.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg4_zwinkern, Icons.visibility_outlined, mal: 2, ab: 1.4, pause: 1.1, klang: (n) => Klang.instanz.spiele('regung_stoff', varianten: 1, laut: 0.35, tonhoehe: 1.1 + 0.1 * n))),
+    Augenblick(zeile: 0, nach: 1.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg4_zwinkern, Icons.visibility_outlined, mal: 2, ab: 1.4, pause: 1.1, klang: (_) => Klang.instanz.einmal('szene_knopfblick', laut: 0.8))),
     Augenblick(zeile: 1, nach: 1.8, schnitt: true, tat: Tat.halten((l) => l.ankunft_sg4_aufheben, Icons.volunteer_activism_outlined, dauer: 5, ab: 0.6, klang: (n) {
       if (n % 3 == 1) Klang.instanz.spiele('schritt_sand', varianten: 5, laut: 0.45);
-      if (n % 4 == 2) Klang.instanz.spiele('stiftfall', varianten: 1, laut: 0.35, tonhoehe: 1 + 0.03 * n);
+      if (n % 6 == 2) Klang.instanz.einmal('szene_knopfheben', laut: 0.8);
     })),
     Augenblick(zeile: 2, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg4_deckel, Icons.vertical_align_bottom_rounded, mal: 3, ab: 1.4, pause: 1, klang: (n) {
       Klang.instanz.spiele('ding_koffer', varianten: 1, laut: 0.5);
-      Klang.instanz.spiele('hand_koerner', varianten: 1, laut: 0.3 + 0.1 * n);
+      if (n < 3) Klang.instanz.spiele('hand_koerner', varianten: 1, laut: 0.3 + 0.1 * n);
+      if (n == 3) Klang.instanz.einmal('szene_knoepfe', laut: 0.8);
     })),
     Augenblick(zeile: 3, nach: 2.4, tat: Tat.halten((l) => l.ankunft_sg4_mithelfen, Icons.front_hand_outlined, dauer: 3.6, ab: 1, klang: (n) {
       if (n % 5 == 1) Klang.instanz.spiele('hand_koerner', varianten: 1, laut: 0.4, tonhoehe: 1 + 0.01 * n);

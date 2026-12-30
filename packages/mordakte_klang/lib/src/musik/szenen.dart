@@ -5,7 +5,7 @@ import '../namen.dart';
 import '../zufall.dart';
 import 'atmosphaeren.dart' show murmeln;
 import 'grund.dart';
-import 'instrumente.dart' show blech, schreibtaste, LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, gedaempfteStreicher, harmonium, kontrabass, linie, pizzicato, schere, spieluhr, streicher;
+import 'instrumente.dart' show blech, schreibtaste, LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, gedaempfteStreicher, harmonium, kontrabass, linie, pizzicato, schere, spieluhr, streicher, vibraphon;
 import 'menge.dart';
 import 'pult.dart';
 import 'rubylied.dart';
@@ -42,6 +42,7 @@ part 'szenen_haeuser.dart';
 part 'szenen_erzaehlt.dart';
 part 'szenen_funkhaus.dart';
 part 'szenen_kammern.dart';
+part 'szenen_vorher.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
 /// Ruck“, und es gibt einen. Wann sie fallen, steht in
@@ -1091,6 +1092,57 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_urlaubsstempel': (_urlaubsstempel, -26),
   'szene_ausschnittbuero': (_ausschnittbuero, -29),
   'szene_gefaengnisglocke': (_gefaengnisglocke, -26),
+  'szene_scheibeklopf': (_scheibeklopf, -28),
+  'szene_stiefelquietscht': (_stiefelquietscht, -26),
+  'szene_hoeflich_1': ((z) => _hoeflich(z, const [(62, 1, 'a'), (64, 1, 'u'), (60, 1.4, 'i'), (57, 1.6, 'a')], raeuspert: false), -26),
+  'szene_hoeflich_2': ((z) => _hoeflich(z, const [(48, 0.8, 'o'), (50, 0.8, 'e'), (52, 1, 'a'), (48, 0.8, 'e'), (45, 1.6, 'a')], raeuspert: true), -26),
+  'szene_hoeflich_3': ((z) => _hoeflich(z, const [(59, 1, 'a'), (59, 0.6, 'e'), (64, 1.2, 'i'), (62, 0.8, 'e'), (62, 0.6, 'a'), (64, 1.8, 'm')], raeuspert: false), -26),
+  'szene_hahnzu': (_hahnzu, -26),
+  'szene_beckenlampe': (_beckenlampe, -27),
+  'szene_salatseufzt': (_salatseufzt, -27),
+  'szene_schnarchfilter': (_schnarchfilter, -25),
+  'szene_schnarchmuehle': (_schnarchmuehle, -25),
+  'szene_schnarchsieb': (_schnarchsieb, -25),
+  'szene_schnarchkanne': (_schnarchkanne, -26),
+  'szene_zacken': (_zacken, -27),
+  'szene_dumpferschlag': (_dumpferschlag, -25),
+  'szene_spatzenbad': (_spatzenbad, -27),
+  'szene_butterreise': (_butterreise, -27),
+  'szene_tomateschlapp': (_tomateschlapp, -29),
+  'szene_kleinemuenze': (_kleinemuenze, -27),
+  'szene_strickmantel': (_strickmantel, -28),
+  'szene_sturmabbruch': (_sturmabbruch, -22),
+  'szene_sandlid': (_sandlid, -30),
+  'szene_kamelgross': ((z) => _kamelklagt(z, 74, 1.5), -25),
+  'szene_kamelklein': ((z) => _kamelklagt(z, 172, 0.9), -26),
+  'szene_vanille': (_vanille, -27),
+  'szene_sternkoenigin': (_sternkoenigin, -27),
+  'szene_knopfblick': (_knopfblick, -28),
+  'szene_knopfheben': (_knopfheben, -28),
+  'szene_stempelteig': (_stempelteig, -27),
+  'szene_laternenseil': (_laternenseil, -27),
+  'szene_sonnenbrand': (_sonnenbrand, -27),
+  'szene_unterstreicht': (_unterstreicht, -28),
+  'szene_satzzu': (_satzzu, -26),
+  'szene_wuestenhochzeit': (_wuestenhochzeit, -27),
+  'szene_wischlied_1': ((z) => _wischlied(z, 0), -26),
+  'szene_wischlied_2': ((z) => _wischlied(z, 1), -26),
+  'szene_wischlied_3': ((z) => _wischlied(z, 2), -26),
+  'szene_torklavier': (_torklavier, -24),
+  'szene_schluessellochplausch_1': ((z) => _schluessellochplausch(z, 0), -27),
+  'szene_schluessellochplausch_2': ((z) => _schluessellochplausch(z, 1), -27),
+  'szene_schluessellochplausch_3': ((z) => _schluessellochplausch(z, 2), -27),
+  'szene_toreins': (_toreins, -28),
+  'szene_insregal': (_insregal, -25),
+  'szene_nachttinte': (_nachttinte, -27),
+  'szene_waechteruhr': (_waechteruhr, -28),
+  'szene_flockenfuss_1': ((z) => _flockenfuss(z, 93), -26),
+  'szene_flockenfuss_2': ((z) => _flockenfuss(z, 90), -25),
+  'szene_flockenfuss_3': ((z) => _flockenfuss(z, 86), -26),
+  'szene_flockenfuss_4': ((z) => _flockenfuss(z, 81), -26),
+  'szene_mausschlaeft': (_mausschlaeft, -26),
+  'szene_handabdruecke': (_handabdruecke, -27),
+  'szene_schornsteinleer': (_schornsteinleer, -28),
 };
 
 int _n(double s) => (s * musikRate).round();

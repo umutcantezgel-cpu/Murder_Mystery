@@ -30,7 +30,7 @@ class AnkunftGemueseUndUnkraut extends Ankunftsbild {
     })),
     Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_af3_fragen, Icons.checklist_rounded, mal: 3, ab: 1.4, pause: 1, klang: (n) {
       Klang.instanz.spiele('stift', varianten: 3, laut: 0.45);
-      Klang.instanz.spiele('eigen_raeusper', varianten: 1, laut: 0.3, tonhoehe: const [0.86, 1.2, 1.0][n - 1], nach: const Duration(milliseconds: 250));
+      Klang.instanz.einmal('szene_hoeflich_$n', laut: 0.8, nach: const Duration(milliseconds: 250));
     })),
     Augenblick(zeile: 3, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_af3_nicken, Icons.redeem_rounded, mal: 3, ab: 0.8, pause: 0.6, klang: (n) => Klang.instanz.spiele('hand_band', varianten: 1, laut: 0.5, tonhoehe: 0.94 + 0.08 * n))),
     Augenblick(zeile: 4, nach: 2.6, tat: Tat.tippen((l) => l.ankunft_af3_zaehlen, Icons.chair_alt_outlined, mal: 5, ab: 0.8, pause: 0.4, klang: (n) => Klang.instanz.spiele(n == 5 ? 'regung_stuhl' : 'buntstift', varianten: n == 5 ? 1 : 2, laut: 0.5))),
