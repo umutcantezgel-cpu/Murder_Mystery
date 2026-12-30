@@ -31494,7 +31494,7 @@ abstract class L {
   /// No description provided for @abzeichen_regal_text.
   ///
   /// In de, this message translates to:
-  /// **'Spiel jedes der acht Spiele für den Tisch mindestens einmal.'**
+  /// **'Spiel acht verschiedene Spiele für den Tisch.'**
   String get abzeichen_regal_text;
 
   /// No description provided for @abzeichen_stammplatz.
@@ -38143,6 +38143,72 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Tippt an, wer in der Siegerbande war.'**
   String get stamm_wer_gewann_seite;
+
+  /// No description provided for @vog_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person ist die Elster und fährt unsichtbar durch Europa. Die anderen stellen das Netz.'**
+  String get vog_zeile;
+
+  /// No description provided for @vog_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis sechs Leute oder allein'**
+  String get vog_marke;
+
+  /// No description provided for @vog_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Eine Partie gespielt} other{{n} Partien gespielt}}'**
+  String vog_plakat_stand(int n);
+
+  /// No description provided for @abzeichen_elster.
+  ///
+  /// In de, this message translates to:
+  /// **'Höflich abgeführt'**
+  String get abzeichen_elster;
+
+  /// No description provided for @abzeichen_elster_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Erwische zehn Leute aus der Bande der Elstern.'**
+  String get abzeichen_elster_text;
+
+  /// No description provided for @abzeichen_kursbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Kursbuch auswendig'**
+  String get abzeichen_kursbuch;
+
+  /// No description provided for @abzeichen_kursbuch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring in „Die Elstern“ alle zehn Kapitel ans Ziel.'**
+  String get abzeichen_kursbuch_text;
+
+  /// No description provided for @abzeichen_wartesaal.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Abende im Wartesaal'**
+  String get abzeichen_wartesaal;
+
+  /// No description provided for @abzeichen_wartesaal_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewinn in „Vogelfrei“ jeden der zwölf Winterabende.'**
+  String get abzeichen_wartesaal_text;
+
+  /// No description provided for @abzeichen_federn.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit fremden Federn'**
+  String get abzeichen_federn;
+
+  /// No description provided for @abzeichen_federn_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.'**
+  String get abzeichen_federn_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

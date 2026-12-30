@@ -38,6 +38,7 @@ void main() {
   void szene(String name, Future<void> Function(Bilder b) tu) {
     if (_nur != null && !_nur!.contains(name)) return;
     testWidgets(name, variant: TargetPlatformVariant.only(_pc ? TargetPlatform.windows : TargetPlatform.android), (t) async {
+      // ignore: invalid_use_of_visible_for_testing_member
       SharedPreferences.setMockInitialValues({});
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('mordakte/geraet'), (_) async => null);
       sprache.value = _spr;

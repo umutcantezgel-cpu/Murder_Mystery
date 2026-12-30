@@ -19556,7 +19556,7 @@ class LDe extends L {
 
   @override
   String get abzeichen_regal_text =>
-      'Spiel jedes der acht Spiele für den Tisch mindestens einmal.';
+      'Spiel acht verschiedene Spiele für den Tisch.';
 
   @override
   String get abzeichen_stammplatz => 'Stammplatz';
@@ -23885,4 +23885,50 @@ class LDe extends L {
 
   @override
   String get stamm_wer_gewann_seite => 'Tippt an, wer in der Siegerbande war.';
+
+  @override
+  String get vog_zeile =>
+      'Eine Person ist die Elster und fährt unsichtbar durch Europa. Die anderen stellen das Netz.';
+
+  @override
+  String get vog_marke => 'Zwei bis sechs Leute oder allein';
+
+  @override
+  String vog_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Partien gespielt',
+      one: 'Eine Partie gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abzeichen_elster => 'Höflich abgeführt';
+
+  @override
+  String get abzeichen_elster_text =>
+      'Erwische zehn Leute aus der Bande der Elstern.';
+
+  @override
+  String get abzeichen_kursbuch => 'Das Kursbuch auswendig';
+
+  @override
+  String get abzeichen_kursbuch_text =>
+      'Bring in „Die Elstern“ alle zehn Kapitel ans Ziel.';
+
+  @override
+  String get abzeichen_wartesaal => 'Zwölf Abende im Wartesaal';
+
+  @override
+  String get abzeichen_wartesaal_text =>
+      'Gewinn in „Vogelfrei“ jeden der zwölf Winterabende.';
+
+  @override
+  String get abzeichen_federn => 'Mit fremden Federn';
+
+  @override
+  String get abzeichen_federn_text =>
+      'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.';
 }

@@ -19499,8 +19499,7 @@ class LEn extends L {
   String get abzeichen_regal => 'Right Across the Shelf';
 
   @override
-  String get abzeichen_regal_text =>
-      'Play each of the eight table games at least once.';
+  String get abzeichen_regal_text => 'Play eight different table games.';
 
   @override
   String get abzeichen_stammplatz => 'Regular Seat';
@@ -23822,4 +23821,49 @@ class LEn extends L {
   @override
   String get stamm_wer_gewann_seite =>
       'Tap everyone who was in the winning gang.';
+
+  @override
+  String get vog_zeile =>
+      'One of you is the magpie, travelling unseen across Europe. The others set the net.';
+
+  @override
+  String get vog_marke => 'Two to six people or alone';
+
+  @override
+  String vog_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n games played',
+      one: 'One game played',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abzeichen_elster => 'Politely Led Away';
+
+  @override
+  String get abzeichen_elster_text => 'Catch ten members of the Magpies’ gang.';
+
+  @override
+  String get abzeichen_kursbuch => 'The Timetable by Heart';
+
+  @override
+  String get abzeichen_kursbuch_text =>
+      'See all ten chapters of “The Magpies” through to the end.';
+
+  @override
+  String get abzeichen_wartesaal => 'Twelve Evenings in the Waiting Room';
+
+  @override
+  String get abzeichen_wartesaal_text =>
+      'Win each of the twelve winter evenings in “Flight Risk”.';
+
+  @override
+  String get abzeichen_federn => 'In Borrowed Feathers';
+
+  @override
+  String get abzeichen_federn_text =>
+      'Win “Flight Risk” five times as the magpie and five times with the railway police.';
 }

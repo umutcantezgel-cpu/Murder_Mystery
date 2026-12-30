@@ -7089,7 +7089,7 @@
   "abzeichen_briefpaar": "Two Halves, One Letter",
   "abzeichen_briefpaar_text": "Read both halves of every letter in the House of Unruh.",
   "abzeichen_regal": "Right Across the Shelf",
-  "abzeichen_regal_text": "Play each of the eight table games at least once.",
+  "abzeichen_regal_text": "Play eight different table games.",
   "abzeichen_stammplatz": "Regular Seat",
   "abzeichen_stammplatz_text": "Enter ten games in the Regulars’ book.",
   "abzeichen_hinterzimmer": "The Back Room Is Full",
@@ -8197,5 +8197,16 @@
   "stamm_seite_dabei": "Present: {namen}",
   "stamm_wer_gewann": "Who won?",
   "stamm_wer_gewann_text": "Tell Zwirn, he has his pen ready.",
-  "stamm_wer_gewann_seite": "Tap everyone who was in the winning gang."
+  "stamm_wer_gewann_seite": "Tap everyone who was in the winning gang.",
+  "vog_zeile": "One of you is the magpie, travelling unseen across Europe. The others set the net.",
+  "vog_marke": "Two to six people or alone",
+  "vog_plakat_stand": "{n, plural, one{One game played} other{{n} games played}}",
+  "abzeichen_elster": "Politely Led Away",
+  "abzeichen_elster_text": "Catch ten members of the Magpies’ gang.",
+  "abzeichen_kursbuch": "The Timetable by Heart",
+  "abzeichen_kursbuch_text": "See all ten chapters of “The Magpies” through to the end.",
+  "abzeichen_wartesaal": "Twelve Evenings in the Waiting Room",
+  "abzeichen_wartesaal_text": "Win each of the twelve winter evenings in “Flight Risk”.",
+  "abzeichen_federn": "In Borrowed Feathers",
+  "abzeichen_federn_text": "Win “Flight Risk” five times as the magpie and five times with the railway police."
 }

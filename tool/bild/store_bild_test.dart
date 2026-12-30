@@ -36,6 +36,9 @@ import 'package:mordakte/elstern/elstern_seite.dart';
 import 'package:mordakte/elstern/jagd.dart' show Fall, Sache;
 import 'package:mordakte/elstern/stand.dart' show Auftrag;
 import 'package:mordakte/elstern/vorrat.dart';
+import 'package:mordakte/vogelfrei/stand.dart' show Partie;
+import 'package:mordakte/vogelfrei/vogelfrei_seite.dart';
+import 'package:mordakte/vogelfrei/vorrat.dart' show Fluchtvorrat;
 import 'package:mordakte/passagiere/passagiere_seite.dart';
 import 'package:mordakte/passagiere/reise.dart' show Zeichen;
 import 'package:mordakte/passagiere/vorrat.dart';
@@ -90,6 +93,7 @@ import '../../test/auf_sendung/spieler.dart';
 import '../../test/bunterabend/mitspieler.dart';
 import '../../test/geschichte/bank_hilfe.dart';
 import '../../test/stammrunde/stamm_hilfe.dart' show fuelleBuch;
+import '../../test/vogelfrei/vogel_hilfe.dart' show Vogelspiel;
 import 'alibi_schnecke.dart';
 import 'store_werkbank.dart';
 
@@ -403,6 +407,18 @@ void main() {
         ..frage(0, wohin: true)
         ..frage(0, wohin: false);
       seite.zurStadt();
+      await w.laufe(const Duration(seconds: 2));
+    });
+    // Der dritte Tag der Jagd: Zwei Städte haben schon geantwortet, das Netz steht noch offen.
+    motiv('vogelfrei', (w) async {
+      final (vorrat, leute) = (await w.t.runAsync(() async => (await Fluchtvorrat.laden(sprache), await Alibivorrat.laden(sprache))))!;
+      await w.zeige(VogelfreiSeite(zurueck: '/', vorrat: vorrat, leute: leute, saat: 7));
+      w.t.state<VogelfreiSeiteState>(find.byType(VogelfreiSeite)).zeige(Partie.frei(saat: 23, elster: false, figuren: 3, schlau: 1));
+      await w.laufe(const Duration(milliseconds: 600));
+      final spiel = Vogelspiel(w.t);
+      while (spiel.amBrett && (spiel.tisch.t.nacht < 3 || spiel.tisch.t.gefahren.length < 2)) {
+        if (!await spiel.schritt()) await spiel.warte(4);
+      }
       await w.laufe(const Duration(seconds: 2));
     });
     // Der frische Steckbrief der Klinkenputzer.
