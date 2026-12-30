@@ -85,7 +85,7 @@ void main() {
       final z = Tagewerk.zettel(l, m);
       expect({for (final t in z) t.id}, hasLength(3));
       expect(z.any((t) => t.fertig), isFalse);
-      expect(z.every((t) => t.id != 'schrank' && t.id != 'sender' && t.id != 'kurz'), isTrue, reason: 'erst, wenn man das Spiel kennt');
+      expect(z.every((t) => t.id != 'schrank' && t.id != 'sender' && t.id != 'jagd' && t.id != 'kurz'), isTrue, reason: 'erst, wenn man das Spiel kennt');
       gesehen.addAll([for (final t in z) t.id]);
     }
     expect(gesehen, {'zug', 'fall', 'wort', 'nacht', 'tisch', 'runde', 'band'});
@@ -94,7 +94,7 @@ void main() {
     }
     m.merkeSendung('probe', 2);
     for (final t in [...Tagewerk.heute(l, m), Tagewerk.kreuzwort(l, m)]) {
-      expect(t.fertig, isTrue, reason: t.id);
+      expect(t.fertig, t.id != 'jagd', reason: t.id); // die Jagd hat niemand gespielt
       expect(fundstuecke.containsKey(t.bild), isTrue, reason: t.bild);
     }
   });
