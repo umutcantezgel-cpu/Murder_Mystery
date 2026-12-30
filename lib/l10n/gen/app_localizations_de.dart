@@ -26008,4 +26008,107 @@ class LDe extends L {
   @override
   String get fahnd_stirn_text =>
       'Such dir eine Schublade aus. Danach sehen alle das Wort, nur du nicht.';
+
+  @override
+  String get spaet_unter =>
+      'Alle fragen denselben Nachtportier aus. Wer zuerst weiß, was im Zimmer los war, klingelt.';
+
+  @override
+  String get spaet_text =>
+      'Herr Leise erzählt, was in einem Zimmer Seltsames geschah. Reihum stellt ihr ihm eine Frage, und alle hören die Antwort. Wer es zu wissen glaubt, klingelt: je früher, desto mehr Punkte.';
+
+  @override
+  String get spaet_hin => 'An die Rezeption';
+
+  @override
+  String get spaet_1 =>
+      'Der Nachtportier erzählt eine Geschichte, an der etwas fehlt. Wer dran ist, stellt ihm eine von drei Fragen.';
+
+  @override
+  String get spaet_2 =>
+      'Alle hören die Antwort. Bringt deine Frage etwas ans Licht, bekommst du einen Punkt.';
+
+  @override
+  String get spaet_3 =>
+      'Du weißt, was los war? Klingel und such die richtige Erklärung aus. Je früher, desto mehr ist sie wert, aber danach fragst du nicht mehr mit.';
+
+  @override
+  String get spaet_wie_viele => 'Wie viele Zimmer heute Nacht?';
+
+  @override
+  String spaet_nummer(int n, int ganz) {
+    return 'Geschichte $n von $ganz';
+  }
+
+  @override
+  String get spaet_du_fragst => 'Du bist dran. Was fragst du ihn?';
+
+  @override
+  String spaet_fragt(String name) {
+    return '$name überlegt sich eine Frage.';
+  }
+
+  @override
+  String get spaet_klingeln => 'Ich weiß es!';
+
+  @override
+  String spaet_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte',
+      one: 'Ein Punkt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spaet_letzte =>
+      'Alle Fragen sind gestellt. Die richtige Erklärung bringt noch einen Punkt.';
+
+  @override
+  String get spaet_abgegeben =>
+      'Deine Erklärung liegt beim Portier. Verrate nichts!';
+
+  @override
+  String get spaet_wartet => 'Der Portier wartet noch auf eine Erklärung.';
+
+  @override
+  String get spaet_bisher => 'Schon gefragt';
+
+  @override
+  String get spaet_geschichte => 'Die Geschichte';
+
+  @override
+  String get spaet_richtig => 'Das stimmt';
+
+  @override
+  String get spaet_niemand => 'Darauf ist niemand gekommen.';
+
+  @override
+  String get spaet_ohne => 'Hat nichts gesagt';
+
+  @override
+  String get spaet_naechstes => 'Nächstes Zimmer';
+
+  @override
+  String get spaet_ruht =>
+      'Herr Leise erzählt erst weiter, wenn wenigstens zwei Leute am Pult stehen.';
+
+  @override
+  String get spaet_ehre_wissen => 'Wusste am öftesten, was los war';
+
+  @override
+  String get spaet_ehre_fragen => 'Die besten Fragen';
+
+  @override
+  String spaet_geklingelt(int n, String namen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Haben schon geklingelt: $namen',
+      one: 'Hat schon geklingelt: $namen',
+    );
+    return '$_temp0';
+  }
 }
