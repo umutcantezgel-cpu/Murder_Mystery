@@ -28401,6 +28401,66 @@ abstract class L {
   /// **'Mo,Di,Mi,Do,Fr,Sa,So'**
   String get handgriff_hausordnung_tage;
 
+  /// Auftrag: mit einem Schuh in der Hand über einen Boden klopfen
+  ///
+  /// In de, this message translates to:
+  /// **'Klopf den Weg nach, der so klingt.'**
+  String get handgriff_laufweg_auftrag;
+
+  /// Anleitung: erst den Streifen mit den gehörten Schritten anhören
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf den Hörer. So hat es geklungen.'**
+  String get handgriff_laufweg_hilfe;
+
+  /// Der Weg muss an einer Tür beginnen
+  ///
+  /// In de, this message translates to:
+  /// **'Fang an einer Tür an und zieh den Schuh über den Boden.'**
+  String get handgriff_laufweg_tuer;
+
+  /// Der Schuh ist am Kreidekreis angekommen
+  ///
+  /// In de, this message translates to:
+  /// **'Hier blieb jemand stehen. Und jetzt hinaus.'**
+  String get handgriff_laufweg_kehrt;
+
+  /// Man will durch eine Tür hinaus, bevor man am Ziel war
+  ///
+  /// In de, this message translates to:
+  /// **'Erst zum Kreidekreis, dann hinaus.'**
+  String get handgriff_laufweg_erst;
+
+  /// Der Weg passt, eine andere Tür muss noch ausgeschlossen werden
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt. Aber klingt es von „{name}“ aus nicht genauso?'**
+  String handgriff_laufweg_fehlt(String name);
+
+  /// Der Weg klingt wie der gehörte
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so hat es geklungen.'**
+  String get handgriff_laufweg_gut;
+
+  /// Zahl der hörbaren Schritte zum Ziel und wieder hinaus, der Weg passt nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Hin {hin}, zurück {her}. Das klingt anders.'**
+  String handgriff_laufweg_anders(int hin, int her);
+
+  /// Tipp: Die Tür leuchtet, an der es losgeht
+  ///
+  /// In de, this message translates to:
+  /// **'Fang an der Tür an, die leuchtet.'**
+  String get handgriff_laufweg_tippvon;
+
+  /// Tipp: Auch die Tür leuchtet, an der es endet
+  ///
+  /// In de, this message translates to:
+  /// **'Und da ging es hinaus.'**
+  String get handgriff_laufweg_tippnach;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

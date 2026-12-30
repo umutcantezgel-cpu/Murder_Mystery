@@ -52,6 +52,7 @@ import 'kurve.dart';
 import 'laermstreifen.dart';
 import 'lampen.dart';
 import 'landkarte.dart';
+import 'laufweg.dart';
 import 'locken.dart';
 import 'magnet.dart';
 import 'magnettafel.dart';
@@ -240,6 +241,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.kleiderstange => Kleiderstange(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.handyfoto => Handyfoto(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.hausordnung => Hausordnung(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.laufweg => Laufweg(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.haelften => Haelften(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

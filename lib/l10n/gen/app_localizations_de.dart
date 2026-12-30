@@ -17621,6 +17621,43 @@ class LDe extends L {
   String get handgriff_hausordnung_tage => 'Mo,Di,Mi,Do,Fr,Sa,So';
 
   @override
+  String get handgriff_laufweg_auftrag => 'Klopf den Weg nach, der so klingt.';
+
+  @override
+  String get handgriff_laufweg_hilfe =>
+      'Tipp auf den Hörer. So hat es geklungen.';
+
+  @override
+  String get handgriff_laufweg_tuer =>
+      'Fang an einer Tür an und zieh den Schuh über den Boden.';
+
+  @override
+  String get handgriff_laufweg_kehrt =>
+      'Hier blieb jemand stehen. Und jetzt hinaus.';
+
+  @override
+  String get handgriff_laufweg_erst => 'Erst zum Kreidekreis, dann hinaus.';
+
+  @override
+  String handgriff_laufweg_fehlt(String name) {
+    return 'Das passt. Aber klingt es von „$name“ aus nicht genauso?';
+  }
+
+  @override
+  String get handgriff_laufweg_gut => 'Genau so hat es geklungen.';
+
+  @override
+  String handgriff_laufweg_anders(int hin, int her) {
+    return 'Hin $hin, zurück $her. Das klingt anders.';
+  }
+
+  @override
+  String get handgriff_laufweg_tippvon => 'Fang an der Tür an, die leuchtet.';
+
+  @override
+  String get handgriff_laufweg_tippnach => 'Und da ging es hinaus.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

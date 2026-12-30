@@ -80,6 +80,7 @@ import 'package:mordakte/handgriffe/bild/kantenprobe.dart';
 import 'package:mordakte/handgriffe/bild/handyfoto.dart';
 import 'package:mordakte/handgriffe/bild/hausordnung.dart';
 import 'package:mordakte/handgriffe/bild/kastanien.dart';
+import 'package:mordakte/handgriffe/bild/laufweg.dart';
 import 'package:mordakte/handgriffe/bild/kleiderstange.dart';
 import 'package:mordakte/handgriffe/bild/tuchprobe.dart';
 import 'package:mordakte/handgriffe/bild/laermstreifen.dart';
@@ -103,6 +104,8 @@ import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
 import 'package:mordakte/handgriffe/hausordnung.dart';
 import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
+import 'package:mordakte/handgriffe/laufweg.dart';
+import 'package:mordakte/handgriffe/laufweg_spiel.dart';
 import 'package:mordakte/handgriffe/kleiderstange.dart';
 import 'package:mordakte/handgriffe/kleiderstange_spiel.dart';
 import 'package:mordakte/handgriffe/tuchprobe.dart';
@@ -1442,6 +1445,47 @@ void main() {
           await _ruhe(t, 30);
         }
         await _ruhe(t, 70);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'laufweg') {
+        final zustand = t.state(find.byType(Laufweg)) as dynamic, spiel = zustand.spiel as LaufwegSpiel, plan = zustand.plan as Laufplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        Future<void> geh(List<Feld> weg, {bool halt = false}) async {
+          for (final (i, f) in weg.indexed) {
+            await t.tapAt(plan.mitte(f) * u);
+            await _ruhe(t, 3);
+            if (halt && i == 2) await knips();
+            await _ruhe(t, 5);
+          }
+        }
+
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await t.tapAt(plan.knopf(plan.gehoert).center * u);
+        await _ruhe(t, 34);
+        await knips();
+        await _ruhe(t, 60);
+        final falsch = spiel.tueren.firstWhere((x) => spiel.suche(x, x) == null);
+        for (final x in [if (spiel.auch.isEmpty) falsch, ...spiel.tueren.where((x) => spiel.auch.contains(x.nr))]) {
+          final hin = spiel.kurz(x.feld, spiel.ziel);
+          await geh(hin, halt: true);
+          await _ruhe(t, 8);
+          await knips();
+          await geh(hin.reversed.skip(1).toList());
+          await _ruhe(t, 10);
+          await knips();
+        }
+        final (_, _, a, b) = spiel.loesung!;
+        spiel.tipp();
+        await _ruhe(t, 4);
+        await knips();
+        await geh([...a, ...b.skip(1)], halt: true);
+        await _ruhe(t, 12);
+        await knips();
+        await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
         return;

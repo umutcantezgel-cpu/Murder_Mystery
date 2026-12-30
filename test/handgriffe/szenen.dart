@@ -1149,6 +1149,28 @@ const hausordnungSzene = <String, Object?>{
   ],
 };
 
+const laufwegSzene = <String, Object?>{
+  'handgriff': 'laufweg',
+  'id': 'laufweg',
+  'titel': 'Wer schlich zum Klavier?',
+  'auftrag': 'Klopf den Weg nach.',
+  'person': 'schneider',
+  'boden': ['.1.2.', 'sspp.', 'sspdT', 'stt.w', 'g.3.K'],
+  'ziel': [2, 2],
+  'gehoert': 'ppp|ptt',
+  'auch': [1],
+  'tueren': [
+    {'nr': 1, 'name': 'Küche'},
+    {'nr': 2, 'name': 'Salon'},
+    {'nr': 3, 'name': 'Garten'},
+  ],
+  'wege': [
+    {'von': 1, 'nach': 1, 'klang': 'spp|pps', 'text': 'Aus der Küche klingt es nach Fliesen.'},
+    {'von': 2, 'nach': 3, 'text': 'Vom Salon in den Garten.'},
+  ],
+  'fehlt': 'Und aus der Küche?',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

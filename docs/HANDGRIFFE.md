@@ -1014,6 +1014,22 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `laufweg`: wer ging hier wie lang?
+
+Ein Boden von oben, jedes Feld ist ein Schritt. Jemand hat gehört, wie einer durch eine Tür kam, stehen blieb und wieder ging. Man hält den eigenen Schuh in der Hand,
+fängt an einer Fußmatte an und klopft Feld für Feld zum Kreidekreis und durch eine Tür hinaus. Jeder Boden klingt anders, auf Linoleum und Matten hört man nichts. Der
+eigene Weg entsteht als zweiter Streifen unter dem gehörten. Ein Schritt zurück nimmt ihn wieder weg. Regeln: `laufweg_spiel.dart`, Bild: `bild/laufweg.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `boden` | Zeilen aus `p` Parkett, `t` Teppich, `s` Fliesen, `d` lose Diele, `w` Pfütze, `g` Gitter, `.` Linoleum; Ziffern sind Türen (nur in der ersten oder letzten Zeile); im Weg stehen `S` Sessel mit Decke, `F` Farn, `K` Kiste, `T` Tisch, `L` Stehlampe, `C` Kamera, `P` jemand, der zuschaut |
+| `ziel` | wo jemand stehen blieb: Spalte und Zeile, von null an |
+| `gehoert` | ein Zeichen je Schritt, `|` ist die Pause. Das Feld am Ziel zählt vor und nach der Pause, stille Schritte ganz am Anfang und Ende fallen weg |
+| `tueren` | `nr` und `name` |
+| `auch` | Türen, die man ausschließen muss: Erst wenn man auch von dort gegangen ist, ist es bewiesen. `fehlt` sagt, was dann noch offen ist |
+| `wege` | was man zu einem Weg denkt: `von`, `nach`, `text`, dazu `klang`, wenn es nur für genau diesen gilt |
+| `person`, `anfang` | wer bei `P` sitzt und was dasteht, bis man etwas tut |
+
 ## `hausordnung`: die Regeln beim Wort nehmen
 
 Ein Zimmer, ein Wachdienst mit Stempel und eine Hausordnung, in der alles steht. Man zieht eine Regel auf das Ding, für das sie gelten soll (oder tippt erst die Regel

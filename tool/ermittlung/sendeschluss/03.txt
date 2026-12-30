@@ -73,36 +73,42 @@ Das Letzte ist vermutlich unwichtig. Aber in deinem Beruf sagt man das immer ers
 = Next to the wing chair
 Jemand hat eine Decke über den Sessel gelegt. Du stehst auf dem einzigen Parkett des Hauses. Bruno bohnert es jeden Mittwoch, damit sich das Licht darin spiegelt.
 = Somebody has put a blanket over the chair. You are standing on the only parquet in the building. Bruno polishes it every Wednesday so that the light reflects in it.
-+griff hinten
-# Von der Kulissentür bis zum Sessel gehen
-= Walk from the set door to the chair
-Du ziehst einen Schuh aus und klopfst mit dem Absatz mit, sonst hört man deine Gummisohlen nicht. Fünf Schritte hin. Fünf zurück. Zusammen zehn.
-= You take off one shoe and tap along with the heel, otherwise nobody could hear your rubber soles. Five steps there. Five back. Ten altogether.
-+griff vorn
-# Vom Studio bis zum Sessel gehen
-= Walk from the studio to the chair
-Draußen im Studio liegt Linoleum. Darauf hört man nichts, nicht einmal den Absatz. Dann beginnt das Parkett. Drei Schritte hin. Drei zurück. Zusammen sechs.
-= Out in the studio the floor is linoleum. You can't hear a thing on it, not even the heel. Then the parquet begins. Three steps there. Three back. Six altogether.
-+griff schluss raetsel=r_woher gibt=sd_drei wenn=griff:sessel.hinten,griff:sessel.vorn,!raetsel:r_woher
++griff schluss raetsel=r_woher gibt=sd_drei wenn=!raetsel:r_woher
 # Woher kamen die sechs Schritte?
 = Where did the six footsteps come from?
 Du ziehst deinen Schuh wieder an. Vom Farn her sieht Vera dir zu. „Ist das jetzt Polizeiarbeit?“, fragt sie. Du sagst Ja. Es ist dir ein wenig peinlich.
 = You put your shoe back on. Vera is watching you from beside the fern. “Is this police work now?” she asks. You say yes. It is slightly embarrassing.
-@raetsel r_woher art=auswahl
+@raetsel r_woher art=handgriff
 # Drei hin, drei zurück
 = Three there, three back
-Die Dame in Kassel hat sechs Schritte gezählt. Zu Ende gedacht heißt das …
-= The lady in Kassel counted six footsteps. Thought through to the end, that means …
-$ loesung: [1]
-+optionen
-Jemand kam aus dem Studio und ging dorthin zurück
-= Somebody came from the studio and went back there
-Jemand kam aus der Maske und ging dorthin zurück
-= Somebody came from the make-up room and went back there
-Jemand kam aus der Maske und blieb am Sessel stehen
-= Somebody came from the make-up room and stopped at the chair
+Klopf den Weg nach, den sie gehört hat.
+= Tap out the route she heard.
+$ handgriff: "laufweg"
+$ boden: ["1pppppp","pppppSF","ppppppP","ppppppp",".C.....","....2.K"]
+$ ziel: [4,1]
+$ gehoert: "ppp|ppp"
+$ auch: [1]
+$ person: "vera"
 ? Von der Maske aus sind es allein auf dem Hinweg fünf.
 = From the make-up room it takes five just to get there.
++tuer nr=1
+# Zur Maske
+= To make-up
++tuer nr=2
+# Ins Studio
+= To the studio
++anfang
+Tipp auf den Hörer. So klang es am Telefon bis nach Kassel.
+= Tap the receiver. That's how it sounded on the telephone, all the way to Kassel.
++weg von=1 nach=1 klang=ppppp|ppppp
+Du ziehst einen Schuh aus und klopfst mit dem Absatz mit, sonst hört man deine Gummisohlen nicht. Fünf Schritte hin. Fünf zurück. Zusammen zehn.
+= You take off one shoe and tap along with the heel, otherwise nobody could hear your rubber soles. Five steps there. Five back. Ten altogether.
++weg von=2 nach=2 klang=ppp|ppp
+Draußen im Studio liegt Linoleum. Darauf hört man nichts, nicht einmal den Absatz. Dann beginnt das Parkett. Drei Schritte hin. Drei zurück. Zusammen sechs.
+= Out in the studio the floor is linoleum. You can't hear a thing on it, not even the heel. Then the parquet begins. Three steps there. Three back. Six altogether.
++fehlt
+Und von der Maske her? Das muss man auch gehört haben.
+= And from make-up? You have to have heard that as well.
 @fakt sd_drei gedanke bleibt
 # Drei hin, drei zurück
 = Three there, three back
