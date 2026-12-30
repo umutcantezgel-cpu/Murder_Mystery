@@ -69,6 +69,12 @@ void main() {
         final hier = game.eigenePosition;
         await laufe(1);
         if ((game.eigenePosition - hier).distance > 0.03) gegangen++;
+        // Wo viele beieinander stehen, dreht sich einer nach dem anderen um. Die Zeit steht, bis alle dran waren.
+        for (var i = 0; i < 24; i++) {
+          final rec = ui.PictureRecorder();
+          game.render(ui.Canvas(rec));
+          rec.endRecording().dispose();
+        }
         final mit = await _bild(game);
         MordakteGame.mitStandbild = Schonung.an = false;
         final ohne = await _bild(game);
@@ -82,11 +88,10 @@ void main() {
             File('$ordner/${id}_${lauf.dx.round()}_${lauf.dy.round()}_$n.png').writeAsBytesSync((await bild.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
           }
         }
-        // Schritte, Atem und Licht laufen im Browser in Stufen und kleiner gemalt. Am Kai atmen zwanzig Leute, und das
-        // Pflaster im Schneelicht hat viele feine Kanten.
-        final voll = ereignisse.isNotEmpty;
-        expect(mittel, lessThan(voll ? 3.2 : 1.8), reason: '$lauf');
-        expect(grob, lessThan(_b * _h * (voll ? 0.004 : 0.002)), reason: '$lauf');
+        // Schritte, Atem und Licht laufen im Browser in Stufen und kleiner gemalt. Das Pflaster am Kai hat im Schneelicht
+        // viele feine Kanten.
+        expect(mittel, lessThan(ereignisse.isEmpty ? 1.8 : 3.2), reason: '$lauf');
+        expect(grob, lessThan(_b * _h * 0.002), reason: '$lauf');
         mit.dispose();
         ohne.dispose();
       }

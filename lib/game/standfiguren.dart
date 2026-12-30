@@ -41,6 +41,7 @@ class Standfiguren {
       return weg;
     });
     _zeichnet = zeichnet;
+    _geht = geht;
     final frei = zeichnet <= 25 ? 2 : (geht ? (_bild % 5 == 2 ? 1 : 0) : (zeichnet > 60 ? _bild % 2 : 1));
     _dran
       ..clear()
@@ -52,7 +53,7 @@ class Standfiguren {
   /// Die Bilder derer, die in einem aufgehobenen Feld stehen ([imFeld]).
   final Map<String, _Standfigur> _imFeld = {};
   final Set<String> _dranImFeld = {};
-  Rect? _feld;
+  bool _inEinemFeld = false, _geht = false;
   double _dichte = 1;
   int _neueImFeld = 0;
 
@@ -79,21 +80,22 @@ class Standfiguren {
   }
 
   /// Wie [direkt], aber für ein Feld, in dem viele beieinander stehen. Alle auf einmal neu zu malen, hieße im Browser oft
-  /// tausend Pfade je Bild. Hier kommt nur an die Reihe, wer sich [dreht] oder am längsten wartet, auf einem langsamen
-  /// Rechner einer. [dichte] sind die Bildpunkte des Feldes je Welt-Bildpunkt.
-  void imFeld(Rect feld, double dichte, void Function() malen, {Set<String> dreht = const {}}) {
-    _feld = feld;
+  /// tausend Pfade je Bild. Hier kommt von allen, die da stehen ([wer]), nur an die Reihe, wer sich [dreht] oder am längsten
+  /// wartet, auf einem langsamen Rechner beim Gehen einer. [dichte] sind die Bildpunkte des Feldes je Welt-Bildpunkt.
+  void imFeld(double dichte, void Function() malen, {required Iterable<String> wer, Set<String> dreht = const {}}) {
+    _inEinemFeld = true;
     _dichte = dichte;
     _neueImFeld = 2;
+    // Am Rand steht jemand oft in zwei Feldern. Deshalb zählt, wer hier steht, nicht, wo er zuletzt gemalt wurde.
     final da = [
-      for (final e in _imFeld.entries)
-        if (!e.value.starr && e.value.feld == feld) e,
-    ]..sort((a, b) => dreht.contains(a.key) != dreht.contains(b.key) ? (dreht.contains(a.key) ? -1 : 1) : a.value.gemalt.compareTo(b.value.gemalt));
+      for (final id in wer)
+        if (_imFeld[id] case final f? when !f.starr) (id: id, gemalt: f.gemalt),
+    ]..sort((a, b) => dreht.contains(a.id) != dreht.contains(b.id) ? (dreht.contains(a.id) ? -1 : 1) : a.gemalt.compareTo(b.gemalt));
     _dranImFeld
       ..clear()
-      ..addAll(da.take(_zeichnet <= 25 ? math.max(3, math.min(6, dreht.length)) : 1).map((e) => e.key));
+      ..addAll(da.take(_zeichnet <= 25 ? math.max(3, math.min(6, dreht.length)) : (_geht ? 1 : 2)).map((e) => e.id));
     malen();
-    _feld = null;
+    _inEinemFeld = false;
   }
 
   /// Schaut [id] schon woandershin als auf dem Bild in seinem Feld?
@@ -110,7 +112,6 @@ class Standfiguren {
   void _zeigeImFeld(Canvas c, String id, Offset o, Rect feld, {required bool starr, required Object stand, required double blick, required void Function(Canvas c) malen}) {
     final f = _imFeld.putIfAbsent(id, _Standfigur.new);
     f
-      ..feld = _feld
       ..gezeigt = _bild
       ..starr = starr;
     final alt = f.bild, gilt = alt != null && f.stand == stand && (f.mass / _dichte - 1).abs() < 0.001;
@@ -138,10 +139,16 @@ class Standfiguren {
   /// jemand um, geht das nicht in Schritten.
   void zeige(Canvas c, String id, Offset o, Rect feld, {bool starr = false, required Object stand, required double blick, required void Function(Canvas c) malen}) {
     if (_direkt) return malen(c);
-    if (_feld != null) return _zeigeImFeld(c, id, o, feld, starr: starr, stand: stand, blick: blick, malen: malen);
-    // Steht sie auch in einem Feld, ist ihr Bild von dort auf dem Schirm. Sonst entstünde jede zweimal.
-    if (_imFeld[id] case final b? when b.bild != null && b.stand == stand && _bild - b.gezeigt < 90) return _lege(c, b, o);
+    if (_inEinemFeld) return _zeigeImFeld(c, id, o, feld, starr: starr, stand: stand, blick: blick, malen: malen);
     final f = _da.putIfAbsent(id, _Standfigur.new);
+    // Stand sie eben noch in einem Feld, ist ihr Bild von dort auf dem Schirm. Sonst entstünden auf einen Schlag alle neu.
+    // Ein eigenes bekommt sie, wenn sie an der Reihe ist.
+    if (_imFeld[id] case final b? when b.bild != null && b.gemalt > f.gemalt && b.stand == stand && _bild - b.gezeigt < 90 && !_dran.contains(id) && (b.blick - blick).abs() <= (starr ? 0.001 : _drehung)) {
+      f
+        ..gezeigt = _bild
+        ..starr = starr;
+      return _lege(c, b, o);
+    }
     // Stand sie eben noch in einem ruhigen Feld, ist ihr eigenes Bild von früher.
     final alt = f.bild, frueher = f.gezeigt < _bild - 1;
     f
@@ -262,8 +269,5 @@ class _Standfigur {
   int gemalt = -1, gezeigt = 0;
   Object? stand;
   double blick = 0, mass = 1;
-
-  /// In welchem aufgehobenen Feld zuletzt.
-  Rect? feld;
   Offset versatz = Offset.zero;
 }

@@ -48,11 +48,11 @@ void main() {
   });
 
   test('Stehen viele in einem Feld, wird je Aufnahme nur neu gemalt, wer dran ist', () {
-    final s = Standfiguren(), alle = [for (var i = 0; i < 12; i++) 'p$i'], platz = const Rect.fromLTWH(-30, 0, 520, 120);
-    Set<String> aufnahme({double zeichnet = 5, String? anders, double blick = 0}) {
+    final s = Standfiguren(), alle = [for (var i = 0; i < 12; i++) 'p$i'];
+    Set<String> aufnahme({double zeichnet = 5, bool geht = true, String? anders, double blick = 0}) {
       final neu = <String>{};
-      s.beginne(leinwand(), zeichnet);
-      s.imFeld(platz, 2, () {
+      s.beginne(leinwand(), zeichnet, geht: geht);
+      s.imFeld(2, () {
         for (final (i, id) in alle.indexed) {
           final o = Offset(i * 40, 100);
           s.zeige(leinwand(), id, o, feld(o), stand: id == anders ? 'liest' : 0, blick: blick, malen: (c) {
@@ -60,7 +60,7 @@ void main() {
             c.drawRect(feld(o), Paint());
           });
         }
-      }, dreht: {for (final id in alle) if (s.willSichDrehen(id, blick)) id});
+      }, wer: alle, dreht: {for (final id in alle) if (s.willSichDrehen(id, blick)) id});
       return neu;
     }
 
@@ -72,6 +72,7 @@ void main() {
     expect(runde.every((r) => r.length == 3), isTrue, reason: '$runde');
     expect(runde.expand((r) => r).toSet(), alle.toSet());
     expect(aufnahme(zeichnet: 40), hasLength(1), reason: 'ein langsamer Rechner malt weniger');
+    expect(aufnahme(zeichnet: 40, geht: false), hasLength(2));
     final dran = aufnahme(zeichnet: 40, anders: 'p5');
     expect(dran, contains('p5'), reason: 'das muss man sofort sehen');
     expect(dran.length, lessThanOrEqualTo(2));
@@ -88,6 +89,23 @@ void main() {
     expect(bilder, alle.length);
     s.vergiss();
     expect(aufnahme(), alle.toSet());
+    s.vergiss();
+  });
+
+  test('Wer am Rand in zwei Feldern steht, erstarrt nicht', () {
+    final s = Standfiguren(), wieOft = <String, int>{};
+    for (var i = 0; i < 40; i++) {
+      s.beginne(leinwand(), 5);
+      // Die Felder kommen abwechselnd an die Reihe, „rand“ steht in beiden.
+      final wer = i.isEven ? ['a', 'b', 'c', 'rand'] : ['rand', 'd', 'e', 'f'];
+      s.imFeld(2, () {
+        for (final id in wer) {
+          s.zeige(leinwand(), id, const Offset(50, 100), feld(const Offset(50, 100)), stand: 0, blick: 0, malen: (c) => wieOft[id] = (wieOft[id] ?? 0) + 1);
+        }
+      }, wer: wer);
+    }
+    expect(wieOft.keys.toSet(), {'a', 'b', 'c', 'd', 'e', 'f', 'rand'});
+    expect(wieOft.values.every((n) => n > 8), isTrue, reason: '$wieOft');
     s.vergiss();
   });
 

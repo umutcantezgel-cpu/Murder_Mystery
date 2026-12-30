@@ -157,7 +157,7 @@ extension _ImBrowser on MordakteGame {
         if (dreht.isNotEmpty) _standfelder.eilt(feld);
         void still(Canvas c) {
           void alle() => male(c, feld, scene.drawables, nurRuhe: true);
-          voll ? _standfiguren.imFeld(feld, sb.dichte, alle, dreht: dreht) : _standfiguren.direkt(alle);
+          voll ? _standfiguren.imFeld(sb.dichte, alle, wer: [for (final l in leute) ?l.wer], dreht: dreht) : _standfiguren.direkt(alle);
         }
 
         final da = _standfelder.zeige(canvas, feld, _feldStand(scene, feld, dinge, amBoden, mitBlick: !voll), sb.dichte, still, licht: hell ? (stand: nachtlicht.festStand, lege: nachtlicht.legeFestes) : null);
