@@ -62,6 +62,12 @@ class Standbild {
   /// So weit voraus entstehen Stücke, bevor der Ausschnitt sie erreicht.
   static const _voraus = 384.0;
 
+  /// Seit so vielen Bildern rührt sich der Ausschnitt nicht.
+  int _steht = 0;
+
+  /// Stellen der ganzen Karte, deren Boden und Umgebung vielleicht noch fehlen.
+  List<Rect>? _weit;
+
   /// Wohin der Ausschnitt gerade zieht, in Welt-Bildpunkten je Bild.
   Offset _zieht = Offset.zero;
 
@@ -82,6 +88,9 @@ class Standbild {
     final ruck = sicht.center - _sicht.center;
     _zieht = _bild == 1 || ruck.distance > kante ? Offset.zero : Offset.lerp(_zieht, ruck, 0.2)!;
     _sicht = sicht;
+    _steht = ruck.distance < 0.05 ? _steht + 1 : 0;
+    final spielraum = _steht > 5 ? Vorrat.imStehen : Vorrat.beimGehen;
+    if (vorrat.spielraum != spielraum) vorrat.spielraum = spielraum;
     vorrat.beginne();
     _felder.clear();
     _ruhige.clear();
@@ -334,7 +343,26 @@ class Standbild {
       voraus++;
       if (s.bild case final bild?) vorrat.gib((bild: bild, kosten: _kosten), takt);
     }
-    if (!gewendet) _wendeVor(wunsch);
+    if (!gewendet && !_wendeVor(wunsch)) return;
+    if (_steht > 5) _arbeiteWeit(weg, takt);
+  }
+
+  /// Solange der Spieler steht, liest oder redet, entstehen Boden und Umgebung der übrigen Karte, das Nächste zuerst.
+  /// Wer danach losläuft, findet sie vor.
+  void _arbeiteWeit(double Function(Rect) weg, int takt) {
+    if (scene.floors.isEmpty) return;
+    final offen = _weit ??= () {
+      final karte = scene.floors.map((f) => f.dst).reduce((a, b) => a.expandToInclude(b));
+      final r = Rect.fromLTRB(karte.left - _sicht.width / 2, karte.top - _sicht.height / 2, karte.right + _sicht.width / 2, karte.bottom + _sicht.height / 2);
+      return [
+        for (var y = (r.top / kante).floor(); y * kante < r.bottom; y++)
+          for (var x = (r.left / kante).floor(); x * kante < r.right; x++) Rect.fromLTWH(x * kante, y * kante, kante, kante),
+      ];
+    }();
+    while (vorrat.frei && offen.isNotEmpty) {
+      final feld = offen.reduce((a, b) => weg(b) < weg(a) ? b : a), roh = scene.naechsterGrund(feld);
+      roh == null ? offen.remove(feld) : vorrat.gib(roh, takt);
+    }
   }
 
   /// Holt für alles im Bild auch das andere Bild, abgesenkt oder aufgerichtet. `false`, wenn dafür noch etwas fehlt.

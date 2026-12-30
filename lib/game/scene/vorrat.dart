@@ -125,8 +125,15 @@ class Vorrat {
   /// So viel darf zugleich unterwegs sein (in Bytes, siehe [Rohbild]). Ein schneller Rechner bekommt bald mehr.
   double kraft = happen * 1.0;
 
-  /// Um so viele Millisekunden darf Nachschub ein Bild verlängern.
-  static const _spielraum = 12.0;
+  /// Um so viele Millisekunden darf Nachschub ein Bild verlängern. Solange der Spieler steht, stört auch mehr niemanden.
+  double get spielraum => _spielraum;
+  double _spielraum = beimGehen;
+  set spielraum(double ms) {
+    kraft = (kraft * ms / _spielraum).clamp(1000.0, _hoechstens);
+    _spielraum = ms;
+  }
+
+  static const beimGehen = 12.0, imStehen = 36.0;
 
   /// Meldet niemand, wann ein Bild fertig ist (Tests ohne Fenster), zählt jedes sofort.
   bool ohneMeldung = false;

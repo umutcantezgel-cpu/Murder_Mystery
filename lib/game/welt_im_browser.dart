@@ -466,9 +466,17 @@ class Anlauf {
     }
   }
 
+  /// Wann das letzte Bild fertig war (in Mikrosekunden).
+  int _zuletztFertig = 0;
+
   void _fertig(List<FrameTiming> zeiten) {
+    final dauer = <double>[];
     for (final z in zeiten) {
-      final ms = z.rasterDuration.inMicroseconds / 1000;
+      // Das nächste Bild wartet oft schon, während dieses noch entsteht. Die Wartezeit zählt nicht.
+      final ende = z.timestampInMicroseconds(FramePhase.rasterFinish);
+      final ms = math.min(z.rasterDuration.inMicroseconds, math.max(0, ende - _zuletztFertig)) / 1000;
+      _zuletztFertig = ende;
+      dauer.add(ms);
       zeichnet += (ms - zeichnet) * 0.2;
       vorrat?.gezeichnet(z.timestampInMicroseconds(FramePhase.buildStart), ms);
       if (_laeuftSeit case final seit? when z.timestampInMicroseconds(FramePhase.buildStart) >= seit) {
@@ -479,8 +487,8 @@ class Anlauf {
     }
     if (_schritte.isEmpty) return;
     var gemeldet = false;
-    for (final z in zeiten) {
-      final gebaut = z.timestampInMicroseconds(FramePhase.buildStart), ms = z.rasterDuration.inMicroseconds / 1000;
+    for (final (i, z) in zeiten.indexed) {
+      final gebaut = z.timestampInMicroseconds(FramePhase.buildStart), ms = dauer[i];
       if (_schritte.isEmpty || gebaut < _schritte.first.seit) {
         _grund += (ms - _grund) * (ms < _grund ? 0.5 : 0.03);
         continue;
