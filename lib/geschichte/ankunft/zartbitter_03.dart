@@ -28,10 +28,7 @@ class AnkunftQuitte extends Ankunftsbild {
       Klang.instanz.spiele('regung_geschirr', varianten: 2, laut: 0.5, tonhoehe: 0.94 + 0.05 * n);
       Klang.instanz.spiele('ding_tasse', varianten: 2, laut: 0.5, nach: const Duration(milliseconds: 330));
     })),
-    Augenblick(zeile: _loch, nach: 1.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_zb3_plaudern, Icons.key_rounded, mal: 3, ab: 1.2, pause: 1, klang: (n) {
-      Klang.instanz.spiele('eigen_raeusper', varianten: 2, laut: 0.3, tonhoehe: 0.85);
-      Klang.instanz.spiele('eigen_kicher', varianten: 2, laut: 0.35, tonhoehe: 0.8, nach: const Duration(milliseconds: 700));
-    })),
+    Augenblick(zeile: _loch, nach: 1.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_zb3_plaudern, Icons.key_rounded, mal: 3, ab: 1.2, pause: 1, klang: (n) => Klang.instanz.einmal('szene_schluessellochplausch_$n', laut: 0.8))),
     Augenblick(zeile: _splitter, nach: 2, schnitt: true, tat: Tat.halten((l) => l.ankunft_zb3_licht, Icons.light_mode_outlined, dauer: 3.4, ab: 0.8, klang: (n) {
       if (n == 4) Klang.instanz.spiele('eigen_schluessel', varianten: 2, laut: 0.35, tonhoehe: 1.5);
       if (n == 14) Klang.instanz.spiele('regung_glas', varianten: 2, laut: 0.4, tonhoehe: 1.4);

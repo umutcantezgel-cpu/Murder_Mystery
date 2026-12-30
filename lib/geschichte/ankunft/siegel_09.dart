@@ -26,9 +26,9 @@ class AnkunftUndZwarMeinen extends Ankunftsbild {
     Augenblick(zeile: 0, nach: 1.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_sg9_reiten, Icons.terrain_rounded, dauer: 8, ab: 0.8, klang: (n) {
       if (n.isOdd) Klang.instanz.spiele('schritt_sand', varianten: 5, laut: 0.45, tonhoehe: 0.8);
       if (n == 3) Klang.instanz.spiele('tisch_hupe', varianten: 1, laut: 0.3);
-      if (n == 15) Klang.instanz.spiele('stamm_klatscht', varianten: 1, laut: 0.35);
+      if (n == 12) Klang.instanz.einmal('szene_wuestenhochzeit', laut: 0.7);
     })),
-    Augenblick(zeile: 1, nach: 1.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg9_summen, Icons.music_note_rounded, mal: 3, ab: 1.2, pause: 0.8, klang: (n) => Klang.instanz.spiele('eigen_summt', varianten: 1, laut: 0.4, tonhoehe: 0.94 + 0.08 * n))),
+    Augenblick(zeile: 1, nach: 1.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg9_summen, Icons.music_note_rounded, mal: 3, ab: 1.2, pause: 0.8, klang: (n) => Klang.instanz.einmal('szene_wischlied_$n', laut: 0.75))),
     Augenblick(zeile: 2, nach: 2.2, tat: Tat.tippen((l) => l.ankunft_sg9_nicken, Icons.check_rounded, mal: 2, ab: 3.4, pause: 0.6, klang: (n) => Klang.instanz.spiele('regung_stoff', varianten: 1, laut: 0.35))),
     Augenblick(zeile: 3, nach: 2, schnitt: true, tat: Tat.halten((l) => l.ankunft_sg9_festhalten, Icons.favorite_outline_rounded, dauer: 3.4, ab: 0.8, klang: (n) {
       if (n % 5 == 1) Klang.instanz.spiele('ding_poch', varianten: 1, laut: 0.35, tonhoehe: 0.8);

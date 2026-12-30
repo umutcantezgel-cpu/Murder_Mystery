@@ -49,9 +49,7 @@ class AnkunftFuerEineStunde extends Ankunftsbild {
       if (n == 20) Klang.instanz.spiele('eigen_seufzt', varianten: 2, laut: 0.35, tonhoehe: 1.2);
     })),
     Augenblick(zeile: _wolke, nach: 4.2, schnitt: true, tat: Tat.halten((l) => l.ankunft_zb9_hinsehen, Icons.cloud_outlined, dauer: 6.5, ab: 1.4, klang: (n) {
-      if (n == 1) Klang.instanz.spiele('taste_spieluhr_75', varianten: 1, laut: 0.35);
-      if (n == 4) Klang.instanz.spiele('taste_spieluhr_69', varianten: 1, laut: 0.35);
-      if (n == 7) Klang.instanz.spiele('taste_spieluhr_63', varianten: 1, laut: 0.35);
+      if (n == 1) Klang.instanz.einmal('szene_schornsteinleer', laut: 0.8);
       if (n > 9 && n % 3 == 0) Klang.instanz.spiele('schritt_schnee', varianten: 5, laut: 0.08, tonhoehe: 1.6);
     })),
   ];

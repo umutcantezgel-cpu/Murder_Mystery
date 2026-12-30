@@ -22,8 +22,7 @@ class AnkunftKnopfMitFlamme extends Ankunftsbild {
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_zb7_pst, Icons.volume_off_outlined, mal: 4, ab: 1.2, pause: 0.7, klang: (n) {
-      Klang.instanz.spiele('schritt_schnee', varianten: 5, laut: 0.16, tonhoehe: 1.5);
-      Klang.instanz.spiele('taste_spieluhr_${const [87, 81, 75, 69][(n - 1) % 4]}', varianten: 1, laut: 0.3, nach: const Duration(milliseconds: 200));
+      Klang.instanz.einmal('szene_flockenfuss_$n', laut: 0.7);
     })),
     Augenblick(zeile: _spachtel, nach: 1.8, schnitt: true, tat: Tat.halten((l) => l.ankunft_zb7_waermen, Icons.local_fire_department_outlined, dauer: 5, ab: 1.2, klang: (n) {
       if (n == 1) Klang.instanz.spiele('laterne_an', varianten: 3, laut: 0.35);
@@ -32,7 +31,7 @@ class AnkunftKnopfMitFlamme extends Ankunftsbild {
     })),
     Augenblick(zeile: _decke, nach: 4.4, tat: Tat.ziehen((l) => l.ankunft_zb7_anheben, Icons.north_rounded, richtung: AxisDirection.up, weg: 0.35, dauer: 3.4, ab: 1.6, klang: (n) {
       if (n % 4 == 1) Klang.instanz.spiele('hand_teig', varianten: 3, laut: 0.3, tonhoehe: 0.9);
-      if (n == 17) Klang.instanz.spiele('eigen_schnief', varianten: 2, laut: 0.3, tonhoehe: 1.7);
+      if (n == 12) Klang.instanz.einmal('szene_mausschlaeft', laut: 0.9);
     })),
   ];
 

@@ -24,7 +24,7 @@ class AnkunftDreizehnterZwerg extends Ankunftsbild {
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 2, tat: Tat.tippen((l) => l.ankunft_af5_dazu, Icons.chair_outlined, mal: 1, ab: 1.4, klang: (_) => Klang.instanz.spiele('regung_stuhl', varianten: 1, laut: 0.5))),
     Augenblick(zeile: 1, nach: 1.4, schnitt: true, tat: Tat.tippen((l) => l.ankunft_af5_wie, Icons.question_mark_rounded, mal: 2, ab: 0.9, pause: 0.7, klang: (n) => Klang.instanz.spiele(n == 1 ? 'tisch_besteck' : 'hand_porzellan', varianten: 1, laut: 0.35))),
-    Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_af5_vergleichen, Icons.compare_rounded, mal: 4, ab: 0.9, pause: 0.7, klang: (n) => Klang.instanz.spiele(const ['eigen_schnief', 'tisch_knoechel', 'eigen_schnief', 'tisch_sellerie'][n - 1], varianten: 1, laut: 0.5, tonhoehe: n == 3 ? 1.2 : 1))),
+    Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_af5_vergleichen, Icons.compare_rounded, mal: 4, ab: 0.9, pause: 0.7, klang: (n) => n == 4 ? Klang.instanz.einmal('szene_gurkenbiss', laut: 0.8) : Klang.instanz.spiele(const ['eigen_schnief', 'tisch_knoechel', 'eigen_schnief', 'tisch_sellerie'][n - 1], varianten: 1, laut: 0.5, tonhoehe: n == 3 ? 1.2 : 1))),
     Augenblick(zeile: 3, nach: 1.8, tat: Tat.ziehen((l) => l.ankunft_af5_stift, Icons.edit_outlined, richtung: AxisDirection.left, dauer: 1.6, weg: 0.5, ab: 1, klang: (n) {
       if (n == 3) Klang.instanz.spiele('hand_blatt', varianten: 3, laut: 0.4);
       if (n == 19) Klang.instanz.spiele('stiftsitz', varianten: 1, laut: 0.5);

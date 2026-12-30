@@ -29,11 +29,11 @@ class AnkunftEinmalInDerMinute extends Ankunftsbild {
       if (n == 20) Klang.instanz.spiele('regung_stoff', varianten: 1, laut: 0.4);
     })),
     Augenblick(zeile: 1, nach: 2.4, schnitt: true, tat: Tat.halten((l) => l.ankunft_sg6_abgehen, Icons.search_rounded, dauer: 4.4, ab: 1, klang: (n) {
-      if (n % 2 == 0 && n < 17) Klang.instanz.spiele('hand_teig', varianten: 1, laut: 0.3, tonhoehe: 0.94 + 0.02 * n);
+      if (n % 3 == 1 && n < 17) Klang.instanz.einmal('szene_stempelteig', laut: 0.7);
       if (n == 20) Klang.instanz.spiele('aufhorchen', varianten: 1, laut: 0.45);
     })),
     Augenblick(zeile: 2, nach: 2, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_sg6_wind, Icons.air_rounded, dauer: 3, ab: 0.8, klang: (n) {
-      if (n % 3 == 1) Klang.instanz.spiele('ding_pendel', varianten: 1, laut: 0.35, tonhoehe: 0.9 + 0.015 * n);
+      if (n == 1) Klang.instanz.einmal('szene_laternenseil', laut: 0.8);
       if (n == 20) Klang.instanz.spiele('ruettel', varianten: 1, laut: 0.4);
     })),
     Augenblick(zeile: 3, nach: 2.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_sg6_nase, Icons.north_rounded, dauer: 3, ab: 1.2, klang: (n) {

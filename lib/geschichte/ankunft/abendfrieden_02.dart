@@ -23,10 +23,10 @@ class AnkunftKeineGlocke extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 2, tat: Tat.tippen((l) => l.ankunft_af2_klopfen, Icons.back_hand_outlined, mal: 3, ab: 0.8, pause: 0.5, klang: (_) => Klang.instanz.spiele('klopfen', varianten: 1, laut: 0.6, tonhoehe: 1.16))),
+    Augenblick(zeile: 0, nach: 2, tat: Tat.tippen((l) => l.ankunft_af2_klopfen, Icons.back_hand_outlined, mal: 3, ab: 0.8, pause: 0.5, klang: (_) => Klang.instanz.einmal('szene_scheibeklopf', laut: 0.8))),
     Augenblick(zeile: 1, nach: 1.2, schnitt: true, tat: Tat.halten((l) => l.ankunft_af2_wiese, Icons.directions_walk_rounded, dauer: 6, ab: 1.6, klang: (n) {
       if (n.isOdd) Klang.instanz.spiele('schritt_nass', varianten: 4, laut: 0.5);
-      if (n % 4 == 1) Klang.instanz.spiele('gang_gummi', varianten: 4, laut: 0.5, tonhoehe: 1.1);
+      if (n % 4 == 1) Klang.instanz.einmal('szene_stiefelquietscht', laut: 0.7);
       if (n == 9) Klang.instanz.spiele('donner', varianten: 1, laut: 0.5);
     })),
     Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_af2_lauschen, Icons.hearing_rounded, dauer: 5, ab: 1, klang: (n) {

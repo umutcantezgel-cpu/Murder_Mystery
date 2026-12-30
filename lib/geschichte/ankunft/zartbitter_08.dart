@@ -25,7 +25,7 @@ class AnkunftWieSchmecktSie extends Ankunftsbild {
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 2.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_zb8_zaehlen, Icons.back_hand_outlined, dauer: 7, ab: 1.4, klang: (n) {
-      Klang.instanz.spiele('hand_teig', varianten: 3, laut: 0.18, tonhoehe: 1.3 + 0.02 * n);
+      if (n == 1) Klang.instanz.einmal('szene_handabdruecke', laut: 0.8);
       if (n == 6 || n == 13) Klang.instanz.spiele('eigen_kicher', varianten: 2, laut: 0.25, tonhoehe: 1.6);
       if (n == 20) Klang.instanz.spiele('tisch_lineal', varianten: 1, laut: 0.35);
     })),

@@ -23,12 +23,11 @@ class AnkunftZwanzigMinutenWind extends Ankunftsbild {
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 2.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_sg2_festhalten, Icons.pan_tool_alt_outlined, dauer: 3.8, ab: 0.4, klang: (n) {
-      if (n % 5 == 2) Klang.instanz.spiele('ruettel', varianten: 1, laut: 0.4);
-      if (n == 20) Klang.instanz.spiele('scheppern', varianten: 1, laut: 0.45);
+      if (n == 1) Klang.instanz.einmal('szene_sturmabbruch', laut: 0.9);
     })),
-    Augenblick(zeile: 1, nach: 2.4, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg2_auge, Icons.visibility_outlined, mal: 2, ab: 0.8, pause: 1, klang: (n) => Klang.instanz.spiele('schritt_sand', varianten: 5, laut: 0.4, tonhoehe: 1.2))),
+    Augenblick(zeile: 1, nach: 2.4, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg2_auge, Icons.visibility_outlined, mal: 2, ab: 0.8, pause: 1, klang: (_) => Klang.instanz.einmal('szene_sandlid', laut: 0.8))),
     Augenblick(zeile: 2, nach: 1.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg2_loslassen, Icons.back_hand_outlined, mal: 5, ab: 1, pause: 0.28, klang: (n) => Klang.instanz.spiele('klopfen', varianten: 1, laut: 0.25, tonhoehe: 0.9 + 0.08 * n))),
-    Augenblick(zeile: 3, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg2_horchen, Icons.hearing_rounded, mal: 2, ab: 2, pause: 1.1, klang: (n) => Klang.instanz.spiele('regung_gans', varianten: 1, laut: 0.5, tonhoehe: n == 1 ? 0.55 : 1.05))),
+    Augenblick(zeile: 3, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg2_horchen, Icons.hearing_rounded, mal: 2, ab: 2, pause: 1.1, klang: (n) => n == 1 ? Klang.instanz.einmal('szene_kamelgross', laut: 0.8) : Klang.instanz.einmal('szene_kamelklein', laut: 0.8))),
     Augenblick(zeile: 4, nach: 2.6, tat: Tat.halten((l) => l.ankunft_sg2_aufstehen, Icons.arrow_upward_rounded, dauer: 2.6, ab: 1.6, klang: (n) {
       if (n % 6 == 1) Klang.instanz.spiele('schritt_sand', varianten: 5, laut: 0.5);
     })),

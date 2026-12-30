@@ -25,10 +25,11 @@ class AnkunftVanille extends Ankunftsbild {
     Augenblick(zeile: 0, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg3_schnuppern, Icons.air_rounded, mal: 3, ab: 1, pause: 1, klang: (n) => Klang.instanz.spiele('eigen_schnief', varianten: 1, laut: 0.45, tonhoehe: 0.94 + 0.06 * n))),
     Augenblick(zeile: 1, nach: 2.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_sg3_wind, Icons.north_east_rounded, dauer: 3.4, ab: 0.8, klang: (n) {
       if (n == 1 || n == 11) Klang.instanz.spiele('eigen_schnief', varianten: 1, laut: 0.45);
-      if (n == 20) Klang.instanz.spiele('regung_glas', varianten: 1, laut: 0.4, tonhoehe: 1.3);
+      if (n == 20) Klang.instanz.einmal('szene_vanille', laut: 0.8);
     })),
     Augenblick(zeile: 2, nach: 3.2, tat: Tat.halten((l) => l.ankunft_sg3_lampe, Icons.light_mode_outlined, dauer: 3.2, ab: 1.4, klang: (n) {
       if (n == 1) Klang.instanz.spiele('laterne_an', varianten: 1, laut: 0.45);
+      if (n == 2) Klang.instanz.einmal('szene_sternkoenigin', laut: 0.7, nach: const Duration(milliseconds: 300));
     })),
     Augenblick(zeile: 3, nach: 2.4, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg3_schliessen, Icons.link_rounded, mal: 3, ab: 1, pause: 0.8, klang: (n) => Klang.instanz.spiele(n == 1 ? 'hand_becher' : (n == 2 ? 'regung_stoff' : 'aufhorchen'), varianten: 1, laut: 0.4))),
   ];

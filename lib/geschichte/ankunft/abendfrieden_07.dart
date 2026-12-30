@@ -24,18 +24,19 @@ class AnkunftGiessenNichtVergessen extends Ankunftsbild {
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_af7_spatzen, Icons.water_outlined, mal: 3, ab: 1, pause: 0.6, klang: (n) {
-      Klang.instanz.spiele('hand_platsch', varianten: 1, laut: 0.3, tonhoehe: 1.3);
+      if (n != 2) Klang.instanz.einmal('szene_spatzenbad', laut: 0.8);
+      if (n == 2) Klang.instanz.spiele('hand_platsch', varianten: 1, laut: 0.3, tonhoehe: 1.3);
       Klang.instanz.spiele('sache_vogel', varianten: 1, laut: 0.4, tonhoehe: 0.94 + 0.08 * n, nach: const Duration(milliseconds: 200));
     })),
     Augenblick(zeile: 1, nach: 2.8, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_af7_butter, Icons.breakfast_dining_outlined, dauer: 4, weg: 0.8, ab: 1.6, klang: (n) {
-      if (n % 5 == 2) Klang.instanz.spiele('regung_geschirr', varianten: 1, laut: 0.35, tonhoehe: 0.94 + 0.01 * n);
+      if (n == 1) Klang.instanz.einmal('szene_butterreise', laut: 0.8);
       if (n == 20) Klang.instanz.spiele('ding_tasse', varianten: 1, laut: 0.4, tonhoehe: 0.8);
     })),
     Augenblick(zeile: 2, nach: 1.6, tat: Tat.halten((l) => l.ankunft_af7_folgen, Icons.visibility_outlined, dauer: 4, ab: 1.6, klang: (n) {
       if (n == 18) Klang.instanz.spiele('hand_porzellan', varianten: 1, laut: 0.3, tonhoehe: 0.8);
     })),
     Augenblick(zeile: 3, nach: 2.8, tat: Tat.ziehen((l) => l.ankunft_af7_blatt, Icons.spa_outlined, richtung: AxisDirection.up, dauer: 1.8, weg: 0.4, ab: 0.6, klang: (n) {
-      if (n == 4) Klang.instanz.spiele('boden_laub', varianten: 1, laut: 0.3);
+      if (n == 3) Klang.instanz.einmal('szene_tomateschlapp', laut: 0.9);
       if (n == 20) Klang.instanz.spiele('eigen_seufzt', varianten: 1, laut: 0.35, tonhoehe: 1.4, nach: const Duration(milliseconds: 700));
     })),
   ];

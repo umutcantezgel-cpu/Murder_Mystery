@@ -23,15 +23,15 @@ class AnkunftUnterDerPlane extends Ankunftsbild {
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 2.6, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_af4_zudrehen, Icons.water_drop_outlined, dauer: 2.6, weg: 0.7, ab: 0.8, klang: (n) {
-      if (n % 5 == 2) Klang.instanz.spiele('hand_schraube', varianten: 3, laut: 0.4, tonhoehe: 0.8);
-      if (n == 20) Klang.instanz.spiele('tau', varianten: 1, laut: 0.7, nach: const Duration(milliseconds: 500));
+      if (n == 1) Klang.instanz.einmal('szene_hahnzu', laut: 0.8);
     })),
     Augenblick(zeile: 1, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_af4_lampen, Icons.lightbulb_outline_rounded, mal: 4, ab: 0.8, pause: 0.45, klang: (n) {
       Klang.instanz.spiele('schalter', varianten: 1, laut: 0.4, tonhoehe: 0.9 + 0.08 * n);
+      Klang.instanz.einmal('szene_beckenlampe', laut: 0.7, nach: const Duration(milliseconds: 80));
       if (n == 4) Klang.instanz.spiele('hand_platsch', varianten: 1, laut: 0.35, nach: const Duration(milliseconds: 600));
     })),
     Augenblick(zeile: 2, nach: 2.4, schnitt: true, tat: Tat.halten((l) => l.ankunft_af4_hand, Icons.volunteer_activism_outlined, dauer: 3.4, ab: 1, klang: (n) {
-      if (n == 3 || n == 13) Klang.instanz.spiele('eigen_seufzt', varianten: 1, laut: 0.3, tonhoehe: 1.5);
+      if (n == 2 || n == 13) Klang.instanz.einmal('szene_salatseufzt', laut: 0.8);
     })),
     Augenblick(zeile: 3, nach: 2.4, tat: Tat.halten((l) => l.ankunft_af4_nachsehen, Icons.visibility_outlined, dauer: 5, ab: 0.8, klang: (n) {
       if (n == 1) Klang.instanz.spiele('tuer_quietsch', varianten: 1, laut: 0.35);

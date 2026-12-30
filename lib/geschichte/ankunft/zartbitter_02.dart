@@ -31,8 +31,7 @@ class AnkunftWeiss extends Ankunftsbild {
     Augenblick(zeile: 1, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_zb2_einrasten, Icons.lock_rounded, mal: 3, ab: 2.6, pause: 0.7, klang: (n) {
       Klang.instanz.spiele('riegel', varianten: 2, laut: 0.4 + 0.2 * n, tonhoehe: 1.05 - 0.13 * n);
       if (n == 3) {
-        Klang.instanz.einmal('tresorauf', laut: 0.8, nach: const Duration(milliseconds: 160));
-        Klang.instanz.spiele('taste_klavier_57', varianten: 1, laut: 0.45, nach: const Duration(milliseconds: 260));
+        Klang.instanz.einmal('szene_torklavier', laut: 0.9);
       }
     })),
     Augenblick(zeile: 2, nach: 3.6, tat: Tat.halten((l) => l.ankunft_zb2_nachsehen, Icons.visibility_outlined, dauer: 4, ab: 0.4, klang: (n) {
