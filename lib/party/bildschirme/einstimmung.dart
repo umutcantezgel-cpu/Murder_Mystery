@@ -189,7 +189,7 @@ class VorstellungsKarte extends StatelessWidget {
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, rest) {
-                    final groesse = (rest.maxHeight * 1.05).clamp(60.0, 420.0);
+                    final groesse = (rest.maxHeight * 0.97).clamp(60.0, 420.0);
                     return OverflowBox(minWidth: 0, minHeight: 0, maxHeight: groesse, maxWidth: groesse, alignment: Alignment.bottomCenter, child: _bueste(context, groesse));
                   },
                 ),
