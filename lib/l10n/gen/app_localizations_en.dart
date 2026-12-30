@@ -27825,4 +27825,118 @@ class LEn extends L {
 
   @override
   String get ankunft_gw9_melden => 'Raise your hand';
+
+  @override
+  String get ankunft_af2_klopfen => 'Knock';
+
+  @override
+  String get ankunft_af2_wiese => 'Walk over';
+
+  @override
+  String get ankunft_af2_quietsch => 'squeak';
+
+  @override
+  String get ankunft_af2_lauschen => 'Listen with him';
+
+  @override
+  String get ankunft_af2_abreissen => 'Tear off the years';
+
+  @override
+  String get ankunft_af2_warte => 'Waiting list';
+
+  @override
+  String get ankunft_af2_umdrehen => 'Turn around';
+
+  @override
+  String get ankunft_af3_tippen => 'Tap the line';
+
+  @override
+  String get ankunft_af3_wischen => 'Smudge the ink';
+
+  @override
+  String get ankunft_af3_fragen => 'Go through the list';
+
+  @override
+  String get ankunft_af3_nicken => 'Nod politely';
+
+  @override
+  String get ankunft_af3_zaehlen => 'Count the chairs';
+
+  @override
+  String get ankunft_af4_zudrehen => 'Turn off the tap';
+
+  @override
+  String get ankunft_af4_lampen => 'Switch on the lamps';
+
+  @override
+  String get ankunft_af4_hand => 'Hold its hand';
+
+  @override
+  String get ankunft_af4_nachsehen => 'Watch her go';
+
+  @override
+  String get ankunft_af5_dazu => 'Join them';
+
+  @override
+  String get ankunft_af5_wie => 'Pardon?';
+
+  @override
+  String get ankunft_af5_vergleichen => 'Compare';
+
+  @override
+  String get ankunft_af5_stift => 'Take the pen';
+
+  @override
+  String get ankunft_af5_schreiben => 'Write it down';
+
+  @override
+  String get ankunft_af6_horchen => 'Listen closely';
+
+  @override
+  String get ankunft_af6_blaettern => 'Turn the page';
+
+  @override
+  String get ankunft_af6_pfeifen => 'Whistle innocently';
+
+  @override
+  String get ankunft_af6_standhalten => 'Hold her gaze';
+
+  @override
+  String get ankunft_af6_nebeneinander => 'Lay side by side';
+
+  @override
+  String get ankunft_af7_spatzen => 'Watch the sparrows';
+
+  @override
+  String get ankunft_af7_butter => 'Pass the butter';
+
+  @override
+  String get ankunft_af7_folgen => 'Follow her eyes';
+
+  @override
+  String get ankunft_af7_blatt => 'Lift a leaf';
+
+  @override
+  String get ankunft_af8_hinaus => 'Ride to the end';
+
+  @override
+  String get ankunft_af8_lupe => 'Move the glass';
+
+  @override
+  String get ankunft_af8_kante => 'Along the edge';
+
+  @override
+  String get ankunft_af8_weg => 'Go in';
+
+  @override
+  String get ankunft_af9_erinnern => 'Know the way';
+
+  @override
+  String get ankunft_af9_damals => 'Think back';
+
+  @override
+  String get ankunft_af9_leeren => 'Reach into your pocket';
+
+  @override
+  String get ankunft_af9_zuknoepfen => 'Do up the buttons';
 }

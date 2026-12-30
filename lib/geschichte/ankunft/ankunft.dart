@@ -14,6 +14,14 @@ import '../../klang/spielmusik.dart';
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
 import 'abendfrieden.dart';
+import 'abendfrieden_02.dart';
+import 'abendfrieden_03.dart';
+import 'abendfrieden_04.dart';
+import 'abendfrieden_05.dart';
+import 'abendfrieden_06.dart';
+import 'abendfrieden_07.dart';
+import 'abendfrieden_08.dart';
+import 'abendfrieden_09.dart';
 import 'blue_palm.dart';
 import 'blue_palm_02.dart';
 import 'blue_palm_03.dart';
@@ -169,6 +177,14 @@ class Ankunft extends StatefulWidget {
     'sendeschluss_08': AnkunftZuFrueh.new,
     'sendeschluss_09': AnkunftBrueckenstrasse.new,
     'abendfrieden_01': AnkunftAbendfrieden.new,
+    'abendfrieden_02': AnkunftKeineGlocke.new,
+    'abendfrieden_03': AnkunftGemueseUndUnkraut.new,
+    'abendfrieden_04': AnkunftUnterDerPlane.new,
+    'abendfrieden_05': AnkunftDreizehnterZwerg.new,
+    'abendfrieden_06': AnkunftZweiToene.new,
+    'abendfrieden_07': AnkunftGiessenNichtVergessen.new,
+    'abendfrieden_08': AnkunftDieBlattlaus.new,
+    'abendfrieden_09': AnkunftBelegVierhundertzwoelf.new,
     'zartbitter_01': AnkunftMandelbruck.new,
     'geschichte_02': AnkunftVorzimmer.new,
     'geschichte_03': AnkunftDreiSchloesser.new,

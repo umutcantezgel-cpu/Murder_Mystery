@@ -44893,6 +44893,234 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Hand heben'**
   String get ankunft_gw9_melden;
+
+  /// No description provided for @ankunft_af2_klopfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Klopfen'**
+  String get ankunft_af2_klopfen;
+
+  /// No description provided for @ankunft_af2_wiese.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinübergehen'**
+  String get ankunft_af2_wiese;
+
+  /// No description provided for @ankunft_af2_quietsch.
+  ///
+  /// In de, this message translates to:
+  /// **'quietsch'**
+  String get ankunft_af2_quietsch;
+
+  /// No description provided for @ankunft_af2_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitlauschen'**
+  String get ankunft_af2_lauschen;
+
+  /// No description provided for @ankunft_af2_abreissen.
+  ///
+  /// In de, this message translates to:
+  /// **'Jahre abreißen'**
+  String get ankunft_af2_abreissen;
+
+  /// No description provided for @ankunft_af2_warte.
+  ///
+  /// In de, this message translates to:
+  /// **'Warteliste'**
+  String get ankunft_af2_warte;
+
+  /// No description provided for @ankunft_af2_umdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Umdrehen'**
+  String get ankunft_af2_umdrehen;
+
+  /// No description provided for @ankunft_af3_tippen.
+  ///
+  /// In de, this message translates to:
+  /// **'Darauf tippen'**
+  String get ankunft_af3_tippen;
+
+  /// No description provided for @ankunft_af3_wischen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tinte verwischen'**
+  String get ankunft_af3_wischen;
+
+  /// No description provided for @ankunft_af3_fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Liste durchgehen'**
+  String get ankunft_af3_fragen;
+
+  /// No description provided for @ankunft_af3_nicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Höflich nicken'**
+  String get ankunft_af3_nicken;
+
+  /// No description provided for @ankunft_af3_zaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Stühle zählen'**
+  String get ankunft_af3_zaehlen;
+
+  /// No description provided for @ankunft_af4_zudrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hahn zudrehen'**
+  String get ankunft_af4_zudrehen;
+
+  /// No description provided for @ankunft_af4_lampen.
+  ///
+  /// In de, this message translates to:
+  /// **'Lampen anknipsen'**
+  String get ankunft_af4_lampen;
+
+  /// No description provided for @ankunft_af4_hand.
+  ///
+  /// In de, this message translates to:
+  /// **'Hand halten'**
+  String get ankunft_af4_hand;
+
+  /// No description provided for @ankunft_af4_nachsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinterhersehen'**
+  String get ankunft_af4_nachsehen;
+
+  /// No description provided for @ankunft_af5_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazusetzen'**
+  String get ankunft_af5_dazu;
+
+  /// No description provided for @ankunft_af5_wie.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie bitte?'**
+  String get ankunft_af5_wie;
+
+  /// No description provided for @ankunft_af5_vergleichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vergleichen'**
+  String get ankunft_af5_vergleichen;
+
+  /// No description provided for @ankunft_af5_stift.
+  ///
+  /// In de, this message translates to:
+  /// **'Stift annehmen'**
+  String get ankunft_af5_stift;
+
+  /// No description provided for @ankunft_af5_schreiben.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufschreiben'**
+  String get ankunft_af5_schreiben;
+
+  /// No description provided for @ankunft_af6_horchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinhören'**
+  String get ankunft_af6_horchen;
+
+  /// No description provided for @ankunft_af6_blaettern.
+  ///
+  /// In de, this message translates to:
+  /// **'Blättern'**
+  String get ankunft_af6_blaettern;
+
+  /// No description provided for @ankunft_af6_pfeifen.
+  ///
+  /// In de, this message translates to:
+  /// **'Unschuldig pfeifen'**
+  String get ankunft_af6_pfeifen;
+
+  /// No description provided for @ankunft_af6_standhalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Dem Blick standhalten'**
+  String get ankunft_af6_standhalten;
+
+  /// No description provided for @ankunft_af6_nebeneinander.
+  ///
+  /// In de, this message translates to:
+  /// **'Nebeneinanderlegen'**
+  String get ankunft_af6_nebeneinander;
+
+  /// No description provided for @ankunft_af7_spatzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spatzen zusehen'**
+  String get ankunft_af7_spatzen;
+
+  /// No description provided for @ankunft_af7_butter.
+  ///
+  /// In de, this message translates to:
+  /// **'Butter weiterreichen'**
+  String get ankunft_af7_butter;
+
+  /// No description provided for @ankunft_af7_folgen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihrem Blick folgen'**
+  String get ankunft_af7_folgen;
+
+  /// No description provided for @ankunft_af7_blatt.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Blatt anheben'**
+  String get ankunft_af7_blatt;
+
+  /// No description provided for @ankunft_af8_hinaus.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinausfahren'**
+  String get ankunft_af8_hinaus;
+
+  /// No description provided for @ankunft_af8_lupe.
+  ///
+  /// In de, this message translates to:
+  /// **'Lupe darüberführen'**
+  String get ankunft_af8_lupe;
+
+  /// No description provided for @ankunft_af8_kante.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Rand entlang'**
+  String get ankunft_af8_kante;
+
+  /// No description provided for @ankunft_af8_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Hineingehen'**
+  String get ankunft_af8_weg;
+
+  /// No description provided for @ankunft_af9_erinnern.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Weg wissen'**
+  String get ankunft_af9_erinnern;
+
+  /// No description provided for @ankunft_af9_damals.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückdenken'**
+  String get ankunft_af9_damals;
+
+  /// No description provided for @ankunft_af9_leeren.
+  ///
+  /// In de, this message translates to:
+  /// **'In die Tasche greifen'**
+  String get ankunft_af9_leeren;
+
+  /// No description provided for @ankunft_af9_zuknoepfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuknöpfen'**
+  String get ankunft_af9_zuknoepfen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

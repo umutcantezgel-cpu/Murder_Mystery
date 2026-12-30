@@ -27903,4 +27903,118 @@ class LDe extends L {
 
   @override
   String get ankunft_gw9_melden => 'Hand heben';
+
+  @override
+  String get ankunft_af2_klopfen => 'Klopfen';
+
+  @override
+  String get ankunft_af2_wiese => 'Hinübergehen';
+
+  @override
+  String get ankunft_af2_quietsch => 'quietsch';
+
+  @override
+  String get ankunft_af2_lauschen => 'Mitlauschen';
+
+  @override
+  String get ankunft_af2_abreissen => 'Jahre abreißen';
+
+  @override
+  String get ankunft_af2_warte => 'Warteliste';
+
+  @override
+  String get ankunft_af2_umdrehen => 'Umdrehen';
+
+  @override
+  String get ankunft_af3_tippen => 'Darauf tippen';
+
+  @override
+  String get ankunft_af3_wischen => 'Tinte verwischen';
+
+  @override
+  String get ankunft_af3_fragen => 'Liste durchgehen';
+
+  @override
+  String get ankunft_af3_nicken => 'Höflich nicken';
+
+  @override
+  String get ankunft_af3_zaehlen => 'Stühle zählen';
+
+  @override
+  String get ankunft_af4_zudrehen => 'Hahn zudrehen';
+
+  @override
+  String get ankunft_af4_lampen => 'Lampen anknipsen';
+
+  @override
+  String get ankunft_af4_hand => 'Hand halten';
+
+  @override
+  String get ankunft_af4_nachsehen => 'Hinterhersehen';
+
+  @override
+  String get ankunft_af5_dazu => 'Dazusetzen';
+
+  @override
+  String get ankunft_af5_wie => 'Wie bitte?';
+
+  @override
+  String get ankunft_af5_vergleichen => 'Vergleichen';
+
+  @override
+  String get ankunft_af5_stift => 'Stift annehmen';
+
+  @override
+  String get ankunft_af5_schreiben => 'Aufschreiben';
+
+  @override
+  String get ankunft_af6_horchen => 'Hinhören';
+
+  @override
+  String get ankunft_af6_blaettern => 'Blättern';
+
+  @override
+  String get ankunft_af6_pfeifen => 'Unschuldig pfeifen';
+
+  @override
+  String get ankunft_af6_standhalten => 'Dem Blick standhalten';
+
+  @override
+  String get ankunft_af6_nebeneinander => 'Nebeneinanderlegen';
+
+  @override
+  String get ankunft_af7_spatzen => 'Spatzen zusehen';
+
+  @override
+  String get ankunft_af7_butter => 'Butter weiterreichen';
+
+  @override
+  String get ankunft_af7_folgen => 'Ihrem Blick folgen';
+
+  @override
+  String get ankunft_af7_blatt => 'Ein Blatt anheben';
+
+  @override
+  String get ankunft_af8_hinaus => 'Hinausfahren';
+
+  @override
+  String get ankunft_af8_lupe => 'Lupe darüberführen';
+
+  @override
+  String get ankunft_af8_kante => 'Am Rand entlang';
+
+  @override
+  String get ankunft_af8_weg => 'Hineingehen';
+
+  @override
+  String get ankunft_af9_erinnern => 'Den Weg wissen';
+
+  @override
+  String get ankunft_af9_damals => 'Zurückdenken';
+
+  @override
+  String get ankunft_af9_leeren => 'In die Tasche greifen';
+
+  @override
+  String get ankunft_af9_zuknoepfen => 'Zuknöpfen';
 }
