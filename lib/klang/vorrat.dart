@@ -96,6 +96,7 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'handgriff/handyfoto': {'buntstift', 'erfolg', 'foto', 'hand_blatt', 'regung_glas'},
   'handgriff/hausordnung': {'diele', 'eigen_raeusper', 'eigen_seufzt', 'erfolg', 'hand_blatt', 'hand_platsch', 'rasten', 'zettel'},
   'handgriff/laufweg': {'erfolg', 'gang_absatz', 'hand_kiste', 'rasten', 'regung_fuss', 'regung_stoff'},
+  'handgriff/schreibprobe': {'buntstift', 'erfolg', 'hand_blatt', 'regung_taste', 'riegel', 'spule', 'tisch_glocke', 'zettel'},
   'handgriff/haelften': {'erfolg', 'hand_blatt', 'lampen_an', 'schalter', 'stufe'},
   'handgriff/tischdecken': {'hand_tuch', 'regung_geschirr', 'schalter', 'streichholz', 'tisch_besteck', 'tisch_glocke'},
   'handgriff/krapfen': {'eigen_kicher', 'erfolg', 'hand_teig', 'hand_zisch', 'regung_seide', 'tisch_blech'},
