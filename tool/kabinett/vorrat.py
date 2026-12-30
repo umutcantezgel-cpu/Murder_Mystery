@@ -103,6 +103,7 @@ FAECHER = {
     'laermstreifen': (['Der Lärmschreiber', 'The noise meter'], ['Klingeln, rühren, fallen lassen. Die Feder schreibt alles auf.', 'Ring, stir, drop. The pen writes everything down.'], 'glocke', '4F6B62'),
     'kantenprobe': (['Schere oder Hand?', 'Scissors or hands?'], ['Schneide, reiß und falte selbst, bis deine Kante aussieht wie die alte.', 'Cut, tear and fold for yourself until your edge looks like the old one.'], 'schere', '3F6B57'),
     'kastanien': (['Kastanienleute', 'Chestnut people'], ['Stups sie an, leuchte ihnen ins Gesicht, läute an der Tür. Von wem ist hier die Rede?', 'Nudge them, shine a light in their faces, ring the bell. Who is it all about?'], 'glocke', '6B4A2E'),
+    'tuchprobe': (['Mit geschlossenen Augen', 'With eyes closed'], ['Zieh Tücher ganz langsam über eine Hand. Welches war es, damals im Dunkeln?', 'Draw cloths very slowly across a hand. Which one was it, back there in the dark?'], 'koffer', '3F6B66'),
     'haelften': (['Halbe Sätze', 'Half sentences'], ['Links hört es zu früh auf. Rechts steht, wie es gemeint war.', 'On the left it stops too soon. On the right is what was meant.'], 'zettel', '4A5A48'),
     'kerbzettel': (['Der zerschnittene Bogen', 'The cut-up sheet'], ['In Wellen zerschnitten, und nur eine Kante passt.', 'Cut in waves, and only one edge fits.'], 'halbblatt', '6E5A3C'),
     'scherenschnitt': (['In einem Zug', 'In one stroke'], ['Schwarzes Papier, eine Schere und eine ruhige Hand.', 'Black paper, scissors and a steady hand.'], 'schere', '3F3A48'),
@@ -970,6 +971,21 @@ AUFGABEN['buecherwand'] = dict(
             [['Donner für Schreckhafte', 'Thunder for the Timid'], ['Such das Buch, das man leise aufschlagen sollte.', 'Find the book you should open quietly.'], ['Du schlägst es leise auf. Es hilft nicht.', 'You open it quietly. It doesn’t help.']],
         ]),
     ],
+)
+
+AUFGABEN['tuchprobe'] = dict(
+    titel=[['Was war das eben?', 'What was that just now?'], ['Etwas strich vorbei', 'Something brushed past'], ['Die Hand vergisst nichts', 'A hand never forgets'], ['Augen zu, Hand auf', 'Eyes shut, hand out']],
+    auftrag=['Welches Tuch war es?', 'Which cloth was it?'],
+    hilfen=[['Warm oder kühl merkst du gleich am Anfang. Das spart Zeit.', 'You can tell warm from cool right at the start. That saves time.'], ['Das Beste kommt zum Schluss. Zieh bis ganz ans Ende.', 'The best comes last. Draw it right to the very end.'], ['Ein einziges Kreuz genügt, dann war es ein anderes.', 'A single cross is enough, then it was another one.']],
+    start=[['{A} saß im Kino, als etwas vorbeistrich. Im Film kam kein Tuch vor.', '{A} was at the pictures when something brushed past. There was no cloth in the film.'], ['{A} hat im dunklen Flur etwas gestreift. Es hat sich nicht entschuldigt.', '{A} brushed against something in the dark hall. It did not apologise.'], ['{A} macht die Augen zu und legt die Hand auf den Tisch. „Aber nichts Nasses.“', '{A} shuts both eyes and lays one hand on the table. “But nothing wet.”'], ['Beim Blindekuhspielen hatte {A} kurz jemanden erwischt. Leider nur am Zipfel.', 'At blind man’s buff {A} caught somebody for a moment. Only by one corner, unfortunately.']],
+    ende=[['{A} hätte es gern behalten. Als Beweis.', '{A} would have liked to keep it. As evidence.'], ['Es war die Garderobe. Sie grüßt nie zurück.', 'It was the coat stand. It never says hello.'], ['{A} fühlt jetzt an allem. Der Vorhang hat sich noch nicht beschwert.', '{A} now feels everything. The curtain hasn’t complained yet.'], ['Es gehörte der Tante. Sie war es aber nicht. Sie war nur auch da.', 'It belonged to an aunt. But it wasn’t her. She just happened to be there.']],
+    tuecher=[['boa', ['Federboa', 'Feather boa']], ['seide', ['Seidentuch', 'Silk scarf']], ['tischdecke', ['Tischdecke', 'Tablecloth']], ['stola', ['Schultertuch', 'Stole']], ['strickschal', ['Strickschal', 'Knitted scarf']], ['spitze', ['Spitze', 'Lace']], ['samt', ['Samtdecke', 'Velvet throw']], ['netz', ['Fischernetz', 'Fishing net']]],
+    saetze=dict(
+        waerme=dict(warm=[['Es war warm.', 'It was warm.'], ['Man hätte darunter schlafen mögen.', 'You could have slept under it.']], kuehl=[['Es war kühl.', 'It was cool.'], ['Kühl wie ein Kopfkissen von der anderen Seite.', 'Cool as the other side of the pillow.']]),
+        gewicht=dict(leicht=[['Es wog fast nichts.', 'It weighed next to nothing.'], ['Kaum da, schon vorbei.', 'Barely there, already gone.']], schwer=[['Es war schwer.', 'It was heavy.'], ['Das hatte Gewicht.', 'That had some weight to it.']]),
+        faden=dict(federn=[['Es kitzelte überall.', 'It tickled everywhere.']], glatt=[['Glatt. Da blieb nichts hängen.', 'Smooth. Nothing caught on it.']], grob=[['Grob gewebt, Faden über Faden.', 'A coarse weave, thread over thread.']], gedreht=[['Lauter gedrehte Fäden.', 'Lots of twisted threads.']], rippen=[['Rippen, eine neben der anderen.', 'Ribs, one next to the other.']], loecher=[['Lauter Löcher, und etwas drumherum.', 'Lots of holes with something around them.']], flor=[['Wie ein Tier, das gut gelaunt ist.', 'Like an animal in a good mood.']]),
+        ende=dict(flaum=[['Am Ende flog etwas davon.', 'At the end something flew away.']], saum=[['Am Ende war einfach Schluss.', 'At the end it simply stopped.']], quaste=[['Zum Schluss kam etwas Dickes mit Fäden.', 'Last came something fat with threads.']], knoten=[['Ganz am Ende war ein Knoten.', 'Right at the end there was a knot.']], bommel=[['Zum Schluss rollte etwas Rundes vorbei.', 'Last of all something round rolled past.']], bogen=[['Der Rand ging auf und ab.', 'The edge went up and down.']]),
+    ),
 )
 
 AUFGABEN['kastanien'] = dict(

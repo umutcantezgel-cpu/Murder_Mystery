@@ -1063,6 +1063,28 @@ const kastanienmannSzene = <String, Object?>{
   ],
 };
 
+const tuchprobeSzene = <String, Object?>{
+  'handgriff': 'tuchprobe',
+  'id': 'tuchprobe',
+  'titel': 'Im Dunkeln',
+  'auftrag': 'Welches Tuch war es?',
+  'wer': 'karl',
+  'anfang': 'Kein Gewicht. Warm. Und am Ende ein Knoten.',
+  'tuecher': [
+    {'art': 'boa', 'name': 'Federboa', 'text': 'Das kitzelt.'},
+    {'art': 'seide', 'name': 'Seidenschal', 'text': 'Kalt wie ein Fisch.'},
+    {'art': 'tischdecke', 'name': 'Tischdecke'},
+    {'art': 'stola', 'name': 'Schultertuch'},
+  ],
+  'saetze': [
+    {'gefuehl': 'gewicht', 'soll': 'leicht', 'text': 'Kein Gewicht.'},
+    {'gefuehl': 'waerme', 'soll': 'warm', 'text': 'Warm.'},
+    {'gefuehl': 'faden', 'soll': 'gedreht', 'text': 'Dünne Würmchen, in sich gedreht.'},
+    {'gefuehl': 'ende', 'soll': 'knoten', 'text': 'Ganz am Ende ein Knoten.'},
+  ],
+  'ganz': 'Das war es.',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

@@ -53,6 +53,9 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Tücher langsam über eine Hand ziehen, bis eines sich anfühlt wie damals im Dunkeln (`tuchprobe_spiel.dart`).
+  tuchprobe,
+
   /// Figuren aus Kastanien anstupsen, anleuchten und losschicken, bis man weiß, von wem ein paar Sätze reden (`kastanien_spiel.dart`).
   kastanien,
 

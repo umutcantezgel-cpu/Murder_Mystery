@@ -817,23 +817,51 @@ Er legt die Hand flach auf den Tisch, mit dem Rücken nach oben. Sie zittert nic
 = Draw the cloths across his hand
 Er macht die Augen auf und sieht, was du in der Hand hast. Er fragt nicht, wem so etwas gehört. Er schiebt es dir zurück über den Tisch, sehr vorsichtig, als könnte es jemandem wehtun.
 = He opens his eyes and sees what you are holding. He doesn't ask who owns something like that. He pushes it back across the table to you, very carefully, as if it might hurt somebody.
-@raetsel r_tasten art=auswahl
+@raetsel r_tasten art=handgriff
 # Was über seine Hand strich
 = What brushed across his hand
-karl: Kein Gewicht. Warm. Dünne Würmchen, eins neben dem andern, in sich gedreht. Und ganz am Ende ein Knoten.
-= No weight. Warm. Thin little worms, one next to the other, each of them twisted. And right at the end a knot.
-$ loesung: [4]
-+optionen
-Die Federboa
-= The feather boa
-Der Seidenschal
-= The silk scarf
-Die Tischdecke mit Quasten
-= The tablecloth with tassels
-Das wollene Schultertuch
-= The woollen stole
+Karl hat die Augen zu. Welches Tuch war es?
+= Karl's eyes are closed. Which cloth was it?
+$ handgriff: "tuchprobe"
+$ wer: "karl"
 ? Quasten sind schwer. Seide ist kühl. Federn haben keine Knoten.
 = Tassels are heavy. Silk is cool. Feathers don't have knots.
++anfang
+Kein Gewicht. Warm. Dünne Würmchen, eins neben dem andern, in sich gedreht. Und ganz am Ende ein Knoten.
+= No weight. Warm. Thin little worms, one next to the other, each of them twisted. And right at the end a knot.
++tuch art=boa
+# Federboa
+= Feather boa
+Das kitzelt. Und es haart. Das wär mir aufgefallen.
+= That tickles. And it moults. I'd have noticed that.
++tuch art=seide
+# Seidenschal
+= Silk scarf
+Kalt wie ein Fisch. Ein feiner Fisch, aber ein Fisch.
+= Cold as a fish. A refined fish, but a fish.
++tuch art=tischdecke
+# Tischdecke
+= Tablecloth
+Das hat ein Gewicht. Da hängt ja noch der ganze Sonntag dran.
+= That has some weight. There's a whole Sunday still hanging on it.
++tuch art=stola
+# Schultertuch
+= Stole
++satz gefuehl=waerme soll=warm
+Warm.
+= Warm.
++satz gefuehl=gewicht soll=leicht
+Kein Gewicht.
+= No weight.
++satz gefuehl=faden soll=gedreht
+Dünne Würmchen, in sich gedreht.
+= Thin little worms, each of them twisted.
++satz gefuehl=ende soll=knoten
+Ganz am Ende ein Knoten.
+= Right at the end a knot.
++ganz
+Das. Das war's. Und zum Schluss der Knoten, genau so.
+= That one. That was it. And the knot at the end, just like that.
 @fakt sd_fransen aussage bleibt
 # Gedrehte Fransen mit einem Knoten
 = Twisted fringes with a knot

@@ -17424,6 +17424,79 @@ class LDe extends L {
   String get handgriff_kastanien_tippfigur => 'Versuch es einmal hiermit.';
 
   @override
+  String get handgriff_tuch_auftrag => 'Welches Tuch war es?';
+
+  @override
+  String get handgriff_tuch_los => 'Nimm ein Tuch.';
+
+  @override
+  String get handgriff_tuch_zieh =>
+      'Zieh es langsam über die Hand, bis ganz ans Ende.';
+
+  @override
+  String get handgriff_tuch_schnell => 'Langsamer. So spürt man nur den Wind.';
+
+  @override
+  String get handgriff_tuch_weiter => 'Das war es nicht. Versuch ein anderes.';
+
+  @override
+  String get handgriff_tuch_ganz => 'Das ist es.';
+
+  @override
+  String get handgriff_tuch_tipp => 'Versuch es einmal mit diesem.';
+
+  @override
+  String get handgriff_tuch_warm => 'warm';
+
+  @override
+  String get handgriff_tuch_kuehl => 'kühl';
+
+  @override
+  String get handgriff_tuch_leicht => 'kaum da';
+
+  @override
+  String get handgriff_tuch_schwer => 'schwer';
+
+  @override
+  String get handgriff_tuch_federn => 'kitzelt';
+
+  @override
+  String get handgriff_tuch_glatt => 'ganz glatt';
+
+  @override
+  String get handgriff_tuch_grob => 'grob gewebt';
+
+  @override
+  String get handgriff_tuch_gedreht => 'gedrehte Würmchen';
+
+  @override
+  String get handgriff_tuch_rippen => 'Rippen';
+
+  @override
+  String get handgriff_tuch_loecher => 'lauter Löcher';
+
+  @override
+  String get handgriff_tuch_flor => 'wie ein Fell';
+
+  @override
+  String get handgriff_tuch_flaum => 'noch mehr Federn';
+
+  @override
+  String get handgriff_tuch_saum => 'nur ein Saum';
+
+  @override
+  String get handgriff_tuch_quaste => 'eine Quaste';
+
+  @override
+  String get handgriff_tuch_knoten => 'ein Knoten';
+
+  @override
+  String get handgriff_tuch_bommel => 'ein Bommel';
+
+  @override
+  String get handgriff_tuch_bogen => 'lauter Bögen';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

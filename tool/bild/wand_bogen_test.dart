@@ -78,6 +78,7 @@ import 'package:mordakte/handgriffe/bild/packen.dart';
 import 'package:mordakte/handgriffe/bild/haelften.dart';
 import 'package:mordakte/handgriffe/bild/kantenprobe.dart';
 import 'package:mordakte/handgriffe/bild/kastanien.dart';
+import 'package:mordakte/handgriffe/bild/tuchprobe.dart';
 import 'package:mordakte/handgriffe/bild/laermstreifen.dart';
 import 'package:mordakte/handgriffe/bild/kurbelrechner.dart';
 import 'package:mordakte/handgriffe/bild/kerbzettel.dart';
@@ -95,6 +96,8 @@ import 'package:mordakte/handgriffe/kantenprobe.dart';
 import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
+import 'package:mordakte/handgriffe/tuchprobe.dart';
+import 'package:mordakte/handgriffe/tuchprobe_spiel.dart';
 import 'package:mordakte/handgriffe/laermstreifen.dart';
 import 'package:mordakte/handgriffe/laermstreifen_spiel.dart';
 import 'package:mordakte/handgriffe/packen.dart';
@@ -1292,6 +1295,36 @@ void main() {
           }
         }
         await _ruhe(t, 80);
+        await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'tuchprobe') {
+        final zustand = t.state(find.byType(Tuchprobe)) as dynamic, spiel = zustand.spiel as TuchSpiel, plan = zustand.plan as Tuchplan, u = zustand.einheit as double;
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_00');
+        var n = 1;
+        for (final x in spiel.tuecher.where((x) => x != spiel.gesucht).followedBy([spiel.gesucht])) {
+          await t.tapAt(plan.faecher[x.nr].center * u);
+          await _ruhe(t, 14);
+          final von = plan.welt(plan.anfang), weg = plan.k * u;
+          final g = await t.startGesture(von * u);
+          Future<void> bis(double a, double b) async {
+            for (var q = a; q < b; q += 0.7) {
+              await g.moveTo(von * u + Offset(q, math.sin(q * 0.12) * 2.6) * weg);
+              await t.pump(const Duration(milliseconds: 40));
+            }
+          }
+
+          await bis(0, 26);
+          await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          await bis(26, 47);
+          await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          await g.up();
+          await _ruhe(t, 30);
+          expect(spiel.bekannt(x), isTrue, reason: x.name);
+        }
+        await _ruhe(t, 60);
         await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
         expect(spiel.fertig, isTrue);
         return;
