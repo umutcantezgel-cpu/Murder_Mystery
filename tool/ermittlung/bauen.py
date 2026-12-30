@@ -926,6 +926,16 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('tuer', 'stempel', 'brief') and szene['handgriff'] == 'zustellen':
+            # `+tuer id was=umzug`: Name auf dem Brief, was beim Klingeln, was nach dem Stempel zu hören ist. `+stempel id was=umzug`: was er heißt,
+            # und was zu hören ist, wenn er nicht passt. `+brief id was=umzug zahl=4`: ein Brief zum Schluss, dazu die Frage und was zur falschen Tür zu hören ist.
+            felder = {'tuer': ('name', 'klingelt', 'danach'), 'stempel': ('wort', 'falsch'), 'brief': ('text', 'nein')}[t.typ]
+            x = {'was': t.werte.get('was', ''), **({'zahl': int(t.werte.get('zahl', 1))} if t.typ == 'brief' else {}), **{k: zusammen(d, [z]) for k, z in zip(felder, zeilen)}}
+            if t.typ == 'brief':
+                szene['frage'] = x
+            else:
+                szene.setdefault('tueren' if t.typ == 'tuer' else 'stempel', []).append(x)
+            continue
         if t.typ == 'kerze' and szene['handgriff'] == 'kerzen':
             # `+kerze lady um=22:30 halter=griff`: Name auf dem Schild, die Uhrzeit in Worten, dazu, was man dabei merkt.
             szene.setdefault('kerzen', []).append({'um': t.werte.get('um', ''), 'halter': t.werte.get('halter', 'leuchter'), **{k: zusammen(d, [z]) for k, z in zip(('name', 'zeit', 'danach'), zeilen)}})
@@ -1851,6 +1861,11 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'zustellen':
+        kennt = ('umzug', 'zurueck', 'trauer', 'porto', 'hund', 'reise', 'verwischt', 'schlaf')
+        tueren, stempel, frage = [x['was'] for x in szene.get('tueren', [])], [x['was'] for x in szene.get('stempel', [])], szene.get('frage')
+        if not 2 <= len(tueren) <= 7 or not len(tueren) <= len(stempel) <= 8 or len(set(tueren)) < len(tueren) or len(set(stempel)) < len(stempel) or not set(tueren) <= set(stempel) or not set(stempel) <= set(kennt) or (frage and frage['was'] not in tueren) or any('name' not in x for x in szene['tueren']):
+            raise Fehler(f'Zeile {b.nr}: `zustellen` braucht zwei bis sieben `+tuer … was=…` mit Namen und zu jeder einen `+stempel … was=…` (bekannt: {", ".join(kennt)}), jedes nur einmal, `+brief` nur mit einem `was`, das es an einer Tür gibt')
     if szene['handgriff'] == 'kerzen':
         def wann(x):
             m = re.fullmatch(r'(\d\d?):(\d\d)', x or '')

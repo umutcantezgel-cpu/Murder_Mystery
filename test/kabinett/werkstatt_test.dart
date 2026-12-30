@@ -49,6 +49,7 @@ import 'package:mordakte/handgriffe/ausprobieren_spiel.dart';
 import 'package:mordakte/handgriffe/doppelsinn_spiel.dart';
 import 'package:mordakte/handgriffe/stricken_spiel.dart';
 import 'package:mordakte/handgriffe/kerzen_spiel.dart';
+import 'package:mordakte/handgriffe/zustellen_spiel.dart';
 import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
 import 'package:mordakte/handgriffe/zuzweit_spiel.dart';
 import 'package:mordakte/handgriffe/bild/doppelsinn.dart' show Funkmaler;
@@ -377,6 +378,21 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('zustellen')) {
+      final s = ZustellSpiel(szene), grund = '$stufe $saat';
+      expect(s.tueren.length, 2 + stufe, reason: grund);
+      expect({for (final t in s.tueren) t.was}, hasLength(s.tueren.length), reason: grund);
+      expect({for (final t in s.tueren) t.name}, hasLength(s.tueren.length), reason: grund);
+      expect({for (final x in s.stempel) x.was}, hasLength(s.stempel.length), reason: grund);
+      expect({for (final x in s.stempel) x.was}.containsAll({for (final t in s.tueren) t.was}), isTrue, reason: grund);
+      for (var i = 0; i < 4000 && !s.fertig; i++) {
+        s.klingle((_) {});
+        if (s.lage == Zustelllage.tuer && s.tuer.geklingelt) s.stemple(s.passend, (_) {});
+        if (s.lage == Zustelllage.frage) s.waehle(s.tueren.indexWhere((t) => t.was == s.gefragt), (_) {});
+        s.schritt(0.05, (_) {});
+      }
+      expect((s.fertig, s.irrtum, s.ergebnis.guete), (true, 0, 3), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('kerzen')) {
       final s = KerzenSpiel(szene), grund = '$stufe $saat';
