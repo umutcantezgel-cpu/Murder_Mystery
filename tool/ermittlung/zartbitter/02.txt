@@ -722,8 +722,8 @@ valentin: Vierhundert Liter. Morgen früh wollte er daraus die letzten Nikoläus
 Er sieht auf den See hinaus wie ein Mann, der nicht schwimmen kann.
 = He looks out across the lake like a man who can't swim.
 +nichts
-valentin: So glatt habe ich sie nie bekommen. In vierzig Jahren nicht.
-= I never got it that smooth. Not in forty years.
+valentin: So glatt habe ich sie nie bekommen. In dreiundzwanzig Jahren nicht.
+= I never got it that smooth. Not in twenty-three years.
 @gespraech finchen wenn=ereignis:e_fund,!ereignis:e_drin
 finchen: Soll ich ihm den Kakao warm stellen?
 = Shall I keep his cocoa warm?

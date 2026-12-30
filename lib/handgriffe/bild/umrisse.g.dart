@@ -50,6 +50,7 @@ const Map<String, String> umrisse = {
   'halbe_pfanne': '000000e001c003e003e003e003e0ffe0ffe007e003e003e003e001e000e00000',
   'handschuh': '0200076017e03fec3ffc3ffc3ff83ff91fff1fff1ffe1ffc1ff81ff01ff01ff0',
   'harke': '0000000300030002000200030002fffeffff0007000200020003000300020000',
+  'hasenikolaus': '0c301e781e781e781e780ff00ff01ff81ff81ff83ffc3ffc7ffe7fff7ffe7ffe',
   'heissluftpistole': '0000000007fc7ffefffefffefffe0ffc07fc00f800f800780078007800780038',
   'holzkopf': '03c01ff83ffc7ffe7ffe7ffe7ffe7ffe7ffe7ffe3ffc3ffc1ff80ff00ff007f0',
   'hutschleife': '00000000300078007c20fe60fff0fff0fff0fff07fe07fa07b00030007000500',

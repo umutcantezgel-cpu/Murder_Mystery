@@ -13,7 +13,7 @@ part 'untergrund_kleidung.dart';
 /// [groesse] ist die Fläche in Einheiten der Szene.
 const untergruende = [
   'schreibtisch', 'dielen', 'parkett', 'teppich', 'laeufer', 'erde', 'gras', 'stein', 'pflaster', 'fliesen', 'sand', 'schnee', //
-  'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser', 'schokolade', //
+  'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser', 'schokolade', 'marmor', //
   'fenster', 'eisfenster', 'fensterplatz', 'klavier', 'schreibmaschine', 'schrank', 'regal', 'wand', 'uhrkasten', 'muenztelefon', //
   'sessel', 'steintuer', 'tor', 'kessel', 'hutschachtel', 'nische', 'liegestuhl', 'untermregal', //
   'jacke', 'kittel', 'helm', 'tischchen', 'spieltisch', 'loeffelschrank',
@@ -102,6 +102,8 @@ class Untergrund {
         _wasser(farbe ?? const Color(0xFF3FA3BE));
       case 'schokolade':
         _schokolade(farbe ?? const Color(0xFF4A2A19));
+      case 'marmor':
+        maleMarmor(s, alles);
       case 'fenster':
         _fenster(farbe ?? const Color(0xFF6B4427), frost: false);
       case 'eisfenster':
@@ -674,4 +676,35 @@ class Untergrund {
     }
     s.linie(Path()..addRect(innen), const Color(0x77FFE2B4), 0.2);
   }
+}
+
+/// Eine Platte aus hellem Marmor mit grauen Adern, so groß, dass man ihr Ende nicht sieht.
+void maleMarmor(Stift s, Rect r) {
+  final c = s.c, z = s.z;
+  c
+    ..save()
+    ..clipRect(r)
+    ..drawRect(r, Paint()..shader = LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: const [Color(0xFFF1EEE9), Color(0xFFDCD7D0)]).createShader(r));
+  for (var i = 0; i < 26; i++) {
+    s.hauch(Offset(z.zwischen(r.left, r.right), z.zwischen(r.top, r.bottom)), z.zwischen(6, 17), i.isEven ? const Color(0x20FFFFFF) : const Color(0x187E8790));
+  }
+  void ader(Offset o, double w, double l, double dick, int tiefe) {
+    final p = Path()..moveTo(o.dx, o.dy);
+    var q = o, richtung = w;
+    for (var i = 0; i < l; i++) {
+      richtung += z.zwischen(-0.42, 0.42);
+      final n = q + Offset.fromDirection(richtung, z.zwischen(3, 6)), k = q + Offset.fromDirection(richtung + z.zwischen(-0.5, 0.5), 2.4);
+      p.quadraticBezierTo(k.dx, k.dy, n.dx, n.dy);
+      q = n;
+      if (tiefe > 0 && z.naechste() < 0.22) ader(q, richtung + z.zwischen(-1.2, 1.2), l * 0.4, dick * 0.5, tiefe - 1);
+    }
+    c
+      ..drawPath(p, Paint()..style = PaintingStyle.stroke..strokeWidth = dick * 4..color = const Color(0x167A8088)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1))
+      ..drawPath(p, Paint()..style = PaintingStyle.stroke..strokeWidth = dick..strokeCap = StrokeCap.round..color = const Color(0x4A6C727B));
+  }
+
+  for (var i = 0; i < 9; i++) {
+    ader(Offset(r.left + r.width * z.naechste(), r.top - 2), 0.9 + z.zwischen(-0.4, 0.5), 22, z.zwischen(0.16, 0.42), 2);
+  }
+  c.restore();
 }

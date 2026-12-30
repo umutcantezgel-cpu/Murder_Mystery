@@ -45,7 +45,7 @@
   "Zwei Namen kannst du auf die Rückseite schreiben, dahin, wo die stehen, die es nicht waren. Rosalie Ambach. Florentin Wunderlich. Dahinter malst du einen kleinen Fluss.",
   "Den Löffel hast du hängen lassen, wo er hing. Es ist ein Beweisstück. Und irgendwie sah er zwischen den anderen zufriedener aus als über dem Kamin.",
   "In der Malstube sitzt ein Igel wieder auf seinem Kasten. Er muss auf nichts mehr aufpassen. Er tut es trotzdem.",
-  "Und Valentin Kupferstedt, der so viel Politur kauft, dass er damit eine Kirche putzen könnte, hat nicht gefragt, wozu du sie brauchst."
+  "Und Valentin Brückner, der so viel Politur kauft, dass er damit eine Kirche putzen könnte, hat nicht gefragt, wozu du sie brauchst."
  ],
  "personen": {
   "rosalie": "am_maltisch",
@@ -971,7 +971,7 @@
      "zeilen": [
       {
        "wer": "valentin",
-       "text": "Vierzig Jahre lang habe ich neben ihm gestanden. Man hört nicht einfach auf, nur weil der andere sitzt."
+       "text": "Dreiundzwanzig Jahre lang habe ich neben ihm gestanden. Man hört nicht einfach auf, nur weil der andere sitzt."
       }
      ]
     }

@@ -98,7 +98,8 @@
   "geschichte_24",
   "zartbitter_01",
   "zartbitter_02",
-  "zartbitter_03"
+  "zartbitter_03",
+  "zartbitter_04"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1189,6 +1190,17 @@
     "en": "Half a sheet of paper is lying under a marzipan hedgehog. And somebody talks about Paris as if it were a waiting room."
    },
    "minuten": 60
+  },
+  "zartbitter_04": {
+   "titel": {
+    "de": "Politur",
+    "en": "Polish"
+   },
+   "untertitel": {
+    "de": "Der Goldene Löffel riecht nach Politur, und ein Mann hat elf Dosen davon. In keiner ist, was draufsteht.",
+    "en": "The Golden Spoon smells of polish, and one man has eleven tins of it. Not one of them contains what it says."
+   },
+   "minuten": 55
   }
  },
  "bleibende": {
@@ -2226,7 +2238,16 @@
   "za_links": "zartbitter_03",
   "za_tatloeffel": "zartbitter_03",
   "za_faser": "zartbitter_03",
-  "za_nie_bestellt": "zartbitter_03"
+  "za_nie_bestellt": "zartbitter_03",
+  "za_halb_valentin": "zartbitter_04",
+  "za_gleicher_riss": "zartbitter_04",
+  "za_echte_dose": "zartbitter_04",
+  "za_glanz": "zartbitter_04",
+  "za_walzer": "zartbitter_04",
+  "za_seife": "zartbitter_04",
+  "za_schreibt": "zartbitter_04",
+  "za_muetzen": "zartbitter_04",
+  "za_barthaar": "zartbitter_04"
  },
  "folgen": {
   "g_af_jutta_hilft": [
@@ -2423,6 +2444,12 @@
   ],
   "g_zart_ofen": [
    "zartbitter_02"
+  ],
+  "g_zart_paris_fahren": [
+   "zartbitter_04"
+  ],
+  "g_zart_paris_schreiben": [
+   "zartbitter_04"
   ],
   "g_zart_sonntag": [
    "zartbitter_02"

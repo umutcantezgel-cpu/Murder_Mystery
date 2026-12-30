@@ -14,7 +14,9 @@ import 'erstehilfe.dart';
 import 'handtuchschwan.dart';
 import 'kaminfeuer.dart';
 import 'kistenstapel.dart';
+import 'marmortisch.dart';
 import 'neonschild.dart';
+import 'nikolausmuetze.dart';
 import 'notstrom.dart';
 import 'ritterhelm.dart';
 import 'seilbahn.dart';
@@ -83,6 +85,8 @@ abstract class Maschinenbild {
     'erstehilfe' => ErsteHilfe(frei, g),
     'neonschild' => Neonschild(frei, g),
     'zuckerrose' => Zuckerrose(frei, g),
+    'marmortisch' => Marmortisch(frei, g),
+    'nikolausmuetze' => Nikolausmuetze(frei, g),
     _ => Notstrom(frei, g),
   };
 
@@ -92,6 +96,9 @@ abstract class Maschinenbild {
   late final Offset ecke;
 
   Map<String, Maschinenteil> get teile;
+
+  /// Ein Lied für die Hände: Bei jedem Handgriff klingt der nächste Takt (Tonhöhen, je Schlag eine).
+  List<List<int>> get lied => const [];
 
   /// Klänge: eine Umdrehung, und was die ganze Zeit zu hören ist.
   String get rundenklang => 'rasten';

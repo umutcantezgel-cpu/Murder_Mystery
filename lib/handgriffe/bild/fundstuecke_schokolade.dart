@@ -274,7 +274,85 @@ final Map<String, Fundstueck> _schokolade = {
     s.linie(Path()..moveTo(-2, -3)..quadraticBezierTo(0, -3.8, 2, -3), const Color(0xFFF3D78A), 0.6);
     s.metall(vieleck(const [Offset(-0.45, -5.8), Offset(0.45, -5.8), Offset(0.45, -4), Offset(-0.45, -4)]), _gold, h: 0);
     s.linie(Path()..moveTo(-1.4, -4.8)..quadraticBezierTo(-2, 0.6, -2.6, 5.4), const Color(0x66FFFFFF), 0.3);
+  }),  // Dieselbe Figur, aber von hinten ein Hase: zwei lange Ohren und ein runder Schwanz.
+  'hasenikolaus': Fundstueck(10, 20, (s) {
+    for (final d in const [-1.0, 1.0]) {
+      s
+        ..koerper(Path()..moveTo(d * 0.4, -2)..cubicTo(d * 0.5, -5.6, d * 0.9, -9.4, d * 1.9, -9.8)..cubicTo(d * 3.3, -9.6, d * 3.1, -4.8, d * 2.2, -2)..close(), _kakao, h: 0.5, glanz: 0.5, tief: 0.35)
+        ..koerper(Path()..moveTo(d * 1, -3.6)..cubicTo(d * 1.1, -6, d * 1.5, -8, d * 2, -8.6)..cubicTo(d * 2.6, -7.8, d * 2.4, -5.4, d * 1.9, -3.6)..close(), const Color(0xFFE3A9A0), h: 0, glanz: 0.1, kante: 0);
+    }
+    s
+      ..koerper(kreisPfad(const Offset(3.9, 6.6), 0.95), const Color(0xFFF3ECE0), h: 0.4)
+      ..koerper(Path()..moveTo(-2.2, 1.4)..cubicTo(-4.4, 3.4, -4.4, 7.4, -4, 9.4)..lineTo(4, 9.4)..cubicTo(4.4, 7.4, 4.4, 3.4, 2.2, 1.4)..close(), const Color(0xFFC23A45), h: 0.8, glanz: 0.5, tief: 0.35)
+      ..koerper(Path()..moveTo(-4.1, 8.4)..quadraticBezierTo(0, 9.2, 4.1, 8.4)..lineTo(4, 9.6)..quadraticBezierTo(0, 10.2, -4, 9.6)..close(), const Color(0xFFFBF7EE), h: 0.2)
+      ..koerper(ovalPfad(const Offset(0, 0), 5.8, 5.2), _kakao, h: 0.6, glanz: 0.45, tief: 0.3)
+      ..koerper(ovalPfad(const Offset(0, 0.1), 4.4, 3.5), const Color(0xFFF6D6BA), h: 0, kante: 0)
+      ..koerper(Path()..moveTo(-2.4, 0.4)..cubicTo(-3.2, 3, -1.8, 5.6, 0, 6.3)..cubicTo(1.8, 5.6, 3.2, 3, 2.4, 0.4)..quadraticBezierTo(1.2, 1.5, 0, 1.1)..quadraticBezierTo(-1.2, 1.5, -2.4, 0.4)..close(), const Color(0xFFFBF7EE), h: 0.25, glanz: 0.2)
+      ..kreis(const Offset(-0.95, -0.5), 0.26, _druck)
+      ..kreis(const Offset(0.95, -0.5), 0.26, _druck)
+      ..kreis(const Offset(0, 0.2), 0.34, const Color(0xFFE79A86))
+      ..linie(Path()..moveTo(-0.7, 1.6)..quadraticBezierTo(0, 2.1, 0.7, 1.6), const Color(0xFF8A4A3A), 0.16);
+    for (final x in const [-1.7, 1.7]) {
+      s.hauch(Offset(x, 0.4), 0.6, const Color(0x55E0605A));
+    }
   }),
+  // Eine frisch gestrichene Platte auf einem Bogen Papier, noch nicht in Tafeln gebrochen.
+  'streichprobe': Fundstueck(24, 17, (s) {
+    final f = s.wahl(_kakao);
+    s.papier(eckPfad(Offset.zero, 23.4, 16.4, 0.3), const Color(0xFFF3ECDB), h: 0.3, fasern: 40);
+    final p = Path()..moveTo(-9.6, -5.4);
+    p
+      ..cubicTo(-5, -7, 2, -5.8, 8.8, -6.2)
+      ..cubicTo(11, -5, 10, 0, 10.2, 4.6)
+      ..cubicTo(8, 6.8, 0, 5.6, -8.6, 6.2)
+      ..cubicTo(-11, 5, -10.2, 0, -9.6, -5.4)
+      ..close();
+    s.koerper(p, f, h: 0.7, glanz: 0.35, tief: 0.32);
+    s.c.save();
+    s.c.clipPath(p);
+    for (var i = 0; i < 7; i++) {
+      final y = -5 + i * 1.8;
+      s.linie(Path()..moveTo(-11, y + s.z.zwischen(-0.3, 0.3))..cubicTo(-4, y - 0.8, 3, y + 0.9, 11, y + s.z.zwischen(-0.4, 0.4)), ton(f, 0.18).withValues(alpha: 0.4), 0.22);
+    }
+    s.hauch(const Offset(-4, -2.4), 5, const Color(0x38FFF0E0));
+    s.c.restore();
+  }, deckt: true),
+  'osterei': Fundstueck(5.4, 7, (s) {
+    final f = s.wahl(const Color(0xFF7FB4C9)), p = Path()..moveTo(0, -3.3)..cubicTo(2, -3.2, 2.6, -0.4, 2.5, 0.8)..cubicTo(2.3, 3.9, -2.3, 3.9, -2.5, 0.8)..cubicTo(-2.6, -0.4, -2, -3.2, 0, -3.3)..close();
+    s.koerper(p, f, h: 0.6, glanz: 0.5, tief: 0.3);
+    s.c.save();
+    s.c.clipPath(p);
+    s.linie(Path()..moveTo(-3, 0.5)..lineTo(-1.8, -0.4)..lineTo(-0.6, 0.5)..lineTo(0.6, -0.4)..lineTo(1.8, 0.5)..lineTo(3, -0.4), const Color(0xFFF7F1E2), 0.4);
+    for (final (x, y) in const [(-1.2, -1.6), (0.2, -2.1), (1.3, -1.4), (-1.5, 1.7), (0.0, 2.1), (1.4, 1.6)]) {
+      s.kreis(Offset(x, y), 0.36, const Color(0xFFF2C14E));
+    }
+    s.c.restore();
+    s.hauch(const Offset(-0.9, -1.4), 0.8, const Color(0x99FFFFFF));
+  }),
+  // „Kupferglanz, die gute Politur“, darunter ein Topf, der lacht.
+  'politurdose': Fundstueck(10, 12, (s) {
+    final f = s.wahl(const Color(0xFFB87340));
+    s
+      ..koerper(eckPfad(const Offset(0, 0.9), 9, 9.8, 0.5), f, h: 1, glanz: 0.45, tief: 0.4)
+      ..metall(eckPfad(const Offset(0, -4.6), 9.6, 2.2, 0.6), ton(f, 0.1), h: 0.5)
+      ..strich(const Offset(-4.6, -4.2), const Offset(4.6, -4.2), ton(f, -0.4), 0.16)
+      ..koerper(eckPfad(const Offset(0, 1.1), 8.9, 7, 0.1), const Color(0xFFF1E3C2), h: 0, glanz: 0.12, tief: 0.24, kante: 0.05)
+      ..koerper(eckPfad(const Offset(0, -1.3), 8.9, 1.7, 0.05), const Color(0xFF8E2F2A), h: 0, glanz: 0.1, tief: 0.2, kante: 0);
+    for (var i = 0; i < 9; i++) {
+      s.strich(Offset(-3.2 + i * 0.8, -1.65), Offset(-3.2 + i * 0.8 + (i.isEven ? 0.1 : 0.34), -0.95), const Color(0xFFF7E9C8), 0.2);
+    }
+    // Der Topf.
+    s
+      ..linie(Path()..addArc(const Rect.fromLTRB(-2.9, 0.8, 2.9, 3.2), math.pi, math.pi * 0.02), _druck, 0.2)
+      ..koerper(Path()..moveTo(-2, 0.7)..lineTo(2, 0.7)..lineTo(1.7, 3.6)..quadraticBezierTo(0, 4.3, -1.7, 3.6)..close(), const Color(0xFFC77B4A), h: 0, glanz: 0.35, tief: 0.3)
+      ..strich(const Offset(-2.4, 0.7), const Offset(2.4, 0.7), const Color(0xFF7A4524), 0.36)
+      ..linie(Path()..addOval(const Rect.fromLTRB(-3.1, 1.2, -1.9, 2.4)), const Color(0xFF7A4524), 0.24)
+      ..linie(Path()..addOval(const Rect.fromLTRB(1.9, 1.2, 3.1, 2.4)), const Color(0xFF7A4524), 0.24)
+      ..kreis(const Offset(-0.7, 1.7), 0.2, _druck)
+      ..kreis(const Offset(0.7, 1.7), 0.2, _druck)
+      ..linie(Path()..moveTo(-1, 2.4)..quadraticBezierTo(0, 3.6, 1, 2.4), _druck, 0.22);
+  }),
+
   // Eisernes Rad am großen Hahn.
   'absperrrad': Fundstueck(38, 38, (s) {
     final f = s.wahl(const Color(0xFF7E3B34));

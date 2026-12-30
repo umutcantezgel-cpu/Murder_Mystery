@@ -1077,8 +1077,8 @@ Den Löffel hast du hängen lassen, wo er hing. Es ist ein Beweisstück. Und irg
 = You have left the spoon hanging where it was. It is evidence. And somehow it looked happier among the others than it did above the fireplace.
 In der Malstube sitzt ein Igel wieder auf seinem Kasten. Er muss auf nichts mehr aufpassen. Er tut es trotzdem.
 = In the painting room a hedgehog is sitting on his box again. He has nothing left to guard. He does it all the same.
-Und Valentin Kupferstedt, der so viel Politur kauft, dass er damit eine Kirche putzen könnte, hat nicht gefragt, wozu du sie brauchst.
-= And Valentin Kupferstedt, who buys enough polish to clean a church, never asked what you needed it for.
+Und Valentin Brückner, der so viel Politur kauft, dass er damit eine Kirche putzen könnte, hat nicht gefragt, wozu du sie brauchst.
+= And Valentin Brückner, who buys enough polish to clean a church, never asked what you needed it for.
 
 // ---------------------------------------------------------------- Die anderen, kurz nach Mitternacht
 
@@ -1115,8 +1115,8 @@ valentin: Einer muss hier stehen. Er war nicht gern allein.
 +thema wache3
 # Warum stehen Sie hier?
 = Why are you standing here?
-valentin: Vierzig Jahre lang habe ich neben ihm gestanden. Man hört nicht einfach auf, nur weil der andere sitzt.
-= I stood next to him for forty years. You don't just stop because the other one is sitting down.
+valentin: Dreiundzwanzig Jahre lang habe ich neben ihm gestanden. Man hört nicht einfach auf, nur weil der andere sitzt.
+= I stood next to him for twenty-three years. You don't just stop because the other one is sitting down.
 +nichts
 valentin: Leise. Sie kühlt noch.
 = Quietly. It's still cooling.

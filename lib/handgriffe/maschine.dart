@@ -267,8 +267,20 @@ class _MaschineState extends HandgriffZustand<Maschine> {
     _lasseFallen();
   }
 
+  int _takt = 0;
+
+  /// Der nächste Takt aus dem Lied des Bildes, falls es eins hat.
+  void _singe() {
+    final lied = _bild.lied;
+    if (lied.isEmpty) return;
+    for (final (i, ton) in lied[_takt++ % lied.length].indexed) {
+      Klang.instanz.taste(ton, art: 'klavier', laut: i == 0 ? 0.6 : 0.4, nach: Duration(milliseconds: 120 + 300 * i));
+    }
+  }
+
   void _melde(Maschinenereignis e, Maschinenschritt? s, String teil) {
     final l = L.of(context);
+    if (e == Maschinenereignis.stueck || e == Maschinenereignis.getan && s?.art != Bedienung.warten) _singe();
     switch (e) {
       case Maschinenereignis.nichts:
         break;
