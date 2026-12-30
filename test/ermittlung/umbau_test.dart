@@ -37,6 +37,7 @@ void main() {
           expect(u.kacheln, contains((x.floor(), y.floor())), reason: '$kapitel: $was treibt an Land');
         }
       }
+      if (liste.any((u) => u.art == null)) continue;
       final feld = becken(karte).feld;
       for (final n in karte.figurenAnsicht().npcs) {
         expect(feld.contains(Offset(n.x, n.y)), isFalse, reason: '$kapitel: ${n.id} steht im Wasser');

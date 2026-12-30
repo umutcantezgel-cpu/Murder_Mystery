@@ -9875,5 +9875,10 @@
   "handgriff_zauberwand_anfang": "Drag one sign onto another and see what happens.",
   "handgriff_zauberwand_nichts": "Nothing. Not even dust.",
   "handgriff_zauberwand_tipp": "The two that are glowing belong together.",
-  "handgriff_zauberwand_tippen": "Tap the sign that’s glowing."
+  "handgriff_zauberwand_tippen": "Tap the sign that’s glowing.",
+  "handgriff_schwimmprobe_leer": "The basket is empty. Take a cork out of another pocket.",
+  "handgriff_schwimmprobe_tipp": "Something has to change at this pocket.",
+  "handgriff_spiegellicht_fest": "This one’s bolted down. Turn another.",
+  "handgriff_spiegellicht_falsch": "This mirror isn’t right yet.",
+  "handgriff_spiegellicht_gedreht": "Now it’s right."
 }

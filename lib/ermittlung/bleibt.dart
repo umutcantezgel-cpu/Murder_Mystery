@@ -10,7 +10,7 @@ class Bleibt {
   const Bleibt(this.was, this.nach, {this.bei, this.wo, this.dx = 0, this.dy = 0, this.z, this.gross = 9, this.liegt = false, this.dreh = 0, this.farbe, this.zahl = 1, this.reihe = 0.16, this.richtung = -math.pi / 4});
   final String was;
 
-  /// Merkmal des Stands, meist `griff:<Stelle>.<Handgriff>`, auch `stelle:` oder `ereignis:`; mit `!` davor umgekehrt. Leer: immer.
+  /// Merkmal des Stands, meist `griff:<Stelle>.<Handgriff>`, auch `stelle:`, `ereignis:` oder `verhoer:`; mit `!` davor umgekehrt. Leer: immer.
   final String nach;
 
   /// Kennung der Stelle, auf deren Möbel es steht; ohne Angabe die aus [nach].
@@ -135,5 +135,21 @@ const bleibendes = <String, List<Bleibt>>{
     Bleibt('spiegel', 'griff:casanova.locken', wo: (24.6, 14.6), z: 0, gross: 15),
     Bleibt('halbblatt', 'griff:vergleich.legen', wo: (12.8, 14.7), z: 0.62, gross: 7, liegt: true),
     Bleibt('eselsmaske', 'griff:truhe.boden', wo: (10.4, 24.4), z: 0, gross: 12, liegt: true, zahl: 3, reihe: 0.6, richtung: 0),
+  ],
+  'maskenball_04': [
+    Bleibt('ruderfigur', '!ereignis:e_schwimmt', wo: (24.6, 21.3), z: 0, gross: 60),
+    Bleibt('besenfigur', 'ereignis:e_besen', wo: (5.9, 16.1), z: 0, gross: 56),
+    Bleibt('titelknuell', 'ereignis:e_versteck', wo: (3.8, 15.7), z: 0, gross: 5, liegt: true),
+    Bleibt('kartoffel', 'ereignis:e_schwimmt', wo: (29.4, 24.3), z: 0, gross: 6, liegt: true),
+    Bleibt('korkweste', 'griff:kiste.klein', wo: (28.4, 20.6), z: 0.6, gross: 11, liegt: true),
+  ],
+  'maskenball_05': [
+    Bleibt('honigmilch', '!ereignis:e_mitternacht', wo: (8.7, 11.3), z: 0.5, gross: 9),
+    Bleibt('apothekertasche', '!ereignis:e_sammeln', wo: (15.5, 13.6), z: 0.9, gross: 17),
+    Bleibt('weissmaske', '!ereignis:e_sammeln', wo: (13.6, 14.7), z: 0.62, gross: 9, liegt: true, zahl: 3, reihe: 0.3),
+    Bleibt('goldspiegel', 'ereignis:e_bettina', wo: (28.5, 2.6), z: 0, gross: 60),
+    Bleibt('silbertablett', 'verhoer:v_aurora', wo: (21.6, 8.6), z: 0.5, gross: 20, liegt: true),
+    Bleibt('stoffkorb', 'ereignis:e_mitternacht', wo: (17.8, 11.4), z: 0, gross: 17),
+    Bleibt('weissmaske', 'ereignis:e_mitternacht', wo: (14.1, 11.7), z: 0, gross: 9, liegt: true, zahl: 2, reihe: 0.3),
   ],
 };

@@ -69,6 +69,8 @@ import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschNamen;
 import 'package:mordakte/handgriffe/papagei_spiel.dart';
 import 'package:mordakte/handgriffe/tanz_spiel.dart';
 import 'package:mordakte/handgriffe/statuen_spiel.dart';
+import 'package:mordakte/handgriffe/schwimmprobe_spiel.dart';
+import 'package:mordakte/handgriffe/spiegellicht_spiel.dart';
 import 'package:mordakte/handgriffe/zuruf_spiel.dart';
 import 'package:mordakte/handgriffe/planrolle_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
@@ -708,6 +710,24 @@ void main() {
           ..waehleKarte(k);
       }
       expect((s.geschafft, s.fehler), (true, 0), reason: grund);
+    }
+    for (final (stufe, saat, szene) in alle('schwimmprobe')) {
+      final s = SchwimmprobeSpiel(szene), grund = '$stufe $saat';
+      expect(s.schwimmer.length, const [2, 3, 3, 3, 3][stufe - 1], reason: grund);
+      expect({for (final p in s.schwimmer) p.name}, hasLength(s.schwimmer.length), reason: grund);
+      for (final p in s.schwimmer) {
+        final alle = SchwimmprobeSpiel.loesungen(p);
+        expect(alle.length, inInclusiveRange(1, 12), reason: '$grund ${p.lasten} ${p.korken}');
+      }
+    }
+    for (final (stufe, saat, szene) in alle('spiegellicht')) {
+      final s = SpiegellichtSpiel(szene), grund = '$stufe $saat';
+      expect(s.wand.length, const [3, 3, 4, 5, 6][stufe - 1], reason: grund);
+      expect((s.wand.where((w) => w.ziel).length, s.trifft), (1, null), reason: grund);
+      for (final w in s.wand) {
+        expect(s.loese(w.id), isNotNull, reason: '$grund ${w.id}');
+      }
+      expect(s.kosten(s.loese(s.ziel.id)!), greaterThanOrEqualTo(const [2, 3, 4, 5, 6][stufe - 1]), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('zuruf')) {
       final s = ZurufSpiel(szene), grund = '$stufe $saat';

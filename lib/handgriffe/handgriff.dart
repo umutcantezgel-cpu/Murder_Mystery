@@ -23,6 +23,12 @@ class HandgriffErgebnis {
 
 /// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
 enum HandgriffArt {
+  /// Das Licht einer einzigen Kerze über drehbare Spiegel lenken, bis es in den richtigen Wandspiegel fällt.
+  spiegellicht,
+
+  /// Korken in die Taschen einer Weste stecken und eine Puppe ins Wasser kurbeln, bis sie aufrecht schwimmt.
+  schwimmprobe,
+
   /// Acht gleiche Masken im dunklen Saal: mit der Laterne danebenleuchten und sehen, wer nicht stillstehen kann.
   statuen,
 

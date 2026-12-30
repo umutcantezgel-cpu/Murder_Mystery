@@ -70,6 +70,12 @@ extension _Palazzo on DingPainter {
         _loewenregal(pen);
       case 'pal_ruder':
         _ruderstaender(pen);
+      case 'pal_besen':
+        _besenecke(pen, besen: true);
+      case 'pal_besendame':
+        _besenecke(pen, besen: true, dame: true);
+      case 'pal_vorhang':
+        _besenecke(pen);
       case 'pal_staender':
         _mantelstaender(pen);
       case 'pal_umhaenge':
@@ -1446,6 +1452,83 @@ extension _Palazzo on DingPainter {
         }
       }
     }
+  }
+
+  /// Ein bodenlanger violetter Vorhang an einer Messingstange, daneben ein Besen. Als [dame] trägt er Umhang,
+  /// weiße Maske und eine Feder und steht für jemanden, der nicht da ist.
+  void _besenecke(IsoPen pen, {bool besen = false, bool dame = false}) {
+    const stoff = Color(0xFF6B3A86);
+    final c = pen.c;
+    pen.poly([pen.p(0, 0.08, 0), pen.p(1, 0.08, 0), pen.p(1, 0.36, 0), pen.p(0, 0.36, 0)], pen.fill(const Color(0x33000000)));
+    const falten = 9;
+    for (var i = 0; i < falten; i++) {
+      final a = i / falten, b = (i + 1) / falten, vor = i.isEven ? 0.2 : 0.1, nach = i.isEven ? 0.1 : 0.2;
+      pen.poly([pen.p(a, 0.12, 1.94), pen.p(b, 0.12, 1.94), pen.p(b, nach, 0.02), pen.p(a, vor, 0.02)], pen.fill(shade(stoff, i.isEven ? 0.06 : -0.2)));
+      c.drawLine(pen.p(a, 0.12, 1.9), pen.p(a, vor, 0.06), pen.stroke(withAlpha(i.isEven ? const Color(0xFF24102F) : const Color(0xFFD9B4EA), i.isEven ? 0.4 : 0.3), 1));
+    }
+    // Goldene Borte unten, Stange und Ringe oben
+    for (var i = 0; i < falten; i++) {
+      c.drawLine(pen.p(i / falten, i.isEven ? 0.2 : 0.1, 0.09), pen.p((i + 1) / falten, i.isEven ? 0.1 : 0.2, 0.09), pen.stroke(_gold, 1.8));
+      c.drawCircle(pen.p((i + 0.5) / falten, 0.12, 1.96), 1.9, pen.stroke(_altgold, 1.1));
+    }
+    c.drawLine(pen.p(-0.03, 0.12, 2), pen.p(1.03, 0.12, 2), pen.stroke(_altgold, 3.4));
+    c.drawLine(pen.p(-0.03, 0.12, 2.01), pen.p(1.03, 0.12, 2.01), pen.stroke(_gold, 1.6));
+    for (final u in const [-0.03, 1.03]) {
+      pen.sphere(u, 0.12, 2, 0.045, _gold);
+    }
+    if (!besen) return;
+    pen.oval(0.62, 0.62, 0, 0.2, pen.fill(const Color(0x44000000)));
+    if (!dame) {
+      // Ganz gewöhnlich: Er lehnt mit dem Stiel am Vorhang.
+      final u = pen.p(0.62, 0.62, 0.02), o = pen.p(0.5, 0.2, 1.3), k = Offset.lerp(u, o, 0.24)!;
+      c.drawLine(k, o, pen.stroke(shade(const Color(0xFFB08A56), -0.3), 3.6));
+      c.drawLine(k.translate(-0.6, 0), o.translate(-0.6, 0), pen.stroke(const Color(0xFFC49E68), 1.8));
+      _borsten(pen, k, u);
+      return;
+    }
+    final u = pen.p(0.62, 0.62, 0.02), k = pen.p(0.62, 0.62, 0.34), h = pen.p(0.62, 0.62, 1.08);
+    _borsten(pen, k, u);
+    c.drawPath(
+      Path()
+        ..moveTo(h.dx - 4, h.dy)
+        ..cubicTo(h.dx - 13, h.dy + 5, h.dx - 13, h.dy + 24, k.dx - 12, k.dy + 6)
+        ..quadraticBezierTo(k.dx - 5, k.dy + 10, k.dx, k.dy + 7)
+        ..quadraticBezierTo(k.dx + 6, k.dy + 11, k.dx + 12, k.dy + 5)
+        ..cubicTo(h.dx + 13, h.dy + 24, h.dx + 13, h.dy + 5, h.dx + 4, h.dy)
+        ..close(),
+      pen.fill(const Color(0xFF3C2A55)),
+    );
+    for (final (dx, f) in const [(-7.0, Color(0x66FFFFFF)), (-1.5, Color(0x55000000)), (5.0, Color(0x55000000)), (8.5, Color(0x44FFFFFF))]) {
+      c.drawPath(Path()..moveTo(h.dx + dx * 0.5, h.dy + 5)..quadraticBezierTo(h.dx + dx * 1.2, h.dy + 22, k.dx + dx, k.dy + 5), pen.stroke(f, 0.9));
+    }
+    final m = h.translate(0, -8);
+    c.drawPath(Path()..moveTo(m.dx + 2, m.dy - 8)..cubicTo(m.dx + 5, m.dy - 20, m.dx + 14, m.dy - 22, m.dx + 18, m.dy - 16)..cubicTo(m.dx + 13, m.dy - 15, m.dx + 7, m.dy - 12, m.dx + 2, m.dy - 8)..close(), pen.fill(const Color(0xFFF4F0E6)));
+    c.drawPath(Path()..moveTo(m.dx + 2, m.dy - 8)..quadraticBezierTo(m.dx + 8, m.dy - 17, m.dx + 17, m.dy - 16), pen.stroke(const Color(0xFFB9A98A), 0.8));
+    c.drawOval(Rect.fromCenter(center: m, width: 14, height: 19), pen.fill(shade(const Color(0xFFF3EEE4), -0.22)));
+    c.drawOval(Rect.fromCenter(center: m.translate(-0.5, -0.4), width: 12.6, height: 17.8), pen.fill(const Color(0xFFF3EEE4)));
+    for (final d in const [-1.0, 1.0]) {
+      c.drawOval(Rect.fromCenter(center: m.translate(d * 3, -1.4), width: 3.6, height: 2.4), pen.fill(const Color(0xFF1B1A22)));
+    }
+    c.drawPath(Path()..moveTo(m.dx - 2.4, m.dy + 5)..quadraticBezierTo(m.dx, m.dy + 6.6, m.dx + 2.4, m.dy + 5), pen.stroke(const Color(0xFFB2403A), 1.1));
+    c.drawCircle(h.translate(0, 2.5), 2, pen.fill(_gold));
+  }
+
+  /// Der Besenkopf, vom Stielende [k] bis zum Boden [u].
+  void _borsten(IsoPen pen, Offset k, Offset u) {
+    final c = pen.c;
+    c.drawPath(
+      Path()
+        ..moveTo(k.dx - 3, k.dy)
+        ..quadraticBezierTo(k.dx - 7, (k.dy + u.dy) / 2, u.dx - 10, u.dy)
+        ..quadraticBezierTo(u.dx, u.dy + 4, u.dx + 10, u.dy)
+        ..quadraticBezierTo(k.dx + 7, (k.dy + u.dy) / 2, k.dx + 3, k.dy)
+        ..close(),
+      pen.fill(const Color(0xFFC99B4E)),
+    );
+    for (var i = -4; i <= 4; i++) {
+      c.drawLine(Offset(k.dx + i * 0.6, k.dy + 2), Offset(u.dx + i * 2.2, u.dy + 1.4), pen.stroke(const Color(0x99704A1E), 0.8));
+    }
+    c.drawLine(Offset(k.dx - 4, k.dy + 4), Offset(k.dx + 4, k.dy + 4), pen.stroke(const Color(0xFF8C2440), 1.8));
   }
 
   void _schuhkiste(IsoPen pen) {

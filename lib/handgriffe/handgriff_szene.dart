@@ -104,7 +104,9 @@ import 'schraffur.dart';
 import 'schreibprobe.dart';
 import 'schritte.dart';
 import 'sicherungen.dart';
+import 'schwimmprobe.dart';
 import 'souffleur.dart';
+import 'spiegellicht.dart';
 import 'stempel.dart';
 import 'schlupfloch.dart';
 import 'sprechstunde.dart';
@@ -264,6 +266,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.dunkelgang => Dunkelgang(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.protokoll => Protokolltippen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.statuen => Statuen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.spiegellicht => Spiegellicht(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.schwimmprobe => SchwimmprobeSzene(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zuruf => ZurufSzene(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tanz => Tanz(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.doppellupe => Doppellupe(szene: szene, onFertig: onFertig, onZurueck: zurueck),

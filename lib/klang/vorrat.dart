@@ -82,6 +82,8 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'handgriff/dunkelgang': {'eigen_schluessel', 'faden_reisst', 'gang_gummi', 'gang_leder', 'hand_gurt', 'hand_schnalle', 'hand_tuch', 'knall', 'lampen_an', 'lampen_aus', 'regung_fuss', 'regung_geschirr', 'regung_stoff', 'scheppern'},
   'handgriff/protokoll': {'rasten', 'regung_stoff', 'regung_taste', 'riegel', 'scheppern', 'spule', 'ticken', 'tisch_glocke', 'zettel'},
   'handgriff/statuen': {'erfolg', 'lampen_an', 'pech', 'stift', 'zettel'},
+  'handgriff/spiegellicht': {'erfolg', 'hand_uhrdeckel', 'regung_glas', 'riegel'},
+  'handgriff/schwimmprobe': {'ding_korken', 'erfolg', 'hand_platsch', 'hand_rad', 'pech', 'riegel'},
   'handgriff/zuruf': {'butler_boe', 'hand_platsch', 'hand_zisch', 'zettel'},
   'handgriff/tanz': {'pech', 'stock'},
   'handgriff/doppellupe': {'rasten', 'regung_taste', 'stift'},

@@ -29850,4 +29850,23 @@ class LDe extends L {
   @override
   String get handgriff_zauberwand_tippen =>
       'Tipp auf das Zeichen, das leuchtet.';
+
+  @override
+  String get handgriff_schwimmprobe_leer =>
+      'Der Korb ist leer. Nimm einen Korken aus einer anderen Tasche.';
+
+  @override
+  String get handgriff_schwimmprobe_tipp =>
+      'An dieser Tasche muss sich etwas ändern.';
+
+  @override
+  String get handgriff_spiegellicht_fest =>
+      'Der ist festgeschraubt. Dreh einen anderen.';
+
+  @override
+  String get handgriff_spiegellicht_falsch =>
+      'Dieser Spiegel steht noch falsch.';
+
+  @override
+  String get handgriff_spiegellicht_gedreht => 'So steht er richtig.';
 }

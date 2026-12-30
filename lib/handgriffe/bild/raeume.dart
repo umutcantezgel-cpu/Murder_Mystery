@@ -1342,6 +1342,212 @@ final Map<String, Raumbild> raumbilder = {
     Geste.schreiben,
     licht: const Offset(0, -8),
   ),
+  // Ein Palazzo bei Hochwasser.
+  'schreibzimmer': Raumbild(
+    (s, r) {
+      _raum(s, r, const Color(0xFFB98676), const Color(0xFF7A4E38), _Muster.streifen);
+      _regal(s, Rect.fromLTRB(r.right - 3.4, -7.4, r.right - 0.4, 0.8), 3, _buecher);
+      // Das Puppentheater, der Vorhang ist zu.
+      final x = r.left + 2.5;
+      s
+        ..koerper(_eck(x - 2, -0.9, x + 2, 1, 0.1), _dunkel, h: 0.2)
+        ..koerper(_eck(x - 2, -5.8, x + 2, -0.9, 0.1), const Color(0xFF8A6A30), h: 0.25)
+        ..koerper(vieleck([Offset(x - 2.3, -5.7), Offset(x, -7.6), Offset(x + 2.3, -5.7)]), _messing, h: 0.25)
+        ..koerper(_eck(x - 1.5, -5.2, x + 1.5, -1.4), const Color(0xFF8E2F38), h: 0.1);
+      for (var i = -2; i <= 2; i++) {
+        s.strich(Offset(x + i * 0.6, -5.2), Offset(x + i * 0.6, -1.4), const Color(0x88501420), 0.14);
+      }
+      _ecken(s, r);
+    },
+    (s, r) => _ding(s, 'schreibschubladen', Offset(0, r.bottom - 0.1), r.bottom + 2.4),
+    Geste.schreiben,
+    licht: const Offset(2.4, -4),
+  ),
+  'musikzimmer': Raumbild(
+    (s, r) {
+      _raum(s, r, const Color(0xFF7A5C86), const Color(0xFF6A4632), _Muster.streifen);
+      final x = r.right - 2.2;
+      // Eine Harfe.
+      s
+        ..strang(Path()..moveTo(x + 1.3, 0.8)..lineTo(x + 1.3, -6.6), _messing, 0.5, h: 0.2)
+        ..strang(Path()..moveTo(x + 1.3, -6.6)..cubicTo(x + 0.2, -8.2, x - 0.6, -5.4, x - 1.6, -5.6), _messing, 0.5, h: 0.2)
+        ..strang(Path()..moveTo(x - 1.6, -5.6)..quadraticBezierTo(x - 0.6, -1.6, x + 1.2, 0.8), const Color(0xFF9A7034), 0.6, h: 0.2);
+      for (var i = 1; i < 7; i++) {
+        final t = i / 7;
+        s.strich(Offset(x + 1.2 - 2.6 * t, -6.4 + 0.8 * t), Offset(x + 1.2 - 2.2 * t * 0.9, 0.7 - 4.6 * t), const Color(0xCCF6EBCB), 0.06);
+      }
+      _ding(s, 'besenfigur', Offset(r.left + 2, 1.1), 8.2);
+      _ecken(s, r);
+    },
+    (s, r) {
+      // Die Notentruhe, der Deckel steht offen.
+      s
+        ..koerper(vieleck([Offset(-4.4, 0), Offset(4.4, 0), Offset(4, -1.9), Offset(-4, -1.9)]), ton(_dunkel, 0.12), h: 0.2)
+        ..koerper(_eck(-4.5, 0, 4.5, r.bottom - 0.2, 0.1), _dunkel, h: 0.3);
+      for (final (x, w) in const [(-2.6, -0.2), (-0.6, 0.12), (1.5, -0.08), (3.0, 0.24)]) {
+        final o = Offset(x, -0.2);
+        s
+          ..papier(gedreht(_eck(-0.8, -0.8, 0.8, 0.7), w, o), const Color(0xFFF1E6CC), fasern: 2)
+          ..strich(o + const Offset(-0.5, -0.4), o + const Offset(0.5, -0.4), const Color(0xFF5A4A6A), 0.07)
+          ..strich(o + const Offset(-0.5, -0.1), o + const Offset(0.5, -0.1), const Color(0xFF5A4A6A), 0.07);
+      }
+      s
+        ..koerper(_eck(-4.5, 0.1, 4.5, 0.6), ton(_dunkel, 0.1), h: 0.15)
+        ..metall(_eck(-0.4, 0.3, 0.4, 1.1, 0.1), _messing, h: 0.1);
+    },
+    Geste.singen,
+    licht: const Offset(-3, -6.4),
+  ),
+  'speisesaal': Raumbild(
+    (s, r) {
+      _raum(s, r, const Color(0xFF5E7A62), const Color(0xFF7A4E38), _Muster.karo);
+      _ding(s, 'speiseschrank', Offset(r.left + 2.6, 1), 7.4);
+      _ding(s, 'holznachbar', Offset(r.right - 2, 1.1), 8);
+      _ecken(s, r);
+    },
+    (s, r) {
+      _tisch(s, -5, 5, _holz, r, tuch: const Color(0xFFF1EBDD));
+      _ding(s, 'leuchter', const Offset(-3.6, 0), 2.2);
+      for (final (x, y) in const [(1.8, 0.05), (2.9, 0.05), (2.35, -0.7)]) {
+        _ding(s, 'krapfen', Offset(x, y), 0.9);
+      }
+    },
+    Geste.dunkel,
+    licht: const Offset(-3.6, -2.4),
+  ),
+  'innenhof': Raumbild(
+    (s, r) {
+      _nacht(s, r, gras: const Color(0xFF6A6660));
+      // Bögen rundum, dahinter ist es warm.
+      for (var x = r.left - 0.4; x < r.right; x += 3.7) {
+        s
+          ..koerper(Path()..addRRect(RRect.fromRectAndCorners(Rect.fromLTRB(x + 0.5, -5.8, x + 3.2, 0.4), topLeft: const Radius.circular(1.35), topRight: const Radius.circular(1.35))), const Color(0xFFB98676), h: 0.2)
+          ..koerper(Path()..addRRect(RRect.fromRectAndCorners(Rect.fromLTRB(x + 0.9, -5.4, x + 2.8, 0.4), topLeft: const Radius.circular(0.95), topRight: const Radius.circular(0.95))), const Color(0xFF3A2A2C), h: 0);
+        s.hauch(Offset(x + 1.85, -2.4), 1.3, const Color(0x66FFB860));
+      }
+      _ding(s, 'pfauenrad', Offset(r.right - 2.6, 1), 5);
+      s.koerper(_eck(r.left + 1, -0.6, r.left + 3, 1.1, 0.2), const Color(0xFFA6623E), h: 0.2);
+      s.strich(Offset(r.left + 2, -0.6), Offset(r.left + 2, -3.2), _dunkel, 0.3);
+      s.koerper(kreisPfad(Offset(r.left + 2, -4.4), 1.9), const Color(0xFF3F6A3A), h: 0.3);
+      for (final (x, y) in const [(-0.8, -4.0), (0.6, -5.2), (0.9, -3.7), (-0.4, -5.4)]) {
+        s.kreis(Offset(r.left + 2 + x, y), 0.36, const Color(0xFFF0902E));
+      }
+      _ecken(s, r);
+    },
+    (s, r) {
+      // Der Rand vom Brunnen.
+      s
+        ..koerper(Path()..moveTo(-4, 0.5)..lineTo(4, 0.5)..lineTo(3.4, r.bottom - 0.2)..lineTo(-3.4, r.bottom - 0.2)..close(), const Color(0xFFA8A297), h: 0.3)
+        ..koerper(_eck(-4.5, -0.3, 4.5, 0.7, 0.3), const Color(0xFFC4BEB2), h: 0.3);
+      for (final x in const [-2.4, 0.0, 2.4]) {
+        s.linie(_eck(x - 1, 1, x + 1, 1.8, 0.2), const Color(0xFF7E786E), 0.1);
+      }
+    },
+    Geste.schwitzen,
+    licht: const Offset(-3, -5),
+  ),
+  'maskenwerkstatt': Raumbild(
+    (s, r) {
+      _raum(s, r, const Color(0xFF8A7A62), const Color(0xFF6A5038), _Muster.bretter);
+      for (final (x, w) in [(-3.2, 'weissmaske'), (0.0, 'sonnenmaske'), (3.2, 'weissmaske')]) {
+        s.strich(Offset(x, r.top), Offset(x, r.top + 0.9), const Color(0xFF2A1E14), 0.08);
+        _ding(s, w, Offset(x, r.top + 3), 2.2);
+      }
+      _ding(s, 'gipsnachbar', Offset(r.left + 2.1, 1.1), 6.6);
+      _ecken(s, r);
+    },
+    (s, r) {
+      _ding(s, 'samttruhe', Offset(1.8, r.bottom - 0.1), r.bottom + 2.8);
+      s.koerper(Stift.weich([Offset(-5, r.bottom - 0.2), const Offset(-4.8, -0.2), const Offset(-3.6, -0.9), const Offset(-2.6, -0.1), Offset(-2.4, r.bottom - 0.2)]), const Color(0xFFD9D2C2), h: 0.3);
+    },
+    Geste.klopfen,
+    licht: const Offset(-2.4, -5.4),
+  ),
+  'wasserhalle': Raumbild(
+    (s, r) {
+      _raum(s, r, const Color(0xFF7C7A74), const Color(0xFF4E6A74), _Muster.stein);
+      // Das Wassertor, dahinter steht die Lagune.
+      final t = Rect.fromLTRB(-3.2, -7, 3.2, 1);
+      s.koerper(Path()..addRRect(RRect.fromRectAndCorners(t.inflate(0.5), topLeft: const Radius.circular(3.7), topRight: const Radius.circular(3.7))), const Color(0xFFB8B2A6), h: 0.3);
+      final p = Path()..addRRect(RRect.fromRectAndCorners(t, topLeft: const Radius.circular(3.2), topRight: const Radius.circular(3.2)));
+      s.c.drawPath(p, Paint()..shader = ui.Gradient.linear(t.topCenter, t.bottomCenter, const [Color(0xFF1C2A4C), Color(0xFF3E6E80)]));
+      for (var x = -2.6; x < 3; x += 1.04) {
+        s.strich(Offset(x, -6.8 + (x * x) * 0.2), Offset(x, 1), const Color(0xFF241F1E), 0.2);
+      }
+      for (final y in const [-3.6, -0.6]) {
+        s.strich(Offset(-3.1, y), Offset(3.1, y), const Color(0xFF241F1E), 0.24);
+      }
+      _ding(s, 'ruderfigur', Offset(r.right - 1.8, 1.1), 8.2);
+      _ecken(s, r);
+    },
+    (s, r) {
+      // Zwei Stufen, dann Wasser.
+      s
+        ..koerper(_eck(-5.4, 0, 5.4, 0.9, 0.1), const Color(0xFFA8A297), h: 0.25)
+        ..koerper(_eck(r.left + 0.1, 0.9, r.right - 0.1, r.bottom), const Color(0xFF3E7E8C), h: 0);
+      for (var i = 0; i < 5; i++) {
+        final x = r.left + 1.4 + i * 2.5;
+        s.linie(Path()..moveTo(x - 0.9, 1.4)..quadraticBezierTo(x - 0.4, 1.1, x, 1.4)..quadraticBezierTo(x + 0.4, 1.7, x + 0.9, 1.4), const Color(0xAACFF2EE), 0.12);
+      }
+    },
+    Geste.ohr,
+    licht: const Offset(-3.8, -5.6),
+  ),
+  'bootshaus': Raumbild(
+    (s, r) {
+      _raum(s, r, const Color(0xFF5E4A3A), const Color(0xFF3E6470), _Muster.bretter);
+      // Der Bug einer Gondel, mit ihrem Kamm aus Eisen.
+      s
+        ..koerper(Path()..moveTo(r.left, 0.9)..lineTo(r.left, -2.4)..quadraticBezierTo(r.left + 3, -2.2, r.left + 4.2, -6)..lineTo(r.left + 5, -5.8)..quadraticBezierTo(r.left + 4.8, -0.6, r.left + 2.6, 0.9)..close(), const Color(0xFF1C1A22), h: 0.4, glanz: 0.4)
+        ..metall(Path()..moveTo(r.left + 4.1, -5.8)..quadraticBezierTo(r.left + 4, -7.8, r.left + 5.6, -7.6)..lineTo(r.left + 5.2, -5.6)..close(), const Color(0xFFB9BDC4), h: 0.2);
+      for (var i = 0; i < 4; i++) {
+        s.metall(_eck(r.left + 4.9, -5.6 + i * 0.8, r.left + 5.9, -5.2 + i * 0.8), const Color(0xFFB9BDC4), h: 0.05);
+      }
+      _seil(s, Offset(1.4, -7), Offset(r.right - 0.6, -7), 1.4);
+      _ding(s, 'korkweste', Offset(r.right - 2, -2.6), 3);
+      _ecken(s, r);
+    },
+    (s, r) {
+      _kiste(s, Rect.fromLTRB(-3.2, -0.2, 2, r.bottom - 0.2), const Color(0xFF7A5634));
+      s
+        ..koerper(vieleck([const Offset(2.6, 0.2), Offset(r.right - 0.4, 0.2), Offset(r.right - 0.8, -1.4), const Offset(2.9, -1.4)]), const Color(0xFF6A4A2C), h: 0.2)
+        ..koerper(_eck(2.5, 0.2, r.right - 0.3, r.bottom - 0.2, 0.1), const Color(0xFF8A643C), h: 0.3);
+      _ding(s, 'riesenschuh', const Offset(4.1, 0.5), 1.4);
+    },
+    Geste.frieren,
+    licht: const Offset(-0.4, -6.8),
+  ),
+  'steg': Raumbild(
+    (s, r) {
+      _nacht(s, r, gras: const Color(0xFF2C5A6A));
+      // Drüben liegt die Stadt, und davor steht ein bunter Pfahl.
+      for (final (x, h) in const [(-5.6, 1.4), (-4.4, 2.0), (-3.4, 1.2), (1.4, 1.6), (2.6, 2.6), (3.6, 1.4), (4.6, 1.9)]) {
+        s
+          ..koerper(_eck(x, -1 - h, x + 1, -0.8), const Color(0xFF1E2A44), h: 0)
+          ..kreis(Offset(x + 0.5, -1.4), 0.1, const Color(0xFFFFD88A));
+      }
+      for (var i = 0; i < 9; i++) {
+        final o = Offset(s.z.zwischen(r.left, r.right), s.z.zwischen(-0.4, 1.6));
+        s.strich(o, o + const Offset(1.4, 0), const Color(0x559FD6DA), 0.1);
+      }
+      final x = r.left + 1.4;
+      s.koerper(_eck(x - 0.45, -7, x + 0.45, 1.4, 0.2), const Color(0xFFF1EBDE), h: 0.3);
+      for (var y = -6.4; y < 1; y += 1.6) {
+        s.koerper(vieleck([Offset(x - 0.45, y + 0.5), Offset(x + 0.45, y), Offset(x + 0.45, y + 0.8), Offset(x - 0.45, y + 1.3)]), const Color(0xFFB2403A), h: 0, kante: 0);
+      }
+      s.kreis(Offset(x, -7.2), 0.6, _messing);
+      _ding(s, 'austernboot', Offset(r.right - 2.7, 0.9), 2.8);
+      _ecken(s, r);
+    },
+    (s, r) {
+      for (var y = 0.0, i = 0; y < r.bottom; y += 0.75, i++) {
+        s.koerper(_eck(r.left + 0.1, y, r.right - 0.1, y + 0.7), ton(const Color(0xFF7E5E42), i.isEven ? 0 : -0.12), h: 0.12, kante: 0.05);
+      }
+    },
+    Geste.heben,
+    licht: const Offset(-1, -8),
+    draussen: true,
+  ),
 };
 
 /// Bunte Lämpchen über der Wiese.

@@ -22,14 +22,18 @@ void main() {
       final griffe = {
         for (final s in g.kapitel.stellen) ...{'stelle:${s.id}', for (final h in s.handgriffe) 'griff:${s.id}.${h.id}'},
         for (final e in g.kapitel.ereignisse) 'ereignis:${e.id}',
+        for (final v in g.kapitel.verhoere) 'verhoer:${v.id}',
       };
+      // Mehreres kann mit demselben Ereignis verschwinden, darum erst einmal alles zählen.
+      for (final b in liste.where((b) => b.nach.startsWith('!'))) {
+        expect(karte.kleines.where((k) => k.id.startsWith('${b.nach}/${b.was}/')).length, b.zahl, reason: '$kapitel: ${b.was} hat keinen Platz');
+      }
       for (final b in liste) {
         if (b.nach.isEmpty) continue;
         final weg = b.nach.startsWith('!'), griff = b.nach.substring(weg ? 1 : 0);
         expect(griffe, contains(griff), reason: kapitel);
         expect(Kleintiere.arten.contains(b.was) || fundstuecke.containsKey(b.was), isTrue, reason: '$kapitel: ${b.was} ist nicht gezeichnet');
         int da() => karte.kleines.where((k) => k.id.startsWith('${b.nach}/${b.was}/')).length;
-        if (weg) expect(da(), b.zahl, reason: '$kapitel: ${b.was} hat keinen Platz');
         stand.merke(griff);
         expect(da(), weg ? 0 : b.zahl, reason: '$kapitel: ${b.was} ${weg ? 'bleibt liegen' : 'hat keinen Platz'}');
       }

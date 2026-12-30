@@ -118,6 +118,10 @@ import 'package:mordakte/handgriffe/mitschrift.dart';
 import 'package:mordakte/handgriffe/mitschrift_spiel.dart';
 import 'package:mordakte/handgriffe/statuen.dart';
 import 'package:mordakte/handgriffe/statuen_spiel.dart';
+import 'package:mordakte/handgriffe/schwimmprobe.dart';
+import 'package:mordakte/handgriffe/schwimmprobe_spiel.dart';
+import 'package:mordakte/handgriffe/spiegellicht.dart';
+import 'package:mordakte/handgriffe/spiegellicht_spiel.dart';
 import 'package:mordakte/handgriffe/zuruf.dart';
 import 'package:mordakte/handgriffe/zuruf_spiel.dart';
 import 'package:mordakte/handgriffe/zwilling.dart';
@@ -687,6 +691,87 @@ void main() {
         await _ruhe(t, 60);
         await bild();
         await maus.removePointer();
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'schwimmprobe') {
+        final zustand = t.state(find.byType(SchwimmprobeSzene)) as dynamic, spiel = zustand.spiel as SchwimmprobeSpiel, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> bild() => _bild(t, '${id}_${'${n++}'.padLeft(2, '0')}');
+        Future<void> warte(int x) async {
+          for (var k = 0; k < x; k++) {
+            await t.pump(const Duration(milliseconds: 20));
+          }
+        }
+
+        await _ruhe(t, 40);
+        await bild();
+        // Bei der ersten Puppe geht erst einiges schief.
+        for (final k in const [<int>{}, {0, 2, 4}, {2, 3, 4, 5}]) {
+          for (final i in {...spiel.korken}) {
+            spiel.stecke(i);
+          }
+          k.forEach(spiel.stecke);
+          await warte(4);
+          await t.tapAt((zustand.kurbel as Offset) * u);
+          await warte(82);
+          if (k.isEmpty) await bild();
+          await warte(420);
+          await bild();
+          await t.tapAt((zustand.kurbel as Offset) * u);
+          await warte(60);
+        }
+        while (!spiel.geschafft) {
+          for (final i in {...spiel.korken}) {
+            spiel.stecke(i);
+          }
+          SchwimmprobeSpiel.loesungen(spiel.puppe).reduce((a, b) => b.length < a.length ? b : a).forEach(spiel.stecke);
+          await warte(20);
+          await bild();
+          await t.tapAt((zustand.kurbel as Offset) * u);
+          for (var k = 0; k < 900 && spiel.lage != Schwimmlage.gut; k++) {
+            await t.pump(const Duration(milliseconds: 20));
+          }
+          await warte(40);
+          await bild();
+          await warte(260);
+        }
+        await bild();
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'spiegellicht') {
+        final zustand = t.state(find.byType(Spiegellicht)) as dynamic, spiel = zustand.spiel as SpiegellichtSpiel;
+        var n = 1;
+        Future<void> bild() => _bild(t, '${id}_${'${n++}'.padLeft(2, '0')}');
+        Future<void> warte(int x) async {
+          for (var k = 0; k < x; k++) {
+            await t.pump(const Duration(milliseconds: 20));
+          }
+        }
+
+        await _ruhe(t, 40);
+        await bild();
+        for (final w in [...spiel.wand.where((w) => !w.ziel), spiel.ziel]) {
+          final l = spiel.loese(w.id)!;
+          // Vor dem letzten Dreh sieht man, wohin das Licht sonst fällt.
+          for (final (k, e) in l.entries.indexed) {
+            if (k == l.length - 1) await warte(20);
+            spiel.stelle(e.key, e.value);
+          }
+          await warte(70);
+          await bild();
+          if (!w.ziel) {
+            await warte(190);
+            if (w == spiel.wand.first) await bild();
+          }
+        }
+        await warte(70);
+        await bild();
+        await warte(110);
+        await bild();
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
         return;

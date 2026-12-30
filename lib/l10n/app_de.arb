@@ -19597,5 +19597,25 @@
   "handgriff_zauberwand_tippen": "Tipp auf das Zeichen, das leuchtet.",
   "@handgriff_zauberwand_tippen": {
     "description": "Tipp: ein Zeichen leuchtet, man muss es nur antippen"
+  },
+  "handgriff_schwimmprobe_leer": "Der Korb ist leer. Nimm einen Korken aus einer anderen Tasche.",
+  "@handgriff_schwimmprobe_leer": {
+    "description": "Alle Korken stecken schon in der Weste, es wurde noch eine Tasche angetippt"
+  },
+  "handgriff_schwimmprobe_tipp": "An dieser Tasche muss sich etwas ändern.",
+  "@handgriff_schwimmprobe_tipp": {
+    "description": "Tipp: Eine Tasche der Weste leuchtet, dort kommt ein Korken hinein oder heraus"
+  },
+  "handgriff_spiegellicht_fest": "Der ist festgeschraubt. Dreh einen anderen.",
+  "@handgriff_spiegellicht_fest": {
+    "description": "Ein Spiegel mit eisernem Fuß wurde angetippt, er lässt sich nicht drehen"
+  },
+  "handgriff_spiegellicht_falsch": "Dieser Spiegel steht noch falsch.",
+  "@handgriff_spiegellicht_falsch": {
+    "description": "Erster Tipp: Ein Spiegel leuchtet, der noch gedreht werden muss"
+  },
+  "handgriff_spiegellicht_gedreht": "So steht er richtig.",
+  "@handgriff_spiegellicht_gedreht": {
+    "description": "Zweiter Tipp: Der leuchtende Spiegel wurde gedreht"
   }
 }

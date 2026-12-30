@@ -24,7 +24,7 @@ class Lauftuer {
 /// und am Ende muss es so klingen, wie es jemand gehört hat. Wo es darauf ankommt, zählt das erst, wenn man auch ausprobiert hat, dass es von
 /// den anderen Türen (`auch`) nicht genauso klingt.
 ///
-/// Böden: `p` Parkett, `t` Teppich, `s` Fliesen, `d` lose Diele, `w` Pfütze, `g` Gitter, `.` Linoleum (stumm). Ziffern sind Türen, Großbuchstaben
+/// Böden: `p` Parkett, `t` Teppich, `s` Fliesen, `d` lose Diele, `w` Pfütze, `g` Gitter, `k` Steinstufe, die kippt, `u` Steinstufe unter Wasser, `.` Linoleum (stumm). Ziffern sind Türen, Großbuchstaben
 /// stehen im Weg. Gehört wird ein Zeichen je Schritt, `|` ist die Pause am Ziel, `.` darin ein Schritt, den man nicht hört.
 class LaufwegSpiel extends ChangeNotifier {
   LaufwegSpiel(this.szene)
@@ -52,7 +52,10 @@ class LaufwegSpiel extends ChangeNotifier {
   final Set<int> auch;
   final tueren = <Lauftuer>[];
 
-  static const boeden = 'ptsdwg.';
+  static const boeden = 'ptsdwgku.';
+
+  /// Ein altes Haus mit Schnallenschuh und Ohr statt Halbschuh und Telefonhörer.
+  late final bool palazzo = szene.text('stil') == 'palazzo';
 
   int get breit => boden.first.length;
   int get hoch => boden.length;

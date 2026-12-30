@@ -3,9 +3,17 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../game/scene/delfinbecken.dart';
 
 /// Was sich an einem Ort im Lauf der Geschichte ändert: Fliegt die Plane fort, liegt darunter das Becken.
+/// Trägt jemand den Besen hinaus, hängt in seiner Ecke nur noch der Vorhang.
 /// Der Raumplan der Akte bleibt, wie er ist, nur auf der Karte des Kapitels stehen andere Dinge.
 class Umbau {
-  const Umbau(this.id, {this.ab, this.weg = const {}, required this.feld, required this.art, this.typ = 'becken', this.name, this.treibt = const [], this.dazu = const []});
+  const Umbau(this.id, {this.ab, this.weg = const {}, required this.feld, required Delfinbecken this.art, this.typ = 'becken', this.name, this.treibt = const [], this.dazu = const []}) : gestalt = null;
+
+  /// Ein einzelnes Möbel sieht anders aus.
+  const Umbau.moebel(this.id, {this.ab, required this.feld, required String this.gestalt, required this.typ, this.name})
+      : art = null,
+        weg = const {},
+        treibt = const [],
+        dazu = const [];
 
   final String id;
 
@@ -19,7 +27,8 @@ class Umbau {
   final (int x, int y, int b, int l) feld;
 
   /// Aussehen im Feld `gestalt`.
-  final Delfinbecken art;
+  final Delfinbecken? art;
+  final String? gestalt;
   final String typ;
 
   /// Wie es heißt, wenn man darauf zeigt (deutsch, englisch).
@@ -45,7 +54,7 @@ class Umbau {
     final fort = {...weg, ...kacheln};
     return m.mit(props: [
       for (final p in m.props) if (!fort.contains((p.x, p.y))) p,
-      for (final (x, y) in kacheln) PropDef(type: typ, x: x, y: y, gestalt: art.gestalt),
+      for (final (x, y) in kacheln) PropDef(type: typ, x: x, y: y, gestalt: gestalt ?? art!.gestalt),
       for (final (typ, x, y, gestalt) in dazu) PropDef(type: typ, x: x, y: y, gestalt: gestalt),
     ]);
   }
@@ -68,6 +77,9 @@ const _fruehstueck = Umbau('fruehstueck', weg: {(17, 24), (17, 15)}, feld: _feld
 ]);
 const _sturm = [('badeente', 18.4, 22.8), ('treibgut', 17.8, 23.6)];
 
+const _besenecke = (26, 8, 1, 1);
+const _besendame = Umbau.moebel('besendame', feld: _besenecke, gestalt: 'pal_besendame', typ: 'cabinet', name: ('Besen im Umhang', 'Broom in a cloak'));
+
 /// Kapitel → was dort anders ist als im Plan der Akte.
 const umbauten = <String, List<Umbau>>{
   'abendfrieden_01': [_zu],
@@ -78,6 +90,9 @@ const umbauten = <String, List<Umbau>>{
   'abendfrieden_06': [_offen],
   'abendfrieden_07': [_fruehstueck],
   'abendfrieden_08': [Umbau('eis', feld: _feld, art: Delfinbecken.eis)],
+  'maskenball_03': [_besendame],
+  'maskenball_04': [_besendame, Umbau.moebel('besen_fort', ab: 'ereignis:e_besen', feld: _besenecke, gestalt: 'pal_vorhang', typ: 'cabinet', name: ('Vorhang', 'Curtain'))],
+  'maskenball_05': [Umbau.moebel('vorhang', feld: _besenecke, gestalt: 'pal_vorhang', typ: 'cabinet', name: ('Vorhang', 'Curtain'))],
 };
 
 /// Was im Kapitel [id] gerade gilt.

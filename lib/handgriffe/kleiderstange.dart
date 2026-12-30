@@ -55,7 +55,7 @@ class _KleiderstangeState extends HandgriffZustand<Kleiderstange> {
     _groesse = pixel;
     _maler?.dispose();
     final p = _plan = Stangenplan(frei, flaeche, _spiel);
-    _maler = Stangenmaler(p, _spiel, dichte: math.min(einheit * math.min(dichte, 2.4), 2600 / flaeche.longestSide), kopf: widget.szene.text('kopf', L.of(context).handgriff_stange_kopf));
+    _maler = Stangenmaler(p, _spiel, dichte: math.min(einheit * math.min(dichte, 2.4), 2600 / flaeche.longestSide), kopf: widget.szene.text('kopf', L.of(context).handgriff_stange_kopf), palazzo: widget.szene.text('stil') == 'palazzo');
     if (!_begonnen) _zeiger = p.haken(0) + Offset(0, 8 * p.m);
   }
 

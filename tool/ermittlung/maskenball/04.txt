@@ -1,0 +1,1868 @@
+// Letzter Tanz 1764, Kapitel 4: Das Ruder, der Besen und die zwei, die dahinter fehlten. Die Sonne hat nicht getanzt, sie hat gesucht.
+@kapitel minuten=85 start=21.5/20.5 zeit=nacht braucht=lt_vier_puppen,lt_zerrissen,lt_abgerissen,lt_dageblieben,lt_schrank,lt_truhe,lt_halb_tazio,lt_halb_fiammetta,lt_buch_fort,lt_eusebio nimmt=lt_zappel,lt_staender,lt_feder,lt_wade,lt_bueste,lt_seegras,lt_esel
+# Ein Besen mit Haltung
+= A broom with bearing
+* Ein Gondoliere, der nicht schwimmen kann, und eine Nichte, die sehr viele Briefe schreibt. Beide haben die Sonne gehört, und keiner hat sie gesehen.
+= A gondolier who can't swim and a niece who writes a great many letters. Both of them heard the sun, and neither of them saw it.
+
+@vorspann
+Halb zwölf ist es noch nicht. Um Mitternacht fallen in Venedig alle Masken. Das ist der Brauch, und an wenig anderes hält man sich hier so gern.
+= It isn't half past eleven yet. At midnight, all over Venice, the masks come off. That is the custom, and there are few others that people here are so fond of keeping.
+Vier von acht Statuen haben heute Abend keinen einzigen Atemzug getan. Den Kleiderständer und die Gipsbüste kennst du schon.
+= Four of the eight statues didn't take a single breath tonight. You have already met the coat stand and the plaster bust.
+Bleiben ein Ruder und ein Besen. Beide schweigen vorbildlich.
+= That leaves an oar and a broom. Both of them are keeping admirably silent.
+Unten in der Wasserhalle übt jemand laut einen Satz. Er kommt jedes Mal bis zum Komma.
+= Down in the water hall somebody is practising a sentence out loud. He gets as far as the comma every time.
+
+@personen nico=23.5/22.5 eusebio=20.5/22.5 ginevra=28.5/6.5 aurora=30.5/4.5 tazio=12.5/17.5 fiammetta=13.5/16.5 bettina=15.5/16.5 oreste=15.5/17.5
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_zehn fertig=lt_zehn
+# Eusebio hat zehn Leute atmen hören. Es waren aber nur neun da.
+= Eusebio heard ten people breathing. But only nine were there.
+? Er steht in der Wasserhalle neben dem steinernen Löwen.
+= He is standing in the water hall next to the stone lion.
+@ziel z_ruder fertig=ereignis:e_ruder
+# Wer stand in der Wasserhalle neben Eusebio?
+= Who was standing next to Eusebio in the water hall?
+? Beim Ruderständer lehnt jemand mit Hut und Umhang an der Wand.
+= By the oar rack somebody in a hat and cloak is leaning against the wall.
+? Erzähl Nico, was du gefunden hast. Er übt schon den ganzen Abend, es selbst zu sagen.
+= Tell Nico what you have found. He has been practising how to say it himself all evening.
+@ziel z_kiste wenn=ereignis:e_ruder fertig=ereignis:e_weste
+# Nico zeigt dir, was wirklich in seiner Seekiste ist.
+= Nico is going to show you what is really in his sea chest.
+? Sie steht im Bootshaus, ganz oben an der Wand.
+= It is in the boathouse, right up against the top wall.
+? Sieh dir auch die ganz kleine Weste an. Und die, die noch nicht fertig ist.
+= Look at the very small waistcoat, too. And at the one that isn't finished yet.
+@ziel z_probe wenn=ereignis:e_weste fertig=ereignis:e_schwimmt
+# Hält der Kork, was Nico sich davon verspricht?
+= Does the cork do what Nico hopes it will?
+? Im Bootshaus steht ein Zuber. Fangt klein an.
+= There is a tub in the boathouse. Start small.
+@ziel z_gehoert wenn=ereignis:e_schwimmt fertig=lt_dritte_stufe,lt_klopft
+# Nico hatte den ganzen Abend die Augen zu. Was hat er gehört?
+= Nico had his eyes shut all evening. What did he hear?
+? Frag ihn nach dem Sonnentanz, und frag ihn, ob vorher jemand kam.
+= Ask him about the Sun Dance, and ask him whether anybody came before that.
+? An der Treppe in der Wasserhalle kannst du nachklopfen, was er gehört hat.
+= On the steps in the water hall you can tap out what he heard.
+@ziel z_besen fertig=ereignis:e_fort
+# Und wer stand im Musikzimmer neben Aurora?
+= And who was standing next to Aurora in the music room?
+? In der Ecke am Vorhang steht jemand sehr gerade.
+= In the corner by the curtain somebody is standing up very straight.
+? Frag Ginevra, was der Besen kann. Dann frag sie, wo sie selbst war.
+= Ask Ginevra what the broom can do. Then ask her where she was herself.
+@ziel z_folgen wenn=ereignis:e_fort fertig=ereignis:e_versteck
+# Ginevra holt nur schnell Tinte. Mit neunzig Seiten unter dem Arm.
+= Ginevra is just going to fetch some ink. With ninety pages under her arm.
+? Folg ihr leise durch den Spiegelgang. Sie sieht sich oft um.
+= Follow her quietly along the hall of mirrors. She often looks round.
+@ziel z_brief wenn=ereignis:e_versteck fertig=lt_unterm_tisch
+# Ginevra hat dir schriftlich geantwortet. Fünfmal.
+= Ginevra has answered you in writing. Five times.
+? Sieh in den Papierkorb im Schreibzimmer.
+= Look in the waste-paper basket in the writing room.
+@ziel z_topolino wenn=lt_unterm_tisch fertig=verhoer:v_ginevra
+# Wer ist Topolino?
+= Who is Topolino?
+? Unter dem Puppentheater steckt, was sie versteckt hat. Und im Papierkorb liegt noch etwas sehr Kleines.
+= What she hid is underneath the puppet theatre. And there is still something very small in the waste-paper basket.
+? Mit beidem in der Tasche sprich Ginevra an.
+= Talk to Ginevra once you have both of them in your pocket.
+@ziel z_akt wenn=verhoer:v_ginevra fertig=ereignis:e_onkel
+# Ginevra fehlt noch eine Seite. Spielt den letzten Akt.
+= Ginevra is still one page short. Perform the last act.
+? Frag sie nach der letzten Seite. Dann geht ihr zusammen an das Puppentheater.
+= Ask her about the last page. Then go to the puppet theatre together.
+@ziel z_fragen wenn=verhoer:v_ginevra fertig=lt_schnaubt,lt_herzog
+# Ginevra antwortet jetzt mündlich. Nutz es aus.
+= Ginevra is answering out loud now. Make the most of it.
+? Frag sie, was die Stiefel getan haben. Und lass dir das Medaillon zeigen.
+= Ask her what the boots did. And get her to show you the locket.
+@ziel z_halbe wenn=ereignis:e_schwimmt|verhoer:v_ginevra fertig=lt_leeres_haus
+# Vier halbe Zettel. Wie wurden sie zerrissen, und wozu?
+= Four half notes. How were they torn, and what for?
+? Nico und Ginevra tragen auch jeder einen mit sich herum. Frag sie danach.
+= Nico and Ginevra are each carrying one around, too. Ask them about it.
+? Auf Ginevras Schreibtisch liegt alles, was Papier kleiner macht. Probier es dort aus.
+= Everything that makes paper smaller is lying on Ginevra's desk. Try it out there.
+? Verbinde in deinen Notizen, wie sie gerissen wurden, mit dem, der die Sätze durchreißt.
+= In your notes, connect the way they were torn with whoever is tearing the sentences in two.
+@ziel z_haus wenn=lt_klopft,ereignis:e_onkel fertig=lt_gesucht
+# Was hat die Sonne in all den Zimmern gewollt?
+= What did the sun want in all those rooms?
+? Frag alle, die etwas gehört haben, auch Eusebio und Aurora. Ginevras Kulisse für den ersten Akt ist das ganze Haus.
+= Ask everyone who heard something, Eusebio and Aurora as well. Ginevra's scenery for the first act is the whole house.
+? Sieh dir die Schubladen am Schreibtisch genau an. Eine ist noch zu.
+= Look closely at the drawers of the desk. One of them is still shut.
+? In deinen Notizen gehören jetzt drei Dinge zusammen: der Weg der Sonne, die Schubladen und etwas, das dem Grafen fehlt.
+= In your notes three things now belong together: the sun's route, the drawers and something that the Count is missing.
+@ziel z_innen wenn=ereignis:e_zucker fertig=bericht
+# Schreib es innen in die vierte Maske.
+= Write it down inside the fourth mask.
+? Oben auf dem Bild wartet die Maske. Tippe eine Lücke an und dann ein Wort.
+= The mask is waiting at the top of the screen. Tap a gap and then a word.
+
+// ---------------------------------------------------------------- Wasserhalle: einer zählt, einer übt
+
+@gespraech eusebio
+Er steht neben dem steinernen Löwen und hat die Augen geschlossen. Bei ihm macht das keinen Unterschied, aber es sieht nach Arbeit aus.
+= He is standing next to the stone lion with his eyes closed. In his case it makes no difference, but it looks like work.
+eusebio: Neun, Exzellenz. Jetzt, wo alle wieder verteilt sind, komme ich im ganzen Haus auf neun. Vorhin waren es zehn.
+= Nine, Your Excellency. Now that everybody has spread out again, I get nine in the whole house. Earlier it was ten.
++thema zehn gibt=lt_zehn
+# Wie zählt man Leute am Atem?
+= How do you count people by their breathing?
+eusebio: Herr Tazio pfeift beim Ausatmen, ganz leise, wie ein Kessel mit Manieren. Fiammetta atmet laut ein, damit man weiß, dass noch etwas kommt.
+= Mr Tazio whistles when he breathes out, very softly, like a kettle with good manners. Fiammetta breathes in loudly, so that you know there is more to come.
+ich: Und der zehnte?
+= And the tenth?
+eusebio: Der stand hinter Ihnen, bei der Spiegeltür. Er hat geatmet, wie man atmet, wenn man nicht gehört werden will. Sehr leise und sehr gleichmäßig.
+= He was standing behind you, by the mirror door. He breathed the way you breathe when you don't want to be heard. Very softly and very evenly.
+Er dreht den Stab in der Hand.
+= He turns the staff in his hand.
+eusebio: Das macht sonst niemand. Alle anderen Leute atmen, ohne darüber nachzudenken. Darum fällt er mir auf.
+= Nobody else does that. Everyone else breathes without thinking about it. That is why I notice him.
++thema nachbar
+# Nico stand beim Sonnentanz neben Ihnen. Hat er geatmet?
+= Nico was standing next to you during the Sun Dance. Was he breathing?
+eusebio: Nein, Exzellenz.
+= No, Your Excellency.
+ich: Zwanzig Minuten lang?
+= For twenty minutes?
+eusebio: Ich dachte, er hält die Luft an. Er ist ja Gondoliere. Ich war sehr beeindruckt. Ich wollte ihm hinterher gratulieren.
+= I thought that he was holding his breath. He is a gondolier, after all. I was very impressed. I meant to congratulate him afterwards.
++thema sonne
+# Was hat die Sonne hier in der Halle gemacht?
+= What did the sun do here in the hall?
+eusebio: Getanzt, mit den Füßen. Mit den Händen hat sie die große Kiste aufgemacht. Die mit den Sandsäcken. Der Deckel seufzt.
+= It danced, with its feet. With its hands it opened the big chest. The one with the sandbags. The lid sighs.
+ich: Und dann?
+= And then?
+eusebio: Dann hat sie jeden Sack einmal hochgehoben. Es sind elf. Ich dachte: Wie schön, der Herr Graf sieht nach dem Rechten.
+= Then it lifted up every single bag. There are eleven of them. I thought: how nice, his lordship is making sure that everything is in order.
+Er hört auf zu lächeln.
+= He stops smiling.
+eusebio: Das hat er in dreißig Jahren nicht ein Mal getan. Er hat ihnen immer nur gewinkt.
+= He didn't do that once in thirty years. He always just waved to them.
++zeige lt_ruder
+Er tastet nach dem Umhang, nach dem Hut und nach dem Blatt. Dann verbeugt er sich vor dem Ruder.
+= He feels for the cloak, for the hat and for the blade. Then he bows to the oar.
+eusebio: Ich nehme die Glückwünsche nicht zurück.
+= I shall not take back my congratulations.
++zeige lt_dritte_stufe
+Der Stab klopft einmal auf den Boden, ganz von selbst.
+= The staff knocks once on the floor, all by itself.
+eusebio: An der Wand entlang. So geht hier nur, wer hier wohnt. Die Lieferanten fallen hinein, die Gäste fallen hinein, und der Herr Graf fiel mit Absicht hinein.
+= Along the wall. Only people who live here walk like that. The tradesmen fall in, the guests fall in, and his lordship used to fall in on purpose.
+ich: Und durch die Pforte kommt man nur mit einem Schlüssel.
+= And you can only come through the little gate with a key.
+eusebio: Den einen habe ich hier. Und der andere …
+= I have one of them here. And the other …
+Er spricht nicht weiter. Du hörst, wie er schluckt.
+= He doesn't go on. You hear him swallow.
+eusebio: Der andere ist verlegt, Exzellenz. Seit dreißig Jahren. Ich habe aufgehört, danach zu suchen.
+= The other one has been mislaid, Your Excellency. For thirty years. I stopped looking for it.
++zeige lt_onkel
+eusebio: Der Onkel, der das Salz zählt? Das ist meine Schuld. Ich habe es ihr erzählt, als sie klein war und nicht schlafen wollte. Von einem jungen Herrn, den ich einmal kannte.
+= The uncle who counts the salt? That is my fault. I told her about it when she was little and didn't want to go to sleep. About a young gentleman whom I once knew.
+ich: Wie hieß er?
+= What was his name?
+Eusebio hört so lange auf das Wasser, dass du die Frage fast vergisst.
+= Eusebio listens to the water for so long that you almost forget the question.
+eusebio: Das müsste ich melden, Exzellenz. Und ich habe versprochen, es nicht zu melden.
+= I should have to announce that, Your Excellency. And I promised not to announce it.
++zeige lt_klopft
+eusebio: Sie hat angeklopft? Beim Tanzen? Nein. Der Herr Graf hat nie angeklopft. Er hat an jeder Tür gesungen.
+= It knocked? While it was dancing? No. His lordship never knocked. He sang at every door.
++zeige lt_herzog
+Er nimmt das Medaillon und fährt mit dem Daumen über das Bild. Es ist glatt. Er gibt es dir trotzdem sehr schnell zurück.
+= He takes the locket and runs his thumb over the picture. It is smooth. All the same, he hands it back to you very quickly.
+eusebio: Ein Herzog, sagen Sie. Dann wird es ein Herzog sein.
+= A duke, you say. Then I expect that it is a duke.
++nichts
+eusebio: Das habe ich nicht gehört. Und was ich nicht gehört habe, hat bei mir nicht stattgefunden.
+= I didn't hear that. And if I didn't hear it, then it didn't take place as far as I am concerned.
+eusebio: Verzeihung. Ich war gerade bei sieben.
+= I beg your pardon. I had just got to seven.
+@fakt lt_zehn aussage bleibt
+# Zehn haben geatmet
+= Ten were breathing
+Acht standen in der Reihe, und du standest davor. Eusebio hat noch einen gehört, hinten bei der Spiegeltür. Einen, der leise sein wollte.
+= Eight were standing in the row, and you were standing in front of it. Eusebio heard one more, at the back by the mirror door. One who wanted to be quiet.
+
+@stelle ruder ort=ruderstaender wenn=!ereignis:e_schwimmt
+# Das sechste Ruder
+= The sixth oar
+Fünf Ruder stehen im Ständer. Das sechste lehnt an der Wand, trägt einen schwarzen Umhang und sieht dich unter seinem Hut hervor an.
+= Five oars are standing in the rack. The sixth one is leaning against the wall in a black cloak, looking at you from under its hat.
++griff hut
+# Den Hut anheben
+= Lift the hat
+Darunter ist eine weiße Maske, und dahinter ist nichts. Jemand hat ihr mit Kreide zwei Grübchen gemalt. Es sind Nicos Grübchen.
+= Under it there is a white mask, and behind the mask there is nothing. Somebody has given it two dimples in chalk. They are Nico's dimples.
++griff umhang gibt=lt_ruder
+# Unter den Umhang sehen
+= Look under the cloak
+Oben Holz, in der Mitte Holz, unten Holz. Es ist das beste Ruder im Haus, frisch lackiert. Am Griff hängt ein Zettel: „Danke, Roberto. Ich mache es wieder gut. N.“
+= Wood at the top, wood in the middle, wood at the bottom. It is the best oar in the house, freshly varnished. There is a note on the handle: “Thank you, Roberto. I'll make it up to you. N.”
++griff kreide
+# Den Boden davor ansehen
+= Look at the floor in front of it
+Zwei Schuhe aus Kreide, die Spitzen nach außen. Daneben steht: „Hier stehen, falls doch.“ Du stellst dich probeweise hinein. Von hier sieht man das Wasser nicht.
+= Two shoes drawn in chalk, toes pointing outwards. Next to them it says: “Stand here, just in case.” You try standing in them. You can't see the water from here.
+@fakt lt_ruder ding bleibt
+# Ein Ruder mit Hut und Umhang
+= An oar with a hat and a cloak
+Es heißt Roberto. In der Wasserhalle stand es beim Sonnentanz neben Eusebio, der sehr beeindruckt war, wie lange Nico die Luft anhalten kann.
+= Its name is Roberto. During the Sun Dance it stood next to Eusebio in the water hall. Eusebio was very impressed by how long Nico could hold his breath.
+
+@gespraech nico wenn=!ereignis:e_ruder
+Er steht auf der obersten Stufe, mit dem Gesicht zur Wand, und spricht mit einem Stein.
+= He is standing on the topmost step with his face to the wall, talking to a stone.
+nico: Exzellenz, ich muss Ihnen etwas sagen, Komma. Exzellenz, ich muss Ihnen etwas sagen, Komma … Oh. Sie sind ja schon da.
+= Your Excellency, there is something I have to tell you, comma. Your Excellency, there is something I have to tell you, comma … Oh. You're here already.
++thema komma
+# Und was kommt nach dem Komma?
+= And what comes after the comma?
+nico: Das ist es ja. Vor dem Komma bin ich sehr mutig. Dahinter ist mir jedes Mal das Meer.
+= That's just it. I'm very brave before the comma. After it there's always the sea.
+ich: Das Meer?
+= The sea?
+nico: Ich meine: leer. Dahinter ist es leer. Ich habe mich versungen.
+= I mean: I can't see. I can't see what comes next. I sang it wrong.
++thema roberto wenn=lt_ruder
+# Ich habe Roberto kennengelernt.
+= I have met Roberto.
+Nico dreht sich um. Dann dreht er sich noch ein Stück weiter, bis er wieder die Wand sieht.
+= Nico turns round. Then he turns a little further, until he can see the wall again.
+nico: Er kann nichts dafür. Ich habe ihn da hingestellt. Er ist das Einzige im Boot, was nie Angst hat.
+= It isn't his fault. I put him there. He is the only thing in the boat that is never afraid.
+ich: Und wo waren Sie?
+= And where were you?
+nico: Exzellenz, ich muss Ihnen etwas sagen, Komma …
+= Your Excellency, there is something I have to tell you, comma …
+Er holt Luft. Es knistert. Er lässt die Luft wieder hinaus.
+= He takes a breath. It rustles. He lets the breath out again.
+nico: Kann ich es Ihnen zeigen?
+= Can I show you?
++zeige lt_dageblieben
+nico: Das fragt sich Roberto auch. Er steht mit dem Rücken zur Wand. Schon den ganzen Abend.
+= Roberto is wondering about that, too. He is standing with his back to the wall. He has been all evening.
++zeige lt_halb_fiammetta
+nico: Fiammetta auch? Dann … Nein. Ich sage es Ihnen gleich. Erst das andere. Sonst kommen die Kommas durcheinander.
+= Fiammetta, too? Then … No. I'll tell you in a minute. The other thing first. Otherwise I'll get the commas mixed up.
++nichts
+nico: Wenn ich jetzt etwas anderes sage, muss ich wieder von vorn anfangen.
+= If I say something else now, I shall have to start all over again.
+nico: Fragen Sie Roberto. Der steht da drüben. Er ist sehr verschwiegen.
+= Ask Roberto. He's standing over there. He is very discreet.
+
+@ereignis e_ruder wenn=thema:nico_roberto zu=28.5/22.5 ab=3
+# An der Wand entlang
+= Along the wall
+Nico geht voraus ins Bootshaus. Er geht mit dem Rücken zur Wand, die Hände flach an den Steinen, und lässt das Wasser nicht aus den Augen.
+= Nico goes ahead into the boathouse. He walks with his back to the wall, hands flat against the stones, and doesn't take his eyes off the water.
+nico: So gehe ich immer. Die Leute denken, das ist Tradition.
+= I always walk like this. People think it's a tradition.
+Vor der Seekiste bleibt er stehen. Daneben steht noch immer mit Kreide: „Hier ist nichts drin.“ Er wischt es mit dem Ärmel weg.
+= He stops in front of the sea chest. Next to it, in chalk, it still says: “There is nothing in here.” He wipes it away with his sleeve.
+nico: Bitte lachen Sie nicht. Oder doch. Aber dann alle auf einmal, damit ich es hinter mir habe.
+= Please don't laugh. Or do. But then all at once, so that I've got it over with.
+Er zieht einen kleinen Schlüssel aus der Mütze und schließt auf.
+= He pulls a little key out of his cap and unlocks the chest.
++personen nico=29.5/22.5
+
+@gespraech nico wenn=ereignis:e_ruder,!ereignis:e_weste
+Er steht neben der offenen Kiste und sieht zur Decke hinauf, als hinge da oben eine bessere Nacht.
+= He is standing next to the open chest and looking up at the ceiling as if a better night were hanging up there.
+nico: Sehen Sie nur hinein. Ich sehe so lange woandershin.
+= Go on, look inside. I'll look somewhere else in the meantime.
++nichts
+nico: Erst die Kiste. Bitte. Ich habe jetzt gerade den Mut dafür.
+= The chest first. Please. I have the courage for it just now.
+nico: Alles auf einmal herausnehmen geht auch. Dann ist es schneller vorbei.
+= You can take everything out at once, too. Then it's over sooner.
+
+@stelle kiste ort=seekiste wenn=ereignis:e_ruder
+# Was in der Seekiste ist
+= What is in the sea chest
+Es riecht nach Wald. Die Kiste ist bis oben hin voll mit etwas Hellem, Gestepptem. Es knistert, als du es berührst.
+= It smells of woods. The chest is full to the top with something pale and quilted. It rustles when you touch it.
++griff namen
+# Die Westen herausnehmen
+= Take out the waistcoats
+Sieben Westen, lauter kleine Taschen, und in jeder Tasche steckt ein Korken. Auf jeden Kragen ist ein Name gestickt: Tazio, Fiammetta, Ginevra, Bettina, Oreste, Eusebio, Aurora. Die Stiche sind krumm. Jeder einzelne war Arbeit.
+= Seven waistcoats, all of them made of little pockets, and there is a cork in every pocket. A name is embroidered on each collar: Tazio, Fiammetta, Ginevra, Bettina, Oreste, Eusebio, Aurora. The stitches are crooked. Every single one of them was hard work.
++griff klein
+# Die ganz kleine ansehen
+= Look at the very small one
+Sie passt in deine Hand. Vorne glänzt ein blaugrüner Knopf. „Casanova“, steht am Kragen. Hinten ist ein sehr großes Loch, für den Schwanz.
+= It fits in your hand. There is a shiny blue-green button on the front. “Casanova,” it says on the collar. At the back there is a very large hole, for the tail.
++griff grafen gibt=lt_westen
+# Die unterste ansehen
+= Look at the one at the bottom
+Die ist noch nicht fertig. Die Nadel steckt noch, der Faden ist rot. Auf einem Zettel steht: „Für den Herrn Grafen. Hinten dicker. Wegen der Treppe.“
+= This one isn't finished yet. The needle is still in it, and the thread is red. A note says: “For the Count. Thicker at the back. Because of the stairs.”
+@fakt lt_westen ding bleibt
+# Westen aus Kork
+= Waistcoats made of cork
+Nico hat für jeden im Haus eine genäht, heimlich, auch für den Pfau. Eine fehlt in der Kiste. Es ist seine eigene.
+= Nico has made one for everybody in the house, in secret, even for the peacock. One is missing from the chest. It is his own.
+
+@ereignis e_weste wenn=griff:kiste.namen,griff:kiste.klein,lt_westen zu=28.5/22.5
+# Hinter dem Komma
+= After the comma
+Nico sieht noch immer zur Decke. Dann knöpft er seine Jacke auf. Darunter ist er von oben bis unten aus Kork.
+= Nico is still looking up at the ceiling. Then he unbuttons his jacket. Underneath, he is made of cork from top to bottom.
+nico: Exzellenz, ich muss Ihnen etwas sagen. Ich kann nicht schwimmen.
+= Your Excellency, there is something I have to tell you. I can't swim.
+Es ist heraus. Er wartet, ob das Dach einstürzt. Das Dach überlegt es sich und bleibt.
+= It is out. He waits to see whether the roof will fall in. The roof thinks about it and stays where it is.
+nico: Mein Vater war Gondoliere. Mein Großvater war Gondoliere. Mit drei haben sie mich ins Wasser geworfen, denn das macht man so. Und ich bin untergegangen, denn das mache ich so.
+= My father was a gondolier. My grandfather was a gondolier. When I was three they threw me into the water, because that's what you do. And I went under, because that's what I do.
+ich: Und seitdem fahren Sie jeden Tag hinaus?
+= And you have been going out on it every day since?
+nico: Einer muss doch rudern. Ich singe. Wer singt, dem sieht keiner auf die Knie.
+= Well, somebody has to row. I sing. Nobody looks at your knees when you're singing.
+Er setzt sich auf die Kiste, genau dorthin, wo er den ganzen Sonnentanz lang gesessen hat.
+= He sits down on the chest, exactly where he sat for the whole of the Sun Dance.
+nico: Heute kam das Wasser die Stufen herauf. Und ich sollte in der Halle stehen, zwanzig Minuten, ohne mich zu rühren, und ihm dabei zusehen. Da habe ich Roberto gefragt.
+= Tonight the water was coming up the steps. And I was supposed to stand in the hall for twenty minutes without moving, and watch it do that. So I asked Roberto.
+ich: Hat die Weste denn schon einmal gehalten?
+= Has the waistcoat ever been put to the test?
+nico: Das ist der zweite Teil von dem, was ich Ihnen sagen muss.
+= That's the second part of what I have to tell you.
+
+@gespraech nico wenn=ereignis:e_weste,!ereignis:e_schwimmt
+Er steht vor dem großen Zuber, in dem sonst die Netze gewaschen werden, und hält eine Kartoffel im Arm wie ein Neugeborenes.
+= He is standing in front of the big tub that the nets are usually washed in, cradling a potato in his arms like a newborn baby.
+nico: Die Weste ist noch nie nass geworden. Ich habe sie nur anprobiert. Was ist, wenn man damit auf dem Kopf schwimmt?
+= The waistcoat has never been wet. I've only tried it on. What if you end up floating on your head in it?
++thema angst
+# Wovor haben Sie am meisten Angst?
+= What are you most afraid of?
+nico: Dass einer von denen hineinfällt. Und ich stehe im Boot und singe.
+= That one of them falls in. And I stand in the boat and sing.
+Er streicht der Kartoffel über den Kopf.
+= He strokes the potato's head.
+nico: Darum zuerst die sieben. Meine habe ich aus den Resten gemacht.
+= That's why I made those seven first. Mine is made of what was left over.
++thema wer
+# Wer ist denn das?
+= And who might this be?
+nico: Signor Patata. Er war fürs Abendessen vorgesehen. Er hat sich freiwillig gemeldet.
+= Signor Patata. He was meant for dinner. He volunteered.
++zeige lt_westen
+nico: Die Taschen sind gleich groß. Aber die Leute nicht! Wo muss mehr hinein, vorne, hinten, links? Ich habe das nachts gerechnet. Es kam immer die Kartoffel heraus.
+= The pockets are all the same size. But the people aren't! Where do you need more of it, front, back, left? I worked it out at night. The answer was always the potato.
++nichts
+nico: Erst der Zuber. Wenn ich jetzt aufhöre, fange ich nie wieder an.
+= The tub first. If I stop now, I'll never start again.
+nico: Ich kann gerade nicht denken. Ich halte eine Kartoffel.
+= I can't think just now. I'm holding a potato.
+
+@stelle zuber ort=29.5/23.5 wenn=ereignis:e_weste,!ereignis:e_schwimmt
+# Der große Zuber
+= The big tub
+Kniehoch, voll und sehr ruhig. Nico hat ihn mit Seilen an die Wand gebunden, damit er nicht davonschwimmt.
+= Knee-deep, full and very calm. Nico has tied it to the wall with ropes, so that it doesn't float away.
++griff probieren raetsel=r_schwimm
+# Die Weste ausprobieren
+= Try out the waistcoat
+@raetsel r_schwimm art=handgriff
+# Drei Freiwillige
+= Three volunteers
+Steck Korken in die Taschen, bis alle drei aufrecht schwimmen.
+= Put corks into the pockets until all three of them float upright.
+? Im Fuß steckt Sand. Die Korken gehören nach oben.
+= There is sand in the feet. The corks belong at the top.
+? Wo etwas Schweres hängt, braucht diese Seite einen Korken mehr.
+= Where something heavy is hanging, that side needs one more cork.
+? Zieh ruhig wieder einen heraus und versuch eine andere Tasche. Der Zuber hat Geduld.
+= Feel free to pull one out again and try a different pocket. The tub is patient.
+! Der Sack schwimmt. Er hat Nicos Stiefel an und Nicos Laterne in der Hand, und er schwimmt. Nico sieht ihm sehr lange zu.
+= The sack is floating. It is wearing Nico's boots and holding Nico's lantern, and it is floating. Nico watches it for a very long time.
+$ handgriff: "schwimmprobe"
+$ wer: "nico"
++anfang
+Sechs Taschen, ein Korb voll Korken und eine Kurbel. „Langsam hinunter“, sagt Nico. „Er ist noch nie Boot gefahren.“
+= Six pockets, a basket full of corks and a crank. “Let him down slowly,” says Nico. “He has never been in a boat before.”
++puppe patata art=kartoffel korken=4
+# Signor Patata
+= Signor Patata
+Er hat keine Arme, keine Angst und einen ziemlich breiten Bauch.
+= He has no arms, no fear and a rather broad belly.
+! „Er schaut heraus“, flüstert Nico. „Man sieht seine Nase. Er hat vorher gar keine gehabt.“
+= “He's looking out,” whispers Nico. “You can see his nose. He didn't even have one before.”
++puppe hauptmann art=holz korken=3 lasten=saebel
+# Hauptmann Scheit
+= Captain Log
+Er besteht auf seinem Säbel. Auch im Wasser. Gerade im Wasser.
+= He insists on his sabre. Even in the water. Especially in the water.
+! „Aufrecht und mit Säbel“, sagt Nico. „Der echte Hauptmann wäre neidisch. Er sinkt immer nach links.“
+= “Upright and with a sabre,” says Nico. “The real Captain would be jealous. He always sinks to the left.”
++puppe sack art=sack korken=3 lasten=laterne,stiefel
+# Ein Sack
+= A sack
+„Der heißt nur Sack“, sagt Nico und sieht weg. „Er hat meine Stiefel an. Das ist Zufall.“
+= “That one is just called Sack,” says Nico, looking away. “He's wearing my boots. That's a coincidence.”
+! „Er geht nicht unter“, sagt Nico. Dann sagt er es noch einmal, und beim dritten Mal sagt er: „Ich gehe nicht unter.“
+= “He isn't going under,” says Nico. Then he says it again, and the third time he says: “I'm not going under.”
++schief
+„Er schaut seitlich in den Himmel“, sagt Nico. „Das ist schön. Aber nicht richtig.“
+= “He's looking at the sky sideways,” says Nico. “That's lovely. But it isn't right.”
++tief
+„Man sieht nur noch den Scheitel“, sagt Nico. „So habe ich mir das immer vorgestellt.“
+= “You can only see his parting,” says Nico. “That's how I've always imagined it.”
++sinkt
+„Da unten steht er jetzt“, sagt Nico. „Ganz ruhig. Mir ist trotzdem nicht wohl dabei.“
+= “Now he's standing down there,” says Nico. “Quite calmly. All the same, I don't feel good about it.”
+
+@ereignis e_schwimmt wenn=raetsel:r_schwimm zu=29.5/22.5
+# Erste Zeile, zweite Zeile
+= First line, second line
+Nico zieht den Sack aus dem Zuber und drückt ihn an sich. Danach sind beide nass. Nico merkt es und bleibt trotzdem stehen.
+= Nico pulls the sack out of the tub and hugs it. After that they are both wet. Nico notices, and stays where he is all the same.
+nico: Der Graf hat vor jeder Fahrt auf die Kiste geklopft. Dreimal, mit der flachen Hand. Ich dachte, das bringt Glück.
+= Before every trip the Count used to knock on the chest. Three times, with the flat of his hand. I thought it was for luck.
+ich: Und wo saß er im Boot?
+= And where did he sit in the boat?
+nico: Immer vorne. Immer mit dem Gesicht zu mir. Er hat nie das Wasser angesehen. Er hat immer nur … geschaut, wie es mir geht.
+= Always at the front. Always facing me. He never looked at the water. He only ever … looked at how I was doing.
+Es ist sehr still im Bootshaus. Sogar der Kanal hört zu.
+= It is very quiet in the boathouse. Even the canal is listening.
+nico: Er hat es gewusst.
+= He knew.
+ich: Ja. Ich glaube, er hat es die ganze Zeit gewusst.
+= Yes. I think he knew all along.
+Nico setzt sich auf die Kiste. Dann summt er etwas. Es ist sein Lied, aber es ist nicht die erste Zeile.
+= Nico sits down on the chest. Then he hums something. It is his song, but it isn't the first line.
++personen nico=28.5/21.5
+
+@gespraech nico wenn=ereignis:e_schwimmt
+Er sitzt auf der Seekiste und lässt die Beine baumeln. Unter ihm ist Holz, unter dem Holz ist Wasser. Es scheint ihm fast nichts auszumachen.
+= He is sitting on the sea chest with his legs dangling. Under him there is wood, and under the wood there is water. It hardly seems to bother him.
+nico: Fragen Sie, Exzellenz! Ich habe heute Nacht noch so viel Mut übrig, und morgen ist er bestimmt weg.
+= Ask me anything, Your Excellency! I have so much courage left tonight, and it's bound to be gone tomorrow.
++thema tanz gibt=lt_klopft
+# Sie saßen hier, während die Sonne tanzte. Was haben Sie gehört?
+= You were sitting here while the sun was dancing. What did you hear?
+nico: Die Musik. Und dann Schellen, ganz nah. Ich hatte die Augen zu. Wenn man das Wasser nicht sieht, sieht es einen auch nicht.
+= The music. And then bells, very close. I had my eyes shut. If you can't see the water, it can't see you.
+nico: Zuerst ging die Schuhkiste auf. Man hat gehört, wie jemand Schuhe hinausstellt, Paar für Paar. Und wieder hinein. Und dann hat es geklopft.
+= First the shoe chest opened. You could hear somebody taking the shoes out, pair by pair. And putting them back in. And then there was a knock.
+ich: An die Tür?
+= At the door?
+nico: An die Kiste. An diese hier. Unter mir. Ich dachte, es ist das Wasser.
+= On the chest. On this one. Underneath me. I thought it was the water.
+ich: Und was haben Sie gemacht?
+= And what did you do?
+nico: Ich habe „Besetzt“ gesagt.
+= I said: “Occupied.”
+Er wird rot bis unter die Mütze.
+= He blushes right up to his cap.
+nico: Dann war es still. Und dann ist es weitergegangen. Sehr höflich eigentlich.
+= Then it was quiet. And then it went away. Very polite, really.
++thema abends
+# Ist heute Abend jemand durch die Pforte gekommen, bevor die Rede war?
+= Did anybody come through the little gate this evening, before the speech?
+nico: Das wollte ich Sie auch fragen! Um sechs habe ich das große Tor zugemacht. Danach saß ich hier und habe gehorcht, ob das Wasser hereinkommt.
+= I was going to ask you that! I shut the big gate at six. After that I sat here and listened for the water coming in.
+nico: Und eine halbe Stunde später kam es. Mit Schritten.
+= And half an hour later it came. With footsteps.
+ich: Das Wasser?
+= The water?
+nico: Erst hat es geplatscht. Dann ging es über Stein, mit Eisen am Absatz. Dann blieb es stehen und hat getropft. Ich dachte, das sind Sie, Exzellenz. Wer soll es denn sonst gewesen sein?
+= First it splashed. Then it walked across stone, with iron on its heels. Then it stopped and dripped. I thought it was you, Your Excellency. Who else could it have been?
+Um halb sieben hast du in der Zuckerküche gestanden, mit Zucker bis zum Ellbogen.
+= At half past six you were standing in the sugar kitchen, up to your elbows in sugar.
+ich: Können Sie mir vormachen, wie es klang?
+= Can you show me what it sounded like?
+nico: Ich kann es Ihnen vorsingen. An der Treppe hallt es am besten!
+= I can sing it to you. The echo is best on the steps!
++thema zettel gibt=lt_halb_nico
+# Haben Sie auch einen halben Zettel bekommen?
+= Did you get half a note as well?
+Er greift unter die Weste, dorthin, wo der Kork am dicksten ist.
+= He reaches under his waistcoat, to the place where the cork is thickest.
+nico: Er lag am Montag unter meinem Sitzbrett. „Nico muss die Gondel abgeben“. Mehr nicht.
+= It was under my seat on Monday. “Nico must give up the gondola”. That was all.
+Das Papier ist gewellt. Es ist schon einmal nass geworden, aber nicht vom Kanal.
+= The paper is wavy. It has been wet before, but not from the canal.
+nico: Ich dachte, er hat es gemerkt. Dass ich nicht schwimmen kann. Und dass er morgen mit mir hinausfahren will, um es mir zu sagen. Ganz früh, damit es keiner hört.
+= I thought that he had found out. That I can't swim. And that he wanted to go out with me tomorrow to tell me. Very early, so that nobody would hear.
++thema roberto2
+# Und was wird aus Roberto?
+= And what is going to happen to Roberto?
+nico: Der bekommt auch eine Weste. Eine schmale.
+= He's getting a waistcoat, too. A narrow one.
++zeige lt_dritte_stufe
+nico: An der Wand entlang! Das hat mir der Graf am ersten Tag gezeigt. Und zu mir gesagt: „Merken Sie es sich. Das unterscheidet uns von den Besuchern.“
+= Along the wall! The Count showed me that on my very first day. And he told me: “Remember that. It is what sets us apart from the visitors.”
++zeige lt_abgerissen
+nico: Es geht noch weiter? Hinter dem „abgeben“? Aber … Dann war das ja gar kein Punkt. Dann war das nur mein Komma!
+= There's more? After “the gondola”? But … Then that wasn't a full stop at all. Then it was only my comma!
++zeige lt_leeres_haus
+nico: Wir alle fort? Und wer winkt dann den Möwen?
+= All of us gone? And then who will wave to the seagulls?
++zeige lt_besen
+nico: Ein Besen? Ginevra auch? Ach. Und ich dachte, ich bin der Einzige, der sich mit Holz aushilft.
+= A broom? Ginevra, too? Oh. And I thought that I was the only one who made do with wood.
++nichts
+nico: Da bin ich trocken. Also, blank. Ich weiß es nicht.
+= I'm high and dry there. I mean, I'm stumped. I don't know.
+nico: Soll ich es Ihnen singen? Ich weiß es zwar nicht, aber es klingt dann schöner.
+= Shall I sing it to you? I still don't know, but it sounds nicer that way.
+@fakt lt_klopft aussage bleibt
+# Es hat an die Seekiste geklopft
+= There was a knock on the sea chest
+Beim Sonnentanz öffnete die Sonne im Bootshaus die Schuhkiste und räumte sie aus. Dann klopfte sie an die Kiste, auf der Nico saß. Er sagte „Besetzt“, und sie ging weiter.
+= During the Sun Dance the sun opened the shoe chest in the boathouse and emptied it. Then it knocked on the chest that Nico was sitting on. He said: “Occupied,” and it moved on.
+@fakt lt_halb_nico schrift bleibt
+# Ein Zettel für Nico
+= A note for Nico
+„Nico muss die Gondel abgeben“. Das lag am Montag unter seinem Sitzbrett, in der Schrift des Grafen.
+= “Nico must give up the gondola”. It was under his seat on Monday, in the Count's handwriting.
+
+@stelle treppe ort=19.5/23.5 wenn=thema:nico_abends
+# Fünf Stufen im Hochwasser
+= Five steps in the flood
+Die ersten beiden stehen unter Wasser. Die dritte wartet, wie immer, auf jemanden, der sie nicht kennt.
+= The first two are under water. As always, the third is waiting for somebody who doesn't know it.
++griff klopfen raetsel=r_stufen gibt=lt_dritte_stufe
+# Einen Schuh ausziehen und nachklopfen, was Nico gehört hat
+= Take off a shoe and tap out what Nico heard
+Nico hört dir vom Bootshaus aus zu. „Ja!“, ruft er. „Genau so! Und dann hat es getropft!“ Du ziehst deinen Schuh wieder an. Er ist jetzt auch nass.
+= Nico is listening to you from the boathouse. “Yes!” he calls. “Exactly like that! And then it dripped!” You put your shoe back on. It is wet now, too.
+@raetsel r_stufen art=handgriff
+# Jemand kennt die Treppe
+= Somebody knows these steps
+Klopf den Weg nach, den Nico gehört hat.
+= Tap out the route that Nico heard.
+? Hör noch einmal genau hin. Fehlt da nicht ein Geräusch, das du selbst gemacht hast, als du hier ankamst?
+= Listen again carefully. Isn't there a sound missing, one that you made yourself when you arrived here?
+? Die dritte Stufe kippt. Nur ganz am Rand, direkt an der Wand, liegt sie fest.
+= The third step tips. Only right at the edge, close to the wall, is it firm.
+? Dreimal durchs Wasser, dann an der Wand hinauf. Und am Ende zum Hof.
+= Three steps through the water, then up along the wall. And at the end to the courtyard.
+! Kein Klack. Kein Fluch. Jemand kam durch die Pforte, im Dunkeln, bei Hochwasser, und ging an der Wand entlang, ohne einmal zu suchen.
+= No clack. No curse. Somebody came through the little gate, in the dark, in the flood, and walked along the wall without having to look for it once.
+$ handgriff: "laufweg"
+$ stil: "palazzo"
+$ boden: ["sss2sss","ttttttt","sssssKs","sssssss","skkkkkk","suuuuuu","uuu1uuu"]
+$ ziel: [1,2]
+$ gehoert: "uuusssss|ssst"
+$ auch: [2]
++tuer nr=1
+# Zur Pforte
+= To the gate
++tuer nr=2
+# Zum Hof
+= To the courtyard
++anfang
+Tipp auf das Ohr. Nico singt dir vom Bootshaus aus vor, was er gehört hat, Schritt für Schritt.
+= Tap the ear. From the boathouse, Nico sings you what he heard, step by step.
++weg von=1 nach=2 klang=uuusssss|ssst
+Dreimal Wasser, dann nur noch Stein. Und wo es tropfte, steht jetzt noch eine kleine Pfütze.
+= Three times water, then nothing but stone. And where it dripped there is still a little puddle now.
++weg von=1 nach=2
+Das klingt anders. Hör auf die dritte Stufe.
+= That sounds different. Listen for the third step.
++weg von=1 nach=1
+Und wieder hinaus? Nein. Zuletzt ging es über den Teppich.
+= And out again? No. At the end it went across the carpet.
++weg von=2 nach=2
+Vom Hof her gibt es kein Wasser. Es kam also wirklich von draußen.
+= There is no water if you come from the courtyard. So it really did come from outside.
++weg von=2 nach=1
+Das wäre einer, der hinausgeht. Bei dem Wetter? Und getropft hat es ja schon vorher.
+= That would be somebody going out. In this weather? And besides, it was already dripping before that.
++fehlt
+Es passt. Aber könnte es auch jemand gewesen sein, der nur vom Hof herunterkam?
+= It fits. But could it also have been somebody who just came down from the courtyard?
+@fakt lt_dritte_stufe gedanke bleibt
+# Jemand kennt die dritte Stufe
+= Somebody knows the third step
+Um halb sieben kam jemand durch die Pforte, bei Hochwasser und im Dunkeln. Er hatte einen Schlüssel und Eisen am Absatz. Und er wusste, wo die dritte Stufe hält.
+= At half past six somebody came through the little gate, in the flood and in the dark. They had a key and iron on their heels. And they knew where the third step holds.
+
+@ding hallenkiste
+Elf Sandsäcke mit erschrockenen Gesichtern. Zwei liegen auf dem Bauch. Jemand hat sie hochgehoben und nicht wieder richtig hingelegt.
+= Eleven sandbags with frightened faces. Two of them are lying on their stomachs. Somebody lifted them up and didn't put them back properly.
+@ding schuhkiste
+Zwanzig Paar Tanzschuhe, alle noch da. Aber jetzt steht links neben rechts und rechts neben links. Tazio darf das nie erfahren.
+= Twenty pairs of dancing shoes, all still there. But now left is next to right and right is next to left. Tazio must never find out about this.
+@ding gondel_1
+Nicos Gondel. Am Bug prangt ein Stern, der einmal ein Pferd werden sollte. In den Lack hat jemand ganz klein „Fast gar keine Angst“ geritzt.
+= Nico's gondola. On the bow there is a star that was once meant to be a horse. Somebody has scratched “Hardly afraid at all” into the varnish in tiny letters.
+@ding hallenbueste
+Ein Vorfahr aus Marmor. Er trägt eine Weste aus Kork. Du bist sicher, dass er vorhin noch keine trug.
+= An ancestor made of marble. He is wearing a cork waistcoat. You are sure that he wasn't wearing one earlier.
+
+// ---------------------------------------------------------------- Musikzimmer: Aurora und ein Besen
+
+@stelle besen ort=besenecke wenn=!ereignis:e_besen
+# Eine sehr schlanke Dame
+= A very slim lady
+Sie steht im Schatten neben dem Vorhang, in einem violetten Umhang, und hält den Kopf ein wenig schief. Es sieht aus, als höre sie dir zu.
+= She is standing in the shadows next to the curtain in a violet cloak, with her head tilted slightly to one side. It looks as if she were listening to you.
++griff umhang gibt=lt_besen
+# Den Umhang ein wenig anheben
+= Lift the cloak a little
+Borsten. Es ist ein Besen, mit einer weißen Maske und einer Feder an der Schläfe. An der Feder klebt violette Tinte. Sogar der Besen hat geschrieben.
+= Bristles. It is a broom with a white mask and a quill at its temple. There is violet ink on the quill. Even the broom has been writing.
++griff rolle
+# Den Zettel am Stiel lesen
+= Read the note on the handle
+„Rolle: Ginevra. Text: keiner. Steht. Kichert nicht. Falls jemand fragt: hat Kopfweh.“
+= “Part: Ginevra. Lines: none. Stands. Doesn't giggle. If anybody asks: has a headache.”
++griff gruss
+# Guten Abend sagen
+= Say good evening
+Der Besen antwortet nicht. Aber hinter dir sagt Aurora, sehr leise und ohne die Lippen zu bewegen: „Guten Abend.“
+= The broom doesn't answer. But behind you Aurora says, very quietly and without moving her lips: “Good evening.”
+@fakt lt_besen ding bleibt
+# Ein Besen im Umhang
+= A broom in a cloak
+Im Musikzimmer stand beim Sonnentanz ein Besen mit Maske und Schreibfeder. Er hat die Rolle der Ginevra gespielt. Aurora wusste es.
+= During the Sun Dance a broom with a mask and a quill stood in the music room. It was playing the part of Ginevra. Aurora knew.
+
+@gespraech aurora
+Sie sitzt aufrecht vor der Harfe und zupft jedes Mal eine Saite, wenn Ginevra den Kopf hebt. Dann senkt Ginevra ihn wieder.
+= She is sitting upright in front of the harp and plucks a string every time that Ginevra looks up. Then Ginevra looks down again.
+aurora: Leise, mein Schatz. Da drüben entsteht etwas.
+= Quietly, my darling. Something is being made over there.
++thema besen wenn=lt_besen
+# Ihre Nachbarin hat Borsten.
+= Your neighbour has bristles.
+aurora: Das ist mir nicht aufgefallen. Ich hatte die Maske auf und die Augen feucht. Es war ein sehr schöner Tanz.
+= I didn't notice. I had my mask on and tears in my eyes. It was a very beautiful dance.
+ich: Sie haben für sie gelogen.
+= You lied for her.
+aurora: Ich habe für sie gespielt. Das ist etwas ganz anderes. Fürs Lügen bekommt man keine Blumen.
+= I acted for her. That is quite another thing. You don't get flowers for lying.
++thema tanz
+# Was hat die Sonne hier gemacht?
+= What did the sun do in here?
+aurora: Getanzt. Einmal um das Cembalo. Und dann stand sie hinter mir, und ich hörte Papier. Sehr viel Papier.
+= It danced. Once round the harpsichord. And then it stood behind me, and I heard paper. A great deal of paper.
+ich: Die Notentruhe.
+= The music chest.
+aurora: Jede Mappe hat sie einmal geschüttelt. Mein Schatz, da sind meine Verträge drin! Ich durfte mich nicht rühren! Zwanzig Jahre Bühne, und das war meine schwerste Rolle!
+= It gave every folder a shake. My darling, my contracts are in there! And I wasn't allowed to move! Twenty years on the stage, and that was my hardest part!
++thema woher
+# Seit wann schreibt Ginevra?
+= How long has Ginevra been writing?
+aurora: Seit sie einen Stift halten kann. Das erste Stück hatte zwei Rollen, einen Drachen und einen Topf. Ihr Onkel hat den Topf gespielt.
+= Ever since she could hold a pen. The first play had two parts, a dragon and a pot. Her uncle played the pot.
+Sie lächelt. Dann zupft sie sehr schnell eine Saite, damit man etwas anderes hört.
+= She smiles. Then she plucks a string very quickly, so that there is something else to listen to.
+aurora: Er war hinreißend. Er hat gekocht vor Freude.
+= He was enchanting. He was bubbling over with joy.
++zeige lt_topolino
+aurora: Sie wissen es! Endlich! Ich spiele in jedem ihrer Stücke die Tante, und ich durfte mich nie bei der Richtigen bedanken!
+= You know! At last! I play the aunt in every one of her plays, and I was never allowed to thank the right person!
++zeige lt_westen
+aurora: Für mich auch? Mit Namen? Zeigen Sie mir den Kragen. Nein. Zeigen Sie ihn mir morgen. Sonst verläuft mir das ganze Gesicht.
+= One for me, too? With my name on it? Show me the collar. No. Show me tomorrow. Otherwise my whole face will run.
++zeige lt_herzog
+Sie nimmt das Medaillon und hält es ans Licht. Sie sieht den gemalten Bart an, und dann sieht sie lange das Gesicht darunter an.
+= She takes the locket and holds it up to the light. She looks at the painted beard, and then she looks for a long time at the face underneath it.
+aurora: Einundsiebzig, sagt er? Dann ist es ein sehr altes Bild.
+= Seventy-one, he says? Then it is a very old picture.
+Sie klappt es zu. Es klingt, als hätte sie eine Tür zugemacht.
+= She snaps it shut. It sounds as if she had closed a door.
++zeige lt_onkel
+aurora: Ich habe Tränen gelacht, mein Schatz. Und danach bin ich hinuntergegangen und habe ihm eine Suppe gemacht. Unserem. Ohne jeden Grund.
+= I laughed until I cried, my darling. And afterwards I went downstairs and made him some soup. Ours, I mean. For no reason at all.
++zeige lt_zehn
+aurora: Ein zehnter? Dann hat Eusebio sich verzählt. Er hört manchmal Leute, die längst nicht mehr da sind. Das tun wir alle, in unserem Alter.
+= A tenth? Then Eusebio miscounted. Sometimes he hears people who haven't been here for a long time. We all do, at our age.
++zeige lt_leeres_haus
+aurora: Dieses Haus ohne uns? Dann wäre es nur noch ein Haus.
+= This house without us? Then it would be nothing but a house.
++nichts
+aurora: Fragen Sie mich das später. Bei Mitternacht bin ich immer am ehrlichsten.
+= Ask me that later. I am always at my most honest around midnight.
+aurora: Dazu möchte ich nur einen Akkord sagen.
+= The only thing I wish to say to that is a chord.
+Sie spielt ihn. Er ist traurig.
+= She plays it. It is a sad one.
+
+@gespraech ginevra wenn=!ereignis:e_fort
+Sie sitzt im Schneidersitz auf dem Boden, um sie herum liegen Seiten wie eine Pfütze. Ihre Feder ist schneller als sie selbst.
+= She is sitting cross-legged on the floor with pages lying all around her like a puddle. Her quill is faster than she is.
+ginevra: Nicht auf Seite vierzig treten! Da küsst sich gerade jemand.
+= Don't step on page forty! Two people are kissing there.
++thema briefe
+# Das ist ein langer Brief.
+= That is a long letter.
+ginevra: Meine Tante hört nicht mehr gut. Man muss alles sehr ausführlich schreiben. Mit Auftritten.
+= My aunt is rather hard of hearing. You have to write everything in great detail. With entrances.
+ich: Mit Auftritten?
+= With entrances?
+ginevra: Mit Absätzen. Ich habe Absätze gesagt.
+= With paragraphs. I said paragraphs.
++thema besen wenn=lt_besen
+# Der Besen spielt Sie sehr gut.
+= The broom is very good as you.
+Sie presst die Lippen zusammen. Es hilft nicht. Sie kichert in ihren Ärmel, und dann erschrickt sie darüber.
+= She presses her lips together. It doesn't help. She giggles into her sleeve, and then she is shocked at herself.
+ginevra: Er hat sich nicht ein einziges Mal versprochen. Ich habe ihn gebeten, nur zwanzig Minuten. Ich brauchte die zwanzig Minuten so dringend.
+= He didn't get a single line wrong. I only asked him for twenty minutes. I needed those twenty minutes so badly.
++thema wo wenn=thema:ginevra_besen
+# Und wo waren Sie in der Zeit?
+= And where were you during that time?
+ginevra: Schriftlich, ja? Sie haben es versprochen. Einen Augenblick.
+= In writing, please? You did promise. Just a moment.
+Sie nimmt ein neues Blatt und schreibt: „Während die Sonne tanzte, war ich“. Dann sieht sie die sechs Wörter an. Sie werden nicht mehr.
+= She takes a fresh sheet and writes: “While the sun was dancing I was”. Then she looks at those seven words. There don't get to be any more of them.
++zeige lt_westen
+ginevra: Für mich auch? Mit einer Tasche für Stifte? Ach, das ist … Halt. Nicht weinen. Die Tinte verläuft.
+= One for me, too? With a pocket for quills? Oh, that is … Stop. No crying. The ink will run.
++zeige lt_halb_tazio
+ginevra: Ja. Ich weiß. So sehen die aus.
+= Yes. I know. That's what they look like.
+Sie sieht dabei nicht den Zettel an, sondern ihre Rocktasche.
+= She isn't looking at the note as she says it, but at the pocket of her skirt.
++nichts
+ginevra: Darf ich das verwenden? Nicht jetzt. Im dritten Akt. Ich meine, im dritten Absatz.
+= May I use that? Not now. In the third act. I mean, in the third paragraph.
+ginevra: Gleich. Der Kuss ist noch nicht fertig.
+= In a minute. The kiss isn't finished yet.
+
+@ereignis e_fort wenn=thema:ginevra_wo
+# Nur schnell Tinte holen
+= Just off to fetch some ink
+Die Tür geht auf. Bettina kommt herein, rückwärts, mit einem Teller.
+= The door opens. Bettina comes in backwards, carrying a plate.
+bettina: Ich will gar nicht stören! Ich dachte nur, wer schreibt, braucht etwas Süßes. Und wer verhört wird, auch.
+= I don't want to disturb you! I just thought that anybody who is writing needs something sweet. And so does anybody who is being questioned.
+ginevra: Jedes Mal. Jedes Mal bei der zweiten Hälfte!
+= Every time. Every time at the second half!
+Sie rafft die Seiten zusammen, vierzig, fünfzig, neunzig. Eine steckt sie sich in den Mund. Dann steht sie auf und sagt etwas, das nach „Tinte“ klingt.
+= She gathers up the pages, forty, fifty, ninety. One of them she puts in her mouth. Then she gets up and says something that sounds like “ink”.
+Auf dem Cembalo stehen drei volle Tintengläser. Du siehst sie an. Bettina sieht sie an. Ginevra ist schon durch die Tür.
+= There are three full inkwells on the harpsichord. You look at them. Bettina looks at them. Ginevra is already out of the door.
+aurora: Gehen Sie ihr nach, mein Schatz. Aber leise. Sie ist wie ein Reh. Nur mit Papier.
+= Go after her, my darling. But quietly. She is like a deer. Only with paper.
++personen ginevra=28.5/10.5
+
+@stelle hinterher ort=29.5/7.5 wenn=ereignis:e_fort,!raetsel:l_ginevra
+# Die Tür zum Spiegelgang
+= The door to the hall of mirrors
+Auf der Schwelle liegt Seite vierzig. Draußen raschelt es, bleibt stehen und raschelt weiter.
+= Page forty is lying on the threshold. Outside something rustles, stops and rustles on.
++griff nach raetsel=l_ginevra
+# Ihr leise folgen
+= Follow her quietly
+@raetsel l_ginevra art=schleichen
+# Neunzig Seiten auf der Flucht
+= Ninety pages on the run
+Sie trägt einen Stapel Papier vor sich her, höher als ihre Nase. Bleib hinter ihr, aber nicht zu nah.
+= She is carrying a pile of paper in front of her, higher than her nose. Stay behind her, but not too close.
+$ art: "folgen"
+$ wer: "ginevra"
+$ start: [28.5, 10.5]
+$ schwer: "leicht"
+$ ich: [29.5, 7.5]
+$ weg: [{"ort": "gangspiegel_3", "pause": 2, "umdrehen": true}, {"ort": "gangbueste", "pause": 3, "umdrehen": true}, {"ort": "gangbank", "pause": 2}, {"ort": "schreib_tuer", "pause": 2, "umdrehen": true}, {"ort": "am_puppentheater", "pause": 4}]
++entdeckt
+ginevra: Die Tinte ist weiter hinten! Sehr viel weiter hinten! Gehen Sie ruhig schon einmal zu Bett!
+= The ink is further along! Very much further along! You just go off to bed!
+Sie wartet, bis du wieder im Musikzimmer bist. Du wartest, bis sie glaubt, dass du dort bleibst.
+= She waits until you are back in the music room. You wait until she believes that you are going to stay there.
++verloren
+Du hörst nur noch Rascheln. Es kommt von links, von rechts und aus zwei Spiegeln. Dann fällt weit vorn eine einzelne Seite zu Boden.
+= All you can hear is rustling. It is coming from the left, from the right and from two of the mirrors. Then, a long way ahead, a single page falls to the floor.
+? Im Spiegelgang stehen eine Bank, eine Büste und eine Lampe. Dahinter ist Platz für einen.
+= There are a bench, a bust and a lamp in the hall of mirrors. There is room for one behind each of them.
+? Bleib stehen, wenn das Rascheln aufhört. Dann dreht sie sich gleich um.
+= Stop when the rustling stops. Then she is about to turn round.
+
+// ---------------------------------------------------------------- Schreibzimmer: jemand ist nicht da
+
+@ereignis e_versteck wenn=raetsel:l_ginevra zu=5.5/14.5
+# Ich bin nicht da
+= I'm not here
+Durch den Türspalt siehst du, wie Ginevra vor dem Puppentheater kniet. Sie hebt die kleine Bühne an, schiebt den ganzen Stapel darunter und klopft auf das Dach, wie man ein Pferd lobt.
+= Through the crack in the door you see Ginevra kneeling in front of the puppet theatre. She lifts up the little stage, pushes the whole pile underneath it and pats the roof, the way you would praise a horse.
+Dann knarrt eine Diele. Es ist deine.
+= Then a floorboard creaks. It is yours.
+Als du eintrittst, ist das Zimmer leer. Nur unter dem Schreibtisch sieht eine weiße Feder hervor. Sie zittert ein bisschen.
+= When you walk in, the room is empty. Only, a white feather is sticking out from under the desk. It is trembling a little.
+ich: Guten Abend.
+= Good evening.
+ginevra: Ich bin nicht da.
+= I'm not here.
+ich: Das ist schade. Ich habe Ihnen Seite vierzig mitgebracht.
+= That's a pity. I've brought you page forty.
+Eine Hand kommt unter dem Tisch hervor. An drei Fingern ist Tinte. Du gibst ihr die Seite.
+= A hand comes out from under the desk. There is ink on three of its fingers. You give it the page.
+ginevra: Danke. Im Papierkorb liegt meine Antwort. Ich habe sie Ihnen schon vorhin geschrieben. Fünfmal. Sie steht nur leider nicht auf einem Blatt.
+= Thank you. My answer is in the waste-paper basket. I wrote it to you earlier. Five times. Unfortunately it isn't all on one sheet.
++personen ginevra=4.5/16.5
+
+@stelle korb ort=papierkorb wenn=ereignis:e_versteck
+# Eine Antwort in fünf Teilen
+= An answer in five parts
+Der Papierkorb ist so voll, dass er eine Haube trägt. Ginevra zerknüllt groß und luftig, wie Schlagsahne.
+= The basket is so full that it is wearing a cap. Ginevra crumples things up large and airy, like whipped cream.
++griff antwort raetsel=r_brief gibt=lt_unterm_tisch
+# Die Antwort zusammensuchen
+= Piece the answer together
+Unter dem Tisch ist es ganz still geworden. Dann sagt die Feder: „Ist es verständlich?“ Du sagst: „Es ist das Ehrlichste, was mir heute jemand geschrieben hat.“
+= It has gone very quiet under the desk. Then the feather says: “Does it make sense?” You say: “It's the most honest thing that anybody has written to me tonight.”
++griff nuss wenn=raetsel:r_brief gibt=lt_knuell
+# Ganz unten nachsehen
+= Look right at the bottom
+Da liegt noch ein Papier, so klein wie eine Walnuss und fast so hart. Das hat nicht Ginevra zerknüllt. Du brauchst lange, bis es aufgeht. Es ist eine Titelseite: „Der Onkel, der das Salz zählte. Komödie von Topolino.“
+= There is one more piece of paper, as small as a walnut and almost as hard. It wasn't Ginevra who crumpled this one. It takes you a long time to get it open. It is a title page: “The Uncle Who Counted the Salt. A comedy by Topolino.”
+@raetsel r_brief art=handgriff
+# Fünf Anfänge und ein Drache
+= Five beginnings and a dragon
+Streich die Blätter glatt und such den Satz, der stimmt.
+= Smooth out the sheets and find the sentence that is true.
+? Eine Antwort fängt mit der Anrede an. Danach sagt man, wo man nicht war.
+= An answer begins with who it is to. After that you say where you weren't.
+? Der Besen gehört ins Musikzimmer. Die letzte Seite, die Sonne und die Stiefel gehören zusammen.
+= The broom belongs in the music room. The last page, the sun and the boots belong together.
+? Exzellenz, nicht neben Aurora, die letzte Seite, die Sonne, die Stiefel.
+= Your Excellency, not next to Aurora, the last page, the sun, the boots.
+! Sie liest es unter dem Tisch leise mit. An der Stelle mit den Stiefeln hört sie auf.
+= Under the desk she reads along in a whisper. When she gets to the boots, she stops.
+$ handgriff: "knuell"
+$ stil: "palazzo"
+$ unterschrift: "Ginevra"
++anfang
+Sechs große, weiche Knäuel. In fünf davon steckt ein Satz, der stimmt. „Der mit dem Drachen zählt nicht“, sagt der Schreibtisch.
+= Six big, soft balls of paper. In five of them there is a sentence that is true. “The one with the dragon doesn't count,” says the desk.
++reisst
+Ratsch. „Das macht nichts“, sagt die Feder tapfer. „Das war nur mein Herzblut.“
+= Rip. “Never mind,” says the feather bravely. “I only put my whole heart into that.”
++blatt gruss papier=skizze
+# Liebe Exzellenz, ich war nicht ehrlich zu Ihnen.
+= Dear Excellency, I haven't been honest with you.
+„So fängt man an“, sagt es unter dem Tisch. „Das ist das Schwerste.“
+= “That's how you begin,” comes the voice from under the desk. “It's the hardest part.”
+++statt
+# Liebe Exzellenz, es war einmal eine Nichte.
+= Dear Excellency, once upon a time there was a niece.
+„Das war um elf“, sagt die Feder. „Da dachte ich noch, ich komme damit durch.“
+= “That was at eleven,” says the feather. “I still thought I could get away with it then.”
++blatt aurora papier=skizze
+# Neben Aurora stand ein Besen.
+= Next to Aurora there was a broom.
+Kein Umweg. Nur ein Besen. Unter dem Tisch kichert jemand, sehr kurz.
+= No detour. Just a broom. Somebody giggles under the desk, very briefly.
+! „Ohne Anrede?“, fragt die Feder. „Das wäre ja ein Telegramm.“
+= “Without saying who it's to?” asks the feather. “That would just be a notice on a door.”
+++statt
+# Neben Aurora stand ich.
+= Next to Aurora there was me.
+„Das ist kurz und elegant“, sagt die Feder. „Es stimmt nur nicht.“
+= “It's short and elegant,” says the feather. “It just isn't true.”
+++statt
+# Neben Aurora stand meine Seele.
+= Next to Aurora there was my soul.
+„Das ist aus dem zweiten Akt“, murmelt es. „Verzeihung.“
+= “That's from the second act,” comes a murmur. “I'm sorry.”
++blatt seite papier=skizze
+# Ich saß hier und schrieb die letzte Seite.
+= I was sitting here writing the last page.
+Die Schrift wird an dieser Stelle ganz ruhig. So schreibt jemand, der weiß, wo er hingehört.
+= At this point the handwriting becomes quite calm. That is how you write when you know where you belong.
+! „Erst der Besen“, sagt die Feder. „Sonst denken Sie, ich könnte zaubern.“
+= “The broom first,” says the feather. “Otherwise you'll think I can do magic.”
+++statt
+# Ich saß hier und zählte Schafe.
+= I was sitting here counting sheep.
+„Mit Tinte?“, fragst du. Unter dem Tisch wird nicht geantwortet.
+= “In ink?” you ask. There is no answer from under the desk.
+++statt
+# Ich saß hier und dachte an meine Tante.
+= I was sitting here thinking about my aunt.
+„Es gibt keine Tante“, sagt die Feder nach einer Weile. „Es gab auch nie eine.“
+= “There is no aunt,” says the feather after a while. “There never was one.”
++blatt sonne papier=skizze
+# Dann kam die Sonne herein, und ich saß unter dem Tisch.
+= Then the sun came in, and I was under the desk.
+„So schnell war ich noch nie“, sagt die Feder. „Ich hatte die Tinte noch in der Hand. Ich hatte sie danach auch im Schuh.“
+= “I've never been so quick,” says the feather. “I still had the inkwell in my hand. Afterwards I had it in my shoe, too.”
+! „Da sitze ich ja noch am Tisch“, sagt die Feder. „Erst die Seite. Dann der Schreck.“
+= “I'm still sitting at the desk at that point,” says the feather. “First the page. Then the fright.”
+++statt
+# Dann kam Bettina herein, mit Gebäck.
+= Then Bettina came in with some pastries.
+„Das kommt sonst immer an dieser Stelle“, sagt die Feder. „Diesmal nicht. Diesmal hätte ich mich gefreut.“
+= “That's what usually comes at this point,” says the feather. “Not this time. This time I would have been glad.”
++blatt stiefel papier=serviette
+# Ich sah nur Stiefel. Sie haben nicht getanzt.
+= I only saw boots. They weren't dancing.
+Die Buchstaben sind klein und stehen dicht beieinander, als hätten sie Angst.
+= The letters are small and stand close together, as if they were afraid.
+! „Wessen Stiefel?“, fragst du. „Sehen Sie“, sagt die Feder. „Da fehlt noch jemand davor.“
+= “Whose boots?” you ask. “You see?” says the feather. “Somebody is missing before that.”
+++statt
+# Ich sah alles und verrate nichts.
+= I saw everything and I'm telling nothing.
+„Das klang gut“, sagt die Feder. „Ich habe aber nur bis zum Knie gesehen.“
+= “It sounded good,” says the feather. “But I could only see up to the knees.”
++fremd drache papier=tuete
+Ein Drache mit einem Kochlöffel. „Den male ich, wenn mir nichts einfällt“, sagt die Feder. „Er ist von Seite neun. Aus dem Kochbuch.“
+= A dragon with a wooden spoon. “I draw him when I can't think of anything,” says the feather. “He's from page nine. Out of the cookery book.”
+@fakt lt_unterm_tisch aussage bleibt
+# Ginevra saß unter dem Schreibtisch
+= Ginevra was under the desk
+Beim Sonnentanz schrieb sie im Schreibzimmer. Als die Sonne hereinkam, kroch sie unter den Tisch. Sie sah nur zwei Stiefel, und die haben nicht getanzt.
+= During the Sun Dance she was writing in the writing room. When the sun came in, she crawled under the desk. All she saw was two boots, and they weren't dancing.
+@fakt lt_knuell ding bleibt
+# Eine Titelseite, so klein wie eine Walnuss
+= A title page as small as a walnut
+„Der Onkel, der das Salz zählte. Komödie von Topolino.“ Jemand hat sie so fest zusammengedrückt, wie es nur geht. Ginevra war es nicht.
+= “The Uncle Who Counted the Salt. A comedy by Topolino.” Somebody squeezed it together as tightly as possible. It wasn't Ginevra.
+
+@stelle buehne ort=puppentheater wenn=ereignis:e_versteck,!lt_stueck
+# Ein Theater mit doppeltem Boden
+= A theatre with a false bottom
+Der König aus Holz verbeugt sich. Er steht heute schiefer als sonst, denn unter seiner Bühne ist kein Platz mehr.
+= The wooden king is taking a bow. He is standing at more of an angle than usual, because there is no room left under his stage.
++griff anheben gibt=lt_stueck
+# Die Bühne anheben
+= Lift up the stage
+Darunter liegen neunundachtzig Seiten, violett beschrieben. „Dritter Akt. Die Stube des Onkels. Es schneit herein.“ Unter dem Schreibtisch hört jemand auf zu atmen.
+= Underneath there are eighty-nine pages of violet writing. “Act Three. The uncle's parlour. Snow is drifting in.” Under the desk somebody stops breathing.
+@fakt lt_stueck ding bleibt
+# Eine Komödie unter dem Puppentheater
+= A comedy under the puppet theatre
+Dreimal so viele Seiten wie ein sehr langer Brief, mit Auftritten und einem Onkel, der nicht heizt. Alles in violetter Tinte.
+= Three times as many pages as a very long letter, with entrances and an uncle who won't heat his rooms. All of it in violet ink.
+
+@stelle schubladen ort=schreibtisch wenn=ereignis:e_versteck,!lt_schubladen
+# Der Schreibtisch steht offen
+= The desk is standing open
+Sieben Schubladen, und sechs davon hängen heraus wie Zungen. Der Tisch sieht aus, als wäre ihm schlecht geworden.
+= Seven drawers, and six of them are hanging out like tongues. The desk looks as if it had been feeling ill.
++griff innen
+# In die Schubladen sehen
+= Look into the drawers
+Federn, Briefpapier, ein halber Krapfen, noch ein halber Krapfen. Alles ist verschoben, und nichts scheint zu fehlen. Jemand hat jedes Blatt hochgehoben und unter jedes Blatt gesehen.
+= Quills, writing paper, half a doughnut, another half a doughnut. Everything has been moved, and nothing seems to be missing. Somebody has lifted every sheet and looked underneath it.
++griff knoepfe
+# Die Knöpfe ansehen
+= Look at the knobs
+Auf sechs Knöpfen glänzt es ein wenig. Du reibst mit dem Finger darüber. Gold, so fein wie Puder.
+= There is a slight shine on six of the knobs. You rub one with your finger. Gold, as fine as powder.
++griff kleinste gibt=lt_schubladen
+# Die siebte Schublade ansehen
+= Look at the seventh drawer
+Sie ist die kleinste, gerade breit genug für eine Feder. Sie ist zu, und an ihrem Knopf ist kein Gold. In die hat die Sonne nicht einmal hineingesehen.
+= It is the smallest, just wide enough for a quill. It is shut, and there is no gold on its knob. The sun didn't even look inside that one.
+@fakt lt_schubladen ding bleibt
+# Sechs offene Schubladen und eine kleine
+= Six open drawers and a little one
+Beim Sonnentanz hat die Sonne an Ginevras Schreibtisch jede Schublade geöffnet, nur die kleinste nicht. Was sie sucht, passt dort nicht hinein. In die anderen schon.
+= During the Sun Dance the sun opened every drawer of Ginevra's desk except the smallest. What it is looking for wouldn't fit in there. It would in all the others.
+
+@gespraech ginevra wenn=ereignis:e_versteck,!verhoer:v_ginevra
+Sie sitzt unter dem Schreibtisch, die Knie am Kinn, und hält Seite vierzig wie ein Schild vor sich.
+= She is sitting under the desk with her knees up to her chin, holding page forty in front of her like a shield.
+ginevra: Ich komme gleich heraus. Ich überlege nur noch, als wer.
+= I'll come out in a minute. I'm just wondering who as.
++thema unten
+# Sitzen Sie oft da unten?
+= Do you often sit down there?
+ginevra: Seit ich sechs bin. Früher hat er sich dazugesetzt. Er hat nicht gepasst. Er hat gesagt, das sei der Tisch, der sei eingelaufen.
+= Ever since I was six. He used to sit down here with me. He didn't fit. He said it was the desk, it must have shrunk.
++thema stiefel wenn=lt_unterm_tisch
+# Erzählen Sie mir von den Stiefeln.
+= Tell me about the boots.
+ginevra: Schwarz. Sehr sauber. Unten am Rand waren sie nass. Sie standen da, wo Sie jetzt stehen, und die Musik lief, und sie haben sich nicht bewegt.
+= Black. Very clean. They were wet at the bottom. They were standing where you are standing now, and the music was playing, and they didn't move.
+ich: Und Sie?
+= And you?
+ginevra: Ich habe eine Seite gegessen. Aus Versehen. Es war die Regieanweisung.
+= I ate a page. By accident. It was the stage directions.
++zeige lt_stueck
+Die Feder verschwindet ganz unter dem Tisch.
+= The feather disappears right under the desk.
+ginevra: Das ist von einem Herrn Topolino. Ich bewahre es nur auf. Er hat eine sehr feuchte Wohnung.
+= That is by a Mr Topolino. I'm only keeping it for him. His rooms are very damp.
++zeige lt_knuell
+ginevra: Das war ich nicht! Ich zerknülle nie den Titel. Der Titel kann doch nichts dafür!
+= That wasn't me! I never crumple the title. It isn't the title's fault!
++zeige lt_schubladen
+ginevra: Eine nach der anderen. Ich saß darunter. Es war wie Donner, nur ordentlicher.
+= One after another. I was sitting underneath. It was like thunder, only tidier.
++nichts
+ginevra: Dazu kann Ihnen die Person unter dem Tisch leider nichts sagen.
+= I'm afraid that the person under the desk can't tell you anything about that.
+ginevra: Schreiben Sie es auf. Ich antworte mit der nächsten Post.
+= Write it down. I'll reply by return of post.
+
+@verhoer v_ginevra person=ginevra wenn=lt_stueck,lt_knuell,lt_unterm_tisch gibt=lt_topolino geduld=5
+# Ein alter Herr aus Padua
+= An old gentleman from Padua
++runde
+? Womit wurde das Stück geschrieben? Und womit schreibt sie Briefe?
+= What was the play written with? And what does she write letters with?
+ginevra: Topolino? Den kennt doch jeder. Ein alter Herr aus Padua. Er hat Gicht und einen Hund.
+= Topolino? Everybody knows about him. An old gentleman from Padua. He has gout and a dog.
+++satz
+# Ganz Venedig lacht über seine Stücke.
+= All of Venice laughs at his plays.
+> ginevra: Beim letzten hat sich eine Gräfin am Kragen des Vordermanns festgehalten. Es war nicht ihr Vordermann. Es stand in der Zeitung.
+= At the last one a countess had to hold on to the collar of the man in front. He wasn't with her. It was in the newspaper.
+++satz
+# Er schickt mir manchmal Seiten zum Aufheben.
+= Sometimes he sends me pages to look after.
+> ginevra: Er traut seinem Hund nicht. Der frisst Enden. Darum haben die Stücke manchmal keins.
+= He doesn't trust his dog. It eats endings. That's why the plays sometimes don't have one.
+++satz bricht=lt_stueck
+# Ich selbst schreibe nur Briefe.
+= I only ever write letters myself.
+> ginevra: Lange Briefe. Mit Auf… Mit Absätzen.
+= Long letters. With ent… With paragraphs.
+! Du legst eine Seite aus dem Stapel neben Seite vierzig. Dieselbe violette Tinte, dasselbe eilige G, derselbe Fingerabdruck am Rand. „Er hat auch noch meine Hände“, sagt Ginevra schwach.
+= You put a page from the pile next to page forty. The same violet ink, the same hurried G, the same fingerprint at the edge. “He even has my hands,” says Ginevra weakly.
++falsch
+ginevra: Das hat ihm sicher der Hund gebracht.
+= I'm sure the dog brought him that.
++falsch
+ginevra: Schön. Aber würde das ein Publikum überzeugen?
+= Very nice. But would that convince an audience?
++abbruch
+Sie kriecht zurück unter den Tisch und zieht den Stuhl hinter sich zu. Nach einer Weile schiebt sie einen Zettel heraus: „Bitte noch einmal von vorn.“
+= She crawls back under the desk and pulls the chair in behind her. After a while she pushes out a note: “From the beginning again, please.”
++ende
+ginevra: Also gut. Ich schreibe ab. Er diktiert, und ich schreibe. Sekretärin! Das ist ein ehrbarer Beruf.
+= All right. I write it down. He dictates and I write. A secretary! It's a respectable profession.
++runde
+? Topolino weiß Dinge, die nur in diesem Haus geschehen.
+= Topolino knows things that only happen in this house.
+ginevra: Er denkt sich alles aus. Ganz allein. In Padua. Ich setze nur die Kommas.
+= He makes it all up. All by himself. In Padua. I only put in the commas.
+++satz
+# In jedem Stück kommt ein geiziger Onkel vor.
+= There is a stingy uncle in every play.
+> ginevra: Das ist sehr beliebt. Jeder hat einen. Man lacht, und dann sieht man sich um, ob er im Parkett sitzt.
+= It's very popular. Everybody has one. You laugh, and then you look round to see whether he's sitting in the stalls.
+++satz bricht=lt_eusebio
+# Dieses Haus hat Herr Topolino nie betreten.
+= Mr Topolino has never set foot in this house.
+> ginevra: Nie! Er kennt es nicht einmal vom Hörensagen!
+= Never! He hasn't even heard of it!
+! Du liest vor: „Der alte Diener hört am Schritt, wer kommt. Er meldet den Mops als Baron.“ Dann siehst du sie an. „Das haben Sie nicht aus Padua“, sagst du. Ginevra zieht den Kopf ein. „Eusebio findet den Diener sehr gelungen“, sagt sie.
+= You read out: “The old servant can tell by the footsteps who is coming. He announces the pug as a baron.” Then you look at her. “You didn't get that from Padua,” you say. Ginevra ducks her head. “Eusebio thinks the servant is very well done,” she says.
+++satz
+# Die Tante spielt immer dieselbe Sängerin.
+= The aunt is always played by the same singer.
+> ginevra: Aurora ist wunderbar darin. Sie vergisst nie, dass sie eine Tante ist. Sie vergisst höchstens den Text.
+= Aurora is wonderful in it. She never forgets that she is an aunt. At most she forgets her lines.
++falsch
+ginevra: Das hat jeder Palast. Dieser hier auch. Zufällig.
+= Every palace has that. So does this one. By coincidence.
++falsch
+ginevra: Ist das ein Beweis oder ein Requisit? Bei mir verschwimmt das manchmal.
+= Is that evidence or is it a prop? I sometimes get the two mixed up.
++abbruch
+Sie lacht so heftig, dass sie Schluckauf bekommt. Ihr wartet zusammen, bis er vorbei ist. Dann beginnt ihr von vorn.
+= She laughs so hard that she gets hiccups. You wait together until they stop. Then you start again from the beginning.
++ende
+Ginevra kommt unter dem Tisch hervor. Sie steht auf, streicht sich den Rock glatt und zieht die Feder aus dem Haar, wie jemand einen Hut abnimmt.
+= Ginevra comes out from under the desk. She stands up, smooths her skirt and pulls the quill out of her hair, the way you would take off a hat.
+ginevra: Signor Topolino. Sehr erfreut.
+= Signor Topolino. Delighted to meet you.
++runde
+? Sie hat aufgehört zu lesen, wo das Papier aufhört. Ausgerechnet sie.
+= She stopped reading where the paper stops. She of all people.
+ginevra: Und jetzt wissen Sie auch, warum er mich enterbt hat. Er hat es herausgefunden. Den Onkel. Er dachte, das sei er.
+= And now you know why he disinherited me, too. He found out. About the uncle. He thought it was him.
+++satz
+# Er hat nie ein Wort darüber gesagt.
+= He never said a word about it.
+> ginevra: Beim Abendessen hat er mir Buchstabenkekse auf den Teller gelegt. Es war das ganze Alphabet, nur das G fehlte.
+= At dinner he put letter biscuits on my plate. It was the whole alphabet, only the G was missing.
+++satz
+# Ich wollte ihm heute Abend alles sagen.
+= I was going to tell him everything tonight.
+> ginevra: Nach dem letzten Akt. Ich dachte: Erst lacht er, und dann sage ich es ihm. Darum war es so eilig.
+= After the last act. I thought: first he'll laugh, and then I'll tell him. That is why I was in such a hurry.
+++satz bricht=lt_abgerissen
+# Er hat geschrieben, dass ich nichts von ihm bekomme.
+= He wrote that I'm not to have anything from him.
+> ginevra: Einen einzigen Satz. Ich kann ihn auswendig. Ich habe ihn seit Montag nicht mehr aus dem Kopf bekommen.
+= One single sentence. I know it by heart. I haven't been able to get it out of my head since Monday.
+! Du legst die zwei halben Zettel auf den Schreibtisch, Kante an Kante mit der Lampe dahinter. Kein Punkt. Kein Punkt. Ginevra sieht von einem zum anderen. „Das ist eine erste Hälfte“, sagt sie. „Oh, ich dumme Gans. Das ist ja nur eine erste Hälfte.“
+= You put the two half notes on the desk, edge to edge, with the lamp behind them. No full stop. No full stop. Ginevra looks from one to the other. “That's a first half,” she says. “Oh, what a silly goose I am. It's only a first half.”
++falsch
+ginevra: Nein. So einfach geht es nicht aus. Ich kenne mich mit Enden aus.
+= No. It doesn't end as simply as that. I know about endings.
++falsch
+ginevra: Das ist lieb. Aber es steht ja da. Mit Tinte.
+= That's kind. But there it is. In ink.
++abbruch
+Sie dreht sich zum Fenster, und ihr Rücken sagt, dass es jetzt nicht geht. Du wartest. Dann fangt ihr noch einmal an.
+= She turns to the window, and her back says that this isn't the time. You wait. Then you start again.
++ende
+Sie zieht einen Zettel aus der Rocktasche. Er ist ganz weich vom vielen Anfassen. Sie legt ihn neben die anderen beiden.
+= She pulls a note out of the pocket of her skirt. It is quite soft from being handled so much. She puts it next to the other two.
+ginevra: Ich sage den Leuten seit Jahren, dass sie die zweite Hälfte lesen sollen. Und dann kommt eine von mir vorbei, und ich lese sie nicht.
+= I've been telling people for years to read the second half. And then one comes along for me, and I don't read it.
+@fakt lt_topolino aussage bleibt
+# Ginevra ist Topolino
+= Ginevra is Topolino
+Die berühmten Komödien schreibt sie, und nur Aurora und Eusebio wissen es. Sie dachte, ihr Onkel hätte sich darin erkannt und wäre böse. Heute Abend wollte sie ihm alles sagen.
+= She is the one who writes the famous comedies, and only Aurora and Eusebio know. She thought that her uncle had recognised himself in them and was angry. Tonight she was going to tell him everything.
+
+@gespraech ginevra wenn=verhoer:v_ginevra
+Sie sitzt zum ersten Mal auf dem Stuhl statt darunter. Sie probiert aus, wie es sich anfühlt, wenn jemand weiß, wer man ist.
+= For the first time she is sitting on the chair instead of underneath it. She is trying out what it feels like when somebody knows who you are.
+ginevra: Fragen Sie. Ich antworte sogar mündlich. Und wenn ich kichere, dann bedeutet es nichts.
+= Ask me. I'll even answer out loud. And if I giggle, it doesn't mean anything.
++thema schnauben gibt=lt_schnaubt
+# Was haben die Stiefel hier gemacht?
+= What did the boots do in here?
+ginevra: Zuerst die Schubladen, eine nach der anderen. Dann wurde es still. Und über mir hat jemand gelesen.
+= First the drawers, one after another. Then it went quiet. And above me somebody was reading.
+ich: Woher wissen Sie das?
+= How do you know?
+ginevra: Ich bin Dichterin. Ich weiß, wie es klingt, wenn einer meinen Titel liest. Meistens kommt danach ein Lachen.
+= I'm a playwright. I know what it sounds like when somebody reads one of my titles. Usually it is followed by a laugh.
+ich: Und diesmal?
+= And this time?
+ginevra: Ein Schnauben. Und dann hat er das Blatt zerknüllt. Sehr lange. Immer kleiner. So zerknüllt man nichts, was einem gleichgültig ist. So zerknüllt man etwas, das wehtut.
+= A snort. And then he crumpled the page. For a very long time. Smaller and smaller. You don't crumple something you don't care about like that. You crumple something that hurts like that.
++thema woher
+# Ihr Onkel war doch gar nicht geizig.
+= But your uncle wasn't stingy at all.
+ginevra: Nein! Er hat Tauben Kuchen gekauft! Darum dachte ich ja, er merkt es nie. Mein Onkel auf der Bühne ist ein ganz anderer.
+= No! He used to buy cake for pigeons! That is why I thought he would never notice. My uncle on the stage is somebody else entirely.
+ich: Und wer?
+= Who?
+ginevra: Eusebio hat mir von ihm erzählt, wenn ich nicht schlafen konnte. Ein junger Herr, der abends das Salz zählte und nie Danke sagte. Er hat nur immer genickt und gefunden, das sei sehr aufmerksam.
+= Eusebio used to tell me about him when I couldn't sleep. A young gentleman who counted the salt every evening and never said thank you. He would only nod and remark how thoughtful it was.
+Sie sieht auf ihre Finger.
+= She looks at her fingers.
+ginevra: Ich fand ihn schrecklich komisch. Eusebio hat dabei nie gelacht.
+= I thought he was terribly funny. Eusebio never laughed when he told me.
++thema herzog gibt=lt_herzog
+# Darf ich jetzt das Medaillon sehen?
+= May I see the locket now?
+Sie nimmt es ab. Auf dem Bild ist ein schmaler Mann mit hellen Augen, sehr gerade und sehr unzufrieden. Er hat einen Spitzbart aus violetter Tinte.
+= She takes it off. The picture shows a narrow-faced man with pale eyes, very upright and very dissatisfied. He has a pointed beard in violet ink.
+ginevra: Der Bart ist von mir. Er sah so nackt aus. Mein Onkel hat es am Sonntag gesehen und gelacht, bis er husten musste. Und dann hat er ganz plötzlich nicht mehr gelacht.
+= The beard is mine. He looked so bare. My uncle saw it on Sunday and laughed until he had to cough. And then, quite suddenly, he stopped laughing.
+ich: Hat er etwas gesagt?
+= Did he say anything?
+ginevra: „So sieht er jetzt aus.“ Und dass ich es unbedingt tragen soll. Damit ich ihn gleich erkenne.
+= “That's what he looks like now.” And that I must be sure to wear it. So that I would recognise him straight away.
+ich: Einundsiebzig ist der Mann auf dem Bild nicht.
+= The man in the picture isn't seventy-one.
+ginevra: Nein. Aber das steht ja auch auf der Rückseite. Siebenmal Nein.
+= No. But then that is what it says on the back. No, seven times.
++thema zettel gibt=lt_halb_ginevra
+# Lesen Sie mir Ihren Zettel vor.
+= Read me your note.
+ginevra: „Meine Nichte bekommt von mir keinen Heller“. Er lag am Montag in meiner Mappe. Zwischen dem ersten und dem zweiten Akt.
+= “My niece won't get a penny from me”. It was in my folder on Monday. Between the first act and the second.
+ich: In der Mappe mit dem Doppelknoten?
+= In the folder with the double knot?
+ginevra: Der Knoten war richtig. Nur das Haar war weg. Ich dachte: Er war es also. Er hat alles gelesen.
+= The knot was right. Only the hair was gone. I thought: so it was him. He has read it all.
+Sie hält den Zettel gegen das Licht. Dahinter ist nur noch Licht.
+= She holds the note up to the light. After it there is only light.
+ginevra: Keinen Heller … und dann? Es muss etwas Schönes sein. Er hat sonst nie so aufgedrückt.
+= Not a penny … and then? It must be something nice. He never pressed that hard otherwise.
++thema seite
+# Wie geht der letzte Akt aus?
+= How does the last act end?
+ginevra: Das ist es ja! Eine Seite fehlt! Er soll lachen, der Onkel. Ein einziges Mal. Aber ich weiß nicht, ob er es kann.
+= That's just it! There is one page missing! He is supposed to laugh, the uncle. Just once. But I don't know whether he is able to.
+Sie sieht zum Puppentheater und dann zu dir. Du kennst diesen Blick. So sieht einen Bettina an, bevor man etwas essen muss.
+= She looks at the puppet theatre and then at you. You know that look. It is how Bettina looks at you just before you have to eat something.
+ginevra: Könnten Sie mir helfen, ihn zu spielen? Ich brauche jemanden für Vorhang, Schnee und Sanduhr. Tazio weint immer, und Fiammetta wirft mit Sachen.
+= Could you help me perform it? I need somebody for the curtain, the snow and the hourglass. Tazio always cries, and Fiammetta throws things.
++zeige lt_dritte_stufe
+ginevra: Um halb sieben? Da saß ich hier. Ich habe gehört, wie die Pforte zufiel. Ich habe gedacht: Schön, da kommt noch ein Gast. Und dann habe ich weitergeschrieben.
+= At half past six? I was sitting here. I heard the gate fall shut. I thought: how nice, there's another guest. And then I went on writing.
++zeige lt_klopft
+ginevra: „Besetzt“! Darf ich das haben? Bitte! Nico bekommt auch eine Freikarte!
+= “Occupied”! Can I have that? Please! Nico will get a free ticket for it!
++zeige lt_westen
+ginevra: Er hat meinen Namen gestickt? Mit einem G? Das G ist das Schwerste. Ich weiß, wovon ich rede.
+= He embroidered my name? With a G? The G is the hardest. I know what I'm talking about.
++zeige lt_leeres_haus
+ginevra: Vier halbe Sätze, damit vier Leute gehen. Das ist ein guter Plan. Ein schrecklicher Mensch, aber ein guter Plan. Er weiß, wie man Leute kränkt.
+= Four half sentences to make four people leave. It's a good plan. A dreadful person, but a good plan. He knows how to hurt people's feelings.
++zeige lt_zehn
+ginevra: Einer, der leise atmet und nicht mitspielt? Dann haben wir einen Kritiker im Haus.
+= Somebody who breathes quietly and doesn't join in? Then we have a critic in the house.
++nichts
+ginevra: Dazu fällt mir etwas ein. Aber es stimmt bestimmt nicht. So arbeite ich immer.
+= I have an idea about that. But I'm sure it isn't true. That is how I always work.
+ginevra: Fragen Sie Aurora. Sie weiß alles und singt dann etwas anderes.
+= Ask Aurora. She knows everything, and then she sings something else.
+@fakt lt_schnaubt aussage bleibt
+# Die Sonne mag die Komödie nicht
+= The sun doesn't care for the comedy
+Sie las die Titelseite, schnaubte und zerknüllte das Blatt, bis es so klein war wie eine Walnuss. So zerknüllt man etwas, das wehtut, sagt Ginevra.
+= It read the title page, snorted and crumpled the sheet until it was as small as a walnut. That is how you crumple something that hurts, says Ginevra.
+@fakt lt_herzog ding bleibt
+# Der Herzog mit dem gemalten Bart
+= The duke with the painted beard
+Der Graf hat Ginevra das Bild umgehängt, damit sie jemanden erkennt. Den Spitzbart hat sie dazugemalt. „So sieht er jetzt aus“, sagte der Graf und lachte nicht mehr.
+= The Count hung the picture round Ginevra's neck so that she would recognise somebody. She painted on the pointed beard. “That's what he looks like now,” said the Count, and stopped laughing.
+@fakt lt_halb_ginevra schrift bleibt
+# Ein Zettel für Ginevra
+= A note for Ginevra
+„Meine Nichte bekommt von mir keinen Heller“. Das lag am Montag in ihrer zugebundenen Mappe, in der Schrift des Grafen.
+= “My niece won't get a penny from me”. It was in her tied-up folder on Monday, in the Count's handwriting.
+
+// ---------------------------------------------------------------- Der letzte Akt
+
+@ereignis e_besen wenn=thema:ginevra_seite zu=5.5/14.5
+# Das Publikum trifft ein
+= The audience arrives
+Es klopft. Vor der Tür steht Aurora, und über ihrer Schulter lehnt der Besen, mit Maske, Umhang und Feder.
+= There is a knock. Aurora is standing outside the door with the broom over her shoulder, complete with mask, cloak and quill.
+aurora: Sie haben Ihr Ensemble vergessen, mein Schatz. Es stand noch im Kostüm herum und hat die Harfe nervös gemacht.
+= You forgot your company, my darling. It was still standing around in costume and making the harp nervous.
+Sie lehnt den Besen an den Schreibtisch, mit dem Gesicht zur kleinen Bühne. Er sieht streng aus.
+= She leans the broom against the desk, facing the little stage. It looks stern.
+ginevra: Er lacht nie. Genau so einen brauchen wir.
+= He never laughs. He's exactly what we need.
+Aurora setzt sich auf das Sofa, faltet die Hände und wird zu hundert Leuten.
+= Aurora sits down on the sofa, folds her hands and turns into a hundred people.
++personen aurora=3.5/17.5 ginevra=5.5/14.5
+
+@stelle vorhang ort=puppentheater wenn=ereignis:e_besen,!ereignis:e_onkel
+# Die kleinste Bühne von Venedig
+= The smallest stage in Venice
+Ein Sofa, ein Besen und ein Theater, das auf eine Kommode passt. Ginevra legt dir das Regiebuch hin. Am Rand stehen Zeichen, die nur sie versteht.
+= A sofa, a broom and a theatre that fits on a chest of drawers. Ginevra puts the prompt book in front of you. There are signs in the margin that only she understands.
++griff spielen raetsel=r_topolino gibt=lt_onkel
+# Den letzten Akt spielen
+= Perform the last act
+@raetsel r_topolino art=handgriff
+# Der Onkel, der das Salz zählte
+= The Uncle Who Counted the Salt
+Fünf Zeichen am Rand. Finde heraus, was Ginevra damit meint.
+= Five signs in the margin. Find out what Ginevra means by them.
+? Wenn der Onkel zählt, darf keiner stören. Und in seiner Stube wird nicht geheizt.
+= Nobody may disturb the uncle while he is counting. And there is never a fire in his parlour.
+? Ein Wort fällt dem Onkel nie ein. Man muss es ihm jedes Mal vorsagen.
+= There is one word that the uncle can never think of. You have to prompt him every time.
+! „Ich glaube, da kommt etwas“, sagt der Onkel aus Pappe. Und dann ist das Papier zu Ende. Aurora sitzt ganz vorn auf dem Sofa. „Und?“, fragt sie. „Und?“
+= “I think there's something coming,” says the cardboard uncle. And then the paper comes to an end. Aurora is sitting right on the edge of the sofa. “And?” she asks. “And?”
+$ handgriff: "regiebuch"
+$ stimme: "ginevra"
+$ tempo: 0.05
++zeichen welle tat=warten
+Eine Welle, hinter allem, was gezählt wird
+= A wave, after anything that gets counted
+Warten, bis er noch einmal nachgezählt hat
+= Wait until he has counted it all again
++zeichen sterne tat=schnee
+Drei Sternchen, immer wenn es um die Heizung geht
+= Three little stars, whenever it is about heating
+Schnee. Er heizt nicht
+= Snow. He won't light a fire
++zeichen kreuz tat=fluestern
+Ein Kreuz, wo dem Onkel ein Wort fehlt
+= A cross, where the uncle is lost for a word
+Ihm das Wort vorsagen
+= Prompt him with the word
++zeichen kringel tat=luft
+Ein Kringel, nach allem, was die Nichte schon lange sagen wollte
+= A little ring, after anything that the niece has been wanting to say for ages
+Tief Luft holen
+= Take a deep breath
++zeichen dach tat=vorhang
+Ein Dach, wenn jemand geht oder etwas kommt
+= A roof, when somebody leaves or something is coming
+Vorhang
+= Curtain
++zeile zeichen=welle rolle=graf bild=saal
+Fünf Kerzen, eine Nichte, sieben Körnchen Salz. Gestern waren es noch acht!
+= Five candles, one niece, seven grains of salt. Yesterday there were eight!
++zeile zeichen=sterne rolle=graf bild=winter
+Kalt? Unsinn. Das ist nur Luft, die noch keiner bezahlt hat.
+= Cold? Nonsense. That is only air that nobody has paid for yet.
++zeile zeichen=kreuz rolle=graf bild=saal
+Du hast mir eine Suppe gekocht? Wie aufmerksam. Und wie sagt man da noch?
+= You have made me some soup? How thoughtful. And what else is it that one says?
+Danke
+= Thank you
++zeile zeichen=kringel rolle=dame bild=saal
+Sie haben die Treppe vermietet, den Kamin verkauft und den Teppich gewendet, und jetzt fragen Sie mich, wer den Mond bezahlt!
+= You have let the stairs, sold the fireplace and turned the carpet over, and now you ask me who is paying for the moon!
++zeile zeichen=dach rolle=komiker bild=schloss
+Der Herr ist nicht zu Hause. Er hat es mir selbst gesagt.
+= My master is not at home. He told me so himself.
++zeile zeichen=welle rolle=graf bild=schloss
+Drei Freunde hatte ich. Einen habe ich verliehen, einen habe ich verlegt.
+= I had three friends. One of them I lent out, and one of them I mislaid.
++zeile zeichen=sterne rolle=holle bild=winter
+Ich bin deine Tante, und ich habe kein Fenster aufgemacht! Das schneit hier von selbst!
+= I am your aunt, and I haven't opened a window! It is snowing in here all by itself!
++zeile zeichen=kreuz rolle=graf bild=wald
+Man hat mir den Hut nachgetragen. Wie aufmerksam. Jetzt kommt noch etwas, glaube ich.
+= Somebody has run after me with my hat. How thoughtful. I believe there is something more to follow.
+Danke
+= Thank you
++zeile zeichen=kringel rolle=dame bild=schloss
+Ich will nur wissen, ob Sie jemals gelacht haben, einmal, als Kind, auf der Treppe, über einen Hund, über mich, über irgendetwas!
+= I only want to know whether you have ever laughed, once, as a child, on the stairs, at a dog, at me, at anything at all!
++zeile zeichen=dach rolle=graf bild=saal
+Gelacht? Ich? Warten Sie. Ich glaube, da kommt etwas.
+= Laughed? Me? Wait. I think there's something coming.
++patzer tat=luft
+Alle holen Luft. Der Besen nicht. Er findet, das gehört woandershin.
+= Everybody takes a breath. Not the broom. In its opinion, that belongs somewhere else.
++patzer tat=warten
+Es wird sehr still. Aurora klatscht vorsichtshalber.
+= It goes very quiet. Aurora claps, just in case.
++patzer tat=fluestern
+Du flüsterst. Der Onkel aus Pappe dreht sich zu dir um und ist beleidigt.
+= You whisper. The cardboard uncle turns round to you and is offended.
++patzer tat=vorhang
+Der Vorhang fällt dem Onkel auf den Hut. „Zu früh!“, sagt es darunter.
+= The curtain falls on the uncle's hat. “Too soon!” says a voice from underneath.
++patzer tat=schnee
+Es schneit, und zwar auf die Suppe.
+= It snows, right into the soup.
+@fakt lt_onkel aussage bleibt
+# Der geizige Onkel
+= The stingy uncle
+Er zählt Kerzen, heizt nicht und kennt das Wort Danke nicht. Ganz Venedig lacht über ihn. Eusebio hat ihn einmal gekannt, vor langer Zeit, und will nicht sagen, wie er hieß.
+= He counts candles, won't light a fire and doesn't know the words thank you. All of Venice laughs at him. Eusebio knew him once, a long time ago, and won't say what his name was.
+
+@ereignis e_onkel wenn=raetsel:r_topolino zu=5.5/14.5
+# Die Seite, die fehlt
+= The missing page
+Ginevra legt ein leeres Blatt auf die kleine Bühne, dem Onkel aus Pappe direkt vor die Füße.
+= Ginevra puts an empty sheet of paper on the little stage, right at the cardboard uncle's feet.
+ginevra: Bis hierher kam ich. Dann ging die Tür auf. Und jetzt sitze ich davor und weiß es nicht mehr.
+= This is as far as I got. Then the door opened. And now I'm sitting in front of it, and I don't know any more.
+aurora: Fragen wir doch jemanden, der weder Onkel noch Nichte ist.
+= Then let us ask somebody who is neither an uncle nor a niece.
+Alle sehen dich an. Der Besen auch.
+= They all look at you. So does the broom.
++wahl
+# Was macht der geizige Onkel am Ende?
+= What does the stingy uncle do in the end?
+++option lacht gibt=g_lt_onkel_lacht
+# Er lacht. Einmal, und dann kann er nicht mehr aufhören.
+= He laughs. Once, and then he can't stop.
+ginevra: Dann muss etwas geschehen, womit er nicht rechnet. Er rechnet aber mit allem.
+= Then something has to happen that he hasn't reckoned with. But he reckons with everything.
+Sie schreibt ganz klein in die Ecke: „Etwas, das er nicht gezählt hat.“ Dann lässt sie Platz.
+= She writes in the corner in very small letters: “Something he hasn't counted.” Then she leaves a space.
+++option geht gibt=g_lt_onkel_geht
+# Er geht hinaus, und keiner hält ihn auf.
+= He walks out, and nobody stops him.
+Ginevra sieht auf die kleine Tür in der Kulisse. Sie ist auf die Wand gemalt.
+= Ginevra looks at the little door in the scenery. It is painted on the wall.
+ginevra: Das wäre gerecht. Aber dann sitzen alle da und haben Mitleid. Mit ihm! Das hat er schlau gemacht.
+= That would be fair. But then they'll all sit there feeling sorry. For him! That was clever of him.
+++option leer gibt=g_lt_onkel_leer
+# Das weiß man erst, wenn er selbst im Parkett sitzt.
+= You can't know until he is sitting in the stalls himself.
+ginevra: Wen gibt es, der so ist? So einen gibt es doch gar nicht.
+= Who could be like that? There isn't really anybody like that.
+Aurora sieht auf einmal sehr genau ihre Fingernägel an. „Nein“, sagt sie. „So einen gibt es nicht.“
+= All of a sudden Aurora is examining her fingernails very closely. “No,” she says. “There isn't anybody like that.”
+
+@gespraech aurora wenn=ereignis:e_besen
+Sie sitzt auf dem Sofa im Schreibzimmer, neben sich einen freien Platz. Sie hat ein Taschentuch darauf gelegt, damit niemand sich hinsetzt.
+= She is sitting on the sofa in the writing room next to an empty seat. She has put a handkerchief on it so that nobody will sit there.
+aurora: Er saß immer links von mir. Bei jeder Premiere. Er hat an den falschen Stellen geklatscht und an den richtigen geschnarcht.
+= He always sat on my left. At every opening night. He clapped in the wrong places and snored in the right ones.
++thema gewusst
+# Er war bei den Premieren? Bei Topolinos Premieren?
+= He was at the opening nights? At Topolino's opening nights?
+Aurora merkt, was sie gesagt hat. Ihr Fächer geht auf wie ein Schirm bei Regen.
+= Aurora realises what she has said. Her fan opens like an umbrella in the rain.
+aurora: Bei jeder, mein Schatz. Mit falschem Bart. Er hatte Karten für die ganze Saison. Und am lautesten hat er gelacht, wenn der Onkel kam.
+= At every single one, my darling. In a false beard. He had tickets for the whole season. And he laughed loudest whenever the uncle came on.
+ich: Weiß Ginevra das?
+= Does Ginevra know?
+aurora: Morgen. Lassen Sie mir das für morgen. Heute würde sie das Blatt nass machen.
+= Tomorrow. Let me save that for tomorrow. Tonight she would get the page all wet.
++zeige lt_onkel
+aurora: Sie haben ihn gut gezogen, den Vorhang. Man hat fast vergessen, dass dahinter eine Wand ist.
+= You did that curtain well. One almost forgot that there is only a wall behind it.
++zeige lt_herzog
+Sie nimmt das Medaillon und hält es ans Licht. Sie sieht den gemalten Bart an, und dann sieht sie lange das Gesicht darunter an.
+= She takes the locket and holds it up to the light. She looks at the painted beard, and then she looks for a long time at the face underneath it.
+aurora: Einundsiebzig, sagt er? Dann ist es ein sehr altes Bild.
+= Seventy-one, he says? Then it is a very old picture.
++zeige lt_schnaubt
+aurora: Es gibt nur eine Sorte Mensch, die über Topolino nicht lacht, mein Schatz. Die, die sich darin wiederfindet.
+= There is only one kind of person who doesn't laugh at Topolino, my darling. The kind who finds himself in it.
++zeige lt_leeres_haus
+aurora: Dieses Haus ohne uns? Dann wäre es nur noch ein Haus.
+= This house without us? Then it would be nothing but a house.
++zeige lt_zehn
+aurora: Ein zehnter? Dann hat Eusebio sich verzählt. Er hört manchmal Leute, die längst nicht mehr da sind. Das tun wir alle, in unserem Alter.
+= A tenth? Then Eusebio miscounted. Sometimes he hears people who haven't been here for a long time. We all do, at our age.
++nichts
+aurora: Fragen Sie mich das um Mitternacht. Da bin ich immer am ehrlichsten.
+= Ask me that at midnight. That is always when I am at my most honest.
+aurora: Pst. Der Besen möchte auch zuhören.
+= Hush. The broom would like to listen, too.
+
+// ---------------------------------------------------------------- Vier halbe Zettel
+
+@stelle kanten ort=schreibtisch wenn=lt_schubladen,lt_halb_nico,lt_halb_ginevra
+# Alles, was Papier kleiner macht
+= Everything that makes paper smaller
+Schere, Messer, Lineal und sehr viel Papier, auf dem nur ein Satz steht. Ginevra schiebt dir einen Stapel hin. „Schlechte Anfänge“, sagt sie. „Die dürfen Sie haben.“
+= Scissors, a knife, a ruler and a great deal of paper with only one sentence on it. Ginevra pushes a pile across to you. “Bad beginnings,” she says. “You can have those.”
++griff reissen raetsel=r_kante gibt=lt_ruhig_gerissen
+# Eine Kante machen wie an den Zetteln
+= Make an edge like the one on the notes
+Vier Zettel, und jeder zweimal gefaltet, bevor er zerrissen wurde. Einmal nach vorn, einmal nach hinten. Und dann mit dem Fingernagel glatt gestrichen.
+= Four notes, and each of them was folded twice before it was torn. Once forwards, once backwards. And then smoothed flat with a fingernail.
+@raetsel r_kante art=handgriff
+# Vier Kanten, ein Fingernagel
+= Four edges, one fingernail
+Wie hat jemand die Zettel zerrissen? Probier es selbst aus.
+= How did somebody tear these notes? Try it for yourself.
+? Mit der Schere wäre es glatter, mit der bloßen Hand viel wilder.
+= Scissors would make it smoother, a bare hand much wilder.
+? Die Kante ist gerade und trotzdem weich. Da wurde vorher etwas geknickt.
+= The edge is straight and yet it is soft. Something was creased there first.
+! Falten, streichen, reißen. Beim vierten Mal bist du selbst ganz ruhig geworden. Das ist das Unheimliche daran.
+= Fold, smooth, tear. By the fourth time you have become quite calm yourself. That is the eerie thing about it.
+$ handgriff: "kantenprobe"
+$ werkzeuge: ["schere", "messer", "hand", "falz", "lineal"]
++anfang
+Nicos Zettel liegt unter dem Leseglas. Nimm ein Werkzeug und mach die gleiche Kante.
+= Nico's note is lying under the reading glass. Take a tool and make an edge like it.
++kante art=falz
+# Nicos Zettel
+= Nico's note
+die Gondel abgeben
+= give up the gondola
+Gerade, mit weichen Härchen, und quer darüber glänzt es ein wenig. Dort hat ein Fingernagel gestrichen.
+= Straight, with soft little hairs, and there is a slight shine all along it. That is where a fingernail smoothed it down.
++nochwie
+Drei Zettel liegen noch da. Mach es bei ihnen genauso, dann siehst du, ob es immer dieselbe Hand war.
+= There are three more notes. Do the same for each of them, and you will see whether it was always the same hand.
++nochmal
+Den Tanzmeister brauche ich ab Aschermittwoch nicht mehr
+= From Ash Wednesday I shall no longer need the dancing master
+Keine Maske von Fiammetta kommt mir mehr ins Haus
+= No more masks by Fiammetta in my house
+Meine Nichte bekommt von mir keinen Heller
+= My niece won't get a penny from me
++ganz
+Alle vier auf den Punkt genau dort, wo der Satz noch wehtut.
+= All four of them torn precisely where the sentence still hurts.
+@fakt lt_ruhig_gerissen ding bleibt
+# Gefaltet, glatt gestrichen, gerissen
+= Folded, smoothed and torn
+Alle vier Zettel haben dieselbe Kante. Wer wütend ist, reißt krumm. Hier hatte jemand Zeit und hat genau überlegt, wo der Satz aufhören soll.
+= All four notes have the same edge. Anyone who is angry tears crookedly. Here somebody had plenty of time and thought carefully about where the sentence should stop.
+
+@schluss lt_ruhig_gerissen,lt_zerrissen gibt=lt_leeres_haus
+Du denkst an den Aschermittwoch, wie er nach diesen vier Zetteln ausgesehen hätte. Kein Tanz, keine Masken, keine Gondel, keine Nichte. Nur noch Zimmer.
+= You think of what Ash Wednesday would have looked like after those four notes. No dancing, no masks, no gondola, no niece. Nothing but rooms.
+@fakt lt_leeres_haus gedanke bleibt
+# Wer will das Haus leer haben?
+= Who wants the house empty?
+Vier Leute sollten glauben, dass sie ab Aschermittwoch nicht mehr hierhergehören. Von selbst wären sie gegangen, jeder gekränkt und jeder allein. Jemand braucht das Haus ohne sie.
+= Four people were meant to believe that they no longer belonged here after Ash Wednesday. They would have left of their own accord, each of them hurt and each of them alone. Somebody needs the house without them.
+
+// ---------------------------------------------------------------- Das ganze Haus auf einen Blick
+
+@stelle kulisse ort=puppentheater wenn=ereignis:e_onkel,lt_klopft
+# Die Kulisse für den ersten Akt
+= The scenery for the first act
+Ginevra klappt einen großen Bogen Pappe auf. Es ist der Palazzo Serafin, von vorn, und die Vorderwand fehlt. In jedes Zimmer kann man hineinsehen.
+= Ginevra unfolds a large sheet of cardboard. It is the Palazzo Serafin seen from the front, and the front wall is missing. You can see into every room.
++griff stellen raetsel=r_haus braucht=thema:eusebio_sonne gibt=lt_weg_der_sonne
+# Alle dorthin stellen, wo sie wirklich waren
+= Put everybody where they really were
+! „Von allen brauche ich den Text“, sagt Ginevra und hält acht Figuren aus Pappe hoch. „Was hat die Sonne bei ihnen gemacht? Bei Eusebio unten in der Wasserhalle weiß ich es noch nicht.“
+= “I need everybody's lines,” says Ginevra, holding up eight cardboard figures. “What did the sun do in their rooms? I don't know yet about Eusebio down in the water hall.”
+Ginevra legt den Kopf schief. „Das ist ja gar kein Tanz“, sagt sie. „Das ist ein Umzug.“
+= Ginevra tilts her head. “But that isn't a dance at all,” she says. “That's somebody moving house.”
+@raetsel r_haus art=handgriff
+# Zwanzig Minuten in acht Zimmern
+= Twenty minutes in eight rooms
+Wer war wo, während die Sonne durch das Haus zog?
+= Who was where while the sun was making its way through the house?
+? Hör auf das, was jeder erzählt. Geräusche verraten ein Zimmer genauso gut wie Möbel.
+= Listen to what each of them says. Sounds give away a room just as well as furniture does.
+? Vier waren nicht dort, wo sie sein sollten: im Hof, auf dem Steg, im Bootshaus und am Schreibtisch.
+= Four of them weren't where they were supposed to be: in the courtyard, on the landing stage, in the boathouse and at the desk.
+! Acht Lichter brennen in der Pappe. In sechs Zimmern steht etwas offen, ein Schrank, eine Truhe, eine Kiste. In den beiden ohne Möbel ist die Sonne gar nicht erst gewesen.
+= Eight lights are burning in the cardboard. In six of the rooms something is standing open, a cupboard, a trunk, a chest. The sun didn't even go to the two places without any furniture.
+$ handgriff: "querschnitt"
+$ form: "palazzo"
+$ saat: 5
++anfang
+Acht Figuren, acht Zimmer. Nimm jemanden an die Hand und leuchte mit der Laterne in das dunkle Haus.
+= Eight figures, eight rooms. Take somebody by the hand and shine the lantern into the dark house.
++falsch
+Nein. Da war jemand anders.
+= No. Somebody else was in there.
++ganz
+Alle acht sind da, wo sie wirklich waren. Und jetzt sieh nicht auf die Leute. Sieh auf die Möbel.
+= All eight of them are where they really were. And now don't look at the people. Look at the furniture.
++platz raum=schreibzimmer wer=ginevra
+# Das Schreibzimmer
+= The writing room
+Ich sah zwei Stiefel, vier Beine aus Holz und meine eigenen Knie.
+= I saw two boots, four wooden legs and my own knees.
+? Hier kann ich nicht schreiben. Hier wäre es ein ganz anderes Stück geworden.
+= I can't write in here. It would have been quite a different play in here.
+! Hier hat sie sechs Schubladen geöffnet und eine Titelseite zerknüllt.
+= In here it opened six drawers and crumpled a title page.
++platz raum=musikzimmer wer=aurora geste=denken
+# Das Musikzimmer
+= The music room
+Hinter mir raschelte es wie im Herbst, und neben mir stand die schlankste Dame der Welt.
+= Behind me it rustled as if it were autumn, and next to me stood the slimmest lady in the world.
+? Mein Schatz, hier klingt es ja wie in einem Schrank!
+= My darling, the sound in here is like the inside of a cupboard!
+! Hier hat sie jede Mappe in der Notentruhe geschüttelt.
+= In here it shook every folder in the music chest.
++platz raum=speisesaal wer=bettina
+# Der Speisesaal
+= The dining room
+Ich hatte die Augen zu! Es hat geklirrt, und ich habe an die guten Gläser gedacht.
+= I had my eyes shut! There was a clinking, and I thought about the best glasses.
+? Hier gibt es ja gar nichts zu essen!
+= But there isn't anything to eat in here!
+! Hier griff sie mit der rechten Hand in den Schrank und tanzte mit der linken weiter.
+= In here it reached into the cupboard with its right hand and went on dancing with its left.
++platz raum=innenhof wer=tazio
+# Der Hof
+= The courtyard
+Ich lief. Rechtsherum. Vor mir lief jemand mit sehr vielen Federn.
+= I ran. Clockwise. Somebody with a great many feathers was running ahead of me.
+? Hier kann man nicht im Kreis laufen. Ich habe es gerade versucht.
+= You can't run in circles in here. I've just tried it.
+! Hier gibt es nichts zu öffnen. Hier war sie nicht.
+= There is nothing to open here. It didn't come here.
++platz raum=maskenwerkstatt wer=oreste
+# Die Werkstatt
+= The workshop
+Ich stand neben jemandem aus Gips. Sie hat der Sonne nicht zurückgenickt. Ich fand das unhöflich.
+= I was standing next to somebody made of plaster. She didn't nod back to the sun. I thought that was rude.
+? Hier riecht es nach zu vielen Menschen.
+= It smells of too many people in here.
+! Hier griff sie bis auf den Grund der Truhe und schloss den Deckel wieder.
+= In here it reached right down to the bottom of the trunk and closed the lid again.
++platz raum=wasserhalle wer=eusebio
+# Die Wasserhalle
+= The water hall
+Mein Nachbar hat zwanzig Minuten lang nicht geatmet. Und dann seufzte ein Deckel.
+= My neighbour didn't breathe for twenty minutes. And then a lid sighed.
+? Hier ist es trocken. Dann bin ich hier falsch.
+= It is dry in here. Then I am in the wrong place.
+! Hier hob sie elf Sandsäcke hoch, einen nach dem anderen.
+= In here it lifted up eleven sandbags, one after another.
++platz raum=bootshaus wer=nico
+# Das Bootshaus
+= The boathouse
+Es hat geklopft, genau unter mir. Ich habe „Besetzt“ gesagt.
+= There was a knock, right underneath me. I said: “Occupied.”
+? Hier? Hier hätte ich ja hinsehen müssen!
+= In here? But then I would have had to look!
+! Hier räumte sie die Schuhkiste aus. Und die Seekiste hätte sie auch gern geöffnet.
+= In here it emptied the shoe chest. And it would have liked to open the sea chest, too.
++platz raum=steg wer=fiammetta
+# Der Steg
+= The landing stage
+Ich habe einen Esel verkauft! Drinnen lief die Musik, und neben mir ist etwas gerissen!
+= I sold a donkey! The music was playing indoors, and something snapped right next to me!
+? Hier drin kann man ja nicht schreien!
+= But you can't shout in here!
+! Hier gibt es nichts zu öffnen. Hier war sie nicht.
+= There is nothing to open here. It didn't come here.
+@fakt lt_weg_der_sonne gedanke bleibt
+# Der Weg der Sonne
+= The sun's route
+Gläserschrank, Samttruhe, Notentruhe, Schubladen, Sandsäcke, Schuhkiste. In jedem Zimmer mit Möbeln hat sie etwas geöffnet, und nirgends hat sie etwas mitgenommen.
+= Glass cupboard, velvet trunk, music chest, drawers, sandbags, shoe chest. In every room with furniture it opened something, and nowhere did it take anything away.
+
+@schluss lt_weg_der_sonne,lt_schubladen,lt_buch_fort gibt=lt_gesucht
+Du legst die drei Zettel nebeneinander. Zu groß für die kleinste Schublade und klein genug für alle anderen. Etwas, das der Graf immer bei sich trug.
+= You put the three notes side by side. Too big for the smallest drawer and small enough for all the others. Something that the Count always carried with him.
+@fakt lt_gesucht gedanke bleibt
+# Die Sonne hat nicht getanzt
+= The sun wasn't dancing
+Sie hat gesucht. Zwanzig Minuten lang durfte sich im ganzen Haus niemand rühren, und sie hatte Zeit für jeden Deckel. Sie wollte das rote Büchlein, und sie hat es nicht gefunden.
+= It was searching. For twenty minutes nobody in the whole house was allowed to move, and it had time for every lid. It wanted the little red book, and it didn't find it.
+
+@ding schreibregal
+Hier stehen die gedruckten Stücke von Topolino, elf Bände. In jedem steckt vorne eine Theaterkarte für zwei Plätze. Auf jeder hat jemand mit runder Schrift notiert, wo er am lautesten lachen musste.
+= These are Topolino's plays in print, eleven volumes. A theatre ticket for two is tucked into the front of each of them. On every one somebody has noted in round handwriting where he laughed the loudest.
+@ding notentruhe
+Jede Mappe liegt verkehrt herum. Ganz unten kommt ein Liebeslied für zwei Stimmen zum Vorschein. Die zweite Stimme ist mit runden Buchstaben ergänzt: „pfeift“.
+= Every folder is the wrong way round. A love song for two voices has turned up right at the bottom. The second voice has been added in round letters: “whistles”.
+@ding gangspiegel_1
+Du siehst dich selbst mit einem Schuh, der bei jedem Schritt quietscht. Hinter dir steht ein leerer Gang. Er bleibt auch leer. Du siehst zweimal nach.
+= You see yourself with one shoe that squeaks at every step. Behind you is an empty passage. It stays empty, too. You check twice.
+@ding herzogin
+Jemand hat der Stehlampe eine Decke um die Schultern gelegt. Es zieht ja auch.
+= Somebody has put a blanket round the standard lamp's shoulders. Well, there is a draught.
+
+// ---------------------------------------------------------------- Speisesaal: die anderen
+
+@gespraech tazio
+Er bringt dem Kleiderständer das Verbeugen bei. Der Kleiderständer macht Fortschritte, denn er ist schon zweimal umgefallen.
+= He is teaching the coat stand to bow. The coat stand is making progress, for it has already fallen over twice.
+tazio: Er hat Talent, Exzellenz. Mehr als der Admiral.
+= He has talent, Your Excellency. More than the Admiral.
++thema suchen wenn=lt_klopft|lt_schubladen
+# Die Sonne hat in jedem Zimmer etwas aufgemacht. Was hat sie gesucht?
+= The sun opened something in every room. What was it looking for?
+tazio: Applaus. Nein? Dann weiß ich es nicht. Ich habe zwölf Jahre lang im Tanzen nur Applaus gesucht.
+= Applause. No? Then I don't know. In twelve years of dancing I have never looked for anything but applause.
++zeige lt_westen
+tazio: Für mich? Aus Kork? Trägt das auf?
+= For me? Out of cork? Will it make me look stout?
+Er überlegt.
+= He considers it.
+tazio: An den Waden dürfte es ruhig ein wenig auftragen.
+= I shouldn't mind if it did, around the calves.
++zeige lt_besen
+tazio: Ein Besen! Und ich dachte noch: Endlich steht das Fräulein Ginevra einmal gerade!
+= A broom! And there I was thinking: at last Miss Ginevra is standing up straight for once!
++zeige lt_ruder
+tazio: Sehen Sie sich diese Schultern an. Der junge Mann sollte bei ihm Unterricht nehmen.
+= Just look at those shoulders. The young man ought to take lessons from it.
++zeige lt_topolino
+tazio: Topolino? Bei uns? In violett? Ich habe in seinem letzten Stück so geweint, dass man mich hinausgetragen hat! Es war eine Komödie!
+= Topolino? In our house? In violet? I cried so much at his last play that they had to carry me out! It was a comedy!
++nichts
+tazio: Verzeihen Sie. Er steht gerade so schön, ich möchte ihn nicht ablenken.
+= Forgive me. He is standing so beautifully just now, I don't want to distract him.
+
+@gespraech fiammetta
+Sie sitzt neben ihrem halben Zettel und klebt Kerzenstummel aneinander, damit etwas unter ihren Händen ist.
+= She is sitting next to her half note, sticking candle stubs together so that her hands have something to do.
+fiammetta: Und? Haben Sie den, der das gerissen hat? Ich will nur mit ihm reden! Laut!
+= Well? Have you got whoever tore this? I only want to talk to him! Loudly!
++thema suchen2 wenn=lt_klopft|lt_schubladen
+# Die Sonne hat gesucht. In jedem Zimmer.
+= The sun was looking for something. In every room.
+fiammetta: In meiner Maske! Mit meinem Gold! Und dann nicht einmal aufräumen!
+= In my mask! With my gold! And then not even tidying up!
++zeige lt_westen
+Sie liest den gestickten Namen. Beim zweiten F ist Nico der Faden ausgegangen, und er hat mit einem blauen weitergemacht.
+= She reads the embroidered name. Nico ran out of thread half way through and carried on with a blue one.
+fiammetta: Dieser Kindskopf. Dieser liebe, liebe Kindskopf. Ich schreie ihn morgen an!
+= That great big child. That dear, dear great big child. I'll shout at him tomorrow!
++zeige lt_ruhig_gerissen
+fiammetta: Gefaltet? Und glatt gestrichen? Ich hätte es zerfetzt! Ich hätte es gegessen! Wer macht denn so etwas ordentlich?
+= Folded? And smoothed flat? I would have ripped it to shreds! I would have eaten it! Who does a thing like that neatly?
++zeige lt_topolino
+fiammetta: Das wusste ich! Nein, das wusste ich nicht! Aber jetzt weiß ich, warum der Onkel keine Maske trägt! Sie hat mich nie gefragt!
+= I knew it! No, I didn't know it! But now I know why the uncle doesn't wear a mask! She never asked me!
++nichts
+fiammetta: Das sagt mir nichts! Und mir sagt sonst alles etwas!
+= That doesn't tell me anything! And usually everything tells me something!
+
+@gespraech bettina wenn=!ereignis:e_zucker
+Sie zählt die Krapfen auf der Platte, dann die Leute am Tisch und dann noch einmal die Krapfen.
+= She is counting the doughnuts on the plate, then the people at the table and then the doughnuts again.
+bettina: Schon wieder einer zu wenig! Die Tauben waren es nicht, die habe ich gezählt. Also nicht die Tauben. Was in den Tauben ist.
+= One too few again! It wasn't the pigeons, I counted them. I mean, not the pigeons. What's inside the pigeons.
++thema hunger
+# Wer isst hier heimlich?
+= Who is eating in secret here?
+bettina: Jemand, der sich nicht traut zu fragen. Das ist das Traurigste, was es gibt. Ich stelle jetzt in jedes Zimmer einen Teller.
+= Somebody who doesn't dare to ask. That's the saddest thing there is. I'm going to put a plate in every room.
+ich: Bettina, das ist vielleicht keine gute Idee.
+= Bettina, that may not be a good idea.
+bettina: Mit Serviette!
+= With a napkin!
++thema suchen3 wenn=lt_klopft|lt_schubladen
+# Bei Ihnen war die Sonne am Gläserschrank. Hat etwas gefehlt?
+= The sun was at the glass cupboard in here. Was anything missing?
+bettina: Nein. Aber hinter den Gläsern lag früher das Haushaltsbuch, sagt Eusebio. Vor meiner Zeit. Wer sucht denn da ein Buch? Da stehen doch jetzt die Gläser!
+= No. But the household book used to be kept behind the glasses, Eusebio says. Before my time. Who would look for a book there? That's where the glasses are now!
++zeige lt_westen
+Sie drückt die kleine Weste an sich. Dann riecht sie daran.
+= She hugs her waistcoat. Then she smells it.
+bettina: Er hat mir eine Tasche für Kekse genäht. Sehen Sie? Die eine ist ohne Korken. Da steht „Kekse“.
+= He has made me a pocket for biscuits. Do you see? There isn't a cork in this one. It says “Biscuits”.
++zeige lt_besen
+bettina: Ein Besen? Ach, darum hat sie den Krapfen nicht gegessen! Ich war schon richtig in Sorge!
+= A broom? Oh, so that's why she didn't eat her doughnut! I was really worried!
++nichts
+bettina: Das weiß ich nicht. Aber ich weiß, wer noch nichts gegessen hat. Sie!
+= I don't know about that. But I do know who hasn't eaten anything yet. You!
+
+@gespraech oreste
+Er spielt Karten mit drei Tauben. Er verliert.
+= He is playing cards with three pigeons. He is losing.
+oreste: Sie schauen einander in die Karten. Ich sage nichts. Sie haben es auch nicht leicht.
+= They look at each other's cards. I'm not saying anything. Life isn't easy for them, either.
++thema suchen4 wenn=lt_klopft|lt_schubladen
+# Was sucht jemand, der in jedem Zimmer sucht?
+= What is somebody looking for when they look in every room?
+oreste: Ich hatte einmal eine Katze. Die hat nach einem Umzug dasselbe gemacht. Jeder Schrank, jede Truhe. Sie war in dem Haus geboren. Es roch nur nicht mehr nach ihr.
+= I once had a cat. She did the same after we moved. Every cupboard, every trunk. She had been born in that house. It just didn't smell of her any more.
+Er legt eine Karte. Die Tauben nicken.
+= He plays a card. The pigeons nod.
+oreste: So sucht keiner, der stiehlt. Wer stiehlt, nimmt etwas mit.
+= Thieves don't search like that. Thieves take something with them.
++zeige lt_westen
+oreste: Gut. Der Junge hat sich nie darüber beschwert, dass er zittert. Ich dachte, er friert.
+= Good. The boy never complained about his shivering. I thought he was cold.
++zeige lt_zehn
+oreste: Zehn. Das kommt hin. Die Tauben waren vorhin auch unruhig. Ich dachte, es ist mein Blatt.
+= Ten. That sounds right. The pigeons were restless earlier, too. I thought it was my hand.
++zeige lt_knuell
+Er dreht das Papier zwischen den Fingern.
+= He turns the paper between his fingers.
+oreste: Das ist Kraft, die nirgends hinkann. Pferde treten dann gegen die Wand.
+= That is strength with nowhere to go. Horses kick the wall when they are like that.
++nichts
+oreste: Hm.
+= Hm.
+oreste: Fragen Sie mich etwas mit Hufen.
+= Ask me something with hooves.
+
+// ---------------------------------------------------------------- Zuckerküche: es rieselt noch
+
+@ereignis e_zucker wenn=lt_gesucht,lt_leeres_haus,lt_dritte_stufe,lt_zehn,lt_herzog,lt_schnaubt zu=5.5/22.5 ab=4
+# Alle?
+= All of them?
+Durch die Tür zur Zuckerküche hört man Bettina. Zuerst singt sie. Dann hört sie auf.
+= You can hear Bettina through the door to the sugar kitchen. At first she is singing. Then she stops.
+bettina: Wer hat denn die Zuckerdosen aufgemacht?
+= Who has opened the sugar tins?
+Es klappert.
+= There is a clatter.
+bettina: Alle?
+= All of them?
+Als du hereinkommst, steht sie vor dem langen Bord. Vierzehn Dosen, und bei jeder liegt der Deckel daneben. Aus der letzten rieselt es noch.
+= When you come in she is standing in front of the long shelf. Fourteen tins, and every one has its lid lying next to it. Sugar is still trickling out of the last one.
+ich: Wann waren Sie zuletzt hier?
+= When were you last in here?
+bettina: Eben! Vor einem Liedchen! Da waren sie alle zu!
+= Just now! One little song ago! They were all shut then!
+Gegenüber schwingt die Tür zur Werkstatt. Sie schwingt hin, sie schwingt her, und dann ist sie zu.
+= On the other side of the room the door to the workshop is swinging. It swings one way, it swings the other, and then it is shut.
+Du reißt sie auf. In der Werkstatt hängen hundert weiße Gesichter an der Wand und sehen dich an. Keines davon bewegt sich.
+= You fling it open. In the workshop a hundred white faces are hanging on the wall, looking at you. None of them moves.
++personen bettina=5.5/22.5
+
+@stelle dosen ort=puderregal wenn=ereignis:e_zucker
+# Vierzehn offene Dosen
+= Fourteen open tins
+Zucker, Zimt, Salz, Mandeln. In jeder Dose ist eine Kuhle, so tief wie eine Hand.
+= Sugar, cinnamon, salt, almonds. In every tin there is a hollow, as deep as a hand.
++griff letzte
+# Die letzte Dose ansehen
+= Look at the last tin
+Hier ist er gestört worden. Der Rand ist noch warm von einer Hand. Es riecht nach Zimt und darunter nach etwas Scharfem.
+= This is where he was disturbed. The rim is still warm from a hand. It smells of cinnamon and, underneath that, of something sharp.
++griff salz
+# In die Salzdose sehen
+= Look into the salt tin
+In den anderen Dosen ist die Kuhle grob. Hier hat jemand das Salz hinterher wieder glatt gestrichen, mit einem Finger. Es sieht sehr ordentlich aus. Beinahe gezählt.
+= In the other tins the hollow is a rough one. Here somebody smoothed the salt flat again afterwards, with one finger. It looks very tidy. Almost as if it had been counted.
++griff krapfen
+# Den leeren Teller daneben ansehen
+= Look at the empty plate beside it
+Auf der Serviette liegen drei Rosinen, säuberlich in einer Reihe. Vom Krapfen ist kein Krümel übrig. Jemand hat großen Hunger, aber so groß ist er nun auch wieder nicht.
+= On the napkin there are three raisins, neatly lined up in a row. There isn't a crumb left of the doughnut. Somebody is very hungry, but apparently not quite as hungry as that.
+
+@gespraech bettina wenn=ereignis:e_zucker
+Sie drückt einen Deckel nach dem anderen fest und sagt zu jeder Dose etwas Nettes.
+= She is pressing down one lid after another and saying something nice to every tin.
+bettina: Ist er noch da? Der, der sich nicht traut zu fragen?
+= Is he still here? The one who doesn't dare to ask?
+ich: Ja. Ich glaube schon.
+= Yes. I believe so.
+bettina: Dann stelle ich ihm keinen Teller mehr hin. Oder doch. Aber einen kleinen.
+= Then I'm not going to put any more plates out for him. Or perhaps I will. But a small one.
++nichts
+bettina: Schreiben Sie es auf. Ich halte so lange den Kochlöffel fest.
+= You write it down. I'll hold on to the wooden spoon in the meantime.
+
+// ---------------------------------------------------------------- Bericht
+
+@bericht wenn=ereignis:e_zucker gibt=g_lt_maske4
+# Innen in der vierten Maske
+= Inside the fourth mask
+Neben Eusebio stand ein {ruder}, neben Aurora ein {besen}. Nico saß auf einer {kiste}, Ginevra unter einem {tisch}.
+= Next to Eusebio stood {ruder}, next to Aurora stood {besen}. Nico was sitting on {kiste}, Ginevra under {tisch}.
+Um halb sieben kam jemand durch die {pforte}, und er kannte die {stufe}.
+= At half past six somebody came through the {pforte}, and they knew about the {stufe}.
+Die Sonne hat nicht getanzt. Sie hat {gesucht}, und zwar etwas so Großes wie ein {buch}.
+= The sun wasn't dancing. It was {gesucht}, for something about the size of {buch}.
+Wer die Zettel zerriss, hatte {zeit}. Und er ist noch im Haus.
+= Whoever tore up the notes had {zeit}. And they are still in the house.
+? Das eine stand in der Wasserhalle, das andere im Musikzimmer. Beide tragen Umhang.
+= One was standing in the water hall, the other in the music room. Both of them are wearing cloaks.
+? In die kleinste Schublade passte es nicht hinein, in alle anderen schon.
+= It wouldn't fit into the smallest drawer, but it would into all the others.
++liste hoelzer ruder=1 besen=2
+- Ruder
+= an oar
+- Besen
+= a broom
+- Notenständer
+= a music stand
++liste verstecke kiste=1 tisch=2
+- Seekiste
+= a sea chest
+- Schreibtisch
+= a desk
+- Harfe
+= a harp
++liste wege pforte=1 stufe=2
+- kleine Pforte
+= little gate
+- dritte Stufe
+= third step
+- Regenrinne
+= drainpipe
++liste taten gesucht=1
+- gründlich gesucht
+= busy searching
+- tief geschlafen
+= fast asleep
+- leise gesungen
+= singing softly
++liste groessen buch=1
+- Buch
+= a book
+- Fingerhut
+= a thimble
+- Cembalo
+= a harpsichord
++liste launen zeit=1
+- sehr viel Zeit
+= plenty of time
+- große Angst
+= a great fright
+- kalte Finger
+= cold fingers
+
+@abspann
+Viertel vor zwölf. Die vierte Maske hängt an der Wand, und in einer Viertelstunde fallen alle anderen.
+= A quarter to twelve. The fourth mask is hanging on the wall, and in a quarter of an hour all the others will come off.
+Du gehst durch das leere Musikzimmer zurück. Neben dem Vorhang steht der Besen in seinem Umhang, sehr gerade. Du nickst ihm zu. Man wird höflich in diesem Haus.
+= You walk back through the empty music room. Next to the curtain the broom is standing in its cloak, very straight. You nod to it. One becomes polite in this house.
+Erst im Spiegelgang bleibst du stehen. Der Besen ist im Schreibzimmer. Aurora hat ihn selbst hinübergetragen.
+= It isn't until you reach the hall of mirrors that you stop. The broom is in the writing room. Aurora carried it over there herself.
+Als du zurückläufst, ist neben dem Vorhang niemand mehr. Der Vorhang bewegt sich noch ein bisschen.
+= When you run back, there is nobody next to the curtain any more. The curtain is still moving a little.
