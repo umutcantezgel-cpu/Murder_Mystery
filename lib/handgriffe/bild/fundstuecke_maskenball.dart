@@ -24,6 +24,22 @@ void _kraus(Stift s, Path p, Color f, int n) {
   s.c.restore();
 }
 
+/// Notenzeilen von [von] bis [bis], je fünf Linien ab den Höhen [zeilen], dazu Köpfe und Hälse.
+void _notenzeilen(Stift s, double von, double bis, List<double> zeilen) {
+  const f = Color(0xC03A3024);
+  for (final y in zeilen) {
+    for (var i = 0; i < 5; i++) {
+      s.strich(Offset(von, y + i * 0.5), Offset(bis, y + i * 0.5), const Color(0x773A3024), 0.07);
+    }
+    for (var x = von + 0.9; x < bis - 0.4; x += s.z.zwischen(0.8, 1.5)) {
+      final n = Offset(x, y + (s.z.zwischen(0, 4.9)).floor() * 0.5);
+      s.c.drawOval(Rect.fromCenter(center: n, width: 0.62, height: 0.44), Paint()..color = f);
+      final hoch = n.dy > y + 1;
+      s.strich(n.translate(hoch ? 0.26 : -0.26, 0), n.translate(hoch ? 0.26 : -0.26, hoch ? -1.5 : 1.5), f, 0.1);
+    }
+  }
+}
+
 /// Umriss einer Halbmaske, [w] halb so breit.
 Path _halbmaskenform(double w) => Path()
   ..moveTo(0, -w * 0.3)
@@ -606,5 +622,52 @@ final Map<String, Fundstueck> _maskenball = {
     }
     s.strich(const Offset(-4.4, 12.6), const Offset(4.6, 12.4), const Color(0xFF3A3024), 0.24);
     s.strich(const Offset(-4.4, 13.2), const Offset(4.6, 13), const Color(0xFF3A3024), 0.24);
+  }),
+  // Zwei lose Blätter eines Menuetts: Notenzeilen mit Köpfen und Hälsen, unten ein abgerissener Rand.
+  'menuett': Fundstueck(17, 20, (s) {
+    for (final (w, o, f) in const [(-0.12, Offset(-0.7, 0.4), Color(0xFFDCCFB2)), (0.04, Offset.zero, Color(0xFFF3EAD4))]) {
+      s.c.save();
+      s.c.translate(o.dx, o.dy);
+      s.c.rotate(w);
+      final p = Path()..moveTo(-7.2, -9.2)..lineTo(7.2, -9.2)..lineTo(7.2, 8);
+      for (var i = 1; i <= 9; i++) {
+        p.lineTo(7.2 - i * 1.6, 8 + (i.isEven ? 0.7 : 0) + s.z.zwischen(0, 0.7));
+      }
+      s.papier(p..close(), f, h: 0.4);
+      _notenzeilen(s, -5.6, 5.6, const [-6.6, -2.9, 0.8, 4.5]);
+      s.c.restore();
+    }
+  }, deckt: true),
+  // Ein selbst genähtes Heft aus Notenblättern: grober roter Faden am Rücken, vorn ein schiefes Schild.
+  'naehheft': Fundstueck(13, 17, (s) {
+    s.koerper(eckPfad(const Offset(0.5, 0.5), 11.6, 15.6, 0.3), const Color(0xFFCDBE9A), h: 0.7);
+    s.papier(eckPfad(Offset.zero, 11.6, 15.6, 0.2), const Color(0xFFF0E5CB), h: 0.2, fasern: 60);
+    _notenzeilen(s, -4, 5, const [-5.8, 3.4]);
+    s.c.save();
+    s.c.translate(0.6, -0.9);
+    s.c.rotate(-0.05);
+    s.papier(eckPfad(Offset.zero, 7.4, 4.4, 0.2), const Color(0xFFFBF6E8), h: 0.16, fasern: 20);
+    _zeile(s, -2.8, 2.6, -0.6, const Color(0xFF4A3E2C), 0.26);
+    _zeile(s, -1.6, 2, 1.1, const Color(0xFF4A3E2C), 0.2);
+    s.c.restore();
+    for (var i = 0; i < 6; i++) {
+      final y = -6.4 + i * 2.5;
+      s.strich(Offset(-5.8, y), Offset(-4.7, y + 0.5), const Color(0xFFA83A2E), 0.3);
+      s.strich(Offset(-4.7, y + 0.5), Offset(-4.8, y + 2.2), const Color(0xAAA83A2E), 0.2);
+    }
+  }, deckt: true),
+  // Ein Bleistift von früher: zwei Holzhälften um eine Mine geleimt, mit Garn umwickelt, mit dem Messer gespitzt.
+  'garnstift': Fundstueck(13, 1.4, (s) {
+    const holz = Color(0xFFB98A55);
+    s.koerper(vieleck(const [Offset(-6.2, -0.5), Offset(4, -0.56), Offset(4, 0.56), Offset(-6.2, 0.5)]), holz, h: 0.4, glanz: 0.2);
+    s.strich(const Offset(-6.2, 0.05), const Offset(4, 0.05), ton(holz, -0.4), 0.09);
+    for (final (von, bis) in const [(-5.4, -3.6), (0.4, 2.4)]) {
+      for (var x = von; x < bis; x += 0.26) {
+        s.strich(Offset(x, -0.6), Offset(x + 0.12, 0.6), const Color(0xFF7A2E2A), 0.2);
+      }
+    }
+    s.koerper(vieleck(const [Offset(4, -0.56), Offset(4.7, -0.5), Offset(6, 0), Offset(4.6, 0.5), Offset(4, 0.56)]), const Color(0xFFE2C392), h: 0.2);
+    s.strich(const Offset(4.2, -0.2), const Offset(5.3, -0.05), const Color(0x66805A30), 0.1);
+    s.c.drawPath(vieleck(const [Offset(5.4, -0.22), Offset(6.4, 0), Offset(5.4, 0.22)]), Paint()..color = const Color(0xFF2A2624));
   }),
 };

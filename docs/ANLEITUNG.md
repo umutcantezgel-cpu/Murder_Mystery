@@ -218,7 +218,7 @@ entscheiden die Würfel.
 
 ### 3.2 Nachteinsätze und Beschattungen
 
-**Nachteinsätze:** In jedem der neun Häuser gibt es drei Nächte. Du schleichst hinein, erledigst deinen Auftrag und
+**Nachteinsätze:** In jedem der zehn Häuser gibt es drei Nächte. Du schleichst hinein, erledigst deinen Auftrag und
 kommst ungesehen wieder hinaus. Geduckt hört dich niemand, im Dunkeln sehen Wachen nur halb so weit, und ein Radio
 oder eine geworfene Münze lockt sie fort. Erkannt? Lauf um die Ecke und versteck dich.
 

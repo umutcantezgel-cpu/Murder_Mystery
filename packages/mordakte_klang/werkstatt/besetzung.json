@@ -334,7 +334,8 @@
   "sendeschluss": {"w_pfoertner": ["george", -3], "w_technik": ["anna", 0], "w_koechin": ["fantine", -2], "w_loescher": ["paul", -0.5]},
   "abendfrieden": {"w_wart": ["michael", -2], "w_igel": ["fantine", 0.5], "w_jung": ["charles", 3], "w_giesser": ["george", -1.5]},
   "siegel": {"w_waechter": ["michael", -3.5], "w_prof": ["george", -2], "w_koch": ["charles", -0.5], "w_reporterin": ["mary", 0]},
-  "zartbitter": {"w_balduin": ["paul", -2.5], "w_kutscher": ["charles", -1.5], "w_dame": ["mary", -2], "w_traum": ["mary", -2], "w_pack": ["fantine", -1]}
+  "zartbitter": {"w_balduin": ["paul", -2.5], "w_kutscher": ["charles", -1.5], "w_dame": ["mary", -2], "w_traum": ["mary", -2], "w_pack": ["fantine", -1]},
+  "maskenball": {"w_zorzi": ["george", -3.5], "w_nunzia": ["fantine", -1.5], "w_nunzia2": ["fantine", -1.5], "w_kind": ["azelma", 4], "w_traum": ["azelma", 4], "w_maurer": ["michael", -1]}
  },
  "ohrenzeuge": {"poldi": ["michael", -2, "nah"], "ida": ["vera", -1.5, "nah"]},
  "post": {
