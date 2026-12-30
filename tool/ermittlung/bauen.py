@@ -140,6 +140,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er das Falsche bekommt, und was er von sich erzählt
         if zeichen in '!?' and teil.typ == 'platz' and any(w == 'handgriff' and 'querschnitt' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er im falschen Zimmer steht, und was dasteht, wenn er im richtigen ist
+        if zeichen == '?' and teil.typ == 'schloss' and any(w == 'handgriff' and 'schluesselbund' in t for _, w, t in b.texte):
+            return teil  # was dasteht, wenn man das Schloss antippt
         if zeichen == '?' and teil.typ == 'leitung' and any(w == 'handgriff' and 'hausstrom' in t for _, w, t in b.texte):
             return teil  # was auf dem Zettel neben der Sicherung steht
         if zeichen == '!' and teil.typ == 'zeichen' and any(w == 'handgriff' and 'zeichensprache' in t for _, w, t in b.texte):
@@ -898,6 +900,22 @@ def handgriff(d, b, felder, kapitel):
                 x['look'] = aus
             szene.setdefault('plaetze', []).append(x)
             continue
+        if t.typ in ('anfang', 'ganz', 'schloss', 'schluessel') and szene['handgriff'] == 'schluesselbund':
+            # `+schloss ort=tor stoff=rost bart=1011 gang=schwer` mit `# ` und dem Schild, `? ` beim Antippen, darunter, was dasteht, wenn es offen ist.
+            # `+schluessel griff=ring stoff=rost bart=1011 lang=26` und darunter, was dasteht, wenn man ihn in die Hand nimmt.
+            if t.typ in ('schloss', 'schluessel'):
+                x = {k: (float(v) if '.' in v else int(v)) if k == 'lang' else (v == 'ja' if k == 'blank' else v) for k, v in t.werte.items()}
+                if t.typ == 'schloss':
+                    x['name'] = titel(t)
+                    if t.worte_text('?'):
+                        x['text'] = zusammen(d, t.worte_text('?'))
+                    x['auf'] = zusammen(d, zeilen)
+                else:
+                    x['text'] = zusammen(d, zeilen)
+                szene.setdefault({'schloss': 'schloesser'}.get(t.typ, t.typ), []).append(x)
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'frage', 'falsch', 'ganz', 'leitung') and szene['handgriff'] == 'hausstrom':
             # `+leitung geraet=laterne` mit `# ` und dem Schild, `? ` und dem Zettel, darunter, was dasteht, wenn die Sicherung draußen ist.
             if t.typ == 'leitung':
@@ -1607,6 +1625,17 @@ def handgriff(d, b, felder, kapitel):
         wer, wem = [p['wer'] for p in szene.get('leute', [])], [g['wem'] for g in szene.get('dinge', [])]
         if not 2 <= len(wer) <= 8 or not 2 <= len(wem) <= 8 or len(set(wer)) != len(wer) or set(wem) - set(wer) or len(set(wer) - set(wem)) > 1:
             raise Fehler(f'Zeile {b.nr}: `verteilen` braucht zwei bis acht `+person` und `+ding`; jedes gehört einer davon, und höchstens eine geht leer aus')
+    if szene['handgriff'] == 'schluesselbund':
+        def geht(k, s):
+            a, b_ = k.get('stiel', 'voll'), s.get('stiel', 'voll')
+            if 'flach' in (a, b_):
+                return a == b_ and k['bart'] == s['bart']
+            return a == b_ and len(k['bart']) == len(s['bart']) and k['bart'].endswith('1') and all(x == '0' for x, y in zip(k['bart'], s['bart']) if y == '0')
+        schl, bund = szene.get('schloesser', ()), szene.get('schluessel', ())
+        if not (1 <= len(schl) <= 4 and len(schl) <= len(bund) <= 9) or any(not re.fullmatch('[01]{1,4}', x.get('bart', '')) for x in (*schl, *bund)):
+            raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
+        if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
+            raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
     if szene['handgriff'] == 'hausstrom':
         dart = (WURZEL / 'lib/handgriffe/hausstrom_spiel.dart').read_text(encoding='utf-8')
         kennt, w = set(re.findall(r"^  (\w+)\('\w*'\)[,;]", dart, re.M)), [x['geraet'] for x in szene.get('leitungen', ())]

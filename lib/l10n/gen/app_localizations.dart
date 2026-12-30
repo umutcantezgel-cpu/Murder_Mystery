@@ -36495,6 +36495,72 @@ abstract class L {
   /// **'Neuer Hut'**
   String get hut_nochmal;
 
+  /// Auftrag am Schlüsselbund
+  ///
+  /// In de, this message translates to:
+  /// **'Finde zu jedem Schloss den richtigen Schlüssel.'**
+  String get handgriff_schluesselbund_auftrag;
+
+  /// Erste Hilfe: Bart am Bund mit den Rillen auf dem Schlossblech vergleichen
+  ///
+  /// In de, this message translates to:
+  /// **'Die Ringe im Blech zeigen, wo der Bart Lücken braucht.'**
+  String get handgriff_schluesselbund_hilfe;
+
+  /// Ein Schlüssel steckt, jetzt mit dem Finger im Kreis drehen
+  ///
+  /// In de, this message translates to:
+  /// **'Er geht hinein. Jetzt dreh ihn rechts herum.'**
+  String get handgriff_schluesselbund_drehen;
+
+  /// Der Schlüssel wird in die falsche Richtung gedreht
+  ///
+  /// In de, this message translates to:
+  /// **'Andersherum. Rechts herum geht es auf.'**
+  String get handgriff_schluesselbund_andersherum;
+
+  /// Der Schlüssel geht nicht hinein, sein Bart ist zu breit
+  ///
+  /// In de, this message translates to:
+  /// **'Der Bart ist zu breit für dieses Loch.'**
+  String get handgriff_schluesselbund_dick;
+
+  /// Der Schlüssel ist zu klein für das Schloss
+  ///
+  /// In de, this message translates to:
+  /// **'Der dreht leer durch. Sein Bart ist zu schmal.'**
+  String get handgriff_schluesselbund_duenn;
+
+  /// Voller Schlüssel in einem Schloss für hohle Schlüssel
+  ///
+  /// In de, this message translates to:
+  /// **'Im Loch steht ein Stift. Hier muss ein hohler hinein.'**
+  String get handgriff_schluesselbund_stift;
+
+  /// Schlüssel mit Bart in einem Schloss für flache Schlüssel
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist nur ein Schlitz. Hier muss ein flacher hinein.'**
+  String get handgriff_schluesselbund_schlitz;
+
+  /// Flacher Schlüssel in einem alten Schloss
+  ///
+  /// In de, this message translates to:
+  /// **'Ein flacher Schlüssel und ein rundes Loch. Nein.'**
+  String get handgriff_schluesselbund_rund;
+
+  /// Der Bart stößt im Schloss an einen Ring
+  ///
+  /// In de, this message translates to:
+  /// **'Er klemmt. Vergleich den Bart mit den Ringen im Blech.'**
+  String get handgriff_schluesselbund_klemmt;
+
+  /// Flacher Schlüssel, der nicht passt: Die eingeschlagenen Punkte stimmen nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Er klemmt. Die Punkte auf dem Griff sind andere.'**
+  String get handgriff_schluesselbund_punkte;
+
   /// Auftrag am Sicherungskasten eines Hauses
   ///
   /// In de, this message translates to:

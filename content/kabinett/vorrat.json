@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "schluesselbund": {
+   "name": [
+    "Der schwere Bund",
+    "The heavy bunch"
+   ],
+   "text": [
+    "Zu viele Schlüssel, zu wenige Schlösser. Vergleich den Bart mit den Ringen im Blech, steck ihn hinein und dreh.",
+    "Too many keys, too few locks. Compare the bit with the rings in the plate, push it in and turn."
+   ],
+   "was": "schluesselbund",
+   "farbe": "5E4A3A"
+  },
   "hausstrom": {
    "name": [
     "Wo geht das Licht aus?",
@@ -10783,6 +10795,212 @@
     [
      "Sonntag",
      "Sunday"
+    ]
+   ]
+  },
+  "schluesselbund": {
+   "titel": [
+    [
+     "Einer passt",
+     "One of them fits"
+    ],
+    [
+     "Bitte nicht rütteln",
+     "Please don’t rattle"
+    ],
+    [
+     "Der Hausherr ist verreist",
+     "The master is away"
+    ],
+    [
+     "Klimpern im Dunkeln",
+     "Jingling in the dark"
+    ],
+    [
+     "Mehr Schlüssel als Türen",
+     "More keys than doors"
+    ]
+   ],
+   "auftrag": [
+    "Welcher Schlüssel passt wo?",
+    "Which key fits where?"
+   ],
+   "hilfen": [
+    [
+     "Wo im Blech ein Ring ist, braucht der Bart eine Lücke.",
+     "Where there is a ring in the plate, the bit needs a gap."
+    ],
+    [
+     "Steht im Loch ein Stift, muss der Schlüssel hohl sein.",
+     "If there’s a pin in the hole, the key has to be hollow."
+    ],
+    [
+     "Bei flachen Schlüsseln zählen die Punkte auf dem Griff.",
+     "With flat keys it’s the dots on the handle that count."
+    ]
+   ],
+   "orte": [
+    [
+     "tor",
+     [
+      "Tor",
+      "Gate"
+     ],
+     [
+      "Das Tor ächzt wie jemand, der aufstehen soll.",
+      "The gate groans like somebody told to get up."
+     ]
+    ],
+    [
+     "tuer",
+     [
+      "Turmtür",
+      "Tower door"
+     ],
+     [
+      "Dahinter ist eine Treppe. Natürlich ist dahinter eine Treppe.",
+      "Behind it is a staircase. Of course there is a staircase."
+     ]
+    ],
+    [
+     "vitrine",
+     [
+      "Vitrine",
+      "Display case"
+     ],
+     [
+      "Ein Klick, so leise wie ein Kompliment.",
+      "A click as quiet as a compliment."
+     ]
+    ],
+    [
+     "kasten",
+     [
+      "Blechkasten",
+      "Tin box"
+     ],
+     [
+      "Darin liegt der Schlüssel für einen anderen Blechkasten.",
+      "Inside is the key to another tin box."
+     ]
+    ],
+    [
+     "truhe",
+     [
+      "Truhe",
+      "Chest"
+     ],
+     [
+      "Voller Wintermützen. Jemand hat sie sehr vermisst.",
+      "Full of winter hats. Somebody has missed them badly."
+     ]
+    ],
+    [
+     "schrank",
+     [
+      "Bauernschrank",
+      "Farm cupboard"
+     ],
+     [
+      "Es riecht nach Lavendel und nach Sonntag.",
+      "It smells of lavender and of Sundays."
+     ]
+    ],
+    [
+     "tagebuch",
+     [
+      "Tagebuch",
+      "Diary"
+     ],
+     [
+      "Auf der ersten Seite steht: „Ich wusste es.“",
+      "The first page says: “I knew it.”"
+     ]
+    ],
+    [
+     "garten",
+     [
+      "Gartentor",
+      "Garden gate"
+     ],
+     [
+      "Dahinter wartet ein Zwerg. Er ist aus Ton und trotzdem ungeduldig.",
+      "A gnome is waiting behind it. It’s made of clay and impatient all the same."
+     ]
+    ]
+   ],
+   "schluessel": [
+    [
+     "Schwerer, als er aussieht.",
+     "Heavier than it looks."
+    ],
+    [
+     "Er riecht nach Hosentasche.",
+     "It smells of trouser pocket."
+    ],
+    [
+     "Daran hing einmal ein Schild. Schade.",
+     "There used to be a tag on this. Pity."
+    ],
+    [
+     "Den hat jemand verbogen und wieder gerade gebogen.",
+     "Somebody bent this and bent it back."
+    ],
+    [
+     "Kalt wie ein Montag.",
+     "Cold as a Monday."
+    ],
+    [
+     "Der wurde oft gesucht. Das merkt man ihm an.",
+     "This one has been looked for a lot. You can tell."
+    ],
+    [
+     "Ein Schlüssel mit Haltung.",
+     "A key with good posture."
+    ],
+    [
+     "Darauf steht: „Nicht dieser.“",
+     "It says: “Not this one.”"
+    ],
+    [
+     "Den nimmt man gern in die Hand.",
+     "This one sits nicely in your hand."
+    ],
+    [
+     "Er klemmt schon beim Anschauen.",
+     "It gets stuck just by being looked at."
+    ],
+    [
+     "Unter dem Griff klebt ein Rest Kuchen.",
+     "There’s a bit of cake stuck under the handle."
+    ],
+    [
+     "Vielleicht ist er auch nur zur Zierde da.",
+     "Maybe it’s only here to look pretty."
+    ]
+   ],
+   "ganz": [
+    [
+     "Der Rest klimpert beleidigt.",
+     "The others jingle, offended."
+    ],
+    [
+     "Alles offen. Jetzt nur noch hineingehen.",
+     "Everything is open. Now all you have to do is walk in."
+    ]
+   ],
+   "ende": [
+    [
+     "Du hängst den Bund zurück. Er ist kein bisschen leichter geworden.",
+     "You hang the bunch back up. It hasn’t got any lighter."
+    ],
+    [
+     "Irgendwo gibt es noch die Türen zu den anderen Schlüsseln. Irgendwann.",
+     "Somewhere there are doors for the other keys. Some day."
+    ],
+    [
+     "Du schließt alles wieder ab. Ordnung muss sein.",
+     "You lock everything up again. There must be order."
     ]
    ]
   },

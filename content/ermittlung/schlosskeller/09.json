@@ -1274,11 +1274,9 @@
   },
   {
    "id": "r_schluessel",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Neun Schlüssel, vier Schlösser",
-   "text": [
-    "Fünf der Schlüssel passen zu Schränken, die es nicht mehr gibt. Vier brauchst du. Welcher gehört wohin?"
-   ],
+   "text": [],
    "hilfen": [
     "Was glänzt, gehört zu etwas, das Herr Schneider gern hat.",
     "Das Tor ist das älteste Schloss. Der Kasten ist das neueste.",
@@ -1287,18 +1285,121 @@
    "geloest": [
     "Der flache dreht sich ganz leicht. Er wurde vor drei Tagen zuletzt benutzt."
    ],
-   "links": [
-    "Lang wie eine Hand, schwer, mit Rost",
-    "Mittelgroß, der Bart ist blank vom vielen Drehen",
-    "Zierlich, aus Messing, frisch poliert",
-    "Flach und grau, wie von einem Briefkasten"
-   ],
-   "rechts": [
-    "Das alte Außentor",
-    "Die Hoftür im Turm, jeden Tag benutzt",
-    "Die Vitrine",
-    "Der graue Schlüsselkasten"
-   ]
+   "szene": {
+    "titel": "Neun Schlüssel, vier Schlösser",
+    "auftrag": "Du gehst einmal durch die Burg. Welcher gehört wohin?",
+    "handgriff": "schluesselbund",
+    "schloesser": [
+     {
+      "ort": "tor",
+      "stoff": "rost",
+      "bart": "1011",
+      "gang": "schwer",
+      "name": "Außentor",
+      "text": "Das alte Außentor",
+      "auf": "Das Tor ächzt wie jemand, der vom Sofa aufstehen soll."
+     },
+     {
+      "ort": "tuer",
+      "stoff": "eisen",
+      "bart": "1101",
+      "name": "Hoftür",
+      "text": "Die Hoftür im Turm, jeden Tag benutzt",
+      "auf": "Wie Butter. Hier geht jeden Tag jemand hinaus."
+     },
+     {
+      "ort": "vitrine",
+      "stoff": "messing",
+      "stiel": "hohl",
+      "bart": "101",
+      "name": "Vitrine",
+      "text": "Die Vitrine",
+      "auf": "Ein Klick, so leise wie ein Kompliment."
+     },
+     {
+      "ort": "kasten",
+      "stoff": "grau",
+      "stiel": "flach",
+      "bart": "101",
+      "gang": "leise",
+      "name": "Schlüsselkasten",
+      "text": "Der graue Schlüsselkasten",
+      "auf": "Klack. Das ging fast zu leicht."
+     }
+    ],
+    "schluessel": [
+     {
+      "griff": "brezel",
+      "stoff": "kupfer",
+      "stiel": "hohl",
+      "bart": "111",
+      "lang": 17,
+      "text": "Der Griff ist eine Brezel. Das Schloss dazu hat vermutlich jemand gegessen."
+     },
+     {
+      "griff": "herz",
+      "stoff": "eisen",
+      "bart": "0111",
+      "lang": 22,
+      "text": "Der war für den Taubenschlag. Die Tauben sind noch da, die Tür nicht."
+     },
+     {
+      "griff": "scheibe",
+      "stoff": "grau",
+      "stiel": "flach",
+      "bart": "101",
+      "lang": 10,
+      "text": "Flach und grau, wie von einem Briefkasten"
+     },
+     {
+      "griff": "ring",
+      "stoff": "rost",
+      "bart": "1011",
+      "lang": 26,
+      "text": "Lang wie eine Hand, schwer, mit Rost"
+     },
+     {
+      "griff": "raute",
+      "stoff": "messing",
+      "bart": "101",
+      "lang": 16,
+      "text": "Der gehört zu einem Schrank, den es nur noch als Brennholz gab."
+     },
+     {
+      "griff": "oval",
+      "stoff": "eisen",
+      "bart": "1101",
+      "lang": 20,
+      "blank": true,
+      "text": "Mittelgroß, der Bart ist blank vom vielen Drehen"
+     },
+     {
+      "griff": "oval",
+      "stoff": "grau",
+      "stiel": "flach",
+      "bart": "110",
+      "lang": 12,
+      "text": "Vom Spind eines Ritters, der nur in den Sommerferien Ritter war."
+     },
+     {
+      "griff": "krone",
+      "stoff": "rost",
+      "bart": "1111",
+      "lang": 23,
+      "text": "Darauf steht „Kohlenkeller“. Den gibt es nicht mehr, die Kohlen auch nicht."
+     },
+     {
+      "griff": "klee",
+      "stoff": "messing",
+      "stiel": "hohl",
+      "bart": "101",
+      "lang": 14,
+      "text": "Zierlich, aus Messing, frisch poliert"
+     }
+    ],
+    "ganz": "Vier von neun. Die anderen fünf klimpern beleidigt."
+   },
+   "funde": {}
   },
   {
    "id": "r_frage",
