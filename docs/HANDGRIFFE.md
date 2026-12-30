@@ -472,7 +472,7 @@ man sie zurück. Ein Blatt außer Sicht nimmt man mit einem Antippen wieder auf.
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id` | wie oben |
 | `name` | wie das Tier heißt |
-| `tier` | `schwein`: Trüffel im Kesselhaus statt der Schildkröte im Gras (`bild/ferkel.dart`). Man legt schiefe Pralinen, `s` sind Kohlen, `n` ist Glut, `b` sind Bretter, `e` ist eine Schüssel Kartoffeln, `Z` ein Kissen |
+| `tier` | `schwein`: Trüffel im Kesselhaus statt der Schildkröte im Gras (`bild/ferkel.dart`). Man legt schiefe Pralinen, `s` sind Kohlen, `n` ist Glut, `b` sind Bretter, `e` ist eine Schüssel Kartoffeln, `Z` ein Kissen. `pfau`: ein Pfau im nächtlichen Hof (`bild/pfauenhof.dart`), er folgt Krapfenstücken, `s` sind Kübel mit Orangenbäumchen, `n` Dornen, `b` Bänke, `w` Wasser, `e` ist eine Taube, vor der er ein Rad schlägt, `Z` ein Spiegel |
 | `blaetter` | so viele Blätter hat man, mindestens zwei mehr als der kürzeste Weg |
 | `feld` | Zeilen, höchstens 9 breit und 12 hoch: `A` Start, `Z` Ziel, `.` Gras, `n` Brennnesseln, `s` Stein, `b` Beet, `w` Wasser, `e` Erdbeeren |
 

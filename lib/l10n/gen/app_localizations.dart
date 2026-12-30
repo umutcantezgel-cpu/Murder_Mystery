@@ -16892,19 +16892,19 @@ abstract class L {
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Tippe auf eine Stelle und leg eine schiefe Praline hin. {name} schaut nur geradeaus.} other{Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.}}'**
+  /// **'{tier, select, schwein{Tippe auf eine Stelle und leg eine schiefe Praline hin. {name} schaut nur geradeaus.} pfau{Tippe auf eine Stelle und leg ein Stück Krapfen hin. {name} schaut nur geradeaus.} other{Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.}}'**
   String handgriff_locken_hilfe(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Das sieht {name} von dort nicht. Tippe die Praline an, dann nimmst du sie wieder.} other{Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.}}'**
+  /// **'{tier, select, schwein{Das sieht {name} von dort nicht. Tippe die Praline an, dann nimmst du sie wieder.} pfau{Das sieht {name} von dort nicht. Tippe das Stück an, dann nimmst du es wieder.} other{Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.}}'**
   String handgriff_locken_blind(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Kartoffeln! {name} hat alles andere vergessen. Du trägst es zurück. Es ist schwerer, als es aussieht.} other{Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.}}'**
+  /// **'{tier, select, schwein{Kartoffeln! {name} hat alles andere vergessen. Du trägst es zurück. Es ist schwerer, als es aussieht.} pfau{Eine Taube! {name} schlägt ein Rad und hat alles andere vergessen. Du trägst ihn zurück. Er lässt es gnädig geschehen.} other{Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.}}'**
   String handgriff_locken_beere(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
@@ -16922,7 +16922,7 @@ abstract class L {
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Das sieht es. Und Kartoffeln sieht {name} von dort keine.} other{Das sieht er. Und Erdbeeren sieht {name} von dort keine.}}'**
+  /// **'{tier, select, schwein{Das sieht es. Und Kartoffeln sieht {name} von dort keine.} pfau{Das sieht er. Und Tauben sieht {name} von dort keine.} other{Das sieht er. Und Erdbeeren sieht {name} von dort keine.}}'**
   String handgriff_locken_tipp(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
@@ -16934,13 +16934,13 @@ abstract class L {
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{{n} Pralinen} other{{n} Blätter}}'**
+  /// **'{tier, select, schwein{{n} Pralinen} pfau{{n} Stück Krapfen} other{{n} Blätter}}'**
   String handgriff_locken_rest(String tier, int n);
 
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Reihe {reihe}, Feld {feld}: Hier sieht es eine Praline.} other{Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.}}'**
+  /// **'{tier, select, schwein{Reihe {reihe}, Feld {feld}: Hier sieht es eine Praline.} pfau{Reihe {reihe}, Feld {feld}: Hier sieht er ein Stück Krapfen.} other{Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.}}'**
   String handgriff_locken_feld(String tier, int reihe, int feld);
 
   /// Handgriff Lampen (Grubenlampen im Stollen)
