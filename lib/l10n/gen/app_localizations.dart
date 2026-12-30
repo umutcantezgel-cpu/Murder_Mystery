@@ -16892,19 +16892,19 @@ abstract class L {
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Tippe auf eine Stelle und leg eine schiefe Praline hin. {name} schaut nur geradeaus.} other{Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.}}'**
+  /// **'{tier, select, schwein{Tippe auf eine Stelle und leg eine schiefe Praline hin. {name} schaut nur geradeaus.} pfau{Tippe auf eine Stelle und leg ein Stück Krapfen hin. {name} schaut nur geradeaus.} other{Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.}}'**
   String handgriff_locken_hilfe(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Das sieht {name} von dort nicht. Tippe die Praline an, dann nimmst du sie wieder.} other{Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.}}'**
+  /// **'{tier, select, schwein{Das sieht {name} von dort nicht. Tippe die Praline an, dann nimmst du sie wieder.} pfau{Das sieht {name} von dort nicht. Tippe das Stück an, dann nimmst du es wieder.} other{Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.}}'**
   String handgriff_locken_blind(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Kartoffeln! {name} hat alles andere vergessen. Du trägst es zurück. Es ist schwerer, als es aussieht.} other{Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.}}'**
+  /// **'{tier, select, schwein{Kartoffeln! {name} hat alles andere vergessen. Du trägst es zurück. Es ist schwerer, als es aussieht.} pfau{Eine Taube! {name} schlägt ein Rad und hat alles andere vergessen. Du trägst ihn zurück. Er lässt es gnädig geschehen.} other{Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.}}'**
   String handgriff_locken_beere(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
@@ -16922,7 +16922,7 @@ abstract class L {
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Das sieht es. Und Kartoffeln sieht {name} von dort keine.} other{Das sieht er. Und Erdbeeren sieht {name} von dort keine.}}'**
+  /// **'{tier, select, schwein{Das sieht es. Und Kartoffeln sieht {name} von dort keine.} pfau{Das sieht er. Und Tauben sieht {name} von dort keine.} other{Das sieht er. Und Erdbeeren sieht {name} von dort keine.}}'**
   String handgriff_locken_tipp(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
@@ -16934,13 +16934,13 @@ abstract class L {
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{{n} Pralinen} other{{n} Blätter}}'**
+  /// **'{tier, select, schwein{{n} Pralinen} pfau{{n} Stück Krapfen} other{{n} Blätter}}'**
   String handgriff_locken_rest(String tier, int n);
 
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Reihe {reihe}, Feld {feld}: Hier sieht es eine Praline.} other{Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.}}'**
+  /// **'{tier, select, schwein{Reihe {reihe}, Feld {feld}: Hier sieht es eine Praline.} pfau{Reihe {reihe}, Feld {feld}: Hier sieht er ein Stück Krapfen.} other{Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.}}'**
   String handgriff_locken_feld(String tier, int reihe, int feld);
 
   /// Handgriff Lampen (Grubenlampen im Stollen)
@@ -28958,6 +28958,96 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Diese Hand war es.'**
   String get handgriff_zeitraffer_tipp;
+
+  /// Eine Gestalt in Maske ist angetippt, jetzt fehlt ihr Name
+  ///
+  /// In de, this message translates to:
+  /// **'Und wer ist das? Nimm eine Karte.'**
+  String get handgriff_statuen_wer;
+
+  /// Erster Tipp bei den Statuen
+  ///
+  /// In de, this message translates to:
+  /// **'Leuchte nicht auf sie, leuchte daneben. Im Dämmerlicht hält es gleich jemand nicht mehr aus.'**
+  String get handgriff_statuen_daneben;
+
+  /// Zweiter Tipp bei den Statuen, Gestalt und Karte leuchten
+  ///
+  /// In de, this message translates to:
+  /// **'Hier zappelt jemand. Diese Karte passt dazu.'**
+  String get handgriff_statuen_karte;
+
+  /// Am Sprachrohr gedrückt, bevor ein Wort gewählt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm zuerst ein Wort.'**
+  String get handgriff_zuruf_waehle;
+
+  /// Das Sprachrohr nur kurz angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Halten heißt Luft holen. Loslassen heißt rufen.'**
+  String get handgriff_zuruf_halten;
+
+  /// Zu früh losgelassen, der Ruf fällt ins Wasser
+  ///
+  /// In de, this message translates to:
+  /// **'Zu wenig Luft. Das hat höchstens eine Ente gehört.'**
+  String get handgriff_zuruf_leise;
+
+  /// Zu lange gewartet
+  ///
+  /// In de, this message translates to:
+  /// **'Länger kannst du die Luft nicht anhalten. Noch einmal.'**
+  String get handgriff_zuruf_luft;
+
+  /// Erster Tipp am Sprachrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Der Wind legt sich eine Weile. Achte darauf, welche Buchstaben ins Wasser fallen.'**
+  String get handgriff_zuruf_still;
+
+  /// Zweiter Tipp am Sprachrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Nur dieses Wort kommt trocken hinüber. Halten, dann loslassen.'**
+  String get handgriff_zuruf_trocken;
+
+  /// Auftrag beim Tanzenlernen, solange jemand vortanzt
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh zu, wohin die Füße gehen. Gleich bist du dran.'**
+  String get handgriff_tanz_zusehen;
+
+  /// Zu früh getreten oder mit dem falschen Fuß
+  ///
+  /// In de, this message translates to:
+  /// **'Hoppla. Warte auf den Ring.'**
+  String get handgriff_tanz_frueh;
+
+  /// Neben den goldenen Schuh getippt
+  ///
+  /// In de, this message translates to:
+  /// **'Tritt auf den goldenen Schuh.'**
+  String get handgriff_tanz_daneben;
+
+  /// Beim Verbeugen zu früh losgelassen
+  ///
+  /// In de, this message translates to:
+  /// **'Tiefer verbeugen. Bleib unten, bis der Kreis sich schließt.'**
+  String get handgriff_tanz_kurz;
+
+  /// Erster Tipp beim Tanzenlernen
+  ///
+  /// In de, this message translates to:
+  /// **'Die Spieluhr läuft jetzt langsamer. Beim nächsten Tipp wirst du geführt.'**
+  String get handgriff_tanz_langsam;
+
+  /// Zweiter Tipp beim Tanzenlernen
+  ///
+  /// In de, this message translates to:
+  /// **'Jemand nimmt dich an der Hand. Diese Figur geht von allein.'**
+  String get handgriff_tanz_gefuehrt;
 
   /// Auftrag an der Doppellupe
   ///

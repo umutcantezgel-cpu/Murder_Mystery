@@ -142,6 +142,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er im falschen Zimmer steht, und was dasteht, wenn er im richtigen ist
         if zeichen == '?' and teil.typ == 'schloss' and any(w == 'handgriff' and 'schluesselbund' in t for _, w, t in b.texte):
             return teil  # was dasteht, wenn man das Schloss antippt
+        if zeichen in '!?' and teil.typ == 'figur' and any(w == 'handgriff' and t.strip(' "') == 'tanz' for _, w, t in b.texte):
+            return teil  # was gesagt wird, wenn die Figur sitzt, und was, wenn man sie noch einmal tanzt
         if zeichen == '!' and teil.typ in ('echt', 'band') and any(w == 'handgriff' and 'gegenton' in t for _, w, t in b.texte):
             return teil  # was jemand ruft
         if zeichen == '!' and teil.typ == 'figur' and any(w == 'handgriff' and 'klappbuch' in t for _, w, t in b.texte):
@@ -387,6 +389,52 @@ def handgriff(d, b, felder, kapitel):
         if t.typ == 'paar' and szene['handgriff'] == 'wunderkerzen':
             # `+paar wenk mit=enzo`, darunter, was geschieht, wenn ihre Wunderkerze angeht
             szene.setdefault('paare', []).append({'a': t.id, 'b': t.werte['mit'], 'text': zusammen(d, zeilen) if zeilen else ''})
+            continue
+        if t.typ in ('figur', 'anfang') and szene['handgriff'] == 'tanz':
+            # `+figur bogen bahn=bogen schritte=r,l,r,-,h,v` mit `# ` Name, darunter, was vor dem Vortanzen gesagt wird, `! ` wenn sie sitzt, `? ` wenn man sie noch einmal tanzt
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+                continue
+            x = {'id': t.id, 'titel': titel(t), 'bahn': t.werte.get('bahn', 'gerade'), 'schritte': liste(t.werte['schritte']), 'text': zusammen(d, zeilen), 'gut': zusammen(d, t.worte_text('!')), 'nochmal': zusammen(d, t.worte_text('?'))}
+            if x['bahn'] not in ('gerade', 'bogen', 'kreis', 'acht') or set(x['schritte']) - set('rlhv-') or not {'r', 'l'} & set(x['schritte']) or len(x['schritte']) % 3:
+                raise Fehler(f'Zeile {t.nr}: bahn=gerade, bogen, kreis oder acht, und Schritte aus r, l, h, v und - (immer drei je Takt)')
+            fuesse = [z for z in x['schritte'] if z in 'rlh']
+            if any(a == b for a, b in zip(fuesse, fuesse[1:])):
+                raise Fehler(f'Zeile {t.nr}: zweimal hintereinander derselbe Fuß')
+            if not x['gut'] or not x['nochmal']:
+                raise Fehler(f'Zeile {t.nr}: Es fehlt, was gesagt wird, wenn die Figur sitzt (`! `) oder noch einmal getanzt wird (`? `)')
+            szene.setdefault('figuren', []).append(x)
+            continue
+        if t.typ in ('statue', 'anfang') and szene['handgriff'] == 'statuen':
+            # `+statue tazio art=wippt` mit `# ` Name, darunter, woran man diesen Menschen sonst erkennt (nur wer zappelt, steht auf einer Karte),
+            # `> ` was er sagt, wenn man ihn erkennt, `! ` was er sagt, wenn man ihn für jemand anderen hält
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+                continue
+            art = t.werte.get('art', 'still')
+            if art not in ('still', 'wippt', 'niest', 'kichert', 'knistert', 'kratzt', 'nickt', 'schwankt', 'schielt'):
+                raise Fehler(f'Zeile {t.nr}: art={art} gibt es nicht')
+            x = {'id': t.id, 'art': art, 'name': titel(t), 'merkmal': zusammen(d, zeilen) if zeilen else '', 'gut': zusammen(d, t.worte_text('>')) if t.worte_text('>') else '', 'irrtum': zusammen(d, t.worte_text('!'))}
+            if (art == 'still') == bool(x['merkmal'] and x['gut']):
+                raise Fehler(f'Zeile {t.nr}: Wer zappelt, braucht ein Merkmal für die Karte und mit `> `, was er sagt, wenn man ihn erkennt. Wer stillsteht, braucht beides nicht')
+            szene.setdefault('statuen', []).append(x)
+            continue
+        if t.typ in ('ruf', 'anfang', 'verweht') and szene['handgriff'] == 'zuruf':
+            # `+ruf was` mit `# ` was drüben ankommen soll, `> ` was sie antworten, wenn es ankommt, je Wort `++wort graf richtig=ja` mit dem Wort
+            # in Großbuchstaben und `! ` dem, was sie stattdessen verstehen. Über Wasser trägt nur, was kein E und kein I hat, in beiden Sprachen
+            if t.typ != 'ruf':
+                szene[t.typ] = zusammen(d, zeilen)
+                continue
+            x = {'id': t.id, 'frage': titel(t), 'antwort': zusammen(d, t.worte_text('>')), 'worte': [{'id': w.id, 'text': zusammen(d, w.worte_text('')), 'echo': zusammen(d, w.worte_text('!'))} | ({'richtig': True} if w.werte.get('richtig') == 'ja' else {}) for w in t.kinder]}
+            if not 2 <= len(x['worte']) <= 4 or sum('richtig' in w for w in x['worte']) != 1 or not x['antwort']:
+                raise Fehler(f'Zeile {t.nr}: `+ruf` braucht zwei bis vier `++wort`, genau eins davon mit richtig=ja, und mit `> ` die Antwort')
+            for w in x['worte']:
+                for s in (w['text'], d.en[w['text']]):
+                    if s != s.upper() or len(s) > 18 or bool(set(s) & set('EIÉÈÊÍ')) == ('richtig' in w):
+                        raise Fehler(f'Zeile {t.nr}: „{s}“: Großbuchstaben, höchstens 18, und nur das richtige Wort kommt ohne E und I aus')
+                if bool(w['echo']) == ('richtig' in w):
+                    raise Fehler(f'Zeile {t.nr}: „{w["text"]}“: Mit `! ` steht da, was sie verstehen, nur nicht beim richtigen')
+            szene.setdefault('rufe', []).append(x)
             continue
         if t.typ == 'zaehler' and szene['handgriff'] == 'takt':
             # `+zaehler tuer zahl=9`, darunter, was geschieht, wenn sie mitzählen, und mit `! `, wenn sie wieder herausfallen
@@ -673,7 +721,7 @@ def handgriff(d, b, felder, kapitel):
         if t.typ in ('anfang', 'klemmt', 'gefunden', 'ganz', 'fach') and szene['handgriff'] == 'buecherwand':
             # `+fach` mit `# Schild`, darin je Buch ein `++band` (das gesuchte `++band gesucht=0`) mit `# Titel` und darunter, was man denkt, wenn man es herauszieht
             if t.typ == 'fach':
-                szene.setdefault('faecher', []).append({'name': titel(t), 'baende': [{'titel': titel(u)} | ({'text': zusammen(d, z)} if (z := u.worte_text('')) else {}) | {k: int(v) for k, v in u.werte.items()} for u in t.kinder]})
+                szene.setdefault('faecher', []).append({'name': titel(t), 'baende': [{'titel': titel(u)} | ({'text': zusammen(d, z)} if (z := u.worte_text('')) else {}) | {k: v if k == 'bild' else int(v) for k, v in u.werte.items()} for u in t.kinder]})
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
@@ -2514,6 +2562,9 @@ def main():
                 return folge.index(name), i
         raise Fehler(f'{i}: Die Akte fehlt in reihenfolge.json')
     kapitel = sorted(da, key=rang)
+    # Eine Geschichte, die noch wächst: gebaut und geprüft, aber im Spiel unsichtbar, bis sie hier verschwindet.
+    wartet = set(json.loads((QUELLEN / 'wartet.json').read_text(encoding='utf-8')))
+    fertig = [k for k in kapitel if k.rsplit('_', 1)[0] not in wartet]
     bleibende, tafeln, uebersicht, schlecht = {}, {}, {}, 0
     gebaut = {}
     summe = 0
@@ -2573,11 +2624,11 @@ def main():
     # Spielwelt und gehören nicht hinein.
     raetsel = {
         k: [[r['id'], r['szene']['handgriff'] if r['art'] == 'handgriff' else r['art'], r['titel'], tafeln[k.rsplit('_', 1)[0]].get(r['titel'], r['titel'])] for r in gebaut[k].get('raetsel', []) if r['art'] != 'schleichen']
-        for k in kapitel
+        for k in fertig
     }
     schreibe(ZIEL / 'raetsel.json', '{\n' + ',\n'.join(f' {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in raetsel.items()) + '\n}\n')
-    schreibe(ZIEL / 'index.json', json.dumps({'kapitel': kapitel, 'uebersicht': uebersicht, 'bleibende': bleibende, 'folgen': folgen(gebaut), 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n')
-    print(f'{len(kapitel)} Kapitel, etwa {summe / 60:.1f} Stunden')
+    schreibe(ZIEL / 'index.json', json.dumps({'kapitel': fertig, 'uebersicht': {k: uebersicht[k] for k in fertig}, 'bleibende': {f: k for f, k in bleibende.items() if k in fertig}, 'folgen': folgen({k: gebaut[k] for k in fertig}), **({'wartet': {f: k for f, k in bleibende.items() if k not in fertig}} if len(fertig) < len(kapitel) else {}), 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n')
+    print(f'{len(kapitel)} Kapitel, etwa {summe / 60:.1f} Stunden' + (f', davon {len(kapitel) - len(fertig)} noch unsichtbar (wartet.json)' if len(fertig) < len(kapitel) else ''))
     for z in ABWEICHEND:
         print(f'{z} passt nicht zum Drehbuch: dort ändern, dann python3 tool/ermittlung/bauen.py')
     sys.exit(1 if ABWEICHEND or schlecht and not PRUEFEN else 0)

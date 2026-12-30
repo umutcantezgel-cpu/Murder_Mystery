@@ -1,0 +1,1435 @@
+{
+ "haus": {
+  "titel": "Post für den Löwen",
+  "text": "In einem Palazzo steht ein steinerner Löwe, dem das ganze Viertel Beschwerden ins Maul steckt. Hundert Jahre lang war er still. Jetzt antwortet er. Drei Nächte an einem Kanal in Venedig."
+ },
+ "einsaetze": [
+  {
+   "titel": "Der Löwe hat geantwortet",
+   "untertitel": "Finde heraus, wer einem steinernen Löwen das Maul leert",
+   "auftrag": [
+    "Signora Pasqua wäscht die Wäsche für das halbe Viertel. Neulich hat sie sich beim steinernen Löwen über ihren Nachbarn beschwert, der jeden Morgen falsch singt. Das macht man hier so. Man wirft einen Zettel ins Maul, und dann passiert nichts.",
+    "Diesmal hing am nächsten Tag eine Antwort zwischen den Zähnen: „Stell ihm ein Frühstück hin. Der Löwe.“ Seitdem frühstücken die beiden zusammen, und er singt nur noch mit vollem Mund. Pasqua möchte sich bedanken. Bring dem Löwen ihren Brief, und sieh nach, wer da eigentlich antwortet."
+   ],
+   "start": [
+    19.5,
+    27.5
+   ],
+   "ausgang": "auf_dem_steg",
+   "zeit": 240,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_zorzi",
+     "name": "Der Nachtwächter",
+     "look": {
+      "coat": "#3b4a63",
+      "skin": "#d9a680",
+      "hair": "#c9c4ba",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langer dunkelblauer Umhang, Wollschal, weiche Stiefel",
+      "feature": "Weißer Schnauzbart und ein großer Schlüsselbund"
+     },
+     "start": [
+      21.5,
+      14.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        21.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        11.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        13.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        11.5,
+        17.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        21.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        14.5,
+        23.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        22.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        23.5,
+        22.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        18.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_nunzia",
+     "name": "Die Köchin",
+     "look": {
+      "coat": "#8a5a3c",
+      "skin": "#e3b48f",
+      "hair": "#3a261a",
+      "hat": "kopftuch",
+      "headColor": "#e8dcc4",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Braunes Kleid mit weißer Schürze, hochgekrempelte Ärmel",
+      "feature": "Mehl bis zu den Ellbogen"
+     },
+     "start": [
+      5.5,
+      22.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west",
+     "wenn": "!gewarnt"
+    },
+    {
+     "id": "w_nunzia2",
+     "name": "Die Köchin, hellwach",
+     "look": {
+      "coat": "#8a5a3c",
+      "skin": "#e3b48f",
+      "hair": "#3a261a",
+      "hat": "kopftuch",
+      "headColor": "#e8dcc4",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Braunes Kleid mit weißer Schürze, hochgekrempelte Ärmel",
+      "feature": "Mehl bis zu den Ellbogen"
+     },
+     "start": [
+      5.5,
+      22.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        17.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        17.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        5.5,
+        22.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "brief",
+     "titel": "Wirf Pasquas Brief in das Löwenmaul",
+     "name": "Der steinerne Löwe",
+     "ort": "hallenbueste",
+     "art": "legen",
+     "was": "brief",
+     "text": "Der Brief rutscht hinein, und du wartest auf ein leises Plumps. Es kommt keines. Stattdessen rutscht und rutscht es, immer weiter nach Westen. Dieser Löwe hat einen sehr langen Hals. Hinter dem Ohr hat der Steinmetz etwas eingeritzt: „Gruß an den Bruder am Kamin.“"
+    },
+    {
+     "id": "bruder",
+     "titel": "Such den Bruder am Kamin",
+     "name": "Der Löwe am Kamin",
+     "ort": "speisekamin",
+     "art": "handgriff",
+     "nach": [
+      "brief"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Im zweiten Löwen",
+       "auftrag": "Unter seiner Tatze sitzt eine Klappe. Was liegt dahinter?",
+       "grund": "nische",
+       "funde": [
+        {
+         "id": "stapel",
+         "was": "buendel",
+         "x": 50,
+         "y": 78,
+         "name": "Drei Stapel Briefe",
+         "text": "Mit Schleifen gebunden und beschriftet: „Eilig“, „Nicht eilig“ und „Bloß traurig“.",
+         "gross": 1.4,
+         "dreh": 0
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tuch",
+         "x": 50,
+         "y": 76,
+         "lose": true,
+         "ueber": "stapel",
+         "gross": 1.6,
+         "farbe": "A8643C",
+         "text": "Ein Küchentuch. Jemand hat die Post zugedeckt, damit sie nicht friert."
+        },
+        {
+         "was": "kerze",
+         "x": 20,
+         "y": 78,
+         "dreh": 0,
+         "text": "Ein Kerzenrest, so kurz wie eine Gutenachtgeschichte."
+        },
+        {
+         "was": "kruemel",
+         "x": 80,
+         "y": 82
+        },
+        {
+         "was": "spinnwebe",
+         "x": 88,
+         "y": 14
+        }
+       ],
+       "grundfarbe": "8A7A6A"
+      },
+      {
+       "handgriff": "wenden",
+       "id": "mb1_post",
+       "grund": "stein",
+       "titel": "Eilig, nicht eilig, bloß traurig",
+       "auftrag": "Lies, was das Viertel dem Löwen schreibt.",
+       "karten": [
+        {
+         "farbe": "EFE4CC",
+         "tinte": "4A4A52",
+         "hand": -1,
+         "name": "Eilig",
+         "vorn": "Löwe!\nMein Nachbar\nsingt falsch.\nJeden Morgen.\nPasqua",
+         "hinten": "Er singt nicht\nfalsch. Er singt\nnur hungrig."
+        },
+        {
+         "farbe": "E6DCC8",
+         "tinte": "4A4A52",
+         "hand": -1,
+         "name": "Nicht eilig",
+         "vorn": "Die Tauben\ngrüßen mich nicht.\nSeit neun Jahren.\nEin Bäcker",
+         "hinten": "Die Tauben sagen,\ndu fängst ja auch\nnie an."
+        },
+        {
+         "farbe": "EFE4CC",
+         "tinte": "4A4A52",
+         "hand": -1,
+         "name": "Auch nicht eilig",
+         "vorn": "Meine Frau sagt,\nich schnarche.\nDas ist gelogen.\nEin Fischer",
+         "hinten": "Ich habe gehorcht.\nMan hört es bis\nzur Brücke. Es\nklingt zufrieden."
+        },
+        {
+         "farbe": "E9E2D4",
+         "tinte": "4A4A52",
+         "hand": -1,
+         "name": "Bloß traurig",
+         "vorn": "Löwe,\nich habe gar keine\nBeschwerde.\nIch wollte nur\nmal schreiben.",
+         "hinten": "Das ist die beste\nBeschwerde von\nallen. Schreib\nbald wieder.",
+         "dazu": "Ohne Namen. Die Schrift zittert ein wenig."
+        }
+       ]
+      }
+     ],
+     "was": "buendel",
+     "text": "Der Löwe hat jeden Zettel gelesen, sortiert und auf der Rückseite beantwortet. Er macht das alles mit Bleistift, und er drückt beim Schreiben sehr fest auf. Pasquas neuer Brief liegt obenauf. Er ist noch warm vom Kamin.",
+     "wahl": {
+      "frage": "Was legst du dem Löwen dazu?",
+      "optionen": [
+       {
+        "id": "mb_frage",
+        "text": "Einen Zettel: „Wer bist du?“",
+        "folge": "Du legst ihn auf den Stapel „Eilig“. Dann schiebst du ihn doch lieber zu „Nicht eilig“. Man will ja nicht drängen."
+       },
+       {
+        "id": "mb_krapfen",
+        "text": "Einen Krapfen von der Tafel",
+        "folge": "Du legst den dicksten auf den Stapel. Man weiß wenig über Löwen, aber Krapfen mögen sie bestimmt."
+       }
+      ]
+     }
+    },
+    {
+     "id": "noten",
+     "titel": "Such das Papier, auf dem der Löwe schreibt",
+     "name": "Der Schrank mit den Noten",
+     "ort": "notentruhe",
+     "art": "handgriff",
+     "nach": [
+      "bruder"
+     ],
+     "szenen": [
+      {
+       "handgriff": "dietrich",
+       "id": "mb1_noten",
+       "titel": "Der Notenschrank",
+       "auftrag": "Pasquas Antwort stand auf Notenpapier. Heb die Stifte an.",
+       "stifte": 3,
+       "schwer": "leicht",
+       "schloss": "messing"
+      },
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Lauter Menuette",
+       "auftrag": "Hier hat jemand Papier geholt. Und was noch?",
+       "grund": "regal",
+       "funde": [
+        {
+         "id": "stift",
+         "was": "stiftstummel",
+         "x": 64,
+         "y": 58,
+         "name": "Ein angebissener Bleistift",
+         "text": "Man sieht jeden einzelnen Zahn. Es sind sehr kleine Zähne.",
+         "gross": 1.3,
+         "dreh": 12
+        }
+       ],
+       "dinge": [
+        {
+         "was": "menuett",
+         "x": 64,
+         "y": 56,
+         "lose": true,
+         "ueber": "stift",
+         "gross": 1.3,
+         "text": "Ein Menuett. Der Schluss fehlt, und die anderen haben auch keinen mehr."
+        },
+        {
+         "was": "menuett",
+         "x": 26,
+         "y": 30,
+         "lose": true,
+         "dreh": -4
+        },
+        {
+         "was": "kartenrolle",
+         "x": 44,
+         "y": 30
+        },
+        {
+         "was": "stimmgabel",
+         "x": 78,
+         "y": 30,
+         "dreh": 0,
+         "text": "Eine Stimmgabel. Sie ist die Einzige im Haus, die immer recht hat."
+        },
+        {
+         "was": "buch",
+         "x": 24,
+         "y": 84
+        },
+        {
+         "was": "quaste",
+         "x": 86,
+         "y": 84,
+         "farbe": "B8863C"
+        },
+        {
+         "was": "spinnwebe",
+         "x": 90,
+         "y": 12
+        }
+       ],
+       "grundfarbe": "6A4A34"
+      }
+     ],
+     "was": "stiftstummel",
+     "text": "Von jedem Menuett fehlt die letzte Seite. Wer hier tanzen will, darf also nie mehr aufhören. Du hältst den Bleistift ins Licht. Entweder ist der Löwe sehr klein, oder er knabbert sehr vornehm."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "hofbrunnen",
+     "was": "knopf",
+     "name": "Ein Knopf im Brunnen",
+     "text": "Zwischen lauter Münzen liegt ein Knopf. Da hatte jemand kein Geld, aber einen Wunsch. Seitdem trägt er die Jacke offen.",
+     "farbe": "C9A24A"
+    },
+    {
+     "id": "f2",
+     "ort": "gangbueste",
+     "was": "puderdose",
+     "name": "Puder für eine Marmornase",
+     "text": "Die Büste im Spiegelgang ist frisch gepudert. Sie glänzte offenbar. In einem Gang mit vierzig Spiegeln fällt so etwas auf."
+    },
+    {
+     "id": "f3",
+     "ort": "ballbank",
+     "was": "tanzschuh",
+     "name": "Ein durchgetanzter Schuh",
+     "text": "Die Sohle hat ein Loch, so groß wie eine Orange. Das war kein guter Schuh, aber es muss ein sehr guter Abend gewesen sein."
+    }
+   ],
+   "verstecke": {
+    "hallenkiste": "Hinter den Sandsäcken",
+    "maskentruhe": "In der großen Truhe",
+    "tafel_2": "Unter der langen Tafel",
+    "orangenbaum_1": "Hinter dem Orangenbaum",
+    "orangenbaum_3": "Hinter dem Orangenbaum",
+    "mehlsaecke": "Hinter dem Mehlsack",
+    "musikpalme": "Hinter der Zimmerpalme"
+   },
+   "geraete": {
+    "pfau": {
+     "tun": "Dem Pfau einen guten Abend wünschen",
+     "weite": 12,
+     "klang": "unruh_kraechz"
+    }
+   },
+   "ende": {
+    "gut": "Pasqua liest die Rückseite zweimal. „Nur hungrig“, sagt sie und lacht. Dann legt sie den Bleistift neben ihren kleinen Finger und misst nach. „Löwen“, sagt sie langsam, „haben aber größere Zähne.“",
+    "gesehen": "Der Nachtwächter hat allen Bekannten von dir erzählt, und seine Bekannten sind größtenteils aus Stein. Pasqua legt den Bleistift neben ihren kleinen Finger und misst nach. „Löwen“, sagt sie langsam, „haben aber größere Zähne.“"
+   },
+   "id": "maskenball_1",
+   "nr": 1
+  },
+  {
+   "titel": "Sehr kleine Zähne",
+   "untertitel": "Finde heraus, wo ein Löwe schläft",
+   "auftrag": [
+    "Der Verwalter hat genug. Seit der Löwe antwortet, steht jeden Morgen das halbe Viertel in der Wasserhalle, und alle haben nasse Schuhe. Am Sonntag kommt der Maurer und macht das Maul zu.",
+    "Pasqua möchte dem Löwen vorher noch die Hand geben. Oder die Tatze. Also muss jemand herausfinden, wo er wohnt. Du weißt bisher nur, dass er Bleistifte kaut und nachts wach ist. Sieh zuerst nach, ob er dir geantwortet hat."
+   ],
+   "start": [
+    20.5,
+    27.5
+   ],
+   "ausgang": "auf_dem_steg",
+   "zeit": 330,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_zorzi",
+     "name": "Der Nachtwächter",
+     "look": {
+      "coat": "#3b4a63",
+      "skin": "#d9a680",
+      "hair": "#c9c4ba",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langer dunkelblauer Umhang, Wollschal, weiche Stiefel",
+      "feature": "Weißer Schnauzbart und ein großer Schlüsselbund"
+     },
+     "start": [
+      23.5,
+      22.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        18.5,
+        22.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        22.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        11.5,
+        15.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        11.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        18.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        28.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        11.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        21.5,
+        15.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        20.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_kind",
+     "name": "Jemand sehr Kleines",
+     "look": {
+      "coat": "#c98a3a",
+      "skin": "#e2b28c",
+      "hair": "#4a2f1f",
+      "hat": "bun",
+      "build": "child",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Gelbes Nachthemd bis zum Boden, darüber eine viel zu große Wolldecke",
+      "feature": "Zwei Zöpfe und ein Bleistift hinter dem Ohr"
+     },
+     "start": [
+      6.5,
+      21.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        6.5,
+        23.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        10.5,
+        22.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        10.5,
+        15.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        10.5,
+        22.5
+       ],
+       "pause": 1
+      }
+     ],
+     "tempo": 1.0
+    },
+    {
+     "id": "w_nunzia",
+     "name": "Die Köchin",
+     "look": {
+      "coat": "#8a5a3c",
+      "skin": "#e3b48f",
+      "hair": "#3a261a",
+      "hat": "kopftuch",
+      "headColor": "#e8dcc4",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Braunes Kleid mit weißer Schürze, hochgekrempelte Ärmel",
+      "feature": "Mehl bis zu den Ellbogen"
+     },
+     "start": [
+      5.5,
+      17.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        14.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        9.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        11.5
+       ],
+       "pause": 1
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.95
+    }
+   ],
+   "verschlossen": {
+    "halle_boot": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "mb2_boot",
+      "titel": "Das Bootshaus",
+      "auftrag": "Ein altes Vorhängeschloss. Es rostet seit Jahren im Takt der Wellen.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "eisen"
+     },
+     "text": "Verschlossen. Drinnen klopft Holz an Holz, ganz ruhig, wie ein Schläfer."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "antwort",
+     "titel": "Sieh nach, ob der Löwe geantwortet hat",
+     "name": "Der Löwe am Kamin",
+     "ort": "speisekamin",
+     "art": "ansehen",
+     "wenn": "mb_frage",
+     "was": "zettel",
+     "text": "Unter deiner Frage „Wer bist du?“ steht in dicken Buchstaben: „Der Löwe. Das steht doch immer unten.“ Rund um den Zettel ist alles voll Puderzucker, und mitten darin ist der Abdruck einer sehr kleinen Hand."
+    },
+    {
+     "id": "antwort2",
+     "titel": "Sieh nach, ob der Löwe geantwortet hat",
+     "name": "Der Löwe am Kamin",
+     "ort": "speisekamin",
+     "art": "ansehen",
+     "wenn": "!mb_frage",
+     "was": "zettel",
+     "text": "Der Krapfen ist fort. Dafür liegt da ein Zettel: „Danke. Ich habe ihn geteilt. Mit wem, sage ich nicht.“ Rund um den Zettel ist alles voll Puderzucker, und mitten darin ist der Abdruck einer sehr kleinen Hand."
+    },
+    {
+     "id": "zucker",
+     "titel": "Folge dem Zucker in die Zuckerküche",
+     "name": "Das Regal mit den Zuckerdosen",
+     "ort": "puderregal",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Ganz unten im Regal",
+       "auftrag": "Leuchte flach über den Boden. Wer stand hier?",
+       "grund": "fliesen",
+       "funde": [
+        {
+         "id": "spur",
+         "was": "pantoffelspur",
+         "x": 40,
+         "y": 56,
+         "name": "Zwei kleine Pantoffeln",
+         "text": "Sie standen auf den Zehenspitzen. Die Absätze fehlen nämlich.",
+         "sicht": "lampe",
+         "gross": 0.8,
+         "dreh": -8
+        },
+        {
+         "id": "leiter",
+         "was": "handabdruck",
+         "x": 72,
+         "y": 34,
+         "name": "Eine Hand am Regal",
+         "text": "Sie hat sich festgehalten, etwa in der Höhe deines Knies.",
+         "sicht": "lampe",
+         "gross": 0.7,
+         "dreh": 14
+        }
+       ],
+       "dinge": [
+        {
+         "was": "pulver",
+         "x": 58,
+         "y": 74,
+         "gross": 1.3,
+         "farbe": "F4F0E8",
+         "text": "Puderzucker. Er liegt hier wie frisch gefallener Schnee, nur unordentlicher."
+        },
+        {
+         "was": "blechdose",
+         "x": 20,
+         "y": 24,
+         "farbe": "C9B48A"
+        },
+        {
+         "was": "blechdose",
+         "x": 34,
+         "y": 22,
+         "farbe": "B8A078"
+        },
+        {
+         "was": "loeffel",
+         "x": 78,
+         "y": 72,
+         "dreh": 40
+        },
+        {
+         "was": "krapfen",
+         "x": 20,
+         "y": 80,
+         "text": "Ein Krapfen auf der Flucht."
+        },
+        {
+         "was": "kruemel",
+         "x": 50,
+         "y": 86
+        }
+       ],
+       "licht": "dunkel"
+      }
+     ],
+     "was": "pantoffelspur",
+     "text": "Der Löwe trägt Pantoffeln und kommt nicht an die oberen Dosen heran. Auf der untersten klebt ein Zettel der Köchin: „Vierzig Krapfen gestern. Heute neununddreißig. Ich zähle!“ Darunter steht in Bleistift: „Ich auch. Der Löwe.“"
+    },
+    {
+     "id": "block",
+     "titel": "Finde den Schreibplatz des Löwen",
+     "name": "Der Schminktisch",
+     "ort": "schminktisch",
+     "art": "handgriff",
+     "nach": [
+      "zucker"
+     ],
+     "szenen": [
+      {
+       "handgriff": "schraffur",
+       "id": "mb2_block",
+       "stift": "garnstift",
+       "titel": "Ein leeres Blatt",
+       "auftrag": "Der Löwe drückt fest auf. Reib über das nächste Blatt.",
+       "format": "quer",
+       "text": "Lieber Nonno,\nich schlafe schon.\nIn der Gondel\nist es warm.",
+       "gruss": "Dein Löwe",
+       "stellen": [
+        {
+         "id": "nonno",
+         "worte": "Lieber Nonno",
+         "name": "Nonno",
+         "text": "Das heißt Großvater. Ein Löwe mit Großvater also. Und draußen macht einer die Runde und redet mit jeder Statue."
+        },
+        {
+         "id": "gondel",
+         "worte": "In der Gondel",
+         "name": "Die Gondel",
+         "text": "Im Bootshaus liegen zwei. In einer davon schläft offenbar nicht nur das Verdeck."
+        }
+       ]
+      }
+     ],
+     "was": "zettel",
+     "text": "Vor dem großen Spiegel stehen zwei Schachteln übereinander, als Stuhl. Der Bleistift liegt parallel zur Tischkante. Wer so ordentlich ist, hat sonst wenig, was ihm gehört."
+    },
+    {
+     "id": "gondel",
+     "titel": "Sieh im Bootshaus nach",
+     "name": "Die zweite Gondel",
+     "ort": "gondel_2",
+     "art": "handgriff",
+     "nach": [
+      "block"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Die Höhle des Löwen",
+       "auftrag": "Eine Decke, ein Kissen, ein Kerzenrest. Und darunter?",
+       "grund": "dielen",
+       "funde": [
+        {
+         "id": "heft",
+         "was": "naehheft",
+         "x": 52,
+         "y": 54,
+         "name": "Ein Heft",
+         "text": "Selbst genäht, aus lauter letzten Seiten von Menuetten.",
+         "gross": 1.3,
+         "dreh": -5
+        }
+       ],
+       "dinge": [
+        {
+         "was": "decke",
+         "x": 52,
+         "y": 54,
+         "lose": true,
+         "ueber": "heft",
+         "gross": 1.7,
+         "farbe": "9A5A3A",
+         "text": "Sie ist noch warm. Der Löwe ist gerade unterwegs."
+        },
+        {
+         "was": "kissen",
+         "x": 22,
+         "y": 30,
+         "farbe": "C8B48A",
+         "lose": true
+        },
+        {
+         "was": "kerze",
+         "x": 82,
+         "y": 26,
+         "dreh": 0
+        },
+        {
+         "was": "stiftstummel",
+         "x": 78,
+         "y": 72,
+         "dreh": 30,
+         "text": "Noch ein Stummel. Dieser ist schon Nachtisch."
+        },
+        {
+         "was": "muschel",
+         "x": 24,
+         "y": 78,
+         "text": "Eine Muschel. Wer sie ans Ohr hält, hört das Meer. Das hört man hier auch ohne."
+        },
+        {
+         "was": "kruemel",
+         "x": 62,
+         "y": 84
+        }
+       ],
+       "rahmen": "kiste",
+       "grundfarbe": "3A3038"
+      }
+     ],
+     "was": "naehheft",
+     "text": "Auf der ersten Seite steht zwanzigmal „Beschwerde“, und jedes Mal ist ein anderer Fehler darin. Beim einundzwanzigsten Mal stimmt es. Jemand hat hier ganz allein lesen und schreiben gelernt, aus lauter Beschwerden. Vorn steht ein Name: „Tonina, neun Jahre“. Und auf der letzten Seite: „Heute hat wieder keiner gefragt, wie es dem Löwen geht. Macht nichts.“",
+     "wahl": {
+      "frage": "Was lässt du ihr da?",
+      "optionen": [
+       {
+        "id": "mb_gefragt",
+        "text": "Eine Frage: „Wie geht es dem Löwen?“",
+        "folge": "Du schreibst sie ganz unten auf die letzte Seite. Jetzt stimmt der Satz darüber nicht mehr."
+       },
+       {
+        "id": "mb_stift",
+        "text": "Deinen eigenen Bleistift",
+        "folge": "Er ist lang, spitz und nicht angebissen. Du legst ihn parallel zur Kante. Das wird sie zu schätzen wissen."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "hofbank",
+     "was": "feder",
+     "name": "Eine Feder auf der Steinbank",
+     "text": "Der Pfau hat sie verloren. Seitdem schaut er jeden Abend sehr lange in die andere Richtung, damit es keiner merkt.",
+     "farbe": "2F7F8F"
+    },
+    {
+     "id": "f2",
+     "ort": "federkorb",
+     "was": "motte",
+     "name": "Eine Motte im Federkorb",
+     "text": "Sie sitzt auf der prächtigsten Feder und rührt sich nicht. Man kann es ihr nicht verdenken. So gut war sie noch nie angezogen."
+    },
+    {
+     "id": "f3",
+     "ort": "stegpfahl_1",
+     "was": "brief",
+     "name": "Post für die Fische",
+     "text": "Am Pfahl hängt eine Schnur ins Wasser, und daran ein Brief: „Liebe Fische, gibt es bei euch auch jemanden, der nachts wach ist? Der Löwe.“ Er ist ganz aufgeweicht. Vielleicht wurde er gelesen."
+    }
+   ],
+   "verstecke": {
+    "hallenkiste": "Hinter den Sandsäcken",
+    "maskentruhe": "In der großen Truhe",
+    "tafel_2": "Unter der langen Tafel",
+    "orangenbaum_1": "Hinter dem Orangenbaum",
+    "orangenbaum_3": "Hinter dem Orangenbaum",
+    "mehlsaecke": "Hinter dem Mehlsack",
+    "gondel_1": "Unter dem Verdeck der Gondel"
+   },
+   "geraete": {
+    "pfau": {
+     "tun": "Dem Pfau einen guten Abend wünschen",
+     "weite": 12,
+     "klang": "unruh_kraechz"
+    }
+   },
+   "ende": {
+    "gut": "„Neun“, sagt Pasqua und muss sich auf den Wäschekorb setzen. „Und ich habe sie gefragt, ob mein Nachbar der Richtige ist.“ Dann steht sie wieder auf und holt Papier. Sehr viel Papier. „Wie geht es dem Löwen“, sagt sie. „Das hätte uns auch einmal einfallen können.“",
+    "gesehen": "Seit heute hängt in der Halle ein Schild: „Beschwerden über den Löwen bitte nicht an den Löwen.“ Pasqua sitzt auf dem Wäschekorb und schüttelt den Kopf. „Neun“, sagt sie. Dann holt sie Papier, sehr viel Papier. „Wie geht es dem Löwen. Das hätte uns auch einmal einfallen können.“"
+   },
+   "id": "maskenball_2",
+   "nr": 2
+  },
+  {
+   "titel": "Wie geht es dem Löwen?",
+   "untertitel": "Stell einundvierzig Briefe zu, bevor der Maurer aufwacht",
+   "auftrag": [
+    "Pasqua ist von Tür zu Tür gegangen. Jetzt steht ein Wäschekorb vor dir, darin liegen einundvierzig Briefe an den Löwen. In keinem steht eine Beschwerde. In allen steht dieselbe Frage.",
+    "Leider ist der Maurer schon da, einen Tag zu früh. Er hat das Maul zugestopft und sich daneben schlafen gelegt. Mach es wieder frei und wirf die Post ein. Dann leg dem Verwalter die Unterschriften des ganzen Viertels auf sein Pult in der Bibliothek. Und Tonina darf dich nicht sehen, sonst ist es keine Überraschung."
+   ],
+   "start": [
+    20.5,
+    27.5
+   ],
+   "ausgang": "auf_dem_steg",
+   "zeit": 410,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_zorzi",
+     "name": "Der Nachtwächter",
+     "look": {
+      "coat": "#3b4a63",
+      "skin": "#d9a680",
+      "hair": "#c9c4ba",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langer dunkelblauer Umhang, Wollschal, weiche Stiefel",
+      "feature": "Weißer Schnauzbart und ein großer Schlüsselbund"
+     },
+     "start": [
+      18.5,
+      10.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        11.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        11.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        14.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        13.5,
+        21.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        22.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        24.5,
+        22.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        18.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        21.5,
+        14.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        11.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        28.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_maurer",
+     "name": "Der Maurer",
+     "look": {
+      "coat": "#7c7468",
+      "skin": "#cf9a73",
+      "hair": "#2f241c",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Graue Arbeitsjacke, Lederschürze, schwere Schuhe",
+      "feature": "Ein Maßband um den Hals und Kalk in den Augenbrauen"
+     },
+     "start": [
+      18.5,
+      23.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west"
+    },
+    {
+     "id": "w_traum",
+     "name": "Tonina, beim Warten eingeschlafen",
+     "look": {
+      "coat": "#c98a3a",
+      "skin": "#e2b28c",
+      "hair": "#4a2f1f",
+      "hat": "bun",
+      "build": "child",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Gelbes Nachthemd bis zum Boden, darüber eine viel zu große Wolldecke",
+      "feature": "Zwei Zöpfe und ein Bleistift hinter dem Ohr"
+     },
+     "start": [
+      10.5,
+      15.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west",
+     "wenn": "mb_gefragt"
+    },
+    {
+     "id": "w_kind",
+     "name": "Tonina, hellwach",
+     "look": {
+      "coat": "#c98a3a",
+      "skin": "#e2b28c",
+      "hair": "#4a2f1f",
+      "hat": "bun",
+      "build": "child",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Gelbes Nachthemd bis zum Boden, darüber eine viel zu große Wolldecke",
+      "feature": "Zwei Zöpfe und ein Bleistift hinter dem Ohr"
+     },
+     "start": [
+      10.5,
+      15.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        10.5,
+        14.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        17.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        13.5,
+        22.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        17.5
+       ],
+       "pause": 1
+      }
+     ],
+     "wenn": "!mb_gefragt",
+     "tempo": 1.0
+    },
+    {
+     "id": "w_nunzia",
+     "name": "Die Köchin",
+     "look": {
+      "coat": "#8a5a3c",
+      "skin": "#e3b48f",
+      "hair": "#3a261a",
+      "hat": "kopftuch",
+      "headColor": "#e8dcc4",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Braunes Kleid mit weißer Schürze, hochgekrempelte Ärmel",
+      "feature": "Mehl bis zu den Ellbogen"
+     },
+     "start": [
+      5.5,
+      22.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        17.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        14.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        17.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        5.5,
+        22.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "biblio_tuer": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "mb3_buecher",
+      "titel": "Die Bibliothek",
+      "auftrag": "Ein Löwenkopf aus Messing hält das Schloss im Maul. Natürlich.",
+      "stifte": 5,
+      "schwer": "mittel",
+      "schloss": "messing"
+     },
+     "text": "Verschlossen. Der Löwe an der Tür schaut, als wüsste er Bescheid."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "pflock",
+     "titel": "Mach das Löwenmaul wieder frei",
+     "name": "Der steinerne Löwe",
+     "ort": "hallenbueste",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Im Hals des Löwen",
+       "auftrag": "Räum alles heraus. Ganz hinten steckt noch etwas.",
+       "grund": "nische",
+       "funde": [
+        {
+         "id": "alt",
+         "was": "kuvert",
+         "x": 56,
+         "y": 78,
+         "name": "Ein sehr alter Brief",
+         "text": "Er ist gelb und hart wie Zwieback. Er steckte schon lange hier, als das Stroh kam.",
+         "gross": 1.2,
+         "dreh": 0,
+         "farbe": "D8C08A"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "stroh",
+         "x": 56,
+         "y": 78,
+         "lose": true,
+         "ueber": "alt",
+         "gross": 1.9,
+         "text": "Eine Handvoll Stroh. Der Löwe sah damit aus wie eine Vogelscheuche."
+        },
+        {
+         "was": "scheit",
+         "x": 28,
+         "y": 78,
+         "lose": true,
+         "gross": 1.4,
+         "dreh": 0,
+         "text": "Der Pflock. Er ist aus Buche und sehr von sich überzeugt."
+        },
+        {
+         "was": "tuch",
+         "x": 78,
+         "y": 80,
+         "lose": true,
+         "gross": 1.3,
+         "farbe": "8A8478"
+        },
+        {
+         "was": "spinnwebe",
+         "x": 90,
+         "y": 14
+        }
+       ],
+       "licht": "dunkel",
+       "grundfarbe": "8E8778"
+      },
+      {
+       "handgriff": "wenden",
+       "id": "mb3_alt",
+       "grund": "stein",
+       "titel": "Der erste Brief",
+       "auftrag": "Dreißig Jahre hing er fest. Was steht darin?",
+       "karten": [
+        {
+         "farbe": "D8C08A",
+         "tinte": "4A4A52",
+         "hand": -1,
+         "name": "Zorzi",
+         "vorn": "Lieber Löwe,\nnachts ist es hier\nsehr still. Kennst\ndu jemanden, der\nredet? Zorzi",
+         "hinten": "Ja.\nMich.\nDein Löwe",
+         "dazu": "Die Tinte ist braun geworden. Er muss damals ein junger Mann gewesen sein."
+        }
+       ]
+      }
+     ],
+     "was": "kuvert",
+     "farbe": "D8C08A",
+     "text": "Die Vorderseite ist dreißig Jahre alt. Die Rückseite ist mit Bleistift geschrieben und keine drei Wochen. So hat es also angefangen: Der erste Brief, den Tonina beantwortet hat, war der von ihrem Großvater. Nur ist er wieder stecken geblieben, und Zorzi redet bis heute mit Statuen."
+    },
+    {
+     "id": "post",
+     "titel": "Schau am Kamin nach, ob die Post ankommt",
+     "name": "Der Löwe am Kamin",
+     "ort": "speisekamin",
+     "art": "ansehen",
+     "nach": [
+      "pflock"
+     ],
+     "was": "buendel",
+     "text": "Einundvierzig Briefe sind den langen Hals hinuntergerutscht, und kein einziger ist hängen geblieben. Der oberste ist vom Bäcker: „Wie geht es dir, Löwe? Die Tauben lassen auch grüßen.“ Du bindest eine Schleife darum. Ein viertes Schild braucht es noch. Du schreibst: „Schön“."
+    },
+    {
+     "id": "zorzi",
+     "titel": "Leg Zorzi seine Antwort in den Brotkorb",
+     "name": "Zorzis Brotkorb auf der Bank",
+     "ort": "hallenbank",
+     "art": "legen",
+     "nach": [
+      "pflock"
+     ],
+     "was": "kuvert",
+     "farbe": "D8C08A",
+     "text": "Im Korb liegen ein halbes Brot und ein halber Krapfen, sorgfältig eingewickelt. Mit wem der Löwe teilt, wäre damit auch geklärt. Du legst den alten Brief obenauf, mit der Rückseite nach oben."
+    },
+    {
+     "id": "pult",
+     "titel": "Leg die Unterschriften auf das Pult in der Bibliothek",
+     "name": "Das Stehpult",
+     "ort": "schreibpult_graf",
+     "art": "legen",
+     "was": "namensliste",
+     "text": "Einundvierzig Namen und drei Pfotenabdrücke. Oben hat Pasqua geschrieben: „Wir beschweren uns zum ersten Mal beim Verwalter statt beim Löwen. Der Löwe antwortet nämlich.“ Du legst eine Feder daneben. Unten ist noch Platz für einen Namen."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "harfe",
+     "was": "muenze",
+     "name": "Eine Münze zwischen den Saiten",
+     "text": "Darum klingt die tiefste Saite seit Jahren wie ein Löffel. Alle haben es für Kunst gehalten."
+    },
+    {
+     "id": "f2",
+     "ort": "ruderstaender",
+     "was": "strohhut",
+     "name": "Ein Strohhut mit Schleife",
+     "text": "Innen steht: „Gehört dem Wind. Bitte zurückwerfen.“ Der Wind hat ihn offenbar schon einige Male wiederbekommen."
+    },
+    {
+     "id": "f3",
+     "ort": "biblio_globus",
+     "was": "nadel",
+     "name": "Eine Nadel im Globus",
+     "text": "Sie steckt genau in Venedig. Daneben hat jemand ganz klein geschrieben: „Hier. Weiter war ich noch nie.“"
+    }
+   ],
+   "verstecke": {
+    "hallenkiste": "Hinter den Sandsäcken",
+    "maskentruhe": "In der großen Truhe",
+    "tafel_2": "Unter der langen Tafel",
+    "orangenbaum_1": "Hinter dem Orangenbaum",
+    "orangenbaum_3": "Hinter dem Orangenbaum",
+    "mehlsaecke": "Hinter dem Mehlsack",
+    "drehregal": "Hinter dem Regal auf Rollen",
+    "musikpalme": "Hinter der Zimmerpalme"
+   },
+   "geraete": {
+    "pfau": {
+     "tun": "Dem Pfau einen guten Abend wünschen",
+     "weite": 12,
+     "klang": "unruh_kraechz"
+    }
+   },
+   "ende": {
+    "gut": "Am Sonntag liest der Maurer die Liste, kratzt sich den Kalk aus den Augenbrauen und unterschreibt als Zweiundvierzigster. Das Maul bleibt offen. Am Abend hängt eine Antwort an alle darin: „Danke. Es geht ihm gut. Er ist neun.“ Und wer nachts am Palazzo vorbeifährt, hört dort jetzt zwei Stimmen auf der Runde.",
+    "gesehen": "Zorzi hat dich gesehen. Dann hat er gesehen, was in seinem Brotkorb lag, und hat sehr lange nichts gesagt. Das kommt bei ihm nie vor. Das Maul bleibt offen, und am Abend hängt eine Antwort an alle darin: „Danke. Es geht ihm gut. Er ist neun.“ Seitdem hört man nachts am Palazzo zwei Stimmen auf der Runde."
+   },
+   "id": "maskenball_3",
+   "nr": 3
+  }
+ ]
+}

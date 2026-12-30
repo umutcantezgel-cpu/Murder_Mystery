@@ -108,6 +108,93 @@ abstract final class Geraeuschecke {
     c.restore();
   }
 
+  /// Statt im Studio steht er in einem Salon: Tapete in [farbe] mit Ranken, eine Leiste aus Gold, zwei Wandleuchter.
+  static void salon(Canvas c, Eckenplan p, Color farbe) {
+    final s = Stift(c, 87), alles = Offset.zero & p.g, k = p.breite / 46, mitte = Offset(p.ecke.dx + p.breite / 2, p.ecke.dy + p.breite * 0.42);
+    c.drawRect(alles, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [ton(farbe, -0.42), ton(farbe, -0.16), ton(farbe, -0.4)], stops: const [0, 0.5, 1]).createShader(alles));
+    final hell = ton(farbe, 0.1).withValues(alpha: 0.55), b = 10.5 * k, h = 13 * k;
+    for (var y = -h * 0.2, j = 0; y < p.g.height + h; y += h / 2, j++) {
+      for (var x = j.isOdd ? b / 2 : 0.0; x < p.g.width + b; x += b) {
+        c
+          ..save()
+          ..translate(x, y)
+          ..scale(k);
+        for (final d in const [-1.0, 1.0]) {
+          s
+            ..linie(Path()..moveTo(0, 5)..cubicTo(d * 4.6, 3.4, d * 4.4, -1.6, d * 0.4, -4.6), hell, 0.3)
+            ..linie(Path()..moveTo(0, 2.4)..cubicTo(d * 2.4, 1.6, d * 2.4, -0.6, d * 1, -0.8), hell, 0.24);
+        }
+        s
+          ..koerper(Path()..moveTo(0, -4.4)..quadraticBezierTo(1.5, -2, 0, 0.6)..quadraticBezierTo(-1.5, -2, 0, -4.4)..close(), hell, h: 0)
+          ..kreis(const Offset(0, 2.2), 0.6, hell);
+        c.restore();
+      }
+    }
+    final leiste = p.tisch - 7.4 * k;
+    s
+      ..koerper(Path()..addRect(Rect.fromLTRB(-1, leiste, p.g.width + 1, p.g.height + 1)), ton(farbe, -0.26), h: 0)
+      ..koerper(Path()..addRect(Rect.fromLTRB(-1, leiste, p.g.width + 1, leiste + 0.9 * k)), const Color(0xFFC79A3E), h: 0.3, glanz: 0.5);
+    c.drawRect(alles, Paint()..color = const Color(0x66100A10));
+    final links = p.hoch ? 0.0 : p.buehne.left, rechts = p.hoch ? p.g.width : p.buehne.right;
+    for (final x in [links + 5.4 * k, rechts - 5.4 * k]) {
+      _leuchter(c, Offset(x, p.ecke.dy + 13 * k), k);
+    }
+    c
+      ..save()
+      ..translate(mitte.dx, mitte.dy)
+      ..scale(1, 1.15);
+    s
+      ..hauch(Offset.zero, p.breite * 0.78, const Color(0x5CFFD9A0))
+      ..hauch(Offset.zero, p.breite * 0.42, const Color(0x38FFECC8));
+    c.restore();
+  }
+
+  static void _leuchter(Canvas c, Offset o, double k) {
+    final s = Stift(c, 12);
+    c
+      ..save()
+      ..translate(o.dx, o.dy)
+      ..scale(k);
+    const gold = Color(0xFFD2A64A);
+    s
+      ..hauch(const Offset(0, -4), 11, const Color(0x59FFC46A))
+      ..koerper(eckPfad(const Offset(0, 5), 2.6, 5.4, 1.3), gold, h: 0.5, glanz: 0.6);
+    for (final d in const [-1.0, 1.0]) {
+      s
+        ..strang(Path()..moveTo(0, 5.4)..cubicTo(d * 1.4, 8, d * 3.6, 6.4, d * 3.2, 2.4), gold, 0.6, h: 0.3)
+        ..koerper(eckPfad(Offset(d * 3.2, 2.2), 2.4, 0.7, 0.3), gold, h: 0.3, glanz: 0.6)
+        ..koerper(eckPfad(Offset(d * 3.2, -0.4), 1.1, 4.6, 0.3), const Color(0xFFF6ECD4), h: 0.3, glanz: 0.2)
+        ..hauch(Offset(d * 3.2, -4), 2.6, const Color(0x88FFD58A))
+        ..koerper(Path()..moveTo(d * 3.2, -5.8)..quadraticBezierTo(d * 3.2 + 0.8, -3.8, d * 3.2, -2.8)..quadraticBezierTo(d * 3.2 - 0.8, -3.8, d * 3.2, -5.8)..close(), const Color(0xFFFFE9A8), h: 0);
+    }
+    c.restore();
+  }
+
+  /// Ein weißes Tischtuch statt der Werkbank.
+  static void tischtuch(Canvas c, Eckenplan p) {
+    final s = Stift(c, 88), rechts = p.hoch ? p.g.width + 1 : p.buehne.right + 1.5, unten = p.hoch ? p.tisch + 7.4 : p.g.height + 1;
+    const leinen = Color(0xFFE9E0CE);
+    s.koerper(Path()..addRect(Rect.fromLTRB(-1, p.tisch, rechts, unten)), ton(leinen, -0.12), h: 0, glanz: 0.04, tief: 0.2);
+    for (var x = 3.0, i = 0; x < rechts; x += 6.4, i++) {
+      s.linie(Path()..moveTo(x, p.tisch + 1)..quadraticBezierTo(x + (i.isEven ? 1 : -0.8), (p.tisch + unten) / 2, x + (i.isEven ? 0.4 : -0.2), unten), const Color(0x26503A20), 0.9);
+    }
+    s
+      ..koerper(eckPfad(Offset((rechts - 1) / 2, p.tisch), rechts + 2, 2, 0.6), leinen, h: 0.6, glanz: 0.2)
+      ..strich(Offset(-1, p.tisch + 0.55), Offset(rechts, p.tisch + 0.55), const Color(0x66C79A3E), 0.24);
+  }
+
+  /// Ein Tablett mit goldenem Rand, innen mit Samt bezogen: Hier liegen die Karten.
+  static void tablett(Canvas c, Eckenplan p, Color farbe) {
+    final s = Stift(c, 89), r = p.deckel;
+    s.koerper(Path()..addRRect(RRect.fromRectAndRadius(r, const Radius.circular(2.4))), const Color(0xFFC2953C), h: 1, glanz: 0.45, tief: 0.3);
+    final innen = r.deflate(1.7), f = Path()..addRRect(RRect.fromRectAndRadius(innen, const Radius.circular(1.4)));
+    s
+      ..linie(Path()..addRRect(RRect.fromRectAndRadius(r.deflate(0.8), const Radius.circular(2))), const Color(0x66FFF0B8), 0.24)
+      ..koerper(f, ton(farbe, -0.1), h: 0, glanz: 0.08, tief: 0.24)
+      ..koernung(f, 420, const Color(0x1FFFFFFF), const Color(0x26000000));
+    c.drawPath(f, Paint()..style = PaintingStyle.stroke..strokeWidth = 0.5..color = const Color(0x80140C06));
+  }
+
   /// Das Leuchtschild über ihm.
   static void schild(Canvas c, Eckenplan p, String t) {
     final s = Stift(c, 5), k = p.breite / 46, o = Offset(p.hoch ? p.g.width - 11 * k : p.buehne.left + 10 * k, p.ecke.dy + 5.4 * k);

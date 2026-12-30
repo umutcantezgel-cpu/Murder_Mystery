@@ -330,6 +330,11 @@ c.drawRect(r, Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(b * x, 0)
     if (auf < 0.6) return;
     final a = (auf - 0.6) / 0.4;
     c.saveLayer(const Rect.fromLTRB(-16, -11, 16, 11), Paint()..color = Color.fromRGBO(255, 255, 255, a));
+    if (bild == 'holz') {
+      _holzbuch(s);
+      c.restore();
+      return;
+    }
     // Links ein Baum, mit der Feder gezeichnet, rechts ein paar Zeilen und Lesezeichen.
     const m = Offset(-7.6, 0), tinte = Color(0xFF4A3A28);
     if (Scherenmotiv.alle[bild] case final motiv?) {
@@ -359,6 +364,39 @@ c.drawRect(r, Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(b * x, 0)
       s.papier(Path()..addRect(Rect.fromLTWH(x, -12.4, 1.5, 6)), f, h: 0.2, fasern: 6);
     }
     c.restore();
+  }
+
+  /// Kein Buch, nur ein Griff, der so tut: innen ein Brett mit einer Feder und einem Haken, rechts ein Satz in Tinte.
+  static void _holzbuch(Stift s) {
+    const holz = Color(0xFFB98A55), messing = Color(0xFFD0A54C);
+    for (final x in const [-1.0, 1.0]) {
+      final r = x < 0 ? const Rect.fromLTRB(-15, -10, -0.2, 10) : const Rect.fromLTRB(0.2, -10, 15, 10);
+      s.koerper(Path()..addRect(r), x < 0 ? holz : ton(holz, 0.1), h: 0.3, glanz: 0.14, tief: 0.16);
+      for (var i = 0; i < 9; i++) {
+        final y = -9 + i * 2.2;
+        s.linie(Path()..moveTo(r.left + 0.3, y)..cubicTo(r.left + 5, y + s.z.zwischen(-1, 1), r.right - 5, y + s.z.zwischen(-1, 1), r.right - 0.3, y + 0.2), const Color(0x44583414), 0.16);
+      }
+    }
+    // Die Mulde mit der Feder: Wer zieht, spannt sie.
+    s.koerper(Path()..addRRect(RRect.fromLTRBR(-12.4, -6.4, -2.8, 6.4, const Radius.circular(1))), const Color(0xFF4A2E18), h: 0, tief: 0.4);
+    final feder = Path()..moveTo(-7.6, -5.6);
+    for (var i = 0; i < 7; i++) {
+      feder
+        ..lineTo(-5.8, -4.9 + i * 0.9)
+        ..lineTo(-9.4, -4.5 + i * 0.9);
+    }
+    feder.lineTo(-7.6, 2);
+    s
+      ..strang(feder, const Color(0xFFB9BEC2), 0.42, h: 0.4)
+      ..strang(Path()..moveTo(-7.6, 1.8)..lineTo(-7.6, 3)..arcToPoint(const Offset(-5.2, 3.6), radius: const Radius.circular(1.5), clockwise: false), messing, 0.8, h: 0.4)
+      ..metall(Path()..addOval(Rect.fromCircle(center: const Offset(-7.6, -5.7), radius: 0.8)), messing, h: 0.3);
+    s.schrift(const Rect.fromLTRB(3, -3.4, 12.8, 1.8), 2, const Color(0xDD3A2A1A), breite: 0.3);
+    final herz = Path()
+      ..moveTo(7.8, 6.6)
+      ..cubicTo(4.6, 4.4, 5.6, 2.4, 7.8, 3.8)
+      ..cubicTo(10, 2.4, 11, 4.4, 7.8, 6.6)
+      ..close();
+    s.linie(herz, const Color(0xDD3A2A1A), 0.3);
   }
 
   /// Ein schmaler Streifen Papier, der zu Boden segelt.

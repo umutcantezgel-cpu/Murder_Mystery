@@ -2699,5 +2699,323 @@
     }
    ]
   }
+ },
+ "maskenball": {
+  "w_zorzi": {
+   "runde": [
+    {
+     "de": "Alles schläft, und alles ist gut. Ich sage es trotzdem, sonst sagt es ja keiner.",
+     "en": "All asleep and all is well. I say it anyway, otherwise nobody would."
+    },
+    {
+     "de": "Guten Abend, Löwe. Nein, sag nichts. Ich kenne das schon.",
+     "en": "Good evening, lion. No, don't say anything. I know how it goes."
+    },
+    {
+     "de": "Meine Enkelin schläft. Das hat sie mir sogar schriftlich gegeben.",
+     "en": "My granddaughter is asleep. She even gave it to me in writing."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "War da wer? Ich hätte nichts dagegen.",
+     "en": "Was that somebody? I shouldn't mind at all."
+    },
+    {
+     "de": "Das war nicht das Wasser. Das Wasser räuspert sich nie.",
+     "en": "That was not the water. The water never clears its throat."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Kommen Sie ruhig heraus. Ich habe ein halbes Brot dabei.",
+     "en": "Do come out. I have half a loaf with me."
+    },
+    {
+     "de": "Ich komme jetzt mit der Laterne. Die Laterne ist netter als ich.",
+     "en": "I am coming with the lantern now. The lantern is nicer than I am."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Niemand. Wie gestern. Wie immer.",
+     "en": "Nobody. Same as yesterday. Same as always."
+    },
+    {
+     "de": "Nur die Spiegel. Die schauen jeden so an.",
+     "en": "Only the mirrors. They look at everyone like that."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Im Namen von, ja, von wem eigentlich? Halt!",
+     "en": "Stop! In the name of, well, of whom exactly? Stop!"
+    },
+    {
+     "de": "Stehen bleiben! Ich bin nicht mehr der Schnellste!",
+     "en": "Stand still! I am not as quick as I was!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Fort. Dabei hätte man sich so gut unterhalten können.",
+     "en": "Gone. And we could have had such a nice chat."
+    },
+    {
+     "de": "Weg. Und ich hatte mir gerade einen Satz zurechtgelegt.",
+     "en": "Gone. And I had just thought of something to say."
+    }
+   ],
+   "hab": [
+    {
+     "de": "So. Jetzt erzählen Sie mir erst einmal, wie Ihr Tag war. Und dann gehen Sie bitte.",
+     "en": "There. First you tell me how your day was. And then please leave."
+    }
+   ]
+  },
+  "w_nunzia": {
+   "schlaf": [
+    {
+     "de": "Noch nicht wenden. Noch nicht.",
+     "en": "Don't turn them yet. Not yet."
+    },
+    {
+     "de": "Zucker. Mehr Zucker.",
+     "en": "Sugar. More sugar."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Der Teig geht. Ich gehe auch. Einer von uns kommt an.",
+     "en": "The dough is on its way up. I am on my way round. One of us will get there."
+    },
+    {
+     "de": "Neununddreißig. Es waren vierzig. Ich weiß doch, was ich backe.",
+     "en": "Thirty-nine. There were forty. I know what I bake."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Wer da? Wenn du einen Krapfen willst, dann frag.",
+     "en": "Who's there? If you want a doughnut, then ask."
+    },
+    {
+     "de": "Mäuse knarren nicht.",
+     "en": "Mice don't creak."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich habe ein Nudelholz, und ich hatte einen langen Tag.",
+     "en": "I have a rolling pin, and I have had a long day."
+    },
+    {
+     "de": "Komm heraus, sonst zähle ich dich mit.",
+     "en": "Come out, or I shall count you in."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Nichts. Dann habe ich mich eben verzählt.",
+     "en": "Nothing. So I must have counted wrong."
+    },
+    {
+     "de": "Bloß der Teig. Der seufzt im Schlaf.",
+     "en": "Only the dough. It sighs in its sleep."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Hände aus dem Zucker!",
+     "en": "Stop! Hands out of the sugar!"
+    },
+    {
+     "de": "Stehen bleiben, du Krapfendieb!",
+     "en": "Stand still, you doughnut thief!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Mit leeren Händen, immerhin.",
+     "en": "Gone. With empty hands, at least."
+    },
+    {
+     "de": "Schneller weg als meine Milch am Überkochen.",
+     "en": "Gone quicker than my milk boils over."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Hab dich. Und jetzt hinaus, und zwar ohne Krümel.",
+     "en": "Got you. And now out you go, and no crumbs."
+    }
+   ]
+  },
+  "w_nunzia2": {
+   "wie": "w_nunzia"
+  },
+  "w_kind": {
+   "runde": [
+    {
+     "de": "Ein Löwe schleicht nicht. Ein Löwe geht nur leise.",
+     "en": "A lion doesn't sneak. A lion just walks quietly."
+    },
+    {
+     "de": "Beschwerde mit zwei W? Nein. Mit einem.",
+     "en": "Complaint with two Ms? No. With one."
+    },
+    {
+     "de": "Eilig. Nicht eilig. Eilig. Oje.",
+     "en": "Urgent. Not urgent. Urgent. Oh dear."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Nonno? Ich schlafe!",
+     "en": "Nonno? I am asleep!"
+    },
+    {
+     "de": "Wer ist da? Ich bin gar nicht hier.",
+     "en": "Who is there? I am not here at all."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich beiße! Also, vielleicht.",
+     "en": "I bite! Well, perhaps."
+    },
+    {
+     "de": "Ich sehe dich. Glaube ich.",
+     "en": "I can see you. I think."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Nur die Dunkelheit. Die kenne ich.",
+     "en": "Only the dark. I know the dark."
+    },
+    {
+     "de": "Keiner da. Löwen erschrecken sich nicht. Nur ein bisschen.",
+     "en": "Nobody there. Lions don't get frightened. Only a little."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Nonno! Da ist einer!",
+     "en": "Stop! Nonno! There's somebody here!"
+    },
+    {
+     "de": "Stehen bleiben! Im Namen des Löwen!",
+     "en": "Stand still! In the name of the lion!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg! Vor mir ist jemand weggelaufen!",
+     "en": "Gone! Somebody ran away from me!"
+    },
+    {
+     "de": "Hast du das gesehen, Löwe? Da hatte jemand Angst.",
+     "en": "Did you see that, lion? Somebody was scared."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Gefangen! Und jetzt musst du gehen, sonst merkt Nonno, dass ich wach bin.",
+     "en": "Caught you! And now you have to go, or Nonno will notice I am awake."
+    }
+   ]
+  },
+  "w_traum": {
+   "wie": "w_kind",
+   "schlaf": [
+    {
+     "de": "Nur noch einen Brief.",
+     "en": "Just one more letter."
+    },
+    {
+     "de": "Nein, du zuerst, Löwe.",
+     "en": "No, you first, lion."
+    }
+   ]
+  },
+  "w_maurer": {
+   "schlaf": [
+    {
+     "de": "Stein. Mörtel. Stein. Frühstück.",
+     "en": "Stone. Mortar. Stone. Breakfast."
+    },
+    {
+     "de": "Doch, Mama, die Mauer ist gerade.",
+     "en": "It is straight, Mamma. The wall is straight."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Ein einziges Loch. Und dafür stehe ich im Dunkeln.",
+     "en": "One single hole. And for that I am standing in the dark."
+    },
+    {
+     "de": "Schöner Löwe. Dem stopft man doch nicht den Mund.",
+     "en": "Lovely lion. You don't go stuffing up a mouth like that."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Hat da der Löwe etwas gesagt?",
+     "en": "Did the lion say something?"
+    },
+    {
+     "de": "Hallo? Ich bin nur der Maurer.",
+     "en": "Hello? I'm only the mason."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich schaue jetzt nach. Mit der Kelle.",
+     "en": "I am going to have a look. With my trowel."
+    },
+    {
+     "de": "Wenn du der Löwe bist: Ich kann nichts dafür.",
+     "en": "If you are the lion: it is not my fault."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Niemand. Dann hat mein Magen geknurrt.",
+     "en": "Nobody. Then it was my stomach that growled."
+    },
+    {
+     "de": "Nur das Wasser. Das arbeitet auch nachts.",
+     "en": "Only the water. It works nights as well."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Das ist eine Baustelle!",
+     "en": "Stop! This is a building site!"
+    },
+    {
+     "de": "Stehen bleiben, da ist frisch verputzt!",
+     "en": "Stand still, that plaster is wet!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Und keine Spur im Putz. Respekt.",
+     "en": "Gone. And not a mark in the plaster. Respect."
+    },
+    {
+     "de": "So schnell läuft bei uns niemand zur Arbeit.",
+     "en": "Nobody runs to work that fast where I come from."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Vorsicht an der Stufe. Und jetzt hinaus mit dir.",
+     "en": "Mind the step. And now out with you."
+    }
+   ]
+  }
  }
 }
