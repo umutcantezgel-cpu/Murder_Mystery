@@ -6501,6 +6501,21 @@ class LDe extends L {
   String get handgriff_tipp => 'Tipp';
 
   @override
+  String handgriff_tasten_bewegen(String pfeile) {
+    return '$pfeile bewegen';
+  }
+
+  @override
+  String handgriff_tasten_druecken(String druck) {
+    return '$druck anfassen';
+  }
+
+  @override
+  String handgriff_tasten_ziehen(String druck, String pfeile) {
+    return '$druck halten und $pfeile ziehen';
+  }
+
+  @override
   String get handgriff_abgeben_titel => 'Soll jemand anders ran?';
 
   @override

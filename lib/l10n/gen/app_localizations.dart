@@ -10903,6 +10903,24 @@ abstract class L {
   /// **'Tipp'**
   String get handgriff_tipp;
 
+  /// Handgriff, Tastenhilfe unten am PC: Für pfeile steht das Bild der Pfeiltasten (am Controller der Stick)
+  ///
+  /// In de, this message translates to:
+  /// **'{pfeile} bewegen'**
+  String handgriff_tasten_bewegen(String pfeile);
+
+  /// Handgriff, Tastenhilfe unten am PC: Für druck steht das Bild der Taste E (am Controller A)
+  ///
+  /// In de, this message translates to:
+  /// **'{druck} anfassen'**
+  String handgriff_tasten_druecken(String druck);
+
+  /// Handgriff, Tastenhilfe unten am PC: E gedrückt halten und dabei mit den Pfeilen etwas ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'{druck} halten und {pfeile} ziehen'**
+  String handgriff_tasten_ziehen(String druck, String pfeile);
+
   /// Handgriff: nach vielen Tipps die Aufgabe abgeben
   ///
   /// In de, this message translates to:

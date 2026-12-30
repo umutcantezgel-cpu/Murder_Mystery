@@ -9,6 +9,7 @@ import '../stil/stil.dart';
 import 'beistand.dart';
 import 'bild/fundstuecke.dart';
 import 'vorleser.dart';
+import 'zustand.dart';
 
 /// Tasten, die den Zeiger lenken, und Tasten, die wie ein Finger drücken.
 final handgriffPfeile = {LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowDown};
@@ -102,6 +103,9 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
   /// Nach vielen Tipps fragt jemand, ob er das übernehmen soll ([Beistand]).
   bool _bietet = false;
 
+  /// Zuletzt kam eine Taste, keine Maus: Dann stehen die Tasten dabei.
+  bool _tasten = Eingabe.pad.value;
+
   void _tippe() {
     if (widget.onTipp == null || _bietet) return;
     if (Beistand.von(context)?.zaehle() ?? false) return setState(() => _bietet = true);
@@ -113,6 +117,8 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
     _fokus.requestFocus();
     if (ja) Beistand.von(context)?.uebernimmt?.call();
   }
+
+  void _maus() => _tasten ? setState(() => _tasten = false) : null;
 
   @override
   void initState() {
@@ -137,6 +143,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
 
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
     if (widget.auflage != null || _bietet) return KeyEventResult.ignored;
+    if (!_tasten && e is KeyDownEvent && Eingabe.tastatur) setState(() => _tasten = true);
     if (widget.onTaste?.call(e) ?? false) return KeyEventResult.handled;
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
     if (e.logicalKey == LogicalKeyboardKey.escape) {
@@ -171,7 +178,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
 
   @override
   Widget build(BuildContext context) {
-    final schrift = MSchrift.von(context), f = MFarben.von(context), l = L.of(context);
+    final schrift = MSchrift.von(context), f = MFarben.von(context), l = L.of(context), breit = MediaQuery.sizeOf(context).width >= 1000, pad = Eingabe.pad.value;
     const schatten = [Shadow(color: Color(0xCC000000), blurRadius: 8), Shadow(color: Color(0x99000000), blurRadius: 2, offset: Offset(0, 1))];
     final kopf = IgnorePointer(
       child: Column(
@@ -227,111 +234,165 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
         focusNode: _fokus,
         autofocus: true,
         onKeyEvent: _taste,
-        child: ColoredBox(
-          color: MRoh.schwarz,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              widget.szene,
-              const IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Color(0xD907060A), Color(0x0007060A), Color(0x0007060A), Color(0xE607060A)],
-                      stops: [0, 0.2, 0.76, 1],
+        child: Listener(
+          onPointerHover: (_) => _maus(),
+          onPointerDown: (_) => _maus(),
+          child: ColoredBox(
+            color: MRoh.schwarz,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                widget.szene,
+                const IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0xD907060A), Color(0x0007060A), Color(0x0007060A), Color(0xE607060A)],
+                        stops: [0, 0.2, 0.76, 1],
+                      ),
                     ),
                   ),
                 ),
-              ),
-              SafeArea(
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(MMass.s8, MMass.s8, MMass.s16, 0),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Mit den Tasten beginnt man bei der Aufgabe, nicht beim Weggehen und nicht beim Tipp.
-                          MNebensache(
-                            child: IconButton(
-                              key: const Key('handgriff-zurueck'),
-                              onPressed: widget.auflage == null ? widget.onZurueck : null,
-                              tooltip: l.handgriff_zurueck,
-                              icon: Icon(Icons.arrow_back_rounded, color: f.papier, shadows: schatten),
-                            ),
-                          ),
-                          const SizedBox(width: MMass.s4),
-                          Expanded(
-                            child: Padding(padding: const EdgeInsets.only(top: 9), child: kopf),
-                          ),
-                          if (widget.stand != null)
-                            Padding(
-                              padding: const EdgeInsets.only(left: MMass.s12, top: 12),
-                              child: Text(
-                                widget.stand!,
-                                style: schrift.marke.copyWith(fontSize: 15, color: f.akzentHell, shadows: schatten),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    const Spacer(),
-                    // Was unter der Meldung liegt, bleibt greifbar.
-                    if (widget.meldungUnten == null) sagt,
-                    const SizedBox(height: MMass.s8),
-                    ?widget.leiste,
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(MMass.s8, 0, MMass.s8, MMass.s12),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: widget.meldungUnten == null
-                                ? SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: Row(children: [for (final w in widget.werkzeuge) _Werkzeug(w)]),
-                                  )
-                                : Align(
-                                    alignment: Alignment.bottomLeft,
-                                    child: SizedBox(
-                                      width: MediaQuery.sizeOf(context).width * widget.meldungUnten!,
-                                      child: Center(heightFactor: 1, child: sagt),
-                                    ),
-                                  ),
-                          ),
-                          if (widget.onTipp != null)
+                SafeArea(
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(MMass.s8, MMass.s8, MMass.s16, 0),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Mit den Tasten beginnt man bei der Aufgabe, nicht beim Weggehen und nicht beim Tipp.
                             MNebensache(
-                              child: _Werkzeug(
-                                HandgriffWerkzeug(l.handgriff_tipp, Icons.lightbulb_outline_rounded, gewaehlt: false, onTap: _tippe),
-                                key: const Key('handgriff-tipp'),
+                              child: IconButton(
+                                key: const Key('handgriff-zurueck'),
+                                onPressed: widget.auflage == null ? widget.onZurueck : null,
+                                tooltip: l.handgriff_zurueck,
+                                icon: Icon(Icons.arrow_back_rounded, color: f.papier, shadows: schatten),
                               ),
                             ),
-                          if (widget.fertig case final f?)
-                            Padding(
-                              padding: const EdgeInsets.only(left: MMass.s8, right: MMass.s4),
-                              child: MKnopf(key: f.schluessel, text: f.text, onPressed: widget.auflage == null ? f.onTap : null),
+                            const SizedBox(width: MMass.s4),
+                            Expanded(
+                              child: Padding(padding: const EdgeInsets.only(top: 9), child: kopf),
                             ),
-                        ],
+                            if (widget.stand != null)
+                              Padding(
+                                padding: const EdgeInsets.only(left: MMass.s12, top: 12),
+                                child: Text(
+                                  widget.stand!,
+                                  style: schrift.marke.copyWith(fontSize: 15, color: f.akzentHell, shadows: schatten),
+                                ),
+                              ),
+                          ],
+                        ),
                       ),
+                      const Spacer(),
+                      // Was unter der Meldung liegt, bleibt greifbar.
+                      if (widget.meldungUnten == null) sagt,
+                      const SizedBox(height: MMass.s8),
+                      ?widget.leiste,
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(MMass.s8, 0, MMass.s8, MMass.s12),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: widget.meldungUnten == null
+                                  ? SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      child: Row(
+                                        children: [
+                                          if (_tasten && pad && widget.werkzeuge.length > 1) const MTaste('LB', hell: true),
+                                          for (final (i, w) in widget.werkzeuge.indexed) _Werkzeug(w, taste: _tasten && !pad && i < 9 ? MTaste('${i + 1}', hell: true) : null),
+                                          if (_tasten && pad && widget.werkzeuge.length > 1) const MTaste('RB', hell: true),
+                                        ],
+                                      ),
+                                    )
+                                  : Align(
+                                      alignment: Alignment.bottomLeft,
+                                      child: SizedBox(
+                                        width: MediaQuery.sizeOf(context).width * widget.meldungUnten!,
+                                        child: Center(heightFactor: 1, child: sagt),
+                                      ),
+                                    ),
+                            ),
+                            // Den Zeiger lenken die Pfeile: Wie man damit etwas anfasst und zieht, sagt sonst niemand.
+                            if (_tasten && breit && (context.findAncestorStateOfType<HandgriffZustand>()?.zeigerSichtbar ?? false)) const _Tastenhilfe(),
+                            if (widget.onTipp != null)
+                              MNebensache(
+                                child: _Werkzeug(
+                                  HandgriffWerkzeug(l.handgriff_tipp, Icons.lightbulb_outline_rounded, gewaehlt: false, onTap: _tippe),
+                                  key: const Key('handgriff-tipp'),
+                                  taste: _tasten ? const MTaste('T', pad: 'Y', hell: true) : null,
+                                ),
+                              ),
+                            if (_tasten && widget.fertig != null) const Padding(padding: EdgeInsets.only(left: MMass.s8), child: MTaste('F', pad: 'X', hell: true)),
+                            if (widget.fertig case final f?)
+                              Padding(
+                                padding: const EdgeInsets.only(left: MMass.s8, right: MMass.s4),
+                                child: MKnopf(key: f.schluessel, text: f.text, onPressed: widget.auflage == null ? f.onTap : null),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (widget.auflage != null)
+                  Positioned.fill(child: widget.auflage!)
+                else if (_bietet)
+                  Positioned.fill(
+                    child: HandgriffAuflage(
+                      titel: l.handgriff_abgeben_titel,
+                      text: l.handgriff_abgeben_text,
+                      knopf: l.handgriff_abgeben_ja,
+                      onKnopf: () => _abgeben(true),
+                      lieber: l.handgriff_abgeben_nein,
+                      onLieber: () => _abgeben(false),
                     ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Wie man mit den Tasten greift. Steht leise in der untersten Zeile, solange sie den Zeiger lenken.
+class _Tastenhilfe extends StatelessWidget {
+  const _Tastenhilfe();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), pfeile = MTaste(l.rechner_taste_pfeile, pad: 'Stick', hell: true), e = const MTaste('E', pad: 'A', hell: true);
+    // In den Sätzen steht 1 für die Pfeile und 2 für die Taste zum Drücken.
+    final saetze = [l.handgriff_tasten_bewegen('\u0001'), l.handgriff_tasten_druecken('\u0002'), l.handgriff_tasten_ziehen('\u0002', '\u0001')];
+    return ExcludeSemantics(
+      child: IgnorePointer(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: MMass.s12),
+          child: DecoratedBox(
+            decoration: const BoxDecoration(color: Color(0x8007060A), borderRadius: BorderRadius.all(Radius.circular(8))),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    for (final (i, satz) in saetze.indexed)
+                      for (final teil in '${i == 0 ? '' : '     '}$satz'.splitMapJoin(RegExp('[\u0001\u0002]'), onMatch: (m) => '\n${m[0]}\n').split('\n'))
+                        switch (teil) {
+                          '\u0001' => WidgetSpan(alignment: PlaceholderAlignment.middle, child: pfeile),
+                          '\u0002' => WidgetSpan(alignment: PlaceholderAlignment.middle, child: e),
+                          _ => TextSpan(text: teil),
+                        },
                   ],
                 ),
+                maxLines: 1,
+                style: MSchrift.von(context).leise.copyWith(fontSize: 13, color: MFarben.von(context).papier),
               ),
-              if (widget.auflage != null)
-                Positioned.fill(child: widget.auflage!)
-              else if (_bietet)
-                Positioned.fill(
-                  child: HandgriffAuflage(
-                    titel: l.handgriff_abgeben_titel,
-                    text: l.handgriff_abgeben_text,
-                    knopf: l.handgriff_abgeben_ja,
-                    onKnopf: () => _abgeben(true),
-                    lieber: l.handgriff_abgeben_nein,
-                    onLieber: () => _abgeben(false),
-                  ),
-                ),
-            ],
+            ),
           ),
         ),
       ),
@@ -340,9 +401,10 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
 }
 
 class _Werkzeug extends StatelessWidget {
-  const _Werkzeug(this.w, {super.key});
+  const _Werkzeug(this.w, {super.key, this.taste});
 
   final HandgriffWerkzeug w;
+  final Widget? taste;
 
   @override
   Widget build(BuildContext context) {
@@ -368,7 +430,16 @@ class _Werkzeug extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(w.icon, size: 27, color: farbe),
+              if (taste case final t?)
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Icon(w.icon, size: 27, color: farbe),
+                    Positioned(left: 24, top: -7, child: t),
+                  ],
+                )
+              else
+                Icon(w.icon, size: 27, color: farbe),
               const SizedBox(height: 3),
               Text(
                 w.name,
