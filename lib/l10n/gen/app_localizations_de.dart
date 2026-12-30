@@ -25019,4 +25019,37 @@ class LDe extends L {
 
   @override
   String get ankunft_g6_aussteigen => 'Aussteigen';
+
+  @override
+  String get ankunft_g7_zuklappen => 'Buch zuklappen';
+
+  @override
+  String get ankunft_g7_einschenken => 'Kaffee einschenken';
+
+  @override
+  String get ankunft_g7_frage => 'Erzählen Sie es mir?';
+
+  @override
+  String get ankunft_g7_nehmen => 'Karte nehmen';
+
+  @override
+  String get ankunft_g7_haus => 'KAMMERSPIELE';
+
+  @override
+  String get ankunft_g7_reihe => 'Reihe zwei, Mitte';
+
+  @override
+  String get ankunft_g7_datum => 'Donnerstag, 17. Dezember';
+
+  @override
+  String get ankunft_g7_dazu => 'Mehr Leute';
+
+  @override
+  String get ankunft_g7_naalso => 'Na also.';
+
+  @override
+  String get ankunft_g7_anstehen => 'Anstehen';
+
+  @override
+  String get ankunft_g7_abwischen => 'Schnee abwischen';
 }

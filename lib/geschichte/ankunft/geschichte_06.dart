@@ -92,22 +92,11 @@ class AnkunftKeineSpur extends Ankunftsbild {
     c.restore();
   }
 
-  /// Rückt eine kleine Szene am PC näher heran.
-  static void _nah(Canvas c, double m, double g, void Function() male) {
-    c
-      ..save()
-      ..translate(m, 1)
-      ..scale(g)
-      ..translate(-m, 0);
-    male();
-    c.restore();
-  }
-
   // ------------------------------------------------------------------ Zu fünft um eine Kiste
 
   double _rutsch = 0, _letzte = -1;
 
-  void _imZug(Canvas c, Buehne b, Ankunftsstand a, bool schmal) => _nah(c, b.breit * 0.5, schmal ? 1 : 1.3, () {
+  void _imZug(Canvas c, Buehne b, Ankunftsstand a, bool schmal) => heran(c, b.breit * 0.5, schmal ? 1 : 1.3, () {
     final t = a.zeit, m = b.breit * 0.5, f = a.fertigHer(_kiste), gurt = f < 0 ? 0.0 : sanft(f, 0.5, 1.1);
     // Jede Kurve will die Kiste woanders haben. Der Wagen lehnt sich mit.
     final kurve = math.sin(t * 1.15) * (1 - 0.8 * gurt), haelt = a.mal > 0 && a.seit < 0.9;
@@ -282,7 +271,7 @@ class AnkunftKeineSpur extends Ankunftsbild {
 
   // ------------------------------------------------------------------ Ist das verboten?
 
-  void _amSchalter(Canvas c, Buehne b, Ankunftsstand a, bool schmal) => _nah(c, b.breit * 0.5, schmal ? 1 : 1.24, () {
+  void _amSchalter(Canvas c, Buehne b, Ankunftsstand a, bool schmal) => heran(c, b.breit * 0.5, schmal ? 1 : 1.24, () {
     final t = a.zeit, m = b.breit * 0.5, her = a.her(_schalter), f = a.fertigHer(_schalter);
     // Eine alte Schalterhalle: grüne Kacheln, darüber Putz, eine Uhr auf kurz vor sieben.
     c.drawRect(Rect.fromLTRB(-60, -b.hoch - 1, b.breit + 60, 1), Paint()..color = const Color(0xFFB9AC8E));
@@ -360,7 +349,7 @@ class AnkunftKeineSpur extends Ankunftsbild {
 
   // ------------------------------------------------------------------ So schnell gesagt
 
-  void _schnell(Canvas c, Buehne b, Ankunftsstand a, bool schmal) => _nah(c, b.breit * 0.5, schmal ? 1 : 1.24, () {
+  void _schnell(Canvas c, Buehne b, Ankunftsstand a, bool schmal) => heran(c, b.breit * 0.5, schmal ? 1 : 1.24, () {
     final t = a.zeit, m = b.breit * 0.5, her = a.her(_marlies), f = a.fertigHer(_marlies);
     Haus.buero(c, b, m, hell: 0.55);
     final tx = m + (schmal ? 20 : 25), zu = f < 0 ? 0.0 : sanft(f, 0.72, 0.86);

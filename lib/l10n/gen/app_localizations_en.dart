@@ -24944,4 +24944,37 @@ class LEn extends L {
 
   @override
   String get ankunft_g6_aussteigen => 'Get off';
+
+  @override
+  String get ankunft_g7_zuklappen => 'Close the book';
+
+  @override
+  String get ankunft_g7_einschenken => 'Pour the coffee';
+
+  @override
+  String get ankunft_g7_frage => 'Will you tell me?';
+
+  @override
+  String get ankunft_g7_nehmen => 'Take the ticket';
+
+  @override
+  String get ankunft_g7_haus => 'LITTLE PLAYHOUSE';
+
+  @override
+  String get ankunft_g7_reihe => 'Row two, centre';
+
+  @override
+  String get ankunft_g7_datum => 'Thursday, 17 December';
+
+  @override
+  String get ankunft_g7_dazu => 'More people';
+
+  @override
+  String get ankunft_g7_naalso => 'There we are.';
+
+  @override
+  String get ankunft_g7_anstehen => 'Queue up';
+
+  @override
+  String get ankunft_g7_abwischen => 'Wipe off the snow';
 }

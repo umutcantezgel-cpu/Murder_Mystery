@@ -40051,6 +40051,72 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Aussteigen'**
   String get ankunft_g6_aussteigen;
+
+  /// No description provided for @ankunft_g7_zuklappen.
+  ///
+  /// In de, this message translates to:
+  /// **'Buch zuklappen'**
+  String get ankunft_g7_zuklappen;
+
+  /// No description provided for @ankunft_g7_einschenken.
+  ///
+  /// In de, this message translates to:
+  /// **'Kaffee einschenken'**
+  String get ankunft_g7_einschenken;
+
+  /// No description provided for @ankunft_g7_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Erzählen Sie es mir?'**
+  String get ankunft_g7_frage;
+
+  /// No description provided for @ankunft_g7_nehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte nehmen'**
+  String get ankunft_g7_nehmen;
+
+  /// No description provided for @ankunft_g7_haus.
+  ///
+  /// In de, this message translates to:
+  /// **'KAMMERSPIELE'**
+  String get ankunft_g7_haus;
+
+  /// No description provided for @ankunft_g7_reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'Reihe zwei, Mitte'**
+  String get ankunft_g7_reihe;
+
+  /// No description provided for @ankunft_g7_datum.
+  ///
+  /// In de, this message translates to:
+  /// **'Donnerstag, 17. Dezember'**
+  String get ankunft_g7_datum;
+
+  /// No description provided for @ankunft_g7_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr Leute'**
+  String get ankunft_g7_dazu;
+
+  /// No description provided for @ankunft_g7_naalso.
+  ///
+  /// In de, this message translates to:
+  /// **'Na also.'**
+  String get ankunft_g7_naalso;
+
+  /// No description provided for @ankunft_g7_anstehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anstehen'**
+  String get ankunft_g7_anstehen;
+
+  /// No description provided for @ankunft_g7_abwischen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnee abwischen'**
+  String get ankunft_g7_abwischen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
