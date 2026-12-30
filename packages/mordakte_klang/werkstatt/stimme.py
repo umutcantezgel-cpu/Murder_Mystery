@@ -888,6 +888,20 @@ def elstern(repo, arbeit):
     bandtexte(arbeit, elsternzeilen(repo))
 
 
+def kalenderzeilen(repo):
+    """Der Abreißkalender (content/kalender): Bruno Kolb liest vor, was er zu einem Fundstück notiert hat, und sagt am Ende, wem es gehört. Dazwischen reden die drei, die so etwas vermissen."""
+    rolle = BESETZUNG['kapitel']['altstadt']
+    z = []
+    for f in json.loads((repo / 'content/kalender/blaetter.json').read_text())['funde']:
+        z += [('kolb', f['text'][KURZ]), *((p['wer'], p[KURZ]) for p in f['leute']), ('kolb', f['warum'][KURZ])]
+    return {'kalender': [(wer, x, rolle[wer], []) for wer, x in z]}
+
+
+def kalender(repo, arbeit):
+    """Die Stimmen des Abreißkalenders."""
+    bandtexte(arbeit, kalenderzeilen(repo))
+
+
 ZAPF = ['mary', -2, 'telefon', 'alt']
 
 
@@ -1929,6 +1943,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in maulwurfzeilen(repo)}
     if kennung == 'tisch':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in tischzeilen(repo)}
+    if kennung == 'kalender':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in kalenderzeilen(repo)[kennung]}
     if kennung in ('elstern', 'elstern_zeugen'):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in elsternzeilen(repo)[kennung]}
     if kennung == 'stammrunde':
@@ -2011,4 +2027,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, elstern, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, elstern, kalender, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

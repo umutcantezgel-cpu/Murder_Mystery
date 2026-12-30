@@ -249,7 +249,7 @@ class _AbreisskalenderState extends State<Abreisskalender> with TickerProviderSt
     if (MBewegung.ruhig(context)) return setState(() => _rueckstand = 0);
     await Future<void>.delayed(const Duration(milliseconds: 500));
     while (mounted && _rueckstand > 0) {
-      Klang.instanz.spiele('blatt', laut: 0.35);
+      Klang.instanz.spiele('kal_nach', varianten: 4, laut: 0.8);
       await _blaettern.forward(from: 0).orCancel.catchError((_) {});
       if (mounted) setState(() => _rueckstand--);
     }
@@ -290,7 +290,7 @@ class _AbreisskalenderState extends State<Abreisskalender> with TickerProviderSt
       return;
     }
     _fliegt = true;
-    Klang.instanz.spiele('karte_ab', laut: 0.9);
+    Klang.instanz.spiele('kal_abriss', varianten: 3);
     if (!MBewegung.ruhig(context)) await _riss.forward().orCancel.catchError((_) {});
     if (!mounted) return;
     widget.onAb();

@@ -159,6 +159,7 @@ const platten = [
   Platte('spiel_passagiere_abend', 'Kapitänsdinner', Color(0xFFC9973F), kapitel: 'spiel:passagiere_tisch'),
   Platte('spiel_maulwurf', 'Alles sauber', Color(0xFF6E7F2E), kapitel: 'spiel:maulwurf'),
   Platte('spiel_stammrunde', 'Donnerstags um acht', Color(0xFFB4682E), kapitel: 'spiel:stammrunde'),
+  Platte('spiel_kalender', 'Fünf vor acht', Color(0xFFD9B25A), kapitel: 'spiel:kalender'),
   Platte('spiel_elstern', 'Bitte zurücktreten', Color(0xFF3F5FA8), kapitel: 'spiel:elstern', rueckseite: 'Schlafwagen dritter Klasse', rueckstueck: 'spiel_elstern_abteil'),
   Platte('spiel_unruh', 'Die Uhr geht vor', Color(0xFF9B7A4A), kapitel: 'spiel:tisch', rueckseite: 'Ich sag es nur dir', rueckstueck: 'spiel_geruecht'),
   Platte('spiel_buero', 'Hier wird aufgemacht', Color(0xFFD98E4A), kapitel: 'spiel:buero'),

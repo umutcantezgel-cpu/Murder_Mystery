@@ -10,6 +10,7 @@ import '../app/wartebild.dart';
 import '../detektei/schreibtisch.dart' show GanzeWorte;
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../handgriffe/rahmen.dart' show FundBild;
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -69,17 +70,20 @@ class _KalenderSeiteState extends State<KalenderSeite> {
     onZurueck: () => context.go(widget.zurueck),
     child: AkteThema(
       akte: 'altstadt',
-      child: Builder(
-        builder: (context) => Scaffold(
-          backgroundColor: MFarben.von(context).grund,
-          body: FutureBuilder<(Kalenderblaetter, Stadt)>(
-            future: _alles,
-            builder: (context, snap) => snap.hasData
-                ? _seite(context, snap.data!.$1, snap.data!.$2)
-                : Wartebild(
-                    onZurueck: () => context.go(widget.zurueck),
-                    nochmal: snap.hasError && snap.connectionState == ConnectionState.done ? () => setState(() => _alles = _hole()) : null,
-                  ),
+      child: Sprechbaender(
+        namen: const ['kalender'],
+        child: Builder(
+          builder: (context) => Scaffold(
+            backgroundColor: MFarben.von(context).grund,
+            body: FutureBuilder<(Kalenderblaetter, Stadt)>(
+              future: _alles,
+              builder: (context, snap) => snap.hasData
+                  ? _seite(context, snap.data!.$1, snap.data!.$2)
+                  : Wartebild(
+                      onZurueck: () => context.go(widget.zurueck),
+                      nochmal: snap.hasError && snap.connectionState == ConnectionState.done ? () => setState(() => _alles = _hole()) : null,
+                    ),
+            ),
           ),
         ),
       ),
@@ -326,86 +330,120 @@ class _Rueckseite extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context), wahl = stand.antwort(fund.nr), kolb = stadt.leute['kolb'];
-    return LayoutBuilder(
-      builder: (context, box) {
-        final breit = box.maxWidth >= 700, bild = breit ? 170.0 : math.min(150.0, box.maxWidth * 0.4);
-        final notiz = Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l.kal_fund_nr(fund.nr + 1), style: MDruckSchrift.leise.copyWith(color: MDruck.tinteLeiseKlar, fontWeight: FontWeight.w600)),
-            const SizedBox(height: 2),
-            Text(fund.titel, style: MDruckSchrift.titel.copyWith(fontSize: breit ? 34 : 25, height: 1.02)),
-            const SizedBox(height: 8),
-            Text(fund.text, style: MDruckSchrift.text.copyWith(fontSize: breit ? 19 : 17, height: 1.4)),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                if (kolb != null) ...[MPortrait(look: kolb.look, groesse: 40, kreis: true, rahmen: false), const SizedBox(width: 8)],
-                Expanded(child: Text(l.kal_kolb, style: MDruckSchrift.hand.copyWith(fontSize: 21))),
-              ],
-            ),
-          ],
-        );
-        final leute = [
-          for (var i = 0; i < fund.leute.length; i++) _Person(key: ValueKey('kal-wer-$i'), mensch: stadt.leute[fund.leute[i].wer], text: fund.leute[i].text, breit: breit, wahl: wahl, ich: i, richtig: fund.richtig, onTap: wahl == null ? () => onAntwort(i) : null),
-        ];
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TweenAnimationBuilder(
-              tween: Tween(begin: frisch && !MBewegung.ruhig(context) ? 1.0 : 0.0, end: 0.0),
-              duration: const Duration(milliseconds: 420),
-              curve: Curves.easeOutCubic,
-              builder: (_, t, kind) => t == 0
-                  ? kind!
-                  : Opacity(
-                      opacity: 1 - t,
-                      child: Transform(alignment: Alignment.center, transform: Matrix4.identity()..setEntry(3, 2, 0.001)..rotateY(t * 1.3), child: kind),
-                    ),
-              child: CustomPaint(
-                painter: const Zettelrand(),
-                child: Padding(
-                  padding: EdgeInsets.all(breit ? 22 : 15),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (breit) ...[
-                        SizedBox.square(dimension: bild, child: _Fach(fund: fund)),
-                        const SizedBox(width: 24),
-                        Expanded(child: notiz),
-                      ] else
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [Center(child: SizedBox.square(dimension: bild, child: _Fach(fund: fund))), const SizedBox(height: 12), notiz],
+    return _Vorlesung(
+      fund: fund,
+      gewusst: wahl != null,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final breit = box.maxWidth >= 700, bild = breit ? 170.0 : math.min(150.0, box.maxWidth * 0.4);
+          final notiz = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.kal_fund_nr(fund.nr + 1), style: MDruckSchrift.leise.copyWith(color: MDruck.tinteLeiseKlar, fontWeight: FontWeight.w600)),
+              const SizedBox(height: 2),
+              Text(fund.titel, style: MDruckSchrift.titel.copyWith(fontSize: breit ? 34 : 25, height: 1.02)),
+              const SizedBox(height: 8),
+              Text(fund.text, style: MDruckSchrift.text.copyWith(fontSize: breit ? 19 : 17, height: 1.4)),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  if (kolb != null) ...[MPortrait(look: kolb.look, groesse: 40, kreis: true, rahmen: false), const SizedBox(width: 8)],
+                  Expanded(child: Text(l.kal_kolb, style: MDruckSchrift.hand.copyWith(fontSize: 21))),
+                ],
+              ),
+            ],
+          );
+          final leute = [
+            for (var i = 0; i < fund.leute.length; i++) _Person(key: ValueKey('kal-wer-$i'), mensch: stadt.leute[fund.leute[i].wer], text: fund.leute[i].text, breit: breit, wahl: wahl, ich: i, richtig: fund.richtig, onTap: wahl == null ? () => onAntwort(i) : null),
+          ];
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TweenAnimationBuilder(
+                tween: Tween(begin: frisch && !MBewegung.ruhig(context) ? 1.0 : 0.0, end: 0.0),
+                duration: const Duration(milliseconds: 420),
+                curve: Curves.easeOutCubic,
+                builder: (_, t, kind) => t == 0
+                    ? kind!
+                    : Opacity(
+                        opacity: 1 - t,
+                        child: Transform(alignment: Alignment.center, transform: Matrix4.identity()..setEntry(3, 2, 0.001)..rotateY(t * 1.3), child: kind),
+                      ),
+                child: CustomPaint(
+                  painter: const Zettelrand(),
+                  child: Padding(
+                    padding: EdgeInsets.all(breit ? 22 : 15),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (breit) ...[
+                          SizedBox.square(dimension: bild, child: _Fach(fund: fund)),
+                          const SizedBox(width: 24),
+                          Expanded(child: notiz),
+                        ] else
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [Center(child: SizedBox.square(dimension: bild, child: _Fach(fund: fund))), const SizedBox(height: 12), notiz],
+                            ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 18),
-            Text(wahl == null ? l.kal_wem : (wahl == fund.richtig ? l.kal_richtig : l.kal_falsch), style: MRohSchrift.ueberschrift.copyWith(color: MFarben.von(context).papier)),
-            const SizedBox(height: 12),
-            if (breit)
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [for (final (i, p) in leute.indexed) ...[if (i > 0) const SizedBox(width: 14), Expanded(child: p)]],
-                ),
-              )
-            else
-              for (final p in leute) Padding(padding: const EdgeInsets.only(bottom: 12), child: p),
-            if (wahl != null) ...[
-              SizedBox(height: breit ? 16 : 4),
-              Semantics(liveRegion: true, child: Text(fund.warum, key: const ValueKey('kal-warum'), style: MRohSchrift.erzaehler)),
+              const SizedBox(height: 18),
+              Text(wahl == null ? l.kal_wem : (wahl == fund.richtig ? l.kal_richtig : l.kal_falsch), style: MRohSchrift.ueberschrift.copyWith(color: MFarben.von(context).papier)),
+              const SizedBox(height: 12),
+              if (breit)
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [for (final (i, p) in leute.indexed) ...[if (i > 0) const SizedBox(width: 14), Expanded(child: p)]],
+                  ),
+                )
+              else
+                for (final p in leute) Padding(padding: const EdgeInsets.only(bottom: 12), child: p),
+              if (wahl != null) ...[
+                SizedBox(height: breit ? 16 : 4),
+                Semantics(liveRegion: true, child: Text(fund.warum, key: const ValueKey('kal-warum'), style: MRohSchrift.erzaehler)),
+              ],
+              const SizedBox(height: 16),
+              Wrap(spacing: 10, runSpacing: 6, children: MHaupttaste.fuer(knoepfe)),
             ],
-            const SizedBox(height: 16),
-            Wrap(spacing: 10, runSpacing: 6, children: MHaupttaste.fuer(knoepfe)),
-          ],
-        );
-      },
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Kolb liest seine Notiz vor, dann reden die drei, so wie sie dastehen. Wem es gehört, sagt er erst nach der Antwort.
+class _Vorlesung extends StatefulWidget {
+  const _Vorlesung({required this.fund, required this.gewusst, required this.child});
+  final Kalenderfund fund;
+  final bool gewusst;
+  final Widget child;
+
+  @override
+  State<_Vorlesung> createState() => _VorlesungState();
+}
+
+class _VorlesungState extends State<_Vorlesung> {
+  /// War das Rätsel schon gelöst, als man das Blatt aufgeschlagen hat?
+  late final bool _alt = widget.gewusst;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = widget.fund, alt = _alt;
+    return Durchsage(
+      zeilen: [
+        if (!widget.gewusst || alt) ('kolb', f.text),
+        if (!widget.gewusst) for (final p in f.leute) (p.wer, p.text),
+        if (widget.gewusst) ('kolb', f.warum),
+      ],
+      nach: Duration(milliseconds: widget.gewusst && !alt ? 1100 : 600),
+      child: widget.child,
     );
   }
 }
