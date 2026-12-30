@@ -41,7 +41,7 @@ class _ErsterHaltState extends State<ErsterHalt> with TickerProviderStateMixin {
     super.initState();
     _zug.addStatusListener((s) {
       if (s != AnimationStatus.completed || _lage != _Lage.kommt) return;
-      Klang.instanz.spiele('ruettel', varianten: 2, laut: 0.5);
+      Klang.instanz.spiele('els_faehrt_weg', varianten: 2);
       setState(() => _lage = _Lage.vorbei);
     });
     _bremse.addStatusListener((s) {
@@ -61,7 +61,7 @@ class _ErsterHaltState extends State<ErsterHalt> with TickerProviderStateMixin {
   }
 
   void _los() {
-    Klang.instanz.spiele('eigen_pfiff', varianten: 2);
+    Klang.instanz.spiele('els_pfiff', varianten: 2);
     setState(() {
       _lage = _Lage.kommt;
       _hebel = 0;
@@ -77,8 +77,7 @@ class _ErsterHaltState extends State<ErsterHalt> with TickerProviderStateMixin {
     _zug.stop();
     Klang.instanz
       ..spiele('tuer_eisen', varianten: 2)
-      ..spiele('tuer_quietsch', varianten: 2, laut: 0.8, nach: const Duration(milliseconds: 200))
-      ..spiele('hand_zisch', varianten: 3, laut: 0.7, nach: const Duration(milliseconds: 2900));
+      ..spiele('els_bremst', varianten: 2, nach: const Duration(milliseconds: 220));
     setState(() => _lage = _Lage.bremst);
     unawaited(_bremse.forward(from: 0).orCancel.catchError((_) {}));
   }

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
+import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../passagiere/teile.dart' show Blatt, papierschrift;
 import '../stil/schonung.dart';
@@ -155,6 +156,19 @@ class Klappen extends StatefulWidget {
 
   static double breite(double hoehe, int stellen) => stellen * hoehe * 0.66;
 
+  static final _seit = Stopwatch();
+  static int _ruhe = 0;
+
+  /// Was man von den Klappen hört. Springen mehrere zugleich um, klingt es einmal; die [ganze] Tafel übertönt sie alle.
+  static void rattert({bool ganze = false}) {
+    if (!ganze && _seit.isRunning && _seit.elapsedMilliseconds < _ruhe) return;
+    _seit
+      ..reset()
+      ..start();
+    _ruhe = ganze ? 2600 : 520;
+    ganze ? Klang.instanz.spiele('els_tafel', varianten: 2, laut: 0.75) : Klang.instanz.spiele('els_klappe', varianten: 3, laut: 0.32, streuung: 0.05, spuerbar: false);
+  }
+
   @override
   State<Klappen> createState() => _KlappenState();
 }
@@ -173,6 +187,7 @@ class _KlappenState extends State<Klappen> with SingleTickerProviderStateMixin {
   int get _dauer => (_setze(widget.text).length * 0.6 + 7 + widget.warte).ceil() * _jeBlatt;
 
   void _los() {
+    Klappen.rattert();
     _dreh ??= AnimationController(vsync: this);
     _dreh!
       ..duration = Duration(milliseconds: _dauer)

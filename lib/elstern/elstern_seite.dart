@@ -165,7 +165,7 @@ class ElsternSeiteState extends State<ElsternSeite> with Inhaltholer<ElsternSeit
   }
 
   void losFahren() {
-    Klang.instanz.spiele('eigen_pfiff', varianten: 2, laut: 0.8);
+    Klang.instanz.spiele('els_pfiff', varianten: 2, laut: 0.8);
     setState(() {
       auftrag = _angeboten;
       jagd = _gesicht(Jagd(_angebot!));
@@ -238,7 +238,7 @@ class ElsternSeiteState extends State<ElsternSeite> with Inhaltholer<ElsternSeit
         ..spiele('bunt_tusch', varianten: 2)
         ..spiele('bunt_applaus', varianten: 3, laut: 0.6, nach: const Duration(milliseconds: 1300));
     } else {
-      Klang.instanz.spiele('tuer_schieb', varianten: 2);
+      Klang.instanz.spiele('els_faehrt_weg', varianten: 2, laut: 0.9);
     }
     final a = auftrag!, km = _kilometer;
     // Nicht mitten im Aufbau der Seite.
