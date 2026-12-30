@@ -193,6 +193,9 @@ import 'package:mordakte/handgriffe/tragen.dart';
 import 'package:mordakte/handgriffe/tragen_spiel.dart';
 import 'package:mordakte/handgriffe/nachtragen.dart';
 import 'package:mordakte/handgriffe/querschnitt.dart';
+import 'package:mordakte/handgriffe/zeichensprache.dart';
+import 'package:mordakte/handgriffe/zeichensprache_spiel.dart';
+import 'package:mordakte/handgriffe/bild/zeichensprache.dart';
 import 'package:mordakte/handgriffe/nachtragen_spiel.dart';
 import 'package:mordakte/handgriffe/querschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/verteilen.dart';
@@ -1672,6 +1675,60 @@ void main() {
           await f.up();
           await _ruhe(t, 16);
           await knips();
+        }
+        await _ruhe(t, 40);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'zeichensprache') {
+        final zustand = t.state(find.byType(Zeichensprache)) as dynamic, spiel = zustand.spiel as ZeichenspracheSpiel, plan = zustand.plan as Zeichenplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        // Eine Hand aus ihrer Karte an die Stelle ziehen und tun, was dort zu tun ist.
+        Future<void> mache(Handform form, Handort ort, bool rechts, Handzug? zug, {bool bild = false}) async {
+          final von = plan.karten[spiel.formen.indexOf(form)].center, hin = zustand.ziel(form, ort, rechts) as Offset, f = await t.startGesture(von * u);
+          for (var k = 1; k <= 8; k++) {
+            await f.moveTo(Offset.lerp(von, hin, k / 8)! * u);
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 6);
+          if (bild) await knips();
+          final spur = zug == null ? const <Offset>[] : handspur(zug, rechts: rechts);
+          for (final (i, o) in spur.indexed) {
+            if (!spiel.frei) break;
+            await f.moveTo((zustand.ziel(form, ort, rechts, o) as Offset) * u);
+            await _ruhe(t, 1);
+            if (bild && i == spur.length ~/ 2) await knips();
+          }
+          if (zug == Handzug.still) await _ruhe(t, 26);
+          await f.up();
+          await _ruhe(t, 3);
+          if (zug == Handzug.tippen) {
+            for (var i = 0; i < 2; i++) {
+              await t.tapAt((zustand.ortVon(spiel.haende[rechts ? 1 : 0]) as Offset) * u);
+              await _ruhe(t, 4);
+            }
+          }
+        }
+
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_00');
+        await _ruhe(t, 46);
+        await knips();
+        for (var i = 0; i < 12 && !spiel.fertig; i++) {
+          final z = spiel.jetzt, neu = !spiel.spricht || spiel.stelle == 1;
+          if (i > 0 && !spiel.spricht) {
+            await _ruhe(t, 34);
+            await knips();
+          }
+          bool seite(Handform f) => (zustand.handFuer(spiel.formen.indexOf(f)) as Eigenhand).rechts;
+          if (z.unter case final f?) await mache(f, Handort.brust, seite(f), null);
+          if (z.beide) await mache(z.form, z.ort, seite(z.form), null);
+          await mache(z.form, z.ort, seite(z.form), z.zug, bild: neu);
+          await _ruhe(t, 8);
+          if (neu) await knips();
+          await _ruhe(t, 60);
         }
         await _ruhe(t, 40);
         await knips();

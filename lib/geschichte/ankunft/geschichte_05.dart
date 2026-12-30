@@ -34,14 +34,14 @@ class AnkunftDonnerstag extends Ankunftsbild {
       nach: 1.2,
       tat: Tat.wischen((l) => l.ankunft_g5_leuchten, Icons.flashlight_on_outlined, mal: 3, ab: 1, hin: const Rect.fromLTRB(0.5, 0.12, 0.85, 0.5), klang: (n) {
         if (n == 1) Klang.instanz.spiele('pass_licht_an', laut: 0.6);
-        if (n == 20) Klang.instanz.spiele('aufhorchen', varianten: 2, laut: 0.4);
+        if (n == 20) Klang.instanz.einmal('szene_schwarzpapier', laut: 0.6);
       }),
     ),
     Augenblick(
       zeile: 2,
       nach: 2.4,
       schnitt: true,
-      tat: Tat.tippen((l) => l.ankunft_g5_umdrehen, Icons.flip_camera_android_outlined, mal: 2, pause: 1.3, ab: 1.4, klang: (_) => Klang.instanz.spiele('hand_blatt', laut: 0.7)),
+      tat: Tat.tippen((l) => l.ankunft_g5_umdrehen, Icons.flip_camera_android_outlined, mal: 2, pause: 1.3, ab: 1.4, klang: (_) => Klang.instanz.einmal('szene_bilddreht', laut: 0.8)),
     ),
     Augenblick(
       zeile: 3,

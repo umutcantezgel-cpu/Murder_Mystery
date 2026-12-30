@@ -445,36 +445,70 @@ Noch ein wenig feucht. Kasimir ist hier entlanggekommen, und nicht freiwillig.
 Eine stumme Glocke, ein schiefes Schild, ein roter Strich. Drei Kleinigkeiten, die es bei Halm nie gegeben hätte.
 = A silent bell, a crooked sign, a red streak. Three little things that would never have existed with Halm around.
 
-@raetsel r_streifen art=zuordnen
+@raetsel r_streifen art=handgriff
 # Zehn Minuten auf Papier
 = Ten minutes on paper
-Vier Stellen auf dem Streifen. Was war was? Du warst dabei.
-= Four places on the strip. Which was which? You were there.
-+links
-Viel Gekritzel, dann ein großer Bogen
-= A lot of scribbling, then one big curve
-Winzige Wellen, ganz gleichmäßig
-= Tiny waves, perfectly even
-Ein einziger spitzer Zacken
-= One single sharp spike
-Eine Linie, glatt wie mit dem Lineal gezogen
-= A line as smooth as if drawn with a ruler
-+rechts
-Kurz vor zehn, dann läutet die Glocke
-= Just before ten, then the bell rings
-Die ersten vier Minuten
-= The first four minutes
-Vier Minuten nach zehn
-= Four minutes past ten
-Der ganze Rest, bis Gisela klopft
-= All the rest, until Gisela knocks
+Was war was? Du warst dabei.
+= Which was which? You were there.
 ? Vor der Ruheprobe hat noch jemand geniest. Dann kam die Glocke.
 = Before the silence somebody was still sneezing. Then came the bell.
 ? Nach vier Minuten hat die Feder gezuckt. Das hast du mit eigenen Augen gesehen.
 = After four minutes the pen jerked. You saw it with your own eyes.
 ! Ein Zacken, sonst nichts. Kein Husten, kein Räuspern, kein Schritt. So still war dieser Verein noch nie.
 = One spike and nothing else. Not a cough, not a throat being cleared, not a footstep. This club has never been so quiet.
-
+$ handgriff: "kurve"
+$ laerm: true
+$ uhr: 22
+$ von: -9
+$ bis: 16
+$ ruhig: 4.4
++merkmal gerede art=krakel um=-8.8 lang=6.2 tief=0.24
+! Da haben noch alle geredet. Alle zugleich, und Rüdiger am lautesten.
+= Everybody was still talking then. All at once, and Rüdiger loudest of all.
++merkmal niesen art=laut form=niesen um=-2.1 lang=1.1 tief=0.42
+# Hatschi
+= Atishoo
+„Wer niesen muss, niest jetzt.“ Einer hat gehorcht.
+= “Anyone who needs to sneeze, sneeze now.” One of them obeyed.
+! Erst holt die Linie Luft, dann stürzt sie ab. Gesundheit.
+= First the line takes a breath, then it comes crashing down. Bless you.
++merkmal glocke art=laut form=glocke um=-0.1 lang=1.3 tief=0.46
+# Glocke
+= Bell
+Halm läutet. Ab jetzt ist Ruhe.
+= Halm rings the bell. Silence from now on.
+! Ein großer Bogen, und dann schwingt er aus. Genau um zehn, auf die Minute.
+= One big curve, and then it swings itself out. Ten o’clock exactly, to the minute.
++merkmal wellen art=laut form=ruehren um=1.3 lang=2.5 tief=0.5
+# Atem
+= Breath
+Die ersten vier Minuten. Hannes rührt, und alle atmen.
+= The first four minutes. Hannes stirs, and everybody breathes.
+! Winzige Wellen, ganz gleichmäßig. So klingt ein Verein, der sich Mühe gibt.
+= Tiny waves, perfectly even. This is what a club sounds like when it is making an effort.
++merkmal zacken art=laut form=zacken um=3.8 lang=0.9 tief=0.46
+# Was war das?
+= What was that?
+Einmal hat die Feder gezuckt. Gehört hast du nichts.
+= The pen jerked once. You heard nothing.
+! Ein einziger spitzer Zacken, um vier nach zehn. Kein Name dazu.
+= One single sharp spike, at four minutes past ten. No name to go with it.
++merkmal rest art=glatt um=5.1 lang=8.4
+# Stille
+= Silence
+Und jetzt der ganze Rest, bis Gisela klopft.
+= And now all the rest, until Gisela knocks.
+! Eine Linie, glatt wie mit dem Lineal gezogen. Zehn Leute, und keiner macht einen Mucks.
+= A line as smooth as if drawn with a ruler. Ten people, and not a peep from any of them.
++merkmal klopfen art=laut form=klopfen um=14 lang=0.9 tief=0.5
+! Drei Zacken nebeneinander. Gisela klopft an die Glastür.
+= Three spikes side by side. Gisela is knocking at the glass door.
++daneben
+Hier zittert die Feder nur ein wenig. Vielleicht ein Falter.
+= The pen only trembles a little here. A moth, perhaps.
++daneben
+Nein. Aber sehr hübsch gezeichnet.
+= No. But very prettily drawn.
 @raetsel r_kurz art=schloss
 # Die Kurzwahl des Vorsitzenden
 = The chairman’s speed dial

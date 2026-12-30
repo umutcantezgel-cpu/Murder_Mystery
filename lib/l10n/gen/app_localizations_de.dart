@@ -17239,6 +17239,50 @@ class LDe extends L {
   String get handgriff_kantenprobe_zacken => 'Zackenrad';
 
   @override
+  String get handgriff_kantenprobe_kranich => 'Kranichschere';
+
+  @override
+  String get handgriff_kantenprobe_fisch => 'Fischschere';
+
+  @override
+  String get handgriff_kantenprobe_stick => 'Stickschere';
+
+  @override
+  String get handgriff_kantenprobe_gebiss => 'Zähne';
+
+  @override
+  String get handgriff_kantenprobe_hatschuppen =>
+      'An deiner Kante kleben Schuppen. An der alten nicht.';
+
+  @override
+  String get handgriff_kantenprobe_keineschuppen =>
+      'An der alten Kante kleben Schuppen. An deiner nicht.';
+
+  @override
+  String get handgriff_kantenprobe_hatbiss =>
+      'Deine Kante sieht abgebissen aus. Die alte nicht.';
+
+  @override
+  String get handgriff_kantenprobe_keinbiss =>
+      'Die alte Kante sieht abgebissen aus. Deine nicht.';
+
+  @override
+  String get handgriff_kantenprobe_hatboegen =>
+      'Deine Kante hat lauter kleine Bögen. Die alte nicht.';
+
+  @override
+  String get handgriff_kantenprobe_keineboegen =>
+      'Die alte Kante hat lauter kleine Bögen. Deine nicht.';
+
+  @override
+  String get handgriff_kantenprobe_hatscharte =>
+      'Deine Kante hüpft an einer Stelle. Die alte nicht.';
+
+  @override
+  String get handgriff_kantenprobe_keinescharte =>
+      'Die alte Kante ist gerade und hüpft an einer einzigen Stelle. Deine nicht.';
+
+  @override
   String get handgriff_kantenprobe_zuglatt =>
       'Deine Kante ist zu glatt. An der alten stehen Fasern hoch.';
 
@@ -22783,6 +22827,68 @@ class LDe extends L {
 
   @override
   String get hut_nochmal => 'Neuer Hut';
+
+  @override
+  String get handgriff_zeichensprache_auftrag => 'Mach es mit den Händen nach.';
+
+  @override
+  String get handgriff_zeichensprache_hilfe =>
+      'Schau hin. Dann zieh eine Hand auf dein Spiegelbild und mach es nach.';
+
+  @override
+  String get handgriff_zeichensprache_form => 'Die Finger stehen noch anders.';
+
+  @override
+  String get handgriff_zeichensprache_stelle => 'Die Hand gehört woandershin.';
+
+  @override
+  String get handgriff_zeichensprache_beide => 'Dazu braucht man beide Hände.';
+
+  @override
+  String get handgriff_zeichensprache_tippen =>
+      'Fast. Jetzt tipp zweimal auf die Hand.';
+
+  @override
+  String get handgriff_zeichensprache_huepfen =>
+      'Fast. Jetzt lass sie zur Seite davonhüpfen.';
+
+  @override
+  String get handgriff_zeichensprache_still =>
+      'Fast. Jetzt halt die Hand einen Moment fest.';
+
+  @override
+  String get handgriff_zeichensprache_wackeln =>
+      'Fast. Jetzt wackel hin und her.';
+
+  @override
+  String get handgriff_zeichensprache_weg =>
+      'Fast. Jetzt zieh die Hand nach vorn weg.';
+
+  @override
+  String get handgriff_zeichensprache_hoch =>
+      'Fast. Jetzt zieh die Hand nach oben.';
+
+  @override
+  String get handgriff_zeichensprache_kreis =>
+      'Fast. Jetzt führ sie einmal im Kreis.';
+
+  @override
+  String get handgriff_zeichensprache_anderes =>
+      'Das war auch ein Wort. Nur nicht dieses.';
+
+  @override
+  String get handgriff_zeichensprache_unsinn => 'Das war leider kein Wort.';
+
+  @override
+  String get handgriff_zeichensprache_danach =>
+      'Und jetzt du. Diesmal zeigt es dir niemand.';
+
+  @override
+  String get handgriff_zeichensprache_schau => 'Schau noch einmal genau hin.';
+
+  @override
+  String get handgriff_zeichensprache_finger =>
+      'So stehen die Finger. Jetzt zieh die Hand an ihre Stelle.';
 
   @override
   String get handgriff_querschnitt_auftrag => 'Wer war wo?';

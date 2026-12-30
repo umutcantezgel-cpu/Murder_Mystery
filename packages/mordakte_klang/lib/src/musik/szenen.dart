@@ -10,6 +10,7 @@ import 'menge.dart';
 import 'pult.dart';
 import 'rubylied.dart';
 
+part 'szenen_anfang.dart';
 part 'szenen_bahnhof.dart';
 part 'szenen_buero.dart';
 part 'szenen_stadt.dart';
@@ -906,6 +907,33 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_leisezwei': (_leisezwei, -28),
   'szene_hohlklopfen': (_hohlklopfen, -26),
   'szene_sprachrohr': (_sprachrohr, -24),
+  'szene_schwarzpapier': (_schwarzpapier, -24),
+  'szene_bueste': (_bueste, -21),
+  'szene_sendersuche_1': (((z) => _sendersuche(z, 1)), -26),
+  'szene_sendersuche_2': (((z) => _sendersuche(z, 2)), -26),
+  'szene_sendersuche_3': (((z) => _sendersuche(z, 3)), -26),
+  'szene_sendersuche_4': (((z) => _sendersuche(z, 4)), -26),
+  'szene_muster': (_muster, -23),
+  'szene_radioaus': (_radioaus, -24),
+  'szene_bilddreht': (_bilddreht, -23),
+  'szene_zeugenwaage': (_zeugenwaage, -20),
+  'szene_frachtschein': (_frachtschein, -21),
+  'szene_inderhoehe': (_inderhoehe, -26),
+  'szene_bergstation': (_bergstation, -20),
+  'szene_hustenreiz_1': (((z) => _hustenreiz(z, 1)), -27),
+  'szene_hustenreiz_2': (((z) => _hustenreiz(z, 2)), -27),
+  'szene_hustenreiz_3': (((z) => _hustenreiz(z, 3)), -27),
+  'szene_bonbonmhm_1': (((z) => _bonbonmhm(z, 1)), -26),
+  'szene_bonbonmhm_2': (((z) => _bonbonmhm(z, 2)), -26),
+  'szene_bonbonmhm_3': (((z) => _bonbonmhm(z, 3)), -26),
+  'szene_haelftenton_1': (((z) => _haelftenton(z, 1)), -23),
+  'szene_haelftenton_2': (((z) => _haelftenton(z, 2)), -23),
+  'szene_haelftenton_3': (((z) => _haelftenton(z, 3)), -23),
+  'szene_haelftenton_4': (((z) => _haelftenton(z, 4)), -23),
+  'szene_atemuhr': (_atemuhr, -26),
+  'szene_atemlos': (_atemlos, -25),
+  'szene_glockegreifen': (_glockegreifen, -26),
+  'szene_aufblicken': (_aufblicken, -26),
 };
 
 int _n(double s) => (s * musikRate).round();

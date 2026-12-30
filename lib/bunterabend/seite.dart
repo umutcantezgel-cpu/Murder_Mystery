@@ -330,6 +330,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
     // Am gemeinsamen Gerät weiß niemand, wer was schon kennt.
     kennt: (id) => !tisch.einGeraet && meta.butler.konnte(id) > 0,
     gemaechlich: meta.butler.gemaechlich,
+    laut: tisch.einGeraet,
     onRaus: raus,
     onFertig: (lauf) {
       if (!tisch.einGeraet) meta.butler.merkeRunde(lauf.ergebnis);

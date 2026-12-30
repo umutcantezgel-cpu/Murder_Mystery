@@ -1284,6 +1284,25 @@ const nachtragenSzene = <String, Object?>{
   'ganz': 'Jetzt steht alles da.',
 };
 
+const zeichenspracheSzene = <String, Object?>{
+  'handgriff': 'zeichensprache',
+  'id': 'zeichensprache',
+  'titel': 'Ohne Ton',
+  'wer': 'hedda',
+  'zeichen': [
+    {'id': 'vogel', 'name': 'Vogel', 'text': 'Das ist ein Schnabel.', 'da': 'Ein Kind macht mit.'},
+    {'id': 'still', 'name': 'ganz still', 'text': 'Ein Finger genügt.'},
+    {'id': 'danke', 'name': 'danke schön', 'text': 'Höflich.'},
+    {'id': 'springt', 'name': 'er springt', 'text': 'Hopp.'},
+    {'id': 'beifall', 'name': 'Beifall', 'text': 'Alle Finger wackeln.'},
+  ],
+  'satz': 'vogel,springt,still,beifall,danke',
+  'anfang': 'Schau genau hin.',
+  'danach': 'Jetzt du.',
+  'falsch': ['Das hieß Gurke.', 'Das hieß gar nichts.'],
+  'ganz': 'Kein Wort zu viel.',
+};
+
 const querschnittSzene = <String, Object?>{
   'handgriff': 'querschnitt',
   'id': 'querschnitt',

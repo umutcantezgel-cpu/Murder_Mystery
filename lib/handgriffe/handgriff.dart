@@ -62,6 +62,9 @@ enum HandgriffArt {
   /// Kleine Figuren mit einer Laterne durch ein aufgeschnittenes Haus tragen und dorthin stellen, wo sie waren (`querschnitt_spiel.dart`).
   querschnitt,
 
+  /// Jemandem Zeichen mit den eigenen Händen nachmachen und dann selbst ohne Ton etwas sagen (`zeichensprache_spiel.dart`).
+  zeichensprache,
+
   /// Mit dem Bleistift mitschreiben, solange etwas zu hören ist, und die Zettel vergleichen (`mitschrift_spiel.dart`).
   mitschrift,
 

@@ -497,6 +497,8 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
   'szene_spiegelboden', 'szene_praline', 'szene_spachtelwalzer', 'szene_summenklingel', 'szene_loeffelglas', 'szene_haselnuss', 'szene_gurkenbiss', 'szene_dosengluckst',
   'szene_wachloch', 'szene_tafelbricht', 'szene_tassenebenan', 'szene_klong', 'szene_torsechs', 'szene_kinderlachen', 'szene_tablettfaellt',
   'szene_kohlengrunz', 'szene_bretterhusten', 'szene_kesselpling', 'szene_ersterkratzer', 'szene_leiseeins', 'szene_leisezwei', 'szene_hohlklopfen', 'szene_sprachrohr',
+  // Die gespielten Anfänge der Kapitel 2 bis 12.
+  'szene_schwarzpapier', 'szene_bueste', 'szene_sendersuche_1', 'szene_sendersuche_2', 'szene_sendersuche_3', 'szene_sendersuche_4', 'szene_muster', 'szene_radioaus', 'szene_bilddreht', 'szene_zeugenwaage', 'szene_frachtschein', 'szene_inderhoehe', 'szene_bergstation', 'szene_hustenreiz_1', 'szene_hustenreiz_2', 'szene_hustenreiz_3', 'szene_bonbonmhm_1', 'szene_bonbonmhm_2', 'szene_bonbonmhm_3', 'szene_haelftenton_1', 'szene_haelftenton_2', 'szene_haelftenton_3', 'szene_haelftenton_4', 'szene_atemuhr', 'szene_atemlos', 'szene_glockegreifen', 'szene_aufblicken',
 };
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur

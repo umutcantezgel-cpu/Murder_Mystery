@@ -17188,6 +17188,50 @@ class LEn extends L {
   String get handgriff_kantenprobe_zacken => 'Wheel';
 
   @override
+  String get handgriff_kantenprobe_kranich => 'Crane scissors';
+
+  @override
+  String get handgriff_kantenprobe_fisch => 'Fish scissors';
+
+  @override
+  String get handgriff_kantenprobe_stick => 'Embroidery scissors';
+
+  @override
+  String get handgriff_kantenprobe_gebiss => 'Teeth';
+
+  @override
+  String get handgriff_kantenprobe_hatschuppen =>
+      'There are fish scales on your edge. None on the old one.';
+
+  @override
+  String get handgriff_kantenprobe_keineschuppen =>
+      'There are fish scales on the old edge. None on yours.';
+
+  @override
+  String get handgriff_kantenprobe_hatbiss =>
+      'Your edge looks bitten off. The old one doesn’t.';
+
+  @override
+  String get handgriff_kantenprobe_keinbiss =>
+      'The old edge looks bitten off. Yours doesn’t.';
+
+  @override
+  String get handgriff_kantenprobe_hatboegen =>
+      'Your edge is all little curves. The old one isn’t.';
+
+  @override
+  String get handgriff_kantenprobe_keineboegen =>
+      'The old edge is all little curves. Yours isn’t.';
+
+  @override
+  String get handgriff_kantenprobe_hatscharte =>
+      'Your edge hops in one place. The old one doesn’t.';
+
+  @override
+  String get handgriff_kantenprobe_keinescharte =>
+      'The old edge is straight and hops in one single place. Yours doesn’t.';
+
+  @override
   String get handgriff_kantenprobe_zuglatt =>
       'Your edge is too smooth. The old one has fibres standing up.';
 
@@ -22711,6 +22755,71 @@ class LEn extends L {
 
   @override
   String get hut_nochmal => 'New hat';
+
+  @override
+  String get handgriff_zeichensprache_auftrag => 'Copy it with your hands.';
+
+  @override
+  String get handgriff_zeichensprache_hilfe =>
+      'Watch closely. Then drag a hand onto your reflection and copy it.';
+
+  @override
+  String get handgriff_zeichensprache_form =>
+      'The fingers aren’t quite right yet.';
+
+  @override
+  String get handgriff_zeichensprache_stelle =>
+      'The hand belongs somewhere else.';
+
+  @override
+  String get handgriff_zeichensprache_beide => 'You need both hands for that.';
+
+  @override
+  String get handgriff_zeichensprache_tippen =>
+      'Nearly. Now tap the hand twice.';
+
+  @override
+  String get handgriff_zeichensprache_huepfen =>
+      'Nearly. Now make it hop away to the side.';
+
+  @override
+  String get handgriff_zeichensprache_still =>
+      'Nearly. Now hold the hand there for a moment.';
+
+  @override
+  String get handgriff_zeichensprache_wackeln =>
+      'Nearly. Now wiggle it to and fro.';
+
+  @override
+  String get handgriff_zeichensprache_weg =>
+      'Nearly. Now draw the hand down and away.';
+
+  @override
+  String get handgriff_zeichensprache_hoch =>
+      'Nearly. Now draw the hand upwards.';
+
+  @override
+  String get handgriff_zeichensprache_kreis =>
+      'Nearly. Now take it once round in a circle.';
+
+  @override
+  String get handgriff_zeichensprache_anderes =>
+      'That was a word, too. Just not this one.';
+
+  @override
+  String get handgriff_zeichensprache_unsinn =>
+      'I’m afraid that wasn’t a word.';
+
+  @override
+  String get handgriff_zeichensprache_danach =>
+      'And now you. This time nobody will show you.';
+
+  @override
+  String get handgriff_zeichensprache_schau => 'Watch closely once more.';
+
+  @override
+  String get handgriff_zeichensprache_finger =>
+      'That’s how the fingers go. Now drag the hand into place.';
 
   @override
   String get handgriff_querschnitt_auftrag => 'Who was where?';

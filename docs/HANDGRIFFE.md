@@ -716,7 +716,7 @@ jedes Mal ein wenig langsamer.
 | `weg` | je Stück `art` (`gerade`, `links`, `rechts`, `stufe`, `tuer`, `beine`), `sek` und `text` |
 | `rutscht` | was jemand sagt, wenn sie an den Rand gerutscht ist, der Reihe nach |
 
-## `kurve`: ein Temperaturschreiber
+## `kurve`: ein Temperaturschreiber (oder ein Lärmmesser)
 
 Ein Kästchen mit einer Papierrolle, auf der eine Nadel Tag und Nacht aufzeichnet, wie warm es ist. Man zieht das Papier
 nach oben (oder dreht am Rad), dann läuft die Zeit zurück. Auf Zetteln steht, was an diesem Tag geschah, einer nach dem
@@ -729,6 +729,7 @@ anderen. Man sucht die Stelle, an der die Kurve so aussieht, und tippt darauf: D
 | `ruhig` | von wann an die Linie wie am Lineal läuft (sonst 22.5) |
 | `merkmale` | `id`, `art` (`dellen`, `tal`, `krakel`, `stufe`, `absturz`), `um`, `lang`, `tief` (bis etwa 0.5), `n` für die Zahl der Dellen, `name` für das Fähnchen, `text` für den Zettel, `gut` für den Fund. Ohne `text` wird die Stelle nicht gesucht, `gut` steht dann da, wenn jemand darauf tippt |
 | `falsch` | was man denkt, wenn an der Stelle nichts ist, der Reihe nach |
+| `laerm`, `uhr` | mit `laerm: true` ist es der Streifen eines Lärmmessers auf einem Brett unter der Lampe. `von`, `bis`, `um`, `lang` und `ruhig` zählen dann in Minuten ab der vollen Stunde `uhr`, und alle fünf Minuten steht die Uhrzeit da. Dazu passen `art` `laut` mit `form` (dieselben Formen wie bei `laermstreifen`, `lang` meist um eine Minute, `tief` um 0.45) und `glatt` (hier war es still, jede Stelle darin ist richtig) |
 
 ## `sicherungen`: ein alter Sicherungskasten
 
@@ -1050,6 +1051,26 @@ Regeln: `querschnitt_spiel.dart`, Bild: `bild/querschnitt.dart`, alle Zimmer: `b
 Zimmer: `bett`, `tuer`, `pult`, `fenster`, `kueche`, `speisekammer`, `karten`, `haeuschen`, `gepaeck`, `uebergang`, `schreibabteil`, `etagenbett`, `abteil`, `sofa`, `zeichenzelt`, `teezelt`, `generatorzelt`, `funkzelt`, `salonzelt`, `amtszelt`, `vorratszelt`, `pressezelt`, `bogentuer`, `eiskuebel`, `buffet`, `kaminbank`, `regie`, `kamera`, `maske`, `kieskiste`, `punkt`, `keksdose`, `klavier`, `praxis`, `radiozimmer`, `heizkeller`, `strickstuhl`, `suppentopf`, `haengematte`, `kasse`, `schreibtisch`. Ein neues ist eine Zeile in `raumbilder` mit einem Maler für hinten und einem für vorn. Zwei Zimmer hintereinander in der Liste
 (das erste und zweite, das dritte und vierte) liegen immer nebeneinander.
 
+## `zeichensprache`: reden ohne Ton
+
+Jemand zeigt ein Wort mit den Händen, immer wieder. In einer Scheibe sieht man sich selbst, daneben hängen Karten mit Handformen. Man zieht eine Hand aus ihrer Karte auf
+das Spiegelbild, dorthin, wo sie hingehört, und macht die Bewegung nach: zweimal antippen (der Schnabel geht zu), davonhüpfen, stillhalten, wackeln, wegziehen, hochziehen
+oder im Kreis führen. Manche Wörter brauchen beide Hände. Drei Stempel auf dem Block zeigen, was schon stimmt: Finger, Stelle, Bewegung. Hat man alle Wörter gelernt, steht
+ein ganzer Satz auf dem Block, und den sagt man aus dem Gedächtnis. Ob links oder rechts, ist gleich. Wer die Figur antippt, sieht das Wort noch einmal.
+Regeln: `zeichensprache_spiel.dart`, Bild: `bild/zeichensprache.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer es vormacht |
+| `zeichen` | ein bis sieben Wörter in der Reihenfolge, in der man sie lernt: `id` (siehe unten), `name` (steht dann auf dem Block), `text` (wenn man es nachgemacht hat), `da` (wenn man es am Ende selbst sagt) |
+| `satz` | was man am Ende sagt, mit Kommas: `"vogel,springt,still"`. Ein Wort darf öfter vorkommen. Ohne das Feld: alle der Reihe nach |
+| `ort` | `freibad` (Wiese, die Scheibe gehört zum Kiosk), `studio` oder `zimmer` |
+| `formen` | welche Handformen auf den Karten sind, mit Kommas. Sonst alle, die man braucht, und so viele dazu, dass es sechs sind |
+| `anfang`, `danach`, `falsch`, `ganz` | was zuerst dasteht, wenn alle gelernt sind, eine Liste von Antworten auf Zeichen, die es nicht gibt, und zum Schluss |
+
+Zeichen: `vogel`, `springt`, `still`, `beifall`, `danke`, `telefon`, `idee`, `gut`, `weiter`, `lauter`, `warte`, `ich`, `spaet`, `schlafen`, `schnitt`, `klopfen`, `kalt`. Ein neues ist eine
+Zeile in `zeichenschatz`: Handform, Stelle, Bewegung. Keine zwei dürfen in allen dreien gleich sein. Es sind Zeichen aus der Geschichte, kein Wörterbuch einer echten Gebärdensprache.
+
 ## `nachtragen`: wie geht der Satz weiter?
 
 Auf dem Papier stehen halbe Sätze, die jemand für ganze gehalten hat. Darunter ist ein dicker Strich oder ein Ende, das sich jemand nur dazugedacht hat. Man reibt es mit
@@ -1243,7 +1264,7 @@ machen, und auf jedem Zettel steht etwas anderes. Regeln und Kanten: `kantenprob
 
 | Feld | Bedeutung |
 | --- | --- |
-| `werkzeuge` | drei bis sechs aus `schere`, `messer`, `lineal`, `hand`, `falz` (falten, glattstreichen, abreißen), `wasser` (nasser Pinsel), `zacken` (Rand wie an einer Briefmarke) |
+| `werkzeuge` | drei bis sechs aus `schere`, `messer`, `lineal`, `hand`, `falz` (falten, glattstreichen, abreißen), `wasser` (nasser Pinsel), `zacken` (Rand wie an einer Briefmarke), `kranich` (gerade, nur die Scharte hüpft, immer an derselben Stelle), `fisch` (krumm, mit Schuppen), `stick` (lauter kleine Bögen), `gebiss` (abgebissen) |
 | `kanten` | eine bis fünf, der Reihe nach: `art` (ein Werkzeug aus dem Kasten, jedes nur einmal), `name` (Schildchen), `zeile` (was auf dem alten Papier noch zu lesen ist, höchstens 24 Zeichen), `text` (was man liest, wenn die Probe passt) |
 | `nochmal`, `nochwie` | was auf den Zetteln steht, die man danach genauso macht, und die Bitte darum. Ohne `nochmal` ist nach der letzten Kante Schluss |
 | `anfang`, `ganz` | am Anfang und am Schluss |

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +14,34 @@ import 'szenen.dart';
 
 void main() {
   setUpAll(echteSchriften);
+
+test('ein Lärmmesser zählt in Minuten und zeichnet jedes Geräusch in seiner Form', () {
+    final s = KurvenSpiel(const {
+      'laerm': true,
+      'uhr': 22,
+      'von': -5,
+      'bis': 15,
+      'ruhig': 4,
+      'merkmale': [
+        {'id': 'glocke', 'art': 'laut', 'form': 'glocke', 'um': 0, 'lang': 1, 'tief': 0.4, 'text': 'Es läutet.'},
+        {'id': 'rest', 'art': 'glatt', 'um': 5, 'lang': 8, 'text': 'Und dann war es still.'},
+      ],
+    });
+    expect(s.bis, closeTo(6, 1e-9));
+    double hub(double von, double bis) {
+      final w = [for (var m = von; m < bis; m += 0.01) s.wert(m * s.minute)];
+      return w.reduce(math.max) - w.reduce(math.min);
+    }
+
+    expect(hub(0, 1), greaterThan(0.4));
+    expect(hub(-4, -1), inInclusiveRange(0.005, 0.03), reason: 'Solange jemand atmet, zittert die Linie.');
+    expect(hub(5, 13), 0);
+    expect(s.stecke(-3 * s.minute), Kurvenereignis.daneben);
+    expect(s.stecke(9 * s.minute), Kurvenereignis.anders);
+    expect(s.stecke(0.5 * s.minute), Kurvenereignis.gefunden);
+    expect(s.stecke(12 * s.minute), Kurvenereignis.gefunden, reason: 'Stille ist überall gleich richtig.');
+    expect(s.geschafft, isTrue);
+  });
 
   test('Jede Stelle sieht aus, wie sie heißt', () {
     final s = KurvenSpiel(kurvenSzene);

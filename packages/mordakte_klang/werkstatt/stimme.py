@@ -216,6 +216,7 @@ def griffzeilen(k):
                   *([*({'text': x.get(k), 'sagt': h.get('wer')} for x in h.get('leute', ()) for k in ('text', 'falsch')), {'text': h.get('anfang')}, *({'text': h.get(k), 'sagt': h.get('wer')} for k in ('helltext', 'farbtext', 'frage'))] if h.get('handgriff') == 'zwilling' else ()),
                   *([{'text': h.get('anfang')}, *({'text': h.get(k), 'sagt': h.get('wer')} for k in ('dann', 'frage', 'falsch')), *({'text': z.get('text'), 'sagt': h.get('wer')} for z in h.get('ziele', ()))] if h.get('handgriff') == 'mitschrift' else ()),
                   *([*({'text': x.get(k), 'sagt': None if x.get('stuhl') else x.get('wer')} for x in h.get('leute', ()) for k in ('vor', 'dank', 'nein')), *({'text': x.get('name')} for x in h.get('dinge', ())), *({'text': h.get(k)} for k in ('anfang', 'frage', 'falsch'))] if h.get('handgriff') == 'verteilen' else ()),
+                  *([*({'text': x.get(k)} for x in h.get('zeichen', ()) for k in ('text', 'da')), *({'text': h.get(k)} for k in ('anfang', 'danach', 'ganz')), *({'text': f} for f in h.get('falsch', ()))] if h.get('handgriff') == 'zeichensprache' else ()),
                   *([*({'text': x.get(k), 'sagt': {'sagt': x.get('von', x.get('wer')), 'nein': x.get('wer')}.get(k)} for x in h.get('plaetze', ()) for k in ('text', 'hoert', 'sagt', 'nein', 'da')), *({'text': h.get(k)} for k in ('anfang', 'falsch', 'ganz'))] if h.get('handgriff') == 'querschnitt' else ()),
                   *([*({'text': x.get(k), 'sagt': None if k == 'rest' else x.get('wer')} for x in h.get('saetze', ()) for k in ('halb', 'rest', 'dazu')), *({'text': x.get('text')} for x in h.get('uebrig', ())), *({'text': h.get(k)} for k in ('anfang', 'sauber', 'falsch', 'ganz'))] if h.get('handgriff') == 'nachtragen' else ()),
                   *([*({'text': k.get('text')} for k in h.get('kanten', ())), *({'text': x} for x in h.get('nochmal', ())), *({'text': h.get(w)} for w in ('anfang', 'nochwie', 'ganz'))] if h.get('handgriff') == 'kantenprobe' else ()),
@@ -950,6 +951,41 @@ def vogelzeilen(repo):
 def vogelfrei(repo, arbeit):
     """Die Stimmen von Vogelfrei."""
     bandtexte(arbeit, vogelzeilen(repo))
+
+
+# „Der Butler war’s!“: Madame Contenance ruft durchs Haus, wer hinter der Tür redet, weiß nicht, dass jemand zuhört.
+BUTLER = {
+    '': [None, 0], 'contenance': ['vera', -1], 'zeigefinger': ['paul', -1, 'alt'], 'anselm': ['george', -0.5, 'nah'], 'graefin': ['jane', -2, 'alt'], 'oberst': ['michael', -2.5, 'alt'],
+    'klarblick': ['anna', 0], 'funke': ['charles', 1.5], 'tuer': ['azelma', 0, 'wand'],
+}
+# Wer die Anführungen spricht, je Abend der Reihe nach: davor, gelungen, danebengegangen. Dann der Schluss, Absatz für Absatz.
+BUTLERREDEN = [
+    ('contenance contenance', 'zeigefinger', 'graefin'), ('', 'zeigefinger', 'oberst'), ('', '', ''), ('funke', '', 'funke'), ('', 'anselm', ''), ('klarblick', 'klarblick klarblick', ''),
+    ('', '', ''), ('', '', ''), ('anselm anselm', '', ''), ('zeigefinger', 'zeigefinger', 'zeigefinger'), ('', '', 'contenance'), ('', '', ''),
+]
+BUTLERSCHLUSS = ('', 'zeigefinger zeigefinger', '', 'du du anselm du du', 'zeigefinger')
+
+
+def butlerzeilen(repo):
+    """„Der Butler war’s!“ (content/butler): die zwölf Abende und das Ende, die gerufenen Befehle, und was man hinter der Tür erlauscht."""
+    v, i = json.loads((repo / 'content/butler/vorrat.json').read_text()), 0 if KURZ == 'de' else 1
+    rolle = {k: [r[0] or STIMME, *r[1:]] for k, r in BUTLER.items()}
+
+    def erzaehlt(text, reden):
+        # Was man selbst sagt, liest der Erzähler.
+        reden = [w.replace('du', '') for w in reden.split()]
+        assert len(reden) == len(ZITAT.findall(text)), text
+        return ('', text, rolle[''], [rolle[w] for w in reden])
+
+    z = [erzaehlt(a[k][i], r) for a, wer in zip(v['abende'], BUTLERREDEN, strict=True) for k, r in zip(('vor', 'gut', 'schlecht'), wer)]
+    z += [erzaehlt(t[i], r) for t, r in zip(v['schluss']['text'], BUTLERSCHLUSS, strict=True)]
+    z += [('contenance', a['befehl'][i], rolle['contenance'], []) for a in v['aufgaben'].values()]
+    return {'butler': z + [('tuer', t[i], rolle['tuer'], []) for t in v['worte']['lauschen']]}
+
+
+def butler(repo, arbeit):
+    """Die Stimmen von „Der Butler war’s!“."""
+    bandtexte(arbeit, butlerzeilen(repo))
 
 
 ZAPF = ['mary', -2, 'telefon', 'alt']
@@ -1999,6 +2035,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in elsternzeilen(repo)[kennung]}
     if kennung == 'vogelfrei':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in vogelzeilen(repo)[kennung]}
+    if kennung == 'butler':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in butlerzeilen(repo)[kennung]}
     if kennung == 'stammrunde':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in stammrundenzeilen(repo)}
     if kennung == 'stummfilm':
@@ -2011,8 +2049,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in peilzeilen(repo)[kennung]}
     if kennung.startswith('sendung_'):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in sendezeilen(repo)[kennung]}
-    if kennung.startswith('wachen_'):
-        return set()  # Die Wachen eines Hauses kommen immer alle auf einmal.
+    if kennung.startswith('wachen_') or kennung == 'menge':
+        return set()  # Die Menge (`menge.py`) und die Wachen eines Hauses kommen immer alle auf einmal.
     if kennung.startswith('griff_'):
         k, _, name = next(x for x in abende(repo) if x[0]['id'] == kennung)
         tafel = json.loads((repo / f'content/sprachen/{KURZ}/{name}.json').read_text())['texte'] if KURZ != 'de' else {}
@@ -2083,4 +2121,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, elstern, vogelfrei, kalender, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, elstern, vogelfrei, butler, kalender, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

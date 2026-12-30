@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "zeichensprache": {
+   "name": [
+    "Reden ohne Ton",
+    "Talking without sound"
+   ],
+   "text": [
+    "Schau zu, mach es mit den eigenen Händen nach und sag dann selbst etwas. Ganz leise.",
+    "Watch, copy it with your own hands and then say something yourself. Very quietly."
+   ],
+   "was": "panzerhandschuh",
+   "farbe": "3A6E78"
+  },
   "nachtragen": {
    "name": [
     "Drei Punkte",
@@ -10762,6 +10774,307 @@
     ]
    ]
   },
+  "zeichensprache": {
+   "titel": [
+    [
+     "Kein Wort zu viel",
+     "Not a word too many"
+    ],
+    [
+     "Mit vollem Mund",
+     "With your mouth full"
+    ],
+    [
+     "Durch die dicke Scheibe",
+     "Through the thick glass"
+    ],
+    [
+     "Bitte nicht rufen",
+     "Please don’t shout"
+    ],
+    [
+     "In der letzten Reihe",
+     "In the back row"
+    ]
+   ],
+   "auftrag": [
+    "Mach es nach, dann sag es selbst.",
+    "Copy it, then say it yourself."
+   ],
+   "hilfen": [
+    [
+     "Erst die Finger, dann die Stelle, dann die Bewegung.",
+     "First the fingers, then the place, then the movement."
+    ],
+    [
+     "Tipp auf die Figur, dann zeigt sie dir das Wort noch einmal.",
+     "Tap the figure to see the word once more."
+    ],
+    [
+     "Manche Wörter brauchen beide Hände.",
+     "Some words need both hands."
+    ]
+   ],
+   "worte": [
+    [
+     "vogel",
+     [
+      "Vogel",
+      "bird"
+     ],
+     [
+      "Auf und zu, wie ein Schnabel.",
+      "Open and shut, like a beak."
+     ]
+    ],
+    [
+     "springt",
+     [
+      "springt",
+      "jumps"
+     ],
+     [
+      "Zwei Finger, und weg sind sie.",
+      "Two fingers, and off they go."
+     ]
+    ],
+    [
+     "still",
+     [
+      "ganz still",
+      "very quiet"
+     ],
+     [
+      "Das versteht man auf der ganzen Welt.",
+      "They understand that all over the world."
+     ]
+    ],
+    [
+     "beifall",
+     [
+      "Beifall",
+      "applause"
+     ],
+     [
+      "Das sieht man bis in die letzte Reihe.",
+      "You can see that from the back row."
+     ]
+    ],
+    [
+     "danke",
+     [
+      "danke schön",
+      "thank you"
+     ],
+     [
+      "Das passt immer.",
+      "That always fits."
+     ]
+    ],
+    [
+     "telefon",
+     [
+      "Telefon",
+      "telephone"
+     ],
+     [
+      "Niemand dran. Aber die Hand stimmt.",
+      "Nobody there. But the hand is right."
+     ]
+    ],
+    [
+     "idee",
+     [
+      "Idee",
+      "idea"
+     ],
+     [
+      "Es klopft an die Stirn, und jemand macht auf.",
+      "A knock on the forehead, and somebody opens up."
+     ]
+    ],
+    [
+     "gut",
+     [
+      "sehr gut",
+      "very good"
+     ],
+     [
+      "Daumen hoch. Wörtlich.",
+      "Thumbs up. Literally."
+     ]
+    ],
+    [
+     "weiter",
+     [
+      "weiter so",
+      "keep going"
+     ],
+     [
+      "Immer im Kreis, das heißt: nicht aufhören.",
+      "Round and round means: don’t stop."
+     ]
+    ],
+    [
+     "lauter",
+     [
+      "lauter",
+      "louder"
+     ],
+     [
+      "Die Hand hebt den Ton hoch wie ein Tablett.",
+      "The hand lifts the sound like a tray."
+     ]
+    ],
+    [
+     "warte",
+     [
+      "warte",
+      "wait"
+     ],
+     [
+      "So hält man auch Straßenbahnen an.",
+      "That stops trams as well."
+     ]
+    ],
+    [
+     "ich",
+     [
+      "ich",
+      "me"
+     ],
+     [
+      "Ein Finger, und alle wissen, wer gemeint ist.",
+      "One finger, and everyone knows who is meant."
+     ]
+    ],
+    [
+     "spaet",
+     [
+      "zu spät",
+      "too late"
+     ],
+     [
+      "Ein Finger auf dem Handgelenk, mehr braucht es nicht.",
+      "A finger on the wrist says it all."
+     ]
+    ],
+    [
+     "schlafen",
+     [
+      "schlafen",
+      "sleep"
+     ],
+     [
+      "Fast wärst du dabei eingenickt.",
+      "You very nearly dozed off."
+     ]
+    ],
+    [
+     "schnitt",
+     [
+      "Schnitt",
+      "cut"
+     ],
+     [
+      "Zwei Finger, und der Film ist zu Ende.",
+      "Two fingers, and the film is over."
+     ]
+    ],
+    [
+     "klopfen",
+     [
+      "Tür",
+      "door"
+     ],
+     [
+      "Man hört es fast.",
+      "You can almost hear it."
+     ]
+    ],
+    [
+     "kalt",
+     [
+      "kalt",
+      "cold"
+     ],
+     [
+      "Beide Fäuste bibbern mit.",
+      "Both fists are shivering."
+     ]
+    ]
+   ],
+   "start": [
+    [
+     "{A} sagt heute kein Wort und zeigt dir trotzdem etwas. Mach es nach.",
+     "{A} isn’t saying a word today and shows you something all the same. Copy it."
+    ],
+    [
+     "{A} hat den Mund voll und viel zu erzählen. Mach es nach.",
+     "{A} has a full mouth and a lot to say. Copy it."
+    ],
+    [
+     "{A} steht hinter dickem Glas. Schau zu und mach es nach.",
+     "{A} is behind thick glass. Watch and copy it."
+    ]
+   ],
+   "danach": [
+    [
+     "{A} schreibt dir einen Satz auf. Den sagst du jetzt, ohne Ton.",
+     "{A} writes you a sentence. Now you say it, without a sound."
+    ],
+    [
+     "Und jetzt du. {A} sieht nur zu.",
+     "And now you. {A} just watches."
+    ]
+   ],
+   "falsch": [
+    [
+     "Das hieß gerade: Gurkenglas.",
+     "You have just said: pickle jar."
+    ],
+    [
+     "Das heißt gar nichts. Aber es sah gut aus.",
+     "That means nothing at all. But it looked good."
+    ],
+    [
+     "Das hieß: Mein Onkel ist ein Regenschirm.",
+     "That meant: my uncle is an umbrella."
+    ],
+    [
+     "Das hieß: Zwei Brötchen, bitte.",
+     "That meant: two bread rolls, please."
+    ],
+    [
+     "Ein sehr altes Wort. Niemand kennt es mehr.",
+     "A very old word. Nobody knows it any more."
+    ]
+   ],
+   "ganz": [
+    [
+     "Alles gesagt, und niemand hat etwas gehört.",
+     "All said, and nobody heard a thing."
+    ],
+    [
+     "Ein ganzer Satz, und der Mund war zu.",
+     "A whole sentence, and your mouth was shut."
+    ]
+   ],
+   "ende": [
+    [
+     "{A} hat jedes Wort verstanden. Nebenan hat niemand etwas gemerkt.",
+     "{A} understood every word. Nobody next door noticed a thing."
+    ],
+    [
+     "{A} antwortet sofort. Leider viel zu schnell.",
+     "{A} answers at once. Far too fast, sadly."
+    ],
+    [
+     "{A} nickt. Dann redet {A} wieder, und zwar ohne Pause.",
+     "{A} nods. Then {A} starts talking again and doesn’t stop."
+    ]
+   ]
+  },
   "querschnitt": {
    "titel": [
     [
@@ -11292,6 +11605,389 @@
       "Auf allem stand „oben“, nur nicht auf mir.",
       "Everything said “this way up”, except me."
      ]
+    ]
+   ]
+  },
+  "kurve": {
+   "titel": [
+    [
+     "Die Nadel weiß alles",
+     "The needle knows"
+    ],
+    [
+     "Eine Linie erzählt",
+     "A line tells its story"
+    ],
+    [
+     "Rauf, runter, Kringel",
+     "Up, down, squiggle"
+    ],
+    [
+     "Der Streifen von gestern",
+     "Yesterday’s strip"
+    ]
+   ],
+   "auftrag": [
+    "Wann war es warm, wann kalt?",
+    "When was it warm, when cold?"
+   ],
+   "auftraglaut": [
+    "Was hat die Feder gehört?",
+    "What did the pen hear?"
+   ],
+   "hilfen": [
+    [
+     "Oben steht das Neueste. Je weiter du ziehst, desto früher wird es.",
+     "The latest is at the top. The further you pull, the earlier it gets."
+    ],
+    [
+     "Lies den Zettel laut vor. Dann hörst du, wie die Linie aussehen muss.",
+     "Read the slip aloud. Then you can hear what the line must look like."
+    ],
+    [
+     "Zähl mit. Drei Handschuhe machen drei Dellen, dreimal Klopfen macht drei Zacken.",
+     "Count along. Three gloves make three dents, three knocks make three spikes."
+    ]
+   ],
+   "ende": [
+    [
+     "{A} hat den Streifen gerahmt. Er hängt jetzt neben dem Thermometer.",
+     "{A} has framed the strip. It now hangs next to the thermometer."
+    ],
+    [
+     "{A} dreht seitdem nur noch an der Heizung, wenn niemand hinsieht.",
+     "Since then {A} only touches the heating when nobody is looking."
+    ],
+    [
+     "Die Nadel hat Feierabend. {A} hat ihr eine Decke gestrickt.",
+     "The needle is off duty. {A} has knitted it a blanket."
+    ]
+   ],
+   "endelaut": [
+    [
+     "{A} flüstert seitdem nur noch. Die Feder schreibt trotzdem mit.",
+     "Since then {A} only whispers. The pen writes it all down anyway."
+    ],
+    [
+     "Das leiseste Geräusch war {A}. Und das war Absicht.",
+     "The quietest sound was {A}. And that was on purpose."
+    ],
+    [
+     "{A} möchte den Streifen kaufen. Als Tapete.",
+     "{A} would like to buy the strip. As wallpaper."
+    ]
+   ],
+   "daneben": [
+    [
+     "Hier hat die Nadel an nichts gedacht.",
+     "The needle was thinking of nothing here."
+    ],
+    [
+     "Glatt wie frisch gebügelt.",
+     "As smooth as if freshly ironed."
+    ],
+    [
+     "Hübsch, aber hier war nichts.",
+     "Pretty, but nothing happened here."
+    ],
+    [
+     "Hier war nur Mittwoch.",
+     "This was just Wednesday."
+    ],
+    [
+     "Das ist nur die Linie. Sie übt.",
+     "That is just the line. It is practising."
+    ]
+   ],
+   "stillname": [
+    "Stille",
+    "Silence"
+   ],
+   "still": [
+    [
+     "Und wo war es am längsten still?",
+     "And where was it quiet for longest?"
+    ],
+    [
+     "Jetzt such die längste Pause.",
+     "Now look for the longest pause."
+    ]
+   ],
+   "stillgut": [
+    [
+     "Hier hätte man eine Feder fallen hören. Es fiel keine.",
+     "You could have heard a pin drop here. None did."
+    ],
+    [
+     "So viel Ruhe. Man möchte sich hineinlegen.",
+     "So much quiet. You could lie down in it."
+    ]
+   ],
+   "laut": [
+    [
+     "glocke",
+     [
+      "Glocke",
+      "Bell"
+     ],
+     [
+      "Ein großer Gong. Er schwingt noch lange nach.",
+      "One great gong. It goes on humming for a long time."
+     ],
+     [
+      "Ein Bogen, dann zittert er aus. Es gibt Essen.",
+      "One curve, then it trembles away. Dinner is served."
+     ],
+     1.3
+    ],
+    [
+     "klopfen",
+     [
+      "Klopfen",
+      "Knocking"
+     ],
+     [
+      "Dreimal klopfen, sehr höflich.",
+      "Three knocks, very polite."
+     ],
+     [
+      "Drei Zacken, einer wie der andere. Sehr gut erzogen.",
+      "Three spikes, each like the last. Very well brought up."
+     ],
+     0.9
+    ],
+    [
+     "ruehren",
+     [
+      "Rühren",
+      "Stirring"
+     ],
+     [
+      "{A} rührt im Tee. Immer im Kreis.",
+      "{A} stirs the tea. Round and round."
+     ],
+     [
+      "Welle auf Welle, und alle gleich groß.",
+      "Wave upon wave, and all the same size."
+     ],
+     2.2
+    ],
+    [
+     "niesen",
+     [
+      "Hatschi",
+      "Atishoo"
+     ],
+     [
+      "Jemand holt Luft, sehr lange. Und dann.",
+      "Somebody breathes in, for a very long time. And then."
+     ],
+     [
+      "Erst holt die Linie Luft, dann stürzt sie ab. Gesundheit.",
+      "First the line takes a breath, then it comes crashing down. Bless you."
+     ],
+     1.1
+    ],
+    [
+     "muenze",
+     [
+      "Münze",
+      "Coin"
+     ],
+     [
+      "Eine Münze tanzt auf dem Tisch, immer schneller, immer leiser.",
+      "A coin dances on the table, faster and faster, softer and softer."
+     ],
+     [
+      "Die Zacken rücken zusammen, und dann liegt sie. Zahl.",
+      "The spikes close up, and then it lies still. Tails."
+     ],
+     1.4
+    ],
+    [
+     "kichern",
+     [
+      "Kichern",
+      "Giggling"
+     ],
+     [
+      "Jemand kichert und hält sich dann den Mund zu.",
+      "Somebody giggles and then covers their mouth."
+     ],
+     [
+      "Lauter kleine Hügel. Am Ende sind sie kaum noch zu sehen.",
+      "Nothing but little hills. By the end you can hardly see them."
+     ],
+     1.4
+    ],
+    [
+     "plumps",
+     [
+      "Plumps",
+      "Thud"
+     ],
+     [
+      "Etwas Schweres fällt auf etwas Weiches. Einmal.",
+      "Something heavy falls on something soft. Once."
+     ],
+     [
+      "Ein runder Berg und ein rundes Tal. Es war der Sessel.",
+      "One round hill and one round valley. It was the armchair."
+     ],
+     1.2
+    ],
+    [
+     "quietschen",
+     [
+      "Tür",
+      "Door"
+     ],
+     [
+      "Eine Tür geht langsam auf und wird dabei immer höher.",
+      "A door opens slowly, getting higher and higher as it goes."
+     ],
+     [
+      "Die Wellen werden immer enger. Öl wäre auch eine Lösung.",
+      "The waves get tighter and tighter. Oil would be another solution."
+     ],
+     1.6
+    ],
+    [
+     "scheppern",
+     [
+      "Topf",
+      "Pot"
+     ],
+     [
+      "In der Küche fällt der ganze Stapel um. Auf einen Schlag.",
+      "In the kitchen the whole pile comes down. All in one go."
+     ],
+     [
+      "Sofort sehr laut, und dann rollt noch lange ein Deckel.",
+      "Very loud at once, and then a lid goes on rolling for ages."
+     ],
+     1.5
+    ]
+   ],
+   "warm": [
+    [
+     "dellen2",
+     [
+      "Socken",
+      "Socks"
+     ],
+     [
+      "Zwei nasse Socken auf dem Heizkörper, eine nach der anderen.",
+      "Two wet socks on the radiator, one after the other."
+     ],
+     [
+      "Zwei kleine Dellen. Jetzt sind sie trocken und riechen nach Heizung.",
+      "Two little dents. Now they are dry and smell of radiator."
+     ],
+     0.9,
+     0.18
+    ],
+    [
+     "dellen3",
+     [
+      "Fenster",
+      "Window"
+     ],
+     [
+      "Dreimal kurz gelüftet. Wegen der Zwiebeln.",
+      "Aired the room three times, briefly. Because of the onions."
+     ],
+     [
+      "Drei Dellen. Die Zwiebeln haben gewonnen.",
+      "Three dents. The onions won."
+     ],
+     1.3,
+     0.2
+    ],
+    [
+     "dellen5",
+     [
+      "Katze",
+      "Cat"
+     ],
+     [
+      "Die Katze wollte hinaus. Und herein. Fünfmal.",
+      "The cat wanted to go out. And in. Five times."
+     ],
+     [
+      "Fünf Dellen, eine für jede Meinung.",
+      "Five dents, one for each opinion."
+     ],
+     2,
+     0.18
+    ],
+    [
+     "tal",
+     [
+      "Haustür",
+      "Front door"
+     ],
+     [
+      "{A} verabschiedet sich an der offenen Tür. Das dauert.",
+      "{A} says goodbye at the open door. It takes a while."
+     ],
+     [
+      "Breit und flach, wie ein langer Abschied.",
+      "Broad and flat, like a long goodbye."
+     ],
+     1,
+     0.22
+    ],
+    [
+     "krakel",
+     [
+      "Staubtuch",
+      "Duster"
+     ],
+     [
+      "{A} hat das Kästchen abgestaubt.",
+      "{A} dusted the little box."
+     ],
+     [
+      "So sieht es aus, wenn eine Nadel kitzlig ist.",
+      "This is what it looks like when a needle is ticklish."
+     ],
+     0.6,
+     0.17
+    ],
+    [
+     "stufe",
+     [
+      "Heizung aus",
+      "Heating off"
+     ],
+     [
+      "Jemand dreht die Heizung zurück. Aus Sparsamkeit.",
+      "Somebody turns the heating down. To save money."
+     ],
+     [
+      "Eine Stufe hinunter, und dort bleibt es auch.",
+      "One step down, and there it stays."
+     ],
+     0.4,
+     0.13
+    ],
+    [
+     "absturz",
+     [
+      "Keller",
+      "Cellar"
+     ],
+     [
+      "Jemand hat die Kellertür aufgerissen und schnell wieder zugemacht.",
+      "Somebody flung open the cellar door and quickly shut it again."
+     ],
+     [
+      "Steil hinunter, steil hinauf. Im Keller war es wohl nicht schön.",
+      "Straight down, straight up. The cellar can’t have been nice."
+     ],
+     0.35,
+     0.34
     ]
    ]
   },

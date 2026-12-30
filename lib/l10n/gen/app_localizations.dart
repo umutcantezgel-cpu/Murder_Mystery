@@ -27729,6 +27729,78 @@ abstract class L {
   /// **'Zackenrad'**
   String get handgriff_kantenprobe_zacken;
 
+  /// Werkzeug im Kasten: eine Schere in der Form eines Kranichs
+  ///
+  /// In de, this message translates to:
+  /// **'Kranichschere'**
+  String get handgriff_kantenprobe_kranich;
+
+  /// Werkzeug im Kasten: schwere Küchenschere für Fisch
+  ///
+  /// In de, this message translates to:
+  /// **'Fischschere'**
+  String get handgriff_kantenprobe_fisch;
+
+  /// Werkzeug im Kasten: kleine zierliche Schere
+  ///
+  /// In de, this message translates to:
+  /// **'Stickschere'**
+  String get handgriff_kantenprobe_stick;
+
+  /// Werkzeug im Kasten: man beißt das Papier ab
+  ///
+  /// In de, this message translates to:
+  /// **'Zähne'**
+  String get handgriff_kantenprobe_gebiss;
+
+  /// Vergleich falsch: die Probe ist mit der Fischschere gemacht
+  ///
+  /// In de, this message translates to:
+  /// **'An deiner Kante kleben Schuppen. An der alten nicht.'**
+  String get handgriff_kantenprobe_hatschuppen;
+
+  /// Vergleich falsch: das alte Papier wurde mit der Fischschere geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'An der alten Kante kleben Schuppen. An deiner nicht.'**
+  String get handgriff_kantenprobe_keineschuppen;
+
+  /// Vergleich falsch: die Probe ist abgebissen
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante sieht abgebissen aus. Die alte nicht.'**
+  String get handgriff_kantenprobe_hatbiss;
+
+  /// Vergleich falsch: das alte Papier wurde abgebissen
+  ///
+  /// In de, this message translates to:
+  /// **'Die alte Kante sieht abgebissen aus. Deine nicht.'**
+  String get handgriff_kantenprobe_keinbiss;
+
+  /// Vergleich falsch: die Probe ist mit der Stickschere gemacht
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante hat lauter kleine Bögen. Die alte nicht.'**
+  String get handgriff_kantenprobe_hatboegen;
+
+  /// Vergleich falsch: das alte Papier wurde mit der Stickschere geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'Die alte Kante hat lauter kleine Bögen. Deine nicht.'**
+  String get handgriff_kantenprobe_keineboegen;
+
+  /// Vergleich falsch: die Schere der Probe hat eine Scharte
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante hüpft an einer Stelle. Die alte nicht.'**
+  String get handgriff_kantenprobe_hatscharte;
+
+  /// Vergleich falsch: das alte Papier wurde mit einer Schere mit Scharte geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'Die alte Kante ist gerade und hüpft an einer einzigen Stelle. Deine nicht.'**
+  String get handgriff_kantenprobe_keinescharte;
+
   /// Vergleich falsch: die Probe hat keine Fasern, das alte Papier schon
   ///
   /// In de, this message translates to:
@@ -36422,6 +36494,108 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Neuer Hut'**
   String get hut_nochmal;
+
+  /// Auftrag: Handzeichen nachmachen
+  ///
+  /// In de, this message translates to:
+  /// **'Mach es mit den Händen nach.'**
+  String get handgriff_zeichensprache_auftrag;
+
+  /// Erste Hilfe: eine der gezeichneten Handformen auf das eigene Spiegelbild ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Schau hin. Dann zieh eine Hand auf dein Spiegelbild und mach es nach.'**
+  String get handgriff_zeichensprache_hilfe;
+
+  /// Die Handform stimmt nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Die Finger stehen noch anders.'**
+  String get handgriff_zeichensprache_form;
+
+  /// Die Hand ist an der falschen Stelle des Körpers
+  ///
+  /// In de, this message translates to:
+  /// **'Die Hand gehört woandershin.'**
+  String get handgriff_zeichensprache_stelle;
+
+  /// Die zweite Hand fehlt noch
+  ///
+  /// In de, this message translates to:
+  /// **'Dazu braucht man beide Hände.'**
+  String get handgriff_zeichensprache_beide;
+
+  /// Hand und Stelle stimmen, es fehlt die Bewegung: zweimal antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt tipp zweimal auf die Hand.'**
+  String get handgriff_zeichensprache_tippen;
+
+  /// Es fehlt die Bewegung: in Bögen zur Seite ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt lass sie zur Seite davonhüpfen.'**
+  String get handgriff_zeichensprache_huepfen;
+
+  /// Es fehlt die Bewegung: gedrückt halten
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt halt die Hand einen Moment fest.'**
+  String get handgriff_zeichensprache_still;
+
+  /// Es fehlt die Bewegung: schnell hin und her ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt wackel hin und her.'**
+  String get handgriff_zeichensprache_wackeln;
+
+  /// Es fehlt die Bewegung: vom Kinn weg nach unten ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt zieh die Hand nach vorn weg.'**
+  String get handgriff_zeichensprache_weg;
+
+  /// Es fehlt die Bewegung: nach oben ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt zieh die Hand nach oben.'**
+  String get handgriff_zeichensprache_hoch;
+
+  /// Es fehlt die Bewegung: einen Kreis ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt führ sie einmal im Kreis.'**
+  String get handgriff_zeichensprache_kreis;
+
+  /// Beim Sprechen: ein anderes gelerntes Zeichen gemacht
+  ///
+  /// In de, this message translates to:
+  /// **'Das war auch ein Wort. Nur nicht dieses.'**
+  String get handgriff_zeichensprache_anderes;
+
+  /// Beim Sprechen: ein Zeichen, das es nicht gibt
+  ///
+  /// In de, this message translates to:
+  /// **'Das war leider kein Wort.'**
+  String get handgriff_zeichensprache_unsinn;
+
+  /// Alle Zeichen gelernt, jetzt aus dem Gedächtnis
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt du. Diesmal zeigt es dir niemand.'**
+  String get handgriff_zeichensprache_danach;
+
+  /// Tipp: Das Zeichen wird noch einmal gezeigt
+  ///
+  /// In de, this message translates to:
+  /// **'Schau noch einmal genau hin.'**
+  String get handgriff_zeichensprache_schau;
+
+  /// Tipp: Die richtige Handform ist gewählt, jetzt an die leuchtende Stelle ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'So stehen die Finger. Jetzt zieh die Hand an ihre Stelle.'**
+  String get handgriff_zeichensprache_finger;
 
   /// Auftrag: kleine Figuren in die Zimmer eines aufgeschnittenen Hauses stellen
   ///

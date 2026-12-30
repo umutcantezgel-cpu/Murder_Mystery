@@ -51,7 +51,7 @@ class AnkunftKeinerGefragt extends Ankunftsbild {
     Augenblick(
       zeile: 3,
       nach: 1.4,
-      tat: Tat.tippen((l) => l.ankunft_g4_ausschalten, Icons.touch_app_outlined, mal: 1, ab: 1, klang: (_) => Klang.instanz.einmal('szene_klick', laut: 0.9, nach: const Duration(milliseconds: 420))),
+      tat: Tat.tippen((l) => l.ankunft_g4_ausschalten, Icons.touch_app_outlined, mal: 1, ab: 1, klang: (_) => Klang.instanz.einmal('szene_radioaus', laut: 0.8)),
     ),
     Augenblick(
       nach: 1.4,

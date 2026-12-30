@@ -56,7 +56,7 @@ class AnkunftVorzimmer extends Ankunftsbild {
       zeile: 3,
       nach: 3.6,
       tat: Tat.tippen((l) => l.ankunft_g2_tasche, Icons.search_rounded, mal: 1, ab: 1.6, klang: (_) {
-        Klang.instanz.spiele('blatt', varianten: 4, laut: 0.5);
+        Klang.instanz.einmal('szene_schwarzpapier', laut: 0.7);
         Klang.instanz.spiele('regung_stoff', laut: 0.5, nach: const Duration(milliseconds: 2500));
       }),
     ),
