@@ -24,6 +24,7 @@ import 'package:mordakte/bunterabend/vorhang/teile.dart' show Zettel;
 import 'package:mordakte/bunterabend/zwischen.dart';
 import 'package:mordakte/ermittlung/gemeinsam/lobby.dart';
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
+import 'package:mordakte/hotel/gemeinsam/seite.dart' show HotelrundeTisch, HotelrundeTischState;
 import 'package:mordakte/kabinett/gemeinsam/seite.dart' show WettrundeTisch, WettrundeTischState;
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/l10n/sprache.dart';
@@ -36,6 +37,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../test/bunterabend/kleine_hilfe.dart';
 import '../../test/bunterabend/mitspieler.dart';
 import '../../test/geschichte/bank_hilfe.dart';
 import '../../test/party_widgets/hilfe.dart';
@@ -144,7 +146,7 @@ void main() {
       await bild('vorhang_wahl_unten');
     }
     final seite = t.state<BunterabendTischState>(find.byType(BunterabendTisch)), ich = b.ben.ich;
-    seite.ziehFrei(['los', saat, int.parse(_umgebung['LAENGE'] ?? '1'), 1, <String>[], <int>[], <int>[], <String>[], vorrat.regeln.fassung, _spr, int.parse(_umgebung['FOLGE'] ?? '0') - 1, 0]);
+    seite.ziehFrei(['los', saat, int.parse(_umgebung['LAENGE'] ?? '1'), 1, <String>[], <int>[], <int>[], <String>[], <int>[], vorrat.regeln.fassung, _spr, int.parse(_umgebung['FOLGE'] ?? '0') - 1, 0]);
     await warte(10);
     while (seite.tisch.laeuft && seite.tisch.nr < int.parse(_umgebung['BIS'] ?? '99')) {
       final tisch = seite.tisch, art = tisch.art.name, schritt = tisch.schritt;
@@ -211,6 +213,10 @@ void main() {
             case Nummernart.butler:
               final b = t.state<ButlernummerState>(find.byType(Butlernummer));
               await koenner.dieneMit(t, b.werk!, patzt: (i) => i == 2, beimWechsel: (i, wann) => bild('${art}_x${i}_$wann'));
+            case Nummernart.teilen:
+              await teileTorte(t, schief: 14);
+            case Nummernart.fehlt:
+              await findeWasFehlt(t);
             default:
               await tippe('tat-los');
               final haus = t.state<TatorthausState>(find.byType(Tatorthaus));
@@ -234,10 +240,12 @@ void main() {
               Nummernart.unruh => t.state<UnruhrundeTischState>(find.byType(UnruhrundeTisch)).ziehFrei,
               Nummernart.geruecht => t.state<GeruechtrundeTischState>(find.byType(GeruechtrundeTisch)).ziehFrei,
               Nummernart.gesucht => t.state<FahndungsrundeTischState>(find.byType(FahndungsrundeTisch)).ziehFrei,
+              Nummernart.hotel => t.state<HotelrundeTischState>(find.byType(HotelrundeTisch)).ziehFrei,
               _ => t.state<AlibirundeTischState>(find.byType(AlibirundeTisch)).ziehFrei,
             };
             if (zugFuer(seite.tisch.nummer!, ich, w) case final was?) zieh(was);
             await warte(3);
+            if (tisch.art == Nummernart.hotel && i % 9 == 4) await bild('${art}_x${i ~/ 9}');
           }
         case Buntphase.ende:
       }

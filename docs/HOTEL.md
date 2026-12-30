@@ -26,6 +26,7 @@ fragt ihn aus, er antwortet nur mit Ja, Nein oder „Spielt keine Rolle“, und 
 - Eine Nacht hat ein, drei oder fünf Zimmer. Jedes Gerät schickt mit, welche Zimmer es schon kennt; die kommen erst dran,
   wenn alles andere erzählt ist. Was erzählt wurde, hängt danach silbern am eigenen Brett. Zimmer neunundvierzig bleibt zu.
 - Herr Leise spricht nur aus dem Gerät, das eingeladen hat, sonst redet er in einem Zimmer aus jedem Handy.
+- Dieselben Seiten laufen als große Nummer im bunten Abend, dort mit einem einzigen Zimmer und auch an einem Gerät.
 - Die Regeln stehen in `lib/hotel/gemeinsam/tisch.dart`, die Seiten in `seite.dart` daneben, ausprobiert in
   `test/hotel/spaet_test.dart`, Bilder mit `tool/bild/spaet_test.dart` (`GERAET=klein,pc,quer`, `SPRACHE=en`, `SAAT=9`).
 

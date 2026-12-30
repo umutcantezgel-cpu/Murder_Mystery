@@ -353,15 +353,17 @@ Wilhelmines. Dazu gibt es frische Schränke in vier Stufen und einen **Schrank d
 
 **Der bunte Abend:** Alle Partyspiele in einem Programm, für zwei bis acht Leute, jeder am eigenen Handy. Ihr trefft euch
 über einen Rundencode oder QR-Code und wählt fünf, acht oder zwölf Nummern. Philomena Samt sagt jede an. Große Nummern
-sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge**, **Das Gerücht**, **Gesucht!** oder **Um die Wette** und ein
-Schrank aus dem **Haus Unruh**. Ab drei Leuten geht es auch an einem einzigen Gerät: Es wandert reihum, und oben steht,
-wer dran ist. Dazwischen kommen kurze:
+sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge**, **Das Gerücht**, **Gesucht!** oder **Um die Wette**, ein
+Zimmer aus dem **Hotel Sonderbar** und ein Schrank aus dem **Haus Unruh**. Ab drei Leuten geht es auch an einem einzigen
+Gerät: Es wandert reihum, und oben steht, wer dran ist. Dazwischen kommen kurze:
 
 - **Wer von uns?** Eine Frage, alle tippen auf eine Person. Punkte bekommt, wer mit den meisten einer Meinung ist.
 - **Das volle Glas.** Ein paar Sekunden hinsehen, dann schätzen, wie viele Knöpfe darin waren.
 - **Punkt zwölf.** Der Zeiger läuft los, dann geht das Licht aus. Tippe, wenn er wieder oben steht.
 - **Auf frischer Tat.** Neun dunkle Fenster. Tippe auf den Einbrecher, nicht auf die Großmutter.
 - **Der Butler war’s!** Acht Klingeln hintereinander, für alle dieselben acht kleinen Aufgaben. Bei Gleichstand zählt die Zeit.
+- **Gerecht geteilt.** Eine schiefe Torte und ein einziger Schnitt. Wessen Stücke am ehesten gleich groß sind, gewinnt.
+- **Was fehlt?** Ein Tisch voller Sachen, der Vorhang geht zu, und danach ist etwas weg. Dreimal, mit immer mehr Sachen.
 
 Die letzte Nummer zählt doppelt. Wer später kommt, macht bei der nächsten Nummer mit.
 

@@ -14,11 +14,14 @@ Ein Programm aus allen Partyspielen, mit einem Punktestand für alles (`/gemeins
 | groß: Das Haus Unruh | ein verschlossener Schrank, ab vier Leuten zwei gleiche für zwei Mannschaften | 5 für alle, die ihn aufbekommen, sonst 2 ab der Hälfte der Fächer, sonst 1 |
 | groß: Das Gerücht | ein Satz geht als Zeichnung herum, höchstens vier Stationen | 5, 3, 2, sonst 1; an einem Gerät und zu zweit bekommen alle gleich viel, je mehr heil ankommt |
 | groß: Gesucht! | jede Person rät einmal, alle anderen beschreiben mit heimlicher Vorschrift; an einem Gerät ist es das Handy an der Stirn | 5, 3, 2, sonst 1 |
+| groß: Hotel Sonderbar | ein Zimmer, reihum eine Frage an Herrn Leise, wer es weiß, klingelt; an einem Gerät klingelt, wer es gerade hat | 5, 3, 2, sonst 1 |
 | Wer von uns? | alle zeigen auf eine Person | 2, wenn die meisten es auch finden, 1 für die Person |
 | Das volle Glas | schätzen, was im Glas war | 3, 2, 1, genau getroffen einen mehr |
 | Punkt zwölf | tippen, wenn der unsichtbare Zeiger oben steht | 3, 2, 1 |
 | Auf frischer Tat | den Einbrecher am Fenster antippen | 3, 2, 1 |
 | Der Butler war’s! | acht winzige Aufgaben, für alle dieselben; zuerst zählt, wie viele gelingen, dann die Zeit | 3, 2, 1, ohne Patzer einen mehr |
+| Gerecht geteilt | eine schiefe Torte mit einem Schnitt halbieren; danach liegen alle Schnitte auf derselben Torte | 3, 2, 1, genau die Hälfte einen mehr |
+| Was fehlt? | dreimal ein Tisch voller Requisiten, Vorhang, und eine ist weg; es zählt die Zeit, ein falscher Griff kostet drei Sekunden | 3, 2, 1 |
 
 Sinkt die Zahl der Leute unter drei, springt für eine Alibi-Nummer etwas anderes ein (`umgestellt`).
 
@@ -28,7 +31,7 @@ Sinkt die Zahl der Leute unter drei, springt für eine Alibi-Nummer etwas andere
 
 Ein weiteres großes Spiel braucht: Regeln als `Tischregeln`, eine Seite mit dem Mixin `AmTisch` und einem `neben`, einen Wert in `Nummernart`, seinen ersten Zug in `_vorhangAuf` und seine Punkte in `_werteGross`.
 
-Eine weitere kurze Nummer braucht: einen Wert in `Nummernart`, eine Seite in `nummern/`, die genau eine Zahl abgibt, und einen Fall in `abstand` oder `_werteKlein`. Alles Zufällige kommt aus `saat`, damit überall dasselbe zu sehen ist. „Der Butler war’s!“ nimmt sich dafür die ganze Bühne (`nummern/butler.dart`, `_dient` in `seite.dart`) und packt Patzer und Zehntelsekunden in seine eine Zahl (`Klingelsturm`).
+Eine weitere kurze Nummer braucht: einen Wert in `Nummernart`, eine Seite in `nummern/`, die genau eine Zahl abgibt, und einen Fall in `abstand` oder `_werteKlein`. Alles Zufällige kommt aus `saat`, damit überall dasselbe zu sehen ist. „Der Butler war’s!“ nimmt sich dafür die ganze Bühne (`nummern/butler.dart`, `_dient` in `seite.dart`) und packt Patzer und Zehntelsekunden in seine eine Zahl (`Klingelsturm`). Muss die Auflösung mehr wissen als eine Zahl, steckt alles in dieser einen: „Gerecht geteilt“ packt Anteil und Schnitt zusammen (`torte.dart`). Bilder der beiden neuen Nummern: `tool/bild/kleine_nummern_test.dart`, Rechnung und Bedienung: `test/bunterabend/kleine_nummern_test.dart`.
 
 ## Alle an einem Gerät
 

@@ -20,6 +20,17 @@ import '../party_widgets/hilfe.dart';
 import 'mitspieler.dart';
 import 'reihum_hilfe.dart';
 
+/// Diese beiden kommen an einem Gerät erst hinter dem Vorhang dran, alles andere am langen Abend.
+const _kleineSpaeter = {Nummernart.glas, Nummernart.zwoelf};
+
+/// Die erste Saat, bei der nichts doppelt ist, [ohne] fehlt und alles aus [dabei] vorkommt.
+(int, List<Nummernart>) _programm(Abendlaenge wie, Set<Nummernart> ohne, {Set<Nummernart> dabei = const {}}) {
+  for (var saat = 0; ; saat++) {
+    final p = wie.programm(4, math.Random(saat), einGeraet: true);
+    if (p.toSet().length == p.length && !p.any(ohne.contains) && p.toSet().containsAll(dabei)) return (saat, p);
+  }
+}
+
 void main() {
   setUpAll(echteSchriften);
   final vorrat = vorratVonPlatte('de');
@@ -33,7 +44,7 @@ void main() {
       }
     }
     final t = Buntertisch(vorrat.regeln);
-    List<Object?> los() => ['los', 1, 0, 1, <String>[], <int>[], <int>[], <String>[], vorrat.regeln.fassung, 'de', -1, 1];
+    List<Object?> los() => ['los', 1, 0, 1, <String>[], <int>[], <int>[], <String>[], <int>[], vorrat.regeln.fassung, 'de', -1, 1];
     t.wende((von: 'a', was: ['sitz', ['a', 'A'], ['b', 'B']]));
     expect(t.wende((von: 'a', was: los())), isFalse);
     t.wende((von: 'a', was: ['sitz', ['a', 'A'], ['b', 'B'], ['c', 'C']]));
@@ -69,9 +80,9 @@ void main() {
     await s.tippe('reihum-los');
     expect(seite.runde!.gaeste.length, 4);
     await s.warte(6);
-    // Ein Programm, in dem alles einmal vorkommt.
-    final saat = Iterable<int>.generate(500).firstWhere((n) => Abendlaenge.lang.programm(4, math.Random(n), einGeraet: true).toSet().length == Nummernart.values.where((x) => x.reihum).length);
-    s.seite.ziehFrei(['los', saat, Abendlaenge.lang.index, 1, <String>[], <int>[], <int>[], <String>[], vorrat.regeln.fassung, 'de', -1, 1]);
+    // Ein Programm, in dem nichts doppelt vorkommt: alle großen Nummern und fünf kleine. Die übrigen zwei stehen im Abend danach.
+    final programm = _programm(Abendlaenge.lang, _kleineSpaeter), saat = programm.$1;
+    s.seite.ziehFrei(['los', saat, Abendlaenge.lang.index, 1, <String>[], <int>[], <int>[], <String>[], <int>[], vorrat.regeln.fassung, 'de', -1, 1]);
     await s.warte(4);
     expect((s.tisch.laeuft, s.tisch.leute.length, s.tisch.einGeraet), (true, 4, true));
     await s.tippe('bunt-weiter');
@@ -85,7 +96,8 @@ void main() {
     expect((s.tisch.schritt, s.tisch.phase), (vorher, Buntphase.zwischen));
 
     await s.spiele();
-    expect(s.gespielt.toSet(), {for (final n in Nummernart.values) if (n.reihum) n});
+    expect(s.gespielt.toSet(), programm.$2.toSet());
+    expect(s.gespielt.toSet(), {for (final n in Nummernart.values) if (n.reihum && !_kleineSpaeter.contains(n)) n});
     expect(s.uebergaben.length, 4, reason: 'alle hatten das Gerät einmal');
     expect(s.zeigt('bunt-ende'), isTrue);
     expect(meta.bunterabend.abende, 1);
@@ -103,7 +115,7 @@ void main() {
     final s = spiel(t, 5);
     await s.tippe('reihum-los');
     await s.warte(6);
-    s.seite.ziehFrei(['los', 11, Abendlaenge.staffel.index, 1, <String>[], <int>[], <int>[], <String>[], vorrat.regeln.fassung, 'de', 0, 1]);
+    s.seite.ziehFrei(['los', _programm(Abendlaenge.staffel, const {}, dabei: _kleineSpaeter).$1, Abendlaenge.staffel.index, 1, <String>[], <int>[], <int>[], <String>[], <int>[], vorrat.regeln.fassung, 'de', 0, 1]);
     await s.warte(4);
     var behalten = 0;
     final merkt = Reihumspiel(t, vorrat, math.Random(5), pruefe: s.pruefe, zeige: (was) async {

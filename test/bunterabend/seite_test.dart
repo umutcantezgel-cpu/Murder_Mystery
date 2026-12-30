@@ -12,6 +12,7 @@ import 'package:mordakte/bunterabend/nummern/butler.dart';
 import 'package:mordakte/bunterabend/nummern/tat.dart';
 import 'package:mordakte/bunterabend/seite.dart';
 import 'package:mordakte/bunterabend/tisch.dart';
+import 'package:mordakte/bunterabend/torte.dart';
 import 'package:mordakte/bunterabend/zwischen.dart';
 import 'package:mordakte/ermittlung/gemeinsam/lobby.dart';
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
@@ -21,6 +22,7 @@ import 'package:mordakte/meta/meta_store.dart' show MetaStore;
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte/geruecht/seite.dart';
 import 'package:mordakte/gesucht/gemeinsam/seite.dart';
+import 'package:mordakte/hotel/gemeinsam/seite.dart';
 import 'package:mordakte/unruh/runde.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
@@ -28,6 +30,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../geschichte/bank_hilfe.dart';
 import '../party_widgets/hilfe.dart';
+import 'kleine_hilfe.dart';
 import 'mitspieler.dart';
 import '../butler/koenner.dart' as koenner;
 
@@ -89,11 +92,11 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
   }
   await bis(() => gaeste.every((g) => g.tisch.sitze.length == 3), 'alle sitzen');
   final seite = t.state<BunterabendTischState>(find.byType(BunterabendTisch)), ich = b.ben.ich;
-  // Mit der Staffel zusammen kommt jede kleine Nummer vor und jede Art von großer.
+  // Mit der Staffel zusammen kommt jede Art von großer Nummer vor und jede kleine außer der Uhr, die steht in reihum_test.
   final kennungen = [ich, for (final g in gaeste) g.id]..sort();
-  final saat = Iterable<int>.generate(2000).firstWhere((s) {
+  final saat = Iterable<int>.generate(200000).firstWhere((s) {
     final p = (staffel ? Abendlaenge.staffel : Abendlaenge.normal).programm(3, math.Random(s)).toSet();
-    return staffel ? p.containsAll([Nummernart.wette, Nummernart.unruh, Nummernart.tat]) : p.containsAll([Nummernart.gesucht, Nummernart.geruecht, Nummernart.zug, Nummernart.skizze, Nummernart.glas, Nummernart.zwoelf, Nummernart.butler]);
+    return staffel ? p.containsAll([Nummernart.wette, Nummernart.unruh, Nummernart.hotel, Nummernart.teilen, Nummernart.fehlt]) : p.containsAll([Nummernart.gesucht, Nummernart.geruecht, Nummernart.zug, Nummernart.skizze, Nummernart.glas, Nummernart.tat, Nummernart.butler]);
   });
   await bis(() => zeigt('bunt-los'), 'die Bühne');
   if (staffel) {
@@ -102,7 +105,7 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
     await tippe('folge-2');
     expect(find.textContaining(vorrat.staffel.folgen[1].titel), findsNothing, reason: 'der zweite Abend ist noch zu');
   }
-  seite.ziehFrei(['los', saat, (staffel ? Abendlaenge.staffel : Abendlaenge.normal).index, 1, <String>[], <int>[], <int>[], <String>[], vorrat.regeln.fassung, 'de', staffel ? 0 : -1, 0]);
+  seite.ziehFrei(['los', saat, (staffel ? Abendlaenge.staffel : Abendlaenge.normal).index, 1, <String>[], <int>[], <int>[], <String>[], <int>[], vorrat.regeln.fassung, 'de', staffel ? 0 : -1, 0]);
   await bis(() => gaeste.every((g) => g.tisch.laeuft) && seite.tisch.laeuft, 'es geht los');
   expect([for (final p in seite.tisch.leute) p.id], kennungen);
 
@@ -171,6 +174,12 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
             await koenner.dieneMit(t, t.state<ButlernummerState>(find.byType(Butlernummer)).werk!);
             await bis(() => tisch.antworten.containsKey(ich) || tisch.schritt > nr, 'achtmal geklingelt');
             if (tisch.antworten[ich] case final x?) expect(Klingelsturm.patzer(x), 0);
+          case Nummernart.teilen:
+            await teileTorte(t, schief: 15);
+            expect(Torte.daneben(tisch.antworten[ich]!), lessThan(400));
+          case Nummernart.fehlt:
+            await findeWasFehlt(t);
+            expect(tisch.antworten[ich], lessThan(1500));
           default:
             await tippe('tat-los');
             final haus = t.state<TatorthausState>(find.byType(Tatorthaus));
@@ -204,6 +213,7 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
             Nummernart.unruh => t.state<UnruhrundeTischState>(find.byType(UnruhrundeTisch)).ziehFrei,
             Nummernart.geruecht => t.state<GeruechtrundeTischState>(find.byType(GeruechtrundeTisch)).ziehFrei,
             Nummernart.gesucht => t.state<FahndungsrundeTischState>(find.byType(FahndungsrundeTisch)).ziehFrei,
+            Nummernart.hotel => t.state<HotelrundeTischState>(find.byType(HotelrundeTisch)).ziehFrei,
             _ => t.state<AlibirundeTischState>(find.byType(AlibirundeTisch)).ziehFrei,
           };
           if (zugFuer(seite.tisch.nummer!, ich, w) case final was?) zieh(was);

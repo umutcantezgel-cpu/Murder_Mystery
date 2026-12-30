@@ -10,6 +10,7 @@ import '../augenzeuge/gemeinsam/tisch.dart';
 import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../geruecht/tisch.dart';
 import '../gesucht/gemeinsam/tisch.dart';
+import '../hotel/gemeinsam/tisch.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'nummer.dart';
@@ -58,6 +59,13 @@ Dran? dran(Buntertisch t, String jetzt) {
       final Geruechttisch g when g.phase == Geruechtphase.zeichnen || g.phase == Geruechtphase.raten => (wer: naechste(g.fehlen, (i) => g.leute[i].id), art: Dranart.geheim),
       // Vom Aussuchen bis zum Stern bleibt das Gerät bei der Person, die rät.
       final Fahndungstisch f when f.laeuft && !f.ruht => (wer: f.leute[f.raet].id, art: Dranart.offen),
+      // Was jemand erklärt, sehen die anderen nicht. Fragen und Antworten sind für alle.
+      final Gaestetisch g when g.laeuft && !g.ruht => switch (g.klingeln.keys.where((i) => !g.tipps.containsKey(i) && g.sitzt(g.leute[i].id)).firstOrNull) {
+        final i? => (wer: g.leute[i].id, art: Dranart.geheim),
+        null when g.phase == Spaetphase.fragen => (wer: g.leute[g.dran].id, art: Dranart.offen),
+        null when g.phase == Spaetphase.letzte => (wer: naechste(g.fehlen, (i) => g.leute[i].id), art: Dranart.geheim),
+        null => null,
+      },
       _ => null,
     },
     _ => null,
@@ -69,6 +77,7 @@ bool fuerAlle(Buntertisch t, List<Object?> was) => switch (was) {
   ['bereit', ...] => true,
   ['n', _, 'fertig', ...] => switch (t.nummer) { final Alibitisch a => a.spiel!.phase == Alibiphase.stand, _ => true },
   ['n', _, 'bild', ...] => t.nummer is Zeugentisch,
+  ['n', _, 'bereit', ...] => t.nummer is Gaestetisch,
   _ => false,
 };
 
@@ -82,6 +91,7 @@ Vorseite? vorseite(Buntertisch t) => switch (t.nummer) {
   Zeugentisch(phase: Zeugenphase.zug, runde: 0) => Vorseite.regeln,
   Geruechttisch(phase: Geruechtphase.zeichnen, station: 0) => Vorseite.regeln,
   Fahndungstisch(phase: Fahndungsphase.fach, zug: 0) => Vorseite.regeln,
+  Gaestetisch(phase: Spaetphase.fragen, runde: 0, gefragt: []) => Vorseite.regeln,
   _ => null,
 };
 
@@ -95,6 +105,7 @@ class VorseiteBild extends StatelessWidget {
     final l = L.of(context), breit = MRahmen.doppelseite(context), spiel = switch (tisch.nummer) { Alibitisch(:final spiel?) => spiel, _ => null };
     if (tisch.nummer is Geruechttisch) return Schritte([l.geruecht_1, l.geruecht_2, l.geruecht_3]);
     if (tisch.nummer is Fahndungstisch) return Schritte([l.gesucht_1, l.gesucht_2, l.gesucht_3]);
+    if (tisch.nummer is Gaestetisch) return Schritte([l.spaet_1, l.spaet_2, l.spaet_3]);
     if (spiel == null) return Schritte([l.reihum_zeuge_1, l.reihum_zeuge_2, l.reihum_zeuge_3]);
     if (seite == Vorseite.regeln) return Rundenansage(spiel.r.art);
     if (spiel.r.art == Rundenart.skizze) return LayoutBuilder(builder: (context, box) => Center(child: Skizzenansicht(spiel, breite: math.min(box.maxWidth, breit ? 620 : 420))));

@@ -35,11 +35,15 @@ import '../stil/stil.dart';
 import '../geruecht/seite.dart' show GeruechtrundeTisch;
 import '../gesucht/gemeinsam/seite.dart' show FahndungsrundeTisch;
 import '../gesucht/gemeinsam/tisch.dart' show Fahndungstisch;
+import '../hotel/gemeinsam/seite.dart' show HotelrundeTisch;
+import '../hotel/stand.dart' show Hotelstand;
 import '../unruh/runde.dart' show UnruhrundeTisch;
 import 'ansagerin.dart';
 import 'buehne.dart';
 import 'nummer.dart';
 import 'nummern/butler.dart';
+import 'nummern/fehlt.dart';
+import 'nummern/teilen.dart';
 import 'nummern/ergebnis.dart';
 import 'nummern/glas.dart';
 import 'nummern/tat.dart';
@@ -52,6 +56,7 @@ import 'vorhang/notizbuch.dart';
 import 'vorhang/staffel.dart';
 import 'vorhang/teile.dart';
 import 'vorhang/theaterhaus.dart';
+import 'torte.dart';
 import 'vorrat.dart';
 import 'zwischen.dart';
 
@@ -253,7 +258,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
     _glasWeg = false;
   }
 
-  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], Fahndungstisch.packe([for (final f in _v!.gesucht.faecher) meta.gesucht.gesehen(f.id)]), tisch.vorrat.fassung, sprache.value, _staffel ? _gewaehlt : -1, runde.einGeraet ? 1 : 0]);
+  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], Fahndungstisch.packe([for (final f in _v!.gesucht.faecher) meta.gesucht.gesehen(f.id)]), [for (var nr = 1; nr <= Hotelstand.zimmer; nr++) if (meta.hotel.bekannt(nr)) nr - 1], tisch.vorrat.fassung, sprache.value, _staffel ? _gewaehlt : -1, runde.einGeraet ? 1 : 0]);
 
   int get _gewaehlt => _folge ?? meta.bunterabend.naechsteFolge(_v!.staffel.folgen.length);
   Folge? get _folgeJetzt => switch (tisch.folge) { final f? => _v!.staffel.folgen[f], null => null };
@@ -316,7 +321,8 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
   }
 
   /// Am gemeinsamen Gerät kann, wer zufällig zuletzt dran war, Muster in Uhr und Haus nicht mitlernen.
-  int get _saatFuerMich => tisch.einGeraet ? tisch.saat + 104729 * (_ich ?? 0) : tisch.saat;
+  int get _saatFuerMich => _saatVon(_ich ?? 0);
+  int _saatVon(int platz) => tisch.einGeraet ? tisch.saat + 104729 * platz : tisch.saat;
 
   @override
   void raus() => widget.onRaus == null ? super.raus() : widget.onRaus!();
@@ -407,7 +413,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
     final name = t.art.alibi == null ? t.art.titel(l) : l.alibi_titel;
     final neben = Nebentisch(folge: _nummernfolge, marke: '${l.bunt_nummer(t.nr + 1, t.programm.length)} · $name', raus: raus);
     // Zu jedem Spiel läuft seine eigene Musik.
-    final musik = switch (t.art) { Nummernart.zug => Routes.zeugenrunde, Nummernart.wette => Routes.wettrunde, Nummernart.unruh => Routes.unruhRunde, Nummernart.geruecht => Routes.geruechtrunde, Nummernart.gesucht => Routes.gesuchtrunde, _ => Routes.alibirunde };
+    final musik = switch (t.art) { Nummernart.zug => Routes.zeugenrunde, Nummernart.wette => Routes.wettrunde, Nummernart.unruh => Routes.unruhRunde, Nummernart.geruecht => Routes.geruechtrunde, Nummernart.gesucht => Routes.gesuchtrunde, Nummernart.hotel => Routes.hotelrunde, _ => Routes.alibirunde };
     return AkteThema(
       akte: t.art.akte,
       child: SpielMusik(ort: musik, child: switch (t.art) {
@@ -415,6 +421,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
         Nummernart.wette => WettrundeTisch(key: schluessel, runde: runde, werkstatt: _v!.werkstatt, sekunden: widget.sekunden, neben: neben),
         Nummernart.unruh => UnruhrundeTisch(key: schluessel, runde: runde, vorrat: _v!.unruh, neben: neben),
         Nummernart.geruecht => GeruechtrundeTisch(key: schluessel, runde: runde, vorrat: _v!.geruecht, neben: neben),
+        Nummernart.hotel => HotelrundeTisch(key: schluessel, runde: runde, vorrat: _v!.hotel, neben: neben),
         Nummernart.gesucht => FahndungsrundeTisch(key: schluessel, runde: runde, vorrat: _v!.gesucht, neben: neben),
         _ => AlibirundeTisch(key: schluessel, runde: runde, vorrat: _v!.alibi, neben: neben),
       }),
@@ -693,6 +700,8 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
       Nummernart.glas => _glasWeg ? (l.bunt_glas, l.bunt_glas_frage(glasinhalt(l, Glas(t.saat).inhalt))) : (l.bunt_glas_schau, l.bunt_glas_schau_text),
       Nummernart.zwoelf => (l.bunt_zwoelf, l.bunt_zwoelf_text),
       Nummernart.butler => (l.but_titel, l.bunt_butler_bereit),
+      Nummernart.teilen => (l.bunt_teilen, l.bunt_teilen_text),
+      Nummernart.fehlt => (l.bunt_fehlt, l.bunt_fehlt_text),
       _ => (l.bunt_tat, l.bunt_tat_text),
     };
     return _seite(
@@ -706,6 +715,8 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
         Nummernart.glas => Glasfrage(key: key, glas: Glas(t.saat), fertig: fertig, onWeg: () => setState(() => _glasWeg = true), onAntwort: _gib),
         Nummernart.zwoelf => Zwoelfuhr(key: key, umlauf: Umlauf(saat), fertig: fertig, onAntwort: _gib),
         Nummernart.butler => _gedient(context, meins),
+        Nummernart.teilen => Tortenschnitt(key: key, torte: Torte(saat), fertig: fertig, onAntwort: _gib),
+        Nummernart.fehlt => Requisitenspiel(key: key, tisch: Requisitentisch(saat, stufe: t.stufe), fertig: fertig, onAntwort: _gib),
         _ => Tatorthaus(key: key, tatort: Tatort(saat), fertig: fertig, onAntwort: _gib),
       },
     );
@@ -763,6 +774,16 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
         (int x) => abweichung(l, x),
       ),
       Nummernart.butler => (l.bunt_butler_loesung, l.bunt_butler_loesung_text, SizedBox(width: breit ? 480 : 330, child: Butlerbild(malt: maleEmpfang, beschreibung: l.but_titel)), (int x) => sturmwort(l, x)),
+      Nummernart.teilen => (
+        l.bunt_teilen_loesung,
+        l.bunt_teilen_loesung_text,
+        t.einGeraet
+            // Jede Person hatte ihre eigene Torte.
+            ? Wrap(spacing: 10, runSpacing: 10, alignment: WrapAlignment.center, children: [for (final p in reihe) SizedBox.square(dimension: breit ? 170 : 104, child: Schnittbild(torte: Torte(_saatVon(t.platz(p.id)!)), schnitte: [(stiftVon(p.id), t.antworten[p.id]!)]))])
+            : SizedBox(height: breit ? 330 : 240, child: Schnittbild(torte: Torte(t.saat), schnitte: [for (final p in reihe.reversed) (stiftVon(p.id), t.antworten[p.id]!)])),
+        (int x) => teilung(l, x),
+      ),
+      Nummernart.fehlt => (l.bunt_fehlt_loesung, l.bunt_naechste_text, Fehltbild(tisch: t.einGeraet ? null : Requisitentisch(t.saat, stufe: t.stufe), breite: breit ? 460 : 320), (int x) => l.bunt_sekunden(sekundenwort(l, x))),
       _ => (l.bunt_tat_loesung, l.bunt_naechste_text, Tatortbild(breite: breit ? 290 : 200), (int x) => l.bunt_sekunden(sekundenwort(l, x))),
     };
     return _seite(

@@ -26035,4 +26035,118 @@ class LEn extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bunt_teilen => 'Fair Shares';
+
+  @override
+  String get bunt_teilen_text =>
+      'One single cut, and both pieces should be the same size.';
+
+  @override
+  String get bunt_teilen_zieh => 'Draw the knife right across the cake';
+
+  @override
+  String get bunt_teilen_tasten => 'Arrows move and turn, Enter cuts';
+
+  @override
+  String get bunt_teilen_pad => 'The D-pad moves and turns, A cuts';
+
+  @override
+  String get bunt_teilen_torte => 'A lopsided cake, seen from above';
+
+  @override
+  String get bunt_teilen_genau => 'Exact to the crumb!';
+
+  @override
+  String get bunt_teilen_gut => 'Almost perfect!';
+
+  @override
+  String get bunt_teilen_geht => 'Nobody will complain';
+
+  @override
+  String get bunt_teilen_streit => 'That will cause trouble';
+
+  @override
+  String get bunt_teilen_daneben => 'That missed the cake. Try again!';
+
+  @override
+  String bunt_teilen_wert(String klein, String gross) {
+    return '$klein to $gross';
+  }
+
+  @override
+  String get bunt_teilen_loesung => 'Right down the middle?';
+
+  @override
+  String get bunt_teilen_loesung_text =>
+      'Three points for the fairest cut, then two and one. Exactly half earns one extra.';
+
+  @override
+  String get bunt_fehlt => 'What Is Missing?';
+
+  @override
+  String get bunt_fehlt_text =>
+      'Remember what is lying on the table. Then the curtain closes, and after that something is gone. That happens three times.';
+
+  @override
+  String get bunt_fehlt_los => 'Curtain up';
+
+  @override
+  String get bunt_fehlt_merk => 'Remember everything!';
+
+  @override
+  String get bunt_fehlt_loesung => 'The sharpest eyes in the house';
+
+  @override
+  String bunt_sache(String was) {
+    String _temp0 = intl.Intl.selectLogic(was, {
+      'pokal': 'Trophy',
+      'krone': 'Crown',
+      'maske': 'Mask',
+      'akkordeon': 'Accordion',
+      'strohhut': 'Straw hat',
+      'melone': 'Bowler hat',
+      'flamingo': 'Flamingo',
+      'koffer': 'Suitcase',
+      'telefon': 'Telephone',
+      'uhr': 'Pocket watch',
+      'brille': 'Glasses',
+      'lupe': 'Magnifying glass',
+      'giesskanne': 'Watering can',
+      'rose': 'Rose',
+      'apfel': 'Apple',
+      'zitrone': 'Lemon',
+      'osterei': 'Easter egg',
+      'papierlaterne': 'Lantern',
+      'glocke': 'Bell',
+      'schachfigur': 'Chess knight',
+      'zinnsoldat': 'Tin soldier',
+      'teetasse': 'Teacup',
+      'torte': 'Cake',
+      'schluessel': 'Key',
+      'brautstrauss': 'Bouquet',
+      'schildkroete': 'Tortoise',
+      'muschel': 'Shell',
+      'gartenzwerg': 'Garden gnome',
+      'stiefel': 'Boots',
+      'socken': 'Socks',
+      'peruecke': 'Wig',
+      'bart': 'False beard',
+      'mikrofon': 'Microphone',
+      'garnrolle': 'Reel of thread',
+      'filmkamera': 'Film camera',
+      'spieluhr': 'Music box',
+      'schreibmaschine': 'Typewriter',
+      'papierkranich': 'Paper crane',
+      'moehre': 'Carrot',
+      'kokosnuss': 'Coconut',
+      'honigglas': 'Jar of honey',
+      'zahnrad': 'Cogwheel',
+      'schere': 'Scissors',
+      'eimer': 'Bucket',
+      'other': 'Button',
+    });
+    return '$_temp0';
+  }
 }

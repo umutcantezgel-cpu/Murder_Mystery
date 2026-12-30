@@ -41773,6 +41773,126 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{n, plural, =1{Hat schon geklingelt: {namen}} other{Haben schon geklingelt: {namen}}}'**
   String spaet_geklingelt(int n, String namen);
+
+  /// No description provided for @bunt_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerecht geteilt'**
+  String get bunt_teilen;
+
+  /// No description provided for @bunt_teilen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein einziger Schnitt, und beide Stücke sollen gleich groß sein.'**
+  String get bunt_teilen_text;
+
+  /// No description provided for @bunt_teilen_zieh.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Messer quer über die Torte'**
+  String get bunt_teilen_zieh;
+
+  /// No description provided for @bunt_teilen_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Pfeile schieben und drehen, Eingabe schneidet'**
+  String get bunt_teilen_tasten;
+
+  /// No description provided for @bunt_teilen_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Kreuz schiebt und dreht, A schneidet'**
+  String get bunt_teilen_pad;
+
+  /// No description provided for @bunt_teilen_torte.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine schiefe Torte von oben'**
+  String get bunt_teilen_torte;
+
+  /// No description provided for @bunt_teilen_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den Krümel genau!'**
+  String get bunt_teilen_genau;
+
+  /// No description provided for @bunt_teilen_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast perfekt!'**
+  String get bunt_teilen_gut;
+
+  /// No description provided for @bunt_teilen_geht.
+  ///
+  /// In de, this message translates to:
+  /// **'Da meckert niemand'**
+  String get bunt_teilen_geht;
+
+  /// No description provided for @bunt_teilen_streit.
+  ///
+  /// In de, this message translates to:
+  /// **'Das gibt Streit'**
+  String get bunt_teilen_streit;
+
+  /// No description provided for @bunt_teilen_daneben.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ging an der Torte vorbei. Noch einmal!'**
+  String get bunt_teilen_daneben;
+
+  /// No description provided for @bunt_teilen_wert.
+  ///
+  /// In de, this message translates to:
+  /// **'{klein} zu {gross}'**
+  String bunt_teilen_wert(String klein, String gross);
+
+  /// No description provided for @bunt_teilen_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau in der Mitte?'**
+  String get bunt_teilen_loesung;
+
+  /// No description provided for @bunt_teilen_loesung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Punkte für den gerechtesten Schnitt, danach zwei und einer. Genau die Hälfte bringt einen dazu.'**
+  String get bunt_teilen_loesung_text;
+
+  /// No description provided for @bunt_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Was fehlt?'**
+  String get bunt_fehlt;
+
+  /// No description provided for @bunt_fehlt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Merk dir, was auf dem Tisch liegt. Dann geht der Vorhang zu, und danach ist etwas weg. Das geht dreimal so.'**
+  String get bunt_fehlt_text;
+
+  /// No description provided for @bunt_fehlt_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorhang auf'**
+  String get bunt_fehlt_los;
+
+  /// No description provided for @bunt_fehlt_merk.
+  ///
+  /// In de, this message translates to:
+  /// **'Merk dir alles!'**
+  String get bunt_fehlt_merk;
+
+  /// No description provided for @bunt_fehlt_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Die besten Augen im Haus'**
+  String get bunt_fehlt_loesung;
+
+  /// No description provided for @bunt_sache.
+  ///
+  /// In de, this message translates to:
+  /// **'{was, select, pokal{Pokal} krone{Krone} maske{Maske} akkordeon{Akkordeon} strohhut{Strohhut} melone{Melone} flamingo{Flamingo} koffer{Koffer} telefon{Telefon} uhr{Taschenuhr} brille{Brille} lupe{Lupe} giesskanne{Gießkanne} rose{Rose} apfel{Apfel} zitrone{Zitrone} osterei{Osterei} papierlaterne{Laterne} glocke{Glocke} schachfigur{Schachpferd} zinnsoldat{Zinnsoldat} teetasse{Teetasse} torte{Torte} schluessel{Schlüssel} brautstrauss{Blumenstrauß} schildkroete{Schildkröte} muschel{Muschel} gartenzwerg{Gartenzwerg} stiefel{Stiefel} socken{Socken} peruecke{Perücke} bart{Falscher Bart} mikrofon{Mikrofon} garnrolle{Garnrolle} filmkamera{Filmkamera} spieluhr{Spieluhr} schreibmaschine{Schreibmaschine} papierkranich{Papierkranich} moehre{Möhre} kokosnuss{Kokosnuss} honigglas{Honigglas} zahnrad{Zahnrad} schere{Schere} eimer{Eimer} other{Knopf}}'**
+  String bunt_sache(String was);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

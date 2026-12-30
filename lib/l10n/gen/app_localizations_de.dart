@@ -26111,4 +26111,120 @@ class LDe extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bunt_teilen => 'Gerecht geteilt';
+
+  @override
+  String get bunt_teilen_text =>
+      'Ein einziger Schnitt, und beide Stücke sollen gleich groß sein.';
+
+  @override
+  String get bunt_teilen_zieh => 'Zieh das Messer quer über die Torte';
+
+  @override
+  String get bunt_teilen_tasten =>
+      'Pfeile schieben und drehen, Eingabe schneidet';
+
+  @override
+  String get bunt_teilen_pad => 'Das Kreuz schiebt und dreht, A schneidet';
+
+  @override
+  String get bunt_teilen_torte => 'Eine schiefe Torte von oben';
+
+  @override
+  String get bunt_teilen_genau => 'Auf den Krümel genau!';
+
+  @override
+  String get bunt_teilen_gut => 'Fast perfekt!';
+
+  @override
+  String get bunt_teilen_geht => 'Da meckert niemand';
+
+  @override
+  String get bunt_teilen_streit => 'Das gibt Streit';
+
+  @override
+  String get bunt_teilen_daneben =>
+      'Das ging an der Torte vorbei. Noch einmal!';
+
+  @override
+  String bunt_teilen_wert(String klein, String gross) {
+    return '$klein zu $gross';
+  }
+
+  @override
+  String get bunt_teilen_loesung => 'Genau in der Mitte?';
+
+  @override
+  String get bunt_teilen_loesung_text =>
+      'Drei Punkte für den gerechtesten Schnitt, danach zwei und einer. Genau die Hälfte bringt einen dazu.';
+
+  @override
+  String get bunt_fehlt => 'Was fehlt?';
+
+  @override
+  String get bunt_fehlt_text =>
+      'Merk dir, was auf dem Tisch liegt. Dann geht der Vorhang zu, und danach ist etwas weg. Das geht dreimal so.';
+
+  @override
+  String get bunt_fehlt_los => 'Vorhang auf';
+
+  @override
+  String get bunt_fehlt_merk => 'Merk dir alles!';
+
+  @override
+  String get bunt_fehlt_loesung => 'Die besten Augen im Haus';
+
+  @override
+  String bunt_sache(String was) {
+    String _temp0 = intl.Intl.selectLogic(was, {
+      'pokal': 'Pokal',
+      'krone': 'Krone',
+      'maske': 'Maske',
+      'akkordeon': 'Akkordeon',
+      'strohhut': 'Strohhut',
+      'melone': 'Melone',
+      'flamingo': 'Flamingo',
+      'koffer': 'Koffer',
+      'telefon': 'Telefon',
+      'uhr': 'Taschenuhr',
+      'brille': 'Brille',
+      'lupe': 'Lupe',
+      'giesskanne': 'Gießkanne',
+      'rose': 'Rose',
+      'apfel': 'Apfel',
+      'zitrone': 'Zitrone',
+      'osterei': 'Osterei',
+      'papierlaterne': 'Laterne',
+      'glocke': 'Glocke',
+      'schachfigur': 'Schachpferd',
+      'zinnsoldat': 'Zinnsoldat',
+      'teetasse': 'Teetasse',
+      'torte': 'Torte',
+      'schluessel': 'Schlüssel',
+      'brautstrauss': 'Blumenstrauß',
+      'schildkroete': 'Schildkröte',
+      'muschel': 'Muschel',
+      'gartenzwerg': 'Gartenzwerg',
+      'stiefel': 'Stiefel',
+      'socken': 'Socken',
+      'peruecke': 'Perücke',
+      'bart': 'Falscher Bart',
+      'mikrofon': 'Mikrofon',
+      'garnrolle': 'Garnrolle',
+      'filmkamera': 'Filmkamera',
+      'spieluhr': 'Spieluhr',
+      'schreibmaschine': 'Schreibmaschine',
+      'papierkranich': 'Papierkranich',
+      'moehre': 'Möhre',
+      'kokosnuss': 'Kokosnuss',
+      'honigglas': 'Honigglas',
+      'zahnrad': 'Zahnrad',
+      'schere': 'Schere',
+      'eimer': 'Eimer',
+      'other': 'Knopf',
+    });
+    return '$_temp0';
+  }
 }

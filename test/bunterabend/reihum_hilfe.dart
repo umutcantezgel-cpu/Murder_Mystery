@@ -6,6 +6,8 @@ import 'package:mordakte/geruecht/seite.dart' show GeruechtrundeTisch, Geruechtr
 import 'package:mordakte/geruecht/tisch.dart';
 import 'package:mordakte/gesucht/gemeinsam/seite.dart' show FahndungsrundeTisch, FahndungsrundeTischState;
 import 'package:mordakte/gesucht/gemeinsam/tisch.dart';
+import 'package:mordakte/hotel/gemeinsam/seite.dart' show HotelrundeTisch, HotelrundeTischState;
+import 'package:mordakte/hotel/gemeinsam/tisch.dart';
 import 'package:mordakte/alibi/gemeinsam/seite.dart' show AlibirundeTisch, AlibirundeTischState;
 import 'package:mordakte/augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch, ZeugenrundeTischState;
 import 'package:mordakte/augenzeuge/gemeinsam/tisch.dart' show Zeugentisch;
@@ -17,6 +19,7 @@ import 'package:mordakte/bunterabend/tisch.dart';
 import 'package:mordakte/bunterabend/vorrat.dart';
 import 'package:mordakte/bunterabend/zwischen.dart';
 
+import 'kleine_hilfe.dart';
 import 'mitspieler.dart';
 import '../butler/koenner.dart' as koenner;
 
@@ -113,6 +116,10 @@ class Reihumspiel {
             await warte(10);
             await koenner.dieneMit(t, t.state<ButlernummerState>(find.byType(Butlernummer)).werk!);
             expect(tisch.antworten[ich] ?? 0, lessThan(1000), reason: 'der Könner patzt nicht');
+          case Nummernart.teilen:
+            await teileTorte(t, schief: 12);
+          case Nummernart.fehlt:
+            await findeWasFehlt(t);
           default:
             await tippe('tat-los');
             final haus = t.state<TatorthausState>(find.byType(Tatorthaus)), nr = tisch.nr;
@@ -125,13 +132,14 @@ class Reihumspiel {
         await warte(3);
       case Buntphase.nummer:
         if (!gespielt.contains(art)) gespielt.add(art);
-        final innen = tisch.nummer!, phase = switch (innen) { final Zeugentisch z => z.phase.name, final Geruechttisch g => g.phase.name, final Fahndungstisch f => f.phase.name, _ => '' };
+        final innen = tisch.nummer!, phase = switch (innen) { final Zeugentisch z => z.phase.name, final Geruechttisch g => g.phase.name, final Fahndungstisch f => f.phase.name, final Gaestetisch g => g.phase.name, _ => '' };
         await warte(3);
         await zeige?.call('${art.name}_$phase${tisch.nummernzuege.lastOrNull?.was.firstOrNull}');
         final void Function(List<Object?>) zieh = switch (innen) {
           Zeugentisch() => t.state<ZeugenrundeTischState>(find.byType(ZeugenrundeTisch, skipOffstage: false)).ziehFrei,
           Geruechttisch() => t.state<GeruechtrundeTischState>(find.byType(GeruechtrundeTisch, skipOffstage: false)).ziehFrei,
           Fahndungstisch() => t.state<FahndungsrundeTischState>(find.byType(FahndungsrundeTisch, skipOffstage: false)).ziehFrei,
+          Gaestetisch() => t.state<HotelrundeTischState>(find.byType(HotelrundeTisch, skipOffstage: false)).ziehFrei,
           _ => t.state<AlibirundeTischState>(find.byType(AlibirundeTisch, skipOffstage: false)).ziehFrei,
         };
         if (zugFuer(innen, ich, w) case final was?) zieh(was);
