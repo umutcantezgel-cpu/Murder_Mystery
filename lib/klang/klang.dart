@@ -1049,7 +1049,8 @@ class Klang {
         if (s.getPosition(h).inMilliseconds < e.ms) return;
         if (++n == folge.length) uhr.cancel();
         _einsatz(e);
-        if (e.halt == 0) return;
+        // Ein Geräusch, das noch nicht auf dem Handy liegt, lässt den Erzähler nicht warten.
+        if (e.halt == 0 || !_liegtVor(e.klang)) return;
         s.setPause(h, true);
         _szeneHalt = Timer(Duration(milliseconds: e.halt), () {
           _szeneHalt = null;
@@ -1067,7 +1068,11 @@ class Klang {
     _szeneDunkel = false;
   }
 
-  /// Datei unter `musik/`, wenn [klang] nicht zu den Geräuschen der App gehört.
+  static bool _liegtVor(String klang) => switch (szenenDatei(klang)) {
+    final d? => Aufnahmen.instanz.da?.call('assets/klang/${musikDatei(d)}') ?? true,
+    null => true,
+  };
+
   /// Die Datei eines Szenengeräuschs; `null` für die kurzen aus dem Katalog.
   static String? szenenDatei(String klang) => klang.startsWith('fern_') ? '${klang}1' : (klang.startsWith('szene_') ? klang : null);
 

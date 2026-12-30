@@ -530,6 +530,8 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
   'szene_baumnadelt', 'szene_krapfenbiss', 'szene_dachrinnen', 'szene_schneebrett', 'szene_lochtlangsam', 'szene_kassestimmt', 'szene_sternschnuppe', 'szene_geduldhorn', 'szene_dachziegel', 'szene_bushaelt', 'szene_busfaehrt', 'szene_zaehneputzen', 'szene_landungsbruecken', 'szene_schneeglocke', 'szene_schubladenhopp', 'szene_schneehaufen',
   // Die gespielten Anfänge von Ravensmoor und Nachtexpress ab Kapitel 2
   'szene_hauswaechst', 'szene_treppensitz', 'szene_lufthalten', 'szene_luftraus', 'szene_kerzeweg', 'szene_chemiekasten', 'szene_flaschesteht', 'szene_teezweimal', 'szene_schiebefenster', 'szene_tassespuelt', 'szene_katzeputzt', 'szene_butterhart', 'szene_fegtfern', 'szene_hundertgeraeusche', 'szene_heizungseufzt', 'szene_tellerquietscht', 'szene_tellerblitzt', 'szene_zugtutso', 'szene_fremderbalkon',
+  // Womit der Erzähler einen Krimiabend eröffnet
+  'szene_gluckst', 'szene_esel', 'szene_kuh', 'szene_uebtfloete', 'szene_pudding', 'szene_nachrichten', 'szene_nachrichtenflut', 'szene_tonnengesang', 'szene_stabdrei', 'szene_tauben', 'szene_tabletts', 'szene_walzespielt', 'szene_walzeaus', 'szene_tanzschritt', 'szene_stepptanz', 'szene_schlittenfahrt', 'szene_ruettelbett', 'szene_gameshow', 'szene_rasenmaeher', 'szene_knaecke', 'szene_kaugummi',
 };
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur

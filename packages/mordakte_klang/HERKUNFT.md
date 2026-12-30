@@ -532,6 +532,11 @@ gerechnet, keine Aufnahme.
 `szene_fadenstraff` und der Saal mit dem Fensterputzer vor den Scheiben. Alles gerechnet.
 `werkstatt/acht.py`: „Ich.“, „Danke!“ und „Das ist die Heizung.“ sagen acht Leute auf einmal. Es sind die Stimmen der Figuren (siehe Stimmen), gemischt mit eigenem Hall.
 
+`szenen_erzaehlt.dart`: 21 Geräusche für die Erzählungen vor jedem Krimiabend, von `szene_gluckst` bis `szene_kaugummi`: Moor, Esel,
+Kuh, Flöte, Pudding, Telefone, Regentonne, Stab, Tauben, Tabletts, Spieluhr, Tanzschritt, Stepptanz, Schlitten, Rüttelbett,
+Gameshow, Rasenmäher, Knäckebrot und Kaugummi, alle gerechnet. Die Spieluhr spielt das eigene Menuett aus „Letzter Tanz 1764“.
+Wo sie fallen, steht in `werkstatt/einsaetze.json`; nach einer Änderung dort oder an einer Aufnahme `einsaetze.py` laufen lassen.
+
 `musik/stammrunde.dart`: drei Klänge für „Die Stammrunde“, alle gerechnet: der Wanderpokal, wenn er über den Tisch geht (`stamm_pokal`) und wenn er
 hingestellt wird (`stamm_pokal_steht`), und ein einzelnes Klatschen von fünf Paar Händen (`stamm_klatscht`).
 

@@ -25,8 +25,64 @@
       {"de": "den Brief aus London", "en": "the letter from London", "klang": "streichholz", "laut": 0.8, "halt": 900}
     ],
     "vorgeschichte.heute": [
+      {"de": "brodelt es in neun Töpfen", "en": "pots are bubbling in the kitchen", "klang": "szene_kessel", "laut": 0.5, "halt": 1500},
+      {"de": "Vergnügen", "en": "purely for pleasure", "klang": "szene_loeffelglas", "laut": 0.4, "halt": 900},
+      {"de": "der wackelt wie das Moor", "en": "that wobbles like the moor", "klang": "szene_pudding", "laut": 0.6, "halt": 1200},
       {"de": "weit entfernt grummelt etwas", "en": "something rumbles far away", "klang": "donner", "laut": 0.35, "halt": 1600},
       {"de": "dreimal an die große Tür", "en": "three times on the big door", "klang": "klopfen", "laut": 0.9, "halt": 0}
+    ],
+    "vorgeschichte.moor": [
+      {"de": "und es gluckst", "en": "and it gurgles", "klang": "szene_gluckst", "laut": 0.6, "halt": 1500},
+      {"de": "sehr beleidigten Esel verschluckt", "en": "one deeply offended donkey", "klang": "szene_esel", "laut": 0.6, "halt": 1900}
+    ],
+    "vorgeschichte.haus": [
+      {"de": "in jedem einzelnen davon", "en": "creaks in every single one of them", "klang": "fern_knarz", "laut": 1, "halt": 1300},
+      {"de": "und irgendwo seufzt eine Tür", "en": "somewhere a door sighs", "klang": "szene_quietschen", "laut": 0.5, "halt": 1500}
+    ],
+    "vorgeschichte.lord": [
+      {"de": "die von heute kommt erst morgen", "en": "today's doesn't come until tomorrow", "klang": "eigen_zeitung", "laut": 0.7, "halt": 1100},
+      {"de": "Meistens regnet es dabei", "en": "It is usually raining at the time", "klang": "szene_regen", "laut": 0.5, "halt": 0}
+    ],
+    "vorgeschichte.tafel": [
+      {"de": "oben jemanden summen", "en": "someone humming up there", "klang": "szene_vivsummt", "laut": 0.3, "halt": 1500},
+      {"de": "eine Kuh abstellen", "en": "park a cow between two chairs", "klang": "szene_kuh", "laut": 0.5, "halt": 1500}
+    ],
+    "vorgeschichte.tage": [
+      {"de": "Um sieben heizt jemand ein", "en": "At seven someone lights the fires", "klang": "streichholz", "laut": 0.6, "halt": 1000},
+      {"de": "zuerst unten an der Scheibe ankommt", "en": "reach the bottom of the pane first", "klang": "szene_regen", "laut": 0.5, "halt": 1300},
+      {"de": "kommt Doktor Marsh zum Tee", "en": "Doctor Marsh comes to tea", "klang": "szene_teezweimal", "laut": 0.6, "halt": 1700}
+    ],
+    "vorgeschichte.dorf": [
+      {"de": "Flöte zu lernen", "en": "trying to learn the flute", "klang": "szene_uebtfloete", "laut": 0.4, "halt": 1500},
+      {"de": "manchmal gluckst es im Takt", "en": "sometimes it gurgles in time", "klang": "szene_gluckst", "laut": 0.6, "halt": 0}
+    ],
+    "vorstellung.witwe": [
+      {"de": "raschelt der Samt", "en": "the rustle of velvet", "klang": "regung_seide", "laut": 0.6, "halt": 800}
+    ],
+    "vorstellung.neffe": [
+      {"de": "Karten so wie andere", "en": "playing cards from his pocket", "klang": "karte", "laut": 0.6, "halt": 900}
+    ],
+    "vorstellung.aerztin": [
+      {"de": "ein ganzes Huhn", "en": "it was a whole hen", "klang": "szene_huehner", "laut": 0.5, "halt": 1100}
+    ],
+    "vorstellung.gaertner": [
+      {"de": "redet am liebsten mit Rosen", "en": "likes talking to roses best", "klang": "szene_schere", "laut": 0.5, "halt": 1000}
+    ],
+    "vorstellung.koechin": [
+      {"de": "Schürzenband steckt ein Holzlöffel", "en": "a wooden spoon tucked into her apron string", "klang": "szene_ruehren", "laut": 0.6, "halt": 1300}
+    ],
+    "vorstellung.zofe": [
+      {"de": "schon wieder vorbei", "en": "Whoosh and gone again", "klang": "szene_allerennen", "laut": 0.4, "halt": 1200},
+      {"de": "nie die Neuigkeit", "en": "a tray never the news", "klang": "scheppern", "laut": 0.4, "halt": 0}
+    ],
+    "vorstellung.anwalt": [
+      {"de": "sagt er einfach Ja", "en": "To them he simply says yes", "klang": "szene_bellen", "laut": 0.4, "halt": 0}
+    ],
+    "runde.1.start": [
+      {"de": "der Regen trommelt an die Fenster", "en": "rain drums against the windows", "klang": "szene_regen", "laut": 0.6, "halt": 1500}
+    ],
+    "runde.3.start": [
+      {"de": "hält den Atem an", "en": "The house holds its breath", "klang": "ticken", "laut": 0.8, "halt": 1300}
     ]
   },
   "schlosskeller": {
@@ -79,6 +135,76 @@
     ],
     "einfluss.preis.stern@*": [
       {"de": "klatscht laut Beifall", "en": "group applauds loudly", "klang": "szene_beifall", "laut": 0.9, "halt": 0}
+    ],
+    "vorgeschichte.schloss": [
+      {"de": "Bei Westwind singt das Schloss", "en": "the castle sings", "klang": "szene_wind", "laut": 0.8, "halt": 0}
+    ],
+    "vorgeschichte.schneider": [
+      {"de": "Matsch an den Schuhen", "en": "crumbs and muddy shoes", "klang": "schritt_nass", "laut": 0.7, "halt": 900},
+      {"de": "tippt er auf seine Armbanduhr", "en": "he taps his wristwatch", "klang": "ticken", "laut": 0.7, "halt": 1200}
+    ],
+    "vorgeschichte.clique": [
+      {"de": "das Radfahren beigebracht", "en": "to ride a bike", "klang": "szene_dreiklingeln", "laut": 0.4, "halt": 1600}
+    ],
+    "vorgeschichte.einladung": [
+      {"de": "der Plan gleich dazu", "en": "with the plan attached", "klang": "szene_nachrichten", "laut": 0.6, "halt": 1400}
+    ],
+    "vorgeschichte.eigenarten": [
+      {"de": "alle reden gleichzeitig", "en": "everyone talks at the same time", "klang": "kino_raunt", "laut": 0.5, "halt": 1300},
+      {"de": "wird mit Applaus begrüßt", "en": "is greeted with applause", "klang": "szene_beifall", "laut": 0.4, "halt": 1700}
+    ],
+    "vorgeschichte.heute": [
+      {"de": "der Wind kommt von Westen", "en": "blowing from the west", "klang": "szene_wind", "laut": 0.6, "halt": 1500},
+      {"de": "aus der Stadt hinaus", "en": "driving out of town", "klang": "fern_auto", "laut": 1, "halt": 1700}
+    ],
+    "vorstellung.fatma": [
+      {"de": "für jedes Muster gleich noch eins", "en": "some more for every pattern", "klang": "buntstift", "laut": 0.6, "halt": 900}
+    ],
+    "vorstellung.olli": [
+      {"de": "sollte sich besser setzen", "en": "you had better sit down", "klang": "szene_poltern", "laut": 0.4, "halt": 1000}
+    ],
+    "vorstellung.can": [
+      {"de": "nur lauter", "en": "the same joke again only louder", "klang": "bunt_buh", "laut": 0.3, "halt": 0}
+    ],
+    "vorstellung.leyla": [
+      {"de": "den Holzlöffel in der Hand", "en": "wooden spoon in hand", "klang": "szene_ruehren", "laut": 0.5, "halt": 1200}
+    ],
+    "vorstellung.emine": [
+      {"de": "brav der Reihe nach", "en": "answers politely one at a time", "klang": "fern_knarz", "laut": 0.8, "halt": 0}
+    ],
+    "vorstellung.tim": [
+      {"de": "vom Fahrrad bis zum Rasenmäher", "en": "from bicycles to lawnmowers", "klang": "szene_rasenmaeher", "laut": 0.45, "halt": 2300}
+    ],
+    "vorstellung.johanna": [
+      {"de": "Bitte lächeln", "en": "Smile please", "klang": "foto", "laut": 0.8, "halt": 800},
+      {"de": "nennt es Kunst", "en": "calls it art", "klang": "foto", "laut": 0.7, "halt": 0}
+    ],
+    "vorstellung.zeynep": [
+      {"de": "aus allem macht sie einen Wettkampf", "en": "she turns everything into a contest", "klang": "eigen_pfiff", "laut": 0.5, "halt": 1000}
+    ],
+    "vorstellung.baran": [
+      {"de": "nimmt keine Wünsche an", "en": "doesn't take requests", "klang": "szene_wind", "laut": 0.7, "halt": 0}
+    ],
+    "vorstellung.serkan": [
+      {"de": "passt leider in kein Auto", "en": "won't fit into a car", "klang": "fern_auto", "laut": 1, "halt": 0}
+    ],
+    "vorstellung.aylin": [
+      {"de": "Klickt ihr Kugelschreiber denkt sie nach", "en": "When her pen clicks she is thinking", "klang": "knopf", "laut": 0.6, "halt": 700}
+    ],
+    "vorstellung.kaan": [
+      {"de": "Vorsicht Wojtek misst nach", "en": "Watch out Wojtek is measuring", "klang": "szene_zollstock", "laut": 0.6, "halt": 1100}
+    ],
+    "vorstellung.enes": [
+      {"de": "das Glas schon wieder nachfüllt", "en": "refilling your glass again", "klang": "szene_einschenken", "laut": 0.5, "halt": 0}
+    ],
+    "vorstellung.selin": [
+      {"de": "die anderen das auch gehört haben", "en": "whether the others heard that too", "klang": "szene_wind", "laut": 0.6, "halt": 0}
+    ],
+    "vorstellung.tugba": [
+      {"de": "bei jedem Punkt geseufzt", "en": "He sighed at every single item", "klang": "eigen_seufzt", "laut": 0.6, "halt": 0}
+    ],
+    "runde.3.start": [
+      {"de": "ist es ganz still", "en": "The cellar is completely silent", "klang": "szene_tropfen", "laut": 0.4, "halt": 1300}
     ]
   },
   "gewoelbe": {
@@ -95,6 +221,7 @@
       {"de": "schrie auf und krachte dagegen", "en": "screamed and crashed into it", "klang": "scheppern", "laut": 0.6, "halt": 1200}
     ],
     "runde.2.start": [
+      {"de": "klappt dessen Visier auf", "en": "flips up his visor", "klang": "hand_helm", "laut": 0.6, "halt": 800},
       {"de": "zieht seinen Schlüsselbund heraus", "en": "pulls out his bunch of keys", "klang": "fern_kette", "laut": 0.9, "halt": 900}
     ],
     "rueckblende.merle": [
@@ -105,7 +232,96 @@
       {"de": "ruft laut Adnans Namen", "en": "loudly calls Adnans name", "klang": "turmglocke", "laut": 0.7, "halt": 1500}
     ],
     "vorgeschichte.heute": [
+      {"de": "den Berg heraufgeschnauft", "en": "puffed their way up the hill", "klang": "szene_motor", "laut": 0.5, "halt": 1700},
+      {"de": "horcht an einer Wand", "en": "Rojda is listening to a wall", "klang": "klopfen", "laut": 0.4, "halt": 1200},
       {"de": "schwer und sie quietscht", "en": "heavy and it squeaks", "klang": "szene_quietschen", "laut": 0.9, "halt": 1500}
+    ],
+    "vorgeschichte.berg": [
+      {"de": "Früher hat man hier nach Silber gegraben", "en": "People used to dig for silver here", "klang": "felsklopf", "laut": 0.7, "halt": 1300},
+      {"de": "sich damals kurz weggedreht haben", "en": "They say the tower turned away for a moment", "klang": "szene_steintuer", "laut": 0.4, "halt": 0}
+    ],
+    "vorgeschichte.wart": [
+      {"de": "sogar die Krähen", "en": "even the crows", "klang": "fern_kauz", "laut": 0.8, "halt": 1300},
+      {"de": "bekommt einen Tee", "en": "you get a cup of tea", "klang": "szene_einschenken", "laut": 0.5, "halt": 1300}
+    ],
+    "vorgeschichte.freunde": [
+      {"de": "unter die Finger kommt", "en": "everything he can lay his hands on", "klang": "szene_schraubt", "laut": 0.45, "halt": 1300}
+    ],
+    "vorgeschichte.plan": [
+      {"de": "drei Wochen lang laut", "en": "it was noisy for three weeks", "klang": "szene_nachrichten", "laut": 0.6, "halt": 1500},
+      {"de": "vollkommen still", "en": "there was complete silence", "klang": "ticken", "laut": 0.5, "halt": 1500},
+      {"de": "so viele Ausrufezeichen", "en": "so many exclamation marks came in", "klang": "szene_nachrichtenflut", "laut": 0.7, "halt": 1700}
+    ],
+    "vorgeschichte.liste": [
+      {"de": "in eine leere Regentonne gesungen", "en": "Rojda sang into an empty rain barrel", "klang": "szene_tonnengesang", "laut": 0.6, "halt": 1700}
+    ],
+    "vorgeschichte.spuk": [
+      {"de": "hören nachts Ketten", "en": "Some people hear chains at night", "klang": "fern_kette", "laut": 1, "halt": 1200},
+      {"de": "auf der Treppe ein wenig schneller", "en": "a little faster on the stairs", "klang": "szene_allerennen", "laut": 0.4, "halt": 0}
+    ],
+    "vorstellung.adnan": [
+      {"de": "nur ein Wort locker", "en": "he says just one word easy", "klang": "szene_poltern", "laut": 0.35, "halt": 1000}
+    ],
+    "vorstellung.rojda": [
+      {"de": "Man muss etwas fallen lassen", "en": "You have to drop something", "klang": "scheppern", "laut": 0.5, "halt": 0}
+    ],
+    "vorstellung.merle": [
+      {"de": "verschieden hoch sind", "en": "different heights on purpose", "klang": "szene_stufenmusik", "laut": 0.45, "halt": 1500}
+    ],
+    "vorstellung.jonas": [
+      {"de": "mindestens drei Punkte", "en": "at least three points to make", "klang": "szene_glas", "laut": 0.5, "halt": 1000}
+    ],
+    "vorstellung.paulina": [
+      {"de": "Marzipan hebt sie auf", "en": "keeps the receipts for the marzipan", "klang": "stempel", "laut": 0.6, "halt": 0}
+    ],
+    "vorstellung.diyar": [
+      {"de": "sogar Wespen nachdenklich", "en": "even wasps turn thoughtful", "klang": "szene_wespe", "laut": 0.5, "halt": 1300}
+    ],
+    "vorstellung.emre": [
+      {"de": "Achtung Auftritt Emre", "en": "Attention please enter Emre", "klang": "bunt_tusch", "laut": 0.5, "halt": 1500},
+      {"de": "Zugabe", "en": "he demands an encore", "klang": "szene_beifall", "laut": 0.35, "halt": 1500}
+    ],
+    "vorstellung.lejla": [
+      {"de": "trägt sie über den Weg", "en": "She carries snails across the path", "klang": "schritt_gras", "laut": 0.6, "halt": 900}
+    ],
+    "vorstellung.tomasz": [
+      {"de": "Bei null holt er tief Luft", "en": "At zero he takes a deep breath", "klang": "szene_topfzieht", "laut": 0.4, "halt": 1000}
+    ],
+    "vorstellung.annika": [
+      {"de": "Donner ist dunkelblau", "en": "Thunder is dark blue", "klang": "donner", "laut": 0.35, "halt": 1500},
+      {"de": "Kichern ist gelb mit Punkten", "en": "giggling is yellow with spots", "klang": "eigen_kicher", "laut": 0.6, "halt": 900}
+    ],
+    "vorstellung.berfin": [
+      {"de": "den Weg zum Kühlschrank", "en": "the way to the fridge", "klang": "szene_kuehlschrank", "laut": 0.4, "halt": 1200}
+    ],
+    "vorstellung.dino": [
+      {"de": "das war Dino an der Wand", "en": "that was Dino at the wall", "klang": "klopfen", "laut": 0.6, "halt": 900},
+      {"de": "nur einmal der Tisch darunter", "en": "only the table underneath once", "klang": "szene_poltern", "laut": 0.5, "halt": 1000}
+    ],
+    "vorstellung.selin": [
+      {"de": "wie Knäckebrot", "en": "as dry as crispbread", "klang": "szene_knaecke", "laut": 0.5, "halt": 900}
+    ],
+    "vorstellung.kamil": [
+      {"de": "ein Sägespan", "en": "a wood shaving caught in his beard", "klang": "hand_spaene", "laut": 0.6, "halt": 1000}
+    ],
+    "vorstellung.derya": [
+      {"de": "immer drei Regenschirme", "en": "always three umbrellas in her car", "klang": "szene_schirm", "laut": 0.6, "halt": 1000}
+    ],
+    "vorstellung.amar": [
+      {"de": "macht er mit zwei Sätzen ein Atelier", "en": "turn a box room into a studio", "klang": "szene_seitentuer", "laut": 0.35, "halt": 900}
+    ],
+    "vorstellung.henrik": [
+      {"de": "grüßt Henrik jeden Baum", "en": "Henrik greets every tree", "klang": "fern_kauz", "laut": 0.7, "halt": 1200}
+    ],
+    "vorstellung.azad": [
+      {"de": "schon sehr schön", "en": "Thank you that was lovely", "klang": "foto", "laut": 0.8, "halt": 900},
+      {"de": "kaut gerade jemand", "en": "In most of them someone is chewing", "klang": "foto", "laut": 0.7, "halt": 0}
+    ],
+    "vorstellung.zofia": [
+      {"de": "eine dunkle Nacht im Harz", "en": "a dark night in the Harz", "klang": "fern_kauz", "laut": 1, "halt": 1300}
+    ],
+    "runde.1.start": [
+      {"de": "flackern die Kerzen", "en": "The candles flicker in the vault", "klang": "szene_wind", "laut": 0.35, "halt": 1300}
     ]
   },
   "nachtexpress": {
@@ -138,8 +354,64 @@
       {"de": "alle Lichter erlöschen", "en": "all the lights go out", "klang": "dunkel"}
     ],
     "vorgeschichte.gleis": [
+      {"de": "sucht etwas zu essen", "en": "looking for something to eat", "klang": "fern_hund", "laut": 1, "halt": 1100},
       {"de": "Dann wird gepfiffen", "en": "Then the whistle blows", "klang": "fern_pfiff", "laut": 1, "halt": 1600},
-      {"de": "Es ruckt", "en": "There is a jolt", "klang": "szene_ruck", "laut": 0.6, "halt": 900}
+      {"de": "Es ruckt", "en": "There is a jolt", "klang": "szene_ruck", "laut": 0.6, "halt": 900},
+      {"de": "Er verabschiedet sich", "en": "It says goodbye", "klang": "szene_anfahrt", "laut": 0.6, "halt": 2600}
+    ],
+    "vorgeschichte.zug": [
+      {"de": "besonders in den Kurven", "en": "especially on the bends", "klang": "szene_teeglaeser", "laut": 0.45, "halt": 1100}
+    ],
+    "vorgeschichte.leute": [
+      {"de": "ob die Zeit noch stimmt", "en": "whether the time is still right", "klang": "ticken", "laut": 0.8, "halt": 1200},
+      {"de": "einen Takt hergeben", "en": "as soon as the rails give her a beat", "klang": "szene_loeffelglas", "laut": 0.4, "halt": 1000},
+      {"de": "alles mitschreibt sogar das Wetter", "en": "writes everything down even the weather", "klang": "szene_schreibmaschine", "laut": 0.5, "halt": 1600}
+    ],
+    "vorgeschichte.stahl": [
+      {"de": "manchmal im Stehen", "en": "sometimes standing up", "klang": "szene_schreibmaschine", "laut": 0.5, "halt": 1600}
+    ],
+    "vorgeschichte.reise": [
+      {"de": "genau ein Licht brennt", "en": "with exactly one light burning", "klang": "szene_vorbei", "laut": 0.5, "halt": 1700},
+      {"de": "und höflich gegähnt", "en": "and yawn politely", "klang": "szene_nadeln", "laut": 0.7, "halt": 1200},
+      {"de": "einem Kind einen Stepptanz bei", "en": "teaches a child a tap dance", "klang": "szene_stepptanz", "laut": 0.5, "halt": 2100},
+      {"de": "mit Glöckchen und Pelzmützen", "en": "little bells and fur hats", "klang": "szene_schlittenfahrt", "laut": 0.5, "halt": 2000}
+    ],
+    "vorgeschichte.berge": [
+      {"de": "kein Ende nehmen wollen", "en": "tunnels that never want to end", "klang": "szene_tunnel", "laut": 0.6, "halt": 2200},
+      {"de": "grüßt mit der Laterne", "en": "A signalman waves his lantern", "klang": "fern_pfiff", "laut": 1, "halt": 1800}
+    ],
+    "vorgeschichte.heute": [
+      {"de": "Irgendwo wird gesungen", "en": "Somewhere someone is singing", "klang": "szene_gesang", "laut": 0.4, "halt": 1600},
+      {"de": "irgendwo wird geschnarcht", "en": "somewhere someone is snoring", "klang": "szene_schnarchen", "laut": 0.4, "halt": 1500},
+      {"de": "die Türen schließen gleich", "en": "the doors are about to close", "klang": "fern_tuer", "laut": 1, "halt": 1300}
+    ],
+    "vorstellung.countess": [
+      {"de": "in jedem einen eigenen Teekocher", "en": "in each one a samovar of its own", "klang": "szene_kessel", "laut": 0.35, "halt": 1800}
+    ],
+    "vorstellung.watchmaker": [
+      {"de": "wie andere Leute ein Hund im Regen", "en": "a dog in the rain makes other people", "klang": "szene_kuckuck", "laut": 0.45, "halt": 0}
+    ],
+    "vorstellung.singer": [
+      {"de": "macht sie ein ganzes Orchester", "en": "she makes a whole orchestra", "klang": "szene_glas", "laut": 0.6, "halt": 1200}
+    ],
+    "vorstellung.secretary": [
+      {"de": "schneller als andere denken", "en": "faster than other people think", "klang": "szene_schreibmaschine", "laut": 0.55, "halt": 1600}
+    ],
+    "vorstellung.conductor": [
+      {"de": "Die Fahrkarten bitte", "en": "Tickets please", "klang": "szene_lochzange", "laut": 0.7, "halt": 1100},
+      {"de": "kennt er persönlich", "en": "every creak of this train personally", "klang": "szene_quietschen", "laut": 0.4, "halt": 1400}
+    ],
+    "vorstellung.student": [
+      {"de": "vermisst einen Wecker", "en": "is missing an alarm clock", "klang": "szene_streckentelefon", "laut": 0.4, "halt": 1300}
+    ],
+    "vorstellung.doctor": [
+      {"de": "liest sie immer zuerst", "en": "always reads the last page first", "klang": "blatt", "laut": 0.8, "halt": 800}
+    ],
+    "vorstellung.waiter": [
+      {"de": "kein Tropfen daneben", "en": "not a drop spilt", "klang": "szene_teeglaeser", "laut": 0.45, "halt": 1100}
+    ],
+    "runde.1.start": [
+      {"de": "ist es noch dunkel", "en": "it is still dark", "klang": "szene_wind", "laut": 0.45, "halt": 1500}
     ]
   },
   "blue_palm": {
@@ -164,10 +436,66 @@
       {"de": "das Neonlicht flackert", "en": "the neon light flickers", "klang": "szene_flackern", "laut": 0.8, "halt": 1200}
     ],
     "vorgeschichte.heute": [
+      {"de": "die Schuhe binden", "en": "tie their shoelaces", "klang": "szene_wind", "laut": 0.7, "halt": 1700},
       {"de": "summt lauter als sonst", "en": "humming louder than usual", "klang": "szene_flackern", "laut": 0.5, "halt": 1000}
     ],
     "nachspiel_viv": [
       {"de": "200 Leute klatschen", "en": "200 people clapping", "klang": "szene_beifall", "laut": 0.9, "halt": 0}
+    ],
+    "vorgeschichte.kueste": [
+      {"de": "überholt euch ein Pelikan", "en": "a pelican overtakes you", "klang": "szene_pelikan", "laut": 0.5, "halt": 1100},
+      {"de": "nur wenn sie Lust haben", "en": "light up when they feel like it", "klang": "szene_schildbrummt", "laut": 0.6, "halt": 1400}
+    ],
+    "vorgeschichte.motel": [
+      {"de": "zwei Minuten lang zittern", "en": "when you press a button", "klang": "szene_ruettelbett", "laut": 0.55, "halt": 1900},
+      {"de": "ein Seehund mit Schnupfen", "en": "like a seal with a cold", "klang": "szene_eiskasten", "laut": 0.6, "halt": 1500}
+    ],
+    "vorgeschichte.lucky": [
+      {"de": "ohne Bett vor der Tür", "en": "standing outside without a bed", "klang": "szene_sturmtuer", "laut": 0.5, "halt": 1500},
+      {"de": "sogar eine Kuh", "en": "once it was even a cow", "klang": "szene_kuh", "laut": 0.5, "halt": 1500}
+    ],
+    "vorgeschichte.theke": [
+      {"de": "bevor man danach fragt", "en": "pours you more coffee before you ask", "klang": "szene_kaffeemaschine", "laut": 0.45, "halt": 1500},
+      {"de": "schaut aufs Wasser", "en": "look out at the water", "klang": "fern_brandung", "laut": 1, "halt": 2000}
+    ],
+    "vorgeschichte.hitze": [
+      {"de": "so dick wie ein Vorhang", "en": "as thick as a curtain", "klang": "szene_regen", "laut": 0.55, "halt": 1500},
+      {"de": "irgendwo antwortet ein Hund", "en": "somewhere a dog answers", "klang": "fern_hund", "laut": 1, "halt": 1300},
+      {"de": "alle zu Ende schauen", "en": "everybody watches to the end", "klang": "szene_gameshow", "laut": 0.55, "halt": 2100}
+    ],
+    "vorgeschichte.delia": [
+      {"de": "was aus Glas ist", "en": "over everything made of glass", "klang": "szene_haemmern", "laut": 0.6, "halt": 1400},
+      {"de": "nämlich weg", "en": "the same direction namely away", "klang": "szene_moewe", "laut": 0.45, "halt": 1400}
+    ],
+    "vorstellung.viv": [
+      {"de": "und bestellt Pommes", "en": "and orders fries", "klang": "szene_vivsummt", "laut": 0.5, "halt": 1700}
+    ],
+    "vorstellung.dale": [
+      {"de": "macht Überstunden", "en": "his smile works overtime", "klang": "stempel", "laut": 0.5, "halt": 800},
+      {"de": "handeln von einem Rasenmäher", "en": "about a lawnmower", "klang": "szene_rasenmaeher", "laut": 0.5, "halt": 0}
+    ],
+    "vorstellung.sol": [
+      {"de": "bevor ihr sitzt", "en": "before you sit down", "klang": "szene_plopp", "laut": 0.6, "halt": 1100}
+    ],
+    "vorstellung.frank": [
+      {"de": "trug lange eine Marke in Miami", "en": "he carried a badge in Miami", "klang": "fern_auto", "laut": 1, "halt": 1700},
+      {"de": "als hätte es etwas angestellt", "en": "as if it had done something wrong", "klang": "szene_kaugummi", "laut": 0.6, "halt": 1600}
+    ],
+    "vorstellung.toby": [
+      {"de": "einen Kopfhörer vom Ohr", "en": "one headphone off his ear", "klang": "szene_pfeifen", "laut": 0.35, "halt": 1700}
+    ],
+    "vorstellung.gus": [
+      {"de": "Dann war Gus da", "en": "Then Gus has been here", "klang": "szene_zweischrauben", "laut": 0.6, "halt": 1500}
+    ],
+    "vorstellung.dottie": [
+      {"de": "faltet sie zu Schwänen", "en": "She folds towels into swans", "klang": "szene_papierfalten", "laut": 0.4, "halt": 1100}
+    ],
+    "runde.1.start": [
+      {"de": "Der Regen trommelt", "en": "The rain is drumming", "klang": "szene_regen", "laut": 0.6, "halt": 1400},
+      {"de": "das Neonschild summt", "en": "the neon sign is humming", "klang": "szene_schildbrummt", "laut": 0.5, "halt": 1200}
+    ],
+    "runde.3.start": [
+      {"de": "ist es ganz still", "en": "completely silent in the motel", "klang": "szene_tropfen", "laut": 0.4, "halt": 1300}
     ]
   },
   "sendeschluss": {
@@ -205,7 +533,64 @@
       {"de": "Bildschirm in der Maske schwarz", "en": "make-up room goes black", "klang": "dunkel"}
     ],
     "vorgeschichte.heute": [
-      {"de": "Die Scheinwerfer werden warm", "en": "The studio lights are warming up", "klang": "licht", "laut": 0.8, "halt": 700}
+      {"de": "Draußen fällt Eisregen", "en": "Outside freezing rain is falling", "klang": "szene_eisregen", "laut": 0.5, "halt": 1600},
+      {"de": "für den Applaus", "en": "one for the applause", "klang": "szene_beifall", "laut": 0.35, "halt": 1600},
+      {"de": "rücken jetzt Leute Stühle zurecht", "en": "now straightening their chairs", "klang": "szene_drehstuhl", "laut": 0.45, "halt": 1000},
+      {"de": "die erste Salzstange", "en": "the first pretzel stick is crunching", "klang": "szene_knaecke", "laut": 0.6, "halt": 1200},
+      {"de": "Die Scheinwerfer werden warm", "en": "The studio lights are warming up", "klang": "licht", "laut": 0.8, "halt": 700},
+      {"de": "alle auf ihre Plätze", "en": "everyone to their places", "klang": "szene_rotlicht", "laut": 0.6, "halt": 1000}
+    ],
+    "vorgeschichte.haus": [
+      {"de": "beginnt mit einem Flimmern", "en": "this story begins with a flicker", "klang": "szene_flackern", "laut": 0.5, "halt": 1500},
+      {"de": "klingelt beim Nachbarn", "en": "ring their neighbour's doorbell", "klang": "szene_klingel", "laut": 0.6, "halt": 1100},
+      {"de": "der niest im ganzen Land", "en": "you sneeze all over the country", "klang": "szene_niesen", "laut": 0.45, "halt": 1300}
+    ],
+    "vorgeschichte.serie": [
+      {"de": "gleich neben der Kantine", "en": "England is right next to the canteen", "klang": "szene_teeglaeser", "laut": 0.45, "halt": 1100},
+      {"de": "sie erwähnt es oft", "en": "she mentions it often", "klang": "szene_beifall", "laut": 0.35, "halt": 1700}
+    ],
+    "vorgeschichte.quast": [
+      {"de": "ein ganzes Land wach", "en": "keeps a whole country awake", "klang": "szene_schreibmaschine", "laut": 0.6, "halt": 1700}
+    ],
+    "vorgeschichte.truppe": [
+      {"de": "mit seiner Stoppuhr", "en": "There is Voss with his stopwatch", "klang": "szene_stoppuhr", "laut": 0.7, "halt": 1000},
+      {"de": "sobald das rote Lämpchen brennt", "en": "the little red light is on", "klang": "szene_rotlicht", "laut": 0.6, "halt": 1000}
+    ],
+    "vorgeschichte.mittwoch": [
+      {"de": "dem Kühlschrank vor", "en": "recites her lines to the fridge", "klang": "szene_kuehlschrank", "laut": 0.55, "halt": 1500}
+    ],
+    "vorgeschichte.land": [
+      {"de": "den Tango", "en": "a dance club puts off its tango", "klang": "szene_mittwochstango", "laut": 0.5, "halt": 2300},
+      {"de": "neben den Apparat", "en": "puts the telephone next to the set", "klang": "szene_waehlscheibe", "laut": 0.5, "halt": 1200},
+      {"de": "In jeder Bäckerei", "en": "only one topic in every bakery", "klang": "szene_ladentuer", "laut": 0.45, "halt": 1000}
+    ],
+    "vorstellung.vera": [
+      {"de": "ein Schritt ins Licht", "en": "one step into the light", "klang": "szene_beifall", "laut": 0.35, "halt": 1500}
+    ],
+    "vorstellung.voss": [
+      {"de": "wie andere Leute einen Orden", "en": "the way other people wear a medal", "klang": "szene_stoppuhr", "laut": 0.7, "halt": 1000}
+    ],
+    "vorstellung.bruno": [
+      {"de": "kleine Sensation", "en": "counts as a minor sensation", "klang": "szene_abkuehlung", "laut": 0.45, "halt": 1300}
+    ],
+    "vorstellung.marlies": [
+      {"de": "einen guten Abend wünscht Marlies", "en": "Marlies wishes you a good evening", "klang": "szene_summt", "laut": 0.45, "halt": 1500}
+    ],
+    "vorstellung.enzo": [
+      {"de": "war Enzo schon da", "en": "Enzo has already been", "klang": "szene_lampenreihe", "laut": 0.4, "halt": 1500},
+      {"de": "ein Gewitter kommt", "en": "a thunderstorm is coming", "klang": "donner", "laut": 0.35, "halt": 1700}
+    ],
+    "vorstellung.poldi": [
+      {"de": "wirklich geklopft hat", "en": "whether somebody really knocked", "klang": "klopfen", "laut": 0.8, "halt": 1200}
+    ],
+    "vorstellung.hedda": [
+      {"de": "und sortiert ihn nach Wochentagen", "en": "sorts it by days of the week", "klang": "szene_regen", "laut": 0.5, "halt": 1500}
+    ],
+    "runde.3.start": [
+      {"de": "Ruhe bitte wir drehen", "en": "Quiet please we're rolling", "klang": "szene_rotlicht", "laut": 0.6, "halt": 900}
+    ],
+    "anklage.start": [
+      {"de": "und das Rotlicht wartet", "en": "the red light is waiting", "klang": "szene_rotlicht", "laut": 0.5, "halt": 900}
     ]
   },
   "abendfrieden": {
@@ -241,6 +626,72 @@
     "rueckblende.ruediger": [
       {"de": "das Messgerät einen Zacken", "en": "sound meter draws a spike", "klang": "szene_poltern", "laut": 0.6, "halt": 1000},
       {"de": "unter die Decke der Hängematte", "en": "under the blanket in the hammock", "klang": "donner", "laut": 0.6, "halt": 1400}
+    ],
+    "vorgeschichte.anlage": [
+      {"de": "fährt oben ein Zug vorbei", "en": "a train goes by up above", "klang": "fern_gueterzug", "laut": 1, "halt": 2600}
+    ],
+    "vorgeschichte.ordnung": [
+      {"de": "wie laut ein Rasenmäher", "en": "how loud a lawnmower", "klang": "szene_rasenmaeher", "laut": 0.45, "halt": 2400},
+      {"de": "Pfeifen vor dem Frühstück", "en": "about whistling before breakfast", "klang": "szene_walterpfeift", "laut": 0.5, "halt": 1500},
+      {"de": "als Untersetzer", "en": "uses the booklet as a coaster", "klang": "hand_becher", "laut": 0.6, "halt": 800}
+    ],
+    "vorgeschichte.halm": [
+      {"de": "ihren Regenschirm", "en": "other people open an umbrella", "klang": "szene_zollstock", "laut": 0.7, "halt": 1200},
+      {"de": "eine Pfütze ausgemessen", "en": "once measured a puddle", "klang": "hand_platsch", "laut": 0.5, "halt": 900}
+    ],
+    "vorgeschichte.nachbarn": [
+      {"de": "jedem eine Leiter", "en": "Jutta lends everyone a ladder", "klang": "ding_leiter", "laut": 0.6, "halt": 900},
+      {"de": "notfalls mit der Gießkanne", "en": "with the watering can if need be", "klang": "szene_eineimer", "laut": 0.4, "halt": 1200},
+      {"de": "Töpfe Suppe vor dem Tor", "en": "soup outside their gate the next morning", "klang": "szene_gartentor", "laut": 0.6, "halt": 1300}
+    ],
+    "vorgeschichte.stille": [
+      {"de": "kein Löffel im Glas", "en": "no spoon in a glass", "klang": "szene_loeffelglas", "laut": 0.4, "halt": 900},
+      {"de": "genau dann Schluckauf", "en": "hiccups at exactly that moment every time", "klang": "szene_elfhickser", "laut": 0.5, "halt": 1300}
+    ],
+    "vorgeschichte.zucchini": [
+      {"de": "knistert beim Gehen", "en": "crackles when you walk on it", "klang": "schritt_gras", "laut": 0.8, "halt": 900},
+      {"de": "nachts heimlich zurück", "en": "secretly took them back at night", "klang": "szene_aufstruempfen", "laut": 0.6, "halt": 1300},
+      {"de": "kocht sie brät sie", "en": "boils them fries them", "klang": "szene_pfannezischt", "laut": 0.6, "halt": 1300}
+    ],
+    "vorgeschichte.heute": [
+      {"de": "die Lampions und jemand", "en": "hanging since the morning", "klang": "szene_lampions", "laut": 0.5, "halt": 1200},
+      {"de": "sitzt schon an der Kasse", "en": "sitting at the cash box", "klang": "szene_registrierkasse", "laut": 0.5, "halt": 1300},
+      {"de": "eine dunkle Wolke", "en": "there is a dark cloud", "klang": "donner", "laut": 0.3, "halt": 1800},
+      {"de": "Das Tor steht noch offen", "en": "The gate is still open", "klang": "szene_gartentor", "laut": 0.6, "halt": 1100}
+    ],
+    "vorstellung.gisela": [
+      {"de": "nach Unkraut in den eigenen Beeten", "en": "check your own beds for weeds at once", "klang": "szene_schere", "laut": 0.5, "halt": 1000}
+    ],
+    "vorstellung.jutta": [
+      {"de": "drei Nächte lang zwei Cent", "en": "three nights looking for two cents", "klang": "szene_zweicent", "laut": 0.7, "halt": 1400}
+    ],
+    "vorstellung.ruediger": [
+      {"de": "und einen Klappstuhl mitbringen", "en": "some time and a folding chair", "klang": "szene_klappstuhl", "laut": 0.6, "halt": 1100}
+    ],
+    "vorstellung.hannes": [
+      {"de": "nur etwas näher", "en": "he just moves the bowl a little closer", "klang": "szene_kiesteller", "laut": 0.5, "halt": 900}
+    ],
+    "vorstellung.hilde": [
+      {"de": "genau eine Stunde", "en": "sleeps for exactly one hour", "klang": "szene_schnarchen", "laut": 0.45, "halt": 1800},
+      {"de": "eines mit Lakritz", "en": "but a liquorice one", "klang": "eigen_bonbon", "laut": 0.7, "halt": 900}
+    ],
+    "vorstellung.tarek": [
+      {"de": "auf der Geige vor", "en": "plays his violin to his colonies", "klang": "szene_geigewarm", "laut": 0.6, "halt": 2000}
+    ],
+    "vorstellung.walter": [
+      {"de": "den passenden Hund", "en": "the dog that goes with it", "klang": "szene_bellen", "laut": 0.45, "halt": 1300}
+    ],
+    "vorstellung.swantje": [
+      {"de": "Swantje schreibt mit", "en": "Swantje is taking notes", "klang": "stift", "laut": 0.6, "halt": 900}
+    ],
+    "runde.1.start": [
+      {"de": "und die Lampions schaukeln", "en": "the paper lanterns are swaying", "klang": "szene_regen", "laut": 0.6, "halt": 1700}
+    ],
+    "runde.2.start": [
+      {"de": "Trennt das Unkraut vom Gemüse", "en": "Separate the weeds from the vegetables", "klang": "szene_schere", "laut": 0.45, "halt": 900}
+    ],
+    "anklage.start": [
+      {"de": "denn es tropft", "en": "because it is dripping", "klang": "szene_dachrinnen", "laut": 0.5, "halt": 1400}
     ]
   },
   "siegel": {
@@ -280,6 +731,99 @@
     ],
     "vorstellung.konrad": [
       {"de": "klopft er zweimal dagegen", "en": "he knocks on it twice", "klang": "klopfen", "laut": 0.8, "halt": 900}
+    ],
+    "vorgeschichte.tal": [
+      {"de": "und kippt sie einmal um", "en": "Take off your shoes and tip them out", "klang": "szene_sand", "laut": 0.7, "halt": 1300},
+      {"de": "das andere Pläne hat", "en": "a camel that has other plans", "klang": "fern_kamel", "laut": 1, "halt": 1700},
+      {"de": "Mehr Fliegen leider auch nicht", "en": "there are more flies as well", "klang": "szene_wespe", "laut": 0.4, "halt": 900}
+    ],
+    "vorgeschichte.suche": [
+      {"de": "kommen Leute hierher und graben", "en": "people have been coming here to dig", "klang": "szene_schaufel", "laut": 0.6, "halt": 1300},
+      {"de": "kocht Idris erst einmal Tee", "en": "Idris makes some tea first", "klang": "szene_einschenken", "laut": 0.6, "halt": 1500}
+    ],
+    "vorgeschichte.morgenroth": [
+      {"de": "wenn ihm eine herunterfällt", "en": "when he drops one", "klang": "szene_scherbe", "laut": 0.7, "halt": 1100},
+      {"de": "Dann kam noch eine", "en": "Then came another", "klang": "felsklopf", "laut": 0.6, "halt": 900},
+      {"de": "Unten war eine Wand", "en": "At the bottom there was a wall", "klang": "felsklopf", "laut": 0.8, "halt": 1100}
+    ],
+    "vorgeschichte.lager": [
+      {"de": "kam auf zwei Kamelen", "en": "The sofa came on two camels", "klang": "fern_kamel", "laut": 1, "halt": 1700},
+      {"de": "Linsen Datteln und gute Ratschläge", "en": "lentils dates and good advice", "klang": "tisch_besteck", "laut": 0.45, "halt": 1000},
+      {"de": "wenn der Wind dreht", "en": "when the wind changes", "klang": "szene_plane", "laut": 0.6, "halt": 1500}
+    ],
+    "vorgeschichte.tag": [
+      {"de": "Zuerst wird gesiebt", "en": "First comes the sieving", "klang": "szene_sieb", "laut": 0.7, "halt": 1600},
+      {"de": "schraubt Konrad etwas auseinander", "en": "Konrad takes something apart", "klang": "szene_schraubt", "laut": 0.6, "halt": 1300},
+      {"de": "vor seinem Zelt weg", "en": "away from outside his tent", "klang": "szene_fegt", "laut": 0.5, "halt": 1400}
+    ],
+    "vorgeschichte.welt": [
+      {"de": "auf einmal kam Post", "en": "all of a sudden there was post", "klang": "szene_leerung", "laut": 0.6, "halt": 1500},
+      {"de": "Clara die netten", "en": "Clara the nice ones", "klang": "stift", "laut": 0.5, "halt": 900},
+      {"de": "viel Wind um sehr wenig", "en": "a lot of wind about very little", "klang": "szene_wind", "laut": 0.6, "halt": 1700}
+    ],
+    "vorgeschichte.heute": [
+      {"de": "die Wand aufgehen", "en": "the wall is to be opened", "klang": "felsdrueben", "laut": 0.6, "halt": 1000},
+      {"de": "der Himmel ein wenig gelb", "en": "the sky is a little yellow", "klang": "szene_wind", "laut": 0.5, "halt": 1500},
+      {"de": "einen Schluck Minztee", "en": "a sip of mint tea", "klang": "szene_teeglaeser", "laut": 0.5, "halt": 1100}
+    ],
+    "vorstellung.start": [
+      {"de": "lässt den Sand herausrieseln", "en": "let the sand trickle out", "klang": "szene_sand", "laut": 0.6, "halt": 1200}
+    ],
+    "vorstellung.clara": [
+      {"de": "meistens ein Stift", "en": "a pencil between her teeth", "klang": "szene_bleistift", "laut": 0.6, "halt": 1300}
+    ],
+    "vorstellung.idris": [
+      {"de": "der Tee ist gleich fertig", "en": "the tea will be ready in a moment", "klang": "szene_einschenken", "laut": 0.5, "halt": 1400}
+    ],
+    "vorstellung.adelheid": [
+      {"de": "kennt drei Geschwindigkeiten", "en": "Her fan has three speeds", "klang": "szene_faecher", "laut": 0.7, "halt": 1300},
+      {"de": "Das war sicher der Wind", "en": "It must have been the wind", "klang": "szene_wind", "laut": 0.4, "halt": 1300}
+    ],
+    "vorstellung.nadia": [
+      {"de": "hängt ihr Stempel", "en": "Her rubber stamp hangs on a chain", "klang": "stempel", "laut": 0.7, "halt": 900}
+    ],
+    "vorstellung.pip": [
+      {"de": "Vorsicht Zeltschnur", "en": "Mind the tent rope", "klang": "szene_poltern", "laut": 0.6, "halt": 1300},
+      {"de": "alles Zerbrechliche wegstellen", "en": "put away anything breakable first", "klang": "szene_klirren", "laut": 0.35, "halt": 1000}
+    ],
+    "vorstellung.yusuf": [
+      {"de": "Hört ihr das leise Tippen", "en": "hear that soft tapping", "klang": "regung_fuss", "laut": 0.9, "halt": 1200},
+      {"de": "In zehn Wörtern kann er alles sagen", "en": "He can say everything in ten words", "klang": "szene_funk", "laut": 0.45, "halt": 1400}
+    ],
+    "vorstellung.harriet": [
+      {"de": "schneller als andere mit zehn", "en": "than others do with ten", "klang": "szene_schreibmaschine", "laut": 0.6, "halt": 1700}
+    ],
+    "vorstellung.detektiv.m": [
+      {"de": "die noch quietschen", "en": "boots that still squeak", "klang": "szene_zweimalquietsch", "laut": 0.6, "halt": 1000},
+      {"de": "sehr viel Kies", "en": "a great deal of gravel as well", "klang": "szene_sieb", "laut": 0.5, "halt": 1200}
+    ],
+    "vorstellung.detektiv.w": [
+      {"de": "die noch quietschen", "en": "boots that still squeak", "klang": "szene_zweimalquietsch", "laut": 0.6, "halt": 1000},
+      {"de": "sehr viel Kies", "en": "a great deal of gravel as well", "klang": "szene_sieb", "laut": 0.5, "halt": 1200}
+    ],
+    "intro.lacher.lacher_schluessel.besetzt": [
+      {"de": "seinen Tee damit um", "en": "stirring his tea with it", "klang": "szene_loeffelglas", "laut": 0.6, "halt": 1100}
+    ],
+    "intro.lacher.lacher_schluessel.npc": [
+      {"de": "seinen Tee damit um", "en": "stirring his tea with it", "klang": "szene_loeffelglas", "laut": 0.6, "halt": 1100}
+    ],
+    "intro.lacher.lacher_hut.besetzt": [
+      {"de": "mitsamt der Schleife", "en": "ribbon and all", "klang": "szene_knabbert", "laut": 0.6, "halt": 1100}
+    ],
+    "intro.lacher.lacher_hut.npc": [
+      {"de": "der Geldgeberin mit Schleife", "en": "ribbon and all", "klang": "szene_knabbert", "laut": 0.6, "halt": 1100}
+    ],
+    "runde.1.start": [
+      {"de": "rieselt von den Zeltdächern", "en": "trickling from the tent roofs", "klang": "szene_sand", "laut": 0.5, "halt": 1300}
+    ],
+    "runde.2.start": [
+      {"de": "Siebt gründlich", "en": "Sieve thoroughly", "klang": "szene_sieb", "laut": 0.6, "halt": 1300}
+    ],
+    "runde.3.start": [
+      {"de": "so dunkel wie im Grab", "en": "as dark here as in the tomb", "klang": "lampen_aus", "laut": 0.5, "halt": 1100}
+    ],
+    "anklage.start": [
+      {"de": "Sogar die Kamele sind still", "en": "Even the camels are silent", "klang": "szene_wind", "laut": 0.4, "halt": 1500}
     ]
   },
   "tagesfall": {
@@ -366,6 +910,223 @@
     ],
     "wuerfel": [
       {"de": "spielen um den letzten Keks", "en": "are playing for the last biscuit", "klang": "wuerfel", "laut": 0.9, "halt": 900}
+    ]
+  },
+  "maskenball": {
+    "intro.start": [
+      {"de": "und alle klatschen", "en": "he bows and everybody claps", "klang": "szene_beifall", "laut": 0.6, "halt": 1900}
+    ],
+    "intro.lacher.lacher_puder.besetzt": [
+      {"de": "eine davon sitzt auf ihm", "en": "one of them is sitting on him", "klang": "szene_tauben", "laut": 0.5, "halt": 0}
+    ],
+    "intro.lacher.lacher_puder.npc": [
+      {"de": "eine davon sitzt auf ihm", "en": "one of them is sitting on him", "klang": "szene_tauben", "laut": 0.5, "halt": 0}
+    ],
+    "intro.lacher.lacher_ansage.besetzt": [
+      {"de": "feierlich die Herzogin von Parma", "en": "solemnly announced the Duchess of Parma", "klang": "szene_stabdrei", "laut": 0.6, "halt": 1100}
+    ],
+    "intro.lacher.lacher_ansage.npc": [
+      {"de": "feierlich die Herzogin von Parma", "en": "solemnly announced the Duchess of Parma", "klang": "szene_stabdrei", "laut": 0.6, "halt": 1100}
+    ],
+    "runde.1.start": [
+      {"de": "Die Spieluhr schweigt", "en": "The musical clock is silent", "klang": "szene_walzeaus", "laut": 0.5, "halt": 1700}
+    ],
+    "runde.2.start": [
+      {"de": "auf die vierte umgezogen", "en": "moved up to the fourth", "klang": "fern_pfau", "laut": 1, "halt": 1500}
+    ],
+    "runde.3.start": [
+      {"de": "länger als die Leute", "en": "longer than the people", "klang": "szene_gluckst", "laut": 0.5, "halt": 1300}
+    ],
+    "anklage.start": [
+      {"de": "läutet die große Glocke", "en": "the great bell rings", "klang": "turmglocke", "laut": 0.4, "halt": 1800},
+      {"de": "als wüsste er es schon", "en": "as if it already knew", "klang": "szene_gluckst", "laut": 0.6, "halt": 0}
+    ],
+    "vorgeschichte.stadt": [
+      {"de": "nimmt ein Boot", "en": "visit their aunt takes a boat", "klang": "szene_ruder", "laut": 0.5, "halt": 1700},
+      {"de": "die Möwen sind sehr laut", "en": "the gulls are very loud", "klang": "szene_moewe", "laut": 0.5, "halt": 1400}
+    ],
+    "vorgeschichte.palazzo": [
+      {"de": "Bisher hat ihm niemand widersprochen", "en": "So far nobody has disagreed", "klang": "fern_pfau", "laut": 1, "halt": 1600}
+    ],
+    "vorgeschichte.leone": [
+      {"de": "Manchmal auch bei der Tür", "en": "Sometimes he thanks the door as well", "klang": "szene_quietschen", "laut": 0.5, "halt": 1300}
+    ],
+    "vorgeschichte.leute": [
+      {"de": "bis zur übernächsten Brücke", "en": "hear his voice two bridges away", "klang": "szene_stabdrei", "laut": 0.6, "halt": 1200},
+      {"de": "und singt dazu", "en": "and sings along the way", "klang": "fern_gondel", "laut": 1, "halt": 1900}
+    ],
+    "vorgeschichte.karneval": [
+      {"de": "Guten Abend Maske", "en": "Good evening mask", "klang": "szene_faecher", "laut": 0.5, "halt": 1000}
+    ],
+    "vorgeschichte.brauch": [
+      {"de": "so groß wie ein Schrank", "en": "as big as a wardrobe", "klang": "szene_walzespielt", "laut": 0.5, "halt": 2300}
+    ],
+    "vorgeschichte.heute": [
+      {"de": "brutzeln Krapfen", "en": "Doughnuts are sizzling on the stove", "klang": "szene_pfannezischt", "laut": 0.6, "halt": 1400},
+      {"de": "die erste Stufe verschwunden", "en": "the first step has already disappeared", "klang": "szene_gluckst", "laut": 0.6, "halt": 1300},
+      {"de": "hat den Stab geputzt", "en": "has polished his staff", "klang": "szene_stabdrei", "laut": 0.5, "halt": 1100}
+    ],
+    "vorstellung.tazio": [
+      {"de": "leise mit immer bis drei", "en": "always up to three", "klang": "szene_tanzschritt", "laut": 0.6, "halt": 1200}
+    ],
+    "vorstellung.fiammetta": [
+      {"de": "sie nimmt nur Maß", "en": "she is only taking measurements", "klang": "boule_mass", "laut": 0.5, "halt": 900}
+    ],
+    "vorstellung.nico": [
+      {"de": "immer dieselbe Zeile", "en": "always the same line", "klang": "fern_gondel", "laut": 1, "halt": 1900}
+    ],
+    "vorstellung.ginevra": [
+      {"de": "mit sehr schnellen Schritten", "en": "with very quick steps", "klang": "gang_absatz", "laut": 0.6, "halt": 900},
+      {"de": "Nur aus Interesse", "en": "Purely out of interest", "klang": "feder", "laut": 0.7, "halt": 0}
+    ],
+    "vorstellung.bettina": [
+      {"de": "dann noch ein Tablett", "en": "then another tray", "klang": "szene_tabletts", "laut": 0.5, "halt": 1000},
+      {"de": "sogar der Pfau einmal genickt hat", "en": "even the peacock once nodded", "klang": "fern_pfau", "laut": 1, "halt": 0}
+    ],
+    "vorstellung.oreste": [
+      {"de": "klopft einem auf den Rücken", "en": "pats you on the back", "klang": "hand_teig", "laut": 0.6, "halt": 900},
+      {"de": "Schadet nie", "en": "They never do any harm", "klang": "szene_knaecke", "laut": 0.6, "halt": 0}
+    ],
+    "vorstellung.eusebio": [
+      {"de": "Klopf klopf klopf", "en": "Knock knock knock", "klang": "szene_stabdrei", "laut": 0.7, "halt": 1300}
+    ],
+    "vorstellung.aurora": [
+      {"de": "wartet kurz auf Beifall", "en": "waits briefly for applause", "klang": "szene_beifall", "laut": 0.4, "halt": 1700},
+      {"de": "ist aus Straußenfedern", "en": "made of ostrich feathers", "klang": "szene_faecher", "laut": 0.5, "halt": 1000}
+    ]
+  },
+  "zartbitter": {
+    "vorgeschichte.staedtchen": [
+      {"de": "atmet einmal tief ein", "en": "take one deep breath", "klang": "szene_luftraus", "laut": 0.5, "halt": 900},
+      {"de": "für sie etwas leiser", "en": "softly for them", "klang": "fern_pfiff", "laut": 0.7, "halt": 1300},
+      {"de": "ihn wegzuräumen", "en": "to clear it away", "klang": "szene_schneebrett", "laut": 0.5, "halt": 1500}
+    ],
+    "vorgeschichte.fabrik": [
+      {"de": "von einem Zimmer ins nächste", "en": "from one room to the next", "klang": "szene_keksfaehrt", "laut": 0.6, "halt": 1500},
+      {"de": "Manchmal bleibt es stehen", "en": "Sometimes it stops", "klang": "szene_maschineaus", "laut": 0.55, "halt": 1500},
+      {"de": "leuchten nachts alle Fenster", "en": "all the windows glow at night", "klang": "szene_lampenreihe", "laut": 0.5, "halt": 1400}
+    ],
+    "vorgeschichte.ferdinand": [
+      {"de": "eine Leiter vor den Laden", "en": "a ladder in front of the shop", "klang": "ding_leiter", "laut": 0.6, "halt": 900},
+      {"de": "zuerst eine Kostprobe und dann eine Antwort", "en": "you first get a sample and then an answer", "klang": "szene_dreibissen", "laut": 0.55, "halt": 1300}
+    ],
+    "vorgeschichte.leute": [
+      {"de": "Marmor warm", "en": "marble gets warm under them", "klang": "szene_spachtelwalzer", "laut": 0.5, "halt": 2400},
+      {"de": "um alles was zischt", "en": "looks after everything that hisses", "klang": "hand_zisch", "laut": 0.5, "halt": 500},
+      {"de": "was zischt klopft", "en": "that hisses knocks", "klang": "szene_heizrohr", "laut": 0.5, "halt": 900},
+      {"de": "klopft oder tropft", "en": "knocks or drips", "klang": "szene_tropfen", "laut": 0.6, "halt": 900},
+      {"de": "wenn man den Mund voll hat", "en": "with your mouth full", "klang": "szene_knabbert", "laut": 0.5, "halt": 900}
+    ],
+    "vorgeschichte.tag": [
+      {"de": "wärmt Kaspar die Leitungen", "en": "Kaspar warms the pipes", "klang": "szene_rohratmet", "laut": 0.6, "halt": 1300},
+      {"de": "setzt sich in Bewegung", "en": "the belt starts to move", "klang": "szene_aggregat", "laut": 0.5, "halt": 1400},
+      {"de": "zum ersten Mal etwas herunter", "en": "something falls off it for the first time", "klang": "szene_tablettfaellt", "laut": 0.5, "halt": 1500},
+      {"de": "wenn abends das Licht ausgeht", "en": "the lights go out in the evening", "klang": "lampen_aus", "laut": 0.5, "halt": 900}
+    ],
+    "vorgeschichte.preis": [
+      {"de": "in der Zeitung ein Preisausschreiben", "en": "a prize competition in the newspaper", "klang": "eigen_zeitung", "laut": 0.7, "halt": 900},
+      {"de": "Danach musste sie sich hinlegen", "en": "Afterwards she had to lie down", "klang": "szene_bettsinkt", "laut": 0.45, "halt": 1500},
+      {"de": "drei Tage lang seine Töpfe", "en": "polished his pots for three days", "klang": "szene_tellerquietscht", "laut": 0.45, "halt": 1100},
+      {"de": "warteten alle auf die Post", "en": "everyone waited for the post", "klang": "szene_briefschlitz", "laut": 0.7, "halt": 1300}
+    ],
+    "vorgeschichte.heute": [
+      {"de": "sondern etwas viel Besseres", "en": "but something much better", "klang": "szene_kesselpling", "laut": 0.45, "halt": 900},
+      {"de": "schon ein Gedicht", "en": "practising a poem", "klang": "eigen_raeusper", "laut": 0.6, "halt": 900},
+      {"de": "wischt euch die Finger ab", "en": "wipe your fingers", "klang": "hand_tuch", "laut": 0.6, "halt": 900},
+      {"de": "Dann hinein", "en": "Then in you go", "klang": "tuer_tor", "laut": 0.5, "halt": 900}
+    ],
+    "vorstellung.valentin": [
+      {"de": "summt er einen Walzer", "en": "he hums a waltz", "klang": "szene_spachtelwalzer", "laut": 0.7, "halt": 2600}
+    ],
+    "vorstellung.rosalie": [
+      {"de": "noch einen Pinsel in der Hand", "en": "has a brush in her hand", "klang": "hand_pinsel", "laut": 0.6, "halt": 900},
+      {"de": "wenn es jemand aufgegessen hat", "en": "when somebody has eaten it", "klang": "szene_knabbert", "laut": 0.45, "halt": 900}
+    ],
+    "vorstellung.kaspar": [
+      {"de": "dann klopft Kaspar zurück", "en": "Kaspar knocks back", "klang": "szene_heizrohr", "laut": 0.7, "halt": 1600}
+    ],
+    "vorstellung.eugenie": [
+      {"de": "hat sie immer dabei", "en": "she always has her ruler with her", "klang": "szene_linealtwang", "laut": 0.5, "halt": 1100},
+      {"de": "und welche davon knarrt", "en": "which of them creaks", "klang": "fern_knarz", "laut": 1, "halt": 1100}
+    ],
+    "vorstellung.finchen": [
+      {"de": "wenn sie anstößt", "en": "when she bumps into them", "klang": "scheppern", "laut": 0.4, "halt": 900},
+      {"de": "sehr viel Durst", "en": "a very great thirst", "klang": "hand_becher", "laut": 0.5, "halt": 900}
+    ],
+    "vorstellung.florentin": [
+      {"de": "mehr Bilder als in einem Album", "en": "more pictures stuck on his bag than in an album", "klang": "szene_musterkoffer", "laut": 0.6, "halt": 1300}
+    ],
+    "vorstellung.balduin": [
+      {"de": "Hört ihr es klimpern", "en": "hear that jingling", "klang": "eigen_schluessel", "laut": 0.9, "halt": 1200},
+      {"de": "Dafür singt er", "en": "He sings instead", "klang": "szene_kuechenlied", "laut": 0.5, "halt": 2600}
+    ],
+    "vorstellung.philippa": [
+      {"de": "sagt sie Nun ja", "en": "she says Well yes", "klang": "ding_tasse", "laut": 0.35, "halt": 700}
+    ],
+    "vorstellung.detektiv.m": [
+      {"de": "außer zu kauen", "en": "apart from chewing", "klang": "szene_knabbert", "laut": 0.45, "halt": 900}
+    ],
+    "vorstellung.detektiv.w": [
+      {"de": "außer zu kauen", "en": "apart from chewing", "klang": "szene_knabbert", "laut": 0.45, "halt": 900}
+    ],
+    "intro.start": [
+      {"de": "das Ventil auf", "en": "on the old boiler flies open", "klang": "szene_ventilknall", "laut": 0.9, "halt": 1500},
+      {"de": "bleibt wo er ist", "en": "everyone stays where they are", "klang": "szene_nebelpfeife", "laut": 0.5, "halt": 2200}
+    ],
+    "intro.boden": [
+      {"de": "öffnet die Tür zum Gießsaal", "en": "the door to the moulding hall", "klang": "tuer_quietsch", "laut": 0.6, "halt": 1100}
+    ],
+    "intro.lacher.lacher_puder.besetzt": [
+      {"de": "in den Puderzucker", "en": "sneezed into the icing sugar", "klang": "szene_niesen", "laut": 0.6, "halt": 1200}
+    ],
+    "intro.lacher.lacher_puder.npc": [
+      {"de": "in den Puderzucker", "en": "sneezed into the icing sugar", "klang": "szene_niesen", "laut": 0.6, "halt": 1200}
+    ],
+    "intro.lacher.lacher_bart.besetzt": [
+      {"de": "Alle klatschten", "en": "Everyone clapped", "klang": "szene_beifall", "laut": 0.5, "halt": 1400}
+    ],
+    "intro.lacher.lacher_bart.npc": [
+      {"de": "Alle klatschten", "en": "Everyone clapped", "klang": "szene_beifall", "laut": 0.5, "halt": 1400}
+    ],
+    "intro.auftrag.m": [
+      {"de": "das Telefon beim Pförtner", "en": "the telephone rings in the gatehouse", "klang": "telefon", "laut": 0.7, "halt": 1500}
+    ],
+    "intro.auftrag.w": [
+      {"de": "das Telefon beim Pförtner", "en": "the telephone rings in the gatehouse", "klang": "telefon", "laut": 0.7, "halt": 1500}
+    ],
+    "runde.1.start": [
+      {"de": "noch die Tropfen herunter", "en": "the drops are still running down the windows", "klang": "szene_tropfen", "laut": 0.5, "halt": 1100},
+      {"de": "klingelt kratzt und pfeift an jeder Ecke", "en": "rings scrapes and whistles in every corner", "klang": "szene_dreirohre", "laut": 0.6, "halt": 1500}
+    ],
+    "runde.2.start": [
+      {"de": "Beißt vorsichtig hinein", "en": "Bite into it carefully", "klang": "szene_tafelbricht", "laut": 0.6, "halt": 900}
+    ],
+    "runde.3.start": [
+      {"de": "nur noch aus Hut besteht", "en": "nothing left of the snowman but his hat", "klang": "szene_schneebrett", "laut": 0.45, "halt": 1500}
+    ],
+    "anklage.start": [
+      {"de": "der Schokoladenbrunnen plätschert noch", "en": "the chocolate fountain is still splashing", "klang": "szene_tropfenpause", "laut": 0.5, "halt": 1500}
+    ],
+    "rueckblende.eugenie": [
+      {"de": "Um halb zehn kommt der Nebel", "en": "At half past nine the fog comes", "klang": "szene_ventilknall", "laut": 0.6, "halt": 1200},
+      {"de": "ein einziges Mal", "en": "just once", "klang": "szene_tischglocke", "laut": 0.4, "halt": 1100},
+      {"de": "und tippt zehn Summen", "en": "typing ten sums", "klang": "szene_schreibmaschine", "laut": 0.5, "halt": 1700}
+    ],
+    "rueckblende.kaspar": [
+      {"de": "Um halb zehn kommt der Nebel", "en": "At half past nine the fog comes", "klang": "szene_ventilknall", "laut": 0.6, "halt": 1200},
+      {"de": "am großen Rad", "en": "turns the big wheel for two minutes", "klang": "hand_rad", "laut": 0.7, "halt": 1100},
+      {"de": "ein einziges Mal", "en": "just once", "klang": "szene_tischglocke", "laut": 0.4, "halt": 1100},
+      {"de": "springt ab und rollt davon", "en": "flies off and rolls away", "klang": "szene_muenzerollt", "laut": 0.5, "halt": 1200}
+    ],
+    "rueckblende.rosalie": [
+      {"de": "Um halb zehn kommt der Nebel", "en": "At half past nine the fog comes", "klang": "szene_ventilknall", "laut": 0.6, "halt": 1200},
+      {"de": "in das Sprachrohr", "en": "into the speaking tube", "klang": "szene_sprachrohr", "laut": 0.5, "halt": 1200},
+      {"de": "ein einziges Mal", "en": "just once", "klang": "szene_tischglocke", "laut": 0.4, "halt": 1100}
+    ],
+    "rueckblende.valentin": [
+      {"de": "Um halb zehn kommt der Nebel", "en": "At half past nine the fog comes", "klang": "szene_ventilknall", "laut": 0.6, "halt": 1200},
+      {"de": "ein einziges Mal", "en": "just once", "klang": "szene_tischglocke", "laut": 0.4, "halt": 1100},
+      {"de": "dabei brach eine Ecke ab", "en": "a corner broke off", "klang": "szene_tafelbricht", "laut": 0.4, "halt": 800}
     ]
   }
 }
