@@ -24625,4 +24625,16 @@ class LDe extends L {
   @override
   String get vog_tag_text =>
       'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.';
+
+  @override
+  String get ankunft_g2_nageln => 'Schild annageln';
+
+  @override
+  String get ankunft_g2_zeichnen => 'Kerzenständer zeichnen';
+
+  @override
+  String get ankunft_g2_geben => 'Überreichen';
+
+  @override
+  String get ankunft_g2_tasche => 'In die Tasche greifen';
 }

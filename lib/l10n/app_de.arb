@@ -15986,5 +15986,9 @@
   "ankunft_af_still": "Stillhalten",
   "ankunft_af_schild": "Abendfrieden",
   "ankunft_af_betrag": "9,90",
-  "vog_tag_text": "Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett."
+  "vog_tag_text": "Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.",
+  "ankunft_g2_nageln": "Schild annageln",
+  "ankunft_g2_zeichnen": "Kerzenständer zeichnen",
+  "ankunft_g2_geben": "Überreichen",
+  "ankunft_g2_tasche": "In die Tasche greifen"
 }

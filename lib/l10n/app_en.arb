@@ -8410,5 +8410,9 @@
   "ankunft_af_still": "Hold still",
   "ankunft_af_schild": "Evenrest Gardens",
   "ankunft_af_betrag": "9.90",
-  "vog_tag_text": "A flight across Europe. Today everyone gets the same board."
+  "vog_tag_text": "A flight across Europe. Today everyone gets the same board.",
+  "ankunft_g2_nageln": "Nail up the sign",
+  "ankunft_g2_zeichnen": "Draw a candlestick",
+  "ankunft_g2_geben": "Hand it over",
+  "ankunft_g2_tasche": "Reach into your pocket"
 }

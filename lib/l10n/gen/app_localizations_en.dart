@@ -24552,4 +24552,16 @@ class LEn extends L {
   @override
   String get vog_tag_text =>
       'A flight across Europe. Today everyone gets the same board.';
+
+  @override
+  String get ankunft_g2_nageln => 'Nail up the sign';
+
+  @override
+  String get ankunft_g2_zeichnen => 'Draw a candlestick';
+
+  @override
+  String get ankunft_g2_geben => 'Hand it over';
+
+  @override
+  String get ankunft_g2_tasche => 'Reach into your pocket';
 }

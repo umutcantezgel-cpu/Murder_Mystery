@@ -39421,6 +39421,30 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.'**
   String get vog_tag_text;
+
+  /// No description provided for @ankunft_g2_nageln.
+  ///
+  /// In de, this message translates to:
+  /// **'Schild annageln'**
+  String get ankunft_g2_nageln;
+
+  /// No description provided for @ankunft_g2_zeichnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Kerzenständer zeichnen'**
+  String get ankunft_g2_zeichnen;
+
+  /// No description provided for @ankunft_g2_geben.
+  ///
+  /// In de, this message translates to:
+  /// **'Überreichen'**
+  String get ankunft_g2_geben;
+
+  /// No description provided for @ankunft_g2_tasche.
+  ///
+  /// In de, this message translates to:
+  /// **'In die Tasche greifen'**
+  String get ankunft_g2_tasche;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

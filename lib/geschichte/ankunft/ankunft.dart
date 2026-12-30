@@ -14,6 +14,7 @@ import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
 import 'abendfrieden.dart';
 import 'blue_palm.dart';
+import 'geschichte_02.dart';
 import 'gewoelbe.dart';
 import 'nachtexpress.dart';
 import 'ravensmoor.dart';
@@ -45,6 +46,7 @@ class Ankunft extends StatefulWidget {
     'gewoelbe_01': AnkunftGewoelbe.new,
     'sendeschluss_01': AnkunftSendeschluss.new,
     'abendfrieden_01': AnkunftAbendfrieden.new,
+    'geschichte_02': AnkunftVorzimmer.new,
   };
 
   /// Das Bild zu diesem Kapitel, wenn es eins gibt. Ohne Bewegung oder mit Bildschirmleser liest man den Vorspann wie sonst.
