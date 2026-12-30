@@ -13,6 +13,7 @@ import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' show BotGespraech;
 
+import 'erzaehl_hilfe.dart' show akteMitVorstellung;
 import 'hilfe.dart';
 
 const _akten = ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter', 'maskenball'];
@@ -71,6 +72,36 @@ void main() {
       }
     });
   }
+
+  test('Wer mit niemandem redet, antwortet auf ein Hallo; danach geht die Taste weiter zum Nächsten', () {
+    final d = akteMitVorstellung('siegel'), s = neueSitzung(daten: d, rollen: 7, pfad: d.kanon.pfade.first, solo: true);
+    spieleBis(s, PartyPhase.gespraeche, runde: 1);
+    final karte = UmhoerKarte(s, onHoeren: (_) => fail('Kein Gespräch'));
+    karte.bewegungReduziert = true;
+    String? frei;
+    while (frei == null && karte.gerade.isNotEmpty) {
+      final beschaeftigt = {for (final g in karte.gerade) ...[g.wer, ?g.partner]};
+      frei = d.steckbriefe!.je.keys.where((f) => !beschaeftigt.contains(f) && karte.figurenAnsicht().npcs.any((n) => n.id == d.npcKennung[f])).firstOrNull;
+      if (frei != null) break;
+      s.soloGespraechGelesen(karte.gerade.last.id);
+      karte.ordne();
+    }
+    expect(frei, isNotNull, reason: 'Irgendwann steht jemand allein da');
+    final npc = d.npcKennung[frei]!, ort = karte.figurenAnsicht().npcs.firstWhere((n) => n.id == npc);
+    karte.setzeDetektiv(ort.x + 0.8, ort.y);
+    karte.szenenSchritt(0.1);
+    karte.send(Interact(npc));
+    expect(karte.getuschelVon(npc), d.steckbriefe!.je[frei]!.satz);
+    expect(karte.npcAktion(npc), isNull, reason: 'Nicht zweimal hintereinander');
+    // Ein paar Sekunden später hat er ausgeredet, und die Taste gilt immer noch dem Nächsten.
+    for (var i = 0; i < 60; i++) {
+      karte.szenenSchritt(0.1);
+    }
+    expect(karte.getuschelVon(npc), isNull);
+    expect(karte.npcAktion(npc), isNull);
+    karte.dispose();
+    s.dispose();
+  });
 
   test('Fetzen bleiben in ihrem Satz und verraten nie den ganzen', () {
     final f = fetzen('„Marsh, beim Dinner war Julian nervös wie ein Rennpferd. Und du hast Lord Edmund den ganzen Abend beobachtet. Warum?“');

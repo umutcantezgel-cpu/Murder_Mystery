@@ -9766,5 +9766,6 @@
   "begruessen_stand": "You have met {begruesst} of {gesamt}",
   "begruessen_nacheinander": "Meet them one after another",
   "begruessen_selbst": "Rather greet them yourself",
-  "begruessen_freut_mich": "Pleased to meet you"
+  "begruessen_freut_mich": "Pleased to meet you",
+  "begruessen_zurueck": "Welcome! So glad everyone could come."
 }

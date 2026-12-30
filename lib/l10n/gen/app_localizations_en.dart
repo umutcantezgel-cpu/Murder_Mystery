@@ -29365,4 +29365,7 @@ class LEn extends L {
 
   @override
   String get begruessen_freut_mich => 'Pleased to meet you';
+
+  @override
+  String get begruessen_zurueck => 'Welcome! So glad everyone could come.';
 }

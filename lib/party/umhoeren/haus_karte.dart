@@ -77,6 +77,37 @@ abstract class HausKarte extends WeltSzene
     zeit += sekunden > 0.1 ? 0.1 : sekunden;
   }
 
+  // --- SzenenGetuschel: Ein Hallo im Vorbeigehen --------------------------------------------
+
+  /// Wer gerade seinen Lieblingssatz sagt, und wie lange noch.
+  ({String figur, double bis})? _sagt;
+
+  /// Sagt [figur] gerade etwas zum Detektiv?
+  @protected
+  bool sagtEtwas(String figur) => _sagt?.figur == figur && zeit < _sagt!.bis;
+
+  /// Der Lieblingssatz von [figur], wenn es einen gibt (der Gastgeber hat keinen).
+  @protected
+  String? satzVonGast(String figur) => sitzung.daten.steckbriefe?.je[figur]?.satz;
+
+  @protected
+  void gruesst(String figur, {double sekunden = 4}) {
+    _sagt = (figur: figur, bis: zeit + sekunden);
+    lasseLiegen();
+    zeigeWelt();
+  }
+
+  @override
+  @mustCallSuper
+  String? getuschelVon(String npcId) {
+    final id = kennung(npcId);
+    return !eingabeGesperrt && sagtEtwas(id) ? satzVonGast(id) : null;
+  }
+
+  /// Kennung im Fall zur Figur auf der Karte.
+  @protected
+  String kennung(String npcId) => daten.kanonKennung[npcId] ?? npcId;
+
   // --- Eingabe ---------------------------------------------------------------------------
 
   @override
@@ -98,10 +129,14 @@ abstract class HausKarte extends WeltSzene
   @protected
   void lasseLiegen({double noch = 0}) => _genug = (ort: standort, ab: zeit + noch);
 
-  bool get _liegtBrach => switch (_genug) {
-    (:final ort, :final ab) when zeit >= ab && (ort - standort).distance < 0.6 => true,
-    _ => jemandWichtigesNebenan,
+  /// Steht der Detektiv noch dort, wo er eben erst etwas getan hat?
+  @protected
+  bool get eben => switch (_genug) {
+    (:final ort, :final ab) => zeit >= ab && (ort - standort).distance < 0.6,
+    null => false,
   };
+
+  bool get _liegtBrach => eben || jemandWichtigesNebenan;
 
   @override
   ({String name, String aktion})? dingAktion(int x, int y) => _liegtBrach && !sitztAuf(x, y) ? null : super.dingAktion(x, y);

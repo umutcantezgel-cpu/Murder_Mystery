@@ -165,7 +165,7 @@ class UmhoerKarte extends HausKarte {
   );
 
   Getuschel? _bei(String npc) {
-    final id = daten.kanonKennung[npc] ?? npc;
+    final id = kennung(npc);
     return _gerade.where((g) => g.mit(id)).firstOrNull;
   }
 
@@ -197,7 +197,8 @@ class UmhoerKarte extends HausKarte {
 
   @override
   double? blickVon(String npcId) {
-    final g = _bei(npcId), id = daten.kanonKennung[npcId] ?? npcId;
+    final g = _bei(npcId), id = kennung(npcId);
+    if (g == null && sagtEtwas(id)) return (standort - _gaeste[id]!.ort).direction;
     if (g == null || !_angekommen(g) || g.partner == null) return null;
     final a = _gaeste[id]!.ort, b = _gaeste[id == g.wer ? g.partner : g.wer]!.ort;
     return (b - a).distance > 3 ? null : (b - a).direction;
@@ -206,9 +207,10 @@ class UmhoerKarte extends HausKarte {
   @override
   String? spieltGerade(String npcId) {
     final g = _bei(npcId);
+    if (g == null && sagtEtwas(kennung(npcId)) && !bewegungReduziert) return Taetigkeit.reden.name;
     if (g == null || !_angekommen(g) || g.partner == null || bewegungReduziert) return null;
     // Zwischendurch antwortet auch der andere.
-    final antwort = (zeit + fnv32(g.id) % 7) % 7 > 5.2, wer = (daten.kanonKennung[npcId] ?? npcId) == g.wer;
+    final antwort = (zeit + fnv32(g.id) % 7) % 7 > 5.2, wer = kennung(npcId) == g.wer;
     return (wer != antwort ? Taetigkeit.reden : Taetigkeit.zuhoeren).name;
   }
 
@@ -221,13 +223,14 @@ class UmhoerKarte extends HausKarte {
   @override
   String? getuschelVon(String npcId) {
     if (eingabeGesperrt) return null;
+    if (super.getuschelVon(npcId) case final satz?) return satz;
     // Stehen mehrere in der Nähe, versteht man nur die Nächsten.
     double weit(Getuschel g) => (_mitte(g) - standort).distance;
     Getuschel? g;
     for (final x in _gerade) {
       if (_angekommen(x) && weit(x) <= _hoerweite && (g == null || weit(x) < weit(g))) g = x;
     }
-    if (g == null || (daten.kanonKennung[npcId] ?? npcId) != g.wer) return null;
+    if (g == null || kennung(npcId) != g.wer) return null;
     final teile = _fetzen[g.id] ??= fetzen(g.gespraech.text), t = zeit + fnv32(g.id) % 5;
     if (teile.isEmpty || t % 3 > 2.4) return null;
     return teile[(t ~/ 3) % teile.length];
@@ -255,17 +258,25 @@ class UmhoerKarte extends HausKarte {
   @override
   bool get jemandWichtigesNebenan => _gerade.any((g) => g.pflicht && _angekommen(g) && (_mitte(g) - standort).distance < 2.8);
 
+  /// Wer gerade mit niemandem redet, antwortet auf ein Hallo.
+  bool _stehtHerum(String figur) => _gaeste[figur] != null && _gaeste[figur]!.weg.isEmpty && !sagtEtwas(figur) && satzVonGast(figur) != null;
+
   @override
   String? npcAktion(String npcId) {
-    final g = eingabeGesperrt ? null : _bei(npcId);
-    return g == null ? null : g.partner == null ? oberflaeche.gespraech_ansprechen : oberflaeche.umhoeren_zuhoeren;
+    if (eingabeGesperrt) return null;
+    if (_bei(npcId) case final g?) return g.partner == null ? oberflaeche.gespraech_ansprechen : oberflaeche.umhoeren_zuhoeren;
+    return _stehtHerum(kennung(npcId)) && !eben && !jemandWichtigesNebenan ? oberflaeche.begruessen_hallo : null;
   }
 
   @override
   void send(Command command) {
     if (eingabeGesperrt || command is! Interact) return;
     final g = _bei(command.target);
-    if (g == null) return;
+    if (g == null) {
+      final id = kennung(command.target);
+      if (_stehtHerum(id)) gruesst(id);
+      return;
+    }
     final hin = _mitte(g) - standort;
     if (hin.distance > 0.1) detektivBlick = hin.direction;
     onHoeren(g);

@@ -47431,6 +47431,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Freut mich'**
   String get begruessen_freut_mich;
+
+  /// No description provided for @begruessen_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Willkommen! Schön, dass alle da sind.'**
+  String get begruessen_zurueck;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

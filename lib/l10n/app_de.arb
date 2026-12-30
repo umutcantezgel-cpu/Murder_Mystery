@@ -18913,5 +18913,6 @@
   "begruessen_nacheinander": "Nacheinander vorstellen lassen",
   "begruessen_selbst": "Lieber selbst begrüßen",
   "begruessen_freut_mich": "Freut mich",
-  "@begruessen_stand": {"placeholders": {"begruesst": {"type": "int"}, "gesamt": {"type": "int"}}}
+  "@begruessen_stand": {"placeholders": {"begruesst": {"type": "int"}, "gesamt": {"type": "int"}}},
+  "begruessen_zurueck": "Willkommen! Schön, dass alle da sind."
 }

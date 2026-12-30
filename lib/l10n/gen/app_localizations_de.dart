@@ -29444,4 +29444,7 @@ class LDe extends L {
 
   @override
   String get begruessen_freut_mich => 'Freut mich';
+
+  @override
+  String get begruessen_zurueck => 'Willkommen! Schön, dass alle da sind.';
 }
