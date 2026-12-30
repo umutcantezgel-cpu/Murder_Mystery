@@ -28119,4 +28119,133 @@ class LDe extends L {
 
   @override
   String get ankunft_sg9_tragen => 'Weitertragen';
+
+  @override
+  String get ankunft_zb2_aufziehen => 'Das Tor aufziehen';
+
+  @override
+  String get ankunft_zb2_einrasten => 'Einrasten lassen';
+
+  @override
+  String get ankunft_zb2_nachsehen => 'Ihm nachsehen';
+
+  @override
+  String get ankunft_zb2_winken => 'Zurückwinken';
+
+  @override
+  String get ankunft_zb3_tassen => 'Tasse abstellen';
+
+  @override
+  String get ankunft_zb3_plaudern => 'Weiterplaudern';
+
+  @override
+  String get ankunft_zb3_licht => 'Ins Licht halten';
+
+  @override
+  String get ankunft_zb3_weitergehen => 'Zur nächsten Tür';
+
+  @override
+  String get ankunft_zb3_verzeihung => 'Verzeihung, Herr Igel.';
+
+  @override
+  String get ankunft_zb4_laeuten => 'Leise läuten';
+
+  @override
+  String get ankunft_zb4_ding => 'ding';
+
+  @override
+  String get ankunft_zb4_ansehen => 'Zurücksehen';
+
+  @override
+  String get ankunft_zb4_vorstellen => 'Sich das vorstellen';
+
+  @override
+  String get ankunft_zb4_ausstrecken => 'Die Hand ausstrecken';
+
+  @override
+  String get ankunft_zb5_runde => 'Die Runde anfangen';
+
+  @override
+  String get ankunft_zb5_hinaussehen => 'Hinaussehen';
+
+  @override
+  String get ankunft_zb5_anzuenden => 'Laterne anzünden';
+
+  @override
+  String get ankunft_zb5_mitgehen => 'Mitgehen';
+
+  @override
+  String get ankunft_zb6_warten => 'Warten';
+
+  @override
+  String get ankunft_zb6_eintauchen => 'Feder eintauchen';
+
+  @override
+  String get ankunft_zb6_hinhoeren => 'Genauer hinhören';
+
+  @override
+  String get ankunft_zb6_tick => 'tick';
+
+  @override
+  String get ankunft_zb6_tack => 'tack';
+
+  @override
+  String get ankunft_zb6_abwarten => 'Ihn denken lassen';
+
+  @override
+  String get ankunft_zb7_pst => 'Psst';
+
+  @override
+  String get ankunft_zb7_pssst => 'psst';
+
+  @override
+  String get ankunft_zb7_waermen => 'Warm werden lassen';
+
+  @override
+  String get ankunft_zb7_anheben => 'Die Ecke anheben';
+
+  @override
+  String get ankunft_zb8_zaehlen => 'Zählen';
+
+  @override
+  String get ankunft_zb8_nachschenken => 'Nachschenken';
+
+  @override
+  String get ankunft_zb8_licht => 'Kerzen anzünden';
+
+  @override
+  String get ankunft_zb8_bleiben => 'Die bleiben.';
+
+  @override
+  String get ankunft_zb8_nocheine => 'Gäbe es noch eine?';
+
+  @override
+  String get ankunft_zb9_aufmachen => 'Aufmachen';
+
+  @override
+  String get ankunft_zb9_telegramm => 'TELEGRAMM';
+
+  @override
+  String get ankunft_zb9_weiterlesen => 'Weiterlesen';
+
+  @override
+  String get ankunft_zb9_postamt => 'POSTAMT';
+
+  @override
+  String get ankunft_zb9_extra => 'Kostet das extra?';
+
+  @override
+  String get ankunft_zb9_antwort => 'Eine Antwort suchen';
+
+  @override
+  String get ankunft_zb9_also => 'Also …';
+
+  @override
+  String get ankunft_zb9_nun => 'Nun ja …';
+
+  @override
+  String get ankunft_zb9_tja => 'Tja …';
+
+  @override
+  String get ankunft_zb9_hinsehen => 'Hinsehen';
 }

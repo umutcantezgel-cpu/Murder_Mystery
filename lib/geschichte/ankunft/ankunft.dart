@@ -110,6 +110,14 @@ import 'siegel_08.dart';
 import 'siegel_09.dart';
 import 'stand.dart';
 import 'zartbitter.dart';
+import 'zartbitter_02.dart';
+import 'zartbitter_03.dart';
+import 'zartbitter_04.dart';
+import 'zartbitter_05.dart';
+import 'zartbitter_06.dart';
+import 'zartbitter_07.dart';
+import 'zartbitter_08.dart';
+import 'zartbitter_09.dart';
 
 /// Die Ankunft in einem Fall, zum Selberspielen: Sie erzählt genau den Vorspann des ersten Kapitels, mit denselben Sätzen
 /// und derselben Stimme, aber man ist dabei. Danach beginnt das Kapitel ohne ihn.
@@ -202,6 +210,14 @@ class Ankunft extends StatefulWidget {
     'abendfrieden_08': AnkunftDieBlattlaus.new,
     'abendfrieden_09': AnkunftBelegVierhundertzwoelf.new,
     'zartbitter_01': AnkunftMandelbruck.new,
+    'zartbitter_02': AnkunftWeiss.new,
+    'zartbitter_03': AnkunftQuitte.new,
+    'zartbitter_04': AnkunftPolitur.new,
+    'zartbitter_05': AnkunftHerrSchmidt.new,
+    'zartbitter_06': AnkunftWannIstMorgen.new,
+    'zartbitter_07': AnkunftKnopfMitFlamme.new,
+    'zartbitter_08': AnkunftWieSchmecktSie.new,
+    'zartbitter_09': AnkunftFuerEineStunde.new,
     'geschichte_02': AnkunftVorzimmer.new,
     'geschichte_03': AnkunftDreiSchloesser.new,
     'geschichte_04': AnkunftKeinerGefragt.new,

@@ -45325,6 +45325,264 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Weitertragen'**
   String get ankunft_sg9_tragen;
+
+  /// No description provided for @ankunft_zb2_aufziehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Tor aufziehen'**
+  String get ankunft_zb2_aufziehen;
+
+  /// No description provided for @ankunft_zb2_einrasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Einrasten lassen'**
+  String get ankunft_zb2_einrasten;
+
+  /// No description provided for @ankunft_zb2_nachsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihm nachsehen'**
+  String get ankunft_zb2_nachsehen;
+
+  /// No description provided for @ankunft_zb2_winken.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückwinken'**
+  String get ankunft_zb2_winken;
+
+  /// No description provided for @ankunft_zb3_tassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tasse abstellen'**
+  String get ankunft_zb3_tassen;
+
+  /// No description provided for @ankunft_zb3_plaudern.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterplaudern'**
+  String get ankunft_zb3_plaudern;
+
+  /// No description provided for @ankunft_zb3_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'Ins Licht halten'**
+  String get ankunft_zb3_licht;
+
+  /// No description provided for @ankunft_zb3_weitergehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur nächsten Tür'**
+  String get ankunft_zb3_weitergehen;
+
+  /// No description provided for @ankunft_zb3_verzeihung.
+  ///
+  /// In de, this message translates to:
+  /// **'Verzeihung, Herr Igel.'**
+  String get ankunft_zb3_verzeihung;
+
+  /// No description provided for @ankunft_zb4_laeuten.
+  ///
+  /// In de, this message translates to:
+  /// **'Leise läuten'**
+  String get ankunft_zb4_laeuten;
+
+  /// No description provided for @ankunft_zb4_ding.
+  ///
+  /// In de, this message translates to:
+  /// **'ding'**
+  String get ankunft_zb4_ding;
+
+  /// No description provided for @ankunft_zb4_ansehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurücksehen'**
+  String get ankunft_zb4_ansehen;
+
+  /// No description provided for @ankunft_zb4_vorstellen.
+  ///
+  /// In de, this message translates to:
+  /// **'Sich das vorstellen'**
+  String get ankunft_zb4_vorstellen;
+
+  /// No description provided for @ankunft_zb4_ausstrecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Hand ausstrecken'**
+  String get ankunft_zb4_ausstrecken;
+
+  /// No description provided for @ankunft_zb5_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Runde anfangen'**
+  String get ankunft_zb5_runde;
+
+  /// No description provided for @ankunft_zb5_hinaussehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinaussehen'**
+  String get ankunft_zb5_hinaussehen;
+
+  /// No description provided for @ankunft_zb5_anzuenden.
+  ///
+  /// In de, this message translates to:
+  /// **'Laterne anzünden'**
+  String get ankunft_zb5_anzuenden;
+
+  /// No description provided for @ankunft_zb5_mitgehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitgehen'**
+  String get ankunft_zb5_mitgehen;
+
+  /// No description provided for @ankunft_zb6_warten.
+  ///
+  /// In de, this message translates to:
+  /// **'Warten'**
+  String get ankunft_zb6_warten;
+
+  /// No description provided for @ankunft_zb6_eintauchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Feder eintauchen'**
+  String get ankunft_zb6_eintauchen;
+
+  /// No description provided for @ankunft_zb6_hinhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Genauer hinhören'**
+  String get ankunft_zb6_hinhoeren;
+
+  /// No description provided for @ankunft_zb6_tick.
+  ///
+  /// In de, this message translates to:
+  /// **'tick'**
+  String get ankunft_zb6_tick;
+
+  /// No description provided for @ankunft_zb6_tack.
+  ///
+  /// In de, this message translates to:
+  /// **'tack'**
+  String get ankunft_zb6_tack;
+
+  /// No description provided for @ankunft_zb6_abwarten.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihn denken lassen'**
+  String get ankunft_zb6_abwarten;
+
+  /// No description provided for @ankunft_zb7_pst.
+  ///
+  /// In de, this message translates to:
+  /// **'Psst'**
+  String get ankunft_zb7_pst;
+
+  /// No description provided for @ankunft_zb7_pssst.
+  ///
+  /// In de, this message translates to:
+  /// **'psst'**
+  String get ankunft_zb7_pssst;
+
+  /// No description provided for @ankunft_zb7_waermen.
+  ///
+  /// In de, this message translates to:
+  /// **'Warm werden lassen'**
+  String get ankunft_zb7_waermen;
+
+  /// No description provided for @ankunft_zb7_anheben.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Ecke anheben'**
+  String get ankunft_zb7_anheben;
+
+  /// No description provided for @ankunft_zb8_zaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zählen'**
+  String get ankunft_zb8_zaehlen;
+
+  /// No description provided for @ankunft_zb8_nachschenken.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachschenken'**
+  String get ankunft_zb8_nachschenken;
+
+  /// No description provided for @ankunft_zb8_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'Kerzen anzünden'**
+  String get ankunft_zb8_licht;
+
+  /// No description provided for @ankunft_zb8_bleiben.
+  ///
+  /// In de, this message translates to:
+  /// **'Die bleiben.'**
+  String get ankunft_zb8_bleiben;
+
+  /// No description provided for @ankunft_zb8_nocheine.
+  ///
+  /// In de, this message translates to:
+  /// **'Gäbe es noch eine?'**
+  String get ankunft_zb8_nocheine;
+
+  /// No description provided for @ankunft_zb9_aufmachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufmachen'**
+  String get ankunft_zb9_aufmachen;
+
+  /// No description provided for @ankunft_zb9_telegramm.
+  ///
+  /// In de, this message translates to:
+  /// **'TELEGRAMM'**
+  String get ankunft_zb9_telegramm;
+
+  /// No description provided for @ankunft_zb9_weiterlesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterlesen'**
+  String get ankunft_zb9_weiterlesen;
+
+  /// No description provided for @ankunft_zb9_postamt.
+  ///
+  /// In de, this message translates to:
+  /// **'POSTAMT'**
+  String get ankunft_zb9_postamt;
+
+  /// No description provided for @ankunft_zb9_extra.
+  ///
+  /// In de, this message translates to:
+  /// **'Kostet das extra?'**
+  String get ankunft_zb9_extra;
+
+  /// No description provided for @ankunft_zb9_antwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Antwort suchen'**
+  String get ankunft_zb9_antwort;
+
+  /// No description provided for @ankunft_zb9_also.
+  ///
+  /// In de, this message translates to:
+  /// **'Also …'**
+  String get ankunft_zb9_also;
+
+  /// No description provided for @ankunft_zb9_nun.
+  ///
+  /// In de, this message translates to:
+  /// **'Nun ja …'**
+  String get ankunft_zb9_nun;
+
+  /// No description provided for @ankunft_zb9_tja.
+  ///
+  /// In de, this message translates to:
+  /// **'Tja …'**
+  String get ankunft_zb9_tja;
+
+  /// No description provided for @ankunft_zb9_hinsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinsehen'**
+  String get ankunft_zb9_hinsehen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

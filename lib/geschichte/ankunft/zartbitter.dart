@@ -10,6 +10,7 @@ import 'haus.dart';
 import 'jahr.dart';
 import 'leute.dart';
 import 'pinsel.dart';
+import 'schokolade.dart';
 import 'stand.dart';
 import 'winter.dart';
 
@@ -89,7 +90,7 @@ class AnkunftMandelbruck extends Ankunftsbild {
   static final _balduin = Mensch('#8B4A24', '#E8C3A2', '#A39E96', kopf: 'cap', breit: 1.1, hoch: 0.98);
 
   static const _papier = Color(0xFFFBF4E2), _rot = Color(0xFF9E2B35), _tinte = Color(0xFF5A3A26), _flocke = Color(0xFFF4F7FA), _eisen = Color(0xFF2A2A34);
-  static const _kakao = Color(0xFF7A4A2C), _ziegel = Color(0xFF8E4B3C), _warm = Color(0xFFFFCE7E);
+  static const _kakao = Color(0xFF7A4A2C), _warm = Color(0xFFFFCE7E);
   static const _titel = TextStyle(fontFamily: MSchriftFamilie.titel, height: 1.1);
 
   @override
@@ -526,105 +527,13 @@ class AnkunftMandelbruck extends Ankunftsbild {
       ..restore();
   }
 
-  // ------------------------------------------------------------------ Die Fabrik
-
-  /// Himmel, Fabrik und Tor. Das Tor steht mit der Mitte in [x].
-  void _fabrik(Canvas c, Buehne b, double x, double t, {double winkt = 0}) {
-    verlauf(c, Rect.fromLTRB(-60, -b.hoch - 1, b.breit + 60, 2), const [Color(0xFF8496AC), Color(0xFFB4C0CC), Color(0xFFE2E2DE)]);
-    Jahr.zeile(c, b, 70 - x, hoch: 26, saat: 21, fern: 0.55, dunst: const Color(0xFFC3CDD6), schnee: 1, licht: 0.4);
-    // Der Schornstein raucht Kringel.
-    for (var i = 0; i < 7; i++) {
-      final v = (t * 0.09 + i / 7) % 1, p = Offset(x + 25 - 26 * v + 2 * math.sin(v * 7 + i), -55 - 22 * v);
-      c.drawCircle(p, 2 + 6 * v, Paint()..color = const Color(0xFFB98E6C).withValues(alpha: 0.42 * (1 - v)));
-    }
-    c
-      ..drawPath(Path()..moveTo(x + 22, -30)..lineTo(x + 23, -54)..lineTo(x + 27, -54)..lineTo(x + 28, -30)..close(), Paint()..color = const Color(0xFF7C4236))
-      ..drawRect(Rect.fromLTRB(x + 22.2, -55, x + 27.8, -53), Paint()..color = _flocke)
-      ..drawRect(Rect.fromLTRB(x - 27, -33, x + 34, 0), Paint()..color = const Color(0xFFA25E4C))
-      ..drawPath(Path()..moveTo(x - 29, -32.6)..lineTo(x - 22, -40)..lineTo(x + 30, -40)..lineTo(x + 36, -32.6)..close(), Paint()..color = _flocke);
-    // Der Giebel in der Mitte, und dahinter steht jemand und winkt. Er glaubt, man bemerkt es nicht.
-    c
-      ..drawRect(Rect.fromLTRB(x - 8, -40, x + 8, -28), Paint()..color = const Color(0xFFA25E4C))
-      ..drawPath(Path()..moveTo(x - 10, -39)..lineTo(x, -48)..lineTo(x + 10, -39)..close(), Paint()..color = _flocke)
-      ..drawPath(Path()..moveTo(x - 6.6, -39)..lineTo(x, -45)..lineTo(x + 6.6, -39)..close(), Paint()..color = const Color(0xFFA25E4C));
-    final f = Rect.fromLTRB(x - 3.6, -38.6, x + 3.6, -31);
-    c
-      ..drawRect(f.inflate(0.7), Paint()..color = _papier)
-      ..drawRect(f, Paint()..color = _warm)
-      ..save()
-      ..clipRect(f)
-      ..drawOval(Rect.fromCenter(center: Offset(x - 0.6, -29.6), width: 6, height: 5.6), Paint()..color = const Color(0xFFF2EDE2))
-      ..drawLine(Offset(x + 1.2, -31), Offset(x + 2.2 + 0.7 * math.sin(t * 7) * winkt, -35.4), strich(const Color(0xFFF2EDE2), 1))
-      ..drawCircle(Offset(x + 2.2 + 0.7 * math.sin(t * 7) * winkt, -35.8), 0.7, Paint()..color = const Color(0xFFE8B99A))
-      ..drawCircle(Offset(x - 0.6, -34.2), 1.8, Paint()..color = const Color(0xFFE8B99A))
-      ..drawArc(Rect.fromCircle(center: Offset(x - 0.6, -34.2), radius: 1.7), 0.1, math.pi - 0.2, false, strich(const Color(0xFFFFFFFF), 0.9))
-      ..restore()
-      ..drawLine(Offset(x, f.top), Offset(x, f.bottom), strich(_papier, 0.35));
-    for (var i = 0; i < 6; i++) {
-      final fx = x - 23.6 + i * 9.4 + (i > 2 ? 3 : 0);
-      if ((fx + 2.4 - x).abs() < 8) continue;
-      for (final y in const [-28.0, -17.0]) {
-        c
-          ..drawRRect(RRect.fromLTRBAndCorners(fx, y, fx + 4.8, y + 7.6, topLeft: const Radius.circular(2.4), topRight: const Radius.circular(2.4)), Paint()..color = _warm)
-          ..drawLine(Offset(fx + 2.4, y), Offset(fx + 2.4, y + 7.6), strich(const Color(0xFF6A3B34), 0.35))
-          ..drawLine(Offset(fx, y + 3.6), Offset(fx + 4.8, y + 3.6), strich(const Color(0xFF6A3B34), 0.35))
-          ..drawRect(Rect.fromLTRB(fx - 0.5, y + 7.4, fx + 5.3, y + 8.3), Paint()..color = _flocke);
-      }
-    }
-    Winter.boden(c, b, 20);
-    _gitter(c, x, b);
-  }
-
-  void _gitter(Canvas c, double x, Buehne b) {
-    // Mauer links und rechts, mit Hauben aus Schnee.
-    void mauer(double l, double r) {
-      c.drawRect(Rect.fromLTRB(l, -13, r, 1.6), Paint()..color = _ziegel);
-      for (var y = 0; y < 5; y++) {
-        for (var k = l - (y.isOdd ? 2.4 : 0); k < r; k += 4.8) {
-          c.drawRect(Rect.fromLTRB(math.max(l, k), -12.6 + y * 2.8, math.min(r, k + 4.4), -10.2 + y * 2.8), strich(const Color(0xFF733A30), 0.25));
-        }
-      }
-      c.drawRRect(RRect.fromLTRBR(l - 0.4, -15, r + 0.4, -12.4, const Radius.circular(1.2)), Paint()..color = _flocke);
-    }
-
-    mauer(-61, x - 14);
-    mauer(x + 14, b.breit + 61);
-    // Der Bogen mit dem Namen.
-    c
-      ..drawPath(Path()..moveTo(x - 12, -24)..quadraticBezierTo(x, -35, x + 12, -24), strich(_eisen, 1))
-      ..drawPath(Path()..moveTo(x - 12, -21)..quadraticBezierTo(x, -30, x + 12, -21), strich(_eisen, 0.7))
-      ..drawPath(Path()..moveTo(x - 11, -24.6)..quadraticBezierTo(x, -36.6, x + 11, -24.6)..quadraticBezierTo(x, -34.4, x - 11, -24.6)..close(), Paint()..color = _flocke);
-    const name = 'HIMMELREICH';
-    for (var i = 0; i < name.length; i++) {
-      final q = 0.13 + 0.74 * (i + 0.5) / name.length, p = Offset(x - 12 + 24 * q, -22.4 - 20 * q * (1 - q));
-      schreibe(c, name[i], p, gross: 2.7, farbe: const Color(0xFFE2B765), stil: _titel, winkel: (q - 0.5) * 1.1);
-    }
-    // Zwei Flügel aus Stäben, mit je einem Herz aus Schmiedeeisen, das auch eine Kakaobohne sein kann.
-    for (final v in const [-1.0, 1.0]) {
-      for (var i = 0; i < 6; i++) {
-        final sx = x + v * (0.8 + i * 2);
-        c
-          ..drawLine(Offset(sx, 1.2), Offset(sx, -18 - 1.6 * (5 - i) * 0.4), strich(_eisen, 0.6))
-          ..drawPath(Path()..moveTo(sx - 0.7, -18 - 0.64 * (5 - i))..lineTo(sx, -20 - 0.64 * (5 - i))..lineTo(sx + 0.7, -18 - 0.64 * (5 - i))..close(), Paint()..color = _eisen);
-      }
-      c
-        ..drawLine(Offset(x + v * 0.6, -3), Offset(x + v * 11.4, -3), strich(_eisen, 0.9))
-        ..drawLine(Offset(x + v * 0.6, -15), Offset(x + v * 11.4, -15), strich(_eisen, 0.9))
-        ..drawOval(Rect.fromCenter(center: Offset(x + v * 6, -9), width: 5.4, height: 7.4), Paint()..color = const Color(0xFF7C5A2E))
-        ..drawPath(Path()..moveTo(x + v * 6, -12.4)..quadraticBezierTo(x + v * 6 + 1.4, -9, x + v * 6, -5.6), strich(const Color(0xFFE2B765), 0.5))
-        ..drawRect(Rect.fromLTRB(x + v * 13 - 1.9, -23, x + v * 13 + 1.9, 1.8), Paint()..color = _ziegel)
-        ..drawRect(Rect.fromLTRB(x + v * 13 - 2.6, -24, x + v * 13 + 2.6, -22.4), Paint()..color = const Color(0xFFD9CBB0))
-        ..drawPath(Path()..moveTo(x + v * 13 - 2.8, -23.8)..quadraticBezierTo(x + v * 13, -28.4, x + v * 13 + 2.8, -23.8)..close(), Paint()..color = _flocke);
-    }
-  }
-
   // ------------------------------------------------------------------ Der Nase nach
 
   void _strasse(Canvas c, Buehne b, Ankunftsstand a, bool schmal) {
     final t = a.zeit, w = a.weit, m = b.breit * 0.5, fertig = a.fertigHer(_duft), weite = schmal ? 26.0 : 62.0;
     // Auf dem Handy fährt die Straße mit, am PC sieht man sie ganz.
     final tor = schmal ? m + 58 - 42 * sanft(w, 0.1, 1) : m + 34, x = (schmal ? m - 20 : m - 50) + weite * (schmal ? 0.35 : 0.8) * sanft(w, 0.14, 1);
-    _fabrik(c, b, tor, t);
+    Schoko.fabrik(c, b, tor, t, jemand: true);
     final hebt = 7.5 * sanft(w, 0.08, 0.3) * (fertig < 0 ? 1 : 1 - sanft(fertig, 0, 0.28)), plumps = fertig < 0 ? 0.0 : stoss(fertig - 0.24, 0.3), nase = Offset(x + 6.4, -24.5 - hebt);
     // Der Duft: vier Bänder, die sich vom Tor bis zur Nase kringeln.
     final da = sanft(a.her(_duft), 0.2, 1.2), hin = 0.5 + 0.5 * sanft(w, 0, 0.12);
@@ -667,7 +576,7 @@ class AnkunftMandelbruck extends Ankunftsbild {
   void _torNah(Canvas c, Buehne b, Ankunftsstand a, bool schmal, double m) {
     final t = a.zeit, n = a.mal, tor = schmal ? m + 9 : m + 8, x = schmal ? m - 17 : m - 24, bx = schmal ? m + 11 : m + 25;
     double seit(int k) => n < k ? 0 : (n == k ? a.seit : 9);
-    _fabrik(c, b, tor, t, winkt: 1);
+    Schoko.fabrik(c, b, tor, t, jemand: true, winkt: 1);
     // Der Schneehaufen am Tor. Er hat zwei Laternen, und wenn es lange genug schneit, macht er die Augen auf.
     final auf = sanft(seit(3), 1.4, 1.75), blinzelt = n >= 2 && seit(2) > 0.9 && (t * 0.5) % 1 > 0.1 ? 1.0 : 0.0;
     void laterne(Canvas c) {

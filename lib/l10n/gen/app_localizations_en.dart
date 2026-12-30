@@ -28041,4 +28041,133 @@ class LEn extends L {
 
   @override
   String get ankunft_sg9_tragen => 'Carry it on';
+
+  @override
+  String get ankunft_zb2_aufziehen => 'Wind up the gate';
+
+  @override
+  String get ankunft_zb2_einrasten => 'Let it click into place';
+
+  @override
+  String get ankunft_zb2_nachsehen => 'Watch him go';
+
+  @override
+  String get ankunft_zb2_winken => 'Wave back';
+
+  @override
+  String get ankunft_zb3_tassen => 'Put down the cup';
+
+  @override
+  String get ankunft_zb3_plaudern => 'Keep chatting';
+
+  @override
+  String get ankunft_zb3_licht => 'Hold it up to the light';
+
+  @override
+  String get ankunft_zb3_weitergehen => 'To the next door';
+
+  @override
+  String get ankunft_zb3_verzeihung => 'I beg your pardon, Mr Hedgehog.';
+
+  @override
+  String get ankunft_zb4_laeuten => 'Ring quietly';
+
+  @override
+  String get ankunft_zb4_ding => 'ding';
+
+  @override
+  String get ankunft_zb4_ansehen => 'Look back at him';
+
+  @override
+  String get ankunft_zb4_vorstellen => 'Picture that';
+
+  @override
+  String get ankunft_zb4_ausstrecken => 'Reach out your hand';
+
+  @override
+  String get ankunft_zb5_runde => 'Start the round';
+
+  @override
+  String get ankunft_zb5_hinaussehen => 'Look outside';
+
+  @override
+  String get ankunft_zb5_anzuenden => 'Light a lantern';
+
+  @override
+  String get ankunft_zb5_mitgehen => 'Go with him';
+
+  @override
+  String get ankunft_zb6_warten => 'Wait';
+
+  @override
+  String get ankunft_zb6_eintauchen => 'Dip the pen';
+
+  @override
+  String get ankunft_zb6_hinhoeren => 'Listen closely';
+
+  @override
+  String get ankunft_zb6_tick => 'tick';
+
+  @override
+  String get ankunft_zb6_tack => 'tock';
+
+  @override
+  String get ankunft_zb6_abwarten => 'Let him think';
+
+  @override
+  String get ankunft_zb7_pst => 'Shh';
+
+  @override
+  String get ankunft_zb7_pssst => 'shh';
+
+  @override
+  String get ankunft_zb7_waermen => 'Let it warm up';
+
+  @override
+  String get ankunft_zb7_anheben => 'Lift the corner';
+
+  @override
+  String get ankunft_zb8_zaehlen => 'Count';
+
+  @override
+  String get ankunft_zb8_nachschenken => 'Pour';
+
+  @override
+  String get ankunft_zb8_licht => 'Light the candles';
+
+  @override
+  String get ankunft_zb8_bleiben => 'They\'re staying.';
+
+  @override
+  String get ankunft_zb8_nocheine => 'Might there be another?';
+
+  @override
+  String get ankunft_zb9_aufmachen => 'Open the door';
+
+  @override
+  String get ankunft_zb9_telegramm => 'TELEGRAM';
+
+  @override
+  String get ankunft_zb9_weiterlesen => 'Read on';
+
+  @override
+  String get ankunft_zb9_postamt => 'POST OFFICE';
+
+  @override
+  String get ankunft_zb9_extra => 'Is that extra?';
+
+  @override
+  String get ankunft_zb9_antwort => 'Look for an answer';
+
+  @override
+  String get ankunft_zb9_also => 'Well …';
+
+  @override
+  String get ankunft_zb9_nun => 'You see …';
+
+  @override
+  String get ankunft_zb9_tja => 'Hmm …';
+
+  @override
+  String get ankunft_zb9_hinsehen => 'Look closely';
 }
