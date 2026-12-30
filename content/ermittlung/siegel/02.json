@@ -1797,6 +1797,7 @@
       "gross": 0.7,
       "farbe": "D9B36A",
       "sicht": "lupe",
+      "unter": true,
       "id": "koerner2",
       "name": "Sand ganz unten",
       "text": "Die Körner stecken tief im gedrückten Samt. Hätte der Hammer noch dort gelegen, wäre es darunter sauber."
