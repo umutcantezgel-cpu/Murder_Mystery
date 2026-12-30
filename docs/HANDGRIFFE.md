@@ -1095,6 +1095,19 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `herauslocken`: alle auf die Straße holen
+
+Eine kleine Straße voller geschlossener Türen. Hinter jedem Vorhang sieht man den Schatten von jemandem, der viel zu beschäftigt ist. Mit leeren Händen horcht man an der Tür. Dann nimmt man unten eine Karte, geht damit vor eine Tür und tut es wirklich: rufen und Drehorgel (gedrückt halten), klingeln, bellen und miauen (so oft antippen wie nötig), Duft (hin und her wedeln). Passt es, geht die Tür auf und jemand kommt heraus. Jeder Versuch kostet zwei bis drei Minuten auf der Turmuhr, Horchen kostet nichts. Ist die Zeit um, schlägt es, und man darf trotzdem weitermachen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `mittel` | drei bis sechs Karten: `id`, `art` (`rufen`, `spielen`, `klingel`, `bellen`, `miau`, `duft`), `text` (steht auf der Karte und bei `rufen` in der Sprechblase), `wer` (wer ruft), `was` (bei `duft` ein Fundstück) |
+| `tueren` | drei bis sechs, höchstens so viele wie Karten: `name` (am Schild), `tut` (Schatten am Fenster), `lockt` (welche Karte hilft), `lausch` (was man hört), `kommt`, `nein` (was die Person sagt) |
+| `wer` oder `aussehen` | wer dort wohnt: eine Person des Kapitels oder ein eigenes Aussehen, für zwei Leute eine Liste. Ohne `wer` liest die Erzählstimme `kommt` und `nein` |
+| `tut` | `backt`, `misst`, `schraubt`, `blaettert`, `schlaeft`, `schach`, `strickt`, `giesst`, `telefoniert`, `tanzt`, `geigt`, `isst` (`bild/fensterbild.dart`) |
+| `von`, `bis` | die Uhr, zum Beispiel `17:40` und `18:00` |
+| `wetter` | `schnee`: Es schneit |
+
 ## `dirigieren`: ein Chor, der nichts sagen darf
 
 Fünf Herren haben versprochen, kein Wort zu sagen, und antworten mit Liedern. Oben hängt die Frage auf einem Papierstreifen, darunter stehen sie an der Reling. Man legt ein Notenblatt aufs Pult und führt den Taktstock von Punkt zu Punkt (Zweier-, Dreier-, Vierertakt). Sie summen vierstimmig und so schnell, wie man dirigiert, und im Nebel über dem See erscheint als Schattenbild, wovon das Lied erzählt. Nach der halben Strophe eines falschen Lieds winken sie ab. Kommt jemand mit einer Laterne vorbei, muss der Taktstock ruhen.

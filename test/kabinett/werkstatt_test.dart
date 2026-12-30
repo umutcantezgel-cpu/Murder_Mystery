@@ -50,7 +50,9 @@ import 'package:mordakte/handgriffe/doppelsinn_spiel.dart';
 import 'package:mordakte/handgriffe/stricken_spiel.dart';
 import 'package:mordakte/handgriffe/kerzen_spiel.dart';
 import 'package:mordakte/handgriffe/chorlieder.dart';
+import 'package:mordakte/handgriffe/bild/fensterbild.dart';
 import 'package:mordakte/handgriffe/dirigieren_spiel.dart';
+import 'package:mordakte/handgriffe/herauslocken_spiel.dart';
 import 'package:mordakte/handgriffe/nachstellen_spiel.dart';
 import 'package:mordakte/handgriffe/zustellen_spiel.dart';
 import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
@@ -381,6 +383,32 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('herauslocken')) {
+      final s = HerauslockSpiel(szene), grund = '$stufe $saat';
+      expect(s.mittel.length, inInclusiveRange(s.tueren.length, 6), reason: grund);
+      expect({for (final t in s.tueren) t.name}, hasLength(s.tueren.length), reason: grund);
+      for (final (j, t) in s.tueren.indexed) {
+        expect(s.fuer(j), greaterThanOrEqualTo(0), reason: grund);
+        expect(fensterbilder, contains(t.tut), reason: grund);
+        expect([t.lausch, t.kommt, t.nein].every((x) => x.isNotEmpty), isTrue, reason: grund);
+      }
+      expect(s.mittel.where((m) => m.art == Lockart.duft).every((m) => fundstuecke.containsKey(m.was)), isTrue, reason: grund);
+      for (var i = 0; i < 20000 && !s.fertig; i++) {
+        final j = s.tueren.indexWhere((t) => !t.offen);
+        if (s.lage == Locklage.strasse) {
+          s
+            ..nimm(s.fuer(j), (_) {})
+            ..geh(j, (_) {});
+        }
+        if (s.lage == Locklage.davor) {
+          s.halte((_) {});
+          if (s.lage == Locklage.davor && s.zahl < s.nimmt!.zahl) s.tippe((_) {});
+          if (s.lage == Locklage.davor) s.wedle(3, (_) {});
+        }
+        s.schritt(0.05, (_) {});
+      }
+      expect((s.fertig, s.ergebnis.guete, s.zuSpaet), (true, 3, false), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('dirigieren')) {
       final s = DirigierSpiel(szene), grund = '$stufe $saat', da = {for (final b in s.blaetter) b.lied};

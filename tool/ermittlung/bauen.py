@@ -926,6 +926,18 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('mittel', 'haustuer') and szene['handgriff'] == 'herauslocken':
+            # `+mittel ofen art=rufen wer=jette`: womit man jemanden vor die Tür bekommt, eine Zeile für die Karte.
+            # `+haustuer mandel tut=backt lockt=ofen`: Name am Schild, was man durch die Tür hört, was beim Herauskommen, was beim Falschen.
+            if t.typ == 'mittel':
+                szene.setdefault('mittel', []).append({'id': t.id, 'art': t.werte['art'], 'text': zusammen(d, zeilen), **{k: t.werte[k] for k in ('was', 'wer') if k in t.werte}})
+            else:
+                eigen = szene.get('aussehen', {}).get(t.id)
+                w = [zusammen(d, [z]) for z in zeilen]
+                if len(w) != 4:
+                    raise Fehler(f'Zeile {t.nr}: `+haustuer` braucht vier Zeilen: Name, Horchen, Herauskommen, Nein')
+                szene.setdefault('tueren', []).append({**({'aussehen': eigen} if eigen else {'wer': t.id}), 'name': w[0], 'tut': t.werte['tut'], 'lockt': t.werte['lockt'], 'lausch': w[1], 'kommt': w[2], 'nein': w[3]})
+            continue
         if t.typ in ('singt', 'chor') and szene['handgriff'] == 'dirigieren':
             # `+singt laterne`: die Frage, wie das Lied heißt, und was zu lesen ist, wenn es passt. Ohne Frage (nur ein Titel) liegt das Blatt bloß dabei.
             # `+chor`: was der Chorleiter zum falschen Lied sagt, wenn die Laterne ihn erwischt und wenn es zu schnell geht.
@@ -1879,6 +1891,15 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'herauslocken':
+        szene.pop('aussehen', None)
+        kennt = ('backt', 'misst', 'schraubt', 'blaettert', 'schlaeft', 'schach', 'strickt', 'giesst', 'telefoniert', 'tanzt', 'geigt', 'isst')
+        da = [m['id'] for m in szene.get('mittel', [])]
+        will = [x['lockt'] for x in szene.get('tueren', [])]
+        if not 3 <= len(will) <= 6 or not 3 <= len(da) <= 6 or len(set(will)) < len(will) or not set(will) <= set(da):
+            raise Fehler(f'Zeile {b.nr}: `herauslocken` braucht drei bis sechs `+haustuer` und `+mittel`, für jede Tür ein eigenes')
+        if any(x['tut'] not in kennt for x in szene['tueren']) or any(m['art'] not in ('rufen', 'spielen', 'klingel', 'bellen', 'miau', 'duft') for m in szene['mittel']):
+            raise Fehler(f'Zeile {b.nr}: `herauslocken` kennt hinter dem Vorhang nur {", ".join(kennt)}')
     if szene['handgriff'] == 'dirigieren':
         kennt = ('sternlein', 'koenigskinder', 'uebernsee', 'laterne', 'gedanken', 'haenschen', 'jakob', 'fuchs', 'kuckuck', 'mond', 'tannenbaum', 'summ', 'abend')
         lieder = [x['lied'] for x in szene.get('lieder', [])]
