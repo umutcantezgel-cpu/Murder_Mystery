@@ -2360,6 +2360,9 @@
     }
   },
   "abend_fortsetzen_verwerfen": "Abend verwerfen",
+  "@abend_fortsetzen_verwerfen": {
+    "description": "Detektei: den abgelegten Abend löschen"
+  },
   "abend_fortsetzen_fehler": "Der Abend lässt sich gerade nicht öffnen. Versuch es gleich noch einmal.",
   "@abend_fortsetzen_fehler": {
     "description": "Detektei: Laden des abgelegten Abends gescheitert; der Stand bleibt"
@@ -2379,9 +2382,6 @@
   "abend_ersetzen_nein": "Zurück",
   "@abend_ersetzen_nein": {
     "description": "Assistent: nicht ersetzen"
-  },
-  "@abend_fortsetzen_verwerfen": {
-    "description": "Detektei: den abgelegten Abend löschen"
   },
   "teilen_knopf": "Teilen",
   "@teilen_knopf": {
@@ -5771,57 +5771,6 @@
   "@handgriff_tipp": {
     "description": "Handgriff: Knopf für eine kleine Hilfe"
   },
-  "handgriff_tasten_bewegen": "{pfeile} bewegen",
-  "@handgriff_tasten_bewegen": {
-    "description": "Handgriff, Tastenhilfe unten am PC: Für pfeile steht das Bild der Pfeiltasten (am Controller der Stick)",
-    "placeholders": {
-      "pfeile": {
-        "type": "String"
-      }
-    }
-  },
-  "handgriff_tasten_anfassen": "{druck} anfassen",
-  "@handgriff_tasten_anfassen": {
-    "description": "Handgriff, Tastenhilfe unten am PC: Für druck steht das Bild der Taste E (am Controller A)",
-    "placeholders": {
-      "druck": {
-        "type": "String"
-      }
-    }
-  },
-  "handgriff_tasten_druecken": "{druck} drücken",
-  "@handgriff_tasten_druecken": {
-    "description": "Handgriff, Tastenhilfe unten am PC: Aufgaben ohne Fadenkreuz. Für druck steht das Bild der Taste E (am Controller A)",
-    "placeholders": {
-      "druck": {
-        "type": "String"
-      }
-    }
-  },
-  "handgriff_taste_blaettern": "Bild auf, ab",
-  "@handgriff_taste_blaettern": {
-    "description": "Aufschrift im Bild einer Taste: die Tasten Bild auf und Bild ab"
-  },
-  "handgriff_tasten_scharf": "scharf stellen",
-  "@handgriff_tasten_scharf": {
-    "description": "Handgriff Fernrohr, Tastenhilfe unten am PC: steht hinter den Bildern der Tasten Bild auf und Bild ab"
-  },
-  "handgriff_tasten_klopfen": "klopfen",
-  "@handgriff_tasten_klopfen": {
-    "description": "Handgriff Klopfzeichen, Tastenhilfe unten am PC: steht hinter dem Bild der Taste E"
-  },
-  "handgriff_tasten_ziehen": "{druck} halten und {pfeile} ziehen",
-  "@handgriff_tasten_ziehen": {
-    "description": "Handgriff, Tastenhilfe unten am PC: E gedrückt halten und dabei mit den Pfeilen etwas ziehen",
-    "placeholders": {
-      "druck": {
-        "type": "String"
-      },
-      "pfeile": {
-        "type": "String"
-      }
-    }
-  },
   "handgriff_abgeben_titel": "Soll jemand anders ran?",
   "@handgriff_abgeben_titel": {"description": "Handgriff: nach vielen Tipps die Aufgabe abgeben"},
   "handgriff_abgeben_text": "Niemand muss alles selbst können. Jemand mit ruhiger Hand erledigt das, und die Geschichte geht weiter.",
@@ -6870,9 +6819,9 @@
     "description": "Geheimscheibe: zweiter Tipp, die Scheibe steht richtig"
   },
   "einsatz_plakat": "Alle schlafen. Fast alle.",
+  "@einsatz_plakat": {"description": "Der eine Satz unter dem Titel der Nachteinsätze auf ihrem Plakat."},
   "einsatz_umfang": "{anzahl, plural, =1{Eine Nacht} other{{anzahl} Nächte}} zum Schleichen, allein",
   "@einsatz_umfang": {"description": "Über dem Titel der Nachteinsätze auf der Startseite: wie viele Nächte es gibt.", "placeholders": {"anzahl": {"type": "int"}}},
-  "@einsatz_plakat": {"description": "Der eine Satz unter dem Titel der Nachteinsätze auf ihrem Plakat."},
   "einsatz_titel": "Nachteinsätze",
   "@einsatz_titel": {"description": "Titel der Seite mit allen Nachteinsätzen: allein nachts in ein fremdes Haus schleichen."},
   "einsatz_einleitung": "Manches findet man nur heraus, wenn alle schlafen. Allein hinein, ungesehen wieder hinaus.",
@@ -10769,13 +10718,6 @@
   "ohr_tag_text": "Für alle dasselbe, montags leicht, sonntags schwer.",
   "ohr_tag_fertig": "Für heute beschriftet. Morgen liegt ein neues da.",
   "ohr_serie": "{n, plural, =1{Ein Tag am Stück} other{{n} Tage am Stück}}",
-  "ohr_lose": "Lose Bänder",
-  "ohr_lose_text": "Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.",
-  "ohr_leicht": "Leicht",
-  "ohr_mittel": "Mittel",
-  "ohr_schwer": "Schwer",
-  "ohr_lose_stand": "{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}",
-  "ohr_fund": "Fund {nr}",
   "@ohr_serie": {
     "placeholders": {
       "n": {
@@ -10783,6 +10725,12 @@
       }
     }
   },
+  "ohr_lose": "Lose Bänder",
+  "ohr_lose_text": "Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.",
+  "ohr_leicht": "Leicht",
+  "ohr_mittel": "Mittel",
+  "ohr_schwer": "Schwer",
+  "ohr_lose_stand": "{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}",
   "@ohr_lose_stand": {
     "placeholders": {
       "n": {
@@ -10790,6 +10738,7 @@
       }
     }
   },
+  "ohr_fund": "Fund {nr}",
   "@ohr_fund": {
     "placeholders": {
       "nr": {
@@ -12838,7 +12787,7 @@
   "@handgriff_hausordnung_stempel": {"description": "Stempel auf einer Genehmigung, höchstens zwölf Zeichen"},
   "handgriff_hausordnung_tage": "Mo,Di,Mi,Do,Fr,Sa,So",
   "@handgriff_hausordnung_tage": {"description": "Die Wochentage auf einem Abreißkalender, mit Kommas, Montag zuerst"},
-"ohr_plan": "Der Raum von oben. Tippe auf das Feld, in dem es war.",
+  "ohr_plan": "Der Raum von oben. Tippe auf das Feld, in dem es war.",
   "ohr_plan_feld": "Reihe {r}, Feld {c}",
   "@ohr_plan_feld": {"placeholders": {"r": {"type": "int"}, "c": {"type": "int"}}},
   "ohr_tafel": "Das Klopfalphabet: Zähle erst die Reihe, dann den Platz darin. Zweimal und fünfmal ist ein K.",
@@ -16331,42 +16280,6 @@
   "ankunft_af_betrag": "9,90",
   "vog_tag_text": "Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.",
   "@vog_tag_text": {"placeholders": {}},
-  "handgriff_verteilen_auftrag": "Gib jedem, was ihm gehört.",
-  "@handgriff_verteilen_auftrag": {
-    "description": "Auftrag: Dinge vom Tisch nehmen und den Leuten geben, denen sie gehören"
-  },
-  "handgriff_verteilen_hilfe": "Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.",
-  "@handgriff_verteilen_hilfe": {
-    "description": "Erste Hilfe: Ding antippen öffnet es, ziehen gibt es jemandem, Personen antippen lässt sie etwas sagen"
-  },
-  "handgriff_verteilen_falsch": "Das gehört jemand anderem.",
-  "@handgriff_verteilen_falsch": {
-    "description": "Steht da, wenn man jemandem das falsche Ding gibt"
-  },
-  "handgriff_verteilen_frage": "Wer steht noch mit leeren Händen da?",
-  "@handgriff_verteilen_frage": {
-    "description": "Frage, wenn alles verteilt ist und eine Person nichts bekommen hat; man tippt sie an"
-  },
-  "handgriff_verteilen_hat": "Da ist schon etwas in der Hand.",
-  "@handgriff_verteilen_hat": {
-    "description": "Steht da, wenn man bei der letzten Frage jemanden antippt, der sein Ding schon hat"
-  },
-  "handgriff_nachtragen_auftrag": "Schreib die Sätze zu Ende.",
-  "@handgriff_nachtragen_auftrag": {
-    "description": "Auftrag: halbe Sätze auf Papier mit dem zu Ende schreiben, was auf gefundenen Dingen steht"
-  },
-  "handgriff_nachtragen_hilfe": "Radier den Strich weg. Dann zieh einen Fund an den Satz.",
-  "@handgriff_nachtragen_hilfe": {
-    "description": "Erste Hilfe: erst den Strich unter dem Satz wegreiben, dann ein Fundstück darauf ziehen, der Stift schreibt es ab"
-  },
-  "handgriff_nachtragen_falsch": "Der Satz stolpert. Radier das wieder weg.",
-  "@handgriff_nachtragen_falsch": {
-    "description": "Steht da, wenn das falsche Ende hingeschrieben wurde"
-  },
-  "handgriff_nachtragen_erst": "Da steht schon etwas. Radier es erst weg.",
-  "@handgriff_nachtragen_erst": {
-    "description": "Steht da, wenn man auf eine Zeile schreiben will, die noch nicht leer ist"
-  },
   "but_titel": "Der Butler war’s!",
   "but_unter": "Es klingelt, das ganze Haus wartet, und du hast fünf Sekunden.",
   "but_1": "Eine Glocke klingelt, ein Wort erscheint, und du tust es sofort.",
@@ -17927,6 +17840,124 @@
   "handgriff_klappbuch_keins": "Hier passt noch gar nichts zusammen. Lustig ist es trotzdem.",
   "@handgriff_klappbuch_keins": {
     "description": "Falsche Mischung, kein Streifen passt zum anderen"
+  },
+  "ankunft_ziehen_maus": "Zieh mit gedrückter Maustaste in Richtung {pfeil}, oder halte {pfeil} gedrückt.",
+  "ankunft_ziehen_finger": "Zieh mit dem Finger in Richtung {pfeil}.",
+  "ankunft_treffen_taste": "Drück E oder klick, wenn das Licht in der Mitte ist.",
+  "ankunft_treffen_finger": "Tipp auf das Bild, wenn das Licht in der Mitte ist.",
+  "ankunft_ra2_runter": "Hinuntergehen",
+  "ankunft_ra2_umsehen": "Umsehen",
+  "ankunft_ra2_tuer": "Tür öffnen",
+  "ankunft_ra2_naeher": "Näher treten",
+  "ankunft_ra2_nichts": "Nichts sagen",
+  "ankunft_ra3_folgen": "Dem Lied folgen",
+  "ankunft_ra3_atem": "Nicht atmen",
+  "ankunft_ra3_lauschen": "Weiter lauschen",
+  "ankunft_ra4_schleichen": "Schleichen",
+  "ankunft_ra4_tuer": "Tür aufschieben",
+  "ankunft_ra4_platz": "Platz machen",
+  "ankunft_ra4_schnuppern": "Schnuppern",
+  "ankunft_ra5_leuchter": "Kerzen anzünden",
+  "ankunft_ra5_flasche": "Flasche hinstellen",
+  "ankunft_ra5_hut": "Hut gerade rücken",
+  "ankunft_ra6_haende": "Hände woandershin",
+  "ankunft_ra6_tee": "Tee eingießen",
+  "ankunft_ra6_fenster": "Fenster öffnen",
+  "ankunft_ra6_nicken": "Nicken",
+  "ankunft_ra7_spuelen": "Tasse spülen",
+  "ankunft_ra7_loeffel": "Löffel ablegen",
+  "ankunft_ra7_notieren": "Aufschreiben",
+  "ankunft_ra7_nein": "Nein.",
+  "ankunft_ra7_katze": "Katze kraulen",
+  "ankunft_ra8_lauschen": "Lauschen",
+  "ankunft_ra8_decke": "Decke hochziehen",
+  "ankunft_ra8_rudern": "Rudern",
+  "ankunft_ra8_rand": "Den Rand ansehen",
+  "ankunft_ra9_zuhoeren": "Zuhören",
+  "ankunft_ra9_seil": "Kahn heranziehen",
+  "ankunft_ra9_nachsehen": "Nachsehen",
+  "ankunft_ra9_hin": "Hingehen",
+  "ankunft_n2_lauschen": "Auf ein Geräusch warten",
+  "ankunft_n2_schnarchen": "Weiterschnarchen",
+  "ankunft_n2_rubbeln": "Stirn abreiben",
+  "ankunft_n2_sanduhr": "Sanduhr umdrehen",
+  "ankunft_n3_kissen": "Kissen aufschütteln",
+  "ankunft_n3_zaehlen": "Nachzählen",
+  "ankunft_n3_hin": "Zur Bordküche gehen",
+  "ankunft_n3_dampf": "In den Dampf schauen",
+  "ankunft_n4_wischen": "Teller wischen",
+  "ankunft_n4_ticken": "Auf das Ticken hören",
+  "ankunft_n4_lupe": "Lupe darüberschieben",
+  "ankunft_n5_lauschen": "In den Gang horchen",
+  "ankunft_n5_klopfen": "Anklopfen",
+  "ankunft_n5_gesundheit": "Gesundheit sagen",
+  "ankunft_n5_kratzen": "Tropfen abkratzen",
+  "ankunft_n6_herein": "Hereinwinken",
+  "ankunft_n6_zeigen": "Auf die Uhr zeigen",
+  "ankunft_n6_nicken": "Nicken",
+  "ankunft_n6_gaehnen": "Mitgähnen",
+  "ankunft_n7_nochmal": "Noch einmal von vorn",
+  "ankunft_n7_sagen": "Dem Spiegelbild sagen",
+  "ankunft_n7_taschen": "Taschen ausleeren",
+  "ankunft_n7_schauen": "Der Nächste, bitte",
+  "ankunft_n8_pfeifen": "Pfeifen lassen",
+  "ankunft_n8_schleichen": "Vorbeischleichen",
+  "ankunft_n8_zuklappen": "Koffer zuklappen",
+  "ankunft_n8_niesen": "Nicht niesen",
+  "ankunft_n9_balkon": "Zum Balkon hinaufsehen",
+  "ankunft_n9_fuehlen": "Nachfühlen",
+  "ankunft_n9_zaehlen": "Schritte zählen",
+  "ankunft_n9_niesen": "Niesen",
+  "handgriff_tasten_bewegen": "{pfeile} bewegen",
+  "@handgriff_tasten_bewegen": {
+    "description": "Handgriff, Tastenhilfe unten am PC: Für pfeile steht das Bild der Pfeiltasten (am Controller der Stick)",
+    "placeholders": {
+      "pfeile": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_tasten_anfassen": "{druck} anfassen",
+  "@handgriff_tasten_anfassen": {
+    "description": "Handgriff, Tastenhilfe unten am PC: Für druck steht das Bild der Taste E (am Controller A)",
+    "placeholders": {
+      "druck": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_tasten_druecken": "{druck} drücken",
+  "@handgriff_tasten_druecken": {
+    "description": "Handgriff, Tastenhilfe unten am PC: Aufgaben ohne Fadenkreuz. Für druck steht das Bild der Taste E (am Controller A)",
+    "placeholders": {
+      "druck": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_taste_blaettern": "Bild auf, ab",
+  "@handgriff_taste_blaettern": {
+    "description": "Aufschrift im Bild einer Taste: die Tasten Bild auf und Bild ab"
+  },
+  "handgriff_tasten_scharf": "scharf stellen",
+  "@handgriff_tasten_scharf": {
+    "description": "Handgriff Fernrohr, Tastenhilfe unten am PC: steht hinter den Bildern der Tasten Bild auf und Bild ab"
+  },
+  "handgriff_tasten_klopfen": "klopfen",
+  "@handgriff_tasten_klopfen": {
+    "description": "Handgriff Klopfzeichen, Tastenhilfe unten am PC: steht hinter dem Bild der Taste E"
+  },
+  "handgriff_tasten_ziehen": "{druck} halten und {pfeile} ziehen",
+  "@handgriff_tasten_ziehen": {
+    "description": "Handgriff, Tastenhilfe unten am PC: E gedrückt halten und dabei mit den Pfeilen etwas ziehen",
+    "placeholders": {
+      "druck": {
+        "type": "String"
+      },
+      "pfeile": {
+        "type": "String"
+      }
+    }
   },
   "handgriff_planrolle_auftrag": "Steck jeden Plan in seine Röhre.",
   "@handgriff_planrolle_auftrag": {
