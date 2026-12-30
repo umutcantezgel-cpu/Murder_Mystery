@@ -25517,4 +25517,22 @@ class LEn extends L {
 
   @override
   String get ankunft_g14_walter => 'Over to Walter';
+
+  @override
+  String get ankunft_g15_stiefel => 'Put your boots on';
+
+  @override
+  String get ankunft_g15_telefon => 'Telephone';
+
+  @override
+  String get ankunft_g15_psst => 'psst';
+
+  @override
+  String get ankunft_g15_lauschen => 'Listen to the drops';
+
+  @override
+  String get ankunft_g15_klopfen => 'Knock loudly';
+
+  @override
+  String get ankunft_g15_warten => 'Wait for the sun';
 }

@@ -25594,4 +25594,22 @@ class LDe extends L {
 
   @override
   String get ankunft_g14_walter => 'Zu Walter';
+
+  @override
+  String get ankunft_g15_stiefel => 'Stiefel anziehen';
+
+  @override
+  String get ankunft_g15_telefon => 'Telefon';
+
+  @override
+  String get ankunft_g15_psst => 'psst';
+
+  @override
+  String get ankunft_g15_lauschen => 'Den Tropfen zuhören';
+
+  @override
+  String get ankunft_g15_klopfen => 'Laut klopfen';
+
+  @override
+  String get ankunft_g15_warten => 'Auf die Sonne warten';
 }

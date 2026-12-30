@@ -8675,5 +8675,11 @@
   "ankunft_g14_fragen": "Ask somebody",
   "ankunft_g14_werSindSie": "Who are you?",
   "ankunft_g14_hinauf": "Go up the steps",
-  "ankunft_g14_walter": "Over to Walter"
+  "ankunft_g14_walter": "Over to Walter",
+  "ankunft_g15_stiefel": "Put your boots on",
+  "ankunft_g15_telefon": "Telephone",
+  "ankunft_g15_psst": "psst",
+  "ankunft_g15_lauschen": "Listen to the drops",
+  "ankunft_g15_klopfen": "Knock loudly",
+  "ankunft_g15_warten": "Wait for the sun"
 }
