@@ -24907,38 +24907,6 @@ class LDe extends L {
       'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.';
 
   @override
-  String get handgriff_verteilen_auftrag => 'Gib jedem, was ihm gehört.';
-
-  @override
-  String get handgriff_verteilen_hilfe =>
-      'Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.';
-
-  @override
-  String get handgriff_verteilen_falsch => 'Das gehört jemand anderem.';
-
-  @override
-  String get handgriff_verteilen_frage =>
-      'Wer steht noch mit leeren Händen da?';
-
-  @override
-  String get handgriff_verteilen_hat => 'Da ist schon etwas in der Hand.';
-
-  @override
-  String get handgriff_nachtragen_auftrag => 'Schreib die Sätze zu Ende.';
-
-  @override
-  String get handgriff_nachtragen_hilfe =>
-      'Radier den Strich weg. Dann zieh einen Fund an den Satz.';
-
-  @override
-  String get handgriff_nachtragen_falsch =>
-      'Der Satz stolpert. Radier das wieder weg.';
-
-  @override
-  String get handgriff_nachtragen_erst =>
-      'Da steht schon etwas. Radier es erst weg.';
-
-  @override
   String get but_titel => 'Der Butler war’s!';
 
   @override
@@ -25273,6 +25241,329 @@ class LDe extends L {
   @override
   String get abzeichen_dauerklingeln_text =>
       'Schaff vierzig Klingeln in einer Schicht Überstunden.';
+
+  @override
+  String get handgriff_verteilen_auftrag => 'Gib jedem, was ihm gehört.';
+
+  @override
+  String get handgriff_verteilen_hilfe =>
+      'Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.';
+
+  @override
+  String get handgriff_verteilen_falsch => 'Das gehört jemand anderem.';
+
+  @override
+  String get handgriff_verteilen_frage =>
+      'Wer steht noch mit leeren Händen da?';
+
+  @override
+  String get handgriff_verteilen_hat => 'Da ist schon etwas in der Hand.';
+
+  @override
+  String get handgriff_nachtragen_auftrag => 'Schreib die Sätze zu Ende.';
+
+  @override
+  String get handgriff_nachtragen_hilfe =>
+      'Radier den Strich weg. Dann zieh einen Fund an den Satz.';
+
+  @override
+  String get handgriff_nachtragen_falsch =>
+      'Der Satz stolpert. Radier das wieder weg.';
+
+  @override
+  String get handgriff_nachtragen_erst =>
+      'Da steht schon etwas. Radier es erst weg.';
+
+  @override
+  String get ankunft_g2_nageln => 'Schild annageln';
+
+  @override
+  String get ankunft_g2_zeichnen => 'Kerzenständer zeichnen';
+
+  @override
+  String get ankunft_g2_geben => 'Überreichen';
+
+  @override
+  String get ankunft_g2_tasche => 'In die Tasche greifen';
+
+  @override
+  String get ankunft_g3_zaehlen => 'Stufen zählen';
+
+  @override
+  String get ankunft_g3_verzeihung => 'Verzeihung.';
+
+  @override
+  String get ankunft_g3_oeffnen => 'Tür öffnen';
+
+  @override
+  String get ankunft_g3_schild => 'Detektei';
+
+  @override
+  String get ankunft_g3_sender => 'Sender suchen';
+
+  @override
+  String get ankunft_g3_legen => 'Nebeneinanderlegen';
+
+  @override
+  String get ankunft_g3_spitzen => 'Bleistift spitzen';
+
+  @override
+  String get ankunft_g4_blaettern => 'Umblättern';
+
+  @override
+  String get ankunft_g4_taschentuch => 'Taschentuch reichen';
+
+  @override
+  String get ankunft_g4_lauschen => 'Zuhören';
+
+  @override
+  String get ankunft_g4_ausschalten => 'Ausschalten';
+
+  @override
+  String get ankunft_g4_abstauben => 'Abstauben';
+
+  @override
+  String get ankunft_g4_kaffee => 'Kaffee einschenken';
+
+  @override
+  String get ankunft_g5_stapfen => 'Durch den Schnee stapfen';
+
+  @override
+  String get ankunft_g5_leuchten => 'Hinleuchten';
+
+  @override
+  String get ankunft_g5_umdrehen => 'Umdrehen';
+
+  @override
+  String get ankunft_g5_doch => 'Doch.';
+
+  @override
+  String get ankunft_g5_klopfen => 'Anklopfen';
+
+  @override
+  String get ankunft_g5_museum => 'MUSEUM';
+
+  @override
+  String get ankunft_g5_gruss => 'Guten Abend, Schnee.';
+
+  @override
+  String get ankunft_g6_halten => 'Kiste festhalten';
+
+  @override
+  String get ankunft_g6_kiste => 'BLATTGOLD';
+
+  @override
+  String get ankunft_g6_fragen => 'Im Heft nachschlagen';
+
+  @override
+  String get ankunft_g6_schalter => 'SCHALTER 1';
+
+  @override
+  String get ankunft_g6_kilo => '38 kg';
+
+  @override
+  String get ankunft_g6_verboten => 'Ist das verboten?';
+
+  @override
+  String get ankunft_g6_nein => 'Nein.';
+
+  @override
+  String get ankunft_g6_warum => 'Fragen, warum';
+
+  @override
+  String get ankunft_g6_schnell => 'Ichbleibehiergutefahrt!';
+
+  @override
+  String get ankunft_g6_wa => 'Wa…';
+
+  @override
+  String get ankunft_g6_waru => 'Waru…';
+
+  @override
+  String get ankunft_g6_warumleise => '… rum?';
+
+  @override
+  String get ankunft_g6_wischen => 'Scheibe freiwischen';
+
+  @override
+  String get ankunft_g6_aussteigen => 'Aussteigen';
+
+  @override
+  String get ankunft_g7_zuklappen => 'Buch zuklappen';
+
+  @override
+  String get ankunft_g7_einschenken => 'Kaffee einschenken';
+
+  @override
+  String get ankunft_g7_frage => 'Erzählen Sie es mir?';
+
+  @override
+  String get ankunft_g7_nehmen => 'Karte nehmen';
+
+  @override
+  String get ankunft_g7_haus => 'KAMMERSPIELE';
+
+  @override
+  String get ankunft_g7_reihe => 'Reihe zwei, Mitte';
+
+  @override
+  String get ankunft_g7_datum => 'Donnerstag, 17. Dezember';
+
+  @override
+  String get ankunft_g7_dazu => 'Mehr Leute';
+
+  @override
+  String get ankunft_g7_naalso => 'Na also.';
+
+  @override
+  String get ankunft_g7_anstehen => 'Anstehen';
+
+  @override
+  String get ankunft_g7_abwischen => 'Schnee abwischen';
+
+  @override
+  String get ankunft_g8_heben => 'Tasse anheben';
+
+  @override
+  String get ankunft_g8_stellen => 'Wieder hinstellen';
+
+  @override
+  String get ankunft_g8_recht => 'Ganz recht';
+
+  @override
+  String get ankunft_g8_leise => 'Ganz recht.';
+
+  @override
+  String get ankunft_g8_laut => 'Ganz recht!';
+
+  @override
+  String get ankunft_g8_gehen => 'Handschuhe holen';
+
+  @override
+  String get ankunft_g8_hinauf => 'Treppe hinauf';
+
+  @override
+  String get ankunft_g8_schild => 'Detektei';
+
+  @override
+  String get ankunft_g9_kleben => 'Marke aufkleben';
+
+  @override
+  String get ankunft_g9_kontor => 'KONTOR';
+
+  @override
+  String get ankunft_g9_fehlt => 'Es fehlen 2 Cent';
+
+  @override
+  String get ankunft_g9_absender => 'H. S.\nHaus am Hang\nStation drei';
+
+  @override
+  String get ankunft_g9_schneiden => 'Schneiden';
+
+  @override
+  String get ankunft_g9_gehen => 'Zu Fuß weiter';
+
+  @override
+  String get ankunft_g9_tee => 'Einen Schluck Tee';
+
+  @override
+  String get ankunft_g9_hinterher => 'Hinterher';
+
+  @override
+  String get ankunft_g9_haus => 'Haus am Hang';
+
+  @override
+  String get ankunft_g10_vorbei => 'Nach vorn gehen';
+
+  @override
+  String get ankunft_g10_anstupsen => 'Anstupsen';
+
+  @override
+  String get ankunft_g10_aeh => 'Äh …';
+
+  @override
+  String get ankunft_g10_also => 'Also …';
+
+  @override
+  String get ankunft_g10_schnee => 'Schöner Schnee.';
+
+  @override
+  String get ankunft_g10_waage => 'Auf die Waage';
+
+  @override
+  String get ankunft_g10_nehmen => 'Schein nehmen';
+
+  @override
+  String get ankunft_g10_rampe => 'Laderampe 2';
+
+  @override
+  String get ankunft_g10_schein => 'Frachtschein';
+
+  @override
+  String get ankunft_g10_zerbrechlich => 'zerbrechlich';
+
+  @override
+  String get ankunft_g10_verderblich => 'verderblich';
+
+  @override
+  String get ankunft_g10_fragt => 'stellt Fragen';
+
+  @override
+  String get ankunft_g10_hinauf => 'Hinauffahren';
+
+  @override
+  String get ankunft_g10_sekunden => 'Sekunden';
+
+  @override
+  String get ankunft_g10_hoechstens => '2 Personen, 160 kg';
+
+  @override
+  String get ankunft_g10_hoehe => 'Tannenhöhe';
+
+  @override
+  String get ankunft_g10_aussteigen => 'Aussteigen';
+
+  @override
+  String get ankunft_g11_bonbon => 'Hustenbonbon reichen';
+
+  @override
+  String get ankunft_g11_mmh => 'Mhm.';
+
+  @override
+  String get ankunft_g11_legen => 'Hälften zusammenlegen';
+
+  @override
+  String get ankunft_g11_gehen => 'Nach hinten gehen';
+
+  @override
+  String get ankunft_g11_studio => 'Studio';
+
+  @override
+  String get ankunft_g11_regie => 'Regie';
+
+  @override
+  String get ankunft_g11_atem => 'Den Atem anhalten';
+
+  @override
+  String get ankunft_g11_sendung => 'Auf Sendung';
+
+  @override
+  String get ankunft_g12_ansehen => 'Einander ansehen';
+
+  @override
+  String get ankunft_g12_horchen => 'Ins Tal horchen';
+
+  @override
+  String get ankunft_g12_zwoelf => 'Zwölf!';
+
+  @override
+  String get ankunft_g12_elf => 'Elf!';
+
+  @override
+  String get ankunft_g12_zehn => 'Zehn!';
+
+  @override
+  String get ankunft_g12_glocke => 'Nach der Glocke greifen';
 
   @override
   String get bunt_butler_ruf => 'Acht Klingeln!';

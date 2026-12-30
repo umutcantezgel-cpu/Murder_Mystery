@@ -2360,6 +2360,9 @@
     }
   },
   "abend_fortsetzen_verwerfen": "Abend verwerfen",
+  "@abend_fortsetzen_verwerfen": {
+    "description": "Detektei: den abgelegten Abend löschen"
+  },
   "abend_fortsetzen_fehler": "Der Abend lässt sich gerade nicht öffnen. Versuch es gleich noch einmal.",
   "@abend_fortsetzen_fehler": {
     "description": "Detektei: Laden des abgelegten Abends gescheitert; der Stand bleibt"
@@ -2379,9 +2382,6 @@
   "abend_ersetzen_nein": "Zurück",
   "@abend_ersetzen_nein": {
     "description": "Assistent: nicht ersetzen"
-  },
-  "@abend_fortsetzen_verwerfen": {
-    "description": "Detektei: den abgelegten Abend löschen"
   },
   "teilen_knopf": "Teilen",
   "@teilen_knopf": {
@@ -6819,9 +6819,9 @@
     "description": "Geheimscheibe: zweiter Tipp, die Scheibe steht richtig"
   },
   "einsatz_plakat": "Alle schlafen. Fast alle.",
+  "@einsatz_plakat": {"description": "Der eine Satz unter dem Titel der Nachteinsätze auf ihrem Plakat."},
   "einsatz_umfang": "{anzahl, plural, =1{Eine Nacht} other{{anzahl} Nächte}} zum Schleichen, allein",
   "@einsatz_umfang": {"description": "Über dem Titel der Nachteinsätze auf der Startseite: wie viele Nächte es gibt.", "placeholders": {"anzahl": {"type": "int"}}},
-  "@einsatz_plakat": {"description": "Der eine Satz unter dem Titel der Nachteinsätze auf ihrem Plakat."},
   "einsatz_titel": "Nachteinsätze",
   "@einsatz_titel": {"description": "Titel der Seite mit allen Nachteinsätzen: allein nachts in ein fremdes Haus schleichen."},
   "einsatz_einleitung": "Manches findet man nur heraus, wenn alle schlafen. Allein hinein, ungesehen wieder hinaus.",
@@ -10710,13 +10710,6 @@
   "ohr_tag_text": "Für alle dasselbe, montags leicht, sonntags schwer.",
   "ohr_tag_fertig": "Für heute beschriftet. Morgen liegt ein neues da.",
   "ohr_serie": "{n, plural, =1{Ein Tag am Stück} other{{n} Tage am Stück}}",
-  "ohr_lose": "Lose Bänder",
-  "ohr_lose_text": "Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.",
-  "ohr_leicht": "Leicht",
-  "ohr_mittel": "Mittel",
-  "ohr_schwer": "Schwer",
-  "ohr_lose_stand": "{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}",
-  "ohr_fund": "Fund {nr}",
   "@ohr_serie": {
     "placeholders": {
       "n": {
@@ -10724,6 +10717,12 @@
       }
     }
   },
+  "ohr_lose": "Lose Bänder",
+  "ohr_lose_text": "Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.",
+  "ohr_leicht": "Leicht",
+  "ohr_mittel": "Mittel",
+  "ohr_schwer": "Schwer",
+  "ohr_lose_stand": "{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}",
   "@ohr_lose_stand": {
     "placeholders": {
       "n": {
@@ -10731,6 +10730,7 @@
       }
     }
   },
+  "ohr_fund": "Fund {nr}",
   "@ohr_fund": {
     "placeholders": {
       "nr": {
@@ -16136,42 +16136,6 @@
   "ankunft_af_betrag": "9,90",
   "vog_tag_text": "Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.",
   "@vog_tag_text": {"placeholders": {}},
-  "handgriff_verteilen_auftrag": "Gib jedem, was ihm gehört.",
-  "@handgriff_verteilen_auftrag": {
-    "description": "Auftrag: Dinge vom Tisch nehmen und den Leuten geben, denen sie gehören"
-  },
-  "handgriff_verteilen_hilfe": "Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.",
-  "@handgriff_verteilen_hilfe": {
-    "description": "Erste Hilfe: Ding antippen öffnet es, ziehen gibt es jemandem, Personen antippen lässt sie etwas sagen"
-  },
-  "handgriff_verteilen_falsch": "Das gehört jemand anderem.",
-  "@handgriff_verteilen_falsch": {
-    "description": "Steht da, wenn man jemandem das falsche Ding gibt"
-  },
-  "handgriff_verteilen_frage": "Wer steht noch mit leeren Händen da?",
-  "@handgriff_verteilen_frage": {
-    "description": "Frage, wenn alles verteilt ist und eine Person nichts bekommen hat; man tippt sie an"
-  },
-  "handgriff_verteilen_hat": "Da ist schon etwas in der Hand.",
-  "@handgriff_verteilen_hat": {
-    "description": "Steht da, wenn man bei der letzten Frage jemanden antippt, der sein Ding schon hat"
-  },
-  "handgriff_nachtragen_auftrag": "Schreib die Sätze zu Ende.",
-  "@handgriff_nachtragen_auftrag": {
-    "description": "Auftrag: halbe Sätze auf Papier mit dem zu Ende schreiben, was auf gefundenen Dingen steht"
-  },
-  "handgriff_nachtragen_hilfe": "Radier den Strich weg. Dann zieh einen Fund an den Satz.",
-  "@handgriff_nachtragen_hilfe": {
-    "description": "Erste Hilfe: erst den Strich unter dem Satz wegreiben, dann ein Fundstück darauf ziehen, der Stift schreibt es ab"
-  },
-  "handgriff_nachtragen_falsch": "Der Satz stolpert. Radier das wieder weg.",
-  "@handgriff_nachtragen_falsch": {
-    "description": "Steht da, wenn das falsche Ende hingeschrieben wurde"
-  },
-  "handgriff_nachtragen_erst": "Da steht schon etwas. Radier es erst weg.",
-  "@handgriff_nachtragen_erst": {
-    "description": "Steht da, wenn man auf eine Zeile schreiben will, die noch nicht leer ist"
-  },
   "but_titel": "Der Butler war’s!",
   "but_unter": "Es klingelt, das ganze Haus wartet, und du hast fünf Sekunden.",
   "but_1": "Eine Glocke klingelt, ein Wort erscheint, und du tust es sofort.",
@@ -16402,6 +16366,139 @@
   "abzeichen_weste_text": "Beende in „Der Butler war’s!“ sechs Abende ohne einen einzigen Fleck.",
   "abzeichen_dauerklingeln": "Dauerklingeln",
   "abzeichen_dauerklingeln_text": "Schaff vierzig Klingeln in einer Schicht Überstunden.",
+  "handgriff_verteilen_auftrag": "Gib jedem, was ihm gehört.",
+  "@handgriff_verteilen_auftrag": {
+    "description": "Auftrag: Dinge vom Tisch nehmen und den Leuten geben, denen sie gehören"
+  },
+  "handgriff_verteilen_hilfe": "Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.",
+  "@handgriff_verteilen_hilfe": {
+    "description": "Erste Hilfe: Ding antippen öffnet es, ziehen gibt es jemandem, Personen antippen lässt sie etwas sagen"
+  },
+  "handgriff_verteilen_falsch": "Das gehört jemand anderem.",
+  "@handgriff_verteilen_falsch": {
+    "description": "Steht da, wenn man jemandem das falsche Ding gibt"
+  },
+  "handgriff_verteilen_frage": "Wer steht noch mit leeren Händen da?",
+  "@handgriff_verteilen_frage": {
+    "description": "Frage, wenn alles verteilt ist und eine Person nichts bekommen hat; man tippt sie an"
+  },
+  "handgriff_verteilen_hat": "Da ist schon etwas in der Hand.",
+  "@handgriff_verteilen_hat": {
+    "description": "Steht da, wenn man bei der letzten Frage jemanden antippt, der sein Ding schon hat"
+  },
+  "handgriff_nachtragen_auftrag": "Schreib die Sätze zu Ende.",
+  "@handgriff_nachtragen_auftrag": {
+    "description": "Auftrag: halbe Sätze auf Papier mit dem zu Ende schreiben, was auf gefundenen Dingen steht"
+  },
+  "handgriff_nachtragen_hilfe": "Radier den Strich weg. Dann zieh einen Fund an den Satz.",
+  "@handgriff_nachtragen_hilfe": {
+    "description": "Erste Hilfe: erst den Strich unter dem Satz wegreiben, dann ein Fundstück darauf ziehen, der Stift schreibt es ab"
+  },
+  "handgriff_nachtragen_falsch": "Der Satz stolpert. Radier das wieder weg.",
+  "@handgriff_nachtragen_falsch": {
+    "description": "Steht da, wenn das falsche Ende hingeschrieben wurde"
+  },
+  "handgriff_nachtragen_erst": "Da steht schon etwas. Radier es erst weg.",
+  "@handgriff_nachtragen_erst": {
+    "description": "Steht da, wenn man auf eine Zeile schreiben will, die noch nicht leer ist"
+  },
+  "ankunft_g2_nageln": "Schild annageln",
+  "ankunft_g2_zeichnen": "Kerzenständer zeichnen",
+  "ankunft_g2_geben": "Überreichen",
+  "ankunft_g2_tasche": "In die Tasche greifen",
+  "ankunft_g3_zaehlen": "Stufen zählen",
+  "ankunft_g3_verzeihung": "Verzeihung.",
+  "ankunft_g3_oeffnen": "Tür öffnen",
+  "ankunft_g3_schild": "Detektei",
+  "ankunft_g3_sender": "Sender suchen",
+  "ankunft_g3_legen": "Nebeneinanderlegen",
+  "ankunft_g3_spitzen": "Bleistift spitzen",
+  "ankunft_g4_blaettern": "Umblättern",
+  "ankunft_g4_taschentuch": "Taschentuch reichen",
+  "ankunft_g4_lauschen": "Zuhören",
+  "ankunft_g4_ausschalten": "Ausschalten",
+  "ankunft_g4_abstauben": "Abstauben",
+  "ankunft_g4_kaffee": "Kaffee einschenken",
+  "ankunft_g5_stapfen": "Durch den Schnee stapfen",
+  "ankunft_g5_leuchten": "Hinleuchten",
+  "ankunft_g5_umdrehen": "Umdrehen",
+  "ankunft_g5_doch": "Doch.",
+  "ankunft_g5_klopfen": "Anklopfen",
+  "ankunft_g5_museum": "MUSEUM",
+  "ankunft_g5_gruss": "Guten Abend, Schnee.",
+  "ankunft_g6_halten": "Kiste festhalten",
+  "ankunft_g6_kiste": "BLATTGOLD",
+  "ankunft_g6_fragen": "Im Heft nachschlagen",
+  "ankunft_g6_schalter": "SCHALTER 1",
+  "ankunft_g6_kilo": "38 kg",
+  "ankunft_g6_verboten": "Ist das verboten?",
+  "ankunft_g6_nein": "Nein.",
+  "ankunft_g6_warum": "Fragen, warum",
+  "ankunft_g6_schnell": "Ichbleibehiergutefahrt!",
+  "ankunft_g6_wa": "Wa…",
+  "ankunft_g6_waru": "Waru…",
+  "ankunft_g6_warumleise": "… rum?",
+  "ankunft_g6_wischen": "Scheibe freiwischen",
+  "ankunft_g6_aussteigen": "Aussteigen",
+  "ankunft_g7_zuklappen": "Buch zuklappen",
+  "ankunft_g7_einschenken": "Kaffee einschenken",
+  "ankunft_g7_frage": "Erzählen Sie es mir?",
+  "ankunft_g7_nehmen": "Karte nehmen",
+  "ankunft_g7_haus": "KAMMERSPIELE",
+  "ankunft_g7_reihe": "Reihe zwei, Mitte",
+  "ankunft_g7_datum": "Donnerstag, 17. Dezember",
+  "ankunft_g7_dazu": "Mehr Leute",
+  "ankunft_g7_naalso": "Na also.",
+  "ankunft_g7_anstehen": "Anstehen",
+  "ankunft_g7_abwischen": "Schnee abwischen",
+  "ankunft_g8_heben": "Tasse anheben",
+  "ankunft_g8_stellen": "Wieder hinstellen",
+  "ankunft_g8_recht": "Ganz recht",
+  "ankunft_g8_leise": "Ganz recht.",
+  "ankunft_g8_laut": "Ganz recht!",
+  "ankunft_g8_gehen": "Handschuhe holen",
+  "ankunft_g8_hinauf": "Treppe hinauf",
+  "ankunft_g8_schild": "Detektei",
+  "ankunft_g9_kleben": "Marke aufkleben",
+  "ankunft_g9_kontor": "KONTOR",
+  "ankunft_g9_fehlt": "Es fehlen 2 Cent",
+  "ankunft_g9_absender": "H. S.\nHaus am Hang\nStation drei",
+  "ankunft_g9_schneiden": "Schneiden",
+  "ankunft_g9_gehen": "Zu Fuß weiter",
+  "ankunft_g9_tee": "Einen Schluck Tee",
+  "ankunft_g9_hinterher": "Hinterher",
+  "ankunft_g9_haus": "Haus am Hang",
+  "ankunft_g10_vorbei": "Nach vorn gehen",
+  "ankunft_g10_anstupsen": "Anstupsen",
+  "ankunft_g10_aeh": "Äh …",
+  "ankunft_g10_also": "Also …",
+  "ankunft_g10_schnee": "Schöner Schnee.",
+  "ankunft_g10_waage": "Auf die Waage",
+  "ankunft_g10_nehmen": "Schein nehmen",
+  "ankunft_g10_rampe": "Laderampe 2",
+  "ankunft_g10_schein": "Frachtschein",
+  "ankunft_g10_zerbrechlich": "zerbrechlich",
+  "ankunft_g10_verderblich": "verderblich",
+  "ankunft_g10_fragt": "stellt Fragen",
+  "ankunft_g10_hinauf": "Hinauffahren",
+  "ankunft_g10_sekunden": "Sekunden",
+  "ankunft_g10_hoechstens": "2 Personen, 160 kg",
+  "ankunft_g10_hoehe": "Tannenhöhe",
+  "ankunft_g10_aussteigen": "Aussteigen",
+  "ankunft_g11_bonbon": "Hustenbonbon reichen",
+  "ankunft_g11_mmh": "Mhm.",
+  "ankunft_g11_legen": "Hälften zusammenlegen",
+  "ankunft_g11_gehen": "Nach hinten gehen",
+  "ankunft_g11_studio": "Studio",
+  "ankunft_g11_regie": "Regie",
+  "ankunft_g11_atem": "Den Atem anhalten",
+  "ankunft_g11_sendung": "Auf Sendung",
+  "ankunft_g12_ansehen": "Einander ansehen",
+  "ankunft_g12_horchen": "Ins Tal horchen",
+  "ankunft_g12_zwoelf": "Zwölf!",
+  "ankunft_g12_elf": "Elf!",
+  "ankunft_g12_zehn": "Zehn!",
+  "ankunft_g12_glocke": "Nach der Glocke greifen",
   "bunt_butler_ruf": "Acht Klingeln!",
   "@bunt_butler_ruf": {"placeholders": {}},
   "bunt_butler_bereit": "Für alle dieselben.\nTippe, wenn du bereit bist.",

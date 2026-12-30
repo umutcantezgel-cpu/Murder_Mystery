@@ -53,6 +53,32 @@ class Mensch {
     );
     c.restore();
   }
+
+  /// Sitzt, der Boden liegt in [o]. Alles Weitere wie [Fussgaenger.sitze].
+  void sitze(
+    Canvas c,
+    Offset o, {
+    required double zeit,
+    bool links = false,
+    double licht = 1,
+    double sitz = 6.4,
+    double wippt = 0,
+    double nickt = 0,
+    double beugt = 0,
+    bool augenZu = false,
+    Offset hand = const Offset(5.2, -13.4),
+    Offset andere = const Offset(4.4, -13.2),
+    void Function(Canvas c)? inDerHand,
+    void Function(Canvas c)? inDerAnderen,
+    void Function(Canvas c)? amKopf,
+  }) {
+    c
+      ..save()
+      ..translate(o.dx, o.dy)
+      ..scale(links ? -breit : breit, hoch);
+    _f.sitze(c, licht: licht, zeit: zeit + breit * 7 + hoch * 13, sitz: sitz / hoch, wippt: wippt, nickt: nickt, beugt: beugt, augenZu: augenZu, hand: hand, andere: andere, inDerHand: inDerHand, inDerAnderen: inDerAnderen, amKopf: amKopf);
+    c.restore();
+  }
 }
 
 abstract final class Leute {
@@ -67,4 +93,5 @@ abstract final class Leute {
   static final hedda = Mensch('#D09A2C', '#ecd0ba', '#f1ede6', kopf: 'bun', kleid: true, breit: 0.92, hoch: 0.92);
   static final marcy = Mensch('#A8483A', '#f1c9a5', '#cfc6ba');
   static final nachtweih = Mensch('#3F6C8F', '#e9c6a8', '#8f8a86', kopf: 'cap', breit: 1.14);
+  static final tamme = Mensch('#C9A227', '#e8c4a0', '#c9a15a', kopf: 'cap', hoch: 1.09);
 }
