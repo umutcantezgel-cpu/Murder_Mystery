@@ -205,16 +205,17 @@ void _vorn(Canvas c, Rect ganz, Brettstand b) {
     schrift(c, b.zahl, const Offset(200, 20), 27, Bunt.weiss, breit: 390, plakat: true);
   } else {
     final u = hoppla(t * 2.2);
-    c.um(const Offset(200, 6), 0, gross: 0.6 + u * 0.4, () {
+    c.um(Offset(200, math.max(6, ganz.top + 37)), 0, gross: 0.6 + u * 0.4, () {
       c.block(Rect.fromCenter(center: Offset.zero, width: 388, height: 66), Bunt.goldHell, rund: 12);
       schrift(c, b.ruf, Offset.zero, 34, Bunt.tinte, breit: 372, plakat: true);
     });
   }
   // Die Handschuhe auf der Leine.
+  final weit = math.min(62.0, 368 / b.handschuhe), klein = math.min(1.0, weit / 58);
   for (var i = 0; i < b.handschuhe; i++) {
-    final x = 200 + (i - (b.handschuhe - 1) / 2) * 62, y = 303 - (x - 200) * (x - 200) * 0.0005, fleckig = i >= b.handschuhe - b.flecken, neu = fleckig && b.frisch && i == b.handschuhe - b.flecken, sauber = !fleckig && b.gewaschen && i == b.handschuhe - b.flecken - 1;
+    final x = 200 + (i - (b.handschuhe - 1) / 2) * weit, y = 303 - (x - 200) * (x - 200) * 0.0005, fleckig = i >= b.handschuhe - b.flecken, neu = fleckig && b.frisch && i == b.handschuhe - b.flecken, sauber = !fleckig && b.gewaschen && i == b.handschuhe - b.flecken - 1;
     final u = neu ? hoppla(t * 1.6) : 1.0;
-    c.um(Offset(x, y), schwing(t + i * 0.3, 0.5) * 0.05 + (neu ? schwing(t, 2) * 0.3 * math.max(0, 1 - t) : 0), () {
+    c.um(Offset(x, y), schwing(t + i * 0.3, 0.5) * 0.05 + (neu ? schwing(t, 2) * 0.3 * math.max(0, 1 - t) : 0), gross: klein, () {
       // Die Klammer, dann der Handschuh, Finger nach unten.
       c.um(const Offset(0, 14), math.pi, () => handschuh(c, Offset.zero, fleckig ? Haltung.faust : Haltung.offen, gross: 0.62, arm: 0, links: i.isOdd));
       c.block(const Rect.fromLTRB(-4, -7, 4, 13), Bunt.holzHell, rund: 2);

@@ -16236,5 +16236,15 @@
   "abzeichen_weste": "Die weiße Weste",
   "abzeichen_weste_text": "Beende in „Der Butler war’s!“ sechs Abende ohne einen einzigen Fleck.",
   "abzeichen_dauerklingeln": "Dauerklingeln",
-  "abzeichen_dauerklingeln_text": "Schaff vierzig Klingeln in einer Schicht Überstunden."
+  "abzeichen_dauerklingeln_text": "Schaff vierzig Klingeln in einer Schicht Überstunden.",
+  "bunt_butler_ruf": "Acht Klingeln!",
+  "@bunt_butler_ruf": {"placeholders": {}},
+  "bunt_butler_bereit": "Für alle dieselben.\nTippe, wenn du bereit bist.",
+  "@bunt_butler_bereit": {"placeholders": {}},
+  "bunt_butler_loesung": "Dienstschluss",
+  "@bunt_butler_loesung": {"placeholders": {}},
+  "bunt_butler_loesung_text": "Drei Punkte für die Besten, danach zwei und einer. Acht weiße Handschuhe bringen einen dazu.",
+  "@bunt_butler_loesung_text": {"placeholders": {}},
+  "bunt_butler_wert": "{gut} von {alle}, {zeit} s",
+  "@bunt_butler_wert": {"placeholders": {"gut": {"type": "int"}, "alle": {"type": "int"}, "zeit": {"type": "String"}}}
 }

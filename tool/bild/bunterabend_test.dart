@@ -1,7 +1,7 @@
 // Bildwerkstatt: „Der bunte Abend“, alle am eigenen Gerät, über ein Relais auf diesem Rechner. Zu sehen ist Bens Gerät.
 // Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test --no-pub tool/bild/bunterabend_test.dart   →  build/bild/bunt_<nr>_<was>[_pc][_en].png
-//   GERAET=pc quer, KLEIN=1 kleines Handy, LEUTE=8, SPRACHE=en, SAAT=7 anderes Programm, LAENGE=0 kurz.
+//   GERAET=pc quer, KLEIN=1 kleines Handy, LEUTE=8, SPRACHE=en, SAAT=7 anderes Programm, LAENGE=0 kurz, BIS=3 nur die ersten drei Nummern.
 //   FOLGE=1 LAENGE=3 der erste Abend der Staffel „Hinter dem Vorhang“, NUR=vorhang nur dessen Seiten.
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:async';
@@ -16,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/alibi/gemeinsam/seite.dart' show AlibirundeTisch, AlibirundeTischState;
 import 'package:mordakte/augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch, ZeugenrundeTischState;
 import 'package:mordakte/bunterabend/nummer.dart';
+import 'package:mordakte/bunterabend/nummern/butler.dart';
 import 'package:mordakte/bunterabend/nummern/tat.dart';
 import 'package:mordakte/bunterabend/seite.dart';
 import 'package:mordakte/bunterabend/tisch.dart';
@@ -37,6 +38,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../test/bunterabend/mitspieler.dart';
 import '../../test/geschichte/bank_hilfe.dart';
 import '../../test/party_widgets/hilfe.dart';
+import '../../test/butler/koenner.dart' as koenner;
 
 final _rahmen = GlobalKey(), _umgebung = Platform.environment;
 final _pc = _umgebung['GERAET'] == 'pc', _klein = _umgebung['KLEIN'] == '1', _spr = _umgebung['SPRACHE'] ?? 'de';
@@ -143,7 +145,7 @@ void main() {
     final seite = t.state<BunterabendTischState>(find.byType(BunterabendTisch)), ich = b.ben.ich;
     seite.ziehFrei(['los', saat, int.parse(_umgebung['LAENGE'] ?? '1'), 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, _spr, int.parse(_umgebung['FOLGE'] ?? '0') - 1, 0]);
     await warte(10);
-    while (seite.tisch.laeuft) {
+    while (seite.tisch.laeuft && seite.tisch.nr < int.parse(_umgebung['BIS'] ?? '99')) {
       final tisch = seite.tisch, art = tisch.art.name, schritt = tisch.schritt;
       switch (tisch.phase) {
         case Buntphase.ansage || Buntphase.aufloesung || Buntphase.tafel:
@@ -205,6 +207,9 @@ void main() {
               await warte(((Umlauf(tisch.saat).sekunden - 2) * 10).round(), 100);
               await bild('${art}_3');
               await tippe('zwoelf-jetzt');
+            case Nummernart.butler:
+              final b = t.state<ButlernummerState>(find.byType(Butlernummer));
+              await koenner.dieneMit(t, b.werk!, patzt: (i) => i == 2, beimWechsel: (i, wann) => bild('${art}_x${i}_$wann'));
             default:
               await tippe('tat-los');
               final haus = t.state<TatorthausState>(find.byType(Tatorthaus));

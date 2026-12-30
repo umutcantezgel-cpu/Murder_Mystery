@@ -25164,4 +25164,23 @@ class LEn extends L {
   @override
   String get abzeichen_dauerklingeln_text =>
       'Answer forty bells in one shift of overtime.';
+
+  @override
+  String get bunt_butler_ruf => 'Eight bells!';
+
+  @override
+  String get bunt_butler_bereit =>
+      'The same for everyone.\nTap when you are ready.';
+
+  @override
+  String get bunt_butler_loesung => 'End of shift';
+
+  @override
+  String get bunt_butler_loesung_text =>
+      'Three points for the best, then two and one. Eight white gloves earn one more.';
+
+  @override
+  String bunt_butler_wert(int gut, int alle, String zeit) {
+    return '$gut of $alle, $zeit s';
+  }
 }

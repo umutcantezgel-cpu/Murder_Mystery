@@ -25241,4 +25241,23 @@ class LDe extends L {
   @override
   String get abzeichen_dauerklingeln_text =>
       'Schaff vierzig Klingeln in einer Schicht Überstunden.';
+
+  @override
+  String get bunt_butler_ruf => 'Acht Klingeln!';
+
+  @override
+  String get bunt_butler_bereit =>
+      'Für alle dieselben.\nTippe, wenn du bereit bist.';
+
+  @override
+  String get bunt_butler_loesung => 'Dienstschluss';
+
+  @override
+  String get bunt_butler_loesung_text =>
+      'Drei Punkte für die Besten, danach zwei und einer. Acht weiße Handschuhe bringen einen dazu.';
+
+  @override
+  String bunt_butler_wert(int gut, int alle, String zeit) {
+    return '$gut von $alle, $zeit s';
+  }
 }

@@ -8,6 +8,7 @@ import 'package:mordakte/alibi/gemeinsam/seite.dart' show AlibirundeTisch, Alibi
 import 'package:mordakte/augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch, ZeugenrundeTischState;
 import 'package:mordakte/augenzeuge/gemeinsam/tisch.dart' show Zeugentisch;
 import 'package:mordakte/bunterabend/nummer.dart';
+import 'package:mordakte/bunterabend/nummern/butler.dart';
 import 'package:mordakte/bunterabend/nummern/tat.dart';
 import 'package:mordakte/bunterabend/seite.dart';
 import 'package:mordakte/bunterabend/tisch.dart';
@@ -15,6 +16,7 @@ import 'package:mordakte/bunterabend/vorrat.dart';
 import 'package:mordakte/bunterabend/zwischen.dart';
 
 import 'mitspieler.dart';
+import '../butler/koenner.dart' as koenner;
 
 /// Spielt einen Abend an einem einzigen Gerät, mit echten Tippern überall dort, wo das Gerät weitergegeben wird.
 class Reihumspiel {
@@ -105,6 +107,10 @@ class Reihumspiel {
             await tippe('zwoelf-los');
             await warte(70, 100);
             await tippe('zwoelf-jetzt');
+          case Nummernart.butler:
+            await warte(10);
+            await koenner.dieneMit(t, t.state<ButlernummerState>(find.byType(Butlernummer)).werk!);
+            expect(tisch.antworten[ich] ?? 0, lessThan(1000), reason: 'der Könner patzt nicht');
           default:
             await tippe('tat-los');
             final haus = t.state<TatorthausState>(find.byType(Tatorthaus)), nr = tisch.nr;

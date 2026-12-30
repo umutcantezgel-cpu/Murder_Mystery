@@ -40315,6 +40315,36 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Schaff vierzig Klingeln in einer Schicht Überstunden.'**
   String get abzeichen_dauerklingeln_text;
+
+  /// No description provided for @bunt_butler_ruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Acht Klingeln!'**
+  String get bunt_butler_ruf;
+
+  /// No description provided for @bunt_butler_bereit.
+  ///
+  /// In de, this message translates to:
+  /// **'Für alle dieselben.\nTippe, wenn du bereit bist.'**
+  String get bunt_butler_bereit;
+
+  /// No description provided for @bunt_butler_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Dienstschluss'**
+  String get bunt_butler_loesung;
+
+  /// No description provided for @bunt_butler_loesung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Punkte für die Besten, danach zwei und einer. Acht weiße Handschuhe bringen einen dazu.'**
+  String get bunt_butler_loesung_text;
+
+  /// No description provided for @bunt_butler_wert.
+  ///
+  /// In de, this message translates to:
+  /// **'{gut} von {alle}, {zeit} s'**
+  String bunt_butler_wert(int gut, int alle, String zeit);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

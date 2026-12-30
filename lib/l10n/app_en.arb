@@ -8559,5 +8559,10 @@
   "abzeichen_weste": "Spotless",
   "abzeichen_weste_text": "Finish six evenings of “The Butler Did It!” without a single stain.",
   "abzeichen_dauerklingeln": "Forever Ringing",
-  "abzeichen_dauerklingeln_text": "Answer forty bells in one shift of overtime."
+  "abzeichen_dauerklingeln_text": "Answer forty bells in one shift of overtime.",
+  "bunt_butler_ruf": "Eight bells!",
+  "bunt_butler_bereit": "The same for everyone.\nTap when you are ready.",
+  "bunt_butler_loesung": "End of shift",
+  "bunt_butler_loesung_text": "Three points for the best, then two and one. Eight white gloves earn one more.",
+  "bunt_butler_wert": "{gut} of {alle}, {zeit} s"
 }
