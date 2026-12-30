@@ -1368,6 +1368,9 @@ def eigene_zeilen(repo):
     dazu('altstadt', knoepfe['altstadt_gehoert_ihnen'])
     # Damit stellt sich die Stimme im Profil vor.
     dazu('probe', knoepfe['stimme_probe'])
+    # Zwischenrufe (`Eigenrufe`), durch | getrennt.
+    for ruf in (s for k, v in knoepfe.items() if k.startswith('rufe_') for s in v.split('|')):
+        dazu('rufe', ruf)
     # Im Büro und vor Gericht stehen beide Sprachen nebeneinander.
     geh('buero', json.loads((repo / 'content/buero/besuche.json').read_text()), 1 if KURZ == 'de' else 2)
     for f in sorted((repo / 'content/verhandlung').glob('*.json')):

@@ -5,7 +5,9 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/sprache.dart';
 import 'aufnahmen.dart';
+import 'eigene_stimme.dart';
 import 'kapitelstimme.dart';
 import 'klang.dart';
 import 'quellen.dart';
@@ -110,6 +112,7 @@ class Wachrufe extends ChangeNotifier {
     _ichY = y;
     _ruhe -= dt;
     if (_wer != null && (_nochText -= dt) <= 0) _fertig();
+    if (_puh > 0 && _wer == null && (_puh -= dt) <= 0) _atmeAuf();
     for (final w in wachen) {
       final m = _wachen.putIfAbsent(w.id, () => _Wache(w.lage, 2 + 9 * _zufall.nextDouble()));
       m.bis -= dt;
@@ -148,8 +151,20 @@ class Wachrufe extends ChangeNotifier {
       _ => null,
     };
     if (w.lage == Wachlage.jagt) m.gejagt = true;
+    if (vorher == Wachlage.jagt) _puh = 1.6;
     if (w.lage == Wachlage.runde || w.lage == Wachlage.schlaeft) m.gejagt = false;
     m.bis = 9 + 9 * _zufall.nextDouble();
+  }
+
+  /// So lange noch, bis man selbst aufatmet; 0 heißt, es gibt nichts aufzuatmen.
+  double _puh = 0;
+
+  /// Sie sind weg: Die eigene Figur sagt leise, was sie davon hält ([Eigenrufe]).
+  void _atmeAuf() {
+    _puh = 0;
+    if (_stand.any((w) => w.lage == Wachlage.jagt)) return;
+    final text = Eigenrufe.zieh(oberflaeche.rufe_puh);
+    if (_band?.daten('ich', text) case final daten?) unawaited(Klang.instanz.ruf('rufe/${text.hashCode}', daten, laut: 0.5));
   }
 
   /// Gefasst: Wer am nächsten steht, hat das letzte Wort.
@@ -167,6 +182,7 @@ class Wachrufe extends ChangeNotifier {
     _wachen.clear();
     _stand = const [];
     _ruhe = 5;
+    _puh = 0;
     _aus = false;
   }
 

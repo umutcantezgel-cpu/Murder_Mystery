@@ -16620,6 +16620,42 @@ abstract class L {
   /// **'Guten Abend. Ich hätte da ein paar Fragen.'**
   String get stimme_probe;
 
+  /// Zwischenrufe der eigenen Figur, durch | getrennt: beim Nachhaken im Verhör. Weder du noch Sie. Eingesprochen: Wer einen Satz ändert, muss ihn neu aufnehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ach ja?|Ganz sicher?|Und weiter?|Noch einmal, bitte. Langsam.|Wie war das?|Das ging mir zu schnell.|Genauer, bitte.|Hm. Und dann?|Sonst noch etwas?|Das klingt auswendig gelernt.|Wirklich?|Und das war alles?|Da fehlt doch noch etwas.|Moment. Noch mal von vorn.'**
+  String get rufe_nachhaken;
+
+  /// Wie rufe_nachhaken: wenn man einen Beweis vorlegt.
+  ///
+  /// In de, this message translates to:
+  /// **'Und was ist dann das hier?|Das hier sagt etwas anderes.|Und wie passt das dazu?|Und das hier? Auch Zufall?|Schon mal gesehen?|Dann hätte ich gern eine Erklärung dafür.|Das lag nicht umsonst da.|Und trotzdem habe ich das hier gefunden.'**
+  String get rufe_beleg;
+
+  /// Wie rufe_nachhaken: wenn ein Satz platzt.
+  ///
+  /// In de, this message translates to:
+  /// **'Moment!|Halt.|Das stimmt nicht.|Eben nicht.|Nein. So war es nicht.|Da haben wir es.|Und genau das kann nicht sein.|Erwischt.'**
+  String get rufe_bruch;
+
+  /// Wie rufe_nachhaken: wenn man vor Gericht einen halben Satz ergänzt.
+  ///
+  /// In de, this message translates to:
+  /// **'Hohes Gericht! Dazu habe ich etwas.|Einen Augenblick. Da gehört noch etwas dazu.|Das war nur die halbe Wahrheit.|Hier ist die andere Hälfte.|Wenn das Gericht erlaubt.|Und jetzt den ganzen Satz, bitte.'**
+  String get rufe_gericht;
+
+  /// Wie rufe_nachhaken: bevor man am Krimiabend jemanden anklagt.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich weiß, wer es war.|Ich lege mich fest.|Jetzt bitte alle ganz still.|Der Fall ist klar. Fast.'**
+  String get rufe_anklage;
+
+  /// Wie rufe_nachhaken: wenn man bei einem Nachteinsatz entkommen ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Puh.|Das war knapp.|Nichts passiert. Gar nichts.|Tief durchatmen.|Ganz ruhig. Ganz leise.|Mein Herz klopft lauter als meine Schuhe.|Nie wieder. Na gut, gleich wieder.'**
+  String get rufe_puh;
+
   /// Der Detektiv zeigt eine Fundsache.
   ///
   /// In de, this message translates to:

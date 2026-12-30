@@ -51,15 +51,18 @@ class Kapitelstimme extends ChangeNotifier {
 
   /// Holt das Band zu [kapitel] (`ravensmoor_01`).
   static Future<Kapitelstimme> laden(String kapitel) async {
-    final eigen = eigeneDatei(kapitel);
-    final (band, eigenes) = await (_hole(datei(kapitel)), _hole(eigen)).wait;
+    // Dazu, was man selbst sagt: in diesem Kapitel und überall (`Eigenrufe`).
+    final eigene = [eigeneDatei(kapitel), eigeneDatei('rufe')].nonNulls.toList();
+    final [band, ...eigenes] = await Future.wait([datei(kapitel), ...eigene].map(_hole));
     if (band == null) return Kapitelstimme.stumm(kapitel);
     try {
       final stimme = Kapitelstimme.aus(kapitel, band);
-      if (eigenes != null) {
-        stimme._zeilen.addAll(_lies(eigenes));
-      } else if (eigen != null && !(Aufnahmen.instanz.da?.call(eigen) ?? true)) {
-        unawaited(stimme._warteAuf(eigen));
+      for (final (i, eigen) in eigene.indexed) {
+        if (eigenes[i] case final daten?) {
+          stimme._zeilen.addAll(_lies(daten));
+        } else if (!(Aufnahmen.instanz.da?.call(eigen) ?? true)) {
+          unawaited(stimme._warteAuf(eigen));
+        }
       }
       // Handys holen die Geräusche des Kapitels, bevor die erste Zeile sie braucht.
       Aufnahmen.instanz.bald?.call({

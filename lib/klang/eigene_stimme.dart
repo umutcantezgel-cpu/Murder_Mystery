@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -27,6 +28,36 @@ abstract final class Eigenstimme {
     if (lauf != _lauf) return probe.dispose();
     _probe = probe;
     await probe.sprich('ich', satz);
+  }
+}
+
+/// Was die eigene Figur dazwischenruft: beim Nachhaken, beim Vorlegen, nach einem Schreck. Die Sätze stehen in den
+/// ARB-Dateien (`rufe_…`), durch `|` getrennt, die Aufnahmen in `ich_<stimme>/rufe.band`. [Kapitelstimme.laden] legt sie
+/// jedem Kapitel bei.
+abstract final class Eigenrufe {
+  static final _stapel = <String, List<String>>{};
+  static final _zuletzt = <String, String>{};
+  static final _wuerfel = math.Random();
+
+  /// Der nächste Ruf. Jeder kommt einmal dran, bevor sich einer wiederholt, und nie zweimal nacheinander derselbe.
+  static String zieh(String alle) {
+    final rest = _stapel[alle] ??= [];
+    if (rest.isEmpty) {
+      rest.addAll(alle.split('|')..shuffle(_wuerfel));
+      if (rest.length > 1 && rest.last == _zuletzt[alle]) rest.insert(0, rest.removeLast());
+    }
+    return _zuletzt[alle] = rest.removeLast();
+  }
+
+  static Kapitelstimme? _band;
+
+  /// Sagt einen Ruf, wo sonst niemand spricht. Ohne eigene Stimme bleibt es still.
+  static Future<void> sag(String alle) async {
+    if (Aufnahmen.instanz.eigene == null) return;
+    final band = await Kapitelstimme.eigenes('rufe');
+    _band?.dispose();
+    _band = band;
+    await band.sprich('ich', zieh(alle));
   }
 }
 

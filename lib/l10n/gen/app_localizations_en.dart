@@ -10048,6 +10048,30 @@ class LEn extends L {
   String get stimme_probe => 'Good evening. I have a few questions.';
 
   @override
+  String get rufe_nachhaken =>
+      'Oh, really?|Quite sure?|Go on.|Once more, please. Slowly.|What was that?|That was a bit quick for me.|A little more detail, please.|Hm. And then?|Anything else?|That sounds rehearsed.|Really?|And that was all?|There is something missing.|Hold on. From the top, please.';
+
+  @override
+  String get rufe_beleg =>
+      'Then what is this?|This says something else.|And how does this fit in?|And this? Just a coincidence?|Seen this before?|Then I would like an explanation for this.|This was not lying there for nothing.|And yet I found this.';
+
+  @override
+  String get rufe_bruch =>
+      'Hold on!|Stop.|That is not true.|Not quite.|No. That is not how it was.|There we have it.|And that is exactly what cannot be true.|Got you.';
+
+  @override
+  String get rufe_gericht =>
+      'Your Honour! I have something on that.|One moment. There is more to it.|That was only half the truth.|Here is the other half.|If the court allows.|And now the whole sentence, please.';
+
+  @override
+  String get rufe_anklage =>
+      'I know who did it.|My mind is made up.|Quiet now, please, everyone.|The case is clear. Almost.';
+
+  @override
+  String get rufe_puh =>
+      'Phew.|That was close.|Nothing happened. Nothing at all.|Deep breath.|Nice and calm. Nice and quiet.|My heart is louder than my shoes.|Never again. Well, all right, again in a minute.';
+
+  @override
   String get altstadt_gehoert_ihnen => 'I found something. Is it yours?';
 
   @override

@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/bausteine.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/klang/aufnahmen.dart';
+import 'package:mordakte/klang/eigene_stimme.dart';
 import 'package:mordakte/klang/kapitelstimme.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart';
@@ -74,4 +75,16 @@ void main() {
     Set<String> dateien(String s) => {for (final f in Directory('assets/klang/stimme/ich_$s').listSync()) f.uri.pathSegments.last};
     expect(dateien('hell'), dateien('dunkel'));
   }, skip: !File('assets/klang/stimme/ich_hell/probe.band').existsSync());
+
+  test('Zwischenrufe: jeder kommt dran, keiner zweimal hintereinander', () {
+    const alle = 'a|b|c|d';
+    final runde = [for (var i = 0; i < 40; i++) Eigenrufe.zieh(alle)];
+    for (var i = 0; i < 40; i += 4) {
+      expect(runde.sublist(i, i + 4).toSet(), {'a', 'b', 'c', 'd'});
+    }
+    for (var i = 1; i < 40; i++) {
+      expect(runde[i], isNot(runde[i - 1]));
+    }
+    expect([Eigenrufe.zieh('x'), Eigenrufe.zieh('x')], ['x', 'x']);
+  });
 }

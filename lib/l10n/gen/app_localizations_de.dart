@@ -10086,6 +10086,30 @@ class LDe extends L {
   String get stimme_probe => 'Guten Abend. Ich hätte da ein paar Fragen.';
 
   @override
+  String get rufe_nachhaken =>
+      'Ach ja?|Ganz sicher?|Und weiter?|Noch einmal, bitte. Langsam.|Wie war das?|Das ging mir zu schnell.|Genauer, bitte.|Hm. Und dann?|Sonst noch etwas?|Das klingt auswendig gelernt.|Wirklich?|Und das war alles?|Da fehlt doch noch etwas.|Moment. Noch mal von vorn.';
+
+  @override
+  String get rufe_beleg =>
+      'Und was ist dann das hier?|Das hier sagt etwas anderes.|Und wie passt das dazu?|Und das hier? Auch Zufall?|Schon mal gesehen?|Dann hätte ich gern eine Erklärung dafür.|Das lag nicht umsonst da.|Und trotzdem habe ich das hier gefunden.';
+
+  @override
+  String get rufe_bruch =>
+      'Moment!|Halt.|Das stimmt nicht.|Eben nicht.|Nein. So war es nicht.|Da haben wir es.|Und genau das kann nicht sein.|Erwischt.';
+
+  @override
+  String get rufe_gericht =>
+      'Hohes Gericht! Dazu habe ich etwas.|Einen Augenblick. Da gehört noch etwas dazu.|Das war nur die halbe Wahrheit.|Hier ist die andere Hälfte.|Wenn das Gericht erlaubt.|Und jetzt den ganzen Satz, bitte.';
+
+  @override
+  String get rufe_anklage =>
+      'Ich weiß, wer es war.|Ich lege mich fest.|Jetzt bitte alle ganz still.|Der Fall ist klar. Fast.';
+
+  @override
+  String get rufe_puh =>
+      'Puh.|Das war knapp.|Nichts passiert. Gar nichts.|Tief durchatmen.|Ganz ruhig. Ganz leise.|Mein Herz klopft lauter als meine Schuhe.|Nie wieder. Na gut, gleich wieder.';
+
+  @override
   String get altstadt_gehoert_ihnen =>
       'Ich habe etwas gefunden. Gehört das Ihnen?';
 
