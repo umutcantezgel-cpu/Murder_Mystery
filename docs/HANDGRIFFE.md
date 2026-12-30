@@ -1071,6 +1071,35 @@ Regeln: `querschnitt_spiel.dart`, Bild: `bild/querschnitt.dart`, alle Zimmer: `b
 Zimmer: `bett`, `tuer`, `pult`, `fenster`, `kueche`, `speisekammer`, `karten`, `haeuschen`, `gepaeck`, `uebergang`, `schreibabteil`, `etagenbett`, `abteil`, `sofa`, `zeichenzelt`, `teezelt`, `generatorzelt`, `funkzelt`, `salonzelt`, `amtszelt`, `vorratszelt`, `pressezelt`, `bogentuer`, `eiskuebel`, `buffet`, `kaminbank`, `regie`, `kamera`, `maske`, `kieskiste`, `punkt`, `keksdose`, `klavier`, `praxis`, `radiozimmer`, `heizkeller`, `strickstuhl`, `suppentopf`, `haengematte`, `kasse`, `schreibtisch`. Ein neues ist eine Zeile in `raumbilder` mit einem Maler für hinten und einem für vorn. Zwei Zimmer hintereinander in der Liste
 (das erste und zweite, das dritte und vierte) liegen immer nebeneinander.
 
+## `klappbuch`: Gesicht, Kostüm und Beine
+
+Ein Buch mit Spirale, jede Seite ist in drei Streifen geschnitten: oben ein ausgeschnittenes Foto, in der Mitte ein Kostüm, unten die Beine und was jemand tut, beides mit Filzstift gemalt.
+Man zieht jeden Streifen für sich zur Seite (oder tippt: rechts vor, links am Rand zurück) und klammert fest, was zusammengehört. Stimmen alle drei, springt die Figur ausgeschnitten auf das Regal, sonst sagt die Klammer, ob schon zwei passen.
+Am Ende geht ein Vorhang auf, und alle verbeugen sich. Regeln: `klappbuch_spiel.dart`, Buch: `bild/klappbuch.dart`, Kostüme und Beine: `bild/klappkostueme.dart` (dreizehn und dreizehn, an Hals und Hüfte gleich breit, also passt jedes an jedes).
+Die Gesichter sind die Bildnisse der Personen aus dem Kapitel.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `figuren` | zwei bis acht: `id`, `kopf` (wessen Gesicht, sonst `id`) oder `look`, `kleid`, `beine`, die Zeilen `name` und `dazu`, `als` und `alsdazu`, `tut` und `tutdazu`, `text` (wenn alles beisammen ist), `wer` (wer das sagt) |
+| `irrt` | ein Satz für genau eine falsche Mischung: `kopf`, `kleid`, `beine` (Kennungen von Figuren, was fehlt, ist egal), `text`, `wer` |
+| `anfang` | was zu Beginn dasteht |
+
+## `entlasten`: jemanden wörtlich entlasten
+
+Auf einer Serviette ist mit dem Kugelschreiber eine Waage gemalt. Links liegt auf eisernen Gewichten, was gegen jemanden spricht, rechts hängt dieser Jemand in der Luft und hält sich fest.
+Darunter (quer: daneben) liegt, was dagegen spricht. Zieht man es auf den richtigen Verdacht, wird aus dem Gewicht Papier, ein Ballon trägt es fort, und die rechte Schale sinkt ein Stück. Was nur nett ist, wiegt nichts.
+Liegt links nichts mehr, steht der Name da, und man streicht ihn mit dem Stift durch. Darunter schreibt sich, was übrig bleibt. Wer lieber tippt, tippt erst das eine und dann das andere an.
+Regeln und Schwingen der Waage: `entlasten_spiel.dart`, Bilder: `bild/entlasten.dart` (auch die Figuren), die Sachen: `bild/fundstuecke_verdacht.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `name`, `figur` | wer in der Luft hängt, und wie er aussieht: `mann`, `frau`, `katze`, `hund`, `papagei` |
+| `lasten` | ein bis sechs: `id`, `was` (ein Fundstück), `name` (ein Wort, steht auf dem Gewicht), `text` (der Verdacht), `leicht` (was dasteht, wenn er weg ist), `wer` (wer das sagt) |
+| `gegen` | höchstens acht: `was`, `name`, `text`, `gegen` (Kennung des Verdachts), ohne `gegen` ist es nur nett, dann steht `falsch` da |
+| `rest` | die Zeilen, die am Ende übrig bleiben (`text`) |
+| `wackelt` | was jemand sagt, wenn man danebenliegt oder ihn anstupst (`text`, `wer`) |
+| `anfang` | was zu Beginn dasteht |
+
 ## `tastenplan`: ein Haus liegt auf einer Tastatur
 
 Auf dem Klavierdeckel liegt ein Grundriss mit Berg und Tal, darunter genauso breit zwei Oktaven. Die Farbe der Taste sagt, auf welcher Seite des Hauses man ist, ihr Platz, wie weit links.

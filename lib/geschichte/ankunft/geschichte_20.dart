@@ -42,8 +42,8 @@ class AnkunftGeduld extends Ankunftsbild {
       nach: 4.2,
       schnitt: true,
       tat: Tat.tippen((l) => l.ankunft_g20_wunsch, Icons.auto_awesome_rounded, mal: 3, pause: 1, ab: 1.2, klang: (n) {
-        Klang.instanz.spiele('eigen_reif', varianten: 2, laut: 0.5);
-        if (n == 3) Klang.instanz.spiele('tisch_glocke', varianten: 2, laut: 0.8, nach: const Duration(milliseconds: 1500));
+        Klang.instanz.einmal('szene_sternschnuppe', laut: 0.8);
+        if (n == 3) Klang.instanz.einmal('szene_geduldhorn', laut: 0.8, nach: const Duration(milliseconds: 1000));
       }),
     ),
     Augenblick(

@@ -1741,13 +1741,6 @@
   "start_spielen": "Play",
   "start_ansehen": "View case",
   "start_akte_nummer": "Case {n}",
-  "@start_akte_nummer": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
   "handgriff_hand": "Hand",
   "handgriff_lupe": "Magnifier",
   "handgriff_lampe": "Lamp",
@@ -1800,6 +1793,13 @@
   "handgriff_tipp_figur": "{name} belongs here at this time.",
   "handgriff_tipp_weg": "{name} wasn't here at this time.",
   "handgriff_stand": "{n} of {m}",
+  "@start_akte_nummer": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "start_eigener_abend": "Plan your own evening",
   "stimmen_titel": "Voices",
   "stimmen_hinweis": "When you open a case or a chapter, the app downloads its voices. If one is missing, your device's own voice reads instead.",
@@ -8548,6 +8548,15 @@
   "ankunft_af_schild": "Evenrest Gardens",
   "ankunft_af_betrag": "9.90",
   "vog_tag_text": "A flight across Europe. Today everyone gets the same board.",
+  "handgriff_verteilen_auftrag": "Give everyone what is theirs.",
+  "handgriff_verteilen_hilfe": "Tap to look inside, drag to hand over. You can ask people, too.",
+  "handgriff_verteilen_falsch": "That belongs to somebody else.",
+  "handgriff_verteilen_frage": "Who is still standing there empty-handed?",
+  "handgriff_verteilen_hat": "Those hands are already full.",
+  "handgriff_nachtragen_auftrag": "Finish writing the sentences.",
+  "handgriff_nachtragen_hilfe": "Rub out the line. Then drag something you found onto the sentence.",
+  "handgriff_nachtragen_falsch": "The sentence trips over itself. Rub that out again.",
+  "handgriff_nachtragen_erst": "Something is written there already. Rub it out first.",
   "but_titel": "The Butler Did It!",
   "but_unter": "A bell rings, the whole house is waiting, and you have five seconds.",
   "but_1": "A bell rings, a word appears, and you do it at once.",
@@ -8988,6 +8997,12 @@
   "ankunft_zb_tasche": "Search your pockets",
   "ankunft_zb_notizbuch": "No notebook.",
   "ankunft_zb_gruessgott": "Good day to you!",
+  "handgriff_entlasten_auftrag": "Take the weight out of every suspicion.",
+  "handgriff_entlasten_hilfe": "Drag something onto the suspicion it answers.",
+  "handgriff_entlasten_leicht": "And just like that, the suspicion weighs nothing.",
+  "handgriff_entlasten_falsch": "One has nothing to do with the other.",
+  "handgriff_entlasten_nichts": "That’s nice. The scales don’t feel a thing.",
+  "handgriff_entlasten_streichen": "Run the pen across the name. It doesn’t belong here.",
   "spaet_unter": "Everyone questions the same night porter. Whoever knows first what went on in the room rings the bell.",
   "spaet_text": "Mr. Leise tells you what strange thing happened in one of the rooms. You take turns asking him a question, and everyone hears the answer. If you think you know, ring the bell: the sooner, the more points.",
   "spaet_hin": "To the front desk",
@@ -9104,5 +9119,13 @@
   "probe_nochmal": "Once more",
   "probe_weiter": "Continue with act {n}",
   "probe_tag_vom": "Programme of {tag}",
-  "probe_getippt": "You guessed {n}."
+  "probe_getippt": "You guessed {n}.",
+  "handgriff_klappbuch_auftrag": "Turn the strips until the whole figure fits.",
+  "handgriff_klappbuch_wer": "WHO",
+  "handgriff_klappbuch_als": "AS WHAT",
+  "handgriff_klappbuch_tut": "DOES WHAT",
+  "handgriff_klappbuch_hilfe": "Pull each strip aside on its own.",
+  "handgriff_klappbuch_klammer": "Does the whole figure fit? Then it’s time for the peg.",
+  "handgriff_klappbuch_zwei": "Two of the parts belong together. The third doesn’t yet.",
+  "handgriff_klappbuch_keins": "Nothing here goes together yet. It’s funny, though."
 }

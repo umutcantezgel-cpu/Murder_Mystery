@@ -27,8 +27,7 @@ class AnkunftMaske extends Ankunftsbild {
       nach: 1.8,
       schnitt: true,
       tat: Tat.tippen((l) => l.ankunft_g14_beissen, Icons.bakery_dining_rounded, mal: 3, pause: 0.7, ab: 1.4, klang: (n) {
-        Klang.instanz.spiele('hand_teig', varianten: 3, laut: 0.6);
-        if (n == 2) Klang.instanz.spiele('hand_platsch', varianten: 2, laut: 0.5, nach: const Duration(milliseconds: 380));
+        n == 2 ? Klang.instanz.einmal('szene_krapfenbiss', laut: 0.9) : Klang.instanz.spiele('hand_teig', varianten: 3, laut: 0.6);
       }),
     ),
     Augenblick(

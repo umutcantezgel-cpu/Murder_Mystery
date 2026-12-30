@@ -2800,11 +2800,9 @@
   },
   {
    "id": "r_masken14",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Wer steckt worunter?",
-   "text": [
-    "Sechs Masken und sechs Namen. Verbinde sie."
-   ],
+   "text": [],
    "hilfen": [
     "Wer einen Overall trägt, muss noch kein Hausmeister sein.",
     "Zwei Leute aus deinem Haus haben die Kleider getauscht."
@@ -2812,22 +2810,95 @@
    "geloest": [
     "Sechs Masken, sechs Namen. Herr Petersen und Herr Kubin haben getauscht, und beide schwitzen vor Glück. Nur ein Name fehlt noch: der des Intendanten. Und eine Maske ist noch übrig."
    ],
-   "links": [
-    "Die Eule",
-    "Der Schneemann",
-    "Das Aprilwetter",
-    "Der Briefumschlag",
-    "Der Mann im Overall",
-    "Der Herr mit dem Scheitel"
-   ],
-   "rechts": [
-    "Frau Sacht, die Souffleuse",
-    "Herr Krall von der Bühnentechnik",
-    "Pia, die zwei Schwestern auf einmal spielt",
-    "Fatma, Papier und Schnitt",
-    "Herr Petersen, erster Stock links",
-    "Herr Kubin, Hausmeister"
-   ]
+   "szene": {
+    "titel": "Wer steckt worunter?",
+    "auftrag": "Blättere zu jedem Gesicht die Maske.",
+    "handgriff": "klappbuch",
+    "anfang": "Milo hat aus den Theaterfotos ein Klappbuch gemacht.",
+    "figuren": [
+     {
+      "id": "sacht",
+      "kleid": "eule",
+      "beine": "luke",
+      "name": "Frau Sacht",
+      "dazu": "die Souffleuse",
+      "als": "Die Eule",
+      "tut": "Sagt anderen Leuten ihre Sätze zu Ende.",
+      "wer": "milo",
+      "text": "Die kennt jeden Satz. Sogar meine Ausreden."
+     },
+     {
+      "id": "krall",
+      "kleid": "schneemann",
+      "beine": "schnee",
+      "name": "Herr Krall",
+      "dazu": "von der Bühnentechnik",
+      "als": "Der Schneemann",
+      "tut": "Kennt jeden Schnee mit Nummer.",
+      "wer": "milo",
+      "text": "Sechs ist nass und bleibt liegen. Das hat er mir dreimal erklärt."
+     },
+     {
+      "id": "pia",
+      "kleid": "wetter",
+      "beine": "regen",
+      "name": "Pia",
+      "dazu": "spielt zwei Schwestern auf einmal",
+      "als": "Das Aprilwetter",
+      "tut": "Ist von links nett und von rechts nicht.",
+      "wer": "milo",
+      "text": "Zwei Schwestern in einem Kostüm. Das spart Stoff."
+     },
+     {
+      "id": "fatma",
+      "kleid": "umschlag",
+      "beine": "papier",
+      "name": "Fatma",
+      "dazu": "Papier und Schnitt",
+      "als": "Der Briefumschlag",
+      "tut": "Erkennt jedes Papier am Griff.",
+      "wer": "milo",
+      "text": "Sie hat sich selbst zugeklebt. Jetzt muss jemand für sie die Tür aufmachen."
+     },
+     {
+      "id": "petersen",
+      "kleid": "overall",
+      "beine": "gong",
+      "name": "Herr Petersen",
+      "dazu": "erster Stock links",
+      "als": "Der Mann im Overall",
+      "tut": "Entschuldigt sich bei einem Gong.",
+      "wer": "milo",
+      "text": "Vorhin hat er sich auch bei meinem Stuhl entschuldigt."
+     },
+     {
+      "id": "kubin",
+      "kleid": "anzug",
+      "beine": "heizung",
+      "name": "Herr Kubin",
+      "dazu": "der Hausmeister",
+      "als": "Der Herr mit dem Scheitel",
+      "tut": "Sagt erst Nein und klopft dann Heizkörper.",
+      "wer": "milo",
+      "text": "Er hat Guten Tag zu mir gesagt! Abgelesen, aber gesagt."
+     }
+    ],
+    "irrt": [
+     {
+      "text": "Der Hausmeister als Hausmeister? Das wäre ja gar kein Kostüm.",
+      "kopf": "kubin",
+      "kleid": "petersen",
+      "wer": "milo"
+     },
+     {
+      "text": "So läuft Herr Petersen doch jeden Tag herum.",
+      "kopf": "petersen",
+      "kleid": "kubin",
+      "wer": "milo"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_monde14",

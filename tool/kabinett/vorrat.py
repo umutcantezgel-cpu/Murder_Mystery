@@ -107,6 +107,8 @@ FAECHER = {
     'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
     'mitschrift': (['Nebenan', 'Next door'], ['Halt den Stift gedrückt, solange es nebenan rumort. Dann such den Zettel, der genauso klingt.', 'Hold the pencil down while there’s a racket next door. Then find the note that sounds the same.'], 'bleistift', '3E5C5A'),
     'querschnitt': (['Stromausfall', 'Power cut'], ['Trag alle mit der Laterne durchs dunkle Haus und stell sie dorthin, wo sie waren.', 'Carry everyone through the dark house by lantern light and put them where they were.'], 'grubenlampe', '4A4632'),
+    'klappbuch': (['Kopf, Bauch, Fuß', 'Head, middle, feet'], ['Blättere Gesicht, Kostüm und Beine, bis eine Figur ganz ist.', 'Turn face, costume and legs until a figure is whole.'], 'maske', '7E2B3A'),
+    'entlasten': (['Auf der Waage', 'In the balance'], ['Nimm jedem Verdacht sein Gewicht, dann streich den Namen durch.', 'Take the weight out of every suspicion, then cross out the name.'], 'laechelknopf', '236668'),
     'tastenplan': (['Ein Haus voller Töne', 'A house full of notes'], ['Das Klavier meint mit jeder Taste ein Zimmer. Find es, dann spiel selbst.', 'With every key the piano means a room. Find it, then play it yourself.'], 'metronom', '26324F'),
     'radiobau': (['Das wird ein Radio', 'This will be a radio'], ['Leg jedes Ding an seinen Platz, zieh die Drähte und such mit der Nadel, bis jemand spricht.', 'Put each thing in its place, run the wires and search with the needle until somebody speaks.'], 'eierschneider', '2F4468'),
     'kopfhoerer': (['Regler ohne Schild', 'Faders without labels'], ['Steck den Kopfhörer ein, hör hinein und finde heraus, wo das Mikrofon hängt.', 'Plug in the headphones, listen in and find out where the microphone is.'], 'mikrofon', '3A4A44'),
@@ -1017,6 +1019,107 @@ AUFGABEN['mitschrift'] = dict(
     treffer=[['Genau so klang es am {T}.', 'It sounded just like that on {T}.'], ['Strich für Strich wie am {T}.', 'Line for line like {T}.']],
     ende=[['{A} klopft an die Wand. „Schreiben Sie da etwa mit?“', '{A} knocks on the wall. “Are you writing this down?”'], ['{A} macht das also jede Woche. Immer an derselben Stelle ist Pause.', 'So {A} does this every week. The break always comes in the same place.'], ['Nebenan ist es jetzt still. Viel zu still.', 'It is quiet next door now. Far too quiet.'], ['{A} hört auf. Dafür fängt oben jemand an.', '{A} stops. And somebody upstairs starts.']],
     tage=[['Montag', 'Monday'], ['Dienstag', 'Tuesday'], ['Mittwoch', 'Wednesday'], ['Donnerstag', 'Thursday'], ['Freitag', 'Friday'], ['Samstag', 'Saturday'], ['Sonntag', 'Sunday']],
+)
+
+AUFGABEN['klappbuch'] = dict(
+    titel=[['Kopf, Bauch, Fuß', 'Head, middle, feet'], ['Das Familienalbum', 'The family album'], ['Wer war das denn?', 'Who on earth was that?'], ['Bunt gemischt', 'All mixed up'], ['Drei Teile, ein Mensch', 'Three parts, one person']],
+    auftrag=['Lies die Streifen, dann blättere.', 'Read the strips, then turn them.'],
+    anfang=[['Auf jedem Streifen steht ein Hinweis. Blättere sie alle durch.', 'There’s a clue on every strip. Turn them all once.'], ['Manche Streifen sagen nur, was nicht stimmt. Auch das hilft.', 'Some strips only say what isn’t true. That helps too.']],
+    hilfen=[['Such zuerst einen Streifen, der etwas sicher weiß.', 'Look for a strip that’s sure of something first.'], ['Was unter dem Kostüm steht, sagt dir oft die Beine dazu.', 'The note next to the costume often tells you the legs.'], ['Schließ aus, was nicht sein kann. Am Ende bleibt immer eins übrig.', 'Rule out what can’t be. There’s always one left in the end.']],
+    ende=[['Alle sind wieder ganz. Zumindest auf Papier.', 'Everyone’s back in one piece. On paper, at least.'], ['Das Album geht zurück an die Familie. Sie wird alles abstreiten.', 'The album goes back to the family. They’ll deny everything.'], ['Eine schöne Vorstellung. Das Publikum war aus Pappe und sehr gerührt.', 'A lovely performance. The audience was made of cardboard, and deeply moved.']],
+    ja=[['So mag sich {A} am liebsten.', 'That’s how {A} likes to look.'], ['{A} hat das angeblich nie getragen.', '{A} claims never to have worn that.'], ['Dieses Bild kommt über den Kamin.', 'That one’s going over the mantelpiece.'], ['{A} besteht darauf, dass es ein Zufall war.', '{A} insists it was a coincidence.'], ['Von hinten sieht es noch besser aus.', 'It looks even better from behind.'], ['{A} möchte einen Abzug. Und dann das Original.', '{A} would like a copy. And then the original.'], ['Das erklärt die Geräusche von neulich.', 'That explains the noises the other day.']],
+    # {A} ist ein Name, {N} ein Kostüm („die Eule“), {K} dasselbe zum Anziehen („den Frack“), {W} ein Ort („am Gong“).
+    kopfkleidja=['Ich trage {K}.', 'I’m wearing {K}.'],
+    kopfkleidnein=['{N}? Nicht mit mir.', '{N}? Not me.'],
+    kopfbeineja=['Mich findest du {W}.', 'You’ll find me {W}.'],
+    kopfbeinenein=['{W}? Niemals.', '{W}? Never.'],
+    kleidbeineja=['Zuletzt gesehen {W}.', 'Last seen {W}.'],
+    kleidbeinenein=['War nie {W}.', 'Never seen {W}.'],
+    kleidkopfnein=['Passt {A} nicht.', 'Doesn’t fit {A}.'],
+    beinekopfnein=['{A} war nie hier.', '{A} was never here.'],
+    beinekleidnein=['Hier trug niemand {K}.', 'Nobody wore {K} here.'],
+    kleider=[
+        ['eule', ['die Eule', 'the owl'], ['die Eule', 'the owl']],
+        ['schneemann', ['der Schneemann', 'the snowman'], ['den Schneemann', 'the snowman']],
+        ['wetter', ['das Aprilwetter', 'the April weather'], ['das Aprilwetter', 'the April weather']],
+        ['umschlag', ['der Briefumschlag', 'the envelope'], ['den Briefumschlag', 'the envelope']],
+        ['overall', ['die Latzhose', 'the dungarees'], ['die Latzhose', 'the dungarees']],
+        ['frack', ['der Frack', 'the tailcoat'], ['den Frack', 'the tailcoat']],
+        ['koch', ['die Kochjacke', 'the chef’s jacket'], ['die Kochjacke', 'the chef’s jacket']],
+        ['ringel', ['das Ringelhemd', 'the striped shirt'], ['das Ringelhemd', 'the striped shirt']],
+        ['ritter', ['die Rüstung', 'the armour'], ['die Rüstung', 'the armour']],
+        ['ballett', ['das Tutu', 'the tutu'], ['das Tutu', 'the tutu']],
+        ['garten', ['die Gartenschürze', 'the garden apron'], ['die Gartenschürze', 'the garden apron']],
+        ['taucher', ['der Taucheranzug', 'the diving suit'], ['den Taucheranzug', 'the diving suit']],
+    ],
+    beine=[
+        ['luke', ['in der Luke', 'in the hatch']],
+        ['schnee', ['an der Schneemaschine', 'at the snow machine']],
+        ['regen', ['mit einem Bein im Regen', 'with one leg in the rain']],
+        ['papier', ['zwischen Papierschnipseln', 'among paper scraps']],
+        ['gong', ['am Gong', 'by the gong']],
+        ['heizung', ['am Heizkörper', 'by the radiator']],
+        ['spitze', ['auf Zehenspitzen', 'on tiptoe']],
+        ['beet', ['im Blumenbeet', 'in the flower bed']],
+        ['topf', ['neben dem Nudeltopf', 'next to the pasta pot']],
+        ['anker', ['an Deck', 'on deck']],
+        ['noten', ['beim Notenständer', 'by the music stand']],
+        ['hund', ['mit einem Hund am Bein', 'with a dog on one leg']],
+        ['rollen', ['auf Rollschuhen', 'on roller skates']],
+    ],
+)
+
+AUFGABEN['entlasten'] = dict(
+    titel=[['Im Zweifel dafür', 'The benefit of the doubt'], ['Ein leichter Fall', 'A light case'], ['Alles halb so schwer', 'Not so heavy after all'], ['Auf der Waage', 'In the balance'], ['Runter kommen sie immer', 'What goes up']],
+    auftrag=['Nimm jedem Verdacht das Gewicht.', 'Make every suspicion weightless.'],
+    hilfen=[['Lies erst den Verdacht, dann such unten, was ihn erklärt.', 'Read the suspicion first, then look below for what explains it.'], ['Nette Dinge wiegen nichts. Nur was etwas erklärt, hilft.', 'Nice things weigh nothing. Only an explanation helps.'], ['Liegt nichts mehr links, streich den Namen durch.', 'When there’s nothing left on the left, cross out the name.']],
+    # Was nur nett ist: Bild, Name, Satz, was die Waage dazu sagt.
+    nett=[
+        ['laechelknopf', ['Nettes Lächeln', 'Nice smile'], ['Ein sehr nettes Lächeln.', 'A very nice smile.'], ['Das Lächeln bleibt. Die Waage auch.', 'The smile stays. So do the scales.']],
+        ['bueste', ['Guter Ruf', 'Good name'], ['Der beste Ruf in der ganzen Straße.', 'The best name in the whole street.'], ['Ein guter Ruf glänzt. Wiegen tut er nichts.', 'A good name shines. It doesn’t weigh a thing.']],
+        ['rose', ['Liebe Worte', 'Kind words'], ['Alle sagen nur Gutes.', 'Everybody says nice things.'], ['Schön gesagt. Die Waage hat nicht zugehört.', 'Nicely put. The scales weren’t listening.']],
+        ['marzipanigel', ['Geschenk', 'A present'], ['Ein Igel aus Marzipan, für die Ermittlung.', 'A marzipan hedgehog for the investigation.'], ['Das ist Bestechung. Süß, aber zu leicht.', 'That’s bribery. Sweet, but too light.']],
+        ['luftschlangen', ['Gute Laune', 'Good mood'], ['Seit dem Morgen bester Laune.', 'In the best of moods since morning.'], ['Gute Laune ist kein Alibi.', 'A good mood isn’t an alibi.']],
+        ['schattenriss', ['Bauchgefühl', 'Gut feeling'], ['Du hast da so ein Gefühl.', 'You’ve just got a feeling.'], ['Gefühle bleiben auf keiner Waage liegen.', 'Feelings never stay on the scales.']],
+    ],
+    # Wer in der Luft hängt. Je Paar: Bild, Wort auf dem Gewicht, Verdacht, was dasteht, wenn er weg ist, dann Bild, Name und Satz von dem, was ihn erklärt.
+    wer=[
+        dict(name=['Minka', 'Minka'], figur='katze', anfang=['Die Torte hat ein Loch, und alle sehen die Katze an.', 'There’s a hole in the cake, and everyone’s looking at the cat.'], paare=[
+            ['pfotenabdruck', ['Pfote', 'Paw'], ['Auf dem Tisch ist ein Abdruck von einer Pfote.', 'There’s a paw print on the table.'], ['Gestern gab es noch gar keine Torte.', 'There wasn’t any cake yesterday.'], 'zeitung', ['Zeitung', 'Newspaper'], ['Unter der Zeitung von gestern geht der Abdruck weiter.', 'The print carries on under yesterday’s newspaper.']],
+            ['haar', ['Haar', 'Hair'], ['An der Sahne klebt ein langes Haar.', 'There’s a long hair stuck to the cream.'], ['Dieses Haar kommt aus einem Laden.', 'That hair came from a shop.'], 'peruecke', ['Perücke', 'Wig'], ['Hier fehlt genau ein Haar.', 'Exactly one hair is missing here.']],
+            ['glocke', ['Glocke', 'Bell'], ['Um drei hat jemand ein Glöckchen gehört.', 'Somebody heard a little bell at three.'], ['Es klingelt nun einmal so dünn.', 'It just has a very thin ring.'], 'telefon', ['Telefon', 'Telephone'], ['Um drei hat das alte Telefon geläutet.', 'The old telephone rang at three.']],
+            ['kissen', ['Kissen', 'Cushion'], ['Das Kissen neben der Torte war noch warm.', 'The cushion next to the cake was still warm.'], ['Es war also nur ein Teewärmer.', 'So it was only a tea cosy.'], 'teetasse', ['Heißer Tee', 'Hot tea'], ['Der Tee stand die ganze Zeit auf dem Kissen.', 'The tea was standing on the cushion the whole time.']],
+            ['teller', ['Teller', 'Plate'], ['Ihr Teller ist noch voll. Sie hat keinen Hunger.', 'Her plate’s still full. She isn’t hungry.'], ['Davon wäre niemand satt geworden.', 'That wouldn’t have filled anybody up.'], 'zitrone', ['Zitrone', 'Lemon'], ['Auf ihrem Fisch liegt Zitrone. Die rührt sie nie an.', 'There’s lemon on her fish. She never touches that.']],
+        ], rest=[['Isst gern Torte', 'Likes cake'], ['Trägt eine Perücke', 'Wears a wig']], ende=['Minka springt von der Waage und geht zu ihrem Teller. Den Rest findest du heraus.', 'Minka jumps off the scales and goes to her plate. The rest is up to you.']),
+        dict(name=['Kapitän', 'Captain'], figur='papagei', anfang=['Jemand hat das Geheimnis verraten. Alle sehen zum Papagei.', 'Somebody gave away the secret. Everyone’s looking at the parrot.'], paare=[
+            ['feder', ['Feder', 'Feather'], ['Neben dem Tagebuch liegt eine Feder.', 'There’s a feather next to the diary.'], ['Diese Feder war nie an einem Papagei.', 'That feather was never on a parrot.'], 'strohhut', ['Hut', 'Hat'], ['Am Hut steckt sonst eine Feder. Heute nicht.', 'There’s usually a feather in the hat. Not today.']],
+            ['buch', ['Tagebuch', 'Diary'], ['Das Tagebuch lag offen vor seinem Käfig.', 'The diary was lying open in front of his cage.'], ['Lesen konnte er noch nie.', 'He’s never been able to read.'], 'brille', ['Brille', 'Glasses'], ['Im Tagebuch steckt eine Lesebrille.', 'There’s a pair of reading glasses in the diary.']],
+            ['mikrofon', ['Stimme', 'Voice'], ['Auf dem Band ist seine Stimme.', 'It’s his voice on the tape.'], ['Langsam abgespielt ist es ein Onkel.', 'Played slowly, it’s an uncle.'], 'tonband', ['Tonband', 'Tape'], ['Das Band läuft doppelt so schnell, wie es soll.', 'The tape’s running at twice the speed.']],
+            ['haselnuss', ['Nüsse', 'Nuts'], ['Er hat heute doppelt so viele Nüsse wie sonst.', 'He’s got twice as many nuts as usual today.'], ['Bezahlt wurde er nicht. Nur gefeiert.', 'Nobody paid him. They were celebrating him.'], 'kerze', ['Kerze', 'Candle'], ['Er hat Geburtstag. Da gibt es immer doppelt.', 'It’s his birthday. He always gets double.']],
+            ['schluessel', ['Käfig', 'Cage'], ['Sein Käfig stand die ganze Nacht offen.', 'His cage was open all night.'], ['Durch diese Tür ist niemand gegangen.', 'Nobody’s been through that door.'], 'wollmaus', ['Staub', 'Dust'], ['Auf der Schwelle vom Käfig liegt dicker Staub.', 'There’s thick dust on the doorstep of the cage.']],
+        ], rest=[['Trägt einen Hut', 'Wears a hat'], ['Liest fremde Tagebücher', 'Reads other people’s diaries']], ende=['Der Papagei ordnet seine Federn. „Ich sage nichts“, sagt er. Es ist das Erste, was er je gesagt hat.', 'The parrot tidies his feathers. “I’m saying nothing,” he says. It’s the first thing he’s ever said.']),
+        dict(name=['Baron', 'Baron'], figur='hund', anfang=['Das Rosenbeet ist umgegraben. Der Hund sieht schuldig aus.', 'Somebody’s dug up the rose bed. The dog looks guilty.'], paare=[
+            ['erdklumpen', ['Erde', 'Soil'], ['An seinen Pfoten klebt Erde.', 'There’s soil on his paws.'], ['Er wollte nur den Kaktus begrüßen.', 'He only wanted to say hello to the cactus.'], 'blumentopf', ['Blumentopf', 'Flowerpot'], ['Im Flur ist ein Blumentopf umgefallen.', 'A flowerpot’s been knocked over in the hall.']],
+            ['spaten', ['Loch', 'Hole'], ['Das Loch ist genau so groß wie er.', 'The hole’s exactly his size.'], ['So gerade gräbt keine Pfote.', 'No paw digs that straight.'], 'lineal', ['Lineal', 'Ruler'], ['Alle vier Kanten sind schnurgerade.', 'All four edges are dead straight.']],
+            ['stiefel', ['Stiefel', 'Boot'], ['Ein Gartenstiefel ist angeknabbert.', 'One of the garden boots has been nibbled.'], ['Er war also schon so, und dafür billiger.', 'So it came like that, only cheaper.'], 'quittung', ['Kassenzettel', 'Receipt'], ['Auf dem Zettel steht: angeknabbert, zum halben Preis.', 'The receipt says: nibbled, half price.']],
+            ['tonkassette', ['Gebell', 'Barking'], ['Um Mitternacht hat es im Garten gebellt.', 'There was barking in the garden at midnight.'], ['Das war die Nachbarschaft, mit Husten.', 'That was the neighbours, with a cough.'], 'schal', ['Schal', 'Scarf'], ['Nebenan ist jemand seit Tagen sehr erkältet.', 'Somebody next door’s had a dreadful cold for days.']],
+            ['donnerblech', ['Angst', 'Fear'], ['Er hat sich unter dem Bett versteckt.', 'He was hiding under the bed.'], ['Bei Donner sitzt dort die ganze Familie.', 'When it thunders, the whole family’s under there.'], 'thermometer', ['Wetterbericht', 'Weather report'], ['In der Nacht gab es ein Gewitter.', 'There was a thunderstorm that night.']],
+        ], rest=[['Hat einen Spaten', 'Owns a spade'], ['Misst alles zweimal', 'Measures everything twice']], ende=['Der Hund wedelt so sehr, dass die Waage noch lange schaukelt.', 'The dog wags so hard that the scales go on rocking for quite a while.']),
+        dict(name=['Herr Blum', 'Mr Blum'], figur='mann', anfang=['Im ganzen Haus ging das Licht aus. Der Hausmeister war es angeblich.', 'The lights went out all over the house. They say it was the caretaker.'], paare=[
+            ['sicherung', ['Sicherung', 'Fuse'], ['In seiner Tasche steckte eine Sicherung.', 'There was a fuse in his pocket.'], ['Er hat immer eine dabei, wie andere ein Bonbon.', 'He always carries one, the way others carry a sweet.'], 'karton', ['Ein Karton', 'A box'], ['Im Keller steht ein ganzer Karton davon.', 'There’s a whole box of them in the cellar.']],
+            ['schraubenzieher', ['Werkzeug', 'Tool'], ['Sein Schraubenzieher lag neben dem Kasten.', 'His screwdriver was lying next to the fuse box.'], ['Seit Mittwoch hatte ihn jemand anders.', 'Somebody else has had it since Wednesday.'], 'zettel', ['Leihzettel', 'Loan slip'], ['Darauf steht: bis Mittwoch ausgeliehen, danke.', 'It says: borrowed until Wednesday, thanks.']],
+            ['lampe', ['Lampe', 'Lamp'], ['Er hatte als Einziger eine Lampe dabei.', 'He was the only one with a lamp.'], ['Er stand genauso im Dunkeln wie alle.', 'He was in the dark just like everybody else.'], 'batterie', ['Leere Batterie', 'Dead battery'], ['Aus der Batterie kommt schon lange nichts mehr.', 'There’s been nothing left in that battery for ages.']],
+            ['armbanduhr', ['Um acht', 'At eight'], ['Um acht hat ihn niemand gesehen.', 'Nobody saw him at eight.'], ['Er saß hinter der Torte. Sie war sehr groß.', 'He was sitting behind the cake. It was a very big one.'], 'kuchenstueck', ['Kuchen', 'Cake'], ['Um acht hat er zwei Stück Kuchen gegessen.', 'He ate two slices of cake at eight.']],
+            ['schluesselbund', ['Schlüssel', 'Keys'], ['Nur er hat einen Schlüssel zum Keller.', 'He’s the only one with a key to the cellar.'], ['Hier kommt seit Jahren jeder hinein.', 'Anybody’s been able to get in for years.'], 'schlossblech', ['Kaputtes Schloss', 'Broken lock'], ['Das Schloss an der Kellertür ist nur noch Zierde.', 'The lock on the cellar door is purely decorative.']],
+        ], rest=[['Leiht sich Werkzeug', 'Borrows tools'], ['Mag keinen Kuchen', 'Doesn’t like cake']], ende=['Herr Blum steigt herunter und zieht als Erstes eine Schraube an der Waage nach.', 'Mr Blum climbs down, and the first thing he does is tighten a screw on the scales.']),
+        dict(name=['Großtante Ilse', 'Great-Aunt Ilse'], figur='frau', anfang=['Beim Kartenspiel hat jemand geschummelt. Alle sehen zur Großtante.', 'Somebody cheated at cards. Everyone’s looking at the great-aunt.'], paare=[
+            ['karte', ['Ärmel', 'Sleeve'], ['Aus ihrem Ärmel sah eine Karte heraus.', 'There was a card sticking out of her sleeve.'], ['Mit einer Ansicht vom See gewinnt man kein Spiel.', 'You can’t win with a view of a lake.'], 'postkarte', ['Postkarte', 'Postcard'], ['Sie wollte auf dem Heimweg noch zum Briefkasten.', 'She was going to post something on her way home.']],
+            ['spiegel', ['Spiegel', 'Mirror'], ['Hinter den anderen hing ein großer Spiegel.', 'There was a big mirror behind the others.'], ['Sie sah darin nur einen freundlichen Nebel.', 'All she saw in it was a friendly fog.'], 'brille', ['Ihre Brille', 'Her glasses'], ['Ihre Brille lag den ganzen Abend im Bad.', 'Her glasses were in the bathroom all evening.']],
+            ['muenze', ['Gewinn', 'Winnings'], ['Sie hat neunmal hintereinander gewonnen.', 'She won nine times in a row.'], ['Sie ist nicht verdächtig. Sie ist nur gut.', 'She isn’t suspicious. She’s just good.'], 'pokal', ['Pokal', 'Trophy'], ['Auf dem Pokal steht: Siegerin seit vierzig Jahren.', 'The trophy says: champion for forty years.']],
+            ['taschentuch', ['Zeichen', 'Signal'], ['Sie hat dreimal geniest. Das war doch ein Zeichen!', 'She sneezed three times. That had to be a signal!'], ['Das Zeichen hieß: Gesundheit.', 'The signal meant: bless you.'], 'brautstrauss', ['Blumen', 'Flowers'], ['Auf dem Tisch stand ein Strauß. Da niest sie immer.', 'There was a bouquet on the table. They always make her sneeze.']],
+            ['uhr', ['Pause', 'Pause'], ['Vor jedem Zug hat sie sehr lange gewartet.', 'She took a very long time over every move.'], ['Sie hat nicht gerechnet. Sie hat gekaut.', 'She wasn’t counting. She was chewing.'], 'zimtstange', ['Zimtstange', 'Cinnamon'], ['Von der Zimtstange fehlt die Hälfte.', 'Half the cinnamon stick is gone.']],
+        ], rest=[['Sitzt gegenüber', 'Sits opposite'], ['Verliert sehr ungern', 'Hates losing']], ende=['Die Großtante streicht ihren Rock glatt und mischt schon wieder.', 'The great-aunt smooths her skirt and is already shuffling again.']),
+    ],
 )
 
 AUFGABEN['tastenplan'] = dict(

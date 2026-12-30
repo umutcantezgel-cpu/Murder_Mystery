@@ -470,6 +470,8 @@ Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumen
 den bunten Abend (`bunt_tusch1` bis `bunt_vorhang_auf`): Tusch, Trommelwirbel, Schlag auf Trommel und Becken, Beifall, Jubel und Zwischenrufe,
 ein Klatschen in Handschuhen und eines ohne, ein Schnitt durch die Torte und ein kleiner Vorhang.
 Auch das Publikum ist gerechnet, niemand wurde dafür aufgenommen.
+Für die Generalprobe klatschen Mäuse: `probe_pfoten1` bis `probe_pfoten10` sind genau so viele Pfotenpaare, dazu das halbe und das ganze Parkett
+(`probe_pfoten_saal`), alle auf den Sitzen (`probe_jubel`) und eine, der ihr Husten peinlich ist (`probe_husten`).
 
 Philomena Samt, die durch den bunten Abend führt, spricht mit `fantine` (VCTK), anderthalb Halbtöne tiefer. Ihr Band liegt in
 `assets/klang/stimme/bunterabend/`, gesprochen mit `werkstatt/stimme.py bunterabend`.
@@ -513,6 +515,8 @@ D-Dur), `verhoer_philippa` („Vierzigmal kauen“, g-Moll), `verhoer_kaspar` (�
 und hört mit einem auf.
 `szenen_kessel.dart`: einundzwanzig Geräusche für dieses Kapitel von `szene_kohlenklappe` bis `szene_neunatmen`, alle gerechnet, auch Kaspars Lachen
 (`szene_rohrlacht`) und der Gesang der drei Könige im Flur (`szene_sternsinger`, eigene Weise).
+`szenen_ankommen.dart`: sechzehn Geräusche für die gespielten Anfänge der Kapitel 13 bis 24 und von „Zartbitter 1908“, von
+`szene_baumnadelt` bis `szene_schneehaufen`, alle gerechnet und im Takt der Bilder.
 `szenen_zahnweh.dart` und `atmo_russfenster`: die Verhandlung „Mandelbruck gegen Kaspar Lohmann“, fünfzehn Geräusche von `szene_lappen` bis
 `szene_fadenstraff` und der Saal mit dem Fensterputzer vor den Scheiben. Alles gerechnet.
 `werkstatt/acht.py`: „Ich.“, „Danke!“ und „Das ist die Heizung.“ sagen acht Leute auf einmal. Es sind die Stimmen der Figuren (siehe Stimmen), gemischt mit eigenem Hall.

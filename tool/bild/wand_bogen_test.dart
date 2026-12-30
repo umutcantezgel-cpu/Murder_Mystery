@@ -194,16 +194,22 @@ import 'package:mordakte/handgriffe/tragen_spiel.dart';
 import 'package:mordakte/handgriffe/nachtragen.dart';
 import 'package:mordakte/handgriffe/bild/hausstrom.dart';
 import 'package:mordakte/handgriffe/bild/kopfhoerer.dart';
+import 'package:mordakte/handgriffe/bild/klappbuch.dart';
 import 'package:mordakte/handgriffe/bild/radiobau.dart';
 import 'package:mordakte/handgriffe/bild/tastenplan.dart';
+import 'package:mordakte/handgriffe/bild/entlasten.dart';
 import 'package:mordakte/handgriffe/hausstrom.dart';
 import 'package:mordakte/handgriffe/hausstrom_spiel.dart';
 import 'package:mordakte/handgriffe/kopfhoerer.dart';
 import 'package:mordakte/handgriffe/kopfhoerer_spiel.dart';
 import 'package:mordakte/handgriffe/radiobau.dart';
+import 'package:mordakte/handgriffe/klappbuch.dart';
+import 'package:mordakte/handgriffe/klappbuch_spiel.dart';
 import 'package:mordakte/handgriffe/radiobau_spiel.dart';
 import 'package:mordakte/handgriffe/tastenplan.dart';
 import 'package:mordakte/handgriffe/tastenplan_spiel.dart';
+import 'package:mordakte/handgriffe/entlasten.dart';
+import 'package:mordakte/handgriffe/entlasten_spiel.dart';
 import 'package:mordakte/handgriffe/bild/schluesselbund.dart';
 import 'package:mordakte/handgriffe/schluesselbund.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
@@ -1742,6 +1748,52 @@ void main() {
         expect(spiel.fertig, isTrue);
         return;
       }
+      if (s['handgriff'] == 'entlasten') {
+        final zustand = t.state(find.byType(Entlasten)) as dynamic, spiel = zustand.spiel as EntlastenSpiel, plan = zustand.plan as Waagenplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        Offset last(Verdachtslast l) => plan.kasten(l, zustand.ort(l) as Offset).center;
+        Future<void> fahre(Offset a, Offset b, {int knipsBei = -1}) async {
+          final f = await t.startGesture(a * u);
+          for (var i = 1; i <= 8; i++) {
+            await f.moveTo(Offset.lerp(a, b, i / 8)! * u);
+            await _ruhe(t, 1);
+            if (i == knipsBei) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 4);
+        }
+
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_00');
+        final nett = spiel.gegen.where((g) => g.nett).firstOrNull;
+        if (nett != null) {
+          await fahre(plan.zellen[nett.nr].center, last(spiel.lasten.last), knipsBei: 8);
+          await knips();
+          await _ruhe(t, 14);
+        }
+        if (spiel.lasten.length > 1) {
+          await fahre(plan.zellen[spiel.passend(spiel.lasten[0])!.nr].center, last(spiel.lasten[1]));
+          await knips();
+          await _ruhe(t, 20);
+        }
+        for (final (i, l) in spiel.lasten.indexed) {
+          await fahre(plan.zellen[spiel.passend(l)!.nr].center, last(l), knipsBei: i == 1 ? 7 : -1);
+          await _ruhe(t, 12);
+          if (i < 3) await knips();
+          await _ruhe(t, 50);
+          if (i == 2) await knips();
+        }
+        await _ruhe(t, 40);
+        await knips();
+        await fahre(plan.name.centerLeft, plan.name.center + Offset(plan.name.width * 0.4, 0), knipsBei: 5);
+        await _ruhe(t, 30);
+        await knips();
+        await _ruhe(t, 110);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
       if (s['handgriff'] == 'tastenplan') {
         final zustand = t.state(find.byType(Tastenplan)) as dynamic, spiel = zustand.spiel as TastenplanSpiel, plan = zustand.blatt as Tastenblatt, u = zustand.einheit as double;
         var n = 1;
@@ -1781,6 +1833,50 @@ void main() {
           if (i < 2) await knips();
           await _ruhe(t, 10);
         }
+        await _ruhe(t, 60);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'klappbuch') {
+        final zustand = t.state(find.byType(Klappbuch)) as dynamic, spiel = zustand.spiel as KlappbuchSpiel, plan = zustand.plan as Klappplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        // Ein Blatt halb umschlagen, dann eine falsche Mischung festklammern.
+        final r = plan.streifen(1), f = await t.startGesture(Offset(r.right - 6, r.center.dy) * u);
+        for (final d in const [2, 5, 9, 13, 16]) {
+          await f.moveTo(Offset(r.right - 6 - d * r.width / 51, r.center.dy) * u);
+          await _ruhe(t, 1);
+        }
+        await knips();
+        await f.moveTo(Offset(r.right - 6 - r.width * 0.55, r.center.dy) * u);
+        await _ruhe(t, 1);
+        await knips();
+        await f.up();
+        await _ruhe(t, 12);
+        await t.tapAt(plan.klammer.center * u);
+        await _ruhe(t, 6);
+        await knips();
+        await _ruhe(t, 30);
+        for (var k = 0; !spiel.geschafft && k < 12; k++) {
+          for (final i in const [1, 2]) {
+            while (spiel.streifen[i].offen != spiel.offen[0]) {
+              final z = plan.streifen(i);
+              await t.tapAt(Offset(z.right - 5, z.center.dy) * u);
+              await _ruhe(t, 12);
+            }
+          }
+          await _ruhe(t, 4);
+          await knips();
+          await t.tapAt(plan.klammer.center * u);
+          await _ruhe(t, 14);
+          if (k < 2) await knips();
+          await _ruhe(t, 24);
+        }
+        await _ruhe(t, 12);
+        await knips();
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);

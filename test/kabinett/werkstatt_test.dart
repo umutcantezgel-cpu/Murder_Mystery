@@ -37,6 +37,9 @@ import 'package:mordakte/handgriffe/zeichensprache_spiel.dart';
 import 'package:mordakte/handgriffe/hausstrom_spiel.dart';
 import 'package:mordakte/handgriffe/kopfhoerer_spiel.dart';
 import 'package:mordakte/handgriffe/radiobau_spiel.dart';
+import 'package:mordakte/handgriffe/bild/klappkostueme.dart';
+import 'package:mordakte/handgriffe/entlasten_spiel.dart';
+import 'package:mordakte/handgriffe/klappbuch_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
 import 'package:mordakte/handgriffe/tastenplan_spiel.dart';
 import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
@@ -357,6 +360,37 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('klappbuch')) {
+      final s = KlappbuchSpiel(szene), grund = '$stufe $saat';
+      expect(s.figuren, hasLength(const [3, 4, 4, 5, 6][stufe - 1]), reason: grund);
+      expect({for (final f in s.figuren) f.id}, hasLength(s.figuren.length), reason: grund);
+      for (final f in s.figuren) {
+        expect((klappkleider.containsKey(f.kleid), klappbeine.containsKey(f.beine), f.look != null), (true, true, true), reason: '$grund ${f.id}');
+        expect(f.texte.every((t) => t.$1.isNotEmpty && t.$2.isNotEmpty && t.$2.length <= 48), isTrue, reason: '$grund ${f.texte}');
+      }
+      expect(s.offen.toSet(), hasLength(3), reason: '$grund: am Anfang passt nichts');
+      for (var i = 0; i < 6000 && !s.fertig; i++) {
+        if (i % 60 == 0) s.tipp();
+        s.schritt(0.05, (_, {figur}) {});
+      }
+      expect((s.fertig, s.irrtum), (true, 0), reason: grund);
+    }
+    for (final (stufe, saat, szene) in alle('entlasten')) {
+      final s = EntlastenSpiel(szene), grund = '$stufe $saat';
+      expect(s.lasten, hasLength(const [2, 3, 4, 5, 5][stufe - 1]), reason: grund);
+      expect(s.gegen.where((g) => g.nett), hasLength(const [0, 1, 1, 2, 3][stufe - 1]), reason: grund);
+      expect((s.name.isNotEmpty, s.rest.length), (true, 2), reason: grund);
+      expect({for (final x in s.lasten) x.was, for (final g in s.gegen) g.was}, hasLength(s.lasten.length + s.gegen.length), reason: '$grund: jedes Bild nur einmal');
+      expect([for (final x in s.lasten) x.was, for (final g in s.gegen) g.was].every(fundstuecke.containsKey), isTrue, reason: grund);
+      for (final x in s.lasten) {
+        expect(s.gegen.where((g) => g.gegen == x.id), hasLength(1), reason: grund);
+      }
+      for (var i = 0; i < 6000 && !s.fertig; i++) {
+        if (i % 40 == 0) s.tipp((_, {last, mit}) {});
+        s.schritt(0.05, (_, {last, mit}) {});
+      }
+      expect((s.fertig, s.irrtum), (true, 0), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('tastenplan')) {
       final s = TastenplanSpiel(szene), grund = '$stufe $saat';

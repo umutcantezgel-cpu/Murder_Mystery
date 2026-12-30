@@ -88,7 +88,7 @@ class Werkstatt {
       'id': 'kabinett.$art.$stufe.$saat',
       'titel': _t(r.pick(v['titel']! as List)),
       if (v['auftrag'] != null) 'auftrag': _t(v['auftrag']),
-      'ende': _t(r.pick(v['ende']! as List)),
+      if (v['ende'] != null) 'ende': _t(r.pick(v['ende']! as List)),
       'hilfen': [for (final h in v['hilfen']! as List) _t(h)],
     };
     return {
@@ -157,6 +157,8 @@ class Werkstatt {
         'kopfhoerer' => _kopfhoerer(r, s, v),
         'radiobau' => _radiobau(r, s, v),
         'tastenplan' => _tastenplan(r, s, v),
+        'entlasten' => _entlasten(r, s, v),
+        'klappbuch' => _klappbuch(r, s, v),
         'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
@@ -772,6 +774,107 @@ class Werkstatt {
       'ganz': _t(r.pick(v['ganz']! as List)),
       'ende': _satz(r.pick(v['ende']! as List), {'A': wer.last.value.name}),
       if (dunkel) 'hilfen': [for (final h in v['horchhilfen']! as List) _t(h)],
+    };
+  }
+
+  /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  Json _klappbuch(Rng r, int s, Json v) {
+    final n = const [3, 4, 4, 5, 6][s], sicher = const [1.0, 0.7, 0.5, 0.32, 0.16][s];
+    final wer = ([...(_j['leute']! as List).cast<Json>()]..shuffleMit(r)).take(n).toList(), was = ([...(v['kleider']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(n).toList(), wo = ([...(v['beine']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(n).toList();
+    int anders(int i) => (i + 1 + r.nextInt(n - 1)) % n;
+    // Wer, was und wo mit derselben Nummer gehören zusammen. Ein Hinweis nennt immer sich selbst und einen anderen Streifen.
+    final kopf = [for (var i = 0; i < n; i++) (art: r.nextInt(2) == 0 ? 'kleid' : 'beine', mit: r.nextDouble() < sicher ? i : anders(i))];
+    final kleid = [for (var i = 0; i < n; i++) r.nextDouble() < sicher ? (art: 'beine', mit: i) : (art: r.nextInt(2) == 0 ? 'beine' : 'kopf', mit: anders(i))];
+    final bein = [for (var i = 0; i < n; i++) (art: r.nextInt(2) == 0 ? 'kopf' : 'kleid', mit: anders(i))];
+    List<List<int>> reihen(bool Function(int kopf, int x) geht) {
+      final alle = <List<int>>[], p = <int>[];
+      void weiter() {
+        if (p.length == n) return alle.add([...p]);
+        for (var x = 0; x < n; x++) {
+          if (p.contains(x) || !geht(p.length, x)) continue;
+          p.add(x);
+          weiter();
+          p.removeLast();
+        }
+      }
+
+      weiter();
+      return alle;
+    }
+
+    bool passt(({String art, int mit}) h, String art, int selbst, int ich, int x) => h.art != art || ich != selbst || (h.mit == selbst) == (x == h.mit);
+    bool eindeutig() {
+      final kleider = reihen((k, x) => passt(kopf[k], 'kleid', k, k, x) && !(kleid[x].art == 'kopf' && kleid[x].mit == k));
+      final beine = reihen((k, x) => passt(kopf[k], 'beine', k, k, x) && !(bein[x].art == 'kopf' && bein[x].mit == k));
+      var zahl = 0;
+      for (final a in kleider) {
+        for (final b in beine) {
+          var geht = true;
+          for (var k = 0; geht && k < n; k++) {
+            final h = kleid[a[k]], g = bein[b[k]];
+            if (h.art == 'beine') geht = (h.mit == a[k]) == (b[k] == h.mit);
+            if (geht && g.art == 'kleid') geht = a[k] != g.mit;
+          }
+          if (geht && ++zahl > 1) return false;
+        }
+      }
+      return zahl == 1;
+    }
+
+    // Bis es nur noch eine Lösung gibt, wird aus einem Nein ein Ja. Spätestens wenn alle Ja sagen, ist sie da.
+    final nein = [
+      for (var i = 0; i < n; i++) ...[if (kopf[i].mit != i) (0, i), if (kleid[i].mit != i) (1, i)],
+    ]..shuffleMit(r);
+    while (!eindeutig() && nein.isNotEmpty) {
+      final (reihe, i) = nein.removeLast();
+      reihe == 0 ? kopf[i] = (art: kopf[i].art, mit: i) : kleid[i] = (art: 'beine', mit: i);
+    }
+    String sagt(String von, ({String art, int mit}) h, int i) => _satz(v['$von${h.art}${h.mit == i ? 'ja' : 'nein'}'], {'A': _t(wer[h.mit]['name']), 'N': _t(was[h.mit][1]), 'K': _t(was[h.mit][2]), 'W': _t(wo[h.mit][1])});
+    final ja = [...v['ja']! as List]..shuffleMit(r);
+    return {
+      'auftrag': _t(v['auftrag']),
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'figuren': [
+        for (var i = 0; i < n; i++)
+          {
+            'id': wer[i]['id'],
+            'look': wer[i]['look'],
+            'kleid': was[i][0],
+            'beine': wo[i][0],
+            'name': _t(wer[i]['name']),
+            'dazu': sagt('kopf', kopf[i], i),
+            'als': _satz(was[i][1], const {}),
+            'alsdazu': sagt('kleid', kleid[i], i),
+            'tut': _satz(wo[i][1], const {}),
+            'tutdazu': sagt('beine', bein[i], i),
+            'text': _satz(ja[i % ja.length], {'A': _t(wer[i]['name'])}),
+          },
+      ],
+    };
+  }
+
+  /// Jemand hängt in der Luft, weil alle etwas gesehen haben wollen. Je höher die Stufe, desto mehr Nettes liegt dabei, das nichts beweist.
+  Json _entlasten(Rng r, int s, Json v) {
+    final wer = r.pick((v['wer']! as List).cast<Map<String, Object?>>());
+    final paare = ([...(wer['paare']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(const [2, 3, 4, 5, 5][s]).toList();
+    final bilder = {for (final p in paare) ...[p[0], p[4]]};
+    final nett = ([for (final n in (v['nett']! as List).cast<List<Object?>>()) if (!bilder.contains(n[0])) n]..shuffleMit(r)).take(const [0, 1, 1, 2, 3][s]);
+    return {
+      'auftrag': _t(v['auftrag']),
+      'name': _t(wer['name']),
+      'figur': wer['figur'],
+      'anfang': _t(wer['anfang']),
+      'lasten': [
+        for (final (i, p) in paare.indexed) {'id': 'v$i', 'was': p[0], 'name': _t(p[1]), 'text': _t(p[2]), 'leicht': _t(p[3])},
+      ],
+      'gegen': [
+        for (final (i, p) in paare.indexed) {'was': p[4], 'name': _t(p[5]), 'text': _t(p[6]), 'gegen': 'v$i'},
+        for (final n in nett) {'was': n[0], 'name': _t(n[1]), 'text': _t(n[2]), 'falsch': _t(n[3])},
+      ]..shuffleMit(r),
+      'rest': [
+        for (final x in wer['rest']! as List) {'text': _t(x)},
+      ],
+      'ende': _t(wer['ende']),
     };
   }
 

@@ -1308,6 +1308,48 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const klappbuchSzene = <String, Object?>{
+  'handgriff': 'klappbuch',
+  'id': 'klappbuch',
+  'titel': 'Wer steckt worunter?',
+  'figuren': [
+    {'id': 'sacht', 'kleid': 'eule', 'beine': 'luke', 'name': 'Frau Sacht', 'dazu': 'die Souffleuse', 'als': 'Die Eule', 'tut': 'Sagt fremde Sätze zu Ende.', 'text': 'Die kennt jeden Satz.', 'wer': 'milo'},
+    {'id': 'krall', 'kleid': 'schneemann', 'beine': 'schnee', 'name': 'Herr Krall', 'dazu': 'von der Bühnentechnik', 'als': 'Der Schneemann', 'tut': 'Kennt Schnee nach Nummern.'},
+    {'id': 'kubin', 'kleid': 'anzug', 'beine': 'heizung', 'name': 'Herr Kubin', 'dazu': 'der Hausmeister', 'als': 'Der Herr mit dem Scheitel', 'tut': 'Sagt erst Nein und klopft den Heizkörper ab.'},
+    {'id': 'petersen', 'kleid': 'overall', 'beine': 'gong', 'name': 'Herr Petersen', 'dazu': 'erster Stock links', 'als': 'Der Mann im Overall', 'tut': 'Entschuldigt sich bei einem Gong.'},
+  ],
+  'irrt': [
+    {'kopf': 'kubin', 'kleid': 'petersen', 'text': 'Der Hausmeister als Hausmeister?', 'wer': 'milo'},
+  ],
+};
+
+const entlastenSzene = <String, Object?>{
+  'handgriff': 'entlasten',
+  'id': 'entlasten',
+  'titel': 'Gegen Dale, für Dale',
+  'name': 'Dale Whitmore',
+  'lasten': [
+    {'id': 'stiefel', 'was': 'stiefel', 'name': 'Stiefel', 'text': 'Er besitzt Cowboystiefel.', 'leicht': 'Ich trage die nie.', 'wer': 'dale'},
+    {'id': 'police', 'was': 'papiere', 'name': 'Police', 'text': 'Er hat Luckys Leben versichert.'},
+    {'id': 'vorhang', 'was': 'vorhanghand', 'name': 'Vorhang', 'text': 'Am Vorhang ist eine Hand mit einem breiten Ring.'},
+    {'id': 'allein', 'was': 'uhr', 'name': 'Allein', 'text': 'Er war um zehn nach zwölf allein.'},
+  ],
+  'gegen': [
+    {'was': 'leerehand', 'name': 'Leere Finger', 'text': 'An seinen Fingern steckt gar nichts.', 'gegen': 'vorhang'},
+    {'was': 'laechelknopf', 'name': 'Ehrliches Gesicht', 'text': 'Ein ehrliches Gesicht.', 'falsch': 'Das wiegt leider nichts.'},
+    {'was': 'preisetikett', 'name': 'Preisschild', 'text': 'Das Preisschild klebt noch an der Sohle.', 'gegen': 'stiefel'},
+    {'was': 'wildlederschuh', 'name': 'Trockene Schuhe', 'text': 'Seine Schuhe waren nie im Regen.', 'gegen': 'allein'},
+    {'was': 'stempel', 'name': 'Kein Stempel', 'text': 'Ohne Stempel zahlt niemand einen Cent.', 'gegen': 'police'},
+  ],
+  'rest': [
+    {'text': 'Ein breiter Ring'},
+    {'text': 'Eine große Hand'},
+  ],
+  'wackelt': [
+    {'text': 'Bitte nicht wackeln!', 'wer': 'dale'},
+  ],
+};
+
 const tastenplanSzene = <String, Object?>{
   'handgriff': 'tastenplan',
   'id': 'tastenplan',

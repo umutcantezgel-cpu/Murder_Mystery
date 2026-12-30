@@ -42758,6 +42758,42 @@ abstract class L {
   /// **'Grüß Gott!'**
   String get ankunft_zb_gruessgott;
 
+  /// Auftrag: auf einer Waage Verdächtigungen mit passenden Gegenbeweisen leicht machen
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm jedem Verdacht sein Gewicht.'**
+  String get handgriff_entlasten_auftrag;
+
+  /// Erste Hilfe: Gegenbeweise auf die Gewichte ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh von unten etwas auf den Verdacht, zu dem es passt.'**
+  String get handgriff_entlasten_hilfe;
+
+  /// Ein Gegenbeweis hat gepasst, das Gewicht fliegt davon
+  ///
+  /// In de, this message translates to:
+  /// **'Und schon wiegt der Verdacht nichts mehr.'**
+  String get handgriff_entlasten_leicht;
+
+  /// Gegenbeweis auf den falschen Verdacht gelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Das eine hat mit dem anderen nichts zu tun.'**
+  String get handgriff_entlasten_falsch;
+
+  /// Etwas Nettes auf die Waage gelegt, das nichts beweist
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist nett. Auf der Waage merkt man davon nichts.'**
+  String get handgriff_entlasten_nichts;
+
+  /// Letzter Schritt: den Namen des Entlasteten durchstreichen
+  ///
+  /// In de, this message translates to:
+  /// **'Fahr mit dem Stift über den Namen. Er gehört hier nicht her.'**
+  String get handgriff_entlasten_streichen;
+
   /// No description provided for @spaet_unter.
   ///
   /// In de, this message translates to:
@@ -43459,6 +43495,54 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Getippt hast du {n}.'**
   String probe_getippt(int n);
+
+  /// Auftrag: ein Klappbuch mit drei Streifen, Gesicht, Kostüm, Beine
+  ///
+  /// In de, this message translates to:
+  /// **'Blättere, bis alles an der Figur stimmt.'**
+  String get handgriff_klappbuch_auftrag;
+
+  /// Überschrift auf dem oberen Streifen des Klappbuchs, neben dem Gesicht
+  ///
+  /// In de, this message translates to:
+  /// **'WER'**
+  String get handgriff_klappbuch_wer;
+
+  /// Überschrift auf dem mittleren Streifen, neben dem Kostüm
+  ///
+  /// In de, this message translates to:
+  /// **'ALS WAS'**
+  String get handgriff_klappbuch_als;
+
+  /// Überschrift auf dem unteren Streifen, neben den Beinen
+  ///
+  /// In de, this message translates to:
+  /// **'TUT WAS'**
+  String get handgriff_klappbuch_tut;
+
+  /// Erste Hilfe im Klappbuch
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh jeden Streifen für sich zur Seite.'**
+  String get handgriff_klappbuch_hilfe;
+
+  /// Zweite Hilfe im Klappbuch, nach den ersten umgeblätterten Streifen: die Wäscheklammer antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Passt die ganze Figur? Dann kommt die Klammer dran.'**
+  String get handgriff_klappbuch_klammer;
+
+  /// Falsche Mischung, aber zwei von drei Streifen passen zusammen
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Teile gehören zusammen. Das dritte noch nicht.'**
+  String get handgriff_klappbuch_zwei;
+
+  /// Falsche Mischung, kein Streifen passt zum anderen
+  ///
+  /// In de, this message translates to:
+  /// **'Hier passt noch gar nichts zusammen. Lustig ist es trotzdem.'**
+  String get handgriff_klappbuch_keins;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -26585,6 +26585,30 @@ class LEn extends L {
   String get ankunft_zb_gruessgott => 'Good day to you!';
 
   @override
+  String get handgriff_entlasten_auftrag =>
+      'Take the weight out of every suspicion.';
+
+  @override
+  String get handgriff_entlasten_hilfe =>
+      'Drag something onto the suspicion it answers.';
+
+  @override
+  String get handgriff_entlasten_leicht =>
+      'And just like that, the suspicion weighs nothing.';
+
+  @override
+  String get handgriff_entlasten_falsch =>
+      'One has nothing to do with the other.';
+
+  @override
+  String get handgriff_entlasten_nichts =>
+      'That’s nice. The scales don’t feel a thing.';
+
+  @override
+  String get handgriff_entlasten_streichen =>
+      'Run the pen across the name. It doesn’t belong here.';
+
+  @override
   String get spaet_unter =>
       'Everyone questions the same night porter. Whoever knows first what went on in the room rings the bell.';
 
@@ -27073,4 +27097,32 @@ class LEn extends L {
   String probe_getippt(int n) {
     return 'You guessed $n.';
   }
+
+  @override
+  String get handgriff_klappbuch_auftrag =>
+      'Turn the strips until the whole figure fits.';
+
+  @override
+  String get handgriff_klappbuch_wer => 'WHO';
+
+  @override
+  String get handgriff_klappbuch_als => 'AS WHAT';
+
+  @override
+  String get handgriff_klappbuch_tut => 'DOES WHAT';
+
+  @override
+  String get handgriff_klappbuch_hilfe => 'Pull each strip aside on its own.';
+
+  @override
+  String get handgriff_klappbuch_klammer =>
+      'Does the whole figure fit? Then it’s time for the peg.';
+
+  @override
+  String get handgriff_klappbuch_zwei =>
+      'Two of the parts belong together. The third doesn’t yet.';
+
+  @override
+  String get handgriff_klappbuch_keins =>
+      'Nothing here goes together yet. It’s funny, though.';
 }

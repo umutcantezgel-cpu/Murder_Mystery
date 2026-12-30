@@ -77,6 +77,12 @@ enum HandgriffArt {
   /// Ein Haus liegt auf einer Tastatur: zum Ton das Zimmer finden und umgekehrt (`tastenplan_spiel.dart`).
   tastenplan,
 
+  /// Jemanden wörtlich entlasten: jedem Verdacht auf der Waage sein Gewicht nehmen, dann den Namen streichen (`entlasten_spiel.dart`).
+  entlasten,
+
+  /// Ein Klappbuch: Gesicht, Kostüm und Beine einzeln umblättern, bis sie zusammengehören (`klappbuch_spiel.dart`).
+  klappbuch,
+
   /// Jemandem Zeichen mit den eigenen Händen nachmachen und dann selbst ohne Ton etwas sagen (`zeichensprache_spiel.dart`).
   zeichensprache,
 

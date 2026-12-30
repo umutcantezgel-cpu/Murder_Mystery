@@ -19,7 +19,7 @@ class AnkunftTauwetter extends Ankunftsbild {
   static const _anruf = 0, _tropfen = 1, _schild = 2;
 
   @override
-  List<String> get atmo => const ['atmo_buero', 'atmo_tau', 'atmo_tau'];
+  List<String> get atmo => const ['atmo_buero', 'atmo_tauwetter', 'atmo_tauwetter'];
 
   @override
   late final List<Augenblick> ablauf = [
@@ -34,7 +34,9 @@ class AnkunftTauwetter extends Ankunftsbild {
       zeile: 1,
       nach: 1.4,
       schnitt: true,
-      tat: Tat.halten((l) => l.ankunft_g15_lauschen, Icons.hearing_rounded, dauer: 8, ab: 0.8, klang: (z) => Klang.instanz.spiele('tau', varianten: 3, laut: 0.3 + 0.06 * (z % 5), spuerbar: false)),
+      // Sechs Rinnen, sechs Takte: dieselben wie in [_rinnen].
+      klang: () => Klang.instanz.einmal('szene_dachrinnen', laut: 0.9),
+      tat: Tat.halten((l) => l.ankunft_g15_lauschen, Icons.hearing_rounded, dauer: 8, ab: 0.8),
     ),
     Augenblick(
       zeile: 2,
@@ -42,7 +44,7 @@ class AnkunftTauwetter extends Ankunftsbild {
       schnitt: true,
       tat: Tat.tippen((l) => l.ankunft_g15_klopfen, Icons.back_hand_outlined, mal: 3, pause: 0.9, ab: 1.6, klang: (n) {
         Klang.instanz.spiele('ding_poch', varianten: 3, laut: 0.3 + 0.25 * n);
-        if (n == 3) Klang.instanz.spiele('hand_platsch', varianten: 2, laut: 0.8, nach: const Duration(milliseconds: 780));
+        if (n == 3) Klang.instanz.einmal('szene_schneebrett', laut: 0.9);
       }),
     ),
     Augenblick(

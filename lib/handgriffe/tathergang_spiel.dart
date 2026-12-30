@@ -79,10 +79,10 @@ class TathergangSpiel extends ChangeNotifier {
   /// Stellt [f] auf [platz]; `null` nimmt sie aus dem Raum.
   void setze(String f, String? platz) {
     platz == null ? moment.stellung.remove(f) : moment.stellung[f] = platz;
-    for (final m in momente) {
-      m
-        ..falsch = false
-        ..stimmt = false;
+    for (final (i, m) in momente.indexed) {
+      m.falsch = false;
+      // Was davor schon gestimmt hat, stimmt weiter.
+      if (i >= nr) m.stimmt = false;
     }
     figur = _naechste(nach: f);
     notifyListeners();
@@ -96,6 +96,12 @@ class TathergangSpiel extends ChangeNotifier {
       if (!moment.stellung.containsKey(f)) return f;
     }
     return nach ?? figuren.firstOrNull;
+  }
+
+  /// Von wo an man es sich ansieht: vom letzten Augenblick, der schon stimmte. Von vorn müsste man bei jedem Versuch alles noch einmal ansehen.
+  int get anfang {
+    final i = momente.indexWhere((m) => !m.stimmt);
+    return i < 1 ? 0 : i - 1;
   }
 
   bool stimmt(Tatmoment m, String f) => m.loesung[f]?.contains(m.stellung[f] ?? nichtHier) ?? true;

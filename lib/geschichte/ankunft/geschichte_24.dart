@@ -31,9 +31,7 @@ class AnkunftEinWort extends Ankunftsbild {
       tat: Tat.tippen((l) => l.ankunft_g24_suchen, Icons.search_rounded, mal: 3, pause: 1.5, ab: 1.2, klang: (n) {
         if (n == 1) Klang.instanz.spiele('stift', varianten: 4, laut: 0.7);
         if (n == 2) Klang.instanz.spiele('tisch_wanne', varianten: 3, laut: 0.5);
-        if (n == 3) {
-          Klang.instanz.spiele('tisch_glocke', varianten: 2, laut: 0.7, nach: const Duration(milliseconds: 1500));
-        }
+        if (n == 3) Klang.instanz.einmal('szene_zaehneputzen', laut: 0.9);
       }),
     ),
     Augenblick(
@@ -64,7 +62,7 @@ class AnkunftEinWort extends Ankunftsbild {
       zeile: _bruecken,
       nach: 4.4,
       schnitt: true,
-      klang: () => Klang.instanz.spiele('turmglocke', laut: 0.6),
+      klang: () => Klang.instanz.einmal('szene_landungsbruecken', laut: 0.8),
       tat: Tat.halten((l) => l.ankunft_g24_los, Icons.directions_walk_rounded, dauer: 8, ab: 1, klang: (z) {
         Klang.instanz.spiele('schritt_schnee', varianten: 5, laut: 0.5, spuerbar: false);
       }),
