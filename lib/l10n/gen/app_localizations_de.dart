@@ -23144,6 +23144,74 @@ class LDe extends L {
   String get hut_nochmal => 'Neuer Hut';
 
   @override
+  String get handgriff_schluesselbund_auftrag =>
+      'Finde zu jedem Schloss den richtigen Schlüssel.';
+
+  @override
+  String get handgriff_schluesselbund_hilfe =>
+      'Die Ringe im Blech zeigen, wo der Bart Lücken braucht.';
+
+  @override
+  String get handgriff_schluesselbund_drehen =>
+      'Er geht hinein. Jetzt dreh ihn rechts herum.';
+
+  @override
+  String get handgriff_schluesselbund_andersherum =>
+      'Andersherum. Rechts herum geht es auf.';
+
+  @override
+  String get handgriff_schluesselbund_dick =>
+      'Der Bart ist zu breit für dieses Loch.';
+
+  @override
+  String get handgriff_schluesselbund_duenn =>
+      'Der dreht leer durch. Sein Bart ist zu schmal.';
+
+  @override
+  String get handgriff_schluesselbund_stift =>
+      'Im Loch steht ein Stift. Hier muss ein hohler hinein.';
+
+  @override
+  String get handgriff_schluesselbund_schlitz =>
+      'Das ist nur ein Schlitz. Hier muss ein flacher hinein.';
+
+  @override
+  String get handgriff_schluesselbund_rund =>
+      'Ein flacher Schlüssel und ein rundes Loch. Nein.';
+
+  @override
+  String get handgriff_schluesselbund_klemmt =>
+      'Er klemmt. Vergleich den Bart mit den Ringen im Blech.';
+
+  @override
+  String get handgriff_schluesselbund_punkte =>
+      'Er klemmt. Die Punkte auf dem Griff sind andere.';
+
+  @override
+  String get handgriff_hausstrom_auftrag =>
+      'Finde heraus, welche Sicherung wozu gehört.';
+
+  @override
+  String get handgriff_hausstrom_hilfe =>
+      'Rate, häng das Schild an, und dann dreh die Sicherung heraus.';
+
+  @override
+  String get handgriff_hausstrom_drehen =>
+      'Jetzt dreh sie links herum heraus. Wo wird es dunkel?';
+
+  @override
+  String get handgriff_hausstrom_andersherum =>
+      'Andersherum. Links herum geht es auf.';
+
+  @override
+  String get handgriff_hausstrom_zuletzt =>
+      'Und jetzt bleibt eine davon draußen.';
+
+  @override
+  String get handgriff_hausstrom_falsch =>
+      'Die nicht. Die kommt wieder hinein.';
+
+  @override
   String get handgriff_zeichensprache_auftrag => 'Mach es mit den Händen nach.';
 
   @override

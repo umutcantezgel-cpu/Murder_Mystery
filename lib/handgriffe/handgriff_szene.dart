@@ -61,7 +61,9 @@ import 'maschine.dart';
 import 'milchglas.dart';
 import 'mitschrift.dart';
 import 'nachtragen.dart';
+import 'hausstrom.dart';
 import 'querschnitt.dart';
+import 'schluesselbund.dart';
 import 'zeichensprache.dart';
 import 'nahaufnahme.dart';
 import 'handyfoto.dart';
@@ -257,6 +259,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.zwilling => Zwillingsbild(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.mitschrift => Mitschreiben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.nachtragen => Nachtragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.schluesselbund => Schluesselbund(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.hausstrom => Hausstrom(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zeichensprache => Zeichensprache(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.querschnitt => Querschnitt(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.verteilen => Verteilen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

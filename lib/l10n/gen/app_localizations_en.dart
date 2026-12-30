@@ -23073,6 +23073,73 @@ class LEn extends L {
   String get hut_nochmal => 'New hat';
 
   @override
+  String get handgriff_schluesselbund_auftrag =>
+      'Find the right key for every lock.';
+
+  @override
+  String get handgriff_schluesselbund_hilfe =>
+      'The rings in the plate show where the key needs gaps.';
+
+  @override
+  String get handgriff_schluesselbund_drehen =>
+      'It goes in. Now turn it clockwise.';
+
+  @override
+  String get handgriff_schluesselbund_andersherum =>
+      'The other way. Clockwise to open.';
+
+  @override
+  String get handgriff_schluesselbund_dick =>
+      'That bit is too wide for this hole.';
+
+  @override
+  String get handgriff_schluesselbund_duenn =>
+      'That one just spins. Its bit is too narrow.';
+
+  @override
+  String get handgriff_schluesselbund_stift =>
+      'There’s a pin in the hole. This needs a hollow key.';
+
+  @override
+  String get handgriff_schluesselbund_schlitz =>
+      'That’s only a slot. This needs a flat key.';
+
+  @override
+  String get handgriff_schluesselbund_rund =>
+      'A flat key and a round hole. No.';
+
+  @override
+  String get handgriff_schluesselbund_klemmt =>
+      'It’s stuck. Compare the bit with the rings in the plate.';
+
+  @override
+  String get handgriff_schluesselbund_punkte =>
+      'It’s stuck. The dots on the handle are different.';
+
+  @override
+  String get handgriff_hausstrom_auftrag =>
+      'Find out which fuse belongs to what.';
+
+  @override
+  String get handgriff_hausstrom_hilfe =>
+      'Guess, hang up the sign, and then unscrew the fuse.';
+
+  @override
+  String get handgriff_hausstrom_drehen =>
+      'Now unscrew it, anticlockwise. Where does it go dark?';
+
+  @override
+  String get handgriff_hausstrom_andersherum =>
+      'The other way. Anticlockwise to open.';
+
+  @override
+  String get handgriff_hausstrom_zuletzt => 'And now one of them stays out.';
+
+  @override
+  String get handgriff_hausstrom_falsch =>
+      'Not that one. That one goes back in.';
+
+  @override
   String get handgriff_zeichensprache_auftrag => 'Copy it with your hands.';
 
   @override

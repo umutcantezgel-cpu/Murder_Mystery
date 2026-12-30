@@ -309,29 +309,11 @@ Gebt ihr welche und lasst sie zeichnen, so lange sie will.
 Endlich mal eine, die hinsieht.
 = At last, somebody who really looks.
 
-@raetsel r_schluessel art=zuordnen
+@raetsel r_schluessel art=handgriff
 # Neun Schlüssel, vier Schlösser
 = Nine keys, four locks
-Fünf der Schlüssel passen zu Schränken, die es nicht mehr gibt. Vier brauchst du. Welcher gehört wohin?
-= Five of the keys belong to cupboards that no longer exist. You need four. Which goes where?
-+links
-Lang wie eine Hand, schwer, mit Rost
-= As long as a hand, heavy, with rust on it
-Mittelgroß, der Bart ist blank vom vielen Drehen
-= Medium-sized, the bit worn shiny from turning
-Zierlich, aus Messing, frisch poliert
-= Dainty, made of brass, freshly polished
-Flach und grau, wie von einem Briefkasten
-= Flat and grey, like a letterbox key
-+rechts
-Das alte Außentor
-= The old outer gate
-Die Hoftür im Turm, jeden Tag benutzt
-= The yard door in the tower, used every day
-Die Vitrine
-= The display case
-Der graue Schlüsselkasten
-= The grey key cabinet
+Du gehst einmal durch die Burg. Welcher gehört wohin?
+= You walk once through the castle. Which goes where?
 ? Was glänzt, gehört zu etwas, das Herr Schneider gern hat.
 = The shiny one belongs to something Mr. Schneider is fond of.
 ? Das Tor ist das älteste Schloss. Der Kasten ist das neueste.
@@ -340,7 +322,65 @@ Der graue Schlüsselkasten
 = Long for the gate, shiny bit for the yard door, brass for the display case, flat for the cabinet.
 ! Der flache dreht sich ganz leicht. Er wurde vor drei Tagen zuletzt benutzt.
 = The flat one turns very easily. It was last used three days ago.
-
+$ handgriff: "schluesselbund"
++schloss ort=tor stoff=rost bart=1011 gang=schwer
+# Außentor
+= Outer gate
+? Das alte Außentor
+= The old outer gate
+Das Tor ächzt wie jemand, der vom Sofa aufstehen soll.
+= The gate groans like somebody told to get up off the sofa.
++schloss ort=tuer stoff=eisen bart=1101
+# Hoftür
+= Yard door
+? Die Hoftür im Turm, jeden Tag benutzt
+= The yard door in the tower, used every day
+Wie Butter. Hier geht jeden Tag jemand hinaus.
+= Like butter. Somebody goes out this way every day.
++schloss ort=vitrine stoff=messing stiel=hohl bart=101
+# Vitrine
+= Display case
+? Die Vitrine
+= The display case
+Ein Klick, so leise wie ein Kompliment.
+= A click as quiet as a compliment.
++schloss ort=kasten stoff=grau stiel=flach bart=101 gang=leise
+# Schlüsselkasten
+= Key cabinet
+? Der graue Schlüsselkasten
+= The grey key cabinet
+Klack. Das ging fast zu leicht.
+= Click. That was almost too easy.
++schluessel griff=brezel stoff=kupfer stiel=hohl bart=111 lang=17
+Der Griff ist eine Brezel. Das Schloss dazu hat vermutlich jemand gegessen.
+= The handle is a pretzel. Somebody has probably eaten the lock.
++schluessel griff=herz stoff=eisen bart=0111 lang=22
+Der war für den Taubenschlag. Die Tauben sind noch da, die Tür nicht.
+= That was for the dovecote. The doves are still there, the door isn’t.
++schluessel griff=scheibe stoff=grau stiel=flach bart=101 lang=10
+Flach und grau, wie von einem Briefkasten
+= Flat and grey, like a letterbox key
++schluessel griff=ring stoff=rost bart=1011 lang=26
+Lang wie eine Hand, schwer, mit Rost
+= As long as a hand, heavy, with rust on it
++schluessel griff=raute stoff=messing bart=101 lang=16
+Der gehört zu einem Schrank, den es nur noch als Brennholz gab.
+= That belongs to a cupboard that was last seen as firewood.
++schluessel griff=oval stoff=eisen bart=1101 lang=20 blank=ja
+Mittelgroß, der Bart ist blank vom vielen Drehen
+= Medium-sized, the bit worn shiny from turning
++schluessel griff=oval stoff=grau stiel=flach bart=110 lang=12
+Vom Spind eines Ritters, der nur in den Sommerferien Ritter war.
+= From the locker of a knight who was only a knight in the summer holidays.
++schluessel griff=krone stoff=rost bart=1111 lang=23
+Darauf steht „Kohlenkeller“. Den gibt es nicht mehr, die Kohlen auch nicht.
+= It says “Coal cellar”. The cellar is gone, and so is the coal.
++schluessel griff=klee stoff=messing stiel=hohl bart=101 lang=14
+Zierlich, aus Messing, frisch poliert
+= Dainty, made of brass, freshly polished
++ganz
+Vier von neun. Die anderen fünf klimpern beleidigt.
+= Four out of nine. The other five jingle, offended.
 @raetsel r_frage art=handgriff
 # Dürfte ich vielleicht
 = Might I perhaps
