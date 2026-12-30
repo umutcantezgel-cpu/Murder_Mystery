@@ -11,6 +11,16 @@ import 'szenen.dart';
 const _tipp = Key('handgriff-tipp'), _ja = Key('handgriff-knopf'), _nein = Key('handgriff-lieber');
 
 void main() {
+  test('Wer mit jedem Tipp etwas findet, wird nicht gefragt, wer hängen bleibt, schon', () {
+    final b = Beistand(id: 'zaehlt', uebernimmt: () {}, child: const SizedBox());
+    addTearDown(() => Beistand.vergiss('zaehlt'));
+    for (var i = 0; i < 8; i++) {
+      expect(b.zaehle('$i von 8'), isFalse, reason: 'Fund $i');
+    }
+    // Ein Stand, der schon einmal dastand, ist kein Fortschritt.
+    expect([for (final s in const ['6 von 8', '7 von 8', '6 von 8', '7 von 8']) b.zaehle(s)], [false, false, false, true]);
+  });
+
   setUpAll(echteSchriften);
 
   for (final (name, groesse, schrift) in const [('Handy', Size(390, 844), 1.0), ('Handy quer', Size(844, 390), 1.0), ('kleines Handy, große Schrift', Size(320, 568), 1.6)]) {

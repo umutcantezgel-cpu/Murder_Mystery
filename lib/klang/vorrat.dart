@@ -5,7 +5,7 @@
 const Map<String, Set<String>> geraeuschVorrat = {
   'abend': {'klopfen'},
   'alibi': {'erfolg', 'nadelstich', 'pech', 'stift', 'ticken', 'vorhang', 'zettel'},
-  'altstadt': {'erfolg', 'figur', 'hand_amboss', 'klopfen', 'regung_stoff', 'schritt_holz', 'schritt_kies', 'schritt_schnee', 'schublade'},
+  'altstadt': {'boule_balken', 'boule_hand', 'boule_kies', 'boule_kiste', 'boule_klack', 'boule_mass', 'boule_rollt', 'boule_sau', 'boule_sau_kies', 'boule_schnee', 'boule_schwung', 'erfolg', 'figur', 'schublade'},
   'auf_sendung': {'bandtaste', 'ding_tasse', 'tisch_licht'},
   'augenzeuge': {'eigen_pfiff', 'erfolg', 'foto', 'pech', 'pfiff', 'stiftfall'},
   'beschattung': {'nadelstich', 'schalter', 'schublade'},

@@ -740,7 +740,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       ),
     ),
     Auflagenart.schach => Schachspiel(leben: leben!, wer: _amBrett, stimmen: _stimmen, onZu: () => auf(Auflagenart.keine)),
-    Auflagenart.boule => Boulespiel(leben: leben!, wer: _aufDemKies, ich: _karte!.detektivAussehen ?? const LookDef(), onZu: () => auf(Auflagenart.keine)),
+    Auflagenart.boule => Boulespiel(leben: leben!, wer: _aufDemKies, stimmen: _stimmen, ich: _karte!.detektivAussehen ?? const LookDef(), onZu: () => auf(Auflagenart.keine)),
     Auflagenart.angeln => ColoredBox(
       color: MFarben.von(context).grund,
       child: HandgriffSzene(szene: _wurf!.szene, onStand: (s) => _oben = {...(s as List).cast<int>()}, onFertig: (_) => _holEin(), onZurueck: _holEin),

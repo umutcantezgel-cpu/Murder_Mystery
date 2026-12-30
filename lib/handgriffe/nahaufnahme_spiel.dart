@@ -53,6 +53,7 @@ class SuchDing {
     this.sicht = Sicht.offen,
     this.noetig = true,
     this.lose = false,
+    this.unter = false,
     this.haengt = false,
     this.ueber,
     this.auf,
@@ -75,6 +76,10 @@ class SuchDing {
 
   /// Lässt sich mit der Hand wegschieben.
   final bool lose;
+
+  /// Liegt unter Staub oder Sand und ist erst zu sehen, wenn darüber gepinselt ist. Alles andere
+  /// liegt oben darauf: Der Belag ist alt, die Spur ist von heute Nacht.
+  final bool unter;
 
   /// Im Schrank: hängt an der Stange, statt auf dem Boden zu liegen.
   final bool haengt;
@@ -163,6 +168,7 @@ class NahaufnahmeSpiel extends ChangeNotifier {
       name: j.text('name'),
       text: j.text('text'),
       sicht: Sicht.values.asNameMap()[j.text('sicht')] ?? Sicht.offen,
+      unter: fund && (j.text('sicht') == 'pinsel' || j.ja('unter')),
       noetig: j.ja('noetig', true),
       lose: !fund && j.ja('lose'),
       haengt: j.ja('haengt'),
@@ -218,7 +224,7 @@ class NahaufnahmeSpiel extends ChangeNotifier {
   bool get dunkel => szene.text('licht') == 'dunkel';
 
   /// Was über den Pinselspuren liegt: `staub`, `sand`, `asche`, `schnee`, `erde`.
-  String? get belag => szene['belag'] as String? ?? (funde.any((f) => f.sicht == Sicht.pinsel) ? 'staub' : null);
+  String? get belag => szene['belag'] as String? ?? (funde.any((f) => f.unter) ? 'staub' : null);
 
   Suchwerkzeug werkzeug = Suchwerkzeug.hand;
 
@@ -343,16 +349,19 @@ class NahaufnahmeSpiel extends ChangeNotifier {
 
   /// Kann man [f] gerade erkennen, mit dem Werkzeug an [zeiger]?
   bool sichtbar(SuchDing f) {
-    if (verdeckt(f)) return false;
+    if (verdeckt(f) || begraben(f)) return false;
     final z = (zeiger - f.ort).distance;
     return switch (f.sicht) {
       Sicht.offen => !dunkel || (lampe - f.ort).distance < lichtRadius * 0.85 || (werkzeug == Suchwerkzeug.uv && z < lichtRadius * 0.7),
       Sicht.lupe => werkzeug == Suchwerkzeug.lupe && z < lupenRadius * 0.62,
       Sicht.lampe => (dunkel || werkzeug == Suchwerkzeug.lampe) && f.gesehen && streiflicht(f) > 0.1,
       Sicht.uv => werkzeug == Suchwerkzeug.uv && z < lichtRadius * 0.8,
-      Sicht.pinsel => f.frei > 0.55,
+      Sicht.pinsel => true,
     };
   }
+
+  /// Liegt [f] noch unter dem Belag?
+  bool begraben(SuchDing f) => f.unter && f.frei <= 0.55;
 
   /// Wie deutlich eine Vertiefung hervortritt: am besten schräg von der Seite.
   double streiflicht(SuchDing f) {
@@ -367,7 +376,7 @@ class NahaufnahmeSpiel extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// So weit bleibt die Lampe hinter der Hand zurück.
+  /// So weit bleibt die Lampe hinter der Hand, der Lupe oder dem Pinsel zurück.
   static const _nachhang = lichtRadius * 0.45;
 
   /// Eben ins Dunkle gegriffen, wohin noch kein Licht fiel.
@@ -375,7 +384,7 @@ class NahaufnahmeSpiel extends ChangeNotifier {
 
   void bewege(Offset p) {
     zeiger = p;
-    final leuchtet = werkzeug == Suchwerkzeug.lampe, nachgezogen = dunkel && werkzeug == Suchwerkzeug.hand;
+    final leuchtet = werkzeug == Suchwerkzeug.lampe, nachgezogen = dunkel && werkzeug != Suchwerkzeug.uv && !leuchtet;
     if (leuchtet) lampe = p;
     // Im Dunkeln hält die andere Hand die Lampe: Sie kommt ein Stück dahinter mit.
     if (nachgezogen) {
@@ -438,7 +447,7 @@ class NahaufnahmeSpiel extends ChangeNotifier {
   void _wische(Offset p) {
     const n = 5;
     for (final f in funde) {
-      if (f.sicht != Sicht.pinsel || f.frei >= 1) continue;
+      if (!f.unter || f.frei >= 1) continue;
       final b = math.max(f.halbeBreite, 1.6), h = math.max(f.halbeHoehe, 1.6);
       if ((p - f.ort).distance > pinselRadius + b + h) continue;
       final zellen = _zellen.putIfAbsent(f, () => {});

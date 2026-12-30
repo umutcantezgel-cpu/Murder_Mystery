@@ -158,7 +158,7 @@ $ belag: "sand"
 = The shape of the hammer
 Kopf, Stiel, sogar die kleine Kante vorn. Alles ist noch da, nur der Hammer nicht.
 = Head, handle, even the small edge at the front. It is all still there, except for the hammer.
-+fund koerner2 was=kruemel x=62 y=41 gross=0.7 farbe=D9B36A sicht=lupe
++fund koerner2 was=kruemel x=62 y=41 gross=0.7 farbe=D9B36A sicht=lupe unter=ja
 # Sand ganz unten
 = Sand right at the bottom
 Die Körner stecken tief im gedrückten Samt. Hätte der Hammer noch dort gelegen, wäre es darunter sauber.
