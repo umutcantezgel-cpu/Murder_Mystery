@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/runden.dart';
 
 import '../../handgriffe/handgriff_szene.dart';
+import '../../handgriffe/vorleser.dart';
+import '../../klang/kapitelstimme.dart';
 import '../../stil/stil.dart';
 import '../sitzung.dart';
 
@@ -13,12 +15,12 @@ Future<void> selbstSuchen(BuildContext context, PartySitzung s) async {
   if (szenen.isEmpty) return;
   final navigator = Navigator.of(context);
   // Die Seite liegt über dem Abend, behält aber die Farben der Akte.
-  final farben = InheritedTheme.capture(from: context, to: navigator.context);
+  final farben = InheritedTheme.capture(from: context, to: navigator.context), stimme = Vorleser.von(context);
   final guete = await navigator.push<int>(
     PageRouteBuilder(
       transitionDuration: MBewegung.langsam(context),
       reverseTransitionDuration: MBewegung.normal(context),
-      pageBuilder: (_, _, _) => farben.wrap(SelbstSuchen(szenen: szenen, sitzung: s)),
+      pageBuilder: (_, _, _) => farben.wrap(SelbstSuchen(szenen: szenen, sitzung: s, stimme: stimme)),
       transitionsBuilder: (_, a, _, kind) => FadeTransition(
         opacity: CurvedAnimation(parent: a, curve: Curves.easeInOut),
         child: kind,
@@ -35,10 +37,13 @@ void selbstGeschafft(PartySitzung s, int guete) => s.vonHand(guete >= (s.gruendl
 
 /// Die Szenen einer Stelle nacheinander. Gibt die schwächste Güte zurück.
 class SelbstSuchen extends StatefulWidget {
-  const SelbstSuchen({super.key, required this.szenen, required this.sitzung});
+  const SelbstSuchen({super.key, required this.szenen, required this.sitzung, this.stimme});
 
   final List<Map<String, Object?>> szenen;
   final PartySitzung sitzung;
+
+  /// Liest vor, was auf den Fundstücken steht.
+  final Kapitelstimme? stimme;
 
   @override
   State<SelbstSuchen> createState() => _SelbstSuchenState();
@@ -64,7 +69,7 @@ class _SelbstSuchenState extends State<SelbstSuchen> {
       duration: MBewegung.langsam(context),
       switchInCurve: const Interval(0.5, 1),
       switchOutCurve: const Interval(0.5, 1),
-      child: HandgriffSzene(key: ValueKey(_i), szene: widget.szenen[_i], daten: widget.sitzung.daten, onFertig: _fertig, onZurueck: () => Navigator.of(context).pop()),
+      child: HandgriffSzene(key: ValueKey(_i), szene: widget.szenen[_i], daten: widget.sitzung.daten, stimme: widget.stimme, onFertig: _fertig, onZurueck: () => Navigator.of(context).pop()),
     ),
   );
 }

@@ -287,6 +287,9 @@ def griffzeilen(k):
             wer = h['person']
 
             def rede(text, sicher=False):
+                # An einem Krimiabend steht alles Gesagte in Anführung, drum herum wird erzählt.
+                if h.get('abend'):
+                    return 'rede', '', text
                 # „Doch. „Apfel.“ So heißen sie jetzt alle.“ ist gesagt, obwohl eine Anführung darin steht.
                 return ('rede', wer if sicher or not ERZAEHLT.match(text) and ('„' not in text or text.startswith('Doch. ')) else '', text)
 
@@ -337,6 +340,9 @@ def mit_umfeld(k, lesen=kapitelzeilen):
 def besetzt(kapitel, akte, wer):
     """Stimme einer Person im Kapitel: erst das Kapitel selbst, dann seine Reihe, dann die Akte, auf deren Karte es spielt, dann das Team von heute. Spielt es an einem eigenen Schauplatz wie dem Gefängnis, bleibt die Besetzung der Reihe."""
     reihe = kapitel.rsplit('_', 1)[0]
+    # Am Abend klingt jemand wie in seinen Aussagen an demselben Abend.
+    if kapitel.startswith('griff_') and wer in BESETZUNG.get(akte, {}):
+        return BESETZUNG[akte][wer]
     for liste in (BESETZUNG['kapitel'].get(kapitel, {}), BESETZUNG['kapitel'].get(reihe, {}), BESETZUNG['kapitel'].get(akte, {}), BESETZUNG.get(akte, {}), BESETZUNG.get(reihe, {}), BESETZUNG['kapitel']['*']):
         if wer in liste:
             return liste[wer]
@@ -385,13 +391,35 @@ def griffe(repo, arbeit, *nur):
     kapitel(repo, arbeit, *nur, lesen=griffzeilen)
 
 
-def kapitel(repo, arbeit, *nur, lesen=kapitelzeilen):
-    alle, fehlt, personen = {}, {}, leute(repo)
+def ermittlungen(repo):
+    """Die langen Kapitel: (Kapitel, Reihe, Sprachtafel)."""
     for f in sorted((repo / 'content/ermittlung').glob('*/*.json')):
-        k = json.loads(f.read_text())
+        yield json.loads(f.read_text()), f.parent.name, f'ermittlung_{f.parent.name}'
+
+
+def abende(repo):
+    """Was man an einem Krimiabend selbst absucht und fragt (content/handgriffe), je Akte wie ein Kapitel `griff_<akte>`.
+    Dazu, was jemand sofort erwidert, bevor die Aussage kommt."""
+    for f in sorted((repo / 'content/handgriffe').glob('*.json')):
+        d = json.loads(f.read_text())
+        if not d.get('stellen'):
+            continue
+        szenen = [(o, s) for o, ss in d['stellen'].items() for s in ss]
+        szenen += [(o, {'handgriff': 'befragen', 'person': o.split('_')[1], 'schritte': [{'antworten': [{'antwort': x['text']} for x in xs]}]}) for o, xs in d.get('nachfragen', {}).items()]
+        yield {'id': f'griff_{f.stem}', 'akte': f.stem, 'raetsel': [{'id': o, 'szene': {**s, 'abend': True}} for o, s in szenen]}, f.stem, f.stem
+
+
+def abendgriffe(repo, arbeit, *nur):
+    """Textliste für [abende]: `lib/klang/abendstimmen.dart` leiht sie den Handgriffen eines Abends."""
+    kapitel(repo, arbeit, *(f'griff_{x}' for x in nur), lesen=griffzeilen, quelle=abende)
+
+
+def kapitel(repo, arbeit, *nur, lesen=kapitelzeilen, quelle=ermittlungen):
+    alle, fehlt, personen = {}, {}, leute(repo)
+    for k, reihe, tafelname in quelle(repo):
         if nur and k['id'] not in nur:
             continue
-        tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{f.parent.name}.json').read_text())['texte'] if KURZ != 'de' else {}
+        tafel = json.loads((repo / f'content/sprachen/{KURZ}/{tafelname}.json').read_text())['texte'] if KURZ != 'de' else {}
         # `butler@v_gestaendnis` besetzt eine Person nur in diesem Verhör, Ereignis, Gespräch, Rätsel oder an dieser Stelle anders, `marlies@r_band16:anruf` nur in dieser Art von Zeile.
         besonders = {(wer, text): rolle for name, rolle in BESETZUNG['kapitel'].get(k['id'], {}).items() if '@' in name for art in ('verhoere', 'ereignisse', 'stellen', 'gespraeche', 'raetsel') for x in k.get(art, ()) if x.get('id') == name.split('@')[1].split(':')[0]
                      for wo, wer, text in lesen({art: [x]}) if wer == name.split('@')[0] and wo in (name.partition(':')[2] or wo)}
@@ -399,7 +427,7 @@ def kapitel(repo, arbeit, *nur, lesen=kapitelzeilen):
         for wo, wer, text, partner, davor in mit_umfeld(k, lesen):
             if wer == 'ich' or not re.search(r'\w', text):
                 continue
-            reden = rollen_der_reden(k, text, personen[f.parent.name], partner, davor) if not wer else []
+            reden = rollen_der_reden(k, text, personen.get(reihe, {}), partner, davor) if not wer else []
             if wo == 'rede' and reden:
                 # Beim Befragen redet nur einer.
                 reden = [r or besetzt(k['id'], k['akte'], partner) for r in reden]
@@ -412,6 +440,9 @@ def kapitel(repo, arbeit, *nur, lesen=kapitelzeilen):
                 rolle = [*rolle[:2], TECHNIK[wo], *(['geklebt'] if wo == 'anruf' and 'geklebt' in rolle else [])]
             text = tafel.get(text) if tafel else text
             if text:
+                # Die Übersetzung teilt eine Rede manchmal anders auf. Redet nur einer, ist das gleich.
+                if any(reden) and all(r == reden[0] for r in reden):
+                    reden = reden[:1] * len(ZITAT.findall(text))
                 if any(reden) and len(ZITAT.findall(text)) != len(reden):
                     print('Zahl der Reden weicht ab:', k['id'], text)
                     reden = []
@@ -430,8 +461,8 @@ def luecken(repo, arbeit, *nur):
     """Textliste mit allem, was in den Bändern noch fehlt: neue und geänderte Zeilen, Handgriffe mit. Danach wie immer
     `sprechen`, `pruefen` und `baender`, die gültigen Zeilen bleiben im Band."""
     alle = {}
-    for lesen in (kapitelzeilen, griffzeilen):
-        kapitel(repo, arbeit, *nur, lesen=lesen)
+    for lesen, quelle in ((kapitelzeilen, ermittlungen), (griffzeilen, ermittlungen), (griffzeilen, abende)):
+        kapitel(repo, arbeit, *nur, lesen=lesen, quelle=quelle)
         for platz, t in lade(arbeit).items():
             da = bandinhalt(repo / 'assets/klang/stimme' / ('' if KURZ == 'de' else KURZ) / platz.split('/')[1] / 'zeilen.band')
             for k, x in t.items():
@@ -1897,4 +1928,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

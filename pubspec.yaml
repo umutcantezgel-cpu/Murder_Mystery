@@ -402,6 +402,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/stummfilm/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/tisch/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/unruh/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_abendfrieden/
