@@ -26,6 +26,7 @@ void main() {
     ('siegel', 'hafen'),
     ('ravensmoor', 'see'),
     ('nachtexpress', 'bergbahnhof'),
+    ('zartbitter', null),
   ]) {
     test('$fall ${kulisse ?? ''}', () async {
       probeKulisse = kulisse;

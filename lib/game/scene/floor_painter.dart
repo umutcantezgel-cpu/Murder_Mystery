@@ -5,10 +5,10 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../ui/pfade.dart';
 import 'iso_pen.dart';
-import 'kulisse_altstadt.dart';
 import 'laub.dart';
 import 'palette.dart';
 import 'schatten.dart';
+import 'stempel.dart';
 
 /// Eine zusammenhängende Bodenfläche (ein Raum plus zugeordnete Türkacheln).
 class FloorGroup {
@@ -39,7 +39,9 @@ class FloorPainter {
   /// Draußen liegt Schnee oder Eis.
   final bool schnee;
 
-  FloorPainter(this.pal, {this.kulisse = '', this.wetter = '', this.schnee = false});
+  FloorPainter(this.pal, {this.kulisse = '', this.wetter = '', this.schnee = false, required this.stempel});
+
+  final Stempelkasten stempel;
 
   static const _black = Color(0xFF000000);
   static const _white = Color(0xFFFFFFFF);
@@ -126,8 +128,9 @@ class FloorPainter {
         _grass(c, g, base, alt, rng);
       case 'gravel' when kulisse == 'wueste':
         for (final t in g.tiles) {
-          wuestenSand(c, t, rng, base, alt, rippen: false);
+          wuestenSand(c, t, rng, base, alt, rippen: false, stempel: stempel);
         }
+        stempel.setze(c);
       case 'gravel':
         _gravel(c, g, base, alt, rng);
       case 'gasse':
@@ -573,11 +576,12 @@ class FloorPainter {
     for (final t in g.tiles) {
       if (weg(t.x, t.y)) {
         c.drawRect(Rect.fromLTWH(t.x.toDouble(), t.y.toDouble(), 1, 1), Paint()..color = b);
-        Altstadt.platten(c, t.x, t.y, rng, a, b);
+        stempel.platten(t, rng, a, b);
       } else {
-        Altstadt.kopfstein(c, t.x, t.y, rng, base, alt);
+        stempel.kopfstein(t, rng, base, alt);
       }
     }
+    stempel.setze(c);
     // Bordsteine dort, wo Gehweg und Pflaster aneinanderstoßen, davor die Rinne.
     final stein = Paint()..color = mix(const Color(0xFF97938B), pal.fog, 0.12), rinne = Paint()..color = withAlpha(_black, 0.34);
     for (final t in g.tiles) {

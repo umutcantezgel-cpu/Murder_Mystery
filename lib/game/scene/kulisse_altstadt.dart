@@ -61,15 +61,15 @@ class Altstadt {
 
   // --- Boden -------------------------------------------------------------------
 
-  /// Kopfstein auf einer Kachel: kleine Steine in Bögen, nass und ungleich.
-  static void kopfstein(Canvas c, int x, int y, Rng rng, Color a, Color b) {
+  /// Kopfstein auf einer Kachel: kleine Steine in Bögen, nass und ungleich. Die Bögen gehen über je vier Kacheln, [spalte]
+  /// sagt, welche davon es ist.
+  static void kopfstein(Canvas c, int spalte, Rng rng, Color a, Color b) {
     final p = Paint();
     for (var j = 0; j < 5; j++) {
       for (var i = 0; i < 4; i++) {
         final u = (i + (j.isEven ? 0.0 : 0.5)) / 4;
-        // Segmentbögen über je vier Kacheln.
-        final bogen = 0.09 * math.sin(((x + u) % 4) / 4 * math.pi);
-        final m = Offset(x + u + 0.125, y + (j + 0.5) / 5 - bogen + 0.05);
+        final bogen = 0.09 * math.sin(((spalte + u) % 4) / 4 * math.pi);
+        final m = Offset(u + 0.125, (j + 0.5) / 5 - bogen + 0.05);
         final r = Rect.fromCenter(center: m, width: 0.2 + rng.nextDouble() * 0.03, height: 0.155 + rng.nextDouble() * 0.025);
         final ton = mix(a, b, rng.nextDouble());
         p.color = withAlpha(shade(b, -0.5), 0.55);
@@ -86,14 +86,14 @@ class Altstadt {
   }
 
   /// Gehwegplatten, zwei auf eine Kachel.
-  static void platten(Canvas c, int x, int y, Rng rng, Color a, Color b) {
+  static void platten(Canvas c, Rng rng, Color a, Color b) {
     final fuge = Paint()
       ..color = withAlpha(_schwarz, 0.32)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.022;
     for (var j = 0; j < 2; j++) {
       for (var i = 0; i < 2; i++) {
-        final r = Rect.fromLTWH(x + i * 0.5, y + j * 0.5, 0.5, 0.5);
+        final r = Rect.fromLTWH(i * 0.5, j * 0.5, 0.5, 0.5);
         c.drawRect(r, Paint()..color = withAlpha(shade(rng.chance(0.5) ? a : b, (rng.nextDouble() - 0.5) * 0.24), 0.75));
         c.drawRect(r, fuge);
       }

@@ -21,6 +21,7 @@ import 'prop_painter.dart';
 import 'schatten.dart';
 import 'stadtmoebel.dart';
 import 'standbild.dart';
+import 'stempel.dart';
 import 'verteiler.dart';
 import 'vorrat.dart';
 import 'wall_painter.dart';
@@ -1254,7 +1255,7 @@ class StaticScene {
         g.tiles.add(Pt(x, y));
       }
     }
-    final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop, wetter: scenario.theme.weather, schnee: scenario.theme.verschneit);
+    final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop, wetter: scenario.theme.weather, schnee: scenario.theme.verschneit, stempel: Stempelkasten(resolution * 2));
     final propMap = {for (final p in map.props) Pt(p.x, p.y): p};
     teppiche = [
       // Nur Stücke derselben Farbe werden ein großer Teppich.
@@ -1342,6 +1343,7 @@ class StaticScene {
         floors.add(FloorTile(bounds, null, rec2.endRecording(), g.room));
       }
     }
+    painter.stempel.dispose();
   }
 
   /// Nasser Boden im Regen und fest gewordene Schokolade: Hauswände, Fenster und Leuchtendes spiegeln sich.
