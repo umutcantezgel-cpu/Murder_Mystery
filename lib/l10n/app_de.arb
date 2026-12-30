@@ -6512,6 +6512,10 @@
   "@handgriff_tresor_sitzt": {
     "description": "Tresor: eine Zahl ist gefunden"
   },
+  "handgriff_tresor_gewaehlt": "Gewählt. Die nächste stellst du andersherum ein.",
+  "@handgriff_tresor_gewaehlt": {
+    "description": "Tresor mit bekannter Folge: Eine Zahl ist gewählt. Ob sie stimmt, zeigt sich erst nach der letzten"
+  },
   "handgriff_tresor_nichts": "Hier klickt nichts. Such weiter.",
   "@handgriff_tresor_nichts": {
     "description": "Tresor: das war nicht die richtige Stelle"
@@ -7198,6 +7202,10 @@
   "ermittlung_rueck_weiter": "Weiter ermitteln",
   "ermittlung_rueck_ueberspringen": "Überspringen",
   "ermittlung_verhoer_hand": "Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.",
+  "ermittlung_verhoer_tasten": "Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und widersprich dem falschen Satz mit einem Beweis.",
+  "@ermittlung_verhoer_tasten": {
+    "description": "Vernehmung, solange jemand mit Tastatur oder Controller spielt: was zu tun ist"
+  },
   "abzeichen_seite": "Abzeichen",
   "@abzeichen_seite": {
     "description": "Überschrift und Knopf zu den Abzeichen der langen Geschichte"
@@ -8783,6 +8791,10 @@
   "@ermittlung_wand_hilfe": {},
   "ermittlung_faden_spannen": "Faden spannen",
   "@ermittlung_faden_spannen": {},
+  "ermittlung_wand_lesen": "Lesen",
+  "@ermittlung_wand_lesen": {
+    "description": "Tastenzeile unten an der Fallwand: Mit E liest man die Karte, auf der man steht."
+  },
   "ermittlung_faden_wohin": "Wohin führt der Faden? Tipp die zweite Karte an.",
   "@ermittlung_faden_wohin": {},
   "gemeinsam_tut_liest": "hört gerade zu",
@@ -9486,6 +9498,24 @@
   "@handgriff_waehlen_anschlag": {"description": "Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)"},
   "handgriff_waehlen_falsch": "Falsch verbunden. Lies den Zettel noch einmal.",
   "@handgriff_waehlen_falsch": {"description": "Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)"},
+  "handgriff_giessen_hilfe": "Halt gedrückt, dann gießt du. Harte Erde braucht Zeit zum Trinken.",
+  "@handgriff_giessen_hilfe": {"description": "Handgriff Gießen (eine vertrocknete Pflanze mit der Gießkanne gießen)"},
+  "handgriff_giessen_daneben": "Das ging daneben. Ziel auf die Erde.",
+  "@handgriff_giessen_daneben": {"description": "Handgriff Gießen (eine vertrocknete Pflanze mit der Gießkanne gießen)"},
+  "handgriff_giessen_ueber": "Langsam. Es läuft schon über den Rand.",
+  "@handgriff_giessen_ueber": {"description": "Handgriff Gießen (eine vertrocknete Pflanze mit der Gießkanne gießen)"},
+  "handgriff_giessen_leer": "Die Kanne ist leer. Du holst noch eine.",
+  "@handgriff_giessen_leer": {"description": "Handgriff Gießen (eine vertrocknete Pflanze mit der Gießkanne gießen)"},
+  "handgriff_giessen_satt": "Jetzt trinkt sie. Und da schaut etwas aus der Erde.",
+  "@handgriff_giessen_satt": {"description": "Handgriff Gießen: die Erde ist nass, und das Wasser hat etwas freigespült"},
+  "handgriff_giessen_tipp": "Dort ist die Erde noch trocken.",
+  "@handgriff_giessen_tipp": {"description": "Handgriff Gießen: Tipp, die Kanne gießt kurz von allein an der trockensten Stelle"},
+  "handgriff_giessen_tipp_fund": "Da steckt etwas in der Erde. Heb es auf.",
+  "@handgriff_giessen_tipp_fund": {"description": "Handgriff Gießen: Tipp, wenn nur noch ein Fund aufzuheben ist"},
+  "handgriff_tasten_giessen": "halten zum Gießen",
+  "@handgriff_tasten_giessen": {"description": "Tastenhilfe, nach der Taste E: gedrückt halten, um zu gießen"},
+  "handgriff_tasten_zielen": "zielen",
+  "@handgriff_tasten_zielen": {"description": "Tastenhilfe, nach den Pfeiltasten: bestimmen, wohin das Wasser fällt"},
   "handgriff_einschenken_hilfe": "Halt die Kanne fest und zieh nach unten, dann neigt sie sich. Schenk jede Tasse bis zum Strich ein.",
   "@handgriff_einschenken_hilfe": {"description": "Handgriff Einschenken (Kanne über Tassen neigen)"},
   "handgriff_einschenken_daneben": "Das ging daneben. Gut, dass ein Lappen daliegt.",

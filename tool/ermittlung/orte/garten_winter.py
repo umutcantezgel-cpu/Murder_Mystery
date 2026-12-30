@@ -40,10 +40,12 @@ NEU = [
     ('leeres_regal', 'Leeres Regal für Zwerge', 'bookshelf', 17, 2),
     ('mantel_1', 'Strauch im Wollmantel', 'bush', 2, 14), ('mantel_2', 'Strauch im Wollmantel', 'bush', 2, 15), ('mantel_3', 'Großer Kübel im Wollmantel', 'bush', 8, 16),
     *[(f'lichterkette_{i}', 'Mast mit Lichterkette', 'party_laterne', x, y) for i, (x, y) in enumerate([(10, 11), (19, 11), (10, 16), (19, 16)], 1)],
-    ('kasimir_sockel', 'Kasimir auf seinem Sockel', 'statue', 14, 13), ('imbisstisch', 'Imbiss von Hannes', 'table', 17, 13), ('imbisstopf', 'Kochplatte mit Suppentöpfen', 'party_herd', 18, 13), ('imbissbank', 'Bank am Imbiss', 'party_bank', 17, 15),
+    ('kasimir_sockel', 'Kasimir mit Schal', 'statue', 14, 13), ('imbisstisch', 'Imbiss von Hannes', 'table', 17, 13), ('imbisstopf', 'Kochplatte mit Suppentöpfen', 'party_herd', 18, 13), ('imbissbank', 'Bank am Imbiss', 'party_bank', 17, 15),
     *[(f'kuebel_{i}', 'Kübelpflanze im Winterquartier', 'plant', x, y) for i, (x, y) in enumerate([(21, 11), (22, 11), (26, 11), (21, 16), (22, 16), (28, 16)], 1)],
     ('palme_1', 'Topfpalme im Winterquartier', 'plant', 27, 11), ('palme_2', 'Topfpalme im Winterquartier', 'plant', 27, 16), ('eimer_mensch', 'Eimer mit Setzlingen', 'crate', 27, 13),
     *[(f'beet_{i}', 'Beet unter Tannenzweigen', 'bush', x, 11) for i, x in enumerate((2, 3, 6, 7), 1)], *[(f'stroh_{i}', n, 'crate', x, 21) for i, (n, x) in enumerate([('Minze unter Packstroh', 8), ('Thymian unter Packstroh', 9), ('Koriander unter Packstroh', 11)], 1)],
+    ('harmonium', 'Harmonium unter der Decke', 'piano', 4, 2), ('sessel_hilde', 'Korbsessel mit Decken', 'armchair', 2, 4),
+    ('drahtbaum', 'Weihnachtsbaum aus Draht', 'tree', 20, 23), ('schild_teich', 'Schild am Löschwasserteich', 'crate', 16, 22), ('schild_grube', 'Schild am künftigen Teich', 'crate', 26, 25),
     # Pfützen nebeneinander zeichnet die Szene als Becken.
     *[(f'grube_{y}', 'Teichgrube', 'puddle', 27, y) for y in (24, 25)], *[(f'becken_{x}_{y}', 'Löschwasserteich', 'puddle', x, y) for x in (17, 18) for y in (23, 24)],
 ]
@@ -51,7 +53,7 @@ ORTE_WEG = {'am_messgeraet', 'am_klappstuhl', 'am_buffettisch', 'bei_den_gurken'
 ORTE_NAME = {'an_der_festtafel': 'an der Bank vor dem Imbiss', 'bei_halm': 'an Halms Korbsessel', 'an_der_plane': 'am Löschwasserteich', 'am_suppentopf': 'an der Kochplatte', 'am_teichbeet': 'an der Teichgrube', 'auf_der_festwiese': 'auf der verschneiten Festwiese'}
 ORTE_NEU = [
     ('an_der_festtafel', 'festwiese', 16.5, 14.5, 'an der Bank vor dem Imbiss'), ('hinter_dem_imbiss', 'festwiese', 17.5, 12.5, 'hinter dem Imbiss'), ('bei_kasimir', 'festwiese', 13.5, 14.5, 'bei Kasimir'), ('am_heimofen', 'vereinsheim', 9.5, 3.5, 'am Kachelofen'),
-    ('am_heimsofa', 'vereinsheim', 3.5, 5.5, 'am Sofa'), ('am_leeren_regal', 'schuppen', 17.5, 3.5, 'am leeren Zwergenregal'),
+    ('am_heimsofa', 'vereinsheim', 3.5, 5.5, 'am Sofa'), ('am_harmonium', 'vereinsheim', 4.5, 3.5, 'am Harmonium'), ('am_leeren_regal', 'schuppen', 17.5, 3.5, 'am leeren Zwergenregal'),
 ]
 # Kennung -> Rolle, Platz
 LEUTE = {

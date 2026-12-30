@@ -31,7 +31,7 @@ typedef GelesenSzene = ({
   if (kennung.startsWith('wahl:')) {
     for (final e in k.wahlen) {
       for (final o in e.wahl!.optionen) {
-        if ('${e.id}=${o.id}' == rest) return szene(o.zeilen, o.gibt);
+        if ('${e.id}=${o.id}' == rest) return szene(o.zeilen, o.gibt, zu: o.zu);
       }
     }
     return null;

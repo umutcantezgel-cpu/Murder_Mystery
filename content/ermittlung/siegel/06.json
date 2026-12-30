@@ -2015,7 +2015,20 @@
       ],
       "gibt": [
        "g_si_brot_offen"
-      ]
+      ],
+      "personen": {
+       "idris": "am_schachbrett",
+       "pip": "an_den_scherben",
+       "clara": "am_grammophon",
+       "harriet": "an_der_schreibmaschine",
+       "konrad": "an_der_kurbel",
+       "yusuf": "am_funkgeraet",
+       "nadia": "am_amtstisch",
+       "adelheid": [
+        26.5,
+        12.5
+       ]
+      }
      },
      {
       "id": "still",
@@ -2033,21 +2046,55 @@
       ],
       "gibt": [
        "g_si_brot_still"
-      ]
+      ],
+      "personen": {
+       "idris": "am_schachbrett",
+       "pip": "an_den_scherben",
+       "clara": "am_grammophon",
+       "harriet": "an_der_schreibmaschine",
+       "konrad": "an_der_kurbel",
+       "yusuf": "am_funkgeraet",
+       "nadia": "am_amtstisch",
+       "adelheid": [
+        26.5,
+        12.5
+       ]
+      }
      }
     ]
    },
    "personen": {
-    "idris": "am_schachbrett",
-    "pip": "an_den_scherben",
-    "clara": "am_grammophon",
-    "harriet": "an_der_schreibmaschine",
-    "konrad": "an_der_kurbel",
-    "yusuf": "am_funkgeraet",
-    "nadia": "am_amtstisch",
+    "idris": [
+     9.5,
+     8.5
+    ],
+    "nadia": [
+     8.5,
+     8.5
+    ],
+    "clara": [
+     10.5,
+     9.5
+    ],
+    "harriet": [
+     6.5,
+     9.5
+    ],
+    "konrad": [
+     5.5,
+     8.5
+    ],
+    "yusuf": [
+     11.5,
+     8.5
+    ],
     "adelheid": [
-     26.5,
-     12.5
+     4.5,
+     9.5
+    ],
+    "pip": [
+     12.5,
+     9.5
     ]
    }
   },

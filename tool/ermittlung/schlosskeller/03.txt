@@ -973,14 +973,14 @@ kaan: Muss Herr Schneider das erfahren?
 +wahl
 # Was sagst du ihm?
 = What do you tell him?
-++option selbst gibt=g_wojtek_selbst
+++option selbst gibt=g_wojtek_selbst kaan=4.5/18.5
 # „Ja. Aber nicht von mir. Von dir.“
 = “Yes. But not from me. From you.”
 Er geht. Zehn Schritte bis zum Durchgang, er zählt sie laut. Dann hörst du ihn reden, sehr schnell. Dann hörst du Herrn Schneider, sehr laut. Und dann hörst du lange nichts.
 = He goes. Ten steps to the passage, he counts them aloud. Then you hear him talking, very fast. Then you hear Mr. Schneider, very loud. And then for a long time you hear nothing.
 Als Wojtek zurückkommt, setzt er sich neben Olli auf die Bank. Die Bank knarrt. Olli rückt ein Stück, obwohl genug Platz ist.
 = When Wojtek comes back, he sits down next to Olli on the bench. The bench creaks. Olli moves over a little, although there is plenty of room.
-++option morgen gibt=g_wojtek_spaeter
+++option morgen gibt=g_wojtek_spaeter kaan=4.5/18.5
 # „Sag es zuerst Olli. Der Rest hat bis morgen Zeit.“
 = “Tell Olli first. The rest can wait until tomorrow.”
 Wojtek setzt sich neben Olli. Du hörst nicht, was er sagt. Du siehst nur, wie Olli ihm mit einer riesigen Hand auf den Rücken klopft, bis Wojtek husten muss.

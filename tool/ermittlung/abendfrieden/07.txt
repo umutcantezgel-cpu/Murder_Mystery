@@ -29,7 +29,7 @@ Du weißt bis heute nicht, warum du sie geschrieben hast. „Der Fall ist gelös
 Marlies klappt die Mappe zu. „Drei Wochen später habe ich Ihnen den Brief geschickt“, sagt sie. „Wegen dieser Zeile.“
 = Marlies closes the folder. “Three weeks later I sent you the letter,” she says. “Because of that line.”
 
-@personen halm=bei_halm jutta=17.5/15.5 ruediger=17.5/14.5 gisela=16.5/14.5 walter=15.5/14.5 swantje=18.5/12.5 hannes=12.5/14.5 hilde=16.5/12.5 tarek=15.5/12.5
+@personen halm=bei_halm jutta=17.5/14.5 ruediger=18.5/14.5 gisela=16.5/14.5 walter=19.5/13.5 swantje=18.5/12.5 hannes=14.5/15.5 hilde=16.5/12.5 tarek=17.5/12.5
 
 // ------------------------------------------------------------- Fakten
 @fakt af_fingerhut ding bleibt
@@ -159,7 +159,7 @@ Du hast ihr auf den Daumen gesehen, kurz vor elf, und gelächelt. Und er war nic
 „Er hat gesagt, vier Meter und zwei Handbreit seien genau richtig“, sagt die Stimme. „Man habe nur bisher falsch gemessen. Die Anfahrt müssen wir trotzdem berechnen, hab ich gesagt. Und er: Nein, das nehme ich auf mich.“
 = “He said four metres and two hands’ breadths was exactly right,” says the voice. “It had only ever been measured wrongly. We’ll still have to charge for the call-out, I said. And he said: No, I’ll take that on myself.”
 
-@stelle kasimir7 ort=festtafel_2 wenn=ereignis:e_tisch
+@stelle kasimir7 ort=festtafel_1 wenn=ereignis:e_tisch
 # Kasimir auf der Festtafel
 = Kasimir on the long table
 Du hast ihm die Papierfusseln aus dem Bart gezupft. Unter der Mütze läuft ein feiner Ring mit winzigen Zahlen rundherum. Auf der Laterne steht, mit dem Lineal gezogen: „Erst die Stille. Dann die Versammlung. Dann das Gegenteil.“
@@ -230,24 +230,18 @@ Das Handtuch hängt zum Trocknen auf der Stange. Am Haken klebt jetzt ein Namens
 = What the water washes free
 Das Wasser steht erst, dann sinkt es. Sieh genau hin.
 = The water stands for a moment, then it sinks in. Look closely.
-$ handgriff: "nahaufnahme"
-$ grund: "erde"
-$ belag: "erde"
-$ streu: ["kiesel", "zweig"]
-$ menge: 10
-+ding was=blatt x=30 y=26 gross=1.2
-+ding was=erdklumpen x=60 y=54 gross=1.2 lose=ja ueber=hut
-+fund hut was=fingerhut x=60 y=54 gross=1.0 farbe=C0282D sicht=pinsel
+$ handgriff: "giessen"
++fund hut was=fingerhut x=66 y=62 gross=0.8 farbe=C0282D klumpen=ja
 # Etwas Rotes
 = Something red
 Klein, rund und hohl. Erst denkst du an eine Knospe.
 = Small, round and hollow. At first you think it is a bud.
-+fund schild was=pflanzschild x=26 y=70 gross=0.75 sicht=offen
++fund schild was=pflanzschild x=22 y=56 gross=0.7 schief=ja
 # Das schiefe Schild
 = The crooked sign
 Auf der Rückseite steht in sehr gerader Schrift: „Mag morgens Sonne und wenn man mit ihr redet.“
 = On the back it says in very straight handwriting: “Likes the morning sun and being talked to.”
-+fund wurzel was=faden x=76 y=34 gross=0.9 farbe=E8DFC8 sicht=lupe noetig=nein
++fund wurzel was=faden x=84 y=36 gross=0.7 farbe=E8DFC8 noetig=nein
 # Eine neue Wurzel
 = A new root
 Weiß und dünn wie ein Haar. Sie ist in dieser Nacht gewachsen, trotz allem.
@@ -625,17 +619,16 @@ Am Tor hupt jemand, einmal und höflich. Jutta steht auf. „Die Kasse ist nicht
 +wahl
 # Was sagst du?
 = What do you say?
-++option zaehlen gibt=g_mitleid_abendfrieden
+++option zaehlen gibt=g_mitleid_abendfrieden zu=3.5/5.5 jutta=am_zaehltisch swantje=7.5/5.5
 # Zähl zu Ende. Ich warte. Alle warten.
 = Finish counting. I’ll wait. We’ll all wait.
 Sie setzt sich an den Zähltisch und zieht den Fingerhut an. Zehn Rollen, jede fünfzig Sekunden. Niemand spricht. Es ist die zweite Ruheprobe dieses Sommers, und keiner hat sie ausgerufen. Am Ende legst du die zwei Cent dazu. „Jetzt stimmt es“, sagt sie.
 = She sits down at the counting table and puts on her thimble. Ten rolls, fifty seconds each. Nobody speaks. It is the second silence of the summer, and nobody announced it. At the end you add the two cents. “Now it adds up,” she says.
-++option gehen
+++option gehen jutta=am_zaehltisch swantje=7.5/5.5
 # Es ist Zeit, Jutta. Swantje macht das.
 = It’s time, Jutta. Swantje will do it.
 „Natürlich“, sagt sie. Sie gibt Swantje den Fingerhut. „Zwei Cent fehlen“, sagt sie noch in der Tür. „Vergiss die nicht. Sonst findest du keinen Schlaf.“
 = “Of course,” she says. She gives Swantje the thimble. “There are two cents missing,” she says from the doorway. “Don’t forget them. Otherwise you’ll never sleep.”
-+personen jutta=am_zaehltisch swantje=7.5/5.5
 
 @bericht wenn=ereignis:e_kasse gibt=g_abendfrieden
 # Dein Bericht

@@ -1857,7 +1857,7 @@ hedda: Du hast mir immer nur Kaffee gebracht.
 +wahl
 # Die Kanne ist noch halb voll. Was tust du?
 = The flask is still half full. What do you do?
-++option hinaus9 gibt=g_hedda_allein
+++option hinaus9 gibt=g_hedda_allein zu=auf_der_flurbank
 # Hinausgehen und die Tür anlehnen
 = Go out and pull the door to
 Du setzt dich im Flur auf die Bank. Durch den Spalt hörst du nichts. Dann lachen zwei alte Damen, sehr leise und beinahe gleichzeitig. Nach einer Viertelstunde klopft jemand von innen.

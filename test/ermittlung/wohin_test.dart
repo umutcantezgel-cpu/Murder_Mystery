@@ -4,15 +4,52 @@
 import 'package:flame/game.dart' show GameWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/ermittlung/weiter.dart';
+import 'package:mordakte/ermittlung/wohin.dart';
 import 'package:mordakte/ermittlung/zuege.dart';
 import 'package:mordakte/game/iso_math.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 
 void main() {
+  test('„Zeig die Quittungen herum“: Zeichen an allen, die sie noch nicht kennen, und die Quittungen liegen vorn', () {
+    ErmittlungsStand stand(String ziel) {
+      final s = ErmittlungsStand(
+        Kapitel({
+          'format': 'ermittlung/1', 'id': 'k', 'akte': 'siegel', 'nr': 1, 'titel': 'T', 'untertitel': '', 'minuten': 1,
+          'start': 'a',
+          'personen': {'hannes': [1, 1], 'jutta': [2, 2]},
+          'fakten': [{'id': 'q', 'titel': 'Acht Quittungen', 'text': 'Q', 'art': 'ding'}, {'id': 's', 'titel': 'Ein Schuh', 'text': 'S', 'art': 'ding'}],
+          'gespraeche': [
+            {'person': 'hannes', 'gruss': ['Na?'], 'reaktionen': [{'fakt': 'q', 'zeilen': ['Oh.'], 'gibt': ['m_hannes']}], 'nichts': ['Hm.']},
+            {'person': 'jutta', 'gruss': ['Ja?'], 'nichts': ['Nein.']},
+          ],
+          'ziele': [{'id': 'z', 'text': ziel, 'hilfen': ['H'], 'fertig': ['m_hannes']}],
+        }),
+        gemeinsam: const {'q', 's'},
+        mitgebracht: const {},
+      )
+        ..merke('q')
+        ..merke('s');
+      return s;
+    }
+
+    final s = stand('Zeig die Quittungen herum.');
+    expect([for (final p in ['hannes', 'jutta']) sollSehen(s, p)?.id], ['q', 'q'], reason: 'wer etwas weiß, zeigt sich erst beim Hinlegen');
+    expect(wohin(s, (p) => p).personen, {'hannes', 'jutta'});
+    s.zeige('jutta', 'q');
+    expect(sollSehen(s, 'jutta'), isNull);
+    expect(wohin(s, (p) => p).personen, {'hannes'});
+    // Zwei Dinge im Ziel: Herumgezeigt wird das, was nach „zeig“ kommt.
+    expect(zuZeigen(stand('Der Schuh. Sieh ihn dir an, und zeig die Quittungen den anderen.')).was.map((f) => f.id), ['q']);
+    expect(zuZeigen(stand('Hier sind die Quittungen. Zeig sie herum.')).was.map((f) => f.id), ['q']);
+    expect(sollSehen(stand('Swantje will dir etwas zeigen.'), 'hannes'), isNull);
+    expect(sollSehen(stand('Sprich über die Quittungen.'), 'hannes'), isNull);
+  });
+
   testWidgets('Am Anfang der Geschichte weist nur ein Zeichen den Weg: der eigene Schreibtisch', (t) async {
     final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade('geschichte_01', mitgenommen: const {})))!;
     final s = ErmittlungsStand(g.kapitel, gemeinsam: const {}, mitgebracht: g.mitgebracht);

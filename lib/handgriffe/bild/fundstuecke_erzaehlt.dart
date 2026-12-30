@@ -43,6 +43,45 @@ final Map<String, Fundstueck> _erzaehlt = {
     s.linie(schnitt, f, 0.26);
     s.linie(schnitt.shift(const Offset(0.05, 0.24)), ton(f, 0.75).withValues(alpha: 0.6), 0.1);
   }, spur: true),
+  // Von der nächsten Zeile sind nur die Köpfe der hohen Buchstaben auf dem Zettel geblieben. Unten hat die Schere sie geköpft.
+  'buchstabenspitzen': Fundstueck(16, 5, (s) {
+    final f = s.wahl(_tinte);
+    s.c.save();
+    s.c.clipRect(const Rect.fromLTRB(-8, -2.6, 8, 2.4));
+    for (final (x, hoch) in const [(-5.6, 4.0), (-0.4, 4.7), (4.9, 3.6)]) {
+      final o = 2.4 - hoch;
+      s.linie(
+        Path()
+          ..moveTo(x - 0.9, 3)
+          ..cubicTo(x + 0.6, 1.2, x + 1.7, o + 0.6, x + 0.9, o)
+          ..cubicTo(x + 0.2, o - 0.3, x - 0.2, o + 1.6, x - 0.1, 3),
+        f,
+        0.52,
+      );
+    }
+    s.c.restore();
+  }, spur: true),
+  // Eine Scharte in der Klinge: Der Schnitt springt ein Stück ins Papier und gleich wieder zurück.
+  'scharte': Fundstueck(6, 3.4, (s) {
+    final f = s.wahl(const Color(0xFF2C1A10));
+    final kerbe = Path()
+      ..moveTo(-1.5, 0.9)
+      ..lineTo(-0.5, -1.1)
+      ..lineTo(0.1, 0)
+      ..lineTo(0.7, -0.5)
+      ..lineTo(1.4, 0.9)
+      ..close();
+    s.c.drawPath(kerbe, Paint()..color = f);
+    s.linie(Path()..moveTo(-1.5, 0.9)..lineTo(-0.5, -1.1)..lineTo(0.1, 0)..lineTo(0.7, -0.5)..lineTo(1.4, 0.9), const Color(0xF2FFFAEC), 0.22);
+    s.strich(const Offset(-0.4, 1.3), const Offset(0.5, 1.7), const Color(0xFFE9DFC6), 0.3);
+  }, spur: true, eben: true),
+  // Kein Pelz, keine Faser: Im Streiflicht glänzt der Rand wie ein Fingernagel.
+  'glatter_rand': Fundstueck(18, 2.4, (s) {
+    final f = s.wahl(const Color(0xFFFFF8E2));
+    s.c.drawRect(const Rect.fromLTRB(-8.6, -0.9, 8.6, 0.5), Paint()..shader = LinearGradient(colors: [f.withValues(alpha: 0), f, f, f.withValues(alpha: 0)], stops: const [0, 0.3, 0.7, 1]).createShader(const Rect.fromLTRB(-8.6, -0.9, 8.6, 0.5)));
+    s.strich(const Offset(-7.4, 0.45), const Offset(7.4, 0.35), const Color(0xFFFFFFFF), 0.3);
+    s.strich(const Offset(-7.8, 0.85), const Offset(7.8, 0.8), const Color(0x884A3420), 0.18);
+  }, spur: true, eben: true),
   // Zum Abreißen, wie bei einer Briefmarke.
   'lochreihe': Fundstueck(2, 14, (s) {
     final f = s.wahl(const Color(0xFF3A2D20));

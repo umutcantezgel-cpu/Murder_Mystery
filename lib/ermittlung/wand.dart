@@ -268,7 +268,8 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
 
   /// Der Blick, bei dem [ecke] links oben liegt.
   Matrix4 _an(Offset ecke, double s) {
-    final double x = ecke.dx.clamp(0.0, math.max(0.0, _welt.width - _fenster.width / s)), y = ecke.dy.clamp(0.0, math.max(0.0, _welt.height - _fenster.height / s));
+    // Liegt ein Blatt daneben, rückt die Wand so weit, dass auch ihr Rand noch neben das Blatt passt.
+    final double x = ecke.dx.clamp(0.0, math.max(0.0, _welt.width - (_fenster.width - widget.rechts) / s)), y = ecke.dy.clamp(0.0, math.max(0.0, _welt.height - (_fenster.height - widget.unten) / s));
     return Matrix4.identity()
       ..scaleByDouble(s, s, s, 1)
       ..translateByDouble(-x, -y, 0, 1);
@@ -283,7 +284,10 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
     if (k == null || _fenster.isEmpty) return;
     final s = math.max(_skala, _fenster.width >= 900 ? 0.9 : 0.82);
     final mitte = Offset((_fenster.width - widget.rechts) / 2, widget.oben + (_fenster.height - widget.oben - widget.unten) / 2);
-    final ziel = _an(k.feld.center - mitte / s, s);
+    _fahre(_an(k.feld.center - mitte / s, s));
+  }
+
+  void _fahre(Matrix4 ziel) {
     if (MBewegung.ruhig(context)) {
       _blick.value = ziel;
       return;
@@ -292,7 +296,24 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
     _fahrt.forward(from: 0);
   }
 
+  @override
+  void didUpdateWidget(Fallwand oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.offen == widget.offen || _fenster.isEmpty) return;
+    // Die aufgeschlagene Karte soll man neben dem Blatt noch sehen. Ist es zu, rückt die Wand wieder an ihren Rand.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (widget.offen case final id? when _karten.containsKey(id)) return _imBlick(id);
+      final hier = _an(_blick.toScene(Offset.zero), _skala);
+      if ((hier.getTranslation() - _blick.value.getTranslation()).length > 1) _fahre(hier);
+    });
+  }
+
+  /// Die Karte, auf der man mit Tasten gerade steht.
+  String? imFokus;
+
   void _imBlick(String id) {
+    imFokus = id;
     final k = _karten[id]!;
     final feld = MatrixUtils.transformRect(_blick.value, k.feld);
     if (feld.left < 0 || feld.top < widget.oben || feld.right > _fenster.width - widget.rechts || feld.bottom > _fenster.height - widget.unten) zeige(id);
@@ -422,6 +443,7 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
             InteractiveViewer(
               transformationController: _blick,
               constrained: false,
+              boundaryMargin: EdgeInsets.only(right: widget.rechts / _skala, bottom: widget.unten / _skala),
               minScale: _kleinste,
               maxScale: 2,
               onInteractionStart: (_) => _fahrt.stop(),

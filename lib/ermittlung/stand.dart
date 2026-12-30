@@ -248,7 +248,11 @@ class ErmittlungsStand extends ChangeNotifier {
   Map<String, Platz> get personen {
     final aus = {...kapitel.personen};
     for (final e in kapitel.ereignisse) {
-      if (weiss('ereignis:${e.id}')) aus.addAll(e.personen);
+      if (!weiss('ereignis:${e.id}')) continue;
+      aus.addAll(e.personen);
+      for (final o in e.wahl?.optionen ?? const <WahlOption>[]) {
+        if (o.personen.isNotEmpty && weiss('wahl:${e.id}=${o.id}')) aus.addAll(o.personen);
+      }
     }
     return {for (final e in aus.entries) if (e.value != null) e.key: e.value!};
   }
@@ -302,6 +306,9 @@ class ErmittlungsStand extends ChangeNotifier {
     final n = _nichts[person] = (_nichts[person] ?? -1) + 1;
     return _gib(const [], g.nichts.isEmpty ? const [] : [g.nichts[n % g.nichts.length]], dazu: 'gezeigt:$person:$faktId', szene: 'nichts:${g.id}:${g.nichts.isEmpty ? 0 : n % g.nichts.length}:$faktId');
   }
+
+  /// Hat die Person zu dieser Karte etwas Eigenes zu sagen?
+  bool antwortet(String person, String faktId) => gespraechMit(person)?.reaktionen.any((r) => r.fakten.contains(faktId) && _gilt(r.wenn)) ?? false;
 
   /// Hat die Person zu dieser Karte schon alles gesagt? Antwortet sie im jetzigen Gespräch anders als beim
   /// letzten Mal, gilt die Karte wieder als neu. Sonst stünde „Schon gezeigt“ auf der, die man gerade braucht.

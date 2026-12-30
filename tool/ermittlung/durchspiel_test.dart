@@ -201,6 +201,9 @@ class _Spieler {
   Finder _knopf(String text) => find.widgetWithText(MKnopf, text);
 
   /// Liest eine Szene bis zum Ende.
+  String? _widerlegt;
+  final _schonWiderlegt = <String>{};
+
   Future<void> lies() async {
     await warte(2);
     var n = 0;
@@ -212,6 +215,14 @@ class _Spieler {
         return;
       }
       if (n % 3 == 1) await pruefe();
+      if (find.byType(WiderlegtMoment).evaluate().firstOrNull case final w?) {
+        // Ein widerlegter Satz ist widerlegt: Dieselbe Szene kommt nicht noch einmal.
+        final satz = (w.widget as WiderlegtMoment).satz;
+        if (satz != _widerlegt && !_schonWiderlegt.add(satz)) await melde('zum zweiten Mal widerlegt: $satz');
+        _widerlegt = satz;
+      } else {
+        _widerlegt = null;
+      }
       if (_tippen.evaluate().isNotEmpty) {
         // In der Mitte liegt manchmal die Zeile von vorhin, die sich aufklappen lässt; der Knopf gilt immer.
         final knopf = _knopf(l.ermittlung_weiter).hitTestable();

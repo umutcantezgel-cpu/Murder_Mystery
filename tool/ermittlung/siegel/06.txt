@@ -348,14 +348,14 @@ Danach stehen alle um dich herum, die Lampen in der Hand. Sie warten darauf, das
 +wahl
 # Sagst du ihnen, was du im Brot gefunden hast?
 = Do you tell them what you found in the bread?
-++option offen gibt=g_si_brot_offen
+++option offen gibt=g_si_brot_offen idris=am_schachbrett pip=an_den_scherben clara=am_grammophon harriet=an_der_schreibmaschine konrad=an_der_kurbel yusuf=am_funkgeraet nadia=am_amtstisch adelheid=26.5/12.5
 # Ja. Eine Person hier hatte rote Masse am Ärmel.
 = Yes. One person here had red paste on their sleeve.
 Alle sehen auf ihre Ärmel. Dann sehen sie auf die Ärmel der anderen. Es sind nur zwei Sekunden, aber danach stehen die acht ein kleines Stück weiter auseinander.
 = They all look at their sleeves. Then they look at everyone else's. It only takes two seconds, but afterwards the eight of them are standing a little further apart.
 Clara sieht als Einzige nicht hin. Sie sieht zum Grab.
 = Clara is the only one who doesn't look. She is looking at the tomb.
-++option still gibt=g_si_brot_still
+++option still gibt=g_si_brot_still idris=am_schachbrett pip=an_den_scherben clara=am_grammophon harriet=an_der_schreibmaschine konrad=an_der_kurbel yusuf=am_funkgeraet nadia=am_amtstisch adelheid=26.5/12.5
 # Nein. Ich sage nur: Tun Sie genau dasselbe wie gestern.
 = No. I just say: do exactly what you did yesterday.
 pip: Auch das mit dem Weinen?
@@ -364,7 +364,7 @@ ich: Nur, wenn es von allein kommt.
 = Only if it comes by itself.
 Sie gehen auseinander, jeder in sein Zelt. Clara bleibt einen Augenblick länger stehen, als wollte sie noch etwas fragen. Dann geht auch sie.
 = They go their separate ways, each to their own tent. Clara lingers a moment longer, as if there were something she wanted to ask. Then she goes too.
-+personen idris=am_schachbrett pip=an_den_scherben clara=am_grammophon harriet=an_der_schreibmaschine konrad=an_der_kurbel yusuf=am_funkgeraet nadia=am_amtstisch adelheid=26.5/12.5
++personen idris=9.5/8.5 nadia=8.5/8.5 clara=10.5/9.5 harriet=6.5/9.5 konrad=5.5/8.5 yusuf=11.5/8.5 adelheid=4.5/9.5 pip=12.5/9.5
 @ereignis e_wind wenn=ereignis:e_sturm2
 # Halb zehn
 = Half past Nine

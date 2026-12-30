@@ -409,6 +409,13 @@ class _Raumfeld extends StatefulWidget {
 
 class _RaumfeldState extends State<_Raumfeld> {
   bool _an = false;
+  final _knoten = FocusNode(debugLabel: 'plan-raum');
+
+  @override
+  void dispose() {
+    _knoten.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -422,7 +429,12 @@ class _RaumfeldState extends State<_Raumfeld> {
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
-          onTap: widget.onTap,
+          focusNode: _knoten,
+          // Wer mit der Maus wählt und dann E drückt, meint diesen Raum.
+          onTap: () {
+            _knoten.requestFocus();
+            widget.onTap();
+          },
           onHover: (an) => setState(() => _an = an),
           onFocusChange: (an) => setState(() => _an = an),
           hoverColor: Colors.transparent,

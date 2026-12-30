@@ -114,7 +114,7 @@ class ZwoelfuhrState extends State<Zwoelfuhr> with SingleTickerProviderStateMixi
                       ? null
                       : laeuft
                       ? SizedBox(width: math.min(d, breit ? 360 : 320), child: MKnopf(key: const ValueKey('zwoelf-jetzt'), text: l.bunt_zwoelf_jetzt, gross: true, icon: Icons.touch_app_rounded, onPressed: _jetzt))
-                      : MKnopf(key: const ValueKey('zwoelf-los'), text: l.bunt_zwoelf_los, gross: true, icon: Icons.play_arrow_rounded, onPressed: _los),
+                      : MHaupttaste(child: MKnopf(key: const ValueKey('zwoelf-los'), text: l.bunt_zwoelf_los, gross: true, icon: Icons.play_arrow_rounded, onPressed: _los)),
                 ),
               ),
             ],

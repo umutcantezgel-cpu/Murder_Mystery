@@ -31,6 +31,7 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
     this.semantik,
     this.ganzeWorte = false,
     this.taste,
+    this.pad = 'A',
   });
 
   final String text;
@@ -55,6 +56,9 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
 
   /// Taste mit derselben Wirkung. Zu sehen nur, wo jemand an einer Tastatur sitzt und Platz ist.
   final String? taste;
+
+  /// Der Knopf am Controller dazu.
+  final String pad;
 
   @override
   bool get hauptaktion => art == MKnopfArt.haupt || art == MKnopfArt.gefahr;
@@ -144,7 +148,7 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
         ? Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [Flexible(child: inhalt), const SizedBox(width: MMass.s12), MTaste(taste, pad: 'A', farbe: art == MKnopfArt.haupt ? f.signalAuf : f.papier)],
+            children: [Flexible(child: inhalt), const SizedBox(width: MMass.s12), MTaste(taste, pad: pad, farbe: art == MKnopfArt.haupt ? f.signalAuf : f.papier)],
           )
         : inhalt;
     final grund = art == MKnopfArt.gefahr ? const Color(0xFF9C1B2E) : f.signal;

@@ -75,6 +75,7 @@ FAECHER = {
     'regler': (['Mischpult', 'Mixing desk'], ['Zieh Regler herunter, bis nur noch eine Stimme übrig ist.', 'Pull down the faders until only one voice is left.'], 'jukebox', None),
     'waehlscheibe': (['Wählscheibe', 'Rotary dial'], ['Finger hinein, drehen, loslassen. Früher hatte man Zeit.', 'Finger in, turn, let go. People used to have time.'], 'zettel', None),
     'einschenken': (['Einschenken', 'Pouring'], ['Genau bis zum Strich und keinen Tropfen mehr.', 'Exactly up to the line and not a drop more.'], 'teetasse', None),
+    'giessen': (['Gießkanne', 'Watering can'], ['Harte Erde trinkt langsam. Dafür verrät sie, was in ihr steckt.', 'Hard soil drinks slowly. In return it gives away what’s in it.'], 'giesskanne', None),
     'zwinkern': (['Nicht zwinkern', 'Don’t blink'], ['Lieg still, solange die Kamera hinsieht.', 'Lie still while the camera is watching.'], 'filmrolle', None),
     'bilderschrift': (['Bilderschrift', 'Picture writing'], ['Such mit der Laterne, was an der Wand steht.', 'Use the lantern to find what the wall says.'], 'skarabaeus', None),
     'zwerge': (['Zwölf Zwerge', 'Twelve gnomes'], ['Jeder bekommt sein Schild, und jeder hat eine Meinung.', 'Everyone gets a sign, and everyone has an opinion.'], 'gartenzwerg', None),

@@ -28,7 +28,7 @@ class Sitzplatz {
 
   /// Wo die Lehne steht: ihr Abstand vom vorderen und vom rechten Rand der Kachel, von vorn gesehen.
   final (double, double) _rand;
-  static const _lehnen = {'klappstuhl': (0.56, 0.8), 'korbsessel': (0.55, 0.85), 'chair': (0.74, 0.83), 'sofa': (0.68, 1.0), 'theatersitze': (0.6, 0.98), 'frisierstuhl': (0.72, 0.8), 'schul_tisch': (0.9, 0.75)};
+  static const _lehnen = {'klappstuhl': (0.56, 0.8), 'korbsessel': (0.55, 0.85), 'deckensessel': (0.55, 0.85), 'chair': (0.74, 0.83), 'sofa': (0.68, 1.0), 'theatersitze': (0.6, 0.98), 'frisierstuhl': (0.72, 0.8), 'schul_tisch': (0.9, 0.75)};
 
   /// Was von einem Sitzplatz mit der Lehne zum Betrachter vor der Figur steht: die
   /// Lehne und alles, was näher ist. Kachel [x], [y].
@@ -44,7 +44,7 @@ class Sitzplatz {
 
   /// Höhe der Sitzflächen in Kachelhöhen. Was hier fehlt, etwa ein Stuhl mit
   /// einer Tuba darauf, ist kein freier Platz.
-  static const _gestalten = {'klappstuhl': 0.4, 'korbsessel': 0.38, 'party_bank': 0.31, 'schemel': 0.36, 'theatersitze': 0.32, 'schiffsbank': 0.42, 'frisierstuhl': 0.42, 'schul_tisch': 0.29};
+  static const _gestalten = {'klappstuhl': 0.4, 'korbsessel': 0.38, 'deckensessel': 0.38, 'party_bank': 0.31, 'schemel': 0.36, 'theatersitze': 0.32, 'schiffsbank': 0.42, 'frisierstuhl': 0.42, 'schul_tisch': 0.29};
   static const _arten = {'chair': 0.35, 'armchair': 0.38, 'sofa': 0.38, 'seat': 0.38, 'party_bank': 0.31, 'bar_stool': 0.52};
 
   /// Ohne Lehne: Hier sieht man auch von hinten die ganze Figur.

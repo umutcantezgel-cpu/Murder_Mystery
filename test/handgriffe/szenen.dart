@@ -347,6 +347,20 @@ const taktSzene = <String, Object?>{
   ],
 };
 
+/// Unter einem Klumpen liegt ein Fingerhut, ein Schild steckt schief in der Erde, eine Wurzel darf man übersehen.
+const giessSzene = <String, Object?>{
+  'handgriff': 'giessen',
+  'id': 'giessen',
+  'titel': 'Was das Wasser freispült',
+  'auftrag': 'Das Wasser steht erst, dann sinkt es.',
+  'funde': [
+    {'id': 'hut', 'was': 'fingerhut', 'x': 66, 'y': 62, 'gross': 0.8, 'farbe': 'C0282D', 'klumpen': true, 'titel': 'Etwas Rotes', 'text': 'Klein, rund und hohl.'},
+    {'id': 'schild', 'was': 'pflanzschild', 'x': 22, 'y': 56, 'gross': 0.7, 'schief': true, 'titel': 'Das schiefe Schild', 'text': 'Mag morgens Sonne.'},
+    {'id': 'wurzel', 'was': 'faden', 'x': 84, 'y': 36, 'gross': 0.7, 'noetig': false, 'titel': 'Eine neue Wurzel', 'text': 'Weiß und dünn wie ein Haar.'},
+  ],
+  'ende': 'Die Blätter heben sich.',
+};
+
 const schleifSzene = <String, Object?>{
   'handgriff': 'schleifen',
   'id': 'schleifen',

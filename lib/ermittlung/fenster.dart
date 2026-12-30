@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show KeyEvent, KeyUpEvent, LogicalKeyboardKey;
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../geschichte/schattenriss.dart';
@@ -64,7 +65,7 @@ class Meldung extends StatelessWidget {
 /// Am PC liegt links die Liste, rechts das aufgeschlagene Blatt, darunter die Plätze zum Verbinden.
 /// Auf dem Handy ist jedes davon eine eigene Seite. Notizen lassen sich überall aufeinander ziehen.
 class NotizbuchFenster extends StatefulWidget {
-  const NotizbuchFenster({super.key, required this.stand, required this.onZu, required this.onErtrag, this.onWahl, this.frage, this.look, this.stimmung = PortraitStimmung.ruhig, this.gezeigt, this.sprecher, this.merk});
+  const NotizbuchFenster({super.key, required this.stand, required this.onZu, required this.onErtrag, this.onWahl, this.frage, this.look, this.stimmung = PortraitStimmung.ruhig, this.gezeigt, this.zuerst, this.sprecher, this.merk});
   final ErmittlungsStand stand;
   final VoidCallback onZu;
   final void Function(Ertrag e) onErtrag;
@@ -77,6 +78,9 @@ class NotizbuchFenster extends StatefulWidget {
 
   /// Hat die Person das schon gesehen?
   final bool Function(String fakt)? gezeigt;
+
+  /// Beim Vorlegen: die Karte, die zuerst vorn liegt.
+  final String? zuerst;
 
   /// Mit beiden hängt alles an der Fallwand, und die Liste ist der zweite Weg.
   final Sprecher? Function(String wer)? sprecher;
@@ -153,6 +157,7 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
           stimmung: widget.stimmung,
           sprecher: sprecher,
           gezeigt: widget.gezeigt,
+          zuerst: widget.zuerst,
           filter: stand.notizbuch.length > 8 ? _filter(l) : null,
           wechsel: stand.notizbuch.length > 8 ? knopf : null,
           onWahl: w,
@@ -248,6 +253,17 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
     _schlageAuf(_offen == id ? null : id);
   }
 
+  /// Von der aufgeschlagenen Karte, sonst von der, auf der man gerade steht, geht ein Faden aus. Hängt er schon, endet er hier.
+  void _fadenMitTaste() {
+    final hier = _wand.currentState?.imFokus, von = _faden == null ? _offen ?? hier : hier;
+    if (von == null || stand.notizbuch.length < 2) return;
+    if (_faden != null) return _karte(von);
+    setState(() {
+      _faden = von;
+      _offen = _meldung = null;
+    });
+  }
+
   Widget _alsWand(L l, WandMerk m) {
     final f = MFarben.von(context);
     final s = MSchrift.von(context);
@@ -257,7 +273,9 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
     final kopf = rand.top + (breit ? 112.0 : 84.0);
     final hoehe = MediaQuery.sizeOf(context).height;
     final hinweis = _faden != null ? l.ermittlung_faden_wohin : _meldung;
-    return MFokusFang(
+    return CallbackShortcuts(
+      bindings: {const SingleActivator(LogicalKeyboardKey.keyF): _fadenMitTaste, const SingleActivator(LogicalKeyboardKey.keyL): _fadenMitTaste},
+      child: MFokusFang(
       onZurueck: () {
         if (_faden == null && _offen == null) return widget.onZu();
         setState(() => _faden = _offen = null);
@@ -327,8 +345,29 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
                 ),
               ),
             ),
+          if (breit && Eingabe.tastatur && _faden == null && offen == null && stand.notizbuch.length > 1)
+            Positioned(
+              left: 40,
+              bottom: rand.bottom + MMass.s16,
+              child: IgnorePointer(
+                child: ExcludeSemantics(
+                  child: Row(
+                    children: [
+                      const MTaste('E', pad: 'A', hell: true),
+                      const SizedBox(width: MMass.s8),
+                      Text(l.ermittlung_wand_lesen, style: s.leise),
+                      const SizedBox(width: MMass.s20),
+                      const MTaste('F', pad: 'X', hell: true),
+                      const SizedBox(width: MMass.s8),
+                      Text(l.ermittlung_faden_spannen, style: s.leise),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           Positioned(top: rand.top + (breit ? MMass.s20 : MMass.s8), right: breit ? MMass.s20 : MMass.s8, child: ZuKnopf(onZu: widget.onZu)),
         ],
+      ),
       ),
     );
   }
@@ -338,6 +377,8 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
         if (stand.notizbuch.length > 1)
           MKnopf(
             text: l.ermittlung_faden_spannen,
+            taste: 'F',
+            pad: 'X',
             art: _pruefKnopf(l, offen) == null ? MKnopfArt.haupt : MKnopfArt.zweit,
             icon: Icons.hub_outlined,
             onPressed: () => setState(() {
@@ -815,6 +856,7 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
   String? _meldung;
 
   final _felder = <String, GlobalKey>{};
+  final _knoten = <String, FocusNode>{};
   final _woerterFokus = FocusNode(debugLabel: 'Wörter', canRequestFocus: false, skipTraversal: true);
 
   /// Falsch ausgefüllt: Das Blatt schüttelt den Kopf.
@@ -826,6 +868,7 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
   @override
   void initState() {
     super.initState();
+    MFokus.alsAnfang(_woerterFokus);
     // Erst nimmt das Fenster den Fokus, dann geht er zu den Wörtern.
     WidgetsBinding.instance.addPostFrameCallback((_) => scheduleMicrotask(_springe));
   }
@@ -835,6 +878,9 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
     _gestempelt?.cancel();
     _nein.dispose();
     _woerterFokus.dispose();
+    for (final k in _knoten.values) {
+      k.dispose();
+    }
     super.dispose();
   }
 
@@ -857,13 +903,16 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
 
   static final _marke = RegExp(r'\{([^{}]+)\}');
 
+  /// Alle Lücken in der Reihenfolge, in der man liest.
+  late final _alleLuecken = [for (final satz in widget.stand.kapitel.bericht!.saetze) ..._marke.allMatches(satz).map((m) => m.group(1)!)];
+
   /// Die erste leere Lücke in der Reihenfolge, in der man liest.
   String? get _ersteFreie => _naechsteFreie(null);
 
   /// Die nächste leere Lücke hinter [nach]: Wer in der Mitte anfängt, soll nicht nach oben gerissen werden.
   /// Erst wenn dahinter alles voll ist, geht es von vorn weiter.
   String? _naechsteFreie(String? nach) {
-    final alle = [for (final satz in widget.stand.kapitel.bericht!.saetze) ..._marke.allMatches(satz).map((m) => m.group(1)!)];
+    final alle = _alleLuecken;
     final ab = nach == null ? 0 : alle.indexOf(nach) + 1;
     return [...alle.skip(ab), ...alle.take(ab)].where((k) => widget.stand.eingesetzt(k) == null).firstOrNull;
   }
@@ -877,12 +926,48 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
     _zurLuecke();
   }
 
+  /// Ein zweiter Druck auf die offene Lücke schließt sie wieder. Mit Tasten führt er zu ihren Wörtern: Dort will man hin.
   void _waehle(String luecke) {
+    if (_luecke == luecke && FokusRahmen.sichtbar) return _zurLuecke();
     setState(() => _luecke = _luecke == luecke ? null : luecke);
     if (_luecke != null) _zurLuecke();
   }
 
   void _zurLuecke() => WidgetsBinding.instance.addPostFrameCallback((_) => _springe());
+
+  /// Mit den Pfeilen geht es von Lücke zu Lücke und an keiner vorbei: links und rechts, wie man liest, hoch und runter in die
+  /// nächste Zeile. Dort liegt sie selten genau darunter. `null`, wenn in dieser Richtung keine mehr kommt.
+  String? _nachbar(String luecke, TraversalDirection r) {
+    final orte = {for (final MapEntry(:key, :value) in _felder.entries) if (value.currentContext?.findRenderObject() case final RenderBox b when b.hasSize) key: b.localToGlobal(b.size.center(Offset.zero))};
+    final hier = orte[luecke];
+    if (hier == null) return null;
+    final alle = _alleLuecken, n = alle.indexOf(luecke);
+    if (r == TraversalDirection.left) return n > 0 ? alle[n - 1] : null;
+    if (r == TraversalDirection.right) return n + 1 < alle.length ? alle[n + 1] : null;
+    final vor = r == TraversalDirection.down ? 1 : -1;
+    double weit(Offset o) => (o.dy - hier.dy) * vor;
+    final dahin = [for (final e in orte.entries) if (weit(e.value) > 12) e]..sort((a, b) => weit(a.value).compareTo(weit(b.value)));
+    if (dahin.isEmpty) return null;
+    final zeile = [for (final e in dahin) if (weit(e.value) < weit(dahin.first.value) + 12) e]..sort((a, b) => (a.value.dx - hier.dx).abs().compareTo((b.value.dx - hier.dx).abs()));
+    return zeile.first.key;
+  }
+
+  KeyEventResult _pfeil(String luecke, KeyEvent e) {
+    final ziel = e is KeyUpEvent
+        ? null
+        : switch (e.logicalKey) {
+            LogicalKeyboardKey.arrowLeft => _nachbar(luecke, TraversalDirection.left),
+            LogicalKeyboardKey.arrowRight => _nachbar(luecke, TraversalDirection.right),
+            LogicalKeyboardKey.arrowUp => _nachbar(luecke, TraversalDirection.up),
+            LogicalKeyboardKey.arrowDown => _nachbar(luecke, TraversalDirection.down),
+            _ => null,
+          };
+    if (ziel == null) return KeyEventResult.ignored;
+    FokusRahmen.zeigen();
+    FokusRahmen.waehle(_knoten[ziel]);
+    if (_felder[ziel]?.currentContext case final feld?) unawaited(Scrollable.ensureVisible(feld, alignment: 0.5, duration: MBewegung.schnell(context), curve: Curves.easeOut));
+    return KeyEventResult.handled;
+  }
 
   /// Rollt die offene Lücke ins Bild. Am Controller springt die Auswahl zu ihren Wörtern, sonst führen die Pfeile
   /// erst durch alle Lücken darunter; ist das Blatt voll, zum Abschließen.
@@ -935,9 +1020,16 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
                       child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
                         for (final (i, teil) in _teile(satz).indexed)
                           if (i.isEven)
-                            for (final w in teil.split(' ').where((w) => w.isNotEmpty)) Text('$w ', style: MDruckSchrift.text.copyWith(fontSize: breit ? 20 : 17))
+                            for (final w in teil.split(' ').skip(i > 0 ? 1 : 0).where((w) => w.isNotEmpty)) Text('$w ', style: MDruckSchrift.text.copyWith(fontSize: breit ? 20 : 17))
                           else
-                            _feld(teil, b, breit),
+                            // Punkt und Komma bleiben an der Lücke, sonst stehen sie allein in der nächsten Zeile.
+                            switch (_teile(satz)[i + 1].split(' ').first) {
+                              '' => _feld(teil, b, breit),
+                              final zeichen => Row(mainAxisSize: MainAxisSize.min, children: [
+                                Flexible(child: _feld(teil, b, breit, am: true)),
+                                Text('$zeichen ', style: MDruckSchrift.text.copyWith(fontSize: breit ? 20 : 17)),
+                              ]),
+                            },
                       ]),
                     ),
                 ]),
@@ -995,14 +1087,15 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
     return aus..add(satz.substring(ab));
   }
 
-  Widget _feld(String luecke, Bericht b, bool breit) {
+  /// Mit [am] folgt gleich ein Satzzeichen.
+  Widget _feld(String luecke, Bericht b, bool breit, {bool am = false}) {
     final i = widget.stand.eingesetzt(luecke);
     final liste = b.luecken[luecke]!.liste;
     final wort = i == null ? null : b.listen[liste]![i].text;
     final offen = _luecke == luecke;
     return Padding(
       key: _felder.putIfAbsent(luecke, GlobalKey.new),
-      padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
+      padding: EdgeInsets.fromLTRB(3, 2, am ? 0 : 3, 2),
       child: Ablage<({String liste, int wort})>(
         nimmt: (d) => d.liste == liste,
         onAblegen: (d) => _setze(luecke, d.wort),
@@ -1012,6 +1105,7 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             key: ValueKey('luecke-$luecke'),
+            focusNode: _knoten.putIfAbsent(luecke, () => FocusNode(debugLabel: 'Lücke $luecke', onKeyEvent: (_, e) => _pfeil(luecke, e))),
             onTap: () => _waehle(luecke),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 40, minWidth: 92),

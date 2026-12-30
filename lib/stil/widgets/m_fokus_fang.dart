@@ -33,6 +33,12 @@ abstract final class MFokus {
   /// Meldet [k] als Szene, in der jemand selbst läuft: Ist sie frei, gehören ihr die Tasten.
   static void alsSzene(FocusNode k) => _szenen[k] = true;
 
+  static final _anfaenge = Expando<bool>('Anfang');
+
+  /// Meldet [k] als Stelle, an der man anfängt: Ist noch nichts gewählt, führt die erste Taste zu ihrem ersten Knopf, auch
+  /// wenn auf dem Blatt davor schon Karten liegen.
+  static void alsAnfang(FocusNode k) => _anfaenge[k] = true;
+
   /// Der erste freie Hauptknopf unter [bereich] oder, wenn [szene] gilt, die spielbare Szene. Ist keiner frei, fehlt noch eine
   /// Wahl: dann die erste Karte im Inhalt, sonst der erste freie Knopf. Fragt ein Fenster nach etwas Endgültigem
   /// ([MKnopfArt.gefahr]), liegt die Wahl nie schon auf dem Ja: Wer nur die eine Taste drückt, bleibt beim Nein.
@@ -40,6 +46,7 @@ abstract final class MFokus {
     FocusNode? karte;
     FocusNode? knopf;
     FocusNode? gefahr;
+    FocusNode? anfang;
     for (final k in bereich.traversalDescendants) {
       if (k.context == null || k is FocusScopeNode) continue;
       if (inSzene(k)) {
@@ -57,9 +64,10 @@ abstract final class MFokus {
           knopf ??= k;
         default:
           karte ??= k;
+          if (anfang == null && k.ancestors.any((a) => _anfaenge[a] ?? false)) anfang = k;
       }
     }
-    return karte ?? knopf ?? gefahr;
+    return anfang ?? karte ?? knopf ?? gefahr;
   }
 
   /// Der freie Knopf unter [bereich], der [mitte] am nächsten liegt. Ohne [nebensachen] zählen

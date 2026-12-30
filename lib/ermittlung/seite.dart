@@ -61,6 +61,7 @@ import 'stand.dart';
 import 'taten.dart' show schlaeftFest;
 import 'verhoer.dart';
 import 'weiter.dart';
+import 'wohin.dart';
 import 'wand.dart';
 
 /// Ein langes Ermittlungskapitel (Route `/ermittlung/<akte>/<nr>`).
@@ -518,7 +519,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_mitgehoert.isNotEmpty && (_fenster == null || _passt(_mitgehoert.first))) return _hoere();
     if (_stand.entschieden case (final e, final o)?) {
       _schliesse();
-      return _zeige(_stand.waehle(e, o), marke: _runde == null ? null : L.of(context).gemeinsam_entschieden(o.text));
+      return _zeige(_stand.waehle(e, o), marke: _runde == null ? null : L.of(context).gemeinsam_entschieden(o.text), hin: o.zu);
     }
     if (_stand.offeneWahl case final e?) return _waehle(e);
     if (_stand.anstehend case final e?) {
@@ -559,7 +560,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           nurStimme: nurStimme,
           onWahl: (o) {
             _schliesse();
-            _zeige(_stand.waehle(e, o), marke: Wege.spaeter(o, widget.geladen.folgen).isEmpty ? null : L.of(context).wege_wirkt);
+            _zeige(_stand.waehle(e, o), marke: Wege.spaeter(o, widget.geladen.folgen).isEmpty ? null : L.of(context).wege_wirkt, hin: o.zu);
           },
         );
       }
@@ -1107,7 +1108,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   }
 
   /// Etwas aus dem Notizbuch wählen; danach geht es zurück ins vorige Fenster.
-  void _waehleFakt(String frage, void Function(String fakt) dann, {required String wer, PortraitStimmung stimmung = PortraitStimmung.ruhig, bool Function(String fakt)? gezeigt}) {
+  void _waehleFakt(String frage, void Function(String fakt) dann, {required String wer, PortraitStimmung stimmung = PortraitStimmung.ruhig, bool Function(String fakt)? gezeigt, String? zuerst}) {
     final zurueck = _fenster!;
     final (klang, druck, tut) = (_klang, _druck, _tut);
     void wieder() => _oeffne(zurueck, klang: klang, druck: druck, tut: tut);
@@ -1123,6 +1124,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         stimmung: stimmung,
         sprecher: _sprecher,
         gezeigt: gezeigt,
+        zuerst: zuerst,
         onErtrag: (_) {},
         onZu: wieder,
         onWahl: (f) {
@@ -1133,7 +1135,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     );
   }
 
-  void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)), wer: p, stimmung: schlaeftFest(_stand, p) ? PortraitStimmung.schlafend : PortraitStimmung.ruhig, gezeigt: (f) => _stand.gezeigt(p, f));
+  void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)), wer: p, stimmung: schlaeftFest(_stand, p) ? PortraitStimmung.schlafend : PortraitStimmung.ruhig, gezeigt: (f) => _stand.gezeigt(p, f), zuerst: sollSehen(_stand, p)?.id);
 
   void _verhoer(Verhoer v) {
     // Je weiter das Verhör und je dünner die Geduld, desto enger wird die Musik.
@@ -1150,7 +1152,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       final e = _stand.widersprich(v, i, f);
       void dann() {
         if (!e.fertig) setState(() => _druck = druck());
-        if (e.fertig) _person(v.person);
+        // Hat die Person jetzt etwas Neues zur Begrüßung zu sagen, gehört das ins nächste Gespräch: Erst geschieht, was nach dem Geständnis geschieht.
+        if (e.fertig) _stand.gegruesst(v.person) ? _person(v.person) : _schliesse();
         _zeige(
           e.ertrag,
           lampe: true,
@@ -1197,7 +1200,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   void _auftakt(Verhoer v, VoidCallback fenster) => _zeige((zeilen: v.runden[_stand.verhoerStand(v).runde].auftakt, neu: const []), titel: v.titel, lampe: true, danach: fenster);
 
-  void _notizbuch() => _oeffne(tut: 'notizbuch', () => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, sprecher: _sprecher, merk: _wandMerk, onZu: _zu, onErtrag: _zeige));
+  void _notizbuch() => _oeffne(tut: 'notizbuch', () => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, sprecher: _sprecher, merk: _wandMerk, onZu: _zu, onErtrag: _gedanke));
+
+  /// Zwei Notizen haben einen Gedanken ergeben. Gibt es sonst nichts zu verbinden, geht danach das Notizbuch zu, und man sieht das neue Ziel.
+  void _gedanke(Ertrag e) => _zeige(e, danach: _stand.offeneSchluesse > 0 ? null : _schliesse);
 
   final _wandMerk = WandMerk();
   final _zielMerk = ZielMerk();
@@ -1213,6 +1219,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   String _wieHeisst(String id) => id.startsWith('ding:') ? _karte.dingName(id.substring(5)) : _sprecher(id)?.name ?? '';
 
   void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, name: _wieHeisst, merk: _zielMerk, onZu: _zu, onNotizbuch: _notizbuch, onRueckblick: _stand.notizbuch.length < 3 ? null : () => _rueckblick(danach: _ziele, vonSelbst: false)));
+  /// Z: was zu tun ist. Ist nur noch der Bericht zu schreiben, dann gleich den. Am Controller führt X in die Kopfzeile, und
+  /// dort liegt die Wahl als Erstes auf demselben Knopf.
+  void _zumZiel() => _stand.berichtOffen ? _bericht() : _ziele();
   void _bericht() => _oeffne(tut: 'bericht', () => BerichtFenster(stand: _stand, onZu: _zu, onRichtig: _zu));
 
   void _orte() => _oeffne(() {
@@ -1324,7 +1333,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           ? {
               const SingleActivator(LogicalKeyboardKey.keyN): _notizbuch,
               const SingleActivator(LogicalKeyboardKey.keyO): _orte,
-              const SingleActivator(LogicalKeyboardKey.keyZ): _ziele,
+              const SingleActivator(LogicalKeyboardKey.keyZ): _zumZiel,
               if (_runde != null) const SingleActivator(LogicalKeyboardKey.keyR): _rundenFenster,
             }
           : const {},
@@ -1476,13 +1485,13 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                                         merk: _zielMerk,
                                         onTap: _ziele,
                                         hilfe: _hilfeLiegtBereit,
-                                        sonst: _stand.berichtOffen ? MKnopf(text: l.ermittlung_bericht_schreiben, icon: Icons.edit_note_rounded, onPressed: _bericht) : null,
+                                        sonst: _stand.berichtOffen ? MKnopf(text: l.ermittlung_bericht_schreiben, icon: Icons.edit_note_rounded, taste: 'Z', pad: 'X', onPressed: _bericht) : null,
                                       ),
                                     ),
                                     if (breit)
                                       ValueListenableBuilder(
                                         valueListenable: Eingabe.pad,
-                                        builder: (context, amPad, _) => amPad ? const Padding(padding: EdgeInsets.only(left: 10), child: MTaste('L', pad: 'X', hell: true)) : const SizedBox.shrink(),
+                                        builder: (context, amPad, _) => amPad && !_stand.berichtOffen ? const Padding(padding: EdgeInsets.only(left: 10), child: MTaste('L', pad: 'X', hell: true)) : const SizedBox.shrink(),
                                       ),
                                   ],
                                 ),

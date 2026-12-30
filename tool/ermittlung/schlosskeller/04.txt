@@ -963,7 +963,7 @@ ahmet: Soll ich es ihnen sagen? Alles? Oder teile ich einfach aus und renne?
 +wahl
 # Was rätst du ihm?
 = What do you advise him?
-++option alles gibt=g_ahmet_offen
+++option alles gibt=g_ahmet_offen zu=20.5/11.5 ahmet=21.5/10.5
 # „Sag es ihnen. Mit der Vier und dem Smiley.“
 = “Tell them. Including the four and the smiley.”
 Er klettert auf eine Bank. Er redet schnell und viel zu leise. Als er beim Smiley ankommt, fängt Damir an zu lachen. Dann lacht Lejla. Dann lachen alle, sogar Aylin, mit einer Hand vor dem Mund.
@@ -972,7 +972,7 @@ leyla: Du Esel. Du hättest nur etwas sagen müssen. Wir hätten eben alle mehr 
 = You donkey. You only had to say something. We’d all just have eaten more.
 Am Ende legen achtzehn Leute ihre Umschläge auf einen Haufen und beschließen etwas über ein blaues Fahrrad. Ahmet darf nicht zuhören. Er hält sich die Ohren zu und weint ein bisschen.
 = In the end eighteen people put their envelopes in a pile and decide something about a blue bicycle. Ahmet isn’t allowed to listen. He covers his ears and cries a little.
-++option leise gibt=g_ahmet_leise
+++option leise gibt=g_ahmet_leise zu=20.5/14.5 ahmet=21.5/14.5
 # „Fang mit Aylin an. Sie wartet schon lange.“
 = “Start with Aylin. She’s been waiting a long time.”
 Er setzt sich neben sie. Du siehst, wie sie seine Zahlen prüft, Zeile für Zeile. Dann nimmt sie ihren Füller und schreibt etwas darunter.

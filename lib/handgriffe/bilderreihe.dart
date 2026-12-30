@@ -103,6 +103,12 @@ class _BilderOrdnenState extends HandgriffZustand<BilderOrdnen> {
   }
 
   @override
+  bool get springt => !_spiel.laeuft;
+
+  @override
+  Object? get getippt => _spiel.gezeigt;
+
+  @override
   Object? dingBei(Offset p) => _bei(p);
 
   @override
@@ -382,7 +388,7 @@ class _BilderOrdnenState extends HandgriffZustand<BilderOrdnen> {
       titel: widget.szene.text('titel'),
       auftrag: widget.szene.text('auftrag'),
       onZurueck: widget.onZurueck,
-      onTipp: _spiel.geschafft ? null : _tipp,
+      onTipp: _spiel.geschafft ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       meldung: meldung ?? (_spiel.laeuft
               ? (_spiel.vorspiel ? l.handgriff_toene_vorspiel : null)

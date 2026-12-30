@@ -93,6 +93,12 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
   Offset? raste(Offset p) => _spiel.werkzeug == Suchwerkzeug.pinsel ? null : _spiel.raste(p);
 
   @override
+  bool get springt => false;
+
+  @override
+  Object? get getippt => _spiel.tippZiel?.ort;
+
+  @override
   Object? dingBei(Offset p) => _spiel.werkzeug != Suchwerkzeug.pinsel && _spiel.greifbar(p, rand: rand) ? _spiel : null;
 
   @override
@@ -206,7 +212,7 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
       auftrag: widget.szene.text('auftrag'),
       stand: l.handgriff_stand(_spiel.geschafft, _spiel.anzahl),
       onZurueck: widget.onZurueck,
-      onTipp: _tipp,
+      onTipp: mitTipp(_tipp),
       meldung: meldung,
       onTaste: verarbeiteTaste,
       werkzeuge: _spiel.werkzeuge.length < 2

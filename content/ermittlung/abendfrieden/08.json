@@ -55,12 +55,12 @@
    5.5
   ],
   "hilde": [
-   3.5,
-   5.5
+   2.5,
+   4.5
   ],
   "gisela": [
-   5.5,
-   13.5
+   3.5,
+   14.5
   ],
   "hannes": [
    17.5,
@@ -301,10 +301,7 @@
   },
   {
    "id": "harmonium8",
-   "ort": [
-    6.5,
-    6.5
-   ],
+   "ort": "am_harmonium",
    "titel": "Das Harmonium unter der Decke",
    "text": [
     "Es hat früher bei jedem Sommerfest gespielt, bis Halm die Lautstärke gemessen hat. Hilde lehnt sich vor. „Es ging so“, sagt sie und summt."
@@ -1397,48 +1394,37 @@
     "titel": "Eine Kante, sehr nah",
     "auftrag": "Such den unteren Rand ab, Stück für Stück.",
     "handgriff": "nahaufnahme",
-    "grund": "papier",
-    "grundfarbe": "e9dfc6",
+    "grund": "zettelkante",
     "streu": [
      "samen"
     ],
     "menge": 4,
-    "dinge": [
-     {
-      "was": "halbblatt",
-      "x": 50,
-      "y": 36,
-      "gross": 2.0
-     }
-    ],
     "funde": [
      {
-      "was": "faden",
-      "x": 30,
-      "y": 66,
-      "gross": 0.8,
-      "farbe": "2a3b2e",
+      "was": "buchstabenspitzen",
+      "x": 27,
+      "y": 63,
+      "gross": 1.0,
       "sicht": "lupe",
       "id": "koepfe",
       "name": "Drei geköpfte Buchstaben",
       "text": "Drei Spitzen ragen von unten in den Zettel. Da ging eine Zeile weiter. Jemand hat sie abgeschnitten und dabei die Oberlängen vergessen."
      },
      {
-      "was": "haar",
-      "x": 54,
-      "y": 68,
-      "gross": 0.8,
-      "farbe": "d8cdb0",
+      "was": "glatter_rand",
+      "x": 52,
+      "y": 66,
+      "gross": 1.0,
       "sicht": "lampe",
       "id": "fasern",
       "name": "Keine Fasern",
       "text": "Gerissenes Papier hat einen Pelz. Dieses hier ist glatt wie ein Fingernagel."
      },
      {
-      "was": "zacken",
-      "x": 74,
-      "y": 66,
-      "gross": 0.7,
+      "was": "scharte",
+      "x": 77,
+      "y": 65.4,
+      "gross": 1.0,
       "sicht": "lupe",
       "id": "hopser",
       "name": "Ein Hopser",

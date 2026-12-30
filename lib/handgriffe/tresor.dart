@@ -32,7 +32,7 @@ class _TresorState extends HandgriffZustand<Tresor> {
   late final TresorSpiel _spiel = TresorSpiel(widget.szene);
   _Tresorbild? _bild;
   Offset _zeiger = Offset.zero;
-  double _weg = 0, _fahrt = 0, _lauf = 0, _tasten = 0, _letzterTon = -1, _seit = 0;
+  double _weg = 0, _fahrt = 0, _lauf = 0, _tasten = 0, _haelt = 0, _letzterTon = -1, _seit = 0;
   bool _begonnen = false, _notizen = false, _ende = false, _dreht = false;
 
   @override
@@ -56,7 +56,7 @@ class _TresorState extends HandgriffZustand<Tresor> {
   @override
   bool schritt(double dt) {
     _seit += dt;
-    if (_tasten != 0) {
+    if (_tasten != 0 && (_haelt += dt) > 0.22) {
       // Erst genau, dann schneller: gehalten nimmt das Rad Fahrt auf.
       _fahrt = math.min(24, _fahrt + dt * 14);
       _drehe(_tasten * _fahrt * dt);
@@ -134,7 +134,7 @@ class _TresorState extends HandgriffZustand<Tresor> {
     } else {
       Haptics.medium();
       Klang.instanz.spiele('stempel', laut: 0.4);
-      melde(l.handgriff_tresor_sitzt);
+      melde(_spiel.lauscht ? l.handgriff_tresor_sitzt : l.handgriff_tresor_gewaehlt);
     }
     lebe();
   }
@@ -153,10 +153,14 @@ class _TresorState extends HandgriffZustand<Tresor> {
     final um = k == LogicalKeyboardKey.arrowRight || k == LogicalKeyboardKey.arrowDown ? 1.0 : (k == LogicalKeyboardKey.arrowLeft || k == LogicalKeyboardKey.arrowUp ? -1.0 : 0.0);
     if (um != 0) {
       if (e is KeyDownEvent) {
+        // Ein Druck ist genau eine Marke, auch schnell hintereinander.
         _tasten = um;
-        _drehe(um * 0.5);
+        _haelt = 0;
+        _drehe(_spiel.stand - _spiel.stand.round() + um);
       } else if (e is KeyUpEvent && _tasten == um) {
+        // Losgelassen rastet das Rad auf der nächsten Marke ein.
         _tasten = 0;
+        _drehe(_spiel.stand - _spiel.stand.round());
       }
       lebe();
       return true;

@@ -991,6 +991,8 @@ class FloorPainter {
     );
   }
 
+  static const _duenne = {'schildchen', 'drahtbaum'};
+
   void _ambientOcclusion(Canvas c, FloorGroup g, bool Function(int, int) isWall, Map<Pt, PropDef> props) {
     final tileSet = g.tiles.toSet();
     final aoCol = g.style == 'snow' ? const Color(0xFF2A3B5A) : _black;
@@ -1028,8 +1030,10 @@ class FloorPainter {
         // Weicher Kontaktschatten; mit Lampen kommt ihr Schlagschatten dazu.
         final h = prop.hoehe;
         final weit = gerichtet ? 0.03 : (0.05 + h * 0.09).clamp(0.05, 0.22);
-        if (!prop.spec.light) kaesten.add((flaeche: Rect.fromLTRB(x + 0.12, y + 0.12, x + 0.88, y + 0.88), hoehe: h));
-        final form = RRect.fromRectAndRadius(Rect.fromLTRB(x + 0.06, y + 0.06, x + 0.94 + weit, y + 0.94 + weit), const Radius.circular(0.12));
+        // Ein Pfosten mit einem Schild oder ein Baum aus Draht wirft keinen Schatten wie eine Kiste.
+        final duenn = _duenne.contains(prop.gestalt);
+        if (!prop.spec.light && !duenn) kaesten.add((flaeche: Rect.fromLTRB(x + 0.12, y + 0.12, x + 0.88, y + 0.88), hoehe: h));
+        final form = duenn ? RRect.fromRectAndRadius(Rect.fromLTRB(x + 0.34, y + 0.4, x + 0.72, y + 0.72), const Radius.circular(0.14)) : RRect.fromRectAndRadius(Rect.fromLTRB(x + 0.06, y + 0.06, x + 0.94 + weit, y + 0.94 + weit), const Radius.circular(0.12));
         c.drawRRect(
           form,
           Paint()

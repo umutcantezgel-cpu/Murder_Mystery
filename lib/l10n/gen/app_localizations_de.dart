@@ -7063,6 +7063,10 @@ class LDe extends L {
   String get handgriff_tresor_sitzt => 'Die Zahl sitzt. Jetzt andersherum.';
 
   @override
+  String get handgriff_tresor_gewaehlt =>
+      'Gewählt. Die nächste stellst du andersherum ein.';
+
+  @override
   String get handgriff_tresor_nichts => 'Hier klickt nichts. Such weiter.';
 
   @override
@@ -7823,6 +7827,10 @@ class LDe extends L {
   @override
   String get ermittlung_verhoer_hand =>
       'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.';
+
+  @override
+  String get ermittlung_verhoer_tasten =>
+      'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und widersprich dem falschen Satz mit einem Beweis.';
 
   @override
   String get abzeichen_seite => 'Abzeichen';
@@ -9593,6 +9601,9 @@ class LDe extends L {
   String get ermittlung_faden_spannen => 'Faden spannen';
 
   @override
+  String get ermittlung_wand_lesen => 'Lesen';
+
+  @override
   String get ermittlung_faden_wohin =>
       'Wohin führt der Faden? Tipp die zweite Karte an.';
 
@@ -10905,6 +10916,39 @@ class LDe extends L {
   @override
   String get handgriff_waehlen_falsch =>
       'Falsch verbunden. Lies den Zettel noch einmal.';
+
+  @override
+  String get handgriff_giessen_hilfe =>
+      'Halt gedrückt, dann gießt du. Harte Erde braucht Zeit zum Trinken.';
+
+  @override
+  String get handgriff_giessen_daneben =>
+      'Das ging daneben. Ziel auf die Erde.';
+
+  @override
+  String get handgriff_giessen_ueber =>
+      'Langsam. Es läuft schon über den Rand.';
+
+  @override
+  String get handgriff_giessen_leer =>
+      'Die Kanne ist leer. Du holst noch eine.';
+
+  @override
+  String get handgriff_giessen_satt =>
+      'Jetzt trinkt sie. Und da schaut etwas aus der Erde.';
+
+  @override
+  String get handgriff_giessen_tipp => 'Dort ist die Erde noch trocken.';
+
+  @override
+  String get handgriff_giessen_tipp_fund =>
+      'Da steckt etwas in der Erde. Heb es auf.';
+
+  @override
+  String get handgriff_tasten_giessen => 'halten zum Gießen';
+
+  @override
+  String get handgriff_tasten_zielen => 'zielen';
 
   @override
   String get handgriff_einschenken_hilfe =>

@@ -7042,6 +7042,10 @@ class LEn extends L {
       'That number is set. Now the other way round.';
 
   @override
+  String get handgriff_tresor_gewaehlt =>
+      'Dialled in. Turn the other way for the next one.';
+
+  @override
   String get handgriff_tresor_nichts => 'Nothing clicks here. Keep looking.';
 
   @override
@@ -7798,6 +7802,10 @@ class LEn extends L {
   @override
   String get ermittlung_verhoer_hand =>
       'One sentence isn’t true. Listen, watch the face, and drag your proof onto the false one.';
+
+  @override
+  String get ermittlung_verhoer_tasten =>
+      'One statement is untrue. Listen, watch the face and contradict the false statement with a piece of evidence.';
 
   @override
   String get abzeichen_seite => 'Badges';
@@ -9557,6 +9565,9 @@ class LEn extends L {
   String get ermittlung_faden_spannen => 'Pull a thread';
 
   @override
+  String get ermittlung_wand_lesen => 'Read';
+
+  @override
   String get ermittlung_faden_wohin =>
       'Where does the thread lead? Tap the second card.';
 
@@ -10866,6 +10877,38 @@ class LEn extends L {
   @override
   String get handgriff_waehlen_falsch =>
       'Wrong number. Read the note once more.';
+
+  @override
+  String get handgriff_giessen_hilfe =>
+      'Press and hold to pour. Hard soil needs time to drink.';
+
+  @override
+  String get handgriff_giessen_daneben => 'That missed. Aim for the soil.';
+
+  @override
+  String get handgriff_giessen_ueber =>
+      'Slowly. It’s already running over the rim.';
+
+  @override
+  String get handgriff_giessen_leer =>
+      'The can is empty. You fetch another one.';
+
+  @override
+  String get handgriff_giessen_satt =>
+      'Now it’s drinking. And something is peeping out of the soil.';
+
+  @override
+  String get handgriff_giessen_tipp => 'The soil is still dry over there.';
+
+  @override
+  String get handgriff_giessen_tipp_fund =>
+      'There’s something stuck in the soil. Pick it up.';
+
+  @override
+  String get handgriff_tasten_giessen => 'hold to pour';
+
+  @override
+  String get handgriff_tasten_zielen => 'aim';
 
   @override
   String get handgriff_einschenken_hilfe =>

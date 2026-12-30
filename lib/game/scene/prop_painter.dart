@@ -284,7 +284,7 @@ class PropPainter {
     'telefonzelle', 'sonnenliege', 'muellcontainer', 'aktenschrank', 'tresor', 'waschmaschine', 'trockner', 'buegeltisch', //
     'dinertheke', 'ofen', 'schrankkoffer', 'ueberseekoffer', 'tiefkuehltruhe', 'sicherungskasten', 'getraenkekisten', 'kamera', //
     'pult', 'tonband', 'scheinwerfer', 'uebertragungswagen', 'lieferwagen', 'generator', 'wasserkanister', 'feldbett', //
-    'bienenkasten', 'stuhlstapel', 'plane', 'briefkaesten', 'briefkasten_gelb', 'regentonne', 'dusche', 'lehmofen', 'kuchentisch', //
+    'bienenkasten', 'drahtbaum', 'deckensessel', 'stuhlstapel', 'plane', 'briefkaesten', 'briefkasten_gelb', 'regentonne', 'dusche', 'lehmofen', 'kuchentisch', //
     'steinkasten', 'steinwaechter', 'steintuer', 'bildwand', 'schubkarre', 'schuttwagen', 'schlaflager', 'zeitungen', 'tuchkasten', //
     'frisierstuhl', 'rasenmaeher', 'bueste', 'bueste_schal', 'bueste_nasenlos', 'kachelofen', 'heizkessel', 'fahrstuhl', 'umzugskisten', 'zettelkuehlschrank', //
     'hebelbank', 'rollenbahn', 'frachtwaage', 'basskasten', 'seilrad', 'gondel', //

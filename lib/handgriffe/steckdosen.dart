@@ -63,6 +63,9 @@ class _SteckdosenState extends HandgriffZustand<Steckdosen> {
   }
 
   @override
+  Object? get getippt => _spiel.glimmt;
+
+  @override
   Object? dingBei(Offset p) => _bei(p);
 
   @override
@@ -287,7 +290,7 @@ class _SteckdosenState extends HandgriffZustand<Steckdosen> {
       titel: widget.szene.text('titel'),
       auftrag: widget.szene.text('auftrag', l.handgriff_steckdosen_auftrag),
       onZurueck: widget.onZurueck,
-      onTipp: s.geschafft ? null : _tipp,
+      onTipp: s.geschafft ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       meldungUnten: g.height > g.width * 0.9 ? null : Steckplan.teil(g),
       meldung: meldung ?? (_begonnen ? null : widget.szene.text('anfang', l.handgriff_steckdosen_hilfe)),

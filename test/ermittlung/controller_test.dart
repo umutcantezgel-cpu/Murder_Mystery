@@ -130,4 +130,50 @@ void main() {
     await t.pump(const Duration(seconds: 2));
     expect(fertig, 1);
   });
+
+  testWidgets('Im Bericht führt schon das erste E zu den Wörtern, und die Pfeile lassen keine Lücke aus', (t) async {
+    FokusRahmen.verbergen();
+    addTearDown(FokusRahmen.verbergen);
+    final kapitel = Kapitel(jsonDecode(File('content/ermittlung/abendfrieden/07.json').readAsStringSync()) as Map<String, dynamic>);
+    final stand = ErmittlungsStand(kapitel, gemeinsam: const {}, mitgebracht: const {});
+    await zeigeImThema(t, (_) => Tastatur(zurueck: () async => false, child: Scaffold(body: BerichtFenster(stand: stand, onRichtig: () {}, onZu: () {}))), groesse: const Size(1280, 720));
+    await t.pump(const Duration(milliseconds: 300));
+    Future<void> taste(LogicalKeyboardKey k) async {
+      await t.sendKeyEvent(k);
+      await t.pump(const Duration(milliseconds: 200));
+      await t.pump(const Duration(milliseconds: 200));
+    }
+
+    bool aufWort() => primaryFocus!.context!.findAncestorWidgetOfExactType<Wortkarte>() != null;
+    String? luecke() => switch (primaryFocus!.context!.findAncestorWidgetOfExactType<InkWell>()?.key) { ValueKey<String>(:final value) when value.startsWith('luecke-') => value.substring(7), _ => null };
+    await taste(LogicalKeyboardKey.keyE);
+    expect(aufWort(), isTrue, reason: 'Das erste E wählt ein Wort');
+    final alle = [for (final satz in kapitel.bericht!.saetze) for (final m in RegExp(r'\{([^{}]+)\}').allMatches(satz)) m.group(1)!];
+    for (final k in alle) {
+      await taste(LogicalKeyboardKey.keyE);
+      expect(stand.eingesetzt(k), 0);
+    }
+    // Vom Abschließen zurück aufs Blatt, dann Zeile für Zeile hinauf und Lücke für Lücke hinunter.
+    await taste(LogicalKeyboardKey.arrowUp);
+    expect(luecke(), 'grund');
+    final hinauf = [luecke()];
+    for (var i = 0; i < 3; i++) {
+      await taste(LogicalKeyboardKey.arrowUp);
+      hinauf.add(luecke());
+    }
+    expect(hinauf.sublist(0, 3), ['grund', 'beweis', 'geraet']);
+    expect(hinauf.last, anyOf('wer', 'wann'));
+    while (luecke() != 'wer') {
+      await taste(LogicalKeyboardKey.arrowLeft);
+    }
+    final hinunter = [luecke()];
+    for (var i = 1; i < alle.length; i++) {
+      await taste(LogicalKeyboardKey.arrowRight);
+      hinunter.add(luecke());
+    }
+    expect(hinunter, alle);
+    // E auf der offenen Lücke schließt sie nicht, sondern führt zu ihren Wörtern.
+    await taste(LogicalKeyboardKey.keyE);
+    expect(aufWort(), isTrue);
+  });
 }

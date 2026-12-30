@@ -74,6 +74,9 @@ class _KlebeladeState extends HandgriffZustand<Klebelade> {
   }
 
   @override
+  Object? get getippt => _spiel.glimmt;
+
+  @override
   Object? dingBei(Offset p) => _spiel.phase == Klebephase.waehlt ? _karteBei(p) : null;
 
   @override
@@ -337,7 +340,7 @@ class _KlebeladeState extends HandgriffZustand<Klebelade> {
       },
       stand: '${s.stand} / ${s.stuecke.length}',
       onZurueck: widget.onZurueck,
-      onTipp: s.geschafft ? null : _tipp,
+      onTipp: s.geschafft ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       meldungUnten: g.height > g.width * 0.9 ? null : Klebeplan.teil(g),
       meldung: meldung ?? (_begonnen ? null : widget.szene.text('anfang', l.handgriff_klebelade_hilfe)),

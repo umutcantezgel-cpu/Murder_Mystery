@@ -80,6 +80,9 @@ class _KerbzettelState extends HandgriffZustand<Kerbzettel> {
   }
 
   @override
+  Object? get getippt => _spiel.glimmt;
+
+  @override
   Object? dingBei(Offset p) => switch (_spiel.phase) {
     Kerbphase.legen => _stueckBei(p, lose: true),
     Kerbphase.farbe when _prueft == null => _blattBei(p) ?? (_gewaehlt == null ? null : _stueckBei(p, lose: false)),
@@ -371,7 +374,7 @@ class _KerbzettelState extends HandgriffZustand<Kerbzettel> {
         Kerbphase.zeit => null,
       },
       onZurueck: widget.onZurueck,
-      onTipp: s.geschafft ? null : _tipp,
+      onTipp: s.geschafft ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       meldungUnten: g.height > g.width * 0.9 ? null : Kerbplan.teil(g),
       meldung: meldung ?? (zeile.isEmpty ? null : zeile),

@@ -1169,6 +1169,7 @@ Kaspar geht in den Schnee hinunter, erst mit dem einen Knie, dann mit dem andere
 = “At the boiler. Let the children come inside, and let it be warm.”
 Kaspar nickt. Fünf Minuten später sitzen sechzig Kinder im Flur an der warmen Wand. Eins sagt, das Haus schnurrt. Es ist das Schönste, was je einer über seinen Kessel gesagt hat.
 = Kaspar nods. Five minutes later sixty children are sitting in the hall against the warm wall. One of them says that the house is purring. It is the nicest thing anybody has ever said about his boiler.
++personen kaspar=4.5/20.5
 
 @ereignis e_steht_tor wenn=wahl:e_tor=tor
 # Auf den Knien

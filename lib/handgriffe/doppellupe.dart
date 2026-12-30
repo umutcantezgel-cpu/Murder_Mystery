@@ -86,6 +86,9 @@ class _DoppellupeState extends HandgriffZustand<Doppellupe> {
   }
 
   @override
+  bool get springt => false;
+
+  @override
   Object? dingBei(Offset p) => _tasteBei(p);
 
   @override

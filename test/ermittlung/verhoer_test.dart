@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/ermittlung/verhoer.dart';
+import 'package:mordakte/stil/fokus_rahmen.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../abend/online_hilfe.dart' show zeigeImThema;
@@ -68,6 +70,19 @@ void main() {
     await t.tap(find.text('Widersprechen'));
     await warte(t);
     expect(belegt.last, (0, fakt));
+    // Mit Tasten: E auf dem Satz, der schon dran war, führt zum Widersprechen, noch einmal E widerspricht.
+    FokusRahmen.zeigen();
+    addTearDown(FokusRahmen.verbergen);
+    Focus.of(t.element(find.descendant(of: find.byKey(const ValueKey('satz-1')), matching: find.byType(Row)))).requestFocus();
+    await warte(t, 6);
+    for (var i = 0; i < 2; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.enter);
+      await warte(t);
+    }
+    expect(belegt.last, (0, fakt), reason: 'erst gehört, dann der Knopf');
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    await warte(t);
+    expect(belegt.last, (1, fakt));
     expect(t.takeException(), isNull);
   });
 

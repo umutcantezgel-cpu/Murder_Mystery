@@ -897,6 +897,20 @@ Tarek Haddad
 = Tarek Haddad
 Der Imker
 = The beekeeper
+Kasimir mit Schal
+= Kasimir with a scarf
+Harmonium unter der Decke
+= Harmonium under the blanket
+Korbsessel mit Decken
+= Wicker chair with blankets
+Weihnachtsbaum aus Draht
+= Christmas tree made of wire
+Schild am Löschwasserteich
+= Sign by the fire pond
+Schild am künftigen Teich
+= Sign by the future pond
+am Harmonium
+= at the harmonium
 
 // Das Gefängnis heute (content/ermittlung/orte/gefaengnis_heute)
 @ort gefaengnis_heute

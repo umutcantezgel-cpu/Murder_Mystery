@@ -40,7 +40,7 @@ class Haendefenster extends StatelessWidget {
     final (satz, knoepfe) = switch (t.phase) {
       Handphase.frei => _anfang(l),
       Handphase.gerufen when v.dabei => (l.haende_wartet, [MKnopf(text: l.haende_spaeter, art: MKnopfArt.zweit, onPressed: _geh)]),
-      Handphase.gerufen => (null, [MKnopf(text: l.haende_nicht, art: MKnopfArt.leise, onPressed: onZu), MKnopf(key: const ValueKey('haende-komme'), text: l.haende_komme, icon: Icons.back_hand_rounded, onPressed: v.komme)]),
+      Handphase.gerufen => (null, [MKnopf(text: l.haende_nicht, art: MKnopfArt.leise, onPressed: onZu), MKnopf(key: const ValueKey('haende-komme'), text: l.haende_komme, taste: 'E', icon: Icons.back_hand_rounded, onPressed: v.komme)]),
       _ when !v.dabei => (l.haende_besetzt(t.leute[0].$2, t.leute[1].$2), [MKnopf(text: l.haende_spaeter, art: MKnopfArt.zweit, onPressed: onZu)]),
       _ => (null, const <Widget>[]),
     };
@@ -70,10 +70,10 @@ class Haendefenster extends StatelessWidget {
   (String, List<Widget>) _anfang(L l) {
     final r = v.runde, sonst = r == null ? 1 : r.imKapitel.where((m) => m.id != v.ich).length, weg = v.tisch.gegangen;
     final spaeter = MKnopf(text: l.haende_spaeter, art: MKnopfArt.leise, onPressed: onZu);
-    if (weg != null && weg.allein == v.ich) return (l.haende_weg(weg.wer.$2), [spaeter, if (sonst > 0) MKnopf(text: l.haende_rufen, icon: Icons.campaign_rounded, onPressed: v.rufe)]);
-    if (r == null) return (l.haende_allein(hilft), [spaeter, MKnopf(key: const ValueKey('haende-los'), text: l.haende_hilft(hilft), icon: Icons.back_hand_rounded, onPressed: v.rufe)]);
+    if (weg != null && weg.allein == v.ich) return (l.haende_weg(weg.wer.$2), [spaeter, if (sonst > 0) MKnopf(text: l.haende_rufen, taste: 'E', icon: Icons.campaign_rounded, onPressed: v.rufe)]);
+    if (r == null) return (l.haende_allein(hilft), [spaeter, MKnopf(key: const ValueKey('haende-los'), text: l.haende_hilft(hilft), taste: 'E', icon: Icons.back_hand_rounded, onPressed: v.rufe)]);
     if (sonst == 0) return (l.haende_keiner, [spaeter]);
-    return (l.haende_zusammen, [spaeter, MKnopf(key: const ValueKey('haende-los'), text: l.haende_rufen, icon: Icons.campaign_rounded, onPressed: v.rufe)]);
+    return (l.haende_zusammen, [spaeter, MKnopf(key: const ValueKey('haende-los'), text: l.haende_rufen, taste: 'E', icon: Icons.campaign_rounded, onPressed: v.rufe)]);
   }
 
   Widget _zettel(BuildContext context, String? satz, List<Widget> knoepfe) {
@@ -98,7 +98,7 @@ class Haendefenster extends StatelessWidget {
       onZu: _geh,
       knoepfe: [
         MKnopf(text: l.haende_spaeter, art: MKnopfArt.leise, onPressed: _geh),
-        MKnopf(key: const ValueKey('haende-bereit'), text: wartet ? l.ein_wartet(andere) : l.haende_anpacken, icon: wartet ? Icons.hourglass_top_rounded : Icons.back_hand_rounded, onPressed: wartet ? null : v.bereit),
+        MKnopf(key: const ValueKey('haende-bereit'), text: wartet ? l.ein_wartet(andere) : l.haende_anpacken, taste: wartet ? null : 'E', icon: wartet ? Icons.hourglass_top_rounded : Icons.back_hand_rounded, onPressed: wartet ? null : v.bereit),
       ],
       kinder: [
         Aktenton(child: Rollenzettel(titel: v.vorrat.name(art), zeichen: zeichenFuer(art), text: v.vorrat.anleitung(art, rolle, akte: true))),

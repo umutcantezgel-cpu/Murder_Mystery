@@ -13,6 +13,7 @@ import 'beweiskarte.dart';
 import 'kapitel.dart';
 import 'stand.dart';
 import 'taten.dart';
+import 'wohin.dart';
 
 /// Gespräch mit einer Person: Sie steht groß vor einem, die Fragen liegen einem auf der Zunge. Eine
 /// Frage fliegt zu ihr hinüber, die Beweise stecken griffbereit in der Tasche.
@@ -205,6 +206,8 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
   /// mit derselben Taste hinaus, sonst stellte sie die letzte Frage immer wieder.
   Widget _griffe(L l, Verhoer? verhoer, bool breit, {required bool fertig}) {
     final buch = widget.stand.notizbuch;
+    // Das Ziel sagt, dass man etwas zeigen soll, und diese Person hat es noch nicht gesehen: Dann ist das der nächste Schritt.
+    final zeigen = fertig && verhoer == null && sollSehen(widget.stand, widget.person) != null;
     return Wrap(
       spacing: MMass.s12,
       runSpacing: MMass.s12,
@@ -218,11 +221,12 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
             ],
             text: l.ermittlung_zeigen,
             gross: breit,
+            dran: zeigen,
             onZeigen: widget.onZeigen,
           ),
         if (verhoer != null) MKnopf(text: l.ermittlung_verhoer, art: MKnopfArt.gefahr, icon: Icons.gavel_rounded, onPressed: () => widget.onVerhoer(verhoer)),
         if (widget.onFrueher case final f?) MKnopf(text: l.kartei_frueher, art: MKnopfArt.leise, icon: Icons.history_rounded, onPressed: f),
-        if (fertig) MKnopf(key: const ValueKey('weitergehen'), text: l.ermittlung_weitergehen, art: verhoer == null ? MKnopfArt.haupt : MKnopfArt.zweit, taste: verhoer == null ? 'E' : null, icon: Icons.directions_walk_rounded, onPressed: widget.onZu),
+        if (fertig) MKnopf(key: const ValueKey('weitergehen'), text: l.ermittlung_weitergehen, art: verhoer == null && !zeigen ? MKnopfArt.haupt : MKnopfArt.zweit, taste: verhoer == null && !zeigen ? 'E' : null, icon: Icons.directions_walk_rounded, onPressed: widget.onZu),
       ],
     );
   }
@@ -331,10 +335,13 @@ class _FragestreifenState extends State<Fragestreifen> {
 
 /// Die Tasche mit den Beweisen: Die letzten drei Karten schauen heraus, hochziehen oder antippen holt sie hervor.
 class _Tasche extends StatefulWidget {
-  const _Tasche({required this.karten, required this.text, required this.gross, required this.onZeigen});
+  const _Tasche({required this.karten, required this.text, required this.gross, required this.dran, required this.onZeigen});
   final List<Widget> karten;
   final String text;
   final bool gross;
+
+  /// Etwas zu zeigen ist hier der nächste Schritt.
+  final bool dran;
   final VoidCallback onZeigen;
 
   @override
@@ -403,7 +410,7 @@ class _TascheState extends State<_Tasche> {
               // Undurchsichtig, damit die Karten wirklich dahinter stecken.
               child: DecoratedBox(
                 decoration: ShapeDecoration(color: MFarben.von(context).grund, shape: const MSchraege(schraege: 14)),
-                child: MKnopf(text: widget.text, art: MKnopfArt.zweit, icon: Icons.back_hand_outlined, onPressed: _zeige),
+                child: MKnopf(text: widget.text, art: widget.dran ? MKnopfArt.haupt : MKnopfArt.zweit, taste: widget.dran ? 'E' : null, icon: Icons.back_hand_outlined, onPressed: _zeige),
               ),
             ),
           ],

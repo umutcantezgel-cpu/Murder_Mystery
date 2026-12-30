@@ -58,6 +58,20 @@ class _ZerrissenerBriefState extends HandgriffZustand<ZerrissenerBrief> {
   Offset get zeiger => _spiel.zeiger;
 
   @override
+  Object? dingBei(Offset p) => _gelegt ? _wortBei(p) : _spiel.bei(p);
+
+  /// Beim Lesen rückt das Fadenkreuz von Wort zu Wort.
+  int? _wortBei(Offset p) => _spiel.stellen.every((s) => s.gefunden) ? null : _satz.wortBei(_spiel.nachBlatt(_blatt, p));
+
+  Stueck get _blatt => _spiel.stuecke.firstWhere((s) => !s.fremd);
+
+  @override
+  Object? get getippt => switch (_gelegt ? _spiel.tippStelle : null) {
+    final s? => switch (_satz.kaesten(s).firstOrNull) { final k? => _spiel.vonBlatt(_blatt, k.center), _ => null },
+    _ => null,
+  };
+
+  @override
   bool schritt(double dt) => _spiel.schritt(dt);
 
   @override
@@ -124,7 +138,7 @@ class _ZerrissenerBriefState extends HandgriffZustand<ZerrissenerBrief> {
   }
 
   void _lies(Offset p) {
-    final blatt = _spiel.stuecke.firstWhere((s) => !s.fremd), q = _spiel.nachBlatt(blatt, p), luft = rand * 0.35 / _spiel.zeigeMass;
+    final q = _spiel.nachBlatt(_blatt, p), luft = rand * 0.35 / _spiel.zeigeMass;
     for (final s in _spiel.stellen) {
       if (s.gefunden || !_satz.kaesten(s).any((k) => k.inflate(luft).contains(q))) continue;
       Haptics.medium();
@@ -176,7 +190,7 @@ class _ZerrissenerBriefState extends HandgriffZustand<ZerrissenerBrief> {
           ? l.handgriff_stand(_spiel.stellen.where((s) => s.gefunden).length, _spiel.stellen.length)
           : null,
       onZurueck: widget.onZurueck,
-      onTipp: _spiel.fertig ? null : _tipp,
+      onTipp: _spiel.fertig ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       meldung: meldung ?? (_begonnen || _gelegt ? null : l.handgriff_brief_hilfe),
       fertig: _spiel.fertig ? HandgriffFertig(l.handgriff_weiter, _fertig, schluessel: const Key('brief-fertig')) : null,

@@ -1120,7 +1120,7 @@
   },
   {
    "id": "kasimir_sockel",
-   "name": "Kasimir auf seinem Sockel",
+   "name": "Kasimir mit Schal",
    "typ": "statue",
    "x": 14,
    "y": 13,
@@ -1276,6 +1276,46 @@
    "typ": "crate",
    "x": 11,
    "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "harmonium",
+   "name": "Harmonium unter der Decke",
+   "typ": "piano",
+   "x": 4,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "sessel_hilde",
+   "name": "Korbsessel mit Decken",
+   "typ": "armchair",
+   "x": 2,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "drahtbaum",
+   "name": "Weihnachtsbaum aus Draht",
+   "typ": "tree",
+   "x": 20,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "schild_teich",
+   "name": "Schild am Löschwasserteich",
+   "typ": "crate",
+   "x": 16,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "schild_grube",
+   "name": "Schild am künftigen Teich",
+   "typ": "crate",
+   "x": 26,
+   "y": 25,
    "blockiert": true
   },
   {
@@ -1565,6 +1605,13 @@
    "x": 3.5,
    "y": 5.5,
    "name": "am Sofa"
+  },
+  {
+   "id": "am_harmonium",
+   "raum": "vereinsheim",
+   "x": 4.5,
+   "y": 3.5,
+   "name": "am Harmonium"
   },
   {
    "id": "am_leeren_regal",

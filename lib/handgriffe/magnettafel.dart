@@ -81,6 +81,9 @@ class _MagnettafelState extends HandgriffZustand<Magnettafel> {
   }
 
   @override
+  Object? get getippt => _spiel.glimmt;
+
+  @override
   Object? dingBei(Offset p) => _gewaehlt != null ? _platzBei(p) : [for (var i = _spiel.zettel.length - 1; i >= 0; i--) if (_trifft(i, p) && !_spiel.haengt(i)) i].firstOrNull;
 
   @override
@@ -345,7 +348,7 @@ class _MagnettafelState extends HandgriffZustand<Magnettafel> {
       auftrag: s.geschafft ? '' : (s.tanzt ? l.handgriff_magnettafel_tanz : widget.szene.text('auftrag', l.handgriff_magnettafel_auftrag)),
       stand: '${s.stand} / ${s.zettel.length}',
       onZurueck: widget.onZurueck,
-      onTipp: s.geschafft || s.selbst ? null : _tipp,
+      onTipp: s.geschafft || s.selbst ? null : mitTipp(_tipp),
       onTaste: _taste,
       meldungUnten: g.height > g.width * 0.9 ? null : Tafelplan.teil(g),
       meldung: meldung ?? (_begonnen ? null : widget.szene.text('anfang', l.handgriff_magnettafel_hilfe)),

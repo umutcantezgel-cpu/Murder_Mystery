@@ -76,6 +76,9 @@ class _MenschenketteState extends HandgriffZustand<Menschenkette> {
   }
 
   @override
+  Object? get getippt => _spiel.gezeigt;
+
+  @override
   Object? dingBei(Offset p) => _bei(p);
 
   @override
@@ -288,7 +291,7 @@ class _MenschenketteState extends HandgriffZustand<Menschenkette> {
       titel: widget.szene.text('titel'),
       auftrag: widget.szene.text('auftrag'),
       onZurueck: widget.onZurueck,
-      onTipp: _spiel.geschafft ? null : _tipp,
+      onTipp: _spiel.geschafft ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       meldung: meldung ?? (_begonnen ? null : widget.szene.text('anfang', l.handgriff_kette_hilfe)),
       fertig: _spiel.fertig

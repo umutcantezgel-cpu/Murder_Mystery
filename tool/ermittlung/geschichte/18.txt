@@ -1710,21 +1710,21 @@ Vor ihr liegt der Stollen, hell bis zum Ende. Sie holt Luft wie vor einem Sprung
 +wahl
 # Wie geht sie hinein?
 = How does she go in?
-++option allein18 gibt=g_zb_thekla_allein
+++option allein18 gibt=g_zb_thekla_allein thekla=am_stubentisch
 # „Geh du vor. Ich halte die Tür.“
 = “You go first. I’ll hold the door.”
 Sie geht. Du siehst ihren Schatten nicht, denn es gibt keinen. Du hörst sie zählen, laut, an jeder Lampe eine Zahl.
 = She goes. You can’t see her shadow, because there isn’t one. You can hear her counting out loud, one number for each lamp.
 Bei sieben wird es still. Merle greift nach deinem Ärmel. Dann kommt es von ganz hinten, mit Echo: „Acht!“
 = At seven it goes quiet. Merle clutches your sleeve. Then it comes from the far end, with an echo: “Eight!”
-++option wartet18 gibt=g_zb_thekla_wartet
+++option wartet18 gibt=g_zb_thekla_wartet zu=an_der_stubentruhe thekla=am_stubentisch
 # „Ich gehe vor und warte an der Stube auf dich.“
 = “I’ll go ahead and wait for you at the parlour.”
 Du gehst vor und stellst dich ans Ende, unter die letzte Lampe. Lange kommt niemand. Dann kommen Schritte, erst zwei, dann keiner, dann viele auf einmal.
 = You go ahead and stand at the far end, under the last lamp. For a long time nobody comes. Then there are footsteps, first two, then none, then lots at once.
 Eine Hand greift nach deiner. Sie ist kalt und sehr entschlossen. „Nicht umdrehen“, sagt die Bürgermeisterin. „Ich habe die Augen zu.“
 = A hand takes hold of yours. It is cold and very determined. “Don’t turn round,” says the mayor. “I’ve got my eyes shut.”
-+personen thekla=am_stubentisch merle=am_einmachregal
++personen thekla=29.5/25.5 merle=am_einmachregal
 
 @ziel z_spalt_t18 wenn=ereignis:tuer_e18 fertig=raetsel:r_funke18
 # Thekla ist in der Zechenstube. Drüben im Fels ist noch Licht.

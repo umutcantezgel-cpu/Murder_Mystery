@@ -716,7 +716,7 @@ Swantje hält dir einen Wahlzettel hin. Juttas Name steht in der Mitte, umrahmt 
 = Not yet. Not tonight.
 „Du hast recht“, sagt Swantje. „Es würde ihr das Herz brechen.“ Sie legt den Stapel in die Schublade und schließt zweimal ab.
 = “You’re right,” says Swantje. “It would break her heart.” She puts the stack in the drawer and turns the key twice.
-++option selbst gibt=g_af_jutta_ahnt
+++option selbst gibt=g_af_jutta_ahnt zu=17.5/26.5
 # Ich frage sie, ob sie den Vorsitz je gewollt hätte.
 = I’ll ask her whether she’d ever have wanted to be chair.
 Du gehst zu ihr ans Becken und fragst. Sie fischt weiter nach Rosenblättern. „Ich?“, sagt sie. „Nein. Das hat er schon richtig gesehen.“ Du wunderst dich über den Satz. Dann denkst du an Rüdiger.

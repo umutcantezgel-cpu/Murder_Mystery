@@ -7,6 +7,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import '../klang/klang.dart';
+import '../stil/fokus_rahmen.dart';
 import '../stil/stil.dart';
 import 'rahmen.dart';
 import 'vorleser.dart';
@@ -93,21 +94,73 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
         if ((q.dx - p.dx) * _weg.dx + (q.dy - p.dy) * _weg.dy < -0.25 * r) continue;
         final ding = dingBei(q);
         if (ding == null) continue;
-        // Die Mitte dessen, was davon hier in der Nähe liegt.
-        var summe = Offset.zero, n = 0;
-        for (var x = -4.0; x <= 4; x += 1) {
-          for (var y = -4.0; y <= 4; y += 1) {
-            final o = q + Offset(x, y);
-            if (dingBei(o) != ding) continue;
-            summe += o;
-            n++;
-          }
-        }
-        final m = n == 0 ? q : summe / n.toDouble();
-        return dingBei(m) == ding ? m : q;
+        return _mitteVon(ding, q);
       }
     }
     return null;
+  }
+
+  /// Die Mitte dessen, was von [ding] rund um [q] liegt.
+  Offset _mitteVon(Object ding, Offset q) {
+    var summe = Offset.zero, n = 0;
+    for (var x = -4.0; x <= 4; x += 1) {
+      for (var y = -4.0; y <= 4; y += 1) {
+        final o = q + Offset(x, y);
+        if (dingBei(o) != ding) continue;
+        summe += o;
+        n++;
+      }
+    }
+    final m = n == 0 ? q : summe / n.toDouble();
+    return dingBei(m) == ding ? m : q;
+  }
+
+  /// Wer mit der Taste ins Leere drückt, wird zum nächsten Ding geführt ([dingBei]), wie weit es auch weg liegt: So kommt
+  /// niemand ins Stocken, der die Pfeile noch nicht kennt. `false`, wo ein Druck neben die Dinge auch etwas tut oder
+  /// das Suchen selbst die Aufgabe ist.
+  bool get springt => true;
+
+  /// Was der letzte Tipp zeigt: dasselbe wie bei [dingBei] oder gleich die Stelle. Siehe [mitTipp].
+  Object? get getippt => null;
+
+  /// Für [HandgriffRahmen.onTipp]: Wer mit Tasten spielt, den führt ein Tipp gleich hin. Sonst leuchtet es irgendwo,
+  /// und man fährt erst mit den Pfeilen dorthin.
+  VoidCallback mitTipp(VoidCallback tipp) => () {
+    tipp();
+    if (!mounted || gedrueckt || _tasten.isNotEmpty || !(zeigerSichtbar || FokusRahmen.sichtbar)) return;
+    final was = getippt, ziel = was is Offset ? was : (was == null ? null : _ortVon(was));
+    if (ziel == null || was is! Offset && dingBei(zeiger) == was) return;
+    if (!zeigerSichtbar) setState(() => zeigerSichtbar = true);
+    _raste = Offset(ziel.dx.clamp(0, flaeche.width), ziel.dy.clamp(0, flaeche.height));
+    lebe();
+  };
+
+  Offset? _ortVon(Object ding) {
+    for (var y = 1.0; y < flaeche.height; y += 2) {
+      for (var x = 1.0; x < flaeche.width; x += 2) {
+        if (dingBei(Offset(x, y)) == ding) return _mitteVon(ding, _mitteVon(ding, Offset(x, y)));
+      }
+    }
+    return null;
+  }
+
+  /// Lag unter dem Fadenkreuz nichts, als gedrückt wurde?
+  bool _insLeere = false;
+
+  void _springe() {
+    if (!mounted || !springt || gedrueckt || _tasten.isNotEmpty || _raste != null || dingBei(zeiger) != null) return;
+    final weit = math.max(flaeche.width, flaeche.height);
+    for (var r = 3.0; r < weit; r += 2.5) {
+      final n = (r * 1.6).ceil();
+      for (var i = 0; i < n; i++) {
+        final q = zeiger + Offset.fromDirection(i * 2 * math.pi / n, r);
+        if (!(Offset.zero & flaeche).contains(q)) continue;
+        if (dingBei(q) case final ding?) {
+          _raste = _mitteVon(ding, q);
+          return lebe();
+        }
+      }
+    }
   }
 
   /// Weitere Tasten der Szene.
@@ -134,7 +187,7 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
         _ziehe(Offset(p.dx.clamp(0, flaeche.width), p.dy.clamp(0, flaeche.height)));
       }
     } else if (_raste case final ziel?) {
-      final rest = ziel - zeiger, weit = dt * tastenTempo * 0.6;
+      final rest = ziel - zeiger, weit = dt * math.max(tastenTempo * 0.6, rest.distance * 7);
       if (rest.distance <= weit) _raste = null;
       _ziehe(rest.distance <= weit ? ziel : zeiger + rest / rest.distance * weit);
     }
@@ -241,9 +294,15 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
         // Wer schon drückt, während es noch einrastet, meint das Ding.
         if (_raste case final ziel?) _ziehe(ziel);
         _raste = null;
+        _insLeere = dingBei(zeiger) == null;
         _drueckeAn(zeiger, e.timeStamp);
       }
-      if (e is KeyUpEvent) _lasseLos(zeiger, e.timeStamp);
+      if (e is KeyUpEvent) {
+        final kurz = !gezogen;
+        _lasseLos(zeiger, e.timeStamp);
+        if (_insLeere && kurz) _springe();
+        _insLeere = false;
+      }
       return true;
     }
     return taste(e);

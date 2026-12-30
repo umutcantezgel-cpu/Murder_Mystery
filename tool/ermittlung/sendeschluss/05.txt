@@ -890,21 +890,21 @@ Karl steht auf und stellt sich gerade hin, die Fersen zusammen. Du siehst ihn an
 +wahl
 # Was antwortest du Voss?
 = What do you answer Voss?
-++option gast gibt=g_sd_karl_gast
+++option gast gibt=g_sd_karl_gast bruno=17.5/20.5 voss=8.5/16.5 marlies=9.5/17.5 enzo=17.5/19.5 thea=15.5/20.5 hedda=am_mischpult poldi=am_geraeuschetisch vera=14.5/17.5
 # Ich habe einen Gast. Kommen Sie alle in die Kantine.
 = I've got a guest. Come to the canteen, all of you.
 Sie kommen einer nach dem anderen herein und bleiben an der Wand stehen. Keiner sagt etwas. Karl sieht auf seine Schuhe.
 = They come in one after another and stop along the wall. Nobody says anything. Karl looks at his shoes.
 Bruno geht durch den ganzen Raum und setzt sich neben ihn. Dann nimmt Thea eine Stecknadel aus dem Kragen. „Hosenbein“, sagt sie zu Karl. „So lass ich keinen herumlaufen.“ Enzo schiebt ihm einen Teller hin.
 = Bruno walks across the whole room and sits down next to him. Then Thea takes a pin out of her collar. “Trouser leg,” she says to Karl. “I'm not letting anybody walk around like that.” Enzo pushes a plate over to him.
-++option versteckt gibt=g_sd_karl_versteckt
+++option versteckt gibt=g_sd_karl_versteckt bruno=17.5/20.5 voss=8.5/16.5 marlies=9.5/17.5 enzo=am_lichtpult thea=am_schminktisch hedda=am_mischpult poldi=am_geraeuschetisch vera=14.5/17.5
 # Noch nicht. Schicken Sie mir Bruno heraus.
 = Not yet. Send Bruno out to me.
 Bruno kommt allein. Er bleibt in der Schwingtür stehen. Die Brüder sehen sich an, und keiner von beiden sagt ein Wort. Sie sagen es sehr lange.
 = Bruno comes alone. He stops in the swing door. The brothers look at each other, and neither of them says a word. They go on saying it for a very long time.
 „Mein Kollege von der Post“, sagst du später zu den anderen. „Er hat sich verlaufen.“ Es glaubt dir keiner. Aber sie wollen es so gern glauben, dass niemand nachfragt.
 = “My colleague from the postal service,” you tell the others later. “He got lost.” Nobody believes you. But they would like to so much that nobody asks.
-+personen karl=am_kuehlschrank bruno=in_der_kantine voss=8.5/16.5 marlies=9.5/17.5 enzo=am_lichtpult thea=am_schminktisch hedda=am_mischpult poldi=am_geraeuschetisch vera=14.5/17.5
++personen karl=am_kuehlschrank
 
 @ereignis e_fransen wenn=ereignis:e_tuer
 # Eine fehlt
