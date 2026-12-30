@@ -88,17 +88,17 @@ void main() {
   });
 
   for (final sprache in ['de', 'en']) {
-    test('Poldi hat für alles, was er sagt, eine Aufnahme ($sprache)', () {
+    test('Poldi und Ida haben für alles, was sie sagen, eine Aufnahme ($sprache)', () {
       final band = Kapitelstimme.aus('ohrenzeuge', File('assets/klang/stimme/${sprache == 'de' ? '' : 'en/'}ohrenzeuge/zeilen.band').readAsBytesSync());
       final stumm = [
         for (final s in [
-          for (final k in kisten) ...[k.vor, k.nach, for (final b in k.baender) ...[b.vor, b.tipp, b.nach]],
+          for (final k in kisten) ...[k.brief, k.vor, k.nach, for (final b in k.baender) ...[b.vor, b.tipp, b.nach]],
           for (var i = 0; i < 300; i++)
             if (LoseBaender.lose(kisten, i, i % 7 + 1).$2 case final b) ...[b.vor, b.tipp, b.nach],
         ])
           if (s.de.isNotEmpty)
             for (final a in Satz.absaetze(sprache == 'de' ? s.de : s.en))
-              if (!band.hat('poldi', a)) a,
+              if (Satz.stimme(a) case (final wer, final wort) when !band.hat(wer, wort)) a,
       ];
       expect(stumm.toSet(), isEmpty);
     });

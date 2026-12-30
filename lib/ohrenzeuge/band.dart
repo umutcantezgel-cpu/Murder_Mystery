@@ -16,6 +16,9 @@ class Satz {
   /// Mehrere Zeilen derselben Art stehen als Absätze untereinander.
   static List<String> absaetze(String text) => text.split('\n\n');
 
+  /// Wer einen Absatz sagt: Vor Idas Worten steht `@ida`, alles andere sagt Poldi.
+  static (String wer, String text) stimme(String absatz) => absatz.startsWith('@ida ') ? ('ida', absatz.substring(5)) : ('poldi', absatz);
+
   static const leer = Satz('', '');
 
   /// `Ladentür | Shop door`

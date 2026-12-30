@@ -12620,7 +12620,7 @@ class LDe extends L {
   String get ohr_unter => 'Du siehst nichts. Du hörst alles.';
 
   @override
-  String get ohr_marke => 'Acht Kisten Tonband';
+  String get ohr_marke => 'Sechzehn Kisten Tonband';
 
   @override
   String get ohr_beginnen => 'Band einlegen';
@@ -17729,6 +17729,13 @@ class LDe extends L {
   String get handgriff_schreibprobe_tipp => 'Nimm den Zettel, der leuchtet.';
 
   @override
+  String get abzeichen_heimweg => 'Kein Handelswert';
+
+  @override
+  String get abzeichen_heimweg_text =>
+      'Beschrifte alle Bänder in „Ein Koffer voll Wien“.';
+
+  @override
   String get handgriff_wochenplan_auftrag => 'Welcher Tag war es?';
 
   @override
@@ -22531,6 +22538,34 @@ class LDe extends L {
   @override
   String get abzeichen_federn_text =>
       'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.';
+
+  @override
+  String get handgriff_mitschrift_auftrag => 'Schreib mit, was du hörst.';
+
+  @override
+  String get handgriff_mitschrift_hilfe =>
+      'Halt den Stift gedrückt, solange du etwas hörst. Ist es still, heb ihn an.';
+
+  @override
+  String get handgriff_mitschrift_heb => 'Still. Heb den Stift.';
+
+  @override
+  String get handgriff_mitschrift_zuviel =>
+      'Dein Strich hat keine Pausen, dabei war es zwischendurch still. Noch einmal.';
+
+  @override
+  String get handgriff_mitschrift_luecke =>
+      'Da fehlt etwas. Halt den Stift gedrückt, solange du etwas hörst.';
+
+  @override
+  String get handgriff_mitschrift_deiner => 'Deiner';
+
+  @override
+  String get handgriff_mitschrift_frage =>
+      'Welcher Zettel klingt genauso wie deiner?';
+
+  @override
+  String get handgriff_mitschrift_falsch => 'Der klingt anders.';
 
   @override
   String get els_titel => 'Die Elstern';

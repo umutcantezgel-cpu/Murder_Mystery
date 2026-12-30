@@ -11,6 +11,7 @@ import '../hotel/stand.dart';
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../ohrenzeuge/kisten.dart' show Kisten;
 import '../passagiere/reise.dart' show Route;
 import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
@@ -75,6 +76,7 @@ enum Abzeichen {
   ohren(Icons.hearing_rounded, Abzeichengruppe.ton),
   goldohr(Icons.headphones_rounded, Abzeichengruppe.ton),
   zettel(Icons.album_rounded, Abzeichengruppe.ton),
+  heimweg(Icons.luggage_rounded, Abzeichengruppe.ton),
   abonnent(Icons.newspaper_rounded, Abzeichengruppe.knobeln),
   schnipsel(Icons.content_cut_rounded, Abzeichengruppe.knobeln),
   kiebitz(Icons.person_search_rounded, Abzeichengruppe.knobeln),
@@ -150,7 +152,7 @@ enum Abzeichen {
         ankunft || kartei || orkan => Routes.passagiere,
         elster || kursbuch => Routes.elstern,
         wartesaal || federn => Routes.vogelfrei,
-        ohren || goldohr || zettel => Routes.ohrenzeuge,
+        ohren || goldohr || zettel || heimweg => Routes.ohrenzeuge,
         donner || mikrofon || sendeschluss || finger || stammhoerer || weltreise => Routes.aufSendung,
         antenne || genehmigung || haeferl || nachtzulage => Routes.peilwagen,
         fuchsbau || reineke => Routes.fuchsjagd,
@@ -200,6 +202,7 @@ enum Abzeichen {
         ohren => l.abzeichen_ohren,
         goldohr => l.abzeichen_goldohr,
         zettel => l.abzeichen_zettel,
+        heimweg => l.abzeichen_heimweg,
         abonnent => l.abzeichen_abonnent,
         schnipsel => l.abzeichen_schnipsel,
         kiebitz => l.abzeichen_kiebitz,
@@ -283,6 +286,7 @@ enum Abzeichen {
         ohren => l.abzeichen_ohren_text,
         goldohr => l.abzeichen_goldohr_text,
         zettel => l.abzeichen_zettel_text,
+        heimweg => l.abzeichen_heimweg_text,
         abonnent => l.abzeichen_abonnent_text,
         schnipsel => l.abzeichen_schnipsel_text,
         kiebitz => l.abzeichen_kiebitz_text,
@@ -380,7 +384,8 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.ohren => zahl(m.baender.length, 10),
         Abzeichen.goldohr => zahl(m.baender.values.where((s) => s == 4).length, 10),
         // Acht Kisten zu sechs Bändern; die Bänder der Tage zählen hier nicht mit.
-        Abzeichen.zettel => zahl(m.baender.keys.where((k) => !k.startsWith('tag.')).length, 48),
+        Abzeichen.zettel => zahl(m.baender.keys.where((k) => !k.startsWith('tag.') && !Kisten.koffer.contains(k.split('.').first)).length, 48),
+        Abzeichen.heimweg => zahl(m.baender.keys.where((k) => Kisten.koffer.contains(k.split('.').first)).length, 48),
         Abzeichen.abonnent => zahl(m.zeitung.ganzGelesen, 10),
         Abzeichen.schnipsel => zahl(m.zeitung.schnipsel.length, 25),
         Abzeichen.kiebitz => zahl(m.zeitung.krimisRichtig, 5),

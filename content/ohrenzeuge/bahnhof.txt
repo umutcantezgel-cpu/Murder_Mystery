@@ -1,0 +1,182 @@
+kiste bahnhof | Der Westbahnhof | The West Station
+unter Man hört nicht nur, wer geht. Man hört, worauf. | You don't just hear who is walking. You hear what on.
+jahr April 1961
+atmo atmo_bahnhof 0.34
+brief Lieber Herr Navratil, Sie kennen mich nicht. Ich heiße Ida Kornfeld und lebe in Montevideo. Im Radio kam über Kurzwelle ein Hörspiel aus Wien, und darin hat es geregnet. Das waren Erbsen in einem Sieb. Aber es war Wiener Regen. Ich war dreißig Jahre beim Fernamt. Ich hab ganz Wien gekannt und keinen je gesehen, denn ich sehe nichts. Im August 1938 bin ich weggegangen, mit einem Koffer, von der Nummer elf bis zum Westbahnhof. Den Weg hab ich noch im Kopf. Aber er läuft in die falsche Richtung. Nehmen Sie ihn mir bitte andersherum auf. | Dear Mr Navratil, you don't know me. My name is Ida Kornfeld and I live in Montevideo. A radio play from Vienna came in on the short wave, and it was raining in it. That was dried peas in a sieve. But it was Viennese rain. I worked at the telephone exchange for thirty years. I knew all of Vienna and never saw anybody, because I can't see. In August 1938 I went away, with one suitcase, from number eleven to the West Station. I still have the walk in my head. But it runs in the wrong direction. Please record it for me the other way round.
+vor Ich hab gedacht, ich bin fertig mit Kisten. Dann kommt ein Brief aus Montevideo, und es ist keiner, es ist ein Band. Mit Paketschnur. Ich soll einen Heimweg aufnehmen, Stück für Stück, vom Bahnhof bis zu einer Tür. Und der Zoll will zu jedem Band, das hinausgeht, eine Inhaltserklärung. Also brauch ich wieder Zettel. Und jemanden mit Ohren. | I thought I was done with boxes. Then a letter arrives from Montevideo, and it isn't a letter, it's a tape. Tied up with parcel string. I am to record a walk home, piece by piece, from the station to a door. And for every tape that leaves the country, customs wants a declaration of contents. So I need labels again. And somebody with ears.
+schluss Sechs Bänder Bahnhof. Fünf sind echt, eines ist gelogen, und das gelogene war das schönste. Sie will das andere. Gut. Dann fahren wir jetzt mit der Tramway. | Six tapes of station. Five are real, one is a lie, and the lie was the prettiest. She wants the others. Fine. Then we take the tram now.
+tuer strasse -0.95,0.25 tuer_pendel | Straßentür | Street door
+tuer zug 0.1,0.96 tuer_schieb | Zug | Train
+tuer gepaeck 0.95,0.74 tuer_eisen | Gepäckaufgabe | Luggage office
+ding schalter 0.66,0.14 stempel bild=kasse | Fahrkartenschalter | Ticket window
+ding stapel -0.55,0.78 ding_koffer bild=koffer | Kofferstapel | Stack of suitcases
+ding buffet -0.52,0.1 ding_tasse bild=tasse | Buffet | Buffet
+boden halle stein -1,0 -0.12,0.5 hall=230/0.42 | Steinhalle | Stone hall
+boden gitter blech -0.12,0 0.22,0.5 | Eisengitter | Iron grating
+boden laeufer teppich 0.22,0 1,0.5 | Teppich | Carpet
+boden schotter kies -1,0.5 1,1 | Schotter | Gravel
+person poldi | Poldi | Poldi | Links Herr, rechts Dame. Er hält das Mikrofon meistens selber. | Left foot gentleman, right foot lady. Usually he is holding the microphone himself.
+gang leder 560 #4d7a4a zweiter=absatz eigen=raeusper
+person jellinek | Herr Jellinek | Mr Jellinek | Fahrdienstleiter. Lederschuhe, im Takt der Bahnhofsuhr. Zieht dauernd die eigene Uhr auf. | Station inspector. Leather shoes, in time with the station clock. Keeps winding his own watch.
+gang leder 500 #38508a eigen=regung_uhr
+person rosner | Fräulein Rosner | Miss Rosner | Auskunft. Absätze, flott. Lutscht Zuckerl gegen die Heiserkeit. | Information desk. Heels, brisk. Sucks sweets against a hoarse throat.
+gang absatz 380 #c2415a eigen=bonbon
+person karli | Karli | Karli | Gepäckträger, siebzehn. Sein Handwagen quietscht einmal pro Umdrehung. Pfeift. | Porter, seventeen. His handcart squeaks once per turn. Whistles.
+gang rad 480 #d8a13a eigen=pfiff figur=kind hoehe=1.06
+person vondrak | Herr Vondrak | Mr Vondrak | Rangierer. Nagelschuhe, schwer. Schnieft bei jedem Wetter. | Shunter. Hobnail boots, heavy. Sniffles in any weather.
+gang nagel 660 #6b5a4c eigen=schnief
+
+band Vier Böden | Four Floors
+vor Der alte Westbahnhof ist im Fünfundvierzigerjahr verbrannt. Der neue ist aus Glas, und den Boden haben sie in Raten gelegt. Ich geh jetzt einmal quer durch. Achten Sie nicht auf meine Schuhe. Achten Sie auf das, was darunter ist. | The old West Station burned down in 1945. The new one is made of glass, and they laid the floor in instalments. I am going to walk right across it once. Don't listen to my shoes. Listen to what is under them.
+  poldi kommt strasse schalter
+  poldi macht schalter
+  poldi zu 0.5,0.8
+  poldi eigen
+? Worüber geht Poldi, der Reihe nach? | What does Poldi walk over, in order?
+> halle
+> gitter
+> laeufer
+> schotter
+! ueber poldi
+? Wie oft tritt er auf das Eisengitter? | How many steps does he take on the iron grating?
+# 2
+! tritte gitter
+tipp In der Steinhalle kommt jeder Schritt noch einmal zurück. Auf dem Teppich kommt gar nichts zurück. | In the stone hall every step comes back once more. On the carpet nothing comes back at all.
+nach Stein, Eisen, Teppich, Schotter. Vier Böden auf dreißig Metern. Der Architekt hat einen Preis bekommen. Die Frau, die da putzt, hat gesagt, wofür, das weiß sie auch nicht. | Stone, iron, carpet, gravel. Four floors in thirty metres. The architect was given a prize. The woman who cleans there says she doesn't know what for either.
+
+band Zwei Minuten vor acht | Two Minutes to Eight
+vor Der Nachtzug aus Paris hat Verspätung. Drei Leute warten, jeder auf seinem Boden. Jeder findet, der andere ist schuld. | The night train from Paris is late. Three people are waiting, each on a floor of their own. Each one thinks it is somebody else's fault.
+  vondrak kommt gepaeck stapel
+  vondrak eigen
+  rosner kommt strasse schalter
+  rosner eigen
+  jellinek kommt zug -0.7,0.3
+  jellinek eigen
+  vondrak macht stapel
+  vondrak geht gepaeck
+? Wer war die ganze Zeit nur auf dem Schotter? | Who stayed on the gravel the whole time?
+= vondrak
+- rosner
+- jellinek
+? Wer ist über das Eisengitter gegangen? | Who walked over the iron grating?
+- jellinek
+= rosner
+- vondrak
+? Wo steht der Mann mit der Uhr zum Schluss? | Where does the man with the watch end up?
+- schotter
+- laeufer
+= halle
+tipp Wenn einer in der Halle steht und nur seine Uhr aufzieht, zieht die Halle mit. | When someone stands in the hall and only winds his watch, the hall winds along.
+nach Der Zug war dann doch pünktlich. Verspätet war die Bahnhofsuhr. Der Herr Jellinek hat sie nach seiner gestellt, und seither geht der Westbahnhof nach dem Herrn Jellinek. | In the end the train was on time. It was the station clock that was late. Mr Jellinek set it by his own watch, and since then the West Station has run on Mr Jellinek.
+
+band Der Karli hat einen Wagen | Karli Has a Cart
+vor Der Karli kommt mit drei Koffern und einem Rad, das quietscht. Er pfeift genau zweimal. Ich möcht wissen, wo. Die Dame, der die Koffer gehören, möcht es auch wissen. | Karli arrives with three suitcases and a wheel that squeaks. He whistles exactly twice. I would like to know where. So would the lady who owns the suitcases.
+  karli kommt gepaeck 0.55,0.3
+  karli eigen
+  still 0.5
+  karli zu buffet
+  karli eigen
+  karli macht buffet
+  karli zu stapel
+  karli macht stapel 1 x3/0.7
+? Wo pfeift er zum ersten Mal? | Where does he whistle the first time?
+- halle
+= laeufer
+- gitter
+- schotter
+? Und wo zum zweiten Mal? | And where the second time?
+= halle
+- laeufer
+- gitter
+- schotter
+? Worüber rollt der Wagen bis zum Buffet, der Reihe nach? | What does the cart roll over on its way to the buffet, in order?
+> schotter
+> laeufer
+> gitter
+> halle
+tipp Ein Pfiff auf dem Teppich bleibt dort. Ein Pfiff in der Halle hat Geschwister. | A whistle on the carpet stays where it is. A whistle in the hall has brothers and sisters.
+nach Drei Koffer, und einen Kaffee dazwischen. Die Dame hat gesagt, sie hat einen Gepäckträger bestellt und einen Kanarienvogel bekommen. Dann hat sie ihm zehn Schilling gegeben. | Three suitcases, and a coffee in between. The lady said she had ordered a porter and been given a canary. Then she gave him ten schillings.
+
+band Keiner geht | Nobody Walks
+vor Mittagspause. Vier Leute stehen herum, und keiner macht einen Schritt. Jetzt hab ich nichts als die kleinen Sachen. Das sind oft die besseren. | Lunch break. Four people standing about, and nobody takes a step. Now all I have is the small things. They are often the better ones.
+ohneringe
+  rosner da 0.6,0.36
+  jellinek da 0.35,0.8
+  vondrak da -0.45,0.3
+  karli da 0.05,0.35
+  jellinek eigen
+  rosner eigen
+  still 0.4
+  vondrak eigen
+  karli eigen
+  still 0.5
+  jellinek eigen
+  vondrak eigen
+  rosner eigen 0.8
+  still 0.4
+  karli zu 0.05,0.42
+? Wer steht in der Steinhalle? | Who is standing in the stone hall?
+- jellinek
+- rosner
+= vondrak
+- karli
+? Einer geht dann doch zwei Schritte. Worauf? | One of them does take two steps after all. On what?
+- laeufer
+= gitter
+- halle
+- schotter
+? Wer ist am weitesten rechts? | Who is furthest to the right?
+= rosner
+- jellinek
+- karli
+- vondrak
+tipp Einer schnieft, und danach schnieft es noch zweimal, immer leiser. Das tut kein Teppich. | Somebody sniffles, and then there are two more sniffles, softer and softer. No carpet does that.
+nach Der Vondrak hat gesagt, er steht in der Halle, weil er sich dort nicht so allein vorkommt. | Vondrak said he stands in the hall because he feels less alone there.
+
+band Hin und zurück | There and Back
+vor So ist sie gegangen, die Frau Kornfeld. Herein von der Straße und hinaus zum Zug. Und so soll es klingen, wenn sie nach Hause kommt. Zwei Leute, zwei Richtungen. Irgendwo in der Mitte gehen sie aneinander vorbei. | That is how she walked, Mrs Kornfeld. In from the street and out to the train. And this is what it should sound like when she comes home. Two people, two directions. Somewhere in the middle they pass each other.
+  jellinek kommt strasse 0.1,0.8
+  +0.5 rosner kommt zug -0.7,0.25
+  rosner eigen
+  jellinek geht zug
+  still 0.5
+  rosner geht strasse
+? Wer fährt weg? | Who is leaving?
+= jellinek
+- rosner
+- Beide | Both of them
+? Wer nach Hause kommt, hört die Böden in dieser Reihenfolge: | Coming home, you hear the floors in this order:
+- Halle, dann Schotter | Hall, then gravel
+= Schotter, dann Halle | Gravel, then hall
+- Teppich, dann Halle | Carpet, then hall
+tipp Bleiben Sie bei den Absätzen. Der Herr mit dem Leder geht hinaus, der interessiert uns nicht. | Stay with the heels. The gentleman in leather is on his way out, he is none of our business.
+nach Erst knirscht es, dann hallt es. Wer wegfährt, hört es umgekehrt. Darauf muss man erst einmal kommen: dass man einem Boden anhört, ob einer bleibt. | First it crunches, then it echoes. If you are leaving, you hear it the other way round. It takes a while to think of that: that a floor can tell you whether someone is staying.
+
+band Die alte Halle | The Old Hall
+vor Jetzt hab ich etwas gemacht, das ich nicht hätte machen sollen. Die alte Halle gibt es nicht mehr. Also hab ich sie gebaut. In meinem Stiegenhaus, um drei in der Früh, mit allem, was ich hab. Dampf, Reisende, Pferde vor der Tür. Hören Sie selbst. | Now I have done something I shouldn't have done. The old hall is gone. So I built it. In my own stairwell, at three in the morning, with everything I've got. Steam, travellers, horses at the door. Hear for yourself.
+  klang els_pfiff -0.3,0.4 0.5
+  poldi traegt absatz
+  poldi kommt strasse -0.3,0.4
+  poldi macht hand_zisch 0.9
+  poldi geht strasse
+  poldi traegt nagel
+  poldi kommt strasse -0.3,0.4
+  poldi macht tisch_kokos 0.8 x4/0.32
+  poldi geht strasse
+  poldi traegt gummi
+  poldi kommt strasse -0.3,0.4
+  poldi macht hand_zisch 0.7
+  poldi eigen 0.8
+? Wie viele Leute gehen da wirklich durch die Halle? | How many people are really walking through that hall?
+# 1
+? Woran merkt man es? | What gives it away?
+- An den Schuhen | The shoes
+= Am Takt der Schritte | The beat of the steps
+- An der Pfeife | The whistle
+? Und die Pferde vor der Tür? | And the horses at the door?
+- Sind echt | Are real
+= Stehen mitten in der Halle, wo er steht | Are in the middle of the hall, right where he stands
+- Kommen aus dem Zug | Come out of the train
+tipp Absätze, Nagelschuhe, Gummisohlen. Und jetzt zählen Sie einmal mit, wie schnell sie gehen. | Heels, hobnails, rubber soles. And now count along and see how fast they walk.
+nach Drei Reisende, eine Lokomotive, ein Fiaker. Alles ich. Ich war sehr stolz. Ich hab es mit Luftpost geschickt, das hat mehr gekostet als die Schuhe. | Three travellers, one steam engine, one hansom cab. All of it me. I was very proud. I sent it by airmail, which cost more than the shoes.
+nach @ida Lieber Herr Navratil. Die Lokomotive ist ein Siphon, nicht wahr? Und Ihre drei Reisenden haben alle denselben Schritt. Es ist lieb gemeint, und ich hab es zweimal gehört. Aber ich weiß, wie es war. Ich will wissen, wie es ist. | @ida Dear Mr Navratil. The steam engine is a soda siphon, isn't it? And your three travellers all have the same step. It was kindly meant, and I listened to it twice. But I know how it was. I want to know how it is.

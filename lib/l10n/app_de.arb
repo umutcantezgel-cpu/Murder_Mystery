@@ -10356,7 +10356,7 @@
   },
   "ohr_titel": "Ohrenzeuge",
   "ohr_unter": "Du siehst nichts. Du hörst alles.",
-  "ohr_marke": "Acht Kisten Tonband",
+  "ohr_marke": "Sechzehn Kisten Tonband",
   "ohr_beginnen": "Band einlegen",
   "ohr_alle": "Alle Kisten",
   "ohr_vorwort": "Poldi Navratil, Geräuschemacher aus Wien, hat acht Kisten voller Tonbänder hinterlassen. Auf keinem steht, wer darauf zu hören ist. Setz den Kopfhörer auf, erkenne die Leute am Gang und schreib die Zettel, die er nie geschrieben hat.",
@@ -12812,6 +12812,8 @@
   "@handgriff_schreibprobe_gegenprobe": {"description": "Der gesuchte Zettel ist gefunden, zum Beweis fehlt noch ein Vergleich"},
   "handgriff_schreibprobe_tipp": "Nimm den Zettel, der leuchtet.",
   "@handgriff_schreibprobe_tipp": {"description": "Tipp: Ein Zettel leuchtet"},
+  "abzeichen_heimweg": "Kein Handelswert",
+  "abzeichen_heimweg_text": "Beschrifte alle Bänder in „Ein Koffer voll Wien“.",
   "handgriff_wochenplan_auftrag": "Welcher Tag war es?",
   "@handgriff_wochenplan_auftrag": {"description": "Auftrag: auf einem Dienstplan den gesuchten Tag finden"},
   "handgriff_wochenplan_kopf": "Dienstplan",
@@ -14856,6 +14858,38 @@
   "@abzeichen_federn": {"placeholders": {}},
   "abzeichen_federn_text": "Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.",
   "@abzeichen_federn_text": {"placeholders": {}},
+  "handgriff_mitschrift_auftrag": "Schreib mit, was du hörst.",
+  "@handgriff_mitschrift_auftrag": {
+    "description": "Auftrag: mit dem Bleistift mitschreiben, wann etwas zu hören ist"
+  },
+  "handgriff_mitschrift_hilfe": "Halt den Stift gedrückt, solange du etwas hörst. Ist es still, heb ihn an.",
+  "@handgriff_mitschrift_hilfe": {
+    "description": "Anleitung: gedrückt halten, solange ein Geräusch klingt, loslassen in den Pausen"
+  },
+  "handgriff_mitschrift_heb": "Still. Heb den Stift.",
+  "@handgriff_mitschrift_heb": {
+    "description": "Es ist still, aber der Finger drückt noch"
+  },
+  "handgriff_mitschrift_zuviel": "Dein Strich hat keine Pausen, dabei war es zwischendurch still. Noch einmal.",
+  "@handgriff_mitschrift_zuviel": {
+    "description": "Der Strich geht durch die Pausen hindurch, noch einmal versuchen"
+  },
+  "handgriff_mitschrift_luecke": "Da fehlt etwas. Halt den Stift gedrückt, solange du etwas hörst.",
+  "@handgriff_mitschrift_luecke": {
+    "description": "Der Strich hat Lücken, wo etwas zu hören war, noch einmal versuchen"
+  },
+  "handgriff_mitschrift_deiner": "Deiner",
+  "@handgriff_mitschrift_deiner": {
+    "description": "Beschriftung auf dem eigenen Zettel"
+  },
+  "handgriff_mitschrift_frage": "Welcher Zettel klingt genauso wie deiner?",
+  "@handgriff_mitschrift_frage": {
+    "description": "Einen von mehreren Zetteln antippen, der dieselben Striche und Pausen hat"
+  },
+  "handgriff_mitschrift_falsch": "Der klingt anders.",
+  "@handgriff_mitschrift_falsch": {
+    "description": "Man hat den falschen Zettel angetippt"
+  },
   "els_titel": "Die Elstern",
   "els_unter": "Mit Nachtzug und Kursbuch quer durch Europa, einer sehr höflichen Bande hinterher.",
   "els_so": "So.",

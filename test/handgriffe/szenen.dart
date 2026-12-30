@@ -1226,6 +1226,28 @@ const zwillingSzene = <String, Object?>{
   ],
 };
 
+const mitschriftSzene = <String, Object?>{
+  'handgriff': 'mitschrift',
+  'id': 'mitschrift',
+  'titel': 'Gestern und heute',
+  'ort': 'feldbett',
+  'klang': 'szene_grammophon',
+  'pausenklang': 'szene_kurbel',
+  'name': 'Heute',
+  'folge': [9.4, -3.6, 5.4],
+  'zeichen': [0.6, 13.6],
+  'dann': 'Das hier ist von gestern.',
+  'frage': 'Was war gestern anders? Kreis zwei Stellen ein.',
+  'falsch': 'Das klang gestern genauso.',
+  'blaetter': [
+    {'name': 'Donnerstag', 'folge': [18.4], 'klang': 'szene_haengt', 'kreis': 0.769},
+  ],
+  'ziele': [
+    {'blatt': -1, 'von': 9.4, 'bis': 13.0, 'text': 'Da ist jemand aufgestanden.'},
+    {'blatt': 0, 'von': 2.4, 'bis': 18, 'text': 'Lauter Monde.'},
+  ],
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

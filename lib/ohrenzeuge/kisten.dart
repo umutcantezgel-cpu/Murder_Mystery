@@ -12,7 +12,7 @@ abstract final class Kisten {
   static const namen = ['laden', 'stiege', 'theater', 'zug', 'hotel', 'uhren', 'schere', 'poldi', ...koffer];
 
   /// Die zweite Staffel, „Ein Koffer voll Wien“: der Weg vom Westbahnhof nach Hause.
-  static const koffer = <String>[];
+  static const koffer = ['bahnhof', 'tram', 'regen', 'markt', 'institut', 'prater', 'zoll', 'elf'];
   static const ersteStaffel = 8;
 
   static final _alle = Einmal<List<Kiste>>();
@@ -123,7 +123,9 @@ abstract final class Kisten {
         case 'schluss':
           nach = Satz.lies(rest);
         case 'brief':
-          brief = Satz.lies(rest);
+          // Die Briefe schreibt Ida, und sie liest sie auch vor.
+          final b = Satz.lies(rest);
+          brief = Satz('@ida ${b.de}', '@ida ${b.en}');
         case 'boden':
           // `boden gleis kies -1,0.6 1,1 hall=240/0.4 | Schotter | Gravel`
           final (x0, y0) = ort(w[2]);

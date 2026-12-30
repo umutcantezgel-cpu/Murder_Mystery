@@ -34,10 +34,11 @@ const Map<String, Klangbild> spielKlang = {
   elsternImZug: Klangbild(musik: 'spiel_elstern_abteil', pegel: 0.45, atmosphaere: 'atmo_zug', pausen: true),
   elsternAufDemSchiff: Klangbild(musik: 'spiel_elstern_abteil', pegel: 0.45, atmosphaere: 'atmo_dampfer', pausen: true),
   elsternAmGleis: Klangbild(musik: 'spiel_elstern', zweispurig: true, pegel: 0.55, spannung: 0.7, atmosphaere: 'atmo_bahnsteig'),
-  '/vogelfrei': Klangbild(musik: 'spiel_runde', pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
-  '/vogelfrei/runde': Klangbild(musik: 'spiel_runde', pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
-  vogelAmBrett: Klangbild(musik: 'spiel_jagd', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_salon', pausen: true),
-  vogelImWartesaal: Klangbild(musik: 'spiel_runde', pegel: 0.45, atmosphaere: 'atmo_schneezug', pausen: true),
+  // Eine Nacht über ganz Europa. Am Brett tippt der Telegraf mit, sobald das Netz enger wird; eingeschneit ist alles gut.
+  '/vogelfrei': Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.55, atmosphaere: 'atmo_bahnhof', pausen: true, wechsel: ['raetsel_2']),
+  '/vogelfrei/runde': Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
+  vogelAmBrett: Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_salon', pausen: true),
+  vogelImWartesaal: Klangbild(musik: 'spiel_wartesaal', pegel: 0.5, atmosphaere: 'atmo_schneezug', pausen: true),
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
   '/hotel': Klangbild(musik: 'spiel_hotel', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   '/kabinett/runde': _wette,

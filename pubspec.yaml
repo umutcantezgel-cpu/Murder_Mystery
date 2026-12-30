@@ -216,6 +216,24 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gewoelbe_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/griff_abendfrieden/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/griff_blue_palm/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/griff_gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/griff_nachtexpress/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/griff_ravensmoor/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/griff_schlosskeller/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/griff_sendeschluss/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/griff_siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/griff_zartbitter/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/hotel/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/kalender/

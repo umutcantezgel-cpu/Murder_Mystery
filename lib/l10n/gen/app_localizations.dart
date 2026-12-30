@@ -20552,7 +20552,7 @@ abstract class L {
   /// No description provided for @ohr_marke.
   ///
   /// In de, this message translates to:
-  /// **'Acht Kisten Tonband'**
+  /// **'Sechzehn Kisten Tonband'**
   String get ohr_marke;
 
   /// No description provided for @ohr_beginnen.
@@ -28563,6 +28563,18 @@ abstract class L {
   /// **'Nimm den Zettel, der leuchtet.'**
   String get handgriff_schreibprobe_tipp;
 
+  /// No description provided for @abzeichen_heimweg.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Handelswert'**
+  String get abzeichen_heimweg;
+
+  /// No description provided for @abzeichen_heimweg_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschrifte alle Bänder in „Ein Koffer voll Wien“.'**
+  String get abzeichen_heimweg_text;
+
   /// Auftrag: auf einem Dienstplan den gesuchten Tag finden
   ///
   /// In de, this message translates to:
@@ -36068,6 +36080,54 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.'**
   String get abzeichen_federn_text;
+
+  /// Auftrag: mit dem Bleistift mitschreiben, wann etwas zu hören ist
+  ///
+  /// In de, this message translates to:
+  /// **'Schreib mit, was du hörst.'**
+  String get handgriff_mitschrift_auftrag;
+
+  /// Anleitung: gedrückt halten, solange ein Geräusch klingt, loslassen in den Pausen
+  ///
+  /// In de, this message translates to:
+  /// **'Halt den Stift gedrückt, solange du etwas hörst. Ist es still, heb ihn an.'**
+  String get handgriff_mitschrift_hilfe;
+
+  /// Es ist still, aber der Finger drückt noch
+  ///
+  /// In de, this message translates to:
+  /// **'Still. Heb den Stift.'**
+  String get handgriff_mitschrift_heb;
+
+  /// Der Strich geht durch die Pausen hindurch, noch einmal versuchen
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Strich hat keine Pausen, dabei war es zwischendurch still. Noch einmal.'**
+  String get handgriff_mitschrift_zuviel;
+
+  /// Der Strich hat Lücken, wo etwas zu hören war, noch einmal versuchen
+  ///
+  /// In de, this message translates to:
+  /// **'Da fehlt etwas. Halt den Stift gedrückt, solange du etwas hörst.'**
+  String get handgriff_mitschrift_luecke;
+
+  /// Beschriftung auf dem eigenen Zettel
+  ///
+  /// In de, this message translates to:
+  /// **'Deiner'**
+  String get handgriff_mitschrift_deiner;
+
+  /// Einen von mehreren Zetteln antippen, der dieselben Striche und Pausen hat
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Zettel klingt genauso wie deiner?'**
+  String get handgriff_mitschrift_frage;
+
+  /// Man hat den falschen Zettel angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Der klingt anders.'**
+  String get handgriff_mitschrift_falsch;
 
   /// No description provided for @els_titel.
   ///

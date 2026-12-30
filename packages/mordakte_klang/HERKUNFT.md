@@ -456,6 +456,8 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_stammrunde`, `…_spannung` | Donnerstags um acht | „Die Stammrunde“: ein Ländler aus dem Bakelitradio, die zweite Spur holt Geige, Akkordeon und Bass ins Zimmer |
 | `musik_spiel_elstern`, `…_spannung` | Bitte zurücktreten | „Die Elstern“: eine Gavotte, die auf die Bahnhofsuhr schaut, die zweite Spur „Am Gleis“ kommt, wenn der Zug gleich fährt |
 | `musik_spiel_elstern_abteil` | Schlafwagen dritter Klasse | „Die Elstern“ unterwegs, im Zug und auf dem Schiff |
+| `musik_spiel_vogelfrei`, `…_spannung` | Nachtflug | „Vogelfrei“: ein Nachtzug über ganz Europa. In der zweiten Spur, die mit dem Netz enger wird, tippt ein Telegraf das Wort VOGELFREI in Morsezeichen |
+| `musik_spiel_wartesaal` | Kakao für alle | „Vogelfrei“, eingeschneit im Wartesaal: ein Ländler für Zither, Akkordeon und Klarinette, dazu Löffel und Ofen |
 | `musik_spiel_kalender` | Fünf vor acht | „Der Abreißkalender“: ein Morgen im Büro, am Ende schlägt es draußen acht |
 | `musik_geschichte_auftakt`, `…_s1` bis `…_s5` | Fünf Laternen | Der gespielte Anfang der Geschichte: erst das Klavier allein, mit jeder Laterne eine Schicht mehr; am Titelbild folgt `stich_titelbild` |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
