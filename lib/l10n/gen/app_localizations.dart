@@ -26945,6 +26945,66 @@ abstract class L {
   /// **'Turm'**
   String get handgriff_faehrte_turm;
 
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Kakaolager'**
+  String get handgriff_faehrte_lager;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Probiersaal'**
+  String get handgriff_faehrte_probier;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Fabriktor'**
+  String get handgriff_faehrte_fabriktor;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Pförtnerhaus'**
+  String get handgriff_faehrte_pfoertner;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Kontor'**
+  String get handgriff_faehrte_kontor;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Salon'**
+  String get handgriff_faehrte_salon;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Musterzimmer'**
+  String get handgriff_faehrte_muster;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Malstube'**
+  String get handgriff_faehrte_mal;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Ein kleiner Huf, vorn in zwei Hälften geteilt.'**
+  String get handgriff_faehrte_huf;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Eine weiche Sohle ohne Absatz.'**
+  String get handgriff_faehrte_filz;
+
   /// Treppe vom Burghof in den Keller, kurzes Schild
   ///
   /// In de, this message translates to:

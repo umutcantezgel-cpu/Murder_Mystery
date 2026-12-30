@@ -1362,12 +1362,12 @@ def handgriff(d, b, felder, kapitel):
     if szene['handgriff'] == 'faehrte':
         w = szene.get('spuren', [])
         for x in w:
-            if x.get('art', 'stiefel') not in ('stiefel', 'schuh', 'pfote') or not re.fullmatch(r'[\d.]+,[\d.]+(\*\d+)?(;[\d.]+,[\d.]+(\*\d+)?)+', x.get('punkte', '')):
-                raise Fehler(f'Zeile {b.nr}: `+spur {x["id"]}` braucht `punkte=x,y;x,y;…` und als `art` stiefel, schuh oder pfote')
+            if x.get('art', 'stiefel') not in ('stiefel', 'schuh', 'absatz', 'filz', 'pfote', 'huf') or not re.fullmatch(r'[\d.]+,[\d.]+(\*\d+)?(;[\d.]+,[\d.]+(\*\d+)?)+', x.get('punkte', '')):
+                raise Fehler(f'Zeile {b.nr}: `+spur {x["id"]}` braucht `punkte=x,y;x,y;…` und als `art` stiefel, schuh, absatz, filz, pfote oder huf')
         ids = [x['id'] for x in w]
         if not ids or len(set(ids)) != len(ids) or not set(szene.get('folge', [])) <= set(ids) or szene.get('folge', []) != [i for i in ids if i in szene.get('folge', [])]:
             raise Fehler(f'Zeile {b.nr}: `$ folge` nennt Spuren in der Reihenfolge, in der sie auch dastehen: {ids}')
-        if 'wo' in szene and (szene['wo'] not in ('torhaus', 'tor', 'turm', 'keller') or 'frage' not in szene) or 'suche' in szene and not {'suchen', 'leer'} <= set(szene):
+        if 'wo' in szene and (szene['wo'] not in (('lager', 'probier', 'fabriktor', 'pfoertner', 'kontor', 'salon', 'muster', 'mal') if szene.get('hof') == 'fabrik' else ('torhaus', 'tor', 'turm', 'keller')) or 'frage' not in szene) or 'suche' in szene and not {'suchen', 'leer'} <= set(szene):
             raise Fehler(f'Zeile {b.nr}: zu `$ wo` gehört `+frage`, zu `$ suche` gehören `+suchen` und `+leer`')
     if szene['handgriff'] == 'stoppuhr':
         w = szene.get('werke', [])

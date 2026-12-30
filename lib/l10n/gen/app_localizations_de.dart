@@ -16738,6 +16738,37 @@ class LDe extends L {
   String get handgriff_faehrte_turm => 'Turm';
 
   @override
+  String get handgriff_faehrte_lager => 'Kakaolager';
+
+  @override
+  String get handgriff_faehrte_probier => 'Probiersaal';
+
+  @override
+  String get handgriff_faehrte_fabriktor => 'Fabriktor';
+
+  @override
+  String get handgriff_faehrte_pfoertner => 'Pförtnerhaus';
+
+  @override
+  String get handgriff_faehrte_kontor => 'Kontor';
+
+  @override
+  String get handgriff_faehrte_salon => 'Salon';
+
+  @override
+  String get handgriff_faehrte_muster => 'Musterzimmer';
+
+  @override
+  String get handgriff_faehrte_mal => 'Malstube';
+
+  @override
+  String get handgriff_faehrte_huf =>
+      'Ein kleiner Huf, vorn in zwei Hälften geteilt.';
+
+  @override
+  String get handgriff_faehrte_filz => 'Eine weiche Sohle ohne Absatz.';
+
+  @override
   String get handgriff_faehrte_keller => 'Kellerhals';
 
   @override

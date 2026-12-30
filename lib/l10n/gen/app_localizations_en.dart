@@ -16687,6 +16687,37 @@ class LEn extends L {
   String get handgriff_faehrte_turm => 'Tower';
 
   @override
+  String get handgriff_faehrte_lager => 'Cocoa store';
+
+  @override
+  String get handgriff_faehrte_probier => 'Tasting room';
+
+  @override
+  String get handgriff_faehrte_fabriktor => 'Factory gate';
+
+  @override
+  String get handgriff_faehrte_pfoertner => 'Gatehouse';
+
+  @override
+  String get handgriff_faehrte_kontor => 'Office';
+
+  @override
+  String get handgriff_faehrte_salon => 'Drawing room';
+
+  @override
+  String get handgriff_faehrte_muster => 'Sample room';
+
+  @override
+  String get handgriff_faehrte_mal => 'Painting room';
+
+  @override
+  String get handgriff_faehrte_huf =>
+      'A small hoof, split in two at the front.';
+
+  @override
+  String get handgriff_faehrte_filz => 'A soft sole without a heel.';
+
+  @override
   String get handgriff_faehrte_keller => 'Cellar steps';
 
   @override

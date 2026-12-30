@@ -297,6 +297,38 @@ final Map<String, Fundstueck> _schokolade = {
     }
   }),
   // Eine frisch gestrichene Platte auf einem Bogen Papier, noch nicht in Tafeln gebrochen.
+  'bart': Fundstueck(23, 17, (s) => maleFalschenBart(s, 1)),
+  'melone': Fundstueck(28, 18, (s) => maleMelone(s, const Offset(0, 4.4), 1)),
+  // Silberpapier, erst zerknüllt und dann wieder glatt gestrichen, weil es zu schade zum Wegwerfen ist.
+  'silberpapier': Fundstueck(17, 14, (s) {
+    final z = s.z, o = [for (final (x, y) in const [(-7.4, -5.8), (-2.0, -6.4), (3.4, -5.6), (7.6, -6.0), (7.0, -0.6), (7.8, 5.4), (2.0, 6.2), (-3.0, 5.4), (-7.8, 6.0), (-7.0, 0.4)]) Offset(x + z.zwischen(-0.4, 0.4), y + z.zwischen(-0.4, 0.4))];
+    s.metall(vieleck(o), s.wahl(const Color(0xFFC9CED6)), h: 0.4);
+    s.c.save();
+    s.c.clipPath(vieleck(o));
+    for (var i = 0; i < 26; i++) {
+      final a = Offset(z.zwischen(-8, 8), z.zwischen(-6.4, 6.4)), b = a + Offset.fromDirection(z.zwischen(0, 6.3), z.zwischen(2, 5)), q = a + Offset.fromDirection(z.zwischen(0, 6.3), z.zwischen(1.5, 4));
+      s.c.drawPath(vieleck([a, b, q]), Paint()..color = i.isEven ? const Color(0x3CFFFFFF) : const Color(0x2A3E4656));
+      s.strich(a, b, i % 3 == 0 ? const Color(0xAAFFFFFF) : const Color(0x55525A68), 0.16);
+    }
+    // Acht flache Felder: So viele Stücke hat eine Tafel.
+    for (var i = 1; i < 4; i++) {
+      s.strich(Offset(-6.4 + i * 3.2, -4.6), Offset(-6.4 + i * 3.2, 4.6), const Color(0x44404858), 0.2);
+    }
+    s.strich(const Offset(-6.4, 0), const Offset(6.4, 0), const Color(0x44404858), 0.2);
+    s.c.restore();
+  }, deckt: true),
+  // Eine Visitenkarte mit einer kleinen Mausefalle darauf.
+  'visitenkarte': Fundstueck(16, 10, (s) {
+    s.papier(eckPfad(Offset.zero, 15.4, 9.4, 0.3), const Color(0xFFF4EDDC), h: 0.35, fasern: 24);
+    s.linie(Path()..addRect(Rect.fromCenter(center: Offset.zero, width: 14, height: 8)), const Color(0x885A3A26), 0.14);
+    for (final (y, b) in const [(-1.9, 6.6), (0.3, 4.8), (1.7, 5.6)]) {
+      s.strich(Offset(-5.8, y), Offset(-5.8 + b, y), const Color(0xCC3A2A22), y < -1 ? 0.62 : 0.26);
+    }
+    s
+      ..koerper(eckPfad(const Offset(4.2, 0.4), 4.4, 3, 0.2), const Color(0xFFC79A66), h: 0.15)
+      ..linie(Path()..moveTo(2.8, -0.6)..lineTo(5.4, -0.6)..lineTo(5.4, 1.4)..lineTo(2.8, 1.4), const Color(0xFF5E646C), 0.24)
+      ..kreis(const Offset(3.6, 0.4), 0.42, const Color(0xFFE9C25A));
+  }, deckt: true),
   'streichprobe': Fundstueck(24, 17, (s) {
     final f = s.wahl(_kakao);
     s.papier(eckPfad(Offset.zero, 23.4, 16.4, 0.3), const Color(0xFFF3ECDB), h: 0.3, fasern: 40);

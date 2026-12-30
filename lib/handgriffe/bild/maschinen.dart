@@ -17,6 +17,7 @@ import 'kistenstapel.dart';
 import 'marmortisch.dart';
 import 'neonschild.dart';
 import 'nikolausmuetze.dart';
+import 'rasierspiegel.dart';
 import 'notstrom.dart';
 import 'ritterhelm.dart';
 import 'seilbahn.dart';
@@ -87,6 +88,7 @@ abstract class Maschinenbild {
     'zuckerrose' => Zuckerrose(frei, g),
     'marmortisch' => Marmortisch(frei, g),
     'nikolausmuetze' => Nikolausmuetze(frei, g),
+    'rasierspiegel' => Rasierspiegel(frei, g),
     _ => Notstrom(frei, g),
   };
 
