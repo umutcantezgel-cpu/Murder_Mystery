@@ -14915,5 +14915,37 @@
    "laut": 0.9,
    "halt": 1300
   }
+ ],
+ "maskenball_01": [
+  {"de": "klopft dreimal mit dem Stab auf den Boden", "en": "knocks three times on the floor with his staff", "klang": "szene_stabdrei", "laut": 0.8, "halt": 1500},
+  {"de": "Er klopft einmal mit dem Stab auf, ganz leise", "en": "He knocks once with his staff, very softly", "klang": "szene_stabscheu", "laut": 0.8, "halt": 1000},
+  {"de": "Unter einer kratzt etwas", "en": "Something is scratching under one of them", "klang": "szene_haubekratzt", "laut": 0.8, "halt": 2800},
+  {"de": "Du zupfst an einer Saite", "en": "You pluck a string", "klang": "szene_einesaite", "laut": 0.8, "halt": 1500},
+  {"de": "Dann knackt unter dir ein Zweig", "en": "Then a twig snaps under your foot", "klang": "szene_zweigverrat", "laut": 0.9, "halt": 900},
+  {"de": "Eusebio schlägt gegen einen Topfdeckel", "en": "Eusebio bangs on a saucepan lid", "klang": "szene_deckelgong", "laut": 0.7, "halt": 2100},
+  {"de": "klopft darauf, bis es still ist", "en": "taps it until it is quiet", "klang": "szene_buechleinklopft", "laut": 0.8, "halt": 2300},
+  {"de": "Der Graf klopft das Kissen zurecht", "en": "The Count is plumping up the cushion", "klang": "szene_hartkissen", "laut": 0.8, "halt": 1500},
+  {"de": "Die Spieluhr macht noch einmal Klack", "en": "The musical clock gives one more click", "klang": "szene_walzenende", "laut": 0.8, "halt": 2500},
+  {"de": "Irgendwo niest jemand", "en": "Somewhere somebody sneezes", "klang": "szene_niesen", "laut": 0.6, "halt": 1100}
+ ],
+ "maskenball_02": [
+  {"de": "Dreimal klein, und einmal mit dem Ellbogen", "en": "Three little ones, and one with an elbow", "klang": "szene_ellbogenklopft", "laut": 0.9, "halt": 1700},
+  {"de": "Bettina klopft mit einem Löffel an die Kanne", "en": "Bettina taps a spoon against the jug", "klang": "szene_loeffelkanne", "laut": 0.7, "halt": 3000},
+  {"de": "Du ziehst ihn zurück", "en": "You draw it back", "klang": "szene_riegelzurueck", "laut": 0.8, "halt": 1700}
+ ],
+ "maskenball_03": [
+  {"de": "bleibt stehen, mitten in einem Bogen", "en": "stops in the middle of a curve", "klang": "szene_bogenbricht", "laut": 0.8, "halt": 4600},
+  {"de": "mit einem Holzhammer auf ein Stück Leder", "en": "a piece of leather with a wooden mallet", "klang": "szene_lederhammer", "laut": 0.8, "halt": 2300}
+ ],
+ "maskenball_04": [
+  {"de": "Der Stab klopft einmal auf den Boden", "en": "The staff knocks once on the floor", "klang": "szene_stabvonselbst", "laut": 0.8, "halt": 1100},
+  {"de": "Dann knarrt eine Diele", "en": "Then a floorboard creaks", "klang": "szene_dielemeine", "laut": 0.9, "halt": 1500}
+ ],
+ "maskenball_05": [
+  {"de": "Der Ton kommt ganz leise und geht auf", "en": "The note comes very softly, and it rises", "klang": "szene_hohesc", "laut": 0.8, "halt": 7600},
+  {"de": "klatscht der ganze Gang zum Vorhang", "en": "the whole hall is clapping to the curtain", "klang": "szene_nachlinks", "laut": 0.7, "halt": 5600},
+  {"de": "und die beiden sind sich einig", "en": "and the two of them agree", "klang": "szene_stabundglocke", "laut": 0.8, "halt": 5600},
+  {"de": "Elf. Zwölf", "en": "Eleven. Twelve", "klang": "szene_elfzwoelf", "laut": 0.8, "halt": 4600},
+  {"de": "Kerze um Kerze geht aus", "en": "candle after candle goes out", "klang": "szene_kerzumkerz", "laut": 0.8, "halt": 6300}
  ]
 }

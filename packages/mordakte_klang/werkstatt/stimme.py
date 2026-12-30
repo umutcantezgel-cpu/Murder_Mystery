@@ -1565,6 +1565,9 @@ def gesprochen(text):
         t = re.sub(r'\b\d{1,4}\b', lambda m: zahl(int(m[0])), t)
     else:
         t = re.sub(r'\b(\d+) hrs?\b', lambda m: 'one hour' if m[1] == '1' else m[1] + ' hours', t)
+    # Wer in Großbuchstaben ruft, wird sonst buchstabiert.
+    if len(re.findall(r'\b[A-ZÄÖÜ]{2,}\b', t)) >= 2 and not re.search('[a-zäöüß]', t):
+        t = re.sub(r'(^|[.!?]\s+)(\w)', lambda m: m[1] + m[2].upper(), t.lower())
     namen = AUSSPRACHE if KURZ == 'de' else AUSSPRACHE_EN
     return re.sub(r'\w+', lambda m: namen.get(m[0], m[0]), t)
 

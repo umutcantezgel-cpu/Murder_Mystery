@@ -134,6 +134,8 @@ const Map<String, String> kapitelVerhoer = {
   'maskenball_03': 'verhoer_fiammetta',
   'maskenball_04': 'verhoer_ginevra',
   'maskenball_05': 'verhoer_aurora',
+  'maskenball_06': 'verhoer_feranis',
+  'maskenball_07': 'verhoer_feranis',
 };
 
 /// Verhöre, die leiser spielen als die anderen. Bei Vera lebt alles davon, dass fast nichts da ist. Steht ein Kapitel
@@ -857,6 +859,11 @@ const Map<String, List<(String?, List<String>)>> kapitelMusik = {
     ('ereignis:e_weg', ['ball_spiegel', 'maskenball_nacht']),
     ('ereignis:e_zusammen', ['ball_striche', 'maskenball_ruhig']),
   ],
+  // Womit die letzten vier beginnen. Die Wendungen kommen dazu, sobald ihre Drehbücher stehen.
+  'maskenball_06': [(null, ['ball_neunter', 'maskenball_nacht'])],
+  'maskenball_07': [(null, ['ball_kind', 'maskenball_ruhig'])],
+  'maskenball_08': [(null, ['ball_auster', 'ball_kork'])],
+  'maskenball_09': [(null, ['ball_asche', 'maskenball_ruhig'])],
 };
 
 /// Kapitel, in denen `[]` in [kapitelMusik] für alles gilt: auch im Gespräch, im Verhör und vor einem Rätsel bleibt es still.

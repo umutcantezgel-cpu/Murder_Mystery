@@ -556,6 +556,10 @@ gerechnete Stimmen ohne Worte, die Zeile ist eigene.
 `szene_entevorfahrt`: die Spieluhr hinter der Wand, drei Münzen und ein Seufzer, einer rudert fort, das Tau reißt, ein Boot ohne Lenker,
 eine Ente mit Vorfahrt. Alles gerechnet, die Melodie der Spieluhr ist eigene.
 
+`szenen_maske.dart`: 20 Geräusche für die vorgelesene lange Geschichte „Nur für einen Abend“ („Letzter Tanz 1764“), von `szene_stabscheu` bis
+`szene_nachlinks`: Stab, Topfdeckel, Riegel, die Spieluhr, die mitten im Bogen stehen bleibt (eigenes Menuett), die große Glocke um Mitternacht,
+zwölf Kerzen im Luftzug. Das hohe C (`szene_hohesc`) ist eine gerechnete Stimme aus sechs Teiltönen, keine Aufnahme.
+
 `szenen_funkhaus.dart`: 27 Geräusche für die gespielten Anfänge von Sendeschluss ab Kapitel 2, von `szene_ashcombe` bis
 `szene_gefaengnisglocke`: der Lord im Fernseher, sechs Schritte auf Holz, ein Bügel zu wenig, Marlies im Lauf, zwölf Meter Maßband,
 ein Haus voller Schläfer, Tauwetter. Alles gerechnet.
@@ -614,7 +618,8 @@ Je Haus drei Stücke mehr, nur auf PC und Web (`stuecke/lange_burg.dart`, `lange
 `klebeband_viereck`, `leere_buegel`, `suppe_um_eins` (Sendeschluss), `keine_glocke`, `himmelblau`, `lehmofen` (Abendfrieden), `vanille`,
 `einmal_je_minute`, `zwei_doerfer` (Das Siegel), dazu `lange_palazzo.dart`: `ball_vertretung`, `ball_furlana`, `ball_striche`, `ball_statuen`,
 `verhoer_fiammetta`, `verhoer_tazio` und `lange_palazzo2.dart`: `ball_kork`, `ball_onkel`, `ball_hohes_c`, `ball_spiegel` (das eigene Menuett aus
-`maskenball.dart`, von hinten nach vorn), `verhoer_ginevra`, `verhoer_aurora` (Letzter Tanz 1764; die Furlana ist eine eigene im Rhythmus des alten Tanzes). Alle sind für dieses Spiel geschrieben und gerechnet, bis auf ein Thema: `vierzig_schwaene`
+`maskenball.dart`, von hinten nach vorn), `verhoer_ginevra`, `verhoer_aurora` und `lange_palazzo3.dart`: `ball_neunter`, `ball_blau`, `ball_kind`, `ball_auster`, `ball_briefe`,
+`ball_asche`, `ball_letzter` (die beiden letzten mit dem eigenen Menuett, jetzt in Dur), `verhoer_feranis` (Letzter Tanz 1764; die Furlana ist eine eigene im Rhythmus des alten Tanzes). Alle sind für dieses Spiel geschrieben und gerechnet, bis auf ein Thema: `vierzig_schwaene`
 spielt das Schwanenthema aus „Schwanensee“ von Pjotr Iljitsch Tschaikowsky (gestorben 1893, Uraufführung 1877), gemeinfrei, in eigenem Satz.
 `vier_minuten_ei` dauert genau zwei Minuten, damit das Ei nach dem zweiten Mal fertig ist, und in `einmal_je_minute` schlägt das Tamtam genau
 alle sechzig Sekunden: Wer dort das Tempo ändert, macht beides kaputt.
