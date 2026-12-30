@@ -1,7 +1,7 @@
 // Bildwerkstatt: „Die Elstern“, vom Dienstzimmer bis zum Zug um 12:02 Uhr.
 // Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test --no-pub tool/bild/elstern_test.dart   →  build/bild/els_<szene>_<nr>_<was>[_pc][_en].png
-//   GERAET=pc quer, KLEIN=1 kleines Handy, SPRACHE=en, SZENE=halle,stadt (sonst alles).
+//   GERAET=pc quer, KLEIN=1 kleines Handy oder kleiner Bildschirm, SPRACHE=en, SZENE=halle,stadt (sonst alles).
 //   Alle Städte auf einem Bogen: SZENE=staedte STUNDE=22 NUR=paris,rom.
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
@@ -39,7 +39,7 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('mordakte/geraet'), (_) async => null);
       sprache.value = _spr;
-      t.view.physicalSize = (_pc ? const Size(1440, 900) : (_klein ? const Size(360, 640) : const Size(390, 844))) * 2;
+      t.view.physicalSize = (_pc ? (_klein ? const Size(1280, 720) : const Size(1440, 900)) : (_klein ? const Size(360, 640) : const Size(390, 844))) * 2;
       t.view.devicePixelRatio = 2;
       addTearDown(t.view.reset);
       await tu(Bilder(t, name));

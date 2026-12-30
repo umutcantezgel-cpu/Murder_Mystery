@@ -564,7 +564,8 @@ class _Mittig extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         kopf ?? const SizedBox.shrink(),
-        Padding(padding: EdgeInsets.symmetric(vertical: kopf == null ? 0 : MMass.s16), child: child),
+        // Auf schmaleren Bildschirmen reicht der Inhalt sonst unter den Knopf zum Schließen.
+        Padding(padding: EdgeInsets.fromLTRB(0, kopf == null ? 0 : MMass.s16, MediaQuery.sizeOf(context).width < 1400 ? MMass.s24 : 0, kopf == null ? 0 : MMass.s16), child: child),
         const SizedBox.shrink(),
       ],
     ),
