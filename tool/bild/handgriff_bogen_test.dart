@@ -22,6 +22,14 @@ import '../../test/handgriffe/szenen.dart';
 import '../../test/party_widgets/hilfe.dart';
 import '../../test/party_widgets/klasse_hilfe.dart';
 
+const _rohr = <String, Object?>{
+  'titel': 'Durchs Fernrohr',
+  'handgriff': 'fernrohr',
+  'ziele': [
+    {'id': 'vier', 'ort': 'zehner', 'name': 'Der Vierte', 'text': 'Er sitzt noch oben.'},
+  ],
+};
+
 final _rahmen = GlobalKey();
 final _pc = Platform.environment['GERAET'] == 'pc';
 
@@ -79,7 +87,7 @@ void main() {
   // Was dabeisteht, sobald die Tasten den Zeiger lenken.
   szene('tasten', (t) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.linux;
-    for (final (name, s) in const [('garten', gartenSzene), ('laermstreifen', laermstreifenSzene), ('birnen', birnenSzene), ('packen', packenSzene), ('sterne', sterneSzene), ('chemie', chemieSzene)]) {
+    for (final (name, s) in const [('garten', gartenSzene), ('laermstreifen', laermstreifenSzene), ('birnen', birnenSzene), ('packen', packenSzene), ('sterne', sterneSzene), ('chemie', chemieSzene), ('fernrohr', _rohr), ('kuh', kuhSzene), ('knoten', knotenSzene)]) {
       await zeige(t, s);
       await ruhe(t);
       await t.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);

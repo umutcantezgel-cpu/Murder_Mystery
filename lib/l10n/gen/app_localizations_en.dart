@@ -6488,9 +6488,23 @@ class LEn extends L {
   }
 
   @override
-  String handgriff_tasten_druecken(String druck) {
+  String handgriff_tasten_anfassen(String druck) {
     return '$druck touch';
   }
+
+  @override
+  String handgriff_tasten_druecken(String druck) {
+    return '$druck press';
+  }
+
+  @override
+  String get handgriff_taste_blaettern => 'Page Up, Down';
+
+  @override
+  String get handgriff_tasten_scharf => 'focus';
+
+  @override
+  String get handgriff_tasten_klopfen => 'knock';
 
   @override
   String handgriff_tasten_ziehen(String druck, String pfeile) {

@@ -32,17 +32,24 @@ void main() {
     debugDefaultTargetPlatformOverride = null;
   });
 
-  testWidgets('Führen die Pfeile keinen Zeiger, steht nur der Tipp da; am Handy nichts', (t) async {
+  testWidgets('Ohne Fadenkreuz steht da, was die Pfeile und E in dieser Aufgabe tun; am Handy nichts', (t) async {
     await zeigeHandgriff(t, laermstreifenSzene);
     await t.sendKeyEvent(LogicalKeyboardKey.keyE);
     await warte(t);
     expect(find.byType(MTaste), findsNothing);
     debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    // Die Sterne: bewegen und drücken, zu ziehen gibt es nichts.
     await zeigeHandgriff(t, sterneSzene, groesse: const Size(1280, 720));
     await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     await warte(t);
-    expect(_taste('Pfeile'), findsNothing);
-    expect(_taste('T'), findsOneWidget);
+    expect(_taste('Pfeile'), findsOneWidget);
+    expect(_taste('E'), findsOneWidget);
+    // Beim Fernrohr tut E nichts, dafür stellen die Bildtasten scharf.
+    await zeigeHandgriff(t, const {'titel': 'Fernrohr', 'handgriff': 'fernrohr', 'ziele': [{'id': 'vier', 'ort': 'zehner', 'name': 'Der Vierte', 'text': 'Er sitzt noch oben.'}]}, groesse: const Size(1280, 720));
+    await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await warte(t);
+    expect(_taste('Bild auf, ab'), findsOneWidget);
+    expect(_taste('E'), findsNothing);
     await t.pumpWidget(const SizedBox());
     debugDefaultTargetPlatformOverride = null;
   });

@@ -56,6 +56,7 @@ class HandgriffRahmen extends StatefulWidget {
     this.onTaste,
     this.onBlaettern,
     this.leiste,
+    this.tasten,
   });
 
   final String titel, auftrag;
@@ -73,6 +74,9 @@ class HandgriffRahmen extends StatefulWidget {
 
   /// Eigene Zeile der Szene zwischen Meldung und Werkzeugen.
   final Widget? leiste;
+
+  /// Was die Tasten hier tun, wenn es nicht „Pfeile bewegen, E drücken“ ist. Leer: nichts zu sagen.
+  final List<HandgriffTaste>? tasten;
 
   /// Bild auf (-1) und Bild ab (1), wenn es etwas anderes tut als Werkzeuge wechseln.
   final ValueChanged<int>? onBlaettern;
@@ -316,8 +320,8 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                                       ),
                                     ),
                             ),
-                            // Den Zeiger lenken die Pfeile: Wie man damit etwas anfasst und zieht, sagt sonst niemand.
-                            if (_tasten && breit && (context.findAncestorStateOfType<HandgriffZustand>()?.zeigerSichtbar ?? false)) const _Tastenhilfe(),
+                            // Wie man ohne Maus etwas anfasst und zieht, sagt sonst niemand.
+                            if (_tasten && breit && widget.auflage == null) _Tastenhilfe(zieht: context.findAncestorStateOfType<HandgriffZustand>()?.zeigerSichtbar ?? false, eigene: widget.tasten),
                             if (widget.onTipp != null)
                               MNebensache(
                                 child: _Werkzeug(
@@ -360,15 +364,37 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
   }
 }
 
-/// Wie man mit den Tasten greift. Steht leise in der untersten Zeile, solange sie den Zeiger lenken.
+/// Was eine Taste in dieser Aufgabe tut, für die Tastenhilfe unten. Ohne [taste] sind die Pfeile gemeint.
+class HandgriffTaste {
+  const HandgriffTaste(this.tut, {this.taste, this.pad});
+
+  final String tut;
+  final String? taste, pad;
+}
+
+/// Wie man mit den Tasten spielt. Steht leise in der untersten Zeile, solange keine Maus im Spiel ist.
 class _Tastenhilfe extends StatelessWidget {
-  const _Tastenhilfe();
+  const _Tastenhilfe({required this.zieht, this.eigene});
+
+  /// Die Pfeile lenken ein Fadenkreuz: Damit fasst man an und zieht.
+  final bool zieht;
+  final List<HandgriffTaste>? eigene;
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), pfeile = MTaste(l.rechner_taste_pfeile, pad: 'Stick', hell: true), e = const MTaste('E', pad: 'A', hell: true);
+    final l = L.of(context), pfeile = MTaste(l.rechner_taste_pfeile, pad: 'Stick', hell: true);
+    const e = MTaste('E', pad: 'A', hell: true);
     // In den Sätzen steht 1 für die Pfeile und 2 für die Taste zum Drücken.
-    final saetze = [l.handgriff_tasten_bewegen('\u0001'), l.handgriff_tasten_druecken('\u0002'), l.handgriff_tasten_ziehen('\u0002', '\u0001')];
+    final saetze = [
+      if (eigene case final t?)
+        for (final x in t) (satz: '\u0002 ${x.tut}', taste: x.taste == null ? pfeile : MTaste(x.taste!, pad: x.pad, hell: true))
+      else ...[
+        (satz: l.handgriff_tasten_bewegen('\u0001'), taste: e),
+        (satz: zieht ? l.handgriff_tasten_anfassen('\u0002') : l.handgriff_tasten_druecken('\u0002'), taste: e),
+        if (zieht) (satz: l.handgriff_tasten_ziehen('\u0002', '\u0001'), taste: e),
+      ],
+    ];
+    if (saetze.isEmpty) return const SizedBox.shrink();
     return ExcludeSemantics(
       child: IgnorePointer(
         child: Padding(
@@ -380,11 +406,11 @@ class _Tastenhilfe extends StatelessWidget {
               child: Text.rich(
                 TextSpan(
                   children: [
-                    for (final (i, satz) in saetze.indexed)
-                      for (final teil in '${i == 0 ? '' : '     '}$satz'.splitMapJoin(RegExp('[\u0001\u0002]'), onMatch: (m) => '\n${m[0]}\n').split('\n'))
+                    for (final (i, s) in saetze.indexed)
+                      for (final teil in '${i == 0 ? '' : '     '}${s.satz}'.splitMapJoin(RegExp('[\u0001\u0002]'), onMatch: (m) => '\n${m[0]}\n').split('\n'))
                         switch (teil) {
                           '\u0001' => WidgetSpan(alignment: PlaceholderAlignment.middle, child: pfeile),
-                          '\u0002' => WidgetSpan(alignment: PlaceholderAlignment.middle, child: e),
+                          '\u0002' => WidgetSpan(alignment: PlaceholderAlignment.middle, child: s.taste),
                           _ => TextSpan(text: teil),
                         },
                   ],

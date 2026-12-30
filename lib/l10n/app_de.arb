@@ -5780,14 +5780,35 @@
       }
     }
   },
-  "handgriff_tasten_druecken": "{druck} anfassen",
-  "@handgriff_tasten_druecken": {
+  "handgriff_tasten_anfassen": "{druck} anfassen",
+  "@handgriff_tasten_anfassen": {
     "description": "Handgriff, Tastenhilfe unten am PC: Für druck steht das Bild der Taste E (am Controller A)",
     "placeholders": {
       "druck": {
         "type": "String"
       }
     }
+  },
+  "handgriff_tasten_druecken": "{druck} drücken",
+  "@handgriff_tasten_druecken": {
+    "description": "Handgriff, Tastenhilfe unten am PC: Aufgaben ohne Fadenkreuz. Für druck steht das Bild der Taste E (am Controller A)",
+    "placeholders": {
+      "druck": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_taste_blaettern": "Bild auf, ab",
+  "@handgriff_taste_blaettern": {
+    "description": "Aufschrift im Bild einer Taste: die Tasten Bild auf und Bild ab"
+  },
+  "handgriff_tasten_scharf": "scharf stellen",
+  "@handgriff_tasten_scharf": {
+    "description": "Handgriff Fernrohr, Tastenhilfe unten am PC: steht hinter den Bildern der Tasten Bild auf und Bild ab"
+  },
+  "handgriff_tasten_klopfen": "klopfen",
+  "@handgriff_tasten_klopfen": {
+    "description": "Handgriff Klopfzeichen, Tastenhilfe unten am PC: steht hinter dem Bild der Taste E"
   },
   "handgriff_tasten_ziehen": "{druck} halten und {pfeile} ziehen",
   "@handgriff_tasten_ziehen": {
