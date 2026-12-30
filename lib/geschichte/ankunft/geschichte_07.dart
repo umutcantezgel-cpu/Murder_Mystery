@@ -92,8 +92,8 @@ class AnkunftZwanzigMinuten extends Ankunftsbild {
       final fenster = Rect.fromLTRB(m - 9, -45, m + 9, -24);
       Haus.fenster(c, fenster, (c, r) => Haus.daecher(c, r, nacht: 1, weiss: true, zeit: t));
       Haus.lampe(c, b, m, -b.hoch * 0.78 / (schmal ? 1.12 : 1.4), an: 0.85);
-      _stuhl(c, m - 16);
-      _stuhl(c, m + 16, links: true);
+      Haus.stuhl(c, m - 16);
+      Haus.stuhl(c, m + 16, links: true);
 
       // Zuklappen, einschenken, einmal für dich und einmal hinüber zu ihr.
       final zu = a.i > _buch ? 1.0 : (a.mal > 0 ? sanft(a.seit, 0, 0.32) : 0.0);
@@ -127,10 +127,7 @@ class AnkunftZwanzigMinuten extends Ankunftsbild {
         beugt: 0.16 * stoss(her - 2.8, 1.8),
         hand: a.i == _karte ? Offset(7 + 2.6 * stoss(her - 2.8, 1.8), -17) : const Offset(6.4, -16.4),
       );
-      c
-        ..drawRect(Rect.fromLTRB(m - 11, -11.6, m + 11, -10), Paint()..color = const Color(0xFF9A6540))
-        ..drawRect(Rect.fromLTRB(m - 9.6, -10, m - 8, 1.4), Paint()..color = const Color(0xFF6E4833))
-        ..drawRect(Rect.fromLTRB(m + 8, -10, m + 9.6, 1.4), Paint()..color = const Color(0xFF6E4833));
+      Haus.tischchen(c, m - 11, m + 11);
       if (a.i == _buch) {
         _dienstbuch(c, Offset(m - 4, -11.6), zu);
       } else {
@@ -160,18 +157,6 @@ class AnkunftZwanzigMinuten extends Ankunftsbild {
       c.drawRect(Rect.fromLTRB(-1, -b.hoch - 1, b.breit + 1, b.tief + 1), Paint()..color = const Color(0xFF120E16).withValues(alpha: 0.5 * w));
       _eintritt(c, Offset.lerp(Offset(m - 6, -14), Offset(m, -30), w)!, 0.2 + 0.8 * w * s, winkel: -0.4 * (1 - w) - 0.05 + 0.012 * math.sin(t * 1.6));
     }
-  }
-
-  static void _stuhl(Canvas c, double x, {bool links = false}) {
-    const f = Color(0xFF5A3A2C);
-    c
-      ..save()
-      ..translate(x, 0.8)
-      ..scale(links ? -1 : 1, 1)
-      ..drawRRect(RRect.fromLTRBR(-6, -20, -4.4, 0, const Radius.circular(0.6)), Paint()..color = f)
-      ..drawRRect(RRect.fromLTRBR(-6, -7, 6, -5.4, const Radius.circular(0.6)), Paint()..color = f)
-      ..drawRect(const Rect.fromLTRB(4, -5.6, 5.4, 0), Paint()..color = f)
-      ..restore();
   }
 
   /// Das Dienstbuch von Lenz. [zu] 0 (offen) bis 1.

@@ -25052,4 +25052,28 @@ class LDe extends L {
 
   @override
   String get ankunft_g7_abwischen => 'Schnee abwischen';
+
+  @override
+  String get ankunft_g8_heben => 'Tasse anheben';
+
+  @override
+  String get ankunft_g8_stellen => 'Wieder hinstellen';
+
+  @override
+  String get ankunft_g8_recht => 'Ganz recht';
+
+  @override
+  String get ankunft_g8_leise => 'Ganz recht.';
+
+  @override
+  String get ankunft_g8_laut => 'Ganz recht!';
+
+  @override
+  String get ankunft_g8_gehen => 'Handschuhe holen';
+
+  @override
+  String get ankunft_g8_hinauf => 'Treppe hinauf';
+
+  @override
+  String get ankunft_g8_schild => 'Detektei';
 }

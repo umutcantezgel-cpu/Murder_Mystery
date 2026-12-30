@@ -40117,6 +40117,54 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Schnee abwischen'**
   String get ankunft_g7_abwischen;
+
+  /// No description provided for @ankunft_g8_heben.
+  ///
+  /// In de, this message translates to:
+  /// **'Tasse anheben'**
+  String get ankunft_g8_heben;
+
+  /// No description provided for @ankunft_g8_stellen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wieder hinstellen'**
+  String get ankunft_g8_stellen;
+
+  /// No description provided for @ankunft_g8_recht.
+  ///
+  /// In de, this message translates to:
+  /// **'Ganz recht'**
+  String get ankunft_g8_recht;
+
+  /// No description provided for @ankunft_g8_leise.
+  ///
+  /// In de, this message translates to:
+  /// **'Ganz recht.'**
+  String get ankunft_g8_leise;
+
+  /// No description provided for @ankunft_g8_laut.
+  ///
+  /// In de, this message translates to:
+  /// **'Ganz recht!'**
+  String get ankunft_g8_laut;
+
+  /// No description provided for @ankunft_g8_gehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Handschuhe holen'**
+  String get ankunft_g8_gehen;
+
+  /// No description provided for @ankunft_g8_hinauf.
+  ///
+  /// In de, this message translates to:
+  /// **'Treppe hinauf'**
+  String get ankunft_g8_hinauf;
+
+  /// No description provided for @ankunft_g8_schild.
+  ///
+  /// In de, this message translates to:
+  /// **'Detektei'**
+  String get ankunft_g8_schild;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

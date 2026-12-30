@@ -84,6 +84,25 @@ abstract final class Haus {
     }
   }
 
+  /// Ein Stuhl, auf dem man bei [x] sitzt (Sitzfläche für [Mensch.sitze]), mit der Lehne im Rücken.
+  static void stuhl(Canvas c, double x, {bool links = false, double boden = 0.8}) {
+    const f = Color(0xFF5A3A2C);
+    c
+      ..save()
+      ..translate(x, boden)
+      ..scale(links ? -1 : 1, 1)
+      ..drawRRect(RRect.fromLTRBR(-6, -20, -4.4, 0, const Radius.circular(0.6)), Paint()..color = f)
+      ..drawRRect(RRect.fromLTRBR(-6, -7, 6, -5.4, const Radius.circular(0.6)), Paint()..color = f)
+      ..drawRect(const Rect.fromLTRB(4, -5.6, 5.4, 0), Paint()..color = f)
+      ..restore();
+  }
+
+  /// Ein schlichter Tisch auf vier Beinen, unter dem man die Knie sieht. Die Platte liegt bei -11.6.
+  static void tischchen(Canvas c, double l, double r) => c
+    ..drawRect(Rect.fromLTRB(l, -11.6, r, -10), Paint()..color = const Color(0xFF9A6540))
+    ..drawRect(Rect.fromLTRB(l + 1.4, -10, l + 3, 1.4), Paint()..color = const Color(0xFF6E4833))
+    ..drawRect(Rect.fromLTRB(r - 3, -10, r - 1.4, 1.4), Paint()..color = const Color(0xFF6E4833));
+
   /// Eine Lampe am Kabel mit ihrem Lichtkegel bis auf den Boden.
   static void lampe(Canvas c, Buehne b, double x, double y, {double an = 1, Color schirm = const Color(0xFF2F6A5A)}) {
     c.drawLine(Offset(x, -b.hoch - 1), Offset(x, y), strich(const Color(0xFF17131A), 0.4));

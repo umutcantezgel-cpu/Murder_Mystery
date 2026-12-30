@@ -8526,5 +8526,13 @@
   "ankunft_g7_dazu": "More people",
   "ankunft_g7_naalso": "There we are.",
   "ankunft_g7_anstehen": "Queue up",
-  "ankunft_g7_abwischen": "Wipe off the snow"
+  "ankunft_g7_abwischen": "Wipe off the snow",
+  "ankunft_g8_heben": "Lift the cup",
+  "ankunft_g8_stellen": "Put it back",
+  "ankunft_g8_recht": "That suits me",
+  "ankunft_g8_leise": "Suits me.",
+  "ankunft_g8_laut": "Suits me!",
+  "ankunft_g8_gehen": "Fetch the gloves",
+  "ankunft_g8_hinauf": "Up the stairs",
+  "ankunft_g8_schild": "Agency"
 }
