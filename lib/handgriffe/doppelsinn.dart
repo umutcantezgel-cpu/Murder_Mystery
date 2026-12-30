@@ -152,7 +152,7 @@ class _DoppelsinnState extends HandgriffZustand<Doppelsinn> {
       case Funksagt.sendet:
         ruheTasten();
         Haptics.light();
-        _klinge('schalter', 0.5);
+        _klinge('hand_sprechtaste', 0.6);
         final wer = stimme.isEmpty ? null : stimme;
         s.sendezeit = math.max(1.2, (Vorleser.dauer(context, satz!.text, wer: wer)?.inMilliseconds ?? 0) / 1000 + 0.2);
         melde(satz.text, wer: wer);

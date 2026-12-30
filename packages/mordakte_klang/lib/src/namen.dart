@@ -483,6 +483,11 @@ const Map<String, int> geraeuschNamen = {
   'hand_zwerg': 3,
   'hand_torte': 2,
   'hand_kannezurueck': 2,
+  'hand_nadeln': 4,
+  'hand_reihe': 3,
+  'hand_ribbeln': 2,
+  'hand_masche': 2,
+  'hand_sprechtaste': 2,
   // Würfelproben (musikalisch, in D)
   'erfolg': 1,
   'pech': 1,
@@ -656,6 +661,8 @@ const Set<String> immerDabei = {
   'quelle_bienen', 'quelle_brummen', 'quelle_brunnen', 'quelle_fernseher', 'quelle_hahn', 'quelle_herd', 'quelle_jukebox', 'quelle_kamin', 'quelle_kessel', 'quelle_kuehlung', 'quelle_neon', 'quelle_regentonne', 'quelle_standuhr',
   'quelle_trockner', 'quelle_waschmaschine', 'quelle_generator', 'quelle_funk',
   'quelle_schokokessel', 'quelle_laufband', 'quelle_schokobrunnen', 'quelle_walzwerk', 'quelle_trueffel', 'quelle_torwerk', 'quelle_druckmesser',
+  // Zwei reden leise, und man versteht kein Wort (`werkstatt/gemurmel.py`).
+  'quelle_gemurmel_paar', 'quelle_gemurmel_frauen', 'quelle_gemurmel_maenner',
   'quelle_walze', 'quelle_pfau', 'quelle_gondel', 'quelle_wassertor',
   'quelle_band', 'quelle_umspulen', 'quelle_rauschen', 'quelle_pfeifton', 'quelle_glas', 'quelle_faden', 'quelle_schnarchen', 'quelle_schlafatem',
   'szene_beifall', 'szene_flackern', 'szene_funk', 'szene_klimpern', 'szene_kuckuck', 'szene_nadeln', 'szene_poltern', 'szene_quietschen', 'szene_ruck', 'szene_sandsturm', 'szene_steintuer', 'szene_wind', 'szene_hufe', 'szene_glas',

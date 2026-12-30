@@ -491,6 +491,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/zartbitter_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zeitung_roman2/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden_02/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden_03/

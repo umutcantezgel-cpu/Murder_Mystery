@@ -151,11 +151,10 @@ class _StrickenState extends HandgriffZustand<Stricken> {
         _nadel();
         _ruck = 0;
         Haptics.selection();
-        _klinge('rasten', 0.3, 1.2);
+        _klinge('hand_reihe', 0.45);
       case Stricksagt.faellt:
         Haptics.medium();
-        _klinge('regung_seide', 0.5, 1.4);
-        _klinge('knopf', 0.4, 0.7, 60);
+        _klinge('hand_masche', 0.8);
         melde(l.handgriff_stricken_faellt);
       case Stricksagt.losgelassen:
         // Beim ersten Mal steht da, was Loslassen heißt.
@@ -187,7 +186,7 @@ class _StrickenState extends HandgriffZustand<Stricken> {
   void _daneben(String text) {
     ruheTasten();
     Haptics.light();
-    _klinge('hand_tuch', 0.5, 0.8);
+    _klinge('hand_ribbeln', 0.7);
     melde(text);
   }
 
@@ -195,7 +194,7 @@ class _StrickenState extends HandgriffZustand<Stricken> {
   void _nadel() {
     if (zeit.value - _letzterKlick < 0.09) return;
     _letzterKlick = zeit.value;
-    _klinge('stiftsitz', 0.22, 0.95 + 0.5 * _spiel.zug + 0.08 * math.sin(zeit.value * 17));
+    _klinge('hand_nadeln', 0.4, 0.92 + 0.3 * _spiel.zug + 0.08 * math.sin(zeit.value * 17));
   }
 
   void _tipp() {
