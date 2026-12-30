@@ -17686,6 +17686,35 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_zwilling_auftrag =>
+      'Rebuild the bar until the seam disappears.';
+
+  @override
+  String get handgriff_zwilling_vorlage => 'The picture';
+
+  @override
+  String get handgriff_zwilling_bau => 'Your copy';
+
+  @override
+  String get handgriff_zwilling_hilfe =>
+      'The picture is on top, your copy below. Mix the colour first.';
+
+  @override
+  String get handgriff_zwilling_dunkel =>
+      'Everything looks the same in the dark. Turn the sun up.';
+
+  @override
+  String get handgriff_zwilling_frage =>
+      'No difference left. Whose phone looks like that?';
+
+  @override
+  String get handgriff_zwilling_erst =>
+      'You don’t know anything about that phone yet.';
+
+  @override
+  String get handgriff_zwilling_falsch => 'That phone doesn’t look like this.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

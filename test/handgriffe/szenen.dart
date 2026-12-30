@@ -1204,6 +1204,28 @@ const wochenplanSzene = <String, Object?>{
   ],
 };
 
+const zwillingSzene = <String, Object?>{
+  'handgriff': 'zwilling',
+  'id': 'zwilling',
+  'titel': 'Wessen Handy?',
+  'uhr': '23:14',
+  'dunkel': true,
+  'tasten': true,
+  'farbe': {'grad': 150, 'stark': 45},
+  'farbtext': 'Dunkelgrün. Fast, als sollte es leuchten.',
+  'frage': 'Wer von den vieren hat so ein Handy?',
+  'regler': [
+    {'was': 'schrift', 'von': 4, 'ziel': 66},
+    {'was': 'akku', 'von': 99, 'ziel': 3},
+  ],
+  'leute': [
+    {'wer': 'schneider', 'name': 'Schneider', 'was': 'schrift', 'ab': 0, 'bis': 14, 'text': 'Das hat noch Tasten.', 'falsch': 'Mit Tasten geht so ein Bild nicht.'},
+    {'wer': 'ebert', 'name': 'Ebert', 'was': 'schrift', 'ab': 18, 'bis': 30, 'text': 'So riesig schreibt nur Frau Ebert.', 'falsch': 'Um elf schläft sie längst.', 'look': {'hair': '#c9c4bb', 'gender': 'w'}},
+    {'wer': 'ahmet', 'name': 'Ahmet', 'was': 'akku', 'ab': 85, 'bis': 100, 'text': 'Fast voll, das ist Ahmet.', 'falsch': 'Bei drei Prozent wäre Ahmet umgefallen.'},
+    {'wer': 'can', 'name': 'Can', 'richtig': true},
+  ],
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

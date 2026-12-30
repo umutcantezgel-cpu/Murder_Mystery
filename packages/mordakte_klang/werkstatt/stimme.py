@@ -213,6 +213,7 @@ def griffzeilen(k):
                   *([*({'text': x.get('text')} for x in h.get('wege', ())), {'text': h.get('fehlt')}, {'text': h.get('anfang')}] if h.get('handgriff') == 'laufweg' else ()),
                   *([*({'text': x.get('gut')} for x in h.get('zettel', ())), {'text': h.get('anfang')}] if h.get('handgriff') == 'schreibprobe' else ()),
                   *([*({'text': x.get('falsch')} for x in h.get('funde', ())), {'text': h.get('anfang')}, {'text': h.get('stern')}] if h.get('handgriff') == 'wochenplan' else ()),
+                  *([*({'text': x.get(k), 'sagt': h.get('wer')} for x in h.get('leute', ()) for k in ('text', 'falsch')), {'text': h.get('anfang')}, *({'text': h.get(k), 'sagt': h.get('wer')} for k in ('helltext', 'farbtext', 'frage'))] if h.get('handgriff') == 'zwilling' else ()),
                   *([*({'text': k.get('text')} for k in h.get('kanten', ())), *({'text': x} for x in h.get('nochmal', ())), *({'text': h.get(w)} for w in ('anfang', 'nochwie', 'ganz'))] if h.get('handgriff') == 'kantenprobe' else ()),
                   *([*({'text': x} for l in h.get('laute', ()) for x in (l.get('zettel'), l.get('text'))), *({'text': h.get(w)} for w in ('anfang', 'frage', 'ganz'))] if h.get('handgriff') == 'laermstreifen' else ()),
                   *([{'text': h.get('bricht')}, *({'text': z} for z in h.get('zeilen', ()))] if h.get('handgriff') == 'streifen' else ()),
