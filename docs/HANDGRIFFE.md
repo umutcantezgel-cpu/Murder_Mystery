@@ -1051,6 +1051,24 @@ Regeln: `querschnitt_spiel.dart`, Bild: `bild/querschnitt.dart`, alle Zimmer: `b
 Zimmer: `bett`, `tuer`, `pult`, `fenster`, `kueche`, `speisekammer`, `karten`, `haeuschen`, `gepaeck`, `uebergang`, `schreibabteil`, `etagenbett`, `abteil`, `sofa`, `zeichenzelt`, `teezelt`, `generatorzelt`, `funkzelt`, `salonzelt`, `amtszelt`, `vorratszelt`, `pressezelt`, `bogentuer`, `eiskuebel`, `buffet`, `kaminbank`, `regie`, `kamera`, `maske`, `kieskiste`, `punkt`, `keksdose`, `klavier`, `praxis`, `radiozimmer`, `heizkeller`, `strickstuhl`, `suppentopf`, `haengematte`, `kasse`, `schreibtisch`. Ein neues ist eine Zeile in `raumbilder` mit einem Maler für hinten und einem für vorn. Zwei Zimmer hintereinander in der Liste
 (das erste und zweite, das dritte und vierte) liegen immer nebeneinander.
 
+## `hausstrom`: welche Sicherung gehört wozu?
+
+Ein aufgeschnittenes Haus, in dem alles läuft, und darunter ein Kasten mit Sicherungen aus Porzellan. Neben jeder klebt ein Zettel mit einem Rätsel. Die Schilder hängen noch in
+den Zimmern: Man rät, zieht ein Schild an seine Sicherung (oder tippt erst das Zimmer an, dann die Zeile) und dreht die Sicherung mit dem Finger links herum heraus. Halb lose
+flackert es, draußen wird es im Haus irgendwo dunkel und still. War es das richtige Zimmer, bleibt das Schild, sonst fliegt es zurück. Die Sicherung geht nach einem Moment von
+selbst wieder hinein. Zum Schluss bleibt auf Wunsch eine draußen. Ohne Schild nachsehen geht auch, kostet aber nach dem ersten Mal einen Stern.
+Regeln: `hausstrom_spiel.dart`, Bild: `bild/hausstrom.dart`, die Geräte: `bild/stromgeraete.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `leitungen` | zwei bis sechs, von oben nach unten: `geraet` (siehe unten), `name` (auf dem Schild), `zettel` (das Rätsel), `aus` (was man sieht, wenn die Sicherung draußen ist) |
+| `haus` | in welchem Zimmer was steht, von links oben nach rechts unten, mit Kommas. Bei fünf Geräten liegen oben zwei Zimmer. Ohne das Feld wird gemischt |
+| `zuletzt`, `frage` | das Gerät, das am Ende ohne Strom bleiben soll, und der Satz dazu |
+| `anfang`, `falsch`, `ganz` | was zuerst dasteht, wenn am Ende die falsche herauskommt, und zum Schluss |
+
+Geräte: `kuehlschrank`, `fahrstuhl`, `laterne`, `heizkessel`, `klingel`, `radio`, `waschmaschine`, `ventilator`, `aquarium`, `eisenbahn`, `fernseher`, `baum`. Ein neues ist ein Wort in
+`Stromgeraet` (mit dem Dauerton, den man hört) und ein Zimmer in `stromzimmer`: `fest` ist, was sich nie bewegt, `lebt`, was leuchtet und läuft, und was es tut, wenn es aus ist.
+
 ## `zeichensprache`: reden ohne Ton
 
 Jemand zeigt ein Wort mit den Händen, immer wieder. In einer Scheibe sieht man sich selbst, daneben hängen Karten mit Handformen. Man zieht eine Hand aus ihrer Karte auf

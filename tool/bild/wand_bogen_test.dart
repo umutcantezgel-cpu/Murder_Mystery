@@ -192,6 +192,9 @@ import 'package:mordakte/handgriffe/souffleur_spiel.dart';
 import 'package:mordakte/handgriffe/tragen.dart';
 import 'package:mordakte/handgriffe/tragen_spiel.dart';
 import 'package:mordakte/handgriffe/nachtragen.dart';
+import 'package:mordakte/handgriffe/bild/hausstrom.dart';
+import 'package:mordakte/handgriffe/hausstrom.dart';
+import 'package:mordakte/handgriffe/hausstrom_spiel.dart';
 import 'package:mordakte/handgriffe/querschnitt.dart';
 import 'package:mordakte/handgriffe/zeichensprache.dart';
 import 'package:mordakte/handgriffe/zeichensprache_spiel.dart';
@@ -1677,6 +1680,53 @@ void main() {
           await knips();
         }
         await _ruhe(t, 40);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'hausstrom') {
+        final zustand = t.state(find.byType(Hausstrom)) as dynamic, spiel = zustand.spiel as HausstromSpiel, plan = zustand.plan as Stromplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        Future<void> haenge(Leitung l, Leitung an, {bool bild = false}) async {
+          final von = plan.platz(l).center, hin = plan.zettel(an.nr).center, f = await t.startGesture(von * u);
+          for (var k = 1; k <= 8; k++) {
+            await f.moveTo(Offset.lerp(von, hin, k / 8)! * u);
+            await _ruhe(t, 1);
+            if (bild && k == 6) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 12);
+        }
+
+        // Mit dem Finger im Kreis, links herum.
+        Future<void> drehe(Leitung l, {bool bild = false}) async {
+          final m = plan.sicherungen[l.nr], f = await t.startGesture((m + Offset(plan.radius * 1.1, 0)) * u);
+          for (var k = 1; k <= 60 && l.lage == Dreh.drin; k++) {
+            await f.moveTo((m + Offset.fromDirection(-k * 0.2, plan.radius * 1.1)) * u);
+            await _ruhe(t, 1);
+            if (bild && k == 24) await knips();
+          }
+          await _ruhe(t, 14);
+          if (bild) await knips();
+          await f.up();
+          await _ruhe(t, 26);
+          if (bild) await knips();
+          await _ruhe(t, 60);
+        }
+
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_00');
+        await haenge(spiel.leitungen[1], spiel.leitungen[0], bild: true);
+        await knips();
+        await drehe(spiel.leitungen[0], bild: true);
+        for (final l in spiel.leitungen) {
+          await haenge(l, l);
+          await drehe(l, bild: l.nr > 0);
+        }
+        await knips();
+        if (spiel.ziel case final z?) await drehe(z, bild: true);
+        await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
         return;

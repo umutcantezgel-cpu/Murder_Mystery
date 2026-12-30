@@ -33,6 +33,7 @@ import 'package:mordakte/handgriffe/nachtragen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/raeume.dart' show raumbilder;
 import 'package:mordakte/handgriffe/querschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/zeichensprache_spiel.dart';
+import 'package:mordakte/handgriffe/hausstrom_spiel.dart';
 import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
 import 'package:mordakte/handgriffe/zwilling_spiel.dart';
 import 'package:mordakte/handgriffe/laufweg_spiel.dart';
@@ -351,6 +352,19 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('hausstrom')) {
+      final s = HausstromSpiel(szene), grund = '$stufe $saat', n = const [3, 4, 5, 5, 6][stufe - 1];
+      expect({for (final l in s.leitungen) l.geraet}, hasLength(n), reason: grund);
+      expect(s.leitungen.every((l) => l.name.isNotEmpty && l.zettel.isNotEmpty && l.aus.isNotEmpty), isTrue, reason: grund);
+      expect([for (final i in s.zimmer) s.leitungen[i].geraet.name].join(','), szene['haus'], reason: grund);
+      expect('${szene['frage']}', allOf(contains(s.ziel!.name), isNot(contains('{'))), reason: grund);
+      for (var i = 0; i < 4000 && !s.fertig; i++) {
+        s
+          ..tipp()
+          ..schritt(0.05, i * 0.05, (_, _) {});
+      }
+      expect((s.fertig, s.irrtum), (true, 0), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('zeichensprache')) {
       final s = ZeichenspracheSpiel(szene), grund = '$stufe $saat';

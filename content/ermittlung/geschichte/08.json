@@ -2949,11 +2949,9 @@
   },
   {
    "id": "r_sicherung8",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Ein Vorgänger mit Humor",
-   "text": [
-    "Fünf Schildchen, fünf Sicherungen. Welche gehört wozu?"
-   ],
+   "text": [],
    "hilfen": [
     "Wer im Sommer weint, der taut.",
     "Nur eines von diesen Dingen kann überhaupt hinauf."
@@ -2961,20 +2959,49 @@
    "geloest": [
     "„Geht hinauf und kommt nie an.“ Du drehst die Sicherung heraus. Oben im Schacht sagt jemand: „Jetzt ist es dunkel. Das ist richtig so.“"
    ],
-   "links": [
-    "Weint im Sommer und brummt im Winter",
-    "Geht hinauf und kommt nie an",
-    "Steht die ganze Nacht im Hof und wartet auf niemanden",
-    "Wärmt das ganze Haus und will keinen Dank",
-    "Meldet Besuch, meistens falschen"
-   ],
-   "rechts": [
-    "Der Kühlschrank in der Teeküche",
-    "Der Fahrstuhl",
-    "Die Laterne",
-    "Der Heizkessel",
-    "Die Klingeln"
-   ]
+   "szene": {
+    "titel": "Ein Vorgänger mit Humor",
+    "auftrag": "Fünf Schildchen, fünf Sicherungen. Welche gehört wozu?",
+    "handgriff": "hausstrom",
+    "haus": "kuehlschrank,fahrstuhl,laterne,heizkessel,klingel",
+    "zuletzt": "fahrstuhl",
+    "leitungen": [
+     {
+      "geraet": "klingel",
+      "name": "Klingeln",
+      "zettel": "Meldet Besuch, meistens falschen",
+      "aus": "Das Läuten hört auf. Erst jetzt merkt man, dass es da war."
+     },
+     {
+      "geraet": "fahrstuhl",
+      "name": "Fahrstuhl",
+      "zettel": "Geht hinauf und kommt nie an",
+      "aus": "„Noch nicht“, ruft es aus dem Schacht. „Erst muss ich sitzen.“"
+     },
+     {
+      "geraet": "kuehlschrank",
+      "name": "Kühlschrank",
+      "zettel": "Weint im Sommer und brummt im Winter",
+      "aus": "Der Kühlschrank seufzt und wird still. Dann fängt er an zu tropfen."
+     },
+     {
+      "geraet": "laterne",
+      "name": "Laterne",
+      "zettel": "Steht die ganze Nacht im Hof und wartet auf niemanden",
+      "aus": "Im Hof wird es dunkel. Dafür sind auf einmal alle Sterne da."
+     },
+     {
+      "geraet": "heizkessel",
+      "name": "Heizkessel",
+      "zettel": "Wärmt das ganze Haus und will keinen Dank",
+      "aus": "Das Feuer legt sich schlafen. Dafür wacht die Kellerkatze auf."
+     }
+    ],
+    "frage": "Eine bleibt jetzt draußen: Der Fahrstuhl soll keinen Strom mehr haben.",
+    "falsch": "Die nicht. Die braucht das Haus noch.",
+    "ganz": "Die steckst du in die Tasche. Sicher ist sicher."
+   },
+   "funde": {}
   },
   {
    "id": "r_kurbel8",
