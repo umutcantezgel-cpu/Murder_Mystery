@@ -58,8 +58,7 @@ void main() {
     final buch = Besuchsbuch.lies((jsonDecode(File('content/buero/besuche.json').readAsStringSync()) as Map).cast());
     final figur = FigurePainter();
     for (final f in szene.floors) {
-      if (f.image case final img?) c.drawImageRect(img, Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()), f.dst, Paint()..filterQuality = FilterQuality.medium);
-      if (f.picture case final bild?) c.drawPicture(bild);
+      f.zeichne(c, Paint()..filterQuality = FilterQuality.medium);
     }
     final leute = [...wer]..sort((a, b) => (a.$2 + a.$3).compareTo(b.$2 + b.$3));
     void stelle((String, double, double, double) p) {

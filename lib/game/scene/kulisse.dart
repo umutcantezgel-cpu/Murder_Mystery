@@ -27,39 +27,48 @@ import 'lighting.dart';
 import 'palette.dart';
 import 'palme.dart';
 import 'prop_painter.dart';
+import 'verteiler.dart';
+import 'vorrat.dart';
 import 'zug.dart';
 
 /// Ein gebackenes Bildstück der Kulisse in Welt-Bildkoordinaten. Das Bild ist
 /// rundum etwas größer als [dst] ([quelle] ist der Ausschnitt darin): So
 /// mischt die Glättung an den Stößen Nachbarpixel statt Leere hinein.
 class KulissenStueck {
-  final Rect dst;
-  final Rect quelle;
-  Image? _bild;
-  Picture? ersatz;
+  final Rect dst, quelle;
+  final Image? _bild;
+  final Picture? ersatz;
 
-  /// Backt das Bild erst, wenn das Stück zum ersten Mal zu sehen ist (im Browser, siehe [Schonung]).
-  Image? Function()? _spaeter;
-  bool get wartet => _spaeter != null;
+  /// Im Browser entsteht das Stück in kleinen Quadraten, wenn sie gebraucht werden (siehe [Schonung]). Sie bleiben einzeln:
+  /// Wirft der Browser ein großes Bild aus dem Speicher, das aus ihnen gelegt ist, malt er sie danach alle auf einmal neu.
+  final List<Ausschnitt> _teile;
 
-  Image? get bild {
-    if (_spaeter case final backe?) {
-      _spaeter = null;
-      _bild = backe();
-      if (_bild != null) {
-        ersatz?.dispose();
-        ersatz = null;
+  KulissenStueck(this.dst, this.quelle, this._bild, this.ersatz) : _teile = const [];
+
+  KulissenStueck.spaet(this._teile) : dst = _teile.map((t) => t.dst).reduce((a, b) => a.expandToInclude(b)), quelle = Rect.zero, _bild = null, ersatz = null;
+
+  /// Die Quadrate in [feld], die noch fehlen.
+  Iterable<Ausschnitt> fehlende(Rect feld) => _teile.where((t) => t.wartet && t.dst.overlaps(feld));
+
+  void zeichne(Canvas c, Rect cull, Paint p) {
+    if (_bild case final b?) {
+      c.drawImageRect(b, quelle, dst, p);
+    } else if (_teile.isNotEmpty) {
+      for (final t in _teile) {
+        if (t.dst.overlaps(cull)) t.zeichne(c, p);
       }
+    } else if (ersatz case final e?) {
+      c.save();
+      c.clipRect(dst);
+      c.drawPicture(e);
+      c.restore();
     }
-    return _bild;
   }
 
-  KulissenStueck(this.dst, this.quelle, this._bild, this.ersatz);
-
-  KulissenStueck.spaet(this.dst, this.quelle, this._spaeter, this.ersatz);
-
   void dispose() {
-    _spaeter = null;
+    for (final t in _teile) {
+      t.dispose();
+    }
     _bild?.dispose();
     ersatz?.dispose();
   }
@@ -119,15 +128,7 @@ class Kulisse {
     final p = (paint ?? (Paint()..filterQuality = FilterQuality.medium))..isAntiAlias = false;
     for (final s in stuecke) {
       if (!s.dst.overlaps(cull) || (nur != null && !nur(s.dst))) continue;
-      final b = s.bild;
-      if (b != null) {
-        c.drawImageRect(b, s.quelle, s.dst, p);
-      } else if (s.ersatz != null) {
-        c.save();
-        c.clipRect(s.dst);
-        c.drawPicture(s.ersatz!);
-        c.restore();
-      }
+      s.zeichne(c, cull, p);
     }
   }
 
@@ -1254,6 +1255,14 @@ class _Plan {
       final ds = dingeJe[k] ?? const <_Ding>[];
       if (!tiles.any((t) => Iso.tileBounds(t.x, t.y, tiefer * 2).overlaps(rect)) && ds.isEmpty && !(alpen?.feld.overlaps(rect) ?? false) && !(schloss?.feld.overlaps(rect) ?? false)) continue;
       // In Weltkoordinaten aufnehmen, dann gerastert backen.
+      if (Schonung.an) {
+        final hoch = tiefer * Iso.unitZ;
+        final v = Verteiler(rect.translate(0, hoch))..translate(0, hoch);
+        _zeichneZelle(v, tiles, ds, maske);
+        final teile = v.fertig().ausschnitte(res);
+        if (teile.isNotEmpty) stuecke.add(KulissenStueck.spaet(teile));
+        continue;
+      }
       final rec = PictureRecorder();
       final c = Canvas(rec);
       final gross = rect.inflate(rand);
@@ -1280,10 +1289,6 @@ class _Plan {
 
       final quelle = Rect.fromLTWH(rand * res, rand * res, zelle * res, zelle * res);
       final ziel = rect.translate(0, tiefer * Iso.unitZ);
-      if (Schonung.an && tiefer == 0) {
-        stuecke.add(KulissenStueck.spaet(ziel, quelle, backe, welt));
-        continue;
-      }
       final bild = backe();
       if (bild != null) {
         welt.dispose();
@@ -1490,7 +1495,7 @@ class _Plan {
   }
 
   /// Grundfarben als Netz mit Eckfarben: weicher Verlauf ohne Kachelraster.
-  void _grund(Canvas c, List<Pt> tiles) {
+  void _grund(Canvas c, List<Pt> alle) => Verteiler.inBloecken(c, alle, (tiles) {
     final pos = Float32List(tiles.length * 12);
     final farben = Int32List(tiles.length * 6);
     var k = 0, f = 0;
@@ -1509,7 +1514,7 @@ class _Plan {
     final v = Vertices.raw(VertexMode.triangles, pos, colors: farben);
     c.drawVertices(v, BlendMode.dst, Paint());
     v.dispose();
-  }
+  });
 
   static const _weiss = Color(0xFFFFFFFF);
   static const _schwarz = Color(0xFF000000);

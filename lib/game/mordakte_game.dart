@@ -30,7 +30,6 @@ import 'scene/fussspuren.dart';
 import 'scene/gruppen.dart';
 import 'scene/klassen_ebene.dart';
 import 'scene/kleintiere.dart';
-import 'scene/kulisse.dart' show KulissenStueck;
 import 'scene/lighting.dart';
 import 'schleichen.dart';
 import 'standfelder.dart';
@@ -51,6 +50,7 @@ import 'scene/ding_oeffnung.dart';
 import 'scene/sitzgelegenheit.dart';
 import 'scene/spiegel.dart';
 import 'scene/standbild.dart';
+import 'scene/vorrat.dart';
 import 'scene/static_scene.dart';
 import 'scene/wahl_zeichen.dart';
 import 'scene/wall_painter.dart' show WallPainter, kDoorTop;
@@ -328,12 +328,11 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Was von [_bewegteDinge] nur dasteht, erkannt an seinem Maler.
   final Set<void Function(Canvas c)> _ruhende = {};
-  int _neuerBogen = 0;
   StaticScene? _innenSzene, _lichtSzene;
   _Nachtlicht? _nacht;
   bool _lichtLiegt = false;
   final Map<(int, int), bool> _innenZellen = {};
-  double _lichtGeprueft = -1, _wuenscheErfuellt = -1;
+  double _lichtGeprueft = -1;
 
   /// Steht alles, was im Bild ist? Im Browser entsteht ein Ort nach und nach, bis dahin hängt in
   /// [GameView] ein Vorhang davor. Sonst von Anfang an wahr.
@@ -366,6 +365,8 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Neu gemalte Bildstücke der laufenden Szene (Tests).
   @visibleForTesting
   int get standbilderGemalt => _standbild?.gemalt ?? 0;
+  int get stueckeZuSpaet => _standbild?.zuSpaet ?? 0;
+  int get stueckeVoraus => _standbild?.voraus ?? 0;
   WeatherSystem? _weather;
 
   double _time = 0;
@@ -4216,19 +4217,20 @@ class MordakteGame extends Game with KeyboardEvents {
   DingOeffnung? _oeffnung;
   static double _sanft(double t) => t * t * (3 - 2 * t);
 
-  static final Paint _grundPaint = Paint()..filterQuality = FilterQuality.medium;
+  static final Paint _weich = Paint()..filterQuality = FilterQuality.medium;
+
+  /// Im Browser liegen die Bilder schon im Raster des Bildschirms: Verkleinerungsstufen kosten dort nur Speicher und Zeit.
+  static final Paint _genau = Paint()
+    ..filterQuality = FilterQuality.low
+    ..isAntiAlias = false;
+  static Paint get _grundPaint => Schonung.an ? _genau : _weich;
 
   /// Kulisse jenseits der Karte (Gelände, Bäume, Gleise …) und Böden.
   void _maleGrund(Canvas c, StaticScene scene, Rect feld, [bool Function(Rect)? beruehrt]) {
     scene.kulisse?.zeichne(c, feld, _grundPaint, beruehrt);
     for (final f in scene.floors) {
       if (!f.dst.overlaps(feld) || (beruehrt != null && !beruehrt(f.dst))) continue;
-      final img = f.image;
-      if (img != null) {
-        c.drawImageRect(img, Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()), f.dst, _grundPaint);
-      } else if (f.picture != null) {
-        c.drawPicture(f.picture!);
-      }
+      f.zeichne(c, _grundPaint);
     }
     _sonne?.boden(c);
   }
@@ -4796,7 +4798,8 @@ class MordakteGame extends Game with KeyboardEvents {
     ));
   }
 
-  static final Paint _bogenPaint = Paint()..filterQuality = FilterQuality.medium;
+  static final Paint _bogenWeich = Paint()..filterQuality = FilterQuality.medium, _bogenGenau = Paint()..filterQuality = FilterQuality.low;
+  static Paint get _bogenPaint => Schonung.an ? _bogenGenau : _bogenWeich;
 
   /// Bild eines statischen Objekts: vom Bildbogen, sonst als Picture.
   void _statischesBild(Canvas c, StaticDrawable d, {bool tief = false, bool offen = false, bool aus = false}) {
@@ -4812,7 +4815,8 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     final b = tief ? d.lowBild : d.bild;
     if (b != null) {
-      c.drawImageRect(b.bogen, b.quelle, d.bounds, _bogenPaint);
+      b.seite?.benutzt = _scene?.runde ?? 0;
+      c.drawImageRect(b.bogen, b.quelle, b.ziel ?? d.bounds, _bogenPaint);
       return;
     }
     if (Schonung.an) _scene?.wuensche(d, tief: tief);

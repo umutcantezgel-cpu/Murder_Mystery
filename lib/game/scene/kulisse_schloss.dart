@@ -3,10 +3,12 @@ import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart' show Rng;
 
+import '../../stil/schonung.dart';
 import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'kulisse_burg.dart';
 import 'palette.dart';
+import 'verteiler.dart';
 
 /// Das Schloss hinter dem Parkplatz (Ebene vor dem Schloss im langen Abend):
 /// Seitenflügel mit Treppengiebel, Palas mit Gauben, der hohe Turm in der Ecke
@@ -43,9 +45,20 @@ class Schloss {
     return rec.endRecording();
   }();
 
-  void male(Canvas c) => c.drawPicture(_bild);
+  void male(Canvas c) {
+    if (c is! Verteiler) return c.drawPicture(_bild);
+    // Der Verteiler sucht aus, was hier liegt. Die Fenster zählen nur einmal.
+    final fenster = _fenster.length, schlote = _schlote.length;
+    _male(c);
+    if (fenster > 0) {
+      _fenster.length = fenster;
+      _schlote.length = schlote;
+    }
+  }
 
-  void dispose() => _bild.dispose();
+  void dispose() {
+    if (!Schonung.an) _bild.dispose();
+  }
 
   void _male(Canvas c) {
     final rng = Rng(0x7363686c);

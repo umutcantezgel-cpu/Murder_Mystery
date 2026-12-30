@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'static_scene.dart';
+import 'vorrat.dart';
 
 /// Standbild der Szene: Umgebung, Böden, Wände, Türen und Möbel, einmal in
 /// quadratische Bildstücke gemalt.
@@ -55,18 +56,18 @@ class Standbild {
   /// So viele sichtbare Stücke zeigen noch einen alten Stand, etwa ohne das Licht der Fenster.
   int ueberholt = 0;
 
-  /// Ein Stück knapp außerhalb des Bildes, eben auf Vorrat gemalt. Es bleibt ein paar Bilder
-  /// lang gemeldet: Unter Last lässt der Browser einzelne Bilder aus.
-  Image? get vorrat => _bild - _vorratSeit < 4 ? _vorrat?.bild ?? _vorratGrund : null;
-  _Stueck? _vorrat;
-  Image? _vorratGrund;
-  int _vorratSeit = -9;
+  /// Auf Vorrat gemalt, aber vielleicht noch nicht wirklich gezeichnet.
+  final Vorrat vorrat = Vorrat();
 
   /// So weit voraus entstehen Stücke, bevor der Ausschnitt sie erreicht.
-  static const _voraus = 96.0;
+  static const _voraus = 384.0;
 
-  /// Neu gemalte Stücke seit dem Bau (Tests, Messung).
-  int gemalt = 0;
+  /// Wohin der Ausschnitt gerade zieht, in Welt-Bildpunkten je Bild.
+  Offset _zieht = Offset.zero;
+
+  /// Seit dem Bau im Bild neu gemalte Stücke, wie viele davon dort schon fehlten, und wie viele vorher fertig waren
+  /// (Tests, Messung).
+  int gemalt = 0, zuSpaet = 0, voraus = 0;
 
   /// Eine andere Seite zeigt den Ort weiter. Ihre Uhr beginnt von vorn.
   void uebernehmen() {
@@ -78,7 +79,10 @@ class Standbild {
   /// Beginnt ein Bild: [sicht] ist der sichtbare Ausschnitt der Welt.
   void beginne(Rect sicht) {
     _bild++;
+    final ruck = sicht.center - _sicht.center;
+    _zieht = _bild == 1 || ruck.distance > kante ? Offset.zero : Offset.lerp(_zieht, ruck, 0.2)!;
     _sicht = sicht;
+    vorrat.beginne();
     _felder.clear();
     _ruhige.clear();
     _x0 = (sicht.left / zelle).floor();
@@ -205,12 +209,14 @@ class Standbild {
   /// Im Browser ([fertig]) wartet ein Stück, bis eine Änderung eine Weile steht ([jetzt] in
   /// Sekunden). Was im Bild fehlt, entsteht sofort, denn es müsste ohnehin gemalt werden. Nur im
   /// [anlauf], solange noch niemand etwas sieht, sind es höchstens [hoechstens], von der Mitte aus.
+  /// Bleibt Zeit, entsteht schon, was gleich ins Bild kommt; [takt] ist die Stelle dieses Bildes in Mikrosekunden ([Vorrat]).
   void abgleichen({
     required int? Function(StaticDrawable d) stand,
     required void Function(Canvas c, Rect feld, List<StaticDrawable> dinge) malen,
     int hoechstens = 2,
     double jetzt = 0,
     bool anlauf = false,
+    int takt = 0,
   }) {
     var frei = hoechstens;
     final uhr = Stopwatch()..start();
@@ -248,6 +254,7 @@ class Standbild {
         frei--;
         gemaltes++;
         s.anders = null;
+        if (s.bild == null && !anlauf) zuSpaet++;
         _malen(s, stand, malen);
       }
       if (s.bild == null) {
@@ -262,7 +269,7 @@ class Standbild {
         if ((!fertig && d.alpha < 0.99) || stand(d) != s.gemalt[i]) bewegt(d.feld.intersect(s.feld));
       }
     }
-    if (fertig && !anlauf && gemaltes == 0) _malVoraus(stand, malen);
+    if (fertig && !anlauf) _arbeiteVor(stand, malen, takt, ruhig: gemaltes == 0);
     _aufraeumen();
   }
 
@@ -275,35 +282,71 @@ class Standbild {
     return _Stueck(feld, dinge);
   });
 
-  /// Malt ein Stück knapp außerhalb des Bildes. Beim Gehen fehlten sonst mehrere auf einmal.
-  void _malVoraus(int? Function(StaticDrawable) stand, void Function(Canvas, Rect, List<StaticDrawable>) malen) {
-    final weit = _sicht.inflate(_voraus);
-    var frei = vorrat == null;
+  /// Bereitet vor, was der Ausschnitt bald erreicht, das Nächste zuerst: erst Umgebung und Boden, dann Wände und Möbel, dann
+  /// das Stück selbst. Aus Bildern gelegt, kostet es fast nichts. Alles auf einmal hielte das Spiel beim Gehen an.
+  void _arbeiteVor(int? Function(StaticDrawable) stand, void Function(Canvas, Rect, List<StaticDrawable>) malen, int takt, {required bool ruhig}) {
+    final weit = _sicht.inflate(_voraus), ziel = _sicht.shift(_zieht * 60);
+    double weg(Rect r) {
+      final x = math.max(0.0, math.max(ziel.left - r.right, r.left - ziel.right)), y = math.max(0.0, math.max(ziel.top - r.bottom, r.top - ziel.bottom));
+      return x * x + y * y;
+    }
+
+    final fehlt = <_Stueck>[];
     for (var y = (weit.top / kante).floor(); y * kante < weit.bottom; y++) {
       for (var x = (weit.left / kante).floor(); x * kante < weit.right; x++) {
         final s = _stueckBei((x, y));
         if (s.zuletzt == _bild) continue;
         s.zuletzt = _bild;
-        if (!frei || s.bild != null) continue;
-        // Erst alle Bilder, dann das Stück: Aus Bildern gelegt, kostet es fast nichts.
-        if (scene.naechsterGrund(s.feld) case final bild?) {
-          frei = false;
-          _vorrat = null;
-          _vorratGrund = bild;
-          _vorratSeit = _bild;
-          continue;
-        }
-        var da = true;
-        for (final d in s.dinge) {
-          if (!scene.bebildert(d) || stand(d) == null) da = false;
-        }
-        if (!da) continue;
-        _malen(s, stand, malen);
-        frei = false;
-        _vorrat = s;
-        _vorratSeit = _bild;
+        if (s.bild == null) fehlt.add(s);
       }
     }
+    if (!ruhig || !vorrat.frei) return;
+    // Was im Bild steht und noch Befehl für Befehl entsteht, kostet jedes Mal. Es ist zuerst dran.
+    bool wunsch() {
+      final roh = scene.erfuelleWuensche();
+      if (roh != null) vorrat.gib(roh, takt);
+      return roh != null;
+    }
+
+    while (vorrat.frei && wunsch()) {}
+    fehlt.sort((a, b) => weg(a.feld).compareTo(weg(b.feld)));
+    var gewendet = false;
+    for (final s in fehlt) {
+      // Bevor es weit hinausgeht: Häuser und Wände im Bild senken sich vielleicht gleich ab.
+      if (!gewendet && weg(s.feld) > 0) {
+        gewendet = true;
+        if (!_wendeVor(wunsch)) return;
+      }
+      while (vorrat.frei) {
+        final roh = scene.naechsterGrund(s.feld);
+        if (roh == null) break;
+        vorrat.gib(roh, takt);
+      }
+      if (!vorrat.frei) return;
+      for (final d in s.dinge) {
+        scene.bebildert(d);
+      }
+      while (vorrat.frei && wunsch()) {}
+      if (!vorrat.frei) return;
+      if (s.dinge.any((d) => !scene.bebildert(d) || stand(d) == null)) continue;
+      _malen(s, stand, malen);
+      gemalt--;
+      voraus++;
+      if (s.bild case final bild?) vorrat.gib((bild: bild, kosten: _kosten), takt);
+    }
+    if (!gewendet) _wendeVor(wunsch);
+  }
+
+  /// Holt für alles im Bild auch das andere Bild, abgesenkt oder aufgerichtet. `false`, wenn dafür noch etwas fehlt.
+  bool _wendeVor(bool Function() wunsch) {
+    final nah = _sicht.inflate(64);
+    for (final d in scene.drawables) {
+      if (d.lowPicture != null && d.bounds.overlaps(nah)) scene.bebildert(d, anders: true);
+    }
+    while (vorrat.frei) {
+      if (!wunsch()) return true;
+    }
+    return false;
   }
 
   /// Zeichnet die ruhigen Stellen im festen Licht der Nacht. Es liegt gleich in den Stücken und kostet dann je Bild nichts.
@@ -347,6 +390,9 @@ class Standbild {
     gemalt++;
   }
 
+  /// Was das letzte Bild gekostet hat (siehe [Rohbild]).
+  int _kosten = 0;
+
   Image? _alsBild(Rect feld, void Function(Canvas c) malen) {
     final rec = PictureRecorder();
     malen(
@@ -355,6 +401,7 @@ class Standbild {
         ..translate(-feld.left, -feld.top),
     );
     final pic = rec.endRecording();
+    _kosten = pic.approximateBytesUsed;
     try {
       return pic.toImageSync(_pixel, _pixel);
     } catch (_) {
@@ -364,14 +411,16 @@ class Standbild {
     }
   }
 
-  /// Behält neben den sichtbaren nur wenige Stücke im Speicher.
+  /// So viele Stücke bleiben neben den sichtbaren im Speicher, im Browser 64 MB: Zurück geht es dann ohne neues Malen.
+  late final int _behalten = fertig ? math.max(14, 16000000 ~/ (_pixel * _pixel)) : 6;
+
   void _aufraeumen() {
     for (final s in _stuecke.values) {
-      if (s.hell == null || s.zuletzt == _bild) continue;
-      s.hell!.dispose();
+      if (s.zuletzt == _bild) continue;
+      s.hell?.dispose();
       s.hell = null;
     }
-    var ueber = _stuecke.values.where((s) => s.bild != null).length - _sichtbar.length - (fertig ? 14 : 6);
+    var ueber = _stuecke.values.where((s) => s.bild != null).length - _sichtbar.length - _behalten;
     if (ueber <= 0) return;
     final alte = _stuecke.values.where((s) => s.bild != null && s.zuletzt != _bild).toList()
       ..sort((a, b) => a.zuletzt.compareTo(b.zuletzt));
@@ -428,6 +477,7 @@ class Standbild {
   }
 
   void dispose() {
+    vorrat.dispose();
     verwerfen();
     _stuecke.clear();
     _sichtbar.clear();
