@@ -103,7 +103,8 @@
   "zartbitter_05",
   "zartbitter_06",
   "zartbitter_07",
-  "zartbitter_08"
+  "zartbitter_08",
+  "zartbitter_09"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1249,6 +1250,17 @@
     "en": "A blue book in a stovepipe, a recipe without a name and a question that is nine years old."
    },
    "minuten": 85
+  },
+  "zartbitter_09": {
+   "titel": {
+    "de": "Für eine Stunde",
+    "en": "For one hour"
+   },
+   "untertitel": {
+    "de": "Der Kessel ist aus. Sieben Leute wollen es gewesen sein. Und nur einer könnte ihm helfen.",
+    "en": "The boiler has gone out. Seven people insist that they did it. And only one person could help him."
+   },
+   "minuten": 95
   }
  },
  "bleibende": {
@@ -2346,7 +2358,9 @@
   "za_erledigt": "zartbitter_08",
   "za_letzte_seite": "zartbitter_08",
   "za_zettel": "zartbitter_08",
-  "za_sechs_flammen": "zartbitter_08"
+  "za_sechs_flammen": "zartbitter_08",
+  "za_schein": "zartbitter_09",
+  "za_einmal": "zartbitter_09"
  },
  "folgen": {
   "g_af_jutta_hilft": [
