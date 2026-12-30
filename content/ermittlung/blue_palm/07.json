@@ -1098,11 +1098,9 @@
   },
   {
    "id": "r_e",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Ein Buchstabe fehlt",
-   "text": [
-    "Du legst alles nebeneinander, was heute Nacht getippt war: drei Schilder aus diesem Büro und das Etikett von der Kassette. Eines davon kann nicht von dieser Maschine sein."
-   ],
+   "text": [],
    "hilfen": [
     "Lies sie laut vor. Drei davon klingen, als hätte jemand Zahnlücken.",
     "Toby hat es dir gleich am Anfang gesagt: Unsere Maschine kann kein kleines e."
@@ -1111,15 +1109,35 @@
     "Bitte. Gleich. Anhören. Lauter kleine e, jedes an seinem Platz.",
     "Dieses Etikett hat nicht Lucky getippt. Lucky hat überhaupt nie etwas beschriftet. Und als Frank von der Kassette sprach, hat er gesagt: „Welche Kassette?“"
    ],
-   "loesung": [
-    2
-   ],
-   "optionen": [
-    "„Bad kapp n nicht v rg ss n!“",
-    "„Kaff   gibt  s imm r.“",
-    "„Bitte gleich anhören. L.“",
-    "„W r Hung r hat, soll klopf n.“"
-   ]
+   "szene": {
+    "titel": "Ein Buchstabe fehlt",
+    "auftrag": "Was wurde nicht hier getippt?",
+    "handgriff": "schreibprobe",
+    "maschine": {
+     "e": "fehlt"
+    },
+    "proben": 1,
+    "lack": "C98A94",
+    "anfang": "Drei Schilder aus diesem Büro und das Etikett von der Kassette. Tipp auf eines.",
+    "zettel": [
+     {
+      "text": "Badekappen nicht vergessen!"
+     },
+     {
+      "text": "Kaffee gibt es immer."
+     },
+     {
+      "text": "Bitte gleich anhören. L.",
+      "form": "etikett",
+      "macken": {},
+      "gut": "Das Etikett hat jedes e. Luckys Maschine hat kein einziges."
+     },
+     {
+      "text": "Wer Hunger hat, soll klopfen."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "ziele": [

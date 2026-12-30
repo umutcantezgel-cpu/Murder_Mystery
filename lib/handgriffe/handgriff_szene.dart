@@ -76,6 +76,7 @@ import 'scheibe.dart';
 import 'scherenschnitt.dart';
 import 'schleifen.dart';
 import 'schraffur.dart';
+import 'schreibprobe.dart';
 import 'schritte.dart';
 import 'sicherungen.dart';
 import 'souffleur.dart';
@@ -242,6 +243,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.handyfoto => Handyfoto(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.hausordnung => Hausordnung(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.laufweg => Laufweg(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.schreibprobe => Schreibprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.haelften => Haelften(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

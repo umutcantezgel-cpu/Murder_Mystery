@@ -765,21 +765,15 @@ Neben der Maschine hängen Schilder, die er darauf getippt hat. Eines für jede 
 +griff tippen raetsel=r_e gibt=bp_kleines_e
 # Den Bericht abtippen
 = Type up the report
-@raetsel r_e art=auswahl
+@raetsel r_e art=handgriff
 # Ein Buchstabe fehlt
 = One letter is missing
-Du legst alles nebeneinander, was heute Nacht getippt war: drei Schilder aus diesem Büro und das Etikett von der Kassette. Eines davon kann nicht von dieser Maschine sein.
-= You lay out everything typed that you have seen tonight: three signs from this office and the label from the cassette. One of them can’t have come from this machine.
-$ loesung: [3]
-+optionen
-„Bad kapp n nicht v rg ss n!“
-= “Don’t forg t your bathing cap!”
-„Kaff   gibt  s imm r.“
-= “Th r ’s always coff  .”
-„Bitte gleich anhören. L.“
-= “Please listen at once. L.”
-„W r Hung r hat, soll klopf n.“
-= “If you’r  hungry, knock.”
+Was wurde nicht hier getippt?
+= Which one wasn’t typed here?
+$ handgriff: "schreibprobe"
+$ maschine: {"e": "fehlt"}
+$ proben: 1
+$ lack: "C98A94"
 ? Lies sie laut vor. Drei davon klingen, als hätte jemand Zahnlücken.
 = Read them out loud. Three of them sound as if somebody had teeth missing.
 ? Toby hat es dir gleich am Anfang gesagt: Unsere Maschine kann kein kleines e.
@@ -788,6 +782,23 @@ $ loesung: [3]
 = Please. Listen. Once. Small e’s all over, every one in its place.
 ! Dieses Etikett hat nicht Lucky getippt. Lucky hat überhaupt nie etwas beschriftet. Und als Frank von der Kassette sprach, hat er gesagt: „Welche Kassette?“
 = It wasn’t Lucky who typed this label. Lucky never labelled anything at all. And when Frank spoke of the cassette, he said: “What cassette?”
++anfang
+Drei Schilder aus diesem Büro und das Etikett von der Kassette. Tipp auf eines.
+= Three signs from this office and the label from the cassette. Tap one of them.
++zettel
+# Badekappen nicht vergessen!
+= Don’t forget your bathing cap!
++zettel
+# Kaffee gibt es immer.
+= There’s always coffee.
++zettel form=etikett macken=keine
+# Bitte gleich anhören. L.
+= Please listen at once. L.
+Das Etikett hat jedes e. Luckys Maschine hat kein einziges.
+= The label has every e. Lucky’s machine doesn’t have a single one.
++zettel
+# Wer Hunger hat, soll klopfen.
+= If you’re hungry, knock.
 @fakt bp_kleines_e ding bleibt
 # Das Etikett ist nicht von hier
 = The label isn’t from here
