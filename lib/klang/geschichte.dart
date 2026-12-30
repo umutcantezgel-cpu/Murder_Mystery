@@ -127,10 +127,12 @@ const Map<String, String> kapitelVerhoer = {
   'zartbitter_04': 'verhoer_valentin',
   'zartbitter_05': 'verhoer_philippa',
   'zartbitter_06': 'verhoer_kaspar',
+  'zartbitter_08': 'verhoer_kaspar',
 };
 
-/// Verhöre, die leiser spielen als die anderen. Bei Vera lebt alles davon, dass fast nichts da ist.
-const Map<String, double> verhoerPegel = {'verhoer_vera': 0.4};
+/// Verhöre, die leiser spielen als die anderen. Bei Vera lebt alles davon, dass fast nichts da ist. Steht ein Kapitel
+/// davor, gilt es nur dort: Am Tisch der Schokoladenfabrik wird Kaspar nicht verhört, sondern überredet.
+const Map<String, double> verhoerPegel = {'verhoer_vera': 0.4, 'zartbitter_08/verhoer_kaspar': 0.4};
 
 /// Szenen, die der Kern als Verhör führt und die keins sind. Wer im
 /// Souffleurkasten sitzt, hört Marlies und hundertelf Leute, sonst nichts.
@@ -520,6 +522,12 @@ const Map<String, List<(String?, List<String>)>> kapitelMusik = {
     (null, ['zartbitter_nacht', 'zartbitter_spur']),
     ('ereignis:e_alle', ['zart_stunde', 'zartbitter_nacht']),
     ('ereignis:e_tor', ['zart_stunde', 'zartbitter_ruhig']),
+  ],
+  // Das blaue Buch liest man in die Stille hinein, und das Wort „Stall“ auch.
+  'zartbitter_08': [
+    (null, ['zartbitter_ruhig', 'zartbitter_nacht']),
+    ('ereignis:e_seite1', []),
+    ('ereignis:e_stall', []),
   ],
   'zartbitter_09': [
     (null, ['zart_stunde', 'zartbitter_ruhig']),
@@ -989,7 +997,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
             : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur', if (!_handy) '${akte}_nacht']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
     Kapitelszene.verhoer when verhoerStumm.contains('$kapitel/$verhoer') => Klangbild(musik: null, atmosphaere: ort, ortGilt: true),
-    Kapitelszene.verhoer => Klangbild(musik: eigenes, zweispurig: true, pegel: verhoerPegel[eigenes] ?? 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
+    Kapitelszene.verhoer => Klangbild(musik: eigenes, zweispurig: true, pegel: verhoerPegel['$kapitel/$eigenes'] ?? verhoerPegel[eigenes] ?? 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
     Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['raetsel_2', 'raetsel_3'], reihum: true),
     Kapitelszene.archiv => fest('archiv', 0.7, atmosphaere: 'atmo_buero'),
     Kapitelszene.nachtradio => const Klangbild(musik: 'nachtradio', pegel: 0.6, atmosphaere: null),

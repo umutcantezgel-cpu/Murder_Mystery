@@ -25214,38 +25214,6 @@ class LEn extends L {
       'Answer forty bells in one shift of overtime.';
 
   @override
-  String get handgriff_verteilen_auftrag => 'Give everyone what is theirs.';
-
-  @override
-  String get handgriff_verteilen_hilfe =>
-      'Tap to look inside, drag to hand over. You can ask people, too.';
-
-  @override
-  String get handgriff_verteilen_falsch => 'That belongs to somebody else.';
-
-  @override
-  String get handgriff_verteilen_frage =>
-      'Who is still standing there empty-handed?';
-
-  @override
-  String get handgriff_verteilen_hat => 'Those hands are already full.';
-
-  @override
-  String get handgriff_nachtragen_auftrag => 'Finish writing the sentences.';
-
-  @override
-  String get handgriff_nachtragen_hilfe =>
-      'Rub out the line. Then drag something you found onto the sentence.';
-
-  @override
-  String get handgriff_nachtragen_falsch =>
-      'The sentence trips over itself. Rub that out again.';
-
-  @override
-  String get handgriff_nachtragen_erst =>
-      'Something is written there already. Rub it out first.';
-
-  @override
   String get ankunft_g2_nageln => 'Nail up the sign';
 
   @override
@@ -25535,6 +25503,25 @@ class LEn extends L {
 
   @override
   String get ankunft_g12_glocke => 'Reach for the bell';
+
+  @override
+  String get bunt_butler_ruf => 'Eight bells!';
+
+  @override
+  String get bunt_butler_bereit =>
+      'The same for everyone.\nTap when you are ready.';
+
+  @override
+  String get bunt_butler_loesung => 'End of shift';
+
+  @override
+  String get bunt_butler_loesung_text =>
+      'Three points for the best, then two and one. Eight white gloves earn one more.';
+
+  @override
+  String bunt_butler_wert(int gut, int alle, String zeit) {
+    return '$gut of $alle, $zeit s';
+  }
 
   @override
   String get ankunft_g13_leuchten => 'Shine the torch';

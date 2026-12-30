@@ -80,7 +80,7 @@ class Buntvorrat {
   /// Die Abende der Staffel.
   final List<Fallregel> faelle;
 
-  String get fassung => [Alibitisch.fassung(alibi), Zeugentisch.fassung(zeugen), Wetttisch(frische: frische).fassung, Haustisch.fassung, geruecht.join('.'), fragen, for (final f in faelle) '${f.leute}${f.orte}${f.tat}'].join('|');
+  String get fassung => [Nummernart.values.length, Alibitisch.fassung(alibi), Zeugentisch.fassung(zeugen), Wetttisch(frische: frische).fassung, Haustisch.fassung, geruecht.join('.'), fragen, for (final f in faelle) '${f.leute}${f.orte}${f.tat}'].join('|');
 }
 
 /// Was die Person, die anfängt, schon kennt. Kommt mit dem ersten Zug für alle, damit überall dasselbe gezogen wird.
@@ -201,6 +201,7 @@ class Buntertisch implements Tischregeln {
   bool _gueltig(int antwort) => switch (art) {
     Nummernart.vonuns => antwort >= 0 && antwort < leute.length,
     Nummernart.glas => antwort >= 0 && antwort <= Glas.hoechstens,
+    Nummernart.butler => Klingelsturm.gueltig(antwort),
     _ => antwort.abs() < 100000,
   };
 
@@ -455,6 +456,8 @@ class Buntertisch implements Tischregeln {
       }
     } else {
       punkte = naechste({for (final e in antworten.entries) e.key: abstand(e.value)}, genauZaehlt: art == Nummernart.glas);
+      // Eine weiße Weste bringt einen Punkt extra.
+      if (art == Nummernart.butler) antworten.forEach((wer, a) => punkte[wer] = punkte[wer]! + (Klingelsturm.patzer(a) == 0 ? 1 : 0));
     }
     _verteile(punkte);
     punkte.forEach((wer, p) => leute[platz(wer)!].klein += p);

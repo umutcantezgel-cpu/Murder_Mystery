@@ -17,6 +17,7 @@ Ein Programm aus allen Partyspielen, mit einem Punktestand für alles (`/gemeins
 | Das volle Glas | schätzen, was im Glas war | 3, 2, 1, genau getroffen einen mehr |
 | Punkt zwölf | tippen, wenn der unsichtbare Zeiger oben steht | 3, 2, 1 |
 | Auf frischer Tat | den Einbrecher am Fenster antippen | 3, 2, 1 |
+| Der Butler war’s! | acht winzige Aufgaben, für alle dieselben; zuerst zählt, wie viele gelingen, dann die Zeit | 3, 2, 1, ohne Patzer einen mehr |
 
 Sinkt die Zahl der Leute unter drei, springt für eine Alibi-Nummer etwas anderes ein (`umgestellt`).
 
@@ -26,7 +27,7 @@ Sinkt die Zahl der Leute unter drei, springt für eine Alibi-Nummer etwas andere
 
 Ein weiteres großes Spiel braucht: Regeln als `Tischregeln`, eine Seite mit dem Mixin `AmTisch` und einem `neben`, einen Wert in `Nummernart`, seinen ersten Zug in `_vorhangAuf` und seine Punkte in `_werteGross`.
 
-Eine weitere kurze Nummer braucht: einen Wert in `Nummernart`, eine Seite in `nummern/`, die genau eine Zahl abgibt, und einen Fall in `abstand` oder `_werteKlein`. Alles Zufällige kommt aus `saat`, damit überall dasselbe zu sehen ist.
+Eine weitere kurze Nummer braucht: einen Wert in `Nummernart`, eine Seite in `nummern/`, die genau eine Zahl abgibt, und einen Fall in `abstand` oder `_werteKlein`. Alles Zufällige kommt aus `saat`, damit überall dasselbe zu sehen ist. „Der Butler war’s!“ nimmt sich dafür die ganze Bühne (`nummern/butler.dart`, `_dient` in `seite.dart`) und packt Patzer und Zehntelsekunden in seine eine Zahl (`Klingelsturm`).
 
 ## Alle an einem Gerät
 

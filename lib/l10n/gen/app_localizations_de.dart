@@ -25292,38 +25292,6 @@ class LDe extends L {
       'Schaff vierzig Klingeln in einer Schicht Überstunden.';
 
   @override
-  String get handgriff_verteilen_auftrag => 'Gib jedem, was ihm gehört.';
-
-  @override
-  String get handgriff_verteilen_hilfe =>
-      'Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.';
-
-  @override
-  String get handgriff_verteilen_falsch => 'Das gehört jemand anderem.';
-
-  @override
-  String get handgriff_verteilen_frage =>
-      'Wer steht noch mit leeren Händen da?';
-
-  @override
-  String get handgriff_verteilen_hat => 'Da ist schon etwas in der Hand.';
-
-  @override
-  String get handgriff_nachtragen_auftrag => 'Schreib die Sätze zu Ende.';
-
-  @override
-  String get handgriff_nachtragen_hilfe =>
-      'Radier den Strich weg. Dann zieh einen Fund an den Satz.';
-
-  @override
-  String get handgriff_nachtragen_falsch =>
-      'Der Satz stolpert. Radier das wieder weg.';
-
-  @override
-  String get handgriff_nachtragen_erst =>
-      'Da steht schon etwas. Radier es erst weg.';
-
-  @override
   String get ankunft_g2_nageln => 'Schild annageln';
 
   @override
@@ -25613,6 +25581,25 @@ class LDe extends L {
 
   @override
   String get ankunft_g12_glocke => 'Nach der Glocke greifen';
+
+  @override
+  String get bunt_butler_ruf => 'Acht Klingeln!';
+
+  @override
+  String get bunt_butler_bereit =>
+      'Für alle dieselben.\nTippe, wenn du bereit bist.';
+
+  @override
+  String get bunt_butler_loesung => 'Dienstschluss';
+
+  @override
+  String get bunt_butler_loesung_text =>
+      'Drei Punkte für die Besten, danach zwei und einer. Acht weiße Handschuhe bringen einen dazu.';
+
+  @override
+  String bunt_butler_wert(int gut, int alle, String zeit) {
+    return '$gut von $alle, $zeit s';
+  }
 
   @override
   String get ankunft_g13_leuchten => 'Leuchten';

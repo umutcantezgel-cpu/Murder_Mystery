@@ -1,6 +1,6 @@
 import 'dart:math' as math;
-import 'dart:ui';
 
+import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/butler/aufgabe.dart';
 import 'package:mordakte/butler/aufgaben_a.dart';
 import 'package:mordakte/butler/aufgaben_b.dart';
@@ -300,4 +300,28 @@ void spiele(Spielwerk w, {List<bool Function(int nr)>? patzt, int hoechstens = 2
     }
     w.tick(1 / 60);
   }
+}
+
+/// Dasselbe auf einer Bühne, deren Uhr der Test weiterdreht.
+Future<void> dieneMit(WidgetTester t, Spielwerk w, {bool Function(int nr)? patzt, Future<void> Function(int nr, String wann)? beimWechsel}) async {
+  Koenner? k;
+  Aufgabe? war;
+  Akt? zuletzt;
+  var nr = -1;
+  for (var i = 0; i < 9000 && w.akt != Akt.ende; i++) {
+    if (w.akt == Akt.brett && w.brett!.wartet && w.t > 0.6) w.druck(0, null);
+    if (w.akt == Akt.spiel) {
+      if (!identical(war, w.plaetze.first.a)) {
+        war = w.plaetze.first.a;
+        nr++;
+        k = Koenner(war!, w.plaetze.first.h);
+      }
+      if (war!.offen && !(patzt?.call(nr) ?? false)) k!.tick(1 / 60 * w.tempo);
+    }
+    await t.pump(const Duration(microseconds: 16667));
+    if (beimWechsel != null && (w.akt != zuletzt ? w.akt == Akt.danach : w.akt == Akt.brett && w.t > 0.5 && w.t < 0.52)) await beimWechsel(nr, w.akt.name);
+    zuletzt = w.akt;
+  }
+  await t.pump();
+  await t.pump();
 }
