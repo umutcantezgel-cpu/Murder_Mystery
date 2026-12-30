@@ -134,6 +134,9 @@ enum HandgriffArt {
   /// Falsche Geständnisse nachspielen: halten, loslassen und sehen, wer aufwacht und was herunterfällt (`nachstellen_spiel.dart`).
   nachstellen,
 
+  /// Im eigenen Notizblock zurückblättern und sich selbst den Kopf drehen (`zurueckblaettern_spiel.dart`).
+  zurueckblaettern,
+
   /// Scherenschnitte aus dem Sand ziehen und jeden vor das richtige Zelt hängen (`waescheleine_spiel.dart`).
   waescheleine,
 

@@ -43850,6 +43850,42 @@ abstract class L {
   /// **'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.'**
   String get handgriff_stricken_tipp;
 
+  /// Auftrag: im eigenen Notizblock zurückblättern und in jedem Augenblick den Blick des früheren Ich lenken
+  ///
+  /// In de, this message translates to:
+  /// **'Blättere zurück und dreh dir selbst den Kopf.'**
+  String get handgriff_zurueckblaettern_auftrag;
+
+  /// Erste Hilfe: nach unten wischen oder tippen blättert zurück
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die vorige Seite über die Spirale zu dir herunter.'**
+  String get handgriff_zurueckblaettern_anfang;
+
+  /// Hilfe: den Blick auf das lenken, was man damals angesehen hat
+  ///
+  /// In de, this message translates to:
+  /// **'Das bist du. Wohin hast du damals gesehen? Dreh dir den Kopf.'**
+  String get handgriff_zurueckblaettern_suche;
+
+  /// Hilfe: den Blick zu der wartenden Person ziehen, er springt noch einmal zurück
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt dorthin, wo jemand gewartet hat. Du wirst dich wehren.'**
+  String get handgriff_zurueckblaettern_ziehe;
+
+  /// Man hat zuerst zu der wartenden Person gesehen
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Genau dorthin hast du nicht gesehen.'**
+  String get handgriff_zurueckblaettern_nicht;
+
+  /// Hilfe: die nächste Seite zurückblättern
+  ///
+  /// In de, this message translates to:
+  /// **'Und noch eine Seite zurück.'**
+  String get handgriff_zurueckblaettern_weiter;
+
   /// Auftrag: Scherenschnitte aus dem Sand ziehen und an die Wäscheleine hängen
   ///
   /// In de, this message translates to:

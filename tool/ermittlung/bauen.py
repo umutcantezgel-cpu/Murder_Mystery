@@ -184,6 +184,8 @@ class Drehbuch:
             return teil  # was gesagt wird, wenn der Satz noch nicht dran ist
         if zeichen in '!?' and teil.typ == 'satz' and any(w == 'handgriff' and 'diktat' in t for _, w, t in b.texte):
             return teil  # was gefragt wird, wenn der Satz noch nicht dran ist, und was davon ankommt
+        if zeichen in '!?' and teil.typ == 'blatt' and any(w == 'handgriff' and 'zurueckblaettern' in t for _, w, t in b.texte):
+            return teil  # was man damals notiert hat, und was man nicht gesehen hat
         if zeichen == '!' and teil.typ == 'blatt' and any(w == 'handgriff' and 'knuell' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn der Satz im Brief zu früh kommt
         if zeichen == '!' and teil.typ == 'gang' and any(w == 'handgriff' and 'blitz' in t for _, w, t in b.texte):
@@ -971,6 +973,19 @@ def handgriff(d, b, felder, kapitel):
                 else:
                     x['text'] = zusammen(d, zeilen)
                 szene.setdefault({'schloss': 'schloesser'}.get(t.typ, t.typ), []).append(x)
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('heute', 'anfang', 'suche', 'ziehe', 'nicht', 'blatt', 'hingesehen', 'auchda') and szene['handgriff'] == 'zurueckblaettern':
+            # `+blatt theke` mit `# ` (Überschrift): was er gesagt hat, `? `: was man dazu notiert hat, `! `: was man nicht gesehen hat. Das jüngste Blatt zuerst.
+            # Dahinter `+hingesehen teller`: wohin man gesehen hat, je Zeile ein Satz, wenn es den Blick zurückzieht. `+auchda fenster`: was sonst noch da war.
+            if t.typ == 'blatt':
+                szene.setdefault('blaetter', []).append({'bild': t.id, 'titel': titel(t), 'sagt': zusammen(d, zeilen), 'notiz': zusammen(d, t.worte_text('?')), 'dort': zusammen(d, t.worte_text('!')), 'ruft': [], 'dinge': []})
+            elif t.typ == 'hingesehen':
+                szene['blaetter'][-1]['ruft'] = [zusammen(d, [z]) for z in zeilen]
+                szene['blaetter'][-1]['dinge'].append({'id': t.id, 'richtig': True})
+            elif t.typ == 'auchda':
+                szene['blaetter'][-1]['dinge'].append({'id': t.id, 'text': zusammen(d, zeilen)})
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
@@ -1996,6 +2011,15 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'zurueckblaettern':
+        da = {'theke': {'teller', 'fenster', 'tasse'}, 'becken': {'stiefel', 'fax', 'becken'}, 'boe': {'tuer', 'palme', 'tasche'}, 'vordach': {'block', 'becken', 'tassen'}}
+        blaetter = szene.get('blaetter', [])
+        if not szene.get('wer') or not 1 <= len(blaetter) <= 4:
+            raise Fehler(f'Zeile {b.nr}: `zurueckblaettern` braucht `$ wer` und ein bis vier `+blatt`')
+        for x in blaetter:
+            ids = [q['id'] for q in x['dinge']]
+            if not set(ids) <= da.get(x['bild'], set()) or len(set(ids)) != len(ids) or sum(q.get('richtig', False) for q in x['dinge']) != 1 or not x['ruft']:
+                raise Fehler(f'Zeile {b.nr}: `zurueckblaettern`: Blatt {x["bild"]} braucht genau ein `+hingesehen` mit mindestens einem Satz, und nur Dinge aus {sorted(da.get(x["bild"], set()))}')
     if szene['handgriff'] == 'waescheleine':
         wer, risse = [p['wer'] for p in szene.get('leute', [])], [x['wer'] for x in szene.get('bilder', [])]
         if not 2 <= len(wer) <= 8 or len(set(wer)) != len(wer) or sorted(wer) != sorted(risse):

@@ -146,6 +146,7 @@ import 'treppenhaus.dart';
 import 'verteilen.dart';
 import 'waescheleine.dart';
 import 'zauberwand.dart';
+import 'zurueckblaettern.dart';
 import 'zuzweit.dart';
 import 'zweimonde.dart';
 import 'zwilling.dart';
@@ -301,6 +302,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.zuzweit => Zuzweit(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.kerzen => Kerzen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zustellen => Zustellen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.zurueckblaettern => Zurueckblaettern(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.waescheleine => Waescheleine(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.zauberwand => Zauberwand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.schlupfloch => Schlupfloch(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

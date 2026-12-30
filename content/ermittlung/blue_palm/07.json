@@ -1035,11 +1035,9 @@
   },
   {
    "id": "r_viermal",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Viermal",
-   "text": [
-    "Links steht, was Frank gesagt hat. Rechts steht, was du stattdessen getan hast. Es ist deine Handschrift."
-   ],
+   "text": [],
    "hilfen": [
     "Das erste Mal war unter dem Vordach, kurz nach dem Fund. Du hast nur ein Wort geantwortet.",
     "Beim dritten Mal lag das Fax auf dem Geländer, und du hattest es mit Dale eilig."
@@ -1047,18 +1045,117 @@
    "geloest": [
     "Viermal in einer Nacht. Er hat die Tür jedes Mal selbst aufgemacht und daneben gewartet. Und du hast ihm jedes Mal Kaffee gebracht."
    ],
-   "links": [
-    "„Wollen Sie mich nicht noch etwas fragen?“",
-    "„Wollen Sie mich etwas fragen?“",
-    "„Fragen Sie mich, Lenz. Jetzt. Ich antworte Ihnen.“",
-    "„Sie haben heute Nacht jeden etwas gefragt. Einen nicht.“"
-   ],
-   "rechts": [
-    "„Später“ gesagt. Er sah enttäuscht aus. Einbildung, notiert.",
-    "Ihm etwas Gutes versprochen und es für dich behalten.",
-    "Den Texaner vorgezogen. Wer lügt, kommt zuerst.",
-    "Dich nach einem Teller umgedreht."
-   ]
+   "szene": {
+    "titel": "Viermal",
+    "auftrag": "Es ist deine Handschrift. Wohin hast du gesehen, jedes Mal, wenn er etwas gesagt hat?",
+    "handgriff": "zurueckblaettern",
+    "wer": "frank",
+    "heute": "Frank sagt: viermal. Wann?",
+    "anfang": "Es steht alles da drin. Zieh die Seite von vorhin über die Spirale zu dir herunter.",
+    "suche": "Das bist du. Wohin hast du gesehen, als er das sagte? Dreh dir den Kopf.",
+    "ziehe": "Und jetzt zu ihm. Du wirst dich wehren. Zieh trotzdem.",
+    "nicht": "Nein. Genau dorthin hast du nicht gesehen.",
+    "blaetter": [
+     {
+      "bild": "theke",
+      "titel": "Zum vierten Mal",
+      "sagt": "Sie haben heute Nacht jeden etwas gefragt, Lenz. Auf Ihre Art. Einen nicht.",
+      "notiz": "Dich nach einem Teller umgedreht.",
+      "dort": "Er hat dir seine Tasse hingeschoben und gewartet. Der Trick ist eigentlich von dir.",
+      "ruft": [
+       "Ein Teller. Er ist nicht einmal zerbrochen.",
+       "Er klappert noch einmal. Teller sind so."
+      ],
+      "dinge": [
+       {
+        "id": "teller",
+        "richtig": true
+       },
+       {
+        "id": "fenster",
+        "text": "Der Sturm. Den siehst du seit Stunden nicht mehr."
+       },
+       {
+        "id": "tasse",
+        "text": "Seine Tasse. Er hat sie dir hingeschoben. Dir ist nichts dazu eingefallen."
+       }
+      ]
+     },
+     {
+      "bild": "becken",
+      "titel": "Zum dritten Mal",
+      "sagt": "Fragen Sie mich, Lenz. Jetzt. Ich antworte Ihnen.",
+      "notiz": "Den Texaner vorgezogen. Wer lügt, kommt zuerst.",
+      "dort": "Der Regen lief ihm über das Gesicht. Er hat ihn nicht weggewischt. Unter dem Dach war Platz.",
+      "ruft": [
+       "Nasse Cowboystiefel. Die wären später auch noch nass gewesen."
+      ],
+      "dinge": [
+       {
+        "id": "stiefel",
+        "richtig": true
+       },
+       {
+        "id": "fax",
+        "text": "Das Fax. Er hat es nicht gelesen. Er kannte es schon."
+       },
+       {
+        "id": "becken",
+        "text": "Das Becken läuft langsam über. Verdächtig macht es das nicht."
+       }
+      ]
+     },
+     {
+      "bild": "boe",
+      "titel": "Zum zweiten Mal",
+      "sagt": "Wollen Sie mich etwas fragen?",
+      "notiz": "Ihm etwas Gutes versprochen und es für dich behalten.",
+      "dort": "Er hatte aufgehört zu summen. Der Regen lief ihm in den Kragen, und er hat gewartet.",
+      "ruft": [
+       "Die gute Nachricht in deiner Tasche. Sie hätte zwischen zwei Böen gepasst."
+      ],
+      "dinge": [
+       {
+        "id": "tasche",
+        "richtig": true
+       },
+       {
+        "id": "tuer",
+        "text": "Hinter der Tür lag Lucky. Der hatte es nicht mehr eilig."
+       },
+       {
+        "id": "palme",
+        "text": "Die Palme verbeugt sich. Das tut sie bei jedem Wind."
+       }
+      ]
+     },
+     {
+      "bild": "vordach",
+      "titel": "Zum ersten Mal",
+      "sagt": "Wollen Sie mich nicht noch etwas fragen?",
+      "notiz": "„Später“ gesagt. Er sah enttäuscht aus. Einbildung, notiert.",
+      "dort": "Er hat nicht auf das Becken gesehen. Er hat dich angesehen und schon Luft geholt.",
+      "ruft": [
+       "Dieser Block hier. Du hast seinen Satz aufgeschrieben und ihn dabei verpasst."
+      ],
+      "dinge": [
+       {
+        "id": "block",
+        "richtig": true
+       },
+       {
+        "id": "becken",
+        "text": "Der Regen klatscht auf das Becken. Er klatscht für alles."
+       },
+       {
+        "id": "tassen",
+        "text": "Zwei Tassen. So weit hast du mitgedacht."
+       }
+      ]
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_still",

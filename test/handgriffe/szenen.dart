@@ -1390,6 +1390,42 @@ const kerbkerzenSzene = <String, Object?>{
   ],
 };
 
+const zurueckblaetternSzene = <String, Object?>{
+  'handgriff': 'zurueckblaettern',
+  'id': 'zurueckblaettern',
+  'titel': 'Zweimal',
+  'wer': 'frank',
+  'heute': 'Zweimal. Wann?',
+  'blaetter': [
+    {
+      'bild': 'theke',
+      'titel': 'Zum zweiten Mal',
+      'sagt': 'Einen nicht.',
+      'notiz': 'Dich nach einem Teller umgedreht.',
+      'dort': 'Er hat gewartet.',
+      'ruft': ['Ein Teller.', 'Noch einer.'],
+      'dinge': [
+        {'id': 'teller', 'richtig': true},
+        {'id': 'fenster', 'text': 'Der Sturm.'},
+        {'id': 'tasse', 'text': 'Seine Tasse.'},
+      ],
+    },
+    {
+      'bild': 'boe',
+      'titel': 'Zum ersten Mal',
+      'sagt': 'Wollen Sie mich etwas fragen?',
+      'notiz': 'Später gesagt.',
+      'dort': 'Er hatte aufgehört zu summen.',
+      'ruft': ['Die gute Nachricht.'],
+      'dinge': [
+        {'id': 'tasche', 'richtig': true},
+        {'id': 'tuer', 'text': 'Eine Tür.'},
+        {'id': 'palme', 'text': 'Eine Palme.'},
+      ],
+    },
+  ],
+};
+
 const waescheleineSzene = <String, Object?>{
   'handgriff': 'waescheleine',
   'id': 'waescheleine',

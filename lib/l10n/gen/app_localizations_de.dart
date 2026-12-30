@@ -27400,6 +27400,29 @@ class LDe extends L {
       'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.';
 
   @override
+  String get handgriff_zurueckblaettern_auftrag =>
+      'Blättere zurück und dreh dir selbst den Kopf.';
+
+  @override
+  String get handgriff_zurueckblaettern_anfang =>
+      'Zieh die vorige Seite über die Spirale zu dir herunter.';
+
+  @override
+  String get handgriff_zurueckblaettern_suche =>
+      'Das bist du. Wohin hast du damals gesehen? Dreh dir den Kopf.';
+
+  @override
+  String get handgriff_zurueckblaettern_ziehe =>
+      'Und jetzt dorthin, wo jemand gewartet hat. Du wirst dich wehren.';
+
+  @override
+  String get handgriff_zurueckblaettern_nicht =>
+      'Nein. Genau dorthin hast du nicht gesehen.';
+
+  @override
+  String get handgriff_zurueckblaettern_weiter => 'Und noch eine Seite zurück.';
+
+  @override
   String get handgriff_waescheleine_auftrag =>
       'Häng jedes Bild vor das richtige Zelt.';
 

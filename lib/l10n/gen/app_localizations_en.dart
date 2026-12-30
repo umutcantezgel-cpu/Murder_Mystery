@@ -27323,6 +27323,29 @@ class LEn extends L {
       'This is the piece you want. One more tip and you’ll see how it’s knitted.';
 
   @override
+  String get handgriff_zurueckblaettern_auftrag =>
+      'Leaf back and turn your own head.';
+
+  @override
+  String get handgriff_zurueckblaettern_anfang =>
+      'Pull the previous page down towards you over the spiral.';
+
+  @override
+  String get handgriff_zurueckblaettern_suche =>
+      'That’s you. Where were you looking back then? Turn your own head.';
+
+  @override
+  String get handgriff_zurueckblaettern_ziehe =>
+      'And now to where somebody was waiting. You’ll resist.';
+
+  @override
+  String get handgriff_zurueckblaettern_nicht =>
+      'No. That’s exactly where you didn’t look.';
+
+  @override
+  String get handgriff_zurueckblaettern_weiter => 'And one more page back.';
+
+  @override
   String get handgriff_waescheleine_auftrag =>
       'Hang each picture in front of the right tent.';
 

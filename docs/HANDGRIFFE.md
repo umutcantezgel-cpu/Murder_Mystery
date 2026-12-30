@@ -1099,6 +1099,19 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `zurueckblaettern`: sich selbst den Kopf drehen
+
+Der eigene Notizblock, oben mit Spirale. Man zieht die vorige Seite zu sich herunter, und die Nacht läuft rückwärts: Der Regen fällt nach oben. Auf jeder Seite ist ein Augenblick zu sehen, in dem jemand etwas gesagt und gewartet hat, dazu man selbst. Alles ist dunkel, nur dorthin, wohin man seinem früheren Ich den Kopf dreht, fällt Licht. Zuerst sucht man, wohin man damals gesehen hat (dann schreibt sich die alte Notiz auf die Seite), danach zieht man den Blick zu dem, der gewartet hat. Der Kopf springt wieder zurück, so oft, wie `ruft` Sätze hat, und jedes Mal steht die Tür neben ihm ein Stück weiter offen. Zum Schluss liegen alle Seiten nebeneinander. Regeln: `zurueckblaettern_spiel.dart`, Bild: `bild/zurueckblaettern.dart` (mit den Malern aus `lib/geschichte/ankunft/motel.dart`).
+
+| Feld | Bedeutung |
+|---|---|
+| `wer` | wer da wartet, mit Stimme. Gemalt ist es Frank |
+| `heute` | was auf der obersten Seite steht |
+| `blaetter` | ein bis vier, die jüngste zuerst: `bild`, `titel`, `sagt`, `notiz` (was man damals aufgeschrieben hat), `dort` (was man nicht gesehen hat), `ruft` (je Sprung zurück ein Satz), `dinge` (`id`, dazu `richtig: true` bei genau einem, sonst `text`) |
+| `anfang`, `suche`, `ziehe`, `nicht` | erste Hilfe, die beiden Aufgaben, und wenn man zu früh zu ihm sieht |
+
+Bilder und was darin zu sehen ist: `theke` (`teller`, `fenster`, `tasse`), `becken` (`stiefel`, `fax`, `becken`), `boe` (`tuer`, `palme`, `tasche`), `vordach` (`block`, `becken`, `tassen`). Ein neues Bild braucht einen Maler, seine Stellen in `Damalsplan.dinge` und eine Zeile in `bauen.py`.
+
 ## `waescheleine`: schwarze Gesichter an der Leine
 
 Eine Wäscheleine vor lauter Zelten, davor stehen die Leute, und im Sand liegen halb zugeweht ihre Scherenschnitte. Man zieht einen heraus (der Sand rieselt herunter, dabei liest man, was darauf zu sehen ist) und hängt ihn vor das richtige Zelt. Wer will, tippt ihn nur an und danach die Person. Eine Person ohne Bild in der Hand angetippt erzählt etwas von sich (`vor`).

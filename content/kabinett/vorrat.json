@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "zurueckblaettern": {
+   "name": [
+    "Der Notizblock",
+    "The notepad"
+   ],
+   "text": [
+    "Blättere in deinem eigenen Notizblock zurück, bis der Regen nach oben fällt. Und dann dreh dir selbst den Kopf, dorthin, wo du damals nicht hingesehen hast.",
+    "Leaf back through your own notepad until the rain falls upwards. Then turn your own head to where you weren’t looking back then."
+   ],
+   "was": "notizbuch",
+   "farbe": "2F5A66"
+  },
   "waescheleine": {
    "name": [
     "Die Wäscheleine",
