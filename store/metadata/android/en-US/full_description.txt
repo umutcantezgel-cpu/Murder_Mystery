@@ -25,6 +25,7 @@ QUICK PARTY GAMES
 • The Rumour: a whispering game in crayon
 • Wanted!: phone on your forehead, the others give clues
 • Flight Risk: one of you flees across Europe, the others give chase
+• The Butler Did It!: a bell rings, five seconds, and on to the next tiny task
 • A Mole in the House: up to twelve people, two or more digging
 • Hotel Peculiar: a night porter who only says yes or no
 • The House of Unruh: one at the cabinet, the rest with the handbook
@@ -38,7 +39,7 @@ FAIR TO THE END
 Every case can be solved. Eight of the nine cases have four possible culprits: a new evening usually brings a different one, and the clues stay fair. At the end you make your accusation, and the solution shows who it was and why.
 
 SOMETHING NEW EVERY DAY
-• The Lantern: your newspaper with a crossword, a picture puzzle, a weekly mystery and a novel you help to write
+• The Lantern: your newspaper with puzzles, a weekly mystery and a novel you help to write
 • The case of the day: solved in ten minutes
 • The Puzzle Cabinet: five hands-on tasks, from safes to secret writing
 • The Dollhouse: 96 nights, and one doll lies in each of them
