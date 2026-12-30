@@ -1,7 +1,8 @@
 // Bildwerkstatt: die Seite „Große Bühne“ in der echten App, vom Eingang bis zum vollen Foyer.
 // Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test --no-pub tool/bild/foyer_test.dart   →  build/bild/foyer_<nr>_<was>_<groesse>[_en].png
-//   GROESSE=1024x768 anderer Bildschirm (Handys zeigen nur den Eingang), LEUTE=8, SPRACHE=en
+//   GROESSE=1024x768 anderer Bildschirm, LEUTE=8, SPRACHE=en
+//   HANDY=1 zeigt stattdessen den Treffpunkt auf Bens Handy, wenn der Fernseher eingeladen hat
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -15,6 +16,7 @@ import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
 import 'package:mordakte/ermittlung/gemeinsam/ablage.dart';
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
+import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
@@ -73,6 +75,37 @@ void main() {
           ..writeAsBytesSync((await b.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
         b.dispose();
       });
+    }
+
+    if (_umgebung['HANDY'] == '1') {
+      final wand = (await t.runAsync(() async => Ermittlungsrunde(await Gruppe.oeffnen(relay: relay, geheim: neuesGruppenGeheimnis(), profil: Ermittlungsrunde.profil('Große Bühne', const LookDef(), buehne: true)), name: 'Große Bühne', look: const LookDef(), buehne: true)))!;
+      wand.gruppe.maxLeute = 12;
+      await t.runAsync(() => t.pumpWidget(RepaintBoundary(key: _rahmen, child: MordakteApp(app: AppState(meta: MetaStore.memory()..name = 'Ben', scenarios: const {}), initialLocation: '${Routes.gemeinsam}?raum=${wand.gruppe.code}'))));
+      await warte(30);
+      final da = <Ermittlungsrunde>[wand];
+      for (final (name, look) in _leute.take(3)) {
+        da.add((await t.runAsync(() async => Ermittlungsrunde(await Gruppe.beitreten(wand.gruppe.code, relay: relay, geheim: neuesGruppenGeheimnis(), profil: Ermittlungsrunde.profil(name, look)), name: name, look: look)))!);
+        await warte(6);
+      }
+      da[1].wuensche(RundenKapitel.bunterabend);
+      da[2].wuensche(RundenKapitel.gesucht);
+      await warte(20);
+      await bild('handy_drin');
+      final plakat = find.text(L.of(t.element(find.byType(Scaffold).last)).bunt_titel);
+      await t.ensureVisible(plakat.last);
+      await warte(4);
+      await t.tap(plakat.last, warnIfMissed: false);
+      await warte(20);
+      await bild('handy_wunsch');
+      await t.runAsync(() async {
+        for (final r in [...da, ?Ermittlungsrunde.laufend.value]) {
+          await r.verlassen().timeout(const Duration(seconds: 1), onTimeout: () {});
+        }
+        await relais.schliessen().timeout(const Duration(seconds: 1), onTimeout: () {});
+      });
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 12));
+      return;
     }
 
     final app = AppState(meta: MetaStore.memory()..name = 'Ben', scenarios: const {});

@@ -24,8 +24,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../bunterabend/mitspieler.dart';
 import '../geschichte/bank_hilfe.dart';
+import '../party_widgets/hilfe.dart';
 
 void main() {
+  setUpAll(echteSchriften);
+
   testWidgets('Ein Abend auf der Bühne verrät nichts', (t) async {
     SharedPreferences.setMockInitialValues({});
     rootBundle.clear();
