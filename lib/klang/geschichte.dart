@@ -206,6 +206,10 @@ const Map<String, String> kapitelOrt = {
   'zartbitter_09': 'atmo_schokokalt',
   // Der Kanal ist über seine Ufer gestiegen und sieht sich im Haus um.
   'maskenball_03': 'atmo_hochwasser',
+  'maskenball_04': 'atmo_hochwasser',
+  'maskenball_05': 'atmo_hochwasser',
+  'maskenball_06': 'atmo_hochwasser',
+  'maskenball_07': 'atmo_hochwasser',
 };
 
 /// Was sich mitten im Kapitel ändert: Hat der Spieler das Merkmal erreicht,
