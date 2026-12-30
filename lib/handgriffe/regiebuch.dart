@@ -111,7 +111,7 @@ class _RegiebuchState extends HandgriffZustand<Regiebuch> {
       case Regietat.fluestern:
         _klinge('tisch_blech', 0.16, 1.5);
       case Regietat.vorhang:
-        _klinge('seil', 0.3);
+        _klinge('hand_riemen', 0.35, 0.8);
       case Regietat.schnee:
         _klinge('regung_stoff', 0.3, 1.2);
         _wedel = _richtung = 0;
