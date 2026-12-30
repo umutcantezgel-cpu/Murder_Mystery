@@ -761,6 +761,18 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'zettel') and szene['handgriff'] == 'schreibprobe':
+            # `+zettel form=etikett macken=a:hoch,r:schief` mit `# ` und dem, was darauf steht. `macken=keine`: von einer Maschine ohne Fehler.
+            if t.typ == 'zettel':
+                z = {'text': titel(t)} | ({'form': 'etikett'} if t.werte.get('form') == 'etikett' else {})
+                if 'macken' in t.werte:
+                    z['macken'] = {} if t.werte['macken'] == 'keine' else dict(m.split(':') for m in t.werte['macken'].split(','))
+                if zeilen:
+                    z['gut'] = zusammen(d, zeilen)
+                szene.setdefault('zettel', []).append(z)
+            else:
+                szene['anfang'] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1397,6 +1409,13 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `boden` braucht gleich lange Zeilen aus bekannten Zeichen, und zu jeder Ziffer eine `+tuer`, von 1 an')
         if any(z.isdigit() for y in x[1:-1] for z in y) or not re.fullmatch(r'[ptsdwg.]*\|[ptsdwg.]*', szene['gehoert']) or x[szene['ziel'][1]][szene['ziel'][0]] not in 'ptsdwg.':
             raise Fehler(f'Zeile {b.nr}: Türen liegen in der ersten oder letzten Zeile, `gehoert` hat genau eine Pause `|`, und am `ziel` steht nichts')
+    if szene['handgriff'] == 'schreibprobe':
+        x, eigen, arten = szene.get('zettel', []), szene['maschine'], {'fehlt', 'hoch', 'tief', 'schief', 'blass', 'voll', 'doppelt'}
+        anders = [any(z.get('macken', eigen).get(c) != eigen.get(c) for c in z['text'] if c != ' ') for z in x]
+        if not 2 <= len(x) <= 6 or any(w not in arten for m in [eigen, *(z.get('macken', {}) for z in x)] for w in m.values()):
+            raise Fehler(f'Zeile {b.nr}: `schreibprobe` braucht zwei bis sechs `+zettel` und nur Macken, die es gibt')
+        if True not in anders or False not in anders or any(len(z['text']) > 46 or max(map(len, z['text'].split())) > 18 for z in x):
+            raise Fehler(f'Zeile {b.nr}: Ein Zettel muss von hier sein und einer nicht, und jeder passt auf drei Zeilen zu achtzehn Zeichen')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':

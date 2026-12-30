@@ -25,6 +25,7 @@ import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
 import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
 import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
+import 'package:mordakte/handgriffe/schreibprobe_spiel.dart';
 import 'package:mordakte/handgriffe/laufweg_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
 import 'package:mordakte/handgriffe/kleiderstange_spiel.dart';
@@ -341,6 +342,23 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('schreibprobe')) {
+      final s = SchreibprobeSpiel(szene), grund = '$stufe $saat';
+      expect(s.zettel, hasLength(const [3, 4, 4, 5, 6][stufe - 1]), reason: grund);
+      expect([for (var i = 0; i < s.zettel.length; i++) if (s.gesucht(i)) i], hasLength(1), reason: grund);
+      for (final z in s.zettel) {
+        expect(z.zeilen, lessThanOrEqualTo(3), reason: '$grund ${z.text}');
+        expect(z.zeichen.every((k) => k.x < SchreibprobeSpiel.spalten), isTrue, reason: '$grund ${z.text}');
+        expect(s.maschine.keys.every(z.text.contains), isTrue, reason: 'Jede Macke der Maschine sieht man auf jedem Zettel. $grund ${z.text}');
+      }
+      for (var i = 0; i < 12 && !s.geschafft; i++) {
+        s.tipp();
+        for (var j = 0; j < 80; j++) {
+          s.schritt(0.05, (_, _) {});
+        }
+      }
+      expect(s.geschafft && s.fehler == 0, isTrue, reason: 'Nur mit Tipps geht es auch. $grund');
     }
     for (final (stufe, saat, szene) in alle('hausordnung')) {
       final s = HausordnungSpiel(szene), grund = '$stufe $saat';

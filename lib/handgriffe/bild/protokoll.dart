@@ -176,7 +176,7 @@ abstract final class Protokollmaler {
   }
 
   /// Die Maschine von vorn, mit allen Tasten in Ruhe.
-  static void maschine(Canvas c, Protokollplan p) {
+  static void maschine(Canvas c, Protokollplan p, {Color lack = Protokollmaler.lack}) {
     final s = Stift(c, 640), k = p.k, x = p.x, w = p.walze;
     final koerper = Path()
       ..moveTo(x - 25 * k, w + 3.2 * k)

@@ -28461,6 +28461,66 @@ abstract class L {
   /// **'Und da ging es hinaus.'**
   String get handgriff_laufweg_tippnach;
 
+  /// Anleitung: einen getippten Zettel auswählen und auf der Schreibmaschine nachtippen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf einen Zettel. Dann schreibst du ihn ab.'**
+  String get handgriff_schreibprobe_hilfe;
+
+  /// Auftrag: den Zettel finden, der von einer anderen Schreibmaschine stammt
+  ///
+  /// In de, this message translates to:
+  /// **'Was wurde nicht hier getippt?'**
+  String get handgriff_schreibprobe_fremd;
+
+  /// Auftrag: den Zettel finden, der von dieser Schreibmaschine stammt
+  ///
+  /// In de, this message translates to:
+  /// **'Was wurde hier getippt?'**
+  String get handgriff_schreibprobe_hier;
+
+  /// Man drückt Tasten, hat aber noch nichts zum Abtippen
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm erst einen Zettel.'**
+  String get handgriff_schreibprobe_erst;
+
+  /// Der gewählte Zettel hängt über der Schreibmaschine, jetzt wird getippt
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp drauflos oder streich über die Tasten.'**
+  String get handgriff_schreibprobe_tippen;
+
+  /// Alles ist abgetippt, jetzt Zettel und Blatt übereinanderlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig. Zieh den Zettel auf das Blatt.'**
+  String get handgriff_schreibprobe_legen;
+
+  /// Der Zettel wurde auf dieser Schreibmaschine getippt
+  ///
+  /// In de, this message translates to:
+  /// **'Strich für Strich gleich. Das kommt von hier.'**
+  String get handgriff_schreibprobe_gleich;
+
+  /// Der Zettel wurde auf einer anderen Schreibmaschine getippt
+  ///
+  /// In de, this message translates to:
+  /// **'Das hat eine andere Maschine getippt.'**
+  String get handgriff_schreibprobe_anders;
+
+  /// Der gesuchte Zettel ist gefunden, zum Beweis fehlt noch ein Vergleich
+  ///
+  /// In de, this message translates to:
+  /// **'Und zur Gegenprobe noch einen anderen Zettel.'**
+  String get handgriff_schreibprobe_gegenprobe;
+
+  /// Tipp: Ein Zettel leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm den Zettel, der leuchtet.'**
+  String get handgriff_schreibprobe_tipp;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

@@ -53,6 +53,9 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Getipptes auf einer alten Schreibmaschine nachtippen und vergleichen (`schreibprobe_spiel.dart`).
+  schreibprobe,
+
   /// Mit einem Schuh in der Hand einen Weg nachklopfen, bis er klingt wie der gehörte (`laufweg_spiel.dart`).
   laufweg,
 

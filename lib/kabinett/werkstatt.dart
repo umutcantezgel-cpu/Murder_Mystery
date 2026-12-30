@@ -143,6 +143,7 @@ class Werkstatt {
         'handyfoto' => _handyfoto(r, s, v),
         'hausordnung' => _hausordnung(r, s, v),
         'laufweg' => _laufweg(r, s, v),
+        'schreibprobe' => _schreibprobe(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -657,6 +658,60 @@ class Werkstatt {
       'anfang': _satz(r.pick(v['start']! as List), a),
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Drei bis sechs Zettel und eine Maschine mit ein bis drei Macken. Die anderen Maschinen haben fast dieselben.
+  Json _schreibprobe(Rng r, int s, Json v) {
+    final a = {'A': leute[r.pick(leute.keys.toList())]!.name}, n = const [3, 4, 4, 5, 6][s], m = const [1, 1, 2, 2, 3][s], fremd = s < 4 && r.nextInt(2) == 0;
+    final arten = ['fehlt', 'schief', if (s > 0) ...['hoch', 'doppelt'], if (s > 1) ...['voll', 'blass', 'tief']];
+    late List<String> texte, geht;
+    do {
+      texte = [for (final t in ([...v['texte']! as List]..shuffleMit(r)).take(n)) _t(t as List)];
+      // Nur Buchstaben, die auf jedem Zettel vorkommen. Punkte und dünne Striche sieht man schlecht.
+      geht = [for (final z in 'aeonrstdhu'.split('')) if (texte.every((t) => t.contains(z))) z]..shuffleMit(r);
+    } while (geht.length < m + 1);
+    String macke(String z, [String? nicht]) => r.pick([for (final x in arten) if (x != nicht && (x != 'voll' || 'aeod'.contains(z))) x]);
+    final maschine = {for (final z in geht.take(m)) z: macke(z)};
+    // Eine andere Maschine: Eine Macke ist anders, sitzt auf einem anderen Buchstaben oder ist gar nicht da.
+    Map<String, String> andere() {
+      final x = {...maschine}, z = r.pick(maschine.keys.toList());
+      switch (r.nextInt(s == 0 ? 2 : 3)) {
+        case 0:
+          x[z] = macke(z, maschine[z]);
+        case 1:
+          x.remove(z);
+          final neu = geht[m + r.nextInt(geht.length - m)];
+          x[neu] = macke(neu);
+        case _:
+          x.remove(z);
+      }
+      return x;
+    }
+
+    final eine = r.nextInt(n), schon = <String>{};
+    return {
+      'maschine': maschine,
+      'gesucht': fremd ? 'fremd' : 'hier',
+      'auftrag': _t(v[fremd ? 'fremd' : 'hier']! as List),
+      if (fremd) 'proben': 1,
+      'lack': r.pick(v['lack']! as List),
+      'zettel': [
+        for (final (i, t) in texte.indexed)
+          {
+            'text': t,
+            if ((i == eine) == fremd)
+              'macken': () {
+                var x = andere();
+                for (var k = 0; k < 20 && !schon.add('$x'); k++) {
+                  x = andere();
+                }
+                return x;
+              }(),
+          },
+      ],
+      'anfang': _satz(r.pick(v[fremd ? 'start_fremd' : 'start_hier']! as List), a),
+      'ende': _satz(r.pick(v['ende']! as List), a),
     };
   }
 
