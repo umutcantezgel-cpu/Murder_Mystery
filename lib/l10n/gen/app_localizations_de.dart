@@ -27473,4 +27473,121 @@ class LDe extends L {
 
   @override
   String get ankunft_n9_niesen => 'Niesen';
+
+  @override
+  String get handgriff_fleckenprobe_auftrag =>
+      'Mach denselben Fleck noch einmal.';
+
+  @override
+  String get handgriff_fleckenprobe_probe => 'DEINE PROBE';
+
+  @override
+  String get handgriff_fleckenprobe_hilfe => 'Nimm dir etwas aus dem Regal.';
+
+  @override
+  String get handgriff_fleckenprobe_wie =>
+      'Tippen tropft. Wischen reibt ein. Festhalten drückt auf.';
+
+  @override
+  String get handgriff_fleckenprobe_mehr => 'Noch zu wenig. Da geht mehr.';
+
+  @override
+  String get handgriff_fleckenprobe_stoff =>
+      'Die Art stimmt. Das Zeug ist falsch.';
+
+  @override
+  String get handgriff_fleckenprobe_art =>
+      'Das Zeug stimmt. Aber so kam es nicht dahin.';
+
+  @override
+  String get handgriff_fleckenprobe_beides =>
+      'Nein. Falsches Zeug, falsche Art.';
+
+  @override
+  String get handgriff_fleckenprobe_noch =>
+      'So weit richtig. Aber da ist noch etwas.';
+
+  @override
+  String get handgriff_fleckenprobe_passt => 'Genau so sieht er aus.';
+
+  @override
+  String get handgriff_fleckenprobe_getropft => 'getropft';
+
+  @override
+  String get handgriff_fleckenprobe_gerieben => 'eingerieben';
+
+  @override
+  String get handgriff_fleckenprobe_gedrueckt => 'aufgedrückt';
+
+  @override
+  String get handgriff_papagei_auftrag =>
+      'Fang seine Wörter. Wen macht er nach?';
+
+  @override
+  String get handgriff_papagei_zucker =>
+      'Er schielt nach dem Zucker. Halte ihm ein Stück hin.';
+
+  @override
+  String get handgriff_papagei_mehr =>
+      'Er hat noch mehr auf Lager. Noch ein Stück Zucker?';
+
+  @override
+  String get handgriff_papagei_fangen =>
+      'Gleiche Federn, gleiche Stimme. Fang ihren Satz der Reihe nach.';
+
+  @override
+  String get handgriff_papagei_dinge =>
+      'Wer redet so? Nimm die Federn von der Schnur.';
+
+  @override
+  String get handgriff_papagei_wohin =>
+      'Und jetzt zu dem Ding, das zu dieser Stimme gehört.';
+
+  @override
+  String get handgriff_papagei_frueh =>
+      'Dieselbe Stimme. Aber da fehlt noch ein Wort davor.';
+
+  @override
+  String get handgriff_papagei_eigen => 'Das war er selbst. Das zählt nicht.';
+
+  @override
+  String get handgriff_papagei_falsch =>
+      'Er schüttelt den Kopf. So redet da niemand.';
+
+  @override
+  String get handgriff_papagei_richtig => 'Er nickt. Das ist die Stimme.';
+
+  @override
+  String get handgriff_gegenton_auftrag =>
+      'Schieb die Spuren übereinander, bis sie sich auslöschen.';
+
+  @override
+  String get handgriff_gegenton_oben => 'WAS DU GEHÖRT HAST';
+
+  @override
+  String get handgriff_gegenton_unten => 'WAS AUS DER BOX KAM';
+
+  @override
+  String get handgriff_gegenton_uebrig => 'WAS ÜBRIG BLEIBT';
+
+  @override
+  String get handgriff_gegenton_echt => 'WIRKLICH PASSIERT';
+
+  @override
+  String get handgriff_gegenton_hilfe =>
+      'Schieb die blaue Spur, bis sie zur goldenen passt.';
+
+  @override
+  String get handgriff_gegenton_laut =>
+      'Der Ort stimmt. Jetzt noch die Lautstärke.';
+
+  @override
+  String get handgriff_gegenton_sitzt =>
+      'Alles andere ist weg. Tipp an, was übrig bleibt.';
+
+  @override
+  String get handgriff_gegenton_erst => 'Da geht noch zu viel durcheinander.';
+
+  @override
+  String get handgriff_gegenton_band => 'Das war nicht echt. Es ist schon weg.';
 }

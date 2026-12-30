@@ -27396,4 +27396,121 @@ class LEn extends L {
 
   @override
   String get ankunft_n9_niesen => 'Sneeze';
+
+  @override
+  String get handgriff_fleckenprobe_auftrag =>
+      'Make the very same stain again.';
+
+  @override
+  String get handgriff_fleckenprobe_probe => 'YOUR SAMPLE';
+
+  @override
+  String get handgriff_fleckenprobe_hilfe => 'Take something from the shelf.';
+
+  @override
+  String get handgriff_fleckenprobe_wie =>
+      'Tap to drip. Swipe to rub in. Hold to press.';
+
+  @override
+  String get handgriff_fleckenprobe_mehr => 'Not enough yet. Keep going.';
+
+  @override
+  String get handgriff_fleckenprobe_stoff => 'Right method. Wrong stuff.';
+
+  @override
+  String get handgriff_fleckenprobe_art =>
+      'Right stuff. But that’s not how it got there.';
+
+  @override
+  String get handgriff_fleckenprobe_beides => 'No. Wrong stuff, wrong method.';
+
+  @override
+  String get handgriff_fleckenprobe_noch =>
+      'Right so far. But there’s something else.';
+
+  @override
+  String get handgriff_fleckenprobe_passt =>
+      'That’s exactly what it looks like.';
+
+  @override
+  String get handgriff_fleckenprobe_getropft => 'dripped';
+
+  @override
+  String get handgriff_fleckenprobe_gerieben => 'rubbed in';
+
+  @override
+  String get handgriff_fleckenprobe_gedrueckt => 'pressed on';
+
+  @override
+  String get handgriff_papagei_auftrag =>
+      'Catch his words. Who is he imitating?';
+
+  @override
+  String get handgriff_papagei_zucker =>
+      'He’s eyeing the sugar. Hold out a lump.';
+
+  @override
+  String get handgriff_papagei_mehr =>
+      'He’s got more in store. Another lump of sugar?';
+
+  @override
+  String get handgriff_papagei_fangen =>
+      'Same feathers, same voice. Catch each sentence word by word.';
+
+  @override
+  String get handgriff_papagei_dinge =>
+      'Who talks like that? Take the feathers off the line.';
+
+  @override
+  String get handgriff_papagei_wohin =>
+      'Now take them to the thing that goes with this voice.';
+
+  @override
+  String get handgriff_papagei_frueh =>
+      'Same voice. But there’s a word missing before that.';
+
+  @override
+  String get handgriff_papagei_eigen =>
+      'That was the parrot himself. It doesn’t count.';
+
+  @override
+  String get handgriff_papagei_falsch =>
+      'He shakes his head. Nobody there talks like that.';
+
+  @override
+  String get handgriff_papagei_richtig => 'He nods. That’s the voice.';
+
+  @override
+  String get handgriff_gegenton_auftrag =>
+      'Slide the tracks together until they cancel out.';
+
+  @override
+  String get handgriff_gegenton_oben => 'WHAT YOU HEARD';
+
+  @override
+  String get handgriff_gegenton_unten => 'WHAT CAME FROM THE SPEAKER';
+
+  @override
+  String get handgriff_gegenton_uebrig => 'WHAT IS LEFT';
+
+  @override
+  String get handgriff_gegenton_echt => 'REALLY HAPPENED';
+
+  @override
+  String get handgriff_gegenton_hilfe =>
+      'Slide the blue track until it matches the golden one.';
+
+  @override
+  String get handgriff_gegenton_laut =>
+      'The position is right. Now for the volume.';
+
+  @override
+  String get handgriff_gegenton_sitzt =>
+      'Everything else is gone. Tap what is left.';
+
+  @override
+  String get handgriff_gegenton_erst => 'It’s still too much of a muddle.';
+
+  @override
+  String get handgriff_gegenton_band => 'That wasn’t real. It’s already gone.';
 }

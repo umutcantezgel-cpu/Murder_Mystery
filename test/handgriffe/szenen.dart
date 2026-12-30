@@ -1308,6 +1308,54 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const papageiSzene = <String, Object?>{
+  'handgriff': 'papagei',
+  'id': 'papagei',
+  'titel': 'Fünf Stimmen in einem Vogel',
+  'stimmen': [
+    {'id': 'tams', 'satz': '„Erst essen, dann fragen.“', 'ding': 'fischtuete', 'name': 'Frau Tams aus der Fischbude', 'text': 'Noch warm', 'gut': 'Genau so hat sie dich begrüßt'},
+    {'id': 'ohlsen', 'satz': '„Mir hat keiner was gesagt.“', 'ding': 'buch', 'name': 'Frau Ohlsen mit dem Buch'},
+    {'id': 'hein', 'satz': '„Ja, ja, und noch mal ja.“', 'ding': 'pantoffelspur', 'name': 'Einer, den dir keiner genannt hat'},
+  ],
+  'runden': [
+    {'stimmen': ['tams', 'ohlsen'], 'eigen': 'Zucker!'},
+    {'stimmen': ['hein'], 'eigen': 'Kuckuck! Zucker!'},
+  ],
+};
+
+const fleckenprobeSzene = <String, Object?>{
+  'handgriff': 'fleckenprobe',
+  'id': 'fleckenprobe',
+  'titel': 'Rot und braun',
+  'zeug': [
+    {'id': 'dose', 'name': 'Wojteks Dose', 'bild': 'dose', 'farbe': '#6B3F20', 'sorte': 'creme', 'text': 'Braun, weich, riecht nach Terpentin'},
+    {'id': 'kerze', 'name': 'Rote Kerze', 'bild': 'kerze', 'farbe': '#B23A2E', 'sorte': 'wachs', 'text': 'Rot, hart, riecht nach Honig'},
+  ],
+  'flecken': [
+    {'id': 'handschuh', 'name': 'Handschuh', 'grund': 'handschuh', 'teile': ['dose:gerieben'], 'text': 'Eingerieben, tief in den Fasern'},
+    {'id': 'boden', 'name': 'Fußboden', 'grund': 'holz', 'teile': ['kerze:getropft'], 'text': 'Getropft, in runden Perlen'},
+    {'id': 'deckchen', 'name': 'Tischdecke', 'grund': 'kariert', 'teile': ['kerze:gedrueckt', 'dose:getropft'], 'text': 'Beides'},
+  ],
+};
+
+const gegentonSzene = <String, Object?>{
+  'handgriff': 'gegenton',
+  'id': 'gegenton',
+  'titel': 'Echt oder aus der Box?',
+  'versatz': 31,
+  'laut': 0.8,
+  'lautstart': 1.45,
+  'laute': [
+    {'id': 'wind', 'kurz': 'Wind', 'text': 'Der Wind kam aus der Box.', 'form': 'wind', 'um': 6, 'lang': 92, 'stark': 0.2, 'band': true},
+    {'id': 'knall', 'kurz': 'Knall', 'text': 'Der Knall, und alles ist dunkel', 'form': 'knall', 'um': 18, 'lang': 9, 'stark': 0.95, 'klang': 'knall'},
+    {'id': 'klimpern', 'kurz': 'Klimpern', 'text': 'Ein Klimpern', 'form': 'klimpern', 'um': 30, 'lang': 9, 'stark': 0.6, 'klang': 'szene_klimpern'},
+    {'id': 'ruf', 'kurz': 'Ruf', 'text': 'Eine tiefe Stimme ruft', 'form': 'ruf', 'um': 41, 'lang': 9, 'stark': 0.75, 'wer': 'burgwart', 'ruf': 'Hab ich dich!'},
+    {'id': 'ketten', 'kurz': 'Ketten', 'text': 'Aus der Box, nach anderthalb Minuten', 'form': 'rasseln', 'um': 56, 'lang': 20, 'stark': 0.8, 'klang': 'kette', 'band': true},
+    {'id': 'tuer', 'kurz': 'Tür', 'text': 'Und unter den Ketten quietscht noch einmal die Tür.', 'form': 'quietschen', 'um': 63, 'lang': 10, 'stark': 0.45, 'klang': 'tuer_quietsch'},
+    {'id': 'schrei', 'kurz': 'Schrei', 'text': 'Aus der Box, nach drei Minuten', 'form': 'schrei', 'um': 83, 'lang': 13, 'stark': 0.95, 'klang': 'szene_schrei', 'band': true},
+  ],
+};
+
 const planrolleSzene = <String, Object?>{
   'handgriff': 'planrolle',
   'id': 'planrolle',

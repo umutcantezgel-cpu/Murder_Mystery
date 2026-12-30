@@ -18038,5 +18038,137 @@
   "ankunft_n9_balkon": "Zum Balkon hinaufsehen",
   "ankunft_n9_fuehlen": "Nachfühlen",
   "ankunft_n9_zaehlen": "Schritte zählen",
-  "ankunft_n9_niesen": "Niesen"
+  "ankunft_n9_niesen": "Niesen",
+  "handgriff_fleckenprobe_auftrag": "Mach denselben Fleck noch einmal.",
+  "@handgriff_fleckenprobe_auftrag": {
+    "description": "Auftrag: einen gefundenen Fleck mit dem richtigen Zeug und auf die richtige Art nachmachen"
+  },
+  "handgriff_fleckenprobe_probe": "DEINE PROBE",
+  "@handgriff_fleckenprobe_probe": {
+    "description": "Schildchen auf dem eigenen Stück Stoff"
+  },
+  "handgriff_fleckenprobe_hilfe": "Nimm dir etwas aus dem Regal.",
+  "@handgriff_fleckenprobe_hilfe": {
+    "description": "Erste Hilfe: eines der Dinge antippen, mit denen man Flecken macht"
+  },
+  "handgriff_fleckenprobe_wie": "Tippen tropft. Wischen reibt ein. Festhalten drückt auf.",
+  "@handgriff_fleckenprobe_wie": {
+    "description": "Die drei Arten, einen Fleck zu machen"
+  },
+  "handgriff_fleckenprobe_mehr": "Noch zu wenig. Da geht mehr.",
+  "@handgriff_fleckenprobe_mehr": {
+    "description": "Auf dem eigenen Stoff ist noch zu wenig, um etwas zu erkennen"
+  },
+  "handgriff_fleckenprobe_stoff": "Die Art stimmt. Das Zeug ist falsch.",
+  "@handgriff_fleckenprobe_stoff": {
+    "description": "Verglichen: richtig getropft oder gerieben, aber mit dem falschen Mittel"
+  },
+  "handgriff_fleckenprobe_art": "Das Zeug stimmt. Aber so kam es nicht dahin.",
+  "@handgriff_fleckenprobe_art": {
+    "description": "Verglichen: richtiges Mittel, aber auf die falsche Art"
+  },
+  "handgriff_fleckenprobe_beides": "Nein. Falsches Zeug, falsche Art.",
+  "@handgriff_fleckenprobe_beides": {
+    "description": "Verglichen: Mittel und Art sind falsch"
+  },
+  "handgriff_fleckenprobe_noch": "So weit richtig. Aber da ist noch etwas.",
+  "@handgriff_fleckenprobe_noch": {
+    "description": "Verglichen: Dieser Teil stimmt, der Fleck hat aber noch einen zweiten"
+  },
+  "handgriff_fleckenprobe_passt": "Genau so sieht er aus.",
+  "@handgriff_fleckenprobe_passt": {
+    "description": "Verglichen: Der eigene Fleck ist wie der gefundene"
+  },
+  "handgriff_fleckenprobe_getropft": "getropft",
+  "@handgriff_fleckenprobe_getropft": {
+    "description": "So kam es auf den Stoff, steht hinter dem Namen des Mittels"
+  },
+  "handgriff_fleckenprobe_gerieben": "eingerieben",
+  "@handgriff_fleckenprobe_gerieben": {
+    "description": "So kam es auf den Stoff, steht hinter dem Namen des Mittels"
+  },
+  "handgriff_fleckenprobe_gedrueckt": "aufgedrückt",
+  "@handgriff_fleckenprobe_gedrueckt": {
+    "description": "So kam es auf den Stoff, steht hinter dem Namen des Mittels"
+  },
+  "handgriff_papagei_auftrag": "Fang seine Wörter. Wen macht er nach?",
+  "@handgriff_papagei_auftrag": {
+    "description": "Auftrag: Ein Papagei redet mit mehreren Stimmen durcheinander"
+  },
+  "handgriff_papagei_zucker": "Er schielt nach dem Zucker. Halte ihm ein Stück hin.",
+  "@handgriff_papagei_zucker": {
+    "description": "Erste Hilfe: ein Stück Zucker aus der Schale zum Schnabel ziehen"
+  },
+  "handgriff_papagei_mehr": "Er hat noch mehr auf Lager. Noch ein Stück Zucker?",
+  "@handgriff_papagei_mehr": {
+    "description": "Vor jeder weiteren Runde: wieder Zucker geben"
+  },
+  "handgriff_papagei_fangen": "Gleiche Federn, gleiche Stimme. Fang ihren Satz der Reihe nach.",
+  "@handgriff_papagei_fangen": {
+    "description": "Während er redet: Wortfedern derselben Farbe und desselben Musters in der richtigen Reihenfolge antippen"
+  },
+  "handgriff_papagei_dinge": "Wer redet so? Nimm die Federn von der Schnur.",
+  "@handgriff_papagei_dinge": {
+    "description": "Der Satz ist fertig: jetzt die Federn dem richtigen Ding zuordnen"
+  },
+  "handgriff_papagei_wohin": "Und jetzt zu dem Ding, das zu dieser Stimme gehört.",
+  "@handgriff_papagei_wohin": {
+    "description": "Die Federn einer Stimme sind in der Hand"
+  },
+  "handgriff_papagei_frueh": "Dieselbe Stimme. Aber da fehlt noch ein Wort davor.",
+  "@handgriff_papagei_frueh": {
+    "description": "Die Feder gehört zum Satz, ist aber noch nicht an der Reihe"
+  },
+  "handgriff_papagei_eigen": "Das war er selbst. Das zählt nicht.",
+  "@handgriff_papagei_eigen": {
+    "description": "Ein Wort, das der Papagei von sich aus sagt, etwa Zucker"
+  },
+  "handgriff_papagei_falsch": "Er schüttelt den Kopf. So redet da niemand.",
+  "@handgriff_papagei_falsch": {
+    "description": "Die Stimme gehört nicht zu diesem Ding"
+  },
+  "handgriff_papagei_richtig": "Er nickt. Das ist die Stimme.",
+  "@handgriff_papagei_richtig": {
+    "description": "Die Stimme gehört zu diesem Ding"
+  },
+  "handgriff_gegenton_auftrag": "Schieb die Spuren übereinander, bis sie sich auslöschen.",
+  "@handgriff_gegenton_auftrag": {
+    "description": "Auftrag: eine Tonspur unter die Erinnerung schieben, gleiche Geräusche heben sich auf"
+  },
+  "handgriff_gegenton_oben": "WAS DU GEHÖRT HAST",
+  "@handgriff_gegenton_oben": {
+    "description": "Beschriftung der oberen Tonspur"
+  },
+  "handgriff_gegenton_unten": "WAS AUS DER BOX KAM",
+  "@handgriff_gegenton_unten": {
+    "description": "Beschriftung der unteren Tonspur, die man verschiebt, und Überschrift der Liste am Ende"
+  },
+  "handgriff_gegenton_uebrig": "WAS ÜBRIG BLEIBT",
+  "@handgriff_gegenton_uebrig": {
+    "description": "Beschriftung der dritten Linie: Erinnerung minus Tonspur"
+  },
+  "handgriff_gegenton_echt": "WIRKLICH PASSIERT",
+  "@handgriff_gegenton_echt": {
+    "description": "Überschrift der Liste am Ende: Geräusche, die nicht vom Band kamen"
+  },
+  "handgriff_gegenton_hilfe": "Schieb die blaue Spur, bis sie zur goldenen passt.",
+  "@handgriff_gegenton_hilfe": {
+    "description": "Erste Hilfe beim Übereinanderschieben"
+  },
+  "handgriff_gegenton_laut": "Der Ort stimmt. Jetzt noch die Lautstärke.",
+  "@handgriff_gegenton_laut": {
+    "description": "Die Spur liegt richtig, nun fehlt noch der Lautstärkeregler"
+  },
+  "handgriff_gegenton_sitzt": "Alles andere ist weg. Tipp an, was übrig bleibt.",
+  "@handgriff_gegenton_sitzt": {
+    "description": "Beide Spuren heben sich auf, nun die übrigen Geräusche antippen"
+  },
+  "handgriff_gegenton_erst": "Da geht noch zu viel durcheinander.",
+  "@handgriff_gegenton_erst": {
+    "description": "Auf die dritte Linie getippt, bevor die Spuren übereinanderliegen"
+  },
+  "handgriff_gegenton_band": "Das war nicht echt. Es ist schon weg.",
+  "@handgriff_gegenton_band": {
+    "description": "Etwas angetippt, das sich ausgelöscht hat"
+  }
 }

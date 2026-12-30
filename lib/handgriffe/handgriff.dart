@@ -86,6 +86,15 @@ enum HandgriffArt {
   /// Zusammengerollte Pläne: aufziehen, die Ecken beschweren, ansehen, in die richtige Röhre stecken (`planrolle_spiel.dart`).
   planrolle,
 
+  /// Zwei Tonspuren übereinanderschieben, bis sich auslöscht, was in beiden steckt (`gegenton_spiel.dart`).
+  gegenton,
+
+  /// Ein Papagei macht mehrere Leute durcheinander nach: Wörter fangen, Stimmen erkennen (`papagei_spiel.dart`).
+  papagei,
+
+  /// Einen gefundenen Fleck selbst noch einmal machen: tropfen, reiben, aufdrücken (`fleckenprobe_spiel.dart`).
+  fleckenprobe,
+
   /// Jemandem Zeichen mit den eigenen Händen nachmachen und dann selbst ohne Ton etwas sagen (`zeichensprache_spiel.dart`).
   zeichensprache,
 

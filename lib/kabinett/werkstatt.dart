@@ -158,6 +158,9 @@ class Werkstatt {
         'radiobau' => _radiobau(r, s, v),
         'tastenplan' => _tastenplan(r, s, v),
         'entlasten' => _entlasten(r, s, v),
+        'fleckenprobe' => _fleckenprobe(r, s, v),
+        'papagei' => _papagei(r, s, v),
+        'gegenton' => _gegenton(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
         'verteilen' => _verteilen(r, s, v),
@@ -779,6 +782,100 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Ein Papagei mit vielen Stimmen. Später reden drei durcheinander, und ganz am Ende haben alle Federn dieselbe Farbe, nur nicht dasselbe Muster.
+  Json _papagei(Rng r, int s, Json v) {
+    final runden = const [[1, 2], [2, 2], [2, 3], [3, 3], [3, 3]][s], leute = ([...(v['leute']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(runden.fold(0, (a, n) => a + n)).toList();
+    final eigen = [...(v['eigen']! as List)]..shuffleMit(r), gut = [...(v['gut']! as List)]..shuffleMit(r);
+    var i = 0, e = 0;
+    final teile = <Json>[], stimmen = <Json>[];
+    for (final (nr, n) in runden.indexed) {
+      final ids = <String>[];
+      for (var k = 0; k < n; k++) {
+        final p = leute[i], saetze = (p[4]! as List);
+        // Reden drei zugleich, sagt jeder nur etwas Kurzes, sonst passt es nicht auf die Theke.
+        final kurz = [for (final t in saetze) if (_t(t).split(' ').length <= 4) t], satz = _t(r.pick(n > 2 ? kurz : saetze));
+        ids.add(p[0]! as String);
+        stimmen.add({'id': p[0], 'name': _t(p[1]), 'ding': p[2], 'text': _t(p[3]), 'satz': sprache == 'de' ? '„$satz“' : '“$satz”', 'gut': _t(gut[i % gut.length]), if (s == 4) 'farbe': '#C9B4E8'});
+        i++;
+      }
+      final wie = const [[0, 1], [0, 2], [2, 2], [2, 2], [3, 3]][s][nr];
+      teile.add({'stimmen': ids, if (wie > 0) 'eigen': [for (var k = 0; k < wie; k++) _t(eigen[e++ % eigen.length])].join(' ')});
+    }
+    return {'anfang': _t(r.pick(v['anfang']! as List)), 'falsch': _t(r.pick(v['falsch']! as List)), 'stimmen': stimmen, 'runden': teile};
+  }
+
+  /// Flecken zum Nachmachen. Später steht mehr im Regal, manches sieht sich ähnlich, und auf einem Stück ist zweierlei.
+  Json _fleckenprobe(Rng r, int s, Json v) {
+    final alle = {for (final z in (v['zeug']! as List).cast<List<Object?>>()) z[0]! as String: z}, n = const [2, 2, 3, 3, 3][s], viel = const [2, 3, 4, 5, 6][s];
+    final regal = <String>[if (s > 1) ...(r.pick(v['aehnlich']! as List) as List).cast<String>().take(s == 2 ? 2 : 3)];
+    regal.addAll(([...alle.keys]..shuffleMit(r)).where((z) => !regal.contains(z)).toList().take(viel - regal.length));
+    final arten = ['getropft', 'gerieben', 'gedrueckt'], flecken = <Json>[], gab = <String>{};
+    final orte = [...(v['fund']! as List).cast<List<Object?>>()]..shuffleMit(r);
+    // Nur, was man dort auch sieht. Auf Papier und Leinen geht alles, darum findet sich immer genug.
+    for (final o in orte) {
+      if (flecken.length == n) break;
+      final nicht = (o[3]! as List).cast<String>(), paare = [for (final z in regal) if (!nicht.contains(z)) for (final a in arten) if (!gab.contains('$z:$a')) (z, a)]..shuffleMit(r);
+      if (paare.isEmpty) continue;
+      final (z, a) = paare.first;
+      final zwei = s > 2 && flecken.length < s - 2 ? paare.where((p) => p.$1 != z && p.$2 != a).firstOrNull : null;
+      gab.add('$z:$a');
+      if (zwei != null) gab.add('${zwei.$1}:${zwei.$2}');
+      flecken.add({
+        'id': o[0],
+        'name': _t(o[1]),
+        'grund': o[2],
+        // Gewischtes liegt immer unten, sonst wäre das andere verschmiert.
+        'teile': [if (zwei != null && zwei.$2 == 'gerieben') '${zwei.$1}:gerieben', '$z:$a', if (zwei != null && zwei.$2 != 'gerieben') '${zwei.$1}:${zwei.$2}'],
+        'text': _t(r.pick(v[zwei == null ? a : 'beides']! as List)),
+      });
+    }
+    return {
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'zeug': [
+        for (final z in [...regal]..shuffleMit(r)) {'id': z, 'name': _t(alle[z]![1]), 'bild': alle[z]![2], 'farbe': '#${alle[z]![3]}', 'sorte': alle[z]![4], 'text': _t(alle[z]![5])},
+      ],
+      'flecken': flecken,
+    };
+  }
+
+  /// Zwei Tonspuren. Später stimmt auch die Lautstärke nicht, unter einem Geräusch vom Gerät versteckt sich ein echtes, und eines gibt es zweimal, einmal so, einmal so.
+  Json _gegenton(Rng r, int s, Json v) {
+    final echt = const [2, 2, 3, 3, 4][s], band = const [1, 2, 2, 3, 3][s], alle = [...(v['laute']! as List).cast<List<Object?>>()]..shuffleMit(r), quelle = r.pick(v['quellen']! as List) as List, grund = r.pick(v['grund']! as List) as List;
+    final wahr = alle.take(echt).toList(), falsch = alle.skip(echt).take(band).toList();
+    if (s > 2) falsch[0] = wahr[0];
+    // Ein echtes liegt genau unter einem vom Gerät, alle anderen haben ihren Platz für sich.
+    final versteckt = s > 1 ? wahr.last : null, reihe = [for (final x in wahr) if (x != versteckt) (x, false), for (final x in falsch) (x, true)]..shuffleMit(r);
+    final decke = versteckt == null ? -1 : reihe.indexWhere((x) => x.$2 && x.$1 != versteckt), breit = 90 / reihe.length, laut = s == 0 ? 1.0 : 0.6 + 0.1 * r.nextInt(8);
+    Json ton(List<Object?> x, bool vomBand, double um, double lang, double stark, String id) => {
+      'id': id,
+      'kurz': _t(x[0]),
+      if (!vomBand) 'text': _t(x[4]),
+      'form': x[1],
+      'um': (um * 10).round() / 10,
+      'lang': (lang * 10).round() / 10,
+      'stark': (stark * 100).round() / 100,
+      'klang': x[3],
+      if (vomBand) 'band': true,
+    };
+    final laute = <Json>[
+      {'id': 'grund', 'kurz': _t(grund[0]), 'form': 'wind', 'um': 4, 'lang': 94, 'stark': 0.16 + 0.02 * s, 'klang': grund[1], 'band': true},
+    ];
+    for (final (i, (x, vomBand)) in reihe.indexed) {
+      final lang = math.min(i == decke ? 18.0 : 9.0 + r.nextInt(3), breit - 2.5), um = 5 + breit * i + (breit - 2.5 - lang) * r.nextDouble();
+      laute.add(ton(x, vomBand, um, lang, i == decke ? 0.85 : (x[2]! as num).toDouble(), '${vomBand ? 'b' : 'e'}$i'));
+      if (i == decke) laute.add(ton(versteckt!, false, um + lang * (0.2 + 0.15 * r.nextDouble()), lang * 0.55, 0.5, 'tief'));
+    }
+    return {
+      'anfang': _t(quelle[1]),
+      'unten': _t(quelle[0]),
+      'versatz': (r.nextInt(2) == 0 ? 1 : -1) * (16 + r.nextInt(8 + 5 * s)),
+      'magnet': const [2.4, 1.8, 1.5, 1.3, 1.1][s],
+      'laut': laut,
+      'lautstart': s == 0 ? laut : (laut > 0.95 ? laut - 0.4 - 0.1 * r.nextInt(2) : laut + 0.4 + 0.1 * r.nextInt(5)),
+      'laute': laute,
+    };
+  }
+
   /// Grundrisse. Später sehen sie einander ähnlich, das Papier wird eiliger, und nicht jede Röhre ist für einen Plan da.
   Json _planrolle(Rng r, int s, Json v) {
     final n = const [3, 4, 4, 5, 6][s], haus = {for (final h in (v['haeuser']! as List).cast<List<Object?>>()) h[0]! as String: h}, wahl = <String>[];

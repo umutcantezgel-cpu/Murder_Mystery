@@ -1091,6 +1091,41 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `papagei`: Stimmen aus einem Vogel
+
+Ein Papagei macht mehrere Leute durcheinander nach. Man zieht ihm ein Stück Zucker aus der Schale zum Schnabel, dann redet er: Jedes Wort ist eine Feder, jede Stimme hat ihre eigene Farbe, ihr eigenes Muster und ihre eigene Tonlage. Man fängt die Wörter in der richtigen Reihenfolge, in der Luft oder auf der Theke, sie hängen dann an der Schnur ihrer Stimme. Ist der Satz fertig, nimmt man seine Federn und steckt sie zu dem Ding, das dem Menschen gehört. Was der Vogel von sich aus sagt, kommt auf grauen Federn. Nichts läuft davon, liegen gebliebene Federn warten. Regeln: `papagei_spiel.dart`, Bild: `bild/papagei.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `stimmen` | zwei bis sechs: `id`, `satz` (mit Anführungszeichen, höchstens fünf Wörter), `ding` (ein Fundstück), `name` (Schild am Ding), `text` beim Antippen, `gut`, wenn beides beisammen ist, `farbe` (sonst von selbst) |
+| `runden` | wer zusammen redet: `stimmen` (eine bis drei Kennungen, bei dreien nur kurze Sätze) und `eigen`, Wörter mit Leerzeichen dazwischen. Zusammen höchstens fünfzehn Wörter |
+| `anfang`, `falsch` | was zuerst dasteht, und was kommt, wenn die Stimme nicht zum Ding gehört |
+
+## `fleckenprobe`: denselben Fleck noch einmal machen
+
+Oben liegt, worauf der Fleck ist, darunter eine frische Serviette. Man nimmt etwas aus dem Regal und kleckert selbst: Tippen tropft, Wischen reibt ein, Festhalten drückt auf. Liegt genug darauf und ist einen Augenblick Ruhe, fährt die Lupe vom Fund zur eigenen Probe. Stimmt nur das Zeug oder nur die Art, sagt das Spiel, was von beidem falsch ist, und es gibt eine frische Serviette. Ein Fleck kann auch aus zweien bestehen. Regeln: `fleckenprobe_spiel.dart`, Bild: `bild/fleckenprobe.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `zeug` | zwei bis sechs: `id`, `name`, `bild` (`kerze`, `dose`, `glas`, `flasche`, `tube`, `tasse`, `stift`, `riegel`), `farbe` (`#B23A2E`), `sorte` (`wachs`, `creme`, `saft`, `klebrig`, so sieht der Fleck aus), `text` beim ersten Nehmen |
+| `flecken` | einer bis vier: `id`, `name`, `grund` (`leinen`, `leder`, `holz`, `papier`, `wolle`, `kariert`, `handschuh`), `teile` (`kerze:getropft`, auch `gerieben` und `gedrueckt`), `text`, wenn er geklärt ist |
+| `anfang` | was zuerst dasteht |
+
+## `gegenton`
+
+Zwei Tonspuren desselben Abends stehen einander an einer Linie gegenüber: oben, was man gehört hat, unten, was vom Band kam. Die untere lässt sich verschieben (ziehen oder mit den Pfeilen) und lauter oder leiser stellen. Liegt sie richtig, löscht sich aus, was in beiden steckt, und auf der dritten Linie bleibt stehen, was wirklich passiert ist. Das tippt man an. Der runde Knopf spielt ab, was gerade noch übrig ist.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `laute` | Liste: `id`, `kurz` (Schildchen, höchstens 13 Zeichen), `text` (beim Antippen), `form`, `um` und `lang` (Hundertstel des Streifens), `stark` (0 bis 1), `klang`, `band: true`, wenn es vom Gerät kam, `ruf` und `wer`, wenn jemand ruft |
+| `versatz` | wie weit die untere Spur am Anfang daneben liegt, in Hundertsteln |
+| `laut`, `lautstart` | wie laut sie sein muss und wie laut sie am Anfang ist (0.3 bis 1.8). Beide gleich: Der Regler wird nicht gebraucht |
+| `magnet` | ab wann sie einrastet (1.4), nie unter 1, sonst springen die Pfeile darüber |
+| `oben`, `unten` | andere Beschriftungen, zum Beispiel `WAS IM RADIO LIEF` |
+| `anfang` | was zuerst dasteht |
+
+Formen stehen in `tonhuellen` in `gegenton_spiel.dart`: `wind`, `knall`, `klimpern`, `ruf`, `bellen`, `dumpf`, `rasseln`, `quietschen`, `schrei`, `glocke`, `klatschen`. Schön ist ein echtes Geräusch, das genau unter einem vom Band liegt: Man sieht es erst, wenn das andere weg ist.
+
 ## `klappbuch`: Gesicht, Kostüm und Beine
 
 Ein Buch mit Spirale, jede Seite ist in drei Streifen geschnitten: oben ein ausgeschnittenes Foto, in der Mitte ein Kostüm, unten die Beine und was jemand tut, beides mit Filzstift gemalt.
