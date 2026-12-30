@@ -8,6 +8,7 @@ import 'abdruck.dart';
 import 'anschrauben.dart';
 import 'augen.dart';
 import 'aufschneiden.dart';
+import 'ausprobieren.dart';
 import 'befragen.dart';
 import 'beistand.dart';
 import 'bilderreihe.dart';
@@ -129,6 +130,7 @@ import 'stoppuhr.dart';
 import 'tastenplan.dart';
 import 'tischdecken.dart';
 import 'tischrunde.dart';
+import 'treppenhaus.dart';
 import 'verteilen.dart';
 import 'zweimonde.dart';
 import 'zwilling.dart';
@@ -278,6 +280,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.tastenplan => Tastenplan(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.entlasten => Entlasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.fleckenprobe => Fleckenprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.ausprobieren => Ausprobieren(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.treppenhaus => Treppenhaus(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.regiebuch => Regiebuch(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischrunde => Tischrunde(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.anschrauben => Anschrauben(szene: szene, onFertig: onFertig, onZurueck: zurueck),

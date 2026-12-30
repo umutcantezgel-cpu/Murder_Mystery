@@ -101,6 +101,12 @@ enum HandgriffArt {
   /// Zeichen am Rand eines Souffleurbuchs: ausprobieren, was sie auf der Bühne bewirken (`regiebuch_spiel.dart`).
   regiebuch,
 
+  /// Von Tür zu Tür: lauschen, durch den Briefschlitz schauen, jedem das Seine bringen (`treppenhaus_spiel.dart`).
+  treppenhaus,
+
+  /// Alte Dinge ohne Namen: ausprobieren, wofür sie gut sind, und sie dann benutzen (`ausprobieren_spiel.dart`).
+  ausprobieren,
+
   /// Einen gefundenen Fleck selbst noch einmal machen: tropfen, reiben, aufdrücken (`fleckenprobe_spiel.dart`).
   fleckenprobe,
 

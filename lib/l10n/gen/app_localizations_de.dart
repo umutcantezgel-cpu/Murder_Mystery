@@ -27249,6 +27249,60 @@ class LDe extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'aufgedrückt';
 
   @override
+  String get handgriff_ausprobieren_auftrag =>
+      'Finde heraus, wofür die alten Dinge gut sind.';
+
+  @override
+  String get handgriff_ausprobieren_anfang =>
+      'Was könnte helfen? Zieh etwas davon ins Bild.';
+
+  @override
+  String get handgriff_ausprobieren_hoch => 'Das passt. Jetzt zieh nach oben.';
+
+  @override
+  String get handgriff_ausprobieren_runter =>
+      'Das passt. Jetzt schieb es nach unten hinein.';
+
+  @override
+  String get handgriff_ausprobieren_tippen => 'Das passt. Ein Schnipp genügt.';
+
+  @override
+  String get handgriff_ausprobieren_halten =>
+      'Das passt. Jetzt halt es fest gedrückt.';
+
+  @override
+  String get handgriff_ausprobieren_reiben =>
+      'Das passt. Jetzt hin und her, bis es gut ist.';
+
+  @override
+  String get handgriff_ausprobieren_falsch =>
+      'Schön ausgedacht. Dafür war es nur nie gemacht.';
+
+  @override
+  String handgriff_ausprobieren_gut(String ding) {
+    return 'Das ist es also: $ding.';
+  }
+
+  @override
+  String get handgriff_treppenhaus_auftrag => 'Bring jedem, was ihm gehört.';
+
+  @override
+  String get handgriff_treppenhaus_anfang =>
+      'Halt das Ohr an eine Tür. Oder schau unten durch den Briefschlitz.';
+
+  @override
+  String get handgriff_treppenhaus_weiter =>
+      'Zieh das Nächste zu der Tür, hinter der jemand darauf wartet.';
+
+  @override
+  String get handgriff_treppenhaus_gut =>
+      'Eine Hand nimmt es. Drinnen freut sich jemand.';
+
+  @override
+  String get handgriff_treppenhaus_falsch =>
+      'Die Tür geht auf. Die Tür geht zu. Das war es nicht.';
+
+  @override
   String get handgriff_regiebuch_auftrag =>
       'Finde heraus, was die Zeichen am Rand bedeuten.';
 

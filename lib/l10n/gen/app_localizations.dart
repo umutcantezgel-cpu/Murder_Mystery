@@ -43616,6 +43616,90 @@ abstract class L {
   /// **'aufgedrückt'**
   String get handgriff_fleckenprobe_gedrueckt;
 
+  /// Auftrag: alte Gegenstände ausprobieren, bis klar ist, wozu sie dienen
+  ///
+  /// In de, this message translates to:
+  /// **'Finde heraus, wofür die alten Dinge gut sind.'**
+  String get handgriff_ausprobieren_auftrag;
+
+  /// Erste Hilfe: ein Ding vom Brett in das große Bild ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Was könnte helfen? Zieh etwas davon ins Bild.'**
+  String get handgriff_ausprobieren_anfang;
+
+  /// Das Ding liegt richtig, jetzt mit einer Bewegung nach oben benutzen
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt. Jetzt zieh nach oben.'**
+  String get handgriff_ausprobieren_hoch;
+
+  /// Das Ding liegt richtig, jetzt nach unten schieben
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt. Jetzt schieb es nach unten hinein.'**
+  String get handgriff_ausprobieren_runter;
+
+  /// Die Schere liegt richtig, einmal antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt. Ein Schnipp genügt.'**
+  String get handgriff_ausprobieren_tippen;
+
+  /// Das Ding liegt richtig, gedrückt halten
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt. Jetzt halt es fest gedrückt.'**
+  String get handgriff_ausprobieren_halten;
+
+  /// Der Rückenkratzer liegt richtig, hin und her reiben
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt. Jetzt hin und her, bis es gut ist.'**
+  String get handgriff_ausprobieren_reiben;
+
+  /// Falsches Ding ausprobiert
+  ///
+  /// In de, this message translates to:
+  /// **'Schön ausgedacht. Dafür war es nur nie gemacht.'**
+  String get handgriff_ausprobieren_falsch;
+
+  /// Das richtige Ding wurde benutzt und bekommt seinen Namen
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist es also: {ding}.'**
+  String handgriff_ausprobieren_gut(String ding);
+
+  /// Auftrag: verlorene Sachen im Treppenhaus den richtigen Türen zuordnen
+  ///
+  /// In de, this message translates to:
+  /// **'Bring jedem, was ihm gehört.'**
+  String get handgriff_treppenhaus_auftrag;
+
+  /// Erste Hilfe: oben an der Tür lauschen, unten durch den Schlitz schauen
+  ///
+  /// In de, this message translates to:
+  /// **'Halt das Ohr an eine Tür. Oder schau unten durch den Briefschlitz.'**
+  String get handgriff_treppenhaus_anfang;
+
+  /// Das nächste Ding ist dran
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Nächste zu der Tür, hinter der jemand darauf wartet.'**
+  String get handgriff_treppenhaus_weiter;
+
+  /// Das Ding gehört hierher
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Hand nimmt es. Drinnen freut sich jemand.'**
+  String get handgriff_treppenhaus_gut;
+
+  /// Das Ding gehört nicht hierher
+  ///
+  /// In de, this message translates to:
+  /// **'Die Tür geht auf. Die Tür geht zu. Das war es nicht.'**
+  String get handgriff_treppenhaus_falsch;
+
   /// Auftrag: Zeichen in einem Souffleurbuch durch Ausprobieren verstehen
   ///
   /// In de, this message translates to:

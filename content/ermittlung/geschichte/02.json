@@ -1679,11 +1679,9 @@
   },
   {
    "id": "r_nachbarn",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Vier Hälften aus eurer Straße",
-   "text": [
-    "Kein Name steht darauf. Aber jeder Mensch hinterlässt auf seinem Papier mehr als Buchstaben. Wer hat was bekommen oder geschrieben?"
-   ],
+   "text": [],
    "hilfen": [
     "Wer in diesem Haus schreibt mit dem Lineal? Am Montag hing ein Zettel davon im Treppenhaus.",
     "Klavier spielt man mit beiden Händen. Und Rezepte schreibt eine Ärztin.",
@@ -1695,18 +1693,100 @@
    "gibt": [
     "f_petersen_zwei"
    ],
-   "links": [
-    "Mit Lineal geschrieben: „… sonst mache ich es eben selbst.“",
-    "Himmelblaue Tinte: „… Donnerstags gibt es Kuchen.“",
-    "Notenpapier: „… aber beim nächsten Mal bitte mit beiden Händen.“",
-    "Rezeptblock: „… und das ist auch schon das Schlimmste daran.“"
-   ],
-   "rechts": [
-    "Herr Kubin, Hausmeister",
-    "Marlies Engel, Leiterin der Detektei",
-    "Frau Sommerfeld, Klavierlehrerin",
-    "Frau Doktor Yilmaz, Ärztin"
-   ]
+   "szene": {
+    "titel": "Vier Hälften aus eurer Straße",
+    "auftrag": "Kein Name steht darauf. Hinter welche Tür gehört welches Blatt?",
+    "handgriff": "treppenhaus",
+    "tueren": [
+     {
+      "id": "yilmaz",
+      "farbe": "4e6f73",
+      "kopf": "zopf",
+      "klang": "probe_husten,_,_,stempel,_,_",
+      "drin": "thermometer",
+      "deko": "apothekertasche",
+      "name": "Yilmaz",
+      "hoert": "Jemand hustet. Ein Blatt wird vom Block gerissen. Der Nächste, bitte.",
+      "sieht": "Ein Fieberthermometer. Und eine Schale Bonbons für die Tapferen.",
+      "gut": "Frau Doktor Yilmaz lacht. Die eigene Schrift kann sie nicht lesen.",
+      "falsch": "Das Blatt kommt zurück. Dazu ein Hustenbonbon."
+     },
+     {
+      "id": "engel",
+      "farbe": "7a5a3a",
+      "kopf": "hut",
+      "klang": "tippen,tippen,_,tippen,_,glocke,_",
+      "drin": "tintenfass",
+      "deko": "koffer",
+      "name": "Detektei Engel",
+      "hoert": "Eure eigene Tür. Drinnen tippt Marlies eine Mahnung, mit zwei Fingern.",
+      "sieht": "Ein Tintenfass. Himmelblau, und wie immer offen.",
+      "gut": "Auf eurem Türschild klebt dieselbe Tinte. Himmelblau, bis in den letzten Schnörkel.",
+      "falsch": "Marlies reicht das Blatt zurück. So hätte sie das nie geschrieben."
+     },
+     {
+      "id": "kubin",
+      "farbe": "5b4636",
+      "kopf": "muetze",
+      "klang": "hand_kratzen,_,ding_poch,_,hand_kratzen,_,_",
+      "drin": "lineal",
+      "deko": "eimer",
+      "name": "Kubin",
+      "hoert": "Ein Stift kratzt. Dann klackt etwas Gerades auf den Tisch. Dann kratzt es wieder.",
+      "sieht": "Ein Lineal. Es liegt ganz genau in der Mitte vom Tisch.",
+      "gut": "Herr Kubin misst nach. Dann nickt er. Es ist gerade.",
+      "falsch": "Das Blatt kommt zurück. Alle Ecken sind jetzt gerade gebogen."
+     },
+     {
+      "id": "sommerfeld",
+      "farbe": "6e4a5c",
+      "kopf": "dutt",
+      "klang": "60,62,64,65,_,64,_,_",
+      "drin": "metronom",
+      "deko": "akkordeon",
+      "name": "Sommerfeld",
+      "hoert": "Jemand übt Klavier, nur mit links. Jemand anderes atmet sehr tief ein.",
+      "sieht": "Ein Metronom. Es ist als Einziges hier im Takt.",
+      "gut": "Die Tonleiter bricht ab. Dann fängt sie von vorn an, mit beiden Händen.",
+      "falsch": "Das Blatt kommt zurück. Jemand hat eine Pause daraufgemalt."
+     }
+    ],
+    "dinge": [
+     {
+      "id": "lineal",
+      "wem": "kubin",
+      "papier": "lineal",
+      "tinte": "2b2f3a",
+      "text": "Mit Lineal geschrieben: „… sonst mache ich es eben selbst.“",
+      "zeile": "… sonst mache ich es eben selbst."
+     },
+     {
+      "id": "blau",
+      "wem": "engel",
+      "papier": "glatt",
+      "tinte": "3f8fc4",
+      "text": "Himmelblaue Tinte: „… Donnerstags gibt es Kuchen.“",
+      "zeile": "… Donnerstags gibt es Kuchen."
+     },
+     {
+      "id": "noten",
+      "wem": "sommerfeld",
+      "papier": "noten",
+      "tinte": "3a2f3f",
+      "text": "Notenpapier: „… aber beim nächsten Mal bitte mit beiden Händen.“",
+      "zeile": "… aber beim nächsten Mal bitte mit beiden Händen."
+     },
+     {
+      "id": "rezept",
+      "wem": "yilmaz",
+      "papier": "rezept",
+      "tinte": "1f3a5f",
+      "text": "Rezeptblock: „… und das ist auch schon das Schlimmste daran.“",
+      "zeile": "… und das ist auch schon das Schlimmste daran."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_petersen",

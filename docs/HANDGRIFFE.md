@@ -1091,6 +1091,26 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `ausprobieren`: Wozu war das gut?
+
+Oben eine kleine Notlage, unten alte Dinge ohne Namen. Man zieht eins davon ins Bild. Passt es, benutzt man es auch: die Tasse zum Mund heben, den Docht schnippen, den Pilz in den Socken schieben, die Zange zudrücken, den Fuß herausziehen, ins Rohr horchen, kratzen, knacken. Passt es nicht, gibt es zwei Sekunden Unfug mit eigenem Satz, danach liegt es wieder da. Wer etwas richtig benutzt hat, sieht seinen Namen auf einem Zettel. Antippen sagt, wie ein Ding aussieht.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `faelle` | zwei bis acht, der Reihe nach: `id`, `text` (was los ist), `gut` (wofür es ist), `falsch` (Sätze je Ding). Erlaubt: `tee`, `kerze`, `socke`, `handschuh`, `stiefel`, `ohr`, `ruecken`, `nuss` |
+| `dinge` | mindestens so viele, höchstens acht: `id`, `name`, `text`, `falsch`. Dazu gehören in derselben Reihenfolge `tasse`, `dochtschere`, `pilz`, `weiter`, `knecht`, `rohr`, `kratzer`, `knacker` |
+| `anfang` | was zuerst dasteht |
+
+## `treppenhaus`: Ohr an die Tür
+
+Vier bis sechs Wohnungstüren, unten auf der Stufe liegen Sachen, die jemand vermisst. Wer oben an einer Tür gedrückt hält, hört, was drinnen los ist, und hinter dem Milchglas wippt ein Schatten im Takt. Weiter unten geht die Klappe vom Briefschlitz auf. Angetippt gehen beide ein Weilchen von selbst. Zieht man etwas an eine Tür, wird geklopft: Eine Hand nimmt es und hängt es an die Tür, oder es fliegt wieder hinaus. Jede falsche Antwort verrät dabei etwas. Regeln: `treppenhaus_spiel.dart`, Bild: `bild/treppenhaus.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `tueren` | vier bis sechs: `name` (Schild), `farbe`, `kopf` (`dutt`, `locken`, `muetze`, `hut`, `zopf`, `kind`, `glatze`), `deko` (Fundstück neben der Tür), `klang` (Geräusche mit Komma, Zahlen sind Klaviertöne, `_` ist eine Pause), `hoert`, `drin` (Fundstück hinter dem Schlitz), `sieht`, `gut`, `falsch` |
+| `dinge` | zwei bis sechs, an jede Tür höchstens eins: `wem`, `text`, dazu `bild` (Fundstück) oder `papier` (`lineal`, `noten`, `rezept`, `glatt`) mit `tinte` und `zeile`, dem halben Satz darauf |
+| `anfang` | was zuerst dasteht |
+
 ## `regiebuch`: Zeichen im Souffleurbuch
 
 Oben ein kleines Theater mit Pappfiguren, darunter die Buchseite, davor fünf Dinge. Eine Zeile wird gespielt, dann steht am Rand ein Zeichen, und die Figur schaut herunter. Was es bedeutet, findet man heraus, indem man es tut: den Blasebalg halten, bis er voll ist, und loslassen (`luft`), die Sanduhr umdrehen und die Hände still halten (`warten`), den Trichter ans Ohr ziehen (`fluestern`), das Seil herunterziehen (`vorhang`), das Kissen schütteln (`schnee`). Falsch ist nicht schlimm, nur komisch. Jedes Zeichen kommt später wieder, dann muss man es noch wissen. Wer eins vergisst, sieht es danach an seinem Ding stehen. Regeln: `regiebuch_spiel.dart`, Bild: `bild/regiebuch.dart`.
