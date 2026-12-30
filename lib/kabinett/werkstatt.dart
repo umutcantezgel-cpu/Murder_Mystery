@@ -161,6 +161,7 @@ class Werkstatt {
         'fleckenprobe' => _fleckenprobe(r, s, v),
         'papagei' => _papagei(r, s, v),
         'anschrauben' => _anschrauben(r, s, v),
+        'tischrunde' => _tischrunde(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
@@ -783,6 +784,20 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Halbe Sätze im Kreis, je Stufe ein Blatt mehr. Der letzte Satz hört auf dem ersten Blatt auf.
+  Json _tischrunde(Rng r, int s, Json v) {
+    final n = 4 + s, saetze = ([...(v['saetze']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(n).toList();
+    final stapel = [for (var i = 1; i < n; i++) 'b$i']..shuffleMit(r);
+    return {
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'falsch': _t(r.pick(v['falsch']! as List)),
+      'blaetter': [
+        for (var i = 0; i < n; i++) {'id': 'b$i', 'oben': _t(saetze[(i + n - 1) % n][1]), 'unten': _t(saetze[i][0])},
+      ],
+      'stapel': stapel.join(','),
+    };
+  }
+
   /// Ein Schaltpult ohne Namen. Später ist eine Leitung dabei, die niemandem gehört, und ganz am Ende auch ein Schild zu viel.
   Json _anschrauben(Rng r, int s, Json v) {
     final n = const [3, 4, 5, 5, 5][s], leute = ([...(v['leute']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(n + (s == 4 ? 1 : 0)).toList();

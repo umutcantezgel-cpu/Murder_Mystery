@@ -43574,6 +43574,42 @@ abstract class L {
   /// **'aufgedrückt'**
   String get handgriff_fleckenprobe_gedrueckt;
 
+  /// Auftrag: Blätter mit halben Sätzen rund um einen Tisch in die richtige Reihenfolge bringen
+  ///
+  /// In de, this message translates to:
+  /// **'Unten fängt ein Satz an, nebenan hört er auf.'**
+  String get handgriff_tischrunde_auftrag;
+
+  /// Erste Hilfe: ein Blatt aus der Hand neben das linke legen
+  ///
+  /// In de, this message translates to:
+  /// **'Links unten fängt ein Satz an. Leg das Blatt daneben, auf dem er aufhört.'**
+  String get handgriff_tischrunde_legen;
+
+  /// Der nächste halbe Satz ist dran
+  ///
+  /// In de, this message translates to:
+  /// **'Und wo hört dieser Satz auf?'**
+  String get handgriff_tischrunde_naechstes;
+
+  /// Ein Blatt liegt daneben: mit dem Finger über beide Zeilen fahren
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt lies hinüber, von links unten nach rechts oben.'**
+  String get handgriff_tischrunde_lesen;
+
+  /// Alle Blätter liegen, es fehlt nur der Satz vom letzten zum ersten
+  ///
+  /// In de, this message translates to:
+  /// **'Der Kreis ist fast zu. Lies vom letzten Blatt zum ersten.'**
+  String get handgriff_tischrunde_schluss;
+
+  /// Die beiden Hälften gehören nicht zusammen
+  ///
+  /// In de, this message translates to:
+  /// **'Ein schöner Satz. Nur stimmt er nicht.'**
+  String get handgriff_tischrunde_falsch;
+
   /// Auftrag: Namensschilder an ein altes Telefonpult schrauben
   ///
   /// In de, this message translates to:

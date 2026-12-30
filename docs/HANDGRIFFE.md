@@ -1087,6 +1087,17 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `tischrunde`: halbe Sätze im Kreis
+
+Rund um einen langen Tisch liegt auf jedem Platz ein Blatt mit zwei Zeilen: Oben hört der Satz vom Nachbarn auf, unten fängt der nächste an. Man legt ein Blatt aus der Hand neben das letzte und liest mit dem Finger hinüber, von links unten nach rechts oben. Dabei leuchten die Wörter auf und werden vorgelesen, auch wenn es Unsinn ist. Passt es, rückt alles um einen Stuhl weiter, und ein Faden wächst um den Tisch. Tauschen kostet nichts, nur falsch gelesen zählt. Antippen liest von selbst vor. Regeln: `tischrunde_spiel.dart`, Bild: `bild/tischrunde.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `blaetter` | vier bis neun, schon in der richtigen Reihenfolge: `id`, `oben`, `unten`, `gut`, wenn es liegt. Fehlt `oben` oder `unten`, ist der Rand umgeknickt. `zu`: liegt mit der Schrift nach unten. Haben das letzte `unten` und das erste `oben` einen Text, liest man am Ende auch noch von dort nach dort |
+| `liegt` | so viele liegen von Anfang an (sonst eins) |
+| `stapel` | Reihenfolge in der Hand, Kennungen mit Komma |
+| `anfang`, `falsch` | was zuerst dasteht, und was kommt, wenn der Satz nicht stimmt |
+
 ## `anschrauben`: Schilder für ein Schaltpult
 
 Ein altes Telefonpult, an dem die Namensschilder fehlen. Man tippt eine Leitung an und sieht ihren Stecker aus der Nähe: Was klebt daran, wer hat ihn so benutzt? Noch einmal getippt oder zur Buchse gezogen, steckt er, und man hört hinein. Dann nimmt man ein Schild vom Tablett, hält es an die Leitung und dreht seine beiden Schrauben fest, mit Gedrückthalten oder mit dem Finger im Kreis. Erst wenn beide sitzen, zeigt sich, ob es stimmt: Das Lämpchen bleibt an, oder das Schild fällt wieder ab. Lockere Schilder kann man abnehmen und tauschen. Eine Leitung ohne Schild blinkt am Ende. Regeln: `anschrauben_spiel.dart`, Bild: `bild/anschrauben.dart`.

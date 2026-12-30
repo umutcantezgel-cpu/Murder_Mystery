@@ -4174,11 +4174,9 @@
   },
   {
    "id": "r_kreis10",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Unten fängt es an, nebenan hört es auf",
-   "text": [
-    "Zwei Zeilen lässt du weg. Sie gehören zu Heddas Blatt, und Hedda hat gesagt: nicht nur mir."
-   ],
+   "text": [],
    "hilfen": [
     "Die obere Zeile eines Blattes gehört immer zum Nachbarn auf dem Stuhl davor.",
     "Rechts stehen Namen. Wer hat über wen geschrieben? Marlies kennt Fatma und Enzo."
@@ -4186,24 +4184,58 @@
    "geloest": [
     "Du liest einmal im Kreis herum, erst leise, dann halblaut. Beim siebten Satz musst du aufhören, weil deine Stimme nicht mitmacht. Dann putzt du dir die Nase. Niemand schneidet es heraus."
    ],
-   "links": [
-    "Wenn Herr Schneider schreibt, möchte man nie wieder hingehen.",
-    "Fatma kann ich leider nicht empfehlen.",
-    "Unser Burgwart redet lieber mit seinen Rüstungen als mit uns.",
-    "Seit Merle hier war, ist auf der Burg nichts mehr, wie es war.",
-    "Frank hat einmal im Leben nicht nachgefragt.",
-    "Wegen Swantje sitze ich hier.",
-    "Enzo hat mich nie gefragt, ob ich bleiben will."
-   ],
-   "rechts": [
-    "Man muss nur die zweite Nachricht abwarten.",
-    "Sonst nimmt sie mir noch jemand weg. M. Engel",
-    "Seit November bringt er ihnen unsere Namen bei.",
-    "Die Eichentür geht wieder auf. Und samstags lacht jemand im Hof.",
-    "Seitdem fragt er mich jeden Abend, wie es mir geht. Viv",
-    "Und wegen Swantje lache ich hier, jeden Donnerstag, wenn die Zeitung kommt. Jutta",
-    "Er hat einfach das Licht angelassen. Marlies"
-   ]
+   "szene": {
+    "titel": "Unten fängt es an, nebenan hört es auf",
+    "auftrag": "Zwei Zeilen lässt du weg. Sie gehören zu Heddas Blatt, und Hedda hat gesagt: nicht nur mir.",
+    "handgriff": "tischrunde",
+    "liegt": 2,
+    "stapel": "frank,ich,merle,enzo,fatma,swantje,burgwart",
+    "blaetter": [
+     {
+      "id": "hedda",
+      "zu": true
+     },
+     {
+      "id": "schneider",
+      "unten": "Wenn Herr Schneider schreibt, möchte man nie wieder hingehen."
+     },
+     {
+      "id": "fatma",
+      "oben": "Man muss nur die zweite Nachricht abwarten.",
+      "unten": "Fatma kann ich leider nicht empfehlen."
+     },
+     {
+      "id": "burgwart",
+      "oben": "Sonst nimmt sie mir noch jemand weg. M. Engel",
+      "unten": "Unser Burgwart redet lieber mit seinen Rüstungen als mit uns."
+     },
+     {
+      "id": "merle",
+      "oben": "Seit November bringt er ihnen unsere Namen bei.",
+      "unten": "Seit Merle hier war, ist auf der Burg nichts mehr, wie es war."
+     },
+     {
+      "id": "frank",
+      "oben": "Die Eichentür geht wieder auf. Und samstags lacht jemand im Hof.",
+      "unten": "Frank hat einmal im Leben nicht nachgefragt."
+     },
+     {
+      "id": "swantje",
+      "oben": "Seitdem fragt er mich jeden Abend, wie es mir geht. Viv",
+      "unten": "Wegen Swantje sitze ich hier."
+     },
+     {
+      "id": "enzo",
+      "oben": "Und wegen Swantje lache ich hier, jeden Donnerstag, wenn die Zeitung kommt. Jutta",
+      "unten": "Enzo hat mich nie gefragt, ob ich bleiben will."
+     },
+     {
+      "id": "ich",
+      "oben": "Er hat einfach das Licht angelassen. Marlies"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_zeit10",

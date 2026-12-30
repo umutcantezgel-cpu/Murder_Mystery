@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "tischrunde": {
+   "name": [
+    "Der lange Tisch",
+    "The long table"
+   ],
+   "text": [
+    "Auf jedem Blatt fängt unten ein Satz an, und nebenan hört er oben auf. Leg sie im Kreis und lies hinüber.",
+    "On every sheet a sentence starts at the bottom, and it ends at the top of the next. Lay them round the table and read across."
+   ],
+   "was": "brief",
+   "farbe": "8E6BA8"
+  },
   "anschrauben": {
    "name": [
     "Das Schaltpult",
@@ -10927,6 +10939,312 @@
     [
      "Sonntag",
      "Sunday"
+    ]
+   ]
+  },
+  "tischrunde": {
+   "titel": [
+    [
+     "Halbe Sätze",
+     "Half sentences"
+    ],
+    [
+     "Einmal herum",
+     "Once round the table"
+    ],
+    [
+     "Und weiter geht es nebenan",
+     "Continued next door"
+    ],
+    [
+     "Kaffeekränzchen mit Lücken",
+     "Tea party with gaps"
+    ],
+    [
+     "Wer zuletzt lacht",
+     "Who laughs last"
+    ]
+   ],
+   "auftrag": [
+    "Schließ den Kreis aus halben Sätzen.",
+    "Close the circle of half sentences."
+   ],
+   "anfang": [
+    [
+     "Links unten fängt ein Satz an. Welches Blatt hört ihn auf?",
+     "A sentence starts at the bottom left. Which sheet ends it?"
+    ],
+    [
+     "Alle haben nur die untere Hälfte gelesen. Typisch.",
+     "Everyone only read the bottom half. Typical."
+    ],
+    [
+     "Jemand hat jeden Satz in der Mitte durchgeschnitten.",
+     "Somebody’s cut every sentence in half."
+    ]
+   ],
+   "falsch": [
+    [
+     "Ein schöner Satz. Nur stimmt er nicht.",
+     "A lovely sentence. It just isn’t true."
+    ],
+    [
+     "Das würde vieles erklären. Ist aber falsch.",
+     "That would explain a lot. It’s wrong, though."
+    ],
+    [
+     "Kurze Stille am Tisch. Dann hustet jemand.",
+     "A short silence round the table. Then somebody coughs."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Lies links unten zuerst. Worum geht es da?",
+     "Read the bottom left first. What’s it about?"
+    ],
+    [
+     "Die Blätter in der Hand kannst du tauschen, so oft du willst. Nur das Lesen zählt.",
+     "You can swap the sheets in your hand as often as you like. Only reading counts."
+    ],
+    [
+     "Am Ende führt der letzte Satz zum ersten Blatt zurück.",
+     "At the end, the last sentence leads back to the first sheet."
+    ]
+   ],
+   "ende": [
+    [
+     "Der Kreis ist zu. Jetzt lachen alle, einer nach dem anderen.",
+     "The circle’s closed. Now everybody laughs, one after the other."
+    ],
+    [
+     "Noch eine Runde? Die Kekse reichen.",
+     "Another round? There are enough biscuits."
+    ],
+    [
+     "Jetzt weiß jeder, wie sein Satz weitergeht.",
+     "Now everyone knows how their sentence goes on."
+    ]
+   ],
+   "saetze": [
+    [
+     [
+      "Mein Hund hört aufs Wort.",
+      "My dog listens to every word."
+     ],
+     [
+      "Er bellt es dann falsch zurück.",
+      "He just barks it back wrong."
+     ]
+    ],
+    [
+     [
+      "Der Koch hat nie etwas anbrennen lassen.",
+      "The cook has never burnt a thing."
+     ],
+     [
+      "Nur einmal die ganze Küche.",
+      "Except for the whole kitchen, once."
+     ]
+    ],
+    [
+     [
+      "Mein Schlüssel ist wieder da.",
+      "My key has turned up again."
+     ],
+     [
+      "Er steckte seit Dienstag außen in der Tür.",
+      "It had been in the front door since Tuesday. On the outside."
+     ]
+    ],
+    [
+     [
+      "Der Kapitän kennt hier jedes Riff.",
+      "The captain knows every reef round here."
+     ],
+     [
+      "Das da eben war schon das dritte.",
+      "We’ve just hit the third one."
+     ]
+    ],
+    [
+     [
+      "Unser Klavierlehrer ist sehr geduldig.",
+      "Our piano teacher is very patient."
+     ],
+     [
+      "Seit elf Jahren üben wir dasselbe Lied.",
+      "We’ve been practising the same tune for eleven years."
+     ]
+    ],
+    [
+     [
+      "Der Wetterbericht stimmt immer.",
+      "The weather forecast is always right."
+     ],
+     [
+      "Der Regen kommt nur einen Tag später.",
+      "The rain just comes a day later."
+     ]
+    ],
+    [
+     [
+      "Mein Bruder kann fliegen.",
+      "My brother can fly."
+     ],
+     [
+      "Aber nur die Treppe hinunter.",
+      "But only down the stairs."
+     ]
+    ],
+    [
+     [
+      "Diese Pflanze braucht fast kein Wasser.",
+      "This plant hardly needs any water."
+     ],
+     [
+      "Sie ist aus Plastik.",
+      "It’s made of plastic."
+     ]
+    ],
+    [
+     [
+      "Der Zauberer ließ eine Taube verschwinden.",
+      "The magician made a dove disappear."
+     ],
+     [
+      "Jetzt sitzt sie auf der Lampe und lacht.",
+      "It’s up on the lamp now, laughing."
+     ]
+    ],
+    [
+     [
+      "Ich singe am liebsten in der Badewanne.",
+      "I like singing in the bath best."
+     ],
+     [
+      "Da applaudiert wenigstens das Wasser.",
+      "At least the water applauds."
+     ]
+    ],
+    [
+     [
+      "Tante Hilde strickt schon am dritten Ärmel.",
+      "Aunt Hilda is knitting a third sleeve."
+     ],
+     [
+      "Keiner traut sich zu fragen, für wen der Pullover ist.",
+      "Nobody dares ask who the jumper is for."
+     ]
+    ],
+    [
+     [
+      "Unsere Kuckucksuhr geht ganz genau.",
+      "Our cuckoo clock keeps perfect time."
+     ],
+     [
+      "Nur der Vogel kommt, wann er will.",
+      "It’s just that the bird comes out when it likes."
+     ]
+    ],
+    [
+     [
+      "Ich wollte nur ein einziges Stück Torte.",
+      "I only wanted one slice of cake."
+     ],
+     [
+      "Es war sehr groß und stand auf einem Tortenständer.",
+      "It was very large, and it came on a cake stand."
+     ]
+    ],
+    [
+     [
+      "Der Fahrstuhl steckt fest.",
+      "The lift is stuck."
+     ],
+     [
+      "Wer drin ist, bekommt Kekse durch den Spalt.",
+      "Anyone inside gets biscuits through the gap."
+     ]
+    ],
+    [
+     [
+      "Der Detektiv hat alle Fußspuren gesichert.",
+      "The detective has secured every footprint."
+     ],
+     [
+      "Es waren seine eigenen. Er sucht jetzt sich selbst.",
+      "They were his own. He’s now looking for himself."
+     ]
+    ],
+    [
+     [
+      "Opa schnarcht überhaupt nicht.",
+      "Grandpa doesn’t snore at all."
+     ],
+     [
+      "Die Nachbarn halten es für einen Güterzug.",
+      "The neighbours think it’s a goods train."
+     ]
+    ],
+    [
+     [
+      "Mein neuer Krimi hat ein überraschendes Ende.",
+      "My new thriller has a surprising ending."
+     ],
+     [
+      "Es fehlen die letzten zehn Seiten.",
+      "The last ten pages are missing."
+     ]
+    ],
+    [
+     [
+      "Der Schneemann war sehr höflich.",
+      "The snowman was very polite."
+     ],
+     [
+      "Im März hat er sich ganz tief verbeugt.",
+      "In March he took a very deep bow."
+     ]
+    ],
+    [
+     [
+      "Ich bin heute pünktlich losgelaufen.",
+      "I set off right on time today."
+     ],
+     [
+      "Leider in die andere Richtung.",
+      "In the other direction, unfortunately."
+     ]
+    ],
+    [
+     [
+      "Der Friseur wusste genau, was ich will.",
+      "The barber knew exactly what I wanted."
+     ],
+     [
+      "Jetzt trage ich Mütze.",
+      "I wear a hat now."
+     ]
+    ],
+    [
+     [
+      "Die Katze hat den Fisch nicht einmal angesehen.",
+      "The cat didn’t even look at the fish."
+     ],
+     [
+      "Sie hat ihn mit geschlossenen Augen gefressen.",
+      "She ate it with her eyes shut."
+     ]
+    ],
+    [
+     [
+      "Das Gespenst im Schloss ist völlig harmlos.",
+      "The ghost in the castle is quite harmless."
+     ],
+     [
+      "Es sortiert nachts nur die Bücher um.",
+      "All it does at night is rearrange the books."
+     ]
     ]
    ]
   },

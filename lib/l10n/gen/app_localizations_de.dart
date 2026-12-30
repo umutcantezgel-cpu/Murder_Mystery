@@ -27220,6 +27220,29 @@ class LDe extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'aufgedrückt';
 
   @override
+  String get handgriff_tischrunde_auftrag =>
+      'Unten fängt ein Satz an, nebenan hört er auf.';
+
+  @override
+  String get handgriff_tischrunde_legen =>
+      'Links unten fängt ein Satz an. Leg das Blatt daneben, auf dem er aufhört.';
+
+  @override
+  String get handgriff_tischrunde_naechstes => 'Und wo hört dieser Satz auf?';
+
+  @override
+  String get handgriff_tischrunde_lesen =>
+      'Jetzt lies hinüber, von links unten nach rechts oben.';
+
+  @override
+  String get handgriff_tischrunde_schluss =>
+      'Der Kreis ist fast zu. Lies vom letzten Blatt zum ersten.';
+
+  @override
+  String get handgriff_tischrunde_falsch =>
+      'Ein schöner Satz. Nur stimmt er nicht.';
+
+  @override
   String get handgriff_anschrauben_auftrag =>
       'Wem gehört welche Leitung? Schraub die Schilder an.';
 

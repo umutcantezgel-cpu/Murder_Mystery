@@ -44,6 +44,7 @@ import 'package:mordakte/handgriffe/bild/planbilder.dart';
 import 'package:mordakte/handgriffe/fleckenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/gegenton_spiel.dart';
 import 'package:mordakte/handgriffe/anschrauben_spiel.dart';
+import 'package:mordakte/handgriffe/tischrunde_spiel.dart';
 import 'package:mordakte/handgriffe/papagei_spiel.dart';
 import 'package:mordakte/handgriffe/planrolle_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
@@ -366,6 +367,16 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('tischrunde')) {
+      final s = TischrundeSpiel(szene), grund = '$stufe $saat';
+      expect((s.blaetter.length, s.saetze, s.stapel.length), (3 + stufe, 3 + stufe, 2 + stufe), reason: grund);
+      expect({for (final b in s.blaetter) b.oben}, hasLength(3 + stufe), reason: grund);
+      for (var i = 0; i < 4000 && !s.fertig; i++) {
+        if (i % 10 == 0) s.tipp(1, (_, {blatt}) {});
+        s.schritt(0.05, (_, {blatt}) {});
+      }
+      expect((s.fertig, s.irrtum, s.ganz), (true, 0, 3 + stufe), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('anschrauben')) {
       final s = SchraubSpiel(szene), grund = '$stufe $saat';

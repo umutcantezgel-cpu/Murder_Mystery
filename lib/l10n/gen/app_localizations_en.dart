@@ -27143,6 +27143,30 @@ class LEn extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'pressed on';
 
   @override
+  String get handgriff_tischrunde_auftrag =>
+      'A sentence starts at the bottom and ends next door.';
+
+  @override
+  String get handgriff_tischrunde_legen =>
+      'A sentence starts at the bottom left. Lay down the sheet where it ends.';
+
+  @override
+  String get handgriff_tischrunde_naechstes =>
+      'And where does this sentence end?';
+
+  @override
+  String get handgriff_tischrunde_lesen =>
+      'Now read across, from bottom left to top right.';
+
+  @override
+  String get handgriff_tischrunde_schluss =>
+      'The circle’s almost closed. Read from the last sheet to the first.';
+
+  @override
+  String get handgriff_tischrunde_falsch =>
+      'A lovely sentence. It just isn’t true.';
+
+  @override
   String get handgriff_anschrauben_auftrag =>
       'Whose line is which? Screw the labels on.';
 

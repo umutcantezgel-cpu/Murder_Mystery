@@ -1308,6 +1308,21 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const tischrundeSzene = <String, Object?>{
+  'handgriff': 'tischrunde',
+  'id': 'tischrunde',
+  'titel': 'Unten fängt es an, nebenan hört es auf',
+  'liegt': 2,
+  'stapel': 'd,b,c',
+  'blaetter': [
+    {'id': 'z', 'zu': true},
+    {'id': 'a', 'unten': 'Mein Bruder kann fliegen.'},
+    {'id': 'b', 'oben': 'Aber nur die Treppe hinunter.', 'unten': 'Die Pflanze braucht kaum Wasser.'},
+    {'id': 'c', 'oben': 'Sie ist aus Plastik.', 'unten': 'Ich bin pünktlich losgegangen.'},
+    {'id': 'd', 'oben': 'Leider in die andere Richtung.'},
+  ],
+};
+
 const anschraubenSzene = <String, Object?>{
   'handgriff': 'anschrauben',
   'id': 'anschrauben',

@@ -95,6 +95,9 @@ enum HandgriffArt {
   /// Namensschilder an ein altes Schaltpult schrauben: Stecker ansehen, hineinhören, Schrauben drehen (`anschrauben_spiel.dart`).
   anschrauben,
 
+  /// Halbe Sätze rund um einen Tisch: ein Blatt neben das andere legen und hinüberlesen (`tischrunde_spiel.dart`).
+  tischrunde,
+
   /// Einen gefundenen Fleck selbst noch einmal machen: tropfen, reiben, aufdrücken (`fleckenprobe_spiel.dart`).
   fleckenprobe,
 

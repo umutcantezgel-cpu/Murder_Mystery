@@ -926,6 +926,15 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'falsch', 'blatt') and szene['handgriff'] == 'tischrunde':
+            # `+blatt fatma` in der richtigen Reihenfolge, darunter die Zeile oben (das Ende vom Satz davor) und die unten (der Anfang vom nächsten).
+            # `nur=oben` oder `nur=unten`: Die andere ist umgeknickt. `zu=ja`: Es liegt mit der Schrift nach unten.
+            if t.typ == 'blatt':
+                felder = () if 'zu' in t.werte else (t.werte['nur'],) if 'nur' in t.werte else ('oben', 'unten')
+                szene.setdefault('blaetter', []).append({'id': t.id, **({'zu': True} if 'zu' in t.werte else {}), **{k: zusammen(d, [z]) for k, z in zip((*felder, 'gut'), zeilen)}})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'leitung', 'schild') and szene['handgriff'] == 'anschrauben':
             # `+leitung a spur=lineal klang=ticken`, darunter, was am Stecker auffällt, und was man hört.
             # `+schild crane ort=a` mit `# Crane`, darunter, wer das ist, und was dasteht, wenn es fest ist.
@@ -1775,6 +1784,15 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'tischrunde':
+        bl, liegt = szene.get('blaetter', []), szene.get('liegt', 1)
+        if not 4 <= len(bl) <= 9 or not 1 <= liegt <= len(bl) - 2:
+            raise Fehler(f'Zeile {b.nr}: `tischrunde` braucht vier bis neun `+blatt`, und mindestens zwei davon noch in der Hand')
+        for i in range(liegt - 1, len(bl) - 1):
+            if not bl[i].get('unten') or not bl[i + 1].get('oben'):
+                raise Fehler(f'Zeile {b.nr}: Zwischen `+blatt {bl[i]["id"]}` und `+blatt {bl[i + 1]["id"]}` fehlt ein halber Satz')
+        if fremd := [x for x in szene.get('stapel', '').split(',') if x and x not in [y['id'] for y in bl[liegt:]]]:
+            raise Fehler(f'Zeile {b.nr}: `stapel` nennt, was nicht in der Hand ist: {", ".join(fremd)}')
     if szene['handgriff'] == 'anschrauben':
         orte, ziele = [o['id'] for o in szene.get('orte', ())], [x['ort'] for x in szene.get('schilder', ()) if 'ort' in x]
         if not 3 <= len(orte) <= 6 or not 2 <= len(szene.get('schilder', ())) <= 6:

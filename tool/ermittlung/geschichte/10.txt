@@ -2459,48 +2459,57 @@ Sie haben sie dir alle mitgegeben. Du legst jedes an seinen Platz und gehst einm
 Ein heller kleiner Ton. Er geht durch das Foyer, das Archiv und bis auf die Terrasse hinaus. Früher hieß er: Alle auf ihre Plätze, wir drehen.
 = One bright little note. It goes through the foyer and the archive and all the way out on to the terrace. It used to mean: places, everybody, we’re rolling.
 
-@raetsel r_kreis10 art=zuordnen
+@raetsel r_kreis10 art=handgriff
 # Unten fängt es an, nebenan hört es auf
 = It starts at the bottom and ends next door
 Zwei Zeilen lässt du weg. Sie gehören zu Heddas Blatt, und Hedda hat gesagt: nicht nur mir.
 = You leave out two of the lines. They belong to Hedda’s sheet, and Hedda said: not just to me.
-+links
-Wenn Herr Schneider schreibt, möchte man nie wieder hingehen.
-= When Mr. Schneider writes to you, you never want to go there again.
-Fatma kann ich leider nicht empfehlen.
-= I am sorry to say that I cannot recommend Fatma.
-Unser Burgwart redet lieber mit seinen Rüstungen als mit uns.
-= Our warden would rather talk to his suits of armour than to us.
-Seit Merle hier war, ist auf der Burg nichts mehr, wie es war.
-= Since Merle was here, nothing at the castle is the way it used to be.
-Frank hat einmal im Leben nicht nachgefragt.
-= Once in his life Frank didn’t ask.
-Wegen Swantje sitze ich hier.
-= It is because of Swantje that I am in here.
-Enzo hat mich nie gefragt, ob ich bleiben will.
-= Enzo never asked me whether I wanted to stay.
-+rechts
-Man muss nur die zweite Nachricht abwarten.
-= You just have to wait for the second message.
-Sonst nimmt sie mir noch jemand weg. M. Engel
-= Somebody would only take her away from me. M. Engel
-Seit November bringt er ihnen unsere Namen bei.
-= Since November he has been teaching them our names.
-Die Eichentür geht wieder auf. Und samstags lacht jemand im Hof.
-= The oak door opens again. And on Saturdays somebody laughs in the courtyard.
-Seitdem fragt er mich jeden Abend, wie es mir geht. Viv
-= Since then he has asked me every evening how I am. Viv
-Und wegen Swantje lache ich hier, jeden Donnerstag, wenn die Zeitung kommt. Jutta
-= And it is because of Swantje that I laugh in here, every Thursday, when the paper comes. Jutta
-Er hat einfach das Licht angelassen. Marlies
-= He simply left the light on. Marlies
 ? Die obere Zeile eines Blattes gehört immer zum Nachbarn auf dem Stuhl davor.
 = The top line of a sheet always belongs to the neighbour on the chair before it.
 ? Rechts stehen Namen. Wer hat über wen geschrieben? Marlies kennt Fatma und Enzo.
 = There are names on the right. Who wrote about whom? Marlies knows Fatma and Enzo.
 ! Du liest einmal im Kreis herum, erst leise, dann halblaut. Beim siebten Satz musst du aufhören, weil deine Stimme nicht mitmacht. Dann putzt du dir die Nase. Niemand schneidet es heraus.
 = You read once all the way round, first silently, then half out loud. At the seventh sentence you have to stop, because your voice won’t cooperate. Then you blow your nose. Nobody cuts it out.
-
+$ handgriff: "tischrunde"
+$ liegt: 2
+$ stapel: "frank,ich,merle,enzo,fatma,swantje,burgwart"
++blatt hedda zu=ja
++blatt schneider nur=unten
+Wenn Herr Schneider schreibt, möchte man nie wieder hingehen.
+= When Mr. Schneider writes to you, you never want to go there again.
++blatt fatma
+Man muss nur die zweite Nachricht abwarten.
+= You just have to wait for the second message.
+Fatma kann ich leider nicht empfehlen.
+= I am sorry to say that I cannot recommend Fatma.
++blatt burgwart
+Sonst nimmt sie mir noch jemand weg. M. Engel
+= Somebody would only take her away from me. M. Engel
+Unser Burgwart redet lieber mit seinen Rüstungen als mit uns.
+= Our warden would rather talk to his suits of armour than to us.
++blatt merle
+Seit November bringt er ihnen unsere Namen bei.
+= Since November he has been teaching them our names.
+Seit Merle hier war, ist auf der Burg nichts mehr, wie es war.
+= Since Merle was here, nothing at the castle is the way it used to be.
++blatt frank
+Die Eichentür geht wieder auf. Und samstags lacht jemand im Hof.
+= The oak door opens again. And on Saturdays somebody laughs in the courtyard.
+Frank hat einmal im Leben nicht nachgefragt.
+= Once in his life Frank didn’t ask.
++blatt swantje
+Seitdem fragt er mich jeden Abend, wie es mir geht. Viv
+= Since then he has asked me every evening how I am. Viv
+Wegen Swantje sitze ich hier.
+= It is because of Swantje that I am in here.
++blatt enzo
+Und wegen Swantje lache ich hier, jeden Donnerstag, wenn die Zeitung kommt. Jutta
+= And it is because of Swantje that I laugh in here, every Thursday, when the paper comes. Jutta
+Enzo hat mich nie gefragt, ob ich bleiben will.
+= Enzo never asked me whether I wanted to stay.
++blatt ich nur=oben
+Er hat einfach das Licht angelassen. Marlies
+= He simply left the light on. Marlies
 @ereignis kommen10 wenn=griff:kreis10s.glocke10 zu=hinter_stuhl_neun
 # Alle auf ihre Plätze
 = Places, everybody
