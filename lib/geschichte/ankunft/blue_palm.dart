@@ -76,7 +76,7 @@ class AnkunftBluePalm extends Ankunftsbild {
       ..save()
       ..translate(-weg, 0)
       ..drawPicture(_rand);
-    _pelikan(c, const Offset(96, -20.6), t);
+    pelikan(c, const Offset(96, -20.6), t);
     c.restore();
     final x = b.breit * (schmal ? 0.24 : 0.3), schildX = x + (schmal ? 38 : 48) + _weg - weg;
     _motel(c, Offset(schildX + 34, 0));
@@ -119,7 +119,7 @@ class AnkunftBluePalm extends Ankunftsbild {
     c.drawPath(flaeche(15, 1), Paint()..color = const Color(0xFFE9C98C));
   }
 
-  static void _palme(Canvas c, Offset o, double g, Color f, Color blatt, [double neigt = 1]) {
+  static void palme(Canvas c, Offset o, double g, Color f, Color blatt, [double neigt = 1]) {
     c
       ..save()
       ..translate(o.dx, o.dy)
@@ -135,8 +135,8 @@ class AnkunftBluePalm extends Ankunftsbild {
   static void _malePalmenFern(Canvas c) {
     for (var i = 0; i < 6; i++) {
       final x = i * 45.0;
-      _palme(c, Offset(x + 6, -3), 0.62, const Color(0xFF7A5F78), const Color(0xFF3F8C86), i.isEven ? 1 : -1);
-      _palme(c, Offset(x + 14, -3), 0.46, const Color(0xFF7A5F78), const Color(0xFF4E9C92), i.isEven ? -1 : 1);
+      palme(c, Offset(x + 6, -3), 0.62, const Color(0xFF7A5F78), const Color(0xFF3F8C86), i.isEven ? 1 : -1);
+      palme(c, Offset(x + 14, -3), 0.46, const Color(0xFF7A5F78), const Color(0xFF4E9C92), i.isEven ? -1 : 1);
     }
   }
 
@@ -151,8 +151,8 @@ class AnkunftBluePalm extends Ankunftsbild {
         c.drawPath(Path()..moveTo(x + dx, -40)..quadraticBezierTo(x + dx + 21, -30, x + dx + 42, -40), strich(const Color(0x994A3B44), 0.25));
       }
     }
-    _palme(c, const Offset(56, 0), 1.06, const Color(0xFF9A6E52), const Color(0xFF1F8F78));
-    _palme(c, const Offset(128, 0), 1.18, const Color(0xFF9A6E52), const Color(0xFF259C80), -1);
+    palme(c, const Offset(56, 0), 1.06, const Color(0xFF9A6E52), const Color(0xFF1F8F78));
+    palme(c, const Offset(128, 0), 1.18, const Color(0xFF9A6E52), const Color(0xFF259C80), -1);
     // Briefkasten und Flamingo.
     c
       ..drawRect(const Rect.fromLTRB(33.4, -9, 34.6, 1), Paint()..color = const Color(0xFFF4EFE2))
@@ -174,7 +174,7 @@ class AnkunftBluePalm extends Ankunftsbild {
     c.drawRect(const Rect.fromLTRB(94.6, -13, 97.4, 1), Paint()..color = const Color(0xFF7A5A4A));
   }
 
-  static void _pelikan(Canvas c, Offset o, double t) {
+  static void pelikan(Canvas c, Offset o, double t) {
     final nickt = math.sin(t * 0.9) * 0.08;
     c
       ..save()
@@ -284,7 +284,7 @@ class AnkunftBluePalm extends Ankunftsbild {
     if (alles) schein(c, const Offset(7, -42), 38, const Color(0xFFFFB3E0), 0.55);
     // Die Palme daneben leuchtet, wie sie will.
     final p = math.sin(t * 2.2) > -0.4 || alles;
-    _palme(c, const Offset(14, -32.4), 0.48, p ? const Color(0xFFFFF1B8) : const Color(0xFF8C6A78), p ? const Color(0xFF6BFFB8) : const Color(0xFF4E7F74));
+    palme(c, const Offset(14, -32.4), 0.48, p ? const Color(0xFFFFF1B8) : const Color(0xFF8C6A78), p ? const Color(0xFF6BFFB8) : const Color(0xFF4E7F74));
     c.restore();
   }
 
@@ -428,7 +428,7 @@ class AnkunftBluePalm extends Ankunftsbild {
       ..drawPath(Path()..moveTo(-9, 11)..quadraticBezierTo(0, 19, 9, 11), strich(dunkel, 2.4))
       // Ein Aufkleber: Palme.
       ..drawCircle(const Offset(-14, 14), 5, Paint()..color = const Color(0xFFFFD35C));
-    _palme(c, const Offset(-15, 18), 0.2, const Color(0xFF7A3B2A), const Color(0xFF1F8F78));
+    palme(c, const Offset(-15, 18), 0.2, const Color(0xFF7A3B2A), const Color(0xFF1F8F78));
     c.restore();
   }
 }

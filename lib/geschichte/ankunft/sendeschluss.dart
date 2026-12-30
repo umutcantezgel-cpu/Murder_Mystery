@@ -541,7 +541,8 @@ class AnkunftSendeschluss extends Ankunftsbild {
   }
 
   /// Der Stuhl von der Seite, [auf] von 0 (zusammengeklappt) bis 1.
-  static void _stuhlMalen(Canvas c, double auf) {
+  /// Dein Klappstuhl, die Füße im Nullpunkt; [auf] 0 bis 1 klappt ihn auf.
+  static void klappstuhl(Canvas c, double auf) {
     final p = strich(const Color(0xFFC79A62), 0.9), w = 0.12 + 0.88 * auf;
     c
       ..drawLine(Offset(-5 * w, 0), Offset(4.4 * w, -10.6), p)
@@ -576,7 +577,7 @@ class AnkunftSendeschluss extends Ankunftsbild {
       ..save()
       ..translate(x + 12, 2.6 - hoch)
       ..rotate(kippt);
-    _stuhlMalen(c, auf);
+    klappstuhl(c, auf);
     c.restore();
     final schreck = n == 1 ? stoss(seit - 0.5, 0.6) : n == 2 ? stoss(seit - 0.55, 0.7) : 0.0, froh = n == 3 ? sanft(seit, 0.6, 1.0) : 0.0;
 

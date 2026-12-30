@@ -29,7 +29,7 @@ class AnkunftDasKissen extends Ankunftsbild {
     })),
     Augenblick(zeile: 2, nach: 1.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_n3_hin, Icons.directions_walk_rounded, dauer: 4, ab: 0.6, klang: (n) {
       if (n % 5 == 1) Klang.instanz.spiele('schritt_teppich', varianten: 5, laut: 0.35);
-      if (n == 25) Klang.instanz.spiele('eigen_seufzt', varianten: 2, laut: 0.6);
+      if (n == 12) Klang.instanz.einmal('szene_heizungseufzt', laut: 0.9);
     })),
     Augenblick(zeile: 3, nach: 1.8, tat: Tat.halten((l) => l.ankunft_n3_dampf, Icons.emoji_food_beverage_outlined, dauer: 3.4, ab: 0.8)),
   ];

@@ -38,6 +38,7 @@ part 'szenen_theater.dart';
 part 'szenen_winter.dart';
 part 'szenen_zahnweh.dart';
 part 'szenen_ankommen.dart';
+part 'szenen_haeuser.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
 /// Ruck“, und es gibt einen. Wann sie fallen, steht in
@@ -989,6 +990,25 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_schneeglocke': (_schneeglocke, -20),
   'szene_schubladenhopp': (_schubladenhopp, -20),
   'szene_schneehaufen': (_schneehaufen, -22),
+  'szene_hauswaechst': (_hauswaechst, -27),
+  'szene_treppensitz': (_treppensitz, -27),
+  'szene_lufthalten': (_lufthalten, -29),
+  'szene_luftraus': (_luftraus, -28),
+  'szene_kerzeweg': (_kerzeweg, -28),
+  'szene_chemiekasten': (_chemiekasten, -26),
+  'szene_flaschesteht': (_flaschesteht, -22),
+  'szene_teezweimal': (_teezweimal, -25),
+  'szene_schiebefenster': (_schiebefenster, -23),
+  'szene_tassespuelt': (_tassespuelt, -23),
+  'szene_katzeputzt': (_katzeputzt, -28),
+  'szene_butterhart': (_butterhart, -33),
+  'szene_fegtfern': (_fegtfern, -28),
+  'szene_hundertgeraeusche': (_hundertgeraeusche, -27),
+  'szene_heizungseufzt': (_heizungseufzt, -24),
+  'szene_tellerquietscht': (_tellerquietscht, -25),
+  'szene_tellerblitzt': (_tellerblitzt, -26),
+  'szene_zugtutso': (_zugtutso, -27),
+  'szene_fremderbalkon': (_fremderbalkon, -25),
 };
 
 int _n(double s) => (s * musikRate).round();

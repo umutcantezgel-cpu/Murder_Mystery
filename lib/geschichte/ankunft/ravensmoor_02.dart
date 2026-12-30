@@ -44,10 +44,10 @@ class AnkunftZehnNachElf extends Ankunftsbild {
     Augenblick(zeile: 3, nach: 1.8, schnitt: true, tat: Tat.halten((l) => l.ankunft_ra2_naeher, Icons.directions_walk_rounded, dauer: 3.2, klang: (n) {
       if (n % 5 == 1) Klang.instanz.spiele('schritt_teppich', varianten: 5, laut: 0.35);
     })),
-    Augenblick(zeile: 4, nach: 1.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_ra2_nichts, Icons.do_not_disturb_on_outlined, dauer: 3, ab: 7, klang: (n) {
+    Augenblick(zeile: 4, nach: 1.6, schnitt: true, klang: () => Klang.instanz.einmal('szene_treppensitz', laut: 0.9, nach: const Duration(milliseconds: 6400)), tat: Tat.halten((l) => l.ankunft_ra2_nichts, Icons.do_not_disturb_on_outlined, dauer: 3, ab: 7, klang: (n) {
       if (n % 6 == 1) Klang.instanz.spiele('ticken', varianten: 2, laut: 0.35);
     })),
-    const Augenblick(zeile: 5, nach: 2.6),
+    Augenblick(zeile: 5, nach: 2.6, klang: () => Klang.instanz.einmal('szene_hauswaechst', laut: 0.9)),
   ];
 
   late final _du = Fussgaenger(look, karton: false, schal: false);

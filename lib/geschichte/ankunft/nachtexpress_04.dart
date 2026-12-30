@@ -21,7 +21,8 @@ class AnkunftEsTickt extends Ankunftsbild {
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 2, tat: Tat.wischen((l) => l.ankunft_n4_wischen, Icons.cleaning_services_outlined, mal: 4, ab: 1, hin: const Rect.fromLTRB(0.34, 0.2, 0.66, 0.6), klang: (n) {
-      if (n % 5 == 1) Klang.instanz.spiele('hand_tuch', varianten: 3, laut: 0.5, spuerbar: false);
+      if (n % 5 == 1) Klang.instanz.einmal('szene_tellerquietscht', laut: 0.8, tonhoehe: 0.9 + 0.012 * n);
+      if (n == 20) Klang.instanz.einmal('szene_tellerblitzt', laut: 0.9);
     })),
     Augenblick(zeile: 1, nach: 1.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_n4_ticken, Icons.schedule_rounded, dauer: 4.6, ab: 1, klang: (n) {
       if (n % 5 == 0) Klang.instanz.spiele('ticken', varianten: 2, laut: 0.25 + 0.012 * n);

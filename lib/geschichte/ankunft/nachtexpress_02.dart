@@ -27,7 +27,7 @@ class AnkunftTagessuppe extends Ankunftsbild {
       nach: 1.2,
       klang: () => Klang.instanz.spiele('ding_poch', varianten: 1, laut: 0.9, nach: const Duration(milliseconds: 1500)),
       tat: Tat.halten((l) => l.ankunft_n2_lauschen, Icons.hearing_rounded, dauer: 5, ab: 2.4, klang: (n) {
-        if (n % 5 == 2) Klang.instanz.spiele('ruettel', varianten: 2, laut: 0.25);
+        if (n == 1) Klang.instanz.einmal('szene_hundertgeraeusche');
       }),
     ),
     Augenblick(zeile: 1, nach: 1.4, schnitt: true, tat: Tat.tippen((l) => l.ankunft_n2_schnarchen, Icons.bedtime_outlined, mal: 2, ab: 4.6, pause: 1.6, klang: (_) => Klang.instanz.spiele('eigen_schnief', varianten: 2, laut: 0.6))),

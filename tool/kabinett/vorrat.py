@@ -107,6 +107,8 @@ FAECHER = {
     'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
     'mitschrift': (['Nebenan', 'Next door'], ['Halt den Stift gedrückt, solange es nebenan rumort. Dann such den Zettel, der genauso klingt.', 'Hold the pencil down while there’s a racket next door. Then find the note that sounds the same.'], 'bleistift', '3E5C5A'),
     'querschnitt': (['Stromausfall', 'Power cut'], ['Trag alle mit der Laterne durchs dunkle Haus und stell sie dorthin, wo sie waren.', 'Carry everyone through the dark house by lantern light and put them where they were.'], 'grubenlampe', '4A4632'),
+    'fleckenprobe': (['Der eigene Fleck', 'Stains to order'], ['Tropf, reib und drück so lange, bis dein Fleck aussieht wie der gefundene.', 'Drip, rub and press until your stain looks just like the one you found.'], 'honigglas', '8A5A2B'),
+    'gegenton': (['Echt oder vom Band', 'Real or recorded'], ['Schieb die Tonspur unter deine Erinnerung, bis nur noch übrig ist, was wirklich war.', 'Slide the recording under your memory until all that’s left is what really happened.'], 'lautsprecher', '2F5D74'),
     'planrolle': (['Was sich zurollt', 'What rolls back up'], ['Zieh die Pläne auf, beschwer die Ecken und rate, welches Haus das ist.', 'Pull the plans open, weigh down the corners and work out which building it is.'], 'kartenrolle', '2F557A'),
     'klappbuch': (['Kopf, Bauch, Fuß', 'Head, middle, feet'], ['Blättere Gesicht, Kostüm und Beine, bis eine Figur ganz ist.', 'Turn face, costume and legs until a figure is whole.'], 'maske', '7E2B3A'),
     'entlasten': (['Auf der Waage', 'In the balance'], ['Nimm jedem Verdacht sein Gewicht, dann streich den Namen durch.', 'Take the weight out of every suspicion, then cross out the name.'], 'laechelknopf', '236668'),
@@ -1020,6 +1022,77 @@ AUFGABEN['mitschrift'] = dict(
     treffer=[['Genau so klang es am {T}.', 'It sounded just like that on {T}.'], ['Strich für Strich wie am {T}.', 'Line for line like {T}.']],
     ende=[['{A} klopft an die Wand. „Schreiben Sie da etwa mit?“', '{A} knocks on the wall. “Are you writing this down?”'], ['{A} macht das also jede Woche. Immer an derselben Stelle ist Pause.', 'So {A} does this every week. The break always comes in the same place.'], ['Nebenan ist es jetzt still. Viel zu still.', 'It is quiet next door now. Far too quiet.'], ['{A} hört auf. Dafür fängt oben jemand an.', '{A} stops. And somebody upstairs starts.']],
     tage=[['Montag', 'Monday'], ['Dienstag', 'Tuesday'], ['Mittwoch', 'Wednesday'], ['Donnerstag', 'Thursday'], ['Freitag', 'Friday'], ['Samstag', 'Saturday'], ['Sonntag', 'Sunday']],
+)
+
+AUFGABEN['fleckenprobe'] = dict(
+    titel=[['Flecken lügen nicht', 'Stains don’t lie'], ['Selbst gekleckert', 'Spilled it myself'], ['Im Fleckenlabor', 'In the stain lab'], ['Das geht nie wieder raus', 'That will never come out'], ['Wer war hier unordentlich?', 'Who’s been messy here?']],
+    auftrag=['Kleckere genau so wie damals.', 'Spill it exactly the way it was.'],
+    anfang=[['Die Serviette ist sauber. Noch. Nimm dir etwas aus dem Regal.', 'The napkin is clean. For now. Take something from the shelf.'], ['Heute darfst du kleckern. Nimm dir etwas aus dem Regal.', 'Today you’re allowed to spill. Take something from the shelf.']],
+    hilfen=[['Perlen sind getropft, Streifen gerieben, Ringe aufgedrückt.', 'Beads were dripped, streaks were rubbed, rings were pressed.'], ['Tippen tropft. Wischen reibt ein. Festhalten drückt auf.', 'Tap to drip. Swipe to rub in. Hold to press.'], ['Dünnes zieht in den Stoff und bekommt einen dunklen Rand. Dickes glänzt.', 'Thin stuff soaks in and gets a dark edge. Thick stuff shines.']],
+    ende=[['Jetzt ist alles schmutzig und alles klar.', 'Now everything’s dirty and everything’s clear.'], ['Die Wäscherei hat Fragen. Du hast Antworten.', 'The laundry has questions. You have answers.'], ['Die Serviette bitte nicht mehr benutzen.', 'Please don’t use that napkin again.']],
+    # Was es ist, wie es aussieht (`Fleckenmaler.zeug`), Farbe, Sorte, und was man sagt, wenn man es zum ersten Mal nimmt.
+    zeug=[
+        ['honig', ['Honig', 'Honey'], 'glas', 'D9942A', 'klebrig', ['Zieht Fäden. Und jetzt klebt auch der Löffel.', 'It pulls strings. And now the spoon’s sticky, too.']],
+        ['marmelade', ['Marmelade', 'Jam'], 'glas', '7A2A58', 'klebrig', ['Brombeere. Selbst gekocht, sagt das Etikett.', 'Blackberry. Home-made, says the label.']],
+        ['tinte', ['Tinte', 'Ink'], 'flasche', '26346B', 'saft', ['Königsblau. Schreibt Briefe und ruiniert Hemden.', 'Royal blue. Writes letters and ruins shirts.']],
+        ['holunder', ['Holunder', 'Elderberry'], 'flasche', '5A2A62', 'saft', ['Gesund, süß und nie wieder herauszukriegen.', 'Healthy, sweet and impossible to wash out.']],
+        ['kaffee', ['Kaffee', 'Coffee'], 'tasse', '6A4326', 'saft', ['Kalt. Seit wann, weiß niemand.', 'Cold. Nobody knows since when.']],
+        ['schuhcreme', ['Schuhcreme', 'Shoe polish'], 'dose', '3A2620', 'creme', ['Glänzt auf Schuhen. Nur auf Schuhen.', 'Shines on shoes. Only on shoes.']],
+        ['schokolade', ['Schokolade', 'Chocolate'], 'riegel', '6B3A22', 'creme', ['Schmilzt in der Hand. Beeil dich.', 'Melts in the hand. Be quick.']],
+        ['senf', ['Senf', 'Mustard'], 'tube', 'C9A227', 'creme', ['Mittelscharf. Der Fleck auch.', 'Medium hot. So’s the stain.']],
+        ['zahnpasta', ['Zahnpasta', 'Toothpaste'], 'tube', '6FC2B4', 'creme', ['Riecht nach Minze und schlechtem Gewissen.', 'Smells of mint and a bad conscience.']],
+        ['farbe', ['Wandfarbe', 'Wall paint'], 'dose', '3F86A6', 'creme', ['Frisch gestrichen. Stand sogar dran.', 'Wet paint. There was even a sign.']],
+        ['kerze', ['Grüne Kerze', 'Green candle'], 'kerze', '3F7A4E', 'wachs', ['Tropft auf alles, außer auf den Leuchter.', 'Drips on everything except the candlestick.']],
+        ['lippenstift', ['Lippenstift', 'Lipstick'], 'stift', 'C9567A', 'creme', ['Der Ton heißt „Kein Kommentar“.', 'The shade is called “No comment”.']],
+    ],
+    # Diese verwechselt man leicht.
+    aehnlich=[['kaffee', 'schokolade', 'schuhcreme'], ['marmelade', 'holunder', 'tinte'], ['honig', 'senf', 'kaffee'], ['zahnpasta', 'farbe', 'kerze']],
+    # Worauf der Fleck ist, und womit man ihn dort nicht sähe.
+    fund=[
+        ['decke', ['Die Tischdecke', 'The tablecloth'], 'kariert', ['farbe', 'zahnpasta']],
+        ['noten', ['Das Notenblatt', 'The sheet music'], 'papier', []],
+        ['pullover', ['Der Pullover', 'The jumper'], 'wolle', ['farbe', 'zahnpasta', 'kerze', 'tinte']],
+        ['boden', ['Der Fußboden', 'The floor'], 'holz', ['honig', 'senf', 'kaffee']],
+        ['tasche', ['Die Aktentasche', 'The briefcase'], 'leder', ['honig', 'senf', 'kaffee', 'schokolade']],
+        ['handschuh', ['Der Handschuh', 'The glove'], 'handschuh', []],
+        ['laken', ['Das Bettlaken', 'The bed sheet'], 'leinen', []],
+    ],
+    getropft=[['Da hat jemand gezittert.', 'Somebody’s hand was shaking.'], ['Von oben, und zwar in Eile.', 'From above, and in a hurry.'], ['Ein Tropfen mehr, und es wäre Absicht gewesen.', 'One more drop and it would have been on purpose.']],
+    gerieben=[['Da wollte es jemand wegwischen. Ging daneben.', 'Somebody tried to wipe it off. It didn’t work.'], ['Mit dem Ärmel, vermutlich dem eigenen.', 'With a sleeve, presumably their own.'], ['Hin und her, wie beim Lügen.', 'Back and forth, as when telling a lie.']],
+    gedrueckt=[['Hier hat es gestanden. Lange.', 'This is where it stood. For a long time.'], ['Ein Ring. Aber keine Verlobung.', 'A ring. But no engagement.'], ['Abgestellt, vergessen, verraten.', 'Put down, forgotten, given away.']],
+    beides=[['Erst das eine, dann das andere. Ein langer Abend.', 'First one, then the other. A long evening.'], ['Zwei auf einmal. Das war kein Versehen.', 'Two at once. That was no accident.']],
+)
+
+AUFGABEN['gegenton'] = dict(
+    titel=[['Ohren gegen Radio', 'Ears versus radio'], ['Der Rest ist Stille', 'The rest is silence'], ['Doppelt gehört', 'Heard twice'], ['Minus Radio', 'Minus the radio'], ['Was wirklich war', 'What was really there']],
+    auftrag=['Was war echt? Lösch den Rest mit sich selbst aus.', 'What was real? Cancel out the rest with itself.'],
+    hilfen=[['Such dir eine hohe Stelle, die oben und unten gleich aussieht.', 'Find a tall bit that looks the same above and below.'], ['Ist die Linie unten fast leer, bist du nah dran.', 'When the line at the bottom is almost empty, you’re close.'], ['Stimmt der Ort, dann schieb den Regler, bis die Reste verschwinden.', 'Once the position is right, move the slider until the leftovers vanish.']],
+    ende=[['Ruhe. Jetzt hört man nur noch, was stimmt.', 'Quiet. Now all you can hear is the truth.'], ['Deine Ohren hatten recht. Sag es ihnen ruhig.', 'Your ears were right. Do tell them.'], ['Das Gerät behauptet weiter das Gegenteil.', 'The machine still insists otherwise.']],
+    # Woher der Lärm kam: Beschriftung der Spur, und was zu Anfang dasteht.
+    quellen=[
+        [['WAS IM RADIO LIEF', 'WHAT WAS ON THE RADIO'], ['Das Haus war laut, das Radio auch. Schieb es darunter.', 'The house was noisy, and so was the radio. Slide it underneath.']],
+        [['WAS VOM BAND KAM', 'WHAT WAS ON TAPE'], ['Jemand will dich hereinlegen. Schieb das Band darunter.', 'Somebody’s trying to fool you. Slide the tape underneath.']],
+        [['WAS IM FERNSEHEN LIEF', 'WHAT WAS ON TV'], ['Nebenan lief ein Krimi. Schieb ihn unter deine Nacht.', 'There was a crime show on next door. Slide it under your night.']],
+    ],
+    # Was die ganze Zeit darunter liegt, immer vom Gerät.
+    grund=[[['Regen', 'Rain'], 'szene_regen'], [['Wind', 'Wind'], 'szene_wind'], [['Rauschen', 'Hiss'], '']],
+    # Schildchen, Form (`tonhuellen` in `lib/handgriffe/gegenton_spiel.dart`), Stärke, Klang, und was dasteht, wenn es echt war.
+    laute=[
+        [['Klingel', 'Doorbell'], 'glocke', 0.75, 'szene_klingel', ['Da hat wirklich jemand geklingelt.', 'Somebody really did ring the bell.']],
+        [['Hund', 'Dog'], 'bellen', 0.75, 'szene_bellen', ['Der Hund war echt. Er sieht auch so aus.', 'The dog was real. It looks it, too.']],
+        [['Löffel', 'Spoon'], 'klimpern', 0.65, 'szene_loeffelglas', ['Jemand hat umgerührt. Sehr lange.', 'Somebody was stirring. For a very long time.']],
+        [['Haustür', 'Front door'], 'knall', 0.95, 'szene_klatschttuer', ['Die Haustür. Jemand ging, und zwar beleidigt.', 'The front door. Somebody left, and in a huff.']],
+        [['Gartentor', 'Gate'], 'quietschen', 0.7, 'szene_quietschen', ['Das Gartentor quietscht seit Jahren.', 'The garden gate has been squeaking for years.']],
+        [['Buch', 'Book'], 'dumpf', 0.8, 'szene_buchplumps', ['Ein Buch ist aus dem Regal gefallen. Von allein.', 'A book fell off the shelf. All by itself.']],
+        [['Kuckuck', 'Cuckoo'], 'bellen', 0.65, 'szene_kuckuck', ['Der Kuckuck war pünktlich. Das ist neu.', 'The cuckoo was on time. That’s new.']],
+        [['Türkette', 'Door chain'], 'rasseln', 0.7, 'szene_tuerkette', ['Die Türkette. Da ist jemand vorsichtig.', 'The door chain. Somebody’s being careful.']],
+        [['Möwe', 'Gull'], 'schrei', 0.8, 'szene_moewe', ['Eine Möwe, und zwar eine mit Meinung.', 'A gull, and one with opinions.']],
+        [['Hupe', 'Car horn'], 'ruf', 0.85, 'szene_hupe', ['Draußen hat wirklich jemand gehupt.', 'Somebody outside really did honk.']],
+        [['Geige', 'Violin'], 'schrei', 0.7, 'szene_geigewarm', ['Nebenan übt jemand Geige. Seit Wochen.', 'Somebody next door is practising the violin. For weeks now.']],
+        [['Applaus', 'Applause'], 'klatschen', 0.75, 'bunt_applaus', ['Jemand hat geklatscht. Für wen, bleibt offen.', 'Somebody clapped. For whom remains unclear.']],
+        [['Telefon', 'Phone'], 'glocke', 0.8, 'szene_flurtelefon', ['Das Telefon im Flur. Falsch verbunden.', 'The phone in the hall. Wrong number.']],
+        [['Topf', 'Pan'], 'knall', 0.85, 'szene_poltern', ['Ein Topf ist vom Herd gegangen. Ohne Gruß.', 'A pan has left the stove. Without saying goodbye.']],
+    ],
 )
 
 AUFGABEN['planrolle'] = dict(
