@@ -88,7 +88,7 @@ class Werkstatt {
       'id': 'kabinett.$art.$stufe.$saat',
       'titel': _t(r.pick(v['titel']! as List)),
       if (v['auftrag'] != null) 'auftrag': _t(v['auftrag']),
-      'ende': _t(r.pick(v['ende']! as List)),
+      if (v['ende'] != null) 'ende': _t(r.pick(v['ende']! as List)),
       'hilfen': [for (final h in v['hilfen']! as List) _t(h)],
     };
     return {
@@ -157,6 +157,7 @@ class Werkstatt {
         'kopfhoerer' => _kopfhoerer(r, s, v),
         'radiobau' => _radiobau(r, s, v),
         'tastenplan' => _tastenplan(r, s, v),
+        'entlasten' => _entlasten(r, s, v),
         'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
@@ -772,6 +773,31 @@ class Werkstatt {
       'ganz': _t(r.pick(v['ganz']! as List)),
       'ende': _satz(r.pick(v['ende']! as List), {'A': wer.last.value.name}),
       if (dunkel) 'hilfen': [for (final h in v['horchhilfen']! as List) _t(h)],
+    };
+  }
+
+  /// Jemand hängt in der Luft, weil alle etwas gesehen haben wollen. Je höher die Stufe, desto mehr Nettes liegt dabei, das nichts beweist.
+  Json _entlasten(Rng r, int s, Json v) {
+    final wer = r.pick((v['wer']! as List).cast<Map<String, Object?>>());
+    final paare = ([...(wer['paare']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(const [2, 3, 4, 5, 5][s]).toList();
+    final bilder = {for (final p in paare) ...[p[0], p[4]]};
+    final nett = ([for (final n in (v['nett']! as List).cast<List<Object?>>()) if (!bilder.contains(n[0])) n]..shuffleMit(r)).take(const [0, 1, 1, 2, 3][s]);
+    return {
+      'auftrag': _t(v['auftrag']),
+      'name': _t(wer['name']),
+      'figur': wer['figur'],
+      'anfang': _t(wer['anfang']),
+      'lasten': [
+        for (final (i, p) in paare.indexed) {'id': 'v$i', 'was': p[0], 'name': _t(p[1]), 'text': _t(p[2]), 'leicht': _t(p[3])},
+      ],
+      'gegen': [
+        for (final (i, p) in paare.indexed) {'was': p[4], 'name': _t(p[5]), 'text': _t(p[6]), 'gegen': 'v$i'},
+        for (final n in nett) {'was': n[0], 'name': _t(n[1]), 'text': _t(n[2]), 'falsch': _t(n[3])},
+      ]..shuffleMit(r),
+      'rest': [
+        for (final x in wer['rest']! as List) {'text': _t(x)},
+      ],
+      'ende': _t(wer['ende']),
     };
   }
 

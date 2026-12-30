@@ -1238,11 +1238,9 @@
   },
   {
    "id": "r_waage",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Gegen Dale, für Dale",
-   "text": [
-    "Zu jeder Zeile links gibt es rechts etwas, das sie aufhebt."
-   ],
+   "text": [],
    "hilfen": [
     "Fang mit den Stiefeln an, dann mit den Fingern.",
     "„Allein“ heißt nicht „draußen“. Woran sieht man, dass er nicht draußen war?"
@@ -1251,20 +1249,124 @@
     "Du liest die rechte Seite. Sie ist kürzer, aber sie stimmt. Dann liest du die linke noch einmal und streichst Dales Namen durch.",
     "Übrig bleibt eine Beschreibung ohne Namen. Getragene Cowboystiefel. Ein breiter Ring. Eine große Hand. Nass bis in die Socken."
    ],
-   "links": [
-    "Er besitzt Cowboystiefel.",
-    "Er hat wegen Houston gelogen.",
-    "Er hat Luckys Leben versichert.",
-    "Am Vorhang ist eine Hand mit einem breiten Ring.",
-    "Er war um zehn nach zwölf allein."
-   ],
-   "rechts": [
-    "Das Preisschild klebt noch an der Sohle.",
-    "Sein Chef wird am Montag fünfundsiebzig.",
-    "Ohne Stempel zahlt niemand einen Cent.",
-    "An seinen Fingern steckt gar nichts.",
-    "Seine Schuhe waren nie im Regen."
-   ]
+   "szene": {
+    "titel": "Gegen Dale, für Dale",
+    "auftrag": "Zu jedem Verdacht gibt es etwas, das ihm das Gewicht nimmt.",
+    "handgriff": "entlasten",
+    "name": "Dale",
+    "anfang": "Du malst eine Waage. Rechts hängt Dale in der Luft.",
+    "lasten": [
+     {
+      "was": "stiefel",
+      "name": "Stiefel",
+      "text": "Er besitzt Cowboystiefel.",
+      "wer": "dale",
+      "id": "stiefel",
+      "leicht": "Ich bekomme schon Blasen, wenn ich sie nur ansehe!"
+     },
+     {
+      "was": "telefon",
+      "name": "Houston",
+      "text": "Er hat wegen Houston gelogen.",
+      "wer": "dale",
+      "id": "houston",
+      "leicht": "Sie ist der strengste Chef, den ich je hatte."
+     },
+     {
+      "was": "papiere",
+      "name": "Police",
+      "text": "Er hat Luckys Leben versichert.",
+      "wer": "dale",
+      "id": "police",
+      "leicht": "Nicht einen Cent. Nicht einmal einen halben."
+     },
+     {
+      "was": "vorhanghand",
+      "name": "Vorhang",
+      "text": "Am Vorhang ist eine Hand mit einem breiten Ring.",
+      "wer": "dale",
+      "id": "vorhang",
+      "leicht": "Ringe machen mir Angst. Man bekommt sie nie wieder ab."
+     },
+     {
+      "was": "uhr",
+      "name": "Allein",
+      "text": "Er war um zehn nach zwölf allein.",
+      "wer": "dale",
+      "id": "allein",
+      "leicht": "Allein, aber trocken! Schreiben Sie das auf!"
+     }
+    ],
+    "gegen": [
+     {
+      "was": "leerehand",
+      "name": "Leere Finger",
+      "text": "An seinen Fingern steckt gar nichts.",
+      "gegen": "vorhang"
+     },
+     {
+      "was": "laechelknopf",
+      "name": "Ehrliches Gesicht",
+      "text": "Er hat ein ehrliches Gesicht, sagt sein Gesicht.",
+      "falsch": "Ein ehrliches Gesicht wiegt leider gar nichts."
+     },
+     {
+      "was": "preisetikett",
+      "name": "Preisschild",
+      "text": "Das Preisschild klebt noch an der Sohle.",
+      "gegen": "stiefel"
+     },
+     {
+      "was": "stempel",
+      "name": "Kein Stempel",
+      "text": "Ohne Stempel zahlt niemand einen Cent.",
+      "gegen": "police"
+     },
+     {
+      "was": "handschuh",
+      "name": "Händedruck",
+      "text": "Er gibt jedem zweimal die Hand. Einmal zur Sicherheit.",
+      "falsch": "Sehr höflich. Die Waage rührt sich nicht."
+     },
+     {
+      "was": "wildlederschuh",
+      "name": "Trockene Schuhe",
+      "text": "Seine Schuhe waren nie im Regen.",
+      "gegen": "allein"
+     },
+     {
+      "was": "geburtstagskarte",
+      "name": "Geburtstagskarte",
+      "text": "Sein Chef wird am Montag fünfundsiebzig.",
+      "gegen": "houston"
+     }
+    ],
+    "wackelt": [
+     {
+      "text": "Bitte nicht wackeln! Ich bin nicht versichert!",
+      "wer": "dale"
+     },
+     {
+      "text": "Das war das falsche! Glaube ich! Ich sehe nicht hin!",
+      "wer": "dale"
+     }
+    ],
+    "rest": [
+     {
+      "text": "Getragene Cowboystiefel"
+     },
+     {
+      "text": "Ein breiter Ring"
+     },
+     {
+      "text": "Eine große Hand"
+     },
+     {
+      "text": "Nass bis in die Socken"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_hocker",

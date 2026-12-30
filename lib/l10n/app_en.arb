@@ -8996,5 +8996,11 @@
   "ankunft_zb_atmen": "Breathe in deeply",
   "ankunft_zb_tasche": "Search your pockets",
   "ankunft_zb_notizbuch": "No notebook.",
-  "ankunft_zb_gruessgott": "Good day to you!"
+  "ankunft_zb_gruessgott": "Good day to you!",
+  "handgriff_entlasten_auftrag": "Take the weight out of every suspicion.",
+  "handgriff_entlasten_hilfe": "Drag something onto the suspicion it answers.",
+  "handgriff_entlasten_leicht": "And just like that, the suspicion weighs nothing.",
+  "handgriff_entlasten_falsch": "One has nothing to do with the other.",
+  "handgriff_entlasten_nichts": "That’s nice. The scales don’t feel a thing.",
+  "handgriff_entlasten_streichen": "Run the pen across the name. It doesn’t belong here."
 }
