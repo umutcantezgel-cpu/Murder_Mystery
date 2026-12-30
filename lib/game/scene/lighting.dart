@@ -309,9 +309,12 @@ class LightingRenderer {
     return Color.from(alpha: 1, red: (ton.r * k).clamp(0.0, 1.0), green: (ton.g * k).clamp(0.0, 1.0), blue: (ton.b * k).clamp(0.0, 1.0));
   }
 
+  /// Farbe des Schleiers, der am Tag über allem liegt.
+  late final Color tagesschleier = mix(pal.fog, const Color(0xFF0A1020), 0.3);
+
   /// Was am Tag steht: der Schleier über allem und die Bahnen der Fenster.
   void tageslicht(Canvas c, Rect view, {required double schleier, required List<FensterLicht> fenster, required Color fensterFarbe}) {
-    if (schleier > 0.005) c.drawRect(view, Paint()..color = withAlpha(mix(pal.fog, const Color(0xFF0A1020), 0.3), schleier));
+    if (schleier > 0.005) c.drawRect(view, Paint()..color = withAlpha(tagesschleier, schleier));
     _fensterBahnen(c, fenster, fensterFarbe, 0.2);
   }
 

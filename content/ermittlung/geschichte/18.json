@@ -3024,6 +3024,7 @@
       "y": 30,
       "gross": 1.3,
       "sicht": "lupe",
+      "unter": true,
       "id": "riemen18",
       "name": "Der Kinnriemen",
       "text": "Er ist dreimal geknotet, damit er kurz genug wird. Ein Bergmann hat kein Kinn, für das man drei Knoten braucht."
@@ -3034,6 +3035,7 @@
       "y": 34,
       "gross": 1.5,
       "sicht": "lupe",
+      "unter": true,
       "id": "zeitung18a",
       "name": "Zerknülltes Papier",
       "text": "Jemand hat den Helm innen ausgestopft, damit er einem kleinen Kopf nicht über die Augen rutscht. Das Papier ist vom Barbaratag."

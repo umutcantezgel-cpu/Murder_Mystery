@@ -10903,6 +10903,48 @@ abstract class L {
   /// **'Tipp'**
   String get handgriff_tipp;
 
+  /// Handgriff, Tastenhilfe unten am PC: Für pfeile steht das Bild der Pfeiltasten (am Controller der Stick)
+  ///
+  /// In de, this message translates to:
+  /// **'{pfeile} bewegen'**
+  String handgriff_tasten_bewegen(String pfeile);
+
+  /// Handgriff, Tastenhilfe unten am PC: Für druck steht das Bild der Taste E (am Controller A)
+  ///
+  /// In de, this message translates to:
+  /// **'{druck} anfassen'**
+  String handgriff_tasten_anfassen(String druck);
+
+  /// Handgriff, Tastenhilfe unten am PC: Aufgaben ohne Fadenkreuz. Für druck steht das Bild der Taste E (am Controller A)
+  ///
+  /// In de, this message translates to:
+  /// **'{druck} drücken'**
+  String handgriff_tasten_druecken(String druck);
+
+  /// Aufschrift im Bild einer Taste: die Tasten Bild auf und Bild ab
+  ///
+  /// In de, this message translates to:
+  /// **'Bild auf, ab'**
+  String get handgriff_taste_blaettern;
+
+  /// Handgriff Fernrohr, Tastenhilfe unten am PC: steht hinter den Bildern der Tasten Bild auf und Bild ab
+  ///
+  /// In de, this message translates to:
+  /// **'scharf stellen'**
+  String get handgriff_tasten_scharf;
+
+  /// Handgriff Klopfzeichen, Tastenhilfe unten am PC: steht hinter dem Bild der Taste E
+  ///
+  /// In de, this message translates to:
+  /// **'klopfen'**
+  String get handgriff_tasten_klopfen;
+
+  /// Handgriff, Tastenhilfe unten am PC: E gedrückt halten und dabei mit den Pfeilen etwas ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'{druck} halten und {pfeile} ziehen'**
+  String handgriff_tasten_ziehen(String druck, String pfeile);
+
   /// Handgriff: nach vielen Tipps die Aufgabe abgeben
   ///
   /// In de, this message translates to:
