@@ -124,9 +124,9 @@ const ansichten = [
   // Der allererste Weg: durch den Regen bis vor das Fenster mit der Parzelle.
   ['46-auftakt', '#/ermittlung/geschichte/01', 13000, ['e', 3200], {}],
   // Es klingelt, das Tablett kippt, und die Zeit läuft.
-  ['47-butler', '#/butler', 14000, ['e', 3000, 'e', 4200], fertig],
+  ['47-butler', '#/butler', 14000, ['e', 3000, 'e', 2500, 'e', 4200], fertig],
   // Achtundzwanzig Kinder steigen ein, Walter trägt ihre Rucksäcke.
-  ['48-ankunft', '#/ermittlung/geschichte/24', 11000, ['e', 1900, 'e', 1900, 'e', 1900, 'e', 1900, 'e', 2200, 'e', 2600], fertig],
+  ['48-ankunft', '#/ermittlung/geschichte/24', 11000, ['e', 1900, 'e', 1900, 'e', 1900, 'e', 1900, 'e', 2600, 'e', 2600, 'e', 2600, 'e', 3600], fertig],
   // Vorgespräch überspringen, das erste Blatt aufs Pult, dann spielt das Walzenklavier von selbst.
   ['38-stummfilm', '#/stummfilm?los=1', 14000, [[1748, 1018], 3500, '1', 24000], { ...fertig, stummfilm: { selbst: true, filme: 1 } }],
 ];
