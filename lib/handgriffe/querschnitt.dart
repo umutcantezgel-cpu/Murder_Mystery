@@ -159,7 +159,7 @@ class _QuerschnittState extends HandgriffZustand<Querschnitt> {
     _zieht = true;
     _gewaehlt = null;
     Haptics.selection();
-    _klinge('hand_kiste', 0.35, 1.5);
+    _klinge('figur', 0.6, 1.1);
     _hoere(_spiel.frage(q), q);
   }
 
@@ -176,7 +176,7 @@ class _QuerschnittState extends HandgriffZustand<Querschnitt> {
         if (davor != null) {
           _hoere(_spiel.stelle(q, davor), q);
         } else {
-          _klinge('hand_kiste', 0.3, 1.3);
+          _klinge('figur', 0.5);
         }
         return;
       }
@@ -247,7 +247,7 @@ class _QuerschnittState extends HandgriffZustand<Querschnitt> {
         _klinge('regung_taste', 0.4, 0.7);
         melde(l.handgriff_querschnitt_besetzt);
       case Hausding.heim:
-        _klinge('hand_kiste', 0.3, 1.3);
+        _klinge('figur', 0.5);
       case Hausding.fertig:
         _klinge('erfolg', 0.45);
         final t = widget.szene.text('ganz');
