@@ -57,6 +57,7 @@ void maleKoffer(Canvas c, Rect r, Color f, {List<Color> kleber = const []}) {
       ..save()
       ..translate(r.left + r.width * (0.36 + i * 0.17), r.top + r.height * (i.isEven ? 0.66 : 0.6))
       ..rotate(i.isEven ? -0.2 : 0.16)
+      ..scale(math.max(1, r.width / 150))
       ..drawRect(const Rect.fromLTWH(-9, -7, 18, 14), Paint()..color = const Color(0xFFF7EBC9))
       ..drawRect(const Rect.fromLTWH(-7, -5, 14, 10), Paint()..color = k)
       ..restore();
