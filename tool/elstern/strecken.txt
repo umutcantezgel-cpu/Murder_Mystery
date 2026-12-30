@@ -1,0 +1,89 @@
+# Das Netz der Elstern: Stadt, Stadt, und ob man übers Wasser muss. Dauer und Abfahrten rechnet lib/elstern/netz.dart.
+lissabon porto
+lissabon sevilla
+lissabon madrid
+porto madrid
+porto bordeaux
+sevilla madrid
+sevilla barcelona
+madrid barcelona
+madrid bordeaux
+barcelona marseille
+barcelona rom schiff
+bordeaux paris
+bordeaux marseille
+marseille paris
+marseille zuerich
+marseille florenz
+marseille palermo schiff
+paris london schiff
+paris bruessel
+paris zuerich
+paris muenchen
+london edinburgh
+london dublin schiff
+london amsterdam schiff
+edinburgh dublin schiff
+edinburgh bergen schiff
+bruessel amsterdam
+bruessel koeln
+bruessel london schiff
+amsterdam koeln
+amsterdam hamburg
+koeln hamburg
+koeln muenchen
+koeln berlin
+hamburg berlin
+hamburg kopenhagen
+berlin kopenhagen
+berlin danzig
+berlin warschau
+berlin prag
+berlin muenchen
+kopenhagen oslo
+kopenhagen stockholm
+oslo bergen
+oslo stockholm
+stockholm helsinki schiff
+stockholm tallinn schiff
+stockholm danzig schiff
+helsinki tallinn schiff
+tallinn riga
+riga warschau
+riga danzig
+riga stockholm schiff
+danzig warschau
+warschau krakau
+krakau prag
+krakau wien
+krakau budapest
+prag wien
+prag muenchen
+muenchen wien
+muenchen zuerich
+muenchen venedig
+zuerich venedig
+zuerich florenz
+wien budapest
+wien triest
+wien venedig
+budapest belgrad
+budapest bukarest
+budapest triest
+belgrad sofia
+belgrad bukarest
+belgrad triest
+belgrad thessaloniki
+sofia istanbul
+sofia thessaloniki
+sofia bukarest
+bukarest istanbul
+thessaloniki athen
+thessaloniki istanbul
+athen istanbul schiff
+athen palermo schiff
+athen triest schiff
+triest venedig
+venedig florenz
+florenz rom
+rom palermo

@@ -8,6 +8,7 @@ import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../puppenhaus/knobel_seite.dart' show Sterne;
+import '../stammrunde/melden.dart' show Pokalzeile;
 import '../stil/stil.dart';
 import 'baukasten.dart';
 import 'fahrt.dart';
@@ -82,7 +83,10 @@ class Tischrunde extends StatefulWidget {
   final int runden, sekunden;
   final List<int> gehabt;
   final ValueChanged<List<int>> onGehabt;
-  final VoidCallback onFertig, onZu, onNochmal;
+  final VoidCallback onZu, onNochmal;
+
+  /// Am Ende, mit den Sternen für alle zusammen.
+  final ValueChanged<int> onFertig;
 
   /// Nur für Tests und Bilder.
   final int? saat;
@@ -104,6 +108,8 @@ class TischrundeState extends State<Tischrunde> {
 
   int get _nr => album.length;
   int get summe => album.fold(0, (n, s) => n + s.punkte);
+  int get _hoechstens => widget.runden * Gesicht.hoechstens;
+  int get _sterne => tischsterne(summe, _hoechstens);
 
   @override
   void initState() {
@@ -132,7 +138,7 @@ class TischrundeState extends State<Tischrunde> {
       album.add((ziel: ziel, gebaut: _bild, punkte: _bild.treffer(ziel), von: Gesicht.hoechstens));
       if (_nr < widget.runden) _neu();
     });
-    if (_nr >= widget.runden) widget.onFertig();
+    if (_nr >= widget.runden) widget.onFertig(_sterne);
   }
 
   @override
@@ -214,7 +220,7 @@ class TischrundeState extends State<Tischrunde> {
   }
 
   Widget _ende(BuildContext context) {
-    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), breit = MRahmen.doppelseite(context), hoechstens = widget.runden * Gesicht.hoechstens, sterne = tischsterne(summe, hoechstens);
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), breit = MRahmen.doppelseite(context), sterne = _sterne;
     return Tischseite(
       key: const ValueKey('zeuge-ende'),
       marke: l.zeuge_titel,
@@ -229,9 +235,10 @@ class TischrundeState extends State<Tischrunde> {
         children: [
           Sterne(sterne, groesse: breit ? 84 : 62),
           const SizedBox(height: 4),
-          Text(l.zeuge_punkte(summe, hoechstens), style: s.ueberschrift.copyWith(fontSize: breit ? 32 : 26, color: f.akzentHell)),
+          Text(l.zeuge_punkte(summe, _hoechstens), style: s.ueberschrift.copyWith(fontSize: breit ? 32 : 26, color: f.akzentHell)),
           const SizedBox(height: MMass.s24),
           Album(album),
+          const Pokalzeile(spiel: 'augenzeuge'),
         ],
       ),
     );

@@ -27,6 +27,12 @@ const Map<String, Klangbild> spielKlang = {
   passagiereAmTisch: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_dampfersaal', pausen: true),
   passagiereImSturm: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_dampfersturm', pausen: true),
   passagiereImNebel: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.4, atmosphaere: 'atmo_dampfernebel', pausen: true),
+  // Quer durch Europa: das Dienstzimmer am Bahnhof, die Straßen, der Speisewagen und der Bahnsteig, wenn es ernst wird.
+  '/elstern': Klangbild(musik: 'spiel_zeitung', pegel: 0.6, atmosphaere: 'atmo_bahnhof', pausen: true, wechsel: ['raetsel_2']),
+  elsternInDerStadt: Klangbild(musik: 'spiel_jagd', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_altstadt', pausen: true, wechsel: ['raetsel_3']),
+  elsternImZug: Klangbild(musik: 'spiel_zeitung', pegel: 0.4, atmosphaere: 'atmo_zug', pausen: true),
+  elsternAufDemSchiff: Klangbild(musik: 'spiel_zeitung', pegel: 0.4, atmosphaere: 'atmo_dampfer', pausen: true),
+  elsternAmGleis: Klangbild(musik: 'spiel_jagd', zweispurig: true, pegel: 0.55, spannung: 0.7, atmosphaere: 'atmo_bahnsteig'),
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
   '/hotel': Klangbild(musik: 'spiel_hotel', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   '/kabinett/runde': _wette,
@@ -69,6 +75,9 @@ const gesuchtAnDerStirn = 'gesucht:stirn';
 /// „Blinde Passagiere“, abends am Kapitänstisch, je nach Wetter. Die zweite Spur kommt dazu, wenn die Kapitänin kaum
 /// noch Geduld hat ([Musikregie.spieldruck]).
 const passagiereAmTisch = 'passagiere:tisch', passagiereImSturm = 'passagiere:sturm', passagiereImNebel = 'passagiere:nebel';
+
+/// „Die Elstern“: unterwegs in einer Stadt, im Zug, auf dem Schiff und am Gleis, wo es auf Minuten ankommt.
+const elsternInDerStadt = 'elstern:stadt', elsternImZug = 'elstern:zug', elsternAufDemSchiff = 'elstern:schiff', elsternAmGleis = 'elstern:gleis';
 
 const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);

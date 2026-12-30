@@ -22109,4 +22109,887 @@ class LEn extends L {
   @override
   String get stamm_wer_gewann_seite =>
       'Tap everyone who was in the winning gang.';
+
+  @override
+  String get els_titel => 'The Magpies';
+
+  @override
+  String get els_unter =>
+      'By night train and timetable across Europe, on the heels of a very polite gang.';
+
+  @override
+  String get els_so => 'Sun';
+
+  @override
+  String get els_mo => 'Mon';
+
+  @override
+  String get els_di => 'Tue';
+
+  @override
+  String get els_mi => 'Wed';
+
+  @override
+  String get els_do => 'Thu';
+
+  @override
+  String get els_fr => 'Fri';
+
+  @override
+  String get els_sa => 'Sat';
+
+  @override
+  String get els_bummelzug => 'Slow train';
+
+  @override
+  String get els_eilzug => 'Express';
+
+  @override
+  String get els_nachtzug => 'Night train';
+
+  @override
+  String get els_schiff => 'Boat';
+
+  @override
+  String els_stunden(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hrs',
+      one: '1 hr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String els_minuten(int n) {
+    return '$n min';
+  }
+
+  @override
+  String els_stunden_minuten(int h, int m) {
+    String _temp0 = intl.Intl.pluralLogic(
+      h,
+      locale: localeName,
+      other: '$h hrs',
+      one: '1 hr',
+    );
+    return '$_temp0 $m min';
+  }
+
+  @override
+  String get els_haar => 'Hair';
+
+  @override
+  String get els_haar_0 => 'black hair';
+
+  @override
+  String get els_haar_1 => 'red hair';
+
+  @override
+  String get els_haar_2 => 'blond hair';
+
+  @override
+  String get els_haar_3 => 'grey hair';
+
+  @override
+  String get els_kopf => 'Headwear';
+
+  @override
+  String get els_kopf_0 => 'no hat';
+
+  @override
+  String get els_kopf_1 => 'bowler hat';
+
+  @override
+  String get els_kopf_2 => 'beret';
+
+  @override
+  String get els_kopf_3 => 'flat cap';
+
+  @override
+  String get els_merkmal => 'Look out for';
+
+  @override
+  String get els_merkmal_0 => 'glasses';
+
+  @override
+  String get els_merkmal_1 => 'red scarf';
+
+  @override
+  String get els_merkmal_2 => 'yellow scarf';
+
+  @override
+  String get els_merkmal_3 => 'plaster on the cheek';
+
+  @override
+  String get els_gepaeck => 'Luggage';
+
+  @override
+  String get els_gepaeck_0 => 'birdcage';
+
+  @override
+  String get els_gepaeck_1 => 'violin case';
+
+  @override
+  String get els_gepaeck_2 => 'hatbox';
+
+  @override
+  String get els_gepaeck_3 => 'umbrella';
+
+  @override
+  String get els_marotte => 'Habit';
+
+  @override
+  String get els_marotte_0 => 'whistles all the time';
+
+  @override
+  String get els_marotte_1 => 'counts stairs';
+
+  @override
+  String get els_marotte_2 => 'knits';
+
+  @override
+  String get els_marotte_3 => 'talks to pigeons';
+
+  @override
+  String get els_proviant => 'Snack';
+
+  @override
+  String get els_proviant_0 => 'liquorice';
+
+  @override
+  String get els_proviant_1 => 'gherkins';
+
+  @override
+  String get els_proviant_2 => 'peppermints';
+
+  @override
+  String get els_proviant_3 => 'cheese';
+
+  @override
+  String get els_nord => 'north';
+
+  @override
+  String get els_nordost => 'north-east';
+
+  @override
+  String get els_ost => 'east';
+
+  @override
+  String get els_suedost => 'south-east';
+
+  @override
+  String get els_sued => 'south';
+
+  @override
+  String get els_suedwest => 'south-west';
+
+  @override
+  String get els_west => 'west';
+
+  @override
+  String get els_nordwest => 'north-west';
+
+  @override
+  String get els_gelogen => 'That was a fib.';
+
+  @override
+  String get els_taschen => 'Your coat pockets';
+
+  @override
+  String get els_taschen_leer => 'Your coat pockets are empty.';
+
+  @override
+  String els_schild(String stadt) {
+    return 'There was a sign on the last carriage: $stadt.';
+  }
+
+  @override
+  String els_frist(String tag, String zeit) {
+    return 'You have until $tag $zeit';
+  }
+
+  @override
+  String get els_zum_gleis => 'To the train';
+
+  @override
+  String get els_tafel => 'Departures';
+
+  @override
+  String get els_karte => 'Map of Europe';
+
+  @override
+  String get els_fuehrer => 'Guidebook';
+
+  @override
+  String get els_steckbrief => 'Description';
+
+  @override
+  String get els_traeger => 'Porter';
+
+  @override
+  String get els_traeger_war => 'Has told you all he knows.';
+
+  @override
+  String get els_traeger_text => 'Sees every train and every direction.';
+
+  @override
+  String get els_schlafen => 'Sleep in the waiting room';
+
+  @override
+  String els_schlafen_text(String zeit) {
+    return 'Until $zeit, when the town opens.';
+  }
+
+  @override
+  String get els_telegramm => 'Telegram to head office';
+
+  @override
+  String els_sterne_bis(String tag, String zeit) {
+    return 'Three stars until $tag $zeit.';
+  }
+
+  @override
+  String get els_ort_fertig => 'Nothing more to learn here.';
+
+  @override
+  String get els_ort_wieder => 'There is more to ask here.';
+
+  @override
+  String els_offen(int bis) {
+    return 'Open until $bis:00';
+  }
+
+  @override
+  String els_zu(int von, int bis) {
+    return 'Closed, open $von:00 to $bis:00';
+  }
+
+  @override
+  String els_warten(String zeit, String dauer) {
+    return 'Wait until $zeit ($dauer)';
+  }
+
+  @override
+  String get els_kaffee => 'Knock with a pot of coffee';
+
+  @override
+  String get els_frage_wohin => 'Where were they heading?';
+
+  @override
+  String get els_frage_wer => 'What did they look like?';
+
+  @override
+  String get els_brot => 'Offer a cheese sandwich, it saves time';
+
+  @override
+  String get els_in_die_stadt => 'Back to town';
+
+  @override
+  String get els_feder => 'A feather on the collar';
+
+  @override
+  String get els_fund => 'Something is lying here';
+
+  @override
+  String get els_fund_fertig => 'The find has been dealt with.';
+
+  @override
+  String get els_lupe => 'Use the good magnifying glass';
+
+  @override
+  String els_danke(String wort) {
+    return 'Thank you is “$wort” here.';
+  }
+
+  @override
+  String get els_fuehrer_text => 'Which nearby city fits what you have heard?';
+
+  @override
+  String get els_doch => 'Possible after all';
+
+  @override
+  String get els_streichen => 'Rule out';
+
+  @override
+  String get els_nichts_gehoert =>
+      'Nobody has told you anything about the destination yet.';
+
+  @override
+  String els_richtung(String richtung) {
+    return 'Lies to the $richtung';
+  }
+
+  @override
+  String els_mit_schiff(String dauer) {
+    return 'by boat about $dauer';
+  }
+
+  @override
+  String els_mit_zug(String dauer) {
+    return 'by train about $dauer';
+  }
+
+  @override
+  String get els_karte_text =>
+      'Tap a city. Dark lines are railways, pale dotted ones are boats.';
+
+  @override
+  String get els_von_hier => 'Trains from here go to';
+
+  @override
+  String get els_tafel_text => 'Tap a train to see the ticket.';
+
+  @override
+  String els_an_bord(String stadt) {
+    return 'Aboard for $stadt';
+  }
+
+  @override
+  String els_einsteigen(String stadt) {
+    return 'Board for $stadt';
+  }
+
+  @override
+  String get els_spalte_ab => 'DEP';
+
+  @override
+  String get els_spalte_ziel => 'TO';
+
+  @override
+  String get els_spalte_gleis => 'PL.';
+
+  @override
+  String get els_nur_offene => 'Show possible places only';
+
+  @override
+  String els_auch_gestrichene(int n) {
+    return 'Show places ruled out ($n)';
+  }
+
+  @override
+  String els_ankunft(String tag, String zeit) {
+    return 'arr. $tag $zeit';
+  }
+
+  @override
+  String els_gleis(int n) {
+    return 'Platform $n';
+  }
+
+  @override
+  String get els_morgen => 'tomorrow';
+
+  @override
+  String els_wartezeit(String dauer) {
+    return 'You wait another $dauer on the platform.';
+  }
+
+  @override
+  String get els_zu_spaet => 'This train arrives after your deadline.';
+
+  @override
+  String get els_gueter => 'At once, by goods train';
+
+  @override
+  String get els_heizer => 'Talk to the stoker, half the time';
+
+  @override
+  String els_unterwegs(String von, String nach) {
+    return '$von to $nach';
+  }
+
+  @override
+  String els_aussteigen(String stadt) {
+    return 'Get off in $stadt';
+  }
+
+  @override
+  String get els_spaeter => 'The train arrives later.';
+
+  @override
+  String get els_frueher => 'The train arrives early.';
+
+  @override
+  String get els_brief_text => 'Every clue rules somebody out.';
+
+  @override
+  String get els_brief_verkleidet =>
+      'Something will have changed on the train: hats, scarves and cases can be swapped. Habits cannot.';
+
+  @override
+  String get els_zurueck => 'Back';
+
+  @override
+  String get els_strittig => 'The witnesses do not agree.';
+
+  @override
+  String els_passt(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'This fits $n people',
+      one: 'This fits just one person',
+      zero: 'This fits nobody',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get els_passt_niemand =>
+      'One statement must be wrong. Take another good look at the witnesses.';
+
+  @override
+  String get els_gesagt => 'What you have heard';
+
+  @override
+  String els_aus(String stadt) {
+    return 'From $stadt';
+  }
+
+  @override
+  String els_abfahrt_um(String zeit) {
+    return 'Departs $zeit';
+  }
+
+  @override
+  String els_noch(String dauer) {
+    return '$dauer left';
+  }
+
+  @override
+  String els_beschwerden(int n) {
+    return '$n of 3 complaints';
+  }
+
+  @override
+  String get els_im_zug => 'Who is it?';
+
+  @override
+  String get els_im_zug_text =>
+      'The train is waiting. Find the compartment with the magpie in it.';
+
+  @override
+  String els_im_zug_verkleidet(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'The train is waiting. $n things about the look are a disguise.',
+      one: 'The train is waiting. One thing about the look is a disguise.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get els_pfeife => 'Whistle: hold the train';
+
+  @override
+  String get els_ohne_brief =>
+      'You have no clue yet what the person looks like.';
+
+  @override
+  String els_abteil(int n) {
+    return 'Compartment $n';
+  }
+
+  @override
+  String get els_greif_zu => 'That is the magpie';
+
+  @override
+  String get els_klopfen => 'Knock';
+
+  @override
+  String get els_vierkant => 'Use the carriage key';
+
+  @override
+  String get els_naechstes => 'Next compartment';
+
+  @override
+  String get els_bahnsteig => 'Back to the platform';
+
+  @override
+  String get els_vergleich => 'Your description';
+
+  @override
+  String get els_stimmt => 'matches';
+
+  @override
+  String get els_stimmt_nicht => 'does not match';
+
+  @override
+  String get els_halt => 'The 12:02 train';
+
+  @override
+  String get els_halt_wartet =>
+      'The station is finished. Twenty-three people stand on the platform, holding their breath. Only the signal still says go, as it does every day. It is up to you to pull the lever.';
+
+  @override
+  String get els_halt_kommt => 'Here it comes. Pull the lever down!';
+
+  @override
+  String get els_halt_vorbei =>
+      'Straight through, as always. “It will be back tomorrow,” says Henrietta Magpie. “That much is certain.”';
+
+  @override
+  String get els_halt_bremst => 'It is braking.';
+
+  @override
+  String get els_halt_steht =>
+      'Two minutes past twelve. The train has stopped. Nobody says a word, there is only the hiss of steam. Then a door opens.';
+
+  @override
+  String get els_halt_bereit => 'I am ready';
+
+  @override
+  String get els_halt_morgen => 'Next day at 12:02';
+
+  @override
+  String get els_halt_hebel => 'Pull the lever';
+
+  @override
+  String get els_halt_tuer => 'Walk to the door';
+
+  @override
+  String els_weiter(String stadt) {
+    return 'Carry on in $stadt';
+  }
+
+  @override
+  String get els_erster => 'Start the job';
+
+  @override
+  String els_naechster(int k) {
+    return 'Next case, chapter $k';
+  }
+
+  @override
+  String get els_frei => 'Free chase';
+
+  @override
+  String get els_brett_gefasst => 'CAUGHT';
+
+  @override
+  String get els_brett_km => 'KILOMETRES';
+
+  @override
+  String get els_gruss_neu =>
+      '“You are the new recruit? Keep your coat on. The train does not wait either.”';
+
+  @override
+  String get els_gruss_ende =>
+      '“It has gone quiet. A little too quiet. But there is always one more feather lying about.”';
+
+  @override
+  String els_gruss(String satz) {
+    return '“$satz”';
+  }
+
+  @override
+  String get els_gruss_0 =>
+      'Eleven telegrams came in last night. Two of them make sense.';
+
+  @override
+  String get els_gruss_1 =>
+      'Take a sandwich. The dining car has nothing left but opinions.';
+
+  @override
+  String get els_gruss_2 =>
+      'Trains do not wait. Magpies do not either. Nor, incidentally, do I.';
+
+  @override
+  String get els_gruss_3 =>
+      'If somebody is nice to you, take a look at their collar.';
+
+  @override
+  String get els_tagesjagd => 'Chase of the day';
+
+  @override
+  String get els_tagesjagd_text =>
+      'The same magpie for everyone, until midnight.';
+
+  @override
+  String get els_tagesjagd_fertig => 'Done. There is a new one tomorrow.';
+
+  @override
+  String get els_akten => 'The cases';
+
+  @override
+  String els_akten_stand(int n, int von) {
+    return '$n of $von chapters solved';
+  }
+
+  @override
+  String get els_akten_text =>
+      'Ten chapters of three chases each. Two captures open the next one.';
+
+  @override
+  String els_kapitel_zu(int k) {
+    return 'Chapter $k, still locked';
+  }
+
+  @override
+  String els_kapitel_fall(int k, int n) {
+    return 'Chapter $k, case $n';
+  }
+
+  @override
+  String els_tatort(String stadt) {
+    return 'Scene of the crime: $stadt';
+  }
+
+  @override
+  String get els_offen_fall => 'Something is missing here.';
+
+  @override
+  String els_frei_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n levels open, a different route every time',
+      one: 'One level open, a different route every time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get els_frei_unter => 'Who runs where is drawn afresh every time.';
+
+  @override
+  String get els_auslosen => 'Draw a chase';
+
+  @override
+  String els_stufe(int n) {
+    return 'Level $n';
+  }
+
+  @override
+  String els_stufe_weg(int n, int leute) {
+    return 'Across $n cities, $leute people on the train.';
+  }
+
+  @override
+  String els_stufe_verkleidet(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'The magpie wears a disguise, $n things will not match.',
+      one: 'The magpie wears a disguise, one thing will not match.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String els_stufe_helfer(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people along the way tell fibs. Watch for feathers.',
+      one: 'Somebody along the way tells fibs. Watch for feathers.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String els_stufe_zu(int k) {
+    return 'First catch two magpies in chapter $k.';
+  }
+
+  @override
+  String get els_regal => 'Lost property';
+
+  @override
+  String els_regal_stand(int n, int von) {
+    return '$n of $von items recovered';
+  }
+
+  @override
+  String get els_regal_text => 'Everything you have brought back. Tap an item.';
+
+  @override
+  String els_fehlt(String stadt) {
+    return '$stadt: nothing found yet';
+  }
+
+  @override
+  String get els_kartei => 'Card index';
+
+  @override
+  String els_kartei_stand(int n, int von) {
+    return '$n of $von magpies caught';
+  }
+
+  @override
+  String get els_kartei_text =>
+      'Everyone in the gang. Those you caught will tell you why.';
+
+  @override
+  String els_gefasst_name(String name) {
+    return '$name, caught';
+  }
+
+  @override
+  String get els_gefasst_stempel => 'CAUGHT';
+
+  @override
+  String els_staedte_stand(int n, int von) {
+    return '$n of $von cities visited';
+  }
+
+  @override
+  String get els_buch => 'The timetable book';
+
+  @override
+  String get els_buch_text => 'What happened between the journeys.';
+
+  @override
+  String els_blatt(int n, int von) {
+    return 'Page $n of $von';
+  }
+
+  @override
+  String els_blatt_zu(int n) {
+    return 'Page $n';
+  }
+
+  @override
+  String get els_blatt_zu_text => 'Comes with the next chapter.';
+
+  @override
+  String get els_zum_auftrag => 'To the assignment';
+
+  @override
+  String get els_ins_dienstzimmer => 'To the office';
+
+  @override
+  String get els_regel_1 =>
+      'Ask around town about the destination and the looks. Every question costs time.';
+
+  @override
+  String get els_regel_2 =>
+      'Find the city that fits in the guidebook and follow by train.';
+
+  @override
+  String get els_regel_3 =>
+      'Once you have caught up, pick the magpie out of the train.';
+
+  @override
+  String get els_alte_endet => 'This ends the chase that is still going.';
+
+  @override
+  String get els_hinfahren => 'Go there';
+
+  @override
+  String get els_verpasst => 'Gone';
+
+  @override
+  String get els_verpasst_text =>
+      '“The train has left. But there is always a sign on the last carriage. After it!”';
+
+  @override
+  String get els_gefasst => 'Caught!';
+
+  @override
+  String els_gefasst_in(String stadt, String dauer, int km) {
+    return 'In $stadt, after $dauer and $km kilometres.';
+  }
+
+  @override
+  String els_tage_stunden(int t, int h) {
+    String _temp0 = intl.Intl.pluralLogic(
+      h,
+      locale: localeName,
+      other: '$h hours',
+      one: 'one hour',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      h,
+      locale: localeName,
+      other: '$h hours',
+      one: 'one hour',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      h,
+      locale: localeName,
+      other: '$h hours',
+      one: 'one hour',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      t,
+      locale: localeName,
+      other: '$t days and $_temp0',
+      one: 'one day and $_temp1',
+      zero: '$_temp2',
+    );
+    return '$_temp3';
+  }
+
+  @override
+  String get els_beute_neu => 'New in lost property';
+
+  @override
+  String get els_beute_zurueck => 'Back where it belongs';
+
+  @override
+  String els_neues_kapitel(int k) {
+    return 'On to chapter $k';
+  }
+
+  @override
+  String get els_noch_eine => 'Another chase';
+
+  @override
+  String get els_verschicken => 'Pass it on';
+
+  @override
+  String els_verschicken_text(
+    String von,
+    String nach,
+    String dauer,
+    String sterne,
+  ) {
+    return 'The Magpies: chased from $von to $nach, caught after $dauer. $sterne Can you do it faster?';
+  }
+
+  @override
+  String get els_entwischt => 'Got away';
+
+  @override
+  String get els_nochmal => 'Try it again';
+
+  @override
+  String get els_so_war_es => 'This was the route';
+
+  @override
+  String els_es_war(String name) {
+    return 'It was $name.';
+  }
+
+  @override
+  String get els_zeile =>
+      'By night train across Europe, on the heels of a polite gang of thieves.';
+
+  @override
+  String get els_marke => 'Solo, right across Europe';
+
+  @override
+  String get els_hinterher => 'Carry on chasing';
+
+  @override
+  String get els_antreten => 'Start the job';
+
+  @override
+  String els_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n magpies caught',
+      one: 'One magpie caught',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get els_klopf_an =>
+      'What you know cannot be seen. Knock and listen closely.';
 }

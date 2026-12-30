@@ -13,16 +13,28 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/alibi/vorrat.dart';
+import 'package:mordakte/altstadt/seite.dart';
 import 'package:mordakte/app/router.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/filmplakat.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/laden.dart';
+import 'package:mordakte/game/input/erste_schritte.dart';
 import 'package:mordakte/game/mordakte_game.dart';
+import 'package:mordakte/gesucht/gesucht_seite.dart';
+import 'package:mordakte/gesucht/vorrat.dart';
 import 'package:mordakte/klang/aufnahmen.dart';
+import 'package:mordakte/maulwurf/vorrat.dart';
 import 'package:mordakte/party/skript.dart';
+import 'package:mordakte/stammrunde/melden.dart';
+import 'package:mordakte/stammrunde/seite.dart';
+import 'package:mordakte/stammrunde/vorrat.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../../test/altstadt/hilfe.dart';
+import '../../test/altstadt/seiten.dart';
+import '../../test/stammrunde/stamm_hilfe.dart' show fuelleBuch;
 import 'store_werkbank.dart';
 
 const _groesse = Size(443, 960);
@@ -178,6 +190,60 @@ void main() {
       r.mira.bewegt(r.x - 1.8 + s * 0.3, r.y + 1.2 - s * 0.5, 3, r.raum);
       r.ole.bewegt(r.x + 1.6 - s * 0.3, r.y + 0.4 + s * 0.5, 2, r.raum);
     };
+  });
+  szene('altstadt', 3.0, (w) async {
+    MordakteGame.debugInitialZoom = 1.2;
+    await w.seite(Routes.altstadt, vorher: (meta) async {
+      meta.sichereAltstadt(bekannterStand(stadtInhalt(), faelle: 3, zeit: 2).toJson());
+      for (final h in const [ErsteSchritte.laufen, ErsteSchritte.tun]) {
+        meta.hinweisGelesen(h);
+      }
+    });
+    await w.bis(find.byKey(const ValueKey('los')));
+    await w.t.tap(find.byKey(const ValueKey('los')));
+    await w.warte(10);
+    final k = w.t.state<AltstadtSeiteState>(find.byType(AltstadtSeite)).karte!;
+    final (x, y) = k.platz('brunnen')!;
+    for (var i = 0; i < 150; i++) {
+      k.szenenSchritt(0.1);
+    }
+    k.setzeDetektiv(x - 1.5, y + 2.5, facing: 1.2);
+    await w.warte(6);
+    return laufe(w.t, [(0.1, [rechts]), (1.3, [rechts, runter]), (2.3, [rechts])]);
+  });
+  // Handy an die Stirn: Das Wort steht da, die Bande hat es, das nächste kommt.
+  szene('gesucht', 2.5, (w) async {
+    final (vorrat, leute) = (await w.t.runAsync(() async => (await Gesuchtvorrat.laden(sprache), await Alibivorrat.laden(sprache))))!;
+    await w.zeige(GesuchtSeite(zurueck: '/', vorrat: vorrat, leute: leute, heute: 6, saat: 1));
+    Future<void> tippe(String key, int danach) async {
+      final f = find.byKey(ValueKey(key));
+      await w.t.ensureVisible(f);
+      await w.laufe(const Duration(milliseconds: 100));
+      await w.t.tap(f, warnIfMissed: false);
+      await w.laufe(Duration(milliseconds: danach));
+    }
+
+    await tippe('gesucht-los', 400);
+    await tippe('gesucht-bereit-los', 3900);
+    Future<void> richtig() => w.t.tap(find.byKey(const ValueKey('gesucht-richtig')), warnIfMissed: false);
+    return dann([(0.8, richtig), (1.75, richtig)]);
+  });
+  // Der Wanderpokal geht über den Tisch.
+  szene('stammrunde', 2.7, (w) async {
+    rundenuhr = () => DateTime(2027, 1, 9, 21);
+    addTearDown(() => rundenuhr = DateTime.now);
+    final (stamm, vorrat, alibi) = (await w.t.runAsync(() async => (await Stammrundenvorrat.laden(sprache), await Maulwurfvorrat.laden(sprache), await Alibivorrat.laden(sprache))))!;
+    final tafel = Grossetafel(alibi, vorrat), buch = w.meta.stammrunde;
+    buch.nenne(stamm.namen.first);
+    fuelleBuch(w.meta, tafel, 34, leute: 4);
+    w.meta.stammrunde.merkeGefeiert(w.meta.stammrunde.runden.length);
+    await w.zeige(StammrundeSeite(zurueck: Routes.start, tafel: tafel, vorrat: stamm, saat: 5));
+    final s = w.meta.stammrunde, da = s.heute(rundentag), neu = da.indexWhere((m) => m.id != s.lauf.halter);
+    s.trageEin(tag: rundentag, stunde: 21, spiel: 'maulwurf', leute: [for (final m in da) (name: m.name, look: m.look)], sieger: [neu]);
+    // Von vorn auf die Seite: Sie zeigt zuerst, was noch nicht gefeiert ist.
+    await w.t.pumpWidget(const SizedBox());
+    await w.zeige(StammrundeSeite(key: UniqueKey(), zurueck: Routes.start, tafel: tafel, vorrat: stamm, saat: 5), dauer: 0);
+    return (s) async {};
   });
   szene('rollen', 2.4, (w) async {
     await w.abend(const PartyDev(fall: 'schlosskeller', rollen: 6, bis: PartyPhase.rollen, salz: 'store'));
