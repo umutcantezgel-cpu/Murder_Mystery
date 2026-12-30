@@ -21,7 +21,7 @@ class Waechteruhr extends Maschinenbild {
   double get _u => hoch ? 12 : 15;
   Offset get _maerz => hoch ? const Offset(39.5, 62) : const Offset(98, 47);
   double get _mr => hoch ? 8.4 : 7.6;
-  Offset get _nagel => hoch ? const Offset(39, 76) : const Offset(46, 50);
+  Offset get _nagel => hoch ? const Offset(39, 76) : const Offset(46, 33);
   Offset get _loch => _uhr + Offset(_u * 0.98, 0);
 
   /// Wo ein Augenblick auf dem Papier sitzt: Stunden seit Mitternacht, gemessen am Rand.
