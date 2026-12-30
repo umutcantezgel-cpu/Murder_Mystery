@@ -42,6 +42,8 @@ part 'szenen_haeuser.dart';
 part 'szenen_erzaehlt.dart';
 part 'szenen_funkhaus.dart';
 part 'szenen_kammern.dart';
+part 'szenen_kanal.dart';
+part 'szenen_maske.dart';
 part 'szenen_vorher.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
@@ -1143,6 +1145,32 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_mausschlaeft': (_mausschlaeft, -26),
   'szene_handabdruecke': (_handabdruecke, -27),
   'szene_schornsteinleer': (_schornsteinleer, -28),
+  'szene_uhrdurchwand': (_uhrdurchwand, -28),
+  'szene_dreimuenzen': (_dreimuenzen, -28),
+  'szene_rudertfort': (_rudertfort, -27),
+  'szene_taureisst': (_taureisst, -27),
+  'szene_ohnelenker': (_ohnelenker, -26),
+  'szene_entevorfahrt': (_entevorfahrt, -28),
+  'szene_stabscheu': (_stabscheu, -31),
+  'szene_stabvonselbst': (_stabvonselbst, -27),
+  'szene_einesaite': (_eineSaite, -26),
+  'szene_haubekratzt': (_haubekratzt, -28),
+  'szene_zweigverrat': (_zweigverrat, -29),
+  'szene_deckelgong': (_deckelgong, -24),
+  'szene_buechleinklopft': (_buechleinklopft, -28),
+  'szene_hartkissen': (_hartkissen, -27),
+  'szene_walzenende': (_walzenende, -26),
+  'szene_ellbogenklopft': (_ellbogenklopft, -27),
+  'szene_loeffelkanne': (_loeffelkanne, -26),
+  'szene_riegelzurueck': (_riegelzurueck, -27),
+  'szene_bogenbricht': (_bogenbricht, -25),
+  'szene_lederhammer': (_lederhammer, -27),
+  'szene_dielemeine': (_dielemeine, -28),
+  'szene_hohesc': (_hohesc, -20),
+  'szene_stabundglocke': (_stabundglocke, -23),
+  'szene_elfzwoelf': (_elfzwoelf, -23),
+  'szene_kerzumkerz': (_kerzumkerz, -25),
+  'szene_nachlinks': (_nachlinks, -25),
 };
 
 int _n(double s) => (s * musikRate).round();

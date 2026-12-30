@@ -1536,11 +1536,9 @@
   },
   {
    "id": "r_zeilen",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Für wen ist welche Zeile?",
-   "text": [
-    "Quast hat jedem etwas zurückgegeben. Wem gehört was?"
-   ],
+   "text": [],
    "hilfen": [
     "Poldi heißt auch Leopold. Einer muss für Quast aufstehen.",
     "Thea hat ein Jahr lang Briefe geschrieben."
@@ -1548,18 +1546,71 @@
    "geloest": [
     "Poldi, Bruno, Thea, Vera. In dieser Reihenfolge stehen sie auf dem Blatt, und in dieser Reihenfolge werden sie lesen."
    ],
-   "links": [
-    "Der Tote steht auf.",
-    "Karl war es nie.",
-    "Die Briefe gehörten nie uns.",
-    "Evelyn schreit nicht."
-   ],
-   "rechts": [
-    "Dem anderen Leopold, für den ersten",
-    "Dem Bruder, der nie etwas sagt",
-    "Der Frau mit der Puderdose",
-    "Der Frau, die im Dunkeln stand"
-   ]
+   "szene": {
+    "titel": "Für wen ist welche Zeile?",
+    "auftrag": "Quast hat jedem etwas zurückgegeben. Wem gehört was?",
+    "handgriff": "verteilen",
+    "ort": "holz",
+    "wand": "2B2A35",
+    "anfang": "Vier Karten, vier Leute. Dreh jede um, bevor du sie hergibst.",
+    "leute": [
+     {
+      "wer": "poldi",
+      "name": "Poldi",
+      "dank": "Dann steh ich für ihn mit auf. Und wenn's im Knie knackt, lassen wir's drin.",
+      "vor": "Leopold haben wir geheißen, der Quast und ich. Auf den Namen hört jetzt nur noch einer.",
+      "nein": "Das klingt nicht nach mir, mein Lieber."
+     },
+     {
+      "wer": "bruno",
+      "name": "Bruno",
+      "dank": "Die kann ich schon.",
+      "vor": "Karl ist mein Bruder. Reicht.",
+      "nein": "Nicht meine."
+     },
+     {
+      "wer": "thea",
+      "name": "Thea",
+      "dank": "Nie unsere. Da hat er recht gehabt, der alte Esel.",
+      "vor": "Ein Jahr lang Briefe, Schatz. Immer nach dem Abschminken.",
+      "nein": "Die steht mir nicht, Schatz."
+     },
+     {
+      "wer": "vera",
+      "name": "Vera",
+      "dank": "Sie schreit nicht. Dafür habe ich drei Jahre lang geübt.",
+      "vor": "Ich stand im Dunkeln. Das wissen Sie ja nun.",
+      "nein": "Eine schöne Zeile. Sie gehört nur nicht mir."
+     }
+    ],
+    "dinge": [
+     {
+      "bild": "karteikarte",
+      "wem": "vera",
+      "name": "Die erste weiße Karte",
+      "text": "Evelyn schreit nicht."
+     },
+     {
+      "bild": "karteikarte",
+      "wem": "bruno",
+      "name": "Die zweite weiße Karte",
+      "text": "Karl war es nie."
+     },
+     {
+      "bild": "karteikarte",
+      "wem": "poldi",
+      "name": "Die dritte weiße Karte",
+      "text": "Der Tote steht auf."
+     },
+     {
+      "bild": "karteikarte",
+      "wem": "thea",
+      "name": "Die letzte weiße Karte",
+      "text": "Die Briefe gehörten nie uns."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_kurbel",

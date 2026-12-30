@@ -565,7 +565,7 @@ class Klang {
 
   /// Welten, die ihren Klang auch auf der Karte behalten: Die Karte kennt nur
   /// Kulisse und Wetter und ließe es im Fernsehstudio regnen.
-  static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_schneezug', 'atmo_hurrikan', 'atmo_schokolade', 'atmo_schokotag', 'atmo_schokonacht', 'atmo_schokonebel', 'atmo_schokofrueh', 'atmo_schokokalt', 'atmo_palazzo', 'atmo_kanal', 'atmo_hochwasser'};
+  static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_schneezug', 'atmo_hurrikan', 'atmo_schokolade', 'atmo_schokotag', 'atmo_schokonacht', 'atmo_schokonebel', 'atmo_schokofrueh', 'atmo_schokokalt', 'atmo_palazzo', 'atmo_kanal', 'atmo_hochwasser', 'atmo_kanaltag', 'atmo_palazzotag'};
 
   /// Was von draußen kommt und im Haus leiser wird.
   static const _vonDraussen = {'atmo_regen', 'atmo_dampfer', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_moor', 'atmo_schnee', 'atmo_grabung', 'atmo_pool', 'atmo_nachsturm', 'atmo_sonntag', 'atmo_sandsturm', 'atmo_gartenfest', 'atmo_gartennacht', 'atmo_gartenfrueh', 'atmo_tauwetter', 'atmo_hafen', 'atmo_hafenebbe', 'atmo_hafenabend', 'atmo_burgjuni', 'atmo_burgnacht', 'atmo_freibad', 'atmo_freibadstill', 'atmo_freibadabend', 'atmo_see', 'atmo_seestill', 'atmo_seefrueh', 'atmo_pensionsgarten', 'atmo_schulhof', 'atmo_sternnacht', 'atmo_herbsthof', 'atmo_schneemorgen', 'atmo_schokofrueh'};

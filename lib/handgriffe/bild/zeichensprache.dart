@@ -148,7 +148,7 @@ Haltung zeichenhaltung(Zeichen z, double t, Mime m) {
 class Zeichenmaler {
   Zeichenmaler(this.p, this.s, LookDef look, {required this.dichte, required this.ort}) {
     wer = Mime(look, p.breite, dichte, haut: parseHex(look.skin) ?? const Color(0xFFE0B89A));
-    du = Mime(spiegelbild, p.breiteDu, dichte, haut: _duHaut);
+    du = Mime(ort == 'palazzo' ? spiegelbildAlt : spiegelbild, p.breiteDu, dichte, haut: _duHaut);
     grund = rastere(p.g * dichte, (c) {
       c.scale(dichte);
       _raum(c);
@@ -185,6 +185,9 @@ class Zeichenmaler {
   /// Man selbst, wie man in einer Scheibe aussieht: ein Hut, ein Mantel und wenig Farbe.
   static const spiegelbild = LookDef(coat: '#56788a', skin: '#a9c3cc', hair: '#5d7d8b', hat: 'fedora', headColor: '#44626f', gender: 'd', feature: 'glatt rasiert', clothing: 'Mantel');
 
+  /// Dasselbe im Jahr 1764.
+  static const spiegelbildAlt = LookDef(coat: '#56788a', skin: '#a9c3cc', hair: '#5d7d8b', hat: 'dreispitz', headColor: '#44626f', gender: 'd', feature: 'glatt rasiert', clothing: 'Kniehose,Reiserock,Spitzenjabot');
+
   void dispose() {
     wer.dispose();
     du.dispose();
@@ -208,11 +211,20 @@ class Zeichenmaler {
     final s = Stift(c, 31), alles = Offset.zero & p.g, b = p.buehne;
     if (ort == 'freibad') return _freibad(c, s, alles, b);
     final studio = ort == 'studio';
-    final wand = studio ? const Color(0xFF2C3B45) : const Color(0xFF5B4A46);
+    final wand = studio ? const Color(0xFF2C3B45) : (ort == 'palazzo' ? const Color(0xFF5E2B36) : const Color(0xFF5B4A46));
     c.drawRect(alles, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [ton(wand, -0.45), wand, ton(wand, -0.5)], stops: const [0, 0.4, 1]).createShader(alles));
     // Tapete in Streifen, im Studio Filz in Bahnen.
     for (var x = -1.0, i = 0; x < p.g.width; x += studio ? 8 : 4.4, i++) {
       if (i.isEven || studio) c.drawRect(Rect.fromLTWH(x, 0, studio ? 7.6 : 2.2, p.g.height), Paint()..color = Color.fromRGBO(255, 236, 210, studio ? 0.03 : 0.045));
+      if (ort == 'palazzo') {
+        // Damast: Palmetten statt Kringel.
+        for (var y = (i % 2) * 5.0; y < p.g.height + 6; y += 10) {
+          for (final w in const [-0.8, -0.4, 0.0, 0.4, 0.8]) {
+            s.linie(gedreht(ovalPfad(const Offset(0, -2.2), 1, 3.2), w, Offset(x + 1.1, y)), const Color(0x26FFCDB8), 0.16);
+          }
+        }
+        continue;
+      }
       if (!studio && i.isEven) {
         for (var y = 3.0 + (i % 4) * 2; y < p.g.height; y += 8) {
           s.linie(kreisPfad(Offset(x + 1.1, y), 0.55), const Color(0x33FFE6C0), 0.16);
@@ -288,8 +300,18 @@ class Zeichenmaler {
     final s = Stift(c, 12), r = p.scheibe, z = s.z, bad = ort == 'freibad';
     final rahmen = RRect.fromRectAndRadius(r.inflate(1.3), const Radius.circular(1.2));
     maleHolz(s, Path()..addRRect(rahmen), bad ? const Color(0xFFF0E7D2) : const Color(0xFF6E4B2C), h: 1);
+    if (ort == 'palazzo') {
+      s.metall(
+        Path()
+          ..fillType = PathFillType.evenOdd
+          ..addRRect(rahmen)
+          ..addRRect(RRect.fromRectAndRadius(r, const Radius.circular(0.6))),
+        const Color(0xFFC79B45),
+        h: 0.4,
+      );
+    }
     for (final e in [r.topLeft + const Offset(-0.6, -0.6), r.topRight + const Offset(0.6, -0.6), r.bottomLeft + const Offset(-0.6, 0.6), r.bottomRight + const Offset(0.6, 0.6)]) {
-      maleSchraube(s, e, 0.42);
+      ort == 'palazzo' ? s.metall(kreisPfad(e, 0.9), const Color(0xFFE2BC62), h: 0.2) : maleSchraube(s, e, 0.42);
     }
     c
       ..save()
@@ -373,12 +395,23 @@ class Zeichenmaler {
     c
       ..save()
       ..clipPath(pf);
-    for (var y = r.top + 6.2; y < r.bottom; y += 1.6) {
+    for (var y = r.top + 6.2; y < r.bottom && ort != 'palazzo'; y += 1.6) {
       s.strich(Offset(r.left, y), Offset(r.right, y), const Color(0x26406A9A), 0.1);
     }
     c.restore();
-    s.koerper(Path()..addRect(Rect.fromLTWH(r.left, r.top, r.width, 1.7)), const Color(0xFF8A3A34), h: 0.2, kante: 0);
-    for (var x = r.left + 1; x < r.right - 0.4; x += 1.5) {
+    if (ort == 'palazzo') {
+      // Ein Blatt aus einem Notenheft, mit einem Band an die Wand gehängt.
+      for (var i = 0; i < 5; i++) {
+        s.strich(Offset(r.left + 1, r.top + 0.9 + i * 0.36), Offset(r.right - 1, r.top + 0.9 + i * 0.36), const Color(0x55403020), 0.08);
+      }
+      for (final k in const [-1.0, 1.0]) {
+        s.koerper(Path()..moveTo(r.center.dx, r.top + 0.2)..quadraticBezierTo(r.center.dx + k * 1.6, r.top - 1.4, r.center.dx + k * 2.4, r.top + 0.1)..quadraticBezierTo(r.center.dx + k * 1.6, r.top + 0.9, r.center.dx, r.top + 0.2)..close(), const Color(0xFFA5303A), h: 0.2, kante: 0.06);
+      }
+      s.metall(kreisPfad(Offset(r.center.dx, r.top + 0.2), 0.6), const Color(0xFFD9A93C), h: 0.2);
+    } else {
+      s.koerper(Path()..addRect(Rect.fromLTWH(r.left, r.top, r.width, 1.7)), const Color(0xFF8A3A34), h: 0.2, kante: 0);
+    }
+    for (var x = r.left + 1; x < r.right - 0.4 && ort != 'palazzo'; x += 1.5) {
       s
         ..kreis(Offset(x, r.top + 1.1), 0.34, const Color(0xFF2A1614))
         ..strang(Path()..addArc(Rect.fromCenter(center: Offset(x, r.top + 0.3), width: 0.8, height: 2), math.pi * 0.6, math.pi * 1.5), const Color(0xFFC9CED2), 0.24, h: 0.1);

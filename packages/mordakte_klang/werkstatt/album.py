@@ -123,6 +123,21 @@ LISTEN = {1: [
     ('vanille', 'Vanille', None),
     ('einmal_je_minute', 'Einmal in der Minute', None),
     ('zwei_doerfer', 'Zwei Dörfer weiter', None),
+    ('ball_vertretung', 'Exzellenz von Vertretung', None),
+    ('ball_furlana', 'Vier Dutzend Kerzen', None),
+    ('ball_striche', 'Zwanzig Striche', None),
+    ('ball_statuen', 'Wer sich rührt, ist raus', None),
+    ('ball_kork', 'Bis zum Komma', None),
+    ('ball_onkel', 'Der Onkel, der das Salz zählte', None),
+    ('ball_hohes_c', 'Das hohe C', None),
+    ('ball_spiegel', 'Sieben Spiegel', None),
+    ('ball_neunter', 'Der Neunte', None),
+    ('ball_blau', 'Das Blaue Zimmer', None),
+    ('ball_kind', 'Wie man ein Kind hält', None),
+    ('ball_auster', 'Zur Blauen Auster', None),
+    ('ball_briefe', 'Dreißig Briefe', None),
+    ('ball_asche', 'Aschermittwoch', None),
+    ('ball_letzter', 'Der letzte Tanz', None),
 ]}
 AUFTAKT, AUSKLANG = 5.0, 14.0
 

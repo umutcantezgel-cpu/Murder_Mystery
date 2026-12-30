@@ -313,7 +313,7 @@ class _GameViewState extends State<GameView> {
     final pad = MediaQuery.paddingOf(context);
     // Am PC führen Maus und Tasten: Der Joystick ruht unsichtbar, der Knopf nennt seine Taste.
     // Ein Tablet quer ist ebenso breit, braucht aber den Joystick.
-    final amPc = Eingabe.tastatur && MRahmen.doppelseite(context);
+    final amPc = Eingabe.ohneFinger && MRahmen.doppelseite(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = constraints.biggest;

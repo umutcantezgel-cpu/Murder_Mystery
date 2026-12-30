@@ -1656,44 +1656,93 @@ Milo hat elf Türen gemalt. Jette hat dazugeschrieben, wer dahinter wohnt. „Ei
 +griff plan_elf15 raetsel=r_elf15
 # Überlegen, wer wobei herauskommt
 = Work out what brings each of them out
-@raetsel r_elf15 art=zuordnen
+@raetsel r_elf15 art=handgriff
 # Elf Türen in zwanzig Minuten
 = Eleven doors in twenty minutes
 Was bringt wen auf die Straße?
 = What brings whom out into the street?
-+links
-Frau Mandel
-= Mrs. Mandel
-Herr Tietjen
-= Mr. Tietjen
-Herr Noack
-= Mr. Noack
-Herr Grabowski
-= Mr. Grabowski
-Nachtschwester Lutz
-= Nurse Lutz
-Der Schachklub
-= The chess club
-+rechts
-„Ihr Ofen piept!“
-= “Your oven’s beeping!”
-Eine Fahrradklingel, die hakt
-= A bicycle bell that sticks
-„Es schneit wieder!“
-= “It’s snowing again!”
-Dreimal Bellen
-= Three barks
-Frisches Brot, vor die Tür gehalten
-= Fresh bread, held outside the door
-„Jemand hat den Turm verschoben!“
-= “Somebody’s moved the rook!”
 ? Der eine misst, der andere repariert, der Dritte geht jedem Antrag nach.
 = One measures, another repairs, a third looks into every motion.
 ? Wer nachts arbeitet, wacht von einem Geruch am liebsten auf.
 = People who work nights like best to be woken by a smell.
 ! Milo klingelt, Jette ruft, Paragraf bellt dreimal. Walter und Rieke nehmen die geraden Nummern. Im dritten Stock fängt eine Trompete an, und zwei Türen weiter kommt eine Klavierlehrerin herausgelaufen, weil der Ton zu tief ist.
 = Milo rings, Jette shouts, Paragraph barks three times. Walter and Rieke take the even numbers. On the third floor a trumpet starts up, and two doors down a piano teacher comes running out because the note is flat.
-
+$ handgriff: "herauslocken"
+$ von: "17:40"
+$ bis: "18:00"
+$ aussehen: {"lutz": {"coat": "#5f7f8c", "skin": "#c98f6b", "hair": "#2b1d16", "hat": "bun", "build": "normal", "outfit": "suit", "gender": "w"}, "klub": [{"coat": "#2b2b33", "skin": "#eac2a4", "hair": "#d9d3c8", "hat": "none", "build": "slim", "outfit": "suit", "gender": "m", "feature": "Brille"}, {"coat": "#e6e0d2", "skin": "#8a5a3c", "hair": "#5a544c", "hat": "beret", "headColor": "#e6e0d2", "build": "small", "outfit": "suit", "gender": "w"}]}
++mittel ofen art=rufen wer=jette
+„Ihr Ofen piept!“
+= “Your oven’s beeping!”
++mittel klingel art=klingel
+Eine Fahrradklingel, die hakt
+= A bicycle bell that sticks
++mittel schnee art=rufen wer=jette
+„Es schneit wieder!“
+= “It’s snowing again!”
++mittel hund art=bellen
+Dreimal Bellen
+= Three barks
++mittel brot art=duft was=brot
+Frisches Brot, vor die Tür gehalten
+= Fresh bread, held outside the door
++mittel turm art=rufen wer=jette
+„Jemand hat den Turm verschoben!“
+= “Somebody’s moved the rook!”
++haustuer mandel tut=backt lockt=ofen
+Frau Mandel
+= Mrs. Mandel
+Drinnen klopft ein Nudelholz auf Holz. Dazu summt jemand und vergisst dabei die ganze Welt.
+= Inside, a rolling pin is thumping on wood. Somebody is humming along and forgetting the whole world.
+Der Ofen! Wo ist … Moment. Ich hab heute gar nichts im Ofen.
+= The oven! Where’s … hang on. I haven’t got anything in the oven today.
+Später! Ich hab beide Hände im Teig.
+= Later! I’ve got both hands in the dough.
++haustuer tietjen tut=schraubt lockt=klingel
+Herr Tietjen
+= Mr. Tietjen
+Etwas ratscht, etwas quietscht, und dann läuft etwas wieder.
+= Something ratchets, something squeaks, and then something runs again.
+Da hakt doch eine! Zeig her. Das hör ich mir keine Sekunde länger an.
+= One of them’s sticking! Give it here. I’m not listening to that for one more second.
+Läuft schon. Muss man nichts machen.
+= It’s running. Nothing needs doing.
++haustuer noack tut=misst lockt=schnee
+Herr Noack
+= Mr. Noack
+Ein Zollstock klappt auf. Klack, klack, klack. Danach kratzt ein Bleistift.
+= A folding rule opens. Click, click, click. After that a pencil scratches.
+Schnee? Wo? Wie hoch? Seit wann?
+= Snow? Where? How deep? Since when?
+Ist das in Zentimetern? Nein? Dann nicht.
+= Is that in centimetres? No? Then no.
++haustuer grabowski tut=blaettert lockt=hund
+Herr Grabowski
+= Mr. Grabowski
+Papier raschelt. Jemand liest einen Satz, seufzt und liest ihn noch einmal von vorn.
+= Paper rustles. Somebody reads a sentence, sighs, and reads it again from the beginning.
+Dreimal. Das ist ein ordentlicher Antrag. Ich komme.
+= Three times. That is a proper motion. I am coming.
+Das ist nicht fristgerecht eingereicht.
+= That has not been submitted within the time limit.
++haustuer lutz tut=schlaeft lockt=brot
+Nachtschwester Lutz
+= Nurse Lutz
+Nichts. Dann ein sehr langes, sehr müdes Atmen.
+= Nothing. Then a very long, very tired breath.
+Eine Hand kommt heraus und nimmt das Brot. Der Rest der Nachtschwester folgt, mit nur einem Stiefel.
+= A hand comes out and takes the bread. The rest of the night nurse follows, wearing only one boot.
+Drinnen dreht sich jemand auf die andere Seite.
+= Inside, somebody rolls over onto the other side.
++haustuer klub tut=schach lockt=turm
+Der Schachklub
+= The chess club
+Zwei Leute schweigen. Einer davon sehr vorwurfsvoll.
+= Two people are saying nothing. One of them very reproachfully.
+Zwei kommen heraus, das Brett zwischen sich. Loslassen will keiner.
+= Two of them come out with the board between them. Neither wants to let go.
+Drinnen sagt jemand „Pst!“. Es klingt nach zwei Stunden Nachdenken.
+= Inside, somebody says “Shh!” It sounds like two hours of thinking.
 @ereignis elf15 wenn=raetsel:r_elf15 zeit=abend zu=am_kleinen_bach
 # Zehn vor sechs
 = Ten to six

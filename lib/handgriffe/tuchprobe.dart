@@ -73,7 +73,7 @@ class _TuchprobeState extends HandgriffZustand<Tuchprobe> {
     _groesse = pixel;
     _maler?.dispose();
     final p = _plan = Tuchplan(frei, flaeche, _spiel);
-    _maler = Tuchmaler(p, _spiel, dichte: math.min(einheit * math.min(dichte, 2.4), 2600 / flaeche.longestSide));
+    _maler = Tuchmaler(p, _spiel, dichte: math.min(einheit * math.min(dichte, 2.4), 2600 / flaeche.longestSide), palazzo: widget.szene.text('stil') == 'palazzo');
     _spiel.hand = p.hand;
     if (_spiel.da == null) _zeiger = p.faecher.first.center;
   }

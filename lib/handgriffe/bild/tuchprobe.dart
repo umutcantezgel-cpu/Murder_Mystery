@@ -60,7 +60,7 @@ class Tuchplan {
 
 /// Zeichnet Tücher, die über einen Tisch gezogen werden, und die Hand darunter.
 class Tuchmaler {
-  Tuchmaler(this.p, this.s, {required this.dichte}) {
+  Tuchmaler(this.p, this.s, {required this.dichte, this.palazzo = false}) {
     grund = rastere(p.g * dichte, (c) {
       c.scale(dichte);
       _tisch(c);
@@ -69,14 +69,14 @@ class Tuchmaler {
       c
         ..scale(p.k * dichte)
         ..translate(_handmass.width / 2, 27);
-      flacheHand(Stift(c, 21));
+      flacheHand(Stift(c, 21), aermel: palazzo ? const Color(0xFF8C2A34) : const Color(0xFF4A6178), spitze: palazzo);
     });
     for (final t in s.tuecher) {
       final r = p.faecher[t.nr].size;
       gelegt.add(
         rastere(r * dichte, (c) {
           c.scale(dichte);
-          _gelegt(c, t.art, r);
+          _gelegt(c, t.art, r, palazzo);
         }),
       );
     }
@@ -85,6 +85,9 @@ class Tuchmaler {
   final Tuchplan p;
   final TuchSpiel s;
   final double dichte;
+
+  /// Ein Tisch aus Marmor, und die Hand steckt in einer Livree mit Spitze am Ärmel.
+  final bool palazzo;
   late final ui.Image grund, hand;
   final gelegt = <ui.Image>[];
   static const _handmass = Size(24, 41);
@@ -107,6 +110,9 @@ class Tuchmaler {
     Tuchart.samt: Color(0xFF2F6148),
     Tuchart.netz: Color(0xFF9A7B4E),
   };
+
+  /// Im Palazzo ist der Samt dunkelrot wie die Vorhänge.
+  static Color _farbe(Tuchart a, bool palazzo) => palazzo && a == Tuchart.samt ? const Color(0xFF6E2238) : farben[a]!;
   static const _tinte = Color(0xFF2C3352), _gold = Color(0xFFD8AF52), _haut = Color(0xFFDDAE88);
 
   static Paint _z(Color f, double b) => Paint()
@@ -126,7 +132,19 @@ class Tuchmaler {
       ..save()
       ..clipPath(rahmen);
     // Ein Kantinentisch: helle Platte mit Sprenkeln und ein Ring von einer Tasse.
-    c.drawRect(t.inflate(m), Paint()..shader = ui.Gradient.radial(t.center - Offset(t.width * 0.2, t.height * 0.3), t.longestSide * 0.8, const [Color(0xFFCBBF9F), Color(0xFFB3A583), Color(0xFF7F7359)], const [0, 0.5, 1]));
+    c.drawRect(t.inflate(m), Paint()..shader = ui.Gradient.radial(t.center - Offset(t.width * 0.2, t.height * 0.3), t.longestSide * 0.8, palazzo ? const [Color(0xFFD8D2CC), Color(0xFFB4ACA8), Color(0xFF77706F)] : const [Color(0xFFCBBF9F), Color(0xFFB3A583), Color(0xFF7F7359)], const [0, 0.5, 1]));
+    if (palazzo) {
+      // Adern im Stein.
+      for (var i = 0; i < 16; i++) {
+        var o = Offset(st.z.zwischen(t.left, t.right), st.z.zwischen(t.top, t.bottom));
+        final weg = Path()..moveTo(o.dx, o.dy), w = st.z.zwischen(0.2, 1.1);
+        for (var k = 0; k < 7; k++) {
+          o += Offset.fromDirection(w + st.z.zwischen(-0.7, 0.7), st.z.zwischen(1.6, 4) * m);
+          weg.lineTo(o.dx, o.dy);
+        }
+        st.linie(weg, i.isEven ? const Color(0x55786A70) : const Color(0x55FFFFFF), st.z.zwischen(0.12, 0.4) * m);
+      }
+    }
     for (var i = 0; i < 900; i++) {
       final o = Offset(st.z.zwischen(t.left, t.right), st.z.zwischen(t.top, t.bottom));
       st.strich(o, o + Offset(st.z.zwischen(-0.5, 0.5), st.z.zwischen(-0.4, 0.4)) * m, i.isEven ? const Color(0x2EFFFFFF) : const Color(0x26503A20), 0.13 * m);
@@ -138,11 +156,11 @@ class Tuchmaler {
     // Ein paar Krümel vom Brot.
     for (var i = 0; i < 9; i++) {
       final o = t.topLeft + Offset(t.width * st.z.zwischen(0.68, 0.95), t.height * st.z.zwischen(0.6, 0.94));
-      st.koerper(st.klecks(o, st.z.zwischen(0.25, 0.6) * m, st.z.zwischen(0.2, 0.45) * m, ecken: 7, unruhe: 0.4), const Color(0xFFC08A4A), h: 0.15 * m);
+      st.koerper(st.klecks(o, st.z.zwischen(0.25, 0.6) * m, st.z.zwischen(0.2, 0.45) * m, ecken: 7, unruhe: 0.4), palazzo ? const Color(0xFFF6F0E6) : const Color(0xFFC08A4A), h: 0.15 * m);
     }
     c.restore();
     st
-      ..linie(rahmen, const Color(0xFF6D7680), 0.9 * m)
+      ..linie(rahmen, palazzo ? const Color(0xFFB98F3E) : const Color(0xFF6D7680), (palazzo ? 1.3 : 0.9) * m)
       ..linie(rahmen, const Color(0x80FFFFFF), 0.18 * m);
     final q = p.faecher.first.expandToInclude(p.faecher.last);
     maleHolz(st, eckPfad(q.center, q.width + 1.4 * m, q.height + 0.8 * m, 1 * m), const Color(0xFF7A5231), h: 1 * m);
@@ -155,7 +173,7 @@ class Tuchmaler {
   }
 
   /// Eine flache Hand von oben, der Arm kommt von gegenüber.
-  static void flacheHand(Stift st, {Color aermel = const Color(0xFF4A6178), Color haut = _haut}) {
+  static void flacheHand(Stift st, {Color aermel = const Color(0xFF4A6178), Color haut = _haut, bool spitze = false}) {
     final c = st.c;
     // Der Ärmel einer Arbeitsjacke.
     final arm = Path()..moveTo(-5.8, -29)..lineTo(-4.6, -8.6)..quadraticBezierTo(0, -7.6, 4.6, -8.6)..lineTo(6, -29)..close();
@@ -165,7 +183,22 @@ class Tuchmaler {
     }
     st
       ..koerper(Path()..moveTo(-4.9, -10.6)..quadraticBezierTo(0, -9.4, 4.9, -10.6)..lineTo(4.7, -7.8)..quadraticBezierTo(0, -6.6, -4.7, -7.8)..close(), ton(aermel, -0.16), h: 0.4)
-      ..kreis(const Offset(3.2, -8.7), 0.42, const Color(0xFF25313E));
+      ..kreis(const Offset(3.2, -8.7), 0.42, spitze ? const Color(0xFFE2BC62) : const Color(0xFF25313E));
+    if (spitze) {
+      // Goldborte und zwei Lagen Spitze, die über das Handgelenk fallen.
+      st.linie(Path()..moveTo(-4.9, -10.2)..quadraticBezierTo(0, -9, 4.9, -10.2), const Color(0xFFE2BC62), 0.36);
+      for (final (y, b) in const [(-7.6, 5.4), (-6.7, 5.0)]) {
+        final r = Path()..moveTo(-b, y - 1.2);
+        for (var i = 0; i < 7; i++) {
+          final x = -b + (i + 1) * 2 * b / 7;
+          r.quadraticBezierTo(x - b / 7, y + 1.7, x, y + 0.1);
+        }
+        st.koerper(r..lineTo(b * 0.96, y - 1.2)..quadraticBezierTo(0, y - 0.2, -b, y - 1.2)..close(), const Color(0xFFF7F2E8), h: 0.25, kante: 0.08);
+        for (var i = 0; i < 7; i++) {
+          st.kreis(Offset(-b + (i + 0.5) * 2 * b / 7, y + 0.3), 0.18, const Color(0x668A7A70));
+        }
+      }
+    }
     // Die Finger, danach der Rücken darüber.
     void finger(Offset a, Offset b, Offset e, double d) {
       final w = Path()..moveTo(a.dx, a.dy)..quadraticBezierTo(b.dx, b.dy, e.dx, e.dy);
@@ -226,8 +259,8 @@ class Tuchmaler {
   // Die Tücher.
 
   /// Ein Stück Stoff im Fach, zweimal gefaltet.
-  static void _gelegt(Canvas c, Tuchart a, Size r) {
-    final st = Stift(c, a.index + 40), f = farben[a]!, b = math.min(r.width * 0.74, 9.6), k = b / 9.6;
+  static void _gelegt(Canvas c, Tuchart a, Size r, bool palazzo) {
+    final st = Stift(c, a.index + 40), f = _farbe(a, palazzo), b = math.min(r.width * 0.74, 9.6), k = b / 9.6;
     c
       ..translate(r.width / 2, r.height * 0.35)
       ..scale(k);
@@ -382,7 +415,7 @@ class Tuchmaler {
   }
 
   void _tuch(Canvas c, Tuchart a, double zeit) {
-    final f = s.faeden, farbe = farben[a]!, schwer = a.gewicht == 'schwer', hub = (1 - (s.seitDa / 0.4).clamp(0.0, 1.0)) * 3;
+    final f = s.faeden, farbe = _farbe(a, palazzo), schwer = a.gewicht == 'schwer', hub = (1 - (s.seitDa / 0.4).clamp(0.0, 1.0)) * 3;
     if (f.isEmpty) return;
     c
       ..save()

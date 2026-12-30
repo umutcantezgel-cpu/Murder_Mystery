@@ -124,6 +124,93 @@ Bus atmoHochwasser() {
   return _fertig(b, -36);
 }
 
+/// Der Steg am Nachmittag: helles Wasser, Möwen, zwei Glocken, die sich über die Uhrzeit nicht einig sind, und drüben übt schon jemand das Lachen.
+Bus atmoKanaltag() {
+  const dauer = 48.0;
+  final n = _n(dauer), z = KlangZufall(1770), wind = RingKurve(z, n, 9), glitzern = RingKurve(z, n, 23);
+  final b = _bett(n, z, [() => Filter.band(620, q: 0.4), () => Filter.hoch(90)], gleich: 0.25, huelle: (i) => 0.10 * (0.5 + 0.7 * wind.bei(i)))
+    ..addiere(_bett(n, z, [() => Filter.band(3300, q: 0.6)], gleich: 0.15, rosa: false, huelle: (i) => 0.010 * math.pow(glitzern.bei(i), 1.6)));
+  final nah = Bus(n), weit = Bus(n);
+  for (final t in _zeiten(z, 0.3, dauer - 2, 1.25, streuung: 0.65)) {
+    _anDerStufe(nah, z, t, 0.08 + 0.08 * z.naechste(), 0.85 * z.rauschen(), gross: 0.8 + 0.2 * z.naechste());
+  }
+  for (final t in _zeiten(z, 4, dauer - 3, 11, streuung: 0.4)) {
+    _bootAnPfahl(nah, z, t, 0.12 + 0.05 * z.naechste(), 0.7 * z.rauschen());
+  }
+  for (final (t, f, lage) in const [(8.3, 318.0, 0.55), (25.6, 296.0, -0.5), (38.8, 334.0, 0.6)]) {
+    nah.mische(_knarren(z, 0.9, f), _n(t), g: 0.05, lage: lage);
+  }
+  _moewe(weit, 5.4, 0.05, -0.6, lacher: 3);
+  _moewe(weit, 17.9, 0.035, 0.5);
+  _moewe(weit, 19.3, 0.03, 0.2, hoch: 1060);
+  _moewe(weit, 40.6, 0.045, 0.75, lacher: 4, hoch: 930);
+  // Erst die eine Kirche, dann, eine halbe Minute später und beleidigt, die andere.
+  for (final (t, f, g, lage) in const [(11.0, 392.0, 0.055, -0.7), (13.1, 392.0, 0.05, -0.7), (31.4, 329.6, 0.04, 0.65), (33.7, 329.6, 0.037, 0.65), (36.0, 329.6, 0.034, 0.65)]) {
+    weit.mische(_schlag(3.6, [(f * 0.5, 0.5, 3.0), (f, 1, 2.4), (f * 1.19, 0.5, 1.7), (f * 1.5, 0.35, 1.3), (f * 2.02, 0.4, 0.9), (f * 2.7, 0.15, 0.5)]), _n(t), g: g, lage: lage);
+  }
+  // Zwei Ruderschläge, ein Gruß mit dem Ruder ans Holz, zwei Ruderschläge.
+  for (final (k, t) in const [22.0, 23.9, 27.7, 29.6].indexed) {
+    weit.mische(_wisch(z, 0.9, Filter.band(700, q: 0.9), ein: 0.2, tau: 0.16), _n(t), g: 0.12, lage: 0.6 - 0.4 * k);
+  }
+  for (final t in const [25.7, 26.0]) {
+    weit.mische(_schlag(0.2, const [(430, 0.5, 0.05), (720, 0.25, 0.03)]), _n(t), g: 0.08, lage: -0.1);
+  }
+  weit.addiere(_drueben(n, z, dauer, leute: 7, g: 0.22, dumpf: 1700));
+  final gasse = Raum.neu(1.6, vor: 0.045, dumpf: 0.5, samen: 1771);
+  b
+    ..addiere(nah)
+    ..addiere(weit, 0.7)
+    ..addiere(gasse.hall(nah), 0.14)
+    ..addiere(gasse.hall(weit), 0.5);
+  return _fertig(b, -35);
+}
+
+/// Das Haus, ein paar Stunden vor dem Ball: Es wird gehämmert, gefegt und gerührt, jemand zieht die große Spieluhr auf, und keiner findet die Leiter.
+Bus atmoPalazzotag() {
+  const dauer = 50.0;
+  final n = _n(dauer), z = KlangZufall(1772), atem = RingKurve(z, n, 9);
+  final b = _bett(n, z, [() => Filter.tief(260), () => Filter.hoch(48)], gleich: 0.5, huelle: (i) => 0.20 * (0.55 + 0.6 * atem.bei(i)));
+  final unten = Bus(n), haus = Bus(n);
+  for (final t in _zeiten(z, 0.6, dauer - 2.4, 3.6, streuung: 0.6)) {
+    _anDerStufe(unten, z, t, 0.16 + 0.1 * z.naechste(), 0.6 * z.rauschen(), gross: 1.2);
+  }
+  unten.filtere([() => Filter.tief(820)]);
+  // Drei Schläge, eine Pause zum Schauen, dann noch einer: Die Girlande hängt.
+  for (final (ab, lage, f) in const [(3.0, -0.55, 520.0), (21.4, -0.55, 545.0), (39.2, 0.6, 470.0)]) {
+    for (final (t, a) in const [(0.0, 0.7), (0.42, 0.9), (0.84, 1.0), (2.3, 0.6)]) {
+      haus.mische(_schlag(0.16, [(f, 0.8, 0.035), (f * 1.9, 0.5, 0.02), (f * 0.42, 0.6, 0.07), (2900, 0.2, 0.012)]), _n(ab + t), g: 0.13 * a, lage: lage);
+    }
+  }
+  // Ein Besen auf Marmor, immer fünf Striche, dann wird geplaudert.
+  for (final ab in const [8.4, 29.0]) {
+    for (var k = 0; k < 5; k++) {
+      haus.mische(_wisch(z, 0.62, Filter.band(2500 + 300 * z.naechste(), q: 0.6), ein: 0.22, tau: 0.13), _n(ab + 0.78 * k), g: 0.05, lage: 0.5 - 0.08 * k);
+    }
+  }
+  // In der Zuckerbäckerei schlägt ein Löffel an eine Schüssel.
+  for (final ab in const [14.6, 16.0, 34.6]) {
+    for (var k = 0; k < 7; k++) {
+      haus.mische(_schlag(0.3, [(1510 + 40 * z.naechste(), 0.6, 0.09), (2790, 0.35, 0.06), (3980, 0.15, 0.03)]), _n(ab + 0.155 * k), g: 0.030 + 0.012 * z.naechste(), lage: -0.3);
+    }
+  }
+  // Der Schlüssel der Spieluhr, neun Zähne. Sie bedankt sich mit einem Ton.
+  for (var k = 0; k < 9; k++) {
+    haus.mische(_schlag(0.06, const [(1900, 0.6, 0.012), (3600, 0.4, 0.008), (760, 0.4, 0.02)]), _n(24.9 + 0.27 * k + 0.02 * z.naechste()), g: 0.09, lage: 0.35);
+  }
+  haus.mische(_schlag(1.8, const [(783.99, 0.8, 1.1), (1567.98, 0.35, 0.6), (4390, 0.12, 0.15)]), _n(27.9), g: 0.06, lage: 0.35);
+  for (final (t, f, lage) in const [(12.6, 205.0, 0.6), (36.9, 176.0, -0.5), (46.2, 238.0, 0.2)]) {
+    haus.mische(_knarren(z, 0.7, f), _n(t), g: 0.08, lage: lage);
+  }
+  haus.addiere(_drueben(n, z, dauer, leute: 5, g: 0.20, dumpf: 900));
+  final saal = Raum.neu(1.9, vor: 0.028, dumpf: 0.55, samen: 1773);
+  b
+    ..addiere(unten, 0.8)
+    ..addiere(haus, 0.8)
+    ..addiere(saal.hall(haus), 0.6)
+    ..addiere(saal.hall(unten), 0.3);
+  return _fertig(b, -37);
+}
+
 /// Die große Spieluhr hat ihre zwanzig Minuten gespielt. Jetzt setzt sich das Werk, tickt zu sich selbst, und ab und zu zupft die Walze noch an einem Zahn.
 Bus quelleWalze() {
   final n = _n(24), z = KlangZufall(4711), b = Bus(n);

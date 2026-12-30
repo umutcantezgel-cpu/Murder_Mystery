@@ -275,36 +275,119 @@ bodkin: Ein Zinnsoldat zu Besuch. Zweiundzwanzig Jahre bin ich hier, und das ist
 = A tin soldier on a visit. Twenty-two years I have been here, and that is a new one on me.
 Er schreibt es ein, unter „Besucher“, mit Dienstgrad. Dann nimmt er den großen Schlüssel vom Brett.
 = He enters it under “Visitors”, with rank. Then he takes the big key from the board.
-@raetsel r_koffer9 art=zuordnen
+@raetsel r_koffer9 art=handgriff
 # Vier Fälle für Band zwei
 = Four cases for volume two
 Zu jedem Stück hat Mr Bodkin Bedenken. Finde für jedes die Stelle, an der die Vorschrift ein Loch hat.
 = Mr Bodkin has concerns about every item. For each, find the place where the rule has a hole.
-+links
-Elf Paar Socken. Erlaubt sind zehn.
-= Eleven pairs of socks. Ten are allowed.
-Ein Zinnsoldat. Spielzeug ist verboten.
-= A tin soldier. Toys are forbidden.
-Ein polierter Apfel. Speisen gibt es nur aus der Küche.
-= A polished apple. Food comes from the kitchen only.
-Ein Putztuch. Geputzt wird nur mit Tüchern des Hauses.
-= A polishing cloth. Cleaning is done with house cloths only.
-+rechts
-Ein Paar trägt er. Das gehört dann zu den Füßen.
-= He is wearing one pair. That counts as part of his feet.
-Angehörige des Heeres dürfen jederzeit herein.
-= Members of the army may enter at any time.
-Eine Ärztin hat ihn verordnet, einen am Tag.
-= A doctor has prescribed it, one a day.
-Taschentücher sind frei. Über ihre Größe steht nichts da.
-= Handkerchiefs are unrestricted. Nothing is said about their size.
 ? Der Soldat ist aus Zinn. Aber er ist ein Soldat.
 = The soldier is made of tin. But he is a soldier.
 ? Doktor Marsh hätte nichts dagegen, zitiert zu werden.
 = Doctor Marsh wouldn't mind being quoted.
 ! Mr Bodkin klappt Band zwei zu. Er sieht aus wie jemand, der gerade ein sehr gutes Buch zu Ende gelesen hat.
 = Mr Bodkin closes volume two. He looks like somebody who has just finished a very good book.
-
+$ handgriff: "schlupfloch"
++amtsperson bodkin
+Band zwei
+= Volume two
+Genau hier steht, dass es verboten ist.
+= This is precisely where it says that it is forbidden.
+Dieser Satz ist dicht. Ich habe ihn selbst abgeklopft.
+= That sentence is sound. I have tapped it all over myself.
+Da kommt nichts durch. Nicht einmal Licht.
+= Nothing gets through there. Not even light.
+Ein guter Satz. Der hält seit zweiundzwanzig Jahren.
+= A good sentence. It has held for twenty-two years.
++einwand socken bild=socken
+Elf Paar Socken
+= Eleven pairs of socks
+Ein Paar zu viel
+= One pair too many
+Gehört zu den Füßen
+= Part of his feet
+Elf Paar Socken. Erlaubt sind zehn.
+= Eleven pairs of socks. Ten are allowed.
+Ein Paar trägt er. Das gehört dann zu den Füßen.
+= He is wearing one pair. That counts as part of his feet.
++einwand soldat bild=zinnsoldat
+Ein Zinnsoldat
+= A tin soldier
+Spielzeug
+= Toy
+Besucher
+= Visitor
+Ein Zinnsoldat. Spielzeug ist verboten.
+= A tin soldier. Toys are forbidden.
+Er steht stramm. Mehr kann man von einem Soldaten nicht verlangen.
+= He is standing to attention. You can't ask more of a soldier than that.
++einwand apfel bild=apfel
+Ein polierter Apfel
+= A polished apple
+Speise
+= Food
+Arznei
+= Medicine
+Ein polierter Apfel. Speisen gibt es nur aus der Küche.
+= A polished apple. Food comes from the kitchen only.
+Eine Ärztin hat ihn verordnet, einen am Tag.
+= A doctor has prescribed it, one a day.
++einwand putztuch bild=tuch farbe=#8fa3b5
+Ein Putztuch
+= A polishing cloth
+Fremdes Putztuch
+= Outside cloth
+Taschentuch
+= Handkerchief
+Ein Putztuch. Geputzt wird nur mit Tüchern des Hauses.
+= A polishing cloth. Cleaning is done with house cloths only.
+Taschentücher sind frei. Über ihre Größe steht nichts da.
+= Handkerchiefs are unrestricted. Nothing is said about their size.
++abschnitt besuch loch=2:soldat
+Besuch
+= Visitors
+Besuch kommt am ersten Sonntag im Monat.
+= Visitors come on the first Sunday of the month.
+|Angehörige des Heeres| dürfen jederzeit herein.
+= |Members of the army| may enter at any time.
+Tanten werden einzeln gezählt.
+= Aunts are counted individually.
++abschnitt krankheit loch=1:apfel
+Krankheit
+= Illness
+|Was verordnet ist|, darf der Kranke behalten.
+= |Whatever is prescribed|, the patient may keep.
+Geniest wird nach links.
+= Sneezing is done to the left.
++abschnitt sauberkeit gegen=1:putztuch
+Reinigung
+= Cleaning
+Geputzt wird nur mit Tüchern des Hauses.
+= Cleaning is done with house cloths only.
+Der Hof wird gefegt, bis er es merkt.
+= The yard is swept until it notices.
++abschnitt speisen gegen=1:apfel
+Speisen
+= Food
+Speisen gibt es nur aus der Küche.
+= Food comes from the kitchen only.
+Wer Nachschlag will, hebt den Löffel und nicht die Stimme.
+= Anyone who wants seconds raises his spoon and not his voice.
++abschnitt spiel gegen=1:soldat
+Spiel
+= Games
+Spielzeug ist verboten.
+= Toys are forbidden.
+Schach gilt als Arbeit, solange niemand gewinnt.
+= Chess counts as work as long as nobody wins.
++abschnitt waesche gegen=1:socken loch=2:socken,3:putztuch
+Wäsche
+= Laundry
+In den Koffer gehören höchstens zehn Paar Socken.
+= A suitcase may hold no more than ten pairs of socks.
+|Was jemand anhat|, wird nicht gezählt.
+= |Whatever a person has on| is not counted.
+|Zum Schneuzen| hat jeder sein eigenes Tuch.
+= |For blowing his nose| everybody has his own cloth.
 @gespraech neffe wenn=!ereignis:e_vetter9
 Julian sitzt auf der Wartebank, mit einem Korb auf den Knien. Seine Schuhe sind geputzt. Eine Socke leider auch.
 = Julian is sitting on the bench with a basket on his knees. His shoes have been polished. So, unfortunately, has one sock.

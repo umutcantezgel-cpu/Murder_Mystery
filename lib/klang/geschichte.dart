@@ -129,6 +129,13 @@ const Map<String, String> kapitelVerhoer = {
   'zartbitter_05': 'verhoer_philippa',
   'zartbitter_06': 'verhoer_kaspar',
   'zartbitter_08': 'verhoer_kaspar',
+  // Tazio zählt alles mit, auch die Fragen. Fiammetta redet, solange der Pinsel läuft, und in den Pausen meldet sich ein Esel.
+  'maskenball_02': 'verhoer_tazio',
+  'maskenball_03': 'verhoer_fiammetta',
+  'maskenball_04': 'verhoer_ginevra',
+  'maskenball_05': 'verhoer_aurora',
+  'maskenball_06': 'verhoer_feranis',
+  'maskenball_07': 'verhoer_feranis',
 };
 
 /// Verhöre, die leiser spielen als die anderen. Bei Vera lebt alles davon, dass fast nichts da ist. Steht ein Kapitel
@@ -197,6 +204,12 @@ const Map<String, String> kapitelOrt = {
   'zartbitter_07': 'atmo_schokonacht',
   'zartbitter_08': 'atmo_schokonacht',
   'zartbitter_09': 'atmo_schokokalt',
+  // Der Kanal ist über seine Ufer gestiegen und sieht sich im Haus um.
+  'maskenball_03': 'atmo_hochwasser',
+  'maskenball_04': 'atmo_hochwasser',
+  'maskenball_05': 'atmo_hochwasser',
+  'maskenball_06': 'atmo_hochwasser',
+  'maskenball_07': 'atmo_hochwasser',
 };
 
 /// Was sich mitten im Kapitel ändert: Hat der Spieler das Merkmal erreicht,
@@ -292,6 +305,10 @@ const Map<String, List<(String, String?)>> kapitelWende = {
   // Beim Wort „Stall“ geht die Sonne auf. Am sechsten Januar sagt es in den Rohren wieder „Klonk“.
   'zartbitter_08': [('ereignis:e_stall', 'atmo_schokolade')],
   'zartbitter_09': [('ereignis:e_klonk', 'atmo_schokolade')],
+  // Vom hellen Steg hinein in ein Haus, in dem gehämmert und gerührt wird. Wenn die Lampen brennen, klingt es wie am Abend selbst.
+  'maskenball_01': [('ereignis:e_melden', 'atmo_palazzotag'), ('ereignis:e_lampe', null)],
+  // Draußen auf dem Steg kommt das Wasser.
+  'maskenball_02': [('ereignis:e_auftrag', 'atmo_hochwasser')],
 };
 
 /// Orte, an denen die Filmmusik ganz schweigt, solange man sich umsieht oder
@@ -791,6 +808,66 @@ const Map<String, List<(String?, List<String>)>> kapitelMusik = {
     ('ereignis:e_biss', []),
     ('ereignis:e_vier', ['zart_stunde', 'zartbitter_ruhig']),
   ],
+  // Jemand kommt als jemand anders. Gegen Abend brennen die Kerzen, und wenn alle dieselbe Maske tragen, spielt die große Spieluhr.
+  'maskenball_01': [
+    (null, ['ball_vertretung', 'maskenball_ruhig']),
+    ('ereignis:e_lampe', ['ball_furlana', 'ball_vertretung']),
+    ('ereignis:e_rede', ['maskenball_ruhig', 'ball_furlana']),
+    ('ereignis:e_neun', ['maskenball_nacht', 'maskenball_ruhig']),
+    ('ereignis:e_masken', ['maskenball']),
+    ('ereignis:e_ende', ['ball_furlana', 'maskenball_ruhig']),
+    // Er kommt immer auf die Minute.
+    ('ereignis:e_suche', []),
+  ],
+  // Vor der Decke sagt keiner etwas. Danach macht die Spieluhr zwanzig Striche.
+  'maskenball_02': [
+    (null, []),
+    ('ereignis:e_decke', ['ball_striche', 'maskenball_nacht']),
+    ('ereignis:e_klopfen', []),
+    ('ereignis:e_alle', ['maskenball_nacht', 'ball_striche']),
+    ('ereignis:e_statuen', ['maskenball_spur', 'ball_striche']),
+    ('ereignis:e_wer', ['maskenball_ruhig', 'maskenball_spur']),
+    ('ereignis:e_auftrag', ['maskenball_spur', 'maskenball_nacht']),
+    ('ereignis:e_schritt', ['ball_striche']),
+  ],
+  // Acht Statuen: Die Musik hält an, wann sie will. Auf dem dunklen Steg hört man nur, was wirklich da ist.
+  'maskenball_03': [
+    (null, ['maskenball_ruhig', 'maskenball_spur']),
+    ('ereignis:e_probe', ['ball_statuen']),
+    ('ereignis:e_wie', ['ball_statuen', 'maskenball_spur']),
+    ('ereignis:e_wade', ['ball_vertretung', 'maskenball_spur']),
+    ('ereignis:e_esel', ['maskenball_ruhig', 'maskenball_nacht']),
+    ('ereignis:e_steg', []),
+    ('ereignis:e_boot', ['maskenball_spur', 'maskenball_nacht']),
+    ('ereignis:e_tee', ['ball_striche', 'maskenball_ruhig']),
+  ],
+  // Erst ein Lied, das beim Komma stehen bleibt, dann das kleinste Theater von Venedig.
+  'maskenball_04': [
+    (null, ['maskenball_spur', 'maskenball_ruhig']),
+    ('ereignis:e_ruder', ['ball_kork']),
+    ('ereignis:e_schwimmt', ['ball_kork', 'maskenball_ruhig']),
+    ('ereignis:e_fort', ['ball_vertretung']),
+    ('ereignis:e_versteck', ['maskenball_ruhig', 'ball_onkel']),
+    ('ereignis:e_besen', ['ball_onkel']),
+    ('ereignis:e_onkel', ['maskenball_ruhig', 'ball_onkel']),
+    ('ereignis:e_zucker', ['maskenball_nacht', 'ball_striche']),
+  ],
+  // Vor Mitternacht üben zwei dasselbe hohe C. Wenn es kommt, spielt niemand sonst, und danach geht Kerze um Kerze aus.
+  'maskenball_05': [
+    (null, ['maskenball_nacht', 'ball_striche']),
+    ('ereignis:e_brauch', ['ball_vertretung', 'maskenball_spur']),
+    ('ereignis:e_doktor', ['maskenball_ruhig', 'ball_vertretung']),
+    ('ereignis:e_bettina', ['ball_hohes_c', 'maskenball_ruhig']),
+    ('ereignis:e_sammeln', []),
+    ('ereignis:e_nickt', ['ball_spiegel']),
+    ('ereignis:e_weg', ['ball_spiegel', 'maskenball_nacht']),
+    ('ereignis:e_zusammen', ['ball_striche', 'maskenball_ruhig']),
+  ],
+  // Womit die letzten vier beginnen. Die Wendungen kommen dazu, sobald ihre Drehbücher stehen.
+  'maskenball_06': [(null, ['ball_neunter', 'maskenball_nacht'])],
+  'maskenball_07': [(null, ['ball_kind', 'maskenball_ruhig'])],
+  'maskenball_08': [(null, ['ball_auster', 'ball_kork'])],
+  'maskenball_09': [(null, ['ball_asche', 'maskenball_ruhig'])],
 };
 
 /// Kapitel, in denen `[]` in [kapitelMusik] für alles gilt: auch im Gespräch, im Verhör und vor einem Rätsel bleibt es still.
@@ -1167,7 +1244,7 @@ const Map<String, String> kapitelGrund = {'nachtexpress': 'atmo_schneezug'};
 
 /// Wie es bei Tag klingt (`zeit: tag` im Kapitel), wo die Nacht etwas anderes
 /// erzählt: Auf der Grabung wird gearbeitet, am Pool lachen die Möwen.
-const Map<String, String> tagOrt = {'siegel': 'atmo_grabung', 'blue_palm': 'atmo_pool', 'abendfrieden': 'atmo_sonntag'};
+const Map<String, String> tagOrt = {'siegel': 'atmo_grabung', 'blue_palm': 'atmo_pool', 'abendfrieden': 'atmo_sonntag', 'maskenball': 'atmo_kanaltag'};
 
 /// Orte mit eigener Karte, die zu keiner Akte allein gehören
 /// (`content/ermittlung/orte`), und wie es dort klingt.

@@ -347,6 +347,20 @@ const taktSzene = <String, Object?>{
   ],
 };
 
+/// Unter einem Klumpen liegt ein Fingerhut, ein Schild steckt schief in der Erde, eine Wurzel darf man übersehen.
+const giessSzene = <String, Object?>{
+  'handgriff': 'giessen',
+  'id': 'giessen',
+  'titel': 'Was das Wasser freispült',
+  'auftrag': 'Das Wasser steht erst, dann sinkt es.',
+  'funde': [
+    {'id': 'hut', 'was': 'fingerhut', 'x': 66, 'y': 62, 'gross': 0.8, 'farbe': 'C0282D', 'klumpen': true, 'titel': 'Etwas Rotes', 'text': 'Klein, rund und hohl.'},
+    {'id': 'schild', 'was': 'pflanzschild', 'x': 22, 'y': 56, 'gross': 0.7, 'schief': true, 'titel': 'Das schiefe Schild', 'text': 'Mag morgens Sonne.'},
+    {'id': 'wurzel', 'was': 'faden', 'x': 84, 'y': 36, 'gross': 0.7, 'noetig': false, 'titel': 'Eine neue Wurzel', 'text': 'Weiß und dünn wie ein Haar.'},
+  ],
+  'ende': 'Die Blätter heben sich.',
+};
+
 const schleifSzene = <String, Object?>{
   'handgriff': 'schleifen',
   'id': 'schleifen',
@@ -842,6 +856,51 @@ const zurufSzene = <String, Object?>{
     },
   ],
   'ende': 'Drüben setzt sich einer auf seinen Hut.',
+};
+
+const schwimmprobeSzene = <String, Object?>{
+  'handgriff': 'schwimmprobe',
+  'id': 'schwimmprobe',
+  'titel': 'Sieben Westen',
+  'auftrag': 'Steck die Korken so in die Weste, dass die Puppe aufrecht schwimmt.',
+  'anfang': 'Im Bootshaus steht ein Zuber voll Wasser. Daneben hängt eine Puppe am Seil.',
+  'wer': 'nico',
+  'schief': 'Er liegt auf der Seite. So schläft man, so schwimmt man nicht.',
+  'tief': 'Der Hut ist trocken. Die Nase nicht.',
+  'sinkt': 'Er steht unten. Er sieht sich um.',
+  'puppen': [
+    {'art': 'kartoffel', 'name': 'Signor Patata', 'text': 'Das ist Signor Patata. Er hat Angst vor Wasser.', 'gut': 'Er schwimmt! Er lächelt sogar!', 'korken': 4},
+    {'art': 'holz', 'name': 'Der Hauptmann', 'text': 'Der Hauptmann nimmt seinen Säbel nie ab.', 'gut': 'Aufrecht wie bei der Parade.', 'korken': 3, 'lasten': ['saebel']},
+    {'art': 'sack', 'name': 'Der Gondoliere', 'text': 'Hohe Stiefel und eine Laterne.', 'gut': 'Und die Laterne brennt noch.', 'korken': 3, 'lasten': ['laterne', 'stiefel']},
+  ],
+  'ende': 'Drei Puppen sind trocken hinter den Ohren.',
+};
+
+const spiegellichtSzene = <String, Object?>{
+  'handgriff': 'spiegellicht',
+  'id': 'spiegellicht',
+  'titel': 'Eine Kerze im Spiegelgang',
+  'auftrag': 'Dreh die Spiegel, bis das Licht auf die neunte Maske fällt.',
+  'anfang': 'Alle Kerzen sind aus. Nur deine brennt noch.',
+  'verschwindet': true,
+  'karte': [
+    '###F##E#####',
+    '#.#2..0.3.0#',
+    'D.3........A',
+    '>.0.#......#',
+    '#.....#.d..B',
+    'C.2.......0#',
+    '############',
+  ],
+  'spiegel': [
+    {'id': 'A', 'wer': 'tazio', 'name': 'Tazio', 'text': 'Tazio verbeugt sich vor dem Licht.', 'haar': '2a1a12'},
+    {'id': 'B', 'was': 'krapfen', 'name': 'Ein Krapfen', 'text': 'Ein Krapfen. Er war es nicht.'},
+    {'id': 'C', 'wer': 'aurora', 'name': 'Aurora', 'text': 'Nicht ins Gesicht, Liebling.', 'sagt': 'aurora', 'haar': 'b0202a'},
+    {'id': 'D', 'wer': 'oreste', 'name': 'Oreste', 'text': 'Oreste zählt den Puls einer Palme.', 'haar': '6a6a6a'},
+    {'id': 'E', 'wer': 'nico', 'name': 'Nico', 'text': 'Nico hält sich an einem Vorhang fest.', 'haar': '3a2a1a'},
+    {'id': 'F', 'was': 'neunter', 'name': 'Die neunte Maske', 'text': 'Da steht jemand. Er hat die Maske noch auf.', 'ziel': true},
+  ],
+  'ende': 'Er hat genickt wie ein Gastgeber. Dann war der Spiegel leer.',
 };
 
 const doppellupeSzene = <String, Object?>{
@@ -1387,6 +1446,134 @@ const kerbkerzenSzene = <String, Object?>{
     {'um': '23:10', 'halter': 'leuchter', 'name': 'Kartentisch', 'zeit': 'zehn nach elf'},
     {'um': '0:30', 'halter': 'tasse', 'name': 'Küche', 'zeit': 'halb eins'},
     {'um': '1:00', 'halter': 'teller', 'name': 'Speisesaal', 'zeit': 'ein Uhr', 'danach': 'Ein Uhr. Genau wie gesagt.'},
+  ],
+};
+
+const zauberwandSzene = <String, Object?>{
+  'handgriff': 'zauberwand',
+  'id': 'zauberwand',
+  'titel': 'Was wirklich an der Wand steht',
+  'zeilen': [
+    {'bilder': 'zwiebel,messer', 'text': 'Nimm zwei Zwiebeln und schneide sie klein.'},
+    {'bilder': 'auge', 'text': 'Dabei wirst du weinen.'},
+    {'bilder': 'aehre,welle,haende', 'text': 'Knete Mehl und Wasser.'},
+    {'bilder': 'ofen,strich', 'text': 'Wer die Ofentür einmal öffnet, dem geht das Feuer aus.'},
+  ],
+  'zeichen': [
+    {'id': 'zwiebel', 'bild': 'zwiebel', 'reihe': 0},
+    {'id': 'zwiebel2', 'bild': 'zwiebel', 'reihe': 0},
+    {'id': 'messer', 'bild': 'messer', 'reihe': 0},
+    {'id': 'auge', 'bild': 'auge', 'reihe': 1},
+    {'id': 'vogel', 'bild': 'vogel', 'reihe': 1, 'text': 'Ein Vogel.'},
+    {'id': 'aehre', 'bild': 'aehre', 'reihe': 2},
+    {'id': 'welle', 'bild': 'welle', 'reihe': 2},
+    {'id': 'haende', 'bild': 'haende', 'reihe': 2},
+    {'id': 'ofen', 'bild': 'ofen', 'reihe': 3},
+    {'id': 'strich', 'bild': 'strich', 'reihe': 3, 'text': 'Ein Strich.'},
+  ],
+  'regeln': [
+    {'was': 'messer', 'auf': 'zwiebel', 'wird': 'zwiebel_klein', 'mal': 2, 'zeile': 1, 'texte': [{'text': 'Die erste.'}, {'text': 'Die zweite.'}]},
+    {'was': 'zwiebel_klein', 'auf': 'auge', 'wird': 'auge_weint', 'zeile': 2, 'texte': [{'text': 'Es läuft über.'}]},
+    {'was': 'aehre', 'auf': 'haende', 'wird': 'haende_mehl', 'rest': 'weg', 'texte': [{'text': 'Mehl.'}]},
+    {'was': 'aehre', 'auf': 'haende_wasser', 'wird': 'haende_beides', 'rest': 'weg', 'texte': [{'text': 'Es klebt.'}]},
+    {'was': 'welle', 'auf': 'haende', 'wird': 'haende_wasser', 'rest': 'weg', 'texte': [{'text': 'Wasser.'}]},
+    {'was': 'welle', 'auf': 'haende_mehl', 'wird': 'haende_beides', 'rest': 'weg', 'texte': [{'text': 'Es klebt.'}]},
+    {'auf': 'haende_beides', 'wird': 'teig', 'mal': 3, 'zeile': 3, 'texte': [{'text': 'Kneten.'}]},
+    {'was': 'teig', 'auf': 'ofen', 'wird': 'ofen_brot', 'rest': 'haende', 'texte': [{'text': 'Tür zu.'}]},
+    {'auf': 'ofen_brot', 'wird': 'ofen_aus', 'zeile': 4, 'malt': 'strich', 'texte': [{'text': 'Feuer aus.'}]},
+  ],
+  'stumm': [
+    {'text': 'Nichts.'},
+  ],
+};
+
+const schlupflochSzene = <String, Object?>{
+  'handgriff': 'schlupfloch',
+  'id': 'schlupfloch',
+  'titel': 'Drei Fälle für Band zwei',
+  'wer': 'bodkin',
+  'band': 'Band zwei',
+  'verboten': 'Genau hier steht, dass es verboten ist.',
+  'nein': [
+    {'text': 'Dieser Satz ist dicht.'},
+    {'text': 'Da kommt nichts durch.'},
+  ],
+  'sachen': [
+    {'id': 'socken', 'bild': 'socken', 'name': 'Elf Paar Socken', 'vorher': 'Ein Paar zu viel', 'nachher': 'Gehört zu den Füßen', 'sagt': 'Elf Paar Socken. Erlaubt sind zehn.', 'gut': 'Ein Paar trägt er.'},
+    {'id': 'soldat', 'bild': 'zinnsoldat', 'name': 'Ein Zinnsoldat', 'vorher': 'Spielzeug', 'nachher': 'Besucher', 'sagt': 'Ein Zinnsoldat. Spielzeug ist verboten.', 'gut': 'Er steht stramm.'},
+    {'id': 'apfel', 'bild': 'apfel', 'name': 'Ein polierter Apfel', 'vorher': 'Speise', 'nachher': 'Arznei', 'sagt': 'Speisen gibt es nur aus der Küche.', 'gut': 'Einen am Tag.'},
+  ],
+  'seiten': [
+    {
+      'titel': 'Besuch',
+      'saetze': [
+        {'text': 'Besuch kommt am ersten Sonntag im Monat.'},
+        {'text': '|Angehörige des Heeres| dürfen jederzeit herein.', 'fuer': 'soldat'},
+      ],
+    },
+    {
+      'titel': 'Krankheit',
+      'saetze': [
+        {'text': '|Was verordnet ist|, darf der Kranke behalten.', 'fuer': 'apfel'},
+        {'text': 'Geniest wird nach links.'},
+      ],
+    },
+    {
+      'titel': 'Speisen und Spiel',
+      'saetze': [
+        {'text': 'Speisen gibt es nur aus der Küche.', 'gegen': 'apfel'},
+        {'text': 'Spielzeug ist verboten.', 'gegen': 'soldat'},
+      ],
+    },
+    {
+      'titel': 'Wäsche',
+      'saetze': [
+        {'text': 'In den Koffer gehören höchstens zehn Paar Socken.', 'gegen': 'socken'},
+        {'text': '|Was jemand anhat|, wird nicht gezählt.', 'fuer': 'socken'},
+      ],
+    },
+  ],
+};
+
+const sprechstundeSzene = <String, Object?>{
+  'handgriff': 'sprechstunde',
+  'id': 'sprechstunde',
+  'titel': 'Patienten auf Ravensmoor',
+  'patienten': [
+    {'wer': 'silas', 'name': 'Silas', 'tut': 'husten', 'sagt': 'Mir fehlt nichts.', 'befunde': [{'wo': 'lunge', 'ist': 'regen', 'text': 'Das hört man deutlich.'}, {'wo': 'hand', 'ist': 'erde', 'text': 'Das hört man deutlich.'}, {'wo': 'ohr', 'ist': 'lang', 'text': 'Das hört man deutlich.'}]},
+    {'wer': 'pell', 'name': 'Pell', 'tut': 'neigt', 'sagt': 'Mir fehlt nichts.', 'befunde': [{'wo': 'augen', 'ist': 'muede', 'text': 'Das hört man deutlich.'}, {'wo': 'herz', 'ist': 'leise', 'text': 'Das hört man deutlich.'}, {'wo': 'ohr', 'ist': 'kerbe', 'text': 'Das hört man deutlich.'}]},
+    {'wer': 'constance', 'name': 'Lady Constance', 'tut': 'schlaefe', 'sagt': 'Mir fehlt nichts.', 'befunde': [{'wo': 'stirn', 'ist': 'gewitter', 'text': 'Das hört man deutlich.'}, {'wo': 'herz', 'ist': 'ok', 'text': 'Das hört man deutlich.'}, {'wo': 'ohr', 'ist': 'perle', 'text': 'Das hört man deutlich.'}]},
+    {'wer': 'julian', 'name': 'Julian', 'tut': 'bauch', 'sagt': 'Mir fehlt nichts.', 'befunde': [{'wo': 'bauch', 'ist': 'rennen', 'text': 'Das hört man deutlich.'}, {'wo': 'herz', 'ist': 'galoppiert', 'text': 'Das hört man deutlich.'}, {'wo': 'ohr', 'ist': 'spitz', 'text': 'Das hört man deutlich.'}]},
+  ],
+  'kartei': [
+    {'text': 'Migräne, wenn es zu still ist.', 'wem': 'constance'},
+    {'text': 'Husten seit September.', 'wem': 'silas'},
+    {'text': 'Magenweh vor jedem Rennen. Danach auch.', 'wem': 'julian'},
+    {'text': 'Schläft kaum. Klagt nie.', 'wem': 'pell'},
+  ],
+};
+
+const herauslockenSzene = <String, Object?>{
+  'handgriff': 'herauslocken',
+  'id': 'herauslocken',
+  'titel': 'Elf Türen in zwanzig Minuten',
+  'von': '17:40',
+  'bis': '18:00',
+  'mittel': [
+    {'id': 'ofen', 'art': 'rufen', 'text': '„Ihr Ofen piept!“', 'wer': 'jette'},
+    {'id': 'klingel', 'art': 'klingel', 'text': 'Eine Fahrradklingel, die hakt'},
+    {'id': 'hund', 'art': 'bellen', 'text': 'Dreimal Bellen'},
+    {'id': 'brot', 'art': 'duft', 'was': 'brot', 'text': 'Frisches Brot'},
+    {'id': 'orgel', 'art': 'spielen', 'text': 'Eine Drehorgel'},
+    {'id': 'katze', 'art': 'miau', 'text': 'Zweimal Miau'},
+  ],
+  'tueren': [
+    {'wer': 'mandel', 'name': 'Frau Mandel', 'tut': 'backt', 'lockt': 'ofen', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'tietjen', 'name': 'Herr Tietjen', 'tut': 'schraubt', 'lockt': 'klingel', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'grabowski', 'name': 'Herr Grabowski', 'tut': 'blaettert', 'lockt': 'hund', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'lutz', 'name': 'Nachtschwester Lutz', 'tut': 'schlaeft', 'lockt': 'brot', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'walter', 'name': 'Walter', 'tut': 'tanzt', 'lockt': 'orgel', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'rieke', 'name': 'Rieke', 'tut': 'strickt', 'lockt': 'katze', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
   ],
 };
 

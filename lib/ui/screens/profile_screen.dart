@@ -16,6 +16,7 @@ import '../../detektei/dienstausweis.dart' show detektivAussehen;
 import '../../detektei/name_dialog.dart';
 import '../../detektei/schreibtisch.dart' show GanzeWorte, TintenBalken;
 import '../../detektei/urkunde.dart';
+import '../../klang/eigene_stimme.dart';
 import '../../klang/plattenkiste.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
@@ -589,6 +590,30 @@ class _SchrankState extends State<_Schrank> {
             ],
           ),
         ],
+        const SizedBox(height: MMass.s24),
+        _Kopf(l.stimme_titel),
+        _Stange(
+          children: [
+            for (final s in Eigenstimme.alle)
+              _Stueck(
+                key: ValueKey('stimme-$s'),
+                name: switch (s) { 'hell' => l.stimme_hell, 'dunkel' => l.stimme_dunkel, _ => l.stimme_stumm },
+                gesperrt: null,
+                gewaehlt: _meta.eigeneStimme == s,
+                onTap: () {
+                  _meta.eigeneStimme = s;
+                  unawaited(Eigenstimme.vorstellen(s, l.stimme_probe));
+                },
+                hoehe: 64,
+                child: ColoredBox(color: MFarben.von(context).flaecheHoch, child: Stimmwelle(s, farbe: MFarben.von(context).akzentHell)),
+              ),
+          ],
+        ),
+        if (_meta.eigeneStimme == 'stumm')
+          Padding(
+            padding: const EdgeInsets.only(top: MMass.s8),
+            child: Text(l.stimme_stumm_dazu, style: MSchrift.von(context).leise),
+          ),
         const SizedBox(height: MMass.s16),
         MSchalterZeile(key: const ValueKey('brille'), text: l.profil_brille, wert: _g.brille, onChanged: (w) => _setze(_g.mit(brille: w)), semantik: l.profil_brille),
       ];

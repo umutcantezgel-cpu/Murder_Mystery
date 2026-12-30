@@ -236,7 +236,7 @@ class ApplausspielState extends State<Applausspiel> with SingleTickerProviderSta
                       height: unten,
                       child: Center(
                         child: _lage == _Lage.bereit && !widget.fertig
-                            ? MKnopf(key: const ValueKey('applaus-los'), text: l.bunt_applaus_los, gross: true, icon: Icons.play_arrow_rounded, onPressed: _los)
+                            ? MHaupttaste(child: MKnopf(key: const ValueKey('applaus-los'), text: l.bunt_applaus_los, gross: true, icon: Icons.play_arrow_rounded, onPressed: _los))
                             : ListenableBuilder(
                                 listenable: _fokus,
                                 builder: (context, _) => Text(_wort(l), key: const ValueKey('applaus-wort'), textAlign: TextAlign.center, style: s.ueberschrift.copyWith(fontSize: breit ? 30 : 24, height: 1.1, color: MFarben.von(context).akzentHell)),

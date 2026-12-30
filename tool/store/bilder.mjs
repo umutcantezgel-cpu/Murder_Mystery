@@ -114,6 +114,21 @@ async function setzen(browser) {
     await fs.cp(path.join(repo, 'store/metadata/android', ordner), path.join(ausgabe, 'play', ordner), { recursive: true, filter: (p) => !p.endsWith('featureGraphic.png') });
   }
 
+  // Der Fernseher bekommt die Aufnahmen, wie sie sind (tool/store/fernseher.sh): Google verlangt dort unveränderte Bilder.
+  const aufnahmen = path.join(repo, 'build/fernseher');
+  for (const [ordner, kurz] of [['de-DE', 'de'], ['en-US', 'en']]) {
+    const da = (await fs.readdir(aufnahmen).catch(() => [])).filter((d) => d.startsWith('tv-') && d.endsWith(`-${kurz}.png`)).sort();
+    const seite = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+    for (const [i, d] of da.entries()) {
+      await seite.setContent(`<style>body { margin: 0 }</style><img src="${await satz.bild(path.join(aufnahmen, d))}" style="display: block; width: 1920px; height: 1080px">`);
+      await seite.evaluate(() => document.images[0].decode());
+      const ziel = path.join(ausgabe, 'play', ordner, `images/tvScreenshots/${String(i + 1).padStart(2, '0')}-${d.slice(3, -7)}.png`);
+      await fs.mkdir(path.dirname(ziel), { recursive: true });
+      await seite.screenshot({ path: ziel });
+    }
+    await seite.close();
+  }
+
   // Übersicht zum Durchsehen. Je Sprache eine neue Seite, damit der Speicher der großen Bilder vorher frei wird.
   for (const [ordner] of Object.entries(sprachen)) {
     const seite = await browser.newPage({ viewport: { width: 2000, height: 860 } });

@@ -32,6 +32,9 @@ import 'stuecke/lange_burg.dart';
 import 'stuecke/lange_garten.dart';
 import 'stuecke/lange_insel.dart';
 import 'stuecke/lange_villa.dart';
+import 'stuecke/lange_palazzo.dart';
+import 'stuecke/lange_palazzo2.dart';
+import 'stuecke/lange_palazzo3.dart';
 import 'stuecke/lange_wueste.dart';
 import 'stuecke/martin.dart';
 import 'stuecke/rand.dart';
@@ -175,6 +178,11 @@ final Map<String, Partitur Function()> musikKatalog = {
   'verhoer_rosalie': verhoerRosalie,
   'verhoer_florentin': verhoerFlorentin,
   'verhoer_valentin': verhoerValentin,
+  'verhoer_fiammetta': verhoerFiammetta,
+  'verhoer_tazio': verhoerTazio,
+  'verhoer_ginevra': verhoerGinevra,
+  'verhoer_aurora': verhoerAurora,
+  'verhoer_feranis': verhoerFeranis,
   'verhoer_philippa': verhoerPhilippa,
   'verhoer_kaspar': verhoerKaspar,
   'zart_runde': zartRunde,
@@ -234,6 +242,21 @@ final Map<String, Partitur Function()> musikKatalog = {
   'vanille': vanille,
   'einmal_je_minute': einmalJeMinute,
   'zwei_doerfer': zweiDoerfer,
+  'ball_vertretung': ballVertretung,
+  'ball_furlana': ballFurlana,
+  'ball_striche': ballStriche,
+  'ball_statuen': ballStatuen,
+  'ball_kork': ballKork,
+  'ball_onkel': ballOnkel,
+  'ball_hohes_c': ballHohesC,
+  'ball_spiegel': ballSpiegel,
+  'ball_neunter': ballNeunter,
+  'ball_blau': ballBlau,
+  'ball_kind': ballKind,
+  'ball_auster': ballAuster,
+  'ball_briefe': ballBriefe,
+  'ball_asche': ballAsche,
+  'ball_letzter': ballLetzter,
   // Silvester auf der Tannenhöhe
   'hundert_stuehle': hundertStuehle,
   'fuenf_leitungen': fuenfLeitungen,

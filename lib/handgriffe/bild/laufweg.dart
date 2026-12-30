@@ -128,7 +128,7 @@ class Laufmaler {
       c
         ..scale(px * 1.2)
         ..translate(5.5, 8);
-      _schuh(Stift(c, 4));
+      p.s.palazzo ? _schnallenschuh(Stift(c, 4)) : _schuh(Stift(c, 4));
     });
   }
 
@@ -182,7 +182,7 @@ class Laufmaler {
     c.drawRect(a.shift(const Offset(1, 1.6)), Paint()
       ..color = const Color(0x8C000000)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.6));
-    st.koerper(Path()..addRect(a), _wand, h: 0.6);
+    st.koerper(Path()..addRect(a), p.s.palazzo ? const Color(0xFF9C5A4E) : _wand, h: 0.6);
     // Oben auf der Wand läuft eine Holzleiste.
     c
       ..drawRect(a.deflate(w * 0.34), _z(const Color(0xFFB08A55), w * 0.3))
@@ -273,6 +273,23 @@ class Laufmaler {
         for (final y in const [0.4, 4.7, 9.0]) {
           st.metall(Path()..addRect(Rect.fromLTWH(0, y, 10, 0.7)), const Color(0xFF9BA4A8), h: 0.3);
         }
+      case 'k':
+        // Eine Steinstufe, die auf der einen Seite hochkommt, wenn man auf die andere tritt.
+        c.drawRect(r, Paint()..color = const Color(0xFF1A1C1E));
+        final platte = vieleck(const [Offset(0.3, 1.5), Offset(9.7, 0.6), Offset(9.7, 7.9), Offset(0.3, 9.2)]);
+        st
+          ..koerper(platte, const Color(0xFFA89F8E), h: 0.9)
+          ..koernung(platte, 120, const Color(0x40FFFFFF), const Color(0x40201810), r: 0.14);
+        c
+          ..drawPath(Path()..moveTo(6.6, 0.9)..lineTo(6.1, 3.2)..lineTo(6.9, 5)..lineTo(6.2, 8.3), _z(const Color(0xB3281E16), 0.26))
+          ..drawPath(Path()..moveTo(0.6, 1.8)..lineTo(9.4, 0.95), _z(const Color(0x80FFFFFF), 0.2));
+      case 'u':
+        // Eine Steinstufe, über der das Hochwasser steht.
+        kachel(st, 's', n);
+        c.drawRect(r, Paint()..shader = ui.Gradient.linear(Offset.zero, const Offset(3, 10), const [Color(0xC42E7F86), Color(0xD61D5562)]));
+        for (final (x, y, l) in const [(1.0, 2.2, 3.4), (5.2, 4.4, 3.6), (2.2, 6.8, 3.0), (6.4, 8.6, 2.2)]) {
+          c.drawPath(Path()..moveTo(x, y)..quadraticBezierTo(x + l / 4, y - 0.7, x + l / 2, y)..quadraticBezierTo(x + l * 0.75, y + 0.7, x + l, y), _z(const Color(0xA6D9F4F2), 0.26));
+        }
       case _:
         // Linoleum, auf dem man nichts hört.
         c.drawRect(r, Paint()..color = n.isEven ? const Color(0xFF7F9088) : const Color(0xFF87988F));
@@ -296,7 +313,7 @@ class Laufmaler {
       for (var x = 0; x < s.breit; x++) {
         for (final (n, a, e) in [((x + 1, y), Offset(x * 10 + 10, y * 10), Offset(x * 10 + 10, y * 10 + 10)), ((x, y + 1), Offset(x * 10, y * 10 + 10), Offset(x * 10 + 10, y * 10 + 10))]) {
           if (!s.imHaus(n)) continue;
-          final gleich = b((x, y)) == b(n) || 'dwg'.contains(b((x, y))) || 'dwg'.contains(b(n));
+          final gleich = b((x, y)) == b(n) || 'dwgku'.contains(b((x, y))) || 'dwgku'.contains(b(n));
           c.drawLine(a, e, _z(gleich ? const Color(0x66261A10) : const Color(0x99261A10), gleich ? 0.26 : 1));
           if (!gleich) c.drawLine(a, e, _z(_messing, 0.6));
         }
@@ -459,6 +476,24 @@ class Laufmaler {
       ..drawPath(Path()..moveTo(-1.6, -5.9)..quadraticBezierTo(-2.4, -5, -2.3, -4.2), _z(const Color(0xB3FFE6C4), 0.4));
   }
 
+  /// Ein Stiefelschuh von früher: schwarzes Leder, silberne Schnalle, Eisen am Absatz.
+  static void _schnallenschuh(Stift st) {
+    final c = st.c;
+    const leder = Color(0xFF3A2C2A);
+    final sohle = Path()..moveTo(0, -7.6)..cubicTo(3.2, -7.6, 3.8, -3.6, 3.4, -0.4)..cubicTo(3, 1.4, 3, 3, 3.1, 4.8)..cubicTo(3.1, 7.4, -3.1, 7.4, -3.1, 4.8)..cubicTo(-3, 3, -3, 1.4, -3.4, -0.4)..cubicTo(-3.8, -3.6, -3.2, -7.6, 0, -7.6)..close();
+    st
+      ..koerper(sohle, const Color(0xFF14100E), h: 0.5)
+      ..koerper(sohle.transform((Matrix4.identity()..scaleByDouble(0.88, 0.92, 1, 1)).storage), leder, h: 0.4, glanz: 0.5);
+    c
+      ..drawPath(Path()..addOval(const Rect.fromLTRB(-2.1, 0.8, 2.1, 6)), Paint()..color = const Color(0xFF0C0908))
+      ..drawPath(Path()..addOval(const Rect.fromLTRB(-1.6, 2.4, 1.6, 5.7)), Paint()..color = const Color(0xFF8C4A42))
+      ..drawArc(const Rect.fromLTRB(-2.7, 2.2, 2.7, 7), 0.5, 2.14, false, _z(const Color(0xFFB9C0C4), 0.6));
+    st
+      ..koerper(eckPfad(const Offset(0, -1.2), 5.4, 1.7, 0.5), ton(leder, 0.1), h: 0.2)
+      ..metall((Path()..fillType = PathFillType.evenOdd..addPath(eckPfad(const Offset(0, -1.2), 3.2, 2.6, 0.5), Offset.zero)..addPath(eckPfad(const Offset(0, -1.2), 2, 1.4, 0.3), Offset.zero)), const Color(0xFFD5DADC), h: 0.4);
+    c.drawPath(Path()..moveTo(-1.5, -6.1)..quadraticBezierTo(-2.3, -5.2, -2.2, -4.2), _z(const Color(0x99FFFFFF), 0.4));
+  }
+
   /// Der Schuh in der Hand. [hoch] ist, wie weit er über dem Boden schwebt, von 0 bis 1.
   void schuh(Canvas c, Offset o, double w, double hoch, {double g = 1}) {
     final q = Rect.fromCenter(center: Offset.zero, width: 11, height: 16);
@@ -518,7 +553,7 @@ class Laufmaler {
     if (!leer) {
       st.koerper(kreisPfad(o, rad), telefon ? const Color(0xFF2F4A55) : const Color(0xFF7A5636), h: 0.4);
       if (telefon) {
-        _hoerer(c, o, rad * 0.62, laeuft >= 0);
+        p.s.palazzo ? _ohr(c, o, rad * 0.66, laeuft >= 0) : _hoerer(c, o, rad * 0.62, laeuft >= 0);
       } else {
         zeichenSpielen(c, o + Offset(rad * 0.06, 0), rad * 0.42, Paint()..color = _papier);
       }
@@ -552,6 +587,24 @@ class Laufmaler {
         ..drawPath(h, _z(const Color(0x99FFFFFF), 0.12 * m));
     }
     if (zahl.isNotEmpty) maleText(c, zahl, Offset(r.right - (1.2 + zahl.length * 0.62) * m, r.center.dy), 2.7 * m, gut ? const Color(0xFF2E7450) : _tinte, schrift: MSchriftFamilie.papierLesen, dick: FontWeight.w800, zeilen: 1);
+  }
+
+  /// Ein Ohr, und Wellen, solange es etwas hört.
+  static void _ohr(Canvas c, Offset o, double r, bool klingt) {
+    c
+      ..save()
+      ..translate(o.dx - (klingt ? r * 0.18 : 0), o.dy)
+      ..scale(r / 5);
+    final a = Path()..moveTo(-1.4, 4.4)..cubicTo(-3.4, 2.4, -3.8, -4.6, 0.4, -4.6)..cubicTo(4.2, -4.6, 3.9, -0.4, 2.2, 1)..cubicTo(1, 2, 1.4, 4.8, -0.4, 4.9)..cubicTo(-0.9, 4.9, -1.2, 4.7, -1.4, 4.4)..close();
+    c
+      ..drawPath(a, Paint()..color = const Color(0xFFF1D2B6))
+      ..drawPath(Path()..moveTo(-1.2, -1)..cubicTo(-1.4, -3.4, 2.3, -3.4, 2.1, -1.2)..cubicTo(2, 0, 0.4, 0.2, 0.4, 1.6), _z(const Color(0xFFA9745A), 0.7));
+    if (klingt) {
+      for (var i = 0; i < 2; i++) {
+        c.drawArc(Rect.fromCircle(center: const Offset(3, 0), radius: 2.6 + i * 1.7), -0.8, 1.6, false, _z(const Color(0xFFF1E6C6), 0.7));
+      }
+    }
+    c.restore();
   }
 
   /// Ein Telefonhörer, und Wellen, solange er etwas hören lässt.

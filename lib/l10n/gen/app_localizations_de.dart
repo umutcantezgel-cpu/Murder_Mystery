@@ -10068,6 +10068,48 @@ class LDe extends L {
   String get altstadt_spaeter => 'Heute nicht. Vielleicht später.';
 
   @override
+  String get stimme_titel => 'Deine Stimme';
+
+  @override
+  String get stimme_hell => 'Hell';
+
+  @override
+  String get stimme_dunkel => 'Dunkel';
+
+  @override
+  String get stimme_stumm => 'Stumm';
+
+  @override
+  String get stimme_stumm_dazu => 'Du liest deine Sätze selbst.';
+
+  @override
+  String get stimme_probe => 'Guten Abend. Ich hätte da ein paar Fragen.';
+
+  @override
+  String get rufe_nachhaken =>
+      'Ach ja?|Ganz sicher?|Und weiter?|Noch einmal, bitte. Langsam.|Wie war das?|Das ging mir zu schnell.|Genauer, bitte.|Hm. Und dann?|Sonst noch etwas?|Das klingt auswendig gelernt.|Wirklich?|Und das war alles?|Da fehlt doch noch etwas.|Moment. Noch mal von vorn.';
+
+  @override
+  String get rufe_beleg =>
+      'Und was ist dann das hier?|Das hier sagt etwas anderes.|Und wie passt das dazu?|Und das hier? Auch Zufall?|Schon mal gesehen?|Dann hätte ich gern eine Erklärung dafür.|Das lag nicht umsonst da.|Und trotzdem habe ich das hier gefunden.';
+
+  @override
+  String get rufe_bruch =>
+      'Moment!|Halt.|Das stimmt nicht.|Eben nicht.|Nein. So war es nicht.|Da haben wir es.|Und genau das kann nicht sein.|Erwischt.';
+
+  @override
+  String get rufe_gericht =>
+      'Hohes Gericht! Dazu habe ich etwas.|Einen Augenblick. Da gehört noch etwas dazu.|Das war nur die halbe Wahrheit.|Hier ist die andere Hälfte.|Wenn das Gericht erlaubt.|Und jetzt den ganzen Satz, bitte.';
+
+  @override
+  String get rufe_anklage =>
+      'Ich weiß, wer es war.|Ich lege mich fest.|Jetzt bitte alle ganz still.|Der Fall ist klar. Fast.';
+
+  @override
+  String get rufe_puh =>
+      'Puh.|Das war knapp.|Nichts passiert. Gar nichts.|Tief durchatmen.|Ganz ruhig. Ganz leise.|Mein Herz klopft lauter als meine Schuhe.|Nie wieder. Na gut, gleich wieder.';
+
+  @override
   String get altstadt_gehoert_ihnen =>
       'Ich habe etwas gefunden. Gehört das Ihnen?';
 
@@ -18004,62 +18046,6 @@ class LDe extends L {
   String get handgriff_zeitraffer_tipp => 'Diese Hand war es.';
 
   @override
-  String get handgriff_statuen_wer => 'Und wer ist das? Nimm eine Karte.';
-
-  @override
-  String get handgriff_statuen_daneben =>
-      'Leuchte nicht auf sie, leuchte daneben. Im Dämmerlicht hält es gleich jemand nicht mehr aus.';
-
-  @override
-  String get handgriff_statuen_karte =>
-      'Hier zappelt jemand. Diese Karte passt dazu.';
-
-  @override
-  String get handgriff_zuruf_waehle => 'Nimm zuerst ein Wort.';
-
-  @override
-  String get handgriff_zuruf_halten =>
-      'Halten heißt Luft holen. Loslassen heißt rufen.';
-
-  @override
-  String get handgriff_zuruf_leise =>
-      'Zu wenig Luft. Das hat höchstens eine Ente gehört.';
-
-  @override
-  String get handgriff_zuruf_luft =>
-      'Länger kannst du die Luft nicht anhalten. Noch einmal.';
-
-  @override
-  String get handgriff_zuruf_still =>
-      'Der Wind legt sich eine Weile. Achte darauf, welche Buchstaben ins Wasser fallen.';
-
-  @override
-  String get handgriff_zuruf_trocken =>
-      'Nur dieses Wort kommt trocken hinüber. Halten, dann loslassen.';
-
-  @override
-  String get handgriff_tanz_zusehen =>
-      'Sieh zu, wohin die Füße gehen. Gleich bist du dran.';
-
-  @override
-  String get handgriff_tanz_frueh => 'Hoppla. Warte auf den Ring.';
-
-  @override
-  String get handgriff_tanz_daneben => 'Tritt auf den goldenen Schuh.';
-
-  @override
-  String get handgriff_tanz_kurz =>
-      'Tiefer verbeugen. Bleib unten, bis der Kreis sich schließt.';
-
-  @override
-  String get handgriff_tanz_langsam =>
-      'Die Spieluhr läuft jetzt langsamer. Beim nächsten Tipp wirst du geführt.';
-
-  @override
-  String get handgriff_tanz_gefuehrt =>
-      'Jemand nimmt dich an der Hand. Diese Figur geht von allein.';
-
-  @override
   String get handgriff_doppellupe_auftrag =>
       'Leg links und rechts denselben Buchstaben unter das Glas.';
 
@@ -23207,12 +23193,6 @@ class LDe extends L {
       'Wer steht noch mit leeren Händen da?';
 
   @override
-  String get handgriff_verteilen_bleibt => 'Eins bleibt übrig. Dreh es um.';
-
-  @override
-  String get handgriff_verteilen_rest => 'Auf der Rückseite steht nichts.';
-
-  @override
   String get handgriff_verteilen_hat => 'Da ist schon etwas in der Hand.';
 
   @override
@@ -27361,202 +27341,6 @@ class LDe extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'aufgedrückt';
 
   @override
-  String get handgriff_stricken_auftrag =>
-      'Strick zu jeder Stunde das Stück, das dabei entstanden ist.';
-
-  @override
-  String get handgriff_stricken_anfang =>
-      'Halt ein Knäuel fest, dann klappern die Nadeln. Nah an den Nadeln wird es locker, weit weg wird es fest.';
-
-  @override
-  String get handgriff_stricken_los =>
-      'Kurz losgelassen, und eine Masche fällt. Ganz losgelassen, und das Stück ist zu Ende.';
-
-  @override
-  String get handgriff_stricken_faellt => 'Hoppla. Eine Masche ist gefallen.';
-
-  @override
-  String get handgriff_stricken_anders =>
-      'So ein Stück gibt es im Schal. Aber das war eine andere Stunde.';
-
-  @override
-  String get handgriff_stricken_farbe =>
-      'Genau so gestrickt. Nur die Wolle ist die falsche.';
-
-  @override
-  String get handgriff_stricken_wellig =>
-      'Mal locker, mal fest. Halt die Hand ganz ruhig.';
-
-  @override
-  String get handgriff_stricken_kurz =>
-      'Zu kurz, daran erkennt man noch nichts. Halt länger fest.';
-
-  @override
-  String get handgriff_stricken_nichts =>
-      'Ein schönes Stück. Nur gibt es im Schal keins, das so aussieht.';
-
-  @override
-  String get handgriff_stricken_tipp =>
-      'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.';
-
-  @override
-  String get handgriff_dirigieren_auftrag =>
-      'Leg dem Chor das Lied hin, das die Frage beantwortet, und dirigier es.';
-
-  @override
-  String get handgriff_dirigieren_anfang =>
-      'Such unten ein Lied aus, das auf die Frage passt.';
-
-  @override
-  String get handgriff_dirigieren_punkte =>
-      'Führ den Taktstock von Punkt zu Punkt. Sie summen so schnell wie deine Hand.';
-
-  @override
-  String get handgriff_dirigieren_schnell =>
-      'Nicht so schnell! Da kommt keiner mit.';
-
-  @override
-  String get handgriff_dirigieren_licht =>
-      'Da kommt ein Licht. Halt den Taktstock still!';
-
-  @override
-  String get handgriff_dirigieren_ertappt =>
-      'Alle sehen in die Sterne. Ganz zufällig.';
-
-  @override
-  String get handgriff_dirigieren_weiter =>
-      'Das Licht ist fort. Weiter im Takt!';
-
-  @override
-  String get handgriff_dirigieren_falsch =>
-      'Ein schönes Lied. Aber keine Antwort.';
-
-  @override
-  String get handgriff_dirigieren_tipp =>
-      'Das Blatt, das gerade leuchtet. Das passt zur Frage.';
-
-  @override
-  String get handgriff_nachstellen_auftrag =>
-      'Spiel jedes Geständnis nach und sieh hin, was geschieht.';
-
-  @override
-  String get handgriff_nachstellen_anfang =>
-      'Halt gedrückt und lass los. Je länger, desto kräftiger. Unten suchst du aus, wer dran ist.';
-
-  @override
-  String get handgriff_nachstellen_zurueck =>
-      'Losgelassen rutscht alles wieder zurück. Halt durch.';
-
-  @override
-  String get handgriff_nachstellen_tipp =>
-      'Kurz halten ist sacht, lange halten ist kräftig. Probier beides aus.';
-
-  @override
-  String get handgriff_nachstellen_tippdauer =>
-      'Hier zählt nicht die Kraft. Halt gedrückt, bis es zu Ende ist.';
-
-  @override
-  String get handgriff_zustellen_auftrag =>
-      'Klingle an jeder Tür und such den Stempel, der dazu passt.';
-
-  @override
-  String get handgriff_zustellen_anfang =>
-      'Zieh an der Klingel und sieh hin, was geschieht. Dann zieh den passenden Stempel auf den Brief.';
-
-  @override
-  String get handgriff_zustellen_erst =>
-      'Erst klingeln, dann stempeln. So viel Zeit muss sein.';
-
-  @override
-  String get handgriff_zustellen_falsch =>
-      'Das ist hier nicht passiert. Zum Glück geht die Farbe wieder ab.';
-
-  @override
-  String get handgriff_zustellen_frage =>
-      'Und dieser Brief? Vor welcher Tür hat er gelegen?';
-
-  @override
-  String get handgriff_zustellen_nein =>
-      'Dort war es anders. Sieh dir das Bild auf dem Stempel an.';
-
-  @override
-  String get handgriff_zustellen_tipp =>
-      'Der Stempel, der gerade leuchtet. Sieh dir sein Bild an und dann die Tür.';
-
-  @override
-  String get handgriff_zustellen_tipptuer =>
-      'Das Haus, das gerade leuchtet. Dort ist genau das geschehen.';
-
-  @override
-  String get handgriff_kerzen_auftrag =>
-      'Dreh die Zeit zurück und lösch jede Kerze, sobald sie wieder ganz ist.';
-
-  @override
-  String get handgriff_kerzen_anfang =>
-      'Dreh die Zeiger rückwärts oder halt den linken Knopf. Dann wachsen die Kerzen wieder.';
-
-  @override
-  String get handgriff_kerzen_neu => 'Neu';
-
-  @override
-  String get handgriff_kerzen_kurz =>
-      'Die ist noch zu kurz. Sie hat da schon gebrannt.';
-
-  @override
-  String get handgriff_kerzen_lang =>
-      'So lang war sie nie. Dreh wieder ein Stück vor.';
-
-  @override
-  String get handgriff_kerzen_vorwaerts =>
-      'Und jetzt derselbe Abend, richtig herum.';
-
-  @override
-  String get handgriff_kerzen_tipp =>
-      'Die ist als Nächste wieder ganz. Zähl ihre Kerben und vergleich sie mit der neuen.';
-
-  @override
-  String handgriff_kerzen_ganz(int zahl) {
-    String _temp0 = intl.Intl.pluralLogic(
-      zahl,
-      locale: localeName,
-      other: '$zahl Abschnitte',
-      one: 'einen Abschnitt',
-    );
-    return 'Eine neue Kerze. Sie hat $_temp0, einen über dem anderen.';
-  }
-
-  @override
-  String get handgriff_doppelsinn_auftrag =>
-      'Finde für jede Nachricht den Satz, den nur einer versteht.';
-
-  @override
-  String get handgriff_doppelsinn_anfang =>
-      'Unten auf dem gelben Zettel steht, was ankommen soll. Zieh einen Satz ans Mikrofon.';
-
-  @override
-  String get handgriff_doppelsinn_gut =>
-      'Eine Person versteht. Die andere lächelt nur.';
-
-  @override
-  String get handgriff_doppelsinn_klar =>
-      'Viel zu deutlich. Jetzt wissen es beide.';
-
-  @override
-  String get handgriff_doppelsinn_wirr =>
-      'Das versteht niemand. Nicht einmal du.';
-
-  @override
-  String get handgriff_doppelsinn_anders =>
-      'Schön gesagt. Aber es kommt etwas anderes an.';
-
-  @override
-  String get handgriff_doppelsinn_ganz => 'Und so klingt das Ganze:';
-
-  @override
-  String get handgriff_doppelsinn_tipp =>
-      'Der Zettel, der gerade leuchtet. Lies ihn mit zwei Köpfen.';
-
-  @override
   String get handgriff_regiebuch_auftrag =>
       'Finde heraus, was die Zeichen am Rand bedeuten.';
 
@@ -29228,6 +29012,152 @@ class LDe extends L {
       'Die Tür geht auf. Die Tür geht zu. Das war es nicht.';
 
   @override
+  String get handgriff_verteilen_bleibt => 'Eins bleibt übrig. Dreh es um.';
+
+  @override
+  String get handgriff_verteilen_rest => 'Auf der Rückseite steht nichts.';
+
+  @override
+  String get handgriff_stricken_auftrag =>
+      'Strick zu jeder Stunde das Stück, das dabei entstanden ist.';
+
+  @override
+  String get handgriff_stricken_anfang =>
+      'Halt ein Knäuel fest, dann klappern die Nadeln. Nah an den Nadeln wird es locker, weit weg wird es fest.';
+
+  @override
+  String get handgriff_stricken_los =>
+      'Kurz losgelassen, und eine Masche fällt. Ganz losgelassen, und das Stück ist zu Ende.';
+
+  @override
+  String get handgriff_stricken_faellt => 'Hoppla. Eine Masche ist gefallen.';
+
+  @override
+  String get handgriff_stricken_anders =>
+      'So ein Stück gibt es im Schal. Aber das war eine andere Stunde.';
+
+  @override
+  String get handgriff_stricken_farbe =>
+      'Genau so gestrickt. Nur die Wolle ist die falsche.';
+
+  @override
+  String get handgriff_stricken_wellig =>
+      'Mal locker, mal fest. Halt die Hand ganz ruhig.';
+
+  @override
+  String get handgriff_stricken_kurz =>
+      'Zu kurz, daran erkennt man noch nichts. Halt länger fest.';
+
+  @override
+  String get handgriff_stricken_nichts =>
+      'Ein schönes Stück. Nur gibt es im Schal keins, das so aussieht.';
+
+  @override
+  String get handgriff_stricken_tipp =>
+      'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.';
+
+  @override
+  String get handgriff_doppelsinn_auftrag =>
+      'Finde für jede Nachricht den Satz, den nur einer versteht.';
+
+  @override
+  String get handgriff_doppelsinn_anfang =>
+      'Unten auf dem gelben Zettel steht, was ankommen soll. Zieh einen Satz ans Mikrofon.';
+
+  @override
+  String get handgriff_doppelsinn_gut =>
+      'Eine Person versteht. Die andere lächelt nur.';
+
+  @override
+  String get handgriff_doppelsinn_klar =>
+      'Viel zu deutlich. Jetzt wissen es beide.';
+
+  @override
+  String get handgriff_doppelsinn_wirr =>
+      'Das versteht niemand. Nicht einmal du.';
+
+  @override
+  String get handgriff_doppelsinn_anders =>
+      'Schön gesagt. Aber es kommt etwas anderes an.';
+
+  @override
+  String get handgriff_doppelsinn_ganz => 'Und so klingt das Ganze:';
+
+  @override
+  String get handgriff_doppelsinn_tipp =>
+      'Der Zettel, der gerade leuchtet. Lies ihn mit zwei Köpfen.';
+
+  @override
+  String get handgriff_kerzen_auftrag =>
+      'Dreh die Zeit zurück und lösch jede Kerze, sobald sie wieder ganz ist.';
+
+  @override
+  String get handgriff_kerzen_anfang =>
+      'Dreh die Zeiger rückwärts oder halt den linken Knopf. Dann wachsen die Kerzen wieder.';
+
+  @override
+  String get handgriff_kerzen_neu => 'Neu';
+
+  @override
+  String get handgriff_kerzen_kurz =>
+      'Die ist noch zu kurz. Sie hat da schon gebrannt.';
+
+  @override
+  String get handgriff_kerzen_lang =>
+      'So lang war sie nie. Dreh wieder ein Stück vor.';
+
+  @override
+  String get handgriff_kerzen_vorwaerts =>
+      'Und jetzt derselbe Abend, richtig herum.';
+
+  @override
+  String get handgriff_kerzen_tipp =>
+      'Die ist als Nächste wieder ganz. Zähl ihre Kerben und vergleich sie mit der neuen.';
+
+  @override
+  String handgriff_kerzen_ganz(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: '$zahl Abschnitte',
+      one: 'einen Abschnitt',
+    );
+    return 'Eine neue Kerze. Sie hat $_temp0, einen über dem anderen.';
+  }
+
+  @override
+  String get handgriff_zustellen_auftrag =>
+      'Klingle an jeder Tür und such den Stempel, der dazu passt.';
+
+  @override
+  String get handgriff_zustellen_anfang =>
+      'Zieh an der Klingel und sieh hin, was geschieht. Dann zieh den passenden Stempel auf den Brief.';
+
+  @override
+  String get handgriff_zustellen_erst =>
+      'Erst klingeln, dann stempeln. So viel Zeit muss sein.';
+
+  @override
+  String get handgriff_zustellen_falsch =>
+      'Das ist hier nicht passiert. Zum Glück geht die Farbe wieder ab.';
+
+  @override
+  String get handgriff_zustellen_frage =>
+      'Und dieser Brief? Vor welcher Tür hat er gelegen?';
+
+  @override
+  String get handgriff_zustellen_nein =>
+      'Dort war es anders. Sieh dir das Bild auf dem Stempel an.';
+
+  @override
+  String get handgriff_zustellen_tipp =>
+      'Der Stempel, der gerade leuchtet. Sieh dir sein Bild an und dann die Tür.';
+
+  @override
+  String get handgriff_zustellen_tipptuer =>
+      'Das Haus, das gerade leuchtet. Dort ist genau das geschehen.';
+
+  @override
   String get saal_mitspielen => 'Mitspielen';
 
   @override
@@ -29480,6 +29410,118 @@ class LDe extends L {
       'Ein Fernseher oder PC wird zur Bühne, ihr spielt am Handy.';
 
   @override
+  String get handgriff_statuen_wer => 'Und wer ist das? Nimm eine Karte.';
+
+  @override
+  String get handgriff_statuen_daneben =>
+      'Leuchte nicht auf sie, leuchte daneben. Im Dämmerlicht hält es gleich jemand nicht mehr aus.';
+
+  @override
+  String get handgriff_statuen_karte =>
+      'Hier zappelt jemand. Diese Karte passt dazu.';
+
+  @override
+  String get handgriff_zuruf_waehle => 'Nimm zuerst ein Wort.';
+
+  @override
+  String get handgriff_zuruf_halten =>
+      'Halten heißt Luft holen. Loslassen heißt rufen.';
+
+  @override
+  String get handgriff_zuruf_leise =>
+      'Zu wenig Luft. Das hat höchstens eine Ente gehört.';
+
+  @override
+  String get handgriff_zuruf_luft =>
+      'Länger kannst du die Luft nicht anhalten. Noch einmal.';
+
+  @override
+  String get handgriff_zuruf_still =>
+      'Der Wind legt sich eine Weile. Achte darauf, welche Buchstaben ins Wasser fallen.';
+
+  @override
+  String get handgriff_zuruf_trocken =>
+      'Nur dieses Wort kommt trocken hinüber. Halten, dann loslassen.';
+
+  @override
+  String get handgriff_tanz_zusehen =>
+      'Sieh zu, wohin die Füße gehen. Gleich bist du dran.';
+
+  @override
+  String get handgriff_tanz_frueh => 'Hoppla. Warte auf den Ring.';
+
+  @override
+  String get handgriff_tanz_daneben => 'Tritt auf den goldenen Schuh.';
+
+  @override
+  String get handgriff_tanz_kurz =>
+      'Tiefer verbeugen. Bleib unten, bis der Kreis sich schließt.';
+
+  @override
+  String get handgriff_tanz_langsam =>
+      'Die Spieluhr läuft jetzt langsamer. Beim nächsten Tipp wirst du geführt.';
+
+  @override
+  String get handgriff_tanz_gefuehrt =>
+      'Jemand nimmt dich an der Hand. Diese Figur geht von allein.';
+
+  @override
+  String get handgriff_nachstellen_auftrag =>
+      'Spiel jedes Geständnis nach und sieh hin, was geschieht.';
+
+  @override
+  String get handgriff_nachstellen_anfang =>
+      'Halt gedrückt und lass los. Je länger, desto kräftiger. Unten suchst du aus, wer dran ist.';
+
+  @override
+  String get handgriff_nachstellen_zurueck =>
+      'Losgelassen rutscht alles wieder zurück. Halt durch.';
+
+  @override
+  String get handgriff_nachstellen_tipp =>
+      'Kurz halten ist sacht, lange halten ist kräftig. Probier beides aus.';
+
+  @override
+  String get handgriff_nachstellen_tippdauer =>
+      'Hier zählt nicht die Kraft. Halt gedrückt, bis es zu Ende ist.';
+
+  @override
+  String get handgriff_dirigieren_auftrag =>
+      'Leg dem Chor das Lied hin, das die Frage beantwortet, und dirigier es.';
+
+  @override
+  String get handgriff_dirigieren_anfang =>
+      'Such unten ein Lied aus, das auf die Frage passt.';
+
+  @override
+  String get handgriff_dirigieren_punkte =>
+      'Führ den Taktstock von Punkt zu Punkt. Sie summen so schnell wie deine Hand.';
+
+  @override
+  String get handgriff_dirigieren_schnell =>
+      'Nicht so schnell! Da kommt keiner mit.';
+
+  @override
+  String get handgriff_dirigieren_licht =>
+      'Da kommt ein Licht. Halt den Taktstock still!';
+
+  @override
+  String get handgriff_dirigieren_ertappt =>
+      'Alle sehen in die Sterne. Ganz zufällig.';
+
+  @override
+  String get handgriff_dirigieren_weiter =>
+      'Das Licht ist fort. Weiter im Takt!';
+
+  @override
+  String get handgriff_dirigieren_falsch =>
+      'Ein schönes Lied. Aber keine Antwort.';
+
+  @override
+  String get handgriff_dirigieren_tipp =>
+      'Das Blatt, das gerade leuchtet. Das passt zur Frage.';
+
+  @override
   String saal_vog_nacht(String name) {
     return '$name zieht heimlich am Handy weiter. Alle anderen raten schon einmal, wohin.';
   }
@@ -29551,6 +29593,69 @@ class LDe extends L {
 
   @override
   String get vog_fertig_heute => 'Fertig für heute';
+
+  @override
+  String get handgriff_herauslocken_auftrag =>
+      'Hol alle vor die Tür. Horch zuerst, was drinnen los ist.';
+
+  @override
+  String get handgriff_herauslocken_anfang =>
+      'Tipp eine Tür an und horch. Dann such unten aus, was dort hilft.';
+
+  @override
+  String get handgriff_herauslocken_tuer => 'Und jetzt vor welche Tür?';
+
+  @override
+  String get handgriff_herauslocken_halten =>
+      'Halt gedrückt, bis der Balken voll ist.';
+
+  @override
+  String get handgriff_herauslocken_tippen =>
+      'Tipp es an. Einmal reicht selten.';
+
+  @override
+  String get handgriff_herauslocken_wedeln =>
+      'Wedel damit hin und her, bis es durchs Schlüsselloch zieht.';
+
+  @override
+  String get handgriff_herauslocken_leise =>
+      'Das hört drinnen keiner. Länger halten!';
+
+  @override
+  String get handgriff_herauslocken_dreimal => 'Genau dreimal muss es sein.';
+
+  @override
+  String get handgriff_herauslocken_zweimal => 'Genau zweimal muss es sein.';
+
+  @override
+  String get handgriff_herauslocken_tipp => 'Was da leuchtet, gehört zusammen.';
+
+  @override
+  String get handgriff_sprechstunde_auftrag =>
+      'Hör und schau genau hin. Jeder bekommt seine Karte.';
+
+  @override
+  String get handgriff_sprechstunde_anfang =>
+      'Tipp auf einen Ring, oder zieh Hörrohr und Lupe dorthin.';
+
+  @override
+  String get handgriff_sprechstunde_heften => 'Passt!';
+
+  @override
+  String get handgriff_sprechstunde_falsch =>
+      'Das passt nicht. Hör noch einmal hin.';
+
+  @override
+  String get handgriff_sprechstunde_vergeben =>
+      'Hier hängt schon eine Karte. Bitte den Nächsten herein.';
+
+  @override
+  String get handgriff_sprechstunde_nichts =>
+      'Damit gibt es hier nichts zu finden.';
+
+  @override
+  String get handgriff_sprechstunde_tipp =>
+      'Wer da oben leuchtet, gehört zu dieser Karte.';
 
   @override
   String get umhoeren_titel => 'Hör dich um';
@@ -29627,4 +29732,160 @@ class LDe extends L {
 
   @override
   String get haus_laedt_anklage => 'Die vier treten vor …';
+
+  @override
+  String get handgriff_giessen_hilfe =>
+      'Halt gedrückt, dann gießt du. Harte Erde braucht Zeit zum Trinken.';
+
+  @override
+  String get handgriff_giessen_daneben =>
+      'Das ging daneben. Ziel auf die Erde.';
+
+  @override
+  String get handgriff_giessen_ueber =>
+      'Langsam. Es läuft schon über den Rand.';
+
+  @override
+  String get handgriff_giessen_leer =>
+      'Die Kanne ist leer. Du holst noch eine.';
+
+  @override
+  String get handgriff_giessen_satt =>
+      'Jetzt trinkt sie. Und da schaut etwas aus der Erde.';
+
+  @override
+  String get handgriff_giessen_tipp => 'Dort ist die Erde noch trocken.';
+
+  @override
+  String get handgriff_giessen_tipp_fund =>
+      'Da steckt etwas in der Erde. Heb es auf.';
+
+  @override
+  String get handgriff_tasten_giessen => 'halten zum Gießen';
+
+  @override
+  String get handgriff_tasten_zielen => 'zielen';
+
+  @override
+  String get saal_ohne_handys => 'Ohne Handys spielen';
+
+  @override
+  String get saal_tv_1 =>
+      'Drück OK auf „Bühne aufbauen“. Dann erscheint hier ein Quadrat zum Scannen.';
+
+  @override
+  String get fernseher_abholen => 'Hol es dir aufs Handy';
+
+  @override
+  String get fernseher_abholen_text =>
+      'Halt die Handykamera auf das Quadrat. Von dort kannst du es weiterschicken.';
+
+  @override
+  String get fernseher_qr => 'Quadrat zum Scannen mit dem Handy';
+
+  @override
+  String get taste_ok_halten => 'OK halten';
+
+  @override
+  String get welt_hilfe_laufen_fern =>
+      'Lauf mit den Pfeilen auf der Fernbedienung.';
+
+  @override
+  String get buero_hilfe_fern =>
+      'OK nimmt ein Möbel und stellt es ab. Halt OK gedrückt, dann geht es in die Schublade. Zurück führt wieder ins Zimmer.';
+
+  @override
+  String get saal_abbauen => 'Bühne abbauen?';
+
+  @override
+  String get saal_abbauen_alle => 'Dann ist auch auf den Handys Schluss.';
+
+  @override
+  String get saal_abbauen_weiter =>
+      'Auf den Handys geht es ohne die Bühne weiter.';
+
+  @override
+  String get saal_abbauen_ja => 'Abbauen';
+
+  @override
+  String get saal_abbauen_nein => 'Stehen lassen';
+
+  @override
+  String get handgriff_schlupfloch_auftrag =>
+      'Jede Vorschrift hat irgendwo ein Loch. Wirf das Stück hindurch.';
+
+  @override
+  String get handgriff_schlupfloch_anfang =>
+      'Blättere durch das Buch, und zieh das Stück auf einen Satz, der es erlaubt.';
+
+  @override
+  String get handgriff_schlupfloch_verboten =>
+      'Genau hier steht, dass es verboten ist.';
+
+  @override
+  String get handgriff_schlupfloch_dicht => 'Dieser Satz hält dicht.';
+
+  @override
+  String get handgriff_schlupfloch_tipp1 =>
+      'Auf dieser Seite ist eine Stelle ziemlich dünn.';
+
+  @override
+  String get handgriff_schlupfloch_tipp2 => 'Genau dort. Wirf!';
+
+  @override
+  String get handgriff_zauberwand_auftrag =>
+      'Die Wand spielt mit. Finde heraus, was zusammengehört.';
+
+  @override
+  String get handgriff_zauberwand_anfang =>
+      'Zieh ein Zeichen auf ein anderes und sieh, was passiert.';
+
+  @override
+  String get handgriff_zauberwand_nichts => 'Nichts. Nicht einmal Staub.';
+
+  @override
+  String get handgriff_zauberwand_tipp =>
+      'Die beiden, die leuchten, gehören zusammen.';
+
+  @override
+  String get handgriff_zauberwand_tippen =>
+      'Tipp auf das Zeichen, das leuchtet.';
+
+  @override
+  String get handgriff_schwimmprobe_leer =>
+      'Der Korb ist leer. Nimm einen Korken aus einer anderen Tasche.';
+
+  @override
+  String get handgriff_schwimmprobe_tipp =>
+      'An dieser Tasche muss sich etwas ändern.';
+
+  @override
+  String get handgriff_spiegellicht_fest =>
+      'Der ist festgeschraubt. Dreh einen anderen.';
+
+  @override
+  String get handgriff_spiegellicht_falsch =>
+      'Dieser Spiegel steht noch falsch.';
+
+  @override
+  String get handgriff_spiegellicht_gedreht => 'So steht er richtig.';
+
+  @override
+  String get boule_hilfe_fern =>
+      'Ziel mit den Pfeilen. Halt dann OK gedrückt und lass los, wenn der Ring klein und grün ist.';
+
+  @override
+  String halten_pad(String pfeil) {
+    return 'Halte $pfeil gedrückt.';
+  }
+
+  @override
+  String wischen_pad(String taste) {
+    return 'Drück ein paar Mal $taste.';
+  }
+
+  @override
+  String treffen_pad(String taste) {
+    return 'Drück $taste, wenn das Licht in der Mitte ist.';
+  }
 }

@@ -14,7 +14,7 @@ abstract class Augenplan {
 
   factory Augenplan.fuer(String ort, Rect frei, Size flaeche, List<Augending> dinge, {int felder = 9}) => switch (ort) {
     'arbeitszimmer' => Arbeitszimmer(frei, flaeche, dinge),
-    _ => Kramtablett(frei, flaeche, dinge, felder),
+    _ => Kramtablett(frei, flaeche, dinge, felder, silber: ort == 'silbertablett'),
   };
 
   final Rect frei;
@@ -621,7 +621,7 @@ extension on Rect {
 
 /// Ein Tablett mit lauter Dingen, das alte Spiel vom Kindergeburtstag.
 class Kramtablett extends Augenplan {
-  Kramtablett(super.frei, super.flaeche, super.dinge, int felder) {
+  Kramtablett(super.frei, super.flaeche, super.dinge, int felder, {this.silber = false}) {
     final n = dinge.fold(felder, (n, d) => math.max(n, d.platz + 1)), kurz = n <= 12 ? 3 : 4, lang = (n / kurz).ceil();
     _spalten = hoch ? kurz : lang;
     _reihen = hoch ? lang : kurz;
@@ -630,6 +630,9 @@ class Kramtablett extends Augenplan {
     _zelle = math.min(math.min((platz.width - 5) / _spalten, (platz.height - 5) / _reihen), 17);
     tablett = Rect.fromCenter(center: platz.center, width: _zelle * _spalten + 5, height: _zelle * _reihen + 5);
   }
+
+  /// Ein silbernes Tablett mit Spitzendecke auf rotem Samt, für die Zeit vor den Kindergeburtstagen.
+  final bool silber;
 
   late final int _spalten, _reihen;
   late final double _zelle;
@@ -656,12 +659,16 @@ class Kramtablett extends Augenplan {
   @override
   void male(Canvas c, {required bool damals}) {
     final s = Stift(c, 515), raum = Offset.zero & flaeche;
-    maleHolz(s, Path()..addRect(raum.inflate(1)), const Color(0xFF7A5236), h: 0);
-    s.koerper(eckPfad(tablett.center, tablett.width + 3, tablett.height + 3, 3), const Color(0xFFA8762E), h: 1.4);
-    final innen = eckPfad(tablett.center, tablett.width, tablett.height, 2);
-    s
-      ..koerper(innen, const Color(0xFFDCD2BA), h: 0)
-      ..koernung(innen, 900, const Color(0x44FFFFFF), const Color(0x227A6A4A));
+    if (silber) {
+      _maleSilber(s, raum);
+    } else {
+      maleHolz(s, Path()..addRect(raum.inflate(1)), const Color(0xFF7A5236), h: 0);
+      s.koerper(eckPfad(tablett.center, tablett.width + 3, tablett.height + 3, 3), const Color(0xFFA8762E), h: 1.4);
+      final innen = eckPfad(tablett.center, tablett.width, tablett.height, 2);
+      s
+        ..koerper(innen, const Color(0xFFDCD2BA), h: 0)
+        ..koernung(innen, 900, const Color(0x44FFFFFF), const Color(0x227A6A4A));
+    }
     for (final (i, d) in dinge.indexed) {
       if (!da(d.id, damals)) continue;
       Augenplan._an(c, _mitte(d.platz), _k(d), d.dreh * math.pi / 180, () => maleFundstueck(c, d.was, 700 + i));
@@ -670,6 +677,59 @@ class Kramtablett extends Augenplan {
     c.drawRect(raum, Paint()
       ..blendMode = BlendMode.multiply
       ..shader = ui.Gradient.radial(raum.center, weit, damals ? const [Color(0xFFFFF4DE), Color(0xFFF6DDB4), Color(0xFFB08A60)] : const [Color(0xFFE4EAF4), Color(0xFFB4C0D6), Color(0xFF5E6A84)], const [0, 0.5, 1]));
+  }
+
+  /// Roter Samt mit Knöpfen, darauf Silber mit Perlrand, Griffen und einer Decke aus Spitze.
+  void _maleSilber(Stift s, Rect raum) {
+    const samt = Color(0xFF7C2230);
+    s.koerper(Path()..addRect(raum.inflate(1)), samt, h: 0, kante: 0);
+    const weite = 17.0;
+    for (var y = 0; y * weite * 0.8 < raum.height + weite; y++) {
+      for (var x = 0; x * weite < raum.width + weite; x++) {
+        final o = Offset((x + (y.isOdd ? 0.5 : 0)) * weite, y * weite * 0.8);
+        for (final d in const [Offset(weite / 2, weite * 0.8), Offset(-weite / 2, weite * 0.8)]) {
+          s
+            ..strich(o, o + d, const Color(0x552A060E), 0.5)
+            ..strich(o + const Offset(0.4, 0.3), o + d + const Offset(0.4, 0.3), const Color(0x22FFC8C0), 0.3);
+        }
+        s
+          ..hauch(o, 2.4, const Color(0x66200408))
+          ..koerper(kreisPfad(o, 0.8), ton(samt, 0.16), h: 0.2, glanz: 0.5);
+      }
+    }
+    final b = tablett.width + 5, h = tablett.height + 5, m = tablett.center;
+    for (final k in const [-1.0, 1.0]) {
+      final o = hoch ? m + Offset(0, k * (h / 2 + 0.6)) : m + Offset(k * (b / 2 + 0.6), 0);
+      s.strang(gedreht(Path()..addArc(Rect.fromCenter(center: Offset.zero, width: 16, height: 6), k < 0 ? math.pi : 0, math.pi), hoch ? 0 : -math.pi / 2, o), const Color(0xFFB9C0C8), 1.3);
+    }
+    s
+      ..metall(eckPfad(m, b, h, 5), const Color(0xFFC6CCD4), h: 1.4)
+      ..koerper(eckPfad(m, b - 2.6, h - 2.6, 4), const Color(0xFF9EA7B2), h: 0);
+    // Perlen den ganzen Rand entlang.
+    for (final z in (eckPfad(m, b - 1.3, h - 1.3, 4.5)).computeMetrics()) {
+      final n = (z.length / 1.7).round();
+      for (var i = 0; i < n; i++) {
+        final o = z.getTangentForOffset(z.length * i / n)!.position;
+        s
+          ..kreis(o + const Offset(0.1, 0.14), 0.62, const Color(0x55202830))
+          ..kreis(o, 0.56, const Color(0xFFE4E9EE))
+          ..kreis(o - const Offset(0.16, 0.16), 0.2, const Color(0xFFFFFFFF));
+      }
+    }
+    // Die Decke hat Bogen am Rand, in jedem Bogen ein Loch.
+    final decke = eckPfad(m, b - 5, h - 5, 3);
+    for (final z in decke.computeMetrics()) {
+      final n = (z.length / 3.4).round();
+      for (var i = 0; i < n; i++) {
+        final o = z.getTangentForOffset(z.length * (i + 0.5) / n)!.position;
+        s
+          ..kreis(o, 1.75, const Color(0xFFF2ECDF))
+          ..kreis(o + (o - m) / (o - m).distance * 0.7, 0.42, const Color(0xFF9EA7B2));
+      }
+    }
+    s
+      ..koerper(decke, const Color(0xFFF5F0E4), h: 0, kante: 0.05)
+      ..koernung(decke, 900, const Color(0x44FFFFFF), const Color(0x18807050));
   }
 }
 

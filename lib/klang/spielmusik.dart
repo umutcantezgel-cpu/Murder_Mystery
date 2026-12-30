@@ -8,7 +8,7 @@ import 'regie.dart';
 /// Was in den Spielteilen außerhalb der Akten läuft, je Adresse der Seite. Ohne Eintrag bleibt
 /// es bei der Titelmusik. Wo lange geknobelt wird, setzt die Musik zwischendurch aus und kommt
 /// mit einem anderen Stück wieder; wo am Tisch geredet wird, ist sie leiser.
-const Map<String, Klangbild> spielKlang = {
+final Map<String, Klangbild> spielKlang = {
   '/puppenhaus': _puppenhaus,
   '/puppenhaus/runde': _puppenhaus,
   '/kabinett': Klangbild(musik: 'spiel_kabinett', pegel: 0.75, atmosphaere: 'atmo_buero', pausen: true, wechsel: ['raetsel', 'raetsel_3']),
@@ -59,7 +59,8 @@ const Map<String, Klangbild> spielKlang = {
   '/hotel/runde': _hotel,
   '/kabinett/runde': _wette,
   '/bunterabend': Klangbild(musik: 'spiel_bunt', pegel: 0.7, atmosphaere: null),
-  '/buehne': Klangbild(musik: 'spiel_bunt', pegel: 0.55, atmosphaere: null),
+  // Bis alle ihr Handy gefunden haben, vergeht Zeit: zwei Stücke im Wechsel. Tablets haben das große nicht dabei.
+  '/buehne': Klangbild(musik: istHandy ? 'spiel_bunt' : 'foyer', pegel: 0.55, pausen: true, wechsel: istHandy ? const [] : const ['spiel_bunt'], atmosphaere: null),
   '/generalprobe': Klangbild(musik: 'spiel_bunt', pegel: 0.6, atmosphaere: null),
   bunteAnsage: Klangbild(musik: 'spiel_bunt_ansage', pegel: 0.7, atmosphaere: null),
   bunteKulisse: Klangbild(musik: 'spiel_bunt_hinten', pegel: 0.6, atmosphaere: null),

@@ -373,6 +373,8 @@ class BueroSeiteState extends State<BueroSeite> {
     switch (e.logicalKey) {
       case LogicalKeyboardKey.keyM || LogicalKeyboardKey.keyN || LogicalKeyboardKey.tab:
         auf(Bueroblatt.buch);
+      case LogicalKeyboardKey.keyL when Eingabe.fernbedienung.value && Weltkopf.zuDenKnoepfen():
+        break;
       case LogicalKeyboardKey.keyC || LogicalKeyboardKey.keyL:
         auf(Bueroblatt.einrichten);
       default:

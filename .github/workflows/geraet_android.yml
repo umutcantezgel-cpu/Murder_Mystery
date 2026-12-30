@@ -2,7 +2,7 @@ name: Abend auf Android
 
 # Spielt im Android-Emulator einen ganzen Abend und ein Kapitel der langen Geschichte und sichert Bilder davon. So fällt auf, wenn
 # die App zwar baut, aber auf einem Gerät nicht hochkommt oder unterwegs hängen bleibt. Ersetzt keine Probe auf
-# einem echten Handy.
+# einem echten Handy. Der dritte Lauf ist ein Android-Fernseher, bedient nur mit Kreuz, OK und Zurück.
 on:
   workflow_dispatch:
   push:
@@ -13,6 +13,9 @@ on:
       - 'tool/geraet/**'
       - 'tool/ci/geraet_bilder.sh'
       - 'tool/ci/android_start.sh'
+      - 'tool/ci/android_fernseher.sh'
+      - 'lib/geraet/fernseher.dart'
+      - 'lib/geraet/steuerung.dart'
       - '.github/workflows/geraet_android.yml'
 
 permissions:
@@ -102,8 +105,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: prozessor}
-          - {name: skia}
+          - {name: prozessor, apk: prozessor, lauf: start, abbild: 'system-images;android-35;google_apis;x86_64', geraet: pixel_6}
+          - {name: skia, apk: skia, lauf: start, abbild: 'system-images;android-35;google_apis;x86_64', geraet: pixel_6}
+          - {name: fernseher, apk: skia, lauf: fernseher, abbild: 'system-images;android-36;android-tv;x86_64', geraet: tv_1080p}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -121,21 +125,21 @@ jobs:
           # Sonst legt avdmanager das Gerät woanders ab, als der Emulator es sucht.
           export ANDROID_AVD_HOME="$HOME/.android/avd"
           mkdir -p "$ANDROID_AVD_HOME" build/geraetestart
-          abbild="system-images;android-35;google_apis;x86_64"
+          abbild="${{ matrix.abbild }}"
           # Das Systemabbild kommt manchmal beschädigt an („Error on ZipFile unknown archive“). Dann noch einmal laden.
           for versuch in 1 2 3; do
             if sdkmanager --install emulator platform-tools "$abbild" </dev/null >/dev/null; then break; fi
             if [ "$versuch" = 3 ]; then exit 1; fi
-            rm -rf "$ANDROID_HOME/.temp" "$ANDROID_HOME/system-images/android-35"
+            rm -rf "$ANDROID_HOME/.temp" "$ANDROID_HOME/system-images"
             sleep $((versuch * 10))
           done
-          avdmanager create avd --name handy --package "$abbild" --device pixel_6 </dev/null
+          avdmanager create avd --name handy --package "$abbild" --device ${{ matrix.geraet }} </dev/null
           nohup bash -c '"$ANDROID_HOME/emulator/emulator" -avd handy -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096; echo "Emulator beendet mit $?"' \
             >build/geraetestart/emulator.txt 2>&1 &
           echo "$ANDROID_HOME/platform-tools" >>"$GITHUB_PATH"
-      - name: Abend spielen und Bilder machen
+      - name: Spielen und Bilder machen
         timeout-minutes: 40
-        run: bash tool/ci/android_start.sh "apk/${{ matrix.name }}.apk" build/geraetestart
+        run: bash "tool/ci/android_${{ matrix.lauf }}.sh" "apk/${{ matrix.apk }}.apk" build/geraetestart
       - name: Bilder sichern
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

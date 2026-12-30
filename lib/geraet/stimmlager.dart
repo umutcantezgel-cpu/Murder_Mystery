@@ -53,6 +53,9 @@ class Stimmlager extends ChangeNotifier {
   /// Klänge ohne Sprache. Hier kommt jede Datei für sich.
   static const _klaenge = 'schauplatz';
 
+  /// Die eigene Stimme (`ich_hell`, `en/ich_hell`): je Kapitel eine Datei, auch die kommt für sich.
+  static bool _fuerSich(String ordner) => ordner == _klaenge || ordner.startsWith('ich_') || ordner.startsWith('en/ich_');
+
   /// Hier gehören nur die Dateien eines Falls zusammen: `mantel.ogg`, `mantel-0.ogg`, `mantel-tipp.ogg`.
   static const _faelle = {'tagesfall', 'en/tagesfall'};
   static final _teil = RegExp(r'(-(\d|tipp|loesung))?\.ogg$');
@@ -160,7 +163,7 @@ class Stimmlager extends ChangeNotifier {
     final kurz = _kurz(datei);
     if (kurz == null || _da.contains(kurz)) return true;
     final ordner = kurz.substring(0, kurz.lastIndexOf('/'));
-    if (ordner == _klaenge) {
+    if (_fuerSich(ordner)) {
       einzeln([datei]);
       return false;
     }

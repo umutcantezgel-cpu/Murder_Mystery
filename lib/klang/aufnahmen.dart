@@ -37,6 +37,9 @@ class Aufnahmen {
   /// `assets/klang/stimme/<sprache>/<akte>/`.
   String sprache = 'de';
 
+  /// Mit welcher Stimme spricht, wen man selbst spielt (`hell`, `dunkel`)? `null`: gar nicht, dann liest man es selbst.
+  String? eigene;
+
   String _platz(String akte) => sprache == 'de' ? akte : '$sprache/$akte';
 
   /// Liegt die Aufnahme auf diesem Gerät? Ohne Auskunft stecken alle in der

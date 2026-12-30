@@ -320,29 +320,13 @@ Am Tor stand sie lange. Dann ist sie umgekehrt.
 Dort hören die Schritte nicht auf.
 = That is not where the steps end.
 
-@raetsel r_dosenbuch art=zuordnen
+@raetsel r_dosenbuch art=handgriff
 # Was in der Dose lag
 = What was in the tin
-Links steht, was fehlte. Rechts steht, wie es zurückkam. Der Burgwart hat es auf zwei Seiten geschrieben, und die Heftung hat sich gelöst.
-= On the left is what went missing. On the right is how it came back. The warden wrote it on facing pages, and the binding has come loose.
-+links
-Ein silberner Löffel, in der Woche, als die Köchin Pflaumen einkochte
-= A silver spoon, in the week when the cook was making plum jam
-Zwanzig Mark Eintritt, am Tag der Schulklasse
-= Twenty marks in entrance fees, on the day of the school trip
-Kuniberts Schnurrbart, bei der Hochzeit im Rittersaal
-= Kunibert’s moustache, during the wedding in the knights’ hall
-Das Geleucht vom Brunnen, in der Sturmnacht
-= The miner’s lamp from the well, on the night of the storm
-+rechts
-Klebte noch. Daneben stand ein Glas. Nicht gefragt.
-= Still sticky. There was a jar next to it. Didn’t ask.
-Lauter Groschen, in ein Pausenbrotpapier gewickelt. Nicht gefragt.
-= All in ten pfennig pieces, wrapped in sandwich paper. Didn’t ask.
-Kam mit der Post aus Spanien, dazu ein Foto von zweien am Strand. Nicht gefragt.
-= Came by post from Spain, with a photo of two people on the beach. Didn’t ask.
-Stand am Morgen wieder da. Drum herum Pfotenabdrücke von einem Hund, der wohl weg gewesen war. Nicht gefragt.
-= Was back by morning. All around it the paw prints of a dog that must have been lost. Didn’t ask.
+Der Burgwart hat es auf zwei Seiten geschrieben, und die Heftung hat sich gelöst.
+= The warden wrote it on facing pages, and the binding has come loose.
+$ handgriff: "haelften"
+$ saat: 3
 ? Womit rührt man Marmelade?
 = What do you stir jam with?
 ? Wohin fährt man nach einer Hochzeit?
@@ -351,7 +335,35 @@ Stand am Morgen wieder da. Drum herum Pfotenabdrücke von einem Hund, der wohl w
 = Spoon sticky, school trip coins, moustache Spain, lamp dog.
 ! Du blätterst weiter. Ein Gebetbuch. Ein Fernrohr. Ein Schuh, einzeln. Alles kam zurück. Hinter jedem steht: „Nicht gefragt.“
 = You read on. A prayer book. A telescope. A shoe, just the one. Everything came back. After each one it says: “Didn’t ask.”
-
++anfang
+Links, was fehlte. Rechts, wie es zurückkam. Und dazwischen fehlt nur ein Faden.
+= On the left, what went missing. On the right, how it came back. And all that’s missing in between is a thread.
++falsch
+Der Burgwart war ordentlich. So hat er es nicht hingeschrieben.
+= The warden was a tidy man. That isn’t how he wrote it.
++ganz
+Vier Zeilen, wieder heil. Und jede hört gleich auf.
+= Four lines, mended again. And every one of them ends the same way.
++paar
+# Ein silberner Löffel, in der Woche, als die Köchin Pflaumen einkochte.
+= A silver spoon, in the week when the cook was making plum jam.
+Klebte noch. Daneben stand ein Glas. Nicht gefragt.
+= Still sticky. There was a jar next to it. Didn’t ask.
++paar
+# Zwanzig Mark Eintritt, am Tag der Schulklasse.
+= Twenty marks in entrance fees, on the day of the school trip.
+Lauter Groschen, in ein Pausenbrotpapier gewickelt. Nicht gefragt.
+= All in ten pfennig pieces, wrapped in sandwich paper. Didn’t ask.
++paar
+# Kuniberts Schnurrbart, bei der Hochzeit im Rittersaal.
+= Kunibert’s moustache, during the wedding in the knights’ hall.
+Kam mit der Post aus Spanien, dazu ein Foto von zweien am Strand. Nicht gefragt.
+= Came by post from Spain, with a photo of two people on the beach. Didn’t ask.
++paar
+# Das Geleucht vom Brunnen, in der Sturmnacht.
+= The miner’s lamp from the well, on the night of the storm.
+Stand am Morgen wieder da, und drum herum Pfoten von einem Hund. Nicht gefragt.
+= Was back by morning, with a dog’s paw prints all around it. Didn’t ask.
 @raetsel r_zettel7 art=handgriff gibt=gw_kein_punkt
 # Merles Zettel
 = Merle’s slip

@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
+import '../../klang/eigene_stimme.dart';
 import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart' show MKarteiFenster;
 import '../../stil/stil.dart';
@@ -229,6 +232,7 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
   /// gilt als „Noch nicht“. Der Titel mit dem Namen bricht um und bleibt auch
   /// bei großer Schrift ganz lesbar.
   Future<void> _fragen(String person) async {
+    if (s.solo) unawaited(Eigenrufe.sag(oberflaeche.rufe_anklage));
     final ja = await showDialog<bool>(
       context: context,
       builder: (c) => MKarteiFenster(

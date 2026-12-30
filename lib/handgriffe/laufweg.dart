@@ -145,6 +145,8 @@ class _LaufwegState extends HandgriffZustand<Laufweg> {
       'd' => ('diele', 0.7, 0.9),
       'w' => ('hand_platsch', 0.5, 1.2),
       'g' => ('hand_eisen', 0.5, 1.3),
+      'k' => ('ding_kiste', 0.8, 0.8),
+      'u' => ('schritt_nass', 0.9, 1),
       _ => null,
     };
     if (n != null) _klinge(n.$1, n.$2 * laut, n.$3 * h);

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../geraet/fernseher.dart';
 import '../stil/eingabe.dart';
 import '../stil/schriften.dart';
 import 'steuergeraet.dart';
@@ -37,9 +38,9 @@ class Rechner {
   static final bool imBrowser = kIsWeb && vollbildMoeglich;
   static bool get kannVollbild => aktiv || imBrowser;
 
-  /// Große Fenster vergrößern die Oberfläche: am Rechner und im Browser. Handy und
+  /// Große Fenster vergrößern die Oberfläche: am Rechner, im Browser und am Fernseher. Handy und
   /// Tablet behalten die Größe des Systems.
-  static bool get skaliert => aktiv || kIsWeb;
+  static bool get skaliert => aktiv || kIsWeb || Fernseher.ist;
 
   final ValueNotifier<bool> vollbild = ValueNotifier(false);
   final ValueNotifier<double> groesse = ValueNotifier(1);

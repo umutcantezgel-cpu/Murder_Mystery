@@ -48,6 +48,11 @@ einem Gerät hochkommt und durchhält, ersetzt aber keine Probe auf echten Handy
      Einladung und Ablauf stehen in `testgruppe.md`.
    - Für spätere Uploads aus dem Ablauf: Dienstkonto mit Zugriff auf die Play Console, sein JSON als Secret
      `PLAY_SERVICE_ACCOUNT_JSON`.
+   - **Android-Fernseher (kann später kommen).** Dieselbe App läuft auf Fernsehern mit Android TV und Google TV. In der Play
+     Console unter „Erweiterte Einstellungen“, „Formfaktoren“ den Fernseher hinzufügen und der Prüfung zustimmen. Google
+     sieht sich diese Fassung getrennt an, das Handy wartet nicht darauf. In den Store-Eintrag kommen dazu das TV-Banner
+     (`images/tvBanner.png`) und mindestens ein Bild vom Fernseher (`images/tvScreenshots`, beides im Artefakt oder unter
+     `build/store-bilder/play`). Danach darf in den Texten „im Browser“ bei der Großen Bühne weg.
 4. **App Store.**
    - Apple Developer Program (99 US-Dollar im Jahr).
    - App in App Store Connect anlegen: Bundle-ID `de.codayweb.mordakte`, Name „Mordakte: Krimi-Abend“, Sprache Deutsch.
@@ -170,7 +175,22 @@ Nutzung Inhalte erzeugen, das tut Mordakte nicht. Ein Pflichtfeld für vorab erz
 bei Google noch bei Apple zu finden. Dieselbe Aussage wie bei Steam steht darum auf der Webseite unter „Hilfe“ und in den
 Prüfhinweisen für Apple. Fragt ein Formular danach, denselben Text nehmen. Ändert sich eine Stelle, alle drei anpassen.
 
+## Am Fernseher
+Die App merkt selbst, dass sie auf einem Fernseher läuft (`lib/geraet/fernseher.dart`). Dann beginnt sie auf der Großen
+Bühne, von dort geht es mit „Ohne Handys spielen“ zu allen anderen Spielen.
+- **Fernbedienung:** Kreuz, OK und Zurück reichen. OK gedrückt halten führt in einer Szene zu Notizbuch und Karte (am
+  Controller X). Zurück führt aus einer Aufgabe zuerst zu ihren Knöpfen. Namen schreibt man auf der Schreibmaschine des Spiels.
+- **Controller:** geht am Fernseher, am Android-Gerät und am iPhone oder iPad genauso wie am PC.
+- **Ausprobieren:** `mordakte-test.apk` läuft auch auf dem Fernseher, etwa über einen USB-Stick und eine Dateimanager-App.
+  Am Rechner zeigt `--dart-define=MORDAKTE_FERNSEHER=true` dieselbe Ansicht. Bilder jeder Seite macht
+  `WEG=/hotel flutter test --no-pub tool/bild/fernseher_test.dart`.
+- **Probelauf:** Die Aktion „Abend auf Android“ bedient die App auf einem nachgebauten Fernseher nur mit der Fernbedienung.
+- Bilder für den Store: `bash tool/store/fernseher.sh`, danach setzt `node tool/store/bilder.mjs --nur-setzen` sie dazu.
+- Am Fernseher verschickt man nichts. Statt des Teilen-Fensters kommt ein Quadrat, das die Handykamera liest.
+
 ## Anforderungen der Stores (Stand Dezember 2026)
+- Play, Fernseher: Banner mit dem Namen, alles mit dem Kreuz erreichbar, Zurück führt hinaus, kein Browserfenster, 64 Bit und
+  16-KB-Seiten seit August 2026 (https://developer.android.com/docs/quality-guidelines/tv-app-quality).
 - Play: Zielversion Android 16 (API 36) seit dem 31. August 2026, 16-KB-Seiten. Der Ablauf prüft beides.
 - Apple: Build mit dem iOS-26-SDK oder neuer; ab April 2027 mit dem iOS-27-SDK. Der Ablauf nimmt das neueste stabile Xcode
   auf dem Runner und prüft das SDK.

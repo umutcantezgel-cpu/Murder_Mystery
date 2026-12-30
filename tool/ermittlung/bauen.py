@@ -184,6 +184,8 @@ class Drehbuch:
             return teil  # was gesagt wird, wenn der Satz noch nicht dran ist
         if zeichen in '!?' and teil.typ == 'satz' and any(w == 'handgriff' and 'diktat' in t for _, w, t in b.texte):
             return teil  # was gefragt wird, wenn der Satz noch nicht dran ist, und was davon ankommt
+        if zeichen == '!' and teil.typ == 'puppe' and any(w == 'handgriff' and 'schwimmprobe' in t for _, w, t in b.texte):
+            return teil  # was gesagt wird, wenn sie schwimmt
         if zeichen == '!' and teil.typ == 'blatt' and any(w == 'handgriff' and 'knuell' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn der Satz im Brief zu früh kommt
         if zeichen == '!' and teil.typ == 'gang' and any(w == 'handgriff' and 'blitz' in t for _, w, t in b.texte):
@@ -418,6 +420,32 @@ def handgriff(d, b, felder, kapitel):
             if (art == 'still') == bool(x['merkmal'] and x['gut']):
                 raise Fehler(f'Zeile {t.nr}: Wer zappelt, braucht ein Merkmal für die Karte und mit `> `, was er sagt, wenn man ihn erkennt. Wer stillsteht, braucht beides nicht')
             szene.setdefault('statuen', []).append(x)
+            continue
+        if t.typ in ('glas', 'anfang') and szene['handgriff'] == 'spiegellicht':
+            # `+glas f was=neunter ziel=ja` mit `# ` dem Namen auf dem Schild und darunter, was man sieht (mit `sagt=aurora` spricht das jemand). In `$ karte`
+            # hängt der Spiegel dort, wo sein Buchstabe groß steht. Ob das Licht überall hinkommt, prüft `test/handgriffe/spiegellicht_test.dart`
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+                continue
+            q, zahl = t.id.upper(), ''.join(szene.get('karte', ())).count(t.id.upper())
+            if zahl != 1:
+                raise Fehler(f'Zeile {t.nr}: Der Buchstabe {q} steht in `$ karte` {zahl}-mal, nicht einmal')
+            if not ('wer' in t.werte) ^ ('was' in t.werte):
+                raise Fehler(f'Zeile {t.nr}: `+glas` zeigt entweder jemanden (wer=) oder etwas (was=)')
+            szene.setdefault('spiegel', []).append({'id': q, 'name': titel(t), 'text': zusammen(d, zeilen)} | {k: t.werte[k] for k in ('wer', 'was', 'sagt') if k in t.werte} | ({'ziel': True} if t.werte.get('ziel') == 'ja' else {}))
+            continue
+        if t.typ in ('puppe', 'anfang', 'schief', 'tief', 'sinkt') and szene['handgriff'] == 'schwimmprobe':
+            # `+puppe patata art=kartoffel korken=3 lasten=saebel,stiefel` mit `# ` dem Namen, darunter, was man über sie weiß, und mit `! `, was gesagt wird,
+            # wenn sie schwimmt. Wo was wiegt und ob es geht, rechnet `schwimmprobe_spiel.dart`, geprüft in `test/handgriffe/schwimmprobe_test.dart`
+            if t.typ != 'puppe':
+                szene[t.typ] = zusammen(d, zeilen)
+                continue
+            lasten = [x for x in str(t.werte.get('lasten', '')).split(',') if x]
+            if t.werte.get('art') not in ('kartoffel', 'ruebe', 'sack', 'holz') or set(lasten) - {'saebel', 'laterne', 'stiefel', 'eimer', 'fernrohr', 'orden'}:
+                raise Fehler(f'Zeile {t.nr}: `+puppe` braucht art=kartoffel, ruebe, sack oder holz, und lasten=saebel, laterne, stiefel, eimer, fernrohr oder orden')
+            if not t.worte_text('!'):
+                raise Fehler(f'Zeile {t.nr}: Mit `! ` steht da, was gesagt wird, wenn die Puppe schwimmt')
+            szene.setdefault('puppen', []).append({'art': t.werte['art'], 'name': titel(t), 'text': zusammen(d, zeilen), 'gut': zusammen(d, t.worte_text('!')), 'korken': int(t.werte.get('korken', 4))} | ({'lasten': lasten} if lasten else {}))
             continue
         if t.typ in ('ruf', 'anfang', 'verweht') and szene['handgriff'] == 'zuruf':
             # `+ruf was` mit `# ` was drüben ankommen soll, `> ` was sie antworten, wenn es ankommt, je Wort `++wort graf richtig=ja` mit dem Wort
@@ -974,6 +1002,59 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('zeile', 'zauber', 'glyphe', 'stumm') and szene['handgriff'] == 'zauberwand':
+            # `+zeile z1 bilder=zwiebel,messer`: eine Zeile im Heft. `+zauber schnitt was=messer auf=zwiebel wird=zwiebel_klein mal=3 zeile=1`: was geschieht, eine Zeile je Mal.
+            # `+glyphe vogel`: was einem zu einem Zeichen einfällt, das zu nichts gut ist. `+stumm`: wenn zwei nichts miteinander zu tun haben.
+            w = [zusammen(d, [z]) for z in zeilen]
+            if t.typ == 'zeile':
+                szene.setdefault('zeilen', []).append({'bilder': t.werte['bilder'], 'text': w[0]})
+            elif t.typ == 'zauber':
+                szene.setdefault('regeln', []).append({**{k: t.werte[k] for k in ('was', 'auf', 'wird', 'rest', 'malt') if k in t.werte}, **{k: int(t.werte[k]) for k in ('mal', 'zeile') if k in t.werte}, 'texte': [{'text': x} for x in w]})
+            elif t.typ == 'glyphe':
+                szene.setdefault('glyphen', {})[t.id] = w[0]
+            else:
+                szene['stumm'] = [{'text': x} for x in w]
+            continue
+        if t.typ in ('amtsperson', 'einwand', 'abschnitt') and szene['handgriff'] == 'schlupfloch':
+            # `+amtsperson bodkin`: was auf dem Buch steht, was die Person zum verbietenden Satz sagt, und dann lauter Sprüche für alle anderen.
+            # `+einwand apfel bild=apfel`: Name, Anhänger vorher, Anhänger nachher, der Einwand, die Antwort.
+            # `+abschnitt speisen gegen=1:apfel loch=2:birne,3:tuch`: Überschrift und zwei bis vier Sätze. `gegen`: Satz eins verbietet den Apfel. `loch`: hier passt etwas hindurch, die dünne Stelle steht zwischen zwei `|`.
+            w = [zusammen(d, [z]) for z in zeilen]
+            if t.typ == 'amtsperson':
+                eigen = szene.get('aussehen')
+                szene.update({**({'aussehen': eigen} if eigen else {}), 'wer': t.id, 'band': w[0], 'verboten': w[1], 'nein': [{'text': x} for x in w[2:]]})
+            elif t.typ == 'einwand':
+                if len(w) != 5:
+                    raise Fehler(f'Zeile {t.nr}: `+einwand` braucht fünf Zeilen: Name, vorher, nachher, Einwand, Antwort')
+                szene.setdefault('sachen', []).append({'id': t.id, 'bild': t.werte['bild'], **({'farbe': t.werte['farbe']} if 'farbe' in t.werte else {}), 'name': w[0], 'vorher': w[1], 'nachher': w[2], 'sagt': w[3], 'gut': w[4]})
+            else:
+                bei = {k: dict((int(x.split(':')[0]), x.split(':')[1]) for x in t.werte[a].split(',')) if a in t.werte else {} for k, a in (('gegen', 'gegen'), ('fuer', 'loch'))}
+                szene.setdefault('seiten', []).append({'titel': w[0], 'saetze': [{'text': x, **{k: v[n] for k, v in bei.items() if n in v}} for n, x in enumerate(w[1:], 1)]})
+            continue
+        if t.typ in ('patient', 'befund', 'kartei') and szene['handgriff'] == 'sprechstunde':
+            # `+patient neffe tut=bauch`: Name und was er zur Begrüßung sagt. Dahinter `+befund neffe_herz wo=herz ist=walzer`: was man an dieser Stelle hört oder sieht.
+            # `+kartei neffe`: eine Karte ohne Namen, und wem sie gehört.
+            w = [zusammen(d, [z]) for z in zeilen]
+            if t.typ == 'patient':
+                eigen = szene.get('aussehen', {}).get(t.id)
+                szene.setdefault('patienten', []).append({'wer': t.id, **({'aussehen': eigen} if eigen else {}), 'name': w[0], 'tut': t.werte.get('tut', ''), 'sagt': w[1] if len(w) > 1 else '', 'befunde': []})
+            elif t.typ == 'befund':
+                szene['patienten'][-1]['befunde'].append({'wo': t.werte['wo'], 'ist': t.werte['ist'], 'text': zusammen(d, zeilen)})
+            else:
+                szene.setdefault('kartei', []).append({'wem': t.id, 'text': zusammen(d, zeilen)})
+            continue
+        if t.typ in ('mittel', 'haustuer') and szene['handgriff'] == 'herauslocken':
+            # `+mittel ofen art=rufen wer=jette`: womit man jemanden vor die Tür bekommt, eine Zeile für die Karte.
+            # `+haustuer mandel tut=backt lockt=ofen`: Name am Schild, was man durch die Tür hört, was beim Herauskommen, was beim Falschen.
+            if t.typ == 'mittel':
+                szene.setdefault('mittel', []).append({'id': t.id, 'art': t.werte['art'], 'text': zusammen(d, zeilen), **{k: t.werte[k] for k in ('was', 'wer') if k in t.werte}})
+            else:
+                eigen = szene.get('aussehen', {}).get(t.id)
+                w = [zusammen(d, [z]) for z in zeilen]
+                if len(w) != 4:
+                    raise Fehler(f'Zeile {t.nr}: `+haustuer` braucht vier Zeilen: Name, Horchen, Herauskommen, Nein')
+                szene.setdefault('tueren', []).append({**({'aussehen': eigen} if eigen else {'wer': t.id}), 'name': w[0], 'tut': t.werte['tut'], 'lockt': t.werte['lockt'], 'lausch': w[1], 'kommt': w[2], 'nein': w[3]})
+            continue
         if t.typ in ('singt', 'chor') and szene['handgriff'] == 'dirigieren':
             # `+singt laterne`: die Frage, wie das Lied heißt, und was zu lesen ist, wenn es passt. Ohne Frage (nur ein Titel) liegt das Blatt bloß dabei.
             # `+chor`: was der Chorleiter zum falschen Lied sagt, wenn die Laterne ihn erwischt und wenn es zu schnell geht.
@@ -1296,6 +1377,14 @@ def handgriff(d, b, felder, kapitel):
             # `+ding oeffner wann=damals`: Das fehlt jetzt. `wann=jetzt`: Das ist neu. Ohne `wann`: Es war immer da. Darunter, was gesagt wird
             if t.typ == 'anfang':
                 szene['anfang'] = zusammen(d, zeilen)
+                continue
+            if szene.get('ort') in ('tablett', 'silbertablett'):
+                # `+ding ring was=inselkringel platz=3 dreh=20 wann=damals`: auf dem Tablett zählt `platz` ab eins, bis `$ felder: 12`
+                if 'was' not in t.werte or not 1 <= int(t.werte.get('platz', 0)) <= szene.get('felder', 9) or t.werte.get('wann', 'immer') not in ('immer', 'damals', 'jetzt') or not zeilen:
+                    raise Fehler(f'Zeile {t.nr}: `+ding` auf dem Tablett braucht `was=`, `platz=` von eins bis `$ felder`, dazu `wann=damals` oder `wann=jetzt`, und einen Text')
+                if any(x['platz'] == int(t.werte['platz']) - 1 for x in szene.get('dinge', [])):
+                    raise Fehler(f'Zeile {t.nr}: Auf Platz {t.werte["platz"]} liegt schon etwas')
+                szene.setdefault('dinge', []).append({'id': t.id, 'was': t.werte['was'], 'platz': int(t.werte['platz']) - 1, 'dreh': int(t.werte.get('dreh', 0)), 'wann': t.werte.get('wann', 'immer'), 'text': zusammen(d, zeilen)})
                 continue
             orte = {'arbeitszimmer': ('hirsch', 'soldaten', 'soldat', 'oeffner', 'kerzen', 'feuer', 'lampe', 'tinte', 'kassette', 'brief', 'buch', 'siegellack', 'fenster')}
             if t.id not in orte.get(szene.get('ort'), ()) or t.werte.get('wann', 'immer') not in ('immer', 'damals', 'jetzt') or not zeilen:
@@ -1893,9 +1982,9 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `hausordnung` braucht drei bis zehn `+regel` mit verschiedenen Nummern')
     if szene['handgriff'] == 'laufweg':
         x, t = szene['boden'], [y['nr'] for y in szene.get('tueren', [])]
-        if len({len(z) for z in x}) != 1 or not re.fullmatch(r'[ptsdwg.SFKTLCP0-9]+', ''.join(x)) or sorted(t) != sorted(int(z) for z in ''.join(x) if z.isdigit()) or t != list(range(1, len(t) + 1)):
+        if len({len(z) for z in x}) != 1 or not re.fullmatch(r'[ptsdwgku.SFKTLCP0-9]+', ''.join(x)) or sorted(t) != sorted(int(z) for z in ''.join(x) if z.isdigit()) or t != list(range(1, len(t) + 1)):
             raise Fehler(f'Zeile {b.nr}: `boden` braucht gleich lange Zeilen aus bekannten Zeichen, und zu jeder Ziffer eine `+tuer`, von 1 an')
-        if any(z.isdigit() for y in x[1:-1] for z in y) or not re.fullmatch(r'[ptsdwg.]*\|[ptsdwg.]*', szene['gehoert']) or x[szene['ziel'][1]][szene['ziel'][0]] not in 'ptsdwg.':
+        if any(z.isdigit() for y in x[1:-1] for z in y) or not re.fullmatch(r'[ptsdwgku.]*\|[ptsdwgku.]*', szene['gehoert']) or x[szene['ziel'][1]][szene['ziel'][0]] not in 'ptsdwgku.':
             raise Fehler(f'Zeile {b.nr}: Türen liegen in der ersten oder letzten Zeile, `gehoert` hat genau eine Pause `|`, und am `ziel` steht nichts')
     if szene['handgriff'] == 'schreibprobe':
         x, eigen, arten = szene.get('zettel', []), szene['maschine'], {'fehlt', 'hoch', 'tief', 'schief', 'blass', 'voll', 'doppelt'}
@@ -1927,6 +2016,48 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'zauberwand':
+        texte, zeichen, n = szene.pop('glyphen', {}), [], {}
+        for y, reihe in enumerate(szene.pop('wand', '').split('/')):
+            for x in reihe.split(','):
+                n[x] = n.get(x, 0) + 1
+                ident = x if n[x] == 1 else f'{x}{n[x]}'
+                zeichen.append({'id': ident, 'bild': x, 'reihe': y, **({'text': texte[ident]} if ident in texte else {})})
+        szene['zeichen'] = zeichen
+        da, zeilen_n = {x['id'] for x in zeichen}, len(szene.get('zeilen', []))
+        if not 4 <= len(zeichen) <= 18 or not 1 <= zeilen_n <= 6 or sorted(r['zeile'] for r in szene.get('regeln', []) if r.get('zeile')) != list(range(1, zeilen_n + 1)):
+            raise Fehler(f'Zeile {b.nr}: `zauberwand` braucht `$ wand`, ein bis sechs `+zeile` und zu jeder genau ein `+zauber` mit `zeile=`')
+        if not set(texte) <= da or any(not set(filter(None, r.get('malt', '').split(','))) <= da for r in szene['regeln']):
+            raise Fehler(f'Zeile {b.nr}: `zauberwand`: `+glyphe` oder `malt=` nennt ein Zeichen, das nicht in `$ wand` steht')
+    if szene['handgriff'] == 'schlupfloch':
+        da = [x['id'] for x in szene.get('sachen', [])]
+        alle = [z for y in szene.get('seiten', []) for z in y['saetze']]
+        if not 2 <= len(da) <= 6 or not 3 <= len(szene.get('seiten', [])) <= 7 or 'wer' not in szene or not szene['nein']:
+            raise Fehler(f'Zeile {b.nr}: `schlupfloch` braucht `+amtsperson` mit mindestens drei Zeilen, zwei bis sechs `+einwand` und drei bis sieben `+abschnitt`')
+        for k, a in (('fuer', 'loch'), ('gegen', 'gegen')):
+            if sorted(z[k] for z in alle if k in z) != sorted(da):
+                raise Fehler(f'Zeile {b.nr}: `schlupfloch`: Jedes Ding aus `+einwand` steht genau einmal in einem `{a}=`')
+        if any(('fuer' in z) != (z['text'].count('|') == 2) for z in alle):
+            raise Fehler(f'Zeile {b.nr}: `schlupfloch`: Die dünne Stelle steht zwischen zwei `|`, und nur in Sätzen mit `loch=`')
+    if szene['handgriff'] == 'sprechstunde':
+        szene.pop('aussehen', None)
+        kennt = {'herz': ('ok', 'leise', 'stolpert', 'galoppiert', 'walzer', 'huepft'), 'lunge': ('ok', 'pfeift', 'regen', 'frosch'), 'bauch': ('ok', 'knurrt', 'rennen', 'wecker', 'falter'), 'stirn': ('ok', 'gewitter'), 'augen': ('ok', 'muede', 'traenen', 'weit'), 'ohr': ('rund', 'klein', 'spitz', 'kerbe', 'lang', 'perle'), 'hand': ('ok', 'butter', 'tinte', 'erde', 'mehl', 'faden')}
+        leute = [x['wer'] for x in szene.get('patienten', [])]
+        if not 3 <= len(leute) <= 6 or sorted(leute) != sorted(k['wem'] for k in szene.get('kartei', [])):
+            raise Fehler(f'Zeile {b.nr}: `sprechstunde` braucht drei bis sechs `+patient` und für jeden genau eine `+kartei`')
+        for x in szene['patienten']:
+            orte = [y['wo'] for y in x['befunde']]
+            if not 1 <= len(orte) <= 3 or len(set(orte)) < len(orte) or any(y['ist'] not in kennt.get(y['wo'], ()) for y in x['befunde']):
+                raise Fehler(f'Zeile {b.nr}: `sprechstunde`: {x["wer"]} braucht ein bis drei `+befund` an verschiedenen Stellen ({kennt})')
+    if szene['handgriff'] == 'herauslocken':
+        szene.pop('aussehen', None)
+        kennt = ('backt', 'misst', 'schraubt', 'blaettert', 'schlaeft', 'schach', 'strickt', 'giesst', 'telefoniert', 'tanzt', 'geigt', 'isst')
+        da = [m['id'] for m in szene.get('mittel', [])]
+        will = [x['lockt'] for x in szene.get('tueren', [])]
+        if not 3 <= len(will) <= 6 or not 3 <= len(da) <= 6 or len(set(will)) < len(will) or not set(will) <= set(da):
+            raise Fehler(f'Zeile {b.nr}: `herauslocken` braucht drei bis sechs `+haustuer` und `+mittel`, für jede Tür ein eigenes')
+        if any(x['tut'] not in kennt for x in szene['tueren']) or any(m['art'] not in ('rufen', 'spielen', 'klingel', 'bellen', 'miau', 'duft') for m in szene['mittel']):
+            raise Fehler(f'Zeile {b.nr}: `herauslocken` kennt hinter dem Vorhang nur {", ".join(kennt)}')
     if szene['handgriff'] == 'dirigieren':
         kennt = ('sternlein', 'koenigskinder', 'uebernsee', 'laterne', 'gedanken', 'haenschen', 'jakob', 'fuchs', 'kuckuck', 'mond', 'tannenbaum', 'summ', 'abend')
         lieder = [x['lied'] for x in szene.get('lieder', [])]

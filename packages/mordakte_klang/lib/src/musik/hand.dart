@@ -41,6 +41,14 @@ final Map<String, (Bus Function(int v), double)> _hand = {
   'hand_teig': (_handTeig, -24.5),
   'hand_zisch': (_handZisch, -24),
   'hand_band': (_handBand, -27),
+  'hand_wuff': (_handWuff, -22),
+  'hand_giesst': (_handGiesst, -25),
+  'hand_ratsche': (_handRatsche, -26),
+  'hand_herz': (_handHerz, -23),
+  'hand_herzton': (_handHerzton, -24),
+  'hand_atem': (_handAtem, -27),
+  'hand_giemt': (_handGiemt, -26),
+  'hand_magen': (_handMagen, -24),
 };
 
 /// Etwas streicht über etwas: [dauer] Sekunden Rauschen, das anschwillt und wieder geht, von [unruhe] durchzittert.
@@ -504,4 +512,117 @@ Bus _handBand(int v) {
   _streift(p, z, 0.004, 0.45, 0.35, [Filter.band(3600, q: 0.7)], unruhe: 0.9, rau: 34);
   _koerper(p, z, 0.02, 0.18, const [(640, 1, 0.03), (1180, 0.6, 0.02)]);
   return _raum(p, raum: _kammer, hall: 0.08, nach: 0.12, ziel: 0.55);
+}
+
+/// Ein kleiner Hund sagt genau einmal, was er denkt.
+Bus _handWuff(int v) {
+  final z = KlangZufall(9870 + v), p = Float64List(_n(0.36)), grund = const [430.0, 470.0, 395.0][(v - 1) % 3], n = _n(0.17 + 0.012 * v);
+  final f1 = Filter.band(1000, q: 2.2), f2 = Filter.band(2100, q: 2.6), brust = Filter.band(460, q: 1.6), s = Schwinger(z.naechste());
+  for (var i = 0; i < n; i++) {
+    final u = i / n, f = grund * (1 + 0.55 * math.sin(math.pi * math.min(1, 1.5 * u)) - 0.25 * u);
+    final x = s.saege(f * (1 + 0.03 * z.rauschen())) + 0.6 * z.rauschen();
+    p[_n(0.004) + i] += weich(u / 0.05) * math.pow(1 - u, 0.8) * (f1.schritt(x) + 0.6 * f2.schritt(x) + 0.5 * brust.schritt(x));
+  }
+  return _raum(p, raum: _kammer, hall: 0.12, nach: 0.16, ziel: 0.72);
+}
+
+/// Aus einer kleinen Kanne auf Blumenerde: Es gluckst im Hals der Kanne, die Erde trinkt leise mit.
+Bus _handGiesst(int v) {
+  final z = KlangZufall(9880 + v), p = Float64List(_n(1.1));
+  _streift(p, z, 0.02, 0.95, 0.32, [Filter.hoch(900), Filter.tief(4200)], unruhe: 0.7, rau: 26, steil: 0.6);
+  for (var k = 0; k < 7; k++) {
+    final ab = 0.03 + 0.13 * k + 0.03 * z.naechste(), f0 = 420 + 40.0 * v + 28 * k + 60 * z.naechste(), tau = 0.018 + 0.01 * z.naechste();
+    var ph = 0.0;
+    final i0 = _n(ab), n = math.min(p.length - i0, _n(tau * 6));
+    for (var i = 0; i < n; i++) {
+      final t = i / musikRate;
+      ph += zweiPi * f0 * (1 + 1.2 * t / (tau * 6)) / musikRate;
+      p[i0 + i] += 0.34 * math.sin(ph) * weich(t / 0.003) * math.exp(-t / tau);
+    }
+  }
+  return _raum(p, raum: _kammer, hall: 0.1, nach: 0.14, ziel: 0.6);
+}
+
+/// Sechs Zähne einer Ratsche, dann sitzt der Schlüssel.
+Bus _handRatsche(int v) {
+  final z = KlangZufall(9890 + v), p = Float64List(_n(0.62));
+  for (var k = 0; k < 6 + v; k++) {
+    final t = 0.004 + 0.052 * k + 0.006 * z.naechste();
+    _stoss(p, z, t, 0.55, 0.0009, [Filter.hoch(2200)]);
+    _koerper(p, z, t, 0.4, const [(1480, 1, 0.012), (2690, 0.8, 0.01), (4350, 0.5, 0.007)], streu: 0.03);
+  }
+  _koerper(p, z, 0.42 + 0.05 * v, 0.6, const [(720, 1, 0.03), (1310, 0.7, 0.024)]);
+  return _raum(p, raum: _kammer, hall: 0.1, nach: 0.12, ziel: 0.6);
+}
+
+/// Ein Herzton, wie er durchs Hörrohr kommt: tief und rund, mit einem Rest Rauschen vom Hemd.
+void _herzton(Float64List p, KlangZufall z, double ab, double a, double f0, double dauer) {
+  final i0 = _n(ab), n = math.min(p.length - i0, _n(dauer * 5)), hemd = Filter.band(240, q: 0.7);
+  var ph = 0.0;
+  for (var i = 0; i < n; i++) {
+    final t = i / musikRate;
+    ph += zweiPi * f0 * (1 + 0.5 * math.exp(-t / 0.018)) / musikRate;
+    final e = weich(t / 0.006) * math.exp(-t / dauer);
+    p[i0 + i] += a * e * (math.sin(ph) + 0.6 * math.sin(2 * ph) + 0.42 * math.sin(3 * ph) + 0.35 * hemd.schritt(z.rauschen()));
+  }
+}
+
+/// Bumm, bumm: ein ganzer Schlag.
+Bus _handHerz(int v) {
+  final z = KlangZufall(9900 + v), p = Float64List(_n(0.55));
+  _herzton(p, z, 0.004, 1, 92, 0.045);
+  _herzton(p, z, 0.23, 0.72, 118, 0.032);
+  return _raum(p, raum: _kammer, hall: 0.05, nach: 0.1, ziel: 0.8);
+}
+
+/// Bumm: ein halber Schlag, für Herzen, die stolpern oder galoppieren.
+Bus _handHerzton(int v) {
+  final z = KlangZufall(9910 + v), p = Float64List(_n(0.32));
+  _herzton(p, z, 0.004, 1, 98, 0.042);
+  return _raum(p, raum: _kammer, hall: 0.05, nach: 0.1, ziel: 0.76);
+}
+
+/// Ein Atemzug durchs Hörrohr, ein und aus.
+void _atemzug(Float64List p, KlangZufall z, double a) {
+  _streift(p, z, 0.02, 0.85, a, [Filter.band(520, q: 0.6), Filter.tief(1500)], unruhe: 0.35, rau: 18, steil: 1.1);
+  _streift(p, z, 1.0, 1.05, 0.8 * a, [Filter.band(380, q: 0.6), Filter.tief(1100)], unruhe: 0.35, rau: 14, steil: 1.1);
+}
+
+/// Die Lunge ist frei.
+Bus _handAtem(int v) {
+  final z = KlangZufall(9920 + v), p = Float64List(_n(2.15));
+  _atemzug(p, z, 0.9);
+  return _raum(p, raum: _kammer, hall: 0.05, nach: 0.12, ziel: 0.5);
+}
+
+/// Die Lunge pfeift beim Ausatmen zwei Töne, die nicht zusammenpassen.
+Bus _handGiemt(int v) {
+  final z = KlangZufall(9930 + v), p = Float64List(_n(2.15));
+  _atemzug(p, z, 0.6);
+  for (final (f, a, ab, dauer) in [(618.0 + 20 * v, 0.2, 1.04, 0.85), (871.0 + 14 * v, 0.13, 1.2, 0.6), (704.0, 0.07, 0.2, 0.5)]) {
+    final w = Wanderer(z, 5), i0 = _n(ab), n = _n(dauer);
+    var ph = 0.0;
+    for (var i = 0; i < n; i++) {
+      final u = i / n;
+      ph += zweiPi * f * (1 + 0.02 * w.schritt() - 0.05 * u) / musikRate;
+      p[i0 + i] += a * math.sin(ph) * math.pow(math.sin(math.pi * u), 0.7);
+    }
+  }
+  return _raum(p, raum: _kammer, hall: 0.08, nach: 0.12, ziel: 0.55);
+}
+
+/// Ein Magen führt Selbstgespräche.
+Bus _handMagen(int v) {
+  final z = KlangZufall(9940 + v), p = Float64List(_n(1.3));
+  for (var k = 0; k < 11; k++) {
+    final ab = 0.02 + 0.095 * k + 0.05 * z.naechste(), f0 = 105 + 130 * z.naechste() + (v == 1 ? 9.0 * k : 90 - 8.0 * k), tau = 0.03 + 0.03 * z.naechste();
+    var ph = 0.0;
+    final i0 = _n(ab), n = math.min(p.length - i0, _n(tau * 5));
+    for (var i = 0; i < n; i++) {
+      final t = i / musikRate;
+      ph += zweiPi * f0 * (1 + 0.9 * t / (tau * 5)) / musikRate;
+      p[i0 + i] += (0.3 + 0.4 * z.naechste() * 0.5) * (math.sin(ph) + 0.35 * math.sin(2.02 * ph)) * weich(t / 0.006) * math.exp(-t / tau);
+    }
+  }
+  return _raum(p, raum: _kammer, hall: 0.06, nach: 0.12, ziel: 0.66);
 }

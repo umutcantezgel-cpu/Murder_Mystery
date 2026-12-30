@@ -22,9 +22,12 @@ import 'klang/regie.dart';
 import 'detektei/detektei_seite.dart';
 import 'detektei/name_dialog.dart';
 import 'karten/katalog_laden.dart';
+import 'geraet/fernseher.dart';
+import 'geraet/steuerung.dart';
 import 'geraet/stimmlager.dart';
 import 'geschichte/ankunft/ankunft.dart';
 import 'geschichte/auftakt/auftakt.dart';
+import 'grosse_buehne/wach.dart';
 import 'meta/meta_store.dart';
 import 'party/umhoeren/seite.dart';
 import 'session/scenario_repository.dart';
@@ -46,9 +49,12 @@ Future<void> main() async {
   unawaited(Klang.instanz.starten());
   Musikregie.instanz.beginnen();
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
+  await Fernseher.starten();
+  Steuerung.starten();
+  BuehneWach.starten();
   final anzeige = Rechner.instanz.starten();
   // Telefone hochkant (alle Bildschirme sind dafür gestaltet), Tablets frei.
-  if (!kIsWeb && !Rechner.aktiv) {
+  if (!kIsWeb && !Rechner.aktiv && !Fernseher.ist) {
     final ansicht = WidgetsBinding.instance.platformDispatcher.views.first;
     final kurz = ansicht.physicalSize.shortestSide / ansicht.devicePixelRatio;
     if (kurz < 600) unawaited(SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]));
@@ -73,6 +79,10 @@ Future<void> main() async {
     ..kommt = Stimmlager.instanz.kommt
     ..bald = Stimmlager.instanz.einzeln;
 
+  void eigeneStimme() => Aufnahmen.instanz.eigene = switch (meta.eigeneStimme) { 'stumm' => null, final s => s };
+  eigeneStimme();
+  meta.addListener(eigeneStimme);
+
   // Fälle und Schriften, die nur die klassischen Bildschirme und die Papiere brauchen, kommen nach dem ersten Bild,
   // außer der Einstieg führt gleich zu ihnen.
   final gleichStart = _query.isEmpty && const {'', '/'}.contains(_unterseite);
@@ -84,6 +94,8 @@ Future<void> main() async {
   if (autoplay != null && await app.startAutoplay(autoplay, speed: speed)) initial = Routes.game;
   // Am Rechner beginnt das Spiel mit dem Titelbild, am Handy und im Browser gleich in der Detektei.
   if (initial == Routes.start && Rechner.aktiv) initial = Routes.titel;
+  // Am Fernseher sind alle da: Er beginnt als Bühne, und die Handys spielen mit.
+  if (initial == Routes.start && Fernseher.ist) initial = Routes.grosseBuehne;
   // Im Browser steht das Bild: Die Fahrt zeichnete dort ohne Pause die ganze Seite neu.
   Kulissenbild.fahrt = !Schonung.an;
   Auftakt.an = true;
@@ -150,7 +162,7 @@ void _schriftLizenzen() {
       'Modell: https://huggingface.co/kyutai/pocket-tts, Creative Commons Namensnennung 4.0 International '
       '(https://creativecommons.org/licenses/by/4.0/deed.de).\n'
       'Die Aufnahmen wurden geschnitten, im Klang bearbeitet und in der Lautstärke angeglichen.\n\n'
-      'Stimme: gespendet im Unmute Voice Donation Project, CC0 1.0.',
+      'Stimmen: gespendet im Unmute Voice Donation Project, CC0 1.0.',
     );
     yield const LicenseEntryWithLineBreaks(
       ['Stimmen der Figuren (Pocket TTS)'],

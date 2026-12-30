@@ -38,6 +38,8 @@ class FerneLaute {
     'atmo_kanal': ['gondel', 'pfau'],
     // Der Pfau ist umgezogen und beschwert sich darüber.
     'atmo_hochwasser': ['gondel', 'pfau', 'laden'],
+    'atmo_kanaltag': ['gondel', 'pfau'],
+    'atmo_palazzotag': ['pfau', 'schritte', 'tuer'],
     'atmo_morgen': ['hund'],
     'atmo_moor': ['laden', 'knarz'],
     'atmo_schnee': ['kauz', 'kette', 'laden'],

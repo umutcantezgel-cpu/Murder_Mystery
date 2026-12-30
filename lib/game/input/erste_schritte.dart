@@ -100,7 +100,7 @@ class _ErsteSchritteState extends State<ErsteSchritte> {
             ? (tasten ? l.welt_hilfe_folgen_pc(widget.wem!) : l.welt_hilfe_folgen_handy(widget.wem!), const <Widget>[])
             : stand.hinweisOffen(ErsteSchritte.laufen)
             ? pad
-                  ? (l.welt_hilfe_laufen_pad, const <Widget>[])
+                  ? (Eingabe.fernbedienung.value ? l.welt_hilfe_laufen_fern : l.welt_hilfe_laufen_pad, const <Widget>[])
                   : tasten
                   ? (l.welt_hilfe_laufen_pc, const [MTaste('W', hell: true), MTaste('A', hell: true), MTaste('S', hell: true), MTaste('D', hell: true)])
                   : (l.welt_hilfe_laufen_handy, const <Widget>[])

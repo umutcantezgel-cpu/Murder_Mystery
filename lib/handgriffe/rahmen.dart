@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../klang/klang.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../stil/fokus_rahmen.dart' show FokusRahmen;
 import '../stil/stil.dart';
 import 'beistand.dart';
 import 'bild/fundstuecke.dart';
@@ -104,6 +105,22 @@ class HandgriffRahmen extends StatefulWidget {
 class _HandgriffRahmenState extends State<HandgriffRahmen> {
   final _fokus = FocusNode(debugLabel: 'handgriff');
 
+  /// Werkzeuge, Tipp und Fertig unten. Die Fernbedienung hat dafür keine eigenen Tasten: Zurück führt dorthin, hoch wieder
+  /// zur Aufgabe.
+  final _leiste = FocusNode(debugLabel: 'handgriff-leiste', canRequestFocus: false, skipTraversal: true);
+
+  bool _zurLeiste() {
+    if (widget.auflage != null || _bietet || _leiste.hasFocus) return false;
+    final ziel = MFokus.hauptknopf(_leiste, szene: false) ?? MFokus.naechster(_leiste, _leiste.rect.center);
+    if (ziel == null) return false;
+    FokusRahmen.waehle(ziel);
+    return true;
+  }
+
+  void _zurAufgabe() {
+    if (_leiste.hasFocus && widget.auflage == null) FokusRahmen.waehle(_fokus);
+  }
+
   /// Nach vielen Tipps fragt jemand, ob er das übernehmen soll ([Beistand]).
   bool _bietet = false;
 
@@ -127,6 +144,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
   @override
   void initState() {
     super.initState();
+    MFokus.beiZurueck(_fokus, _zurLeiste);
     // Löst die Szene ein Fenster ab, hat das im selben Bild noch den Fokus, und `autofocus` ginge leer aus.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && widget.auflage == null && !_fokus.hasFocus) _fokus.requestFocus();
@@ -142,11 +160,17 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
   @override
   void dispose() {
     _fokus.dispose();
+    _leiste.dispose();
     super.dispose();
   }
 
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
     if (widget.auflage != null || _bietet) return KeyEventResult.ignored;
+    if (Eingabe.fernbedienung.value && _leiste.hasFocus) {
+      if (e is! KeyDownEvent || e.logicalKey != LogicalKeyboardKey.arrowUp) return KeyEventResult.ignored;
+      _zurAufgabe();
+      return KeyEventResult.handled;
+    }
     if (!_tasten && e is KeyDownEvent && Eingabe.tastatur) setState(() => _tasten = true);
     if (widget.onTaste?.call(e) ?? false) return KeyEventResult.handled;
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
@@ -298,8 +322,11 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                       ?widget.leiste,
                       Padding(
                         padding: const EdgeInsets.fromLTRB(MMass.s8, 0, MMass.s8, MMass.s12),
-                        child: Row(
+                        child: Focus(
+                          focusNode: _leiste,
+                          child: Row(
                           children: [
+                            if (Eingabe.fernbedienung.value && (widget.werkzeuge.length > 1 || widget.onTipp != null || widget.fertig != null)) const Padding(padding: EdgeInsets.only(left: MMass.s8, right: MMass.s4), child: MTaste('Esc', pad: 'B', hell: true)),
                             Expanded(
                               child: widget.meldungUnten == null
                                   ? SingleChildScrollView(
@@ -307,7 +334,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                                       child: Row(
                                         children: [
                                           if (_tasten && pad && widget.werkzeuge.length > 1) const MTaste('LB', hell: true),
-                                          for (final (i, w) in widget.werkzeuge.indexed) _Werkzeug(w, taste: _tasten && !pad && i < 9 ? MTaste('${i + 1}', hell: true) : null),
+                                          for (final (i, w) in widget.werkzeuge.indexed) _Werkzeug(w, danach: Eingabe.fernbedienung.value ? _zurAufgabe : null, taste: _tasten && !pad && i < 9 ? MTaste('${i + 1}', hell: true) : null),
                                           if (_tasten && pad && widget.werkzeuge.length > 1) const MTaste('RB', hell: true),
                                         ],
                                       ),
@@ -327,6 +354,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                                 child: _Werkzeug(
                                   HandgriffWerkzeug(l.handgriff_tipp, Icons.lightbulb_outline_rounded, gewaehlt: false, onTap: _tippe),
                                   key: const Key('handgriff-tipp'),
+                                  danach: Eingabe.fernbedienung.value ? _zurAufgabe : null,
                                   taste: _tasten ? const MTaste('T', pad: 'Y', hell: true) : null,
                                 ),
                               ),
@@ -337,6 +365,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                                 child: MKnopf(key: f.schluessel, text: f.text, onPressed: widget.auflage == null ? f.onTap : null),
                               ),
                           ],
+                          ),
                         ),
                       ),
                     ],
@@ -433,10 +462,11 @@ class _Tastenhilfe extends StatelessWidget {
 }
 
 class _Werkzeug extends StatelessWidget {
-  const _Werkzeug(this.w, {super.key, this.taste});
+  const _Werkzeug(this.w, {super.key, this.taste, this.danach});
 
   final HandgriffWerkzeug w;
   final Widget? taste;
+  final VoidCallback? danach;
 
   @override
   Widget build(BuildContext context) {
@@ -444,6 +474,7 @@ class _Werkzeug extends StatelessWidget {
     void tippe() {
       Klang.instanz.spiele('knopf', laut: 0.5);
       w.onTap();
+      danach?.call();
     }
 
     return Semantics(
@@ -555,7 +586,8 @@ class _HandgriffAuflageState extends State<HandgriffAuflage> {
     final inhalt = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (widget.bild != null) SizedBox(height: widget.bildHoehe, width: double.infinity, child: widget.bild),
+        // Auf einem quer gehaltenen Handy bleibt so unter dem Bild Platz für Text und Knopf.
+        if (widget.bild != null) SizedBox(height: math.min(widget.bildHoehe, MediaQuery.sizeOf(context).height * 0.36), width: double.infinity, child: widget.bild),
         const SizedBox(height: MMass.s16),
         Text(widget.titel, textAlign: TextAlign.center, style: schrift.titel),
         if (widget.text.isNotEmpty) ...[const SizedBox(height: MMass.s12), Text(widget.text, textAlign: TextAlign.center, style: schrift.text)],

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../detektei/filmplakat.dart';
+import '../geraet/fernseher.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
@@ -253,6 +254,7 @@ Future<void> abendTeilen(BuildContext context, PartySitzung s, {Rect? ursprung})
   _teiltGerade = true;
   try {
     final text = teilText(s);
+    if (Fernseher.ist) return await amHandyAbholen(context, text);
     final name = 'mordakte-${s.daten.fall}.png';
     Uint8List? png;
     if (!kIsWeb) {
@@ -307,6 +309,7 @@ Future<void> abendTeilen(BuildContext context, PartySitzung s, {Rect? ursprung})
 /// ein Abbruch ist kein Fehler. Ohne den Umweg über ein leeres Mail-Fenster, den das Paket sonst
 /// nimmt: Wer hier `false` bekommt, legt den Text in die Zwischenablage und sagt es.
 Future<bool> nachrichtTeilen(String text, {required String betreff, Rect? ursprung}) async {
+  if (Fernseher.ist) return false;
   try {
     final r = await teilenUeber(ShareParams(text: text, subject: betreff, sharePositionOrigin: ursprung, mailToFallbackEnabled: false));
     return r.status != ShareResultStatus.unavailable;

@@ -23,6 +23,12 @@ class HandgriffErgebnis {
 
 /// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
 enum HandgriffArt {
+  /// Das Licht einer einzigen Kerze über drehbare Spiegel lenken, bis es in den richtigen Wandspiegel fällt.
+  spiegellicht,
+
+  /// Korken in die Taschen einer Weste stecken und eine Puppe ins Wasser kurbeln, bis sie aufrecht schwimmt.
+  schwimmprobe,
+
   /// Acht gleiche Masken im dunklen Saal: mit der Laterne danebenleuchten und sehen, wer nicht stillstehen kann.
   statuen,
 
@@ -133,6 +139,18 @@ enum HandgriffArt {
 
   /// Falsche Geständnisse nachspielen: halten, loslassen und sehen, wer aufwacht und was herunterfällt (`nachstellen_spiel.dart`).
   nachstellen,
+
+  /// Bilderschrift, die mitspielt: ein Zeichen auf ein anderes ziehen (`zauberwand_spiel.dart`).
+  zauberwand,
+
+  /// Das Loch in der Vorschrift finden und etwas hindurchwerfen (`schlupfloch_spiel.dart`).
+  schlupfloch,
+
+  /// Mit Hörrohr und Lupe herausfinden, zu wem welche Karteikarte gehört (`sprechstunde_spiel.dart`).
+  sprechstunde,
+
+  /// An lauter geschlossenen Türen horchen und die Leute mit genau dem Richtigen auf die Straße holen (`herauslocken_spiel.dart`).
+  herauslocken,
 
   /// Einen Chor dirigieren, der versprochen hat, nichts zu sagen, und nur mit Liedern antwortet (`dirigieren_spiel.dart`).
   dirigieren,
@@ -343,6 +361,9 @@ enum HandgriffArt {
 
   /// Kaffee oder Tee einschenken, jede Tasse bis zum Strich.
   einschenken,
+
+  /// Eine vertrocknete Pflanze gießen, bis die Erde satt ist und freigibt, was darin steckt.
+  giessen,
 
   /// Mit offenen Augen die Leiche spielen und nur blinzeln, wenn das rote Licht aus ist.
   zwinkern,

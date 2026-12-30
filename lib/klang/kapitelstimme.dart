@@ -18,26 +18,29 @@ import 'klang.dart';
 ///
 /// Eine Aufnahme gilt nur für ihre Person und ihren Wortlaut. Fehlt sie, bleibt
 /// die Zeile stumm, und wer spielt, liest selbst ([lesezeit]).
+///
+/// Was man selbst sagt (`ich`), liegt je Stimme in einem eigenen Band
+/// (`ich_hell/<kapitel>.band`). Geladen wird nur die gewählte ([Aufnahmen.eigene]).
 class Kapitelstimme extends ChangeNotifier {
-  Kapitelstimme._(this.kapitel, this._band, this._zeilen, this._ab);
+  Kapitelstimme._(this.kapitel, this._zeilen);
 
   /// Kapitel ohne Band: Alle Zeilen bleiben stumm.
-  Kapitelstimme.stumm(this.kapitel) : _band = Uint8List(0), _zeilen = const {}, _ab = 0;
+  Kapitelstimme.stumm(this.kapitel) : _zeilen = {};
 
   final String kapitel;
-  final Uint8List _band;
-  final Map<int, (int ab, int laenge, int ms, List<Einsatz> klaenge)> _zeilen;
-  final int _ab;
+  final Map<int, (Uint8List ton, int ms, List<Einsatz> klaenge)> _zeilen;
 
   int _auftrag = 0;
   int? _spricht;
   bool _weg = false;
 
   /// Datei des Bands in der Sprache der App.
-  static String datei(String kapitel) {
-    final sprache = Aufnahmen.instanz.sprache;
-    return 'assets/klang/stimme/${sprache == 'de' ? '' : '$sprache/'}$kapitel/zeilen.band';
-  }
+  static String datei(String kapitel) => '$_ordner$kapitel/zeilen.band';
+
+  /// Datei mit dem, was man in [kapitel] selbst sagt, oder `null`, wenn man stumm bleibt.
+  static String? eigeneDatei(String kapitel, {String? stimme}) => switch (stimme ?? Aufnahmen.instanz.eigene) { null => null, final s => '${_ordner}ich_$s/$kapitel.band' };
+
+  static String get _ordner => switch (Aufnahmen.instanz.sprache) { 'de' => 'assets/klang/stimme/', final s => 'assets/klang/stimme/$s/' };
 
   /// Die Bänder, die in dieser Fassung stecken.
   static final _dabei = Einmal<Set<String>>();
@@ -48,15 +51,22 @@ class Kapitelstimme extends ChangeNotifier {
 
   /// Holt das Band zu [kapitel] (`ravensmoor_01`).
   static Future<Kapitelstimme> laden(String kapitel) async {
-    final pfad = datei(kapitel);
-    if (!(Aufnahmen.instanz.da?.call(pfad) ?? true)) return Kapitelstimme.stumm(kapitel);
-    // Der Web-Fassung fehlen manche Stimmen (tool/stimmen/einordnen.py): gar nicht erst danach fragen.
-    if (kIsWeb && !(await _dabei.hole(_bestand)).contains(pfad)) return Kapitelstimme.stumm(kapitel);
+    // Dazu, was man selbst sagt: in diesem Kapitel und überall (`Eigenrufe`).
+    final eigene = [eigeneDatei(kapitel), eigeneDatei('rufe')].nonNulls.toList();
+    final [band, ...eigenes] = await Future.wait([datei(kapitel), ...eigene].map(_hole));
+    if (band == null) return Kapitelstimme.stumm(kapitel);
     try {
-      final stimme = Kapitelstimme.aus(kapitel, await Klang.instanz.rohdaten(pfad));
+      final stimme = Kapitelstimme.aus(kapitel, band);
+      for (final (i, eigen) in eigene.indexed) {
+        if (eigenes[i] case final daten?) {
+          stimme._zeilen.addAll(_lies(daten));
+        } else if (!(Aufnahmen.instanz.da?.call(eigen) ?? true)) {
+          unawaited(stimme._warteAuf(eigen));
+        }
+      }
       // Handys holen die Geräusche des Kapitels, bevor die erste Zeile sie braucht.
       Aufnahmen.instanz.bald?.call({
-        for (final (_, _, _, klaenge) in stimme._zeilen.values)
+        for (final (_, _, klaenge) in stimme._zeilen.values)
           for (final e in klaenge)
             if (Klang.szenenDatei(e.klang) case final d?) 'assets/klang/${musikDatei(d)}',
       });
@@ -66,17 +76,43 @@ class Kapitelstimme extends ChangeNotifier {
     }
   }
 
-  @visibleForTesting
-  factory Kapitelstimme.aus(String kapitel, Uint8List band) {
-    final kopf = ByteData.sublistView(band).getUint32(0, Endian.little);
-    final roh = jsonDecode(utf8.decode(Uint8List.sublistView(band, 4, 4 + kopf))) as Map<String, dynamic>;
-    return Kapitelstimme._(kapitel, band, {
-      for (final MapEntry(:key, value: [int ab, int laenge, int ms, ...rest]) in roh.entries)
-        int.parse(key): (ab, laenge, ms, [if (rest case [final List<Object?> klaenge]) ...klaenge.map(einsatzAus)]),
-    }, 4 + kopf);
+  /// Auf Handys kommt die eigene Stimme erst übers Netz. Bis dahin liest man selbst.
+  Future<void> _warteAuf(String pfad) async {
+    if (!(await Aufnahmen.instanz.kommt?.call(pfad) ?? false) || _weg) return;
+    final band = await _hole(pfad);
+    if (band == null || _weg) return;
+    _zeilen.addAll(_lies(band));
+    notifyListeners();
   }
 
-  static int _summe(String? wer, String text) => Aufnahmen.pruefsumme('${wer ?? ''}: $text');
+  /// Nur was man selbst sagt, für die Vorstellung im Profil.
+  static Future<Kapitelstimme> eigenes(String name, {String? stimme}) async => switch (await _hole(eigeneDatei(name, stimme: stimme))) { null => Kapitelstimme.stumm(name), final band => Kapitelstimme.aus(name, band) };
+
+  static Future<Uint8List?> _hole(String? pfad) async {
+    if (pfad == null || !(Aufnahmen.instanz.da?.call(pfad) ?? true)) return null;
+    // Nicht jede Fassung hat alle Stimmen (tool/stimmen/einordnen.py): gar nicht erst danach fragen.
+    if (kIsWeb && !(await _dabei.hole(_bestand)).contains(pfad)) return null;
+    try {
+      return await Klang.instanz.rohdaten(pfad);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @visibleForTesting
+  factory Kapitelstimme.aus(String kapitel, Uint8List band) => Kapitelstimme._(kapitel, _lies(band));
+
+  static Map<int, (Uint8List, int, List<Einsatz>)> _lies(Uint8List band) {
+    final kopf = ByteData.sublistView(band).getUint32(0, Endian.little);
+    final roh = jsonDecode(utf8.decode(Uint8List.sublistView(band, 4, 4 + kopf))) as Map<String, dynamic>;
+    return {
+      for (final MapEntry(:key, value: [int ab, int laenge, int ms, ...rest]) in roh.entries)
+        int.parse(key): (Uint8List.sublistView(band, 4 + kopf + ab, 4 + kopf + ab + laenge), ms, [if (rest case [final List<Object?> klaenge]) ...klaenge.map(einsatzAus)]),
+    };
+  }
+
+  /// Im Büro heißt man `du`.
+  static int _summe(String? wer, String text) => Aufnahmen.pruefsumme('${wer == 'du' ? 'ich' : wer ?? ''}: $text');
 
   /// Gibt es überhaupt Stimmen zu diesem Kapitel?
   bool get gibtEs => _zeilen.isNotEmpty;
@@ -86,10 +122,7 @@ class Kapitelstimme extends ChangeNotifier {
 
   /// Die Aufnahme dieser Zeile, für Stimmen, die nicht der Reihe nach reden
   /// ([Klang.ruf]).
-  Uint8List? daten(String? wer, String text) => switch (_zeilen[_summe(wer, text)]) {
-        (final stelle, final laenge, _, _) => Uint8List.sublistView(_band, _ab + stelle, _ab + stelle + laenge),
-        null => null,
-      };
+  Uint8List? daten(String? wer, String text) => _zeilen[_summe(wer, text)]?.$1;
 
   /// Klingt gerade diese Zeile? Für die Lautwellen am Bild der Person.
   bool klingt(String? wer, String text) => _spricht != null && _spricht == _summe(wer, text);
@@ -98,7 +131,7 @@ class Kapitelstimme extends ChangeNotifier {
 
   /// So lange dauert die Zeile: die Aufnahme, sonst die Zeit zum Lesen.
   Duration dauer(String? wer, String text) => switch (_zeilen[_summe(wer, text)]) {
-        (_, _, final ms, final klaenge) => Duration(milliseconds: klaenge.fold(ms, (summe, e) => summe + e.halt)),
+        (_, final ms, final klaenge) => Duration(milliseconds: klaenge.fold(ms, (summe, e) => summe + e.halt)),
         null => lesezeit(text),
       };
 
@@ -116,11 +149,11 @@ class Kapitelstimme extends ChangeNotifier {
       _still();
       return false;
     }
-    final (stelle, laenge, _, klaenge) = zeile;
+    final (ton, _, klaenge) = zeile;
     _spricht = summe;
     notifyListeners();
     Klang.instanz.stimmeSpricht(true);
-    final fertig = await Klang.instanz.sprichDaten('$kapitel/$summe', Uint8List.sublistView(_band, _ab + stelle, _ab + stelle + laenge), einsaetze: [for (final e in klaenge) if (e.ms >= ab.inMilliseconds) e], ab: ab);
+    final fertig = await Klang.instanz.sprichDaten('$kapitel/$summe', ton, einsaetze: [for (final e in klaenge) if (e.ms >= ab.inMilliseconds) e], ab: ab);
     if (auftrag != _auftrag) return false;
     _spricht = null;
     Klang.instanz.stimmeSpricht(false);

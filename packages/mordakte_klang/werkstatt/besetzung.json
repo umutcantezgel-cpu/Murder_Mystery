@@ -1,4 +1,5 @@
 {
+ "ich": {"hell": ["fantine", 1.5], "dunkel": ["marius", 0]},
  "schlosskeller": {
   "ahmet": ["charles", 0], "fatma": ["eponine", 0], "olli": ["michael", -1.5], "can": ["george", 2.5],
   "enes": ["george", 1], "meryem": ["fantine", 0], "murat": ["paul", 1], "serkan": ["michael", 1],
@@ -302,6 +303,7 @@
    "ruediger@albert_o17": ["charles", 0, "leise"], "ottilie@albert_o17": ["eve", -2, "leise", "alt"], "hilde@taxi17": ["azelma", -2.5, "leise"]
   },
   "gewoelbe": {"moser": ["charles", -2.5, "langsam"]},
+  "maskenball_01": {"feranis": ["paul", -1.5, "schnupfen"]},
   "abendfrieden": {"halm": ["george", -2.5], "baumpflege": ["michael", -3, "telefon"], "chefin": ["mary", -3], "adeyemi": ["vera", 0], "bruno": ["michael", -2]},
   "abendfrieden_02": {"chefin": ["mary", -3, "telefon"]},
   "abendfrieden_07": {"jutta@v_jutta": ["eponine", -1, "leise"]},

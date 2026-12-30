@@ -147,6 +147,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/butler/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/einsaetze/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/elstern/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/elstern_zeugen/
@@ -258,6 +260,12 @@ flutter:
     - path: assets/klang/stimme/hotel/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/kalender/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/maskenball_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/maskenball_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/maskenball_03/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/maulwurf/
       platforms: [web, windows, linux, macos]
@@ -461,6 +469,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_gewoelbe/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/wachen_maskenball/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_nachtexpress/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_ravensmoor/
@@ -491,8 +501,14 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/zartbitter_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zeitung_krimi/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zeitung_roman/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/zeitung_roman2/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/abendfrieden_01/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden_02/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden_03/
@@ -552,6 +568,10 @@ flutter:
     - path: assets/klang/stimme/en/geschichte_04/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/geschichte_05/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/geschichte_06/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/geschichte_07/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/gewoelbe_01/
       platforms: [windows, linux, macos]
@@ -778,6 +798,8 @@ flutter:
     - path: assets/klang/stimme/en/wachen_blue_palm/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/wachen_maskenball/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_nachtexpress/
       platforms: [web, windows, linux, macos]

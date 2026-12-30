@@ -23,6 +23,7 @@ import '../ermittlung/fundfoto.dart';
 import '../geraet/stimmen_anzeige.dart' show StimmenZeile;
 import '../geraet/stimmlager.dart';
 import '../geraet/wach_bleiben.dart' show Wachhalter;
+import '../klang/eigene_stimme.dart';
 import '../klang/geschichte.dart';
 import '../klang/kapitelstimme.dart';
 import '../klang/klang.dart';
@@ -435,6 +436,7 @@ class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
         _stimme?.stopp();
         if (r.antwort case final a?) {
           a.stark ? Kapitelton.haelfte() : Kapitelton.treffer();
+          if (von == null) unawaited(_stimme?.sprich('ich', Eigenrufe.zieh(l.rufe_gericht)));
           _ruecke(r.neu.length);
           return _zeichne(() {
             _ergaenzt = (satz: satz, mit: a);
@@ -446,7 +448,8 @@ class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
         Klang.instanz.einmal('szene_saalredet', laut: 0.45);
         if (r.vorbei) return _lies([Zeile(satz.falsch, wer: 'anklage'), Zeile(l.gericht_weitergeht)], _geheWeiter);
         _zeichne(() => _spott = satz.falsch);
-        _stimme?.sprich('anklage', satz.falsch);
+        final ruf = Eigenrufe.zieh(l.rufe_gericht);
+        unawaited(_stimme?.sprichAlle([if (von == null && _stimme!.hat('ich', ruf)) ('ich', ruf), ('anklage', satz.falsch)]));
       case ['hilfe']:
         _lage.wende(z);
         _merke();

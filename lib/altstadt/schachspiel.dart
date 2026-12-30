@@ -108,7 +108,7 @@ class SchachspielState extends State<Schachspiel> {
     _mund?.cancel();
     final s = _saetze.first;
     setState(() => _spricht = !s.startsWith('# ') && !s.startsWith('> '));
-    s.startsWith('> ') ? widget.stimmen?.still() : widget.stimmen?.sprich(_spricht ? _gegner : '', _spricht ? s : s.substring(2));
+    s.startsWith('> ') ? widget.stimmen?.sprich('ich', s.substring(2)) : widget.stimmen?.sprich(_spricht ? _gegner : '', _spricht ? s : s.substring(2));
     _mund = Timer(Duration(milliseconds: 500 + s.length * 45), () {
       if (mounted) setState(() => _spricht = false);
     });

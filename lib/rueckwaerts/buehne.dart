@@ -10,6 +10,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../alibi/auftritt.dart' show Kopf;
 import '../l10n/lookup.dart';
+import '../stil/fokus_rahmen.dart' show FokusRahmen;
 import '../stil/stil.dart';
 import 'aufgabe.dart' show Seite;
 import 'farben.dart';
@@ -93,6 +94,7 @@ class NachtbuehneState extends State<Nachtbuehne> with SingleTickerProviderState
     _ticker = createTicker(_tick)..start();
     _ruht = AppLifecycleListener(onHide: () => _halte(true));
     s.addListener(_neu);
+    MFokus.beiZurueck(_fokus, _rufe);
   }
 
   @override
@@ -224,6 +226,10 @@ class NachtbuehneState extends State<Nachtbuehne> with SingleTickerProviderState
   KeyEventResult _taste(FocusNode node, KeyEvent e) {
     if (_pause || widget.steht || !(ModalRoute.of(context)?.isCurrent ?? true)) return KeyEventResult.ignored;
     if (s.geschafft) return _ok.contains(e.logicalKey) ? KeyEventResult.handled : KeyEventResult.ignored;
+    if (_beiDenRufen) {
+      if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.arrowUp) return _rufe() ? KeyEventResult.handled : KeyEventResult.ignored;
+      return KeyEventResult.ignored;
+    }
     final p = s.posten, nurWahl = p.wahl.isNotEmpty;
     if (_pfeile[e.logicalKey] ?? _wasd[e.physicalKey] case final Seite w?) {
       if (nurWahl) {
@@ -272,6 +278,16 @@ class NachtbuehneState extends State<Nachtbuehne> with SingleTickerProviderState
         return KeyEventResult.ignored;
     }
     return KeyEventResult.handled;
+  }
+
+  bool get _beiDenRufen => Eingabe.fernbedienung.value && _fokus.hasFocus && !_fokus.hasPrimaryFocus;
+
+  /// Mit der Fernbedienung führt Zurück zu den Zurufen und wieder zur Aufgabe: Blättern und Rufen haben dort keine Tasten.
+  bool _rufe() {
+    final ziel = _fokus.hasPrimaryFocus ? MFokus.naechster(_fokus, _fokus.rect.bottomCenter, nebensachen: false) : _fokus;
+    if (ziel == null || s.posten.rufe.isEmpty) return false;
+    FokusRahmen.waehle(ziel);
+    return true;
   }
 
   void _blaettere(int um) {
@@ -455,9 +471,12 @@ class NachtbuehneState extends State<Nachtbuehne> with SingleTickerProviderState
       text: text,
       nummer: zahlen && i < 9 ? i + 1 : null,
       antwort: antwort,
-      vorn: _vorn == i && (Eingabe.pad.value || antwort && zahlen),
+      vorn: _vorn == i && (Eingabe.pad.value && (antwort || !Eingabe.fernbedienung.value) || antwort && zahlen),
       an: ruf != null && ruf == _eben,
-      onTap: () => _sende(i),
+      onTap: () {
+        if (_beiDenRufen) _rufe();
+        _sende(i);
+      },
     );
     if (s.geschafft) return const SizedBox(height: 56);
     final w = p.wahl.length;

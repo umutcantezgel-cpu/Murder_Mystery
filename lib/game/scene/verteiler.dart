@@ -225,7 +225,9 @@ class Verteiler implements Canvas {
       // Nur im Browser gibt der Weichzeichner seine Weite preis.
       return (m as dynamic).webOnlySigma as double;
     } on NoSuchMethodError {
-      return double.parse(RegExp(r'([\d.]+)\)$').firstMatch('$m')!.group(1)!) + 0.05;
+      // In der fertigen App steht auch in seinem Namen keine Weite mehr. Dann lieber ein paar Felder zu viel als keine Welt.
+      final weite = RegExp(r'([\d.]+)\)$').firstMatch('$m')?.group(1);
+      return weite == null ? 16 : double.parse(weite) + 0.05;
     }
   }
 

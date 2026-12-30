@@ -165,6 +165,8 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
     if (karte.sucher) return sucherTaste(e);
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
     switch (k) {
+      case LogicalKeyboardKey.keyL when Eingabe.fernbedienung.value && Weltkopf.zuDenKnoepfen():
+        break;
       case LogicalKeyboardKey.keyC || LogicalKeyboardKey.keyL:
         kamera();
       case LogicalKeyboardKey.keyM || LogicalKeyboardKey.keyN:

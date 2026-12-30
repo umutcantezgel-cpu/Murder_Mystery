@@ -29,6 +29,7 @@ import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/kapitelende.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/game/game_view.dart';
+import 'package:mordakte/geraet/fernseher.dart';
 import 'package:mordakte/geschichte/ankunft/ankunft.dart' show Ankunft;
 import 'package:mordakte/geschichte/auftakt/auftakt.dart' show Auftakt;
 import 'package:mordakte/handgriffe/befragen.dart';
@@ -57,6 +58,8 @@ Future<void> main() async {
   final spieler = _Spieler();
   await spieler.oeffnen();
   await app.main();
+  // Am Fernseher drückt der Rechner daneben die Tasten der Fernbedienung (`tool/ci/android_fernseher.sh`).
+  if (Fernseher.ist) return;
   spieler.lies(sprache.value);
   unawaited(spieler.spielen());
 }

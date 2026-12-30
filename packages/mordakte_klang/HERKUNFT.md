@@ -59,6 +59,7 @@ Tat-Moment des Kammerspiels sind Geräusche aus derselben Werkstatt gemischt.
 | Programm [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) 4.0.1 von Kyutai | MIT | nur Werkzeug, liegt dem Spiel nicht bei |
 | Sprachmodell [`kyutai/pocket-tts-without-voice-cloning`](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning), Fassungen `german` und `english` | CC BY 4.0 | Kyutai wird in der Lizenzliste der App genannt (`lib/main.dart`) |
 | Stimme „javert“ aus dem [Unmute Voice Donation Project](https://huggingface.co/kyutai/tts-voices) (`voice-donations/Butter.wav`) | CC0 | für Sprachmodelle gespendet, frei verwendbar |
+| Stimme „marius“ aus demselben Projekt (`voice-donations/Selfie.wav`), die dunkle Stimme der eigenen Figur (`ich_dunkel`); die helle ist „fantine“ aus dem VCTK-Korpus, anderthalb Halbtöne höher | CC0, CC BY 4.0 | für Sprachmodelle gespendet, frei verwendbar |
 
 Im Solo-Spiel sprechen die Figuren ihre Aussagen (`gespraeche-*.json`) selbst.
 In den Gesprächen auf der Karte (`content/erzaehlung/<akte>/gespraeche.json`)
@@ -514,7 +515,7 @@ ein kleiner Nieser (`maul_patzer`), drei Laternen, das Parkett, durch das ein H�
 `atmo_schokofrueh` (auch die Kinder vor dem Tor sind gerechnet, niemand wurde aufgenommen) und `atmo_schokokalt`.
 
 `musik/palazzo.dart`: Venedig bei Hochwasser aus „Letzter Tanz 1764“, alles gerechnet: `atmo_palazzo` (das Haus am Abend), `atmo_kanal` (Hof, Halle, Steg),
-`atmo_hochwasser` (ab der dritten Runde), dazu `quelle_walze` (die Spieluhr nach ihren zwanzig Minuten), `quelle_pfau`, `quelle_gondel` und
+`atmo_hochwasser` (ab der dritten Runde), `atmo_kanaltag` (der Steg am Nachmittag), `atmo_palazzotag` (das Haus vor dem Ball), dazu `quelle_walze` (die Spieluhr nach ihren zwanzig Minuten), `quelle_pfau`, `quelle_gondel` und
 `quelle_wassertor`. Aus der Ferne rufen `fern_pfau` und `fern_gondel` (`musik/ferne.dart`); auch der Gondoliere ist gerechnet.
 Das Menuett der Spieluhr (`stuecke/maskenball.dart`) ist eine eigene Komposition, kein Stück aus dem 18. Jahrhundert.
 
@@ -550,6 +551,14 @@ Instrumenten und in der Tonart der jeweiligen Musik. Eigene Noten, gerechnete In
 `szenen_vorher.dart`: 51 Geräusche für die gespielten Anfänge von Abendfrieden, Siegel und Zartbitter ab Kapitel 2, von
 `szene_scheibeklopf` bis `szene_schornsteinleer`. Schläfer, Kamele, die Flüsterrunde am Schlüsselloch und das Lied beim Wischen sind
 gerechnete Stimmen ohne Worte, die Zeile ist eigene.
+
+`szenen_kanal.dart`: sechs Geräusche für die Reihenfolge im Dunkeln am Kanal („Letzter Tanz 1764“), von `szene_uhrdurchwand` bis
+`szene_entevorfahrt`: die Spieluhr hinter der Wand, drei Münzen und ein Seufzer, einer rudert fort, das Tau reißt, ein Boot ohne Lenker,
+eine Ente mit Vorfahrt. Alles gerechnet, die Melodie der Spieluhr ist eigene.
+
+`szenen_maske.dart`: 20 Geräusche für die vorgelesene lange Geschichte „Nur für einen Abend“ („Letzter Tanz 1764“), von `szene_stabscheu` bis
+`szene_nachlinks`: Stab, Topfdeckel, Riegel, die Spieluhr, die mitten im Bogen stehen bleibt (eigenes Menuett), die große Glocke um Mitternacht,
+zwölf Kerzen im Luftzug. Das hohe C (`szene_hohesc`) ist eine gerechnete Stimme aus sechs Teiltönen, keine Aufnahme.
 
 `szenen_funkhaus.dart`: 27 Geräusche für die gespielten Anfänge von Sendeschluss ab Kapitel 2, von `szene_ashcombe` bis
 `szene_gefaengnisglocke`: der Lord im Fernseher, sechs Schritte auf Holz, ein Bügel zu wenig, Marlies im Lauf, zwölf Meter Maßband,
@@ -607,7 +616,10 @@ Je Haus drei Stücke mehr, nur auf PC und Web (`stuecke/lange_burg.dart`, `lange
 `zwanzig_decken`, `spiegelverkehrt`, `sieben_spuren` (Gewölbe), `vier_minuten_ei`, `gassenhauer`, `silas_rudert` (Ravensmoor),
 `bis_an_die_fenster`, `veilchen`, `er_rollt` (Nachtexpress), `vierzig_schwaene`, `frisch_gewaschen`, `pelikan` (Blue Palm),
 `klebeband_viereck`, `leere_buegel`, `suppe_um_eins` (Sendeschluss), `keine_glocke`, `himmelblau`, `lehmofen` (Abendfrieden), `vanille`,
-`einmal_je_minute`, `zwei_doerfer` (Das Siegel). Alle sind für dieses Spiel geschrieben und gerechnet, bis auf ein Thema: `vierzig_schwaene`
+`einmal_je_minute`, `zwei_doerfer` (Das Siegel), dazu `lange_palazzo.dart`: `ball_vertretung`, `ball_furlana`, `ball_striche`, `ball_statuen`,
+`verhoer_fiammetta`, `verhoer_tazio` und `lange_palazzo2.dart`: `ball_kork`, `ball_onkel`, `ball_hohes_c`, `ball_spiegel` (das eigene Menuett aus
+`maskenball.dart`, von hinten nach vorn), `verhoer_ginevra`, `verhoer_aurora` und `lange_palazzo3.dart`: `ball_neunter`, `ball_blau`, `ball_kind`, `ball_auster`, `ball_briefe`,
+`ball_asche`, `ball_letzter` (die beiden letzten mit dem eigenen Menuett, jetzt in Dur), `verhoer_feranis` (Letzter Tanz 1764; die Furlana ist eine eigene im Rhythmus des alten Tanzes). Alle sind für dieses Spiel geschrieben und gerechnet, bis auf ein Thema: `vierzig_schwaene`
 spielt das Schwanenthema aus „Schwanensee“ von Pjotr Iljitsch Tschaikowsky (gestorben 1893, Uraufführung 1877), gemeinfrei, in eigenem Satz.
 `vier_minuten_ei` dauert genau zwei Minuten, damit das Ei nach dem zweiten Mal fertig ist, und in `einmal_je_minute` schlägt das Tamtam genau
 alle sechzig Sekunden: Wer dort das Tempo ändert, macht beides kaputt.

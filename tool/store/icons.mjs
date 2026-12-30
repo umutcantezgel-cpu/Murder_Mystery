@@ -1,5 +1,5 @@
 // Zeichnet alle App-Icons, Startbilder und das Store-Icon aus `zeichen.mjs` neu.
-// Aufruf: node tool/store/icons.mjs
+// Aufruf: node tool/store/icons.mjs [--nur banner]   (nur Dateien, in deren Pfad das Wort vorkommt)
 // Ergebnis: android/app/src/main/res, ios/Runner/Assets.xcassets, web/, store/metadata/…/images.
 // Voraussetzung: Playwright wie in tool/e2e/README.md.
 import fs from 'node:fs/promises';
@@ -13,11 +13,13 @@ const res = path.join(repo, 'android/app/src/main/res');
 const assets = path.join(repo, 'ios/Runner/Assets.xcassets');
 const schriften = await satz.schriften();
 
+const nur = process.argv.includes('--nur') ? process.argv[process.argv.indexOf('--nur') + 1].toLowerCase() : '';
 const browser = await starteBrowser();
 const seite = await browser.newPage();
 const alsBild = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 
 async function foto(html, breite, hoehe, datei, { durchsichtig = false } = {}) {
+  if (!path.relative(repo, datei).toLowerCase().includes(nur)) return;
   await seite.setViewportSize({ width: breite, height: hoehe });
   await seite.setContent(`<style>
     ${schriften}
@@ -54,6 +56,18 @@ const start = (faktor) => `<div style="width: ${240 * faktor}px; height: ${250 *
   <img src="${alsBild(zeichen.motiv())}" width="${180 * faktor}" height="${180 * faktor}" style="margin-bottom: ${18 * faktor}px">${schriftzug(46 * faktor)}</div>`;
 await foto(start(3), 240 * 3, 250 * 3, path.join(res, 'drawable-xxhdpi/start_bild.png'), { durchsichtig: true });
 await foto(`<div style="display: flex; justify-content: center; align-items: center; height: 100%">${schriftzug(44 * 3)}</div>`, 200 * 3, 80 * 3, path.join(res, 'drawable-xxhdpi/start_schriftzug.png'), { durchsichtig: true });
+
+// Android-Fernseher: die Kachel auf dem Startbildschirm (160 × 90 dp) und dasselbe Bild groß für den Play Store. Der Name
+// muss darauf stehen, der Rand bleibt frei, einen Rahmen zeichnet der Fernseher selbst.
+const kachel = (h) => `<div style="position: relative; width: ${(h * 16) / 9}px; height: ${h}px; overflow: hidden; background: radial-gradient(circle at 27% 46%, #4a1a24 0%, #1d0d14 46%, #0c070a 100%)">
+  <img src="${alsBild(zeichen.motiv())}" style="position: absolute; left: ${h * 0.08}px; top: ${h * 0.15}px; width: ${h * 0.7}px; height: ${h * 0.7}px">
+  <div style="position: absolute; left: ${h * 0.84}px; top: ${h * 0.392}px">${schriftzug(h * 0.216)}</div></div>`;
+for (const [name, faktor] of Object.entries(dichten)) {
+  await foto(kachel(90 * faktor), 160 * faktor, 90 * faktor, path.join(res, `mipmap-${name}/banner.png`));
+}
+for (const sprache of ['de-DE', 'en-US']) {
+  await foto(kachel(720), 1280, 720, path.join(repo, 'store/metadata/android', sprache, 'images/tvBanner.png'));
+}
 
 // iOS: ein Bild je Erscheinung (hell, dunkel, getönt), Xcode rechnet die Größen.
 const icon = path.join(assets, 'AppIcon.appiconset');

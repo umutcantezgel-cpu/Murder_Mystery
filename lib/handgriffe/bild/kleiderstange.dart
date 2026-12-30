@@ -53,7 +53,7 @@ class Stangenplan {
 
 /// Zeichnet eine Kleiderstange im Fundus, Schildchen und die Quittung dazu.
 class Stangenmaler {
-  Stangenmaler(this.p, this.s, {required this.dichte, required this.kopf}) {
+  Stangenmaler(this.p, this.s, {required this.dichte, required this.kopf, this.palazzo = false}) {
     grund = rastere(p.g * dichte, (c) {
       c.scale(dichte);
       _raum(c);
@@ -61,11 +61,12 @@ class Stangenmaler {
     });
     buegel = [
       for (final h in s.haengen)
-        rastere(const Size(18, 12) * (p.m * dichte), (c) {
+        rastere(Size(18, palazzo ? 25 : 12) * (p.m * dichte), (c) {
           c
             ..scale(p.m * dichte)
             ..translate(9, 3);
-          _buegel(Stift(c, 40 + h.nr), h.nr);
+          if (palazzo) _umhang(Stift(c, 40 + h.nr), h.nr);
+          _buegel(Stift(c, 40 + h.nr), h.nr, haken: palazzo ? const Color(0xFFD9B25A) : const Color(0xFFCFD3D7));
         }),
     ];
     reste = [
@@ -83,6 +84,9 @@ class Stangenmaler {
   final StangenSpiel s;
   final double dichte;
   final String kopf;
+
+  /// Die Ankleide im Palazzo: Damast, eine vergoldete Stange, lauter schwarze Umhänge und eine Bügelliste auf Bütten.
+  final bool palazzo;
   late final ui.Image grund;
   late final List<ui.Image> buegel, reste;
 
@@ -113,9 +117,10 @@ class Stangenmaler {
     c
       ..save()
       ..clipPath(rahmen)
-      ..drawRect(r, Paint()..shader = ui.Gradient.linear(r.topCenter, Offset(r.center.dx, p.boden), const [Color(0xFF3C4A4C), Color(0xFF5E6F6B)]));
+      ..drawRect(r, Paint()..shader = ui.Gradient.linear(r.topCenter, Offset(r.center.dx, p.boden), palazzo ? const [Color(0xFF4A2030), Color(0xFF7A3A44)] : const [Color(0xFF3C4A4C), Color(0xFF5E6F6B)]));
+    if (palazzo) _damast(st, r);
     // Hinten warten zugedeckte Kostüme.
-    for (var i = 0; i < 9; i++) {
+    for (var i = 0; i < (palazzo ? 0 : 9); i++) {
       final x = r.left + r.width * (i + 0.5) / 9 + st.z.zwischen(-1, 1) * m, b = st.z.zwischen(2.6, 4) * m, o = r.top + st.z.zwischen(4.6, 6.6) * m, u = p.boden - st.z.zwischen(1.6, 5) * m;
       final w = Path()
         ..moveTo(x - b * 0.3, o)
@@ -138,14 +143,24 @@ class Stangenmaler {
     }
     c.drawRect(r, Paint()..shader = ui.Gradient.radial(Offset(r.center.dx, r.top + r.height * 0.35), r.width * 0.62, const [Color(0x33FFE0A8), Color(0x00000000), Color(0x80080504)], const [0, 0.5, 1]));
     // Das Gestell auf Rollen.
+    final rohr = palazzo ? const Color(0xFFC79B45) : const Color(0xFFA9ADB2);
     for (final x in [r.left + 1.9 * m, r.right - 1.9 * m]) {
       st
         ..kreis(Offset(x + 0.5 * m, p.boden + 1.7 * m), 1.1 * m, const Color(0x59000000))
-        ..metall(Path()..addRect(Rect.fromLTRB(x - 0.55 * m, p.rohr, x + 0.55 * m, p.boden + 0.8 * m)), const Color(0xFFA9ADB2), h: 0.5 * m)
+        ..metall(Path()..addRect(Rect.fromLTRB(x - 0.55 * m, p.rohr, x + 0.55 * m, p.boden + 0.8 * m)), rohr, h: 0.5 * m);
+      if (palazzo) {
+        // Vergoldete Kugeln oben, unten eine Tatze.
+        st.metall(kreisPfad(Offset(x, p.rohr - 0.9 * m), 1 * m), rohr, h: 0.3 * m);
+        for (final d in const [-0.9, 0.0, 0.9]) {
+          st.metall(ovalPfad(Offset(x + d * m, p.boden + 1.4 * m), 1.1 * m, 1.3 * m), ton(rohr, -0.1), h: 0.2 * m);
+        }
+        continue;
+      }
+      st
         ..koerper(kreisPfad(Offset(x, p.boden + 1.3 * m), 0.95 * m), const Color(0xFF2B2B2E), h: 0.2 * m)
         ..kreis(Offset(x, p.boden + 1.3 * m), 0.34 * m, const Color(0xFFB9BDC2));
     }
-    st.metall(Path()..addRRect(RRect.fromLTRBR(r.left + 0.9 * m, p.rohr - 0.6 * m, r.right - 0.9 * m, p.rohr + 0.6 * m, Radius.circular(0.6 * m))), const Color(0xFFC4C8CC), h: 0.7 * m);
+    st.metall(Path()..addRRect(RRect.fromLTRBR(r.left + 0.9 * m, p.rohr - 0.6 * m, r.right - 0.9 * m, p.rohr + 0.6 * m, Radius.circular(0.6 * m))), palazzo ? rohr : const Color(0xFFC4C8CC), h: 0.7 * m);
     c.restore();
     st.linie(rahmen, const Color(0x66100A06), 0.5 * m);
   }
@@ -154,12 +169,13 @@ class Stangenmaler {
     final st = Stift(c, 23), r = p.quittung, m = p.m, zacken = (r.width / (1.6 * m)).round();
     final w = Path()..moveTo(r.left, r.top)..lineTo(r.right, r.top)..lineTo(r.right, r.bottom - 0.7 * m);
     for (var i = 1; i <= zacken; i++) {
-      w.lineTo(r.right - r.width * i / zacken, r.bottom - (i.isOdd ? 0 : 0.7) * m);
+      // Bütten hat einen welligen Rand, eine Quittung ist abgerissen.
+      w.lineTo(r.right - r.width * i / zacken, r.bottom - (palazzo ? st.z.zwischen(0.2, 0.7) : (i.isOdd ? 0 : 0.7)) * m);
     }
     st.papier(w..close(), _papier, h: 0.9 * m, fasern: 60);
     final o = Offset(r.left + 4.4 * m, r.top + 3.7 * m);
-    _pilz(c, o, m);
-    maleText(c, kopf, Offset(o.dx + 3.6 * m + (r.right - o.dx - 4.6 * m) / 2, r.top + 3.5 * m), math.min(2.7 * m, (r.width - 10 * m) * 1.72 / math.max(10, kopf.length)), _druck, schrift: MSchriftFamilie.papierMaschine, dick: FontWeight.w700);
+    palazzo ? _siegel(st, o, m) : _pilz(c, o, m);
+    maleText(c, kopf, Offset(o.dx + 3.6 * m + (r.right - o.dx - 4.6 * m) / 2, r.top + 3.5 * m), math.min(2.7 * m, (r.width - 10 * m) * 1.72 / math.max(10, kopf.length)), _druck, schrift: palazzo ? MSchriftFamilie.papierHand : MSchriftFamilie.papierMaschine, dick: FontWeight.w700);
     st.strich(Offset(r.left + 1.6 * m, r.top + 6.6 * m), Offset(r.right - 1.6 * m, r.top + 6.6 * m), const Color(0x66503A30), 0.2 * m);
     final laengste = s.zeilen.fold(8, (a, z) => math.max(a, z.text.length)), viele = s.zeilen.fold(1, (a, z) => math.max(a, z.zahl));
     final breit = r.width - (4 + viele * 7) * m, grad = math.min(math.min(3 * m, p.zeilen.first.height * 0.66), breit * 2.05 / laengste);
@@ -179,6 +195,53 @@ class Stangenmaler {
           ..drawRRect(f, _z(const Color(0x66503A30), 0.16 * m));
       }
     }
+  }
+
+  /// Ein Muster aus Palmetten, wie es auf Damast steht: nur im Licht zu sehen.
+  static void _damast(Stift st, Rect r) {
+    final d = r.height / 4.4;
+    for (var y = r.top - d / 2, j = 0; y < r.bottom; y += d * 0.8, j++) {
+      for (var x = r.left + (j.isOdd ? d / 2 : 0); x < r.right + d; x += d) {
+        for (final w in const [-0.9, -0.45, 0.0, 0.45, 0.9]) {
+          st.linie(gedreht(ovalPfad(Offset(0, -d * 0.2), d * 0.12, d * 0.3), w, Offset(x, y + d * 0.24)), const Color(0x2EFFB9A8), d * 0.022);
+        }
+      }
+    }
+  }
+
+  /// Ein schwarzer Umhang auf dem Bügel. Einer sieht aus wie der andere.
+  static void _umhang(Stift st, int nr) {
+    const stoff = Color(0xFF221E2A);
+    final z = st.z, w = Path()
+      ..moveTo(-1.2, 3.6)
+      ..quadraticBezierTo(-5.4, 4.6, -7.3, 7.4)
+      ..quadraticBezierTo(-8.3, 13, -7.6 + z.zwischen(-0.3, 0.3), 20.4);
+    for (var i = 0; i < 6; i++) {
+      final x = -7.6 + (i + 1) * 2.5;
+      w.quadraticBezierTo(x - 1.25, i.isEven ? 21.6 : 19.6, x, 20.4 + z.zwischen(-0.3, 0.3));
+    }
+    w
+      ..quadraticBezierTo(8.3, 13, 7.3, 7.4)
+      ..quadraticBezierTo(5.4, 4.6, 1.2, 3.6)
+      ..quadraticBezierTo(0, 4.4, -1.2, 3.6)
+      ..close();
+    st.koerper(w, stoff, h: 0.5, glanz: 0.14, tief: 0.4, kante: 0.12);
+    for (var i = 0; i < 7; i++) {
+      final x = -5.4 + i * 1.8 + z.zwischen(-0.3, 0.3);
+      st.linie(Path()..moveTo(x * 0.5, 5.4)..cubicTo(x * 0.9, 9, x, 15, x * 1.16, 20), i.isEven ? const Color(0x30C8BEDC) : const Color(0x66000000), 0.4);
+    }
+    st
+      ..koerper(Path()..moveTo(-3.6, 4.6)..quadraticBezierTo(0, 7.4, 3.6, 4.6)..quadraticBezierTo(2.4, 8, 0, 8.2)..quadraticBezierTo(-2.4, 8, -3.6, 4.6)..close(), ton(stoff, 0.08), h: 0.2, kante: 0.1)
+      ..metall(kreisPfad(const Offset(0, 6.6), 0.5), const Color(0xFFC4C8CC), h: 0.1, kante: 0.05);
+  }
+
+  /// Das Siegel des Hauses: rotes Wachs mit einem Krapfen darauf, denn diese Liste führt Bettina.
+  static void _siegel(Stift st, Offset o, double m) {
+    st
+      ..koerper(st.klecks(o, 2.6 * m, 2.5 * m, unruhe: 0.1), const Color(0xFFA32A2C), h: 0.3 * m, glanz: 0.3)
+      ..linie(kreisPfad(o, 1.7 * m), const Color(0x99601414), 0.2 * m)
+      ..koerper(ovalPfad(o + Offset(0, 0.15 * m), 2.3 * m, 1.7 * m), const Color(0xFFBC4440), h: 0.12 * m, glanz: 0.4)
+      ..kreis(o + Offset(-0.1 * m, 0), 0.3 * m, const Color(0xFF7E1C1E));
   }
 
   /// Der lachende Pilz des Vereins.
@@ -204,11 +267,11 @@ class Stangenmaler {
   }
 
   /// Ein Kleiderbügel, der Nullpunkt hängt an der Stange.
-  static void _buegel(Stift st, int nr) {
+  static void _buegel(Stift st, int nr, {Color haken = const Color(0xFFCFD3D7)}) {
     final f = const [Color(0xFFB98A54), Color(0xFFA06F3E), Color(0xFFC79C68), Color(0xFF8E6440)][nr % 4];
     st
-      ..linie(Path()..moveTo(0.1, 3.8)..lineTo(0.1, 1.4)..cubicTo(0.2, 0.6, 1.2, 0.6, 1.1, -0.4)..arcToPoint(const Offset(-1, -0.6), radius: const Radius.circular(1.06), clockwise: false), const Color(0xFF6E7378), 0.44)
-      ..linie(Path()..moveTo(0, 3.8)..lineTo(0, 1.4)..cubicTo(0.1, 0.6, 1.1, 0.6, 1, -0.4)..arcToPoint(const Offset(-1, -0.6), radius: const Radius.circular(1.04), clockwise: false), const Color(0xFFCFD3D7), 0.2)
+      ..linie(Path()..moveTo(0.1, 3.8)..lineTo(0.1, 1.4)..cubicTo(0.2, 0.6, 1.2, 0.6, 1.1, -0.4)..arcToPoint(const Offset(-1, -0.6), radius: const Radius.circular(1.06), clockwise: false), ton(haken, -0.46), 0.44)
+      ..linie(Path()..moveTo(0, 3.8)..lineTo(0, 1.4)..cubicTo(0.1, 0.6, 1.1, 0.6, 1, -0.4)..arcToPoint(const Offset(-1, -0.6), radius: const Radius.circular(1.04), clockwise: false), haken, 0.2)
       ..strang(Path()..moveTo(-7.2, 7.2)..quadraticBezierTo(-4, 4.6, 0, 3.9)..quadraticBezierTo(4, 4.6, 7.2, 7.2), f, 1.3, h: 0.6)
       ..strang(Path()..moveTo(-6.6, 7.4)..lineTo(6.6, 7.4), f, 0.66, h: 0.5);
   }
@@ -342,7 +405,7 @@ class Stangenmaler {
         ..translate(o.dx, o.dy)
         ..rotate(w)
         ..scale(m);
-      _bild(c, buegel[i], const Rect.fromLTWH(-9, -3, 18, 12));
+      _bild(c, buegel[i], Rect.fromLTWH(-9, -3, 18, palazzo ? 25 : 12), palazzo && !hell ? 0.94 : 1);
       // Der Rest vom Kostüm pendelt am Faden nach.
       c
         ..save()
@@ -415,7 +478,7 @@ class Stangenmaler {
         ..translate(1.4 * m - rand * 0.42, 0)
         ..rotate(-0.04)
         ..drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: breit, height: grad * 1.7), Radius.circular(0.6 * m)), _z(const Color(0xCC2F4A78), 0.4 * m));
-      maleText(c, t, Offset.zero, grad, const Color(0xE62F4A78), schrift: MSchriftFamilie.papierMaschine, dick: FontWeight.w700);
+      maleText(c, t, Offset.zero, grad, const Color(0xE62F4A78), schrift: palazzo ? MSchriftFamilie.papierHand : MSchriftFamilie.papierMaschine, dick: FontWeight.w700);
       c.restore();
     } else {
       final lupe = Offset(-b + 9.6 * m, 0);

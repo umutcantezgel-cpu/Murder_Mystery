@@ -26,6 +26,7 @@ import '../handgriffe/handgriff_szene.dart';
 import '../handgriffe/lausch_tafel.dart';
 import '../handgriffe/raetsel_szene.dart';
 import '../handgriffe/rahmen.dart' show HandgriffAuflage;
+import '../klang/eigene_stimme.dart';
 import '../klang/geschichte.dart';
 import '../klang/kapitelstimme.dart';
 import '../klang/klang.dart';
@@ -1154,6 +1155,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         _zeige(
           e.ertrag,
           lampe: true,
+          davor: e.gebrochen ? null : Zeile(Eigenrufe.zieh(L.of(context).rufe_beleg), wer: 'ich'),
           danach: () {
             if (e.gebrochen && !e.fertig) _auftakt(v, fenster);
           },
@@ -1165,6 +1167,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         return dann();
       }
       Kapitelton.treffer();
+      unawaited(_stimme?.sprich('ich', Eigenrufe.zieh(L.of(context).rufe_bruch)));
       _oeffne(
         klang: Kapitelszene.verhoer,
         druck: _druck,
@@ -1185,7 +1188,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         leute: _sprecher,
         stimme: _stimme,
         onZu: () => _person(v.person),
-        onNachhaken: (i) => _zeige(_stand.nachhaken(v, i), lampe: true),
+        onNachhaken: (i) => _zeige(_stand.nachhaken(v, i), lampe: true, davor: Zeile(Eigenrufe.zieh(L.of(context).rufe_nachhaken), wer: 'ich')),
         onWidersprechen: (i) => _waehleFakt(satz(i), (f) => belege(i, f), wer: v.person, stimmung: verhoerStimmung(_stand, v)),
         onBeleg: belege,
         mit: [for (final m in _runde?.imKapitel ?? const <Mitspieler>[]) if (m.tut == 'verhoer:${v.id}') m],

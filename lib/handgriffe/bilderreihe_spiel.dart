@@ -57,12 +57,12 @@ class Reihenbild {
     'klopft': 'klopfen1,szene_klirren:0.9',
     'ruck': 'szene_ruck',
     'laterne': 'szene_laterneleise',
-    'spieluhr': 'szene_spieluhr',
-    'muenzen': 'szene_muenze,szene_muenzelegt:0.6',
-    'ruder': 'szene_ruder',
-    'tau': 'faden_reisst1,szene_seil:0.1',
-    'anstoss': 'szene_bootlegtan',
-    'ente': 'szene_entequakt',
+    'spieluhr': 'szene_uhrdurchwand',
+    'muenzen': 'szene_dreimuenzen,eigen_seufzt1:2.1',
+    'ruder': 'szene_rudertfort',
+    'tau': 'szene_taureisst',
+    'anstoss': 'szene_ohnelenker',
+    'ente': 'szene_entevorfahrt',
   };
 
   static (int, String) _huelle(String datei) => huellen[datei] ?? (900, '3456776554433222211100000000000000000000000000000000000000000000');

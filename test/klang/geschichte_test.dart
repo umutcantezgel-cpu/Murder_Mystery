@@ -106,8 +106,8 @@ void main() {
     for (final MapEntry(key: kapitel, value: wahl) in kapitelMusik.entries) {
       final schnitt = kapitel.lastIndexOf('_');
       final datei = File('content/ermittlung/${kapitel.substring(0, schnitt)}/${kapitel.substring(schnitt + 1)}.json');
-      // Die lange Ermittlung bei „Zartbitter 1908“ wird noch geschrieben, ihre Musik ist schon da.
-      final text = kapitel.startsWith('zartbitter') && !datei.existsSync() ? null : datei.readAsStringSync();
+      // Die lange Ermittlung bei „Letzter Tanz 1764“ wird noch geschrieben, ihre Musik ist schon da.
+      final text = kapitel.startsWith('maskenball') && !datei.existsSync() ? null : datei.readAsStringSync();
       for (final (merkmal, stuecke) in wahl) {
         if (merkmal != null && text != null) expect(text, contains('"${merkmal.split(':').last}"'), reason: '$kapitel $merkmal');
         for (final s in stuecke) {

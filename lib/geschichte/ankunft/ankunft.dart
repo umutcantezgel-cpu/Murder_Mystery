@@ -627,6 +627,10 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
     final l = L.of(context), s = MSchrift.von(context);
     final text = _zeile < 0 ? '' : widget.kapitel.vorspann[_zeile].text;
     final hinweis = switch (tat?.griff) {
+      Griff.halten when Eingabe.pad.value => l.halten_pad('→'),
+      Griff.wischen when Eingabe.pad.value => l.wischen_pad(Eingabe.fernbedienung.value ? 'OK' : 'A'),
+      Griff.ziehen when Eingabe.pad.value => l.halten_pad(_pfeil(tat!)),
+      Griff.treffen when Eingabe.pad.value => l.treffen_pad(Eingabe.fernbedienung.value ? 'OK' : 'A'),
       Griff.halten => breit ? l.ankunft_halten_taste : l.ankunft_halten_finger,
       Griff.wischen => breit ? l.ankunft_wischen_maus : l.ankunft_wischen_finger,
       Griff.ziehen => breit ? l.ankunft_ziehen_maus(_pfeil(tat!)) : l.ankunft_ziehen_finger(_pfeil(tat!)),
