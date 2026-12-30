@@ -128,6 +128,7 @@ abstract final class Kassenbuch {
     Angebot('elstern', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde, Zeit.abend], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.allein, wert: 2),
     Angebot('vogelfrei', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.schleichen, Lust.erzaehlen}, womit: Womit.allein, weg: Routes.vogelfrei, wert: 1),
     Angebot('butler', von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.lachen}, womit: Womit.allein, weg: Routes.butler, wert: 2),
+    Angebot('bunterabend', von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.lachen}, womit: Womit.allein, weg: Routes.generalprobe, wert: 1),
     Angebot('passagiere', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.allein, wert: 2),
     Angebot('hotel', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.allein, wert: 1),
   ];

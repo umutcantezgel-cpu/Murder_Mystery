@@ -5,7 +5,7 @@ import 'package:mordakte_core/mordakte_core.dart' show Rng, RngRandom;
 /// Ein Glas voller Kleinkram: Wie viel ist drin?
 class Glas {
   Glas(this.saat) {
-    final w = math.Random(saat);
+    final w = RngRandom(Rng(saat));
     inhalt = Glasinhalt.values[w.nextInt(Glasinhalt.values.length)];
     zahl = 38 + w.nextInt(73);
   }
@@ -21,7 +21,7 @@ enum Glasinhalt { knoepfe, murmeln, muttern, bonbons }
 
 /// Ein Zeiger, der im Dunkeln weiterläuft.
 class Umlauf {
-  Umlauf(int saat) : sekunden = 7 + math.Random(saat).nextInt(17) / 4;
+  Umlauf(int saat) : sekunden = 7 + RngRandom(Rng(saat)).nextInt(17) / 4;
 
   /// So lange braucht der Zeiger einmal herum.
   final double sekunden;
@@ -35,7 +35,7 @@ enum Fenstergast { dieb, katze, oma, geist }
 /// Ein dunkles Haus mit neun Fenstern. Hinter manchen geht kurz das Licht an.
 class Tatort {
   Tatort(int saat) {
-    final w = math.Random(saat), wer = [for (var i = 0; i < diebe; i++) Fenstergast.dieb, for (var i = 0; i < andere; i++) Fenstergast.values[1 + i % 3]]..shuffle(w);
+    final w = RngRandom(Rng(saat)), wer = [for (var i = 0; i < diebe; i++) Fenstergast.dieb, for (var i = 0; i < andere; i++) Fenstergast.values[1 + i % 3]]..shuffle(w);
     var zuletzt = -1;
     for (final g in wer) {
       final f = (zuletzt + 1 + w.nextInt(fenster - 1)) % fenster;

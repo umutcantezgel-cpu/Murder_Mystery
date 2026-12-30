@@ -888,6 +888,7 @@ class MetaStore extends ChangeNotifier {
       elstern.sterne,
       vogelfrei.sterne,
       butler.sterne,
+      bunterabend.sterne,
       maulwurf.sterne,
       stammrunde.sterne,
       kalender.sterne,

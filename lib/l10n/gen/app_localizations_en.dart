@@ -26903,4 +26903,174 @@ class LEn extends L {
 
   @override
   String get bunt_applaus_loesung => 'Who has rhythm?';
+
+  @override
+  String get probe_titel => 'The Dress Rehearsal';
+
+  @override
+  String get probe_unter =>
+      'Six short acts and not a human in the house. Only the mice are watching, and they never clap out of politeness.';
+
+  @override
+  String get probe_gruss =>
+      'Just the two of us, six acts and an empty house. Almost empty. Something is rustling in the stalls.';
+
+  @override
+  String get probe_wieder =>
+      'There you are! The mice are already seated, I put out some crumbs.';
+
+  @override
+  String get probe_schon =>
+      'We have already done today’s programme. But I can always think of something else.';
+
+  @override
+  String get probe_ende_0 =>
+      'This is exactly what a dress rehearsal is for. By tomorrow nobody will remember.';
+
+  @override
+  String get probe_ende_1 =>
+      'A few of them stayed awake. Not every tenor manages that.';
+
+  @override
+  String get probe_ende_2 =>
+      'That was decent. The third row even stopped chewing.';
+
+  @override
+  String get probe_ende_3 =>
+      'Do you hear that? That is the sound of a great many small paws making an effort.';
+
+  @override
+  String get probe_ende_4 =>
+      'They are standing on their seats! Take a deep bow, or they will not see your face.';
+
+  @override
+  String get probe_heute => 'Today’s programme';
+
+  @override
+  String get probe_los => 'Start rehearsal';
+
+  @override
+  String get probe_frei => 'Free rehearsal';
+
+  @override
+  String get probe_auf => 'Curtain up';
+
+  @override
+  String get probe_einzeln => 'Practise one act';
+
+  @override
+  String get probe_einzeln_text =>
+      'Does not count, but your best applause stays up.';
+
+  @override
+  String get probe_nie => 'not yet';
+
+  @override
+  String probe_von_zehn(int n) {
+    return '$n of 10';
+  }
+
+  @override
+  String get probe_stamm => 'Regulars';
+
+  @override
+  String probe_stamm_bis(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more mice have to clap before someone new turns up.',
+      one: 'Just one more mouse has to clap before someone new turns up.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get probe_stamm_alle =>
+      'Everyone is here. The front row has never been in better company.';
+
+  @override
+  String get probe_stamm_wer => 'Who might be sitting here?';
+
+  @override
+  String probe_nr(int n, int m) {
+    return 'Act $n of $m';
+  }
+
+  @override
+  String get probe_uebung => 'Practice';
+
+  @override
+  String probe_klatschen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n out of 10 mice are clapping.',
+      one: 'A single mouse claps. But how!',
+      zero: 'Nobody claps. Somebody coughs.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get probe_klatschen_alle => 'All ten mice are clapping!';
+
+  @override
+  String get probe_schluss => 'Final applause';
+
+  @override
+  String probe_ergebnis(int n, int m) {
+    return '$n of $m mice';
+  }
+
+  @override
+  String get probe_zettel => 'Back to the programme';
+
+  @override
+  String get probe_neu => 'New in the front row';
+
+  @override
+  String get probe_teilen => 'Share';
+
+  @override
+  String probe_teilen_heute(String tag, String muster, int n, int m) {
+    return 'Dress rehearsal, $tag: $muster\n$n of $m mice clapped. How about you?';
+  }
+
+  @override
+  String probe_teilen_frei(int n, int m) {
+    return 'At my dress rehearsal $n of $m mice clapped. How about you?';
+  }
+
+  @override
+  String get probe_schein => 'Six short acts, with sixty mice looking on.';
+
+  @override
+  String get probe_kasse =>
+      'Six short acts all to yourself. The house is full of mice.';
+
+  @override
+  String get probe_hin => 'Rehearse alone';
+
+  @override
+  String probe_heute_war(int n, int m) {
+    return 'Today $n of $m mice clapped.';
+  }
+
+  @override
+  String get probe_nochmal => 'Once more';
+
+  @override
+  String probe_weiter(int n) {
+    return 'Continue with act $n';
+  }
+
+  @override
+  String probe_tag_vom(String tag) {
+    return 'Programme of $tag';
+  }
+
+  @override
+  String probe_getippt(int n) {
+    return 'You guessed $n.';
+  }
 }

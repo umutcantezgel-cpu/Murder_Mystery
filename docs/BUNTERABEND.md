@@ -61,6 +61,18 @@ Texte in `tool/bunterabend/leute.txt` (Ensemble) und `staffel.txt` (Abende, Aufb
 
 Gesprochen werden Vorspiel und Geständnis, sobald sie im Band `bunterabend` liegen. Die Rolle ist die Kennung aus `leute.txt`.
 
+## Die Generalprobe
+
+`/generalprobe` (zweiter Knopf am Plakat, Abendkasse, Kalender): die acht kurzen Nummern, die ohne andere Leute auskommen, für eine Person. Philomena sagt sie an wie immer, im Saal sitzen nur Mäuse. Code in `lib/generalprobe/`.
+
+- `probe.dart`: `Probenplan.fuerTag` lost aus dem Datum sechs Nummern aus, überall dieselben, am Wochenende schwerer. `Probe.bewerte` macht aus einer Antwort null bis hundert, daraus werden null bis zehn klatschende Mäuse. Eine neue kurze Nummer, die allein geht, gehört in `probenNummern` und braucht hier einen Maßstab.
+- Beide Seiten zeigen dasselbe Spielfeld: `spielfrage`, `spielfeld`, `abgabewort` und `loesung` in `lib/bunterabend/nummern/loesung.dart`.
+- `maeuse.dart` malt die Mäuse, `saal.dart` die Reihe nach jeder Nummer, den ganzen Saal am Schluss und den angeknabberten Ausschnitt aus dem Käseblatt.
+- Zwölf Stammgäste kommen nach und nach, sobald insgesamt genug Mäuse geklatscht haben (`tool/generalprobe/stammgaeste.txt`, wer woran zu erkennen ist: `Mausding`).
+- Die Kritik setzt sich aus Überschrift, Anfang, Lob für die beste, Tadel für die schwächste Nummer und Schluss zusammen (`tool/generalprobe/kaeseblatt.txt`). Danach `python3 tool/generalprobe/bauen.py`.
+- Im Spielstand (`Bunterabendstand`): ganze Proben, Mäuse, bester Beifall je Nummer, und was am jeweiligen Tag beim ersten Mal herauskam. Übungen zählen nur für den besten Beifall.
+- Ansehen: `flutter test --no-pub tool/bild/generalprobe_test.dart` (`GERAET=klein|pc SPRACHE=en`), `test/generalprobe` spielt das Programm eines Tages ganz durch.
+
 ## Inhalt schreiben
 
 | Datei in `tool/bunterabend/` | Inhalt |
@@ -69,6 +81,7 @@ Gesprochen werden Vorspiel und Geständnis, sobald sie im Band `bunterabend` lie
 | `ansagen.txt` | was Philomena vor jeder Nummer sagt, zur Eröffnung und vor der letzten |
 | `tafel.txt` | was sie zum Punktestand sagt (`fuehrt`, `knapp`, `wechsel`, `schluss`) |
 | `leute.txt`, `staffel.txt` | „Hinter dem Vorhang“ |
+| `tool/generalprobe/` | Käseblatt und Stammmäuse |
 
 ```bash
 python3 tool/bunterabend/bauen.py              # prüft die Texte und schreibt content/bunterabend/vorrat.json

@@ -52,6 +52,7 @@ const Map<String, Klangbild> spielKlang = {
   '/hotel/runde': _hotel,
   '/kabinett/runde': _wette,
   '/bunterabend': Klangbild(musik: 'spiel_bunt', pegel: 0.7, atmosphaere: null),
+  '/generalprobe': Klangbild(musik: 'spiel_bunt', pegel: 0.6, atmosphaere: null),
   bunteAnsage: Klangbild(musik: 'spiel_bunt_ansage', pegel: 0.7, atmosphaere: null),
   bunteKulisse: Klangbild(musik: 'spiel_bunt_hinten', pegel: 0.6, atmosphaere: null),
   '/auf-sendung': _sendung,

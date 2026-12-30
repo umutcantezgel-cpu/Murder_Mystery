@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/wartebild.dart';
+import '../app/router.dart';
 import '../bunterabend/ansagerin.dart';
 import '../bunterabend/vorhang/staffel.dart' show lookAusDemTheater;
 import '../detektei/filmplakat.dart' show Filmtitel;
@@ -300,13 +301,14 @@ class KasseSeiteState extends State<KasseSeite> {
 
 /// Was auf der Karte für [a] steht; [f] ist der Film dazu. [leute] gilt statt der Zahl im [wunsch].
 Kartendruck kartendruck(L l, Angebot a, Filmtitel f, Wunsch wunsch, {int? leute}) {
-  final name = a.turnier ? l.kab_turnier : a.spiel?.titel(l) ?? f.titel;
+  final name = a.turnier ? l.kab_turnier : a.weg == Routes.generalprobe ? l.probe_titel : a.spiel?.titel(l) ?? f.titel;
   return (
     film: a.film,
     titel: name,
     zeile: switch (a) {
       _ when a.turnier => l.kasse_turnier,
       _ when a.zusammen => l.kasse_zusammen,
+      Angebot(weg: Routes.generalprobe) => l.probe_kasse,
       Angebot(film: 'bunterabend', womit: Womit.einGeraet) => l.kasse_bunt_reihum,
       Angebot(:final spiel?) when name != f.titel => spiel.unter(l),
       _ => f.zeile,

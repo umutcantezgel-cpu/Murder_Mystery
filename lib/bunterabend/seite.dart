@@ -14,7 +14,6 @@ import '../alibi/teile.dart' show Tischseite;
 import '../alibi/weiterreichen.dart';
 import '../alibi/zeichen.dart' show stiftfarben;
 import '../app/router.dart';
-import '../app/theme.dart' show hexColor;
 import '../app/wartebild.dart';
 import '../augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch;
 import '../augenzeuge/gemeinsam/tisch.dart' show Zeugentisch;
@@ -40,19 +39,12 @@ import '../hotel/gemeinsam/seite.dart' show HotelrundeTisch;
 import '../hotel/stand.dart' show Hotelstand;
 import '../unruh/runde.dart' show UnruhrundeTisch;
 import 'ansagerin.dart';
-import 'applaus.dart';
 import 'buehne.dart';
 import 'nummer.dart';
-import 'nummern/applaus.dart';
 import 'nummern/butler.dart';
-import 'nummern/fehlt.dart';
-import 'nummern/monokel.dart';
-import 'nummern/teilen.dart';
 import 'nummern/ergebnis.dart';
-import 'nummern/glas.dart';
-import 'nummern/tat.dart';
+import 'nummern/loesung.dart';
 import 'nummern/vonuns.dart';
-import 'nummern/zwoelf.dart';
 import 'programm.dart';
 import 'reihum.dart';
 import 'tisch.dart';
@@ -60,7 +52,6 @@ import 'vorhang/notizbuch.dart';
 import 'vorhang/staffel.dart';
 import 'vorhang/teile.dart';
 import 'vorhang/theaterhaus.dart';
-import 'torte.dart';
 import 'vorrat.dart';
 import 'zwischen.dart';
 
@@ -699,17 +690,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
 
   Widget _zwischen(BuildContext context) {
     final l = L.of(context), t = tisch, meins = t.antworten[meineId] ?? _antwort, fertig = meins != null || _ich == null, key = ValueKey('bunt-${t.art.name}-${t.nr}-$meineId'), saat = _saatFuerMich;
-    final (titel, text) = switch (t.art) {
-      Nummernart.vonuns => (l.bunt_vonuns, l.bunt_vonuns_text),
-      Nummernart.glas => _glasWeg ? (l.bunt_glas, l.bunt_glas_frage(glasinhalt(l, Glas(t.saat).inhalt))) : (l.bunt_glas_schau, l.bunt_glas_schau_text),
-      Nummernart.zwoelf => (l.bunt_zwoelf, l.bunt_zwoelf_text),
-      Nummernart.butler => (l.but_titel, l.bunt_butler_bereit),
-      Nummernart.teilen => (l.bunt_teilen, l.bunt_teilen_text),
-      Nummernart.fehlt => (l.bunt_fehlt, l.bunt_fehlt_text),
-      Nummernart.monokel => (l.bunt_monokel, l.bunt_monokel_text),
-      Nummernart.applaus => (l.bunt_applaus, l.bunt_applaus_text),
-      _ => (l.bunt_tat, l.bunt_tat_text),
-    };
+    final (titel, text) = t.art == Nummernart.vonuns ? (l.bunt_vonuns, l.bunt_vonuns_text) : spielfrage(l, t.art, saat: saat, glasWeg: _glasWeg);
     return _seite(
       context,
       titel: fertig ? l.bunt_abgegeben : titel,
@@ -718,14 +699,8 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
       rollt: t.art == Nummernart.vonuns,
       child: switch (t.art) {
         Nummernart.vonuns => VonunsWahl(key: key, frage: _v!.fragen[t.frage], leute: [for (final p in t.leute) _platz(p)], gewaehlt: meins, onWahl: fertig ? null : _gib),
-        Nummernart.glas => Glasfrage(key: key, glas: Glas(t.saat), fertig: fertig, onWeg: () => setState(() => _glasWeg = true), onAntwort: _gib),
-        Nummernart.zwoelf => Zwoelfuhr(key: key, umlauf: Umlauf(saat), fertig: fertig, onAntwort: _gib),
         Nummernart.butler => _gedient(context, meins),
-        Nummernart.teilen => Tortenschnitt(key: key, torte: Torte(saat), fertig: fertig, onAntwort: _gib),
-        Nummernart.fehlt => Requisitenspiel(key: key, tisch: Requisitentisch(saat, stufe: t.stufe), fertig: fertig, onAntwort: _gib),
-        Nummernart.monokel => Monokelspiel(key: key, saat: saat, fertig: fertig, onAntwort: _gib),
-        Nummernart.applaus => Applausspiel(key: key, takt: Klatschtakt(saat, stufe: t.stufe), fertig: fertig, onAntwort: _gib, haut: hexColor(lookVon(meineId).skin), aermel: hexColor(lookVon(meineId).coat)),
-        _ => Tatorthaus(key: key, tatort: Tatort(saat), fertig: fertig, onAntwort: _gib),
+        _ => spielfeld(t.art, key: key, saat: saat, stufe: t.stufe, look: lookVon(meineId), fertig: fertig, onAntwort: _gib, onWeg: () => setState(() => _glasWeg = true)),
       },
     );
   }
@@ -772,40 +747,16 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
       );
     }
     final reihe = [for (final p in t.leute) if (t.antworten.containsKey(p.id)) p]..sort((a, b) => t.abstand(t.antworten[a.id]!) - t.abstand(t.antworten[b.id]!));
-    final beste = reihe.isEmpty ? 0 : t.abstand(t.antworten[reihe.first.id]!), glas = Glas(t.saat);
-    final (titel, text, bild, String Function(int) wert) = switch (t.art) {
-      Nummernart.glas => (l.bunt_glas_loesung(glas.zahl, glasinhalt(l, glas.inhalt)), l.bunt_glas_loesung_text, SizedBox(height: breit ? 330 : 230, width: breit ? 290 : 200, child: Glasbild(glas, schild: '${glas.zahl}')), (int x) => '$x'),
-      Nummernart.zwoelf => (
-        l.bunt_zwoelf_loesung,
-        l.bunt_naechste_text,
-        SizedBox(height: breit ? 300 : 220, child: Zeigerblatt(umlauf: Umlauf(t.saat), zeiger: [for (final p in reihe.reversed) (stiftVon(p.id), t.antworten[p.id]!)])),
-        (int x) => abweichung(l, x),
-      ),
-      Nummernart.butler => (l.bunt_butler_loesung, l.bunt_butler_loesung_text, SizedBox(width: breit ? 480 : 330, child: Butlerbild(malt: maleEmpfang, beschreibung: l.but_titel)), (int x) => sturmwort(l, x)),
-      Nummernart.teilen => (
-        l.bunt_teilen_loesung,
-        l.bunt_teilen_loesung_text,
-        t.einGeraet
-            // Jede Person hatte ihre eigene Torte.
-            ? Wrap(spacing: 10, runSpacing: 10, alignment: WrapAlignment.center, children: [for (final p in reihe) SizedBox.square(dimension: breit ? 170 : 104, child: Schnittbild(torte: Torte(_saatVon(t.platz(p.id)!)), schnitte: [(stiftVon(p.id), t.antworten[p.id]!)]))])
-            : SizedBox(height: breit ? 330 : 240, child: Schnittbild(torte: Torte(t.saat), schnitte: [for (final p in reihe.reversed) (stiftVon(p.id), t.antworten[p.id]!)])),
-        (int x) => teilung(l, x),
-      ),
-      Nummernart.fehlt => (l.bunt_fehlt_loesung, l.bunt_naechste_text, Fehltbild(tisch: t.einGeraet ? null : Requisitentisch(t.saat, stufe: t.stufe), breite: breit ? 460 : 320), (int x) => l.bunt_sekunden(sekundenwort(l, x))),
-      Nummernart.monokel => (
-        l.bunt_monokel_loesung,
-        l.bunt_monokel_loesung_text,
-        Wrap(spacing: 12, runSpacing: 12, alignment: WrapAlignment.center, children: [for (final p in reihe) Monokelkopf(look: lookVon(p.id), antwort: t.antworten[p.id]!, groesse: breit ? 190 : (reihe.length > 4 ? 100 : 138), farbe: stiftVon(p.id))]),
-        (int x) => rundwort(l, x),
-      ),
-      Nummernart.applaus => (
-        l.bunt_applaus_loesung,
-        l.bunt_naechste_text,
-        SizedBox(width: breit ? 420 : 300, height: breit ? 270 : 200, child: Stack(children: [Positioned.fill(child: Buehne(hoehe: breit ? 270 : 200, leer: true)), const Positioned.fill(bottom: 24, child: Klatschbild())])),
-        (int x) => taktwort(l, x),
-      ),
-      _ => (l.bunt_tat_loesung, l.bunt_naechste_text, Tatortbild(breite: breit ? 290 : 200), (int x) => l.bunt_sekunden(sekundenwort(l, x))),
-    };
+    final beste = reihe.isEmpty ? 0 : t.abstand(t.antworten[reihe.first.id]!);
+    final (:titel, :text, :bild) = loesung(
+      l,
+      t.art,
+      [for (final p in reihe) (look: lookVon(p.id), farbe: stiftVon(p.id), saat: _saatVon(t.platz(p.id)!), antwort: t.antworten[p.id]!)],
+      saat: t.saat,
+      stufe: t.stufe,
+      einGeraet: t.einGeraet,
+      breit: breit,
+    );
     return _seite(
       context,
       key: key,
@@ -816,7 +767,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
         children: [
           Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: Center(child: bild)),
           const SizedBox(height: MMass.s8),
-          Ergebniszeilen([for (final p in reihe) (platz: _platz(p), farbe: stiftVon(p.id), wert: wert(t.antworten[p.id]!), dazu: p.dazu ?? 0, vorn: t.abstand(t.antworten[p.id]!) == beste)]),
+          Ergebniszeilen([for (final p in reihe) (platz: _platz(p), farbe: stiftVon(p.id), wert: abgabewort(l, t.art, t.antworten[p.id]!), dazu: p.dazu ?? 0, vorn: t.abstand(t.antworten[p.id]!) == beste)]),
           const SizedBox(height: MMass.s16),
         ],
       ),

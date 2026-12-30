@@ -43213,6 +43213,252 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Wer hat den Takt?'**
   String get bunt_applaus_loesung;
+
+  /// No description provided for @probe_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Generalprobe'**
+  String get probe_titel;
+
+  /// No description provided for @probe_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Sechs kurze Nummern, und kein Mensch im Saal. Nur die Mäuse schauen zu, und die klatschen nie aus Höflichkeit.'**
+  String get probe_unter;
+
+  /// No description provided for @probe_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur wir beide, sechs Nummern und ein leerer Saal. Fast leer. Im Parkett raschelt es.'**
+  String get probe_gruss;
+
+  /// No description provided for @probe_wieder.
+  ///
+  /// In de, this message translates to:
+  /// **'Da bist du ja! Die Mäuse sitzen schon, ich habe Krümel gestreut.'**
+  String get probe_wieder;
+
+  /// No description provided for @probe_schon.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Programm von heute hatten wir schon. Mir fällt aber immer noch etwas ein.'**
+  String get probe_schon;
+
+  /// No description provided for @probe_ende_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau dafür ist eine Generalprobe da. Morgen weiß das niemand mehr.'**
+  String get probe_ende_0;
+
+  /// No description provided for @probe_ende_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein paar sind wach geblieben. Das schafft nicht jeder Tenor.'**
+  String get probe_ende_1;
+
+  /// No description provided for @probe_ende_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Das war ordentlich. Die dritte Reihe hat sogar aufgehört zu kauen.'**
+  String get probe_ende_2;
+
+  /// No description provided for @probe_ende_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Hörst du das? So klingt es, wenn sich sehr viele kleine Pfoten Mühe geben.'**
+  String get probe_ende_3;
+
+  /// No description provided for @probe_ende_4.
+  ///
+  /// In de, this message translates to:
+  /// **'Sie stehen auf den Sitzen! Verbeug dich tief, sonst sehen sie dein Gesicht nicht.'**
+  String get probe_ende_4;
+
+  /// No description provided for @probe_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Programm von heute'**
+  String get probe_heute;
+
+  /// No description provided for @probe_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Probe beginnen'**
+  String get probe_los;
+
+  /// No description provided for @probe_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Freie Probe'**
+  String get probe_frei;
+
+  /// No description provided for @probe_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorhang auf'**
+  String get probe_auf;
+
+  /// No description provided for @probe_einzeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Nummer üben'**
+  String get probe_einzeln;
+
+  /// No description provided for @probe_einzeln_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zählt nicht mit, aber der beste Beifall bleibt stehen.'**
+  String get probe_einzeln_text;
+
+  /// No description provided for @probe_nie.
+  ///
+  /// In de, this message translates to:
+  /// **'noch nie'**
+  String get probe_nie;
+
+  /// No description provided for @probe_von_zehn.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 10'**
+  String probe_von_zehn(int n);
+
+  /// No description provided for @probe_stamm.
+  ///
+  /// In de, this message translates to:
+  /// **'Stammgäste'**
+  String get probe_stamm;
+
+  /// No description provided for @probe_stamm_bis.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Nur noch eine Maus muss klatschen, dann kommt jemand Neues.} other{Noch {n} Mäuse müssen klatschen, dann kommt jemand Neues.}}'**
+  String probe_stamm_bis(int n);
+
+  /// No description provided for @probe_stamm_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle sind da. Die erste Reihe war noch nie so gut besetzt.'**
+  String get probe_stamm_alle;
+
+  /// No description provided for @probe_stamm_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hier wohl sitzt?'**
+  String get probe_stamm_wer;
+
+  /// No description provided for @probe_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Nummer {n} von {m}'**
+  String probe_nr(int n, int m);
+
+  /// No description provided for @probe_uebung.
+  ///
+  /// In de, this message translates to:
+  /// **'Übung'**
+  String get probe_uebung;
+
+  /// No description provided for @probe_klatschen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Niemand klatscht. Jemand hustet.} =1{Eine einzige Maus klatscht. Aber wie!} other{{n} von 10 Mäusen klatschen.}}'**
+  String probe_klatschen(int n);
+
+  /// No description provided for @probe_klatschen_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zehn Mäuse klatschen!'**
+  String get probe_klatschen_alle;
+
+  /// No description provided for @probe_schluss.
+  ///
+  /// In de, this message translates to:
+  /// **'Schlussapplaus'**
+  String get probe_schluss;
+
+  /// No description provided for @probe_ergebnis.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m} Mäusen'**
+  String probe_ergebnis(int n, int m);
+
+  /// No description provided for @probe_zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Programm'**
+  String get probe_zettel;
+
+  /// No description provided for @probe_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu in der ersten Reihe'**
+  String get probe_neu;
+
+  /// No description provided for @probe_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitersagen'**
+  String get probe_teilen;
+
+  /// No description provided for @probe_teilen_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Generalprobe am {tag}: {muster}\n{n} von {m} Mäusen haben geklatscht. Und bei dir?'**
+  String probe_teilen_heute(String tag, String muster, int n, int m);
+
+  /// No description provided for @probe_teilen_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Bei meiner Generalprobe haben {n} von {m} Mäusen geklatscht. Und bei dir?'**
+  String probe_teilen_frei(int n, int m);
+
+  /// No description provided for @probe_schein.
+  ///
+  /// In de, this message translates to:
+  /// **'Sechs kurze Nummern, und sechzig Mäuse schauen zu.'**
+  String get probe_schein;
+
+  /// No description provided for @probe_kasse.
+  ///
+  /// In de, this message translates to:
+  /// **'Sechs kurze Nummern für dich allein. Im Saal sitzen nur Mäuse.'**
+  String get probe_kasse;
+
+  /// No description provided for @probe_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein proben'**
+  String get probe_hin;
+
+  /// No description provided for @probe_heute_war.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute haben {n} von {m} Mäusen geklatscht.'**
+  String probe_heute_war(int n, int m);
+
+  /// No description provided for @probe_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get probe_nochmal;
+
+  /// No description provided for @probe_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter mit Nummer {n}'**
+  String probe_weiter(int n);
+
+  /// No description provided for @probe_tag_vom.
+  ///
+  /// In de, this message translates to:
+  /// **'Programm vom {tag}'**
+  String probe_tag_vom(String tag);
+
+  /// No description provided for @probe_getippt.
+  ///
+  /// In de, this message translates to:
+  /// **'Getippt hast du {n}.'**
+  String probe_getippt(int n);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

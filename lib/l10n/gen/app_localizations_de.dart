@@ -26979,4 +26979,175 @@ class LDe extends L {
 
   @override
   String get bunt_applaus_loesung => 'Wer hat den Takt?';
+
+  @override
+  String get probe_titel => 'Die Generalprobe';
+
+  @override
+  String get probe_unter =>
+      'Sechs kurze Nummern, und kein Mensch im Saal. Nur die Mäuse schauen zu, und die klatschen nie aus Höflichkeit.';
+
+  @override
+  String get probe_gruss =>
+      'Nur wir beide, sechs Nummern und ein leerer Saal. Fast leer. Im Parkett raschelt es.';
+
+  @override
+  String get probe_wieder =>
+      'Da bist du ja! Die Mäuse sitzen schon, ich habe Krümel gestreut.';
+
+  @override
+  String get probe_schon =>
+      'Das Programm von heute hatten wir schon. Mir fällt aber immer noch etwas ein.';
+
+  @override
+  String get probe_ende_0 =>
+      'Genau dafür ist eine Generalprobe da. Morgen weiß das niemand mehr.';
+
+  @override
+  String get probe_ende_1 =>
+      'Ein paar sind wach geblieben. Das schafft nicht jeder Tenor.';
+
+  @override
+  String get probe_ende_2 =>
+      'Das war ordentlich. Die dritte Reihe hat sogar aufgehört zu kauen.';
+
+  @override
+  String get probe_ende_3 =>
+      'Hörst du das? So klingt es, wenn sich sehr viele kleine Pfoten Mühe geben.';
+
+  @override
+  String get probe_ende_4 =>
+      'Sie stehen auf den Sitzen! Verbeug dich tief, sonst sehen sie dein Gesicht nicht.';
+
+  @override
+  String get probe_heute => 'Programm von heute';
+
+  @override
+  String get probe_los => 'Probe beginnen';
+
+  @override
+  String get probe_frei => 'Freie Probe';
+
+  @override
+  String get probe_auf => 'Vorhang auf';
+
+  @override
+  String get probe_einzeln => 'Eine Nummer üben';
+
+  @override
+  String get probe_einzeln_text =>
+      'Zählt nicht mit, aber der beste Beifall bleibt stehen.';
+
+  @override
+  String get probe_nie => 'noch nie';
+
+  @override
+  String probe_von_zehn(int n) {
+    return '$n von 10';
+  }
+
+  @override
+  String get probe_stamm => 'Stammgäste';
+
+  @override
+  String probe_stamm_bis(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Mäuse müssen klatschen, dann kommt jemand Neues.',
+      one: 'Nur noch eine Maus muss klatschen, dann kommt jemand Neues.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get probe_stamm_alle =>
+      'Alle sind da. Die erste Reihe war noch nie so gut besetzt.';
+
+  @override
+  String get probe_stamm_wer => 'Wer hier wohl sitzt?';
+
+  @override
+  String probe_nr(int n, int m) {
+    return 'Nummer $n von $m';
+  }
+
+  @override
+  String get probe_uebung => 'Übung';
+
+  @override
+  String probe_klatschen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n von 10 Mäusen klatschen.',
+      one: 'Eine einzige Maus klatscht. Aber wie!',
+      zero: 'Niemand klatscht. Jemand hustet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get probe_klatschen_alle => 'Alle zehn Mäuse klatschen!';
+
+  @override
+  String get probe_schluss => 'Schlussapplaus';
+
+  @override
+  String probe_ergebnis(int n, int m) {
+    return '$n von $m Mäusen';
+  }
+
+  @override
+  String get probe_zettel => 'Zum Programm';
+
+  @override
+  String get probe_neu => 'Neu in der ersten Reihe';
+
+  @override
+  String get probe_teilen => 'Weitersagen';
+
+  @override
+  String probe_teilen_heute(String tag, String muster, int n, int m) {
+    return 'Generalprobe am $tag: $muster\n$n von $m Mäusen haben geklatscht. Und bei dir?';
+  }
+
+  @override
+  String probe_teilen_frei(int n, int m) {
+    return 'Bei meiner Generalprobe haben $n von $m Mäusen geklatscht. Und bei dir?';
+  }
+
+  @override
+  String get probe_schein =>
+      'Sechs kurze Nummern, und sechzig Mäuse schauen zu.';
+
+  @override
+  String get probe_kasse =>
+      'Sechs kurze Nummern für dich allein. Im Saal sitzen nur Mäuse.';
+
+  @override
+  String get probe_hin => 'Allein proben';
+
+  @override
+  String probe_heute_war(int n, int m) {
+    return 'Heute haben $n von $m Mäusen geklatscht.';
+  }
+
+  @override
+  String get probe_nochmal => 'Noch einmal';
+
+  @override
+  String probe_weiter(int n) {
+    return 'Weiter mit Nummer $n';
+  }
+
+  @override
+  String probe_tag_vom(String tag) {
+    return 'Programm vom $tag';
+  }
+
+  @override
+  String probe_getippt(int n) {
+    return 'Getippt hast du $n.';
+  }
 }

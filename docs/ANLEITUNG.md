@@ -369,6 +369,12 @@ Gerät: Es wandert reihum, und oben steht, wer dran ist. Dazwischen kommen kurze
 
 Die letzte Nummer zählt doppelt. Wer später kommt, macht bei der nächsten Nummer mit.
 
+**Die Generalprobe:** Die kurzen Nummern gibt es auch für dich allein. Jeden Tag stehen sechs davon auf dem Zettel, für alle
+dieselben. Im Saal sitzen nur Mäuse: Zu jeder Nummer sind es zehn, und je besser du warst, desto mehr davon klatschen. Am
+Ende schreibt das Käseblatt eine Kritik. Zwölf Stammgäste kommen mit der Zeit dazu, von Tante Brösel bis zu jemandem mit
+angeklebten Ohren. Daneben gibt es freie Proben und jede Nummer einzeln zum Üben. Zu finden am Plakat vom bunten Abend unter
+**Allein proben**.
+
 Mit **Hinter dem Vorhang** wird daraus eine Geschichte in zwölf Abenden: Im Theater Nadelöhr verschwindet jedes Mal etwas,
 und eine Person aus dem Haus war es. Wer eine Nummer gewinnt, sieht sich hinter der Bühne um und zeigt den Fund allen oder
 behält ihn für sich. Zum Schluss sagt jeder, wen er verdächtigt.
