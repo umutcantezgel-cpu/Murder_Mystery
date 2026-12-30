@@ -201,7 +201,7 @@ class _ZurufState extends HandgriffZustand<ZurufSzene> {
         case Zurufereignis.ausgeatmet:
           melde(l.handgriff_zuruf_luft);
         case Zurufereignis.ruf:
-          klang.spiele('szene_brueckenruf', laut: spiel.leise ? 0.2 : 0.6);
+          klang.einmal('szene_brueckenruf', laut: spiel.leise ? 0.2 : 0.6);
           Haptics.heavy();
           setState(() => meldung = null);
         case Zurufereignis.platsch:
@@ -211,10 +211,10 @@ class _ZurufState extends HandgriffZustand<ZurufSzene> {
         case Zurufereignis.leise:
           melde(l.handgriff_zuruf_leise);
         case Zurufereignis.falsch:
-          klang.spiele('szene_brueckenruf', laut: 0.16, tonhoehe: 0.8, spuerbar: false);
+          klang.einmal('szene_brueckenruf', laut: 0.16, tonhoehe: 0.8);
           melde(spiel.ruf.worte[i].echo, wer: _drueben);
         case Zurufereignis.verstanden:
-          klang.spiele('szene_brueckenruf', laut: 0.2, tonhoehe: 0.8, spuerbar: false);
+          klang.einmal('szene_brueckenruf', laut: 0.2, tonhoehe: 0.8);
           zeigeEffekt(ohr - Offset(0, 9 * m), funkeln: true);
           melde(spiel.ruf.antwort, wer: _drueben);
           Haptics.medium();

@@ -1461,7 +1461,7 @@ Die Herzogin von Parma. Jemand hat ihr einen Fächer an den Schirm gesteckt.
 
 // ---------------------------------------------------------------- Um acht wird gegessen
 
-@ereignis e_essen wenn=raetsel:r_maske,raetsel:r_tanz,raetsel:r_gebaeck,raetsel:r_saetze,raetsel:r_knoten,ereignis:e_lampe zeit=nacht zu=an_der_langen_tafel
+@ereignis e_essen wenn=raetsel:r_maske,raetsel:r_tanz,raetsel:r_gebaeck,raetsel:r_saetze,raetsel:r_knoten,ereignis:e_lampe zeit=nacht zu=an_der_langen_tafel ab=2
 # Um acht wird gegessen
 = Dinner is at eight
 Eusebio schlägt gegen einen Topfdeckel. Es klingt sehr feierlich. Alle kommen gelaufen, denn um Mitternacht beginnt die Fastenzeit, und bis dahin ist nicht mehr viel Zeit.
@@ -1716,7 +1716,7 @@ Aurora und der Graf reden miteinander wie zwei, die sich sehr lange kennen. Er w
 
 // ---------------------------------------------------------------- Der goldene Sessel
 
-@ereignis e_platz wenn=raetsel:l_musik zu=20.5/4.5
+@ereignis e_platz wenn=raetsel:l_musik zu=20.5/4.5 ab=3
 # Bitte hier entlang
 = This way, please
 Du bist noch keine drei Schritte weit, da hakt sich jemand bei dir unter. Er reicht dir ungefähr bis zur Schulter und riecht nach Zucker.
@@ -1911,7 +1911,7 @@ Es klappert nicht. Es wippt. So, als stünde etwas darin auf den Zehenspitzen.
 
 // ---------------------------------------------------------------- Der Sonnentanz
 
-@ereignis e_masken wenn=stelle:umhaenge zu=20.5/4.5
+@ereignis e_masken wenn=stelle:umhaenge zu=20.5/4.5 ab=3
 # Weiße Gesichter
 = White faces
 Fünf vor halb zehn. Alle setzen dieselbe weiße Maske auf und ziehen denselben schwarzen Umhang an. Auf einmal kennst du niemanden mehr.
@@ -2063,7 +2063,7 @@ eusebio: Ich hole ihn. Er hat sich gewiss beim Mantel bedankt, und der Mantel ha
 = I shall fetch him. No doubt he thanked the cloak, and the cloak answered.
 +personen eusebio=5.5/10.5
 
-@ereignis e_fund wenn=ereignis:e_suche zu=5.5/7.5
+@ereignis e_fund wenn=ereignis:e_suche zu=5.5/7.5 ab=2
 # Kein Klopfen
 = No knocking
 Man hört Eusebios Stab den Spiegelgang entlanggehen. Klopf. Klopf. Klopf. Dann eine Tür. Dann nichts.

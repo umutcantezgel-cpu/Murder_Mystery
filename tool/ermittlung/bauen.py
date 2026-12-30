@@ -2518,6 +2518,9 @@ def main():
                 return folge.index(name), i
         raise Fehler(f'{i}: Die Akte fehlt in reihenfolge.json')
     kapitel = sorted(da, key=rang)
+    # Eine Geschichte, die noch wächst: gebaut und geprüft, aber im Spiel unsichtbar, bis sie hier verschwindet.
+    wartet = set(json.loads((QUELLEN / 'wartet.json').read_text(encoding='utf-8')))
+    fertig = [k for k in kapitel if k.rsplit('_', 1)[0] not in wartet]
     bleibende, tafeln, uebersicht, schlecht = {}, {}, {}, 0
     gebaut = {}
     summe = 0
@@ -2577,11 +2580,11 @@ def main():
     # Spielwelt und gehören nicht hinein.
     raetsel = {
         k: [[r['id'], r['szene']['handgriff'] if r['art'] == 'handgriff' else r['art'], r['titel'], tafeln[k.rsplit('_', 1)[0]].get(r['titel'], r['titel'])] for r in gebaut[k].get('raetsel', []) if r['art'] != 'schleichen']
-        for k in kapitel
+        for k in fertig
     }
     schreibe(ZIEL / 'raetsel.json', '{\n' + ',\n'.join(f' {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in raetsel.items()) + '\n}\n')
-    schreibe(ZIEL / 'index.json', json.dumps({'kapitel': kapitel, 'uebersicht': uebersicht, 'bleibende': bleibende, 'folgen': folgen(gebaut), 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n')
-    print(f'{len(kapitel)} Kapitel, etwa {summe / 60:.1f} Stunden')
+    schreibe(ZIEL / 'index.json', json.dumps({'kapitel': fertig, 'uebersicht': {k: uebersicht[k] for k in fertig}, 'bleibende': {f: k for f, k in bleibende.items() if k in fertig}, 'folgen': folgen({k: gebaut[k] for k in fertig}), **({'wartet': {f: k for f, k in bleibende.items() if k not in fertig}} if len(fertig) < len(kapitel) else {}), 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n')
+    print(f'{len(kapitel)} Kapitel, etwa {summe / 60:.1f} Stunden' + (f', davon {len(kapitel) - len(fertig)} noch unsichtbar (wartet.json)' if len(fertig) < len(kapitel) else ''))
     for z in ABWEICHEND:
         print(f'{z} passt nicht zum Drehbuch: dort ändern, dann python3 tool/ermittlung/bauen.py')
     sys.exit(1 if ABWEICHEND or schlecht and not PRUEFEN else 0)

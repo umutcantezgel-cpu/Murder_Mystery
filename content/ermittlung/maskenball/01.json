@@ -3474,6 +3474,7 @@
    "titel": "Um acht wird gegessen",
    "zeit": "nacht",
    "zu": "an_der_langen_tafel",
+   "ab": 1,
    "personen": {
     "leone": [
      13.5,
@@ -3579,6 +3580,7 @@
     20.5,
     4.5
    ],
+   "ab": 2,
    "personen": {
     "leone": [
      21.5,
@@ -3699,6 +3701,7 @@
     20.5,
     4.5
    ],
+   "ab": 2,
    "personen": {
     "tazio": "im_speisesaal",
     "bettina": [
@@ -3824,6 +3827,7 @@
     5.5,
     7.5
    ],
+   "ab": 1,
    "personen": {
     "eusebio": [
      5.5,

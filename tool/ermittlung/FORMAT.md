@@ -2,6 +2,8 @@
 
 Ein Kapitel ist eine Textdatei `tool/ermittlung/<akte>/<nr>.txt`, zum Beispiel `ravensmoor/01.txt`. Kennung im Spiel: `ravensmoor_01`. `python3 tool/ermittlung/bauen.py [kennung]` macht daraus `content/ermittlung/<akte>/<nr>.json` und die englische Tafel und spielt das Kapitel in Gedanken durch: Es meldet Fakten, die niemand finden kann, Ziele ohne Weg, falsche Orte, fehlendes Englisch, Wörter und geschätzte Minuten. Nur bauen, was ohne Fehler durchläuft.
 
+Die Spielfolge steht in `reihenfolge.json`. Eine Geschichte, die noch wächst, steht dazu in `wartet.json`: Ihre Kapitel werden gebaut und geprüft, aber nirgends angeboten und nirgends mitgezählt, bis der Name dort wieder verschwindet.
+
 ## Grundregeln
 - Jede lesbare Zeile steht auf Deutsch, direkt darunter mit `= ` auf Englisch.
 - `//` ist ein Kommentar, leere Zeilen zählen nicht.

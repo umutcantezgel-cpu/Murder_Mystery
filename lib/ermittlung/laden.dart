@@ -14,7 +14,7 @@ typedef GeladenesKapitel = ({Kapitel kapitel, PartyDaten daten, Map<String, Fakt
 
 /// Die Kapitel des Spiels in Reihenfolge (`content/ermittlung/index.json`).
 class Ermittlungen {
-  Ermittlungen._(this.kapitel, this.bleibende, this.folgen, this._uebersicht);
+  Ermittlungen._(this.kapitel, this.bleibende, this.folgen, this._uebersicht, this._wartet);
 
   /// Kennungen (`ravensmoor_01`) in der Reihenfolge der Geschichte.
   final List<String> kapitel;
@@ -28,11 +28,17 @@ class Ermittlungen {
   /// Kapitel → Titel, Untertitel und Dauer.
   final Map<String, Object?> _uebersicht;
 
+  /// Fakt → Kapitel einer Geschichte, die noch wächst und deshalb nirgends angeboten wird (`tool/ermittlung/wartet.json`).
+  final Map<String, String> _wartet;
+
+  /// Kapitel, die noch niemand zu sehen bekommt. Nur Prüfungen lesen sie.
+  Set<String> get wartende => _wartet.values.toSet();
+
   static Future<Ermittlungen> verzeichnis([AssetBundle? bundle]) async {
     final j = jsonDecode(await (bundle ?? rootBundle).loadString('content/ermittlung/index.json')) as Map;
     return Ermittlungen._((j['kapitel'] as List).cast<String>(), (j['bleibende'] as Map).cast<String, String>(), {
       for (final e in (j['folgen'] as Map? ?? const {}).entries) e.key as String: (e.value as List).cast<String>(),
-    }, (j['uebersicht'] as Map).cast<String, Object?>());
+    }, (j['uebersicht'] as Map).cast<String, Object?>(), (j['wartet'] as Map? ?? const {}).cast<String, String>());
   }
 
   String? danach(String id) {
@@ -66,10 +72,10 @@ class Ermittlungen {
     final (daten, haende, frueher) = await (
       _ort(b, k.akte),
       Haendevorrat.zu(id, b),
-      Future.wait([for (final q in {for (final f in fakten) bleibende[f]!}) _lies(b, q).then((k) => MapEntry(q, k))]),
+      Future.wait([for (final q in {for (final f in fakten) (bleibende[f] ?? _wartet[f])!}) _lies(b, q).then((k) => MapEntry(q, k))]),
     ).wait;
     final quellen = Map.fromEntries(frueher);
-    final mit = {for (final f in fakten) f: quellen[bleibende[f]!]!.faktVon[f]!};
+    final mit = {for (final f in fakten) f: quellen[(bleibende[f] ?? _wartet[f])!]!.faktVon[f]!};
     return (kapitel: k, daten: daten, mitgebracht: mit, danach: switch (danach(id)) { null => null, final n => (id: n, titel: titel(n)) }, alle: kapitel, folgen: folgen, haende: haende);
   }
 
