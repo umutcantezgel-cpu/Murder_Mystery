@@ -223,6 +223,9 @@ import 'package:mordakte/handgriffe/kerzen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/nachstellen.dart';
 import 'package:mordakte/handgriffe/bild/dirigieren.dart';
 import 'package:mordakte/handgriffe/bild/herauslocken.dart';
+import 'package:mordakte/handgriffe/bild/sprechstunde.dart';
+import 'package:mordakte/handgriffe/sprechstunde.dart';
+import 'package:mordakte/handgriffe/sprechstunde_spiel.dart';
 import 'package:mordakte/handgriffe/herauslocken.dart';
 import 'package:mordakte/handgriffe/herauslocken_spiel.dart';
 import 'package:mordakte/handgriffe/dirigieren.dart';
@@ -2027,6 +2030,50 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'sprechstunde') {
+        final zustand = t.state(find.byType(Sprechstunde)) as dynamic, spiel = zustand.spiel as SprechSpiel, plan = zustand.plan as Sprechplan, u = zustand.einheit as double;
+        var n = 0;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 24);
+        await knips();
+        while (!spiel.fertig) {
+          final g = spiel.gast, da = spiel.sitzt;
+          if (g.tut == 'schlaefe') {
+            await _ruhe(t, 50);
+            await knips();
+          }
+          for (final b in g.befunde) {
+            await t.tapAt((zustand.stelle(b.ort) as Offset) * u);
+            await _ruhe(t, 45);
+            await knips();
+          }
+          if (spiel.erledigt == 0) {
+            // Einmal die falsche Karte, und von Hand gezogen.
+            final f = await t.startGesture(plan.karte.center * u);
+            await f.moveTo((plan.karte.center + const Offset(0, -3)) * u);
+            await f.moveTo((plan.bild.center + const Offset(2, 6)) * u);
+            await _ruhe(t, 4);
+            await knips();
+            await f.up();
+            await _ruhe(t, 6);
+            await knips();
+          }
+          for (var i = 0; i < 9 && spiel.karten[spiel.karte].wem != g.wer; i++) {
+            await t.tapAt(plan.vor.center * u);
+            await _ruhe(t, 4);
+          }
+          await t.tapAt(plan.heften.center * u);
+          await _ruhe(t, 12);
+          if (spiel.erledigt == 1) await knips();
+          for (var i = 0; i < 80 && !spiel.fertig && spiel.sitzt == da; i++) {
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 24);
+        }
+        await _ruhe(t, 40);
+        await knips();
         return;
       }
       if (s['handgriff'] == 'herauslocken') {

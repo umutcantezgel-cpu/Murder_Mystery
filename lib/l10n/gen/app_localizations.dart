@@ -47671,6 +47671,48 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Was da leuchtet, gehört zusammen.'**
   String get handgriff_herauslocken_tipp;
+
+  /// Auftrag: Patienten untersuchen und die Karteikarten verteilen
+  ///
+  /// In de, this message translates to:
+  /// **'Hör und schau genau hin. Jeder bekommt seine Karte.'**
+  String get handgriff_sprechstunde_auftrag;
+
+  /// Erste Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf einen Ring, oder zieh Hörrohr und Lupe dorthin.'**
+  String get handgriff_sprechstunde_anfang;
+
+  /// Knopf auf der Karteikarte: gehört zu dem, der gerade auf dem Stuhl sitzt (sehr kurz)
+  ///
+  /// In de, this message translates to:
+  /// **'Passt!'**
+  String get handgriff_sprechstunde_heften;
+
+  /// Die Karte gehört zu jemand anderem
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt nicht. Hör noch einmal hin.'**
+  String get handgriff_sprechstunde_falsch;
+
+  /// Wer auf dem Stuhl sitzt, hat seine Karte schon
+  ///
+  /// In de, this message translates to:
+  /// **'Hier hängt schon eine Karte. Bitte den Nächsten herein.'**
+  String get handgriff_sprechstunde_vergeben;
+
+  /// Das Werkzeug hilft bei diesem Patienten nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Damit gibt es hier nichts zu finden.'**
+  String get handgriff_sprechstunde_nichts;
+
+  /// Tipp: ein Kopf in der Reihe leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Wer da oben leuchtet, gehört zu dieser Karte.'**
+  String get handgriff_sprechstunde_tipp;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

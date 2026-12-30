@@ -19382,5 +19382,33 @@
   "handgriff_herauslocken_tipp": "Was da leuchtet, gehört zusammen.",
   "@handgriff_herauslocken_tipp": {
     "description": "Tipp: eine Tür und eine Karte leuchten"
+  },
+  "handgriff_sprechstunde_auftrag": "Hör und schau genau hin. Jeder bekommt seine Karte.",
+  "@handgriff_sprechstunde_auftrag": {
+    "description": "Auftrag: Patienten untersuchen und die Karteikarten verteilen"
+  },
+  "handgriff_sprechstunde_anfang": "Tipp auf einen Ring, oder zieh Hörrohr und Lupe dorthin.",
+  "@handgriff_sprechstunde_anfang": {
+    "description": "Erste Hilfe"
+  },
+  "handgriff_sprechstunde_heften": "Passt!",
+  "@handgriff_sprechstunde_heften": {
+    "description": "Knopf auf der Karteikarte: gehört zu dem, der gerade auf dem Stuhl sitzt (sehr kurz)"
+  },
+  "handgriff_sprechstunde_falsch": "Das passt nicht. Hör noch einmal hin.",
+  "@handgriff_sprechstunde_falsch": {
+    "description": "Die Karte gehört zu jemand anderem"
+  },
+  "handgriff_sprechstunde_vergeben": "Hier hängt schon eine Karte. Bitte den Nächsten herein.",
+  "@handgriff_sprechstunde_vergeben": {
+    "description": "Wer auf dem Stuhl sitzt, hat seine Karte schon"
+  },
+  "handgriff_sprechstunde_nichts": "Damit gibt es hier nichts zu finden.",
+  "@handgriff_sprechstunde_nichts": {
+    "description": "Das Werkzeug hilft bei diesem Patienten nicht"
+  },
+  "handgriff_sprechstunde_tipp": "Wer da oben leuchtet, gehört zu dieser Karte.",
+  "@handgriff_sprechstunde_tipp": {
+    "description": "Tipp: ein Kopf in der Reihe leuchtet"
   }
 }

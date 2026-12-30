@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "sprechstunde": {
+   "name": [
+    "Der Nächste, bitte",
+    "Next, please"
+   ],
+   "text": [
+    "Karteikarten ohne Namen und lauter Leute, denen angeblich nichts fehlt. Horch sie ab, schau genau hin und gib jedem die richtige Karte.",
+    "Cards without names and a room full of people who say there’s nothing wrong with them. Listen, look closely and give each of them the right card."
+   ],
+   "was": "lupe",
+   "farbe": "3F6B5E"
+  },
   "herauslocken": {
    "name": [
     "Horch an der Tür",
@@ -11932,6 +11944,532 @@
        "The yarn’s still hanging there just like that."
       ]
      ]
+    }
+   }
+  },
+  "sprechstunde": {
+   "leute": [
+    {
+     "name": "Alma",
+     "coat": "#7a3f4e",
+     "skin": "#f0cdb4",
+     "hair": "#c98a3c",
+     "hat": "none",
+     "build": "normal",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Bruno",
+     "coat": "#3e5f6b",
+     "skin": "#8a5a3c",
+     "hair": "#1d1512",
+     "hat": "none",
+     "build": "broad",
+     "outfit": "suit",
+     "gender": "m"
+    },
+    {
+     "name": "Coco",
+     "coat": "#d08a3a",
+     "skin": "#d9a47e",
+     "hair": "#2a1a14",
+     "hat": "beret",
+     "headColor": "#3e6f73",
+     "build": "slim",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Dietz",
+     "coat": "#5b5148",
+     "skin": "#f0c7a8",
+     "hair": "#9a9a9a",
+     "hat": "bowler",
+     "build": "small",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Schnurrbart"
+    },
+    {
+     "name": "Edda",
+     "coat": "#6b7f45",
+     "skin": "#efc9ab",
+     "hair": "#d9d3c8",
+     "hat": "bun",
+     "build": "small",
+     "outfit": "dress",
+     "gender": "w",
+     "feature": "Brille"
+    },
+    {
+     "name": "Falk",
+     "coat": "#2f4a6b",
+     "skin": "#e6bd9c",
+     "hair": "#b5522b",
+     "hat": "none",
+     "build": "tall",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Vollbart"
+    },
+    {
+     "name": "Greta",
+     "coat": "#8a4a8a",
+     "skin": "#c98f6b",
+     "hair": "#3b2a20",
+     "hat": "cloche",
+     "build": "normal",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Holm",
+     "coat": "#a0522d",
+     "skin": "#e3b493",
+     "hair": "#6b5442",
+     "hat": "cap",
+     "build": "broad",
+     "outfit": "suit",
+     "gender": "m"
+    },
+    {
+     "name": "Ida",
+     "coat": "#c25a6a",
+     "skin": "#5e3b26",
+     "hair": "#1b1212",
+     "hat": "bun",
+     "build": "slim",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Jupp",
+     "coat": "#4b5d52",
+     "skin": "#e8c9b0",
+     "hair": "#d9d3c8",
+     "hat": "fedora",
+     "build": "normal",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Brille"
+    },
+    {
+     "name": "Kira",
+     "coat": "#3a7a6a",
+     "skin": "#e0b89a",
+     "hair": "#7a2f22",
+     "hat": "none",
+     "build": "tall",
+     "outfit": "suit",
+     "gender": "w",
+     "feature": "Sommersprossen"
+    },
+    {
+     "name": "Ludo",
+     "coat": "#c9a23c",
+     "skin": "#d9aa83",
+     "hair": "#2b1d16",
+     "hat": "none",
+     "build": "slim",
+     "outfit": "suit",
+     "gender": "m"
+    }
+   ],
+   "titel": [
+    [
+     "Der Nächste, bitte",
+     "Next, please"
+    ],
+    [
+     "Wer hat hier was?",
+     "Who’s got what?"
+    ],
+    [
+     "Einmal tief einatmen",
+     "Take a deep breath"
+    ],
+    [
+     "Volles Wartezimmer",
+     "A full waiting room"
+    ],
+    [
+     "Karten ohne Namen",
+     "Cards without names"
+    ]
+   ],
+   "auftrag": [
+    "Untersuch alle und gib jedem die richtige Karte.",
+    "Examine everybody and hand out the right cards."
+   ],
+   "hilfen": [
+    [
+     "Hinhören ist umsonst. Eine falsche Karte nicht.",
+     "Listening is free. A wrong card isn’t."
+    ],
+    [
+     "Unter den Köpfen steht, was du schon weißt.",
+     "Below the heads you can see what you already know."
+    ],
+    [
+     "Manche verraten sich, noch bevor du das Hörrohr nimmst.",
+     "Some of them give themselves away before you pick up the stethoscope."
+    ]
+   ],
+   "ende": [
+    [
+     "Alle versorgt. Der Karteikasten geht zu, und draußen niest schon der Nächste.",
+     "Everybody’s been seen to. The card box closes, and outside the next one’s already sneezing."
+    ],
+    [
+     "Jeder hat seine Karte. Gesund ist davon noch keiner, aber alle fühlen sich verstanden.",
+     "Everybody’s got their card. That hasn’t cured anyone yet, but they all feel understood."
+    ],
+    [
+     "Feierabend. Das Hörrohr hängt am Haken und horcht noch ein bisschen.",
+     "Time to go home. The stethoscope’s on its hook, still listening a little."
+    ]
+   ],
+   "gruss": [
+    [
+     "Mir fehlt überhaupt nichts.",
+     "There’s nothing wrong with me at all."
+    ],
+    [
+     "Ich bin nur zur Begleitung hier.",
+     "I’m only here to keep somebody company."
+    ],
+    [
+     "Tut das weh? Ich frage nur für mich.",
+     "Will it hurt? I’m only asking for myself."
+    ],
+    [
+     "Ich halte schon mal die Luft an.",
+     "I’ll start holding my breath now."
+    ],
+    [
+     "Fragen Sie lieber nicht, wie das passiert ist.",
+     "Better not ask how it happened."
+    ],
+    [
+     "Bitte schnell, ich habe einen Kuchen im Ofen.",
+     "Make it quick, I’ve got a cake in the oven."
+    ],
+    [
+     "Meine Oma sagt, das geht von allein weg.",
+     "My gran says it’ll go away on its own."
+    ],
+    [
+     "Oh. Das Ding ist aber kalt.",
+     "Oh. That thing’s cold."
+    ]
+   ],
+   "faelle": {
+    "herz": {
+     "walzer": {
+      "text": [
+       "Eins, zwei, drei. Dieses Herz tanzt Walzer.",
+       "One, two, three. This heart’s dancing a waltz."
+      ],
+      "karte": [
+       "Das Herz schlägt im Dreivierteltakt.",
+       "Heart beats in waltz time."
+      ]
+     },
+     "stolpert": {
+      "text": [
+       "Bumm, bumm, Moment, bumm. Das Herz hat kurz überlegt.",
+       "Thump, thump, hang on, thump. This heart stopped to think."
+      ],
+      "karte": [
+       "Das Herz stolpert über die eigenen Füße.",
+       "Heart keeps tripping over its own feet."
+      ]
+     },
+     "galoppiert": {
+      "text": [
+       "Das Herz rennt, als ginge gleich die Bustür zu.",
+       "The heart’s racing as if the bus doors were closing."
+      ],
+      "karte": [
+       "Das Herz hat es immer eilig.",
+       "Heart’s always in a hurry."
+      ],
+      "tut": "zappelt"
+     },
+     "huepft": {
+      "text": [
+       "Das Herz hüpft. Da ist jemand verliebt.",
+       "The heart’s skipping. Somebody’s in love."
+      ],
+      "karte": [
+       "Frisch verliebt. Nicht heilbar.",
+       "Newly in love. No cure."
+      ],
+      "tut": "lacht"
+     },
+     "leise": {
+      "text": [
+       "Das Herz flüstert. Man muss ganz nah heran.",
+       "The heart’s whispering. You’ve got to get very close."
+      ],
+      "karte": [
+       "Das Herz flüstert nur.",
+       "Heart only whispers."
+      ]
+     },
+     "ok": {
+      "text": [
+       "Ein ganz normales Herz. Es macht seine Arbeit.",
+       "A perfectly normal heart. It’s doing its job."
+      ]
+     }
+    },
+    "lunge": {
+     "pfeift": {
+      "text": [
+       "Die Lunge pfeift zwei Töne. Sie passen nicht zusammen.",
+       "The lungs are whistling two notes. They don’t go together."
+      ],
+      "karte": [
+       "Pfeift beim Atmen, leider falsch.",
+       "Whistles when breathing. Sadly out of tune."
+      ],
+      "tut": "husten"
+     },
+     "regen": {
+      "text": [
+       "Da drin regnet es.",
+       "It’s raining in there."
+      ],
+      "karte": [
+       "Erkältet seit dem Picknick.",
+       "Had a cold ever since the picnic."
+      ],
+      "tut": "husten"
+     },
+     "frosch": {
+      "text": [
+       "Da quakt etwas. Es hat sich schon eingerichtet.",
+       "Something’s croaking. It’s already made itself at home."
+      ],
+      "karte": [
+       "Hat einen Frosch im Hals.",
+       "Has a frog in the throat."
+      ]
+     },
+     "ok": {
+      "text": [
+       "Luft hinein, Luft heraus. Tadellos.",
+       "Air in, air out. Flawless."
+      ]
+     }
+    },
+    "bauch": {
+     "knurrt": {
+      "text": [
+       "Der Magen knurrt. Es klingt nach einem vergessenen Frühstück.",
+       "The stomach’s growling. It sounds like a forgotten breakfast."
+      ],
+      "karte": [
+       "Frühstückt nie. Behauptet, das merkt keiner.",
+       "Never has breakfast. Claims nobody can tell."
+      ],
+      "tut": "bauch"
+     },
+     "wecker": {
+      "text": [
+       "Im Bauch tickt etwas. Es geht vier Minuten vor.",
+       "Something’s ticking in the belly. It’s four minutes fast."
+      ],
+      "karte": [
+       "Hat einen Wecker verschluckt.",
+       "Swallowed an alarm clock."
+      ]
+     },
+     "falter": {
+      "text": [
+       "Im Bauch flattert es. Das sind mindestens vier.",
+       "There’s a fluttering in the belly. At least four of them."
+      ],
+      "karte": [
+       "Schmetterlinge im Bauch.",
+       "Butterflies in the stomach."
+      ],
+      "tut": "lacht"
+     },
+     "rennen": {
+      "text": [
+       "Im Bauch laufen Pferde im Kreis.",
+       "There are horses running round and round in the belly."
+      ],
+      "karte": [
+       "Hat auf das falsche Pferd gesetzt.",
+       "Backed the wrong horse."
+      ]
+     },
+     "ok": {
+      "text": [
+       "Dieser Bauch schläft gerade.",
+       "This belly’s having a nap."
+      ]
+     }
+    },
+    "stirn": {
+     "gewitter": {
+      "text": [
+       "Hinter der Stirn blitzt es.",
+       "There’s lightning behind that forehead."
+      ],
+      "karte": [
+       "Spürt jedes Wetter zuerst im Kopf.",
+       "Feels all kinds of weather in the head first."
+      ],
+      "tut": "schlaefe"
+     },
+     "ok": {
+      "text": [
+       "Eine glatte Stirn. Dahinter ist Sonntag.",
+       "A smooth forehead. It’s Sunday in there."
+      ]
+     }
+    },
+    "augen": {
+     "muede": {
+      "text": [
+       "Schatten unter den Augen, drei Stück übereinander.",
+       "Shadows under the eyes, stacked three deep."
+      ],
+      "karte": [
+       "Liest jede Nacht nur noch ein Kapitel.",
+       "Reads just one more chapter every night."
+      ],
+      "tut": "gaehnt"
+     },
+     "traenen": {
+      "text": [
+       "Die Augen tränen. Es riecht nach Zwiebeln.",
+       "The eyes are watering. There’s a smell of onions."
+      ],
+      "karte": [
+       "Weint beim Kochen. Nur beim Kochen.",
+       "Cries when cooking. Only when cooking."
+      ]
+     },
+     "weit": {
+      "text": [
+       "Diese Augen haben seit Montag nicht geblinzelt.",
+       "These eyes haven’t blinked since Monday."
+      ],
+      "karte": [
+       "Trinkt neun Tassen Kaffee am Tag.",
+       "Drinks nine cups of coffee a day."
+      ],
+      "tut": "zappelt"
+     },
+     "ok": {
+      "text": [
+       "Zwei Augen. Beide sehen dich an.",
+       "Two eyes. Both of them are looking at you."
+      ]
+     }
+    },
+    "hand": {
+     "butter": {
+      "text": [
+       "Eine Blase am Daumen, mit Butter darauf.",
+       "A blister on the thumb, with butter on it."
+      ],
+      "karte": [
+       "Fasst zuerst an und fragt dann, ob es heiß ist.",
+       "Touches first and then asks if it’s hot."
+      ]
+     },
+     "tinte": {
+      "text": [
+       "Tinte am Daumen und an zwei Fingern.",
+       "Ink on the thumb and two of the fingers."
+      ],
+      "karte": [
+       "Schreibt heimlich Gedichte.",
+       "Secretly writes poems."
+      ]
+     },
+     "erde": {
+      "text": [
+       "Erde unter den Nägeln, ganz frische.",
+       "Soil under the nails, quite fresh."
+      ],
+      "karte": [
+       "Redet mit Radieschen.",
+       "Talks to radishes."
+      ]
+     },
+     "mehl": {
+      "text": [
+       "Mehl an allen Fingern.",
+       "Flour on every finger."
+      ],
+      "karte": [
+       "Backt gegen den Kummer. Es hilft.",
+       "Bakes to keep sorrow away. It works."
+      ]
+     },
+     "faden": {
+      "text": [
+       "Ein Faden um den Daumen, mit Schleife.",
+       "A thread round the thumb, tied in a bow."
+      ],
+      "karte": [
+       "Vergisst alles. Auch diesen Termin.",
+       "Forgets everything. This appointment too."
+      ]
+     },
+     "ok": {
+      "text": [
+       "Fünf Finger. Vollzählig.",
+       "Five fingers. All present."
+      ]
+     }
+    },
+    "ohr": {
+     "spitz": {
+      "text": [
+       "Ein spitzes Ohr. Es horcht gerade nach nebenan.",
+       "A pointed ear. It’s listening to next door."
+      ],
+      "karte": [
+       "Weiß alles über die Nachbarn.",
+       "Knows everything about the neighbours."
+      ]
+     },
+     "kerbe": {
+      "text": [
+       "Oben am Ohr fehlt ein kleines Stück.",
+       "There’s a little bit missing at the top of the ear."
+      ],
+      "karte": [
+       "Hat einen Papagei. Der wollte einmal kosten.",
+       "Has a parrot. It once wanted a taste."
+      ],
+      "tut": "neigt"
+     },
+     "perle": {
+      "text": [
+       "Am Ohr hängt eine Perle. Nur an diesem.",
+       "There’s a pearl on this ear. Only on this one."
+      ],
+      "karte": [
+       "Hat einen Ohrring verloren.",
+       "Has lost an earring."
+      ]
+     },
+     "rund": {
+      "text": [
+       "Ein rundes Ohr. Es hört zu.",
+       "A round ear. It’s listening."
+      ]
+     }
     }
    }
   },

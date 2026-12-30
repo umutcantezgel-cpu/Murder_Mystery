@@ -29605,4 +29605,31 @@ class LDe extends L {
 
   @override
   String get handgriff_herauslocken_tipp => 'Was da leuchtet, gehört zusammen.';
+
+  @override
+  String get handgriff_sprechstunde_auftrag =>
+      'Hör und schau genau hin. Jeder bekommt seine Karte.';
+
+  @override
+  String get handgriff_sprechstunde_anfang =>
+      'Tipp auf einen Ring, oder zieh Hörrohr und Lupe dorthin.';
+
+  @override
+  String get handgriff_sprechstunde_heften => 'Passt!';
+
+  @override
+  String get handgriff_sprechstunde_falsch =>
+      'Das passt nicht. Hör noch einmal hin.';
+
+  @override
+  String get handgriff_sprechstunde_vergeben =>
+      'Hier hängt schon eine Karte. Bitte den Nächsten herein.';
+
+  @override
+  String get handgriff_sprechstunde_nichts =>
+      'Damit gibt es hier nichts zu finden.';
+
+  @override
+  String get handgriff_sprechstunde_tipp =>
+      'Wer da oben leuchtet, gehört zu dieser Karte.';
 }

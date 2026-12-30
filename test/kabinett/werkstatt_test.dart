@@ -52,7 +52,9 @@ import 'package:mordakte/handgriffe/kerzen_spiel.dart';
 import 'package:mordakte/handgriffe/chorlieder.dart';
 import 'package:mordakte/handgriffe/bild/fensterbild.dart';
 import 'package:mordakte/handgriffe/dirigieren_spiel.dart';
+import 'package:mordakte/handgriffe/bild/befundbild.dart';
 import 'package:mordakte/handgriffe/herauslocken_spiel.dart';
+import 'package:mordakte/handgriffe/sprechstunde_spiel.dart';
 import 'package:mordakte/handgriffe/nachstellen_spiel.dart';
 import 'package:mordakte/handgriffe/zustellen_spiel.dart';
 import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
@@ -386,6 +388,26 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('sprechstunde')) {
+      final s = SprechSpiel(szene), grund = '$stufe $saat';
+      expect(s.gaeste.length, const [3, 4, 5, 4, 6][stufe - 1], reason: grund);
+      expect({for (final g in s.gaeste) g.name}, hasLength(s.gaeste.length), reason: grund);
+      // Niemand gleicht einem anderen, sonst passte eine Karte zweimal.
+      String fehlt(Sprechgast g) => ([for (final b in g.befunde) if (b.art != 'ok' && b.art != 'rund') '${b.ort.name}${b.art}']..sort()).join(' ');
+      expect({for (final g in s.gaeste) fehlt(g)}, hasLength(s.gaeste.length), reason: grund);
+      for (final g in s.gaeste) {
+        expect(g.befunde, hasLength(3), reason: grund);
+        expect({for (final b in g.befunde) b.ort}, hasLength(3), reason: grund);
+        expect(g.befunde.every((b) => befundarten[b.ort]!.contains(b.art) && b.text.isNotEmpty), isTrue, reason: grund);
+      }
+      for (var i = 0; i < 400 && !s.fertig; i++) {
+        s
+          ..setze(s.gaeste.indexWhere((g) => g.wer == s.karten[s.karte].wem), (_) {})
+          ..hefte((_) {})
+          ..schritt(0.5, (_) {});
+      }
+      expect((s.fertig, s.ergebnis.guete), (true, 3), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('herauslocken')) {
       final s = HerauslockSpiel(szene), grund = '$stufe $saat';

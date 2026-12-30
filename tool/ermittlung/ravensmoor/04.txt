@@ -356,43 +356,120 @@ Du kennst sie alle. Sie hat keinen einzigen Namen geschrieben, und trotzdem sitz
 = Put the pages in order of time
 Die dritte Seite hört um fünf nach elf auf, mitten im Satz. Unten rechts steht: „weiter auf Seite vier“. Eine Seite vier gibt es nicht.
 = The third page stops at five past eleven, in the middle of a sentence. At the bottom right it says: “continued on page four”. There is no page four.
-@raetsel r_patienten art=zuordnen
+@raetsel r_patienten art=handgriff
 # Patienten auf Ravensmoor
 = Patients at Ravensmoor
 Doktor Marsh hat die Namen weggelassen. Wer ist wer?
 = Doctor Marsh has left out the names. Who is who?
-+links
-„Herz schwach. Soll keine Treppen steigen. Steigt Treppen.“
-= “Weak heart. Is not to climb stairs. Climbs stairs.”
-„Migräne, wenn es zu still ist.“
-= “Migraine, when it is too quiet.”
-„Husten seit September. Sagt, der Regen sei schuld. Steht im Regen.“
-= “Cough since September. Says the rain is to blame. Stands in the rain.”
-„Magenweh vor jedem Rennen. Danach auch.“
-= “Stomach ache before every race. Afterwards too.”
-„Verbrennung am Daumen. Behandelt sie selbst mit Butter. Leider.“
-= “Burn on the thumb. Treats it herself with butter. Unfortunately.”
-„Schläft kaum. Klagt nie. Hat dieselben Ohren wie der Erste. Ich sage nichts.“
-= “Hardly sleeps. Never complains. Has the same ears as the first. I am saying nothing.”
-+rechts
-Lord Edmund
-= Lord Edmund
-Lady Constance
-= Lady Constance
-Silas
-= Silas
-Julian
-= Julian
-Mrs Hobbs
-= Mrs Hobbs
-Pell
-= Pell
 ? Fang mit denen an, die man am Regen, an den Rennen und an der Butter erkennt.
 = Start with the ones you can tell by the rain, the races and the butter.
 ? Lord Edmund steigt Treppen. Und wer klagt in diesem Haus nie?
 = Lord Edmund climbs stairs. And who in this house never complains?
 ! Beim letzten bleibst du hängen. Dieselben Ohren wie der Erste. Der Erste ist Lord Edmund.
 = You get stuck on the last one. The same ears as the first. The first is Lord Edmund.
+$ handgriff: "sprechstunde"
++patient gaertner tut=husten
+Silas
+= Silas
+Es ist der Regen. Es ist immer der Regen.
+= It's the rain. It's always the rain.
++befund gaertner_lunge wo=lunge ist=regen
+Es pfeift, und es tropft. Diese Lunge hat ihr eigenes Wetter.
+= It whistles, and it drips. These lungs have their own weather.
++befund gaertner_hand wo=hand ist=erde
+Erde unter jedem Nagel. Andere bringen Blumen mit.
+= Soil under every nail. Other people bring flowers.
++befund gaertner_ohr wo=ohr ist=lang
+Ein langes Ohr, ein wenig nass.
+= A long ear, slightly wet.
++patient butler tut=neigt
+Pell
+= Pell
+Mir fehlt nichts, danke. Und Ihnen?
+= There is nothing the matter with me, thank you. And with you?
++befund butler_augen wo=augen ist=muede
+Drei Nächte Schatten unter den Augen. Geblinzelt wird nur, wenn es niemand sieht.
+= Three nights of shadows under the eyes. Blinking is only done when nobody is looking.
++befund butler_herz wo=herz ist=leise
+Das Herz schlägt ganz leise. Es will niemanden stören.
+= The heart beats very quietly. It does not want to disturb anyone.
++befund butler_ohr wo=ohr ist=kerbe
+Ein stattliches Ohr, oben mit einer kleinen Kerbe. So eins vergisst man nicht.
+= A stately ear with a small notch at the top. One does not forget an ear like that.
++patient witwe tut=schlaefe
+Lady Constance
+= Lady Constance
+Sprechen Sie ruhig weiter. Nur nicht schweigen.
+= Do go on talking. Anything but silence.
++befund witwe_stirn wo=stirn ist=gewitter
+Kaum ist es still, zieht hinter der Stirn ein Gewitter auf.
+= The moment it goes quiet, a storm gathers behind the forehead.
++befund witwe_herz wo=herz ist=ok
+Das Herz schlägt pünktlich und in guter Haltung.
+= The heart beats punctually and with good posture.
++befund witwe_ohr wo=ohr ist=perle
+Ein kleines Ohr mit einer Perle. Es wartet darauf, dass jemand etwas sagt.
+= A small ear with a pearl. It is waiting for somebody to say something.
++patient neffe tut=bauch
+Julian
+= Julian
+Kann das schnell gehen? Um drei laufen die Pferde.
+= Can we be quick about this? The horses run at three.
++befund neffe_bauch wo=bauch ist=rennen
+Im Magen läuft ein Rennen. Das eigene Pferd ist nicht vorn.
+= There is a race on in the stomach. The horse with the money on it is not in front.
++befund neffe_herz wo=herz ist=galoppiert
+Das Herz galoppiert mit. Es hat auf einen Außenseiter gesetzt.
+= The heart is galloping along. It has backed an outsider.
++befund neffe_ohr wo=ohr ist=spitz
+Ein spitzes Ohr. Es horcht nach den Ergebnissen.
+= A pointed ear. It is listening for the results.
++patient edmund tut=neigt
+Lord Edmund
+= Lord Edmund
+Treppen? Ich sehe hier keine Treppen.
+= Stairs? I see no stairs here.
++befund edmund_herz wo=herz ist=stolpert
+Bumm, bumm, und dann eine Pause. Ungefähr so lang wie ein Treppenabsatz.
+= Thump, thump, and then a pause. About as long as a landing.
++befund edmund_lunge wo=lunge ist=ok
+So atmet jemand, der ganz bestimmt nicht gerade im zweiten Stock war.
+= This is how somebody breathes who has quite definitely not just been up on the second floor.
++befund edmund_ohr wo=ohr ist=kerbe
+Ein stattliches Ohr, oben mit einer kleinen Kerbe. So eins vergisst man nicht.
+= A stately ear with a small notch at the top. One does not forget an ear like that.
++patient koechin tut=lacht
+Mrs Hobbs
+= Mrs Hobbs
+Ach was. Da kommt Butter drauf.
+= Oh, nonsense. A bit of butter on that.
++befund koechin_hand wo=hand ist=butter
+Eine Blase am Daumen. Sie glänzt, und sie riecht nach Frühstück.
+= A blister on the thumb. It shines, and it smells of breakfast.
++befund koechin_bauch wo=bauch ist=ok
+Dieser Magen schläft wie ein Baby. Er kennt die Köchin.
+= This stomach is sleeping like a baby. It knows the cook.
++befund koechin_ohr wo=ohr ist=rund
+Ein rundes Ohr. Es hört jeden Topf.
+= A round ear. It hears every pot.
++kartei edmund
+Herz schwach. Soll keine Treppen steigen. Steigt Treppen.
+= Weak heart. Is not to climb stairs. Climbs stairs.
++kartei witwe
+Migräne, wenn es zu still ist.
+= Migraine, when it is too quiet.
++kartei gaertner
+Husten seit September. Sagt, der Regen sei schuld. Steht im Regen.
+= Cough since September. Says the rain is to blame. Stands in the rain.
++kartei neffe
+Magenweh vor jedem Rennen. Danach auch.
+= Stomach ache before every race. Afterwards too.
++kartei koechin
+Verbrennung am Daumen. Behandelt sie selbst mit Butter. Leider.
+= Burn on the thumb. Treats it herself with butter. Unfortunately.
++kartei butler
+Schläft kaum. Klagt nie. Hat dieselben Ohren wie der Erste. Ich sage nichts.
+= Hardly sleeps. Never complains. Has the same ears as the first. I am saying nothing.
 @fakt rm_patienten schrift amRand bleibt
 # Der Patient mit den Ohren
 = The patient with the ears

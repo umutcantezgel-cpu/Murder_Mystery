@@ -29524,4 +29524,31 @@ class LEn extends L {
   @override
   String get handgriff_herauslocken_tipp =>
       'The two that are glowing belong together.';
+
+  @override
+  String get handgriff_sprechstunde_auftrag =>
+      'Listen and look closely. Everybody gets their own card.';
+
+  @override
+  String get handgriff_sprechstunde_anfang =>
+      'Tap a ring, or drag the stethoscope or magnifier onto it.';
+
+  @override
+  String get handgriff_sprechstunde_heften => 'It’s this one!';
+
+  @override
+  String get handgriff_sprechstunde_falsch =>
+      'That doesn’t fit. Have another listen.';
+
+  @override
+  String get handgriff_sprechstunde_vergeben =>
+      'There’s already a card here. Call in the next one.';
+
+  @override
+  String get handgriff_sprechstunde_nichts =>
+      'There’s nothing to find with that here.';
+
+  @override
+  String get handgriff_sprechstunde_tipp =>
+      'Whoever’s glowing up there belongs to this card.';
 }
