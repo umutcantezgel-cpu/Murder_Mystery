@@ -151,9 +151,14 @@ class Altstadt {
     }
     // Pfützen.
     final rng = Rng(0x706675);
-    for (var i = 0; i < 46; i++) {
+    if (schnee) {
+      for (final quer in const [false, true]) {
+        _schneewall(c, rng, innen + 0.4, quer ? y1 : x1, innen, -1, quer: quer);
+        _schneewall(c, rng, innen, quer ? y1 : x1, aussen, 1, quer: quer);
+      }
+    }
+    for (var i = 0; i < (schnee ? 0 : 46); i++) {
       final quer = i % 3;
-      if (schnee && quer == 2) continue;
       final o = switch (quer) {
         0 => Offset(-2 + rng.nextDouble() * (w + 10), bahnVon + 0.4 + rng.nextDouble() * 3.2),
         1 => Offset(bahnVon + 0.4 + rng.nextDouble() * 3.2, -2 + rng.nextDouble() * (h + 10)),
@@ -180,6 +185,27 @@ class Altstadt {
       final fern = s.z * Iso.unitZ / (2 * Iso.halfH);
       weicherFleck(c, Offset(s.x + fern * 0.62, s.y + fern * 0.62), 0.55 + fern * 0.62, 0.3, math.pi / 4, s.farbe, 0.3);
       weicherFleck(c, Offset(s.x + fern * 0.8, s.y + fern * 0.8), 0.3 + fern * 0.3, 0.1, math.pi / 4, _hell, 0.34);
+    }
+  }
+
+  /// Im Winter liegt statt der Pfützen Schnee am Bordstein, den der Pflug zur Seite geschoben hat.
+  void _schneewall(Canvas c, Rng rng, double von, double bis, double kante, double seite, {required bool quer}) {
+    Offset punkt(double a, double b) => quer ? Offset(kante + b * seite, a) : Offset(a, kante + b * seite);
+    for (var a = von + rng.nextDouble(); a < bis;) {
+      final lang = 2.2 + rng.nextDouble() * 4.5, dick = 0.2 + rng.nextDouble() * 0.16, welle = rng.nextDouble() * 6;
+      Path wall(double anteil) => Path()
+        ..addPolygon([
+          punkt(a, 0),
+          for (var k = 0; k <= 24; k++)
+            if (k / 24 case final t)
+              punkt(a + lang * t, dick * anteil * math.pow(math.sin(t * math.pi), 0.45) * (0.8 + 0.16 * math.sin(t * lang * 3.1 + welle) + 0.1 * math.sin(t * lang * 7.3 + welle * 2))),
+          punkt(a + lang, 0),
+        ], true);
+      c
+        ..drawPath(wall(1.28), Paint()..color = withAlpha(_schwarz, 0.22))
+        ..drawPath(wall(1), Paint()..color = const Color(0xFFB9C7DA))
+        ..drawPath(wall(0.62), Paint()..color = const Color(0xFFE6EDF5));
+      a += lang + 0.3 + rng.nextDouble() * 1.4;
     }
   }
 
