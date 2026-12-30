@@ -4798,6 +4798,19 @@ class LDe extends L {
   String get online_platz_neu_assistenz => 'Du schaust jetzt zu.';
 
   @override
+  String online_ohne_weiter(String name) {
+    return 'Ohne $name weiter';
+  }
+
+  @override
+  String online_fuer_wuerfeln(String name) {
+    return 'Für $name würfeln';
+  }
+
+  @override
+  String get online_nicht_warten => 'Nicht länger warten';
+
+  @override
   String online_detektiv_weg(String name) {
     return '$name ermittelt und ist getrennt. Kommt $name nicht zurück, gib den Detektiv-Sitz weiter.';
   }

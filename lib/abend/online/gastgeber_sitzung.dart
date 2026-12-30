@@ -217,6 +217,55 @@ class GastgeberSitzung extends PartySitzung {
     });
   }
 
+  // ---------------------------------------------- Nicht ewig auf ein Gerät warten
+
+  /// Wie lange der Tisch auf ein verbundenes Gerät wartet, bevor der Gastgeber für es weitermachen darf. Lesen
+  /// dauert länger als würfeln. Sind alle Fehlenden getrennt, gilt [geduldGetrennt].
+  static Duration geduldWurf = const Duration(seconds: 25), geduldStimme = const Duration(seconds: 60), geduldRolle = const Duration(seconds: 120);
+  static Duration geduldGetrennt = const Duration(seconds: 8);
+
+  Timer? _geduldUhr;
+  String _geduldFuer = '';
+  List<String> _langeGewartet = const [];
+
+  /// Beginnt neu zu zählen, sobald jemand fertig wird, sich trennt oder zurückkommt.
+  void _geduldPruefen() {
+    final wer = dienst.raum.wartetAuf;
+    final da = {for (final s in dienst.spieler) if (s.online) s.id};
+    final fuer = wer.isEmpty || wer.contains(_ich) ? '' : [phase.name, runde, zug?.aktion, for (final id in wer) '$id${da.contains(id)}'].join('|');
+    if (fuer == _geduldFuer) return;
+    _geduldFuer = fuer;
+    _geduldUhr?.cancel();
+    _geduldUhr = null;
+    _langeGewartet = const [];
+    if (fuer.isEmpty) return;
+    final geduld = !wer.any(da.contains)
+        ? geduldGetrennt
+        : switch (phase) { PartyPhase.rollen => geduldRolle, PartyPhase.gruppenwahl => geduldStimme, _ => geduldWurf };
+    _geduldUhr = Timer(geduld, () {
+      _geduldUhr = null;
+      _langeGewartet = [for (final id in wer) dienst.nameVon(id)];
+      if (!_entsorgt) notifyListeners();
+    });
+  }
+
+  @override
+  List<String> get langeGewartetAuf => _langeGewartet;
+
+  @override
+  void vertreten() {
+    if (_langeGewartet.isEmpty) return;
+    _langeGewartet = const [];
+    unawaited(() async {
+      try {
+        await dienst.verb.befehl({'typ': 'vertreten'});
+      } catch (_) {
+        // Wer fehlte, war im selben Augenblick selbst fertig: nichts zu melden.
+      }
+      if (!_entsorgt) notifyListeners();
+    }());
+  }
+
   // ------------------------------------------------------- Randgespräche
 
   /// Die Randgespräche führt nur der Gastgeber; der Raum kennt sie nicht. Damit
@@ -257,6 +306,7 @@ class GastgeberSitzung extends PartySitzung {
     _fristPruefen();
     _aktionPruefen();
     _aufrufPruefen();
+    _geduldPruefen();
     // Antworten der App bleiben im Notizbuch, auch wenn die Ansicht sie nach den Gesprächen nicht mehr trägt.
     final vorher = _notizen.length;
     for (final k in befragungen) {
@@ -744,6 +794,8 @@ class GastgeberSitzung extends PartySitzung {
     _aktionsUhr = null;
     _aufrufUhr?.cancel();
     _aufrufUhr = null;
+    _geduldUhr?.cancel();
+    _geduldUhr = null;
     unawaited(_hoerer?.cancel());
     _hoerer = null;
     // Ist der Abend vorbei, ist er auch abgelegt zu Ende; sonst bleibt der Stand

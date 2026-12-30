@@ -28,6 +28,7 @@ import 'package:mordakte/app/router.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/l10n/sprache.dart' as app;
 import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/party/ohne_warten.dart';
 import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte/stil/eingabe.dart';
 import 'package:mordakte/stil/fokus_rahmen.dart';
@@ -532,6 +533,9 @@ class _Abend {
     }
     // Beim Verbinden gibt es nur „Zurück“.
     if (knoepfe.isEmpty && lage == 'einrichtung' && find.byKey(const ValueKey('beitreten-laeuft')).evaluate().isNotEmpty) return _warte(10);
+    // Ein Gast ist am Zug: warten. Nur ab und zu macht der Gastgeber ohne ihn weiter, sonst käme hier nie ein Gast zum Würfeln.
+    if (find.byType(OhneWartenKnopf).evaluate().isNotEmpty && zufall.nextInt(12) > 0) return _warte(10);
+    if (knoepfe.isEmpty && find.byKey(const ValueKey('wuerfelt-gerade')).evaluate().isNotEmpty) return _warte(10);
     if (knoepfe.isEmpty) {
       if (++_leer == 12) {
         stdout.writeln('  Kein Knopf zu erreichen, zuletzt: ${_spuren.join(', ')}\n  Die Wahl liegt in: ${_kette()}');

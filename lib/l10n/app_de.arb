@@ -3634,6 +3634,28 @@
   "@online_platz_neu_assistenz": {
     "description": "Mitten im Abend wechselt der Platz dieses Geräts: jetzt ohne Figur"
   },
+  "online_ohne_weiter": "Ohne {name} weiter",
+  "@online_ohne_weiter": {
+    "description": "Gastgeber: Knopf, wenn der Tisch schon lange auf eine Person wartet",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "online_fuer_wuerfeln": "Für {name} würfeln",
+  "@online_fuer_wuerfeln": {
+    "description": "Gastgeber: Knopf, wenn eine Person schon lange nicht würfelt",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "online_nicht_warten": "Nicht länger warten",
+  "@online_nicht_warten": {
+    "description": "Gastgeber: Knopf, wenn der Tisch schon lange auf mehrere Personen wartet"
+  },
   "online_detektiv_weg": "{name} ermittelt und ist getrennt. Kommt {name} nicht zurück, gib den Detektiv-Sitz weiter.",
   "@online_detektiv_weg": {
     "description": "Gastgeber: Der Gast auf dem Detektiv-Sitz ist getrennt",

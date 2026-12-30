@@ -4,6 +4,7 @@ import 'package:mordakte_core/runden.dart' show Sitz;
 import '../../l10n/lookup.dart';
 import '../../party/bildschirme/detektiv_karte.dart';
 import '../../party/erzaehlerakte_ansicht.dart';
+import '../../party/ohne_warten.dart';
 import '../../party/party_stil.dart';
 import '../../stil/stil.dart';
 import 'ansicht.dart';
@@ -44,7 +45,10 @@ class GastgeberRollenWarten extends StatelessWidget {
             linkeSpalte: breit ? stand : null,
             marke: s.ui('ui.rollen.marke'),
             titel: s.ui('ui.rollen.titel'),
-            aktionen: [PartyKnopf(text: s.ui('ui.rollen.weiter'), onPressed: s.kannWeiter ? s.weiter : null)],
+            aktionen: [
+              if (s.langeGewartetAuf.isNotEmpty) OhneWartenKnopf(sitzung: s),
+              PartyKnopf(text: s.ui('ui.rollen.weiter'), onPressed: s.kannWeiter ? s.weiter : null),
+            ],
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -108,7 +112,10 @@ class GastgeberGruppenwahl extends StatelessWidget {
             titel: s.ui('ui.gruppenwahl.titel'),
             untertitel: l.online_wahl_hinweis,
             aktionen: [
-              if (s.alleGestimmt) PartyKnopf(text: s.ui('ui.allgemein.weiter'), onPressed: s.kannWeiter ? s.weiter : null),
+              if (s.alleGestimmt)
+                PartyKnopf(text: s.ui('ui.allgemein.weiter'), onPressed: s.kannWeiter ? s.weiter : null)
+              else if (s.langeGewartetAuf.isNotEmpty)
+                OhneWartenKnopf(sitzung: s),
             ],
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

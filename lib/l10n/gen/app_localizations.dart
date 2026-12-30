@@ -8095,6 +8095,24 @@ abstract class L {
   /// **'Du schaust jetzt zu.'**
   String get online_platz_neu_assistenz;
 
+  /// Gastgeber: Knopf, wenn der Tisch schon lange auf eine Person wartet
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne {name} weiter'**
+  String online_ohne_weiter(String name);
+
+  /// Gastgeber: Knopf, wenn eine Person schon lange nicht würfelt
+  ///
+  /// In de, this message translates to:
+  /// **'Für {name} würfeln'**
+  String online_fuer_wuerfeln(String name);
+
+  /// Gastgeber: Knopf, wenn der Tisch schon lange auf mehrere Personen wartet
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht länger warten'**
+  String get online_nicht_warten;
+
   /// Gastgeber: Der Gast auf dem Detektiv-Sitz ist getrennt
   ///
   /// In de, this message translates to:
