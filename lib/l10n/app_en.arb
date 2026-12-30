@@ -8494,5 +8494,12 @@
   "ankunft_g4_lauschen": "Listen",
   "ankunft_g4_ausschalten": "Switch it off",
   "ankunft_g4_abstauben": "Dust it",
-  "ankunft_g4_kaffee": "Pour coffee"
+  "ankunft_g4_kaffee": "Pour coffee",
+  "ankunft_g5_stapfen": "Trudge through the snow",
+  "ankunft_g5_leuchten": "Shine the torch",
+  "ankunft_g5_umdrehen": "Turn it over",
+  "ankunft_g5_doch": "Oh yes.",
+  "ankunft_g5_klopfen": "Knock",
+  "ankunft_g5_museum": "MUSEUM",
+  "ankunft_g5_gruss": "Good evening, snow."
 }

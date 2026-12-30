@@ -16152,5 +16152,12 @@
   "ankunft_g4_lauschen": "Zuhören",
   "ankunft_g4_ausschalten": "Ausschalten",
   "ankunft_g4_abstauben": "Abstauben",
-  "ankunft_g4_kaffee": "Kaffee einschenken"
+  "ankunft_g4_kaffee": "Kaffee einschenken",
+  "ankunft_g5_stapfen": "Durch den Schnee stapfen",
+  "ankunft_g5_leuchten": "Hinleuchten",
+  "ankunft_g5_umdrehen": "Umdrehen",
+  "ankunft_g5_doch": "Doch.",
+  "ankunft_g5_klopfen": "Anklopfen",
+  "ankunft_g5_museum": "MUSEUM",
+  "ankunft_g5_gruss": "Guten Abend, Schnee."
 }

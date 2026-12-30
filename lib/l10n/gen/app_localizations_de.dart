@@ -24956,4 +24956,25 @@ class LDe extends L {
 
   @override
   String get ankunft_g4_kaffee => 'Kaffee einschenken';
+
+  @override
+  String get ankunft_g5_stapfen => 'Durch den Schnee stapfen';
+
+  @override
+  String get ankunft_g5_leuchten => 'Hinleuchten';
+
+  @override
+  String get ankunft_g5_umdrehen => 'Umdrehen';
+
+  @override
+  String get ankunft_g5_doch => 'Doch.';
+
+  @override
+  String get ankunft_g5_klopfen => 'Anklopfen';
+
+  @override
+  String get ankunft_g5_museum => 'MUSEUM';
+
+  @override
+  String get ankunft_g5_gruss => 'Guten Abend, Schnee.';
 }

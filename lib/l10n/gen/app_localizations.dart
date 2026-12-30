@@ -39925,6 +39925,48 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Kaffee einschenken'**
   String get ankunft_g4_kaffee;
+
+  /// No description provided for @ankunft_g5_stapfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Durch den Schnee stapfen'**
+  String get ankunft_g5_stapfen;
+
+  /// No description provided for @ankunft_g5_leuchten.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinleuchten'**
+  String get ankunft_g5_leuchten;
+
+  /// No description provided for @ankunft_g5_umdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Umdrehen'**
+  String get ankunft_g5_umdrehen;
+
+  /// No description provided for @ankunft_g5_doch.
+  ///
+  /// In de, this message translates to:
+  /// **'Doch.'**
+  String get ankunft_g5_doch;
+
+  /// No description provided for @ankunft_g5_klopfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anklopfen'**
+  String get ankunft_g5_klopfen;
+
+  /// No description provided for @ankunft_g5_museum.
+  ///
+  /// In de, this message translates to:
+  /// **'MUSEUM'**
+  String get ankunft_g5_museum;
+
+  /// No description provided for @ankunft_g5_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'Guten Abend, Schnee.'**
+  String get ankunft_g5_gruss;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

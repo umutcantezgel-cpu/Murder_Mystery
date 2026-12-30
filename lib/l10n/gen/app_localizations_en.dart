@@ -24881,4 +24881,25 @@ class LEn extends L {
 
   @override
   String get ankunft_g4_kaffee => 'Pour coffee';
+
+  @override
+  String get ankunft_g5_stapfen => 'Trudge through the snow';
+
+  @override
+  String get ankunft_g5_leuchten => 'Shine the torch';
+
+  @override
+  String get ankunft_g5_umdrehen => 'Turn it over';
+
+  @override
+  String get ankunft_g5_doch => 'Oh yes.';
+
+  @override
+  String get ankunft_g5_klopfen => 'Knock';
+
+  @override
+  String get ankunft_g5_museum => 'MUSEUM';
+
+  @override
+  String get ankunft_g5_gruss => 'Good evening, snow.';
 }
