@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -114,5 +115,37 @@ void main() {
     await warte(t, 3);
     expect(e?.geschafft, isTrue);
     await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Mit den Pfeiltasten von Platz zu Platz, E stellt hin, unten liegen die Figuren', (t) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    await zeigeHandgriff(t, hallenSzene, daten: klassenDaten('ravensmoor'), groesse: const Size(1280, 720));
+    await warte(t, 20);
+    // Der erste Druck zeigt nur, wo man ist, der zweite stellt hin.
+    await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await warte(t, 2);
+    expect(find.textContaining('hinstellen'), findsOneWidget);
+    double blass(String id) => t.widget<Opacity>(find.descendant(of: find.byKey(ValueKey('tatfigur-$id')), matching: find.byType(Opacity)).first).opacity;
+    final erste = (hallenSzene['figuren']! as List).first as String;
+    expect(blass(erste), 1);
+    await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await warte(t, 2);
+    expect(blass(erste), 0.5, reason: 'steht jetzt im Raum, die Nächste ist dran');
+    // Hinunter bis zur Reihe der Figuren und dort zurück zur ersten.
+    for (var i = 0; i < 8; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await warte(t, 1);
+    }
+    for (var i = 0; i < 6 && blass(erste) < 1; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await warte(t, 1);
+    }
+    expect(blass(erste), 1, reason: 'wieder gewählt');
+    // Wegnehmen geht weiter mit Entf.
+    await t.sendKeyEvent(LogicalKeyboardKey.delete);
+    await warte(t, 2);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+    debugDefaultTargetPlatformOverride = null;
   });
 }

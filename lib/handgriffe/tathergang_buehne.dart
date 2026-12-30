@@ -62,6 +62,7 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
     _stand
       ..clear()
       ..addAll({for (final e in stellung.entries) e.key: ?plaetze[e.value]});
+    _gezeigt = {?_stand.keys.firstOrNull};
     _setzeHaltung(haltung);
     zeigeWelt();
   }
@@ -70,6 +71,7 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
   void geheZu(Map<String, String> stellung, Map<String, String> haltung) {
     _weg.clear();
     _geht.clear();
+    final vorher = {..._haltung.keys};
     for (final f in {..._stand.keys, ...stellung.keys}) {
       final ziel = plaetze[stellung[f]] ?? tuer, von = _stand[f] ??= tuer;
       if (!stellung.containsKey(f)) _geht.add(f);
@@ -89,6 +91,9 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
       weit = math.max(weit, l);
     }
     _tempo = (weit / 2.6).clamp(tempo, 7.0);
+    // Bleiben alle, wo sie sind, bleibt auch die Kamera.
+    final regt = {..._weg.keys, ...haltung.keys.where((f) => !vorher.contains(f))};
+    if (regt.isNotEmpty) _gezeigt = regt;
     _setzeHaltung({for (final e in haltung.entries) if (!_weg.containsKey(e.key)) e.key: e.value});
     _danach = haltung;
   }
@@ -112,6 +117,8 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
 
   @override
   void szenenSchritt(double sekunden) {
+    final feld = _sollFeld;
+    _feld = _feld == null || bewegungReduziert ? feld : Rect.lerp(_feld, feld, 1 - math.exp(-sekunden * (spielt ? 2.2 : 6)))!;
     if (_weg.isEmpty) return;
     for (final f in _weg.keys.toList()) {
       var rest = _tempo * sekunden, o = _stand[f]!;
@@ -151,17 +158,63 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
   @override
   String get detektivName => '';
 
-  // Der Ausschnitt fasst alle Plätze.
+  // Die Kamera: Passt der ganze Schauplatz groß genug ins Bild, steht sie still. Sonst bleibt sie nah dran
+  // und gleitet dorthin, wohin man schaut.
+
+  /// Der freie Bildteil in Bildpunkten, und wie nah die Kamera heran soll. 0: immer alles zeigen.
+  Size sicht = Size.zero;
+  double nah = 0;
+
+  /// Wohin man schaut, quer und hoch je von 0 bis 1 über den Schauplatz.
+  Offset blick = const Offset(0.5, 0.5);
+
+  /// Beim Abspielen folgt die Kamera denen, die sich gerade regen ([_gezeigt]).
+  bool spielt = false;
+  Set<String> _gezeigt = {};
+  Rect? _feld;
+
+  static Rect _um(Offset p) => switch (Iso.toScreen(p.dx, p.dy)) {
+    final o => Rect.fromLTRB(o.dx - 52, o.dy - 84, o.dx + 52, o.dy + 34),
+  };
+
+  /// Alle Plätze samt Tür.
+  late final Rect alles = [...plaetze.values, tuer].map(_um).reduce((a, b) => a.expandToInclude(b));
+
+  /// Blickt auf den Platz [id], so mittig es geht.
+  void schauAuf(String id) {
+    final k = _um(plaetze[id]!).center, s = _fenster;
+    double t(double wo, double von, double ganz, double teil) => ganz - teil < 1 ? 0.5 : ((wo - von - teil / 2) / (ganz - teil)).clamp(0.0, 1.0);
+    blick = Offset(t(k.dx, alles.left, alles.width, s.width), t(k.dy, alles.top, alles.height, s.height));
+  }
+
+  /// Passt nicht alles auf einmal ins Bild?
+  bool get wandert => _fenster.height < alles.height - 1 || _fenster.width < alles.width - 1;
+
+  Size get _fenster => nah <= 0 || sicht.isEmpty || bewegungReduziert ? alles.size : Size(math.min(alles.width, sicht.width / nah), math.min(alles.height, sicht.height / nah));
+
+  Rect get _sollFeld {
+    var f = _fenster;
+    final b = blick;
+    final wen = [for (final id in _gezeigt) if (_stand.containsKey(id)) id];
+    if (spielt && wen.isNotEmpty) {
+      Rect rund(Iterable<Offset> orte) => orte.map(_um).reduce((a, b) => a.expandToInclude(b));
+      // Wer geht, und wohin, wenn beides ins Bild passt. Sonst geht die Kamera mit.
+      var r = rund([for (final id in wen) _stand[id]!]);
+      final mitZiel = rund([for (final id in wen) ...[_stand[id]!, ?_weg[id]?.lastOrNull]]);
+      if (mitZiel.width <= f.width && mitZiel.height <= f.height) r = mitZiel;
+      f = Size(math.min(alles.width, math.max(f.width, r.width)), math.min(alles.height, math.max(f.height, r.height)));
+      return Rect.fromLTWH(
+        (r.center.dx - f.width / 2).clamp(alles.left, math.max(alles.left, alles.right - f.width)),
+        (r.center.dy - f.height / 2).clamp(alles.top, math.max(alles.top, alles.bottom - f.height)),
+        f.width,
+        f.height,
+      );
+    }
+    return Rect.fromLTWH(alles.left + (alles.width - f.width) * b.dx, alles.top + (alles.height - f.height) * b.dy, f.width, f.height);
+  }
 
   @override
-  Rect? get weitblick {
-    Rect? r;
-    for (final p in [...plaetze.values, tuer]) {
-      final o = Iso.toScreen(p.dx, p.dy), k = Rect.fromLTRB(o.dx - 52, o.dy - 84, o.dx + 52, o.dy + 34);
-      r = r?.expandToInclude(k) ?? k;
-    }
-    return r;
-  }
+  Rect? get weitblick => _feld ?? _sollFeld;
 
   /// Gedämpftes Haus, ein ruhiger heller Schein über dem Schauplatz.
   @override

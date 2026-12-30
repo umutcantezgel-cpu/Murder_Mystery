@@ -5842,6 +5842,14 @@
   "@handgriff_tasten_spulen": {
     "description": "Tastenhilfe: Solange man die Pfeile hält, spult das Tonband"
   },
+  "handgriff_tasten_hinstellen": "hinstellen",
+  "@handgriff_tasten_hinstellen": {
+    "description": "Handgriff Tathergang, Tastenhilfe unten am PC: stellt die gewählte Figur auf den Platz, steht hinter dem Bild der Taste E"
+  },
+  "handgriff_tasten_uhrzeit": "Uhrzeit",
+  "@handgriff_tasten_uhrzeit": {
+    "description": "Handgriff Tathergang, Tastenhilfe unten am PC: wechselt die Uhrzeit, steht hinter dem Bild der Tasten Bild auf und Bild ab"
+  },
   "handgriff_tasten_klopfen": "klopfen",
   "@handgriff_tasten_klopfen": {
     "description": "Handgriff Klopfzeichen, Tastenhilfe unten am PC: steht hinter dem Bild der Taste E"

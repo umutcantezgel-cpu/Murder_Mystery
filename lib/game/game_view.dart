@@ -337,7 +337,7 @@ class _GameViewState extends State<GameView> {
                 ),
               ),
             ),
-            if (Schonung.an) _Vorhang(bereit: _game.bereit, child: ColoredBox(color: widget.umgebung?.rand ?? _game.backgroundColor(), child: widget.vorhang ?? _kulisse(context))),
+            if (Schonung.an) WeltVorhang(bereit: _game.bereit, child: ColoredBox(color: widget.umgebung?.rand ?? _game.backgroundColor(), child: widget.vorhang ?? weltKulisse(context))),
             if (!widget.steuerung && widget.onWahl != null)
               _Zeiger(
                 game: _game,
@@ -402,14 +402,14 @@ class _GameViewState extends State<GameView> {
 }
 
 /// Der Vorhang einer Seite, die selbst keinen mitbringt. Ohne Akte bleibt es bei der Farbe.
-Widget? _kulisse(BuildContext context) {
+Widget? weltKulisse(BuildContext context) {
   final k = MKulisse.von(context), akte = k?.akte ?? MFarben.von(context).akte;
   return akte.isEmpty ? null : MLadevorhang(akte: akte, bild: k?.bild ?? 1);
 }
 
 /// Liegt vor der Welt, bis sie steht, und blendet dann auf.
-class _Vorhang extends StatelessWidget {
-  const _Vorhang({required this.bereit, required this.child});
+class WeltVorhang extends StatelessWidget {
+  const WeltVorhang({super.key, required this.bereit, required this.child});
 
   final ValueListenable<bool> bereit;
   final Widget child;

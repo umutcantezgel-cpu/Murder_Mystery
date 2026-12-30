@@ -1761,6 +1761,8 @@
   "handgriff_tasten_spielen": "play",
   "handgriff_tasten_hoeren": "listen",
   "handgriff_tasten_spulen": "hold to wind",
+  "handgriff_tasten_hinstellen": "place",
+  "handgriff_tasten_uhrzeit": "time",
   "handgriff_tasten_klopfen": "knock",
   "handgriff_tasten_ziehen": "hold {druck} and {pfeile} to drag",
   "handgriff_abgeben_titel": "Shall someone else have a go?",

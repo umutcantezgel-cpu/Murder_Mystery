@@ -6549,6 +6549,12 @@ class LDe extends L {
   String get handgriff_tasten_spulen => 'halten zum Spulen';
 
   @override
+  String get handgriff_tasten_hinstellen => 'hinstellen';
+
+  @override
+  String get handgriff_tasten_uhrzeit => 'Uhrzeit';
+
+  @override
   String get handgriff_tasten_klopfen => 'klopfen';
 
   @override

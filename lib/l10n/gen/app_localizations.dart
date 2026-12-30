@@ -10987,6 +10987,18 @@ abstract class L {
   /// **'halten zum Spulen'**
   String get handgriff_tasten_spulen;
 
+  /// Handgriff Tathergang, Tastenhilfe unten am PC: stellt die gewählte Figur auf den Platz, steht hinter dem Bild der Taste E
+  ///
+  /// In de, this message translates to:
+  /// **'hinstellen'**
+  String get handgriff_tasten_hinstellen;
+
+  /// Handgriff Tathergang, Tastenhilfe unten am PC: wechselt die Uhrzeit, steht hinter dem Bild der Tasten Bild auf und Bild ab
+  ///
+  /// In de, this message translates to:
+  /// **'Uhrzeit'**
+  String get handgriff_tasten_uhrzeit;
+
   /// Handgriff Klopfzeichen, Tastenhilfe unten am PC: steht hinter dem Bild der Taste E
   ///
   /// In de, this message translates to:
