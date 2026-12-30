@@ -68,6 +68,13 @@ class PartySitzung extends ChangeNotifier {
   /// oder der Würfelpate des Raums.
   bool get darfWuerfeln => true;
 
+  /// Online: Namen, auf die der ganze Tisch schon lange wartet; dann darf der Gastgeber mit [vertreten]
+  /// weitermachen. Sonst leer.
+  List<String> get langeGewartetAuf => const [];
+
+  /// Wartet nicht länger auf [langeGewartetAuf]: Die App würfelt, stimmt oder blättert für sie weiter.
+  void vertreten() {}
+
   final PartyDaten daten;
   late final String _salz;
   late final WuerfelQuelle _quelle;

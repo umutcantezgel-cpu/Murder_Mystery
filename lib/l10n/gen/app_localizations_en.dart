@@ -4788,6 +4788,19 @@ class LEn extends L {
   String get online_platz_neu_assistenz => 'You are watching now.';
 
   @override
+  String online_ohne_weiter(String name) {
+    return 'Carry on without $name';
+  }
+
+  @override
+  String online_fuer_wuerfeln(String name) {
+    return 'Roll for $name';
+  }
+
+  @override
+  String get online_nicht_warten => 'Stop waiting';
+
+  @override
   String online_detektiv_weg(String name) {
     return '$name is the detective and is disconnected. If $name doesn\'t come back, pass on the detective\'s seat.';
   }

@@ -530,6 +530,10 @@ Du brauchst **keinen eigenen Server**. Der Abend läuft über ein Relais (Abschn
    den Sitz. Die beiden tauschen die Plätze: Kommt der alte Detektiv zurück, liest er vor, wenn du selbst
    übernommen hast, sonst schaut er ohne Figur zu. Die Klasse bleibt beim Sitz. Wessen Platz wechselt, liest es
    als Meldung auf dem eigenen Gerät.
+8. **Legt ein Gast sein Gerät weg**, wartet der Tisch nicht ewig. Fehlt eine Weile nur noch sein Wurf, seine Stimme
+   oder seine Rollenkarte, erscheint bei dir ein Knopf: **Für … würfeln**, **Ohne … weiter** oder, wenn mehrere
+   fehlen, **Nicht länger warten**. Die App würfelt oder stimmt dann für ihn wie für einen Bot. Danach spielt er
+   ganz normal weiter mit.
 
 **Als Gast**
 
@@ -995,6 +999,7 @@ Der Abend setzt sich fort. Lass den Bildschirm des Gastgebers während des Abend
 - *Gastgeber:* Auf der Detektei steht **„Zurück zum Abend …“**. Der Abend liegt auf deinem Gerät. Tippe darauf,
   dann geht es weiter. Mit **Verwerfen** löschst du ihn.
 - Ist ein Gast länger als zwei Minuten weg, stimmt ein Bot für seine Rolle. Er kann trotzdem zurückkehren.
+  Wartet der Tisch gerade auf ihn, kannst du schon nach wenigen Sekunden mit **Ohne … weiter** weitermachen.
 - Ist der Gast auf dem Detektiv-Platz weg, vertritt ihn nach zwei Minuten der Gastgeber. Mit **Detektiv-Sitz
   weitergeben** geht es sofort weiter, mit dem Gastgeber oder einem Gast ohne Figur (Abschnitt 5.3).
 - Mit **Abend verlassen** (Gast) gibst du deinen Platz und deine Rolle auf.
