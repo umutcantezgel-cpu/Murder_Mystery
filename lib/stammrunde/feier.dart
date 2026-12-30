@@ -68,7 +68,7 @@ class _BeifallmesserState extends State<Beifallmesser> {
     });
     Klang.instanz.spiele('stamm_klatscht', laut: 0.55, streuung: 0.06);
     // Mit jeder Schwelle klatschen mehr mit.
-    if (Beifallmesser.schwellen.contains(_zahl + 1)) Klang.instanz.spiele('szene_klatschen', laut: 0.35 + _zahl * 0.01);
+    if (Beifallmesser.schwellen.contains(_zahl + 1)) Klang.instanz.spiele('kino_klatscht', laut: 0.35 + _zahl * 0.01);
     setState(() => _zahl++);
   }
 
