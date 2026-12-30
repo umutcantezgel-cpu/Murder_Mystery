@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../../l10n/lookup.dart';
+import 'pinsel.dart' show merkeSchirm;
 
 /// Was die Hand in einem Augenblick zu tun hat.
 enum Griff {
@@ -158,8 +159,9 @@ abstract class Ankunftsbild {
   late List<String> saetze;
   late L l;
 
-  /// Was in einem Satz in Anführungszeichen steht, etwa der Text einer Karte.
-  String zitat(int zeile) => RegExp('[„“](.+?)[“”]').firstMatch(saetze[zeile])?.group(1) ?? '';
+  /// Was in einem Satz in Anführungszeichen steht, etwa der Text einer Karte. Auf Englisch steht das Komma mit darin
+  /// (“It was me,” says Rüdiger.), im Bild fällt es weg.
+  String zitat(int zeile) => RegExp('[„“](.+?),?[“”]').firstMatch(saetze[zeile])?.group(1) ?? '';
 
   List<Augenblick> get ablauf;
 
@@ -183,6 +185,7 @@ class Ankunftsmaler extends CustomPainter {
     c
       ..save()
       ..clipRect(Offset.zero & s);
+    merkeSchirm(c, s);
     bild.male(c, s, stand);
     c.restore();
   }

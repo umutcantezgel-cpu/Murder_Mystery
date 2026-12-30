@@ -75,7 +75,7 @@ class AnkunftBurgfest extends Ankunftsbild {
   }
 
   /// Alles, was in einer Zeile zwischen Anführungszeichen steht, der Reihe nach.
-  List<String> _zitate(int zeile) => [for (final m in RegExp('[„“](.+?)[“”]').allMatches(saetze[zeile])) m.group(1)!];
+  List<String> _zitate(int zeile) => [for (final m in RegExp('[„“](.+?),?[“”]').allMatches(saetze[zeile])) m.group(1)!];
 
   // ------------------------------------------------------------------ Jetzt weiß er es
 
