@@ -8560,5 +8560,13 @@
   "ankunft_g10_sekunden": "seconds",
   "ankunft_g10_hoechstens": "2 persons, 160 kg",
   "ankunft_g10_hoehe": "Fir Hill",
-  "ankunft_g10_aussteigen": "Step out"
+  "ankunft_g10_aussteigen": "Step out",
+  "ankunft_g11_bonbon": "Pass a cough drop",
+  "ankunft_g11_mmh": "Mhm.",
+  "ankunft_g11_legen": "Join the halves",
+  "ankunft_g11_gehen": "Walk to the back",
+  "ankunft_g11_studio": "Studio",
+  "ankunft_g11_regie": "Control room",
+  "ankunft_g11_atem": "Hold your breath",
+  "ankunft_g11_sendung": "On the air"
 }

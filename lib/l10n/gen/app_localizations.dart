@@ -40321,6 +40321,54 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Aussteigen'**
   String get ankunft_g10_aussteigen;
+
+  /// No description provided for @ankunft_g11_bonbon.
+  ///
+  /// In de, this message translates to:
+  /// **'Hustenbonbon reichen'**
+  String get ankunft_g11_bonbon;
+
+  /// No description provided for @ankunft_g11_mmh.
+  ///
+  /// In de, this message translates to:
+  /// **'Mhm.'**
+  String get ankunft_g11_mmh;
+
+  /// No description provided for @ankunft_g11_legen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hälften zusammenlegen'**
+  String get ankunft_g11_legen;
+
+  /// No description provided for @ankunft_g11_gehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach hinten gehen'**
+  String get ankunft_g11_gehen;
+
+  /// No description provided for @ankunft_g11_studio.
+  ///
+  /// In de, this message translates to:
+  /// **'Studio'**
+  String get ankunft_g11_studio;
+
+  /// No description provided for @ankunft_g11_regie.
+  ///
+  /// In de, this message translates to:
+  /// **'Regie'**
+  String get ankunft_g11_regie;
+
+  /// No description provided for @ankunft_g11_atem.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Atem anhalten'**
+  String get ankunft_g11_atem;
+
+  /// No description provided for @ankunft_g11_sendung.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf Sendung'**
+  String get ankunft_g11_sendung;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

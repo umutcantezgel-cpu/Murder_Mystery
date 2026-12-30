@@ -25154,4 +25154,28 @@ class LDe extends L {
 
   @override
   String get ankunft_g10_aussteigen => 'Aussteigen';
+
+  @override
+  String get ankunft_g11_bonbon => 'Hustenbonbon reichen';
+
+  @override
+  String get ankunft_g11_mmh => 'Mhm.';
+
+  @override
+  String get ankunft_g11_legen => 'Hälften zusammenlegen';
+
+  @override
+  String get ankunft_g11_gehen => 'Nach hinten gehen';
+
+  @override
+  String get ankunft_g11_studio => 'Studio';
+
+  @override
+  String get ankunft_g11_regie => 'Regie';
+
+  @override
+  String get ankunft_g11_atem => 'Den Atem anhalten';
+
+  @override
+  String get ankunft_g11_sendung => 'Auf Sendung';
 }

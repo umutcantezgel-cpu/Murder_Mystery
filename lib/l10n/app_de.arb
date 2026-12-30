@@ -16218,5 +16218,13 @@
   "ankunft_g10_sekunden": "Sekunden",
   "ankunft_g10_hoechstens": "2 Personen, 160 kg",
   "ankunft_g10_hoehe": "Tannenhöhe",
-  "ankunft_g10_aussteigen": "Aussteigen"
+  "ankunft_g10_aussteigen": "Aussteigen",
+  "ankunft_g11_bonbon": "Hustenbonbon reichen",
+  "ankunft_g11_mmh": "Mhm.",
+  "ankunft_g11_legen": "Hälften zusammenlegen",
+  "ankunft_g11_gehen": "Nach hinten gehen",
+  "ankunft_g11_studio": "Studio",
+  "ankunft_g11_regie": "Regie",
+  "ankunft_g11_atem": "Den Atem anhalten",
+  "ankunft_g11_sendung": "Auf Sendung"
 }

@@ -25079,4 +25079,28 @@ class LEn extends L {
 
   @override
   String get ankunft_g10_aussteigen => 'Step out';
+
+  @override
+  String get ankunft_g11_bonbon => 'Pass a cough drop';
+
+  @override
+  String get ankunft_g11_mmh => 'Mhm.';
+
+  @override
+  String get ankunft_g11_legen => 'Join the halves';
+
+  @override
+  String get ankunft_g11_gehen => 'Walk to the back';
+
+  @override
+  String get ankunft_g11_studio => 'Studio';
+
+  @override
+  String get ankunft_g11_regie => 'Control room';
+
+  @override
+  String get ankunft_g11_atem => 'Hold your breath';
+
+  @override
+  String get ankunft_g11_sendung => 'On the air';
 }
