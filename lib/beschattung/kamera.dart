@@ -321,7 +321,7 @@ class _SucherState extends State<Sucher> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context);
-    final amPc = Eingabe.tastatur && MRahmen.doppelseite(context);
+    final amPc = Eingabe.ohneFinger && MRahmen.doppelseite(context);
     return Stack(
       children: [
         Positioned.fill(

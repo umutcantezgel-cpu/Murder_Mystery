@@ -18811,5 +18811,7 @@
   "saal_abbauen_ja": "Abbauen",
   "@saal_abbauen_ja": {"placeholders": {}},
   "saal_abbauen_nein": "Stehen lassen",
-  "@saal_abbauen_nein": {"placeholders": {}}
+  "@saal_abbauen_nein": {"placeholders": {}},
+  "boule_hilfe_fern": "Ziel mit den Pfeilen. Halt dann OK gedrückt und lass los, wenn der Ring klein und grün ist.",
+  "@boule_hilfe_fern": {"placeholders": {}}
 }

@@ -539,6 +539,8 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     if (_karte!.sucher) return sucherTaste(e);
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
     switch (e.logicalKey) {
+      case LogicalKeyboardKey.keyL when Eingabe.fernbedienung.value && Weltkopf.zuDenKnoepfen():
+        break;
       case LogicalKeyboardKey.keyC || LogicalKeyboardKey.keyL:
         kamera();
       case LogicalKeyboardKey.keyM || LogicalKeyboardKey.keyN || LogicalKeyboardKey.tab:

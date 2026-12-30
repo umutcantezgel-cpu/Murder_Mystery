@@ -47263,6 +47263,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Stehen lassen'**
   String get saal_abbauen_nein;
+
+  /// No description provided for @boule_hilfe_fern.
+  ///
+  /// In de, this message translates to:
+  /// **'Ziel mit den Pfeilen. Halt dann OK gedrückt und lass los, wenn der Ring klein und grün ist.'**
+  String get boule_hilfe_fern;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

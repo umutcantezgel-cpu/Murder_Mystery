@@ -278,6 +278,9 @@ Doppelseite. Gespielt wird mit Maus, Tastatur oder Controller:
 | L, N | X, Y | Liste und Notizbuch auf der Karte |
 | Bild auf und ab | rechter Stick, LB, RB | lesen |
 
+Controller gehen auch an Android-Geräten, iPhone und iPad. Auf Fernsehern mit Android TV läuft dieselbe App, dort reichen
+Kreuz, OK und Zurück der Fernbedienung: **[docs/FERNSEHER.md](docs/FERNSEHER.md)**.
+
 ## Online-Relais
 
 Online-Abende laufen **ohne eigenen Server** über ein **Supabase-Realtime-Projekt** (Free-Plan, Grenzen gelten).

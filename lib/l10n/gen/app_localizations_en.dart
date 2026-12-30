@@ -29246,4 +29246,8 @@ class LEn extends L {
 
   @override
   String get saal_abbauen_nein => 'Keep it up';
+
+  @override
+  String get boule_hilfe_fern =>
+      'Aim with the arrows. Then hold OK and let go when the ring is small and green.';
 }

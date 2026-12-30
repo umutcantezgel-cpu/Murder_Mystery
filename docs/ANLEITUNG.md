@@ -67,6 +67,13 @@ neueste freigegebene Release:
 4. Hattest du vorher eine ältere APK mit Debug-Signatur? Dann deinstalliere sie **einmal**. Dabei gehen
    lokale Karten und Fortschritte verloren.
 
+**Android-Fernseher (Android TV, Google TV)**
+
+Auf dem Fernseher läuft dieselbe `mordakte.apk`. Bring sie mit einem USB-Stick und einer Dateimanager-App hinüber. Das Spiel
+steht danach auf dem Startbildschirm und beginnt auf der **Großen Bühne**: Alle scannen das Quadrat und spielen am Handy.
+**Ohne Handys spielen** führt zu allen anderen Spielen. Kreuz, OK und Zurück der Fernbedienung reichen dafür, ein Controller
+geht auch. Halte in einem Raum **OK** gedrückt, dann kommst du zu Notizbuch und Karte, mit **Zurück** wieder in den Raum.
+
 **iPhone und iPad**
 
 Die IPA ist **unsigniert**. Du brauchst AltStore oder Sideloadly und eine kostenlose Apple-ID.
@@ -386,7 +393,7 @@ und eine Person aus dem Haus war es. Wer eine Nummer gewinnt, sieht sich hinter 
 behält ihn für sich. Zum Schluss sagt jeder, wen er verdächtigt.
 
 **Die Große Bühne:** Ein Fernseher, ein Laptop oder ein Tablet zeigt das Partyspiel, und alle spielen am eigenen Handy. Öffnet
-dort das Spiel im Browser, tippt auf das Plakat **Große Bühne** und dann auf **Bühne aufbauen**. Alle scannen das Quadrat,
+dort das Spiel im Browser oder die App auf einem Android-Fernseher, tippt auf das Plakat **Große Bühne** und dann auf **Bühne aufbauen**. Alle scannen das Quadrat,
 wünschen sich am Handy ein Spiel und ziehen den Vorhang auf. Zehn Spiele passen auf die Bühne: Der bunte Abend, Gesucht!,
 Hotel Sonderbar, Das falsche Alibi, Der Augenzeuge, Das Gerücht, Maulwurf im Haus, Vogelfrei, Um die Wette und Das Haus
 Unruh. Oben steht nur, was alle sehen dürfen. Rollen, Wörter und Verstecke bleiben auf den Handys, und der Ton kommt vom

@@ -29325,4 +29325,8 @@ class LDe extends L {
 
   @override
   String get saal_abbauen_nein => 'Stehen lassen';
+
+  @override
+  String get boule_hilfe_fern =>
+      'Ziel mit den Pfeilen. Halt dann OK gedrückt und lass los, wenn der Ring klein und grün ist.';
 }

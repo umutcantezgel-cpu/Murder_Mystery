@@ -385,6 +385,8 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
     if (!_frei || e is! KeyDownEvent) return KeyEventResult.ignored;
     switch (e.logicalKey) {
+      case LogicalKeyboardKey.keyL when Eingabe.fernbedienung.value && Weltkopf.zuDenKnoepfen():
+        break;
       case LogicalKeyboardKey.keyC || LogicalKeyboardKey.keyL || LogicalKeyboardKey.shiftLeft || LogicalKeyboardKey.controlLeft:
         karte.ducken();
       case LogicalKeyboardKey.keyF || LogicalKeyboardKey.keyN || LogicalKeyboardKey.keyQ:
