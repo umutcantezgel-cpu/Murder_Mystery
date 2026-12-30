@@ -23,7 +23,7 @@ class Feuerklappe extends Maschinenbild {
 
   @override
   late final teile = {
-    'klappe': Maschinenteil(Offset(_loch.right - 3, _loch.center.dy), weg: Offset(-_loch.width - (hoch ? 13 : 20), 0), griff: 7),
+    'klappe': Maschinenteil(Offset(_loch.right - 3, _loch.center.dy), weg: Offset(hoch ? -31.5 : -36.5, 0), griff: 7),
     for (var i = 1; i <= _laden; i++) 'kohle$i': Maschinenteil(_meine + const Offset(0, -5), weg: _glut - _meine + const Offset(0, 3), griff: 11, naehe: 13),
     for (var i = 1; i <= _laden; i++) 'er$i': Maschinenteil(_seine + const Offset(0, -5), griff: 11),
     'zug': Maschinenteil(Offset(_loch.center.dx, _loch.bottom + 7), griff: 6.5),
@@ -206,6 +206,13 @@ class Feuerklappe extends Maschinenbild {
       s
         ..hauch(q(0.1, 0.5), r.height * 0.5, Color.fromRGBO(255, 140, 60, 0.2 + 0.3 * k))
         ..linie(vieleck([q(0.14, 0.14), q(0.86, 0.14), q(0.86, 0.86), q(0.14, 0.86)]), const Color(0x66200E08), 0.5);
+      // Innen sitzt ein Riegel. An dem zieht man sie wieder zu.
+      if (w > 0.8) {
+        final o = Offset(teile['klappe']!.ort.dx + teile['klappe']!.weg.dx * w - r.left, r.height / 2);
+        s
+          ..metall(eckPfad(o, 2, 7, 0.8), _messing, h: 0.9)
+          ..metall(kreisPfad(o, 1.5), ton(_messing, 0.1), h: 0.6);
+      }
     }
     c.restore();
     for (final v in [0.2, 0.8]) {
