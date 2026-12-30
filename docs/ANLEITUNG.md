@@ -139,7 +139,7 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
   Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Kurbel und Klavier**, **Auf
   Sendung**, **Ohrenzeuge**, **Die Elstern**, **Blinde Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel
   Sonderbar** (Abschnitt 3.3).
-- **Partyspiele**: **Die Stammrunde**, **Der Butler war’s!**, **Vogelfrei**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus
+- **Partyspiele**: **Die Stammrunde**, **Der Fehdehandschuh**, **Der Butler war’s!**, **Vogelfrei**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus
   Unruh**, **Einbruch rückwärts**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
 
 Zu viel Auswahl? **Was spielen wir?** führt an die **Abendkasse**. Kassandra Knips fragt, wie viele ihr seid, wie lange ihr
@@ -413,6 +413,15 @@ jeder Übergabe hängt etwas Neues daran.
 - **Was wir vorhaben:** 24 Dinge, die ihr zusammen schaffen könnt. Jedes bringt etwas ins Zimmer.
 - **Wer dazugehört:** Unter jedem Gesicht hängen Türschilder, zum Beispiel für die beste Spürnase. Sie wandern weiter.
 - **Etwas anderes gespielt:** Auch Spiele aus dem eigenen Schrank kommen ins Buch.
+
+**Der Fehdehandschuh:** Ein Duell zu zweit, das als Nachricht hin und her fliegt. Es hat fünf kurze Runden, eine für jeden Finger.
+
+- Du suchst eine von zehn Waffen aus, spielst eine kurze Aufgabe und wirfst den Handschuh: als Link oder als QR-Code für jemanden,
+  der danebensitzt. Eine Anmeldung braucht niemand, und jeder spielt, wann es passt.
+- Wer den Link öffnet, spielt dieselbe Aufgabe. Erst danach steht da, wer besser war. Dann sucht diese Person die nächste Waffe aus.
+- In einer Gruppe darf jeder denselben Handschuh aufheben. Du bekommst dann mit jedem ein eigenes Duell.
+- Ist ein Link in der falschen App gelandet, kopier ihn und tippe im Spiel auf **Handschuh aufheben**.
+- Allein geht es in den **Fechtclub Blauer Fleck**: Zwölf Leute sind von dir beleidigt, und du willst wissen, warum.
 
 **Der Butler war’s!:** Eine Glocke klingelt, ein Wort erscheint, und du hast ungefähr fünf Sekunden: Tee einschenken, Haube auf
 die Torte, bloß nicht lachen. Dann klingelt es im nächsten Zimmer, und es wird immer schneller.

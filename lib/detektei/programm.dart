@@ -359,6 +359,22 @@ class Programm {
     );
   }
 
+  /// „Der Fehdehandschuh“: ein Duell, das als Nachricht hin und her fliegt, und ein Fechtclub für alle, die allein sind.
+  Filmtitel _handschuh(BuildContext context, L l, MetaStore meta) {
+    final stand = meta.handschuh, wartet = stand.wartend;
+    return Filmtitel(
+      id: 'handschuh',
+      titel: l.hand_titel,
+      zeile: l.hand_zeile,
+      marke: l.hand_marke,
+      spielen: () => context.go(Routes.handschuh),
+      spielenText: l.hand_hin,
+      ansehen: () => context.go('${Routes.handschuh}?club=1'),
+      ansehenText: l.hand_zum_club,
+      vermerk: wartet > 0 ? l.hand_plakat_wartet(wartet) : (stand.fertig == 0 ? null : l.hand_plakat_stand(stand.fertig)),
+    );
+  }
+
   /// „Einbruch rückwärts“: nachts zurückbringen, was Oma einmal genommen hat. Zu zweit, jeder sieht nur die eine Hälfte, oder allein mit ihr am Funkgerät.
   Filmtitel _rueckwaerts(BuildContext context, L l, MetaStore meta) {
     final stand = meta.rueckwaerts;
@@ -526,7 +542,7 @@ class Programm {
           _kabinett(context, l, meta),
         ],
       ),
-      (l.detektei_reihe_party, [_stammrunde(context, l, meta), _grosseBuehne(context, l), _rueckwaerts(context, l, meta), _butler(context, l, meta), _vogelfrei(context, l, meta), _gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
+      (l.detektei_reihe_party, [_stammrunde(context, l, meta), _grosseBuehne(context, l), _handschuh(context, l, meta), _rueckwaerts(context, l, meta), _butler(context, l, meta), _vogelfrei(context, l, meta), _gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
     ])
       if (gruppe.$2.isNotEmpty) gruppe,
   ];

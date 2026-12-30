@@ -48133,6 +48133,726 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Dien bei drei großen Empfängen mit.'**
   String get abzeichen_empfang_text;
+
+  /// No description provided for @hand_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fehdehandschuh'**
+  String get hand_titel;
+
+  /// No description provided for @hand_klingeln.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{eine Klingel} other{{n} Klingeln}}'**
+  String hand_klingeln(int n);
+
+  /// No description provided for @hand_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Duell in fünf kurzen Runden. Der Handschuh fliegt als Nachricht hin und her, jeder spielt, wann es passt.'**
+  String get hand_unter;
+
+  /// No description provided for @hand_fordern.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Duell fordern'**
+  String get hand_fordern;
+
+  /// No description provided for @hand_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch niemand'**
+  String get hand_niemand;
+
+  /// No description provided for @hand_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Du suchst eine Waffe aus und spielst eine kurze Runde. Weh tut keine davon.'**
+  String get hand_1;
+
+  /// No description provided for @hand_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Dann wirfst du den Handschuh. Er kommt als Link an, ohne Anmeldung.'**
+  String get hand_2;
+
+  /// No description provided for @hand_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück kommt er mit einer Antwort und der nächsten Waffe. Wer drei Finger färbt, hat so gut wie gewonnen.'**
+  String get hand_3;
+
+  /// No description provided for @hand_einloesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Handschuh aufheben'**
+  String get hand_einloesen;
+
+  /// No description provided for @hand_einloesen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Hast du einen Link bekommen? Füge ihn hier ein.'**
+  String get hand_einloesen_text;
+
+  /// No description provided for @hand_einfuegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einfügen'**
+  String get hand_einfuegen;
+
+  /// No description provided for @hand_kein_code.
+  ///
+  /// In de, this message translates to:
+  /// **'In diesem Text steckt kein Handschuh.'**
+  String get hand_kein_code;
+
+  /// No description provided for @hand_club_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Leute sind von dir beleidigt. Du hast keine Ahnung, warum.'**
+  String get hand_club_neu;
+
+  /// No description provided for @hand_club_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Beleidigten besiegt'**
+  String hand_club_text(int n, int von);
+
+  /// No description provided for @hand_club_offen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Sternen'**
+  String hand_club_offen(int n, int von);
+
+  /// No description provided for @hand_rechnungen.
+  ///
+  /// In de, this message translates to:
+  /// **'Offene Rechnungen'**
+  String get hand_rechnungen;
+
+  /// No description provided for @hand_bilanz.
+  ///
+  /// In de, this message translates to:
+  /// **'{a} zu {b}'**
+  String hand_bilanz(int a, int b);
+
+  /// No description provided for @hand_bilanz_gegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Duelle gegen {name}: {a} zu {b}'**
+  String hand_bilanz_gegen(String name, int a, int b);
+
+  /// No description provided for @hand_kaputt.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Handschuh hat ein Loch'**
+  String get hand_kaputt;
+
+  /// No description provided for @hand_kaputt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Unterwegs ist ein Stück vom Link verloren gegangen. Lass ihn dir noch einmal schicken.'**
+  String get hand_kaputt_text;
+
+  /// No description provided for @hand_neuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Handschuh ist neuer als dein Spiel'**
+  String get hand_neuer;
+
+  /// No description provided for @hand_neuer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktualisiere das Spiel und öffne den Link noch einmal.'**
+  String get hand_neuer_text;
+
+  /// No description provided for @hand_wirft.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} wirft dir den Fehdehandschuh hin'**
+  String hand_wirft(String name);
+
+  /// No description provided for @hand_wirft_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Handschuh von {name} ist wieder da'**
+  String hand_wirft_zurueck(String name);
+
+  /// No description provided for @hand_wirft_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Fünf kurze Runden, fünf Finger. Wer mehr davon färbt, gewinnt.'**
+  String get hand_wirft_text;
+
+  /// No description provided for @hand_aufheben.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufheben'**
+  String get hand_aufheben;
+
+  /// No description provided for @hand_ansehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ansehen'**
+  String get hand_ansehen;
+
+  /// No description provided for @hand_du_bist_dran.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist dran'**
+  String get hand_du_bist_dran;
+
+  /// No description provided for @hand_du_waehlst.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist dran'**
+  String get hand_du_waehlst;
+
+  /// No description provided for @hand_du_waehlst_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Such die nächste Waffe aus und leg vor.'**
+  String get hand_du_waehlst_text;
+
+  /// No description provided for @hand_vorgelegt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat vorgelegt'**
+  String hand_vorgelegt(String name);
+
+  /// No description provided for @hand_vorgelegt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{waffe} ist an der Reihe. Das Ergebnis siehst du, sobald du selbst dran warst.'**
+  String hand_vorgelegt_text(String waffe);
+
+  /// No description provided for @hand_bereit.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Handschuh will zurück'**
+  String get hand_bereit;
+
+  /// No description provided for @hand_bereit_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast gespielt. Jetzt musst du ihn nur noch werfen.'**
+  String get hand_bereit_text;
+
+  /// No description provided for @hand_unterwegs.
+  ///
+  /// In de, this message translates to:
+  /// **'Unterwegs'**
+  String get hand_unterwegs;
+
+  /// No description provided for @hand_unterwegs_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bisher hat ihn niemand aufgehoben.'**
+  String get hand_unterwegs_text;
+
+  /// No description provided for @hand_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist dran'**
+  String hand_wartet(String name);
+
+  /// No description provided for @hand_wartet_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Sobald du eine Antwort bekommst, öffnest du den Link, und es geht hier weiter.'**
+  String get hand_wartet_text;
+
+  /// No description provided for @hand_bescheid.
+  ///
+  /// In de, this message translates to:
+  /// **'Bescheid geben'**
+  String get hand_bescheid;
+
+  /// No description provided for @hand_revanche.
+  ///
+  /// In de, this message translates to:
+  /// **'Neues Duell'**
+  String get hand_revanche;
+
+  /// No description provided for @hand_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get hand_nochmal;
+
+  /// No description provided for @hand_waffe.
+  ///
+  /// In de, this message translates to:
+  /// **'Waffe aussuchen'**
+  String get hand_waffe;
+
+  /// No description provided for @hand_antworten.
+  ///
+  /// In de, this message translates to:
+  /// **'Antworten'**
+  String get hand_antworten;
+
+  /// No description provided for @hand_werfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Handschuh werfen'**
+  String get hand_werfen;
+
+  /// No description provided for @hand_erinnern.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal schicken'**
+  String get hand_erinnern;
+
+  /// No description provided for @hand_wegwerfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Duell vergessen'**
+  String get hand_wegwerfen;
+
+  /// No description provided for @hand_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{a} Finger zu {b}'**
+  String hand_stand(int a, int b);
+
+  /// No description provided for @hand_gewonnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewonnen, {a} zu {b}'**
+  String hand_gewonnen(int a, int b);
+
+  /// No description provided for @hand_verloren.
+  ///
+  /// In de, this message translates to:
+  /// **'Verloren, {b} zu {a}'**
+  String hand_verloren(int a, int b);
+
+  /// No description provided for @hand_remis.
+  ///
+  /// In de, this message translates to:
+  /// **'Unentschieden, {a} zu {a}'**
+  String hand_remis(int a);
+
+  /// No description provided for @hand_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Finger {n} von 5'**
+  String hand_finger(int n);
+
+  /// No description provided for @hand_koffer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Waffe gibt es nur einmal im Duell.'**
+  String get hand_koffer_text;
+
+  /// No description provided for @hand_benutzt.
+  ///
+  /// In de, this message translates to:
+  /// **'schon benutzt'**
+  String get hand_benutzt;
+
+  /// No description provided for @hand_kann.
+  ///
+  /// In de, this message translates to:
+  /// **'kann es gut'**
+  String get hand_kann;
+
+  /// No description provided for @hand_schwach.
+  ///
+  /// In de, this message translates to:
+  /// **'mag das gar nicht'**
+  String get hand_schwach;
+
+  /// No description provided for @hand_schwach_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Damit tut sich diese Person schwer.'**
+  String get hand_schwach_text;
+
+  /// No description provided for @hand_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuschlagen'**
+  String get hand_los;
+
+  /// No description provided for @hand_aufgeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde abgeben'**
+  String get hand_aufgeben;
+
+  /// No description provided for @hand_gelegt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat schon gespielt. Was dabei herauskam, bleibt geheim, bis du fertig bist.'**
+  String hand_gelegt(String name);
+
+  /// No description provided for @hand_letzter_versuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast die Runde schon einmal angefangen. Dieses Mal gilt es.'**
+  String get hand_letzter_versuch;
+
+  /// No description provided for @hand_zu_oft.
+  ///
+  /// In de, this message translates to:
+  /// **'Zweimal angefangen, zweimal weggelaufen. Diese Runde ist verloren.'**
+  String get hand_zu_oft;
+
+  /// No description provided for @hand_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'weggelaufen'**
+  String get hand_weg;
+
+  /// No description provided for @hand_verdeckt.
+  ///
+  /// In de, this message translates to:
+  /// **'noch geheim'**
+  String get hand_verdeckt;
+
+  /// No description provided for @hand_runde_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Treffer für dich'**
+  String get hand_runde_du;
+
+  /// No description provided for @hand_runde_er.
+  ///
+  /// In de, this message translates to:
+  /// **'Treffer für {name}'**
+  String hand_runde_er(String name);
+
+  /// No description provided for @hand_runde_gleich.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich gut'**
+  String get hand_runde_gleich;
+
+  /// No description provided for @hand_vorlage.
+  ///
+  /// In de, this message translates to:
+  /// **'Das muss {name} erst einmal nachmachen.'**
+  String hand_vorlage(String name);
+
+  /// No description provided for @hand_vorlage_offen.
+  ///
+  /// In de, this message translates to:
+  /// **'Das muss dir erst einmal jemand nachmachen.'**
+  String get hand_vorlage_offen;
+
+  /// No description provided for @hand_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get hand_weiter;
+
+  /// No description provided for @hand_ausgang.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Ergebnis'**
+  String get hand_ausgang;
+
+  /// No description provided for @hand_wurf_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Wem wirfst du ihn hin?'**
+  String get hand_wurf_neu;
+
+  /// No description provided for @hand_wurf_neu_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schick ihn einer Person oder gleich einer ganzen Gruppe. Wer ihn aufhebt, bekommt ein eigenes Duell mit dir.'**
+  String get hand_wurf_neu_text;
+
+  /// No description provided for @hand_wurf_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zu {name}'**
+  String hand_wurf_zurueck(String name);
+
+  /// No description provided for @hand_wurf_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schick ihn in dieselbe Unterhaltung.'**
+  String get hand_wurf_text;
+
+  /// No description provided for @hand_wurf_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} weiß noch nicht, wie es ausging.'**
+  String hand_wurf_ende(String name);
+
+  /// No description provided for @hand_wisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Wisch ihn nach oben'**
+  String get hand_wisch;
+
+  /// No description provided for @hand_qr.
+  ///
+  /// In de, this message translates to:
+  /// **'QR-Code zeigen'**
+  String get hand_qr;
+
+  /// No description provided for @hand_qr_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'QR-Code weglegen'**
+  String get hand_qr_zu;
+
+  /// No description provided for @hand_qr_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Für alle, die danebensitzen: Kamera drauf, und der Handschuh wechselt die Hand.'**
+  String get hand_qr_text;
+
+  /// No description provided for @hand_spitze.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazu sagst du:'**
+  String get hand_spitze;
+
+  /// No description provided for @hand_andere.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere'**
+  String get hand_andere;
+
+  /// No description provided for @hand_post_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Klatsch! {name} wirft dir den Fehdehandschuh hin. {spitze} Fünf kurze Runden, du kannst sofort spielen:'**
+  String hand_post_neu(String name, String spitze);
+
+  /// No description provided for @hand_post_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Klatsch! {name} hat geantwortet, und du bist wieder dran. {spitze}'**
+  String hand_post_zurueck(String name, String spitze);
+
+  /// No description provided for @hand_post_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Duell ist entschieden: {a} gegen {b}, {x} zu {y}. {spitze}'**
+  String hand_post_ende(String a, String b, int x, int y, String spitze);
+
+  /// No description provided for @hand_briefe.
+  ///
+  /// In de, this message translates to:
+  /// **'Brief {n} von {von}'**
+  String hand_briefe(int n, int von);
+
+  /// No description provided for @hand_brief_an.
+  ///
+  /// In de, this message translates to:
+  /// **'Brief an {name}'**
+  String hand_brief_an(String name);
+
+  /// No description provided for @hand_brief_ansehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Brief ansehen'**
+  String get hand_brief_ansehen;
+
+  /// No description provided for @hand_beweise.
+  ///
+  /// In de, this message translates to:
+  /// **'Was an den Briefen auffällt'**
+  String get hand_beweise;
+
+  /// No description provided for @hand_wer_wars.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hat sie geschrieben?'**
+  String get hand_wer_wars;
+
+  /// No description provided for @hand_naechster.
+  ///
+  /// In de, this message translates to:
+  /// **'Der nächste Handschuh'**
+  String get hand_naechster;
+
+  /// No description provided for @hand_wartet_draussen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wartet noch vor der Tür'**
+  String get hand_wartet_draussen;
+
+  /// No description provided for @hand_wartet_draussen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Kommt dran, sobald der Platz frei ist.'**
+  String get hand_wartet_draussen_text;
+
+  /// No description provided for @hand_planche.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf die Planche'**
+  String get hand_planche;
+
+  /// No description provided for @hand_weiterfechten.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterfechten'**
+  String get hand_weiterfechten;
+
+  /// No description provided for @hand_neu_anfangen.
+  ///
+  /// In de, this message translates to:
+  /// **'Duell abbrechen'**
+  String get hand_neu_anfangen;
+
+  /// No description provided for @hand_laeuft.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Duell läuft noch, es steht {a} zu {b}.'**
+  String hand_laeuft(int a, int b);
+
+  /// No description provided for @hand_staerke.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie ernst soll es werden?'**
+  String get hand_staerke;
+
+  /// No description provided for @hand_staerke_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Beleidigt'**
+  String get hand_staerke_1;
+
+  /// No description provided for @hand_staerke_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Empört'**
+  String get hand_staerke_2;
+
+  /// No description provided for @hand_staerke_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Außer sich'**
+  String get hand_staerke_3;
+
+  /// No description provided for @hand_beschuldigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Such dir jemanden aus'**
+  String get hand_beschuldigen;
+
+  /// No description provided for @hand_beschuldigen_wen.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} beschuldigen'**
+  String hand_beschuldigen_wen(String name);
+
+  /// No description provided for @hand_letztes.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum letzten Duell'**
+  String get hand_letztes;
+
+  /// No description provided for @hand_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Paar für alle'**
+  String get hand_ende;
+
+  /// No description provided for @hand_in_den_club.
+  ///
+  /// In de, this message translates to:
+  /// **'In den Club'**
+  String get hand_in_den_club;
+
+  /// No description provided for @hand_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Wirf jemandem per Nachricht den Handschuh hin und ficht mit Tortenheber, Fliegenklatsche und Einmachglas. Allein wartet ein ganzer Club, der von dir beleidigt ist.'**
+  String get hand_zeile;
+
+  /// No description provided for @hand_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu zweit über jede Entfernung, oder allein'**
+  String get hand_marke;
+
+  /// No description provided for @hand_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Klatsch'**
+  String get hand_hin;
+
+  /// No description provided for @hand_plakat_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Handschuh wartet} other{{n} Handschuhe warten}}'**
+  String hand_plakat_wartet(int n);
+
+  /// No description provided for @hand_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Duell} other{{n} Duelle}}'**
+  String hand_plakat_stand(int n);
+
+  /// No description provided for @hand_zum_club.
+  ///
+  /// In de, this message translates to:
+  /// **'Fechtclub'**
+  String get hand_zum_club;
+
+  /// No description provided for @abzeichen_klatsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Klatsch!'**
+  String get abzeichen_klatsch;
+
+  /// No description provided for @abzeichen_klatsch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Trag ein Duell mit einem echten Menschen bis zum Ende aus.'**
+  String get abzeichen_klatsch_text;
+
+  /// No description provided for @abzeichen_satisfaktion.
+  ///
+  /// In de, this message translates to:
+  /// **'Satisfaktion'**
+  String get abzeichen_satisfaktion;
+
+  /// No description provided for @abzeichen_satisfaktion_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Besiege alle zwölf Mitglieder im Fechtclub Blauer Fleck.'**
+  String get abzeichen_satisfaktion_text;
+
+  /// No description provided for @hand_getroffen.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist getroffen'**
+  String get hand_getroffen;
+
+  /// No description provided for @hand_briefe_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Briefe, {n} von {von}'**
+  String hand_briefe_knopf(int n, int von);
+
+  /// No description provided for @hand_fremd_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'{a} gegen {b}'**
+  String hand_fremd_titel(String a, String b);
+
+  /// No description provided for @hand_fremd_sieg.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} gewinnt, {a} zu {b}'**
+  String hand_fremd_sieg(String name, int a, int b);
+
+  /// No description provided for @hand_fremd_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier fechten zwei andere. Du darfst zusehen oder selbst jemandem den Handschuh hinwerfen.'**
+  String get hand_fremd_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

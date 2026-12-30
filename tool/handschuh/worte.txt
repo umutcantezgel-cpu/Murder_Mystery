@@ -1,0 +1,117 @@
+# Alles, was nicht zu einem Mitglied des Clubs gehört. Unter jeder Überschrift eine Zeile je Fassung, Deutsch | Englisch.
+
+# Name und ein Satz für den Koffer. Die Kennung steht in lib/handschuh/waffe.dart.
+[waffe monokel]
+Das Monokel | The monocle
+Zeichne einen Kreis, so rund es geht. | Draw a circle, as round as you can.
+[waffe torte]
+Der Tortenheber | The cake server
+Teile eine schiefe Torte genau in der Mitte. | Cut a crooked cake exactly in half.
+[waffe uhr]
+Die Taschenuhr | The pocket watch
+Halte den Zeiger im Dunkeln auf der Zwölf an. | Stop the hand on twelve in the dark.
+[waffe glas]
+Das Einmachglas | The preserving jar
+Schau kurz hin und schätze, wie viel darin ist. | Take a quick look and guess how much is inside.
+[waffe klatsche]
+Die Fliegenklatsche | The fly swatter
+Klatsche genau im Takt. | Clap exactly in time.
+[waffe etui]
+Das leere Etui | The empty case
+Merke dir den Tisch und finde heraus, was fehlt. | Memorise the table and find out what is missing.
+[waffe lampe]
+Die Taschenlampe | The torch
+Erwische den Dieb am Fenster und niemanden sonst. | Catch the thief at the window, and nobody else.
+[waffe glocke]
+Die Tischglocke | The table bell
+Acht winzige Aufgaben beim Butler, so schnell es geht. | Eight tiny tasks for the butler, as fast as you can.
+[waffe sanduhr]
+Die Sanduhr | The hourglass
+Überstunden beim Butler. Wer länger durchhält, gewinnt. | Overtime with the butler. Whoever lasts longer wins.
+[waffe buch]
+Das Rätselbuch | The puzzle book
+Ein Rätsel aus dem Kabinett. Die Zeit läuft. | One puzzle from the cabinet. The clock is running.
+
+# Die Fechtmeisterin Florentine Parade. Sie leitet jedes Duell, auch das zwischen Freunden.
+[meisterin]
+Florentine Parade | Florentina Parry
+Fechtmeisterin | Fencing mistress
+
+[los]
+Haltung. Höflichkeit. Los. | Posture. Politeness. Go.
+Verbeugen, lächeln, zuschlagen. | Bow, smile, strike.
+Rücken gerade, Kinn hoch, und bitte nichts umwerfen. | Back straight, chin up, and please do not knock anything over.
+Ich zähle nicht bis drei. Ihr wisst, wie es geht. | I shall not count to three. You know how this works.
+Der Saal ist gefegt. Jetzt seid ihr dran. | The hall has been swept. Now it is your turn.
+Es darf gelacht werden, aber erst danach. | Laughing is allowed, but only afterwards.
+
+[treffer]
+Touché. Das saß. | Touché. That one landed.
+Ein sauberer Treffer. Ich schreibe ihn auf. | A clean hit. I am writing it down.
+Sehr hübsch. Der Finger gehört dir. | Very pretty. That finger is yours.
+So macht man das. Bitte nicht angeben. | That is how it is done. Please do not gloat.
+Das war Eleganz oder Glück. Beides zählt. | That was either elegance or luck. Both count.
+
+[daneben]
+Getroffen. Atme aus, es war nur ein Finger. | You are hit. Breathe out, it was only a finger.
+Das ging daneben. Es hat aber gut ausgesehen. | That one missed. It did look good, though.
+Der Finger geht hinüber. Der Stolz bleibt hier. | The finger goes over there. The pride stays here.
+Kopf hoch. Eine Hand hat fünf davon. | Chin up. A hand has five of those.
+So etwas passiert den Besten. Mir allerdings nie. | It happens to the best. Though never to me.
+
+[gleich]
+Genau gleich gut. Der Finger bleibt weiß. | Exactly as good. The finger stays white.
+Unentschieden. Ihr dürft euch beide ein bisschen freuen. | A draw. You may both be a little pleased.
+Das ist mir zuletzt bei Zwillingen passiert. | The last time I saw that, it was twins.
+
+[sieg]
+Das Duell ist entschieden. Gib die Hand, nicht an. | The duel is decided. Offer your hand, not a speech.
+Gewonnen. Verbeuge dich tief, dann sieht niemand das Grinsen. | You won. Bow deeply, then nobody will see the grin.
+Die Ehre ist wiederhergestellt. Sie hat jetzt sogar Glanz. | Honour is restored. It even has a shine now.
+
+[pleite]
+Verloren, aber mit geradem Rücken. Das gibt es selten. | You lost, but with a straight back. That is rare.
+Ein guter Verlierer ist mir lieber als ein lauter Sieger. | I prefer a good loser to a loud winner.
+Heb den Handschuh auf. Er fliegt auch in die andere Richtung. | Pick up the glove. It flies in the other direction, too.
+
+[remis]
+Niemand hat gewonnen. Dann haben wohl beide recht. | Nobody has won. I suppose you are both right.
+Eine Hand für jeden. Schüttelt sie euch gleich gegenseitig. | One hand each. You may as well shake them.
+
+# Die Geschichte des Fechtclubs.
+[club]
+Fechtclub Blauer Fleck | The Blue Bruise Fencing Club
+Gegründet, weil jemand beleidigt war | Founded because somebody was offended
+
+[anfang]
+Auf deiner Fußmatte liegt ein weißer Handschuh. Daneben steht ein Baron und zittert vor Empörung. | A white glove is lying on your doormat. Next to it stands a baron, trembling with indignation.
+Du sollst ihm einen beleidigenden Brief geschrieben haben. Du hast noch nie von ihm gehört. | Apparently you wrote him an insulting letter. You have never heard of him.
+Hinter ihm warten schon die Nächsten. Alle halten einen Brief in der Hand, und alle ziehen gerade einen Handschuh aus. | The next ones are already waiting behind him. They are all holding a letter, and they are all taking off a glove.
+Der ganze Fechtclub Blauer Fleck ist beleidigt. Von dir. Jemand schreibt in deinem Namen, und du willst wissen, wer. | The whole Blue Bruise Fencing Club is offended. By you. Somebody is writing in your name, and you want to know who.
+
+[briefe]
+Nach jedem Sieg bekommst du den Brief zu sehen. Einer davon verrät mehr als die anderen. | After every victory you get to see the letter. One of them gives away more than the others.
+
+[verdacht]
+Elf Briefe liegen auf dem Fechtboden. Alle in derselben Handschrift, alle in deinem Namen. | Eleven letters are lying on the fencing floor. All in the same hand, all in your name.
+Zwölf Leute stehen im Kreis und sehen dich an. Eine Person davon hat sie geschrieben. | Twelve people stand in a circle and look at you. One of them wrote the letters.
+
+[wer]
+Wer hat die Briefe geschrieben? | Who wrote the letters?
+
+[geloest]
+Florentine Parade nimmt die Feder aus dem Ärmel und legt sie auf den Tisch. Mit links. | Florentina Parry takes the pen out of her sleeve and lays it on the table. With her left hand.
+Früher war der Saal jeden Abend voll, sagt sie. Dann vertrugen sich alle, und keiner hatte mehr einen Grund zu kommen. | The hall used to be full every night, she says. Then everybody made up, and nobody had a reason to come any more.
+Wer zufrieden ist, bleibt zu Hause. Wer beleidigt ist, steht am nächsten Abend vor der Tür. | People who are content stay at home. People who are offended are at the door the very next evening.
+Deinen Namen hat sie aus der Zeitung. Du warst die einzige Person, der sie zutraute, dass sie es herausfindet. | She took your name from the newspaper. You were the only person she trusted to find out.
+Im Saal ist es so still, dass man die Dielen hört. Dann zieht sie ihren Handschuh aus. | The hall is so quiet that you can hear the floorboards. Then she takes off her glove.
+
+[ende]
+Florentine Parade verliert, verbeugt sich und lacht. Das hat hier noch niemand gehört. | Florentina Parry loses, bows and laughs. Nobody here has ever heard that before.
+Aus dem Schrank holt sie elf linke Handschuhe. Jeder hat gefehlt, und keiner hat gefragt. | From the cupboard she takes eleven left gloves. Every one had been missing, and nobody had asked.
+Alle bekommen ein Paar zurück. Der rechte ist der eigene, der linke gehört jemandem, mit dem man gestritten hat. | Everybody gets a pair back. The right one is their own, the left one belongs to somebody they quarrelled with.
+Der Baron hat jetzt links Mehl am Daumen und findet das unerhört. Er zieht ihn trotzdem nicht mehr aus. | The Baron now has flour on his left thumb and calls it an outrage. He still will not take it off.
+Am nächsten Abend ist der Saal voll. Alle sind furchtbar beleidigt, dass man ihnen das verschwiegen hat. | The next evening the hall is full. Everybody is terribly offended that nobody told them.
+
+[danach]
+Der Club steht dir offen. Wer verloren hat, übt übrigens. | The club is open to you. By the way, those who lost have been practising.

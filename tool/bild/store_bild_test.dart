@@ -51,6 +51,13 @@ import 'package:mordakte/vogelfrei/vorrat.dart' show Fluchtvorrat;
 import 'package:mordakte/passagiere/passagiere_seite.dart';
 import 'package:mordakte/passagiere/reise.dart' show Zeichen;
 import 'package:mordakte/passagiere/vorrat.dart';
+import 'package:mordakte/handschuh/duell.dart';
+import 'package:mordakte/handschuh/handschuh_seite.dart';
+import 'package:mordakte/handschuh/stand.dart';
+import 'package:mordakte/handschuh/vorrat.dart';
+import 'package:mordakte/handschuh/waffe.dart';
+import 'package:mordakte/kabinett/werkstatt.dart' show Werkstatt;
+import 'package:mordakte/meta/meta_store.dart' as ich show Gesicht, Loadout;
 import 'package:mordakte/hotel/hotel_seite.dart';
 import 'package:mordakte/hotel/nachtpult.dart';
 import 'package:mordakte/hotel/vorrat.dart';
@@ -474,6 +481,24 @@ void main() {
       while (werk.akt != butler.Akt.spiel || werk.t < 1.5) {
         await w.laufe(const Duration(milliseconds: 60));
       }
+    });
+    // Drei von fünf Fingern sind gefärbt, und die Klinge sitzt.
+    motiv('handschuh', (w) async {
+      final v = (await w.t.runAsync(() async => (await Handschuhvorrat.laden(sprache), await Butlervorrat.laden(sprache), await Werkstatt.laden(sprache))))!;
+      await w.zeige(HandschuhSeite(zurueck: '/', vorrat: v.$1, butler: v.$2, werkstatt: v.$3, saat: 4));
+      final z = math.Random(8), seite = w.t.state<HandschuhSeiteState>(find.byType(HandschuhSeite));
+      const kim = Fechter('Kim', ich.Loadout()), mira = Fechter('Mira', ich.Loadout(coat: 2, hat: 'beret', gesicht: ich.Gesicht(weich: true, haar: 4, frisur: 'zopf', brille: true)));
+      var d = const Duell(nummer: 77000, a: kim, b: mira);
+      for (final (waffe, sieger) in const [(Waffe.lampe, 1), (Waffe.monokel, 0), (Waffe.torte, 0)]) {
+        final saat = 100 + d.runden.length;
+        d = d.waehle(waffe, saat);
+        for (var i = 0; i < 2; i++) {
+          d = d.schlage(d.dran!, waffe.ausgedacht(saat, d.dran == sieger ? 88 : 40, z));
+          if (d.offen == null) break;
+        }
+      }
+      seite.geh(HandschuhWo.nach, duell: Hausduell(duell: d, ich: 0), runde: 2);
+      await w.laufe(const Duration(milliseconds: 2600));
     });
     // Der frische Steckbrief der Klinkenputzer.
     motiv('gesucht', (w) async {

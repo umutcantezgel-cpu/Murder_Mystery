@@ -48,6 +48,8 @@ const Map<String, Klangbild> spielKlang = {
   rueckwaertsImHaus: Klangbild(musik: 'spiel_rueckwaerts', zweispurig: true, pegel: 0.42, atmosphaere: 'atmo_schlafhaus'),
   rueckwaertsWach: Klangbild(musik: null, atmosphaere: null, blende: _hurtig),
   // „Der Butler war’s!“: Im Dienst läuft das ganze Haus, mit jedem „Schneller!“ ein wenig mehr. Danach poliert jemand das Silber.
+  // „Der Fehdehandschuh“: Bis es eine eigene Fechtmusik gibt, leiht sich der Saal das Klingelbrett.
+  '/handschuh': Klangbild(musik: 'spiel_butler', pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   '/butler/runde': Klangbild(musik: 'spiel_butler', pegel: 0.55, atmosphaere: 'atmo_salon', wechsel: ['raetsel_2']),
   '/butler': Klangbild(musik: 'spiel_butler', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   'butler:dienst1': Klangbild(musik: 'spiel_butler_1', pegel: 0.6, atmosphaere: null, blende: _hurtig),

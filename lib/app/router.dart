@@ -48,6 +48,7 @@ import '../klang/spielmusik.dart';
 import '../elstern/elstern_seite.dart';
 import '../butler/butler_seite.dart';
 import '../butler/gemeinsam/seite.dart';
+import '../handschuh/handschuh_seite.dart';
 import '../rueckwaerts/rueckwaerts_seite.dart';
 import '../rueckwaerts/runde_seite.dart';
 import '../vogelfrei/runde_seite.dart';
@@ -194,6 +195,7 @@ abstract final class Routes {
   /// „Großer Empfang“: alle zugleich, jeder am eigenen Gerät, und wo man sich dafür trifft.
   static const butlerrunde = '/butler/runde';
   static const butlerTreffen = '/gemeinsam?ziel=${RundenKapitel.butler}';
+  static const handschuh = '/handschuh';
   static const rueckwaerts = '/rueckwaerts';
   static const rueckwaertsrunde = '/rueckwaerts/runde';
   static const rueckwaertsTreffen = '/gemeinsam?ziel=${RundenKapitel.rueckwaerts}';
@@ -442,6 +444,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       },
     ),
     GoRoute(path: Routes.stammrunde, pageBuilder: (c, s) => _fade(c, s, StammrundeSeite(zurueck: _woher(s), spiel: s.uri.queryParameters['spiel']))),
+    GoRoute(path: Routes.handschuh, pageBuilder: (c, s) => _fade(c, s, HandschuhSeite(key: const ValueKey('handschuh'), zurueck: _woher(s), post: s.uri.queryParameters['h'], club: s.uri.queryParameters['club'] == '1'))),
     GoRoute(path: Routes.butlerrunde, pageBuilder: (c, s) => _fade(c, s, const EmpfangSeite())),
     GoRoute(
       path: Routes.butler,
