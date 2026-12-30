@@ -12,6 +12,7 @@ import '../ui/haptics.dart';
 import 'aufgabe.dart';
 import 'pinsel.dart';
 import 'spielwerk.dart';
+import 'streich.dart';
 import 'zeichen.dart';
 
 /// Wo eine Bühne auf dem Bildschirm liegt. Die inneren 400 mal 400 sind immer ganz zu sehen, darüber ist Platz für Befehl und Kerze.
@@ -57,10 +58,16 @@ typedef Duellmaler = void Function(Canvas c, Rect ganz, int platz, Brettstand br
 
 /// Spielt ein [Spielwerk] auf dem ganzen Bildschirm: Uhr, Hände, Pause.
 class Butlerbuehne extends StatefulWidget {
-  const Butlerbuehne({super.key, required this.werk, required this.onEnde, required this.onRaus, this.duellbrett});
+  const Butlerbuehne({super.key, required this.werk, required this.onEnde, required this.onRaus, this.duellbrett, this.streich, this.gruppe = false});
   final Spielwerk werk;
   final VoidCallback onEnde, onRaus;
   final Duellmaler? duellbrett;
+
+  /// Was einem jemand eingebrockt hat, siehe `gemeinsam/`.
+  final Streich? streich;
+
+  /// Alle spielen zugleich am eigenen Gerät: Die Pause hält nur das eigene an.
+  final bool gruppe;
 
   @override
   State<Butlerbuehne> createState() => ButlerbuehneState();
@@ -144,6 +151,11 @@ class ButlerbuehneState extends State<Butlerbuehne> with SingleTickerProviderSta
 
   void _zurueck() => _pause ? widget.onRaus() : _halte(true);
 
+  Offset _ort(int i, Offset p) {
+    final o = _felder[i].zurBuehne(p), s = widget.streich;
+    return s == null || werk.akt == Akt.brett ? o : s.heraus(o, werk.seitBefehl);
+  }
+
   int _platzBei(Offset p) => math.max(0, _felder.indexWhere((f) => f.ort.contains(p)));
 
   void _ab(PointerDownEvent e) {
@@ -151,14 +163,14 @@ class ButlerbuehneState extends State<Butlerbuehne> with SingleTickerProviderSta
     if (e.kind == PointerDeviceKind.mouse && e.buttons != 1) return;
     _fokus.requestFocus();
     final i = _finger[e.pointer] = _platzBei(e.localPosition);
-    werk.druck(i, _felder[i].zurBuehne(e.localPosition));
+    werk.druck(i, _ort(i, e.localPosition));
   }
 
   void _bewegt(PointerMoveEvent e) {
     final i = _finger[e.pointer];
     if (i == null) return;
-    final f = _felder[i], wo = f.zurBuehne(e.localPosition);
-    werk.zug(i, wo, wo - f.zurBuehne(e.localPosition - e.localDelta));
+    final wo = _ort(i, e.localPosition);
+    werk.zug(i, wo, wo - _ort(i, e.localPosition - e.localDelta));
   }
 
   void _auf(PointerEvent e) {
@@ -168,7 +180,7 @@ class ButlerbuehneState extends State<Butlerbuehne> with SingleTickerProviderSta
 
   void _schwebt(PointerHoverEvent e) {
     if (_pause || _felder.isEmpty || werk.plaetze.length > 1) return;
-    werk.schwebe(0, _felder[0].zurBuehne(e.localPosition));
+    werk.schwebe(0, _ort(0, e.localPosition));
   }
 
   static final _pfeile = {LogicalKeyboardKey.arrowLeft: Seite.links, LogicalKeyboardKey.arrowRight: Seite.rechts, LogicalKeyboardKey.arrowUp: Seite.hoch, LogicalKeyboardKey.arrowDown: Seite.runter};
@@ -182,11 +194,11 @@ class ButlerbuehneState extends State<Butlerbuehne> with SingleTickerProviderSta
     if (_pause || !(ModalRoute.of(context)?.isCurrent ?? true)) return KeyEventResult.ignored;
     final zwei = werk.plaetze.length > 1, unten = e is! KeyUpEvent;
     if (_pfeile[e.logicalKey] case final s?) {
-      if (e is! KeyRepeatEvent) werk.pfeil(zwei ? 1 : 0, s, unten);
+      if (e is! KeyRepeatEvent) werk.pfeil(zwei ? 1 : 0, widget.streich?.pfeil(s) ?? s, unten);
       return KeyEventResult.handled;
     }
     if (_linkeHand[e.physicalKey] case final s?) {
-      if (e is! KeyRepeatEvent) werk.pfeil(0, s, unten);
+      if (e is! KeyRepeatEvent) werk.pfeil(0, widget.streich?.pfeil(s) ?? s, unten);
       return KeyEventResult.handled;
     }
     if (_ok.contains(e.logicalKey)) {
@@ -244,7 +256,7 @@ class ButlerbuehneState extends State<Butlerbuehne> with SingleTickerProviderSta
                         child: CustomPaint(
                           size: box.biggest,
                           willChange: true,
-                          painter: _Maler(werk, _felder, _kulissen, widget.duellbrett, MediaQuery.devicePixelRatioOf(context), l.but_weiter, _uhr),
+                          painter: _Maler(werk, _felder, _kulissen, widget.duellbrett, MediaQuery.devicePixelRatioOf(context), l.but_weiter, _uhr, streich: widget.streich, urteil: widget.gruppe),
                         ),
                       );
                     },
@@ -268,7 +280,7 @@ class ButlerbuehneState extends State<Butlerbuehne> with SingleTickerProviderSta
                             children: [
                               Text(l.but_pause, textAlign: TextAlign.center, style: MSchrift.von(context).titel.copyWith(fontSize: 40, color: const Color(0xFFFFF2D6))),
                               const SizedBox(height: MMass.s8),
-                              Text(l.but_pause_text, textAlign: TextAlign.center, style: MSchrift.von(context).text.copyWith(fontSize: 18, color: const Color(0xFFE9DCF2))),
+                              Text(widget.gruppe ? l.emp_pause : l.but_pause_text, textAlign: TextAlign.center, style: MSchrift.von(context).text.copyWith(fontSize: 18, color: const Color(0xFFE9DCF2))),
                               const SizedBox(height: MMass.s24),
                               MKnopf(key: const ValueKey('butler-weiter'), text: l.but_weiter, icon: Icons.play_arrow_rounded, gross: true, onPressed: () => _halte(false)),
                               const SizedBox(height: MMass.s12),
@@ -309,6 +321,53 @@ class ButlerbuehneState extends State<Butlerbuehne> with SingleTickerProviderSta
   }
 }
 
+/// Dasselbe Haus zum Zuschauen: Auf der großen Bühne spielt niemand, da läuft nur die Uhr.
+class Butlerblick extends StatefulWidget {
+  const Butlerblick({super.key, required this.werk});
+  final Spielwerk werk;
+
+  @override
+  State<Butlerblick> createState() => _ButlerblickState();
+}
+
+class _ButlerblickState extends State<Butlerblick> with SingleTickerProviderStateMixin {
+  final _uhr = _Uhr(), _kulisse = _Kulisse();
+  late final Ticker _ticker = createTicker(_tick);
+  Duration _zuletzt = Duration.zero;
+
+  @override
+  void initState() {
+    super.initState();
+    _ticker.start();
+  }
+
+  void _tick(Duration jetzt) {
+    final dt = _zuletzt == Duration.zero ? 0.0 : math.min(0.05, (jetzt - _zuletzt).inMicroseconds / 1e6);
+    _zuletzt = jetzt;
+    widget.werk.tick(dt);
+    widget.werk.akt == Akt.ende ? _ticker.stop() : _uhr.tick();
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    _uhr.dispose();
+    _kulisse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => RepaintBoundary(
+      child: CustomPaint(
+        size: box.biggest,
+        willChange: true,
+        painter: _Maler(widget.werk, [Feld(Offset.zero & box.biggest, EdgeInsets.zero)], [_kulisse], null, MediaQuery.devicePixelRatioOf(context), '', _uhr),
+      ),
+    ),
+  );
+}
+
 /// Die Rückwand einer Aufgabe als fertiges Bild. Sie steht still, also wird sie nur einmal gemalt.
 class _Kulisse {
   Object? _was;
@@ -337,13 +396,15 @@ class _Kulisse {
 }
 
 class _Maler extends CustomPainter {
-  _Maler(this.werk, this.felder, this.kulissen, this.duellbrett, this.dichte, this.weiter, Listenable uhr) : super(repaint: uhr);
+  _Maler(this.werk, this.felder, this.kulissen, this.duellbrett, this.dichte, this.weiter, Listenable uhr, {this.streich, this.urteil = false}) : super(repaint: uhr);
   final Spielwerk werk;
   final List<Feld> felder;
   final List<_Kulisse> kulissen;
   final Duellmaler? duellbrett;
   final double dichte;
   final String weiter;
+  final Streich? streich;
+  final bool urteil;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -362,11 +423,21 @@ class _Maler extends CustomPainter {
       return maleBrett(c, f.ganz, b.brett..weiter = b.wartet ? weiter : '');
     }
     final a = p.a!;
-    kulissen[i].lege(c, a, f, dichte, a.maleHinten);
-    a.male(c, f.ganz);
+    void szene() {
+      kulissen[i].lege(c, a, f, dichte, a.maleHinten);
+      a.male(c, f.ganz);
+    }
+
+    if (streich case final s?) {
+      s.ruecke(c, f.ganz, werk.seitBefehl, szene);
+      // Danach ist wieder Licht, damit man sieht, was man angerichtet hat.
+      if (werk.akt != Akt.danach) s.maleDavor(c, f.ganz, werk.seitBefehl, p.h.tasten ? null : p.h.zeiger);
+    } else {
+      szene();
+    }
     if (werk.akt == Akt.spiel || werk.akt == Akt.befehl) kerze(c, Rect.fromLTRB(70, -20 - hoeher(f.ganz), 330, -8 - hoeher(f.ganz)), p.entschieden != null ? 0 : werk.anteil(p), werk.uhr);
     if (werk.akt != Akt.danach && p.entschieden == null) maleBefehl(c, f.ganz, werk.befehl, a.griff, werk.seitBefehl, werk.uhr);
-    if (felder.length > 1 && p.entschieden != null) _urteil(c, a);
+    if ((felder.length > 1 || urteil) && p.entschieden != null) _urteil(c, a);
   }
 
   /// Im Duell sieht man sofort, wie es bei einem selbst ausging.

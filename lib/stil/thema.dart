@@ -415,6 +415,18 @@ class AkteStil {
     sigel: 'BW',
   );
 
+  /// Der Fehdehandschuh: der Fechtsaal bei Mondlicht, eine blaue Planche und das Rot der gekränkten Ehre.
+  static const handschuh = AkteStil(
+    id: 'handschuh',
+    akzent: Color(0xFFFF9A7D),
+    akzentHell: Color(0xFFFFD4C5),
+    hintergrund: Color(0xFF34507E),
+    nacht: Color(0xFF0C1424),
+    signal: Color(0xFFD2344C),
+    akzent2: Color(0xFF8CC4EE),
+    sigel: 'FH',
+  );
+
   /// Einbruch rückwärts: ein schlafendes Haus in Nachtblau, das Licht der Taschenlampe und Omas rosa Pantoffeln.
   static const rueckwaerts = AkteStil(
     id: 'rueckwaerts',
@@ -656,6 +668,7 @@ class AkteStil {
         'elstern' => elstern,
         'vogelfrei' => vogelfrei,
         'butler' => butler,
+        'handschuh' => handschuh,
         'rueckwaerts' => rueckwaerts,
         'grosse_buehne' => grosseBuehne,
         _ => kerzenmessing,

@@ -794,7 +794,7 @@ class _Schublade extends StatelessWidget {
                           children: [
                             imFach(fach == null ? _Farben(s) : lager ?? Wrap(spacing: 8, runSpacing: 8, children: kacheln)),
                             const SizedBox(height: MMass.s20),
-                            ValueListenableBuilder(valueListenable: Eingabe.pad, builder: (context, amPad, _) => Text(amPad ? l.buero_hilfe_pad : l.buero_hilfe_tasten, style: t.leise)),
+                            ValueListenableBuilder(valueListenable: Eingabe.pad, builder: (context, amPad, _) => Text(!amPad ? l.buero_hilfe_tasten : Eingabe.fernbedienung.value ? l.buero_hilfe_fern : l.buero_hilfe_pad, style: t.leise)),
                             const SizedBox(height: MMass.s8),
                             Text(l.buero_woher, style: t.leise),
                           ],

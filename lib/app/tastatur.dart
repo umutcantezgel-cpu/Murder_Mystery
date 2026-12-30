@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import '../geraet/fernseher.dart';
 import '../stil/eingabe.dart';
 import '../stil/fokus_rahmen.dart';
 import '../stil/widgets/m_abschnitt.dart';
@@ -80,13 +81,33 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
     super.initState();
     HardwareKeyboard.instance.addHandler(_vollbildTaste);
     WidgetsBinding.instance.addObserver(this);
+    if (Fernseher.ist) FocusManager.instance.addListener(_waehleVor);
   }
 
   @override
   void dispose() {
+    FocusManager.instance.removeListener(_waehleVor);
+    _vorwahl?.cancel();
     HardwareKeyboard.instance.removeHandler(_vollbildTaste);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  Timer? _vorwahl;
+
+  /// Am Fernseher ist immer etwas gewählt: Sonst sieht man einer neuen Seite nicht an, dass sie auf OK wartet. Lädt sie
+  /// noch, sieht er ein paarmal nach.
+  void _waehleVor([int mal = 0]) {
+    _vorwahl?.cancel();
+    if (mal > 12 || primaryFocus is! FocusScopeNode) return;
+    _vorwahl = Timer(const Duration(milliseconds: 350), () {
+      final bereich = primaryFocus, ort = bereich?.context;
+      if (!mounted || bereich is! FocusScopeNode || ort == null || !ort.mounted) return;
+      final wahl = (ModalRoute.of(ort)?.isCurrent ?? true) ? MFokus.hauptknopf(bereich) : null;
+      if (wahl == null) return _waehleVor(mal + 1);
+      FokusRahmen.zeigen();
+      FokusRahmen.waehle(wahl);
+    });
   }
 
   late final _zurueckAction = CallbackAction<MZurueckIntent>(onInvoke: (_) => _zurueck());
@@ -95,11 +116,32 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
   /// keins offen ist, entscheidet die Seite (`MZurueck`) oder der Router.
   @override
   Future<bool> didPopRoute() async {
+    if (Schreibmaschine.instanz.offen && Eingabe.pad.value) {
+      Schreibmaschine.instanz.schliesse();
+      return true;
+    }
+    if (await _zuDenKnoepfen()) return true;
     final ort = primaryFocus?.context;
     if (ort == null || !ort.mounted) return false;
     final fenster = Actions.maybeFind<MZurueckIntent>(ort);
     if (fenster == null || identical(fenster, _zurueckAction)) return false;
     return Actions.of(ort).invokeActionIfEnabled(fenster, const MZurueckIntent(), ort).$1;
+  }
+
+  DateTime _letztesZurueck = DateTime(0);
+
+  /// Eine Fläche, die alle Pfeile für sich braucht (eine Aufgabe, ein Schachbrett), gibt sie der Fernbedienung nur mit
+  /// Zurück wieder her. Erst ein zweiter Druck gleich darauf verlässt die Seite.
+  Future<bool> _zuDenKnoepfen() async {
+    final jetzt = primaryFocus;
+    if (!Eingabe.fernbedienung.value || jetzt == null) return false;
+    if (DateTime.now().difference(_letztesZurueck) < const Duration(milliseconds: 900)) {
+      _letztesZurueck = DateTime(0);
+      return widget.zurueck();
+    }
+    if (!MFokus.zurueckIn(jetzt)) return false;
+    _letztesZurueck = DateTime.now();
+    return true;
   }
 
   bool _vollbildTaste(KeyEvent e) {

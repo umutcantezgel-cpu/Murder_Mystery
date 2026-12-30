@@ -57,6 +57,11 @@ class Butlerstand {
 
   void merkeRunde(Iterable<(String, bool)> ergebnis) => _setze({'runden': runden + 1, 'konnte': _gelernt(ergebnis)});
 
+  /// Wie oft man bei einem großen Empfang gedient hat (`gemeinsam/`).
+  int get empfaenge => _zahl('empfang');
+  void merkeEmpfang() => _setze({'empfang': empfaenge + 1});
+  void merkeGelernt(String id, bool gut) => _setze({'konnte': _gelernt([(id, gut)])});
+
   /// Jemand hat heimlich aufgeräumt: Die Geschichte geht weiter, Sterne gibt es dafür keine.
   void ueberspringe(int nr) => _setze({'abend': math.max(abend, nr + 1), 'versuche': null});
 

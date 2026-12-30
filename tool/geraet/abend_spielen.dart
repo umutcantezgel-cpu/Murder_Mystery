@@ -29,6 +29,7 @@ import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/kapitelende.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/game/game_view.dart';
+import 'package:mordakte/geraet/fernseher.dart';
 import 'package:mordakte/geschichte/ankunft/ankunft.dart' show Ankunft;
 import 'package:mordakte/geschichte/auftakt/auftakt.dart' show Auftakt;
 import 'package:mordakte/handgriffe/befragen.dart';
@@ -40,8 +41,10 @@ import 'package:mordakte/party/bildschirme/befragung.dart';
 import 'package:mordakte/party/datei_knopf.dart';
 import 'package:mordakte/party/gespraechsbuehne.dart' show Antwortbalken;
 import 'package:mordakte/party/personenkachel.dart';
+import 'package:mordakte/party/umhoeren/anklagen.dart' show AnklageKarte;
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte/vierhaendig/fenster.dart' show Haendefenster;
+import 'package:mordakte_core/mordakte_core.dart' show Interact;
 
 import '../../test/ermittlung/kapitel_test.dart' show spiele;
 import '../ermittlung/wege.dart';
@@ -57,6 +60,8 @@ Future<void> main() async {
   final spieler = _Spieler();
   await spieler.oeffnen();
   await app.main();
+  // Am Fernseher drückt der Rechner daneben die Tasten der Fernbedienung (`tool/ci/android_fernseher.sh`).
+  if (Fernseher.ist) return;
   spieler.lies(sprache.value);
   unawaited(spieler.spielen());
 }
@@ -240,6 +245,12 @@ class _Spieler {
     return frei;
   });
 
+  Future<void> _hingehen() async {
+    final k = _hand.widget<GameView>(find.byType(GameView)).session as AnklageKarte;
+    k.send(Interact(k.sitzung.daten.npcKennung[k.sitzung.kernverdaechtige.first]!));
+    await _warten(1200);
+  }
+
   /// Hält den Finger auf dem Knopf, bis die Person von selbst weiterredet.
   Future<void> _schweigen() async {
     final knopf = find.byKey(const Key('befragen-halten')).hitTestable();
@@ -324,6 +335,8 @@ class _Spieler {
       ('zur-anklage', () => _knopf(_text('ui.resuemee.zur_anklage')), null),
       ('anklage-sicher', () => _knopf(_text('ui.anklage.ja')), null),
       ('vortreten', () => _knopf(_l.anklage_vortreten), null),
+      // Allein geht man zu der Person hin. Ist die Frage offen, ob man sicher ist, wartet die Karte.
+      ('anklage-zu-fuss', () => find.byWidgetPredicate((w) => w is GameView && switch (w.session) { final AnklageKarte k => !k.eingabeGesperrt, _ => false }), _hingehen),
       ('anklage', () => _knopf(_text('ui.anklage.anklagen')), null),
       ('weiter', () => _knopf(_text('ui.allgemein.weiter')), null),
       ('verdaechtige', () => find.text(_text('ui.anklage.hinweis')).evaluate().isEmpty ? _nichts : _kachel('anklage-', (k) => !k.gewaehlt), null),

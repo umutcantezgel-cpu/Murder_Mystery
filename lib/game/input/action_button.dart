@@ -147,7 +147,7 @@ class Aktionsleiste extends StatelessWidget {
                         const SizedBox(width: 14),
                         ValueListenableBuilder<bool>(
                           valueListenable: Eingabe.pad,
-                          builder: (context, amPad, _) => Text(amPad ? 'A' : 'E', style: s.marke.copyWith(color: f.akzent, fontSize: 20)),
+                          builder: (context, amPad, _) => Text(Eingabe.fernbedienung.value ? 'OK' : (amPad ? 'A' : 'E'), style: s.marke.copyWith(color: f.akzent, fontSize: 20)),
                         ),
                       ],
                     ),

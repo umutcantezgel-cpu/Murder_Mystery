@@ -1,12 +1,15 @@
 import AVFoundation
 import CoreMotion
 import Flutter
+import GameController
 import StoreKit
 import UIKit
 import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  private var steuerung: Steuerung?
+
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -91,6 +94,50 @@ import UserNotifications
     }
     FlutterEventChannel(name: "mordakte/neigung", binaryMessenger: engineBridge.applicationRegistrar.messenger())
       .setStreamHandler(Neigungssensor())
+    steuerung = Steuerung(engineBridge.applicationRegistrar.messenger())
+  }
+}
+
+/// Controller an iPhone und iPad. Jede Änderung geht als „pad“ an lib/geraet/steuerung.dart, in derselben Form wie am Mac
+/// (macos/Runner/MainFlutterWindow.swift): verbunden, Knöpfe, linker Stick quer und längs, rechter Stick quer und längs.
+private final class Steuerung {
+  private let kanal: FlutterMethodChannel
+  private var melder: [NSObjectProtocol] = []
+
+  init(_ bote: FlutterBinaryMessenger) {
+    kanal = FlutterMethodChannel(name: "mordakte/steuerung", binaryMessenger: bote)
+    let zentrale = NotificationCenter.default
+    melder.append(
+      zentrale.addObserver(forName: .GCControllerDidConnect, object: nil, queue: .main) { [weak self] meldung in
+        self?.verbinde(meldung.object as? GCController)
+      })
+    // Weg oder im Hintergrund: Nichts bleibt gedrückt.
+    for anlass in [Notification.Name.GCControllerDidDisconnect, UIApplication.willResignActiveNotification] {
+      melder.append(
+        zentrale.addObserver(forName: anlass, object: nil, queue: .main) { [weak self] _ in
+          self?.kanal.invokeMethod("pad", arguments: [0, 0, 0, 0, 0, 0])
+        })
+    }
+    GCController.controllers().forEach(verbinde)
+  }
+
+  private func verbinde(_ geraet: GCController?) {
+    guard let pad = geraet?.extendedGamepad else { return }
+    pad.valueChangedHandler = { [weak self] pad, _ in
+      let knoepfe = [
+        pad.dpad.up.isPressed, pad.dpad.down.isPressed, pad.dpad.left.isPressed, pad.dpad.right.isPressed,
+        pad.buttonA.isPressed, pad.buttonB.isPressed, pad.buttonX.isPressed, pad.buttonY.isPressed,
+        pad.leftShoulder.isPressed, pad.rightShoulder.isPressed, pad.buttonMenu.isPressed,
+      ]
+      let maske = knoepfe.enumerated().reduce(0) { $1.element ? $0 | (1 << $1.offset) : $0 }
+      let stick = { (wert: Float) in Int(wert * 32767) }
+      self?.kanal.invokeMethod(
+        "pad",
+        arguments: [
+          1, maske, stick(pad.leftThumbstick.xAxis.value), -stick(pad.leftThumbstick.yAxis.value),
+          stick(pad.rightThumbstick.xAxis.value), -stick(pad.rightThumbstick.yAxis.value),
+        ])
+    }
   }
 }
 

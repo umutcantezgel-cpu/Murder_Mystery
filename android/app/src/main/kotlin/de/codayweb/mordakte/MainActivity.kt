@@ -23,6 +23,8 @@ import android.os.Build
 import android.os.LocaleList
 import android.provider.DocumentsContract
 import android.provider.OpenableColumns
+import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.Surface
 import android.view.WindowManager
 import android.widget.Toast
@@ -54,6 +56,9 @@ class MainActivity : FlutterActivity() {
     // Die offene Frage, ob Meldungen erlaubt sind.
     private var frage: MethodChannel.Result? = null
 
+    // Controller und Fernbedienung (`Steuerung.kt`).
+    private var steuerung: Steuerung? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, KANAL).setMethodCallHandler { call, result ->
@@ -67,6 +72,17 @@ class MainActivity : FlutterActivity() {
                         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     } else {
                         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    }
+                    result.success(null)
+                }
+                // Steht die App auf einem Fernseher? (`lib/geraet/fernseher.dart`)
+                "fernseher" -> result.success(Steuerung.istFernseher(this))
+                // Wer mit Controller oder Fernbedienung spielt, tippt auf der Schreibmaschine des Spiels (`lib/geraet/steuerung.dart`).
+                "tastatur" -> {
+                    if (call.arguments == true) {
+                        window.clearFlags(WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM)
+                    } else {
+                        window.addFlags(WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM)
                     }
                     result.success(null)
                 }
@@ -105,6 +121,22 @@ class MainActivity : FlutterActivity() {
             }
         }
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, KANAL_NEIGUNG).setStreamHandler(Neigungssensor())
+        steuerung = Steuerung(this, flutterEngine.dartExecutor.binaryMessenger)
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        steuerung?.ende()
+        steuerung = null
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean = steuerung?.taste(event) == true || super.dispatchKeyEvent(event)
+
+    override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean = steuerung?.bewegung(event) == true || super.dispatchGenericMotionEvent(event)
+
+    override fun onPause() {
+        steuerung?.los()
+        super.onPause()
     }
 
     // „App-Sprachen“ gibt es ab Android 13. Ohne eigene Wahl für diese App: null.

@@ -21,6 +21,8 @@ for sprache in ${1:-de en}; do
   nimm saal_partie_test 'partie_vogelfrei_hand_*_2_plan*.png' tvhand-vogelfrei SPIEL=vogelfrei LEUTE=5 BIS=2 HANDY=1
   nimm saal_partie_test 'partie_maulwurf_[0-9]*_abstimmung*.png' tv-maulwurf SPIEL=maulwurf LEUTE=7 BIS=2
   nimm saal_partie_test 'partie_maulwurf_hand_*_abstimmung'$ende.png tvhand-maulwurf SPIEL=maulwurf LEUTE=5 BIS=2 HANDY=1
+  nimm empfang_test 'empfang_*_hauben_fernseher'$ende.png tv-butler WAND=1 LEUTE=6 BIS=2
+  nimm empfang_test 'empfang_*_streich_ich_handy'$ende.png tvhand-butler SCHELM=1 LEUTE=5 BIS=1
   nimm grossebuehne_test 'saal_10_*.png' tv-gesucht NUMMERN=gesucht LEUTE=5 BIS=1
   nimm grossebuehne_test 'hand_11_*.png' tvhand-gesucht NUMMERN=gesucht LEUTE=5 BIS=1 HANDY=1
 done

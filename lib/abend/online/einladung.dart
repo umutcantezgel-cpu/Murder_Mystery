@@ -5,11 +5,12 @@ import 'package:flutter/material.dart' show Icons;
 import 'package:flutter/widgets.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../geraet/fernseher.dart';
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
 
 /// Das Teilen-Fenster gehört zu Handy und Tablet; am Rechner ist Kopieren der kürzere Weg.
-bool get einladungTeilbar => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+bool get einladungTeilbar => !kIsWeb && !Fernseher.ist && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
 /// Das Teilen des Systems; Tests setzen hier einen Zeugen ein.
 @visibleForTesting

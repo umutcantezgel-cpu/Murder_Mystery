@@ -8,6 +8,7 @@ Ein Fernseher, PC oder Tablet zeigt das Partyspiel, alle spielen am eigenen Hand
 | --- | --- |
 | `/buehne`, „Bühne aufbauen“ | Das Gerät eröffnet eine Runde und zeigt QR-Code, Code und die Plakate aller Spiele, die auf die Bühne passen. Wer dazukommt, muss nicht hereingelassen werden: Wer den Code sieht, steht im selben Zimmer. |
 | `/buehne` mit Code (`?raum=ABCDEF`) | Das Gerät hängt sich als Bühne an eine Runde, die am Handy schon offen ist. Dort lässt sie jemand herein. |
+| Android-Fernseher | Die App beginnt dort auf der Bühne, siehe [FERNSEHER.md](FERNSEHER.md). |
 | Startseite, Abendkasse, Treffpunkt | führen nach `/buehne`. Am Handy steht dort zuerst die Adresse für den Fernseher (`buehnenAdresse`). |
 
 Am Handy tippt jeder auf ein Plakat, die Gesichter erscheinen oben. „Vorhang auf!“ (`Ermittlungsrunde.schlageAuf`) beginnt das Spiel. Sind danach alle Handys wieder am Treffpunkt, geht auch die Bühne ins Foyer (`TischState._schauObAlleWeg`).
@@ -46,6 +47,10 @@ Am Handy tippt jeder auf ein Plakat, die Gesichter erscheinen oben. „Vorhang a
 
 - **Vogelfrei** (`lib/vogelfrei/gross.dart`): links die Europakarte (`Brett.still`, ohne Lupen), rechts Zeitung und Auskünfte, nachts das `Fahrtenbuch` mit allem, was die Polizei schon weiß. Eine neue Zeitung dreht sich groß ins Bild. Die Karte bleibt auch auf den Handys, weil man dort seine Stadt antippt.
 - **Maulwurf im Haus** (`lib/maulwurf/gross.dart`): Haus und Auftrag, das `Nachtbuch` mit allen fünf Nächten, Daumen einer nach dem anderen (`Daumenschau`), Umschläge, am Ende im Wechsel Gesichter, alle Nächte und Urkunden. Die Handys gehen nach `Urteil` und `Ergebnis` von selbst weiter.
+
+## Wo die Hände am Handy zu tun haben
+
+Beim **Großen Empfang** (`lib/butler/gemeinsam/gross.dart`) spielt die Bühne dieselbe Aufgabe zum Zuschauen ab: `Spielwerk(zuschauer: true)` lässt die Uhr laufen, aber nichts gelingt und nichts geht daneben. Sind alle fertig, bleibt das Bild stehen, und rechts gehen die Hauben hoch, zuletzt die mit den meisten Punkten.
 
 ## Ansehen
 

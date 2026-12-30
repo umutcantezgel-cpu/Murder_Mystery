@@ -29546,4 +29546,753 @@ class LEn extends L {
 
   @override
   String get haus_laedt_anklage => 'The four step forward …';
+
+  @override
+  String get saal_ohne_handys => 'Play without phones';
+
+  @override
+  String get saal_tv_1 =>
+      'Press OK on “Set up the stage”. A square to scan will appear here.';
+
+  @override
+  String get fernseher_abholen => 'Take it to your phone';
+
+  @override
+  String get fernseher_abholen_text =>
+      'Point your phone camera at the square. You can send it on from there.';
+
+  @override
+  String get fernseher_qr => 'Square to scan with your phone';
+
+  @override
+  String get taste_ok_halten => 'Hold OK';
+
+  @override
+  String get welt_hilfe_laufen_fern => 'Walk with the arrows on your remote.';
+
+  @override
+  String get buero_hilfe_fern =>
+      'OK picks up a piece of furniture and puts it down. Hold OK to reach the drawer. Back returns you to the room.';
+
+  @override
+  String get saal_abbauen => 'Take down the stage?';
+
+  @override
+  String get saal_abbauen_alle =>
+      'That ends the evening on the phones as well.';
+
+  @override
+  String get saal_abbauen_weiter => 'The phones carry on without the stage.';
+
+  @override
+  String get saal_abbauen_ja => 'Take it down';
+
+  @override
+  String get saal_abbauen_nein => 'Keep it up';
+
+  @override
+  String get boule_hilfe_fern =>
+      'Aim with the arrows. Then hold OK and let go when the ring is small and green.';
+
+  @override
+  String halten_pad(String pfeil) {
+    return 'Hold $pfeil.';
+  }
+
+  @override
+  String wischen_pad(String taste) {
+    return 'Press $taste a few times.';
+  }
+
+  @override
+  String treffen_pad(String taste) {
+    return 'Press $taste when the light is in the middle.';
+  }
+
+  @override
+  String get emp_titel => 'Grand Reception';
+
+  @override
+  String get emp_unter =>
+      'Every bell rings at once, and everyone serves on their own phone.';
+
+  @override
+  String get emp_text =>
+      'Everyone gets the same task at the same moment. Whoever is fastest plays a trick on somebody.';
+
+  @override
+  String get emp_hin => 'To the reception';
+
+  @override
+  String get emp_1 =>
+      'The bell rings for everyone at once, and everyone does the same. Each on their own phone.';
+
+  @override
+  String get emp_2 =>
+      'Getting it done earns a point. Getting it done fastest earns another.';
+
+  @override
+  String get emp_3 =>
+      'Whoever was fastest makes the next bell harder for somebody.';
+
+  @override
+  String get emp_laenge => 'How many courses?';
+
+  @override
+  String emp_kurz(int n) {
+    return 'Small reception, $n bells';
+  }
+
+  @override
+  String emp_lang(int n) {
+    return 'Great banquet, $n bells';
+  }
+
+  @override
+  String get emp_streiche => 'With tricks';
+
+  @override
+  String get emp_streiche_text =>
+      'Upside down, in the dark, with a cat: whoever is ahead may be mean.';
+
+  @override
+  String get emp_gemaechlich_text =>
+      'Everything runs slower on this device only. The comparison stays fair.';
+
+  @override
+  String get emp_los => 'Open the doors';
+
+  @override
+  String get emp_gang_0 => 'Compliments of the Kitchen';
+
+  @override
+  String get emp_gang_1 => 'The Starter';
+
+  @override
+  String get emp_gang_2 => 'The Soup';
+
+  @override
+  String get emp_gang_3 => 'The Fish';
+
+  @override
+  String emp_gang_von(int n, int von) {
+    return 'Course $n of $von';
+  }
+
+  @override
+  String emp_klingel_von(String gang, int n, int von) {
+    return '$gang, $n of $von';
+  }
+
+  @override
+  String get emp_waehle => 'Where will the bell ring?';
+
+  @override
+  String emp_waehle_text(String gang) {
+    return '$gang: choose the room where everyone will serve.';
+  }
+
+  @override
+  String emp_waehlt(String name) {
+    return '$name is choosing the room';
+  }
+
+  @override
+  String get emp_waehlt_text => 'Whoever is behind gets to choose.';
+
+  @override
+  String get emp_waehlt_erst =>
+      'For the first course, chance decides who chooses.';
+
+  @override
+  String get emp_haupt_text =>
+      'One last long task for everyone. Getting it done counts three times.';
+
+  @override
+  String get emp_laeuft => 'The others are still serving';
+
+  @override
+  String get emp_geschafft => 'Done!';
+
+  @override
+  String get emp_daneben => 'Missed it';
+
+  @override
+  String get emp_verpasst => 'You missed this bell';
+
+  @override
+  String get emp_plus_flink => 'Fastest';
+
+  @override
+  String get emp_plus_standhaft => 'Defied the trick';
+
+  @override
+  String get emp_plus_gelungen => 'Trick worked';
+
+  @override
+  String get emp_dein_streich => 'You were the fastest!';
+
+  @override
+  String get emp_dein_streich_text =>
+      'Pick a trick, then tap the person it should hit.';
+
+  @override
+  String emp_heckt(String name) {
+    return '$name is up to something';
+  }
+
+  @override
+  String get emp_heckt_text => 'It might hit you.';
+
+  @override
+  String get emp_heckt_sicher => 'It will not hit you this time.';
+
+  @override
+  String get emp_heckt_saal => 'Who will it be?';
+
+  @override
+  String emp_streich_name(String was) {
+    String _temp0 = intl.Intl.selectLogic(was, {
+      'kopf': 'Upside down',
+      'pudding': 'Wobbly pudding',
+      'puppe': 'Doll’s house',
+      'dunkel': 'Lights out',
+      'katze': 'The cat',
+      'konfetti': 'Confetti',
+      'eile': 'Hurry',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emp_trifft_dich(String was, String von) {
+    String _temp0 = intl.Intl.selectLogic(was, {
+      'kopf': '$von turns the house upside down for you',
+      'pudding': '$von serves you wobbly pudding',
+      'puppe': '$von puts you in the doll’s house',
+      'dunkel': '$von switches your lights off',
+      'katze': '$von sends you the cat',
+      'konfetti': '$von throws confetti at your nose',
+      'eile': '$von makes you hurry',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emp_trifft(String was, String von, String wen) {
+    String _temp0 = intl.Intl.selectLogic(was, {
+      'kopf': '$von turns the house upside down for $wen',
+      'pudding': '$von serves $wen wobbly pudding',
+      'puppe': '$von puts $wen in the doll’s house',
+      'dunkel': '$von switches the lights off for $wen',
+      'katze': '$von sends $wen the cat',
+      'konfetti': '$von throws confetti at $wen',
+      'eile': '$von makes $wen hurry',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get emp_ende_text => 'Everyone is full, and nobody is fired.';
+
+  @override
+  String emp_ehre_flink(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Fastest $n times',
+      one: 'Fastest once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get emp_ehre_weste => 'Spotless, not a single stain';
+
+  @override
+  String get emp_ehre_schelm => 'The best tricks';
+
+  @override
+  String get emp_ehre_standhaft => 'Unshakeable';
+
+  @override
+  String get emp_ruht_text =>
+      'The reception goes on as soon as two people are serving again.';
+
+  @override
+  String get emp_pause => 'The others keep serving.';
+
+  @override
+  String get emp_ruf_haltung => 'Composure!';
+
+  @override
+  String get emp_ruf_rache => 'I want revenge!';
+
+  @override
+  String get abzeichen_empfang => 'Full House';
+
+  @override
+  String get abzeichen_empfang_text => 'Serve at three grand receptions.';
+
+  @override
+  String get hand_titel => 'The Gauntlet';
+
+  @override
+  String hand_klingeln(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n bells',
+      one: 'one bell',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hand_unter =>
+      'A duel in five short rounds. The glove flies back and forth as a message, and you each play whenever it suits you.';
+
+  @override
+  String get hand_fordern => 'Challenge somebody';
+
+  @override
+  String get hand_niemand => 'Nobody yet';
+
+  @override
+  String get hand_1 =>
+      'You pick a weapon and play one short round. None of them hurt.';
+
+  @override
+  String get hand_2 =>
+      'Then you throw the glove. It arrives as a link, no sign-up needed.';
+
+  @override
+  String get hand_3 =>
+      'It comes back with an answer and the next weapon. Colour three fingers and you have as good as won.';
+
+  @override
+  String get hand_einloesen => 'Pick up a glove';
+
+  @override
+  String get hand_einloesen_text => 'Have you been sent a link? Paste it here.';
+
+  @override
+  String get hand_einfuegen => 'Paste';
+
+  @override
+  String get hand_kein_code => 'There is no glove in this text.';
+
+  @override
+  String get hand_club_neu =>
+      'Twelve people are offended by you. You have no idea why.';
+
+  @override
+  String hand_club_text(int n, int von) {
+    return '$n of $von offended members beaten';
+  }
+
+  @override
+  String hand_club_offen(int n, int von) {
+    return '$n of $von stars';
+  }
+
+  @override
+  String get hand_rechnungen => 'Old scores';
+
+  @override
+  String hand_bilanz(int a, int b) {
+    return '$a to $b';
+  }
+
+  @override
+  String hand_bilanz_gegen(String name, int a, int b) {
+    return 'All duels against $name: $a to $b';
+  }
+
+  @override
+  String get hand_kaputt => 'This glove has a hole in it';
+
+  @override
+  String get hand_kaputt_text =>
+      'Part of the link got lost on the way. Ask for it to be sent again.';
+
+  @override
+  String get hand_neuer => 'This glove is newer than your game';
+
+  @override
+  String get hand_neuer_text => 'Update the game and open the link again.';
+
+  @override
+  String hand_wirft(String name) {
+    return '$name throws down the gauntlet';
+  }
+
+  @override
+  String hand_wirft_zurueck(String name) {
+    return 'The glove from $name is back';
+  }
+
+  @override
+  String get hand_wirft_text =>
+      'Five short rounds, five fingers. Whoever colours more of them wins.';
+
+  @override
+  String get hand_aufheben => 'Pick it up';
+
+  @override
+  String get hand_ansehen => 'Take a look';
+
+  @override
+  String get hand_du_bist_dran => 'It is your turn';
+
+  @override
+  String get hand_du_waehlst => 'It is your turn';
+
+  @override
+  String get hand_du_waehlst_text => 'Pick the next weapon and set the mark.';
+
+  @override
+  String hand_vorgelegt(String name) {
+    return '$name has set the mark';
+  }
+
+  @override
+  String hand_vorgelegt_text(String waffe) {
+    return '$waffe is up next. You will see the result as soon as you have had your go.';
+  }
+
+  @override
+  String get hand_bereit => 'The glove wants to go back';
+
+  @override
+  String get hand_bereit_text =>
+      'You have played. Now all you have to do is throw it.';
+
+  @override
+  String get hand_unterwegs => 'On its way';
+
+  @override
+  String get hand_unterwegs_text => 'Nobody has picked it up so far.';
+
+  @override
+  String hand_wartet(String name) {
+    return 'It is $name’s turn';
+  }
+
+  @override
+  String get hand_wartet_text =>
+      'As soon as you get an answer, open the link and the duel goes on here.';
+
+  @override
+  String get hand_bescheid => 'Tell them';
+
+  @override
+  String get hand_revanche => 'New duel';
+
+  @override
+  String get hand_nochmal => 'Once more';
+
+  @override
+  String get hand_waffe => 'Pick a weapon';
+
+  @override
+  String get hand_antworten => 'Answer';
+
+  @override
+  String get hand_werfen => 'Throw the glove';
+
+  @override
+  String get hand_erinnern => 'Send it again';
+
+  @override
+  String get hand_wegwerfen => 'Forget this duel';
+
+  @override
+  String hand_stand(int a, int b) {
+    return '$a fingers to $b';
+  }
+
+  @override
+  String hand_gewonnen(int a, int b) {
+    return 'You win, $a to $b';
+  }
+
+  @override
+  String hand_verloren(int a, int b) {
+    return 'You lose, $b to $a';
+  }
+
+  @override
+  String hand_remis(int a) {
+    return 'A draw, $a all';
+  }
+
+  @override
+  String hand_finger(int n) {
+    return 'Finger $n of 5';
+  }
+
+  @override
+  String get hand_koffer_text => 'Each weapon can be used only once in a duel.';
+
+  @override
+  String get hand_benutzt => 'already used';
+
+  @override
+  String get hand_kann => 'good at this';
+
+  @override
+  String get hand_schwach => 'hates this one';
+
+  @override
+  String get hand_schwach_text => 'This person struggles with these.';
+
+  @override
+  String get hand_los => 'Strike';
+
+  @override
+  String get hand_aufgeben => 'Give up this round';
+
+  @override
+  String hand_gelegt(String name) {
+    return '$name has already played. The result stays secret until you are done.';
+  }
+
+  @override
+  String get hand_letzter_versuch =>
+      'You have started this round once before. This time it counts.';
+
+  @override
+  String get hand_zu_oft =>
+      'Started twice, ran away twice. This round is lost.';
+
+  @override
+  String get hand_weg => 'ran away';
+
+  @override
+  String get hand_verdeckt => 'still secret';
+
+  @override
+  String get hand_runde_du => 'The hit is yours';
+
+  @override
+  String hand_runde_er(String name) {
+    return '$name scores the hit';
+  }
+
+  @override
+  String get hand_runde_gleich => 'Neck and neck';
+
+  @override
+  String hand_vorlage(String name) {
+    return 'Now let $name try to match that.';
+  }
+
+  @override
+  String get hand_vorlage_offen => 'Now let somebody try to match that.';
+
+  @override
+  String get hand_weiter => 'Next';
+
+  @override
+  String get hand_ausgang => 'See the result';
+
+  @override
+  String get hand_wurf_neu => 'Who are you throwing it to?';
+
+  @override
+  String get hand_wurf_neu_text =>
+      'Send it to one person or to a whole group. Whoever picks it up gets their own duel with you.';
+
+  @override
+  String hand_wurf_zurueck(String name) {
+    return 'Back to $name';
+  }
+
+  @override
+  String get hand_wurf_text => 'Send it to the same conversation.';
+
+  @override
+  String hand_wurf_ende(String name) {
+    return '$name does not know yet how it ended.';
+  }
+
+  @override
+  String get hand_wisch => 'Flick it upwards';
+
+  @override
+  String get hand_qr => 'Show a QR code';
+
+  @override
+  String get hand_qr_zu => 'Hide the QR code';
+
+  @override
+  String get hand_qr_text =>
+      'For anybody sitting next to you: point a camera at it and the glove changes hands.';
+
+  @override
+  String get hand_spitze => 'And you say:';
+
+  @override
+  String get hand_andere => 'Others';
+
+  @override
+  String hand_post_neu(String name, String spitze) {
+    return 'Slap! $name throws down the gauntlet. $spitze Five short rounds, and you can play right away:';
+  }
+
+  @override
+  String hand_post_zurueck(String name, String spitze) {
+    return 'Slap! $name has answered, and it is your turn again. $spitze';
+  }
+
+  @override
+  String hand_post_ende(String a, String b, int x, int y, String spitze) {
+    return 'The duel is decided: $a against $b, $x to $y. $spitze';
+  }
+
+  @override
+  String hand_briefe(int n, int von) {
+    return 'Letter $n of $von';
+  }
+
+  @override
+  String hand_brief_an(String name) {
+    return 'Letter to $name';
+  }
+
+  @override
+  String get hand_brief_ansehen => 'Look at the letter';
+
+  @override
+  String get hand_beweise => 'What stands out about the letters';
+
+  @override
+  String get hand_wer_wars => 'Who wrote them?';
+
+  @override
+  String get hand_naechster => 'The next glove';
+
+  @override
+  String get hand_wartet_draussen => 'Still waiting outside';
+
+  @override
+  String get hand_wartet_draussen_text => 'Comes in as soon as there is room.';
+
+  @override
+  String get hand_planche => 'On to the piste';
+
+  @override
+  String get hand_weiterfechten => 'Keep fencing';
+
+  @override
+  String get hand_neu_anfangen => 'Call off the duel';
+
+  @override
+  String hand_laeuft(int a, int b) {
+    return 'The duel is still on, the score is $a to $b.';
+  }
+
+  @override
+  String get hand_staerke => 'How serious should it get?';
+
+  @override
+  String get hand_staerke_1 => 'Offended';
+
+  @override
+  String get hand_staerke_2 => 'Outraged';
+
+  @override
+  String get hand_staerke_3 => 'Beside themselves';
+
+  @override
+  String get hand_beschuldigen => 'Pick somebody';
+
+  @override
+  String hand_beschuldigen_wen(String name) {
+    return 'Accuse $name';
+  }
+
+  @override
+  String get hand_letztes => 'To the final duel';
+
+  @override
+  String get hand_ende => 'A pair for everybody';
+
+  @override
+  String get hand_in_den_club => 'To the club';
+
+  @override
+  String get hand_zeile =>
+      'Throw down the gauntlet by message and fence with a cake server, a fly swatter and a preserving jar. Alone, a whole club is waiting that is offended by you.';
+
+  @override
+  String get hand_marke => 'Two people at any distance, or alone';
+
+  @override
+  String get hand_hin => 'Slap';
+
+  @override
+  String hand_plakat_wartet(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n gloves are waiting',
+      one: 'One glove is waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hand_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n duels',
+      one: 'One duel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hand_zum_club => 'Fencing club';
+
+  @override
+  String get abzeichen_klatsch => 'Slap!';
+
+  @override
+  String get abzeichen_klatsch_text =>
+      'See a duel with a real person through to the end.';
+
+  @override
+  String get abzeichen_satisfaktion => 'Satisfaction';
+
+  @override
+  String get abzeichen_satisfaktion_text =>
+      'Beat all twelve members of the Blue Bruise Fencing Club.';
+
+  @override
+  String get hand_getroffen => 'You are hit';
+
+  @override
+  String hand_briefe_knopf(int n, int von) {
+    return 'The letters, $n of $von';
+  }
+
+  @override
+  String hand_fremd_titel(String a, String b) {
+    return '$a against $b';
+  }
+
+  @override
+  String hand_fremd_sieg(String name, int a, int b) {
+    return '$name wins, $a to $b';
+  }
+
+  @override
+  String get hand_fremd_text =>
+      'Two other people are fencing here. You may watch, or throw down the gauntlet yourself.';
 }

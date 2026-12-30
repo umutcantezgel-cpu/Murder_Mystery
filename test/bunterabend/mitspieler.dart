@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' show Offset;
 
+import 'package:mordakte/butler/gemeinsam/tisch.dart';
 import 'package:mordakte/alibi/gemeinsam/am_tisch.dart' show Tischregeln;
 import 'package:mordakte/alibi/gemeinsam/tisch.dart';
 import 'package:mordakte/alibi/spiel.dart';
@@ -120,6 +121,12 @@ List<Object?>? zugFuer(Tischregeln t, String wer, math.Random w) {
       (Spaetphase.fragen, final p?) when !t.klingeln.containsKey(p) && w.nextInt(9) == 0 => ['klingel', t.runde],
       (Spaetphase.fragen, _) => ['frag', nr, t.angebot[w.nextInt(t.angebot.length)]],
       _ => ['bereit', nr],
+    },
+    Empfangstisch() => switch (t.phase) {
+      Empfangsphase.gang when t.waehler != null => ['zimmer', nr, w.nextInt(t.zurWahl.length)],
+      Empfangsphase.klingel => ['fertig', nr, w.nextInt(5) > 0, 700 + w.nextInt(4000)],
+      Empfangsphase.streich => ['streich', nr, t.opfer[w.nextInt(t.opfer.length)].id, t.streichwahl[w.nextInt(t.streichwahl.length)].name],
+      _ => ['weiter', nr],
     },
     // Ab und zu läuft jemandem die Uhr ab.
     Hausabend(phase: Abendstand.laeuft) => switch (t.mannschaft(wer)) {

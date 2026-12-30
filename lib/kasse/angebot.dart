@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../app/router.dart';
 import '../ermittlung/gemeinsam/partyspiel.dart';
+import '../geraet/fernseher.dart';
 
 /// Wie lange der Abend werden darf.
 enum Zeit { kurz, stunde, abend }
@@ -85,6 +86,8 @@ class Angebot {
 
   /// [weg] für so viele Leute.
   String? zu(int leute) => switch (weg) {
+    // Den Fernseher reicht niemand herum: Er wird zur Bühne, gespielt wird auf den Handys.
+    _? when Fernseher.ist && womit != Womit.allein && (spiel ?? Partyspiel.von(film))?.aufBuehne == true => Routes.grosseBuehne,
     final w? when zaehlt => '$w${w.contains('?') ? '&' : '?'}leute=$leute',
     final w => w,
   };
@@ -95,7 +98,7 @@ class Angebot {
   /// Unterscheidet die Karten eines Abends.
   String get id => '$film:${spiel?.id ?? (turnier ? 'turnier' : zusammen ? 'zusammen' : '')}:${womit.name}';
 
-  bool fuer(Wunsch w) => w.leute >= von && w.leute <= bis && (womit == Womit.allein || (womit == Womit.jeder) == w.jeder || (grosseRunde && w.leute >= Wunsch.viele));
+  bool fuer(Wunsch w) => w.leute >= von && w.leute <= bis && (womit == Womit.allein || (womit == Womit.jeder) == (w.jeder || Fernseher.ist) || (grosseRunde && w.leute >= Wunsch.viele));
 
   /// 0 passt ganz, 1 passt in die Zeit, 2 passt zur Laune, 3 weder noch.
   int stufe(Wunsch w) {
@@ -129,6 +132,7 @@ abstract final class Kassenbuch {
     Angebot('vogelfrei', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.schleichen, Lust.erzaehlen}, womit: Womit.allein, weg: Routes.vogelfrei, wert: 1),
     Angebot('rueckwaerts', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.schleichen, Lust.lachen, Lust.erzaehlen}, womit: Womit.allein, weg: Routes.rueckwaerts, wert: 2),
     Angebot('butler', von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.lachen}, womit: Womit.allein, weg: Routes.butler, wert: 2),
+    Angebot('handschuh', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.knobeln, Lust.erzaehlen}, womit: Womit.allein, weg: '${Routes.handschuh}?club=1', wert: 2),
     Angebot('bunterabend', von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.lachen}, womit: Womit.allein, weg: Routes.generalprobe, wert: 1),
     Angebot('passagiere', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.allein, wert: 2),
     Angebot('hotel', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.allein, wert: 1),
@@ -159,11 +163,13 @@ abstract final class Kassenbuch {
     Angebot('auf_sendung', von: 2, bis: 4, zeiten: [Zeit.stunde, Zeit.kurz], lust: {Lust.lachen, Lust.lauschen, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.aufSendung, wert: 1),
     Angebot('puppenhaus', spiel: Partyspiel.puppenhaus, von: 2, bis: 4, zeiten: [Zeit.kurz], lust: {Lust.knobeln}, womit: Womit.jeder, weg: Routes.puppenrundeTreffen),
     Angebot('peilwagen', spiel: Partyspiel.fuchsjagd, von: 2, bis: 5, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.schleichen, Lust.lachen}, womit: Womit.jeder, weg: Routes.jagdrundeTreffen, wert: 2),
+    Angebot('handschuh', von: 2, bis: 2, zeiten: [Zeit.kurz], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.jeder, weg: Routes.handschuh, wert: 3),
     Angebot('unruh', spiel: Partyspiel.unruh, von: 2, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.lachen}, womit: Womit.jeder, weg: Routes.unruhTreffen, wert: 3),
     Angebot('kabinett', spiel: Partyspiel.kabinett, von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.knobeln, Lust.lachen}, womit: Womit.jeder, weg: Routes.wettrundeTreffen),
     Angebot('alibi', von: 3, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.alibirundeTreffen, wert: 1),
     Angebot('geruecht', von: 2, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.geruechtTreffen, wert: 2),
     Angebot('hotel', spiel: Partyspiel.hotel, von: 2, bis: Wunsch.viele, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.hotelTreffen, wert: 2),
+    Angebot('butler', spiel: Partyspiel.butler, von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.lachen}, womit: Womit.jeder, weg: Routes.butlerTreffen, wert: 4),
     Angebot('gesucht', spiel: Partyspiel.gesucht, von: 2, bis: Wunsch.viele, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen}, womit: Womit.jeder, weg: Routes.gesuchtTreffen, wert: 3),
     Angebot('rueckwaerts', spiel: Partyspiel.rueckwaerts, von: 2, bis: 4, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.schleichen, Lust.lachen, Lust.knobeln, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.rueckwaertsTreffen, wert: 4),
     Angebot('vogelfrei', spiel: Partyspiel.vogelfrei, von: 2, bis: 6, zeiten: [Zeit.stunde, Zeit.kurz], lust: {Lust.knobeln, Lust.schleichen, Lust.lachen}, womit: Womit.jeder, weg: Routes.vogelfreiTreffen, wert: 3),

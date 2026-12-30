@@ -14,6 +14,7 @@ import '../gesucht/stand.dart';
 import '../maulwurf/stand.dart';
 import '../elstern/stand.dart';
 import '../butler/stand.dart';
+import '../handschuh/stand.dart';
 import '../rueckwaerts/stand.dart' show Nachtstand;
 import '../vierhaendig/stand.dart' show Handstand;
 import '../vogelfrei/stand.dart';
@@ -837,6 +838,12 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// „Der Fehdehandschuh“: laufende Duelle, alte Rechnungen und der Fechtclub.
+  Handschuhstand get handschuh => Handschuhstand(switch (_get('handschuh')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('handschuh', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// Randnotizen aus den langen Kapiteln, die man nur zu zweit findet.
   Handstand get haende => Handstand(switch (_get('haende')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('haende', jsonEncode(stand));
@@ -903,6 +910,7 @@ class MetaStore extends ChangeNotifier {
       vogelfrei.sterne,
       butler.sterne,
       rueckwaerts.sterne,
+      handschuh.sterne,
       bunterabend.sterne,
       maulwurf.sterne,
       stammrunde.sterne,

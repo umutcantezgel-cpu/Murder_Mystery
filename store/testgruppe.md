@@ -17,7 +17,7 @@ wirklich benutzen.
 
 ## Einladung zum Kopieren
 > Hallo! Mein Krimi-Spiel „Mordakte“ kommt bald in den Play Store, und ich brauche dafür zwölf Leute mit Android-Handy.
-> Einer von euch war es, die anderen finden es heraus. Alleine geht es auch, dann spielen Bots die Gäste.
+> Einer von euch war es, die anderen finden es heraus. Allein geht es auch: Dann gehst du selbst durchs Haus, hörst den Gästen zu und klagst an.
 >
 > So machst du mit:
 > 1. Schick mir die E-Mail-Adresse, mit der du im Play Store angemeldet bist.
@@ -30,7 +30,7 @@ wirklich benutzen.
 ## Was ausprobiert werden soll
 | Tage | Aufgabe |
 |---|---|
-| 1 bis 3 | „Sofort ermitteln“ allein mit Bots: Kommt man ohne Erklärung zurecht? |
+| 1 bis 3 | „Sofort ermitteln“ allein: Kommt man ohne Erklärung zurecht? |
 | 4 bis 7 | Ein Abend zu viert mit einem Gerät reihum |
 | 8 bis 11 | Ein Abend mit eigenen Geräten über den Raumcode (dafür muss der Server laufen) |
 | 12 bis 14 | Eine Akte nach Wahl, dabei einmal mittendrin schließen und später weiterspielen |

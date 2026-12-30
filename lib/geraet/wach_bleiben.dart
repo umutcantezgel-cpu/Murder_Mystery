@@ -12,8 +12,8 @@ import 'wach_stub.dart' if (dart.library.js_interop) 'wach_web.dart';
 /// jemand es entsperren, und beim Gastgeber reißt die Verbindung ab.
 ///
 /// Rührt [ruhe] lang niemand den Bildschirm an, darf das Gerät wieder schlafen,
-/// damit ein vergessener Abend nicht den Akku leert. Die nächste Berührung
-/// schaltet es wieder an. Gegenstellen: `MainActivity.kt`, `AppDelegate.swift`.
+/// damit ein vergessener Abend nicht den Akku leert. Die nächste Berührung oder
+/// Taste schaltet es wieder an. Gegenstellen: `MainActivity.kt`, `AppDelegate.swift`.
 class Wachhalter {
   Wachhalter._();
 
@@ -33,23 +33,34 @@ class Wachhalter {
   void an({Duration hoechstens = ruhe}) {
     if (!_geraet) return;
     if (_offen == 0 || hoechstens > _ruhe) _ruhe = hoechstens;
-    if (_offen++ == 0) GestureBinding.instance.pointerRouter.addGlobalRoute(_beruehrt);
-    _wecken();
+    if (_offen++ == 0) {
+      GestureBinding.instance.pointerRouter.addGlobalRoute(_beruehrt);
+      HardwareKeyboard.instance.addHandler(_gedrueckt);
+    }
+    wecken();
   }
 
   void aus() {
     if (_offen == 0 || --_offen > 0) return;
     GestureBinding.instance.pointerRouter.removeGlobalRoute(_beruehrt);
+    HardwareKeyboard.instance.removeHandler(_gedrueckt);
     _schlaf?.cancel();
     _schlaf = null;
     _setzen(false);
   }
 
   void _beruehrt(PointerEvent e) {
-    if (e is PointerDownEvent) _wecken();
+    if (e is PointerDownEvent) wecken();
   }
 
-  void _wecken() {
+  bool _gedrueckt(KeyEvent e) {
+    if (e is KeyDownEvent) wecken();
+    return false;
+  }
+
+  /// Es tut sich etwas: Die Ruhezeit beginnt von vorn.
+  void wecken() {
+    if (_offen == 0) return;
     _schlaf?.cancel();
     _schlaf = Timer(_ruhe, () => _setzen(false));
     _setzen(true);

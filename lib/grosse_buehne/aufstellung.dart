@@ -119,7 +119,7 @@ class Saalaufstellung extends StatelessWidget {
                     builder: (context, box) {
                       // Viele Leute auf einem schmalen Schirm: lieber zwei Reihen als winzige Gesichter.
                       final reihen = leute.length > 6 && box.maxWidth / leute.length < 92 ? 2 : 1, je = math.min(176.0, box.maxWidth / math.max(1, (leute.length / reihen).ceil()) - 0.1);
-                      final g = math.min(reihen == 2 ? 60.0 : 140.0, je * 0.84);
+                      final g = math.min(reihen == 2 ? 56.0 : 140.0, je * 0.84);
                       return Wrap(
                         children: [
                           for (final (p, farbe) in leute)

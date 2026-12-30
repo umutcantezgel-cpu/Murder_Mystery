@@ -67,6 +67,13 @@ neueste freigegebene Release:
 4. Hattest du vorher eine ältere APK mit Debug-Signatur? Dann deinstalliere sie **einmal**. Dabei gehen
    lokale Karten und Fortschritte verloren.
 
+**Android-Fernseher (Android TV, Google TV)**
+
+Auf dem Fernseher läuft dieselbe `mordakte.apk`. Bring sie mit einem USB-Stick und einer Dateimanager-App hinüber. Das Spiel
+steht danach auf dem Startbildschirm und beginnt auf der **Großen Bühne**: Alle scannen das Quadrat und spielen am Handy.
+**Ohne Handys spielen** führt zu allen anderen Spielen. Kreuz, OK und Zurück der Fernbedienung reichen dafür, ein Controller
+geht auch. Halte in einem Raum **OK** gedrückt, dann kommst du zu Notizbuch und Karte, mit **Zurück** wieder in den Raum.
+
 **iPhone und iPad**
 
 Die IPA ist **unsigniert**. Du brauchst AltStore oder Sideloadly und eine kostenlose Apple-ID.
@@ -132,7 +139,7 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
   Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Kurbel und Klavier**, **Auf
   Sendung**, **Ohrenzeuge**, **Die Elstern**, **Blinde Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel
   Sonderbar** (Abschnitt 3.3).
-- **Partyspiele**: **Die Stammrunde**, **Der Butler war’s!**, **Vogelfrei**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus
+- **Partyspiele**: **Die Stammrunde**, **Der Fehdehandschuh**, **Der Butler war’s!**, **Vogelfrei**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus
   Unruh**, **Einbruch rückwärts**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
 
 Zu viel Auswahl? **Was spielen wir?** führt an die **Abendkasse**. Kassandra Knips fragt, wie viele ihr seid, wie lange ihr
@@ -386,9 +393,9 @@ und eine Person aus dem Haus war es. Wer eine Nummer gewinnt, sieht sich hinter 
 behält ihn für sich. Zum Schluss sagt jeder, wen er verdächtigt.
 
 **Die Große Bühne:** Ein Fernseher, ein Laptop oder ein Tablet zeigt das Partyspiel, und alle spielen am eigenen Handy. Öffnet
-dort das Spiel im Browser, tippt auf das Plakat **Große Bühne** und dann auf **Bühne aufbauen**. Alle scannen das Quadrat,
-wünschen sich am Handy ein Spiel und ziehen den Vorhang auf. Zehn Spiele passen auf die Bühne: Der bunte Abend, Gesucht!,
-Hotel Sonderbar, Das falsche Alibi, Der Augenzeuge, Das Gerücht, Maulwurf im Haus, Vogelfrei, Um die Wette und Das Haus
+dort das Spiel im Browser oder die App auf einem Android-Fernseher, tippt auf das Plakat **Große Bühne** und dann auf **Bühne aufbauen**. Alle scannen das Quadrat,
+wünschen sich am Handy ein Spiel und ziehen den Vorhang auf. Elf Spiele passen auf die Bühne: Der bunte Abend, Gesucht!,
+Der Butler war’s!, Hotel Sonderbar, Das falsche Alibi, Der Augenzeuge, Das Gerücht, Maulwurf im Haus, Vogelfrei, Um die Wette und Das Haus
 Unruh. Oben steht nur, was alle sehen dürfen. Rollen, Wörter und Verstecke bleiben auf den Handys, und der Ton kommt vom
 großen Bildschirm.
 
@@ -407,6 +414,15 @@ jeder Übergabe hängt etwas Neues daran.
 - **Wer dazugehört:** Unter jedem Gesicht hängen Türschilder, zum Beispiel für die beste Spürnase. Sie wandern weiter.
 - **Etwas anderes gespielt:** Auch Spiele aus dem eigenen Schrank kommen ins Buch.
 
+**Der Fehdehandschuh:** Ein Duell zu zweit, das als Nachricht hin und her fliegt. Es hat fünf kurze Runden, eine für jeden Finger.
+
+- Du suchst eine von zehn Waffen aus, spielst eine kurze Aufgabe und wirfst den Handschuh: als Link oder als QR-Code für jemanden,
+  der danebensitzt. Eine Anmeldung braucht niemand, und jeder spielt, wann es passt.
+- Wer den Link öffnet, spielt dieselbe Aufgabe. Erst danach steht da, wer besser war. Dann sucht diese Person die nächste Waffe aus.
+- In einer Gruppe darf jeder denselben Handschuh aufheben. Du bekommst dann mit jedem ein eigenes Duell.
+- Ist ein Link in der falschen App gelandet, kopier ihn und tippe im Spiel auf **Handschuh aufheben**.
+- Allein geht es in den **Fechtclub Blauer Fleck**: Zwölf Leute sind von dir beleidigt, und du willst wissen, warum.
+
 **Der Butler war’s!:** Eine Glocke klingelt, ein Wort erscheint, und du hast ungefähr fünf Sekunden: Tee einschenken, Haube auf
 die Torte, bloß nicht lachen. Dann klingelt es im nächsten Zimmer, und es wird immer schneller.
 
@@ -415,7 +431,11 @@ die Torte, bloß nicht lachen. Dann klingelt es im nächsten Zimmer, und es wird
   Tages**, **Überstunden** ohne Ende und den **Übungsraum**.
 - **Reihum** geht das Gerät nach jeder Klingel weiter, für zwei bis acht Leute. Beim **Duell** legt ihr es zwischen euch oder
   setzt euch zu zweit an eine Tastatur.
-- Zu schnell? **Gemächlicher Dienst** auf der Startseite des Spiels macht alles langsamer.
+- **Großer Empfang** ist für zwei bis acht Leute am eigenen Handy: Es klingelt bei allen zugleich, und alle tun dasselbe.
+  Geschafft gibt einen Punkt, am schnellsten geschafft noch einen. Wer am schnellsten war, spielt jemandem einen Streich: Dann
+  steht das Haus kopf, das Licht geht aus, oder eine Katze sitzt im Weg. Wer hinten liegt, sucht das nächste Zimmer aus.
+- Zu schnell? **Gemächlicher Dienst** auf der Startseite des Spiels macht alles langsamer. Beim Großen Empfang stellt ihn jeder
+  für das eigene Handy ein, und verglichen wird trotzdem gerecht.
 
 **Vogelfrei:** Eine Person ist die Elster und fährt heimlich durch Europa, alle anderen suchen sie auf derselben Karte. Für
 zwei bis sechs Leute, an einem Gerät oder jeder am eigenen, und allein auf beiden Seiten.

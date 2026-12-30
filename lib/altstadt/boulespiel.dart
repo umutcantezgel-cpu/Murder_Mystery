@@ -106,6 +106,8 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
   @override
   void initState() {
     super.initState();
+    // Zum Zielen gehören alle Pfeile dem Platz. Zurück an der Fernbedienung führt zu den Knöpfen.
+    MFokus.beiZurueck(_kies, _kies.nextFocus);
     unawaited(_lade());
   }
 
@@ -1031,7 +1033,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
         : kunst != null && _hilft
         ? l.boule_tipp_emil(_wurfname(l, kunst!.loesung[kunst!.wuerfe - p.rest[Seite.ich]!].art))
         : !_stand.kann
-        ? (Eingabe.tastatur ? l.boule_hilfe_pc : l.boule_hilfe_finger)
+        ? (Eingabe.fernbedienung.value ? l.boule_hilfe_fern : Eingabe.ohneFinger ? l.boule_hilfe_pc : l.boule_hilfe_finger)
         : p.ohneSau
         ? null
         : switch (art) { Wurfart.rollen => l.boule_tipp_rollen, Wurfart.legen => l.boule_tipp_legen, Wurfart.schiessen => l.boule_tipp_schiessen };
@@ -1065,7 +1067,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
             ],
           ),
         ),
-      if (_zielt && !Eingabe.tastatur)
+      if (_zielt && !Eingabe.ohneFinger)
         Padding(
           padding: const EdgeInsets.only(top: MMass.s8),
           child: Listener(

@@ -13,6 +13,7 @@ import '../abend/online/rueckkehr.dart';
 import '../app/rechner.dart';
 import '../app/router.dart';
 import '../app/vollbild_knopf.dart';
+import '../geraet/fernseher.dart';
 import '../geschichte/geschichte.dart';
 import '../karten/katalog_laden.dart';
 import '../kalender/blatt.dart' show Kalenderzettel;
@@ -47,7 +48,7 @@ class DetekteiSeite extends StatefulWidget {
   static Future<void> vorladen() async {
     try {
       final p = await Programm.laden();
-      final ids = ['haelfte', 'pralinen', for (final a in p.akten) a.id, 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'peilwagen', 'stummfilm', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'elstern', 'passagiere', 'stammrunde', 'grosse_buehne', 'rueckwaerts', 'butler', 'vogelfrei', 'gesucht', 'maulwurf', 'unruh', 'bunterabend', 'hotel', 'geruecht', 'alibi', 'augenzeuge'];
+      final ids = ['haelfte', 'pralinen', for (final a in p.akten) a.id, 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'peilwagen', 'stummfilm', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'elstern', 'passagiere', 'stammrunde', 'grosse_buehne', 'handschuh', 'rueckwaerts', 'butler', 'vogelfrei', 'gesucht', 'maulwurf', 'unruh', 'bunterabend', 'hotel', 'geruecht', 'alibi', 'augenzeuge'];
       void hole(String pfad) => AssetImage(pfad)
           .resolve(ImageConfiguration.empty)
           .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
@@ -153,7 +154,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
         wahl: wahl,
         onWahl: (i) => setState(() => DetekteiSeite.zuletzt = filme[i].id),
         druck: switch (programm.akten.where((a) => a.druckbar).firstOrNull) {
-          final a? => () => context.go(Routes.druckmappeVon(a.id, ausDetektei: true)),
+          final a? when !Fernseher.ist => () => context.go(Routes.druckmappeVon(a.id, ausDetektei: true)),
           _ => null,
         },
         karten: katalog == null ? null : (katalog.alle.where((k) => meta.besitztKarte(k.id)).length, katalog.alle.length),

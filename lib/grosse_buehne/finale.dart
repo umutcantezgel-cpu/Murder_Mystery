@@ -78,7 +78,7 @@ class Finale extends StatelessWidget {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(p.platz.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: s.fett.copyWith(fontSize: math.min(32, h * 0.34), height: 1.1)),
-                                      if (p.ehren.isNotEmpty) Text(p.ehren.join(' '), maxLines: h > 90 ? 2 : 1, overflow: TextOverflow.ellipsis, style: s.text.copyWith(fontSize: math.min(23, h * 0.24), height: 1.15, color: f.akzentHell)),
+                                      if (p.ehren.isNotEmpty) Text(p.ehren.join(p.ehren.first.endsWith('.') ? ' ' : ', '), maxLines: h > 90 ? 2 : 1, overflow: TextOverflow.ellipsis, style: s.text.copyWith(fontSize: math.min(23, h * 0.24), height: 1.15, color: f.akzentHell)),
                                     ],
                                   ),
                                 ),

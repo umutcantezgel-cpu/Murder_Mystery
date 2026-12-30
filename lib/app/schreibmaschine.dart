@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -57,6 +58,8 @@ class Schreibmaschine extends ChangeNotifier {
     _platzhalter = feld.context.findAncestorWidgetOfExactType<TextField>()?.decoration?.hintText ?? '';
     _umschalten = false;
     _waehle(1, 0);
+    // Am Handy steht sonst dessen eigene Tastatur davor.
+    if (!kIsWeb && !Eingabe.tastatur) unawaited(SystemChannels.textInput.invokeMethod<void>('TextInput.hide'));
     return true;
   }
 
