@@ -8971,6 +8971,10 @@ class LEn extends L {
   String get geschichte_plakat => 'The case is solved. Something is missing.';
 
   @override
+  String get pralinen_plakat =>
+      'You have won a chocolate factory for one whole day. By evening its owner is missing.';
+
+  @override
   String geschichte_plakat_weiter(String titel) {
     return 'Next up: “$titel”.';
   }

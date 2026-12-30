@@ -8157,6 +8157,7 @@
   "ermittlung_bericht_schreiben": "Bericht schreiben",
   "ermittlung_luecke": "Lücke",
   "geschichte_plakat": "Der Fall ist gelöst. Etwas fehlt.",
+  "pralinen_plakat": "Du hast eine Schokoladenfabrik gewonnen, für einen ganzen Tag. Am Abend fehlt der Fabrikant.",
   "geschichte_plakat_weiter": "Weiter mit „{titel}“.",
   "@geschichte_plakat_weiter": {"placeholders": {"titel": {"type": "String"}}},
   "geschichte_umfang": "Geschichte in {kapitel} Kapiteln, etwa {stunden} Stunden",

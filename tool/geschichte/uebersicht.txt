@@ -119,10 +119,10 @@ Die Schere liegt still. Aber in jeder Straße gibt es noch halbe Blätter, und j
 = The scissors are at rest. But there are still half sheets in every street, and somebody ordered each one of them.
 
 @teil zartbitter akte=zartbitter bild=ferdinand kapitel=zartbitter frei=ja
-# Zartbitter 1908
-= Bittersweet 1908
-* Eine Geschichte für sich, von Anfang an offen
-= A story of its own, open from the start
+# Wie schmeckt sie?
+= How does it taste?
+* Zartbitter 1908, eine Geschichte für sich, von Anfang an offen
+= Bittersweet 1908, a story of its own, open from the start
 - Dezember 1908
 = December 1908
 Vale hat eine ganze Schokoladenfabrik gewonnen, für einen Tag. Am Abend sitzt der Fabrikant tot auf seinem Probierstuhl, mitten in einem Boden aus Schokolade. Darauf ist keine einzige Spur.

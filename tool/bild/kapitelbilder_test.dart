@@ -44,7 +44,7 @@ void main() {
     final ziel = Directory(_breit ? 'build/titelkulissen' : 'build/kapitel')..createSync(recursive: true);
     for (final id in alle.kapitel) {
       final akte = id.substring(0, id.lastIndexOf('_'));
-      if (_breit && akte != 'geschichte') continue;
+      if (_breit && akte != 'geschichte' && nur == null) continue;
       if (nur != null && !nur.contains(akte) && !nur.contains(id)) continue;
       final g = await alle.lade(id, mitgenommen: const {});
       final k = g.kapitel;

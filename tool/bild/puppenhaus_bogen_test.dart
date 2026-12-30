@@ -1,5 +1,6 @@
 // Bildwerkstatt: das Puppenhaus auf Handy und PC. Keine Behauptungen; nur zum Ansehen. Aufruf:
 //   GERAET=handy SPRACHE=en NUR=start,uebersicht,nacht,schwer,planer flutter test tool/bild/puppenhaus_bogen_test.dart  →  build/bild/puppenhaus/
+//   FILM=pralinen mit NUR=start: die Startseite mit einem anderen gewählten Plakat
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:convert';
 import 'dart:io';
@@ -100,7 +101,7 @@ void main() {
         switch (was) {
           case 'start':
             meta.name = 'Test';
-            DetekteiSeite.zuletzt = 'puppenhaus';
+            DetekteiSeite.zuletzt = Platform.environment['FILM'] ?? 'puppenhaus';
             await t.runAsync(DetekteiSeite.vorladen);
             await t.pumpWidget(RepaintBoundary(key: rahmen, child: MordakteApp(app: AppState(meta: meta, scenarios: const {}))));
             await bild();

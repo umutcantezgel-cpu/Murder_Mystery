@@ -111,6 +111,7 @@ class Angebot {
 abstract final class Kassenbuch {
   static const _allein = [
     Angebot('haelfte', von: 1, bis: 1, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.erzaehlen, Lust.knobeln, Lust.schleichen}, womit: Womit.allein, wert: 4),
+    Angebot('pralinen', von: 1, bis: 1, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.erzaehlen, Lust.knobeln, Lust.lachen}, womit: Womit.allein, wert: 2),
     Angebot('nacht', von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.schleichen}, womit: Womit.allein),
     Angebot('strasse', von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.schleichen}, womit: Womit.allein),
     Angebot('altstadt', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.schleichen, Lust.erzaehlen}, womit: Womit.allein),
@@ -132,6 +133,7 @@ abstract final class Kassenbuch {
 
   static const _einGeraet = [
     Angebot('haelfte', von: 2, bis: 4, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.erzaehlen, Lust.knobeln, Lust.schleichen}, womit: Womit.einGeraet, wert: 1),
+    Angebot('pralinen', von: 2, bis: 4, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.erzaehlen, Lust.knobeln, Lust.lachen}, womit: Womit.einGeraet, wert: 1),
     Angebot('auf_sendung', von: 2, bis: 4, zeiten: [Zeit.stunde, Zeit.kurz], lust: {Lust.lachen, Lust.lauschen, Lust.erzaehlen}, womit: Womit.einGeraet, weg: Routes.aufSendung, wert: 2),
     Angebot('ohrenzeuge', von: 2, bis: 4, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lauschen, Lust.knobeln}, womit: Womit.einGeraet),
     Angebot('zeitung', von: 2, bis: 2, zeiten: [Zeit.kurz], lust: {Lust.knobeln}, womit: Womit.einGeraet),

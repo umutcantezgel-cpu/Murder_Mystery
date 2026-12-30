@@ -2465,6 +2465,7 @@
   "ermittlung_bericht_schreiben": "Write the report",
   "ermittlung_luecke": "Gap",
   "geschichte_plakat": "The case is solved. Something is missing.",
+  "pralinen_plakat": "You have won a chocolate factory for one whole day. By evening its owner is missing.",
   "geschichte_plakat_weiter": "Next up: “{titel}”.",
   "geschichte_umfang": "Story in {kapitel} chapters, about {stunden} hours",
   "geschichte_alle_kapitel": "All chapters",

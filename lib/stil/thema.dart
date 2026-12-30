@@ -558,6 +558,18 @@ class AkteStil {
     sigel: 'KK',
   );
 
+  /// „Wie schmeckt sie?“, die lange Ermittlung in der Schokoladenfabrik: Himbeersatin und Goldpapier.
+  static const pralinen = AkteStil(
+    id: 'pralinen',
+    akzent: Color(0xFFF3CC86),
+    akzentHell: Color(0xFFFFE8BE),
+    hintergrund: Color(0xFF5E1634),
+    nacht: Color(0xFF1B070E),
+    signal: Color(0xFFCE2F63),
+    akzent2: Color(0xFFA6DEC2),
+    sigel: 'WS',
+  );
+
   /// Stil einer Akte nach Kennung; unbekannte Akten bekommen den leeren Saal.
   static AkteStil fuer(String akteId) => switch (akteId) {
         'schlosskeller' => schlosskeller,
@@ -569,6 +581,7 @@ class AkteStil {
         'abendfrieden' => abendfrieden,
         'siegel' => siegel,
         'zartbitter' => zartbitter,
+        'pralinen' => pralinen,
         'haelfte' => haelfte,
         'nacht' => nachteinsatz,
         'strasse' => strasse,

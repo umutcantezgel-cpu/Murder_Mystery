@@ -14851,6 +14851,12 @@ abstract class L {
   /// **'Der Fall ist gelöst. Etwas fehlt.'**
   String get geschichte_plakat;
 
+  /// No description provided for @pralinen_plakat.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast eine Schokoladenfabrik gewonnen, für einen ganzen Tag. Am Abend fehlt der Fabrikant.'**
+  String get pralinen_plakat;
+
   /// No description provided for @geschichte_plakat_weiter.
   ///
   /// In de, this message translates to:

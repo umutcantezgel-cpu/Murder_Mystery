@@ -114,7 +114,12 @@ class _Sicht {
   final ValueChanged<GeschichteTeil> onWahl;
 
   Geschichte get g => alles.g;
-  int get fertig => g.kapitel.where((k) => meta.ermittlungFertig(k.id) != null).length;
+
+  /// Was die Marke über dem Titel zählt: die Reihe der großen Geschichte, in einem freien Teil nur dessen Kapitel.
+  List<GeschichteTeil> get reihe => teil.frei ? [teil] : g.reihe;
+  int get fertig => reihe.fold(0, (n, t) => n + t.geschafft(meta));
+  int get zahl => reihe.fold(0, (n, t) => n + t.kapitel.length);
+  bool get gespielt => g.kapitel.any((k) => meta.ermittlungFertig(k.id) != null);
 }
 
 Widget _zurueck(BuildContext context) =>
@@ -287,7 +292,7 @@ class _Handzettel extends StatelessWidget {
                 _Weiter(s, breit: true),
                 const SizedBox(height: MMass.s12),
                 MKnopf(text: l.gemeinsam_titel, art: MKnopfArt.zweit, breit: true, icon: Icons.group_outlined, onPressed: () => context.go(Routes.gemeinsam)),
-                if (s.fertig > 0) ...[const SizedBox(height: MMass.s12), const _Faecher()],
+                if (s.gespielt) ...[const SizedBox(height: MMass.s12), const _Faecher()],
               ]),
             ),
             const SizedBox(height: MMass.s24),
@@ -317,11 +322,11 @@ class _Titelblock extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('${s.g.titel}  ·  ${l.geschichte_fortschritt(s.fertig, s.g.kapitel.length)}', style: MPapierSchrift.marke.copyWith(color: f.akzentHell)),
+        Text('${t.frei ? t.datum : s.g.titel}  ·  ${l.geschichte_fortschritt(s.fertig, s.zahl)}', style: MPapierSchrift.marke.copyWith(color: f.akzentHell)),
         SizedBox(height: groesse * 0.1),
         MAktentitel(akte: t.akte ?? '', titel: t.titel, groesse: groesse),
         SizedBox(height: groesse * 0.08),
-        Text('${t.datum}. ${t.untertitel}.', style: MPapierSchrift.leise.copyWith(fontSize: text ? 19 : 16, color: f.papier)),
+        Text(t.frei ? '${t.untertitel}.' : '${t.datum}. ${t.untertitel}.', style: MPapierSchrift.leise.copyWith(fontSize: text ? 19 : 16, color: f.papier)),
         if (text) ...[
           const SizedBox(height: MMass.s12),
           ConstrainedBox(constraints: const BoxConstraints(maxWidth: 580), child: Text(t.text, style: MPapierSchrift.erzaehler.copyWith(fontSize: 22))),

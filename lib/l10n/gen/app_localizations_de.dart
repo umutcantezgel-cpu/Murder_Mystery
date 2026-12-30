@@ -9003,6 +9003,10 @@ class LDe extends L {
   String get geschichte_plakat => 'Der Fall ist gelöst. Etwas fehlt.';
 
   @override
+  String get pralinen_plakat =>
+      'Du hast eine Schokoladenfabrik gewonnen, für einen ganzen Tag. Am Abend fehlt der Fabrikant.';
+
+  @override
   String geschichte_plakat_weiter(String titel) {
     return 'Weiter mit „$titel“.';
   }

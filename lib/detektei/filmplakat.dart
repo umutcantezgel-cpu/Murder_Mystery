@@ -93,7 +93,11 @@ class MAktentitel extends StatelessWidget {
   static const _mass = {
     'schlosskeller': (1.2, 0.84), 'gewoelbe': (1.02, 0.95), 'ravensmoor': (1.12, 0.92), 'nachtexpress': (0.94, 0.98), //
     'blue_palm': (1.2, 0.92), 'sendeschluss': (0.98, 0.98), 'abendfrieden': (0.74, 1.02), 'siegel': (0.88, 1.02), 'zartbitter': (1.04, 0.9),
+    'pralinen': (0.88, 0.94),
   };
+
+  /// Die lange Ermittlung trägt die Schrift ihrer Akte.
+  static const _schrift = {'pralinen': 'zartbitter'};
 
   /// Nur auf dem schmalen Plakat. Groß über einer Seite läse sich „Schloss keller“ wie ein Fehler.
   static const _plakatfugen = {
@@ -114,6 +118,8 @@ class MAktentitel extends StatelessWidget {
     'Old town stroll': 'OLD TOWN\nSTROLL',
     'Das Puppenhaus': 'DAS\nPUPPENHAUS',
     'The Dollhouse': 'THE\nDOLLHOUSE',
+    'Wie schmeckt sie?': 'Wie\nschmeckt sie?',
+    'How does it taste?': 'How does\nit taste?',
   };
 
   @override
@@ -136,7 +142,7 @@ class MAktentitel extends StatelessWidget {
           textAlign: zentriert ? TextAlign.center : TextAlign.start,
           minimum: 12,
           stil: TextStyle(
-            fontFamily: MKlareSchrift.an || !_mass.containsKey(akte) ? MSchriftFamilie.titel : MSchriftFamilie.aktentitel(akte),
+            fontFamily: MKlareSchrift.an || !_mass.containsKey(akte) ? MSchriftFamilie.titel : MSchriftFamilie.aktentitel(_schrift[akte] ?? akte),
             fontWeight: akte == 'schlosskeller' ? FontWeight.w700 : FontWeight.w400,
             fontVariations: akte == 'schlosskeller' ? const [FontVariation('wght', 700)] : null,
             fontSize: groesse * mass,

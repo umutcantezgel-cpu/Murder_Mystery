@@ -42,6 +42,9 @@ class GeschichteTeil {
 
   bool fertig(MetaStore m) => kapitel.isNotEmpty && kapitel.every((k) => m.ermittlungFertig(k.id) != null);
   int geschafft(MetaStore m) => kapitel.where((k) => m.ermittlungFertig(k.id) != null).length;
+
+  /// Minuten aller Kapitel dieses Teils.
+  int get minuten => kapitel.fold(0, (a, k) => a + k.minuten);
 }
 
 /// Was die Übersicht von einem Kapitel wissen muss.
@@ -62,6 +65,9 @@ class Geschichte {
 
   /// Alle Kapitel in Spielfolge.
   List<GeschichteKapitel> get kapitel => [for (final t in teile) ...t.kapitel];
+
+  /// Die Teile der Reihe, ohne was für sich steht.
+  List<GeschichteTeil> get reihe => [for (final t in teile) if (!t.frei) t];
 
   /// Das nächste offene Kapitel; `null`, wenn alles Geschriebene gelöst ist. Erst kommt die Reihe, dann, was für sich steht.
   /// Ist davon etwas angefangen und in der Reihe gerade nichts, geht es dort weiter.
@@ -84,9 +90,6 @@ class Geschichte {
   }
 
   bool teilOffen(MetaStore m, GeschichteTeil t) => t.kapitel.isNotEmpty && offen(m, t.kapitel.first.id);
-
-  /// Minuten aller geschriebenen Kapitel.
-  int get minuten => kapitel.fold(0, (a, k) => a + k.minuten);
 
   static Future<Geschichte> laden([AssetBundle? bundle]) async {
     final b = inhalte(bundle ?? rootBundle);
