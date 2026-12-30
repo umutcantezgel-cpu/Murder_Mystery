@@ -688,7 +688,7 @@ ich: Ja. Es stimmt.
 Sie nickt. Sie legt die Münze in deine Hand und schließt deine Finger darum. „Dann schreib es auf“, sagt sie.
 = She nods. She puts the coin in your hand and closes your fingers around it. “Then write it down,” she says.
 
-@ereignis e_bahnen wenn=raetsel:r_weg zeit=abend zu=16.5/19.5
+@ereignis e_bahnen wenn=raetsel:r_weg zeit=abend zu=16.5/21.4
 # Drei Bahnen
 = Three lengths
 Fünf Uhr. Der Himmel ist rosa wie Giselas Wolle. Auf der Liegewiese plätschert es leise. Du gehst näher, bis zum Gartentor.
@@ -708,7 +708,7 @@ Du lehnst dich an Walters Hecke, bis es quietscht. Zwei. Drei. Danach bleibt sie
 = I quietly call her name.
 Sie hört auf zu schwimmen. „Noch eine“, sagt sie. „Es sind immer drei.“ Du nickst. Es wäre dir auch falsch vorgekommen, bei zwei aufzuhören.
 = She stops swimming. “One more,” she says. “It’s always three.” You nod. It would have felt wrong to you too, stopping at two.
-+personen jutta=am_liegestuhl
++personen jutta=18/24
 
 @ereignis e_kasimir wenn=af_kasimir_da,af_liegen_lassen,ereignis:e_bahnen
 # Warum?

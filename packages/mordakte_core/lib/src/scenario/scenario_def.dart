@@ -67,6 +67,9 @@ class ScenarioDef {
   /// Dieselbe Welt mit anderen Untersuchungsstellen und Personen (Ermittlungskapitel).
   ScenarioDef mit({required List<HotspotDef> hotspots, required List<SuspectDef> suspects}) => _kopie(hotspots: hotspots, suspects: suspects);
 
+  /// Dieselbe Welt, in der einzelne Möbel getauscht sind. Die eigene Kennung sagt dem Renderer, dass er neu zeichnen muss.
+  ScenarioDef umgebaut(String was, MapDef map) => _kopie(id: '$id/$was', map: map);
+
   /// Dieselben Räume, anders eingerichtet: Möbel, Böden und Farben der Wände („Dein Büro“). Die eigene
   /// Kennung [id] sagt dem Renderer, dass er neu zeichnen muss.
   ScenarioDef eingerichtet({required String id, required List<PropDef> props, required List<RoomDef> rooms, Map<String, String> palette = const {}, String? weather}) => _kopie(
@@ -247,6 +250,9 @@ class MapDef {
     required this.councilRoom,
     this.bauten = const [],
   });
+
+  /// Dieselben Räume mit anderen Möbeln.
+  MapDef mit({required List<PropDef> props}) => MapDef(rows: rows, rooms: rooms, props: props, spawn: spawn, councilRoom: councilRoom, bauten: bauten);
 
   int get height => rows.length;
   int get width => rows.fold(0, (m, r) => r.length > m ? r.length : m);

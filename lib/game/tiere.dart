@@ -172,10 +172,11 @@ class Freilandtiere {
   void _besiedle(ScenarioDef welt, List<(double, double)> meiden, {required bool schnee, required bool nachts}) {
     final m = welt.map, raeume = [for (final r in m.rooms) if (r.outdoor) r];
     bool frei(double x, double y) => _raster.canStand(x, y, 0.3) && meiden.every((p) => dist(p.$1, p.$2, x, y) > 1.1);
+    final wasser = {for (final p in m.props) if (p.type == 'becken') (p.x, p.y)};
     for (final r in raeume) {
       for (var y = r.y; y < r.y + r.h; y++) {
         for (var x = r.x; x < r.x + r.w; x++) {
-          if (frei(x + 0.5, y + 0.5)) _boden.add((x + 0.5, y + 0.5));
+          if (frei(x + 0.5, y + 0.5) && !wasser.contains((x, y))) _boden.add((x + 0.5, y + 0.5));
         }
       }
     }

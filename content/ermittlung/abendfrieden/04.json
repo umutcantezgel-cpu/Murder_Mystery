@@ -70,7 +70,7 @@
    25.5
   ],
   "ruediger": [
-   16.5,
+   16.75,
    24.5
   ],
   "tarek": "an_den_bienenkaesten"
@@ -185,7 +185,7 @@
   {
    "id": "rand4",
    "ort": [
-    17.5,
+    16.5,
     22.5
    ],
    "titel": "Der Beckenrand",
@@ -249,8 +249,8 @@
   {
    "id": "zweistuhl4",
    "ort": [
-    17.5,
-    24.5
+    15.5,
+    26.5
    ],
    "titel": "Ein zweiter Stuhl",
    "text": [

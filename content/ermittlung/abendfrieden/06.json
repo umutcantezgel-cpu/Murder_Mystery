@@ -1369,7 +1369,7 @@
    "zeit": "abend",
    "zu": [
     16.5,
-    19.5
+    21.4
    ],
    "wahl": {
     "frage": "Was machst du?",
@@ -1394,7 +1394,10 @@
     ]
    },
    "personen": {
-    "jutta": "am_liegestuhl"
+    "jutta": [
+     18.0,
+     24.0
+    ]
    }
   },
   {
