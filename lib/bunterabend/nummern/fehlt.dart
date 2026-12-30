@@ -163,7 +163,7 @@ class RequisitenspielState extends State<Requisitenspiel> with SingleTickerProvi
                 height: unten,
                 child: switch (_akt) {
                   _ when widget.fertig => null,
-                  _Akt.vor => Center(child: MKnopf(key: const ValueKey('fehlt-los'), text: l.bunt_fehlt_los, gross: true, icon: Icons.theaters_rounded, onPressed: _los)),
+                  _Akt.vor => Center(child: MHaupttaste(child: MKnopf(key: const ValueKey('fehlt-los'), text: l.bunt_fehlt_los, gross: true, icon: Icons.theaters_rounded, onPressed: _los))),
                   _Akt.schau => Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

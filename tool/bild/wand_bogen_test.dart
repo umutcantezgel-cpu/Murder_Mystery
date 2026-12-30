@@ -15,6 +15,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/bilderschrift.dart';
 import 'package:mordakte/handgriffe/bilderschrift_spiel.dart';
+import 'package:mordakte/handgriffe/bild/blumentopf.dart';
+import 'package:mordakte/handgriffe/giessen.dart';
+import 'package:mordakte/handgriffe/giessen_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
@@ -4308,6 +4311,30 @@ void main() {
           if (i == 5) await _bild(t, '${id}_3');
         }
         await _bild(t, '${id}_4');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'giessen') {
+        final zustand = t.state(find.byType(Giessen)) as dynamic, spiel = zustand.spiel as GiessSpiel, plan = zustand.plan as Topfplan, u = zustand.einheit as double;
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_1');
+        final g = await t.startGesture(plan.ort(const Offset(0.3, 0.35)) * u);
+        for (var i = 0; !spiel.satt && i < 500; i++) {
+          await g.moveTo(plan.ort(Offset.fromDirection(0.4 + i * 0.035, 0.6)) * u);
+          await t.pump(const Duration(milliseconds: 40));
+          if (i == 40 || i == 120) await _bild(t, '${id}_${i == 40 ? 2 : 3}');
+        }
+        await g.up();
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_4');
+        for (final f in spiel.funde) {
+          await t.tapAt(plan.griff(f).center * u);
+          await _ruhe(t, 12);
+          await t.tap(find.byKey(const Key('handgriff-knopf')), warnIfMissed: false);
+          await _ruhe(t, 12);
+        }
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_5');
         await t.pumpWidget(const SizedBox());
         return;
       }

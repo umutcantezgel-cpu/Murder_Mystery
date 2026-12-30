@@ -145,7 +145,7 @@ class TatorthausState extends State<Tatorthaus> with SingleTickerProviderStateMi
                       ? Text(noch == 0 ? '' : l.bunt_tat_noch(noch), style: s.ueberschrift.copyWith(fontSize: 25, height: 1, color: f.akzentHell))
                       : widget.fertig || _nr > 0
                       ? null
-                      : MKnopf(key: const ValueKey('tat-los'), text: l.bunt_tat_los, gross: true, icon: Icons.flashlight_on_rounded, onPressed: _los),
+                      : MHaupttaste(child: MKnopf(key: const ValueKey('tat-los'), text: l.bunt_tat_los, gross: true, icon: Icons.flashlight_on_rounded, onPressed: _los)),
                 ),
               ),
             ],

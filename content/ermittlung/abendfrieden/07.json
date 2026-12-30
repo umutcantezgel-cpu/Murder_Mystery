@@ -63,10 +63,10 @@
   "halm": "bei_halm",
   "jutta": [
    17.5,
-   15.5
+   14.5
   ],
   "ruediger": [
-   17.5,
+   18.5,
    14.5
   ],
   "gisela": [
@@ -74,23 +74,23 @@
    14.5
   ],
   "walter": [
-   15.5,
-   14.5
+   19.5,
+   13.5
   ],
   "swantje": [
    18.5,
    12.5
   ],
   "hannes": [
-   12.5,
-   14.5
+   14.5,
+   15.5
   ],
   "hilde": [
    16.5,
    12.5
   ],
   "tarek": [
-   15.5,
+   17.5,
    12.5
   ]
  },
@@ -211,7 +211,7 @@
   },
   {
    "id": "kasimir7",
-   "ort": "festtafel_2",
+   "ort": "festtafel_1",
    "titel": "Kasimir auf der Festtafel",
    "text": [
     "Du hast ihm die Papierfusseln aus dem Bart gezupft. Unter der Mütze läuft ein feiner Ring mit winzigen Zahlen rundherum. Auf der Laterne steht, mit dem Lineal gezogen: „Erst die Stille. Dann die Versammlung. Dann das Gegenteil.“"
@@ -973,59 +973,35 @@
    "szene": {
     "titel": "Was das Wasser freispült",
     "auftrag": "Das Wasser steht erst, dann sinkt es. Sieh genau hin.",
-    "handgriff": "nahaufnahme",
-    "grund": "erde",
-    "belag": "erde",
-    "streu": [
-     "kiesel",
-     "zweig"
-    ],
-    "menge": 10,
-    "dinge": [
-     {
-      "was": "blatt",
-      "x": 30,
-      "y": 26,
-      "gross": 1.2
-     },
-     {
-      "was": "erdklumpen",
-      "x": 60,
-      "y": 54,
-      "gross": 1.2,
-      "lose": true,
-      "ueber": "hut"
-     }
-    ],
+    "handgriff": "giessen",
     "funde": [
      {
       "was": "fingerhut",
-      "x": 60,
-      "y": 54,
-      "gross": 1.0,
+      "x": 66,
+      "y": 62,
+      "gross": 0.8,
       "farbe": "C0282D",
-      "sicht": "pinsel",
+      "klumpen": true,
       "id": "hut",
       "name": "Etwas Rotes",
       "text": "Klein, rund und hohl. Erst denkst du an eine Knospe."
      },
      {
       "was": "pflanzschild",
-      "x": 26,
-      "y": 70,
-      "gross": 0.75,
-      "sicht": "offen",
+      "x": 22,
+      "y": 56,
+      "gross": 0.7,
+      "schief": true,
       "id": "schild",
       "name": "Das schiefe Schild",
       "text": "Auf der Rückseite steht in sehr gerader Schrift: „Mag morgens Sonne und wenn man mit ihr redet.“"
      },
      {
       "was": "faden",
-      "x": 76,
-      "y": 34,
-      "gross": 0.9,
+      "x": 84,
+      "y": 36,
+      "gross": 0.7,
       "farbe": "E8DFC8",
-      "sicht": "lupe",
       "noetig": false,
       "id": "wurzel",
       "name": "Eine neue Wurzel",

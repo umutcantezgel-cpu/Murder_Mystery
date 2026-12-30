@@ -69,6 +69,7 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'handgriff/vermittlung': {'rasten', 'stock', 'ticken'},
   'handgriff/regler': {'stock', 'ticken'},
   'handgriff/einschenken': {'stock'},
+  'handgriff/giessen': {'erfolg', 'hand_platsch'},
   'handgriff/zwinkern': {'schalter', 'ticken'},
   'handgriff/zwerge': {'regung_geschirr', 'stock'},
   'handgriff/trocknen': {'regung_stoff', 'ruettel', 'streichholz'},

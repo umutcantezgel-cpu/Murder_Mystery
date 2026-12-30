@@ -317,6 +317,9 @@ enum HandgriffArt {
   /// Kaffee oder Tee einschenken, jede Tasse bis zum Strich.
   einschenken,
 
+  /// Eine vertrocknete Pflanze gießen, bis die Erde satt ist und freigibt, was darin steckt.
+  giessen,
+
   /// Mit offenen Augen die Leiche spielen und nur blinzeln, wenn das rote Licht aus ist.
   zwinkern,
 

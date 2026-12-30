@@ -10855,6 +10855,38 @@ class LEn extends L {
       'Wrong number. Read the note once more.';
 
   @override
+  String get handgriff_giessen_hilfe =>
+      'Press and hold to pour. Hard soil needs time to drink.';
+
+  @override
+  String get handgriff_giessen_daneben => 'That missed. Aim for the soil.';
+
+  @override
+  String get handgriff_giessen_ueber =>
+      'Slowly. It’s already running over the rim.';
+
+  @override
+  String get handgriff_giessen_leer =>
+      'The can is empty. You fetch another one.';
+
+  @override
+  String get handgriff_giessen_satt =>
+      'Now it’s drinking. And something is peeping out of the soil.';
+
+  @override
+  String get handgriff_giessen_tipp => 'The soil is still dry over there.';
+
+  @override
+  String get handgriff_giessen_tipp_fund =>
+      'There’s something stuck in the soil. Pick it up.';
+
+  @override
+  String get handgriff_tasten_giessen => 'hold to pour';
+
+  @override
+  String get handgriff_tasten_zielen => 'aim';
+
+  @override
   String get handgriff_einschenken_hilfe =>
       'Hold the pot and pull down to tilt it. Fill each cup up to the line.';
 
