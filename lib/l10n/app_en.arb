@@ -8481,5 +8481,12 @@
   "ankunft_g2_nageln": "Nail up the sign",
   "ankunft_g2_zeichnen": "Draw a candlestick",
   "ankunft_g2_geben": "Hand it over",
-  "ankunft_g2_tasche": "Reach into your pocket"
+  "ankunft_g2_tasche": "Reach into your pocket",
+  "ankunft_g3_zaehlen": "Count the steps",
+  "ankunft_g3_verzeihung": "I beg your pardon.",
+  "ankunft_g3_oeffnen": "Open the door",
+  "ankunft_g3_schild": "Agency",
+  "ankunft_g3_sender": "Find the station",
+  "ankunft_g3_legen": "Put them side by side",
+  "ankunft_g3_spitzen": "Sharpen a pencil"
 }

@@ -24842,4 +24842,25 @@ class LEn extends L {
 
   @override
   String get ankunft_g2_tasche => 'Reach into your pocket';
+
+  @override
+  String get ankunft_g3_zaehlen => 'Count the steps';
+
+  @override
+  String get ankunft_g3_verzeihung => 'I beg your pardon.';
+
+  @override
+  String get ankunft_g3_oeffnen => 'Open the door';
+
+  @override
+  String get ankunft_g3_schild => 'Agency';
+
+  @override
+  String get ankunft_g3_sender => 'Find the station';
+
+  @override
+  String get ankunft_g3_legen => 'Put them side by side';
+
+  @override
+  String get ankunft_g3_spitzen => 'Sharpen a pencil';
 }

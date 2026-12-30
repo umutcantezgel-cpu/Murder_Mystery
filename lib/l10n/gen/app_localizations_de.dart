@@ -24917,4 +24917,25 @@ class LDe extends L {
 
   @override
   String get ankunft_g2_tasche => 'In die Tasche greifen';
+
+  @override
+  String get ankunft_g3_zaehlen => 'Stufen zählen';
+
+  @override
+  String get ankunft_g3_verzeihung => 'Verzeihung.';
+
+  @override
+  String get ankunft_g3_oeffnen => 'Tür öffnen';
+
+  @override
+  String get ankunft_g3_schild => 'Detektei';
+
+  @override
+  String get ankunft_g3_sender => 'Sender suchen';
+
+  @override
+  String get ankunft_g3_legen => 'Nebeneinanderlegen';
+
+  @override
+  String get ankunft_g3_spitzen => 'Bleistift spitzen';
 }

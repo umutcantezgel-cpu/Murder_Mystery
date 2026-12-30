@@ -151,9 +151,10 @@ abstract final class Haus {
       ..drawCircle(Offset(x + 2.2, -13.9), 1.4, Paint()..color = messing);
   }
 
-  /// Die Büste auf dem Treppenabsatz. Sie ist Kummer gewöhnt. [wackelt] im Bogenmaß.
-  static void bueste(Canvas c, Offset o, {double wackelt = 0, double hell = 1}) {
-    final gips = mische(const Color(0xFF6A6672), const Color(0xFFF3EDE0), hell), schatten = mische(const Color(0xFF45414C), const Color(0xFFCFC5B2), hell);
+  /// Die Büste von Vale auf dem Treppenabsatz: Hut, hoher Kragen, beerenroter Schal, und eine blank geriebene Nase.
+  /// Sie ist Kummer gewöhnt. [wackelt] im Bogenmaß.
+  static void bueste(Canvas c, Offset o, {double wackelt = 0, double hell = 1, bool rechts = false}) {
+    final gips = mische(const Color(0xFF6A6672), const Color(0xFFF3EDE0), hell), schatten = mische(const Color(0xFF45414C), const Color(0xFFCFC5B2), hell), schal = mische(const Color(0xFF3E1A2C), const Color(0xFFA32A4C), hell);
     c
       ..save()
       ..translate(o.dx, o.dy)
@@ -161,14 +162,19 @@ abstract final class Haus {
       ..drawRect(const Rect.fromLTRB(-4.4, -14, 4.4, -12.6), Paint()..color = mische(const Color(0xFF35474E), const Color(0xFF86A69E), hell))
       ..drawRect(const Rect.fromLTRB(-4.4, -0.8, 4.4, 0.6), Paint()..color = mische(const Color(0xFF35474E), const Color(0xFF86A69E), hell))
       ..translate(0, -14)
-      ..rotate(wackelt)
-      ..drawPath(Path()..moveTo(-3.6, 0)..quadraticBezierTo(-3.8, -3.4, -1, -4)..lineTo(1, -4)..quadraticBezierTo(3.8, -3.4, 3.6, 0)..close(), Paint()..color = gips)
-      ..drawRect(const Rect.fromLTRB(-1, -5.6, 1, -3.4), Paint()..color = schatten)
-      ..drawOval(const Rect.fromLTRB(-2.5, -11.2, 2.4, -4.8), Paint()..color = gips)
-      ..drawPath(Path()..moveTo(-2.2, -8.6)..lineTo(-3.4, -7)..lineTo(-2.1, -6.6)..close(), Paint()..color = gips)
-      ..drawPath(Path()..moveTo(-2.6, -9)..quadraticBezierTo(-1.6, -12.4, 1.6, -11.4)..quadraticBezierTo(3.4, -10, 2.4, -7)..quadraticBezierTo(1.6, -9.6, -2.6, -9)..close(), Paint()..color = schatten)
-      ..drawLine(const Offset(-1.9, -8.2), const Offset(-1, -8.2), strich(schatten, 0.35))
-      ..drawLine(const Offset(-2.2, -6), const Offset(-1.1, -5.9), strich(schatten, 0.3))
+      ..scale(rechts ? -1 : 1, 1)
+      ..rotate(rechts ? -wackelt : wackelt)
+      ..drawPath(Path()..moveTo(-3.8, 0)..quadraticBezierTo(-4, -3.2, -1.4, -4)..lineTo(1.4, -4)..quadraticBezierTo(4, -3.2, 3.8, 0)..close(), Paint()..color = gips)
+      ..drawOval(const Rect.fromLTRB(-2.4, -10.6, 2.4, -4.2), Paint()..color = gips)
+      ..drawPath(Path()..moveTo(-2.2, -8)..lineTo(-3.5, -6.5)..lineTo(-2, -6)..close(), Paint()..color = mische(gips, messing, 0.45))
+      ..drawPath(Path()..moveTo(0.4, -8.8)..quadraticBezierTo(2.9, -8.6, 2.6, -4.6)..lineTo(1, -4.6)..quadraticBezierTo(1.4, -7, 0.4, -8.8)..close(), Paint()..color = schatten)
+      ..drawLine(const Offset(-1.7, -7.7), const Offset(-0.8, -7.7), strich(schatten, 0.35))
+      ..drawLine(const Offset(-2, -5.5), const Offset(-1.1, -5.4), strich(schatten, 0.3))
+      ..drawPath(Path()..moveTo(-2.6, -5)..lineTo(-2, -2.6)..lineTo(2.4, -2.6)..lineTo(3, -5.6)..quadraticBezierTo(0.4, -3.4, -2.6, -5)..close(), Paint()..color = mische(gips, schatten, 0.4))
+      ..drawPath(Path()..moveTo(-3, -4.2)..quadraticBezierTo(0, -2.4, 3.1, -4.4)..lineTo(3.3, -2.4)..quadraticBezierTo(0, -0.8, -3, -2.4)..close(), Paint()..color = schal)
+      ..drawPath(Path()..moveTo(1, -2.4)..lineTo(3, -2.6)..lineTo(3.4, 1.6)..lineTo(1.6, 1.8)..close(), Paint()..color = mische(schal, Colors.black, 0.14))
+      ..drawPath(Path()..moveTo(-4.4, -9)..quadraticBezierTo(0, -10.2, 4.2, -9)..lineTo(4.2, -8.5)..quadraticBezierTo(0, -9.4, -4.4, -8.5)..close(), Paint()..color = schatten)
+      ..drawPath(Path()..moveTo(-2.5, -9.2)..lineTo(-2.2, -12)..quadraticBezierTo(-1, -12.9, 0, -12.2)..quadraticBezierTo(1.2, -12.9, 2.2, -12)..lineTo(2.5, -9.2)..quadraticBezierTo(0, -10, -2.5, -9.2)..close(), Paint()..color = gips)
       ..restore();
   }
 
@@ -217,5 +223,39 @@ abstract final class Haus {
       }
     }
     c.restore();
+  }
+
+  /// Das Radio mit dem grünen Auge, steht mit dem Boden in [o]. [sender] 0 bis 1 schiebt den Zeiger, [auge] 0 bis 1 macht
+  /// es wach.
+  static void radio(Canvas c, Offset o, {double sender = 0.5, double auge = 1, double an = 1, double g = 1}) {
+    const h = Color(0xFF8A5230);
+    c
+      ..save()
+      ..translate(o.dx, o.dy)
+      ..scale(g)
+      ..drawRRect(RRect.fromLTRBAndCorners(-9, -11, 9, 0, topLeft: const Radius.circular(2.6), topRight: const Radius.circular(2.6), bottomLeft: const Radius.circular(0.6), bottomRight: const Radius.circular(0.6)), Paint()..color = h)
+      ..drawRRect(RRect.fromLTRBR(-8, -10, 8, -4.4, const Radius.circular(1.6)), Paint()..color = const Color(0xFFC9A66E));
+    for (var x = -7.0; x < 7.6; x += 1.4) {
+      c.drawLine(Offset(x, -9.6), Offset(x, -4.8), strich(const Color(0xFFA9854F), 0.28));
+    }
+    c.drawRRect(RRect.fromLTRBR(-5.4, -3.8, 5.4, -1, const Radius.circular(0.4)), Paint()..color = mische(const Color(0xFF3A2C22), const Color(0xFFFFE3A0), an));
+    for (var i = 0; i < 13; i++) {
+      c.drawLine(Offset(-4.8 + i * 0.8, -3.4), Offset(-4.8 + i * 0.8, i.isEven ? -2.4 : -2.9), strich(const Color(0xFF6A4A2A), 0.16));
+    }
+    final x = -4.8 + 9.6 * sender;
+    c
+      ..drawLine(Offset(x, -3.7), Offset(x, -1.1), strich(const Color(0xFFC03A2A), 0.32))
+      ..drawCircle(const Offset(-7.1, -2.4), 1.2, Paint()..color = const Color(0xFFE9DCC2))
+      ..drawCircle(const Offset(7.1, -2.4), 1.2, Paint()..color = const Color(0xFFE9DCC2))
+      ..drawLine(const Offset(7.1, -2.4), Offset(7.1 + math.sin(sender * 9), -2.4 - math.cos(sender * 9)), strich(const Color(0xFF8A6A48), 0.35));
+    // Das Auge: je besser der Empfang, desto schmaler der dunkle Fächer.
+    const mitte = Offset(0, -7.2);
+    if (an * auge > 0.02) schein(c, mitte, 6, const Color(0xFF5BE08A), 0.5 * auge * an);
+    c.drawCircle(mitte, 1.7, Paint()..color = const Color(0xFF14241C));
+    final auf = 2.4 * (1 - auge) + 0.25;
+    if (an > 0.02) c.drawArc(Rect.fromCircle(center: mitte, radius: 1.45), math.pi / 2 + auf / 2, 2 * math.pi - auf, true, Paint()..color = mische(const Color(0xFF14241C), const Color(0xFF6BF09A), an));
+    c
+      ..drawCircle(mitte, 0.5, Paint()..color = const Color(0xFF14241C))
+      ..restore();
   }
 }

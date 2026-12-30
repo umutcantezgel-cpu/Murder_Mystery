@@ -16139,5 +16139,12 @@
   "ankunft_g2_nageln": "Schild annageln",
   "ankunft_g2_zeichnen": "Kerzenständer zeichnen",
   "ankunft_g2_geben": "Überreichen",
-  "ankunft_g2_tasche": "In die Tasche greifen"
+  "ankunft_g2_tasche": "In die Tasche greifen",
+  "ankunft_g3_zaehlen": "Stufen zählen",
+  "ankunft_g3_verzeihung": "Verzeihung.",
+  "ankunft_g3_oeffnen": "Tür öffnen",
+  "ankunft_g3_schild": "Detektei",
+  "ankunft_g3_sender": "Sender suchen",
+  "ankunft_g3_legen": "Nebeneinanderlegen",
+  "ankunft_g3_spitzen": "Bleistift spitzen"
 }

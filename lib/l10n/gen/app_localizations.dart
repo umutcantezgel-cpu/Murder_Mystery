@@ -39847,6 +39847,48 @@ abstract class L {
   /// In de, this message translates to:
   /// **'In die Tasche greifen'**
   String get ankunft_g2_tasche;
+
+  /// No description provided for @ankunft_g3_zaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Stufen zählen'**
+  String get ankunft_g3_zaehlen;
+
+  /// No description provided for @ankunft_g3_verzeihung.
+  ///
+  /// In de, this message translates to:
+  /// **'Verzeihung.'**
+  String get ankunft_g3_verzeihung;
+
+  /// No description provided for @ankunft_g3_oeffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tür öffnen'**
+  String get ankunft_g3_oeffnen;
+
+  /// No description provided for @ankunft_g3_schild.
+  ///
+  /// In de, this message translates to:
+  /// **'Detektei'**
+  String get ankunft_g3_schild;
+
+  /// No description provided for @ankunft_g3_sender.
+  ///
+  /// In de, this message translates to:
+  /// **'Sender suchen'**
+  String get ankunft_g3_sender;
+
+  /// No description provided for @ankunft_g3_legen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nebeneinanderlegen'**
+  String get ankunft_g3_legen;
+
+  /// No description provided for @ankunft_g3_spitzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Bleistift spitzen'**
+  String get ankunft_g3_spitzen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
