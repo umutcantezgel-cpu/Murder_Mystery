@@ -16159,5 +16159,19 @@
   "ankunft_g5_doch": "Doch.",
   "ankunft_g5_klopfen": "Anklopfen",
   "ankunft_g5_museum": "MUSEUM",
-  "ankunft_g5_gruss": "Guten Abend, Schnee."
+  "ankunft_g5_gruss": "Guten Abend, Schnee.",
+  "ankunft_g6_halten": "Kiste festhalten",
+  "ankunft_g6_kiste": "BLATTGOLD",
+  "ankunft_g6_fragen": "Im Heft nachschlagen",
+  "ankunft_g6_schalter": "SCHALTER 1",
+  "ankunft_g6_kilo": "38 kg",
+  "ankunft_g6_verboten": "Ist das verboten?",
+  "ankunft_g6_nein": "Nein.",
+  "ankunft_g6_warum": "Fragen, warum",
+  "ankunft_g6_schnell": "Ichbleibehiergutefahrt!",
+  "ankunft_g6_wa": "Wa…",
+  "ankunft_g6_waru": "Waru…",
+  "ankunft_g6_warumleise": "… rum?",
+  "ankunft_g6_wischen": "Scheibe freiwischen",
+  "ankunft_g6_aussteigen": "Aussteigen"
 }

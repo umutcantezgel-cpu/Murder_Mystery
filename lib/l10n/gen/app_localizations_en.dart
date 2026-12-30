@@ -24902,4 +24902,46 @@ class LEn extends L {
 
   @override
   String get ankunft_g5_gruss => 'Good evening, snow.';
+
+  @override
+  String get ankunft_g6_halten => 'Hold the crate';
+
+  @override
+  String get ankunft_g6_kiste => 'GOLDLEAF';
+
+  @override
+  String get ankunft_g6_fragen => 'Look it up';
+
+  @override
+  String get ankunft_g6_schalter => 'WINDOW 1';
+
+  @override
+  String get ankunft_g6_kilo => '38 kg';
+
+  @override
+  String get ankunft_g6_verboten => 'Is that forbidden?';
+
+  @override
+  String get ankunft_g6_nein => 'No.';
+
+  @override
+  String get ankunft_g6_warum => 'Ask why';
+
+  @override
+  String get ankunft_g6_schnell => 'Imstayingheresafetravels!';
+
+  @override
+  String get ankunft_g6_wa => 'Wh…';
+
+  @override
+  String get ankunft_g6_waru => 'Why d…';
+
+  @override
+  String get ankunft_g6_warumleise => '… not?';
+
+  @override
+  String get ankunft_g6_wischen => 'Wipe the window';
+
+  @override
+  String get ankunft_g6_aussteigen => 'Get off';
 }

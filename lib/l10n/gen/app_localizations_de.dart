@@ -24977,4 +24977,46 @@ class LDe extends L {
 
   @override
   String get ankunft_g5_gruss => 'Guten Abend, Schnee.';
+
+  @override
+  String get ankunft_g6_halten => 'Kiste festhalten';
+
+  @override
+  String get ankunft_g6_kiste => 'BLATTGOLD';
+
+  @override
+  String get ankunft_g6_fragen => 'Im Heft nachschlagen';
+
+  @override
+  String get ankunft_g6_schalter => 'SCHALTER 1';
+
+  @override
+  String get ankunft_g6_kilo => '38 kg';
+
+  @override
+  String get ankunft_g6_verboten => 'Ist das verboten?';
+
+  @override
+  String get ankunft_g6_nein => 'Nein.';
+
+  @override
+  String get ankunft_g6_warum => 'Fragen, warum';
+
+  @override
+  String get ankunft_g6_schnell => 'Ichbleibehiergutefahrt!';
+
+  @override
+  String get ankunft_g6_wa => 'Wa…';
+
+  @override
+  String get ankunft_g6_waru => 'Waru…';
+
+  @override
+  String get ankunft_g6_warumleise => '… rum?';
+
+  @override
+  String get ankunft_g6_wischen => 'Scheibe freiwischen';
+
+  @override
+  String get ankunft_g6_aussteigen => 'Aussteigen';
 }

@@ -18,6 +18,7 @@ import 'geschichte_02.dart';
 import 'geschichte_03.dart';
 import 'geschichte_04.dart';
 import 'geschichte_05.dart';
+import 'geschichte_06.dart';
 import 'gewoelbe.dart';
 import 'nachtexpress.dart';
 import 'ravensmoor.dart';
@@ -53,6 +54,7 @@ class Ankunft extends StatefulWidget {
     'geschichte_03': AnkunftDreiSchloesser.new,
     'geschichte_04': AnkunftKeinerGefragt.new,
     'geschichte_05': AnkunftDonnerstag.new,
+    'geschichte_06': AnkunftKeineSpur.new,
   };
 
   /// Das Bild zu diesem Kapitel, wenn es eins gibt. Ohne Bewegung oder mit Bildschirmleser liest man den Vorspann wie sonst.

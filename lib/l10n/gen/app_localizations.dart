@@ -39967,6 +39967,90 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Guten Abend, Schnee.'**
   String get ankunft_g5_gruss;
+
+  /// No description provided for @ankunft_g6_halten.
+  ///
+  /// In de, this message translates to:
+  /// **'Kiste festhalten'**
+  String get ankunft_g6_halten;
+
+  /// No description provided for @ankunft_g6_kiste.
+  ///
+  /// In de, this message translates to:
+  /// **'BLATTGOLD'**
+  String get ankunft_g6_kiste;
+
+  /// No description provided for @ankunft_g6_fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Heft nachschlagen'**
+  String get ankunft_g6_fragen;
+
+  /// No description provided for @ankunft_g6_schalter.
+  ///
+  /// In de, this message translates to:
+  /// **'SCHALTER 1'**
+  String get ankunft_g6_schalter;
+
+  /// No description provided for @ankunft_g6_kilo.
+  ///
+  /// In de, this message translates to:
+  /// **'38 kg'**
+  String get ankunft_g6_kilo;
+
+  /// No description provided for @ankunft_g6_verboten.
+  ///
+  /// In de, this message translates to:
+  /// **'Ist das verboten?'**
+  String get ankunft_g6_verboten;
+
+  /// No description provided for @ankunft_g6_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Nein.'**
+  String get ankunft_g6_nein;
+
+  /// No description provided for @ankunft_g6_warum.
+  ///
+  /// In de, this message translates to:
+  /// **'Fragen, warum'**
+  String get ankunft_g6_warum;
+
+  /// No description provided for @ankunft_g6_schnell.
+  ///
+  /// In de, this message translates to:
+  /// **'Ichbleibehiergutefahrt!'**
+  String get ankunft_g6_schnell;
+
+  /// No description provided for @ankunft_g6_wa.
+  ///
+  /// In de, this message translates to:
+  /// **'Wa…'**
+  String get ankunft_g6_wa;
+
+  /// No description provided for @ankunft_g6_waru.
+  ///
+  /// In de, this message translates to:
+  /// **'Waru…'**
+  String get ankunft_g6_waru;
+
+  /// No description provided for @ankunft_g6_warumleise.
+  ///
+  /// In de, this message translates to:
+  /// **'… rum?'**
+  String get ankunft_g6_warumleise;
+
+  /// No description provided for @ankunft_g6_wischen.
+  ///
+  /// In de, this message translates to:
+  /// **'Scheibe freiwischen'**
+  String get ankunft_g6_wischen;
+
+  /// No description provided for @ankunft_g6_aussteigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aussteigen'**
+  String get ankunft_g6_aussteigen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

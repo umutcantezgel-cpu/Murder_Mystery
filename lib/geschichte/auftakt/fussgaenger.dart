@@ -60,12 +60,14 @@ class Fussgaenger {
     Color ton(Color f) => _dunkler(f, 0.44 * (1 - licht));
 
     // Schatten auf dem Pflaster.
-    c.drawOval(Rect.fromCenter(center: const Offset(1.2, 0.5), width: 15, height: 1.6), Paint()..color = const Color(0x73000000));
+    if (!_nurOben) c.drawOval(Rect.fromCenter(center: const Offset(1.2, 0.5), width: 15, height: 1.6), Paint()..color = const Color(0x73000000));
     c
       ..save()
       ..translate(0, wippt);
-    _bein(c, (phase + 0.5) % 1, weite, wippt, ton(_dunkler(_hose, 0.3)), ton(_schuh));
-    _bein(c, phase, weite, wippt, ton(_hose), ton(_schuh));
+    if (!_nurOben) {
+      _bein(c, (phase + 0.5) % 1, weite, wippt, ton(_dunkler(_hose, 0.3)), ton(_schuh));
+      _bein(c, phase, weite, wippt, ton(_hose), ton(_schuh));
+    }
 
     if (beugt != 0) {
       c
@@ -117,11 +119,91 @@ class Fussgaenger {
     if (schal) _schalMalen(c, ton, tempo, zeit);
     if (karton) {
       _kartonMalen(c, ton, licht, phase, tempo);
-    } else {
+    } else if (!_nurOben) {
       _arm(c, hand ?? Offset(0.6 + pendelt, -10.2), _dunkler(ton(_mantel), 0.16), ton(_haut), inDerHand);
     }
     c.restore();
   }
+
+  /// Dieselbe Figur im Sitzen: Der Boden liegt bei null, die Sitzfläche bei [sitz]. Hände wie im Stehen gemessen (Schulter
+  /// bei -0,4/-19,8), auf dem Schoß liegen sie bei etwa 5/-13,4. [wippt] lässt einen Fuß wippen.
+  void sitze(
+    Canvas c, {
+    required double licht,
+    required double zeit,
+    double sitz = 6.4,
+    double wippt = 0,
+    Offset hand = const Offset(5.2, -13.4),
+    Offset andere = const Offset(4.4, -13.2),
+    double nickt = 0,
+    double beugt = 0,
+    bool augenZu = false,
+    void Function(Canvas c)? inDerHand,
+    void Function(Canvas c)? inDerAnderen,
+    void Function(Canvas c)? amKopf,
+    void Function(Canvas c)? hutDafuer,
+  }) {
+    Color ton(Color f) => _dunkler(f, 0.44 * (1 - licht));
+    final mantel = ton(_mantel), fuss = 0.9 * math.max(0, math.sin(zeit * 5)) * wippt;
+    void unten(double dx, Color hose, double hebt) => c
+      ..drawLine(
+        Offset(dx + 6, -sitz + 0.2),
+        Offset(dx + 6, -1.2),
+        Paint()
+          ..strokeWidth = 2.4
+          ..strokeCap = StrokeCap.round
+          ..color = hose,
+      )
+      ..drawPath(
+        Path()
+          ..moveTo(dx + 4.6, -2)
+          ..lineTo(dx + 7.2, -2)
+          ..quadraticBezierTo(dx + 9.4, -1.4 - hebt, dx + 9.5, 0 - hebt)
+          ..lineTo(dx + 4.5, 0)
+          ..close(),
+        Paint()..color = ton(_schuh),
+      );
+    unten(-1.6, ton(_dunkler(_hose, 0.3)), 0);
+    unten(0, ton(_hose), fuss);
+    c
+      ..save()
+      ..translate(0, 10.9 - sitz)
+      ..save()
+      ..clipPath(Path()..addRect(const Rect.fromLTRB(-40, -70, 40, -11.2))..addRect(const Rect.fromLTRB(3.4, -11.3, 40, 4)));
+    // Ohne Beine: Die stehen nicht, sondern liegen unter dem Schoß.
+    _nurOben = true;
+    male(c, weg: 0, tempo: 0, licht: licht, zeit: zeit, hand: hand, andere: andere, nickt: nickt, beugt: beugt, augenZu: augenZu, inDerHand: inDerHand, inDerAnderen: inDerAnderen, amKopf: amKopf, hutDafuer: hutDafuer);
+    _nurOben = false;
+    c
+      ..restore()
+      ..drawPath(
+        Path()
+          ..moveTo(-3.2, -13.6)
+          ..lineTo(2.6, -13.6)
+          ..quadraticBezierTo(7.6, -14, 7.9, -11.6)
+          ..lineTo(7.7, _kleid ? -7.6 : -9.6)
+          ..lineTo(4.2, _kleid ? -7.8 : -9.8)
+          ..lineTo(4, -10.9)
+          ..lineTo(-3.4, -10.9)
+          ..quadraticBezierTo(-4.2, -11.8, -3.2, -13.6)
+          ..close(),
+        Paint()..color = _dunkler(mantel, 0.1),
+      )
+      ..drawPath(
+        Path()
+          ..moveTo(2.4, -13.5)
+          ..quadraticBezierTo(7.2, -13.8, 7.7, -11.6),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.4
+          ..color = _heller(mantel, 0.1 + 0.2 * licht),
+      );
+    // Die vordere Hand liegt über dem Schoß.
+    _arm(c, hand, _dunkler(mantel, 0.16), ton(_haut), inDerHand);
+    c.restore();
+  }
+
+  bool _nurOben = false;
 
   /// Ein Arm von der Schulter bis zur Hand, der Ellbogen zeigt nach unten.
   static void _arm(Canvas c, Offset hand, Color stoff, Color haut, void Function(Canvas c)? haelt) {
