@@ -40,6 +40,8 @@ import 'package:mordakte/handgriffe/radiobau_spiel.dart';
 import 'package:mordakte/handgriffe/bild/klappkostueme.dart';
 import 'package:mordakte/handgriffe/entlasten_spiel.dart';
 import 'package:mordakte/handgriffe/klappbuch_spiel.dart';
+import 'package:mordakte/handgriffe/bild/planbilder.dart';
+import 'package:mordakte/handgriffe/planrolle_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
 import 'package:mordakte/handgriffe/tastenplan_spiel.dart';
 import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
@@ -360,6 +362,22 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('planrolle')) {
+      final s = PlanrolleSpiel(szene), grund = '$stufe $saat';
+      expect((s.plaene.length, s.rohre.length), const [(3, 3), (4, 4), (4, 5), (5, 7), (6, 8)][stufe - 1], reason: grund);
+      expect({for (final r in s.rohre) r.id}, hasLength(s.rohre.length), reason: grund);
+      expect({for (final r in s.rohre) r.name}, hasLength(s.rohre.length), reason: grund);
+      for (final p in s.plaene) {
+        expect((planbilder.containsKey(p.bild), planBlau(p.bild), p.text.isEmpty), (true, true, stufe == 5), reason: '$grund ${p.id}');
+      }
+      expect({for (final g in s.gewichte) g.was}, hasLength(2), reason: grund);
+      expect(s.gewichte.every((g) => fundstuecke.containsKey(g.was)), isTrue, reason: grund);
+      for (var i = 0; i < 6000 && !s.fertig; i++) {
+        if (i % 60 == 0) s.tipp();
+        s.schritt(0.05, (_, {plan, rohr, zahl = 0}) {});
+      }
+      expect((s.fertig, s.irrtum), (true, 0), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('klappbuch')) {
       final s = KlappbuchSpiel(szene), grund = '$stufe $saat';

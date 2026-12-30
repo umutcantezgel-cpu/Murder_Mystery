@@ -158,6 +158,7 @@ class Werkstatt {
         'radiobau' => _radiobau(r, s, v),
         'tastenplan' => _tastenplan(r, s, v),
         'entlasten' => _entlasten(r, s, v),
+        'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
         'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
@@ -778,6 +779,27 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Grundrisse. Später sehen sie einander ähnlich, das Papier wird eiliger, und nicht jede Röhre ist für einen Plan da.
+  Json _planrolle(Rng r, int s, Json v) {
+    final n = const [3, 4, 4, 5, 6][s], haus = {for (final h in (v['haeuser']! as List).cast<List<Object?>>()) h[0]! as String: h}, wahl = <String>[];
+    if (s > 1) wahl.addAll(([...(r.pick(v['aehnlich']! as List) as List).cast<String>()]..shuffleMit(r)).take(s == 2 ? 2 : (s == 3 ? 3 : 4)));
+    wahl.addAll(([...haus.keys]..shuffleMit(r)).where((h) => !wahl.contains(h)));
+    // Die zweite leere Röhre bekommt ein Schildchen, das man fast glaubt.
+    final gewichte = [...v['gewichte']! as List]..shuffleMit(r), rest = wahl.skip(n).toList();
+    return {
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'feder': const [0.8, 1, 1.15, 1.3, 1.5][s],
+      'gewichte': gewichte.take(2).toList(),
+      'plaene': [
+        for (final h in [...wahl.take(n)]..shuffleMit(r)) {'id': h, 'bild': h, 'name': _t(haus[h]![1]), if (s < 4) 'text': _t(haus[h]![2])},
+      ],
+      'rohre': [
+        if (s > 1) {'id': rest[0], 'name': _t(haus[rest[0]]![1]), 'klappert': _t(r.pick(v['klappert']! as List))},
+        if (s > 2) {'id': rest[1], 'name': _t(haus[rest[1]]![1])},
+      ],
+    };
+  }
+
   Json _klappbuch(Rng r, int s, Json v) {
     final n = const [3, 4, 4, 5, 6][s], sicher = const [1.0, 0.7, 0.5, 0.32, 0.16][s];
     final wer = ([...(_j['leute']! as List).cast<Json>()]..shuffleMit(r)).take(n).toList(), was = ([...(v['kleider']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(n).toList(), wo = ([...(v['beine']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(n).toList();

@@ -109,6 +109,7 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'handgriff/radiobau': {'boden_blech', 'erfolg', 'faden_ab', 'faden_reisst', 'hand_kratzen', 'hand_schraube', 'hand_zisch', 'regung_glas', 'regung_taste', 'stift', 'stiftfall', 'stiftsitz', 'zettel'},
   'handgriff/tastenplan': {'erfolg', 'stiftfall', 'stiftsitz', 'zettel'},
   'handgriff/entlasten': {'boden_blech', 'erfolg', 'stift', 'stiftfall', 'stiftsitz'},
+  'handgriff/planrolle': {'ding_korken', 'hand_blatt', 'stiftfall', 'stiftsitz', 'tisch_blech'},
   'handgriff/klappbuch': {'bunt_applaus', 'ding_schnitt', 'stiftfall', 'stiftsitz'},
   'handgriff/zeichensprache': {'erfolg', 'hand_kiste', 'regung_taste'},
   'handgriff/querschnitt': {'erfolg', 'hand_kiste', 'regung_taste'},

@@ -1501,11 +1501,9 @@
   },
   {
    "id": "r_roehren",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Fünf Schildchen, fünf Pläne",
-   "text": [
-    "Fünf Pläne sind herausgerutscht. Welcher gehört in welche Röhre?"
-   ],
+   "text": [],
    "hilfen": [
     "Aus dem Südschacht sind im Februar alle zwölf lebend herausgekommen.",
     "Die Wächter stehen vor der Steintür. Die Zeichen mit den Büscheln sind Zwiebeln."
@@ -1513,20 +1511,57 @@
    "geloest": [
     "Übrig bleibt eine Röhre ohne Plan. Auf dem Schild steht: „Nordflügel“. Dieses Grab hat eine Vorkammer und eine Kammer. Es hat nicht einmal einen Flur."
    ],
-   "links": [
-    "Südschacht",
-    "Vorkammer",
-    "Ofenwand",
-    "Lager",
-    "Zufahrt"
-   ],
-   "rechts": [
-    "Zwölf winzige Männer klettern heraus. Clara hat jedem ein Gesicht gegeben.",
-    "Zwei steinerne Wächter. Der linke schielt.",
-    "Drei runde Zeichen mit Büscheln. Daneben steht ganz klein: „Tut mir leid.“",
-    "Acht Zelte. In jedem brennt eine Lampe.",
-    "Sehr viel Sand, ein Lastwagen und ein beleidigtes Kamel."
-   ]
+   "szene": {
+    "titel": "Fünf Schildchen, fünf Pläne",
+    "auftrag": "Fünf Pläne sind herausgerutscht. Welcher gehört in welche Röhre?",
+    "handgriff": "planrolle",
+    "gewichte": [
+     "tintenfass",
+     "skarabaeus"
+    ],
+    "anfang": "Papier, das lange gerollt war, traut keinem Tisch.",
+    "plaene": [
+     {
+      "id": "suedschacht",
+      "bild": "maenner",
+      "name": "Südschacht",
+      "text": "Zwölf winzige Männer klettern heraus. Clara hat jedem ein Gesicht gegeben."
+     },
+     {
+      "id": "vorkammer",
+      "bild": "waechter",
+      "name": "Vorkammer",
+      "text": "Zwei steinerne Wächter. Der linke schielt."
+     },
+     {
+      "id": "ofenwand",
+      "bild": "zwiebeln",
+      "name": "Ofenwand",
+      "text": "Drei runde Zeichen mit Büscheln. Daneben steht ganz klein: „Tut mir leid.“",
+      "schrift": "Tut mir leid."
+     },
+     {
+      "id": "lager",
+      "bild": "zelte",
+      "name": "Lager",
+      "text": "Acht Zelte. In jedem brennt eine Lampe."
+     },
+     {
+      "id": "zufahrt",
+      "bild": "kamelpfad",
+      "name": "Zufahrt",
+      "text": "Sehr viel Sand, ein Lastwagen und ein beleidigtes Kamel."
+     }
+    ],
+    "rohre": [
+     {
+      "id": "nordfluegel",
+      "name": "Nordflügel",
+      "klappert": "Hier steckt schon etwas. Papier ist es nicht."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_dose",
