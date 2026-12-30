@@ -19,7 +19,8 @@ Am Handy tippt jeder auf ein Plakat, die Gesichter erscheinen oben. „Vorhang a
 - `runde.anwesend` und `runde.mitspieler` enthalten die Bühne nie, `runde.plaetze(id)` rechnet ihren Stuhl dazu.
 - Die Bühne macht keine Züge und schreibt nichts in den Spielstand.
 - Niemand muss am Fernseher etwas drücken. Was sonst ein Knopf wäre, geht von selbst weiter (`Nachlauf`) oder wird am Handy getippt.
-- Nichts Geheimes: Karten, Wörter, Sätze und Schränke bleiben auf den Handys. `test/grosse_buehne/geheim_test.dart` spielt einen Abend und sucht danach.
+- Nichts Geheimes: Karten, Wörter, Sätze, Schränke, Rollen und Verstecke bleiben auf den Handys. `test/grosse_buehne/geheim_test.dart` spielt einen Abend und sucht danach, `geheim_partie_test.dart` je eine Partie „Vogelfrei“ und „Maulwurf im Haus“.
+- Wer etwas überlegt, darf es zeigen: Winke (`wink`) malen es live auf die Bühne, etwa die gestrichelte Linie bei „Vogelfrei“ oder die Leute, an die beim „Maulwurf“ gerade gedacht wird. Die Bühne prüft, wer winkt. Von der Elster nimmt sie nichts an.
 
 ## Aufbau
 
@@ -41,12 +42,19 @@ Am Handy tippt jeder auf ein Plakat, die Gesichter erscheinen oben. „Vorhang a
 4. `Partyspiel.aufBuehne` ergänzen. Damit stehen Plakat, Wunsch und Knopf überall.
 5. Ein Geheimnis dazu in `geheim_test.dart` eintragen.
 
+## Zwei Spiele mit Geheimnis
+
+- **Vogelfrei** (`lib/vogelfrei/gross.dart`): links die Europakarte (`Brett.still`, ohne Lupen), rechts Zeitung und Auskünfte, nachts das `Fahrtenbuch` mit allem, was die Polizei schon weiß. Eine neue Zeitung dreht sich groß ins Bild. Die Karte bleibt auch auf den Handys, weil man dort seine Stadt antippt.
+- **Maulwurf im Haus** (`lib/maulwurf/gross.dart`): Haus und Auftrag, das `Nachtbuch` mit allen fünf Nächten, Daumen einer nach dem anderen (`Daumenschau`), Umschläge, am Ende im Wechsel Gesichter, alle Nächte und Urkunden. Die Handys gehen nach `Urteil` und `Ergebnis` von selbst weiter.
+
 ## Ansehen
 
 ```bash
 flutter test --no-pub tool/bild/foyer_test.dart                                    # Eingang, Foyer: build/bild/foyer_*.png
+SPIEL=maulwurf LEUTE=9 flutter test --no-pub tool/bild/saal_partie_test.dart           # eine ganze Partie, auch SPIEL=vogelfrei: build/bild/partie_*.png
 NUMMERN=verhoer,wette flutter test --no-pub tool/bild/grossebuehne_test.dart        # ein Abend genau mit diesen Nummern: build/bild/saal_*.png
 GROESSE=1024x768 LEUTE=8 SPRACHE=en flutter test --no-pub tool/bild/grossebuehne_test.dart
 HANDY=1 flutter test --no-pub tool/bild/grossebuehne_test.dart                      # was dabei auf einem Handy steht
 flutter test --no-pub tool/bild/grosse_buehne_plakat_test.dart                      # Plakat und Wohnzimmer
+bash tool/store/fernseher.sh && node tool/store/webseite.mjs --fernseher             # Bilder für die Webseite zum Spiel
 ```

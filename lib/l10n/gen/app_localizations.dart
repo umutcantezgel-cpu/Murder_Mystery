@@ -47414,6 +47414,114 @@ abstract class L {
   /// **'Ein Fernseher oder PC wird zur Bühne, ihr spielt am Handy.'**
   String get kasse_saal;
 
+  /// No description provided for @saal_vog_nacht.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} zieht heimlich am Handy weiter. Alle anderen raten schon einmal, wohin.'**
+  String saal_vog_nacht(String name);
+
+  /// No description provided for @saal_vog_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Beratet euch laut. Wer am Handy eine Stadt antippt, zeigt sie hier allen.'**
+  String get saal_vog_tag;
+
+  /// No description provided for @saal_vog_fast.
+  ///
+  /// In de, this message translates to:
+  /// **'Um ein Haar in {stadt}!'**
+  String saal_vog_fast(String stadt);
+
+  /// No description provided for @saal_gewonnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewonnen!'**
+  String get saal_gewonnen;
+
+  /// No description provided for @saal_vog_verloren.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal nicht. Oben läuft der ganze Weg noch einmal.'**
+  String get saal_vog_verloren;
+
+  /// No description provided for @saal_vog_buch.
+  ///
+  /// In de, this message translates to:
+  /// **'Was man bisher weiß'**
+  String get saal_vog_buch;
+
+  /// No description provided for @saal_nicht_gewonnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal nicht.'**
+  String get saal_nicht_gewonnen;
+
+  /// No description provided for @saal_maul_rolle.
+  ///
+  /// In de, this message translates to:
+  /// **'Du warst: {rolle}.'**
+  String saal_maul_rolle(String rolle);
+
+  /// No description provided for @saal_maul_rollen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schaut heimlich am Handy nach, wer ihr seid. Das alles gibt es heute Nacht:'**
+  String get saal_maul_rollen;
+
+  /// No description provided for @saal_maul_wahl.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht am Handy {zahl} Leute aus. Redet mit: Hier seht ihr, an wen gerade gedacht wird.'**
+  String saal_maul_wahl(String name, int zahl);
+
+  /// No description provided for @saal_maul_abst.
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmt alle am Handy ab. Offen liegt es erst, wenn alle gewählt haben.'**
+  String get saal_maul_abst;
+
+  /// No description provided for @saal_maul_daumen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hoch oder runter?'**
+  String get saal_maul_daumen;
+
+  /// No description provided for @saal_maul_unterwegs.
+  ///
+  /// In de, this message translates to:
+  /// **'In jedem Umschlag steckt saubere Arbeit oder ein Patzer. Seht euch so lange die Gesichter an.'**
+  String get saal_maul_unterwegs;
+
+  /// No description provided for @saal_maul_umschlag.
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {alle} Umschlägen sind da'**
+  String saal_maul_umschlag(int da, int alle);
+
+  /// No description provided for @saal_maul_liest.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur {name} sieht jetzt am Handy, was darauf steht. Fragt danach ruhig nach. Ob die Antwort stimmt, ist eine andere Frage.'**
+  String saal_maul_liest(String name);
+
+  /// No description provided for @saal_maul_anklage.
+  ///
+  /// In de, this message translates to:
+  /// **'Redet darüber, dann wählt jeder am Handy {zahl} Namen. Es zählt, wen die meisten nennen.'**
+  String saal_maul_anklage(int zahl);
+
+  /// No description provided for @saal_maul_lesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer darf ihn ansehen?'**
+  String get saal_maul_lesen;
+
+  /// No description provided for @vog_fertig_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig für heute'**
+  String get vog_fertig_heute;
+
   /// No description provided for @umhoeren_titel.
   ///
   /// In de, this message translates to:
