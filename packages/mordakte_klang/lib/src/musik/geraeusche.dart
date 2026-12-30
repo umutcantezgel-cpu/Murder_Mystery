@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import '../namen.dart' show kinotastenMitte, tastenMitte;
+import '../namen.dart' show kinotastenMitte, tastenMitte, umgedrehteNamen;
 import '../zufall.dart';
 import 'atmosphaeren.dart' show donnerGrollen;
 import 'grund.dart';
@@ -11,12 +11,14 @@ import 'partitur.dart';
 import 'pult.dart';
 import 'szenen.dart' show gansRegung, heddaRegung, vossRegung;
 
+part 'auftakt.dart';
 part 'buehne.dart';
 part 'geruecht.dart';
 part 'gesucht.dart';
 part 'passagiere.dart';
 part 'kalender.dart';
 part 'kino.dart';
+part 'koffer.dart';
 part 'griffe.dart';
 part 'hand.dart';
 part 'maulwurf.dart';
@@ -25,6 +27,7 @@ part 'elstern.dart';
 part 'ohr.dart';
 part 'tisch.dart';
 part 'unruh.dart';
+part 'vogelfrei.dart';
 
 /// Fassung [v] (ab 1) des Geräuschs [name], auf seinen Pegel gebracht. Alles
 /// sind kleine physikalische Modelle: ein Anstoß (Rauschen, Klick) trifft auf
@@ -83,6 +86,9 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   ..._elstern,
   ..._kalender,
   ..._ohr,
+  ..._koffer,
+  ..._auftakt,
+  ..._vogelfrei,
   ..._tisch,
   ..._buehne,
   ..._unruh,

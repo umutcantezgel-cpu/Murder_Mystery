@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:mordakte_klang/mordakte_klang.dart' show musikZweispurig;
 
 import '../ermittlung/gemeinsam/runde.dart';
 import 'klang.dart';
@@ -33,10 +34,11 @@ const Map<String, Klangbild> spielKlang = {
   elsternImZug: Klangbild(musik: 'spiel_elstern_abteil', pegel: 0.45, atmosphaere: 'atmo_zug', pausen: true),
   elsternAufDemSchiff: Klangbild(musik: 'spiel_elstern_abteil', pegel: 0.45, atmosphaere: 'atmo_dampfer', pausen: true),
   elsternAmGleis: Klangbild(musik: 'spiel_elstern', zweispurig: true, pegel: 0.55, spannung: 0.7, atmosphaere: 'atmo_bahnsteig'),
-  '/vogelfrei': Klangbild(musik: 'spiel_runde', pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
-  '/vogelfrei/runde': Klangbild(musik: 'spiel_runde', pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
-  vogelAmBrett: Klangbild(musik: 'spiel_jagd', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_salon', pausen: true),
-  vogelImWartesaal: Klangbild(musik: 'spiel_runde', pegel: 0.45, atmosphaere: 'atmo_schneezug', pausen: true),
+  // Eine Nacht über ganz Europa. Am Brett tippt der Telegraf mit, sobald das Netz enger wird; eingeschneit ist alles gut.
+  '/vogelfrei': Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.55, atmosphaere: 'atmo_bahnhof', pausen: true, wechsel: ['raetsel_2']),
+  '/vogelfrei/runde': Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
+  vogelAmBrett: Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_salon', pausen: true),
+  vogelImWartesaal: Klangbild(musik: 'spiel_wartesaal', pegel: 0.5, atmosphaere: 'atmo_schneezug', pausen: true),
   '/butler': Klangbild(musik: 'spiel_runde', pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
   butlerImDienst: _jagd,
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
@@ -62,7 +64,7 @@ const Map<String, Klangbild> spielKlang = {
   // Morgens an der Bürowand; ein eigenes Stück kommt noch.
   '/heute': Klangbild(musik: 'spiel_kalender', pegel: 0.42, pausen: true, wechsel: ['spiel_buero'], atmosphaere: 'atmo_buero'),
   // Der Weg durch den Regen vor dem ersten Kapitel.
-  auftaktImRegen: Klangbild(musik: 'geschichte', pegel: 0.5, atmosphaere: 'atmo_altstadt_regen'),
+  auftaktImRegen: Klangbild(musik: 'geschichte_auftakt', pegel: 0.7, atmosphaere: 'atmo_altstadt_regen'),
   '/kasse': Klangbild(musik: 'spiel_kasse', pegel: 0.6, atmosphaere: null),
   // Einlass und Gespräche; sobald der Film läuft, spielt nur noch, wer am Klavier sitzt.
   '/stummfilm': Klangbild(musik: 'spiel_kino', pegel: 0.5, atmosphaere: null),
@@ -75,7 +77,10 @@ const bunteAnsage = 'bunterabend:ansage';
 const bunteKulisse = 'bunterabend:kulisse';
 
 /// Der Auftakt der großen Geschichte: allein im Regen, mit einem Karton im Arm.
-const auftaktImRegen = 'auftakt:regen';
+const auftaktImRegen = 'geschichte:auftakt';
+
+/// Die Ankunft in einem Fall: sein eigenes Stück, dessen zweite Spur mit [weit] (0 bis 1) dazukommt.
+Klangbild ankunftKlang(String reihe, String atmosphaere, double weit) => Klangbild(musik: reihe, zweispurig: musikZweispurig.contains(reihe), pegel: 0.6, spannung: 0.5 * weit, atmosphaere: atmosphaere, ortGilt: true);
 
 /// Im Haus Unruh, solange die Uhr läuft: ganz leise, denn alle müssen reden. Wie weit die Zeit
 /// drängt, sagt [Musikregie.spieldruck].

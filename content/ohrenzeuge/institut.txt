@@ -1,0 +1,184 @@
+kiste institut | Das Blindeninstitut | The Institute for the Blind
+unter Hier hört nicht einer zu. Hier hören alle. | Here it isn't one person listening. Everybody is.
+jahr September 1961
+atmo atmo_schule 0.3
+brief Lieber Herr Navratil, ich hab den Stand der Frau Blaha sofort gefunden. Jetzt ein Umweg, bitte. Die Straßenbahn fährt auch in den Prater, und dort steht das Haus, in dem ich lesen gelernt habe. Zwischen dem Mädchenschlafsaal und dem der Buben war eine Wand. Abends hat dort einer geklopft, fünf Reihen, fünf Buchstaben. Im Juni 1909 hat er ein Wort angefangen, K, O, M, und dann ist die Aufsicht gekommen. Am nächsten Tag war er fort. Komma? Kompott? Komisch? Ich überlege noch. Er hat Franzl Haslinger geheißen. Fragen Sie nicht nach ihm. Fragen Sie nur, ob die Wand noch steht. | Dear Mr Navratil, I found Mrs Blaha's stall at once. Now a detour, please. The tram also goes to the Prater, and the house where I learned to read is there. Between the girls' dormitory and the boys' there was a wall. In the evenings somebody used to knock on it, five rows, five letters. In June 1909 he began a word, C, O, M, and then the supervisor came. The next day he was gone. Comma? Compote? Comical? I am still wondering. His name was Franzl Haslinger. Don't ask after him. Only ask whether the wall is still standing.
+vor Die Wand steht noch. Und einmal im Monat kommt einer und stimmt die sieben Klaviere im Haus. Lederschuhe, weißer Stock. Er hat mir die Hand gegeben und gesagt: „Sie tragen zwei verschiedene Schuhe. Haslinger.“ | The wall is still standing. And once a month someone comes to tune the seven pianos in the house. Leather shoes, white cane. He shook my hand and said: “You are wearing two different shoes. Haslinger.”
+schluss Er hat zweiundfünfzig Jahre Zeit gehabt, sich das Wort zu überlegen. Es ist dasselbe geblieben. Dieses eine Band geht mit der Luftpost. Ohne Zettel. Der Zoll kann ja anklopfen. | He had fifty-two years to think about that word. It stayed the same. This one tape is going by airmail. Without a label. Customs are welcome to knock.
+tuer schule -0.94,0.3 tuer_eisen | Haustor | Main door
+tuer garten 0.94,0.3 tuer_quietsch | Gartentür | Garden door
+ding klavier 0.72,0.74 taste_klavier_69 bild=klavier | Klavier | Piano
+ding bank -0.2,0.56 regung_stuhl bild=stuhl | Bank | Bench
+ding kiste 0.34,0.42 ding_kiste bild=truhe | Notenkiste | Music crate
+ding wand -0.72,0.86 ding_poch bild=bett | Die Wand | The wall
+boden halle stein -1,0 -0.35,0.55 hall=240/0.44 | Steinhalle | Stone hall
+boden gang diele -0.35,0 0.3,0.55 | Dielengang | Floorboards
+boden musik teppich 0.3,0 1,0.55 | Teppich | Carpet
+boden saal diele -1,0.55 1,1 hall=120/0.24 | Alter Schlafsaal | Old dormitory
+person haslinger | Franzl Haslinger | Franzl Haslinger | Klavierstimmer. Lederschuhe und Stock. Schnalzt mit der Zunge und weiß dann, wo die Wand ist. | Piano tuner. Leather shoes and cane. Clicks his tongue and then knows where the wall is.
+gang leder 600 #6b4f8f zweiter=taststock eigen=schnalzt
+person edi | Edi | Edi | Zwölf Jahre, lernt hier. Hausschlapfen und Stock, schneller als jeder Lehrer. Kichert. | Twelve years old, a pupil here. House slippers and cane, faster than any teacher. Giggles.
+gang schlappen 360 #3f8f7a zweiter=taststock eigen=kicher figur=kind laut=0.9
+person fredi | Fredi | Fredi | Elf Jahre, Sandalen. Sieht ausgezeichnet. Das hilft ihm hier nicht. | Eleven years old, sandals. Has excellent eyesight. It is no help to him here.
+gang sandale 260 #e0a83c eigen=pfiff figur=kind laut=0.85
+person kubelka | Fräulein Kubelka | Miss Kubelka | Leitet das Haus. Absätze und ein Schlüsselbund. | Runs the house. Heels and a bunch of keys.
+gang absatz 430 #a03f5a eigen=schluessel
+
+band Der Stock | The Cane
+vor Der Edi zeigt mir das Haus. Er sagt, der Stock ist kein Bein, er ist ein Finger. Er klopft an, und der Boden sagt, wie er heißt. | Edi is showing me round the house. He says the cane isn't a leg, it is a finger. It knocks, and the floor says its name.
+  edi da 0.72,0.3
+  kubelka da -0.12,0.24
+  edi eigen
+  edi zu 0.1,0.2
+  edi zu -0.72,0.3
+  edi eigen
+  still 0.4
+  kubelka zu 0.6,0.24
+  kubelka eigen
+? Über welche Böden geht der Edi, der Reihe nach? | Which floors does Edi cross, in order?
+> musik
+> gang
+> halle
+! ueber edi
+? Wer geht mit einem Stock? | Who is walking with a cane?
+= edi
+- kubelka
+- Beide | Both of them
+? Wo steht Fräulein Kubelka am Schluss? | Where is Miss Kubelka standing at the end?
+- halle
+- gang
+= musik
+tipp Zuerst schluckt der Boden alles, zuletzt gibt er alles zurück. | At first the floor swallows everything, at the end it gives everything back.
+nach Ich hab gefragt, ob er sich nie anstößt. „Oft“, hat er gesagt. „Aber nur an Leuten, die herumstehen und schauen.“ | I asked him whether he never bumps into things. “Often,” he said. “But only into people who stand about looking.”
+
+band Schnalzen | Clicking
+vor Der Herr Haslinger schnalzt mit der Zunge, bleibt stehen, schnalzt noch einmal. Ich hab gedacht, er lockt ein Pferd. Er schaut sich um. | Mr Haslinger clicks his tongue, stops, clicks again. I thought he was calling a horse. He is having a look round.
+ohneringe
+  haslinger da 0.72,0.26
+  haslinger eigen
+  still 0.8
+  haslinger zu -0.05,0.26
+  haslinger eigen
+  still 0.8
+  haslinger zu -0.7,0.26
+  haslinger eigen
+  still 0.9
+  haslinger eigen
+  still 0.8
+  haslinger zu -0.1,0.75
+  haslinger eigen
+  still 1
+? Wie oft schnalzt er? | How many times does he click?
+# 5
+! zaehl eigen_schnalzt
+? In welchem Raum schnalzt er zweimal? | In which room does he click twice?
+= halle
+- musik
+- gang
+- saal
+? Wo steht er am Ende? | Where is he standing at the end?
+* haslinger ende
+tipp Im Teppich verschwindet das Schnalzen. In der Halle kommt es wieder. | On the carpet the click disappears. In the hall it comes back.
+nach „In der Halle“, hat er gesagt, „haben sie die Garderobe weggerissen. Schad. War eine schöne Ecke.“ Die Garderobe ist seit 1934 fort. Er hört noch, wo sie fehlt. | “In the hall,” he said, “they have torn out the cloakroom. A pity. It was a nice corner.” The cloakroom has been gone since 1934. He can still hear where it is missing.
+
+band Licht aus | Lights Out
+vor Der Fredi hat gewettet, dass er schneller beim Klavier ist als der Edi. Der Edi hat gesagt: „Gern. Aber fair.“ Und hat das Licht abgedreht. | Fredi bet that he could get to the piano faster than Edi. Edi said: “Gladly. But fair.” And switched off the light.
+  edi da -0.7,0.62
+  fredi da -0.7,0.72
+  edi eigen
+  still 0.4
+  fredi zu -0.3,0.6
+  +0.2 edi zu 0.6,0.72
+  fredi macht bank
+  still 0.3
+  edi macht klavier
+  edi eigen
+  fredi zu -0.68,0.8
+  fredi macht wand
+  still 0.5
+  fredi zu 0.24,0.46
+  fredi macht kiste
+  still 0.4
+  fredi zu 0.6,0.62
+? Wer ist zuerst beim Klavier? | Who gets to the piano first?
+= edi
+- fredi
+- Beide zugleich | Both at once
+? Woran stößt der Fredi an, der Reihe nach? | What does Fredi bump into, in order?
+> bank
+> wand
+> kiste
+? Woran erkennt man, dass der Edi gewonnen hat? | How can you tell that Edi has won?
+- Er pfeift | He whistles
+= Er schlägt eine Taste an | He strikes a key
+- Er klopft an die Wand | He knocks on the wall
+tipp Schlapfen und Stock laufen in einem Zug durch. Die Sandalen nicht. | The slippers and the cane run straight through. The sandals don't.
+nach Der Fredi wollte eine Revanche bei Licht. Der Edi hat gesagt, davon merkt er nichts. | Fredi wanted a rematch with the lights on. Edi said that would make no difference to him.
+
+band Fünf mal fünf | Five by Five
+vor So geht das Klopfen: zuerst die Reihe, dann der Platz darin. Erste Reihe A bis E, zweite F bis K. Der Herr Haslinger klopft mir ein kurzes Wort. Die Tafel dazu hab ich Ihnen aufgemalt. | This is how the knocking works: first the row, then the place in it. First row A to E, second row F to K. Mr Haslinger is knocking a short word for me. I have drawn the table for you.
+  haslinger da -0.55,0.72
+  haslinger eigen
+  still 0.6
+  klopf wand OHR EAR
+  still 0.8
+  haslinger eigen
+? Welches Wort klopft er? | Which word does he knock?
+~ OHR | EAR
+! klopft
+? Wie viele Buchstaben hat es? | How many letters does it have?
+# 3
+tipp Jeder Buchstabe ist zweimal klopfen: kurz warten, dann der zweite Teil. Nach dem zweiten Teil wartet er länger. | Every letter is two sets of knocks: a short wait, then the second part. After the second part he waits longer.
+nach „Man lernt es in einer Nacht“, hat er gesagt, „wenn auf der anderen Seite die Richtige liegt.“ | “You can learn it in one night,” he said, “if the right person is on the other side.”
+
+band Das halbe Wort | Half a Word
+vor Er hat es mir vorgemacht, genau wie im Juni 1909. Das Fräulein Kubelka hat dafür die Aufsicht gespielt. Sie hat gesagt, das macht sie sonst auch. | He showed me, exactly as it was in June 1909. Miss Kubelka played the supervisor. She said she does that anyway.
+  haslinger da -0.5,0.74
+  haslinger leise 0.6
+  still 0.5
+  klopf wand KOM COM
+  kubelka kommt schule -0.3,0.42
+  kubelka eigen
+  still 0.3
+  haslinger zu 0.55,0.9
+  still 0.8
+  kubelka zu -0.62,0.72
+  still 0.8
+? Wie weit kommt er mit seinem Wort? | How far does he get with his word?
+~ KOM | COM
+! klopft
+? Wer unterbricht ihn? | Who interrupts him?
+= kubelka
+- edi
+- fredi
+? Wo steht am Ende das Fräulein Kubelka? | Where is Miss Kubelka standing at the end?
+- Beim Klavier | By the piano
+= An der Wand | At the wall
+- In der Halle | In the hall
+tipp Schreiben Sie auf, was geklopft wird, bevor die Absätze kommen. Danach geht es zu schnell. | Write down what is knocked before the heels arrive. After that it is all too quick.
+nach Am nächsten Morgen hat ihn ein Klavierbauer aus Graz geholt, als Lehrling. Er hat noch schnell gefragt, ob er sich verabschieden darf. „Bei einer Wand?“, haben sie gesagt. | The next morning a piano maker from Graz came for him, as an apprentice. He quickly asked whether he might say goodbye. “To a wall?” they said.
+
+band Ein ganzes Wort | A Whole Word
+vor Er hat gesagt, ich soll hinausgehen und das Gerät laufen lassen. Ich hab es laufen lassen. Ich hab auch nicht gefragt. Sie sind der Einzige, der es außer ihr zu hören kriegt. | He told me to go out and leave the machine running. I left it running. I didn't ask, either. You are the only one who gets to hear it besides her.
+ohnespuren
+  still 0.8
+  haslinger kommt garten -0.05,0.3
+  still 0.6
+  haslinger zu -0.5,0.74
+  still 1.4
+  klopf wand KOMM COME
+  still 2.2
+  haslinger zu -0.05,0.3
+  haslinger geht garten
+? Welches Wort klopft er? | Which word does he knock?
+~ KOMM | COME
+! klopft
+? Wie oft schnalzt er diesmal? | How many times does he click this time?
+# 0
+! zaehl eigen_schnalzt
+? Wer hört ihm im Haus zu? | Who in the house is listening to him?
+- Fräulein Kubelka | Miss Kubelka
+- Der Edi | Edi
+= Niemand | Nobody
+tipp Drei Buchstaben kennen Sie schon. Es fehlt nur noch einer. | You already know three of the letters. Only one is missing.
+nach Er hat den Mantel zugeknöpft und gesagt, das Klavier im zweiten Stock hält noch bis Weihnachten. | He buttoned up his coat and said the piano on the second floor would hold until Christmas.

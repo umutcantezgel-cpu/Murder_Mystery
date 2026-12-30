@@ -53,6 +53,15 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Mit dem Bleistift mitschreiben, solange etwas zu hören ist, und die Zettel vergleichen (`mitschrift_spiel.dart`).
+  mitschrift,
+
+  /// Die Leiste eines Bildschirmfotos nachbauen, bis keine Naht mehr zu sehen ist, und sagen, wessen Handy so aussieht (`zwilling_spiel.dart`).
+  zwilling,
+
+  /// Fundstücke auf ihren Tag im Dienstplan legen und ausradierte Sterne freireiben, bis ein Tag übrig bleibt (`wochenplan_spiel.dart`).
+  wochenplan,
+
   /// Getipptes auf einer alten Schreibmaschine nachtippen und vergleichen (`schreibprobe_spiel.dart`).
   schreibprobe,
 

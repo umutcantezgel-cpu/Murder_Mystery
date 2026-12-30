@@ -1,0 +1,196 @@
+kiste zoll | Das Zollamt | The Customs House
+unter Rückwärts gelogen ist auch gelogen. Aber die Schuhe stimmen. | A lie told backwards is still a lie. But the shoes are true.
+jahr November 1961
+atmo atmo_buero 0.3
+vor Vorladung. Zollamt Wien, Zimmer neun. Meine sechs Bänder vom Prater liegen dort in einem Karton, und der Oberoffizial Zawadil will wissen, warum ein Mann jeden Monat Geräusche ausführt. Er nimmt selber alles auf, was in seiner Halle passiert. Vorschrift. Nur fädelt er die Spulen verkehrt herum ein, und seit vier Jahren traut sich keiner, es ihm zu sagen. | Summons. Vienna Customs, room nine. My six Prater tapes are sitting there in a cardboard box, and Senior Officer Zawadil wants to know why a man exports noises every month. He records everything that happens in his hall himself. Regulations. Only he threads the reels the wrong way round, and for four years nobody has dared to tell him.
+schluss Das letzte Band ist von gestern. Ich hab die Adresse auf dem Zettel gelesen und bin gerannt. Links Herr, rechts Dame, die ganze Mariahilfer Straße entlang. Fragen Sie nicht, wie das klingt. | The last tape was made yesterday. I read the address on the label, and I ran. Left foot gentleman, right foot lady, all the way along the Mariahilfer Straße. Don't ask what that sounds like.
+tuer strasse -0.94,0.36 tuer_quietsch | Straßentür | Street door
+tuer bahn 0.94,0.36 tuer_eisen | Tür zum Bahnsteig | Door to the platform
+tuer lager 0.5,0.96 - | Lager | Storeroom
+ding pult -0.05,0.3 stempel bild=post | Pult mit Stempel | Counter with stamp
+ding regal 0.66,0.76 ding_kiste bild=truhe | Kistenregal | Crate shelf
+ding tisch -0.56,0.68 ding_koffer bild=koffer | Koffertisch | Luggage table
+boden halle stein -1,0 -0.3,0.62 | Steinhalle | Stone hall
+boden rampe blech 0.36,0 1,0.62 | Blechrampe | Metal ramp
+person poldi | Poldi | Poldi | Links Herr, rechts Dame. Steht in der Vorladung falsch: „ein Paar Schuhe“. | Left foot gentleman, right foot lady. The summons gets it wrong: “one pair of shoes”.
+gang leder 560 #4d7a4a zweiter=absatz eigen=raeusper
+person zawadil | Oberoffizial Zawadil | Senior Officer Zawadil | Genagelte Sohlen. Setzt die Brille auf, wenn er nichts versteht. | Hobnailed soles. Puts on his glasses when he doesn't understand something.
+gang nagel 640 #5a5f78 eigen=brille
+person lore | Fräulein Lore | Miss Lore | Absätze, flott. Immer ein Zuckerl im Mund. | Heels, brisk. Always has a sweet in her mouth.
+gang absatz 400 #c0567a eigen=bonbon
+person schorsch | Der Schorsch | Schorsch | Fährt den Karren. Pfeift. | Pushes the cart. Whistles.
+gang rad 500 #c98a3a eigen=pfiff
+person fremd | Unbekannt | Unknown | Gummisohlen und ein Taststock. Summt. Der Herr Haslinger ist es nicht, der trägt Leder. | Rubber soles and a long cane. Hums. It isn't Mr Haslinger, he wears leather.
+gang gummi 610 #3f8f7a zweiter=taststock eigen=summt figur=frau
+
+band Dienstvorschrift | Regulations
+vor Das erste Band hat der Herr Zawadil richtig herum eingelegt, aus Versehen. Damit Sie die Leute kennenlernen, bevor alles verkehrt läuft. | Mr Zawadil put the first tape in the right way round, by mistake. So you can get to know everybody before it all runs backwards.
+  zawadil da pult
+  zawadil eigen
+  schorsch kommt bahn regal
+  schorsch macht regal
+  schorsch eigen
+  lore kommt strasse pult
+  lore eigen
+  still 0.3
+  zawadil macht pult 1 x3/0.5
+  still 0.4
+  lore geht strasse
+  schorsch geht bahn
+? Wie oft stempelt der Oberoffizial? | How many times does the senior officer use his stamp?
+# 3
+! zaehl stempel
+? Wer geht zuerst wieder hinaus? | Who is the first to leave again?
+= lore
+- schorsch
+- zawadil
+! geht 1
+? Wer fährt über die Blechrampe? | Who rolls over the metal ramp?
+= schorsch
+- lore
+- zawadil
+tipp Räder rollen, Absätze klopfen, Nägel kratzen. Mehr Leute arbeiten hier nicht. | Wheels roll, heels tap, hobnails scrape. Nobody else works here.
+nach „Dreifach“, hat er gesagt, „weil einmal kann ja jeder.“ | “In triplicate,” he said, “because anyone can do it once.”
+
+band Falsch eingefädelt | Threaded Wrong
+vor So. Das hier läuft rückwärts. Jeder Schritt klingt, als ob der Boden einatmet. Was Sie zuerst hören, ist zuletzt passiert. Schreiben Sie auf, wie es wirklich war. | Right. This one is running backwards. Every step sounds as if the floor were breathing in. Whatever you hear first happened last. Write down how it really was.
+verkehrt
+  zawadil da pult
+  lore kommt strasse pult
+  lore eigen
+  still 0.5
+  zawadil macht pult 1 x2/0.6
+  still 0.5
+  lore geht bahn
+  still 0.4
+? Durch welche Tür kommt Fräulein Lore in Wirklichkeit herein? | Which door does Miss Lore really come in by?
+= Durch die Straßentür | By the street door
+- Durch die Tür zum Bahnsteig | By the door to the platform
+- Aus dem Lager | From the storeroom
+? Was passiert in Wirklichkeit, bevor gestempelt wird? | What really happens before the stamping?
+= Sie nimmt ein Zuckerl | She takes a sweet
+- Sie geht zum Bahnsteig | She goes to the platform
+- Nichts | Nothing
+? Wie oft wird gestempelt? | How many times is the stamp used?
+# 2
+! zaehl stempel
+tipp Hören Sie es einmal ganz an und erzählen Sie es sich dann von hinten nach vorn. | Listen to it once all the way through, then tell it to yourself from the end to the beginning.
+nach „Bei mir“, hat der Zawadil gesagt, „gehen alle rückwärts hinaus. Ich hab geglaubt, aus Respekt.“ | “In my hall,” said Zawadil, “they all walk out backwards. I thought it was out of respect.”
+
+band Der Karren | The Cart
+vor Wieder verkehrt herum. Der Schorsch bringt etwas, der Schorsch holt etwas. Fragt sich nur, in welcher Reihenfolge. | Backwards again. Schorsch brings something, Schorsch fetches something. The only question is in which order.
+verkehrt
+  zawadil da 0.1,0.14
+  schorsch kommt bahn tisch
+  schorsch macht tisch
+  still 0.5
+  zawadil eigen
+  zawadil macht pult
+  still 0.4
+  schorsch zu regal
+  schorsch macht regal
+  schorsch eigen
+  still 0.4
+  schorsch geht bahn
+? In welcher Reihenfolge ist es wirklich passiert? | In what order did it really happen?
+> tisch
+> pult
+> regal
+? Was tut er, unmittelbar bevor er wirklich hinausfährt? | What does he do right before he really leaves?
+= Er pfeift | He whistles
+- Er stellt den Koffer ab | He puts the suitcase down
+- Er bleibt beim Pult stehen | He stops at the counter
+? Durch welche Tür kommt er wirklich herein? | Which door does he really come in by?
+= Vom Bahnsteig | From the platform
+- Von der Straße | From the street
+- Aus dem Lager | From the storeroom
+tipp Der Pfiff geht hier hinunter statt hinauf, und er kommt am Anfang. Also war er am Ende. | Here the whistle goes down instead of up, and it comes at the beginning. So it was at the end.
+nach Ein Koffer, hat der Schorsch gesagt, alt, mit einem Riemen. Ausfuhr August 1938, Wiedereinfuhr heuer. Für so etwas gibt es kein Formular. | A suitcase, Schorsch said, old, with a strap round it. Exported August 1938, re-imported this year. There is no form for that.
+
+band Jemand mit Stock | Somebody with a Cane
+vor Rückwärts, von voriger Woche. Da geht jemand mit einem Stock. Ich hab zuerst an den Herrn Haslinger gedacht. Aber der Herr Haslinger trägt Leder. | Backwards, from last week. Somebody is walking with a cane. At first I thought of Mr Haslinger. But Mr Haslinger wears leather.
+verkehrt
+  zawadil da pult
+  zawadil eigen
+  still 0.4
+  fremd kommt bahn 0.3,0.34
+  fremd eigen
+  still 0.4
+  lore kommt strasse -0.3,0.42
+  still 0.3
+  zawadil macht pult
+  still 0.4
+  fremd geht strasse
+  still 0.4
+? Welche Sohlen gehen mit dem Stock? | What kind of soles go with the cane?
+= Gummi | Rubber
+- Leder | Leather
+- Nägel | Hobnails
+? Woher kommt die Person mit dem Stock in Wirklichkeit? | Where does the person with the cane really come from?
+= Vom Bahnsteig | From the platform
+- Von der Straße | From the street
+- Aus dem Lager | From the storeroom
+? Wer kommt in Wirklichkeit als Letzter herein? | Who is really the last to come in?
+= lore
+- fremd
+- schorsch
+tipp Der Stock schlägt immer kurz neben dem Schuh. Suchen Sie ihn, und hören Sie dann, was er neben sich hat. | The cane always strikes close to the shoe. Find it, and then listen to what is beside it.
+nach Ich hab den Zawadil gefragt, wer das ist. „Eine Dame“, hat er gesagt. „Sie hat mich gefragt, ob ich weiß, dass meine linke Sohle locker ist.“ Er hat nachgeschaut. Sie war locker. | I asked Zawadil who that was. “A lady,” he said. “She asked me whether I knew my left sole was loose.” He checked. It was loose.
+
+band Am Pult | At the Counter
+vor Das hier läuft richtig herum, der Fredi hat heimlich umgefädelt. Der Zawadil fragt die Dame, ob sie hier überhaupt gemeldet ist. Sie sagt nichts. Sie klopft. | This one runs the right way round, Fredi secretly rethreaded it. Zawadil is asking the lady whether she is registered here at all. She doesn't say anything. She knocks.
+  zawadil da 0.06,0.2
+  fremd da -0.12,0.44
+  lore da 0.6,0.3
+  zawadil eigen
+  still 0.5
+  fremd eigen
+  still 0.6
+  klopf -0.12,0.36 DA HERE
+  still 0.9
+  zawadil eigen
+  still 0.4
+  lore eigen
+  lore zu 0.2,0.24
+? Was klopft sie? | What does she knock?
+~ DA | HERE
+! klopft
+? Wer steht auf der Blechrampe und kommt dann näher? | Who is standing on the metal ramp and then comes closer?
+= lore
+- zawadil
+- schorsch
+? Wie viele Leute stehen am Ende beim Pult? | How many people are at the counter at the end?
+# 3
+tipp Die Tafel kennen Sie. Zuerst die Reihe, dann der Platz. Erste Reihe A bis E. | You know the table. First the row, then the place. First row A to E.
+nach „Ungeduldig“, hat der Zawadil gesagt. Ich hab gesagt, der Herr Haslinger hat dieselbe Angewohnheit. Der Fredi hat mich angeschaut, wie man jemanden anschaut, der ausgezeichnet sieht. | “Impatient,” said Zawadil. I said Mr Haslinger had the same habit. Fredi looked at me the way you look at someone with excellent eyesight.
+
+band Gestern | Yesterday
+vor Das letzte Band im Karton. Verkehrt herum, von gestern Nachmittag. Der Koffer bleibt da, die Dame geht. Hören Sie, wohin. | The last tape in the box. Backwards, from yesterday afternoon. The suitcase stays, the lady goes. Listen for where.
+verkehrt
+  zawadil da pult
+  fremd da -0.4,0.6
+  fremd eigen
+  still 0.4
+  schorsch kommt lager tisch
+  schorsch macht tisch
+  still 0.4
+  schorsch geht lager
+  still 0.4
+  zawadil macht pult 1 x4/0.5
+  still 0.4
+  fremd geht strasse
+  still 0.6
+? Wohin geht die Dame in Wirklichkeit? | Where does the lady really go?
+= Auf die Straße hinaus | Out into the street
+- Zum Bahnsteig | To the platform
+- Ins Lager | Into the storeroom
+? Wie viele Stempel braucht es, bis sie gehen darf? | How many stamps does it take before she may go?
+# 4
+! zaehl stempel
+? Wer ist in Wirklichkeit zuerst fort? | Who is really the first to be gone?
+= schorsch
+- fremd
+- zawadil
+! geht 1
+tipp Die Tür, die Sie ganz am Anfang hören, geht in Wirklichkeit ganz am Schluss zu. Und sie quietscht. | The door you hear right at the beginning really closes right at the end. And it squeaks.
+nach Auf dem Zettel am Koffer steht mein Haus. Nicht meines. Ihres. Nummer elf. Ich hab den Fredi angeschaut. Er hat gesagt: „Seit dem ersten Stock.“ Er meint den Stock. | The label on the suitcase says my house. Not mine. Hers. Number eleven. I looked at Fredi. He said: “Ever since the first tap.” He meant the cane.

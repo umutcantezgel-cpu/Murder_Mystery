@@ -80,6 +80,9 @@ import 'package:mordakte/handgriffe/bild/kantenprobe.dart';
 import 'package:mordakte/handgriffe/bild/handyfoto.dart';
 import 'package:mordakte/handgriffe/bild/hausordnung.dart';
 import 'package:mordakte/handgriffe/bild/kastanien.dart';
+import 'package:mordakte/handgriffe/bild/mitschrift.dart';
+import 'package:mordakte/handgriffe/bild/zwilling.dart';
+import 'package:mordakte/handgriffe/bild/wochenplan.dart';
 import 'package:mordakte/handgriffe/bild/schreibprobe.dart';
 import 'package:mordakte/handgriffe/bild/laufweg.dart';
 import 'package:mordakte/handgriffe/bild/kleiderstange.dart';
@@ -105,6 +108,12 @@ import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
 import 'package:mordakte/handgriffe/hausordnung.dart';
 import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
+import 'package:mordakte/handgriffe/mitschrift.dart';
+import 'package:mordakte/handgriffe/mitschrift_spiel.dart';
+import 'package:mordakte/handgriffe/zwilling.dart';
+import 'package:mordakte/handgriffe/zwilling_spiel.dart';
+import 'package:mordakte/handgriffe/wochenplan.dart';
+import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
 import 'package:mordakte/handgriffe/schreibprobe.dart';
 import 'package:mordakte/handgriffe/schreibprobe_spiel.dart';
 import 'package:mordakte/handgriffe/laufweg.dart';
@@ -1520,6 +1529,139 @@ void main() {
           await _ruhe(t, 34);
           await knips();
           await _ruhe(t, 40);
+          await knips();
+        }
+        await _ruhe(t, 40);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'wochenplan') {
+        final zustand = t.state(find.byType(Wochenplan)) as dynamic, spiel = zustand.spiel as WochenplanSpiel, plan = zustand.plan as Wochenbogen, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        for (var i = 0; i < spiel.funde.length; i++) {
+          final ziel = plan.kasten(spiel.funde[i].tag).center, f = await t.startGesture(plan.ort(i) * u);
+          await _ruhe(t, 2);
+          await f.moveTo(Offset.lerp(plan.ort(i), ziel, 0.5)! * u);
+          await f.moveTo(ziel * u);
+          await _ruhe(t, 4);
+          if (i == 0) await knips();
+          await f.up();
+          await _ruhe(t, 60);
+          await knips();
+        }
+        for (var y = 0; y < spiel.wochen; y++) {
+          final x = spiel.offen.where((x) => x.y == y).toList();
+          if (x.isEmpty) continue;
+          final a = plan.kasten(x.first), b = plan.kasten(x.last);
+          final f = await t.startGesture(a.topLeft.translate(a.width * 0.1, a.height * 0.2) * u);
+          for (var i = 1; i <= (b.right - a.left) / a.width * 4; i++) {
+            await f.moveTo((a.topLeft + Offset(a.width * (0.1 + i * 0.22), a.height * (i.isEven ? 0.2 : 0.8))) * u);
+            await _ruhe(t, 1);
+            if (y == x.first.y && i == 9) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 40);
+          await knips();
+        }
+        for (final x in spiel.offen.toList()) {
+          await t.tapAt(plan.kasten(x).center * u);
+          await _ruhe(t, 24);
+        }
+        await _ruhe(t, 30);
+        await knips();
+        await t.tapAt(plan.kasten(spiel.loesung).center * u);
+        await _ruhe(t, 12);
+        await knips();
+        await _ruhe(t, 50);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'zwilling') {
+        final zustand = t.state(find.byType(Zwillingsbild)) as dynamic, spiel = zustand.spiel as ZwillingSpiel, plan = zustand.plan as Zwillingsplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        Future<void> zieh(Offset a, Offset b, {double halb = 0}) async {
+          final f = await t.startGesture(a * u);
+          for (var i = 1; i <= 12; i++) {
+            await f.moveTo(Offset.lerp(a, b, i / 12)! * u);
+            await _ruhe(t, 1);
+            if (halb > 0 && i == (12 * halb).round()) {
+              await _ruhe(t, 12);
+              await knips();
+            }
+          }
+          await f.up();
+          await _ruhe(t, 10);
+        }
+
+        if (spiel.zuDunkel) {
+          await zieh(plan.knopf(0, spiel.hell), plan.knopf(0, 1));
+          await knips();
+        }
+        await zieh(plan.vonScheibe(spiel.farbe), plan.vonScheibe(spiel.farbziel), halb: 0.5);
+        await knips();
+        for (var i = 0; i < spiel.regler.length; i++) {
+          await zieh(plan.knopf(i + 1, spiel.regler[i].wert / 100), plan.knopf(i + 1, spiel.regler[i].ziel / 100), halb: 0.34);
+        }
+        await knips();
+        await _ruhe(t, 40);
+        await knips();
+        if (spiel.leute.isNotEmpty) {
+          await t.tapAt(plan.gesichter[0] * u);
+          await _ruhe(t, 12);
+          await knips();
+          await t.tapAt(plan.gesichter[spiel.leute.indexWhere((p) => p.richtig)] * u);
+        }
+        await _ruhe(t, 20);
+        await knips();
+        await _ruhe(t, 50);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'mitschrift') {
+        final zustand = t.state(find.byType(Mitschreiben)) as dynamic, spiel = zustand.spiel as MitschriftSpiel, plan = zustand.plan as Mitschriftplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        for (final x in spiel.vorlage.stuecke.where((x) => x.laut).toList()) {
+          while (spiel.phase == Mitphase.hoert && spiel.zeit < x.von + 0.2) {
+            await _ruhe(t, 1);
+          }
+          final f = await t.startGesture(plan.eigen.center * u);
+          while (spiel.phase == Mitphase.hoert && spiel.zeit < x.von + x.dauer * 0.5) {
+            await _ruhe(t, 1);
+          }
+          if (n < 5) await knips();
+          while (spiel.phase == Mitphase.hoert && spiel.zeit < x.bis + 0.15) {
+            await _ruhe(t, 1);
+          }
+          await f.up();
+          await _ruhe(t, 30);
+          if (n < 5) await knips();
+        }
+        await _ruhe(t, 40);
+        await knips();
+        await _ruhe(t, 160);
+        await knips();
+        for (final z in spiel.ziele.toList()) {
+          final b = plan.zeile(z.blatt), o = Offset(z.von == null ? b.center.dx : plan.x(z.blatt, (z.von! + z.bis!) / 2), b.center.dy), w = math.min(6.0, b.height * 0.8);
+          final f = await t.startGesture((o + Offset(w, 0)) * u);
+          for (var i = 1; i <= 14; i++) {
+            await f.moveTo((o + Offset(math.cos(i * 0.42) * w, math.sin(i * 0.42) * b.height * 0.4)) * u);
+            await _ruhe(t, 1);
+            if (i == 9) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 16);
           await knips();
         }
         await _ruhe(t, 40);

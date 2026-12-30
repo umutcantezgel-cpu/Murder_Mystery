@@ -188,6 +188,11 @@ Mal geht es an derselben Stelle weiter, nach einer längeren Pause mit einem kur
 Beim allerersten Mal gehst du selbst hin: im Regen die Straße entlang (gedrückt halten, **D**, Pfeil nach rechts oder
 **Losgehen**), öffnest vor dem Schaufenster den Brief und läutest an der Tür. **Überspringen** führt gleich ins Büro.
 
+Auch jeder der acht Fälle beginnt damit, dass du ankommst: Du bittest das Moor höflich um deine Kutsche, wartest drei
+Stunden auf den Nachtexpress oder fährst mit der Materialseilbahn durch den Eisregen. Der Knopf unten sagt, was zu tun
+ist, am Rechner reicht dafür die Taste **E**. Wer nur zusehen will, kommt auch so an. Wenn Bewegung reduziert ist, liest
+du stattdessen den Anfang.
+
 - **Gehen:** Am Handy tippst du auf den Boden oder nimmst den Steuerkreis, am Rechner gehen auch Klick und
   Pfeiltasten. **Wohin?** öffnet den Grundriss, dort tippst du einen Raum an und dann auf **Hingehen**.
 - **Am Rechner:** Reihen wie die Plakate der Detektei rollt das Mausrad, oder du ziehst sie mit gedrückter Taste. Im

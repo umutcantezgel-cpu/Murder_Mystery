@@ -154,6 +154,7 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> with Inhaltholer<Ohre
         // Der Schluss der Kiste kommt, wenn damit alle Zettel geschrieben sind.
         schluss: [for (var n = 0; n < kiste.baender.length; n++) n == b || da.containsKey(kiste.kennung(n))].every((x) => x) ? kiste.nach : null,
         poldi: _poldi,
+        brief: b == 0 && kiste.brief.de.isNotEmpty ? kiste.brief : null,
         vorweg: b == 0 ? kiste.vor : null,
         onWeiter: _danach(i, b),
         onZu: _zurKiste,
@@ -212,6 +213,56 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> with Inhaltholer<Ohre
     return breit ? IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Expanded(child: tag), const SizedBox(width: 28), Expanded(child: los)])) : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [tag, const SizedBox(height: 12), los]);
   }
 
+  Widget _abschnitt(BuildContext context, String titel, bool breit) => Padding(
+        padding: EdgeInsets.only(bottom: breit ? 16 : 10),
+        child: Semantics(header: true, child: Text(titel, style: MSchrift.von(context).ueberschrift.copyWith(fontSize: breit ? 36 : 26, height: 1.1))),
+      );
+
+  /// Die zweite Staffel: worum es geht, und der Koffer, auf dem die Stationen kleben.
+  Widget _koffer(BuildContext context, List<Kiste> kisten, Map<String, int> da, bool breit) {
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
+    final fertig = [for (final k in kisten) _fertig(k, da) == k.baender.length], n = fertig.where((x) => x).length;
+    final text = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _abschnitt(context, l.ohr_koffer, breit),
+        ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: Text(l.ohr_koffer_text, style: s.text.copyWith(fontSize: breit ? 20 : 16.5, height: 1.35))),
+        const SizedBox(height: 10),
+        Text(n == kisten.length ? l.ohr_koffer_fertig : l.ohr_koffer_stand(n), style: s.marke.copyWith(fontSize: breit ? 19 : 16, color: f.akzentHell)),
+      ],
+    );
+    final bild = ExcludeSemantics(child: SizedBox(width: breit ? 340 : 230, child: KofferBild(stationen: fertig)));
+    return breit
+        ? Row(crossAxisAlignment: CrossAxisAlignment.center, children: [Expanded(child: text), const SizedBox(width: 40), bild, const SizedBox(width: 20)])
+        : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [text, const SizedBox(height: 10), Center(child: bild)]);
+  }
+
+  /// Die Kisten [von] bis [bis] als Karten, breit nebeneinander zu zweit.
+  Widget _karten(List<Kiste> kisten, int von, int bis, Map<String, int> da, (int, int)? naechstes, bool breit) => LayoutBuilder(
+        builder: (context, box) {
+          final spalten = box.maxWidth >= 860 ? 2 : 1, b = (box.maxWidth - (spalten - 1) * 28) / spalten;
+          return Wrap(
+            spacing: 28,
+            runSpacing: breit ? 28 : 16,
+            children: [
+              for (var i = von; i < bis; i++)
+                SizedBox(
+                  width: b,
+                  child: _Kistenkarte(
+                    kiste: kisten[i],
+                    da: da,
+                    breit: breit,
+                    fehlen: i == 0 || _fertig(kisten[i], da) > 0 ? 0 : math.max(0, OhrenzeugeSeite.oeffnetNach - _fertig(kisten[i - 1], da)),
+                    davor: i == 0 ? '' : kisten[i - 1].name.text,
+                    naechstes: naechstes?.$1 == i ? naechstes!.$2 : null,
+                    onBand: (b) => _oeffne(i, b),
+                  ),
+                ),
+            ],
+          );
+        },
+      );
+
   Widget _uebersicht(BuildContext context, List<Kiste> kisten) {
     final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
     final breit = MRahmen.doppelseite(context), rand = MediaQuery.paddingOf(context);
@@ -255,30 +306,14 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> with Inhaltholer<Ohre
                     SizedBox(height: breit ? 26 : 18),
                     _zusatz(context, breit, da),
                     SizedBox(height: breit ? 28 : 16),
-                    LayoutBuilder(
-                      builder: (context, box) {
-                        final spalten = box.maxWidth >= 860 ? 2 : 1, b = (box.maxWidth - (spalten - 1) * 28) / spalten;
-                        return Wrap(
-                          spacing: 28,
-                          runSpacing: breit ? 28 : 16,
-                          children: [
-                            for (final (i, k) in kisten.indexed)
-                              SizedBox(
-                                width: b,
-                                child: _Kistenkarte(
-                                  kiste: k,
-                                  da: da,
-                                  breit: breit,
-                                  fehlen: i == 0 || _fertig(k, da) > 0 ? 0 : math.max(0, OhrenzeugeSeite.oeffnetNach - _fertig(kisten[i - 1], da)),
-                                  davor: i == 0 ? '' : kisten[i - 1].name.text,
-                                  naechstes: naechstes?.$1 == i ? naechstes!.$2 : null,
-                                  onBand: (b) => _oeffne(i, b),
-                                ),
-                              ),
-                          ],
-                        );
-                      },
-                    ),
+                    _abschnitt(context, l.ohr_staffel_eins, breit),
+                    _karten(kisten, 0, Kisten.ersteStaffel, da, naechstes, breit),
+                    if (kisten.length > Kisten.ersteStaffel) ...[
+                      SizedBox(height: breit ? 44 : 28),
+                      _koffer(context, kisten.sublist(Kisten.ersteStaffel), da, breit),
+                      SizedBox(height: breit ? 24 : 14),
+                      _karten(kisten, Kisten.ersteStaffel, kisten.length, da, naechstes, breit),
+                    ],
                   ],
                 ),
               ),
@@ -288,6 +323,101 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> with Inhaltholer<Ohre
       ),
     );
   }
+}
+
+/// Ein Reisekoffer mit Riemen. Für jede fertige Station klebt ein Zettel darauf.
+class KofferBild extends StatelessWidget {
+  const KofferBild({super.key, required this.stationen});
+
+  /// Welche der acht Stationen fertig sind.
+  final List<bool> stationen;
+
+  static const _zettel = [
+    (Icons.train_rounded, 0xFF8E2630, 0.2, 0.36, -0.12),
+    (Icons.tram_rounded, 0xFFC9402F, 0.41, 0.3, 0.07),
+    (Icons.umbrella_rounded, 0xFF3E6B8A, 0.8, 0.34, 0.14),
+    (Icons.storefront_rounded, 0xFF5E7F3C, 0.24, 0.68, 0.09),
+    (Icons.back_hand_rounded, 0xFF5B4A86, 0.83, 0.64, -0.1),
+    (Icons.attractions_rounded, 0xFFD08A2C, 0.43, 0.62, -0.08),
+    (Icons.approval_rounded, 0xFF4A5560, 0.62, 0.8, 0.05),
+    (Icons.home_rounded, 0xFF2F6E5C, 0.62, 0.45, -0.04),
+  ];
+
+  @override
+  Widget build(BuildContext context) => AspectRatio(
+        aspectRatio: 1.5,
+        child: LayoutBuilder(builder: (context, box) {
+          final b = box.maxWidth, h = box.maxHeight, d = b * 0.155;
+          return Stack(
+            children: [
+              Positioned.fill(child: CustomPaint(painter: _KofferMaler())),
+              for (final (i, (zeichen, farbe, x, y, dreh)) in _zettel.indexed)
+                if (i < stationen.length && stationen[i])
+                  Positioned(
+                    left: b * x - d / 2,
+                    top: h * y - d * 0.42,
+                    child: Transform.rotate(
+                      angle: dreh,
+                      child: Container(
+                        width: d,
+                        height: d * 0.84,
+                        decoration: BoxDecoration(
+                          color: Color(farbe),
+                          border: Border.all(color: const Color(0xFFF1E8D3), width: d * 0.055),
+                          borderRadius: BorderRadius.circular(i.isEven ? d * 0.08 : d * 0.4),
+                          boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 3, offset: Offset(0, 1.5))],
+                        ),
+                        child: Icon(zeichen, size: d * 0.52, color: const Color(0xFFF1E8D3)),
+                      ),
+                    ),
+                  ),
+            ],
+          );
+        }),
+      );
+}
+
+class _KofferMaler extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size g) {
+    final b = g.width, h = g.height, k = Rect.fromLTRB(b * 0.06, h * 0.15, b * 0.94, h * 0.94), ecke = Radius.circular(b * 0.035);
+    Paint f(int c) => Paint()..color = Color(c);
+    canvas
+      ..drawOval(Rect.fromCenter(center: Offset(b / 2, h * 0.95), width: b * 0.92, height: h * 0.08), f(0x55000000))
+      // Der Griff.
+      ..drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(b / 2, h * 0.12), width: b * 0.2, height: h * 0.13), Radius.circular(b * 0.03)), Paint()
+        ..color = const Color(0xFF4A2A18)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = b * 0.022)
+      ..drawRRect(RRect.fromRectAndRadius(k, ecke), Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFA8683A), Color(0xFF7C4726)]).createShader(k))
+      ..drawRRect(RRect.fromRectAndRadius(k.deflate(b * 0.014), ecke), Paint()
+        ..color = const Color(0x66F0D4A0)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2)
+      ..drawLine(Offset(k.left, h * 0.24), Offset(k.right, h * 0.24), Paint()
+        ..color = const Color(0x88301B0C)
+        ..strokeWidth = 2);
+    // Zwei Riemen mit Schnallen.
+    for (final x in const [0.31, 0.715]) {
+      canvas
+        ..drawRect(Rect.fromLTRB(b * (x - 0.018), k.top, b * (x + 0.018), k.bottom), f(0xFF55301A))
+        ..drawRect(Rect.fromCenter(center: Offset(b * x, h * 0.24), width: b * 0.056, height: h * 0.07), Paint()
+          ..color = const Color(0xFFE0B45A)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = b * 0.008);
+    }
+    // Beschlagene Ecken.
+    canvas
+      ..save()
+      ..clipRRect(RRect.fromRectAndRadius(k, ecke));
+    for (final p in [k.topLeft, k.topRight, k.bottomLeft, k.bottomRight]) {
+      canvas.drawCircle(p, b * 0.065, f(0xFFC99A55));
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_KofferMaler alt) => false;
 }
 
 /// Eine Kiste aus Pappe: vorn der Name, darin die Spulen.

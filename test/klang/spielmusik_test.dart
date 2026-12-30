@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/klang/plattenkiste.dart';
 import 'package:mordakte/klang/regie.dart';
 import 'package:mordakte/klang/spielmusik.dart';
-import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschNamen, musikDatei, musikZweispurig;
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschNamen, musikDatei, musikZweispurig, weitereSpuren;
 
 void main() {
   final r = Musikregie.instanz;
@@ -17,7 +17,10 @@ void main() {
     final ohneSeite = {auftaktImRegen, bunteAnsage, bunteKulisse, unruhAmSchrank, gesuchtAnDerStirn, passagiereAmTisch, passagiereImSturm, passagiereImNebel, elsternInDerStadt, elsternImZug, elsternAufDemSchiff, elsternAmGleis, vogelAmBrett, vogelImWartesaal, butlerImDienst};
     for (final (ort, bild) in spielKlang.entries.map((e) => (e.key, e.value))) {
       if (!ohneSeite.contains(ort)) expect(wege, contains("= '$ort'"), reason: ort);
-      for (final stueck in [bild.musik!, ...bild.wechsel, if (bild.zweispurig) '${bild.musik}_spannung']) {
+      for (final d in weitereSpuren(bild.musik!, zweispurig: bild.zweispurig)) {
+        expect(File('assets/klang/${musikDatei(d)}').existsSync(), isTrue, reason: '$ort: $d');
+      }
+      for (final stueck in [bild.musik!, ...bild.wechsel]) {
         expect(File('assets/klang/${musikDatei('musik_$stueck')}').existsSync(), isTrue, reason: '$ort: $stueck');
       }
       expect(musikZweispurig.contains(bild.musik), bild.zweispurig, reason: ort);

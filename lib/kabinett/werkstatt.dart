@@ -19,6 +19,7 @@ import '../handgriffe/pantomime_spiel.dart' show pantomimenKartei;
 import '../handgriffe/rohrpost_spiel.dart';
 import '../handgriffe/schritte_spiel.dart';
 import '../handgriffe/tuchprobe_spiel.dart' show Tuchart, Tuchgefuehl;
+import '../handgriffe/wochenplan_spiel.dart' show WochenplanSpiel;
 
 part 'draussen.dart';
 part 'logik.dart';
@@ -144,6 +145,9 @@ class Werkstatt {
         'hausordnung' => _hausordnung(r, s, v),
         'laufweg' => _laufweg(r, s, v),
         'schreibprobe' => _schreibprobe(r, s, v),
+        'wochenplan' => _wochenplan(r, s, v),
+        'zwilling' => _zwilling(r, s, v),
+        'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -658,6 +662,170 @@ class Werkstatt {
       'anfang': _satz(r.pick(v['start']! as List), a),
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Zwei bis fünf Geräusche mit Pausen, dazu drei bis fünf Zettel, von denen einer genauso klingt. Je schwerer, desto ähnlicher die anderen.
+  Json _mitschrift(Rng r, int s, Json v) {
+    final n = const [2, 3, 3, 4, 5][s], zettel = const [3, 3, 3, 4, 4][s], anders = const [2.6, 2.0, 1.5, 1.4, 1.1][s];
+    double zehntel(double x) => (x * 10).round() / 10;
+    // In Zehntelsekunden: abwechselnd laut und still.
+    final folge = <double>[
+      for (var i = 0; i < n * 2 - 1; i++) i.isEven ? 1.1 + r.nextInt(s > 2 ? 14 : 24) / 10 : -(1.1 + r.nextInt(9) / 10),
+    ];
+    bool laut(List<double> f, double t) {
+      for (final x in f) {
+        if (t < x.abs()) return x > 0;
+        t -= x.abs();
+      }
+      return false;
+    }
+
+    double abstand(List<double> a, List<double> b) {
+      double dauer(List<double> f) => f.fold(0.0, (n, x) => n + x.abs());
+      final lang = math.max(dauer(a), dauer(b));
+      var weg = 0.0;
+      for (var t = 0.05; t < lang; t += 0.1) {
+        if (laut(a, t) != laut(b, t)) weg += 0.1;
+      }
+      return weg;
+    }
+
+    final alle = <List<double>>[folge];
+    for (var versuch = 0; alle.length < zettel; versuch++) {
+      final f = [...folge], art = versuch > 60 ? 3 : r.nextInt(3), i = 1 + 2 * r.nextInt(n - 1), um = (5 + r.nextInt(12)) / 10 * (r.nextInt(2) == 0 ? 1 : -1);
+      if (art == 0) {
+        // Die Pause kommt früher oder später.
+        f[i - 1] += um;
+        f[i + 1] -= um;
+      } else if (art == 1) {
+        // Die Pause ist länger oder kürzer.
+        f[i] -= um;
+        f[i + 1] -= um;
+      } else if (art == 3) {
+        // Notfalls dauert etwas einfach länger. Das geht immer.
+        final k = r.nextInt(f.length);
+        f[k] += f[k].sign * (0.9 + r.nextInt(8) / 10);
+      } else {
+        // Zwei Geräusche sind vertauscht.
+        final k = 2 * r.nextInt(n), merk = f[k];
+        f[k] = f[i - 1];
+        f[i - 1] = merk;
+      }
+      if (f.indexed.any((x) => x.$1.isEven ? x.$2 < 0.8 : x.$2 > -0.8)) continue;
+      // Findet sich lange nichts, darf es auch etwas ähnlicher sein.
+      final genug = versuch > 400 ? 0.4 : math.max(0.8, anders - versuch / 200);
+      if (alle.every((x) => abstand(x, f) >= genug)) alle.add([for (final x in f) zehntel(x)]);
+    }
+    final reihe = [for (var i = 0; i < zettel; i++) i]..shuffleMit(r), tage = ([for (var i = 0; i < 7; i++) i]..shuffleMit(r)).take(zettel).toList()..sort(), treffer = reihe.indexOf(0);
+    final quelle = r.pick(v['quellen']! as List) as List, a = {'A': r.pick([for (final l in leute.values) l.name])};
+    return {
+      'ort': 'wand',
+      'motiv': r.pick(v['motive']! as List),
+      'klang': quelle[0],
+      'folge': [for (final x in folge) zehntel(x)],
+      'blaetter': [
+        for (final (i, k) in reihe.indexed) {'name': _t((v['tage']! as List)[tage[i]]), 'folge': [for (final x in alle[k]) zehntel(x)]},
+      ],
+      'ziele': [
+        {'blatt': treffer, 'text': _satz(r.pick(v['treffer']! as List), {'T': _t((v['tage']! as List)[tage[treffer]])})},
+      ],
+      'anfang': _satz(quelle[1], a),
+      'dann': _t(r.pick(v['dann']! as List)),
+      'ende': _satz(r.pick(v['ende']! as List), a),
+    };
+  }
+
+  /// Eine Farbe und ein bis drei Schieber. Je schwerer, desto dunkler die Farbe und desto kleiner der Spielraum.
+  Json _zwilling(Rng r, int s, Json v) {
+    const was = [['akku'], ['schrift'], ['schrift', 'akku'], ['schrift', 'punkt', 'uhr'], ['akku', 'punkt', 'uhr']];
+    final a = {'A': r.pick([for (final l in leute.values) l.name])}, dunkel = s == 1 || s == 3 || (s == 4 && r.nextInt(2) == 0), grad = r.nextInt(360);
+    // Jeder Schieber fängt weit weg von seinem Ziel an.
+    Json schieber(String w) {
+      final ziel = 12 + r.nextInt(77);
+      return {'was': w, 'von': ziel > 50 ? 4 + r.nextInt(ziel - 34) : 96 - r.nextInt(66 - ziel), 'ziel': ziel};
+    }
+
+    return {
+      'uhr': '${'${r.nextInt(24)}'.padLeft(2, '0')}:${'${r.nextInt(60)}'.padLeft(2, '0')}',
+      'dunkel': dunkel,
+      'genau': const [1.3, 1.15, 1.0, 0.85, 0.7][s],
+      'farbe': {'grad': grad, 'stark': const [70, 55, 45, 34, 26][s] + r.nextInt(24), if (!dunkel && s < 3) 'von': (grad + 90 + r.nextInt(180)) % 360},
+      'akku': 8 + r.nextInt(90),
+      'schrift': 45 + r.nextInt(30),
+      'punkt': 30 + r.nextInt(30),
+      'regler': [for (final w in was[s]) schieber(w)],
+      'anfang': _satz(r.pick(v[dunkel ? 'dunkel' : 'start']! as List), a),
+      'farbtext': _satz(r.pick(v['farbtext']! as List), a),
+      'ende': _satz(r.pick(v['ende']! as List), a),
+    };
+  }
+
+  /// Ein Monat, zwei oder drei Fundstücke mit einem Rätsel um ihren Tag, und so viele ausradierte Sterne, dass genau ein Tag übrig bleibt.
+  Json _wochenplan(Rng r, int s, Json v) {
+    final monat = 1 + r.nextInt(12), n = WochenplanSpiel.laenge[monat - 1], ab = r.nextInt(math.min(7, 36 - n)), namen = ([...leute.values.map((l) => l.name)]..shuffleMit(r)).where((x) => x.length <= 10).take(3).toList(), einer = s < 2;
+    int wt(int d) => (ab + d - 1) % 7;
+    // Der Dienst wechselt alle zwei oder drei Tage, bei den leichten ist immer jemand da.
+    final wer = List.filled(n + 1, namen.first);
+    if (!einer) {
+      for (var d = 1, i = r.nextInt(2); d <= n; i++) {
+        for (var k = 2 + r.nextInt(2); k > 0 && d <= n; k--) {
+          wer[d++] = namen[i % (s > 3 ? 3 : 2)];
+        }
+      }
+    }
+    bool zaehlt(int d) => wt(d) < 6 && wer[d] == namen.first;
+    final tag = r.pick([for (var d = 9; d <= n - 8; d++) if (zaehlt(d)) d]);
+    final unten = <int>[tag - 2 - r.nextInt(5)], oben = <int>[tag + 2 + r.nextInt(5)];
+    if (s > 2) r.nextInt(2) == 0 ? unten.insert(0, math.max(1, unten.first - 1 - r.nextInt(3))) : oben.add(math.min(n, oben.first + 1 + r.nextInt(3)));
+
+    String am(int d) => _satz(v['am'], {'n': _t((v['wievielter']! as List)[d + 7 > n && d > 21 ? 4 : (d - 1) ~/ 7]), 'w': _t((v['wochentage']! as List)[wt(d)])});
+    String klein(String t) => t[0].toLowerCase() + t.substring(1);
+    // Je schwerer, desto mehr Umwege zu einem Tag.
+    String wann(int d) {
+      final wege = <String>[if (s < 3) am(d)];
+      if (s > 0) {
+        for (final w in v['weg']! as List) {
+          final um = (w as List)[0] as int, von = d - um;
+          if (von < 1 || von > n || (um.abs() == 7 && s < 3)) continue;
+          wege.add(_satz(w[1], {'n': _t((v['wievielter']! as List)[von + 7 > n && von > 21 ? 4 : (von - 1) ~/ 7]), 'w': _t((v['wochentage']! as List)[wt(von)])}));
+        }
+      }
+      if (s > 2) {
+        final k = 2 + r.nextInt(3);
+        if (d - k >= 1 && d + k <= n) wege.add(_satz(v['zwischen'], {'x': _t((v['tage']! as List)[d - k - 1]), 'y': _t((v['tage']! as List)[d + k - 1])}));
+      }
+      return klein(r.pick(wege));
+    }
+
+    final dinge = [...v['funde']! as List]..shuffleMit(r), mitte = r.pick(v['mitte']! as List) as List, a = {'A': namen.first};
+    final sterne = {
+      for (var d = unten.last; d <= oben.first; d++) if (d != tag && zaehlt(d)) d,
+      // Ein paar Sterne mehr, damit man nicht nach ihnen gehen kann.
+      for (var i = 0; i < 4 + s; i++) r.pick([for (var d = 1; d <= n; d++) if (d != tag) d]),
+    };
+    final leer = [for (var d = 1; d <= n; d++) if (d != tag && !sterne.contains(d)) d]..shuffleMit(r);
+    return {
+      'von': '$monat-1',
+      'bis': '$monat-$n',
+      'wochentag': ab + 1,
+      'auftrag': _satz(mitte[einer ? 2 : 3], a),
+      if (!einer) 'wer': namen.first,
+      'dienst': [for (var d = 1; d <= n; d++) {'wer': wer[d], 'von': '$monat-$d', 'bis': '$monat-$d'}],
+      'sterne': [for (final d in sterne) '$monat-$d'],
+      'kritzel': {for (final d in leer.take(3)) '$monat-$d': r.pick(const ['schneemann', 'dackel', 'herz', 'mond', 'fisch', 'krone', 'gesicht'])},
+      'stapel': r.pick(const ['schnee', 'laub', 'sand', 'papier']),
+      'mitte': {'bild': mitte[0], 'name': _t(mitte[1])},
+      'funde': [
+        for (final (i, d) in [...unten, ...oben].indexed)
+          () {
+            final p = {'P': wann(d)}, f = dinge[i] as List;
+            return {'name': _t(f[1]), 'bild': f[0], 'tag': '$monat-$d', 'seite': i < unten.length ? 'nach' : 'vor', 'text': _satz(f[2], p), 'falsch': _satz(v['falsch'], p)};
+          }(),
+      ],
+      'stern': _t(r.pick(v['stern']! as List)),
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'ende': _satz(r.pick(v['ende']! as List), a),
     };
   }
 

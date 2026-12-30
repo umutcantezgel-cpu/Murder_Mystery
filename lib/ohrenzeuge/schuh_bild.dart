@@ -27,7 +27,12 @@ class _SchuhMaler extends CustomPainter {
     final c = matt ? const Color(0xFF6E6A78) : schuh.farbe;
     canvas.drawOval(const Rect.fromLTRB(8, 61, 95, 69), Paint()..color = const Color(0x66000000));
     if (schuh.zweiter == 'stock') _stock(canvas, matt);
-    if (schuh.zweiter case final z? when z != 'stock') {
+    if (schuh.zweiter == 'taststock') {
+      canvas
+        ..drawLine(const Offset(93, 63), const Offset(60, 3), _s(matt ? const Color(0xFF8A8594) : const Color(0xFFF7F2E8), 3.4))
+        ..drawLine(const Offset(93, 63), const Offset(88.6, 55), _s(const Color(0xFFB3261E), 3.6));
+    }
+    if (schuh.zweiter case final z? when !istStock(z)) {
       canvas
         ..save()
         ..translate(-7, -5)
@@ -249,6 +254,18 @@ class _SchuhMaler extends CustomPainter {
           for (final (x, y) in const [(-12.0, -11.0), (-4.5, -17.0), (4.5, -17.0), (12.0, -11.0)]) {
             canvas.drawOval(Rect.fromCenter(center: Offset(34 + dx + x, 52 + dy + y), width: 7, height: 9.5), _p(c));
           }
+        }
+      case 'gang_ross' || 'gang_huf':
+        // Ein Hufeisen, die Öffnung nach unten.
+        final p = Path()
+          ..moveTo(33, 62)
+          ..cubicTo(18, 34, 28, 10, 50, 10)
+          ..cubicTo(72, 10, 82, 34, 67, 62);
+        canvas
+          ..drawPath(p, _s(dunkel, 15))
+          ..drawPath(p, _s(c, 11));
+        for (final (x, y) in const [(29.0, 48.0), (27.5, 34.0), (35.0, 19.0), (65.0, 19.0), (72.5, 34.0), (71.0, 48.0)]) {
+          canvas.drawCircle(Offset(x, y), 1.9, _p(sohle));
         }
       case 'gang_rad':
         final m = _s(c, 5);

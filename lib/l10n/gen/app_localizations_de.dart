@@ -12620,7 +12620,7 @@ class LDe extends L {
   String get ohr_unter => 'Du siehst nichts. Du hörst alles.';
 
   @override
-  String get ohr_marke => 'Acht Kisten Tonband';
+  String get ohr_marke => 'Sechzehn Kisten Tonband';
 
   @override
   String get ohr_beginnen => 'Band einlegen';
@@ -17595,6 +17595,67 @@ class LDe extends L {
   String get handgriff_hausordnung_tage => 'Mo,Di,Mi,Do,Fr,Sa,So';
 
   @override
+  String get ohr_plan =>
+      'Der Raum von oben. Tippe auf das Feld, in dem es war.';
+
+  @override
+  String ohr_plan_feld(int r, int c) {
+    return 'Reihe $r, Feld $c';
+  }
+
+  @override
+  String get ohr_tafel =>
+      'Das Klopfalphabet: Zähle erst die Reihe, dann den Platz darin. Zweimal und fünfmal ist ein K.';
+
+  @override
+  String ohr_tafel_feld(String b, int r, int c) {
+    return '$b: Reihe $r, Platz $c';
+  }
+
+  @override
+  String get ohr_tafel_weg => 'Letzten Buchstaben löschen';
+
+  @override
+  String get ohr_verkehrt =>
+      'Falsch herum aufgewickelt: Das Ende kommt zuerst, und jeder Klang läuft rückwärts.';
+
+  @override
+  String get ohr_ohneringe =>
+      'Dieses Band beginnt ohne Ringe. Hör es so, wie Ida es hört.';
+
+  @override
+  String get ohr_brief => 'Ida, auf einer kleinen Spule aus Montevideo';
+
+  @override
+  String get ohr_ida => 'Ida';
+
+  @override
+  String get ohr_staffel_eins => 'Poldis acht Kisten';
+
+  @override
+  String get ohr_koffer => 'Ein Koffer voll Wien';
+
+  @override
+  String get ohr_koffer_text =>
+      'Ida Kornfeld ist blind und lebt seit 1938 in Montevideo. Poldi soll ihr den Weg nach Hause aufnehmen, vom Westbahnhof bis zur Tür Nummer elf. Der Zoll will zu jedem Band einen Zettel. Den schreibst du.';
+
+  @override
+  String ohr_koffer_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Stationen sind im Koffer',
+      one: 'Eine Station ist im Koffer',
+      zero: 'Der Koffer ist noch leer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_koffer_fertig =>
+      'Inhalt: eine Stadt, gebraucht. Kein Handelswert.';
+
+  @override
   String get handgriff_laufweg_auftrag => 'Klopf den Weg nach, der so klingt.';
 
   @override
@@ -17666,6 +17727,92 @@ class LDe extends L {
 
   @override
   String get handgriff_schreibprobe_tipp => 'Nimm den Zettel, der leuchtet.';
+
+  @override
+  String get abzeichen_heimweg => 'Kein Handelswert';
+
+  @override
+  String get abzeichen_heimweg_text =>
+      'Beschrifte alle Bänder in „Ein Koffer voll Wien“.';
+
+  @override
+  String get handgriff_wochenplan_auftrag => 'Welcher Tag war es?';
+
+  @override
+  String get handgriff_wochenplan_kopf => 'Dienstplan';
+
+  @override
+  String get handgriff_wochenplan_tage => 'Mo,Di,Mi,Do,Fr,Sa,So';
+
+  @override
+  String get handgriff_wochenplan_monate =>
+      'Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember';
+
+  @override
+  String get handgriff_wochenplan_hilfe => 'Zieh die Fundstücke auf ihren Tag.';
+
+  @override
+  String get handgriff_wochenplan_falsch => 'An dem Tag war das nicht.';
+
+  @override
+  String get handgriff_wochenplan_reib =>
+      'Jetzt der Bleistift: Reib über die Tage, die noch übrig sind.';
+
+  @override
+  String get handgriff_wochenplan_stern =>
+      'Ein ausradierter Stern. An dem Tag ging gar nichts.';
+
+  @override
+  String get handgriff_wochenplan_letzter =>
+      'Nur ein Tag bleibt übrig. Tipp ihn an.';
+
+  @override
+  String get handgriff_wochenplan_offen =>
+      'Andere Tage passen auch noch. Reib weiter.';
+
+  @override
+  String get handgriff_wochenplan_erst =>
+      'Leg erst die Fundstücke auf ihren Tag.';
+
+  @override
+  String get handgriff_wochenplan_vorbei => 'Der Tag scheidet schon aus.';
+
+  @override
+  String get handgriff_wochenplan_niemand => 'An dem Tag hatte niemand Dienst.';
+
+  @override
+  String handgriff_wochenplan_andere(String name) {
+    return 'An dem Tag hatte $name Dienst.';
+  }
+
+  @override
+  String get handgriff_zwilling_auftrag =>
+      'Bau die Leiste nach, bis die Naht verschwindet.';
+
+  @override
+  String get handgriff_zwilling_vorlage => 'Das Bild';
+
+  @override
+  String get handgriff_zwilling_bau => 'Dein Nachbau';
+
+  @override
+  String get handgriff_zwilling_hilfe =>
+      'Oben ist das Bild, darunter dein Nachbau. Misch zuerst die Farbe.';
+
+  @override
+  String get handgriff_zwilling_dunkel =>
+      'So dunkel sieht alles gleich aus. Dreh die Sonne hoch.';
+
+  @override
+  String get handgriff_zwilling_frage =>
+      'Kein Unterschied mehr. Wessen Handy sieht so aus?';
+
+  @override
+  String get handgriff_zwilling_erst =>
+      'Von diesem Handy weißt du noch nichts.';
+
+  @override
+  String get handgriff_zwilling_falsch => 'So sieht dieses Handy nicht aus.';
 
   @override
   String get handgriff_krapfen_auftrag =>
@@ -19579,190 +19726,6 @@ class LDe extends L {
   @override
   String get abzeichen_reste_text =>
       'Spiel zu fünfundzwanzig Restefilmen Klavier.';
-
-  @override
-  String get abzeichen_nachtwache => 'Zehn Nächte unsichtbar';
-
-  @override
-  String get abzeichen_nachtwache_text => 'Bring zehn Nachteinsätze zu Ende.';
-
-  @override
-  String get abzeichen_meisterdieb => 'Dieb mit Dienstausweis';
-
-  @override
-  String get abzeichen_meisterdieb_text =>
-      'Hol in zwölf Nachteinsätzen alle drei Sterne.';
-
-  @override
-  String get abzeichen_schatten => 'Drei Schritte dahinter';
-
-  @override
-  String get abzeichen_schatten_text => 'Erledige alle zehn Beschattungen.';
-
-  @override
-  String get abzeichen_gefallen => 'Eine Hand wäscht die andere';
-
-  @override
-  String get abzeichen_gefallen_text =>
-      'Tu den Leuten in der Altstadt zwanzig Gefallen.';
-
-  @override
-  String get abzeichen_album => 'Bitte lächeln';
-
-  @override
-  String get abzeichen_album_text => 'Kleb vierzig Bilder in dein Stadtalbum.';
-
-  @override
-  String get abzeichen_magnet => 'Der Sache auf den Grund';
-
-  @override
-  String get abzeichen_magnet_text =>
-      'Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.';
-
-  @override
-  String get abzeichen_matt => 'Schachmatt';
-
-  @override
-  String get abzeichen_matt_text =>
-      'Gewinn in der Altstadt eine Partie Schach.';
-
-  @override
-  String get abzeichen_tagesfall => 'Jeden Tag ein Fall';
-
-  @override
-  String get abzeichen_tagesfall_text => 'Löse fünfzehn Fälle des Tages.';
-
-  @override
-  String get abzeichen_portier => 'Ja oder nein?';
-
-  @override
-  String get abzeichen_portier_text =>
-      'Löse zwölf Geschichten im Hotel Sonderbar.';
-
-  @override
-  String get abzeichen_schluessel => 'Alle Schlüssel am Brett';
-
-  @override
-  String get abzeichen_schluessel_text =>
-      'Löse alle achtundvierzig Geschichten im Hotel Sonderbar.';
-
-  @override
-  String get abzeichen_ankunft => 'Land in Sicht';
-
-  @override
-  String get abzeichen_ankunft_text =>
-      'Bring die Kormoran einmal heil in den Hafen.';
-
-  @override
-  String get abzeichen_kartei => 'Ohne Fahrkarte';
-
-  @override
-  String get abzeichen_kartei_text =>
-      'Erwisch fünfundzwanzig verschiedene blinde Passagiere.';
-
-  @override
-  String get abzeichen_orkan => 'Windstärke zwölf';
-
-  @override
-  String get abzeichen_orkan_text => 'Komm bei Windstärke zwölf ans Ziel.';
-
-  @override
-  String get abzeichen_gelogen => 'Glatt gelogen';
-
-  @override
-  String get abzeichen_gelogen_text =>
-      'Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.';
-
-  @override
-  String get abzeichen_zug => 'Dich kenn ich doch';
-
-  @override
-  String get abzeichen_zug_text =>
-      'Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.';
-
-  @override
-  String get abzeichen_vorhang => 'Vorhang auf';
-
-  @override
-  String get abzeichen_vorhang_text =>
-      'Bring fünf bunte Abende bis zum Schlussapplaus.';
-
-  @override
-  String get abzeichen_schlagzeile => 'Schlagzeile';
-
-  @override
-  String get abzeichen_schlagzeile_text =>
-      'Bring fünf Gerüchte auf die Titelseite.';
-
-  @override
-  String get abzeichen_stirn => 'Zettel an der Stirn';
-
-  @override
-  String get abzeichen_stirn_text =>
-      'Spiel zehnmal „Gesucht!“ bis zum Schluss.';
-
-  @override
-  String get abzeichen_grubenlicht => 'Das Licht bleibt an';
-
-  @override
-  String get abzeichen_grubenlicht_text =>
-      'Rette in „Maulwurf im Haus“ drei Nächte.';
-
-  @override
-  String get abzeichen_hausfriede => 'Ruhe im Haus';
-
-  @override
-  String get abzeichen_hausfriede_text =>
-      'Öffne alle vierundzwanzig Schränke im Haus Unruh.';
-
-  @override
-  String get abzeichen_briefpaar => 'Zwei Hälften, ein Brief';
-
-  @override
-  String get abzeichen_briefpaar_text =>
-      'Lies im Haus Unruh von allen Briefen beide Hälften.';
-
-  @override
-  String get abzeichen_regal => 'Einmal quer durchs Regal';
-
-  @override
-  String get abzeichen_regal_text =>
-      'Spiel acht verschiedene Spiele für den Tisch.';
-
-  @override
-  String get abzeichen_stammplatz => 'Stammplatz';
-
-  @override
-  String get abzeichen_stammplatz_text =>
-      'Trag zehn Spiele ins Buch der Stammrunde ein.';
-
-  @override
-  String get abzeichen_hinterzimmer => 'Das Hinterzimmer ist voll';
-
-  @override
-  String get abzeichen_hinterzimmer_text =>
-      'Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.';
-
-  @override
-  String get abzeichen_anfang => 'Für den Anfang';
-
-  @override
-  String get abzeichen_nah => 'Fast geschafft';
-
-  @override
-  String get abzeichen_gruppe_geschichte => 'Die lange Geschichte';
-
-  @override
-  String get abzeichen_gruppe_stadt => 'Büro, Nacht und Altstadt';
-
-  @override
-  String get abzeichen_gruppe_knobeln => 'Zum Knobeln';
-
-  @override
-  String get abzeichen_gruppe_ton => 'Ton und Film';
-
-  @override
-  String get abzeichen_gruppe_tisch => 'Am Spieltisch';
 
   @override
   String get hotel_titel => 'Hotel Sonderbar';
@@ -22177,6 +22140,679 @@ class LDe extends L {
       'Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?';
 
   @override
+  String get stamm_titel => 'Die Stammrunde';
+
+  @override
+  String get stamm_unter => 'Eure Leute, euer Pokal, euer Buch.';
+
+  @override
+  String get stamm_zeile =>
+      'Alle Partyspiele, ein Pokal: Wer gewinnt, nimmt ihn mit, und im Buch steht, wie es wirklich war.';
+
+  @override
+  String get stamm_marke => 'Für eure Runde · ab 2 Personen';
+
+  @override
+  String stamm_plakat_stand(int spiele) {
+    String _temp0 = intl.Intl.pluralLogic(
+      spiele,
+      locale: localeName,
+      other: '$spiele Spiele im Buch',
+      one: 'Ein Spiel im Buch',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stamm_rein => 'Ins Hinterzimmer';
+
+  @override
+  String get stamm_1 =>
+      'Spielt, was ihr wollt. Jedes Partyspiel trägt sich hier von selbst ein.';
+
+  @override
+  String get stamm_2 =>
+      'Wer gewinnt, bekommt den Wanderpokal. Mit jeder Übergabe hängt etwas mehr daran.';
+
+  @override
+  String get stamm_3 =>
+      'Vierundzwanzig Vorhaben füllen das Zimmer: Uhr, Kuchen, Kronleuchter und eine ungeladene Katze.';
+
+  @override
+  String get stamm_wer => 'Wer ist heute da?';
+
+  @override
+  String get stamm_wer_text =>
+      'Tippt an, wer mitspielt. Neue Leute setzt ihr unten dazu.';
+
+  @override
+  String get stamm_wer_erste =>
+      'Setzt euch! Gesicht antippen zum Tauschen, Namen eintragen, fertig.';
+
+  @override
+  String get stamm_neue => 'Neu dabei';
+
+  @override
+  String get stamm_name => 'Wie heißt eure Runde?';
+
+  @override
+  String get stamm_name_vorschlag => 'Vorschlag';
+
+  @override
+  String get stamm_sitzen => 'Alle sitzen';
+
+  @override
+  String stamm_zahl(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Leute am Tisch',
+      one: 'Eine Person, es fehlt noch jemand',
+      zero: 'Noch niemand',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stamm_was => 'Was spielen wir?';
+
+  @override
+  String stamm_sucht_aus(String name) {
+    return '$name sucht aus';
+  }
+
+  @override
+  String get stamm_sucht_aus_text =>
+      'Wer hinten liegt, darf aussuchen. Reißt eine Karte ab.';
+
+  @override
+  String get stamm_ein_geraet => 'Ein Gerät für alle';
+
+  @override
+  String get stamm_jeder => 'Jeder am eigenen';
+
+  @override
+  String get stamm_andere => 'Andere Karten';
+
+  @override
+  String get stamm_fremd => 'Etwas anderes gespielt';
+
+  @override
+  String get stamm_fremd_text =>
+      'Auch fremde Spiele kommen ins Buch. Wer hat gewonnen?';
+
+  @override
+  String get stamm_fremd_name => 'Wie hieß das Spiel?';
+
+  @override
+  String get stamm_fremd_ohne => 'ein fremdes Spiel';
+
+  @override
+  String get stamm_fremd_zusammen => 'Alle zusammen geschafft';
+
+  @override
+  String get stamm_eintragen => 'Ins Buch damit';
+
+  @override
+  String get stamm_umsetzen => 'Es fehlt jemand';
+
+  @override
+  String get stamm_schluss => 'Schluss für heute';
+
+  @override
+  String get stamm_zurueck => 'Zurück ins Zimmer';
+
+  @override
+  String get stamm_buch => 'Das Protokollbuch';
+
+  @override
+  String get stamm_buch_text => 'Geführt von Willibald Zwirn, Schriftführer.';
+
+  @override
+  String get stamm_buch_leer => 'Noch steht nichts darin.';
+
+  @override
+  String get stamm_buch_aelter => 'Weiter zurückblättern';
+
+  @override
+  String get stamm_leute => 'Wer dazugehört';
+
+  @override
+  String get stamm_leute_text =>
+      'Unter jedem Gesicht hängen die Türschilder. Sie gehören, wem sie gerade zustehen.';
+
+  @override
+  String stamm_spiele(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Spiele',
+      one: 'ein Spiel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stamm_siege(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Siege',
+      one: 'ein Sieg',
+      zero: 'noch kein Sieg',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stamm_pokale(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Mal den Pokal geholt',
+      one: 'Einmal den Pokal geholt',
+      zero: 'Der Pokal war noch nie hier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stamm_gern(String spiel) {
+    return 'Am liebsten: $spiel';
+  }
+
+  @override
+  String stamm_gegner(String name) {
+    return 'Verliert am häufigsten gegen $name';
+  }
+
+  @override
+  String get stamm_schild_frei => 'Noch zu vergeben';
+
+  @override
+  String get stamm_ruht => 'Setzt aus';
+
+  @override
+  String stamm_ruht_tun(String name) {
+    return '$name aussetzen lassen';
+  }
+
+  @override
+  String stamm_ruht_da(String name) {
+    return '$name zurückholen';
+  }
+
+  @override
+  String get stamm_vorhaben => 'Was wir vorhaben';
+
+  @override
+  String stamm_vorhaben_text(int da, int alle) {
+    return '$da von $alle geschafft. Jedes bringt etwas ins Zimmer.';
+  }
+
+  @override
+  String stamm_dafuer(String ding) {
+    return 'Dafür: $ding';
+  }
+
+  @override
+  String stamm_neu_im_zimmer(String ding) {
+    return 'Neu im Zimmer: $ding';
+  }
+
+  @override
+  String get stamm_pokal => 'Der Wanderpokal';
+
+  @override
+  String stamm_pokal_bei(String name) {
+    return 'Er steht bei $name.';
+  }
+
+  @override
+  String get stamm_pokal_frei =>
+      'Er war einmal eine Kaffeekanne und wartet auf jemanden, der gewinnt.';
+
+  @override
+  String get stamm_pokal_wege => 'Wer ihn schon hatte';
+
+  @override
+  String get stamm_pokal_daran => 'Was daran hängt';
+
+  @override
+  String get stamm_umdrehen => 'Umdrehen';
+
+  @override
+  String get stamm_zurueckdrehen => 'Wieder hinstellen';
+
+  @override
+  String stamm_geht_an(String name) {
+    return 'Der Pokal geht an $name';
+  }
+
+  @override
+  String stamm_bleibt_bei(String name) {
+    return '$name behält den Pokal';
+  }
+
+  @override
+  String stamm_mal(int n) {
+    return '$n Mal hintereinander';
+  }
+
+  @override
+  String get stamm_zusammen_ja => 'Zusammen geschafft!';
+
+  @override
+  String get stamm_zusammen_nein => 'Diesmal nicht';
+
+  @override
+  String get stamm_steht_im_buch => 'Steht im Buch';
+
+  @override
+  String stamm_ding_neu(String ding) {
+    return 'Neu daran: $ding';
+  }
+
+  @override
+  String stamm_rede(String name) {
+    return '$name, ein paar Worte!';
+  }
+
+  @override
+  String get stamm_rede_text =>
+      'Die Dankesrede dauert eine halbe Minute. Diese drei Wörter müssen vorkommen:';
+
+  @override
+  String get stamm_rede_los => 'Rede halten';
+
+  @override
+  String get stamm_rede_nein => 'Lieber nicht';
+
+  @override
+  String get stamm_rede_fertig => 'Beifall bitte!';
+
+  @override
+  String get stamm_klatschen => 'Klatscht!';
+
+  @override
+  String get stamm_klatschen_text =>
+      'Tippt, so schnell ihr könnt, alle zusammen.';
+
+  @override
+  String get stamm_beifall_0 => 'Verlegenes Hüsteln';
+
+  @override
+  String get stamm_beifall_1 => 'Höflicher Beifall';
+
+  @override
+  String get stamm_beifall_2 => 'Kräftiger Beifall';
+
+  @override
+  String get stamm_beifall_3 => 'Der ganze Tisch steht!';
+
+  @override
+  String get stamm_weiter => 'Weiter';
+
+  @override
+  String get stamm_bild => 'Bild vom Abend';
+
+  @override
+  String get stamm_bild_knopf => 'Bild verschicken';
+
+  @override
+  String stamm_bild_pokal(String name) {
+    return 'Mit dem Pokal nach Hause: $name';
+  }
+
+  @override
+  String get stamm_zur_runde => 'Zur Stammrunde';
+
+  @override
+  String get stamm_steht => 'Eingetragen ins Buch der Stammrunde';
+
+  @override
+  String get stamm_mehr_leute => 'Mindestens zwei Leute';
+
+  @override
+  String get stamm_spiel_krimi => 'Der Krimiabend';
+
+  @override
+  String get stamm_versteckt => 'Das verrät Zwirn erst ganz am Schluss.';
+
+  @override
+  String stamm_seite_dabei(String namen) {
+    return 'Dabei: $namen';
+  }
+
+  @override
+  String get stamm_wer_gewann => 'Wer hat gewonnen?';
+
+  @override
+  String get stamm_wer_gewann_text => 'Sagt es Zwirn, er wartet mit dem Stift.';
+
+  @override
+  String get stamm_wer_gewann_seite => 'Tippt an, wer in der Siegerbande war.';
+
+  @override
+  String get vog_zeile =>
+      'Eine Person ist die Elster und fährt unsichtbar durch Europa. Die anderen stellen das Netz.';
+
+  @override
+  String get vog_marke => 'Zwei bis sechs Leute oder allein';
+
+  @override
+  String vog_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Partien gespielt',
+      one: 'Eine Partie gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abzeichen_elster => 'Höflich abgeführt';
+
+  @override
+  String get abzeichen_elster_text =>
+      'Erwische zehn Leute aus der Bande der Elstern.';
+
+  @override
+  String get abzeichen_kursbuch => 'Das Kursbuch auswendig';
+
+  @override
+  String get abzeichen_kursbuch_text =>
+      'Bring in „Die Elstern“ alle zehn Kapitel ans Ziel.';
+
+  @override
+  String get abzeichen_wartesaal => 'Zwölf Abende im Wartesaal';
+
+  @override
+  String get abzeichen_wartesaal_text =>
+      'Gewinn in „Vogelfrei“ jeden der zwölf Winterabende.';
+
+  @override
+  String get abzeichen_federn => 'Mit fremden Federn';
+
+  @override
+  String get abzeichen_federn_text =>
+      'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.';
+
+  @override
+  String get hut_titel => 'Der Hut';
+
+  @override
+  String get hut_unter =>
+      'Alle schreiben Zettel. Dieselben Zettel kommen dann in jeder Runde wieder dran: erst erzählen, dann ein Wort, dann nur noch vormachen.';
+
+  @override
+  String get hut_karte_text =>
+      'Eure eigenen Zettel, dreimal hintereinander. Und jedes Mal dürft ihr weniger sagen.';
+
+  @override
+  String get hut_aufstellen => 'Hut aufstellen';
+
+  @override
+  String get hut_fortsetzen => 'Mit dem Hut weiter';
+
+  @override
+  String hut_drin(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Zettel im Hut',
+      one: 'Ein Zettel im Hut',
+      zero: 'Der Hut ist leer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_feld => 'Schreib es auf';
+
+  @override
+  String get hut_rein => 'In den Hut';
+
+  @override
+  String get hut_anstoss_neu => 'Andere Idee';
+
+  @override
+  String hut_von_dir(int n, int m) {
+    return 'Dein Zettel $n von $m';
+  }
+
+  @override
+  String get hut_doppelt =>
+      'Liegt schon drin. Zwei Leute, ein Gedanke. Schreib etwas anderes.';
+
+  @override
+  String get hut_voll => 'Mehr passt nicht hinein.';
+
+  @override
+  String get hut_weitergeben => 'Deine drei sind drin.';
+
+  @override
+  String get hut_weitergeben_text =>
+      'Jetzt schreibt die nächste Person. Was du geschrieben hast, sieht sie nicht.';
+
+  @override
+  String get hut_naechste => 'Ich bin dran';
+
+  @override
+  String get hut_noch_einer => 'Noch einer von mir';
+
+  @override
+  String get hut_ziehen => 'Überraschung dazu';
+
+  @override
+  String hut_gezogen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n fremde Zettel liegen drin. Die kennt noch niemand.',
+      one: 'Ein fremder Zettel liegt drin. Den kennt noch niemand.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hut_auffuellen(int n) {
+    return 'Auf $n auffüllen';
+  }
+
+  @override
+  String get hut_aus_schublade => 'Aus eurer Schublade';
+
+  @override
+  String hut_alte_drin(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n alte Zettel von euch sind wieder dabei.',
+      one: 'Ein alter Zettel von euch ist wieder dabei.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_schublade => 'Eure Schublade';
+
+  @override
+  String get hut_schublade_text =>
+      'Was ihr selbst geschrieben habt. Es bleibt auf diesem Gerät.';
+
+  @override
+  String get hut_schublade_zeig => 'Schublade ansehen';
+
+  @override
+  String get hut_schublade_leer =>
+      'Alles weg. Eure nächsten Zettel landen wieder hier.';
+
+  @override
+  String get hut_weg => 'Zettel wegwerfen';
+
+  @override
+  String hut_fehlen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Zettel, dann geht es los.',
+      one: 'Noch ein Zettel, dann geht es los.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_genug =>
+      'Ihr könnt anfangen. Zwanzig Zettel sind gut, dreißig sind besser.';
+
+  @override
+  String get hut_los => 'Hut schütteln';
+
+  @override
+  String get hut_leeren => 'Hut ausleeren';
+
+  @override
+  String get hut_leeren_ja => 'Wirklich alle Zettel weg?';
+
+  @override
+  String get hut_zugabe => 'Zugabe: nur Geräusche';
+
+  @override
+  String get hut_zugabe_text =>
+      'Eine vierte Runde. Dann wird nur noch gequakt, gequietscht und gebrummt.';
+
+  @override
+  String get hut_art_einwort => 'Jede Person nur ein Wort';
+
+  @override
+  String hut_runde(int n, int m) {
+    return 'Runde $n von $m';
+  }
+
+  @override
+  String get hut_r_erklaeren => 'Erzählen';
+
+  @override
+  String get hut_r_einwort => 'Ein Wort';
+
+  @override
+  String get hut_r_vormachen => 'Vormachen';
+
+  @override
+  String get hut_r_geraeusche => 'Geräusche';
+
+  @override
+  String get hut_t_erklaeren =>
+      'Sagt alles, was euch einfällt, nur nicht das, was auf dem Zettel steht.';
+
+  @override
+  String get hut_t_einwort =>
+      'Jede Person sagt genau ein Wort. Dieselben Zettel wie eben, also erinnert euch gut.';
+
+  @override
+  String get hut_t_vormachen =>
+      'Kein Ton mehr. Es gibt nur noch Hände, Füße und Gesichter.';
+
+  @override
+  String get hut_t_geraeusche =>
+      'Keine Wörter, keine Hände. Quakt, quietscht und brummt.';
+
+  @override
+  String get hut_neu => 'Der Hut war leer. Jetzt sind alle Zettel wieder drin.';
+
+  @override
+  String hut_rest(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Sekunden sind noch übrig. Ihr fangt damit an.',
+      one: 'Eine Sekunde ist noch übrig. Ihr fangt damit an.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_leer => 'Hut leer!';
+
+  @override
+  String get hut_ende => 'Der Hut ist leer';
+
+  @override
+  String get hut_ende_text =>
+      'Immer dieselben Zettel, und trotzdem hat jemand gefragt, was das sein soll.';
+
+  @override
+  String hut_ende_allein(int n) {
+    return 'Jeden Zettel in jeder Runde erraten. Gebraucht habt ihr dafür $n Anläufe.';
+  }
+
+  @override
+  String get hut_abend => 'Zettel des Abends';
+
+  @override
+  String get hut_zaeh => 'Der hartnäckigste';
+
+  @override
+  String hut_zaeh_text(int n) {
+    return 'Zusammen $n Sekunden lang oben';
+  }
+
+  @override
+  String get hut_flink => 'Der schnellste';
+
+  @override
+  String hut_flink_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Erraten in $n Sekunden',
+      one: 'Erraten in einer Sekunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_wander => 'Der anhänglichste';
+
+  @override
+  String hut_wander_text(int n) {
+    return '$n-mal zurück in den Hut geflogen';
+  }
+
+  @override
+  String get hut_nochmal => 'Neuer Hut';
+
+  @override
+  String get handgriff_mitschrift_auftrag => 'Schreib mit, was du hörst.';
+
+  @override
+  String get handgriff_mitschrift_hilfe =>
+      'Halt den Stift gedrückt, solange du etwas hörst. Ist es still, heb ihn an.';
+
+  @override
+  String get handgriff_mitschrift_heb => 'Still. Heb den Stift.';
+
+  @override
+  String get handgriff_mitschrift_zuviel =>
+      'Dein Strich hat keine Pausen, dabei war es zwischendurch still. Noch einmal.';
+
+  @override
+  String get handgriff_mitschrift_luecke =>
+      'Da fehlt etwas. Halt den Stift gedrückt, solange du etwas hörst.';
+
+  @override
+  String get handgriff_mitschrift_deiner => 'Deiner';
+
+  @override
+  String get handgriff_mitschrift_frage =>
+      'Welcher Zettel klingt genauso wie deiner?';
+
+  @override
+  String get handgriff_mitschrift_falsch => 'Der klingt anders.';
+
+  @override
   String get els_titel => 'Die Elstern';
 
   @override
@@ -23699,655 +24335,6 @@ class LDe extends L {
   String get vog_ruf_feder => 'Falsche Feder!';
 
   @override
-  String get stamm_titel => 'Die Stammrunde';
-
-  @override
-  String get stamm_unter => 'Eure Leute, euer Pokal, euer Buch.';
-
-  @override
-  String get stamm_zeile =>
-      'Alle Partyspiele, ein Pokal: Wer gewinnt, nimmt ihn mit, und im Buch steht, wie es wirklich war.';
-
-  @override
-  String get stamm_marke => 'Für eure Runde · ab 2 Personen';
-
-  @override
-  String stamm_plakat_stand(int spiele) {
-    String _temp0 = intl.Intl.pluralLogic(
-      spiele,
-      locale: localeName,
-      other: '$spiele Spiele im Buch',
-      one: 'Ein Spiel im Buch',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get stamm_rein => 'Ins Hinterzimmer';
-
-  @override
-  String get stamm_1 =>
-      'Spielt, was ihr wollt. Jedes Partyspiel trägt sich hier von selbst ein.';
-
-  @override
-  String get stamm_2 =>
-      'Wer gewinnt, bekommt den Wanderpokal. Mit jeder Übergabe hängt etwas mehr daran.';
-
-  @override
-  String get stamm_3 =>
-      'Vierundzwanzig Vorhaben füllen das Zimmer: Uhr, Kuchen, Kronleuchter und eine ungeladene Katze.';
-
-  @override
-  String get stamm_wer => 'Wer ist heute da?';
-
-  @override
-  String get stamm_wer_text =>
-      'Tippt an, wer mitspielt. Neue Leute setzt ihr unten dazu.';
-
-  @override
-  String get stamm_wer_erste =>
-      'Setzt euch! Gesicht antippen zum Tauschen, Namen eintragen, fertig.';
-
-  @override
-  String get stamm_neue => 'Neu dabei';
-
-  @override
-  String get stamm_name => 'Wie heißt eure Runde?';
-
-  @override
-  String get stamm_name_vorschlag => 'Vorschlag';
-
-  @override
-  String get stamm_sitzen => 'Alle sitzen';
-
-  @override
-  String stamm_zahl(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Leute am Tisch',
-      one: 'Eine Person, es fehlt noch jemand',
-      zero: 'Noch niemand',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get stamm_was => 'Was spielen wir?';
-
-  @override
-  String stamm_sucht_aus(String name) {
-    return '$name sucht aus';
-  }
-
-  @override
-  String get stamm_sucht_aus_text =>
-      'Wer hinten liegt, darf aussuchen. Reißt eine Karte ab.';
-
-  @override
-  String get stamm_ein_geraet => 'Ein Gerät für alle';
-
-  @override
-  String get stamm_jeder => 'Jeder am eigenen';
-
-  @override
-  String get stamm_andere => 'Andere Karten';
-
-  @override
-  String get stamm_fremd => 'Etwas anderes gespielt';
-
-  @override
-  String get stamm_fremd_text =>
-      'Auch fremde Spiele kommen ins Buch. Wer hat gewonnen?';
-
-  @override
-  String get stamm_fremd_name => 'Wie hieß das Spiel?';
-
-  @override
-  String get stamm_fremd_ohne => 'ein fremdes Spiel';
-
-  @override
-  String get stamm_fremd_zusammen => 'Alle zusammen geschafft';
-
-  @override
-  String get stamm_eintragen => 'Ins Buch damit';
-
-  @override
-  String get stamm_umsetzen => 'Es fehlt jemand';
-
-  @override
-  String get stamm_schluss => 'Schluss für heute';
-
-  @override
-  String get stamm_zurueck => 'Zurück ins Zimmer';
-
-  @override
-  String get stamm_buch => 'Das Protokollbuch';
-
-  @override
-  String get stamm_buch_text => 'Geführt von Willibald Zwirn, Schriftführer.';
-
-  @override
-  String get stamm_buch_leer => 'Noch steht nichts darin.';
-
-  @override
-  String get stamm_buch_aelter => 'Weiter zurückblättern';
-
-  @override
-  String get stamm_leute => 'Wer dazugehört';
-
-  @override
-  String get stamm_leute_text =>
-      'Unter jedem Gesicht hängen die Türschilder. Sie gehören, wem sie gerade zustehen.';
-
-  @override
-  String stamm_spiele(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Spiele',
-      one: 'ein Spiel',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String stamm_siege(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Siege',
-      one: 'ein Sieg',
-      zero: 'noch kein Sieg',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String stamm_pokale(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Mal den Pokal geholt',
-      one: 'Einmal den Pokal geholt',
-      zero: 'Der Pokal war noch nie hier',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String stamm_gern(String spiel) {
-    return 'Am liebsten: $spiel';
-  }
-
-  @override
-  String stamm_gegner(String name) {
-    return 'Verliert am häufigsten gegen $name';
-  }
-
-  @override
-  String get stamm_schild_frei => 'Noch zu vergeben';
-
-  @override
-  String get stamm_ruht => 'Setzt aus';
-
-  @override
-  String stamm_ruht_tun(String name) {
-    return '$name aussetzen lassen';
-  }
-
-  @override
-  String stamm_ruht_da(String name) {
-    return '$name zurückholen';
-  }
-
-  @override
-  String get stamm_vorhaben => 'Was wir vorhaben';
-
-  @override
-  String stamm_vorhaben_text(int da, int alle) {
-    return '$da von $alle geschafft. Jedes bringt etwas ins Zimmer.';
-  }
-
-  @override
-  String stamm_dafuer(String ding) {
-    return 'Dafür: $ding';
-  }
-
-  @override
-  String stamm_neu_im_zimmer(String ding) {
-    return 'Neu im Zimmer: $ding';
-  }
-
-  @override
-  String get stamm_pokal => 'Der Wanderpokal';
-
-  @override
-  String stamm_pokal_bei(String name) {
-    return 'Er steht bei $name.';
-  }
-
-  @override
-  String get stamm_pokal_frei =>
-      'Er war einmal eine Kaffeekanne und wartet auf jemanden, der gewinnt.';
-
-  @override
-  String get stamm_pokal_wege => 'Wer ihn schon hatte';
-
-  @override
-  String get stamm_pokal_daran => 'Was daran hängt';
-
-  @override
-  String get stamm_umdrehen => 'Umdrehen';
-
-  @override
-  String get stamm_zurueckdrehen => 'Wieder hinstellen';
-
-  @override
-  String stamm_geht_an(String name) {
-    return 'Der Pokal geht an $name';
-  }
-
-  @override
-  String stamm_bleibt_bei(String name) {
-    return '$name behält den Pokal';
-  }
-
-  @override
-  String stamm_mal(int n) {
-    return '$n Mal hintereinander';
-  }
-
-  @override
-  String get stamm_zusammen_ja => 'Zusammen geschafft!';
-
-  @override
-  String get stamm_zusammen_nein => 'Diesmal nicht';
-
-  @override
-  String get stamm_steht_im_buch => 'Steht im Buch';
-
-  @override
-  String stamm_ding_neu(String ding) {
-    return 'Neu daran: $ding';
-  }
-
-  @override
-  String stamm_rede(String name) {
-    return '$name, ein paar Worte!';
-  }
-
-  @override
-  String get stamm_rede_text =>
-      'Die Dankesrede dauert eine halbe Minute. Diese drei Wörter müssen vorkommen:';
-
-  @override
-  String get stamm_rede_los => 'Rede halten';
-
-  @override
-  String get stamm_rede_nein => 'Lieber nicht';
-
-  @override
-  String get stamm_rede_fertig => 'Beifall bitte!';
-
-  @override
-  String get stamm_klatschen => 'Klatscht!';
-
-  @override
-  String get stamm_klatschen_text =>
-      'Tippt, so schnell ihr könnt, alle zusammen.';
-
-  @override
-  String get stamm_beifall_0 => 'Verlegenes Hüsteln';
-
-  @override
-  String get stamm_beifall_1 => 'Höflicher Beifall';
-
-  @override
-  String get stamm_beifall_2 => 'Kräftiger Beifall';
-
-  @override
-  String get stamm_beifall_3 => 'Der ganze Tisch steht!';
-
-  @override
-  String get stamm_weiter => 'Weiter';
-
-  @override
-  String get stamm_bild => 'Bild vom Abend';
-
-  @override
-  String get stamm_bild_knopf => 'Bild verschicken';
-
-  @override
-  String stamm_bild_pokal(String name) {
-    return 'Mit dem Pokal nach Hause: $name';
-  }
-
-  @override
-  String get stamm_zur_runde => 'Zur Stammrunde';
-
-  @override
-  String get stamm_steht => 'Eingetragen ins Buch der Stammrunde';
-
-  @override
-  String get stamm_mehr_leute => 'Mindestens zwei Leute';
-
-  @override
-  String get stamm_spiel_krimi => 'Der Krimiabend';
-
-  @override
-  String get stamm_versteckt => 'Das verrät Zwirn erst ganz am Schluss.';
-
-  @override
-  String stamm_seite_dabei(String namen) {
-    return 'Dabei: $namen';
-  }
-
-  @override
-  String get stamm_wer_gewann => 'Wer hat gewonnen?';
-
-  @override
-  String get stamm_wer_gewann_text => 'Sagt es Zwirn, er wartet mit dem Stift.';
-
-  @override
-  String get stamm_wer_gewann_seite => 'Tippt an, wer in der Siegerbande war.';
-
-  @override
-  String get vog_zeile =>
-      'Eine Person ist die Elster und fährt unsichtbar durch Europa. Die anderen stellen das Netz.';
-
-  @override
-  String get vog_marke => 'Zwei bis sechs Leute oder allein';
-
-  @override
-  String vog_plakat_stand(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Partien gespielt',
-      one: 'Eine Partie gespielt',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get abzeichen_elster => 'Höflich abgeführt';
-
-  @override
-  String get abzeichen_elster_text =>
-      'Erwische zehn Leute aus der Bande der Elstern.';
-
-  @override
-  String get abzeichen_kursbuch => 'Das Kursbuch auswendig';
-
-  @override
-  String get abzeichen_kursbuch_text =>
-      'Bring in „Die Elstern“ alle zehn Kapitel ans Ziel.';
-
-  @override
-  String get abzeichen_wartesaal => 'Zwölf Abende im Wartesaal';
-
-  @override
-  String get abzeichen_wartesaal_text =>
-      'Gewinn in „Vogelfrei“ jeden der zwölf Winterabende.';
-
-  @override
-  String get abzeichen_federn => 'Mit fremden Federn';
-
-  @override
-  String get abzeichen_federn_text =>
-      'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.';
-
-  @override
-  String get hut_titel => 'Der Hut';
-
-  @override
-  String get hut_unter =>
-      'Alle schreiben Zettel. Dieselben Zettel kommen dann in jeder Runde wieder dran: erst erzählen, dann ein Wort, dann nur noch vormachen.';
-
-  @override
-  String get hut_karte_text =>
-      'Eure eigenen Zettel, dreimal hintereinander. Und jedes Mal dürft ihr weniger sagen.';
-
-  @override
-  String get hut_aufstellen => 'Hut aufstellen';
-
-  @override
-  String get hut_fortsetzen => 'Mit dem Hut weiter';
-
-  @override
-  String hut_drin(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Zettel im Hut',
-      one: 'Ein Zettel im Hut',
-      zero: 'Der Hut ist leer',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hut_feld => 'Schreib es auf';
-
-  @override
-  String get hut_rein => 'In den Hut';
-
-  @override
-  String get hut_anstoss_neu => 'Andere Idee';
-
-  @override
-  String hut_von_dir(int n, int m) {
-    return 'Dein Zettel $n von $m';
-  }
-
-  @override
-  String get hut_doppelt =>
-      'Liegt schon drin. Zwei Leute, ein Gedanke. Schreib etwas anderes.';
-
-  @override
-  String get hut_voll => 'Mehr passt nicht hinein.';
-
-  @override
-  String get hut_weitergeben => 'Deine drei sind drin.';
-
-  @override
-  String get hut_weitergeben_text =>
-      'Jetzt schreibt die nächste Person. Was du geschrieben hast, sieht sie nicht.';
-
-  @override
-  String get hut_naechste => 'Ich bin dran';
-
-  @override
-  String get hut_noch_einer => 'Noch einer von mir';
-
-  @override
-  String get hut_ziehen => 'Überraschung dazu';
-
-  @override
-  String hut_gezogen(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n fremde Zettel liegen drin. Die kennt noch niemand.',
-      one: 'Ein fremder Zettel liegt drin. Den kennt noch niemand.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String hut_auffuellen(int n) {
-    return 'Auf $n auffüllen';
-  }
-
-  @override
-  String get hut_aus_schublade => 'Aus eurer Schublade';
-
-  @override
-  String hut_alte_drin(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n alte Zettel von euch sind wieder dabei.',
-      one: 'Ein alter Zettel von euch ist wieder dabei.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hut_schublade => 'Eure Schublade';
-
-  @override
-  String get hut_schublade_text =>
-      'Was ihr selbst geschrieben habt. Es bleibt auf diesem Gerät.';
-
-  @override
-  String get hut_schublade_zeig => 'Schublade ansehen';
-
-  @override
-  String get hut_schublade_leer =>
-      'Alles weg. Eure nächsten Zettel landen wieder hier.';
-
-  @override
-  String get hut_weg => 'Zettel wegwerfen';
-
-  @override
-  String hut_fehlen(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'Noch $n Zettel, dann geht es los.',
-      one: 'Noch ein Zettel, dann geht es los.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hut_genug =>
-      'Ihr könnt anfangen. Zwanzig Zettel sind gut, dreißig sind besser.';
-
-  @override
-  String get hut_los => 'Hut schütteln';
-
-  @override
-  String get hut_leeren => 'Hut ausleeren';
-
-  @override
-  String get hut_leeren_ja => 'Wirklich alle Zettel weg?';
-
-  @override
-  String get hut_zugabe => 'Zugabe: nur Geräusche';
-
-  @override
-  String get hut_zugabe_text =>
-      'Eine vierte Runde. Dann wird nur noch gequakt, gequietscht und gebrummt.';
-
-  @override
-  String get hut_art_einwort => 'Jede Person nur ein Wort';
-
-  @override
-  String hut_runde(int n, int m) {
-    return 'Runde $n von $m';
-  }
-
-  @override
-  String get hut_r_erklaeren => 'Erzählen';
-
-  @override
-  String get hut_r_einwort => 'Ein Wort';
-
-  @override
-  String get hut_r_vormachen => 'Vormachen';
-
-  @override
-  String get hut_r_geraeusche => 'Geräusche';
-
-  @override
-  String get hut_t_erklaeren =>
-      'Sagt alles, was euch einfällt, nur nicht das, was auf dem Zettel steht.';
-
-  @override
-  String get hut_t_einwort =>
-      'Jede Person sagt genau ein Wort. Dieselben Zettel wie eben, also erinnert euch gut.';
-
-  @override
-  String get hut_t_vormachen =>
-      'Kein Ton mehr. Es gibt nur noch Hände, Füße und Gesichter.';
-
-  @override
-  String get hut_t_geraeusche =>
-      'Keine Wörter, keine Hände. Quakt, quietscht und brummt.';
-
-  @override
-  String get hut_neu => 'Der Hut war leer. Jetzt sind alle Zettel wieder drin.';
-
-  @override
-  String hut_rest(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Sekunden sind noch übrig. Ihr fangt damit an.',
-      one: 'Eine Sekunde ist noch übrig. Ihr fangt damit an.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hut_leer => 'Hut leer!';
-
-  @override
-  String get hut_ende => 'Der Hut ist leer';
-
-  @override
-  String get hut_ende_text =>
-      'Immer dieselben Zettel, und trotzdem hat jemand gefragt, was das sein soll.';
-
-  @override
-  String hut_ende_allein(int n) {
-    return 'Jeden Zettel in jeder Runde erraten. Gebraucht habt ihr dafür $n Anläufe.';
-  }
-
-  @override
-  String get hut_abend => 'Zettel des Abends';
-
-  @override
-  String get hut_zaeh => 'Der hartnäckigste';
-
-  @override
-  String hut_zaeh_text(int n) {
-    return 'Zusammen $n Sekunden lang oben';
-  }
-
-  @override
-  String get hut_flink => 'Der schnellste';
-
-  @override
-  String hut_flink_text(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'Erraten in $n Sekunden',
-      one: 'Erraten in einer Sekunde',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hut_wander => 'Der anhänglichste';
-
-  @override
-  String hut_wander_text(int n) {
-    return '$n-mal zurück in den Hut geflogen';
-  }
-
-  @override
-  String get hut_nochmal => 'Neuer Hut';
-
-  @override
-  String get vog_tag_text =>
-      'Ein Abend auf der Karte, heute für alle derselbe. Wer flieht, wer jagt, das suchst du dir aus.';
-
-  @override
   String get altstadt_buch_leute =>
       'Such dir links jemanden aus. Hier steht dann, was du schon weißt.';
 
@@ -24373,6 +24360,190 @@ class LDe extends L {
 
   @override
   String get altstadt_buch_gehoert => 'Was du gehört hast';
+
+  @override
+  String get abzeichen_nachtwache => 'Zehn Nächte unsichtbar';
+
+  @override
+  String get abzeichen_nachtwache_text => 'Bring zehn Nachteinsätze zu Ende.';
+
+  @override
+  String get abzeichen_meisterdieb => 'Dieb mit Dienstausweis';
+
+  @override
+  String get abzeichen_meisterdieb_text =>
+      'Hol in zwölf Nachteinsätzen alle drei Sterne.';
+
+  @override
+  String get abzeichen_schatten => 'Drei Schritte dahinter';
+
+  @override
+  String get abzeichen_schatten_text => 'Erledige alle zehn Beschattungen.';
+
+  @override
+  String get abzeichen_gefallen => 'Eine Hand wäscht die andere';
+
+  @override
+  String get abzeichen_gefallen_text =>
+      'Tu den Leuten in der Altstadt zwanzig Gefallen.';
+
+  @override
+  String get abzeichen_album => 'Bitte lächeln';
+
+  @override
+  String get abzeichen_album_text => 'Kleb vierzig Bilder in dein Stadtalbum.';
+
+  @override
+  String get abzeichen_magnet => 'Der Sache auf den Grund';
+
+  @override
+  String get abzeichen_magnet_text =>
+      'Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.';
+
+  @override
+  String get abzeichen_matt => 'Schachmatt';
+
+  @override
+  String get abzeichen_matt_text =>
+      'Gewinn in der Altstadt eine Partie Schach.';
+
+  @override
+  String get abzeichen_tagesfall => 'Jeden Tag ein Fall';
+
+  @override
+  String get abzeichen_tagesfall_text => 'Löse fünfzehn Fälle des Tages.';
+
+  @override
+  String get abzeichen_portier => 'Ja oder nein?';
+
+  @override
+  String get abzeichen_portier_text =>
+      'Löse zwölf Geschichten im Hotel Sonderbar.';
+
+  @override
+  String get abzeichen_schluessel => 'Alle Schlüssel am Brett';
+
+  @override
+  String get abzeichen_schluessel_text =>
+      'Löse alle achtundvierzig Geschichten im Hotel Sonderbar.';
+
+  @override
+  String get abzeichen_ankunft => 'Land in Sicht';
+
+  @override
+  String get abzeichen_ankunft_text =>
+      'Bring die Kormoran einmal heil in den Hafen.';
+
+  @override
+  String get abzeichen_kartei => 'Ohne Fahrkarte';
+
+  @override
+  String get abzeichen_kartei_text =>
+      'Erwisch fünfundzwanzig verschiedene blinde Passagiere.';
+
+  @override
+  String get abzeichen_orkan => 'Windstärke zwölf';
+
+  @override
+  String get abzeichen_orkan_text => 'Komm bei Windstärke zwölf ans Ziel.';
+
+  @override
+  String get abzeichen_gelogen => 'Glatt gelogen';
+
+  @override
+  String get abzeichen_gelogen_text =>
+      'Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.';
+
+  @override
+  String get abzeichen_zug => 'Dich kenn ich doch';
+
+  @override
+  String get abzeichen_zug_text =>
+      'Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.';
+
+  @override
+  String get abzeichen_vorhang => 'Vorhang auf';
+
+  @override
+  String get abzeichen_vorhang_text =>
+      'Bring fünf bunte Abende bis zum Schlussapplaus.';
+
+  @override
+  String get abzeichen_schlagzeile => 'Schlagzeile';
+
+  @override
+  String get abzeichen_schlagzeile_text =>
+      'Bring fünf Gerüchte auf die Titelseite.';
+
+  @override
+  String get abzeichen_stirn => 'Zettel an der Stirn';
+
+  @override
+  String get abzeichen_stirn_text =>
+      'Spiel zehnmal „Gesucht!“ bis zum Schluss.';
+
+  @override
+  String get abzeichen_grubenlicht => 'Das Licht bleibt an';
+
+  @override
+  String get abzeichen_grubenlicht_text =>
+      'Rette in „Maulwurf im Haus“ drei Nächte.';
+
+  @override
+  String get abzeichen_hausfriede => 'Ruhe im Haus';
+
+  @override
+  String get abzeichen_hausfriede_text =>
+      'Öffne alle vierundzwanzig Schränke im Haus Unruh.';
+
+  @override
+  String get abzeichen_briefpaar => 'Zwei Hälften, ein Brief';
+
+  @override
+  String get abzeichen_briefpaar_text =>
+      'Lies im Haus Unruh von allen Briefen beide Hälften.';
+
+  @override
+  String get abzeichen_regal => 'Einmal quer durchs Regal';
+
+  @override
+  String get abzeichen_regal_text =>
+      'Spiel acht verschiedene Spiele für den Tisch.';
+
+  @override
+  String get abzeichen_stammplatz => 'Stammplatz';
+
+  @override
+  String get abzeichen_stammplatz_text =>
+      'Trag zehn Spiele ins Buch der Stammrunde ein.';
+
+  @override
+  String get abzeichen_hinterzimmer => 'Das Hinterzimmer ist voll';
+
+  @override
+  String get abzeichen_hinterzimmer_text =>
+      'Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.';
+
+  @override
+  String get abzeichen_anfang => 'Für den Anfang';
+
+  @override
+  String get abzeichen_nah => 'Fast geschafft';
+
+  @override
+  String get abzeichen_gruppe_geschichte => 'Die lange Geschichte';
+
+  @override
+  String get abzeichen_gruppe_stadt => 'Büro, Nacht und Altstadt';
+
+  @override
+  String get abzeichen_gruppe_knobeln => 'Zum Knobeln';
+
+  @override
+  String get abzeichen_gruppe_ton => 'Ton und Film';
+
+  @override
+  String get abzeichen_gruppe_tisch => 'Am Spieltisch';
 
   @override
   String stamm_weitere(int n) {
@@ -24613,6 +24784,127 @@ class LDe extends L {
 
   @override
   String get auftakt_ueberspringen => 'Überspringen';
+
+  @override
+  String get ankunft_weiter => 'Weiter';
+
+  @override
+  String get ankunft_halten_taste =>
+      'Halte D oder → gedrückt, oder halte die Maustaste.';
+
+  @override
+  String get ankunft_halten_finger => 'Halte den Finger auf das Bild.';
+
+  @override
+  String get ankunft_wischen_maus =>
+      'Zieh mit gedrückter Maustaste über das Bild.';
+
+  @override
+  String get ankunft_wischen_finger => 'Wisch mit dem Finger über das Bild.';
+
+  @override
+  String get ankunft_rm_bitten => 'Höflich bitten';
+
+  @override
+  String get ankunft_rm_bitte =>
+      'Bitte.|Bitte recht freundlich.|Liebes Moor, bitte!';
+
+  @override
+  String get ankunft_rm_umdrehen => 'Karte umdrehen';
+
+  @override
+  String get ankunft_rm_scheibe => 'Scheibe freiwischen';
+
+  @override
+  String get ankunft_ne_warten => 'Warten';
+
+  @override
+  String get ankunft_ne_niesen => 'Niesen';
+
+  @override
+  String get ankunft_sg_prospekt => 'Prospekt aufschlagen';
+
+  @override
+  String get ankunft_sg_sieben => 'Sand sieben';
+
+  @override
+  String get ankunft_sg_wegsehen => 'Wegsehen';
+
+  @override
+  String get ankunft_bp_koffer => 'Koffer öffnen';
+
+  @override
+  String get ankunft_bp_klopfen => 'Gegen das Schild klopfen';
+
+  @override
+  String get ankunft_gw_hinauf => 'Hinaufsteigen';
+
+  @override
+  String get ankunft_gw_winken => 'Zurückwinken';
+
+  @override
+  String get ankunft_gw_lupe => 'Unter die Lupe nehmen';
+
+  @override
+  String get ankunft_gw_glueckauf => '„Glück auf“ sagen';
+
+  @override
+  String get ankunft_sk_umschlag => 'Umschlag öffnen';
+
+  @override
+  String get ankunft_sk_hut => 'Hut abbürsten';
+
+  @override
+  String get ankunft_sk_teller => 'Noch ein Teller';
+
+  @override
+  String get ankunft_sk_fragen => 'Endlich fragen';
+
+  @override
+  String get ankunft_sk_frage => 'Sagen Sie, warum bin ich eigentlich …';
+
+  @override
+  String get ankunft_ss_einsteigen => 'Einsteigen';
+
+  @override
+  String get ankunft_ss_hinauf => 'Hinauffahren';
+
+  @override
+  String get ankunft_ss_raten => 'Einen Rat geben';
+
+  @override
+  String get ankunft_ss_stuhl => 'Klappstuhl aufstellen';
+
+  @override
+  String get ankunft_ss_rat1 => 'Den Hörer nur mit Handschuhen anfassen.';
+
+  @override
+  String get ankunft_ss_rat2 => 'Am Tatort wird nicht gegessen.';
+
+  @override
+  String get ankunft_ss_rat3 => 'Und die Fußspuren bleiben liegen.';
+
+  @override
+  String get ankunft_ss_dunkel => 'Haben Sie Angst im Dunkeln?';
+
+  @override
+  String get ankunft_af_mappe => 'Mappe aufschlagen';
+
+  @override
+  String get ankunft_af_preis => 'Preisschild abmachen';
+
+  @override
+  String get ankunft_af_still => 'Stillhalten';
+
+  @override
+  String get ankunft_af_schild => 'Abendfrieden';
+
+  @override
+  String get ankunft_af_betrag => '9,90';
+
+  @override
+  String get vog_tag_text =>
+      'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.';
 
   @override
   String get but_titel => 'Der Butler war’s!';

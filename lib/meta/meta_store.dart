@@ -823,12 +823,6 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
-  /// „Vogelfrei“: Winterabende, Brett des Tages und eine unterbrochene Partie.
-  Vogelstand get vogelfrei => Vogelstand(switch (_get('vogelfrei')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
-    _put('vogelfrei', jsonEncode(stand));
-    notifyListeners();
-  });
-
   /// „Der Butler war’s!“: Abende, Dienst des Tages, Überstunden und was man schon kann.
   Butlerstand get butler => Butlerstand(switch (_get('butler')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('butler', jsonEncode(stand));
@@ -838,6 +832,12 @@ class MetaStore extends ChangeNotifier {
   /// Der Abreißkalender: abgerissene Blätter und was aus den Fundstücken wurde.
   Kalenderstand get kalender => Kalenderstand(switch (_get('kalender')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('kalender', jsonEncode(stand));
+    notifyListeners();
+  });
+
+  /// „Vogelfrei“: Winterabende, Brett des Tages und eine unterbrochene Partie.
+  Vogelstand get vogelfrei => Vogelstand(switch (_get('vogelfrei')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('vogelfrei', jsonEncode(stand));
     notifyListeners();
   });
 

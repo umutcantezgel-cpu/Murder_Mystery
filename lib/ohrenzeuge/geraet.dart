@@ -18,7 +18,17 @@ class Bandgeraet extends ChangeNotifier {
   }
 
   final Band band;
-  final Tonband ton;
+  Tonband ton;
+
+  /// Wickelt ein falsch aufgewickeltes Band richtig auf: Ab jetzt läuft es vorwärts.
+  void wickleUm() {
+    if (ton.richtig case final r?) {
+      halt();
+      ton = r;
+      _ab = gehoert = 0;
+      notifyListeners();
+    }
+  }
 
   bool _bereit = false, _laeuft = false, _weg = false;
 
@@ -61,7 +71,7 @@ class Bandgeraet extends ChangeNotifier {
     try {
       // Im Browser startet die Tonausgabe erst mit dem Tipp, der dieses Band eingelegt hat.
       if (Klang.instanz.an.value) await Klang.instanz.wirdBereit();
-      await Klang.instanz.bandLaden([ton.kiste.atmo, for (final s in ton.schall) s.datei, for (final p in ton.kiste.leute.values) ...probe(p).map((s) => s.datei)]).timeout(const Duration(seconds: 12));
+      await Klang.instanz.bandLaden([ton.kiste.atmo, for (final s in [...ton.schall, ...?ton.richtig?.schall]) s.datei, for (final p in ton.kiste.leute.values) ...probe(p).map((s) => s.datei)]).timeout(const Duration(seconds: 12));
     } catch (_) {}
     if (_weg) return;
     _bereit = true;
@@ -194,8 +204,9 @@ class Bandgeraet extends ChangeNotifier {
     var t = 0.0;
     for (var i = 0; i < 6; i++) {
       final x = -0.6 + 0.24 * i, zweiter = i.isOdd ? p.schuh.zweiter : null;
-      final name = zweiter == null || zweiter == 'stock' ? p.schuh.klang : zweiter;
+      final name = zweiter == null || istStock(zweiter) ? p.schuh.klang : zweiter;
       aus.add(Schall(ms: t.round(), datei: '$name${i % math.max(1, Tonband.fassungen(name)) + 1}', art: Schallart.schritt, x: x, y: 0.12, laut: p.laut, hoehe: p.hoehe, dauer: 500));
+      if (p.schuh.zweiter == 'taststock') aus.add(Schall(ms: (t + p.takt * 0.5).round(), datei: 'taststock${i % 3 + 1}', art: Schallart.schritt, x: x + (i.isOdd ? -0.09 : 0.09), y: 0.12, laut: 0.8 * p.laut, dauer: 300));
       if (zweiter == 'stock') aus.add(Schall(ms: (t + p.takt * 0.34).round(), datei: 'stock${i ~/ 2 + 1}', art: Schallart.schritt, x: x, y: 0.12, laut: 0.9 * p.laut, dauer: 500));
       t += p.takt * (i.isEven ? 1 + p.hinkt : 1 - p.hinkt);
     }

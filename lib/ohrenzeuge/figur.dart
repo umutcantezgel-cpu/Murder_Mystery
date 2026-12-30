@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'band.dart';
 
 /// Wie jemand aussieht, wenn das Licht angeht.
-enum Gestalt { mann, frau, kind, hund, gans }
+enum Gestalt { mann, frau, kind, hund, gans, pferd }
 
 /// Zeichnet [p] mit den Füßen auf [boden], [h] hoch. [schritt] ist der Stand der Beine
 /// (0 bis 1, läuft mit jedem Schritt einmal durch), [rechts] die Blickrichtung.
@@ -37,6 +37,23 @@ void maleFigur(Canvas canvas, Person p, Offset boden, double h, {double schritt 
         ..drawOval(const Rect.fromLTRB(11, -47, 19, -30), f(dunkel))
         ..drawCircle(const Offset(36, -36), 1.8, f(haar))
         ..drawCircle(const Offset(25, -40), 1.4, f(haar));
+    case Gestalt.pferd:
+      // Ein Ringelspielpferd an seiner Stange.
+      const gold = Color(0xFFE8B64C);
+      canvas
+        ..drawLine(const Offset(0, -104), const Offset(0, 0), s(gold, 2.4))
+        ..translate(0, -12 + 5 * math.sin(schritt * math.pi * 2));
+      for (final (x, z) in const [(-19.0, 1.0), (-13.0, -1.0), (13.0, -1.0), (20.0, 1.0)]) {
+        canvas.drawLine(Offset(x, -26), Offset(x + z * 8, -6), s(dunkel, 5));
+      }
+      canvas
+        ..drawLine(const Offset(-24, -36), const Offset(-35, -20), s(haar, 6))
+        ..drawRRect(RRect.fromLTRBR(-25, -42, 25, -20, const Radius.circular(11)), f(farbe))
+        ..drawLine(const Offset(20, -34), const Offset(31, -58), s(farbe, 12))
+        ..drawOval(const Rect.fromLTRB(24, -68, 46, -54), f(farbe))
+        ..drawLine(const Offset(16, -44), const Offset(27, -64), s(haar, 5))
+        ..drawRRect(RRect.fromLTRBR(-9, -46, 9, -30, const Radius.circular(4)), f(const Color(0xFFB3261E)))
+        ..drawCircle(const Offset(36, -62), 1.8, f(haar));
     case Gestalt.gans:
       const weiss = Color(0xFFF7F0E2), gelb = Color(0xFFE6952D);
       canvas
@@ -110,6 +127,8 @@ void maleFigur(Canvas canvas, Person p, Offset boden, double h, {double schritt 
           ..drawRRect(RRect.fromLTRBR(-12, -91.5, 13, -88.6, const Radius.circular(1.4)), f(dunkel));
       }
       if (p.schuh.zweiter == 'stock') canvas.drawLine(Offset(9 - w * 8, -44), Offset(17 + w * 5, -1), s(const Color(0xFF5B3A20), 2.6));
+      // Der lange weiße Stock pendelt vor den Füßen.
+      if (p.schuh.zweiter == 'taststock') canvas.drawLine(Offset(9 - w * 8, -44), Offset(27 + w * 9, -1), s(const Color(0xFFF7F2E8), 2.2));
   }
   canvas.restore();
 }

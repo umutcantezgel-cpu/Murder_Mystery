@@ -14,6 +14,19 @@ const Map<String, int> geraeuschNamen = {
   'feder': 3,
   // Welt
   'schritt_stein': 5,
+  // Der gespielte Anfang der großen Geschichte
+  'schritt_nass': 5,
+  'laterne_an': 3,
+  'klingel_alt': 2,
+  'schritte_innen': 1,
+  // Vogelfrei: was die Elster kann und was die Bahnpolizei kann.
+  'vogel_taube': 2,
+  'vogel_dackel': 3,
+  'vogel_telegraf': 2,
+  'vogel_schranke': 1,
+  'vogel_lok': 1,
+  'vogel_fernrohr': 1,
+  'vogel_entwischt': 2,
   'schritt_kies': 5,
   'schritt_schnee': 5,
   'schritt_holz': 5,
@@ -183,6 +196,51 @@ const Map<String, int> geraeuschNamen = {
   'gitter': 2,
   'vorhang': 2,
   'stufe': 4,
+  // „Ein Koffer voll Wien“: Böden, Dinge, die von selbst klingen, Straßenbahn, Ringelspiel und umgedrehte Bänder
+  'boden_kies': 4,
+  'boden_laub': 4,
+  'boden_blech': 4,
+  'boden_nass': 4,
+  'boden_teppich': 4,
+  'boden_stein': 4,
+  'boden_diele': 4,
+  'gang_ross': 4,
+  'taststock': 3,
+  'eigen_ross': 2,
+  'eigen_zange': 2,
+  'eigen_schnalzt': 2,
+  'eigen_brille': 2,
+  'eigen_zeitung': 2,
+  'tuer_tor': 2,
+  'ding_poch': 3,
+  'ding_waage': 2,
+  'ding_teppichklopfer': 2,
+  'sache_tick': 2,
+  'sache_schirm': 4,
+  'sache_schelle': 3,
+  'sache_vogel': 3,
+  'strab_klingel': 2,
+  'strab_anfahrt': 1,
+  'strab_bremse': 1,
+  'strab_stoss': 2,
+  'um_gang_nagel': 4,
+  'um_gang_leder': 4,
+  'um_gang_absatz': 4,
+  'um_gang_rad': 4,
+  'um_gang_gummi': 4,
+  'um_taststock': 3,
+  'um_boden_blech': 4,
+  'um_boden_stein': 4,
+  'um_eigen_brille': 2,
+  'um_eigen_raeusper': 2,
+  'um_eigen_summt': 2,
+  'um_eigen_pfiff': 2,
+  'um_eigen_bonbon': 2,
+  'um_tuer_eisen': 2,
+  'um_tuer_quietsch': 2,
+  'um_stempel': 3,
+  'um_ding_koffer': 1,
+  'um_ding_kiste': 2,
   // Ohrenzeuge: Gänge, Türen, Eigenheiten und Dinge
   'gang_absatz': 4,
   'gang_stiefel': 4,
@@ -389,7 +447,15 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter'};
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'spiel_gesucht', 'spiel_passagiere_abend', 'spiel_maulwurf', 'spiel_stammrunde', 'spiel_elstern', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
+const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'spiel_gesucht', 'spiel_passagiere_abend', 'spiel_maulwurf', 'spiel_stammrunde', 'spiel_elstern', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'spiel_vogelfrei'};
+
+/// Stücke, die in Schichten wachsen: `musik_<name>.ogg` allein, darüber `musik_<name>_s1.ogg` bis `_s<Zahl>.ogg`,
+/// alle gleich lang. Wie viele zu hören sind, sagt die Spannung von 0 bis 1.
+const Map<String, int> musikSchichten = {'geschichte_auftakt': 5};
+
+/// Was über der ersten Spur von [stueck] mitläuft, als Dateinamen. [zweispurig] sagt, ob die Spannungsspur gewünscht ist.
+List<String> weitereSpuren(String stueck, {required bool zweispurig}) =>
+    musikSchichten[stueck] == null ? [if (zweispurig) 'musik_${stueck}_spannung'] : [for (var i = 1; i <= musikSchichten[stueck]!; i++) 'musik_${stueck}_s$i'];
 
 /// Lieder mit Worten: `musik_<name>_<sprache>.ogg`. Gesungen und gemischt werden sie in
 /// der Werkstatt (`lied.py`), darum stehen sie nicht im Verzeichnis der Partituren.
@@ -404,6 +470,8 @@ final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}
 /// Atmosphären, Quellen und Szenengeräusche, die in jeder App stecken, weil die
 /// neun Akten, der Fall des Tages oder die Werkzeuge sie brauchen.
 const Set<String> immerDabei = {
+  // Der Regen der allerersten Minute.
+  'atmo_altstadt_regen',
   'atmo_buero', 'atmo_garten', 'atmo_hurrikan', 'atmo_keller', 'atmo_morgen', 'atmo_neon', 'atmo_regen', 'atmo_salon', 'atmo_schneezug', 'atmo_studio', 'atmo_wind', 'atmo_wueste', 'atmo_zug',
   'atmo_grab', 'atmo_regie', 'atmo_fest', 'atmo_tafel', 'atmo_schokolade',
   'quelle_bienen', 'quelle_brummen', 'quelle_brunnen', 'quelle_fernseher', 'quelle_hahn', 'quelle_herd', 'quelle_jukebox', 'quelle_kamin', 'quelle_kessel', 'quelle_kuehlung', 'quelle_neon', 'quelle_regentonne', 'quelle_standuhr',
@@ -429,3 +497,25 @@ String musikDatei(String name) {
   if (wirdNachgeladen(name)) return 'stimme/schauplatz/$name.ogg';
   return '${musikNurGross.contains(name.replaceFirst('musik_', '').replaceFirst('_spannung', '')) ? 'nacht' : 'musik'}/$name.ogg';
 }
+
+/// Klänge, die es für falsch aufgewickelte Bänder auch rückwärts gibt (`um_…`), mit der Zahl ihrer Fassungen.
+const Map<String, int> umgedrehteNamen = {
+  'gang_nagel': 4,
+  'gang_leder': 4,
+  'gang_absatz': 4,
+  'gang_rad': 4,
+  'gang_gummi': 4,
+  'taststock': 3,
+  'boden_blech': 4,
+  'boden_stein': 4,
+  'eigen_brille': 2,
+  'eigen_raeusper': 2,
+  'eigen_summt': 2,
+  'eigen_pfiff': 2,
+  'eigen_bonbon': 2,
+  'tuer_eisen': 2,
+  'tuer_quietsch': 2,
+  'stempel': 3,
+  'ding_koffer': 1,
+  'ding_kiste': 2,
+};
