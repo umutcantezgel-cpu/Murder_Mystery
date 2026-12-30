@@ -59,7 +59,7 @@ class _Zaehler implements Canvas {
       if (kette.isEmpty || kette.last != z) kette.add(z);
     }
     // Die Stelle im Spiel, die den Maler gerufen hat, und der Maler selbst.
-    final im = kette.indexWhere((z) => z.startsWith('MordakteGame') || z.startsWith('_ImBrowser'));
+    final im = kette.indexWhere((z) => z.startsWith('MordakteGame') || z.startsWith('_ImBrowser') || z.startsWith('_AufDemBild'));
     final n = im <= 0 ? kette.first : '${kette[im - 1]} <- ${kette[im]}';
     final m = wer[n] ??= {};
     m[was] = (m[was] ?? 0) + 1;

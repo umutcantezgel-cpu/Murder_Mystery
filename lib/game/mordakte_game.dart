@@ -57,6 +57,7 @@ import 'scene/wall_painter.dart' show WallPainter, kDoorTop;
 import 'scene/weather.dart';
 import 'scene/ziehnebel.dart';
 
+part 'auf_dem_bild.dart';
 part 'mauszeiger.dart';
 part 'welt_im_browser.dart';
 
@@ -328,6 +329,10 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Was von [_bewegteDinge] nur dasteht, erkannt an seinem Maler.
   final Set<void Function(Canvas c)> _ruhende = {};
+
+  /// Leute und Tiere mit ihren Füßen. [_legeAufsBild] legt sie oben auf das fertige Bild;
+  /// wer aus [_standfiguren] kommt (`alsBild`), braucht dafür keine eigene Ebene.
+  final Map<void Function(Canvas c), ({Offset fuss, bool alsBild})> _regsame = {};
   StaticScene? _innenSzene, _lichtSzene;
   _Nachtlicht? _nacht;
   bool _lichtLiegt = false;
@@ -4471,9 +4476,16 @@ class MordakteGame extends Game with KeyboardEvents {
     final sparen = Schonung.an && _foto == null;
     if (sparen) _standfiguren.beginne(c, _anlauf.zeichnet, geht: _unterwegs);
     _ruhende.clear();
+    _regsame.clear();
     // Was nur funkelt oder pulst, darf in einem aufgehobenen Feld liegen.
     void Function(Canvas c) ruht(void Function(Canvas c) malen) {
       _ruhende.add(malen);
+      return malen;
+    }
+
+    // Wer sich regt, liegt im Browser oben auf dem fertigen Bild. Was ruht, kommt aus einem aufgehobenen Bild.
+    void Function(Canvas c) regt(Offset fuss, void Function(Canvas c) malen, {bool alsBild = false, bool trocken = true}) {
+      if (sparen && trocken) _regsame[malen] = (fuss: fuss, alsBild: alsBild || _ruhende.contains(malen));
       return malen;
     }
 
@@ -4485,7 +4497,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
     // Wer in vollem Schritt geht, wiederholt sich. In der Sonne bekommt er eine andere Farbe.
     void Function(Canvas c)? geht(String id, Offset o, Rect feld, {required bool ruhig, required double move, required double walk, required double blick, required Object stand, required void Function(Canvas c, double walk) malen}) =>
-        sparen && ruhig && move > 0.97 ? (c) => _standfiguren.gehe(c, id, o, feld, walk: walk, blick: blick, stand: (stand, _fig.farbe?.call(o)), malen: malen) : null;
+        sparen && ruhig && move > 0.97 ? regt(o, (c) => _standfiguren.gehe(c, id, o, feld, walk: walk, blick: blick, stand: (stand, _fig.farbe?.call(o)), malen: malen), alsBild: true) : null;
     // Hotspots
     for (final e in cv?.hotspots.entries ?? const <MapEntry<String, String>>[]) {
       final h = s.hotspotById[e.key];
@@ -4630,7 +4642,7 @@ class MordakteGame extends Game with KeyboardEvents {
         feld: ganz,
         malen: geht(n.id, o, ganz, ruhig: tat == Taetigkeit.keine && ruhe == 0 && deutlich == 1 && liegt == 0 && (haltung?.geduckt ?? 0) == 0 && scene.wassertiefe(tr.x, tr.y) == 0, move: tr.move, walk: tr.walk, blick: blick, stand: stand,
                 malen: (c, walk) => _fig.standing(c, o, look, facing: blick, walk: walk, moveAmt: 1, handlungsZeit: -1, traegt: traegt)) ??
-            steht(n.id, o, ganz, ruhig: ruhig, blick: tr.facing, stand: stand, malen: (c) {
+            regt(o, trocken: scene.wassertiefe(tr.x, tr.y) == 0, steht(n.id, o, ganz, ruhig: ruhig, blick: tr.facing, stand: stand, malen: (c) {
           if (deutlich < 1) c.saveLayer(feld.inflate(26), Paint()..color = Color.fromRGBO(0, 0, 0, deutlich));
           final zugedeckt = liegt > 0.5 && tat == Taetigkeit.schlafen;
           if (zugedeckt) RuhestattMaler.schatten(c, o);
@@ -4640,7 +4652,7 @@ class MordakteGame extends Game with KeyboardEvents {
                 if (zugedeckt) RuhestattMaler.zudecken(c, o, fnv32(n.id), _time);
               }));
           if (deutlich < 1) c.restore();
-        }),
+        })),
       ));
     }
     // Wer nicht mehr aufsteht. In der Rückblende geht das Opfer noch umher.
@@ -4710,8 +4722,8 @@ class MordakteGame extends Game with KeyboardEvents {
         // Die eigene Figur atmet nicht: Solange sie steht und nichts tut, ändert sich an ihr gar nichts.
         malen: geht(isMe ? 'ich' : 'd:${d.id}', o, feld, ruhig: tief == 0 && !ghost && !d.hidden && (!isMe || _tutNichts && (_geduckt == 0 || _geduckt == 1)), move: move, walk: walk, blick: facing, stand: (d.coat, d.hat, eigenesAussehen, isMe ? _geduckt : 0),
                 malen: (c, walk) => _drawDetective(c, o, look, facing, walk, 1, ghost: false, hidden: false, isMe: isMe, hocke: isMe ? _geduckt : 0, augenOffen: true)) ??
-            steht('ich', o, feld, ruhig: isMe && move < 0.02 && tief == 0 && !ghost && !d.hidden && _tutNichts, starr: true, blick: facing, stand: (d.coat, d.hat, eigenesAussehen, _geduckt),
-            malen: (c) => Becken.waten(c, o, tief, _time, () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe, hocke: isMe && !ghost ? _geduckt : 0))),
+            regt(o, trocken: tief == 0 && !ghost && !d.hidden, steht('ich', o, feld, ruhig: isMe && move < 0.02 && tief == 0 && !ghost && !d.hidden && _tutNichts, starr: true, blick: facing, stand: (d.coat, d.hat, eigenesAussehen, _geduckt),
+            malen: (c) => Becken.waten(c, o, tief, _time, () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe, hocke: isMe && !ghost ? _geduckt : 0)))),
       ));
     }
     // Tiere und Kleinkram
@@ -4719,12 +4731,12 @@ class MordakteGame extends Game with KeyboardEvents {
       final o = Iso.toScreen(k.x, k.y);
       if (k.bis case (final bx, final by, _)) {
         final feld = Kleintiere.feld(o, k);
-        if (cull.overlaps(feld)) items.add((tiefe: math.max(k.x + k.y, bx + by), rang: 2, feld: feld, malen: (c) => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
+        if (cull.overlaps(feld)) items.add((tiefe: math.max(k.x + k.y, bx + by), rang: 2, feld: feld, malen: regt(o, (c) => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time))));
         continue;
       }
       if (!cull.contains(o)) continue;
       final tiefe = switch (k.stuetze) { null => k.x + k.y, (final x, final y) => math.max(k.x + k.y, x + y + 1.02) };
-      if (k.art != 'stelle') items.add((tiefe: tiefe, rang: 2, feld: Kleintiere.feld(o, k), malen: (c) => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
+      if (k.art != 'stelle') items.add((tiefe: tiefe, rang: 2, feld: Kleintiere.feld(o, k), malen: regt(o, (c) => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time))));
       if (k.funkelt && !(_strasse?.nurBild ?? false)) {
         final p = Iso.toScreen(k.x, k.y, k.z + 0.5);
         items.add((tiefe: k.x + k.y + 0.02, rang: 1, feld: zeichen(p), malen: ruht((c) => _markers!.hotspot(c, p, 'fresh', 'lab', _time, k.id.hashCode % 13))));
