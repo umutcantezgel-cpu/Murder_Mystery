@@ -4,7 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
 import 'package:mordakte/handgriffe/bild/untergrund.dart';
 import 'package:mordakte/handgriffe/handgriff.dart';
+import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/nahaufnahme_spiel.dart';
+import 'package:mordakte/handgriffe/zustand.dart';
 
 import 'probe.dart';
 import 'szenen.dart';
@@ -222,6 +224,46 @@ void main() {
     expect(find.text('1 von 2'), findsOneWidget);
     await t.sendKeyEvent(LogicalKeyboardKey.escape);
     expect(zurueck, isTrue);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Fadenkreuz: Neben einer Kleinigkeit losgelassen, rückt es auf sie, und man kommt wieder weg', (t) async {
+    await zeigeHandgriff(t, const {
+      'handgriff': 'nahaufnahme',
+      'titel': 'Boden',
+      'auftrag': 'Heb die Münze auf.',
+      'grund': 'dielen',
+      'funde': [
+        {'id': 'muenze', 'was': 'muenze', 'x': 60, 'y': 55, 'gross': 0.7, 'name': 'Eine Münze', 'text': ''},
+        {'id': 'ring', 'was': 'ring', 'x': 10, 'y': 10, 'name': 'Ein Ring', 'text': ''},
+      ],
+    }, groesse: const Size(1280, 720));
+    final z = t.state<HandgriffZustand>(find.byType(Nahaufnahme));
+    // Bis kurz vor die Münze, nicht darauf.
+    await t.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);
+    var vorher = z.zeiger;
+    for (var i = 0; i < 60; i++) {
+      await t.pump(const Duration(milliseconds: 16));
+      if (z.raste(z.zeiger) case final Offset o when z.zeiger.dx < o.dx) break;
+      vorher = z.zeiger;
+    }
+    final ziel = z.raste(z.zeiger)!;
+    expect((ziel - vorher).distance, greaterThan(2));
+    await t.sendKeyUpEvent(LogicalKeyboardKey.arrowRight);
+    for (var i = 0; i < 30; i++) {
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    expect((z.zeiger - ziel).distance, lessThan(0.05));
+    // Ein kurzer Schritt weg bleibt weg.
+    await t.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);
+    for (var i = 0; i < 3; i++) {
+      await t.pump(const Duration(milliseconds: 30));
+    }
+    await t.sendKeyUpEvent(LogicalKeyboardKey.arrowRight);
+    for (var i = 0; i < 30; i++) {
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    expect((z.zeiger - ziel).distance, greaterThan(1));
     await t.pumpWidget(const SizedBox());
   });
 

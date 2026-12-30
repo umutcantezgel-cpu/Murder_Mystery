@@ -54,7 +54,7 @@
         "grund": "hutschachtel",
         "grundfarbe": "B58A98",
         "funde": [
-          {"id": "pass", "was": "notizbuch", "x": 46, "y": 42, "gross": 1.5, "farbe": "2F4A3A", "dreh": -6, "name": "Ein Pass", "text": "Auf den Namen Ruth Kowalski."},
+          {"id": "pass", "was": "reisepass", "x": 46, "y": 42, "gross": 1.05, "farbe": "2F4A3A", "dreh": -6, "name": "Ein Pass", "text": "Auf den Namen Ruth Kowalski."},
           {"id": "brief", "was": "halbblatt", "x": 72, "y": 68, "fakt": "f_z_singer", "gross": 1, "name": "Ein zerknitterter Brief", "text": "Er lag im Pass. Lindqvist hat ihn geschrieben."},
           {"id": "nummer", "was": "zettel", "x": 72, "y": 68, "ohne": "f_z_singer", "gross": 1, "name": "Ein Zettel", "text": "Er lag im Pass. Eine Telefonnummer aus Paris."}
         ],

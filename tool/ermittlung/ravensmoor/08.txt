@@ -129,7 +129,7 @@ Am oberen Rand hängen blauschwarze Häkchen. Es sind die Füße von Buchstaben.
 = Two fine tips
 Unten ragen sie gerade noch ins Papier. So hoch reichen nur große Buchstaben. Es ging also weiter.
 = At the bottom they just reach into the paper. Only capital letters are that tall. So it went on.
-+fund stufe was=kratzer x=84 y=16 gross=0.9 dreh=84 sicht=lupe
++fund stufe was=zacken x=84 y=16 gross=0.9 dreh=84 sicht=lupe
 # Eine winzige Stufe
 = A tiny step
 Der Schnitt ist gerade wie ein Lineal. Nur an einer Stelle macht er einen Hopser, so klein wie ein Sandkorn. Die Schere hat eine Scharte.

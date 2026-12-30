@@ -3242,11 +3242,9 @@
   },
   {
    "id": "r_zeichen7",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Geschrieben, damit man schweigen kann",
-   "text": [
-    "Fünf Zeichen. Wo sie stehen, verrät, was sie bedeuten."
-   ],
+   "text": [],
    "hilfen": [
     "Fang mit den Scherzen an. Danach braucht man vor allem Zeit.",
     "Vor „unterdessen“ fürchtet sich Marlies. Da hilft ihr jemand."
@@ -3257,20 +3255,117 @@
    "gibt": [
     "f_dach"
    ],
-   "links": [
-    "Ein Bogen, nach jedem sehr langen Satz",
-    "Zwei Punkte, hinter jedem Scherz",
-    "Ein Kringel, vor dem Wort „unterdessen“",
-    "Ein Dach, am Ende jeder Vorstellung",
-    "Drei Sternchen, überall bei Frau Holle"
-   ],
-   "rechts": [
-    "Luft holen",
-    "Warten, bis alle ausgelacht haben",
-    "Leise vorsagen",
-    "Vorhang",
-    "Schnee"
-   ]
+   "szene": {
+    "titel": "Geschrieben, damit man schweigen kann",
+    "auftrag": "Fünf Zeichen. Wo sie stehen, verrät, was sie bedeuten.",
+    "handgriff": "regiebuch",
+    "stimme": "marlies",
+    "tempo": 0.055,
+    "zeichen": [
+     {
+      "id": "punkte",
+      "tat": "warten",
+      "text": "Zwei Punkte, hinter jedem Scherz",
+      "gut": "Warten, bis alle ausgelacht haben"
+     },
+     {
+      "id": "bogen",
+      "tat": "luft",
+      "text": "Ein Bogen, nach jedem sehr langen Satz",
+      "gut": "Luft holen"
+     },
+     {
+      "id": "kringel",
+      "tat": "fluestern",
+      "text": "Ein Kringel, vor dem Wort „unterdessen“",
+      "gut": "Leise vorsagen"
+     },
+     {
+      "id": "sterne",
+      "tat": "schnee",
+      "text": "Drei Sternchen, überall bei Frau Holle",
+      "gut": "Schnee"
+     },
+     {
+      "id": "dach",
+      "tat": "vorhang",
+      "text": "Ein Dach, am Ende jeder Vorstellung",
+      "gut": "Vorhang"
+     }
+    ],
+    "zeilen": [
+     {
+      "zeichen": "punkte",
+      "rolle": "komiker",
+      "bild": "saal",
+      "text": "Mein Arzt sagt, ich soll mehr laufen. Seitdem laufe ich ihm davon."
+     },
+     {
+      "zeichen": "bogen",
+      "rolle": "dame",
+      "bild": "schloss",
+      "text": "Ich lief durch den Saal, durch die Küche, über den Hof, an den Pferden vorbei, die Treppe hinauf, und oben fiel mir ein: Ich wohne unten."
+     },
+     {
+      "zeichen": "kringel",
+      "rolle": "dame",
+      "bild": "wald",
+      "text": "Der Wolf legte sich ins Bett, und …",
+      "wort": "unterdessen"
+     },
+     {
+      "zeichen": "sterne",
+      "rolle": "holle",
+      "bild": "winter",
+      "text": "Schüttle mein Bett gut auf, Kind, bis die Federn fliegen."
+     },
+     {
+      "zeichen": "dach",
+      "rolle": "graf",
+      "bild": "schloss",
+      "text": "Lebt wohl, ihr alten Mauern. Die Heizung war immer zu kalt."
+     },
+     {
+      "zeichen": "punkte",
+      "rolle": "graf",
+      "bild": "saal",
+      "text": "Meine Frau spricht seit gestern nicht mit mir. Ich wollte sie nicht unterbrechen."
+     },
+     {
+      "zeichen": "sterne",
+      "rolle": "holle",
+      "bild": "winter",
+      "text": "Wer fleißig war, bekommt Gold. Wer faul war, bekommt meinen Mann."
+     },
+     {
+      "zeichen": "kringel",
+      "rolle": "dame",
+      "bild": "saal",
+      "text": "Die Gäste suchten den Kuchen, und …",
+      "wort": "unterdessen"
+     },
+     {
+      "zeichen": "bogen",
+      "rolle": "komiker",
+      "bild": "wald",
+      "text": "Ich habe eine Karte, einen Kompass, eine Lampe, ein Seil, drei Brote und einen Regenschirm, nur leider keine Ahnung, wo ich bin."
+     },
+     {
+      "zeichen": "dach",
+      "rolle": "dame",
+      "bild": "wald",
+      "text": "Und wenn sie nicht gestorben sind, dann suchen sie noch heute."
+     }
+    ],
+    "falsch": {
+     "luft": "Sie holt tief Luft. Dann merkt sie, dass der Satz schon vorbei war.",
+     "warten": "Alle warten. Eine Dame in Reihe drei packt ein Bonbon aus.",
+     "fluestern": "Du flüsterst. Oben sagt man es brav noch einmal.",
+     "vorhang": "Der Vorhang fällt. Dahinter spielt man höflich weiter.",
+     "schnee": "Es schneit. Niemand auf der Bühne ist dafür angezogen."
+    }
+   },
+   "funde": {}
   },
   {
    "id": "r_zeugnis7",

@@ -3775,6 +3775,7 @@
    ],
    "titel": "Mitten im Satz",
    "zu": "stationsmitte_hafen",
+   "ab": 1,
    "personen": {
     "marlies": "am_schiffsbuch",
     "kapitaenin": "am_grusspult"

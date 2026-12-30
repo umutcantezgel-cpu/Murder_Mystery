@@ -1048,7 +1048,7 @@ $ licht: "dunkel"
 = A face
 Die Nase, die Brauen, das vorsichtige Kinn. Es ist Lord Edmund. Auf dem Papier wirkt er freundlicher als in seinen Briefen.
 = The nose, the eyebrows, the cautious chin. It is Lord Edmund. On paper he looks kinder than in his letters.
-+fund kinn was=kratzer x=56 y=52 gross=0.6 sicht=lupe
++fund kinn was=zacken x=56 y=52 gross=0.6 sicht=lupe
 # Ein winziger Hopser
 = A tiny hop
 Unter dem Kinn hüpft der Schnitt. Diese Scharte kennst du. Sie gehört zu einem Hosenknopf und einer Schere.

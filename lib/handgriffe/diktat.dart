@@ -97,6 +97,9 @@ class _DiktatState extends HandgriffZustand<Diktat> {
   }
 
   @override
+  Object? dingBei(Offset p) => _spiel.laeuft ? null : _zettelBei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -425,7 +428,7 @@ class _Maler extends CustomPainter {
       final u = Curves.easeOut.transform(w.t.clamp(0.0, 1.0)), quer = w.nach - w.von, n = Offset(-quer.dy, quer.dx) / math.max(quer.distance, 1), o = Offset.lerp(w.von, w.nach, u)! + n * w.bogen * math.sin(u * math.pi);
       Souffleurmaler.wort(c, w.text, o, 2.6 + 0.6 * math.sin(u * math.pi), 1.3 - w.t * 0.9, 0.06 * w.bogen.sign * math.sin(u * math.pi));
     }
-    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

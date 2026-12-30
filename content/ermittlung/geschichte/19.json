@@ -3100,11 +3100,10 @@
       "text": "Fell, fest zusammengerollt, so groß wie ein Daumen. Jemand hat hier oben zu Mittag gegessen und den Rest höflich zurückgegeben."
      },
      {
-      "was": "stiftstummel",
+      "was": "pommes",
       "x": 34,
       "y": 76,
-      "gross": 0.7,
-      "farbe": "e8b94a",
+      "gross": 0.8,
       "sicht": "lupe",
       "id": "pommes19",
       "name": "Ein halbes Pommes frites",

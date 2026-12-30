@@ -778,7 +778,7 @@ Sechs Schnipsel. Sie heißen „Wind“, „Wind zwei“ und „Wind mit Burgwar
 Rojda hört mit. Beim letzten Schnipsel hört sie auf zu atmen.
 = Rojda is listening, too. At the last snippet she stops breathing.
 
-@ereignis merle_kommt wenn=m_vitrine8
+@ereignis merle_kommt wenn=m_vitrine8 zu=19.5/5.5
 # Ein Weg über den Hof
 = A walk across the yard
 Merle geht neben dir durch den Schnee. Links hört man sie leiser als rechts. Unterwegs zählt sie Stufen, aber diesmal zählt sie laut.

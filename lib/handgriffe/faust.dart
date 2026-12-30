@@ -81,6 +81,9 @@ class _FaustSzeneState extends HandgriffZustand<FaustSzene> {
   }
 
   @override
+  Object? dingBei(Offset p) => _spiel.phase == Faustphase.waehlen ? _dingBei(p) : null;
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -458,7 +461,7 @@ class _Maler extends CustomPainter {
     for (final (i, d) in s.dinge.indexed) {
       if (d.id == z._hand) ding(i);
     }
-    if (z.zeigerSichtbar && gibt == null) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && gibt == null) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

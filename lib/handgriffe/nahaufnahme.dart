@@ -90,6 +90,12 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
   }
 
   @override
+  Offset? raste(Offset p) => _spiel.werkzeug == Suchwerkzeug.pinsel ? null : _spiel.raste(p);
+
+  @override
+  Object? dingBei(Offset p) => _spiel.werkzeug != Suchwerkzeug.pinsel && _spiel.greifbar(p, rand: rand) ? _spiel : null;
+
+  @override
   void verwerfe() => _spiel.lasse();
 
   @override
@@ -385,7 +391,7 @@ class _NahMaler extends CustomPainter {
     if (spiel.werkzeug == Suchwerkzeug.lupe) _lupe(canvas);
     if (spiel.werkzeug == Suchwerkzeug.pinsel) _pinsel(canvas);
     _marken(canvas);
-    if (tasten && spiel.werkzeug != Suchwerkzeug.lupe) maleZeiger(canvas, spiel.zeiger);
+    if (tasten && spiel.werkzeug != Suchwerkzeug.lupe) maleZeiger(canvas, spiel.zeiger, an: spiel.werkzeug != Suchwerkzeug.pinsel && spiel.greifbar(spiel.zeiger, rand: 22 / u));
     canvas.restore();
   }
 

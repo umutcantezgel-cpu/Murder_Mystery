@@ -79,6 +79,9 @@ class _PackenState extends HandgriffZustand<Packen> {
   }
 
   @override
+  Object? dingBei(Offset p) => _bei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -434,7 +437,7 @@ class _Maler extends CustomPainter {
     if (s.geschafft) m.schnallen(c, z._schloss);
     if (hand != null) eins(hand);
     if (s.voll && !z._auf && !s.geschafft && (s.gedrueckt == 0 || s.hilfe > 0)) maleTippRing(c, p.kasten.center, t, r: p.k * 1.6);
-    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

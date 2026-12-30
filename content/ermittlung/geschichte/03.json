@@ -2036,10 +2036,10 @@
     ],
     "funde": [
      {
-      "was": "fleck",
+      "was": "holzgesicht",
       "x": 22,
       "y": 24,
-      "gross": 0.7,
+      "gross": 0.5,
       "sicht": "lupe",
       "id": "gesicht",
       "name": "Ein geschnitztes Gesicht",

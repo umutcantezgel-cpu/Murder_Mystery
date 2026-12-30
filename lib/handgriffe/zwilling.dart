@@ -62,6 +62,13 @@ class _ZwillingsbildState extends HandgriffZustand<Zwillingsbild> {
   }
 
   @override
+  Object? dingBei(Offset p) {
+    if (_gesichtBei(p) case final i?) return i;
+    final g = _griffBei(p);
+    return g != -2 && _frei(g) && (_knopf(g) - p).distance < 3.4 ? 10 + g : null;
+  }
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -340,7 +347,7 @@ class _Maler extends CustomPainter {
       );
     }
     maleEffekte(c, z.effekte, t);
-    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     c.restore();
   }
 

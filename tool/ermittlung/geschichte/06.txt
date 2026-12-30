@@ -1637,7 +1637,7 @@ enzo: Komm mit. Und die Frau Achleitner soll auch kommen. Fünfunddreißig Jahre
 = Come with me. And Ms. Achleitner should come, too. For thirty-five years we’ve been sitting here wall to wall. She always says good evening very nicely.
 
 // ------------------------------------------------------------- Ereignisse
-@ereignis fort6 wenn=gruss:achleitner,gruss:enzo,gruss:zirngibl,gruss:moser,a6_kiste,a6_glocke gibt=a6_vier_spuren zu=saalmitte
+@ereignis fort6 wenn=gruss:achleitner,gruss:enzo,gruss:zirngibl,gruss:moser,a6_kiste,a6_glocke gibt=a6_vier_spuren zu=saalmitte ab=5
 # Halb neun
 = Half past eight
 „Suppe!“, ruft Frau Achleitner. Ihr drängt euch um den Topf, alle fünf, mit roten Nasen. Die Uhr im Dienstraum macht einen kleinen Ruck. Zwanzig Uhr dreißig.

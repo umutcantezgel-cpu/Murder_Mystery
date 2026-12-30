@@ -63,6 +63,9 @@ class _SteckdosenState extends HandgriffZustand<Steckdosen> {
   }
 
   @override
+  Object? dingBei(Offset p) => _bei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -343,7 +346,7 @@ class _Maler extends CustomPainter {
     Steckmaler.funken(c, p.dose(1) + Offset(p.weite / 2, 0), z._funken);
     if (s.glimmt case final i?) maleTippRing(c, z._mitte(i), t, r: 6);
     if (!z._begonnen) maleTippRing(c, z._mitte(z._erster), t, r: 6);
-    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

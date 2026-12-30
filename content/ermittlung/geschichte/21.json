@@ -3682,10 +3682,10 @@
       "text": "Darauf ist ein einziger Buchstabe, so groß wie deine Hand. Der Kopierer steht auf „dreifach“."
      },
      {
-      "was": "kratzer",
+      "was": "igelbild",
       "x": 27,
       "y": 77,
-      "gross": 0.8,
+      "gross": 0.6,
       "sicht": "lupe",
       "id": "igel21",
       "name": "Ein winziger Igel",

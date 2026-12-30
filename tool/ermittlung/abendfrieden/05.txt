@@ -323,7 +323,7 @@ $ licht: "dunkel"
 = Cap red
 Dieselbe Farbe wie bei Kasimir. Unter der warmen Lampe wird sie weich.
 = The same paint as Kasimir’s. It goes soft under the warm lamp.
-+fund angel was=draht x=74 y=44 gross=1.0 sicht=offen
++fund angel was=drahtangel x=74 y=44 gross=0.95 sicht=offen
 # Eine kleine Angel
 = A little fishing rod
 Aus Draht und einem Stück Schnur gebastelt, sehr gerade. Am Haken hängt ein winziger Karpfen aus Blech. Er winkt.

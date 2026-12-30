@@ -2053,6 +2053,10 @@
     "bericht"
    ],
    "titel": "Teezeit",
+   "zu": [
+    16.5,
+    15.5
+   ],
    "personen": {
     "clara": "am_brunnen",
     "harriet": "an_der_langen_tafel",

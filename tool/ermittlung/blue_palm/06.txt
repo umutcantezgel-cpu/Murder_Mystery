@@ -273,7 +273,7 @@ $ handgriff: "nahaufnahme"
 $ grund: "wasser"
 $ grundfarbe: "2f6f86"
 $ licht: "dunkel"
-+fund vogel was=anhaenger x=56 y=60 gross=2.0 dreh=24 farbe=F08AA8 sicht=lampe
++fund vogel was=flamingo x=56 y=60 gross=1.16 dreh=24 sicht=lampe
 # Der Messingflamingo
 = The brass flamingo
 Er liegt auf der Seite, mit dem Kopf unter dem Flügel, als schliefe er. Am Sockel ist eine zweite Delle. Die ist neu.

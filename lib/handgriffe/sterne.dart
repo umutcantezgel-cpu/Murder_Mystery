@@ -416,6 +416,7 @@ class _SterneState extends AufgabeZustand<Sterne> {
       onZurueck: onZurueck,
       onTipp: ende || s == null ? null : tipp,
       onTaste: _taste,
+      tasten: HandgriffTaste.waehlen(l),
       meldung: meldung ??
           (s == null
               ? null

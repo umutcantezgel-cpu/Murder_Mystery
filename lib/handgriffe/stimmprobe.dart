@@ -353,6 +353,7 @@ class _StimmprobeState extends HandgriffZustand<Stimmprobe> {
         onZurueck: widget.onZurueck,
         onTipp: s.geschafft || !s.vergleich && s.klar ? null : _tipp,
         onTaste: _tastatur,
+        tasten: [HandgriffTaste(l.handgriff_tasten_drehen), HandgriffTaste.druck(l.handgriff_tasten_hoeren)],
         onBlaettern: _blaettern,
         meldung: meldung ?? (s.vergleich ? (s.wahl == null && !s.geschafft ? l.handgriff_stimme_vergleich : null) : (_begonnen ? null : l.handgriff_stimme_hilfe)),
         werkzeuge: [if (notizen.isNotEmpty) HandgriffWerkzeug(l.handgriff_notizen, Icons.sticky_note_2_outlined, gewaehlt: false, onTap: () => setState(() => _notizen = true))],

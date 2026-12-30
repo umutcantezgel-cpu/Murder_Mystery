@@ -591,7 +591,7 @@ $ grund: "schreibtisch"
 +ding was=schraube x=82 y=22 gross=0.6 dreh=30
 +ding was=pinsel x=16 y=80 gross=1.1 dreh=-20
 +ding was=knopf x=88 y=70 gross=0.5
-+fund plakette was=muenze x=34 y=36 gross=1.1 sicht=offen
++fund plakette was=plakette x=34 y=36 gross=0.8 sicht=offen
 # Eine Plakette aus Messing
 = A brass plaque
 „Vale. Zwei.“ Auf deinem eigenen Tisch sitzt an derselben Stelle ein kleiner heller Kreis. Dort stand vermutlich einmal: Eins.
@@ -601,7 +601,7 @@ $ grund: "schreibtisch"
 = The ring of a lamp
 Hier stand jahrelang eine Lampe. Jemand hat sie Abend für Abend angemacht, obwohl niemand an diesem Tisch saß.
 = A lamp stood here for years. Somebody lit it evening after evening, although nobody ever sat at this desk.
-+fund loch was=kratzer x=52 y=74 gross=0.7 sicht=lupe
++fund loch was=schlossblech x=52 y=74 gross=0.57 sicht=lupe
 # Ein Schlüsselloch unter der Farbe
 = A keyhole under the paint
 Grüne Farbe, graue Farbe, braune Farbe. Und darunter ein Schloss. In vierzig Jahren hat Herr Kubin die Schublade nie aufbekommen. Er dachte, das gehört so.

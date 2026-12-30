@@ -999,7 +999,7 @@
     ],
     "funde": [
      {
-      "was": "knopf",
+      "was": "fingerhut",
       "x": 60,
       "y": 54,
       "gross": 1.0,
@@ -1010,10 +1010,10 @@
       "text": "Klein, rund und hohl. Erst denkst du an eine Knospe."
      },
      {
-      "was": "zettel",
+      "was": "pflanzschild",
       "x": 26,
       "y": 70,
-      "gross": 1.0,
+      "gross": 0.75,
       "sicht": "offen",
       "id": "schild",
       "name": "Das schiefe Schild",

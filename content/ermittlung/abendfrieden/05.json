@@ -1122,10 +1122,10 @@
       "text": "Dieselbe Farbe wie bei Kasimir. Unter der warmen Lampe wird sie weich."
      },
      {
-      "was": "draht",
+      "was": "drahtangel",
       "x": 74,
       "y": 44,
-      "gross": 1.0,
+      "gross": 0.95,
       "sicht": "offen",
       "id": "angel",
       "name": "Eine kleine Angel",

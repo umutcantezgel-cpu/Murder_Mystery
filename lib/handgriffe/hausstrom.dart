@@ -60,6 +60,9 @@ class _HausstromState extends HandgriffZustand<Hausstrom> {
   }
 
   @override
+  Object? dingBei(Offset p) => _sicherungBei(p) ?? _schildBei(p) ?? _zeileBei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -362,7 +365,7 @@ class _Maler extends CustomPainter {
       if (l != null) _schild(c, s, l, t, 0);
     }
     maleEffekte(c, z.effekte, t);
-    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     c.restore();
   }
 
