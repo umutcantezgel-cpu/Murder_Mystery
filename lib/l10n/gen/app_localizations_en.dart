@@ -25570,4 +25570,34 @@ class LEn extends L {
 
   @override
   String get ankunft_g15_warten => 'Wait for the sun';
+
+  @override
+  String get ankunft_g16_gleis => 'Walk to the platform';
+
+  @override
+  String get ankunft_g16_schweigen => 'Say nothing';
+
+  @override
+  String get ankunft_g16_lochen => 'Punch it very slowly';
+
+  @override
+  String get ankunft_g16_muetze => 'Straighten the cap';
+
+  @override
+  String get ankunft_g16_umschlag => 'Take the envelope';
+
+  @override
+  String get ankunft_g16_hafen => 'Walk along the quay';
+
+  @override
+  String get ankunft_g16_tafel => '2 · Hamburg';
+
+  @override
+  String get ankunft_g16_karte => 'Hamburg';
+
+  @override
+  String get ankunft_g16_einfach => 'Single';
+
+  @override
+  String get ankunft_g16_schild => 'Breakfast for two';
 }

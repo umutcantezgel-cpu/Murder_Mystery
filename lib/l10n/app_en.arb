@@ -8691,5 +8691,15 @@
   "ankunft_g15_psst": "psst",
   "ankunft_g15_lauschen": "Listen to the drops",
   "ankunft_g15_klopfen": "Knock loudly",
-  "ankunft_g15_warten": "Wait for the sun"
+  "ankunft_g15_warten": "Wait for the sun",
+  "ankunft_g16_gleis": "Walk to the platform",
+  "ankunft_g16_schweigen": "Say nothing",
+  "ankunft_g16_lochen": "Punch it very slowly",
+  "ankunft_g16_muetze": "Straighten the cap",
+  "ankunft_g16_umschlag": "Take the envelope",
+  "ankunft_g16_hafen": "Walk along the quay",
+  "ankunft_g16_tafel": "2 · Hamburg",
+  "ankunft_g16_karte": "Hamburg",
+  "ankunft_g16_einfach": "Single",
+  "ankunft_g16_schild": "Breakfast for two"
 }

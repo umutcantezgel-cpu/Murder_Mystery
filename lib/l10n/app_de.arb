@@ -16387,5 +16387,15 @@
   "ankunft_g15_psst": "psst",
   "ankunft_g15_lauschen": "Den Tropfen zuhören",
   "ankunft_g15_klopfen": "Laut klopfen",
-  "ankunft_g15_warten": "Auf die Sonne warten"
+  "ankunft_g15_warten": "Auf die Sonne warten",
+  "ankunft_g16_gleis": "Zum Gleis gehen",
+  "ankunft_g16_schweigen": "Nichts sagen",
+  "ankunft_g16_lochen": "Ganz langsam lochen",
+  "ankunft_g16_muetze": "Mütze gerade rücken",
+  "ankunft_g16_umschlag": "Umschlag nehmen",
+  "ankunft_g16_hafen": "Am Kai entlanggehen",
+  "ankunft_g16_tafel": "2 · Hamburg",
+  "ankunft_g16_karte": "Hamburg",
+  "ankunft_g16_einfach": "Einfache Fahrt",
+  "ankunft_g16_schild": "Frühstück für zwei"
 }

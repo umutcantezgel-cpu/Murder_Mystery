@@ -41107,6 +41107,66 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Auf die Sonne warten'**
   String get ankunft_g15_warten;
+
+  /// No description provided for @ankunft_g16_gleis.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Gleis gehen'**
+  String get ankunft_g16_gleis;
+
+  /// No description provided for @ankunft_g16_schweigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts sagen'**
+  String get ankunft_g16_schweigen;
+
+  /// No description provided for @ankunft_g16_lochen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ganz langsam lochen'**
+  String get ankunft_g16_lochen;
+
+  /// No description provided for @ankunft_g16_muetze.
+  ///
+  /// In de, this message translates to:
+  /// **'Mütze gerade rücken'**
+  String get ankunft_g16_muetze;
+
+  /// No description provided for @ankunft_g16_umschlag.
+  ///
+  /// In de, this message translates to:
+  /// **'Umschlag nehmen'**
+  String get ankunft_g16_umschlag;
+
+  /// No description provided for @ankunft_g16_hafen.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Kai entlanggehen'**
+  String get ankunft_g16_hafen;
+
+  /// No description provided for @ankunft_g16_tafel.
+  ///
+  /// In de, this message translates to:
+  /// **'2 · Hamburg'**
+  String get ankunft_g16_tafel;
+
+  /// No description provided for @ankunft_g16_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Hamburg'**
+  String get ankunft_g16_karte;
+
+  /// No description provided for @ankunft_g16_einfach.
+  ///
+  /// In de, this message translates to:
+  /// **'Einfache Fahrt'**
+  String get ankunft_g16_einfach;
+
+  /// No description provided for @ankunft_g16_schild.
+  ///
+  /// In de, this message translates to:
+  /// **'Frühstück für zwei'**
+  String get ankunft_g16_schild;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

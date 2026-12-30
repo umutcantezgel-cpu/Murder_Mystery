@@ -25648,4 +25648,34 @@ class LDe extends L {
 
   @override
   String get ankunft_g15_warten => 'Auf die Sonne warten';
+
+  @override
+  String get ankunft_g16_gleis => 'Zum Gleis gehen';
+
+  @override
+  String get ankunft_g16_schweigen => 'Nichts sagen';
+
+  @override
+  String get ankunft_g16_lochen => 'Ganz langsam lochen';
+
+  @override
+  String get ankunft_g16_muetze => 'Mütze gerade rücken';
+
+  @override
+  String get ankunft_g16_umschlag => 'Umschlag nehmen';
+
+  @override
+  String get ankunft_g16_hafen => 'Am Kai entlanggehen';
+
+  @override
+  String get ankunft_g16_tafel => '2 · Hamburg';
+
+  @override
+  String get ankunft_g16_karte => 'Hamburg';
+
+  @override
+  String get ankunft_g16_einfach => 'Einfache Fahrt';
+
+  @override
+  String get ankunft_g16_schild => 'Frühstück für zwei';
 }
