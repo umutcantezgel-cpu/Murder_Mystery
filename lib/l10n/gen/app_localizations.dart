@@ -27999,6 +27999,150 @@ abstract class L {
   /// **'Versuch es einmal hiermit.'**
   String get handgriff_kastanien_tippfigur;
 
+  /// Auftrag: Tücher über eine Hand ziehen und das wiederfinden, das jemand gespürt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Welches Tuch war es?'**
+  String get handgriff_tuch_auftrag;
+
+  /// Noch liegt kein Tuch auf dem Tisch
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm ein Tuch.'**
+  String get handgriff_tuch_los;
+
+  /// So führt man ein Tuch über die Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh es langsam über die Hand, bis ganz ans Ende.'**
+  String get handgriff_tuch_zieh;
+
+  /// Das Tuch ging zu schnell über die Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Langsamer. So spürt man nur den Wind.'**
+  String get handgriff_tuch_schnell;
+
+  /// Ein Tuch passt nicht zur Beschreibung
+  ///
+  /// In de, this message translates to:
+  /// **'Das war es nicht. Versuch ein anderes.'**
+  String get handgriff_tuch_weiter;
+
+  /// Das richtige Tuch ist gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist es.'**
+  String get handgriff_tuch_ganz;
+
+  /// Tipp: ein Fach mit einem Tuch ist umringt
+  ///
+  /// In de, this message translates to:
+  /// **'Versuch es einmal mit diesem.'**
+  String get handgriff_tuch_tipp;
+
+  /// Was die Hand spürt, ein Wort
+  ///
+  /// In de, this message translates to:
+  /// **'warm'**
+  String get handgriff_tuch_warm;
+
+  /// Was die Hand spürt, ein Wort
+  ///
+  /// In de, this message translates to:
+  /// **'kühl'**
+  String get handgriff_tuch_kuehl;
+
+  /// Was die Hand spürt: ein leichtes Tuch
+  ///
+  /// In de, this message translates to:
+  /// **'kaum da'**
+  String get handgriff_tuch_leicht;
+
+  /// Was die Hand spürt: ein schweres Tuch
+  ///
+  /// In de, this message translates to:
+  /// **'schwer'**
+  String get handgriff_tuch_schwer;
+
+  /// Was die Hand spürt: Federn
+  ///
+  /// In de, this message translates to:
+  /// **'kitzelt'**
+  String get handgriff_tuch_federn;
+
+  /// Was die Hand spürt: Seide
+  ///
+  /// In de, this message translates to:
+  /// **'ganz glatt'**
+  String get handgriff_tuch_glatt;
+
+  /// Was die Hand spürt: grobes Leinen
+  ///
+  /// In de, this message translates to:
+  /// **'grob gewebt'**
+  String get handgriff_tuch_grob;
+
+  /// Was die Hand spürt: gedrehte Fransen aus Wolle
+  ///
+  /// In de, this message translates to:
+  /// **'gedrehte Würmchen'**
+  String get handgriff_tuch_gedreht;
+
+  /// Was die Hand spürt: gestrickte Rippen
+  ///
+  /// In de, this message translates to:
+  /// **'Rippen'**
+  String get handgriff_tuch_rippen;
+
+  /// Was die Hand spürt: Spitze oder ein Netz
+  ///
+  /// In de, this message translates to:
+  /// **'lauter Löcher'**
+  String get handgriff_tuch_loecher;
+
+  /// Was die Hand spürt: Samt
+  ///
+  /// In de, this message translates to:
+  /// **'wie ein Fell'**
+  String get handgriff_tuch_flor;
+
+  /// Das Ende einer Federboa
+  ///
+  /// In de, this message translates to:
+  /// **'noch mehr Federn'**
+  String get handgriff_tuch_flaum;
+
+  /// Das Ende eines Seidentuchs
+  ///
+  /// In de, this message translates to:
+  /// **'nur ein Saum'**
+  String get handgriff_tuch_saum;
+
+  /// Das Ende eines Tuchs mit Quasten
+  ///
+  /// In de, this message translates to:
+  /// **'eine Quaste'**
+  String get handgriff_tuch_quaste;
+
+  /// Das Ende einer Franse
+  ///
+  /// In de, this message translates to:
+  /// **'ein Knoten'**
+  String get handgriff_tuch_knoten;
+
+  /// Das Ende eines Strickschals
+  ///
+  /// In de, this message translates to:
+  /// **'ein Bommel'**
+  String get handgriff_tuch_bommel;
+
+  /// Der Rand von Spitze
+  ///
+  /// In de, this message translates to:
+  /// **'lauter Bögen'**
+  String get handgriff_tuch_bogen;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:
