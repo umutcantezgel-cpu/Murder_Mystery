@@ -10,6 +10,7 @@ import 'ravensmoor.dart';
 import 'schlosskeller.dart';
 import 'sendeschluss.dart';
 import 'siegel.dart';
+import 'zartbitter.dart';
 
 // Ruhige Fassungen für die Gesprächsrunden: dieselben Harmonien und Melodien
 // wie im Stück der Akte, aber langsamer, in anderer Folge und mit anderen
@@ -149,5 +150,19 @@ Partitur siegelRuhig() {
   f.nimm(p.stimme('streicher', klang: gedaempfteStreicher, pegel: -28, hall: 0.4), 'streicher', v: 0.7);
   f.nimm(p.stimme('nacht', klang: gedaempfteStreicher, pegel: -31, hall: 0.45), 'nacht', v: 0.8);
   f.nimm(p.stimme('dum', klang: trommelDum, pegel: -31, hall: 0.25, lage: 0.05, locker: 0.008), 'dum', v: 0.6, nur: _eins);
+  return p;
+}
+
+/// Zartbitter: Der Walzer im Kühlraum. Die Spieluhr dreht sich langsamer, das
+/// Cello summt, was sonst der Meister summt, und niemand schabt.
+Partitur zartbitterRuhig() {
+  final f = _Fassung(zartbitter(), const [(1, 16), (33, 48), (17, 32)], tempo: 96, samen: 201, glanz: 1.5), p = f.p;
+  f.nimm(p.stimme('bass', klang: pizzicato, pegel: -26, hall: 0.22, locker: 0.012), 'bass', um: 12, v: 0.75, laenge: 1.4);
+  f.nimm(p.stimme('harfe', klang: harfe, pegel: -27.5, hall: 0.32, lage: -0.3, locker: 0.014), 'harfe', v: 0.75, laenge: 1.6);
+  f.nimm(p.stimme('cello', linie: LinienArt.cello, pegel: -24.5, hall: 0.36, lage: 0.05, locker: 0.025), 'summen', v: 0.85);
+  f.nimm(p.stimme('uhr', klang: spieluhr, pegel: -28.5, hall: 0.45, lage: 0.3, locker: 0.014), 'spieluhr', v: 0.8);
+  f.nimm(p.stimme('floete', linie: LinienArt.altflote, pegel: -25, hall: 0.42, lage: 0.18, locker: 0.02), 'klarinette', teile: const [2], v: 0.75);
+  f.nimm(p.stimme('vibraphon', klang: vibraphon, pegel: -25.5, hall: 0.4, lage: 0.2, locker: 0.018), 'geige', teile: const [3], v: 0.75, laenge: 1.4);
+  f.nimm(p.stimme('streicher', klang: gedaempfteStreicher, pegel: -29.5, hall: 0.4), 'streicher', v: 0.8);
   return p;
 }

@@ -48,5 +48,11 @@
     "spricht": "yusuf",
     "de": "Telegramm aus der ägyptischen Wüste. Tür gefunden, Stopp. Rotes Siegel unversehrt, Stopp. Dahinter war seit dreitausend Jahren niemand. Morgen früh wird sie geöffnet. Komm sofort, und erzähl niemandem davon. Pack ein Halstuch ein. Der Sand kommt schnell. Stopp.",
     "en": "Telegram from the Egyptian desert. Door found, stop. Red seal unbroken, stop. Nobody has been behind it for three thousand years. It will be opened tomorrow morning. Come at once, and tell nobody. Bring a scarf. The sand comes fast. Stop."
+  },
+  "zartbitter": {
+    "klang": ["eigen_schluessel1"],
+    "spricht": "balduin",
+    "de": "Guten Abend, hier ist Balduin, Nachtwache der Schokoladenfabrik Himmelreich. Am Abend vor Nikolaus brennen bei uns alle Lampen. Es gibt heiße Schokolade, und naschen darfst du, so viel du willst. Nur eines muss ich dir sagen. Unser Tor hat ein Uhrwerk, und nachts geht es für niemanden auf. Komm also pünktlich, zieh dich warm an, und zähl deine Pralinen.",
+    "en": "Good evening. This is Balduin, night watchman at Himmelreich's chocolate factory. On the eve of St Nicholas all our lamps are lit. There will be hot chocolate, and you may nibble as much as you like. There is just one thing I have to tell you. Our gate runs on clockwork, and at night it opens for nobody. So be on time, dress warmly, and count your chocolates."
   }
 }

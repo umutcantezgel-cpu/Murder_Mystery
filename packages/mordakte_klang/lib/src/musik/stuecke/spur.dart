@@ -276,3 +276,45 @@ Partitur siegelSpur() {
   p.stimme('schellen', klang: schellen, pegel: -38, hall: 0.2, lage: 0.35, locker: 0.006).muster('..3...3.', takt: 9, anzahl: 24);
   return p;
 }
+
+/// Zartbitter „Krümel auf Marmor“ in h-Moll: auf Zehenspitzen durch die
+/// Fabrik. Xylophon und Fagott naschen abwechselnd, die Klarinette passt auf.
+Partitur zartbitterSpur() {
+  final p = Partitur(tempo: 116, zaehler: 4, takte: 40, raum: Raum.zimmer, samen: 581, glanz: 0.6);
+  const gang = 'B2:.5 r:.5 F#2:.5 r:.5 B2:.5 r:.5 D3:.5 r:.5 | A#2:.5 r:.5 F#2:.5 r:.5 A#2:.5 r:.5 C#3:.5 r:.5 | A2:.5 r:.5 D3:.5 r:.5 A2:.5 r:.5 F#2:.5 r:.5 | G#2:.5 r:.5 D3:.5 r:.5 G#2:.5 r:.5 B2:.5 r:.5 | '
+      'G2:.5 r:.5 D3:.5 r:.5 G2:.5 r:.5 B2:.5 r:.5 | F#2:.5 r:.5 B2:.5 r:.5 D3:.5 r:.5 B2:.5 r:.5 | E2:.5 r:.5 B2:.5 r:.5 C#3:.5 r:.5 G2:.5 r:.5 | F#2:.5 r:.5 C#3:.5 r:.5 F#2:1 r:1 |';
+  const gangB = 'D3:.5 r:.5 A2:.5 r:.5 D3:.5 r:.5 F#2:.5 r:.5 | C#3:.5 r:.5 A2:.5 r:.5 C#3:.5 r:.5 E2:.5 r:.5 | G2:.5 r:.5 D3:.5 r:.5 G2:.5 r:.5 B2:.5 r:.5 | G2:.5 r:.5 D3:.5 r:.5 Bb2:.5 r:.5 G2:.5 r:.5 | '
+      'F#2:.5 r:.5 A2:.5 r:.5 D3:.5 r:.5 A2:.5 r:.5 | E2:.5 r:.5 B2:.5 r:.5 G#2:.5 r:.5 E2:.5 r:.5 | A2:.5 r:.5 E2:.5 r:.5 A2:.5 r:.5 C#3:.5 r:.5 | F#2:.5 r:.5 C#3:.5 r:.5 A#2:1 r:1 |';
+  final bass = p.stimme('bass', klang: pizzicato, pegel: -24.5, hall: 0.14, locker: 0.006);
+  for (final (t, g) in const [(1, gang), (9, gang), (17, gangB), (25, gang), (33, gang)]) {
+    bass.spiele(g, takt: t, v: 0.58);
+  }
+  const akk = 'F#3+B3+D4 F#3+A#3+C#4 F#3+A3+D4 F3+B3+D4 G3+B3+D4 F#3+B3+D4 G3+B3+E4 F#3+A#3+C#4';
+  const akkB = 'F#3+A3+D4 E3+A3+C#4 G3+B3+D4 G3+Bb3+D4 F#3+A3+D4 E3+G#3+D4 G3+A3+C#4 F#3+A#3+E4';
+  final harfe_ = p.stimme('harfe', klang: harfe, pegel: -28, hall: 0.18, lage: -0.3, locker: 0.006);
+  for (final (t, a) in const [(9, akk), (17, akkB), (25, akk), (33, akk)]) {
+    harfe_.begleite(a, const ['1:.35 3:.35'], takt: t, v: 0.44);
+  }
+  // Ein Bissen links, ein Bissen rechts.
+  const nascht = 'r:.5 B4:.25 D5:.25 F#5:.5 r:.5 D5:.5 r:1.5 | r:4 | r:.5 A4:.25 D5:.25 F#5:.5 r:.5 A5:.5 r:1.5 | r:4 | r:.5 B4:.25 D5:.25 G5:.5 r:.5 D5:.5 r:1.5 | r:4 | r:.5 G5:.25 E5:.25 C#5:.5 r:.5 B4:.5 r:1.5 | A#4:.25 C#5:.25 F#5:.5 r:3 |';
+  const grunzt = 'r:4 | r:.5 F#3:.25 A#3:.25 C#4:.5 r:.5 F#3:.5 r:1.5 | r:4 | r:.5 F3:.25 G#3:.25 B3:.5 r:.5 D4:.5 r:1.5 | r:4 | r:.5 F#3:.25 B3:.25 D4:.5 r:.5 B3:.5 r:1.5 | r:4 | r:2 C#4:.5 A#3:.5 F#3:.5 r:.5 |';
+  p.stimme('xylophon', klang: xylophon, pegel: -28, hall: 0.18, lage: 0.35, locker: 0.006)
+    ..spiele(nascht, v: 0.5)
+    ..spiele(nascht, takt: 9, v: 0.44)
+    ..spiele(nascht, takt: 33, v: 0.5);
+  p.stimme('fagott', linie: LinienArt.fagott, pegel: -24.5, hall: 0.18, lage: -0.25, locker: 0.008)
+    ..spiele(grunzt, v: 0.56)
+    ..spiele(grunzt, takt: 9, v: 0.5)
+    ..spiele(grunzt, takt: 33, v: 0.54);
+  // Der Walzer, in vier Viertel geschmuggelt.
+  p.stimme('klarinette', linie: LinienArt.klarinette, pegel: -24, hall: 0.24, lage: 0.1, locker: 0.012)
+    ..spiele('F#4:2 E4:.5 F#4:.5 A4:1 | A4:3 r:1 | G4:2 F#4:.5 G4:.5 B4:1 | Bb4:3 r:1 | A4:1 D5:1 F#5:1.5 r:.5 | E5:1 D5:1 B4:1.5 r:.5 | C#5:1 B4:1 A4:1 G4:1 | F#4:1.5 E4:.5 C#4:1 r:1 |', takt: 17, v: 0.56)
+    ..spiele('B4:.5 C#5:.5 D5:1 A#5:.9@.7 r:.1 F#5:1 | F#5:.5 E5:.5 C#5:1 A#4:1 r:1 | A4:.5 D5:.5 F#5:1 D5:1 r:1 | D5:1 B4:.5 G#4:.5 F4:1 r:1 | B4:.5 D5:.5 G5:1 D5:1 B4:1 | F#5:.5 E5:.5 D5:1 B4:1 r:1 | '
+        'E5:1 C#5:.5 E5:.5 G5:1 r:1 | F#5:1 E5:.5 C#5:.5 A#4:1 r:1 |', takt: 25, v: 0.56);
+  p.stimme('streicher', klang: gedaempfteStreicher, pegel: -30, hall: 0.26, lage: 0.05)
+    ..begleite(akkB, const ['0:3.8'], takt: 17, v: 0.4)
+    ..begleite(akk, const ['0:3.8'], takt: 25, v: 0.42);
+  p.stimme('klick', klang: randschlag, pegel: -36, hall: 0.1, lage: 0.45, locker: 0.006, kette: [() => Filter.hoch(1600)]).muster('..4...4...4.3.4.', anzahl: 40, ton: 'A6');
+  p.stimme('spachtel', klang: besenKreis, pegel: -35, hall: 0.12, lage: -0.4, locker: 0.01, kette: [() => Filter.hoch(1500)]).muster('4...3...', takt: 9, anzahl: 32);
+  return p;
+}

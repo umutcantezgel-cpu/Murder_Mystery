@@ -111,6 +111,7 @@ const platten = [
   Platte('sendeschluss', 'Bitte warten', Color(0xFFE0574A), akte: 'sendeschluss', rueckseite: 'Leeres Studio', zugabe: 'Hinter den Kulissen'),
   Platte('abendfrieden', 'Ruheprobe', Color(0xFF8FBF5A), akte: 'abendfrieden', rueckseite: 'Letzte Lampions', zugabe: 'Heckenhöhe'),
   Platte('siegel', 'Tal des Mondes', Color(0xFFD9583B), akte: 'siegel', rueckseite: 'Glut', zugabe: 'Quadrat C, Fund vier'),
+  Platte('zartbitter', 'Vierhundert Nikoläuse', Color(0xFFD6336C), akte: 'zartbitter', rueckseite: 'Zwei Löffel Zucker', zugabe: 'Krümel auf Marmor'),
   Platte('aufloesung', 'Der Regen lässt nach', Color(0xFFF6C77E), ende: 'ende_meister'),
   Platte('aufloesung_dunkel', 'Zu spät', Color(0xFF9AA0A8), ende: 'ende_justizirrtum'),
   // Aus der langen Geschichte.

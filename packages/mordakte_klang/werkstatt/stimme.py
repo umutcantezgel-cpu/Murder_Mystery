@@ -56,6 +56,7 @@ SCHREIBT = {
     'ravensmoor': {'witwe': 'zofe', 'neffe': 'neffe'},
     'sendeschluss': {'voss': 'hedda', 'thea': 'marlies'},
     'siegel': {'konrad': 'pip', 'idris': 'yusuf', 'adelheid': 'adelheid'},
+    'zartbitter': {'valentin': 'finchen', 'rosalie': 'florentin', 'kaspar': 'balduin', 'eugenie': 'philippa'},
 }
 
 # Aus „Dein Moment“ liest der Erzähler nur diese Texte, und die Rollen der App rufen dazwischen (`bot`). Der Rest steht auf Karten oder verdeckt auf einem Gerät.

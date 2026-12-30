@@ -37,6 +37,10 @@
   "idris": ["charles", 0], "clara": ["anna", 0], "konrad": ["michael", 0], "adelheid": ["vera", -2],
   "nadia": ["eve", 0], "pip": ["george", 2], "yusuf": ["paul", 1], "harriet": ["mary", 0]
  },
+ "zartbitter": {
+  "valentin": ["michael", -2], "rosalie": ["azelma", 0.5], "kaspar": ["george", 0], "eugenie": ["anna", -1],
+  "finchen": ["jane", 1.5], "florentin": ["charles", 1], "balduin": ["paul", -2.5], "philippa": ["vera", -1.5]
+ },
  "tagesfall": {
   "trockener-mantel": [["eve", 0], ["george", 0], ["anna", -1.5]],
   "kuckuck": [["charles", -2], ["mary", 0], ["jane", 0]],
