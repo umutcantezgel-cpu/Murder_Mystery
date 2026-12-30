@@ -221,10 +221,13 @@ void main() {
                   eben = false;
                   await t.tap(weiter.last, warnIfMissed: false);
                 }
-              } else if (n % 5 == 4 && weiter.evaluate().isNotEmpty) {
+              } else if (n % 5 == 4 && weiter.evaluate().isNotEmpty && (eben || knopf.evaluate().isEmpty || n % 25 == 24)) {
+                // Nicht zweimal hintereinander „Fertig“: Was sich danach erst abspielt, ließe sonst nie Zeit für den nächsten Tipp.
+                eben = false;
                 await t.tap(weiter.last, warnIfMissed: false);
               } else if (n % 5 == 0 && knopf.evaluate().isNotEmpty) {
                 mal++;
+                eben = true;
                 await t.tap(knopf.last, warnIfMissed: false);
               }
             }

@@ -142,6 +142,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er im falschen Zimmer steht, und was dasteht, wenn er im richtigen ist
         if zeichen == '?' and teil.typ == 'schloss' and any(w == 'handgriff' and 'schluesselbund' in t for _, w, t in b.texte):
             return teil  # was dasteht, wenn man das Schloss antippt
+        if zeichen == '!' and teil.typ == 'figur' and any(w == 'handgriff' and 'klappbuch' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn die Figur beisammen ist
         if zeichen == '!' and teil.typ in ('last', 'dagegen') and any(w == 'handgriff' and 'entlasten' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn der Verdacht weg ist, und was dasteht, wenn etwas nichts wiegt
         if zeichen == '!' and teil.typ == 'teil' and any(w == 'handgriff' and 'radiobau' in t for _, w, t in b.texte):
@@ -922,6 +924,23 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'figur', 'irrt') and szene['handgriff'] == 'klappbuch':
+            # `+figur sacht kleid=eule beine=luke wer=milo` mit `# ` und dem Namen, darunter drei Zeilen: wer das sonst ist, als was, tut was. `! `: was `wer` sagt, wenn alle drei Teile beisammen sind.
+            # `+irrt kopf=kubin kleid=petersen wer=milo`: ein Satz für genau diese falsche Mischung (je die Kennung der Figur, zu der das Teil gehört).
+            if t.typ == 'figur':
+                if len(zeilen) != 3:
+                    raise Fehler(f'Zeile {t.nr}: `+figur` braucht unter dem Namen genau drei Zeilen: wer das sonst ist, als was, tut was')
+                szene.setdefault('figuren', []).append({
+                    'id': t.id, 'kleid': t.werte.get('kleid', ''), 'beine': t.werte.get('beine', ''), 'name': titel(t),
+                    **{k: zusammen(d, [z]) for k, z in zip(('dazu', 'als', 'tut'), zeilen)},
+                    **({'kopf': t.werte['kopf']} if t.werte.get('kopf') else {}), **({'wer': t.werte['wer']} if t.werte.get('wer') else {}),
+                    **({'text': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}),
+                })
+            elif t.typ == 'irrt':
+                szene.setdefault('irrt', []).append({'text': zusammen(d, zeilen), **{k: t.werte[k] for k in ('kopf', 'kleid', 'beine', 'wer') if t.werte.get(k)}})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'last', 'dagegen', 'rest', 'wackelt') and szene['handgriff'] == 'entlasten':
             # `+last stiefel was=stiefel wer=dale` mit `# ` und dem Wort auf dem Gewicht, darunter der Verdacht, `! `: was `wer` sagt, wenn er sich erledigt hat.
             # `+dagegen stiefel was=preisetikett` mit `# ` und dem Namen, darunter, was es beweist. `+dagegen nett1 nett=ja was=maske` beweist nichts, `! `: was dann dasteht.
@@ -1698,6 +1717,15 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'klappbuch':
+        malt, fi = (WURZEL / 'lib/handgriffe/bild/klappkostueme.dart').read_text(encoding='utf-8'), szene.get('figuren', ())
+        oben, unten = malt.split('klappbeine = {')
+        if not 2 <= len(fi) <= 8 or len({x['id'] for x in fi}) != len(fi):
+            raise Fehler(f'Zeile {b.nr}: `klappbuch` braucht zwei bis acht `+figur`, jede mit eigener Kennung')
+        if fehlt := [x['kleid'] for x in fi if f"\n  '{x['kleid']}': (z)" not in oben] + [x['beine'] for x in fi if f"\n  '{x['beine']}': (z)" not in unten]:
+            raise Fehler(f'Zeile {b.nr}: Nicht gemalt: {", ".join(fehlt)} (`lib/handgriffe/bild/klappkostueme.dart`)')
+        if fremd := [x[k] for x in szene.get('irrt', ()) for k in ('kopf', 'kleid', 'beine') if k in x and x[k] not in {y['id'] for y in fi}]:
+            raise Fehler(f'Zeile {b.nr}: `+irrt` nennt {", ".join(fremd)}, das ist keine `+figur`')
     if szene['handgriff'] == 'entlasten':
         bilder = ''.join(p.read_text(encoding='utf-8') for p in sorted((WURZEL / 'lib/handgriffe/bild').glob('fundstuecke*.dart')))
         la, ge = szene.get('lasten', ()), szene.get('gegen', ())

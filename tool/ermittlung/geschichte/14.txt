@@ -533,44 +533,93 @@ Hier hängen alle, die je auf der Bühne standen oder darunter. Ohne Maske. Milo
 +griff raten_m14 raetsel=r_masken14
 # Den Masken Namen geben
 = Put names to the masks
-@raetsel r_masken14 art=zuordnen
+@raetsel r_masken14 art=handgriff
 # Wer steckt worunter?
 = Who is underneath?
-Sechs Masken und sechs Namen. Verbinde sie.
-= Six masks and six names. Connect them.
-+links
-Die Eule
-= The Owl
-Der Schneemann
-= The Snowman
-Das Aprilwetter
-= The April Weather
-Der Briefumschlag
-= The Envelope
-Der Mann im Overall
-= The Man in Overalls
-Der Herr mit dem Scheitel
-= The Man with the Parting
-+rechts
-Frau Sacht, die Souffleuse
-= Mrs. Sacht, the prompter
-Herr Krall von der Bühnentechnik
-= Mr. Krall, the stage technician
-Pia, die zwei Schwestern auf einmal spielt
-= Pia, who plays two sisters at once
-Fatma, Papier und Schnitt
-= Fatma, paper and cutting
-Herr Petersen, erster Stock links
-= Mr. Petersen, first floor left
-Herr Kubin, Hausmeister
-= Mr. Kubin, caretaker
+Blättere zu jedem Gesicht die Maske.
+= Find the mask that goes with each face.
 ? Wer einen Overall trägt, muss noch kein Hausmeister sein.
 = Not everybody in overalls is a caretaker.
 ? Zwei Leute aus deinem Haus haben die Kleider getauscht.
 = Two people from your building have swapped clothes.
 ! Sechs Masken, sechs Namen. Herr Petersen und Herr Kubin haben getauscht, und beide schwitzen vor Glück. Nur ein Name fehlt noch: der des Intendanten. Und eine Maske ist noch übrig.
 = Six masks, six names. Mr. Petersen and Mr. Kubin have swapped, and both are sweating with happiness. Only one name is still missing: the Director’s. And there is one mask left over.
-
+$ handgriff: "klappbuch"
++anfang
+Milo hat aus den Theaterfotos ein Klappbuch gemacht.
+= Milo has made a flip book out of the theatre photos.
++figur sacht kleid=eule beine=luke wer=milo
+# Frau Sacht
+= Mrs. Sacht
+die Souffleuse
+= the prompter
+Die Eule
+= The Owl
+Sagt anderen Leuten ihre Sätze zu Ende.
+= Finishes other people’s sentences for them.
+! Die kennt jeden Satz. Sogar meine Ausreden.
+= She knows every line. Even my excuses.
++figur krall kleid=schneemann beine=schnee wer=milo
+# Herr Krall
+= Mr. Krall
+von der Bühnentechnik
+= the stage technician
+Der Schneemann
+= The Snowman
+Kennt jeden Schnee mit Nummer.
+= Knows all snow by its number.
+! Sechs ist nass und bleibt liegen. Das hat er mir dreimal erklärt.
+= Number six is wet and it settles. He’s explained that to me three times.
++figur pia kleid=wetter beine=regen wer=milo
+# Pia
+= Pia
+spielt zwei Schwestern auf einmal
+= plays two sisters at once
+Das Aprilwetter
+= The April Weather
+Ist von links nett und von rechts nicht.
+= Is nice from the left, but not from the right.
+! Zwei Schwestern in einem Kostüm. Das spart Stoff.
+= Two sisters in one costume. That saves fabric.
++figur fatma kleid=umschlag beine=papier wer=milo
+# Fatma
+= Fatma
+Papier und Schnitt
+= paper and cutting
+Der Briefumschlag
+= The Envelope
+Erkennt jedes Papier am Griff.
+= Knows any paper just by touching it.
+! Sie hat sich selbst zugeklebt. Jetzt muss jemand für sie die Tür aufmachen.
+= She’s sealed herself in. Now somebody has to open doors for her.
++figur petersen kleid=overall beine=gong wer=milo
+# Herr Petersen
+= Mr. Petersen
+erster Stock links
+= first floor left
+Der Mann im Overall
+= The Man in Overalls
+Entschuldigt sich bei einem Gong.
+= Apologises to a gong.
+! Vorhin hat er sich auch bei meinem Stuhl entschuldigt.
+= Earlier on he apologised to my chair as well.
++figur kubin kleid=anzug beine=heizung wer=milo
+# Herr Kubin
+= Mr. Kubin
+der Hausmeister
+= the caretaker
+Der Herr mit dem Scheitel
+= The Man with the Parting
+Sagt erst Nein und klopft dann Heizkörper.
+= Says no first, then taps the radiators.
+! Er hat Guten Tag zu mir gesagt! Abgelesen, aber gesagt.
+= He said good day to me! He read it out, but he said it.
++irrt kopf=kubin kleid=petersen wer=milo
+Der Hausmeister als Hausmeister? Das wäre ja gar kein Kostüm.
+= The caretaker as a caretaker? That wouldn’t be a costume at all.
++irrt kopf=petersen kleid=kubin wer=milo
+So läuft Herr Petersen doch jeden Tag herum.
+= But that’s what Mr. Petersen wears every day.
 @ereignis maske14 wenn=raetsel:r_masken14,f_sicht_walter14,f_sicht_enzo14,f_sicht_pia14,f_sicht_fatma14,f_sicht_milo14 gibt=f_uebrig14
 # Eine Maske bleibt übrig
 = One mask is left over

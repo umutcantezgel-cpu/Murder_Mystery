@@ -9119,5 +9119,13 @@
   "probe_nochmal": "Once more",
   "probe_weiter": "Continue with act {n}",
   "probe_tag_vom": "Programme of {tag}",
-  "probe_getippt": "You guessed {n}."
+  "probe_getippt": "You guessed {n}.",
+  "handgriff_klappbuch_auftrag": "Turn the strips until the whole figure fits.",
+  "handgriff_klappbuch_wer": "WHO",
+  "handgriff_klappbuch_als": "AS WHAT",
+  "handgriff_klappbuch_tut": "DOES WHAT",
+  "handgriff_klappbuch_hilfe": "Pull each strip aside on its own.",
+  "handgriff_klappbuch_klammer": "Does the whole figure fit? Then it’s time for the peg.",
+  "handgriff_klappbuch_zwei": "Two of the parts belong together. The third doesn’t yet.",
+  "handgriff_klappbuch_keins": "Nothing here goes together yet. It’s funny, though."
 }
