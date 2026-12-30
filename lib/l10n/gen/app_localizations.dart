@@ -37023,6 +37023,144 @@ abstract class L {
   /// **'Er klemmt. Die Punkte auf dem Griff sind andere.'**
   String get handgriff_schluesselbund_punkte;
 
+  /// Auftrag: aus Haushaltsdingen ein Radio bauen
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Radio braucht vier Dinge. Ihr habt vier andere.'**
+  String get handgriff_radiobau_auftrag;
+
+  /// Beschriftung eines Platzes auf dem Brett, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'Antenne'**
+  String get handgriff_radiobau_antenne;
+
+  /// Was die Antenne tut, steht unter ihrem Namen, klein und kurz
+  ///
+  /// In de, this message translates to:
+  /// **'fängt alles auf'**
+  String get handgriff_radiobau_antenne_tut;
+
+  /// Beschriftung eines Platzes auf dem Brett, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'Detektor'**
+  String get handgriff_radiobau_detektor;
+
+  /// Was der Detektor tut, steht unter seinem Namen, klein und kurz
+  ///
+  /// In de, this message translates to:
+  /// **'sucht das Richtige aus'**
+  String get handgriff_radiobau_detektor_tut;
+
+  /// Beschriftung eines Platzes auf dem Brett, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'Strom'**
+  String get handgriff_radiobau_strom;
+
+  /// Was die Batterie tut, steht unter ihrem Namen, klein und kurz
+  ///
+  /// In de, this message translates to:
+  /// **'hält alles wach'**
+  String get handgriff_radiobau_strom_tut;
+
+  /// Beschriftung eines Platzes auf dem Brett, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'Lautsprecher'**
+  String get handgriff_radiobau_lautsprecher;
+
+  /// Was der Lautsprecher tut, steht unter seinem Namen, klein und kurz
+  ///
+  /// In de, this message translates to:
+  /// **'sagt es weiter'**
+  String get handgriff_radiobau_lautsprecher_tut;
+
+  /// Erste Hilfe: Dinge auf die Plätze des Bretts ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh jedes Ding dorthin, wo es etwas taugt.'**
+  String get handgriff_radiobau_hilfe;
+
+  /// Ein Teil auf den falschen Platz gelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Es liegt gut da. Es tut dort nur nichts.'**
+  String get handgriff_radiobau_woanders;
+
+  /// Ein Ding, das man gar nicht braucht, auf das Brett gelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Sehr nützlich. Nur leider nicht für ein Radio.'**
+  String get handgriff_radiobau_unnuetz;
+
+  /// Alle Teile sitzen, jetzt Drähte von Schraube zu Schraube ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Nun die Drähte, nach Plan. Sie dürfen einander nie berühren.'**
+  String get handgriff_radiobau_draehte;
+
+  /// Zwei blanke Drähte haben sich berührt, es hat gefunkt
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Kurzschluss. Er war sehr hübsch und sehr kurz.'**
+  String get handgriff_radiobau_kurz;
+
+  /// Zwei Teile verbunden, die laut Plan nicht verbunden sind
+  ///
+  /// In de, this message translates to:
+  /// **'Die beiden haben laut Plan nichts miteinander zu tun.'**
+  String get handgriff_radiobau_quer;
+
+  /// Die Batterie falsch herum angeschlossen
+  ///
+  /// In de, this message translates to:
+  /// **'Plus und Minus sind vertauscht. Schau auf den Plan.'**
+  String get handgriff_radiobau_verpolt;
+
+  /// An der Schraube ist schon ein Draht
+  ///
+  /// In de, this message translates to:
+  /// **'Da sitzt schon ein Draht. Tippe auf ihn, dann geht er ab.'**
+  String get handgriff_radiobau_belegt;
+
+  /// Zwei Teile sollen ein zweites Mal verbunden werden
+  ///
+  /// In de, this message translates to:
+  /// **'Die beiden sind schon verbunden.'**
+  String get handgriff_radiobau_schon;
+
+  /// Für einen weiteren Draht ist kein Weg frei
+  ///
+  /// In de, this message translates to:
+  /// **'Da kommt keiner mehr durch. Nimm erst einen Draht weg.'**
+  String get handgriff_radiobau_zu;
+
+  /// Der letzte Draht sitzt, das Radio rauscht
+  ///
+  /// In de, this message translates to:
+  /// **'Es rauscht. Das ist bei Radios ein sehr gutes Zeichen.'**
+  String get handgriff_radiobau_rauscht;
+
+  /// Dritter Schritt: auf dem Kristall die empfindliche Stelle suchen
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Nadel über den Kristall, bis jemand spricht.'**
+  String get handgriff_radiobau_nadel;
+
+  /// Die Nadel steht an der richtigen Stelle
+  ///
+  /// In de, this message translates to:
+  /// **'Da! Jetzt ganz ruhig halten.'**
+  String get handgriff_radiobau_halt;
+
+  /// Die Nadel ist weggerutscht, weil sich jemand gefreut hat
+  ///
+  /// In de, this message translates to:
+  /// **'Vor Freude gewackelt. Such die Stelle noch einmal.'**
+  String get handgriff_radiobau_rutscht;
+
   /// Auftrag am Mischpult mit Kopfhörer
   ///
   /// In de, this message translates to:

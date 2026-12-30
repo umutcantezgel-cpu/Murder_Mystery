@@ -1071,6 +1071,24 @@ Regeln: `querschnitt_spiel.dart`, Bild: `bild/querschnitt.dart`, alle Zimmer: `b
 Zimmer: `bett`, `tuer`, `pult`, `fenster`, `kueche`, `speisekammer`, `karten`, `haeuschen`, `gepaeck`, `uebergang`, `schreibabteil`, `etagenbett`, `abteil`, `sofa`, `zeichenzelt`, `teezelt`, `generatorzelt`, `funkzelt`, `salonzelt`, `amtszelt`, `vorratszelt`, `pressezelt`, `bogentuer`, `eiskuebel`, `buffet`, `kaminbank`, `regie`, `kamera`, `maske`, `kieskiste`, `punkt`, `keksdose`, `klavier`, `praxis`, `radiozimmer`, `heizkeller`, `strickstuhl`, `suppentopf`, `haengematte`, `kasse`, `schreibtisch`. Ein neues ist eine Zeile in `raumbilder` mit einem Maler für hinten und einem für vorn. Zwei Zimmer hintereinander in der Liste
 (das erste und zweite, das dritte und vierte) liegen immer nebeneinander.
 
+## `radiobau`: aus vier Sachen wird ein Radio
+
+Auf der Decke liegt ein Brett mit vier Plätzen (Antenne, Detektor, Strom, Lautsprecher), daneben liegen vier bis acht Dinge, die kein Radio sind. Drei Schritte:
+Erst zieht man jedes Ding dorthin, wo es etwas taugt. Dann verbindet man die Schrauben mit blankem Draht, so wie es auf dem Plan steht. Der Draht folgt dem Finger um die Teile herum,
+zwei Drähte dürfen sich nie berühren, und an der Batterie zählen Plus und Minus. Wer lieber tippt, tippt zwei Schrauben an, und der Draht sucht sich seinen Weg. Ein Tipp auf einen Draht nimmt ihn ab.
+Zuletzt schiebt man die Nadel über den Kristall, bis das Rauschen zur Stimme wird, und hält sie dort ruhig. Die Linie über dem Kristall zeigt dasselbe wie der Ton: kraus ist Rauschen, golden ist richtig.
+Regeln und Wegsuche: `radiobau_spiel.dart`, Bilder: `bild/radiobau.dart`, die Sachen: `bild/fundstuecke_basteln.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `teile` | vier bis acht: `was` (ein Fundstück), `platz` (`antenne`, `detektor`, `strom`, `lautsprecher`; ohne taugt es zu nichts), `name`, `text` (wenn es sitzt), `falsch` (wenn es falsch liegt), `wer` (wer beides sagt) |
+| `plaetze` | die vier Plätze: oben links, oben rechts, unten links, unten rechts, mit Komma ohne Leerzeichen. Liegen Nachbarn auf dem Plan über Kreuz, muss ein Draht außen herum. Lösbar ist jede Anordnung |
+| `plus` | an welcher Seite der Batterie das Plus ist, `links` oder `rechts` |
+| `flecken` | bis zu fünf Stellen auf dem Kristall, genau eine mit `richtig`: `klang` (eine Schleife `quelle_…`), `hoehe`, `text`, `wer` |
+| `saat` | wo die Stellen liegen |
+| `zittern`, `wackelt` | wie oft die Nadel vor Freude wegrutscht, und wer dabei was sagt (`text`, `wer`) |
+| `anfang`, `strom`, `stromwer` | was zuerst dasteht, und was jemand sagt, wenn der letzte Draht sitzt |
+
 ## `kopfhoerer`: wo hängt das Mikrofon?
 
 Ein Mischpult mit bis zu sechs Reglern, deren Schilder abgefallen sind, und bis zu acht lebendige Bilder von Orten. Man zieht den Stecker des Kopfhörers in eine Buchse (oder

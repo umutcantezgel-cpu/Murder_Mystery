@@ -1492,30 +1492,103 @@
   },
   {
    "id": "r_radio",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Was wird woraus?",
-   "text": [
-    "Ein Radio braucht vier Dinge. Ihr habt vier andere. Ordne sie zu."
-   ],
+   "text": [],
    "hilfen": [
     "Was viele lange Drähte hat, fängt am besten auf.",
-    "Ein Trichter macht aus wenig Ton viel Ton."
+    "Ein Trichter macht aus wenig Ton viel Ton.",
+    "Zieh jeden Draht um die Teile herum. Zwei Drähte dürfen sich nie berühren."
    ],
    "geloest": [
     "Es knackt. Es pfeift. Dann sagt der Eierschneider sehr deutlich etwas auf Italienisch."
    ],
-   "links": [
-    "Die Antenne, die alles auffängt",
-    "Der Detektor, der das Richtige heraussucht",
-    "Der Strom, der alles wach hält",
-    "Der Lautsprecher, der es weitersagt"
-   ],
-   "rechts": [
-    "die Drähte vom Eierschneider",
-    "der Kristall aus Lukas' Manteltasche",
-    "die Batterie der Klingelanlage",
-    "der Trichter vom Lampenöl"
-   ]
+   "szene": {
+    "titel": "Was wird woraus?",
+    "auftrag": "Ein Radio braucht vier Dinge. Hier liegen sechs andere.",
+    "handgriff": "radiobau",
+    "plaetze": "antenne,lautsprecher,strom,detektor",
+    "plus": "rechts",
+    "saat": 5,
+    "zittern": 2,
+    "teile": [
+     {
+      "platz": "strom",
+      "was": "batterie",
+      "wer": "student",
+      "name": "Klingelbatterie",
+      "text": "Die Klingel war immer still, sagt Herr Huber. Dann vermisst sie ja niemand.",
+      "falsch": "Dort macht sie nur warme Füße."
+     },
+     {
+      "was": "socken",
+      "wer": "student",
+      "name": "Lukas' Socken",
+      "falsch": "Die gehören mir. Sie können leider gar nichts."
+     },
+     {
+      "platz": "antenne",
+      "was": "eierschneider",
+      "wer": "student",
+      "name": "Eierschneider",
+      "text": "Zehn Drähte, alle gestimmt! Ich glaube, er wollte nie Eier schneiden.",
+      "falsch": "Dort schneidet er nur die Luft in Scheiben."
+     },
+     {
+      "platz": "lautsprecher",
+      "was": "trichter",
+      "wer": "student",
+      "name": "Blechtrichter",
+      "text": "Er macht aus einem Flüstern eine Stimme. So einen könnte ich manchmal auch brauchen.",
+      "falsch": "Da läuft das Rauschen oben hinein und unten wieder heraus."
+     },
+     {
+      "platz": "detektor",
+      "was": "kristall",
+      "wer": "student",
+      "name": "Kristall aus der Manteltasche",
+      "text": "Andere haben Geld in der Manteltasche. Ich habe Bleiglanz.",
+      "falsch": "Vorsicht. Er ist klein, aber er ist alles, was ich habe."
+     },
+     {
+      "was": "loeffel",
+      "wer": "student",
+      "name": "Suppenlöffel",
+      "falsch": "Den habe ich nur dabei, falls es irgendwo Suppe gibt."
+     }
+    ],
+    "strom": "Es rauscht! Hören Sie das? Das ist der schönste Krach meines Lebens.",
+    "stromwer": "student",
+    "flecken": [
+     {
+      "richtig": true,
+      "klang": "quelle_grammophon",
+      "text": "„Buonasera, signore e signori! Qui Milano. E adesso, la musica!“"
+     },
+     {
+      "klang": "quelle_pfeifton",
+      "hoehe": 0.8,
+      "wer": "student",
+      "text": "Hier pfeift es. So begrüßen sich zwei Sender, die einander nicht leiden können."
+     },
+     {
+      "klang": "quelle_funk",
+      "wer": "student",
+      "text": "Hier knackt es. Entweder ist das ein Gewitter über Triest, oder jemand isst Zwieback."
+     }
+    ],
+    "wackelt": [
+     {
+      "wer": "student",
+      "text": "Da! Da war jemand! Entschuldigung. Das war mein Knie."
+     },
+     {
+      "wer": "student",
+      "text": "Italien! Ich war noch nie in Italien! Entschuldigung."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_funk",

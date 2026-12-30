@@ -107,6 +107,7 @@ FAECHER = {
     'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
     'mitschrift': (['Nebenan', 'Next door'], ['Halt den Stift gedrückt, solange es nebenan rumort. Dann such den Zettel, der genauso klingt.', 'Hold the pencil down while there’s a racket next door. Then find the note that sounds the same.'], 'bleistift', '3E5C5A'),
     'querschnitt': (['Stromausfall', 'Power cut'], ['Trag alle mit der Laterne durchs dunkle Haus und stell sie dorthin, wo sie waren.', 'Carry everyone through the dark house by lantern light and put them where they were.'], 'grubenlampe', '4A4632'),
+    'radiobau': (['Das wird ein Radio', 'This will be a radio'], ['Leg jedes Ding an seinen Platz, zieh die Drähte und such mit der Nadel, bis jemand spricht.', 'Put each thing in its place, run the wires and search with the needle until somebody speaks.'], 'eierschneider', '2F4468'),
     'kopfhoerer': (['Regler ohne Schild', 'Faders without labels'], ['Steck den Kopfhörer ein, hör hinein und finde heraus, wo das Mikrofon hängt.', 'Plug in the headphones, listen in and find out where the microphone is.'], 'mikrofon', '3A4A44'),
     'schluesselbund': (['Der schwere Bund', 'The heavy bunch'], ['Zu viele Schlüssel, zu wenige Schlösser. Vergleich den Bart mit den Ringen im Blech, steck ihn hinein und dreh.', 'Too many keys, too few locks. Compare the bit with the rings in the plate, push it in and turn.'], 'schluesselbund', '5E4A3A'),
     'hausstrom': (['Wo geht das Licht aus?', 'Where does the light go out?'], ['Ein Kasten voller Sicherungen und ein Vorgänger mit Humor. Rate, dreh heraus und sieh nach, wo es dunkel wird.', 'A box full of fuses and a predecessor with a sense of humour. Guess, unscrew and see where it goes dark.'], 'gluehbirne', '6A5230'),
@@ -1015,6 +1016,60 @@ AUFGABEN['mitschrift'] = dict(
     treffer=[['Genau so klang es am {T}.', 'It sounded just like that on {T}.'], ['Strich für Strich wie am {T}.', 'Line for line like {T}.']],
     ende=[['{A} klopft an die Wand. „Schreiben Sie da etwa mit?“', '{A} knocks on the wall. “Are you writing this down?”'], ['{A} macht das also jede Woche. Immer an derselben Stelle ist Pause.', 'So {A} does this every week. The break always comes in the same place.'], ['Nebenan ist es jetzt still. Viel zu still.', 'It is quiet next door now. Far too quiet.'], ['{A} hört auf. Dafür fängt oben jemand an.', '{A} stops. And somebody upstairs starts.']],
     tage=[['Montag', 'Monday'], ['Dienstag', 'Tuesday'], ['Mittwoch', 'Wednesday'], ['Donnerstag', 'Thursday'], ['Freitag', 'Friday'], ['Samstag', 'Saturday'], ['Sonntag', 'Sunday']],
+)
+
+AUFGABEN['radiobau'] = dict(
+    titel=[['Radio aus der Küche', 'A radio from the kitchen'], ['Basteln bei Regen', 'A rainy-day project'], ['Aus vier mach eins', 'Four into one'], ['Es rauscht im Schuppen', 'A hiss in the shed'], ['Bitte nicht wegwerfen', 'Please don’t throw away']],
+    auftrag=['Bau ein Radio aus dem, was da ist.', 'Build a radio out of what’s there.'],
+    hilfen=[['Was viel dünnes Metall hat, fängt am besten auf.', 'Whatever has a lot of thin metal is best at catching.'], ['Zieh jeden Draht um die Teile herum. Zwei Drähte dürfen sich nie berühren.', 'Lead every wire around the parts. No two wires may ever touch.'], ['Wird die Linie weich und golden, bist du richtig.', 'If the line turns soft and golden, you’re in the right place.']],
+    # Bild, Name, was dasteht, wenn es sitzt.
+    antenne=[
+        ['eierschneider', ['Eierschneider', 'Egg slicer'], ['Zehn Drähte, und endlich fragt ihn jemand nach Musik.', 'Ten wires, and at last somebody’s asking it for music.']],
+        ['drahtbuegel', ['Drahtbügel', 'Wire hanger'], ['Er hing sein Leben lang herum. Jetzt fängt er etwas auf.', 'It’s been hanging around all its life. Now it’s catching something.']],
+        ['kuchengitter', ['Kuchengitter', 'Cake rack'], ['Es hält jetzt still und horcht. Zwei Krümel horchen mit.', 'It’s keeping still and listening. So are two crumbs.']],
+        ['schirmgestell', ['Schirmgestell', 'Umbrella frame'], ['Regen hält es nicht mehr ab. Wellen fängt es sehr gut.', 'It won’t stop rain any more. It’s very good at catching waves.']],
+    ],
+    detektor=[
+        ['kristall', ['Bleiglanz', 'Galena'], ['Der Stein sieht zufrieden aus, soweit man das bei Steinen sagen kann.', 'The stone looks pleased, as far as you can tell with stones.']],
+        ['katzengold', ['Katzengold', 'Fool’s gold'], ['Kein Gold, aber sehr gute Ohren.', 'No gold, but very good ears.']],
+        ['kohle', ['Ein Stück Koks', 'A lump of coke'], ['Es kommt aus dem Keller und weiß mehr, als man denkt.', 'It comes from the cellar and knows more than you’d think.']],
+    ],
+    strom=[
+        ['batterie', ['Flache Batterie', 'Flat battery'], ['Flach ist sie nur außen. Innen ist noch etwas los.', 'Only its shape is flat. There’s still something going on inside.']],
+        ['zitronenbatterie', ['Zitrone mit Nagel', 'Lemon with a nail'], ['Es kribbelt. Sie macht wirklich Strom und ist trotzdem sauer.', 'It tingles. It really does make electricity, and it’s still sour.']],
+        ['gurke', ['Saure Gurke', 'Pickled gherkin'], ['Salz, Essig und guter Wille. Es reicht.', 'Salt, vinegar and good intentions. It’ll do.']],
+    ],
+    lautsprecher=[
+        ['trichter', ['Trichter', 'Funnel'], ['Oben wenig hinein, unten viel heraus. Nur bei Tönen geht das.', 'A little goes in and a lot comes out. That only works with sound.']],
+        ['giesskanne', ['Gießkanne', 'Watering can'], ['Aus der Tülle kommt gleich etwas anderes als Wasser.', 'Something other than water is about to come out of that spout.']],
+        ['blumentopf', ['Blumentopf', 'Flowerpot'], ['Er klingt nach Terrasse, aber er klingt.', 'It sounds like a terrace, but it does sound.']],
+        ['blechdose', ['Leere Dose', 'Empty tin'], ['Vorher Bohnen, jetzt Nachrichten.', 'Beans before, news now.']],
+    ],
+    # Bild, Name, was dasteht, wenn man es doch versucht.
+    unnuetz=[
+        ['socken', ['Wollsocken', 'Woolly socks'], ['Sehr warm. Von Wellen verstehen sie nichts.', 'Very warm. They know nothing about waves.']],
+        ['loeffel', ['Suppenlöffel', 'Soup spoon'], ['Er fängt nur Suppe auf.', 'It only catches soup.']],
+        ['kamm', ['Kamm', 'Comb'], ['Mit Papier davor wäre er ein Instrument. Ein Radio wird er nie.', 'With a bit of paper it would be an instrument. It’ll never be a radio.']],
+        ['feder', ['Eine Feder', 'A feather'], ['Sie ist zu leicht für Nachrichten.', 'It’s too light for the news.']],
+        ['radiergummi', ['Radiergummi', 'Rubber'], ['Er würde das Programm nur ausradieren.', 'It would only rub out the programme.']],
+        ['stulle', ['Butterbrot', 'Sandwich'], ['Das ist die Pause. Die kommt nach dem Radio.', 'That’s the break. It comes after the radio.']],
+        ['handschuh', ['Ein Handschuh', 'One glove'], ['Er sucht selbst noch jemanden, der zu ihm passt.', 'It’s still looking for its own other half.']],
+        ['wollmaus', ['Eine Wollmaus', 'A dust bunny'], ['Sie war zuerst hier. Mehr kann sie nicht vorweisen.', 'It was here first. That’s all it can say for itself.']],
+    ],
+    richtig=[
+        ['quelle_grammophon', ['Musik! Leise, kratzig und genau hier.', 'Music! Quiet, scratchy and right here.']],
+        ['quelle_geige', ['Eine Geige! Jemand spielt, und du bist dabei.', 'A violin! Somebody’s playing, and you’re there.']],
+        ['quelle_jukebox', ['Tanzmusik! Der ganze Schuppen wippt mit.', 'Dance music! The whole shed is tapping along.']],
+    ],
+    # Klang, Tonhöhe, was man an der falschen Stelle hört.
+    falsch=[
+        ['quelle_pfeifton', 0.8, ['Hier pfeift es. Zwei Sender können einander nicht leiden.', 'There’s a whistle here. Two stations can’t stand each other.']],
+        ['quelle_funk', 1, ['Hier morst jemand. Es klingt nach Wetter.', 'Somebody’s tapping out Morse. It sounds like the weather.']],
+        ['quelle_uhren', 1, ['Hier tickt es. Das ist die Zeitansage, sie macht Pause.', 'It’s ticking here. That’s the speaking clock, having a rest.']],
+        ['quelle_gulasch', 1, ['Hier blubbert es. Eine Kochsendung, und niemand rührt um.', 'It’s bubbling here. A cookery programme, and nobody’s stirring.']],
+        ['quelle_bienen', 1, ['Hier summt es. Das ist entweder ein Imker oder ein Trafo.', 'It’s humming here. That’s either a beekeeper or a transformer.']],
+    ],
+    ende=[['Du stellst das Radio ins Regal. Der Rest der Küche ist jetzt neidisch.', 'You put the radio on the shelf. The rest of the kitchen is jealous now.'], ['Am Abend sitzen drei Nachbarn davor. Einer hat Kekse dabei.', 'By evening three neighbours are sitting in front of it. One of them has brought biscuits.'], ['Es läuft, solange niemand niest.', 'It works as long as nobody sneezes.']],
 )
 
 AUFGABEN['kopfhoerer'] = dict(

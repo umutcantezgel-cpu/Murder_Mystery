@@ -1308,6 +1308,32 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const radiobauSzene = <String, Object?>{
+  'handgriff': 'radiobau',
+  'id': 'radiobau',
+  'titel': 'Was wird woraus?',
+  'teile': [
+    {'was': 'batterie', 'platz': 'strom', 'name': 'Klingelbatterie', 'text': 'Die vermisst niemand.', 'wer': 'student'},
+    {'was': 'socken', 'name': 'Socken', 'falsch': 'Die können leider gar nichts.', 'wer': 'student'},
+    {'was': 'eierschneider', 'platz': 'antenne', 'name': 'Eierschneider', 'falsch': 'Dort schneidet er nur die Luft in Scheiben.', 'wer': 'student'},
+    {'was': 'trichter', 'platz': 'lautsprecher', 'name': 'Blechtrichter'},
+    {'was': 'kristall', 'platz': 'detektor', 'name': 'Kristall aus der Manteltasche'},
+    {'was': 'loeffel', 'name': 'Suppenlöffel'},
+  ],
+  'plaetze': 'antenne,lautsprecher,strom,detektor',
+  'plus': 'rechts',
+  'saat': 5,
+  'zittern': 2,
+  'flecken': [
+    {'richtig': true, 'klang': 'quelle_grammophon', 'text': 'Buonasera!'},
+    {'klang': 'quelle_pfeifton', 'hoehe': 0.8, 'text': 'Hier pfeift es.'},
+    {'klang': 'quelle_funk', 'text': 'Hier knackt es.'},
+  ],
+  'wackelt': [
+    {'text': 'Da war jemand!', 'wer': 'student'},
+  ],
+};
+
 const kopfhoererSzene = <String, Object?>{
   'handgriff': 'kopfhoerer',
   'id': 'kopfhoerer',

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:ui' show Rect;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/augen_spiel.dart';
@@ -35,6 +36,7 @@ import 'package:mordakte/handgriffe/querschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/zeichensprache_spiel.dart';
 import 'package:mordakte/handgriffe/hausstrom_spiel.dart';
 import 'package:mordakte/handgriffe/kopfhoerer_spiel.dart';
+import 'package:mordakte/handgriffe/radiobau_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
 import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
 import 'package:mordakte/handgriffe/zwilling_spiel.dart';
@@ -354,6 +356,26 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('radiobau')) {
+      final s = RadiobauSpiel(szene)..brett = Radiobrett(const Rect.fromLTWH(1, 22, 54, 45), RadiobauSpiel(szene).folge), grund = '$stufe $saat';
+      expect(s.teile, hasLength(4 + stufe - 1), reason: grund);
+      expect({for (final t in s.teile) ?t.platz}, Radioplatz.values.toSet(), reason: grund);
+      expect({for (final t in s.teile) t.was}, hasLength(s.teile.length), reason: grund);
+      expect(s.teile.every((t) => fundstuecke.containsKey(t.was) && t.name.isNotEmpty && (t.platz == null ? t.falsch : t.text).isNotEmpty), isTrue, reason: grund);
+      expect((s.flecken.length, s.zittern), (const [2, 2, 3, 4, 5][stufe - 1], const [0, 1, 1, 2, 3][stufe - 1]), reason: grund);
+      expect(s.flecken.where((f) => f.richtig), hasLength(1), reason: grund);
+      // Keine zwei Stellen liegen so nah beieinander, dass man beide zugleich hört.
+      for (final a in s.flecken) {
+        for (final b in s.flecken) {
+          if (a != b) expect((a.ort - b.ort).distance, greaterThan(5), reason: '$grund ${a.nr} ${b.nr}');
+        }
+      }
+      for (var i = 0; i < 4000 && !s.fertig; i++) {
+        if (i % 60 == 0) s.tipp((_, {teil, fleck}) {});
+        s.schritt(0.05, (_, {teil, fleck}) {});
+      }
+      expect((s.fertig, s.irrtum), (true, 0), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('kopfhoerer')) {
       final s = KopfhoererSpiel(szene), grund = '$stufe $saat', leer = const [0, 0, 0, 1, 2][stufe - 1];
