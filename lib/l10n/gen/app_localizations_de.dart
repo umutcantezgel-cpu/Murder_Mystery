@@ -26155,4 +26155,22 @@ class LDe extends L {
 
   @override
   String get ankunft_g23_aussteigen => 'Aussteigen';
+
+  @override
+  String get ankunft_g24_suchen => 'Weitersuchen';
+
+  @override
+  String get ankunft_g24_umdrehen => 'Karte umdrehen';
+
+  @override
+  String get ankunft_g24_abzaehlen => 'Abzählen';
+
+  @override
+  String get ankunft_g24_finden => 'Nachzählen';
+
+  @override
+  String get ankunft_g24_los => 'Losgehen';
+
+  @override
+  String get ankunft_g24_gruss => 'Grüße aus der Brückenstraße';
 }

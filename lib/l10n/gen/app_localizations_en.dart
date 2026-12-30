@@ -26080,4 +26080,22 @@ class LEn extends L {
 
   @override
   String get ankunft_g23_aussteigen => 'Get off';
+
+  @override
+  String get ankunft_g24_suchen => 'Keep searching';
+
+  @override
+  String get ankunft_g24_umdrehen => 'Turn the card over';
+
+  @override
+  String get ankunft_g24_abzaehlen => 'Count them';
+
+  @override
+  String get ankunft_g24_finden => 'Count again';
+
+  @override
+  String get ankunft_g24_los => 'Set off';
+
+  @override
+  String get ankunft_g24_gruss => 'Greetings from Brückenstraße';
 }

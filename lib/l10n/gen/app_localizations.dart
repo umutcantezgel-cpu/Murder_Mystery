@@ -41965,6 +41965,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Aussteigen'**
   String get ankunft_g23_aussteigen;
+
+  /// No description provided for @ankunft_g24_suchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitersuchen'**
+  String get ankunft_g24_suchen;
+
+  /// No description provided for @ankunft_g24_umdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte umdrehen'**
+  String get ankunft_g24_umdrehen;
+
+  /// No description provided for @ankunft_g24_abzaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Abzählen'**
+  String get ankunft_g24_abzaehlen;
+
+  /// No description provided for @ankunft_g24_finden.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachzählen'**
+  String get ankunft_g24_finden;
+
+  /// No description provided for @ankunft_g24_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Losgehen'**
+  String get ankunft_g24_los;
+
+  /// No description provided for @ankunft_g24_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'Grüße aus der Brückenstraße'**
+  String get ankunft_g24_gruss;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

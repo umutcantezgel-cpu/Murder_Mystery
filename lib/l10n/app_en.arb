@@ -8834,5 +8834,11 @@
   "ankunft_g23_dose": "Take a quick peek",
   "ankunft_g23_auspacken": "Keep unpacking",
   "ankunft_g23_november": "Wait for November",
-  "ankunft_g23_aussteigen": "Get off"
+  "ankunft_g23_aussteigen": "Get off",
+  "ankunft_g24_suchen": "Keep searching",
+  "ankunft_g24_umdrehen": "Turn the card over",
+  "ankunft_g24_abzaehlen": "Count them",
+  "ankunft_g24_finden": "Count again",
+  "ankunft_g24_los": "Set off",
+  "ankunft_g24_gruss": "Greetings from Brückenstraße"
 }

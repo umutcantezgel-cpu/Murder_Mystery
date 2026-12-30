@@ -132,7 +132,7 @@ abstract final class Bahn {
     ..restore();
 
   /// Was am Fenster vorbeizieht: ferne Hügel, Wiesen, Bäume, Kühe oder Heuballen. [schnell] in Einheiten je Sekunde.
-  static void land(Canvas c, Rect r, double weg, {List<Color> himmel = Jahr.tag, Color gras = const Color(0xFF86AE58), Color laub = const Color(0xFF5F8C46), bool heu = false, bool berge = false, Color? blueten}) {
+  static void land(Canvas c, Rect r, double weg, {List<Color> himmel = Jahr.tag, Color gras = const Color(0xFF86AE58), Color laub = const Color(0xFF5F8C46), bool heu = false, bool kuehe = true, bool berge = false, Color? blueten}) {
     verlauf(c, r, himmel);
     for (var i = (weg * 0.03 / 40 - 1).floor(); i * 40 - weg * 0.03 < r.right + 20; i++) {
       final x = i * 40 - weg * 0.03 + 20 * wuerfel(i);
@@ -164,7 +164,7 @@ abstract final class Bahn {
           c
             ..drawCircle(Offset(x, y - 1.7), 1.9, Paint()..color = const Color(0xFFD9B45A))
             ..drawCircle(Offset(x, y - 1.7), 1.1, strich(const Color(0xFFB08A38), 0.3));
-        } else {
+        } else if (kuehe) {
           _kuh(c, Offset(x, y));
         }
       }

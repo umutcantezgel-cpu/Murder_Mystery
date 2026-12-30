@@ -16619,5 +16619,11 @@
   "ankunft_g23_dose": "Kurz hineinsehen",
   "ankunft_g23_auspacken": "Weiter auspacken",
   "ankunft_g23_november": "Bis November warten",
-  "ankunft_g23_aussteigen": "Aussteigen"
+  "ankunft_g23_aussteigen": "Aussteigen",
+  "ankunft_g24_suchen": "Weitersuchen",
+  "ankunft_g24_umdrehen": "Karte umdrehen",
+  "ankunft_g24_abzaehlen": "Abzählen",
+  "ankunft_g24_finden": "Nachzählen",
+  "ankunft_g24_los": "Losgehen",
+  "ankunft_g24_gruss": "Grüße aus der Brückenstraße"
 }
