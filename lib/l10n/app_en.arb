@@ -8373,5 +8373,13 @@
   "abzeichen_wartesaal": "Twelve Evenings in the Waiting Room",
   "abzeichen_wartesaal_text": "Win each of the twelve winter evenings in “Flight Risk”.",
   "abzeichen_federn": "In Borrowed Feathers",
-  "abzeichen_federn_text": "Win “Flight Risk” five times as the magpie and five times with the railway police."
+  "abzeichen_federn_text": "Win “Flight Risk” five times as the magpie and five times with the railway police.",
+  "handgriff_mitschrift_auftrag": "Write down what you hear.",
+  "handgriff_mitschrift_hilfe": "Hold the pencil down while you can hear something. Lift it when it goes quiet.",
+  "handgriff_mitschrift_heb": "Quiet. Lift the pencil.",
+  "handgriff_mitschrift_zuviel": "Your line has no gaps, but it did go quiet. Once more.",
+  "handgriff_mitschrift_luecke": "Something is missing. Hold the pencil down while you can hear it.",
+  "handgriff_mitschrift_deiner": "Yours",
+  "handgriff_mitschrift_frage": "Which note sounds just like yours?",
+  "handgriff_mitschrift_falsch": "That one sounds different."
 }

@@ -24511,4 +24511,32 @@ class LDe extends L {
   @override
   String get abzeichen_federn_text =>
       'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.';
+
+  @override
+  String get handgriff_mitschrift_auftrag => 'Schreib mit, was du hörst.';
+
+  @override
+  String get handgriff_mitschrift_hilfe =>
+      'Halt den Stift gedrückt, solange du etwas hörst. Ist es still, heb ihn an.';
+
+  @override
+  String get handgriff_mitschrift_heb => 'Still. Heb den Stift.';
+
+  @override
+  String get handgriff_mitschrift_zuviel =>
+      'Dein Strich hat keine Pausen, dabei war es zwischendurch still. Noch einmal.';
+
+  @override
+  String get handgriff_mitschrift_luecke =>
+      'Da fehlt etwas. Halt den Stift gedrückt, solange du etwas hörst.';
+
+  @override
+  String get handgriff_mitschrift_deiner => 'Deiner';
+
+  @override
+  String get handgriff_mitschrift_frage =>
+      'Welcher Zettel klingt genauso wie deiner?';
+
+  @override
+  String get handgriff_mitschrift_falsch => 'Der klingt anders.';
 }

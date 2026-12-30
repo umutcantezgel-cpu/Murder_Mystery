@@ -24440,4 +24440,31 @@ class LEn extends L {
   @override
   String get abzeichen_federn_text =>
       'Win “Flight Risk” five times as the magpie and five times with the railway police.';
+
+  @override
+  String get handgriff_mitschrift_auftrag => 'Write down what you hear.';
+
+  @override
+  String get handgriff_mitschrift_hilfe =>
+      'Hold the pencil down while you can hear something. Lift it when it goes quiet.';
+
+  @override
+  String get handgriff_mitschrift_heb => 'Quiet. Lift the pencil.';
+
+  @override
+  String get handgriff_mitschrift_zuviel =>
+      'Your line has no gaps, but it did go quiet. Once more.';
+
+  @override
+  String get handgriff_mitschrift_luecke =>
+      'Something is missing. Hold the pencil down while you can hear it.';
+
+  @override
+  String get handgriff_mitschrift_deiner => 'Yours';
+
+  @override
+  String get handgriff_mitschrift_frage => 'Which note sounds just like yours?';
+
+  @override
+  String get handgriff_mitschrift_falsch => 'That one sounds different.';
 }

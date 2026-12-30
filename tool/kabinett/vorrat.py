@@ -105,6 +105,7 @@ FAECHER = {
     'kastanien': (['Kastanienleute', 'Chestnut people'], ['Stups sie an, leuchte ihnen ins Gesicht, läute an der Tür. Von wem ist hier die Rede?', 'Nudge them, shine a light in their faces, ring the bell. Who is it all about?'], 'glocke', '6B4A2E'),
     'tuchprobe': (['Mit geschlossenen Augen', 'With eyes closed'], ['Zieh Tücher ganz langsam über eine Hand. Welches war es, damals im Dunkeln?', 'Draw cloths very slowly across a hand. Which one was it, back there in the dark?'], 'koffer', '3F6B66'),
     'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
+    'mitschrift': (['Nebenan', 'Next door'], ['Halt den Stift gedrückt, solange es nebenan rumort. Dann such den Zettel, der genauso klingt.', 'Hold the pencil down while there’s a racket next door. Then find the note that sounds the same.'], 'bleistift', '3E5C5A'),
     'zwilling': (['Zum Verwechseln', 'Spitting image'], ['Oben das Bild, unten dein Nachbau. Misch und schieb, bis du keine Naht mehr siehst.', 'The picture on top, your copy below. Mix and slide until you can’t see a seam.'], 'handy', '4E6E8A'),
     'wochenplan': (['Der Tag dazwischen', 'The day between'], ['Was unten liegt, war zuerst da. Leg alles auf seinen Tag und reib die ausradierten Sterne frei.', 'What lies at the bottom came first. Put everything on its day and rub the erased stars free.'], 'plan', '6A7A5A'),
     'schreibprobe': (['Klapperkiste', 'Rattletrap'], ['Jede alte Schreibmaschine hat ihre Macken. Tipp es ab und leg es übereinander.', 'Every old typewriter has its quirks. Copy the note and lay one over the other.'], 'schreibmaschine', '7A5560'),
@@ -987,6 +988,25 @@ AUFGABEN['laufweg'] = dict(
     start=[['{A} lag wach, hat alles gehört und sofort angerufen. Tipp auf den Hörer.', '{A} was lying awake, heard everything and rang at once. Tap the receiver.'], ['{A} wohnt darunter. Nachts um drei ging oben jemand spazieren. Tipp auf den Hörer.', '{A} lives downstairs. At three in the morning somebody went for a walk up here. Tap the receiver.'], ['„Ich lausche nicht“, sagt {A} am Telefon. „Ich höre nur gut.“ Tipp auf den Hörer.', '“I don’t eavesdrop,” says {A} on the telephone. “I just hear well.” Tap the receiver.'], ['{A} hat mitgezählt und will jetzt recht behalten. Tipp auf den Hörer.', '{A} kept count and now wants to be right. Tap the receiver.']],
     ende=[['Es war {B}. {B} wollte nur nachsehen, ob der Pudding schon schläft.', 'It was {B}, who only wanted to see whether the pudding was asleep yet.'], ['{B} gibt alles zu. Es ging um das letzte Stück Kuchen.', '{B} admits everything. It was about the last piece of cake.'], ['{A} ist zufrieden und legt auf. Zwei Minuten später klingelt es wieder.', '{A} is satisfied and hangs up. Two minutes later the telephone rings again.'], ['Das war {B}, in geborgten Schuhen. Die eigenen quietschen.', 'That was {B}, in borrowed shoes. The other pair squeaks.'], ['{B} suchte nur die eigene Brille. Sie saß die ganze Zeit auf der Nase.', '{B} was only looking for a pair of glasses. They were on that very nose the whole time.']],
     tueren=[['Küche', 'Kitchen'], ['Garten', 'Garden'], ['Keller', 'Cellar'], ['Salon', 'Parlour'], ['Treppe', 'Stairs'], ['Bad', 'Bathroom'], ['Balkon', 'Balcony'], ['Flur', 'Hall'], ['Kammer', 'Pantry'], ['Werkstatt', 'Workshop']],
+)
+
+AUFGABEN['mitschrift'] = dict(
+    titel=[['Nebenan', 'Next door'], ['Die Wand hat Ohren', 'The wall has ears'], ['Mitgeschrieben', 'On the record'], ['Schon wieder dieser Lärm', 'That noise again']],
+    hilfen=[['Halt gedrückt, solange es laut ist, und lass los, sobald es still wird.', 'Hold while it is loud and let go as soon as it goes quiet.'], ['Wackelt das Bild an der Wand, ist nebenan etwas los.', 'If the picture on the wall is shaking, something is going on next door.'], ['Vergleich zuerst, wo die Pausen sitzen, dann, wie lang sie sind.', 'First compare where the gaps are, then how long they are.']],
+    quellen=[
+        ['quelle_naehmaschine', ['{A} näht nebenan. Halt den Stift gedrückt, solange es rattert.', '{A} is sewing next door. Hold the pencil down while it rattles.']],
+        ['quelle_haartrockner', ['{A} föhnt nebenan den Hund. Halt den Stift gedrückt, solange es pustet.', '{A} is blow-drying the dog next door. Hold the pencil down while it blows.']],
+        ['quelle_tippen', ['{A} tippt nebenan. Halt den Stift gedrückt, solange es klappert.', '{A} is typing next door. Hold the pencil down while it clatters.']],
+        ['quelle_waschmaschine', ['{A} wäscht nebenan. Halt den Stift gedrückt, solange es rumpelt.', '{A} is doing the washing next door. Hold the pencil down while it rumbles.']],
+        ['quelle_fegen', ['{A} fegt nebenan. Halt den Stift gedrückt, solange es kratzt.', '{A} is sweeping next door. Hold the pencil down while it scratches.']],
+        ['quelle_summen', ['{A} summt nebenan. Halt den Stift gedrückt, solange du es hörst.', '{A} is humming next door. Hold the pencil down while you can hear it.']],
+        ['quelle_geige', ['{A} übt nebenan Geige. Halt den Stift gedrückt, solange es fiedelt.', '{A} is practising the violin next door. Hold the pencil down while it squeaks.']],
+    ],
+    motive=['schwein', 'kamelbild', 'flamingo', 'igelbild', 'schildkroete', 'holzgesicht', 'zinnsoldat', 'krone'],
+    dann=[['Hier liegen Zettel von anderen Tagen. Einer klingt genauso.', 'Here are notes from other days. One of them sounds just the same.'], ['Das hatten wir doch schon einmal. Such den Zettel.', 'We have had this before. Find the note.']],
+    treffer=[['Genau so klang es am {T}.', 'It sounded just like that on {T}.'], ['Strich für Strich wie am {T}.', 'Line for line like {T}.']],
+    ende=[['{A} klopft an die Wand. „Schreiben Sie da etwa mit?“', '{A} knocks on the wall. “Are you writing this down?”'], ['{A} macht das also jede Woche. Immer an derselben Stelle ist Pause.', 'So {A} does this every week. The break always comes in the same place.'], ['Nebenan ist es jetzt still. Viel zu still.', 'It is quiet next door now. Far too quiet.'], ['{A} hört auf. Dafür fängt oben jemand an.', '{A} stops. And somebody upstairs starts.']],
+    tage=[['Montag', 'Monday'], ['Dienstag', 'Tuesday'], ['Mittwoch', 'Wednesday'], ['Donnerstag', 'Thursday'], ['Freitag', 'Friday'], ['Samstag', 'Saturday'], ['Sonntag', 'Sunday']],
 )
 
 AUFGABEN['zwilling'] = dict(
