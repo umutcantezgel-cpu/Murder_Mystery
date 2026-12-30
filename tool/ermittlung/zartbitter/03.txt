@@ -1,0 +1,1201 @@
+// Zartbitter 1908, Kapitel 3: Rosalie und Florentin. Ein Fluss, den es nicht gibt, und ein Paris, in dem niemand war.
+@kapitel minuten=65 start=im_flur zeit=nacht tot=ferdinand ende=ereignis:e_politur braucht=za_rosalie_tuer,za_alibis,za_schlag,za_buch_weg,za_streifen,za_loeffel_weg,za_schon_weg,za_januar,za_zugedeckt nimmt=za_papier,za_urkunde,za_lappen,za_kittel,za_goldloeffel,za_wunsch,za_klopfen,za_fragt
+# Ein Fluss namens Quitte
+= A river called the Quince
+* Unter einem Igel aus Marzipan liegt ein halbes Blatt. Und jemand erzählt von Paris, als wäre es ein Wartesaal.
+= Half a sheet of paper is lying under a marzipan hedgehog. And somebody talks about Paris as if it were a waiting room.
+
+@vorspann
+Um halb eins ist in der Fabrik niemand mehr müde. Man hört es an den Tassen. Sie werden abgestellt und gleich wieder hochgehoben.
+= At half past twelve nobody in the factory is tired any more. You can hear it from the cups. They are put down and picked up again at once.
+Vor dem Tor stehen jetzt zwei Schutzleute im Schnee. Balduin unterhält sich mit ihnen durch das Schlüsselloch, damit ihnen nicht langweilig wird.
+= Two constables are now standing in the snow outside the gate. Balduin is chatting to them through the keyhole so that they don't get bored.
+In deiner Hand liegt ein Schlüssel, so klein wie ein Mandelsplitter. Er gehört zu einem Blechkasten. Auf dem Kasten sitzt ein Igel.
+= In your hand lies a key as small as a sliver of almond. It belongs to a tin box. On top of the box sits a hedgehog.
+Du hast schon an vielen Türen gestanden. Es ist die erste, vor der du dich bei einem Igel entschuldigst.
+= You have stood at many doors. This is the first one where you apologise to a hedgehog.
+
+@personen rosalie=am_maltisch florentin=22.5/25.5 valentin=10.5/10.5 finchen=an_der_langen_tafel eugenie=an_der_rechenmaschine philippa=im_salon kaspar=am_grossen_rad balduin=am_tor ferdinand=13.5/3.5
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_igel fertig=za_halb_rosalie
+# Geh in die Malstube. Unter dem Igel wartet etwas auf dich.
+= Go to the painting room. Something is waiting for you under the hedgehog.
+? Die Malstube liegt ganz unten rechts. Der Blechkasten steht an der Wand zum Musterzimmer.
+= The painting room is at the very bottom right. The tin box is by the wall to the sample room.
+? Heb erst den Igel herunter, dann schließ auf.
+= First lift the hedgehog down, then unlock the box.
+@ziel z_rueck wenn=za_halb_rosalie fertig=za_strich
+# Sieh dir auch die Rückseiten an.
+= Look at the backs as well.
+? Drei Dinge aus dem Kasten sind auf beiden Seiten beschrieben. Oder fast.
+= Three things from the box have writing on both sides. Or almost.
+? Tippe am Blechkasten auf „Umdrehen“.
+= Choose “Turn them over” at the tin box.
+@ziel z_rose wenn=za_strich fertig=za_rosenrecht
+# Wem gehört die Rose aus Brüssel?
+= Whose rose is the one from Brussels?
+? Frag Rosalie nach der Postkarte. Sie wird dir einen Pinsel in die Hand drücken.
+= Ask Rosalie about the postcard. She will press a brush into your hand.
+? Mal eine Rose, so wie sie es sagt. Achte auf das dritte Blatt.
+= Paint a rose the way she tells you. Watch the third petal.
+? Frag sie nach dem dritten Blatt. Dann halte die Postkarte noch einmal ins Licht.
+= Ask her about the third petal. Then hold the postcard up to the light again.
+@ziel z_spiel wenn=za_strich fertig=za_kette
+# War Rosalie wirklich zwanzig Minuten lang am Sprachrohr?
+= Was Rosalie really at the speaking tube for twenty minutes?
+? Florentin Wunderlich sitzt nebenan im Musterzimmer. Er hebt alles auf, sogar seine Niederlagen.
+= Florentin Wunderlich is next door in the sample room. He keeps everything, even his defeats.
+? Frag ihn nach den Spielzetteln und nach der Regel. Dann ordne sie auf dem Mustertisch.
+= Ask him for the game slips and for the rule. Then put them in order on the sample table.
+? Der letzte Buchstabe vom Fluss ist der erste vom nächsten Zettel.
+= The last letter of the river is the first letter of the next slip.
+@ziel z_glaubt wenn=za_kette fertig=f_selbst,f_fahrkarten
+# Alles hängt an Florentins Wort. Was ist sein Wort wert?
+= Everything depends on Florentin's word. What is his word worth?
+? Er redet mit jemandem, wenn er allein ist. Die Wand zur Malstube ist dünn.
+= He talks to somebody when he is on his own. The wall to the painting room is thin.
+? Beim Blechkasten lässt sich ein Glas an die Wand halten. Und sein Musterkoffer ist nicht abgeschlossen.
+= You can hold a glass to the wall beside the tin box. And his sample case isn't locked.
+@ziel z_florentin wenn=f_selbst,f_fahrkarten fertig=verhoer:v_florentin
+# Sprich mit Florentin über Paris.
+= Talk to Florentin about Paris.
+? Im Hof ist auch noch etwas zu sehen. Jemand ist im Kreis gelaufen.
+= There is something to see in the yard as well. Somebody has been walking in circles.
+? Sprich ihn an und wähle „Zur Rede stellen“. Eine Fahrkarte ohne Loch war nie in einem Zug.
+= Talk to him and choose “Confront”. A ticket without a punch hole has never been on a train.
+? Er sagt, er sei nur kurz an der Luft gewesen. Die Spur um den Schneemann ist sehr lang.
+= He says he was only out for a breath of air. The trail around the snowman is very long.
+@ziel z_weiss wenn=verhoer:v_florentin,za_rosenrecht fertig=griff:beiihm.rose
+# Rosalie hat eine letzte Rose gemalt. Bring sie ihm.
+= Rosalie has painted one last rose. Take it to him.
+? Sprich mit Rosalie. Sie traut sich nicht allein hinein.
+= Talk to Rosalie. She doesn't dare go in alone.
+? Er sitzt noch immer auf seinem Probierstuhl. Leg die Rose neben ihn.
+= He is still sitting in his tasting chair. Lay the rose beside him.
+@ziel z_gold wenn=griff:beiihm.rose fertig=raetsel:r_schrank
+# Eine Farbe im Boden gehört nicht hierher.
+= There is a colour in the floor that doesn't belong here.
+? Der Boden im Gießsaal ist ein Spiegel. Sieh hinein, da wo du gerade stehst.
+= The floor of the moulding hall is a mirror. Look into it, right where you are standing.
+? Der goldene Punkt kommt aus der Ecke mit den Kesseln. Dort steht ein Schrank.
+= The golden dot comes from the corner with the kettles. There is a cupboard there.
+? Mach den Schrank mit den Rührlöffeln auf. Er steht links von der Tür.
+= Open the cupboard with the stirring spoons. It is to the left of the door.
+@ziel z_bogen wenn=raetsel:r_schrank fertig=bericht
+# Schreib das zweite Pralinenpapier.
+= Write the second chocolate wrapper.
+? Oben auf dem Bild wartet das Papier.
+= The wrapper is waiting at the top of the screen.
+? Rosalie war in der Malstube, das beweisen die sieben Zettel. Und der Löffel riecht nach etwas aus einer Dose.
+= Rosalie was in the painting room, the seven slips prove it. And the spoon smells of something out of a tin.
+@ziel z_dose wenn=bericht fertig=stelle:dosen
+# Politur für Kupfer. Wer hat hier davon gleich zwölf Dosen?
+= Copper polish. Who has a whole twelve tins of it here?
+? Du hast sie schon gesehen, im Marmorsaal.
+= You have seen them before, in the marble hall.
+? Der Schrank mit den Putzmitteln steht rechts neben dem Marmortisch.
+= The cupboard with the cleaning things is to the right of the marble table.
+
+// ---------------------------------------------------------------- Der Igel
+
+@stelle kasten ort=blechkastenbord
+# Der Blechkasten mit dem Igel
+= The tin box with the hedgehog
+Er sitzt noch immer obendrauf. Seine Augen sind zwei Rosinen, und beide sehen dich an.
+= He is still sitting on top. His eyes are two raisins, and both of them are looking at you.
++griff igel
+# Dem Igel den Schlüssel zeigen
+= Show the hedgehog the key
+Du hältst ihm den Schlüssel hin. Er überlegt es sich. Dann hebst du ihn sehr vorsichtig herunter und setzt ihn so, dass er zusehen kann.
+= You hold out the key to him. He thinks it over. Then you lift him down very carefully and put him where he can watch.
++griff oeffnen wenn=griff:kasten.igel raetsel=r_kasten
+# Den Kasten aufschließen
+= Unlock the box
+Rosalie hat sich mit dem Hocker zur Wand gedreht. Sie malt weiter. Der Pinsel hat längst keine Farbe mehr.
+= Rosalie has turned her stool to face the wall. She goes on painting. There hasn't been any paint on the brush for a long time.
++griff umdrehen wenn=raetsel:r_kasten raetsel=r_wenden
+# Umdrehen
+= Turn them over
+Du legst alles zurück, wie es lag. Fast alles. Das halbe Blatt behältst du.
+= You put everything back the way it was. Almost everything. You keep the half sheet.
+@raetsel r_kasten art=handgriff gibt=f_kasten
+# Was der Igel bewacht
+= What the hedgehog is guarding
+Sieh nach, was unter den Pinseln liegt.
+= See what is lying under the brushes.
+? Schieb die Pinsel zur Seite.
+= Push the brushes aside.
+? Es sind drei Dinge: ganz viele kleine Rollen, eine Postkarte und ein halbes Blatt.
+= There are three things: a great many little rolls, a postcard and half a sheet of paper.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "a56b7c"
+$ rahmen: "kiste"
++fund rollen was=spruchrollen x=26 y=40 gross=1.4 gibt=f_sprueche
+# Zweihundert winzige Rollen
+= Two hundred tiny rolls
+Jede ist mit einem rosa Faden zugebunden. Auf der obersten steht: „Seien Sie tapfer. Das war die letzte.“ Den Satz kennst du. Er steckte heute Nachmittag in deiner neunten Praline.
+= Each one is tied with a pink thread. The top one says: “Be brave. That was the last one.” You know that sentence. It was inside your ninth chocolate this afternoon.
++fund karte was=postkarte x=62 y=30 gross=1.2 dreh=-8 gibt=f_postkarte
+# Eine Postkarte aus Brüssel
+= A postcard from Brussels
+Vorn ist eine Praline mit einer Rose. Jemand hat sie so oft angesehen, dass die Ecken rund geworden sind.
+= On the front is a chocolate with a rose on it. Somebody has looked at it so often that the corners have gone round.
++fund blatt was=halbblatt x=60 y=66 gross=1.3 dreh=6 gibt=za_halb_rosalie
+# Ein halbes Blatt
+= Half a sheet of paper
+Ganz unten, unter allem anderen. Es ist gefaltet und wieder glatt gestrichen worden, sehr oft.
+= Right at the bottom, under everything else. It has been folded and smoothed out again, very many times.
++ding was=pinsel x=58 y=58 gross=1.3 dreh=20 lose=ja ueber=blatt
++ding was=pinsel x=64 y=68 gross=1.3 dreh=-34 lose=ja ueber=blatt
++ding was=pinsel x=60 y=34 gross=1.2 dreh=70 lose=ja ueber=karte
++ding was=perle x=40 y=74 gross=0.8
+@fakt f_kasten ding amRand
+# Rosalies Blechkasten
+= Rosalie's tin box
+Kein einziger Pinsel darin war gut genug, um von einem Igel bewacht zu werden.
+= None of the brushes in it was good enough to need guarding by a hedgehog.
+@fakt f_sprueche ding
+# Zweihundert Sprüche
+= Two hundred sayings
+Die kleinen Zettel in den Pralinen schreibt Rosalie. Niemand weiß es. Die ganze Stadt liest sie.
+= It is Rosalie who writes the little slips inside the chocolates. Nobody knows. The whole town reads them.
+@fakt f_postkarte ding
+# Die Rose von Brüssel
+= The rose of Brussels
+Auf der Karte ist eine Praline mit einer Rose. Sie hat den ersten Preis gewonnen.
+= The card shows a chocolate with a rose on it. It won first prize.
+@fakt za_halb_rosalie schrift bleibt
+# Ein halber Bestellschein
+= Half an order form
+Rosalie hat ihn in der Woche vor Nikolaus gefunden. Unten ist er abgerissen.
+= Rosalie found it in the week before St Nicholas Day. The bottom has been torn off.
+- Bestellschein der Rosenmaler-Gesellschaft, Chicago
+= Order form of the Rose Painter Company, Chicago
+- Eine Malmaschine, Modell Flora
+= One painting machine, model Flora
+- Malt tausend Rosen in der Stunde
+= Paints a thousand roses an hour
+- Eine gleicht der anderen
+= Each one exactly like the next
+
+@raetsel r_wenden art=handgriff gibt=za_strich
+# Drei Rückseiten
+= Three backs
+Nimm jedes Ding in die Hand und dreh es um.
+= Pick up each thing and turn it over.
+? Zieh an einer Karte, dann dreht sie sich.
+= Pull at a card and it will turn.
+? Auf dem halben Blatt lohnt sich die unterste Zeile.
+= On the half sheet the very last line is worth a look.
+$ handgriff: "wenden"
+$ grund: "schreibtisch"
++karte farbe=f3dbe2 hand=2 tinte=a8325c
+# Aus Brüssel
+= From Brussels
+GRUSS AUS BRÜSSEL
+= GREETINGS FROM BRUSSELS
+Große Ausstellung
+= Grand Exhibition
+! Erster Preis.
+= First prize.
+! Entwurf:
+= Design:
+! Ferdinand Himmelreich
+= Ferdinand Himmelreich
+! Meine!
+= Mine!
+! Meine! Meine!
+= Mine! Mine!
+> Der Strich darunter geht durch das ganze Papier
+= The line underneath goes right through the paper
++karte farbe=f6efdc hand=-1 tinte=a8325c
+# Eine Rolle
+= A roll
+Auf dem Glück
+= Happiness often
+klebt oft ein Preisschild.
+= has a price tag on it.
+! Ziehen Sie es ab.
+= Peel it off.
+! Aber langsam.
+= But slowly.
+> Ihre Schrift, nur viel kleiner
+= Her handwriting, only much smaller
++karte farbe=e9e2cf hand=1 tinte=6b4423
+# Das halbe Blatt
+= The half sheet
+Malmaschine, Modell Flora
+= Painting machine, model Flora
+Malt tausend Rosen
+= Paints a thousand roses
+in der Stunde
+= an hour
+! Kein Umtausch.
+= No returns.
+! Keine Haftung für
+= No liability for
+! welke Blätter.
+= wilted petals.
+! /
+= /
+> Unten ist nur der Riss
+= At the bottom there is only the tear
++ende
+Auf der Rückseite vom Bestellschein stehen nur Bedingungen. Ganz unten aber läuft ein brauner Federstrich bis an den Riss und hört dort auf. Jemand hat auf dem anderen Stück geschrieben, als es noch dran war.
+= The back of the order form has only the conditions on it. But right at the bottom a brown pen stroke runs up to the tear and stops there. Somebody was writing on the other piece while it was still attached.
+@fakt za_strich gedanke bleibt
+# Ein Strich, der am Riss aufhört
+= A stroke that stops at the tear
+Auf der Rückseite vom halben Bestellschein endet ein brauner Federstrich genau am Riss. Erst wurde geschrieben, dann abgerissen. Die andere Hälfte war also jemandem wichtig.
+= On the back of the half order form a brown pen stroke ends exactly at the tear. First somebody wrote, then somebody tore. So the other half mattered to someone.
+
+// ---------------------------------------------------------------- Rosalie
+
+@gespraech rosalie wenn=!verhoer:v_florentin|!za_rosenrecht
+Sie sitzt mit dem Rücken zum Blechkasten und malt eine Rose auf die Wand. Es stehen dort schon viele. Man sieht, in welchem Jahr sie kleiner war.
+= She is sitting with her back to the tin box, painting a rose on the wall. There are many there already. You can see in which year she was smaller.
+rosalie: Ich sehe nicht hin. Sagen Sie mir, wenn Sie fertig sind.
+= I'm not looking. Tell me when you're finished.
++thema blatt wenn=za_halb_rosalie gibt=za_fund_rosalie
+# Woher haben Sie das halbe Blatt?
+= Where did you get the half sheet?
+rosalie: Vom Boden. Am Mittwoch. Es lag unter meinem Hocker, mit der Schrift nach oben.
+= Off the floor. On Wednesday. It was under my stool with the writing facing up.
+ich: War vorher jemand hier?
+= Had anybody been here before?
+rosalie: Er. Er hat eine von den neuen Veilchen gebracht und gefragt, wie sie schmeckt. Dann ist er gelaufen, so wie er immer läuft. Als hätte er etwas auf dem Herd.
+= He had. He brought one of the new violets and asked how it tasted. Then he ran off, the way he always runs. As if he had left something on the stove.
++thema gefragt wenn=thema:rosalie_blatt
+# Warum haben Sie ihn nicht gleich gefragt?
+= Why didn't you ask him straight away?
+Sie malt ein Blütenblatt zu Ende, bevor sie antwortet.
+= She finishes a petal before she answers.
+rosalie: Solange ich nicht frage, kann er nicht Ja sagen.
+= As long as I don't ask, he can't say yes.
++thema sprueche wenn=f_sprueche
+# Die Sprüche in den Pralinen sind von Ihnen.
+= You write the sayings inside the chocolates.
+Sie lässt den Pinsel fallen. Er malt im Fallen noch einen Strich an ihr Kleid.
+= She drops her brush. On its way down it paints one more stroke on her dress.
+rosalie: Das weiß nur Florentin. Es schickt sich nicht. Eine Praline soll schmecken und nicht reden.
+= Only Florentin knows. It isn't proper. A chocolate is supposed to taste, not to talk.
++thema karte wenn=za_strich gibt=m_malen
+# „Meine!“ steht auf der Karte. Dreimal.
+= It says “Mine!” on the card. Three times.
+rosalie: Wer die Rose entworfen hat, ist doch gleich.
+= Who designed the rose doesn't matter, does it?
+ich: Ihnen auch?
+= Not even to you?
+Sie steht auf und drückt dir den Pinsel in die Hand. Er ist noch warm.
+= She gets up and presses the brush into your hand. It is still warm.
+rosalie: Malen Sie eine. Dann reden wir weiter.
+= Paint one. Then we'll talk.
++thema drittes wenn=raetsel:r_rose gibt=f_drittes
+# Das dritte Blatt läuft verkehrt herum.
+= The third petal runs the wrong way round.
+rosalie: Das malt die linke Hand. Sonst langweilt sie sich. Ich mache das seit der Schule so. Es ist noch nie jemandem aufgefallen.
+= My left hand paints that one. It gets bored otherwise. I've done it that way since school. Nobody has ever noticed.
++thema spiel3
+# Wie geht das Spiel am Sprachrohr?
+= How does the game at the speaking tube work?
+rosalie: Wer zuerst einen Fluss hat, ruft ihn hinein. Mit dem letzten Buchstaben geht es weiter. Man kommt kaum zum Atmen.
+= Whoever has a river first calls it into the tube. The next round starts with its last letter. You hardly get time to breathe.
+ich: Kann man zwischendurch weggehen?
+= Can you go away in between?
+rosalie: Dann hätte ich ja verloren.
+= Then I'd have lost.
++zeige za_umschreiben gibt=m_umschreiben
+Du erzählst ihr von dem gelben Zettel hinter dem Glas. „Umschreiben lassen! Es ist nicht meine.“ Sie hört zu, ohne zu blinzeln.
+= You tell her about the yellow note behind the glass. “Have this changed! It isn't mine.” She listens without blinking.
+rosalie: Hinter dem Glas. Vier Jahre lang. Ich habe nie hingesehen. Ich wollte ja nicht, dass er merkt, wie ich hinsehe.
+= Behind the glass. For four years. I never looked. I didn't want him to notice me looking.
++zeige za_nie_bestellt gibt=m_nie
+rosalie: Nie bestellt?
+= Never ordered?
+Sie sagt es noch zweimal, jedes Mal ein bisschen anders, wie jemand, der eine Farbe mischt.
+= She says it twice more, a little differently each time, like somebody mixing a colour.
+rosalie: Dann hätte ich nur fragen müssen.
+= Then all I had to do was ask.
++zeige za_streifen
+rosalie: So reißt er immer ab. Erst kniffen, dann mit dem Daumennagel. Sehen Sie die Kante? Die ist an meinem Blatt genauso.
+= That's how he always tears things. First a crease, then his thumbnail. Do you see the edge? It's the same on my sheet.
++zeige za_schlag
+rosalie: Bitte nicht. Ich male mir sonst alles aus. Das ist mein Beruf.
+= Please don't. I'll picture it all otherwise. It's my job.
++zeige za_kittel
+rosalie: Ein Kittel über der Weste? Kaspar friert nie. Er sagt, das hat er sich abgewöhnt.
+= A work coat over his waistcoat? Kaspar is never cold. He says he gave it up.
++nichts
+rosalie: Dafür habe ich keine Farbe.
+= I have no colour for that.
++nichts
+rosalie: Fragen Sie den Igel. Er war die ganze Zeit da.
+= Ask the hedgehog. He was here the whole time.
+@fakt za_fund_rosalie aussage bleibt
+# Unter dem Hocker, mit der Schrift nach oben
+= Under the stool, with the writing facing up
+Rosalie fand das halbe Blatt am Mittwoch in der Malstube. Kurz vorher war Ferdinand da gewesen und hatte gefragt, wie das neue Veilchen schmeckt.
+= Rosalie found the half sheet in the painting room on Wednesday. Shortly before, Ferdinand had been there and asked how the new violet tasted.
+@fakt f_drittes aussage
+# Das dritte Blatt
+= The third petal
+Bei jeder Rose von Rosalie läuft das dritte Blütenblatt andersherum. Sie malt es mit der linken Hand.
+= In every one of Rosalie's roses the third petal runs the other way. She paints it with her left hand.
+
+@ereignis e_spruch wenn=thema:rosalie_sprueche
+# Ein Geheimnis mit rosa Faden
+= A secret with a pink thread
+rosalie: Sagen Sie es den anderen?
+= Are you going to tell the others?
++wahl
+# Zweihundert kleine Rollen
+= Two hundred little rolls
+++option geheim gibt=g_zart_sprueche_geheim
+# Nein. Das bleibt zwischen uns und dem Igel.
+= No. That stays between us and the hedgehog.
+Sie greift in den Kasten, ohne hinzusehen, und legt dir eine Rolle in die Hand. „Wer fragt, ist schon halb da“, steht darauf. „Den Rest machen die Füße.“
+= She reaches into the box without looking and puts a roll in your hand. “If you ask, you are already halfway there,” it says. “Your feet do the rest.”
+++option sagen gibt=g_zart_sprueche_sagen
+# Man sollte es ihnen sagen. Sie lesen sie alle.
+= They ought to be told. They all read them.
+rosalie: Alle?
+= All of them?
+ich: Fräulein Himmelreich hat eine unter der Schreibunterlage. Ich habe sie gesehen.
+= Miss Himmelreich keeps one under her desk pad. I've seen it.
+Rosalie setzt sich auf den Hocker, neben den Igel. So sitzen die beiden eine ganze Weile.
+= Rosalie sits down on the stool, next to the hedgehog. The two of them sit like that for quite a while.
+
+@stelle malplatz ort=am_maltisch wenn=m_malen
+# Eine leere Praline
+= A blank chocolate
+Sie liegt vor dir, dunkel, rund und blank. So muss sich ein Schüler vor der Tafel fühlen.
+= It lies before you, dark, round and shiny. This must be how a schoolchild feels in front of the blackboard.
++griff malen raetsel=r_rose
+# Eine Rose malen
+= Paint a rose
+rosalie: Na also. Sie sieht aus, als hätte sie schlecht geschlafen. Aber sie ist eine Rose.
+= There you are. She looks as if she slept badly. But she is a rose.
++griff vergleichen wenn=f_drittes gibt=za_rosenrecht
+# Die Karte aus Brüssel daneben halten
+= Hold the card from Brussels next to it
+Du zählst die Blütenblätter von innen nach außen. Eins, zwei. Das dritte läuft verkehrt herum. Die ganze Jury in Brüssel hat es nicht gemerkt.
+= You count the petals from the inside out. One, two. The third runs the wrong way round. The whole jury in Brussels never noticed.
+@raetsel r_rose art=handgriff
+# Eine Rose für Anfänger
+= A rose for beginners
+Mal, was Rosalie sagt, einen Strich nach dem anderen.
+= Paint what Rosalie tells you, one stroke at a time.
+? Der Pinsel liegt immer da, wo es weitergeht. Zieh ihn.
+= The brush is always lying where the next stroke begins. Pull it.
+? Von innen nach außen. Beim dritten Blatt in die andere Richtung.
+= From the inside out. For the third petal, go the other way.
+? Zum Schluss den Tropfen: Halt den Pinsel still und warte.
+= At the end the drop: hold the brush still and wait.
+! Rosalie legt den Kopf schief. Dann nimmt sie die Praline und stellt sie zu den anderen in die Reihe, ganz nach hinten, aber in die Reihe.
+= Rosalie tilts her head. Then she takes the chocolate and puts it in the row with the others, right at the back, but in the row.
+$ handgriff: "handwerk"
+$ bild: "zuckerrose"
++anfang
+„Der Pinsel weiß, wo es langgeht“, sagt Rosalie. „Man darf ihn nur nicht erschrecken.“
+= “The brush knows the way,” says Rosalie. “You just mustn't startle it.”
++schritt eintauchen teil=rosa art=tragen
+Den Pinsel ins Rosa tauchen
+= Dip the brush in the pink
+! „Nicht so tief. Sie sollen malen und nicht baden.“
+= “Not so deep. You're supposed to paint, not bathe.”
++schritt kern teil=kern art=ziehen
+In der Mitte anfangen, da ist sie noch ganz klein
+= Start in the middle, where she is still very small
+! „Jede Rose ist zuerst ein Schneckenhaus.“
+= “Every rose is a snail shell to begin with.”
+> „Von innen nach außen. Wie bei Menschen.“
+= “From the inside out. As with people.”
++schritt eins teil=blatt1 art=ziehen
+Das erste Blatt herumlegen
+= Lay the first petal around it
+! „Das ist das Hemd.“
+= “That's her shirt.”
++schritt zwei teil=blatt2 art=ziehen
+Das zweite dagegen
+= The second against it
+! „Das ist die Bluse. Sie friert leicht.“
+= “That's her blouse. She feels the cold.”
++schritt drei teil=blatt3 art=ziehen langsam=ja
+Das dritte andersherum, und ganz langsam
+= The third the other way round, and very slowly
+! Rosalie sieht kurz auf ihre linke Hand. Sie sagt nichts dazu.
+= Rosalie glances at her left hand. She makes no comment.
++schritt aussen teil=blatt4,blatt5 art=ziehen
+Und außen herum den Mantel
+= And her coat all the way round
+! „Jetzt kann sie ausgehen.“
+= “Now she can go out.”
++schritt gruen teil=gruen art=tragen
+Den Pinsel ins Grün
+= The brush into the green
+! „Ausspülen? Wozu? Ein bisschen Rosa schadet keinem Stiel.“
+= “Rinse it? What for? A little pink never hurt a stem.”
++schritt stiel teil=stiel art=ziehen
+Den Stiel nach unten ziehen
+= Pull the stem downwards
+! „Gerade ist langweilig. Der ist gut.“
+= “Straight is boring. That's a good one.”
++schritt laub teil=laub art=ziehen
+Ein Blatt zur Seite, wie eine Hand
+= One leaf to the side, like a hand
+! „Sie winkt.“
+= “She's waving.”
++schritt dornen teil=dorn art=klopfen mal=3
+Drei Dornen antippen
+= Tap on three thorns
+! „Nie mehr als drei. Sie soll sich wehren und nicht angreifen.“
+= “Never more than three. She's supposed to defend herself, not attack.”
++schritt tropfen teil=tau art=druecken sek=2
+Einen Tropfen Tau daraufsetzen und warten
+= Put on a drop of dew and wait
+! „So. Jetzt lebt sie.“
+= “There. Now she's alive.”
++ruf eile
+„Mit Gefühl! Sie sind hier nicht beim Zaunstreichen.“
+= “Gently! You're not painting a fence.”
++ruf los
+„Warten. Ein Tropfen fällt, wann er will.“
+= “Wait. A drop falls when it wants to.”
++ruf wasser
+„Das Wasser ist für später. Heute wird nichts abgewaschen.“
+= “The water is for later. Nothing gets washed off today.”
+@fakt za_rosenrecht gedanke bleibt
+# Rosalies Rose
+= Rosalie's rose
+Die Rose von Brüssel hat ein drittes Blatt, das andersherum läuft. So malt nur Rosalie. Der Preis gehört ihr.
+= The rose of Brussels has a third petal that runs the other way. Only Rosalie paints like that. The prize belongs to her.
+
+@stelle urkunde3 ort=medaillenschrank wenn=za_rosenrecht gibt=za_umschreiben
+# Die Urkunde aus Brüssel
+= The certificate from Brussels
+„Entwurf: F. Himmelreich.“ Du leuchtest hinter das Glas. Am Rahmen klemmt ein Zettel in brauner Tinte, ganz gelb geworden: „Umschreiben lassen! Es ist nicht meine.“
+= “Design: F. Himmelreich.” You shine a light behind the glass. A note in brown ink is stuck in the frame, gone quite yellow: “Have this changed! It isn't mine.”
+@fakt za_umschreiben schrift bleibt amRand
+# Ein gelber Zettel hinter dem Glas
+= A yellow note behind the glass
+Ferdinand wusste, dass die Rose von Brüssel nicht ihm gehörte. Er wollte es ändern lassen. Der Zettel hängt da seit vier Jahren, und niemand hat ihn gesehen.
+= Ferdinand knew that the rose of Brussels wasn't his. He wanted to have it changed. The note has been hanging there for four years and nobody has seen it.
+
+// ---------------------------------------------------------------- Florentin
+
+@gespraech florentin wenn=!verhoer:v_florentin
+florentin: Meine Damen, meine Herren, geschätzte … Ach. Sie sind es. Bitte. Setzen Sie sich auf Mailand.
+= Ladies and gentlemen, esteemed … Oh. It's you. Please. Have a seat on Milan.
+Er zeigt auf einen Koffer. Auf jedem Koffer klebt eine andere Stadt.
+= He points to a suitcase. Each suitcase has a different city stuck on it.
++thema regel3 gibt=f_regel
+# Wie ging das Spiel im Nebel?
+= How did the game go in the fog?
+florentin: Wie immer! Wer zuerst einen Fluss hat, gewinnt die Runde. Sein letzter Buchstabe ist der nächste erste. Nach zwei Minuten ist man ganz erschöpft!
+= The same as always! Whoever has a river first wins the round. Its last letter is the next first one. After two minutes you're utterly worn out!
+ich: Und wer siebenmal verliert?
+= And if you lose seven times?
+florentin: Sechsmal. Wer sechsmal verliert, darf sich einen Buchstaben aussuchen. Ich nahm Q. Ich dachte, da wüsste sie auch nichts.
+= Six times. If you lose six times, you may choose a letter yourself. I took Q. I thought she wouldn't know one either.
++thema zettel wenn=thema:florentin_regel3 gibt=m_zettel
+# Haben Sie die Spielzettel noch?
+= Do you still have the slips from the game?
+florentin: Ich hebe alles auf! Auch Niederlagen! Sie liegen auf dem Mustertisch. Ein wenig durcheinander, wie im Leben.
+= I keep everything! Even defeats! They are on the sample table. In a bit of a muddle, as in life.
++thema paris3
+# Erzählen Sie mir von Paris.
+= Tell me about Paris.
+Er steht auf. Er breitet die Arme aus. Man hört beinahe ein Akkordeon.
+= He stands up. He spreads his arms. You can almost hear an accordion.
+florentin: Paris! Man kommt um sieben Uhr vierzehn an, Gleis neun! Links ist ein Kiosk! Die Leute tragen Koffer und weinen und lachen! Und überall riecht es nach Kaffee!
+= Paris! You arrive at seven fourteen, platform nine! There's a kiosk on the left! People carry suitcases and cry and laugh! And it smells of coffee everywhere!
+ich: Und der Eiffelturm?
+= And the Eiffel Tower?
+florentin: Sehr hoch. Man sieht ihn vom Bahnhof aus leider nicht.
+= Very tall. Unfortunately you can't see it from the station.
++thema tuerherr
+# Wer hätte Herrn Himmelreich etwas tun wollen?
+= Who would have wanted to harm Mr Himmelreich?
+florentin: Niemand! Er hat jedem Fahrgeld gegeben! Auch denen, die gar nicht … Also jedem.
+= Nobody! He gave everyone their fare! Even those who didn't actually … Well, everyone.
++zeige za_halb_rosalie
+florentin: Eine Maschine? Für Rosen? Und wer sagt der dann, dass sie schön sind?
+= A machine? For roses? And who is going to tell it that they're beautiful?
++zeige za_streifen
+florentin: Er hat auch von meinen Fahrplänen immer unten etwas abgerissen. Ich dachte, das gehört zum Reisen.
+= He was always tearing something off the bottom of my timetables, too. I thought it was part of travelling.
++nichts
+florentin: Das müsste ich nachschlagen. Unter S.
+= I'd have to look that up. Under S.
++nichts
+florentin: In Mailand fragt man so etwas nie vor dem Frühstück.
+= In Milan nobody asks a thing like that before breakfast.
+@fakt f_regel aussage
+# Die Regel vom Sprachrohr
+= The rule of the speaking tube
+Der letzte Buchstabe vom Fluss ist der erste Buchstabe der nächsten Runde. Wer sechsmal verliert, darf sich einen aussuchen.
+= The last letter of the river is the first letter of the next round. If you lose six times, you may choose one yourself.
+
+@stelle spielzettel ort=mustertisch wenn=m_zettel
+# Sieben Spielzettel
+= Seven game slips
+Zwischen den Probeschachteln liegen sieben Zettel. Auf jedem steht oben ein Buchstabe, darunter der Fluss, mit dem Rosalie gewonnen hat, und ganz unten ein Satz von Florentin.
+= Seven slips are lying among the sample boxes. Each has a letter at the top, below it the river Rosalie won with, and at the very bottom a sentence from Florentin.
++griff ordnen raetsel=r_kette
+# In die richtige Reihenfolge legen
+= Put them in the right order
+Du legst sie als Kette über den ganzen Tisch. Jeder Zettel hält den nächsten an der Hand.
+= You lay them out as a chain across the whole table. Each slip is holding the next one by the hand.
+@raetsel r_kette art=reihe gibt=za_kette
+# Eine Kette aus Flüssen
+= A chain of rivers
+Jeder Fluss gibt seinen letzten Buchstaben weiter.
+= Every river passes on its last letter.
++teile
+M wie Mississippi. „Ich bin noch nicht so weit!“
+= M as in Mississippi. “I'm not ready yet!”
+I wie Inn. „Zählt der überhaupt?“
+= I as in Inn. “Does that even count?”
+N wie Neckar. „Nicht so schnell!“
+= N as in Neckar. “Not so fast!”
+R wie Rhone. „Da war ich schon! Beinahe!“
+= R as in Rhone. “I've been there! Almost!”
+E wie Ebro. „Ich hatte ihn auf der Zunge!“
+= E as in Ebro. “It was on the tip of my tongue!”
+O wie Oder. „Oder was?“
+= O as in Oder. “Or what?”
+Q wie Quitte. „Gibt es den wirklich?“
+= Q as in Quince. “Does that one really exist?”
+? Welcher Buchstabe steht am Ende von keinem Fluss? Mit ihm fing alles an.
+= Which letter isn't at the end of any river? That's the one it all began with.
+? Der Mississippi hört mit einem I auf.
+= The Mississippi ends in an I.
+? Das Q durfte Florentin sich aussuchen, weil er sechsmal verloren hatte.
+= Florentin was allowed to choose the Q because he had lost six times.
+! Auf die Ränder hat Florentin geschrieben, wann es losging. Er schreibt zu allem eine Uhrzeit, wie ein Fahrplan. Zwischen zwei Runden liegen nie mehr als drei Minuten.
+= In the margins Florentin has noted when each one began. He puts a time next to everything, like a timetable. There are never more than three minutes between two rounds.
+@fakt za_kette gedanke bleibt
+# Eine Kette ohne Lücke
+= A chain without a gap
+Sieben Runden, jede beginnt mit dem Ende der vorigen, und dazwischen liegen höchstens drei Minuten. Wer da mitspielt, geht nirgendwohin. Es sei denn, Florentin hat sich alles ausgedacht.
+= Seven rounds, each one starting with the end of the last, and never more than three minutes between them. Anyone playing that isn't going anywhere. Unless Florentin has made it all up.
+
+@stelle duennewand ort=25.5/25.5 wenn=za_kette
+# Die dünne Wand
+= The thin wall
+Hinter dem Blechkasten ist die Wand nur ein Brett mit Tapete. Nebenan geht jemand auf und ab und redet. Dabei ist er allein.
+= Behind the tin box the wall is only a board with wallpaper on it. Next door somebody is walking up and down, talking. And yet he is alone.
++griff glas raetsel=r_wand gibt=f_selbst
+# Ein Farbglas an die Wand halten
+= Hold a paint glass to the wall
+rosalie: Er redet jeden Abend mit dem. Ich klopfe nie.
+= He talks to it every evening. I never knock.
+@raetsel r_wand art=handgriff
+# Gespräch mit einem Koffer
+= Conversation with a suitcase
+Florentin geht auf und ab. Bleib mit dem Glas bei ihm.
+= Florentin is pacing up and down. Stay with him, glass in hand.
+$ handgriff: "wand"
+$ farbe: "a8607a"
+$ holz: "6b4630"
++rede florentin wo=0.2/0.5 bis=0.4/0.45
+# Florentin
+= Florentin
+So, mein Lieber. Heute fahren wir nicht mehr.
+= Well, my dear friend. We won't be leaving tonight.
++rede florentin wichtig=ja wo=0.45/0.45 bis=0.7/0.5
+# Florentin
+= Florentin
+Dir ist es ja gleich. Du warst auch noch nie in Paris.
+= It's all the same to you. You've never been to Paris either.
++rede florentin wichtig=ja laut=0.7 wo=0.7/0.5 bis=0.85/0.6
+# Florentin
+= Florentin
+Er hat jeden Bericht vorgelesen. Alle haben geklatscht. Was hätte ich denn sagen sollen?
+= He read out every report. Everybody clapped. What was I supposed to say?
++rede florentin wichtig=ja laut=0.65 wo=0.75/0.55 bis=0.5/0.6
+# Florentin
+= Florentin
+Und wenn mir jetzt keiner glaubt, dann glaubt ihr auch keiner.
+= And if nobody believes me now, then nobody will believe her either.
++rede florentin laut=0.6 wo=0.45/0.6 bis=0.25/0.5
+# Florentin
+= Florentin
+Sieh mich nicht so an. Du bist ein Koffer.
+= Don't look at me like that. You're a suitcase.
++frage
+Wovor hat Florentin Angst?
+= What is Florentin afraid of?
++antwort
+Vor dem Zugfahren.
+= Of travelling by train.
+! Vor Zügen hat er keine Angst. Er kennt sie alle beim Vornamen.
+= He isn't afraid of trains. He's on first-name terms with all of them.
++antwort richtig=ja
+Dass man ihm nichts mehr glaubt, auch das Wahre nicht.
+= That nobody will believe him any more, not even the true things.
++antwort
+Vor seinem Koffer.
+= Of his suitcase.
+! Der Koffer ist der Einzige, der nie nachfragt.
+= The suitcase is the only one that never asks questions.
+? Er läuft an der Wand entlang. Bleib dicht hinter ihm.
+= He is walking along the wall. Stay close behind him.
+@fakt f_selbst aussage
+# Ein Gespräch mit einem Koffer
+= A conversation with a suitcase
+Florentin war noch nie in Paris. Er fürchtet, dass man Rosalie nun auch nicht glaubt, weil er ihr einziger Zeuge ist.
+= Florentin has never been to Paris. He is afraid that now nobody will believe Rosalie either, because he is her only witness.
+
+@stelle koffer3 ort=musterkoffer wenn=za_kette
+# Der Koffer nach Paris
+= The suitcase for Paris
+Er ist der schönste von allen. Er hat Messingecken und nicht einen einzigen Kratzer.
+= It is the most beautiful of them all. It has brass corners and not a single scratch.
++griff aufmachen raetsel=r_koffer
+# Aufmachen
+= Open it
+florentin: Nicht den! Ach. Bitte. Dann ist es eben so.
+= Not that one! Oh well. Go ahead. So be it.
+@raetsel r_koffer art=handgriff
+# Reisegepäck
+= Luggage
+Was nimmt jemand mit, der nach Paris fährt?
+= What does somebody take when they travel to Paris?
+? Schieb die Hemden beiseite. Sie sind noch nie getragen worden.
+= Push the shirts aside. They have never been worn.
+? Such die Fahrkarten, den Leim und den runden braunen Rand.
+= Look for the tickets, the glue and the round brown ring.
+! Du legst die Hemden wieder zusammen, Falte auf Falte. Der ganze Koffer riecht nach Leim und nach Hoffnung.
+= You fold the shirts again, crease on crease. The whole suitcase smells of glue and of hope.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "3f6f70"
+$ rahmen: "koffer"
++fund karten was=fahrkarte x=30 y=36 gross=1.3 dreh=-10 gibt=f_fahrkarten
+# Neunzehn Fahrkarten
+= Nineteen tickets
+Hin und zurück, zweiter Klasse, jedes Jahr eine. Nicht eine hat ein Loch. Der Schaffner hat sie nie gesehen.
+= Return, second class, one for every year. Not one of them has a hole in it. No conductor has ever seen them.
++fund leim was=flaeschchen x=68 y=34 gross=1.1 farbe=e8d9a8
+# Leim und bunte Aufkleber
+= Glue and coloured labels
+Mailand, Madrid, Wien. Auf den letzten Bogen hat jemand geschrieben: „Paris bitte nicht mehr nachdrucken, wir haben genug.“
+= Milan, Madrid, Vienna. On the last sheet somebody has written: “Please don't print any more Paris, we have enough.”
++fund rand was=tassenrand x=60 y=66 gross=1.2
+# Ein Kaffeerand
+= A coffee ring
+Er ist auf jedem Reisebericht, immer an derselben Stelle. Daneben steht klein gedruckt: „Bahnhofscafé, wir decken auch draußen.“
+= There is one on every travel report, always in the same place. Beside it, in small print: “Station Café, tables outside in fine weather.”
++ding was=waesche x=34 y=44 gross=1.6 dreh=6 lose=ja ueber=karten
++ding was=waesche x=60 y=60 gross=1.6 dreh=-12 lose=ja ueber=rand
++ding was=krawattennadel x=46 y=76 gross=1
+@fakt f_fahrkarten ding
+# Neunzehn Fahrkarten ohne Loch
+= Nineteen tickets without a hole
+Ferdinand hat Florentin jedes Jahr eine Fahrkarte nach Paris gekauft. Keine einzige wurde je gelocht.
+= Every year Ferdinand bought Florentin a ticket to Paris. Not one of them was ever punched.
+
+@stelle kreis ort=am_schneemann wenn=za_kette gibt=f_kreis
+# Eine Spur um den Schneemann
+= A trail around the snowman
+Jemand ist im Kreis gelaufen. Sieben Runden mindestens, immer um den Schneemann herum. Neben der Spur ist alle paar Schritte ein viereckiger Abdruck, wo ein Koffer abgestellt wurde.
+= Somebody has been walking in circles. Seven times at least, round and round the snowman. Every few paces there is a square print beside the trail where a suitcase has been put down.
+Von hier aus sieht man genau in das Fenster vom Kakaolager.
+= From here you can see straight through the window of the cocoa store.
+@fakt f_kreis ding
+# Eine Reise um den Schneemann
+= A journey around the snowman
+Um den Schneemann führt eine Spur, sieben Runden lang, mit dem Abdruck von einem Koffer daneben. Von dort sieht man ins Kakaolager.
+= A trail leads round the snowman, seven laps of it, with the print of a suitcase beside it. From there you can see into the cocoa store.
+
+@verhoer v_florentin person=florentin wenn=f_selbst,f_fahrkarten,f_kreis gibt=za_links geduld=5
+# Ein Mann von Welt
+= A man of the world
++runde
+? Er erzählt von Paris. In seinem Koffer liegen neunzehn Fahrkarten.
+= He talks about Paris. There are nineteen tickets in his suitcase.
+florentin: Fragen Sie nur! Ein Reisender hat keine Geheimnisse! Nur Anschlusszüge!
+= Ask away! A traveller has no secrets! Only connections to catch!
+++satz
+# Ich reise seit neunzehn Jahren für dieses Haus.
+= I have been travelling for this firm for nineteen years.
+> florentin: Mit Koffer und Hut! Jeden zweiten Montag! Alle winken!
+= With suitcase and hat! Every other Monday! Everyone waves!
+++satz bricht=f_fahrkarten
+# Paris kenne ich wie meine Westentasche.
+= I know Paris like the inside of my waistcoat pocket.
+> florentin: Jede Straße! Fragen Sie mich nach einer Straße! Nein, lieber nach einem Bahnsteig.
+= Every street! Ask me about a street! No, better ask me about a platform.
+! Du legst eine Fahrkarte auf den Tisch. Dann noch eine. Bei der siebten hebt er die Hand, sehr leise, wenn eine Hand leise sein kann.
+= You put a ticket on the table. Then another. At the seventh he raises his hand, very quietly, if a hand can be quiet.
+++satz
+# Herr Himmelreich hat meine Berichte geliebt.
+= Mr Himmelreich loved my reports.
+> florentin: Er hat sie beim Kakao vorgelesen. Mit verteilten Rollen! Er war immer der Zug.
+= He read them out over cocoa. With everyone playing a part! He was always the train.
++falsch
+florentin: Das muss in Belgien gewesen sein. In Belgien ist alles möglich.
+= That must have been in Belgium. Anything is possible in Belgium.
++falsch
+florentin: Sie springen von einem Zug auf den anderen!
+= You're jumping from one train to another!
++abbruch
+Er sieht auf die Taschenuhr, ruft „Mein Zug!“ und läuft einmal um den Tisch. Dann setzt er sich wieder. Ihr fangt von vorn an.
+= He looks at his pocket watch, cries “My train!” and runs once around the table. Then he sits down again. You start from the beginning.
++ende
+florentin: Beim ersten Mal ist mir der Zug vor der Nase weggefahren. Da bin ich ins Café gegangen und habe den Bericht trotzdem geschrieben. Und dann hat er ihn vorgelesen, und Finchens Mutter hat geweint, so schön war es in Paris.
+= The first time, the train left right under my nose. So I went to the café and wrote the report anyway. And then he read it out, and Finchen's mother cried, that's how lovely it was in Paris.
+ich: Sie schlafen hier. Zwischen den Koffern.
+= You sleep here. Among the suitcases.
+florentin: Auf Madrid. Es ist am weichsten.
+= On Madrid. It's the softest.
++runde
+? Er war nach dem Nebel im Hof. Wie lange, das steht im Schnee.
+= He was in the yard after the fog. The snow says for how long.
+florentin: Jetzt glauben Sie mir gar nichts mehr. Das verstehe ich. Aber das mit Rosalie stimmt.
+= Now you won't believe a word I say. I understand that. But what I said about Rosalie is true.
+++satz
+# Sie war im Nebel keine Minute weg vom Rohr.
+= She wasn't away from the tube for a single minute in the fog.
+> florentin: Ich höre sie atmen, wenn sie überlegt. Sie überlegt nie lange. Leider.
+= I can hear her breathing when she's thinking. She never thinks for long. Unfortunately.
+++satz bricht=f_kreis
+# Nach dem Nebel war ich nur kurz an der Luft.
+= After the fog I only went out for a breath of air.
+> florentin: Ein Atemzug, zwei vielleicht. Es war ja so feucht.
+= One breath, perhaps two. It was so damp, you see.
+! Sieben Runden um einen Schneemann sind keine zwei Atemzüge. Er sieht auf seine Schuhe. Der Schnee darauf ist noch nicht ganz geschmolzen.
+= Seven laps around a snowman aren't two breaths. He looks at his shoes. The snow on them hasn't quite melted yet.
+++satz
+# Vom Hof aus sieht man nur Schnee.
+= All you can see from the yard is snow.
+> florentin: Schnee und den Schneemann. Er trägt übrigens meinen zweitbesten Hut.
+= Snow and the snowman. He's wearing my second-best hat, by the way.
++falsch
+florentin: Nein. Und diesmal lüge ich nicht einmal.
+= No. And this time I'm not even lying.
++falsch
+florentin: Bitte. Sie war es nicht. Nehmen Sie etwas anderes.
+= Please. It wasn't her. Try something else.
++abbruch
+Er fängt an, einen Koffer zu packen, sehr ordentlich, bis er merkt, dass er nirgendwohin kann. Ihr setzt euch wieder.
+= He starts packing a suitcase, very neatly, until he realises that there is nowhere he can go. You both sit down again.
++ende
+florentin: Jeden Abend reise ich ab. Ich nehme den Koffer, sage Auf Wiedersehen und gehe um den Schneemann. Sieben Runden, das ist ungefähr Mailand. Dann komme ich zurück.
+= Every evening I leave. I take my suitcase, say goodbye and walk round the snowman. Seven laps, that's roughly Milan. Then I come back.
+ich: Und heute Abend?
+= And this evening?
+florentin: Heute Abend war Licht im Kakaolager. Da stand einer mit einem Sack auf der Schulter. Auf der linken. Den rechten Arm hielt er ganz fest an sich, so, als hätte er sich den Rippenbogen gestoßen. Oder als hätte er etwas unter dem Kittel.
+= This evening there was a light on in the cocoa store. Somebody was standing there with a sack on his shoulder. The left one. He held his right arm tight against himself, like this, as if he had knocked his ribs. Or as if there were something under his work coat.
+ich: Wer?
+= Who?
+florentin: Ich habe nur den Rücken gesehen. Einen breiten Rücken. Hier haben zwei Männer einen breiten Rücken.
+= I only saw his back. A broad back. Two men here have a broad back.
+@fakt za_links aussage bleibt
+# Ein Sack auf der linken Schulter
+= A sack on the left shoulder
+Nach dem Nebel sah Florentin jemanden im Kakaolager, nur von hinten. Er trug seinen Sack links und hielt mit dem rechten Arm etwas unter dem Kittel fest. Valentin und Kaspar waren beide dort.
+= After the fog Florentin saw somebody in the cocoa store, only from behind. He was carrying his sack on the left and holding something under his work coat with his right arm. Valentin and Kaspar were both there.
+
+@ereignis e_paris wenn=verhoer:v_florentin
+# Neunzehnmal Paris
+= Paris nineteen times over
+florentin: Er hat mir jedes Jahr eine Fahrkarte gekauft. Nach dem Abschnitt hat er nie gefragt. Jetzt weiß ich nicht, ob er es wusste.
+= Every year he bought me a ticket. He never asked for the stub. Now I don't know whether he knew.
++wahl
+# Was sagst du ihm?
+= What do you tell him?
+++option fahren gibt=g_zart_paris_fahren
+# Fahren Sie hin. Der nächste Zug geht um sechs Uhr zwölf.
+= Go. The next train leaves at twelve minutes past six.
+Er wird blass. Dann holt er den Koffer mit den Messingecken unter dem Tisch hervor und macht den ersten Kratzer hinein, mit dem Fingernagel. „Damit er nicht so neu aussieht“, sagt er.
+= He turns pale. Then he pulls the suitcase with the brass corners out from under the table and makes the first scratch in it, with his fingernail. “So that it doesn't look so new,” he says.
+++option schreiben gibt=g_zart_paris_schreiben
+# Schreiben Sie weiter. Es war sehr schön dort.
+= Keep on writing. It was lovely there.
+florentin: Finden Sie? Auch Wien?
+= Do you think so? Vienna too?
+ich: Vor allem Wien.
+= Vienna most of all.
+Er zieht ein Notizbuch heraus und schreibt eine Uhrzeit hinein. Dann schreibt er lange nichts, und dann sehr schnell.
+= He takes out a notebook and writes down a time. Then he writes nothing for a long while, and then he writes very fast.
+
+@gespraech florentin wenn=verhoer:v_florentin
+Er sitzt auf Madrid und bindet sich die Schuhe neu.
+= He is sitting on Madrid, retying his shoelaces.
++thema danach3
+# Geht es Ihnen besser?
+= Are you feeling better?
+florentin: Es ist sehr leicht auf einmal. Als hätte ich zwanzig Jahre lang den falschen Koffer getragen.
+= Everything is suddenly very light. As if I had been carrying the wrong suitcase for twenty years.
++nichts
+florentin: Ab jetzt nur noch die Wahrheit. Höchstens am Sonntag eine kleine Ausnahme.
+= Nothing but the truth from now on. With a small exception on Sundays at most.
++nichts
+florentin: Q. Ich hätte Quito sagen können. Das ist wenigstens eine Stadt.
+= Q. I could have said Quito. At least that's a town.
+
+// ---------------------------------------------------------------- Die weiße Rose
+
+@gespraech rosalie wenn=verhoer:v_florentin,za_rosenrecht
+Sie hat eine Praline in der Hand. Darauf ist eine weiße Rose, ohne einen einzigen Dorn.
+= She has a chocolate in her hand. There is a white rose on it, without a single thorn.
++thema weiss gibt=m_weisse_rose
+# Für wen ist die?
+= Who is that one for?
+rosalie: Für ihn. Er hat jede als Erster gesehen. Diese soll er auch als Erster sehen. Aber ich gehe da nicht allein hinein.
+= For him. He was always the first to see them. He should be the first to see this one, too. But I'm not going in there on my own.
+ich: Kommen Sie mit bis zur Tür.
+= Come with me as far as the door.
++thema recht
+# Die Rose von Brüssel hat auch eine linke Hand gemalt.
+= The rose of Brussels was painted by a left hand, too.
+Sie sagt nichts. Dann lacht sie, und auf einmal ist sie zehn Jahre jünger und sehr zornig.
+= She says nothing. Then she laughs, and suddenly she is ten years younger and very angry.
+rosalie: Vier Jahre lang hängt sie da! Vier Jahre lang habe ich gewartet, dass er sich davorstellt und stutzt! Er hat davorgestanden. Jeden Tag. Er hat gestrahlt!
+= It's been hanging there for four years! For four years I waited for him to stand in front of it and stop short! He did stand in front of it. Every day. He was beaming!
++thema spiel4
+# Florentin sagt, Sie waren keine Minute fort.
+= Florentin says you weren't away for a single minute.
+rosalie: Glauben Sie ihm?
+= Do you believe him?
+ich: Ja. Er kann viel erfinden. Aber keine sieben Niederlagen.
+= Yes. He can invent a lot of things. But not seven defeats.
++zeige za_umschreiben gibt=m_umschreiben
+Du erzählst ihr von dem gelben Zettel hinter dem Glas. „Umschreiben lassen! Es ist nicht meine.“ Sie hört zu, ohne zu blinzeln.
+= You tell her about the yellow note behind the glass. “Have this changed! It isn't mine.” She listens without blinking.
+rosalie: Hinter dem Glas. Vier Jahre lang. Ich habe nie hingesehen. Ich wollte ja nicht, dass er merkt, wie ich hinsehe.
+= Behind the glass. For four years. I never looked. I didn't want him to notice me looking.
++zeige za_nie_bestellt gibt=m_nie
+rosalie: Nie bestellt?
+= Never ordered?
+Sie sagt es noch zweimal, jedes Mal ein bisschen anders, wie jemand, der eine Farbe mischt.
+= She says it twice more, a little differently each time, like somebody mixing a colour.
+rosalie: Dann hätte ich nur fragen müssen.
+= Then all I had to do was ask.
++nichts
+rosalie: Sie wird mir nie wieder so weiß.
+= I'll never get one that white again.
+@ereignis e_tuer wenn=m_weisse_rose
+# Bis zur Tür
+= As far as the door
+Rosalie geht neben dir her durch den Flur, die Praline auf der flachen Hand. Vor den Laternen bleibt sie stehen und gibt sie dir.
+= Rosalie walks beside you along the corridor with the chocolate on the palm of her hand. In front of the lanterns she stops and gives it to you.
+rosalie: Sagen Sie ihm, sie hat ein drittes Blatt.
+= Tell him it has a third petal.
++personen rosalie=13.5/10.5 valentin=9.5/10.5
+@stelle beiihm ort=bei_ferdinand wenn=m_weisse_rose
+# Bei Herrn Himmelreich
+= With Mr Himmelreich
+Er lächelt noch immer. Auf seiner Decke sind ein paar Schneeflocken liegen geblieben und nicht geschmolzen.
+= He is still smiling. A few snowflakes have settled on his blanket and haven't melted.
++griff rose
+# Die weiße Rose neben ihn legen
+= Lay the white rose beside him
+Du legst sie auf das Tischchen, zu den Kostlöffeln. „Sie hat ein drittes Blatt“, sagst du. Von der Tür her hört man, wie sich jemand die Nase putzt.
+= You put it on the little table with the tasting spoons. “It has a third petal,” you say. From the doorway comes the sound of somebody blowing their nose.
+
+// ---------------------------------------------------------------- Der goldene Punkt
+
+@ereignis e_farbe wenn=griff:beiihm.rose
+# Eine falsche Farbe
+= A wrong colour
+rosalie: Warten Sie. Nicht bewegen.
+= Wait. Don't move.
+Sie steht auf der Schwelle, macht ein Auge zu und misst mit dem Pinsel. Sie sieht nicht zu ihm. Sie sieht auf den Boden.
+= She is standing on the threshold with one eye closed, measuring with her brush. She isn't looking at him. She is looking at the floor.
+rosalie: Da spiegelt sich etwas. Das Kupfer kenne ich, das ist rötlich. Die Lampen sind gelb. Aber dazwischen ist noch eine Farbe. Die haben wir sonst nur an einem einzigen Ding im Haus.
+= Something is reflected in there. The copper I know, it's reddish. The lamps are yellow. But there is another colour in between. We only have that on one single thing in this house.
+@stelle spiegel3 ort=am_grossen_kessel wenn=ereignis:e_farbe
+# Der Boden als Spiegel
+= The floor as a mirror
+Die Laternen brennen vor der Tür, und ihr Licht kommt flach herein. Alles im Saal hängt noch einmal da, mit dem Kopf nach unten.
+= The lanterns are burning outside the door, and their light comes in low. Everything in the hall is hanging there a second time, upside down.
++griff suchen raetsel=r_spiegel
+# Nach der falschen Farbe suchen
+= Search for the wrong colour
+Der Punkt kommt durch einen Türspalt. Es ist der Schrank mit den Rührlöffeln, links an der Wand.
+= The dot is coming through the crack of a door. It is the cupboard with the stirring spoons, on the left against the wall.
+@raetsel r_spiegel art=handgriff gibt=m_punkt
+# Verkehrt herum
+= Upside down
+Such im Spiegel, was nicht hineingehört.
+= Search the mirror for what doesn't belong there.
+? Nimm die Lampe und halte sie flach.
+= Take the lamp and hold it low.
+? Links, nicht weit vom Rand, ist etwas aus Gold.
+= On the left, not far from the edge, there is something golden.
+$ handgriff: "nahaufnahme"
+$ grund: "schokolade"
++fund kelle was=topfdeckel x=70 y=34 gross=1.3 sicht=lampe
+# Kupfer, rötlich
+= Copper, reddish
+Das ist der Deckel vom großen Kessel. „Kenne ich“, sagt Rosalie von der Tür.
+= That is the lid of the big kettle. “I know that one,” says Rosalie from the door.
++fund flocke was=glattstelle x=48 y=66 gross=1 sicht=lampe
+# Schnee, der nicht schmilzt
+= Snow that doesn't melt
+Drei Flocken auf dem dunklen Boden. „Weiß“, sagt Rosalie. „Das zählt nicht als Farbe.“
+= Three flakes on the dark floor. “White,” says Rosalie. “That doesn't count as a colour.”
++fund gold was=goldloeffel x=24 y=50 gross=0.34 dreh=255
+# Ein goldener Punkt
+= A golden dot
+Winzig, und verkehrt herum. „Das ist er“, sagt sie. „Das ist kein Messing. Messing hat nie so gute Laune.“
+= Tiny, and upside down. “That's it,” she says. “That isn't brass. Brass is never that cheerful.”
+@stelle schrank3 ort=loeffelbrett wenn=m_punkt
+# Der Schrank mit den Rührlöffeln
+= The cupboard with the stirring spoons
+Zwölf Haken sind darin. An jedem hängt ein Rührlöffel, so lang wie ein Arm, alle mit dem Stiel nach oben. Es ist sehr ordentlich. Es ist eine Spur zu ordentlich.
+= There are twelve hooks in it. A stirring spoon hangs from each, as long as an arm, all with their handles up. It is very tidy. It is a touch too tidy.
++griff aufmachen raetsel=r_schrank
+# Genau hinsehen
+= Look closely
+Du berührst ihn nicht. Du sagst nur: „Guten Abend.“ Er hängt da, als wäre er schon immer ein Rührlöffel gewesen.
+= You don't touch it. You just say: “Good evening.” It is hanging there as if it had always been a stirring spoon.
+@raetsel r_schrank art=handgriff gibt=za_tatloeffel
+# Elf aus Holz
+= Eleven made of wood
+Lauter Löffel aus Buche. Einer tut nur so.
+= Nothing but beech spoons. One of them is only pretending.
+? Einer glänzt.
+= One of them shines.
+? Mit der Lupe sieht man am Stiel noch etwas Winziges.
+= With the magnifying glass you can see something tiny on the handle.
+? Und unten am Holz ist ein blauer Fleck.
+= And lower down on the wood there is a blue stain.
+$ handgriff: "nahaufnahme"
+$ grund: "loeffelschrank"
++fund gold was=goldloeffel x=62.5 y=40 gross=1.4 dreh=90
+# Der Goldene Löffel
+= The Golden Spoon
+Blank bis in die letzte Rille. Heute Abend beim Essen war noch ein Daumenabdruck von Herrn Himmelreich darauf. Jetzt ist keiner mehr da.
+= Bright down to the last groove. At dinner tonight it still had Mr Himmelreich's thumbprint on it. Now there isn't one.
++fund faser was=faden x=62.5 y=46 gross=0.6 sicht=lupe gibt=za_faser
+# Eine Faser
+= A fibre
+Grau und grob, von einem Putzlappen. Sie hängt dort, wo der Löffel am schmalsten ist.
+= Grey and coarse, from a cleaning rag. It is caught where the spoon is at its narrowest.
++fund politur was=fleck x=57 y=88 gross=0.8 farbe=3f86a8
+# Ein Tropfen Politur
+= A drop of polish
+Blau und noch klebrig. Er riecht so scharf, dass man davon sofort wach wird. Politur für Kupfer.
+= Blue and still sticky. It smells so sharp that it wakes you up at once. Copper polish.
++ding was=ruehrloeffel x=12.5 y=40 gross=1 farbe=c69a64
++ding was=ruehrloeffel x=25 y=40 gross=1.05 farbe=b98a58
++ding was=ruehrloeffel x=37.5 y=40 gross=0.98 farbe=cfa670
++ding was=ruehrloeffel x=50 y=40 gross=1.03 farbe=bd9060
++ding was=ruehrloeffel x=75 y=40 gross=1 farbe=c69a64
++ding was=ruehrloeffel x=87.5 y=40 gross=1.04 farbe=b48655
+@fakt za_tatloeffel ding bleibt
+# Der zwölfte Rührlöffel
+= The twelfth stirring spoon
+Der Goldene Löffel hängt im Gießsaal zwischen elf Rührlöffeln aus Holz. Er ist lang, schwer und glatt. Jemand hat ihn geputzt, mit Politur für Kupfer, und dann ordentlich aufgehängt.
+= The Golden Spoon is hanging in the moulding hall among eleven wooden stirring spoons. It is long, heavy and smooth. Somebody polished it with copper polish and then hung it up neatly.
+@fakt za_faser ding bleibt
+# Eine Faser am Stiel
+= A fibre on the handle
+Am Goldenen Löffel hing eine graue, grobe Faser von einem Putzlappen.
+= A coarse grey fibre from a cleaning rag was caught on the Golden Spoon.
+
+@bericht wenn=raetsel:r_schrank
+# Das zweite Pralinenpapier
+= The second chocolate wrapper
+Rosalie war im Nebel {wo}. Das beweist eine Kette aus {kette}.
+= In the fog Rosalie was {wo}. The proof is a chain of {kette}.
+Florentin Wunderlich war noch nie {paris}. Gelogen hat er trotzdem nur einmal.
+= Florentin Wunderlich has never been {paris}. All the same, he told only one lie.
+Der Goldene Löffel hängt zwischen {holz}. Er riecht nach {riecht}.
+= The Golden Spoon is hanging among {holz}. It smells of {riecht}.
+? Sieben Zettel, und jeder hält den nächsten fest.
+= Seven slips, and each one is holding on to the next.
+? Im Schrank hingen elf aus Buche. Darunter war ein blauer Tropfen.
+= There were eleven made of beech in the cupboard. Below them was a blue drop.
++liste wo wo=1
+- am Sprachrohr
+= at the speaking tube
+- am Kamin
+= by the fireplace
+- in Brüssel
+= in Brussels
++liste kette kette=3
+- Pralinen
+= chocolates
+- Koffern
+= suitcases
+- Flüssen
+= rivers
++liste paris paris=2
+- im Bahnhofscafé
+= to the station café
+- in Paris
+= to Paris
+- am Schneemann
+= around the snowman
++liste holz holz=1
+- den Rührlöffeln
+= the stirring spoons
+- den Kostlöffeln
+= the tasting spoons
+- den Medaillen
+= the medals
++liste riecht riecht=2
+- Veilchen
+= violets
+- Politur für Kupfer
+= copper polish
+- Senf
+= mustard
+
+@stelle dosen ort=putzbord wenn=bericht
+# Der Schrank mit den Putzmitteln
+= The cupboard with the cleaning things
+Zwölf Dosen Politur für Kupfer, in zwei Reihen. Die mit dem Essig steht ganz links. Eine fehlt in der Reihe. Man sieht den runden Rand im Staub.
+= Twelve tins of copper polish, in two rows. The one with the vinegar is on the far left. There is a gap in the row. You can see the round mark in the dust.
+Dann merkst du, dass du dich verzählt hast. Es sind nur noch elf.
+= Then you realise that you have miscounted. There are only eleven left.
+@ereignis e_politur wenn=stelle:dosen
+# Elf Dosen
+= Eleven tins
+valentin: Suchen Sie etwas?
+= Are you looking for something?
+Er steht hinter dir in der Tür. Er hat keine Schürze um. Es ist das erste Mal, dass du ihn ohne siehst, und er sieht aus wie ein Haus ohne Dach.
+= He is standing behind you in the doorway. He isn't wearing his apron. It is the first time you have seen him without it, and he looks like a house without a roof.
+ich: Politur.
+= Polish.
+Er wird rot, langsam, von unten nach oben. Er fragt nicht, wozu.
+= He goes red, slowly, from the bottom up. He doesn't ask what for.
++personen valentin=18.5/15.5
+
+@abspann
+Zwei Namen kannst du auf die Rückseite schreiben, dahin, wo die stehen, die es nicht waren. Rosalie Ambach. Florentin Wunderlich. Dahinter malst du einen kleinen Fluss.
+= You can write two names on the back, where you put the people who didn't do it. Rosalie Ambach. Florentin Wunderlich. After them you draw a little river.
+Den Löffel hast du hängen lassen, wo er hing. Es ist ein Beweisstück. Und irgendwie sah er zwischen den anderen zufriedener aus als über dem Kamin.
+= You have left the spoon hanging where it was. It is evidence. And somehow it looked happier among the others than it did above the fireplace.
+In der Malstube sitzt ein Igel wieder auf seinem Kasten. Er muss auf nichts mehr aufpassen. Er tut es trotzdem.
+= In the painting room a hedgehog is sitting on his box again. He has nothing left to guard. He does it all the same.
+Und Valentin Brückner, der so viel Politur kauft, dass er damit eine Kirche putzen könnte, hat nicht gefragt, wozu du sie brauchst.
+= And Valentin Brückner, who buys enough polish to clean a church, never asked what you needed it for.
+
+// ---------------------------------------------------------------- Die anderen, kurz nach Mitternacht
+
+@gespraech eugenie
+Sie rechnet den Dezember noch einmal. Er kommt jedes Mal gleich heraus.
+= She is adding up December again. It comes out the same every time.
++thema maschine3 wenn=za_halb_rosalie gibt=za_nie_bestellt
+# Haben Sie eine Malmaschine bestellt?
+= Did you order a painting machine?
+eugenie: Ein Herr aus Chicago hat den Schein hiergelassen. Ich habe ihn ausgefüllt und meinem Bruder zur Unterschrift hingelegt. Er kam nie zurück.
+= A gentleman from Chicago left the form here. I filled it in and put it out for my brother to sign. It never came back.
+ich: Dann gibt es gar keine Maschine?
+= So there isn't any machine?
+eugenie: Ohne Unterschrift bestelle ich nicht einmal Büroklammern.
+= Without a signature I don't even order paper clips.
++thema weg3
+# Wer darf an den Haken am Kamin?
+= Who is allowed near the hook by the fireplace?
+eugenie: Jeder. Mein Bruder hat ihn auf Augenhöhe gehängt. Auf seine Augenhöhe. Selbst Finchen musste sich bücken.
+= Everybody. My brother hung it at eye level. At his eye level. Even Finchen had to stoop.
++nichts
+eugenie: Einunddreißig Tage. Wenigstens der Monat ist vollständig.
+= Thirty-one days. At least the month is complete.
+@fakt za_nie_bestellt aussage bleibt amRand
+# Die Maschine wurde nie bestellt
+= The machine was never ordered
+Eugenie hat den Bestellschein ausgefüllt und Ferdinand hingelegt. Er kam nie unterschrieben zurück. Ohne Unterschrift wird hier nichts bestellt.
+= Eugenie filled in the order form and put it in front of Ferdinand. It never came back signed. Nothing gets ordered here without a signature.
+@gespraech valentin wenn=!ereignis:e_politur
+Er hält Wache bei den Laternen. Er hat ihnen die Dochte gestutzt.
+= He is keeping watch by the lanterns. He has trimmed their wicks.
+valentin: Einer muss hier stehen. Er war nicht gern allein.
+= Somebody has to stand here. He didn't like being alone.
++thema wache3
+# Warum stehen Sie hier?
+= Why are you standing here?
+valentin: Dreiundzwanzig Jahre lang habe ich neben ihm gestanden. Man hört nicht einfach auf, nur weil der andere sitzt.
+= I stood next to him for twenty-three years. You don't just stop because the other one is sitting down.
++nichts
+valentin: Leise. Sie kühlt noch.
+= Quietly. It's still cooling.
+@gespraech valentin wenn=ereignis:e_politur
+valentin: Ich kann das erklären. Nur nicht jetzt. Und nicht vor den Dosen.
+= I can explain. Only not now. And not in front of the tins.
++nichts
+valentin: Bitte. Später.
+= Please. Later.
+@gespraech finchen
+Sie stellt die Tassen ineinander, bis der Turm wackelt. Dann stellt sie sie wieder auseinander.
+= She stacks the cups until the tower wobbles. Then she takes it down again.
++thema essen3
+# Haben Sie etwas gegessen?
+= Have you had anything to eat?
+finchen: Drei Krapfen. Aus Kummer. Einer war mit Senf. Ich habe es nicht einmal gemerkt.
+= Three doughnuts. Out of grief. One of them had mustard in it. I didn't even notice.
+Sie sieht dich an, und dir fällt etwas ein, das du nicht festhalten kannst.
+= She looks at you, and something occurs to you that you can't quite hold on to.
++nichts
+finchen: Fragen Sie mich, wenn ich fertig gestapelt habe.
+= Ask me when I've finished stacking.
+@gespraech philippa
+Sie sitzt noch immer sehr gerade. Auf dem Teller vor ihr liegt jetzt nichts mehr.
+= She is still sitting very upright. Now there is nothing at all on the plate in front of her.
++thema konkurrenz3
+# Malt bei Ihnen eine Maschine?
+= Do you have a machine that paints?
+philippa: Drei. Eine gleicht der anderen. Die Kundschaft kauft unsere und verschenkt seine. Sagen Sie das keinem.
+= Three. Each one is exactly like the next. People buy ours and give his as presents. Don't tell anyone.
++nichts
+philippa: Fräulein Himmelreich rechnet seit einer Stunde dieselbe Zahl. Soll ich hinübergehen? Man weiß bei Konkurrenten nie, was sich gehört.
+= Miss Himmelreich has been adding up the same figure for an hour. Should I go over? With competitors one never knows what is proper.
+@gespraech kaspar
+Er hat den Kopf an den Kessel gelehnt. Es sieht aus, als hörten sie einander zu.
+= He is leaning his head against the boiler. It looks as if they were listening to each other.
++thema fluss3
+# Kennen Sie einen Fluss mit Q?
+= Do you know a river with Q?
+kaspar: Quelle.
+= Quelle.
+ich: Das ist kein Fluss.
+= That's only the word for a spring.
+kaspar: Wird aber einer.
+= It'll be a river one day.
++nichts
+kaspar: Er schläft gleich. Leise.
+= He'll be asleep in a minute. Quiet.
+@gespraech balduin
+Er hat sich einen Schemel ans Tor gestellt und redet in das Schlüsselloch.
+= He has put a stool by the gate and is talking into the keyhole.
+balduin: Und dann singt sie zwanzig Minuten lang und ist doch schon längst … Ach, Sie sind es. Ich erzähle den Herren die Oper. Der Dickere von beiden weint.
+= And then she sings for twenty minutes, although she's already long … Oh, it's you. I'm telling the gentlemen about the opera. The stouter of the two is crying.
++thema laterne3
+# Wo ist Ihre vierte Laterne?
+= Where is your fourth lantern?
+balduin: Hier, unter dem Mantel. Sie mag die Oper nicht.
+= Here, under my coat. She doesn't like opera.
++nichts
+balduin: Um zwei. Es ist erst kurz vor eins.
+= At two. It's not even one yet.
+
+// ---------------------------------------------------------------- Kleine Überraschungen
+
+@ding marzipankiste
+Vierzig Pfund Marzipan. Jemand hat einen kleinen Stuhl daraus geformt. Er passt genau zum Igel.
+= Forty pounds of marzipan. Somebody has shaped a little chair out of it. It fits the hedgehog exactly.
+@ding farbregal
+Zweiunddreißigmal Rosa. Auf einem Glas steht: „Zu fröhlich“. Auf einem anderen: „Montag“.
+= Thirty-two pinks. One jar is labelled “Too cheerful”. Another says “Monday”.
+@ding fahrplanschrank
+Alle Fahrpläne Europas, nach Farben geordnet. Der von Paris ist ganz weich vom vielen Blättern.
+= Every timetable in Europe, sorted by colour. The one for Paris has gone quite soft from being leafed through.
+@ding salonspiegel
+Auf dem Glas steht mit Seife: „Sie sehen gut aus. Nehmen Sie noch eine. F. H.“
+= On the glass somebody has written in soap: “You look well. Have another one. F. H.”
+@ding flurbank
+Unter der Bank liegt ein roter Handschuh. Er ist viel zu klein für alle hier. Morgen früh steht der andere vor dem Tor.
+= Under the bench lies a red glove. It is far too small for anybody here. Tomorrow morning the other one will be standing outside the gate.
+@ding schneehaufen
+Aus dem Schneehaufen ragt ein Stiel. Es ist ein Löffel. Jemand hat hier Schnee gekostet und ihn für zu mild befunden.
+= A handle is sticking out of the pile of snow. It is a spoon. Somebody has been tasting the snow and found it too mild.

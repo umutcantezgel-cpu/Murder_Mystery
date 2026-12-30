@@ -132,7 +132,7 @@ void main() {
     final g = await Geschichte.laden();
     File('build/store-bilder/roh/zahlen.json')
       ..createSync(recursive: true)
-      ..writeAsStringSync(jsonEncode({'kapitel': g.kapitel.length, 'stunden': g.minuten ~/ 60, 'akten': (await AktenKatalog.laden()).length}));
+      ..writeAsStringSync(jsonEncode({'kapitel': g.reihe.fold(0, (n, t) => n + t.kapitel.length), 'stunden': g.reihe.fold(0, (n, t) => n + t.minuten) ~/ 60, 'akten': (await AktenKatalog.laden()).length}));
   });
 
   for (final MapEntry(key: geraet, value: (groesse, faktor, oben, unten)) in _geraete.entries) {

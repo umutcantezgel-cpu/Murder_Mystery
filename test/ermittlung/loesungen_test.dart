@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/faeden.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
+import 'package:mordakte/handgriffe/reihe.dart';
 import 'package:mordakte/handgriffe/scheibe.dart';
 import 'package:mordakte/handgriffe/stempel.dart';
 import 'package:mordakte/handgriffe/zahlenschloss.dart';
@@ -35,7 +36,7 @@ void main() {
           await t.pump(const Duration(milliseconds: 10));
         }
 
-        final z = zustand(switch (szene['handgriff']) { 'stempel' => StempelDruecken, 'faeden' => FadenSpannen, 'zahlenschloss' => Zahlenschloss, _ => Geheimscheibe });
+        final z = zustand(switch (szene['handgriff']) { 'stempel' => StempelDruecken, 'faeden' => FadenSpannen, 'zahlenschloss' => Zahlenschloss, 'reihe' => ReiheLegen, _ => Geheimscheibe });
         bool gilt() => (z.bereit as bool) && (z.richtig as bool);
         expect(gilt(), isFalse, reason: '$wo ist schon gelöst, bevor man etwas tut');
         switch (szene['handgriff']) {
@@ -48,6 +49,14 @@ void main() {
             for (var i = 0; i < n; i++) {
               z.tippeAn(i);
               z.tippeAn(n + i);
+            }
+          case 'reihe':
+            for (var i = 0; i < (z.stand as List).length; i++) {
+              final dort = (z.stand as List)[i] as int;
+              if (dort == i) continue;
+              z.tippeAn(i);
+              z.tippeAn(dort);
+              await warte(t, 1);
             }
           case 'zahlenschloss':
             for (final b in '${r['loesung']}'.toUpperCase().characters) {

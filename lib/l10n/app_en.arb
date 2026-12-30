@@ -2934,7 +2934,7 @@
   "altstadt_einleitung": "Walk through the town without a job. Get to know the people, do them favours, collect pictures.",
   "altstadt_titel": "The old town, just walking",
   "altstadt_stand": "{gefallen} of {alleGefallen} favours, {bilder} of {alleBilder} pictures",
-  "handgriff_locken_hilfe": "Tap a spot to put down a leaf. {name} only looks straight ahead.",
+  "handgriff_locken_hilfe": "{tier, select, schwein{Tap a spot to put down a crooked chocolate. {name} only looks straight ahead.} other{Tap a spot to put down a leaf. {name} only looks straight ahead.}}",
   "@handgriff_locken_hilfe": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
@@ -2943,7 +2943,7 @@
       }
     }
   },
-  "handgriff_locken_blind": "{name} can’t see that from there. Tap the leaf to pick it up again.",
+  "handgriff_locken_blind": "{tier, select, schwein{{name} can’t see that from there. Tap the chocolate to pick it up again.} other{{name} can’t see that from there. Tap the leaf to pick it up again.}}",
   "@handgriff_locken_blind": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
@@ -2952,7 +2952,7 @@
       }
     }
   },
-  "handgriff_locken_beere": "A strawberry! {name} has forgotten everything else. You carry him back.",
+  "handgriff_locken_beere": "{tier, select, schwein{Potatoes! {name} has forgotten everything else. You carry it back. It is heavier than it looks.} other{A strawberry! {name} has forgotten everything else. You carry him back.}}",
   "@handgriff_locken_beere": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
@@ -2979,7 +2979,7 @@
       }
     }
   },
-  "handgriff_locken_tipp": "He can see that. And {name} can’t see any strawberries from there.",
+  "handgriff_locken_tipp": "{tier, select, schwein{It can see that. And {name} can’t see any potatoes from there.} other{He can see that. And {name} can’t see any strawberries from there.}}",
   "@handgriff_locken_tipp": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
@@ -2992,7 +2992,7 @@
   "@handgriff_locken_vorn": {
     "description": "Handgriff Locken (Schildkröte)"
   },
-  "handgriff_locken_rest": "{n} leaves",
+  "handgriff_locken_rest": "{tier, select, schwein{{n} chocolates} other{{n} leaves}}",
   "@handgriff_locken_rest": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
@@ -3001,7 +3001,7 @@
       }
     }
   },
-  "handgriff_locken_feld": "Row {reihe}, square {feld}: he would see a leaf here.",
+  "handgriff_locken_feld": "{tier, select, schwein{Row {reihe}, square {feld}: it would see a chocolate here.} other{Row {reihe}, square {feld}: he would see a leaf here.}}",
   "@handgriff_locken_feld": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
@@ -8719,5 +8719,44 @@
   "bunt_butler_bereit": "The same for everyone.\nTap when you are ready.",
   "bunt_butler_loesung": "End of shift",
   "bunt_butler_loesung_text": "Three points for the best, then two and one. Eight white gloves earn one more.",
-  "bunt_butler_wert": "{gut} of {alle}, {zeit} s"
+  "bunt_butler_wert": "{gut} of {alle}, {zeit} s",
+  "pralinen_plakat": "You have won a chocolate factory for one whole day. By evening its owner is missing.",
+  "handgriff_leitung_hilfe": "Put your hand on the pipe and pull it along. Or tap where you want it to go.",
+  "@handgriff_leitung_hilfe": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_leitung_auftrag": "Find the way with your hand. You can’t see it.",
+  "@handgriff_leitung_auftrag": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_leitung_abdruck": "A print in soot. Somebody has held on here before.",
+  "@handgriff_leitung_abdruck": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_leitung_falsch": "This doesn’t lead anywhere.",
+  "@handgriff_leitung_falsch": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_leitung_heiss": "Much too hot! Your hand is back at the junction before you know it.",
+  "@handgriff_leitung_heiss": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_leitung_da": "Ping. Your hand is resting on an iron wheel.",
+  "@handgriff_leitung_da": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_leitung_tipp": "This way. As far as the next bend.",
+  "@handgriff_leitung_tipp": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_faehrte_lager": "Cocoa store",
+  "handgriff_faehrte_probier": "Tasting room",
+  "handgriff_faehrte_fabriktor": "Factory gate",
+  "handgriff_faehrte_pfoertner": "Gatehouse",
+  "handgriff_faehrte_kontor": "Office",
+  "handgriff_faehrte_salon": "Drawing room",
+  "handgriff_faehrte_muster": "Sample room",
+  "handgriff_faehrte_mal": "Painting room",
+  "handgriff_faehrte_huf": "A small hoof, split in two at the front.",
+  "handgriff_faehrte_filz": "A soft sole without a heel."
 }

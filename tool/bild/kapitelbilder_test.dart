@@ -19,7 +19,8 @@ import 'package:mordakte/game/szenen_erweiterung.dart';
 
 /// Wo das Foto entsteht: eine Person oder ein Ort der Karte. Was hier fehlt, nimmt die Person, um die es im
 /// Kapitel geht, in einem Raum, den die Akte noch nicht gezeigt hat.
-const _motiv = <String, String>{'geschichte_15': 'jette', 'geschichte_16': 'tjark', 'geschichte_17': 'am_flieder', 'geschichte_18': 'thekla', 'geschichte_19': 'hinter_dem_turm', 'geschichte_20': 'hedwig', 'geschichte_21': 'kessler', 'geschichte_22': 'vor_dem_bild', 'geschichte_23': 'an_den_laternen', 'geschichte_24': 'am_kaibriefkasten'};
+const _motiv = <String, String>{'geschichte_15': 'jette', 'geschichte_16': 'tjark', 'geschichte_17': 'am_flieder', 'geschichte_18': 'thekla', 'geschichte_19': 'hinter_dem_turm', 'geschichte_20': 'hedwig', 'geschichte_21': 'kessler', 'geschichte_22': 'vor_dem_bild', 'geschichte_23': 'an_den_laternen', 'geschichte_24': 'am_kaibriefkasten',
+  'zartbitter_01': 'am_schneemann', 'zartbitter_02': 'bei_ferdinand', 'zartbitter_03': 'rosalie', 'zartbitter_04': 'am_marmortisch', 'zartbitter_05': 'philippa', 'zartbitter_06': 'kaspar', 'zartbitter_07': 'an_den_nikolaeusen', 'zartbitter_08': 'florentin', 'zartbitter_09': 'an_der_langen_tafel'};
 
 final _breit = Platform.environment['BREIT'] == '1';
 final _breite = _breit ? 1600.0 : 960.0, _hoehe = _breit ? 1000.0 : 640.0;
@@ -43,7 +44,7 @@ void main() {
     final ziel = Directory(_breit ? 'build/titelkulissen' : 'build/kapitel')..createSync(recursive: true);
     for (final id in alle.kapitel) {
       final akte = id.substring(0, id.lastIndexOf('_'));
-      if (_breit && akte != 'geschichte') continue;
+      if (_breit && akte != 'geschichte' && nur == null) continue;
       if (nur != null && !nur.contains(akte) && !nur.contains(id)) continue;
       final g = await alle.lade(id, mitgenommen: const {});
       final k = g.kapitel;

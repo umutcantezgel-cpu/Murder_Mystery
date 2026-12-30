@@ -621,6 +621,7 @@ void main() {
       }
       await bild('uebersicht_post', (_) => const GeschichteSeite(teil: 'gewoelbe'), rollen: 5000);
       await bild('uebersicht_zu', (_) => const GeschichteSeite(teil: 'blue_palm'));
+      await bild('uebersicht_frei', (_) => const GeschichteSeite(teil: 'zartbitter'));
       await bild('radio_bereit', (_) => const NachtradioSeite(nr: 3));
       meta.setzeGeschichte('folge_1');
       await bild('radio_nachher', (_) => const NachtradioSeite(nr: 1));

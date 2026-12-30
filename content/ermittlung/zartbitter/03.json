@@ -1,0 +1,2374 @@
+{
+ "format": "ermittlung/1",
+ "id": "zartbitter_03",
+ "akte": "zartbitter",
+ "nr": 3,
+ "titel": "Ein Fluss namens Quitte",
+ "untertitel": "Unter einem Igel aus Marzipan liegt ein halbes Blatt. Und jemand erzählt von Paris, als wäre es ein Wartesaal.",
+ "minuten": 65,
+ "start": "im_flur",
+ "zeit": "nacht",
+ "braucht": [
+  "za_rosalie_tuer",
+  "za_alibis",
+  "za_schlag",
+  "za_buch_weg",
+  "za_streifen",
+  "za_loeffel_weg",
+  "za_schon_weg",
+  "za_januar",
+  "za_zugedeckt"
+ ],
+ "nimmt": [
+  "za_papier",
+  "za_urkunde",
+  "za_lappen",
+  "za_kittel",
+  "za_goldloeffel",
+  "za_wunsch",
+  "za_klopfen",
+  "za_fragt"
+ ],
+ "ende": [
+  "ereignis:e_politur"
+ ],
+ "tot": [
+  "ferdinand"
+ ],
+ "vorspann": [
+  "Um halb eins ist in der Fabrik niemand mehr müde. Man hört es an den Tassen. Sie werden abgestellt und gleich wieder hochgehoben.",
+  "Vor dem Tor stehen jetzt zwei Schutzleute im Schnee. Balduin unterhält sich mit ihnen durch das Schlüsselloch, damit ihnen nicht langweilig wird.",
+  "In deiner Hand liegt ein Schlüssel, so klein wie ein Mandelsplitter. Er gehört zu einem Blechkasten. Auf dem Kasten sitzt ein Igel.",
+  "Du hast schon an vielen Türen gestanden. Es ist die erste, vor der du dich bei einem Igel entschuldigst."
+ ],
+ "abspann": [
+  "Zwei Namen kannst du auf die Rückseite schreiben, dahin, wo die stehen, die es nicht waren. Rosalie Ambach. Florentin Wunderlich. Dahinter malst du einen kleinen Fluss.",
+  "Den Löffel hast du hängen lassen, wo er hing. Es ist ein Beweisstück. Und irgendwie sah er zwischen den anderen zufriedener aus als über dem Kamin.",
+  "In der Malstube sitzt ein Igel wieder auf seinem Kasten. Er muss auf nichts mehr aufpassen. Er tut es trotzdem.",
+  "Und Valentin Brückner, der so viel Politur kauft, dass er damit eine Kirche putzen könnte, hat nicht gefragt, wozu du sie brauchst."
+ ],
+ "personen": {
+  "rosalie": "am_maltisch",
+  "florentin": [
+   22.5,
+   25.5
+  ],
+  "valentin": [
+   10.5,
+   10.5
+  ],
+  "finchen": "an_der_langen_tafel",
+  "eugenie": "an_der_rechenmaschine",
+  "philippa": "im_salon",
+  "kaspar": "am_grossen_rad",
+  "balduin": "am_tor",
+  "ferdinand": [
+   13.5,
+   3.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "f_kasten",
+   "titel": "Rosalies Blechkasten",
+   "text": "Kein einziger Pinsel darin war gut genug, um von einem Igel bewacht zu werden.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_sprueche",
+   "titel": "Zweihundert Sprüche",
+   "text": "Die kleinen Zettel in den Pralinen schreibt Rosalie. Niemand weiß es. Die ganze Stadt liest sie.",
+   "art": "ding"
+  },
+  {
+   "id": "f_postkarte",
+   "titel": "Die Rose von Brüssel",
+   "text": "Auf der Karte ist eine Praline mit einer Rose. Sie hat den ersten Preis gewonnen.",
+   "art": "ding"
+  },
+  {
+   "id": "za_halb_rosalie",
+   "titel": "Ein halber Bestellschein",
+   "text": "Rosalie hat ihn in der Woche vor Nikolaus gefunden. Unten ist er abgerissen.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Bestellschein der Rosenmaler-Gesellschaft, Chicago",
+    "Eine Malmaschine, Modell Flora",
+    "Malt tausend Rosen in der Stunde",
+    "Eine gleicht der anderen"
+   ]
+  },
+  {
+   "id": "za_strich",
+   "titel": "Ein Strich, der am Riss aufhört",
+   "text": "Auf der Rückseite vom halben Bestellschein endet ein brauner Federstrich genau am Riss. Erst wurde geschrieben, dann abgerissen. Die andere Hälfte war also jemandem wichtig.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "za_fund_rosalie",
+   "titel": "Unter dem Hocker, mit der Schrift nach oben",
+   "text": "Rosalie fand das halbe Blatt am Mittwoch in der Malstube. Kurz vorher war Ferdinand da gewesen und hatte gefragt, wie das neue Veilchen schmeckt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_drittes",
+   "titel": "Das dritte Blatt",
+   "text": "Bei jeder Rose von Rosalie läuft das dritte Blütenblatt andersherum. Sie malt es mit der linken Hand.",
+   "art": "aussage"
+  },
+  {
+   "id": "za_rosenrecht",
+   "titel": "Rosalies Rose",
+   "text": "Die Rose von Brüssel hat ein drittes Blatt, das andersherum läuft. So malt nur Rosalie. Der Preis gehört ihr.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "za_umschreiben",
+   "titel": "Ein gelber Zettel hinter dem Glas",
+   "text": "Ferdinand wusste, dass die Rose von Brüssel nicht ihm gehörte. Er wollte es ändern lassen. Der Zettel hängt da seit vier Jahren, und niemand hat ihn gesehen.",
+   "art": "schrift",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_regel",
+   "titel": "Die Regel vom Sprachrohr",
+   "text": "Der letzte Buchstabe vom Fluss ist der erste Buchstabe der nächsten Runde. Wer sechsmal verliert, darf sich einen aussuchen.",
+   "art": "aussage"
+  },
+  {
+   "id": "za_kette",
+   "titel": "Eine Kette ohne Lücke",
+   "text": "Sieben Runden, jede beginnt mit dem Ende der vorigen, und dazwischen liegen höchstens drei Minuten. Wer da mitspielt, geht nirgendwohin. Es sei denn, Florentin hat sich alles ausgedacht.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_selbst",
+   "titel": "Ein Gespräch mit einem Koffer",
+   "text": "Florentin war noch nie in Paris. Er fürchtet, dass man Rosalie nun auch nicht glaubt, weil er ihr einziger Zeuge ist.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_fahrkarten",
+   "titel": "Neunzehn Fahrkarten ohne Loch",
+   "text": "Ferdinand hat Florentin jedes Jahr eine Fahrkarte nach Paris gekauft. Keine einzige wurde je gelocht.",
+   "art": "ding"
+  },
+  {
+   "id": "f_kreis",
+   "titel": "Eine Reise um den Schneemann",
+   "text": "Um den Schneemann führt eine Spur, sieben Runden lang, mit dem Abdruck von einem Koffer daneben. Von dort sieht man ins Kakaolager.",
+   "art": "ding"
+  },
+  {
+   "id": "za_links",
+   "titel": "Ein Sack auf der linken Schulter",
+   "text": "Nach dem Nebel sah Florentin jemanden im Kakaolager, nur von hinten. Er trug seinen Sack links und hielt mit dem rechten Arm etwas unter dem Kittel fest. Valentin und Kaspar waren beide dort.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "za_tatloeffel",
+   "titel": "Der zwölfte Rührlöffel",
+   "text": "Der Goldene Löffel hängt im Gießsaal zwischen elf Rührlöffeln aus Holz. Er ist lang, schwer und glatt. Jemand hat ihn geputzt, mit Politur für Kupfer, und dann ordentlich aufgehängt.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "za_faser",
+   "titel": "Eine Faser am Stiel",
+   "text": "Am Goldenen Löffel hing eine graue, grobe Faser von einem Putzlappen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "za_nie_bestellt",
+   "titel": "Die Maschine wurde nie bestellt",
+   "text": "Eugenie hat den Bestellschein ausgefüllt und Ferdinand hingelegt. Er kam nie unterschrieben zurück. Ohne Unterschrift wird hier nichts bestellt.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "kasten",
+   "ort": "blechkastenbord",
+   "titel": "Der Blechkasten mit dem Igel",
+   "text": [
+    "Er sitzt noch immer obendrauf. Seine Augen sind zwei Rosinen, und beide sehen dich an."
+   ],
+   "handgriffe": [
+    {
+     "id": "igel",
+     "text": "Dem Igel den Schlüssel zeigen",
+     "zeilen": [
+      "Du hältst ihm den Schlüssel hin. Er überlegt es sich. Dann hebst du ihn sehr vorsichtig herunter und setzt ihn so, dass er zusehen kann."
+     ]
+    },
+    {
+     "id": "oeffnen",
+     "text": "Den Kasten aufschließen",
+     "zeilen": [
+      "Rosalie hat sich mit dem Hocker zur Wand gedreht. Sie malt weiter. Der Pinsel hat längst keine Farbe mehr."
+     ],
+     "wenn": [
+      "griff:kasten.igel"
+     ],
+     "raetsel": "r_kasten"
+    },
+    {
+     "id": "umdrehen",
+     "text": "Umdrehen",
+     "zeilen": [
+      "Du legst alles zurück, wie es lag. Fast alles. Das halbe Blatt behältst du."
+     ],
+     "wenn": [
+      "raetsel:r_kasten"
+     ],
+     "raetsel": "r_wenden"
+    }
+   ]
+  },
+  {
+   "id": "malplatz",
+   "ort": "am_maltisch",
+   "titel": "Eine leere Praline",
+   "text": [
+    "Sie liegt vor dir, dunkel, rund und blank. So muss sich ein Schüler vor der Tafel fühlen."
+   ],
+   "wenn": [
+    "m_malen"
+   ],
+   "handgriffe": [
+    {
+     "id": "malen",
+     "text": "Eine Rose malen",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Na also. Sie sieht aus, als hätte sie schlecht geschlafen. Aber sie ist eine Rose."
+      }
+     ],
+     "raetsel": "r_rose"
+    },
+    {
+     "id": "vergleichen",
+     "text": "Die Karte aus Brüssel daneben halten",
+     "zeilen": [
+      "Du zählst die Blütenblätter von innen nach außen. Eins, zwei. Das dritte läuft verkehrt herum. Die ganze Jury in Brüssel hat es nicht gemerkt."
+     ],
+     "gibt": [
+      "za_rosenrecht"
+     ],
+     "wenn": [
+      "f_drittes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "urkunde3",
+   "ort": "medaillenschrank",
+   "titel": "Die Urkunde aus Brüssel",
+   "text": [
+    "„Entwurf: F. Himmelreich.“ Du leuchtest hinter das Glas. Am Rahmen klemmt ein Zettel in brauner Tinte, ganz gelb geworden: „Umschreiben lassen! Es ist nicht meine.“"
+   ],
+   "gibt": [
+    "za_umschreiben"
+   ],
+   "wenn": [
+    "za_rosenrecht"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "spielzettel",
+   "ort": "mustertisch",
+   "titel": "Sieben Spielzettel",
+   "text": [
+    "Zwischen den Probeschachteln liegen sieben Zettel. Auf jedem steht oben ein Buchstabe, darunter der Fluss, mit dem Rosalie gewonnen hat, und ganz unten ein Satz von Florentin."
+   ],
+   "wenn": [
+    "m_zettel"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen",
+     "text": "In die richtige Reihenfolge legen",
+     "zeilen": [
+      "Du legst sie als Kette über den ganzen Tisch. Jeder Zettel hält den nächsten an der Hand."
+     ],
+     "raetsel": "r_kette"
+    }
+   ]
+  },
+  {
+   "id": "duennewand",
+   "ort": [
+    25.5,
+    25.5
+   ],
+   "titel": "Die dünne Wand",
+   "text": [
+    "Hinter dem Blechkasten ist die Wand nur ein Brett mit Tapete. Nebenan geht jemand auf und ab und redet. Dabei ist er allein."
+   ],
+   "wenn": [
+    "za_kette"
+   ],
+   "handgriffe": [
+    {
+     "id": "glas",
+     "text": "Ein Farbglas an die Wand halten",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Er redet jeden Abend mit dem. Ich klopfe nie."
+      }
+     ],
+     "gibt": [
+      "f_selbst"
+     ],
+     "raetsel": "r_wand"
+    }
+   ]
+  },
+  {
+   "id": "koffer3",
+   "ort": "musterkoffer",
+   "titel": "Der Koffer nach Paris",
+   "text": [
+    "Er ist der schönste von allen. Er hat Messingecken und nicht einen einzigen Kratzer."
+   ],
+   "wenn": [
+    "za_kette"
+   ],
+   "handgriffe": [
+    {
+     "id": "aufmachen",
+     "text": "Aufmachen",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Nicht den! Ach. Bitte. Dann ist es eben so."
+      }
+     ],
+     "raetsel": "r_koffer"
+    }
+   ]
+  },
+  {
+   "id": "kreis",
+   "ort": "am_schneemann",
+   "titel": "Eine Spur um den Schneemann",
+   "text": [
+    "Jemand ist im Kreis gelaufen. Sieben Runden mindestens, immer um den Schneemann herum. Neben der Spur ist alle paar Schritte ein viereckiger Abdruck, wo ein Koffer abgestellt wurde.",
+    "Von hier aus sieht man genau in das Fenster vom Kakaolager."
+   ],
+   "gibt": [
+    "f_kreis"
+   ],
+   "wenn": [
+    "za_kette"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "beiihm",
+   "ort": "bei_ferdinand",
+   "titel": "Bei Herrn Himmelreich",
+   "text": [
+    "Er lächelt noch immer. Auf seiner Decke sind ein paar Schneeflocken liegen geblieben und nicht geschmolzen."
+   ],
+   "wenn": [
+    "m_weisse_rose"
+   ],
+   "handgriffe": [
+    {
+     "id": "rose",
+     "text": "Die weiße Rose neben ihn legen",
+     "zeilen": [
+      "Du legst sie auf das Tischchen, zu den Kostlöffeln. „Sie hat ein drittes Blatt“, sagst du. Von der Tür her hört man, wie sich jemand die Nase putzt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spiegel3",
+   "ort": "am_grossen_kessel",
+   "titel": "Der Boden als Spiegel",
+   "text": [
+    "Die Laternen brennen vor der Tür, und ihr Licht kommt flach herein. Alles im Saal hängt noch einmal da, mit dem Kopf nach unten."
+   ],
+   "wenn": [
+    "ereignis:e_farbe"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen",
+     "text": "Nach der falschen Farbe suchen",
+     "zeilen": [
+      "Der Punkt kommt durch einen Türspalt. Es ist der Schrank mit den Rührlöffeln, links an der Wand."
+     ],
+     "raetsel": "r_spiegel"
+    }
+   ]
+  },
+  {
+   "id": "schrank3",
+   "ort": "loeffelbrett",
+   "titel": "Der Schrank mit den Rührlöffeln",
+   "text": [
+    "Zwölf Haken sind darin. An jedem hängt ein Rührlöffel, so lang wie ein Arm, alle mit dem Stiel nach oben. Es ist sehr ordentlich. Es ist eine Spur zu ordentlich."
+   ],
+   "wenn": [
+    "m_punkt"
+   ],
+   "handgriffe": [
+    {
+     "id": "aufmachen",
+     "text": "Genau hinsehen",
+     "zeilen": [
+      "Du berührst ihn nicht. Du sagst nur: „Guten Abend.“ Er hängt da, als wäre er schon immer ein Rührlöffel gewesen."
+     ],
+     "raetsel": "r_schrank"
+    }
+   ]
+  },
+  {
+   "id": "dosen",
+   "ort": "putzbord",
+   "titel": "Der Schrank mit den Putzmitteln",
+   "text": [
+    "Zwölf Dosen Politur für Kupfer, in zwei Reihen. Die mit dem Essig steht ganz links. Eine fehlt in der Reihe. Man sieht den runden Rand im Staub.",
+    "Dann merkst du, dass du dich verzählt hast. Es sind nur noch elf."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "rosalie",
+   "gruss": [
+    "Sie sitzt mit dem Rücken zum Blechkasten und malt eine Rose auf die Wand. Es stehen dort schon viele. Man sieht, in welchem Jahr sie kleiner war.",
+    {
+     "wer": "rosalie",
+     "text": "Ich sehe nicht hin. Sagen Sie mir, wenn Sie fertig sind."
+    }
+   ],
+   "themen": [
+    {
+     "id": "rosalie_blatt",
+     "frage": "Woher haben Sie das halbe Blatt?",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Vom Boden. Am Mittwoch. Es lag unter meinem Hocker, mit der Schrift nach oben."
+      },
+      {
+       "wer": "ich",
+       "text": "War vorher jemand hier?"
+      },
+      {
+       "wer": "rosalie",
+       "text": "Er. Er hat eine von den neuen Veilchen gebracht und gefragt, wie sie schmeckt. Dann ist er gelaufen, so wie er immer läuft. Als hätte er etwas auf dem Herd."
+      }
+     ],
+     "gibt": [
+      "za_fund_rosalie"
+     ],
+     "wenn": [
+      "za_halb_rosalie"
+     ]
+    },
+    {
+     "id": "rosalie_gefragt",
+     "frage": "Warum haben Sie ihn nicht gleich gefragt?",
+     "zeilen": [
+      "Sie malt ein Blütenblatt zu Ende, bevor sie antwortet.",
+      {
+       "wer": "rosalie",
+       "text": "Solange ich nicht frage, kann er nicht Ja sagen."
+      }
+     ],
+     "wenn": [
+      "thema:rosalie_blatt"
+     ]
+    },
+    {
+     "id": "rosalie_sprueche",
+     "frage": "Die Sprüche in den Pralinen sind von Ihnen.",
+     "zeilen": [
+      "Sie lässt den Pinsel fallen. Er malt im Fallen noch einen Strich an ihr Kleid.",
+      {
+       "wer": "rosalie",
+       "text": "Das weiß nur Florentin. Es schickt sich nicht. Eine Praline soll schmecken und nicht reden."
+      }
+     ],
+     "wenn": [
+      "f_sprueche"
+     ]
+    },
+    {
+     "id": "rosalie_karte",
+     "frage": "„Meine!“ steht auf der Karte. Dreimal.",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Wer die Rose entworfen hat, ist doch gleich."
+      },
+      {
+       "wer": "ich",
+       "text": "Ihnen auch?"
+      },
+      "Sie steht auf und drückt dir den Pinsel in die Hand. Er ist noch warm.",
+      {
+       "wer": "rosalie",
+       "text": "Malen Sie eine. Dann reden wir weiter."
+      }
+     ],
+     "gibt": [
+      "m_malen"
+     ],
+     "wenn": [
+      "za_strich"
+     ]
+    },
+    {
+     "id": "rosalie_drittes",
+     "frage": "Das dritte Blatt läuft verkehrt herum.",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Das malt die linke Hand. Sonst langweilt sie sich. Ich mache das seit der Schule so. Es ist noch nie jemandem aufgefallen."
+      }
+     ],
+     "gibt": [
+      "f_drittes"
+     ],
+     "wenn": [
+      "raetsel:r_rose"
+     ]
+    },
+    {
+     "id": "rosalie_spiel3",
+     "frage": "Wie geht das Spiel am Sprachrohr?",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Wer zuerst einen Fluss hat, ruft ihn hinein. Mit dem letzten Buchstaben geht es weiter. Man kommt kaum zum Atmen."
+      },
+      {
+       "wer": "ich",
+       "text": "Kann man zwischendurch weggehen?"
+      },
+      {
+       "wer": "rosalie",
+       "text": "Dann hätte ich ja verloren."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_umschreiben"
+     ],
+     "zeilen": [
+      "Du erzählst ihr von dem gelben Zettel hinter dem Glas. „Umschreiben lassen! Es ist nicht meine.“ Sie hört zu, ohne zu blinzeln.",
+      {
+       "wer": "rosalie",
+       "text": "Hinter dem Glas. Vier Jahre lang. Ich habe nie hingesehen. Ich wollte ja nicht, dass er merkt, wie ich hinsehe."
+      }
+     ],
+     "gibt": [
+      "m_umschreiben"
+     ]
+    },
+    {
+     "fakt": [
+      "za_nie_bestellt"
+     ],
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Nie bestellt?"
+      },
+      "Sie sagt es noch zweimal, jedes Mal ein bisschen anders, wie jemand, der eine Farbe mischt.",
+      {
+       "wer": "rosalie",
+       "text": "Dann hätte ich nur fragen müssen."
+      }
+     ],
+     "gibt": [
+      "m_nie"
+     ]
+    },
+    {
+     "fakt": [
+      "za_streifen"
+     ],
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "So reißt er immer ab. Erst kniffen, dann mit dem Daumennagel. Sehen Sie die Kante? Die ist an meinem Blatt genauso."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "za_schlag"
+     ],
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Bitte nicht. Ich male mir sonst alles aus. Das ist mein Beruf."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "za_kittel"
+     ],
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Ein Kittel über der Weste? Kaspar friert nie. Er sagt, das hat er sich abgewöhnt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "rosalie",
+     "text": "Dafür habe ich keine Farbe."
+    },
+    {
+     "wer": "rosalie",
+     "text": "Fragen Sie den Igel. Er war die ganze Zeit da."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_florentin|!za_rosenrecht"
+   ]
+  },
+  {
+   "person": "florentin",
+   "gruss": [
+    {
+     "wer": "florentin",
+     "text": "Meine Damen, meine Herren, geschätzte … Ach. Sie sind es. Bitte. Setzen Sie sich auf Mailand."
+    },
+    "Er zeigt auf einen Koffer. Auf jedem Koffer klebt eine andere Stadt."
+   ],
+   "themen": [
+    {
+     "id": "florentin_regel3",
+     "frage": "Wie ging das Spiel im Nebel?",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Wie immer! Wer zuerst einen Fluss hat, gewinnt die Runde. Sein letzter Buchstabe ist der nächste erste. Nach zwei Minuten ist man ganz erschöpft!"
+      },
+      {
+       "wer": "ich",
+       "text": "Und wer siebenmal verliert?"
+      },
+      {
+       "wer": "florentin",
+       "text": "Sechsmal. Wer sechsmal verliert, darf sich einen Buchstaben aussuchen. Ich nahm Q. Ich dachte, da wüsste sie auch nichts."
+      }
+     ],
+     "gibt": [
+      "f_regel"
+     ]
+    },
+    {
+     "id": "florentin_zettel",
+     "frage": "Haben Sie die Spielzettel noch?",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Ich hebe alles auf! Auch Niederlagen! Sie liegen auf dem Mustertisch. Ein wenig durcheinander, wie im Leben."
+      }
+     ],
+     "gibt": [
+      "m_zettel"
+     ],
+     "wenn": [
+      "thema:florentin_regel3"
+     ]
+    },
+    {
+     "id": "florentin_paris3",
+     "frage": "Erzählen Sie mir von Paris.",
+     "zeilen": [
+      "Er steht auf. Er breitet die Arme aus. Man hört beinahe ein Akkordeon.",
+      {
+       "wer": "florentin",
+       "text": "Paris! Man kommt um sieben Uhr vierzehn an, Gleis neun! Links ist ein Kiosk! Die Leute tragen Koffer und weinen und lachen! Und überall riecht es nach Kaffee!"
+      },
+      {
+       "wer": "ich",
+       "text": "Und der Eiffelturm?"
+      },
+      {
+       "wer": "florentin",
+       "text": "Sehr hoch. Man sieht ihn vom Bahnhof aus leider nicht."
+      }
+     ]
+    },
+    {
+     "id": "florentin_tuerherr",
+     "frage": "Wer hätte Herrn Himmelreich etwas tun wollen?",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Niemand! Er hat jedem Fahrgeld gegeben! Auch denen, die gar nicht … Also jedem."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_halb_rosalie"
+     ],
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Eine Maschine? Für Rosen? Und wer sagt der dann, dass sie schön sind?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "za_streifen"
+     ],
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Er hat auch von meinen Fahrplänen immer unten etwas abgerissen. Ich dachte, das gehört zum Reisen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "florentin",
+     "text": "Das müsste ich nachschlagen. Unter S."
+    },
+    {
+     "wer": "florentin",
+     "text": "In Mailand fragt man so etwas nie vor dem Frühstück."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_florentin"
+   ]
+  },
+  {
+   "person": "florentin",
+   "gruss": [
+    "Er sitzt auf Madrid und bindet sich die Schuhe neu."
+   ],
+   "themen": [
+    {
+     "id": "florentin_danach3",
+     "frage": "Geht es Ihnen besser?",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Es ist sehr leicht auf einmal. Als hätte ich zwanzig Jahre lang den falschen Koffer getragen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "florentin",
+     "text": "Ab jetzt nur noch die Wahrheit. Höchstens am Sonntag eine kleine Ausnahme."
+    },
+    {
+     "wer": "florentin",
+     "text": "Q. Ich hätte Quito sagen können. Das ist wenigstens eine Stadt."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_florentin"
+   ],
+   "id": "florentin#2"
+  },
+  {
+   "person": "rosalie",
+   "gruss": [
+    "Sie hat eine Praline in der Hand. Darauf ist eine weiße Rose, ohne einen einzigen Dorn."
+   ],
+   "themen": [
+    {
+     "id": "rosalie_weiss",
+     "frage": "Für wen ist die?",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Für ihn. Er hat jede als Erster gesehen. Diese soll er auch als Erster sehen. Aber ich gehe da nicht allein hinein."
+      },
+      {
+       "wer": "ich",
+       "text": "Kommen Sie mit bis zur Tür."
+      }
+     ],
+     "gibt": [
+      "m_weisse_rose"
+     ]
+    },
+    {
+     "id": "rosalie_recht",
+     "frage": "Die Rose von Brüssel hat auch eine linke Hand gemalt.",
+     "zeilen": [
+      "Sie sagt nichts. Dann lacht sie, und auf einmal ist sie zehn Jahre jünger und sehr zornig.",
+      {
+       "wer": "rosalie",
+       "text": "Vier Jahre lang hängt sie da! Vier Jahre lang habe ich gewartet, dass er sich davorstellt und stutzt! Er hat davorgestanden. Jeden Tag. Er hat gestrahlt!"
+      }
+     ]
+    },
+    {
+     "id": "rosalie_spiel4",
+     "frage": "Florentin sagt, Sie waren keine Minute fort.",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Glauben Sie ihm?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ja. Er kann viel erfinden. Aber keine sieben Niederlagen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_umschreiben"
+     ],
+     "zeilen": [
+      "Du erzählst ihr von dem gelben Zettel hinter dem Glas. „Umschreiben lassen! Es ist nicht meine.“ Sie hört zu, ohne zu blinzeln.",
+      {
+       "wer": "rosalie",
+       "text": "Hinter dem Glas. Vier Jahre lang. Ich habe nie hingesehen. Ich wollte ja nicht, dass er merkt, wie ich hinsehe."
+      }
+     ],
+     "gibt": [
+      "m_umschreiben"
+     ]
+    },
+    {
+     "fakt": [
+      "za_nie_bestellt"
+     ],
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Nie bestellt?"
+      },
+      "Sie sagt es noch zweimal, jedes Mal ein bisschen anders, wie jemand, der eine Farbe mischt.",
+      {
+       "wer": "rosalie",
+       "text": "Dann hätte ich nur fragen müssen."
+      }
+     ],
+     "gibt": [
+      "m_nie"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "rosalie",
+     "text": "Sie wird mir nie wieder so weiß."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_florentin",
+    "za_rosenrecht"
+   ],
+   "id": "rosalie#2"
+  },
+  {
+   "person": "eugenie",
+   "gruss": [
+    "Sie rechnet den Dezember noch einmal. Er kommt jedes Mal gleich heraus."
+   ],
+   "themen": [
+    {
+     "id": "eugenie_maschine3",
+     "frage": "Haben Sie eine Malmaschine bestellt?",
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Ein Herr aus Chicago hat den Schein hiergelassen. Ich habe ihn ausgefüllt und meinem Bruder zur Unterschrift hingelegt. Er kam nie zurück."
+      },
+      {
+       "wer": "ich",
+       "text": "Dann gibt es gar keine Maschine?"
+      },
+      {
+       "wer": "eugenie",
+       "text": "Ohne Unterschrift bestelle ich nicht einmal Büroklammern."
+      }
+     ],
+     "gibt": [
+      "za_nie_bestellt"
+     ],
+     "wenn": [
+      "za_halb_rosalie"
+     ]
+    },
+    {
+     "id": "eugenie_weg3",
+     "frage": "Wer darf an den Haken am Kamin?",
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Jeder. Mein Bruder hat ihn auf Augenhöhe gehängt. Auf seine Augenhöhe. Selbst Finchen musste sich bücken."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "eugenie",
+     "text": "Einunddreißig Tage. Wenigstens der Monat ist vollständig."
+    }
+   ]
+  },
+  {
+   "person": "valentin",
+   "gruss": [
+    "Er hält Wache bei den Laternen. Er hat ihnen die Dochte gestutzt.",
+    {
+     "wer": "valentin",
+     "text": "Einer muss hier stehen. Er war nicht gern allein."
+    }
+   ],
+   "themen": [
+    {
+     "id": "valentin_wache3",
+     "frage": "Warum stehen Sie hier?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Dreiundzwanzig Jahre lang habe ich neben ihm gestanden. Man hört nicht einfach auf, nur weil der andere sitzt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Leise. Sie kühlt noch."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_politur"
+   ]
+  },
+  {
+   "person": "valentin",
+   "gruss": [
+    {
+     "wer": "valentin",
+     "text": "Ich kann das erklären. Nur nicht jetzt. Und nicht vor den Dosen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Bitte. Später."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_politur"
+   ],
+   "id": "valentin#2"
+  },
+  {
+   "person": "finchen",
+   "gruss": [
+    "Sie stellt die Tassen ineinander, bis der Turm wackelt. Dann stellt sie sie wieder auseinander."
+   ],
+   "themen": [
+    {
+     "id": "finchen_essen3",
+     "frage": "Haben Sie etwas gegessen?",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Drei Krapfen. Aus Kummer. Einer war mit Senf. Ich habe es nicht einmal gemerkt."
+      },
+      "Sie sieht dich an, und dir fällt etwas ein, das du nicht festhalten kannst."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "finchen",
+     "text": "Fragen Sie mich, wenn ich fertig gestapelt habe."
+    }
+   ]
+  },
+  {
+   "person": "philippa",
+   "gruss": [
+    "Sie sitzt noch immer sehr gerade. Auf dem Teller vor ihr liegt jetzt nichts mehr."
+   ],
+   "themen": [
+    {
+     "id": "philippa_konkurrenz3",
+     "frage": "Malt bei Ihnen eine Maschine?",
+     "zeilen": [
+      {
+       "wer": "philippa",
+       "text": "Drei. Eine gleicht der anderen. Die Kundschaft kauft unsere und verschenkt seine. Sagen Sie das keinem."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "philippa",
+     "text": "Fräulein Himmelreich rechnet seit einer Stunde dieselbe Zahl. Soll ich hinübergehen? Man weiß bei Konkurrenten nie, was sich gehört."
+    }
+   ]
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er hat den Kopf an den Kessel gelehnt. Es sieht aus, als hörten sie einander zu."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_fluss3",
+     "frage": "Kennen Sie einen Fluss mit Q?",
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Quelle."
+      },
+      {
+       "wer": "ich",
+       "text": "Das ist kein Fluss."
+      },
+      {
+       "wer": "kaspar",
+       "text": "Wird aber einer."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Er schläft gleich. Leise."
+    }
+   ]
+  },
+  {
+   "person": "balduin",
+   "gruss": [
+    "Er hat sich einen Schemel ans Tor gestellt und redet in das Schlüsselloch.",
+    {
+     "wer": "balduin",
+     "text": "Und dann singt sie zwanzig Minuten lang und ist doch schon längst … Ach, Sie sind es. Ich erzähle den Herren die Oper. Der Dickere von beiden weint."
+    }
+   ],
+   "themen": [
+    {
+     "id": "balduin_laterne3",
+     "frage": "Wo ist Ihre vierte Laterne?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Hier, unter dem Mantel. Sie mag die Oper nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "balduin",
+     "text": "Um zwei. Es ist erst kurz vor eins."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_florentin",
+   "person": "florentin",
+   "titel": "Ein Mann von Welt",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "florentin",
+       "text": "Fragen Sie nur! Ein Reisender hat keine Geheimnisse! Nur Anschlusszüge!"
+      }
+     ],
+     "hilfe": "Er erzählt von Paris. In seinem Koffer liegen neunzehn Fahrkarten.",
+     "behauptungen": [
+      {
+       "text": "Ich reise seit neunzehn Jahren für dieses Haus.",
+       "mehr": [
+        {
+         "wer": "florentin",
+         "text": "Mit Koffer und Hut! Jeden zweiten Montag! Alle winken!"
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Paris kenne ich wie meine Westentasche.",
+       "mehr": [
+        {
+         "wer": "florentin",
+         "text": "Jede Straße! Fragen Sie mich nach einer Straße! Nein, lieber nach einem Bahnsteig."
+        }
+       ],
+       "bruch": [
+        "Du legst eine Fahrkarte auf den Tisch. Dann noch eine. Bei der siebten hebt er die Hand, sehr leise, wenn eine Hand leise sein kann."
+       ],
+       "bricht": [
+        "f_fahrkarten"
+       ]
+      },
+      {
+       "text": "Herr Himmelreich hat meine Berichte geliebt.",
+       "mehr": [
+        {
+         "wer": "florentin",
+         "text": "Er hat sie beim Kakao vorgelesen. Mit verteilten Rollen! Er war immer der Zug."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "florentin",
+       "text": "Beim ersten Mal ist mir der Zug vor der Nase weggefahren. Da bin ich ins Café gegangen und habe den Bericht trotzdem geschrieben. Und dann hat er ihn vorgelesen, und Finchens Mutter hat geweint, so schön war es in Paris."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie schlafen hier. Zwischen den Koffern."
+      },
+      {
+       "wer": "florentin",
+       "text": "Auf Madrid. Es ist am weichsten."
+      },
+      {
+       "wer": "florentin",
+       "text": "Jetzt glauben Sie mir gar nichts mehr. Das verstehe ich. Aber das mit Rosalie stimmt."
+      }
+     ],
+     "hilfe": "Er war nach dem Nebel im Hof. Wie lange, das steht im Schnee.",
+     "behauptungen": [
+      {
+       "text": "Sie war im Nebel keine Minute weg vom Rohr.",
+       "mehr": [
+        {
+         "wer": "florentin",
+         "text": "Ich höre sie atmen, wenn sie überlegt. Sie überlegt nie lange. Leider."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Nach dem Nebel war ich nur kurz an der Luft.",
+       "mehr": [
+        {
+         "wer": "florentin",
+         "text": "Ein Atemzug, zwei vielleicht. Es war ja so feucht."
+        }
+       ],
+       "bruch": [
+        "Sieben Runden um einen Schneemann sind keine zwei Atemzüge. Er sieht auf seine Schuhe. Der Schnee darauf ist noch nicht ganz geschmolzen."
+       ],
+       "bricht": [
+        "f_kreis"
+       ]
+      },
+      {
+       "text": "Vom Hof aus sieht man nur Schnee.",
+       "mehr": [
+        {
+         "wer": "florentin",
+         "text": "Schnee und den Schneemann. Er trägt übrigens meinen zweitbesten Hut."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_selbst",
+    "f_fahrkarten",
+    "f_kreis"
+   ],
+   "gibt": [
+    "za_links"
+   ],
+   "falsch": [
+    {
+     "wer": "florentin",
+     "text": "Das muss in Belgien gewesen sein. In Belgien ist alles möglich."
+    },
+    {
+     "wer": "florentin",
+     "text": "Sie springen von einem Zug auf den anderen!"
+    },
+    {
+     "wer": "florentin",
+     "text": "Nein. Und diesmal lüge ich nicht einmal."
+    },
+    {
+     "wer": "florentin",
+     "text": "Bitte. Sie war es nicht. Nehmen Sie etwas anderes."
+    }
+   ],
+   "abbruch": [
+    "Er fängt an, einen Koffer zu packen, sehr ordentlich, bis er merkt, dass er nirgendwohin kann. Ihr setzt euch wieder."
+   ],
+   "ende": [
+    {
+     "wer": "florentin",
+     "text": "Jeden Abend reise ich ab. Ich nehme den Koffer, sage Auf Wiedersehen und gehe um den Schneemann. Sieben Runden, das ist ungefähr Mailand. Dann komme ich zurück."
+    },
+    {
+     "wer": "ich",
+     "text": "Und heute Abend?"
+    },
+    {
+     "wer": "florentin",
+     "text": "Heute Abend war Licht im Kakaolager. Da stand einer mit einem Sack auf der Schulter. Auf der linken. Den rechten Arm hielt er ganz fest an sich, so, als hätte er sich den Rippenbogen gestoßen. Oder als hätte er etwas unter dem Kittel."
+    },
+    {
+     "wer": "ich",
+     "text": "Wer?"
+    },
+    {
+     "wer": "florentin",
+     "text": "Ich habe nur den Rücken gesehen. Einen breiten Rücken. Hier haben zwei Männer einen breiten Rücken."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_kasten",
+   "art": "handgriff",
+   "titel": "Was der Igel bewacht",
+   "text": [],
+   "hilfen": [
+    "Schieb die Pinsel zur Seite.",
+    "Es sind drei Dinge: ganz viele kleine Rollen, eine Postkarte und ein halbes Blatt."
+   ],
+   "geloest": [],
+   "gibt": [
+    "f_kasten"
+   ],
+   "szene": {
+    "titel": "Was der Igel bewacht",
+    "auftrag": "Sieh nach, was unter den Pinseln liegt.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "a56b7c",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "spruchrollen",
+      "x": 26,
+      "y": 40,
+      "gross": 1.4,
+      "id": "rollen",
+      "name": "Zweihundert winzige Rollen",
+      "text": "Jede ist mit einem rosa Faden zugebunden. Auf der obersten steht: „Seien Sie tapfer. Das war die letzte.“ Den Satz kennst du. Er steckte heute Nachmittag in deiner neunten Praline."
+     },
+     {
+      "was": "postkarte",
+      "x": 62,
+      "y": 30,
+      "gross": 1.2,
+      "dreh": -8,
+      "id": "karte",
+      "name": "Eine Postkarte aus Brüssel",
+      "text": "Vorn ist eine Praline mit einer Rose. Jemand hat sie so oft angesehen, dass die Ecken rund geworden sind."
+     },
+     {
+      "was": "halbblatt",
+      "x": 60,
+      "y": 66,
+      "gross": 1.3,
+      "dreh": 6,
+      "id": "blatt",
+      "name": "Ein halbes Blatt",
+      "text": "Ganz unten, unter allem anderen. Es ist gefaltet und wieder glatt gestrichen worden, sehr oft."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "pinsel",
+      "x": 58,
+      "y": 58,
+      "gross": 1.3,
+      "dreh": 20,
+      "lose": true,
+      "ueber": "blatt"
+     },
+     {
+      "was": "pinsel",
+      "x": 64,
+      "y": 68,
+      "gross": 1.3,
+      "dreh": -34,
+      "lose": true,
+      "ueber": "blatt"
+     },
+     {
+      "was": "pinsel",
+      "x": 60,
+      "y": 34,
+      "gross": 1.2,
+      "dreh": 70,
+      "lose": true,
+      "ueber": "karte"
+     },
+     {
+      "was": "perle",
+      "x": 40,
+      "y": 74,
+      "gross": 0.8
+     }
+    ]
+   },
+   "funde": {
+    "rollen": [
+     "f_sprueche"
+    ],
+    "karte": [
+     "f_postkarte"
+    ],
+    "blatt": [
+     "za_halb_rosalie"
+    ]
+   }
+  },
+  {
+   "id": "r_wenden",
+   "art": "handgriff",
+   "titel": "Drei Rückseiten",
+   "text": [],
+   "hilfen": [
+    "Zieh an einer Karte, dann dreht sie sich.",
+    "Auf dem halben Blatt lohnt sich die unterste Zeile."
+   ],
+   "geloest": [],
+   "gibt": [
+    "za_strich"
+   ],
+   "szene": {
+    "titel": "Drei Rückseiten",
+    "auftrag": "Nimm jedes Ding in die Hand und dreh es um.",
+    "handgriff": "wenden",
+    "grund": "schreibtisch",
+    "karten": [
+     {
+      "farbe": "f3dbe2",
+      "hand": 2,
+      "tinte": "a8325c",
+      "name": "Aus Brüssel",
+      "vorn": "GRUSS AUS BRÜSSEL\nGroße Ausstellung",
+      "hinten": "Erster Preis.\nEntwurf:\nFerdinand Himmelreich\nMeine!\nMeine! Meine!",
+      "dazu": "Der Strich darunter geht durch das ganze Papier"
+     },
+     {
+      "farbe": "f6efdc",
+      "hand": -1,
+      "tinte": "a8325c",
+      "name": "Eine Rolle",
+      "vorn": "Auf dem Glück\nklebt oft ein Preisschild.",
+      "hinten": "Ziehen Sie es ab.\nAber langsam.",
+      "dazu": "Ihre Schrift, nur viel kleiner"
+     },
+     {
+      "farbe": "e9e2cf",
+      "hand": 1,
+      "tinte": "6b4423",
+      "name": "Das halbe Blatt",
+      "vorn": "Malmaschine, Modell Flora\nMalt tausend Rosen\nin der Stunde",
+      "hinten": "Kein Umtausch.\nKeine Haftung für\nwelke Blätter.\n/",
+      "dazu": "Unten ist nur der Riss"
+     }
+    ],
+    "ende": "Auf der Rückseite vom Bestellschein stehen nur Bedingungen. Ganz unten aber läuft ein brauner Federstrich bis an den Riss und hört dort auf. Jemand hat auf dem anderen Stück geschrieben, als es noch dran war."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_rose",
+   "art": "handgriff",
+   "titel": "Eine Rose für Anfänger",
+   "text": [],
+   "hilfen": [
+    "Der Pinsel liegt immer da, wo es weitergeht. Zieh ihn.",
+    "Von innen nach außen. Beim dritten Blatt in die andere Richtung.",
+    "Zum Schluss den Tropfen: Halt den Pinsel still und warte."
+   ],
+   "geloest": [
+    "Rosalie legt den Kopf schief. Dann nimmt sie die Praline und stellt sie zu den anderen in die Reihe, ganz nach hinten, aber in die Reihe."
+   ],
+   "szene": {
+    "titel": "Eine Rose für Anfänger",
+    "auftrag": "Mal, was Rosalie sagt, einen Strich nach dem anderen.",
+    "handgriff": "handwerk",
+    "bild": "zuckerrose",
+    "anfang": "„Der Pinsel weiß, wo es langgeht“, sagt Rosalie. „Man darf ihn nur nicht erschrecken.“",
+    "schritte": [
+     {
+      "id": "eintauchen",
+      "teil": "rosa",
+      "art": "tragen",
+      "text": "Den Pinsel ins Rosa tauchen",
+      "gut": "„Nicht so tief. Sie sollen malen und nicht baden.“"
+     },
+     {
+      "id": "kern",
+      "teil": "kern",
+      "art": "ziehen",
+      "text": "In der Mitte anfangen, da ist sie noch ganz klein",
+      "gut": "„Jede Rose ist zuerst ein Schneckenhaus.“",
+      "frueh": "„Von innen nach außen. Wie bei Menschen.“"
+     },
+     {
+      "id": "eins",
+      "teil": "blatt1",
+      "art": "ziehen",
+      "text": "Das erste Blatt herumlegen",
+      "gut": "„Das ist das Hemd.“"
+     },
+     {
+      "id": "zwei",
+      "teil": "blatt2",
+      "art": "ziehen",
+      "text": "Das zweite dagegen",
+      "gut": "„Das ist die Bluse. Sie friert leicht.“"
+     },
+     {
+      "id": "drei",
+      "teil": "blatt3",
+      "art": "ziehen",
+      "langsam": true,
+      "text": "Das dritte andersherum, und ganz langsam",
+      "gut": "Rosalie sieht kurz auf ihre linke Hand. Sie sagt nichts dazu."
+     },
+     {
+      "id": "aussen",
+      "teil": "blatt4,blatt5",
+      "art": "ziehen",
+      "text": "Und außen herum den Mantel",
+      "gut": "„Jetzt kann sie ausgehen.“"
+     },
+     {
+      "id": "gruen",
+      "teil": "gruen",
+      "art": "tragen",
+      "text": "Den Pinsel ins Grün",
+      "gut": "„Ausspülen? Wozu? Ein bisschen Rosa schadet keinem Stiel.“"
+     },
+     {
+      "id": "stiel",
+      "teil": "stiel",
+      "art": "ziehen",
+      "text": "Den Stiel nach unten ziehen",
+      "gut": "„Gerade ist langweilig. Der ist gut.“"
+     },
+     {
+      "id": "laub",
+      "teil": "laub",
+      "art": "ziehen",
+      "text": "Ein Blatt zur Seite, wie eine Hand",
+      "gut": "„Sie winkt.“"
+     },
+     {
+      "id": "dornen",
+      "teil": "dorn",
+      "art": "klopfen",
+      "mal": 3,
+      "text": "Drei Dornen antippen",
+      "gut": "„Nie mehr als drei. Sie soll sich wehren und nicht angreifen.“"
+     },
+     {
+      "id": "tropfen",
+      "teil": "tau",
+      "art": "druecken",
+      "sek": 2,
+      "text": "Einen Tropfen Tau daraufsetzen und warten",
+      "gut": "„So. Jetzt lebt sie.“"
+     }
+    ],
+    "rufe": [
+     {
+      "id": "eile",
+      "text": "„Mit Gefühl! Sie sind hier nicht beim Zaunstreichen.“"
+     },
+     {
+      "id": "los",
+      "text": "„Warten. Ein Tropfen fällt, wann er will.“"
+     },
+     {
+      "id": "wasser",
+      "text": "„Das Wasser ist für später. Heute wird nichts abgewaschen.“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kette",
+   "art": "reihe",
+   "titel": "Eine Kette aus Flüssen",
+   "text": [
+    "Jeder Fluss gibt seinen letzten Buchstaben weiter."
+   ],
+   "hilfen": [
+    "Welcher Buchstabe steht am Ende von keinem Fluss? Mit ihm fing alles an.",
+    "Der Mississippi hört mit einem I auf.",
+    "Das Q durfte Florentin sich aussuchen, weil er sechsmal verloren hatte."
+   ],
+   "geloest": [
+    "Auf die Ränder hat Florentin geschrieben, wann es losging. Er schreibt zu allem eine Uhrzeit, wie ein Fahrplan. Zwischen zwei Runden liegen nie mehr als drei Minuten."
+   ],
+   "gibt": [
+    "za_kette"
+   ],
+   "teile": [
+    "M wie Mississippi. „Ich bin noch nicht so weit!“",
+    "I wie Inn. „Zählt der überhaupt?“",
+    "N wie Neckar. „Nicht so schnell!“",
+    "R wie Rhone. „Da war ich schon! Beinahe!“",
+    "E wie Ebro. „Ich hatte ihn auf der Zunge!“",
+    "O wie Oder. „Oder was?“",
+    "Q wie Quitte. „Gibt es den wirklich?“"
+   ]
+  },
+  {
+   "id": "r_wand",
+   "art": "handgriff",
+   "titel": "Gespräch mit einem Koffer",
+   "text": [],
+   "hilfen": [
+    "Er läuft an der Wand entlang. Bleib dicht hinter ihm."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Gespräch mit einem Koffer",
+    "auftrag": "Florentin geht auf und ab. Bleib mit dem Glas bei ihm.",
+    "handgriff": "wand",
+    "farbe": "a8607a",
+    "holz": "6b4630",
+    "gespraech": [
+     {
+      "wo": [
+       0.2,
+       0.5
+      ],
+      "bis": [
+       0.4,
+       0.45
+      ],
+      "name": "Florentin",
+      "text": "So, mein Lieber. Heute fahren wir nicht mehr.",
+      "wer": "florentin"
+     },
+     {
+      "wichtig": true,
+      "wo": [
+       0.45,
+       0.45
+      ],
+      "bis": [
+       0.7,
+       0.5
+      ],
+      "name": "Florentin",
+      "text": "Dir ist es ja gleich. Du warst auch noch nie in Paris.",
+      "wer": "florentin"
+     },
+     {
+      "wichtig": true,
+      "laut": 0.7,
+      "wo": [
+       0.7,
+       0.5
+      ],
+      "bis": [
+       0.85,
+       0.6
+      ],
+      "name": "Florentin",
+      "text": "Er hat jeden Bericht vorgelesen. Alle haben geklatscht. Was hätte ich denn sagen sollen?",
+      "wer": "florentin"
+     },
+     {
+      "wichtig": true,
+      "laut": 0.65,
+      "wo": [
+       0.75,
+       0.55
+      ],
+      "bis": [
+       0.5,
+       0.6
+      ],
+      "name": "Florentin",
+      "text": "Und wenn mir jetzt keiner glaubt, dann glaubt ihr auch keiner.",
+      "wer": "florentin"
+     },
+     {
+      "laut": 0.6,
+      "wo": [
+       0.45,
+       0.6
+      ],
+      "bis": [
+       0.25,
+       0.5
+      ],
+      "name": "Florentin",
+      "text": "Sieh mich nicht so an. Du bist ein Koffer.",
+      "wer": "florentin"
+     }
+    ],
+    "frage": "Wovor hat Florentin Angst?",
+    "antworten": [
+     {
+      "text": "Vor dem Zugfahren.",
+      "warum": "Vor Zügen hat er keine Angst. Er kennt sie alle beim Vornamen."
+     },
+     {
+      "richtig": true,
+      "text": "Dass man ihm nichts mehr glaubt, auch das Wahre nicht."
+     },
+     {
+      "text": "Vor seinem Koffer.",
+      "warum": "Der Koffer ist der Einzige, der nie nachfragt."
+     }
+    ],
+    "id": "r_wand",
+    "kapitel": "zartbitter_03"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_koffer",
+   "art": "handgriff",
+   "titel": "Reisegepäck",
+   "text": [],
+   "hilfen": [
+    "Schieb die Hemden beiseite. Sie sind noch nie getragen worden.",
+    "Such die Fahrkarten, den Leim und den runden braunen Rand."
+   ],
+   "geloest": [
+    "Du legst die Hemden wieder zusammen, Falte auf Falte. Der ganze Koffer riecht nach Leim und nach Hoffnung."
+   ],
+   "szene": {
+    "titel": "Reisegepäck",
+    "auftrag": "Was nimmt jemand mit, der nach Paris fährt?",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "3f6f70",
+    "rahmen": "koffer",
+    "funde": [
+     {
+      "was": "fahrkarte",
+      "x": 30,
+      "y": 36,
+      "gross": 1.3,
+      "dreh": -10,
+      "id": "karten",
+      "name": "Neunzehn Fahrkarten",
+      "text": "Hin und zurück, zweiter Klasse, jedes Jahr eine. Nicht eine hat ein Loch. Der Schaffner hat sie nie gesehen."
+     },
+     {
+      "was": "flaeschchen",
+      "x": 68,
+      "y": 34,
+      "gross": 1.1,
+      "farbe": "e8d9a8",
+      "id": "leim",
+      "name": "Leim und bunte Aufkleber",
+      "text": "Mailand, Madrid, Wien. Auf den letzten Bogen hat jemand geschrieben: „Paris bitte nicht mehr nachdrucken, wir haben genug.“"
+     },
+     {
+      "was": "tassenrand",
+      "x": 60,
+      "y": 66,
+      "gross": 1.2,
+      "id": "rand",
+      "name": "Ein Kaffeerand",
+      "text": "Er ist auf jedem Reisebericht, immer an derselben Stelle. Daneben steht klein gedruckt: „Bahnhofscafé, wir decken auch draußen.“"
+     }
+    ],
+    "dinge": [
+     {
+      "was": "waesche",
+      "x": 34,
+      "y": 44,
+      "gross": 1.6,
+      "dreh": 6,
+      "lose": true,
+      "ueber": "karten"
+     },
+     {
+      "was": "waesche",
+      "x": 60,
+      "y": 60,
+      "gross": 1.6,
+      "dreh": -12,
+      "lose": true,
+      "ueber": "rand"
+     },
+     {
+      "was": "krawattennadel",
+      "x": 46,
+      "y": 76,
+      "gross": 1
+     }
+    ]
+   },
+   "funde": {
+    "karten": [
+     "f_fahrkarten"
+    ]
+   }
+  },
+  {
+   "id": "r_spiegel",
+   "art": "handgriff",
+   "titel": "Verkehrt herum",
+   "text": [],
+   "hilfen": [
+    "Nimm die Lampe und halte sie flach.",
+    "Links, nicht weit vom Rand, ist etwas aus Gold."
+   ],
+   "geloest": [],
+   "gibt": [
+    "m_punkt"
+   ],
+   "szene": {
+    "titel": "Verkehrt herum",
+    "auftrag": "Such im Spiegel, was nicht hineingehört.",
+    "handgriff": "nahaufnahme",
+    "grund": "schokolade",
+    "funde": [
+     {
+      "was": "topfdeckel",
+      "x": 70,
+      "y": 34,
+      "gross": 1.3,
+      "sicht": "lampe",
+      "id": "kelle",
+      "name": "Kupfer, rötlich",
+      "text": "Das ist der Deckel vom großen Kessel. „Kenne ich“, sagt Rosalie von der Tür."
+     },
+     {
+      "was": "glattstelle",
+      "x": 48,
+      "y": 66,
+      "gross": 1,
+      "sicht": "lampe",
+      "id": "flocke",
+      "name": "Schnee, der nicht schmilzt",
+      "text": "Drei Flocken auf dem dunklen Boden. „Weiß“, sagt Rosalie. „Das zählt nicht als Farbe.“"
+     },
+     {
+      "was": "goldloeffel",
+      "x": 24,
+      "y": 50,
+      "gross": 0.34,
+      "dreh": 255,
+      "id": "gold",
+      "name": "Ein goldener Punkt",
+      "text": "Winzig, und verkehrt herum. „Das ist er“, sagt sie. „Das ist kein Messing. Messing hat nie so gute Laune.“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_schrank",
+   "art": "handgriff",
+   "titel": "Elf aus Holz",
+   "text": [],
+   "hilfen": [
+    "Einer glänzt.",
+    "Mit der Lupe sieht man am Stiel noch etwas Winziges.",
+    "Und unten am Holz ist ein blauer Fleck."
+   ],
+   "geloest": [],
+   "gibt": [
+    "za_tatloeffel"
+   ],
+   "szene": {
+    "titel": "Elf aus Holz",
+    "auftrag": "Lauter Löffel aus Buche. Einer tut nur so.",
+    "handgriff": "nahaufnahme",
+    "grund": "loeffelschrank",
+    "funde": [
+     {
+      "was": "goldloeffel",
+      "x": 62.5,
+      "y": 40,
+      "gross": 1.4,
+      "dreh": 90,
+      "id": "gold",
+      "name": "Der Goldene Löffel",
+      "text": "Blank bis in die letzte Rille. Heute Abend beim Essen war noch ein Daumenabdruck von Herrn Himmelreich darauf. Jetzt ist keiner mehr da."
+     },
+     {
+      "was": "faden",
+      "x": 62.5,
+      "y": 46,
+      "gross": 0.6,
+      "sicht": "lupe",
+      "id": "faser",
+      "name": "Eine Faser",
+      "text": "Grau und grob, von einem Putzlappen. Sie hängt dort, wo der Löffel am schmalsten ist."
+     },
+     {
+      "was": "fleck",
+      "x": 57,
+      "y": 88,
+      "gross": 0.8,
+      "farbe": "3f86a8",
+      "id": "politur",
+      "name": "Ein Tropfen Politur",
+      "text": "Blau und noch klebrig. Er riecht so scharf, dass man davon sofort wach wird. Politur für Kupfer."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "ruehrloeffel",
+      "x": 12.5,
+      "y": 40,
+      "gross": 1,
+      "farbe": "c69a64"
+     },
+     {
+      "was": "ruehrloeffel",
+      "x": 25,
+      "y": 40,
+      "gross": 1.05,
+      "farbe": "b98a58"
+     },
+     {
+      "was": "ruehrloeffel",
+      "x": 37.5,
+      "y": 40,
+      "gross": 0.98,
+      "farbe": "cfa670"
+     },
+     {
+      "was": "ruehrloeffel",
+      "x": 50,
+      "y": 40,
+      "gross": 1.03,
+      "farbe": "bd9060"
+     },
+     {
+      "was": "ruehrloeffel",
+      "x": 75,
+      "y": 40,
+      "gross": 1,
+      "farbe": "c69a64"
+     },
+     {
+      "was": "ruehrloeffel",
+      "x": 87.5,
+      "y": 40,
+      "gross": 1.04,
+      "farbe": "b48655"
+     }
+    ]
+   },
+   "funde": {
+    "faser": [
+     "za_faser"
+    ]
+   }
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_igel",
+   "text": "Geh in die Malstube. Unter dem Igel wartet etwas auf dich.",
+   "hilfen": [
+    "Die Malstube liegt ganz unten rechts. Der Blechkasten steht an der Wand zum Musterzimmer.",
+    "Heb erst den Igel herunter, dann schließ auf."
+   ],
+   "fertig": [
+    "za_halb_rosalie"
+   ]
+  },
+  {
+   "id": "z_rueck",
+   "text": "Sieh dir auch die Rückseiten an.",
+   "hilfen": [
+    "Drei Dinge aus dem Kasten sind auf beiden Seiten beschrieben. Oder fast.",
+    "Tippe am Blechkasten auf „Umdrehen“."
+   ],
+   "wenn": [
+    "za_halb_rosalie"
+   ],
+   "fertig": [
+    "za_strich"
+   ]
+  },
+  {
+   "id": "z_rose",
+   "text": "Wem gehört die Rose aus Brüssel?",
+   "hilfen": [
+    "Frag Rosalie nach der Postkarte. Sie wird dir einen Pinsel in die Hand drücken.",
+    "Mal eine Rose, so wie sie es sagt. Achte auf das dritte Blatt.",
+    "Frag sie nach dem dritten Blatt. Dann halte die Postkarte noch einmal ins Licht."
+   ],
+   "wenn": [
+    "za_strich"
+   ],
+   "fertig": [
+    "za_rosenrecht"
+   ]
+  },
+  {
+   "id": "z_spiel",
+   "text": "War Rosalie wirklich zwanzig Minuten lang am Sprachrohr?",
+   "hilfen": [
+    "Florentin Wunderlich sitzt nebenan im Musterzimmer. Er hebt alles auf, sogar seine Niederlagen.",
+    "Frag ihn nach den Spielzetteln und nach der Regel. Dann ordne sie auf dem Mustertisch.",
+    "Der letzte Buchstabe vom Fluss ist der erste vom nächsten Zettel."
+   ],
+   "wenn": [
+    "za_strich"
+   ],
+   "fertig": [
+    "za_kette"
+   ]
+  },
+  {
+   "id": "z_glaubt",
+   "text": "Alles hängt an Florentins Wort. Was ist sein Wort wert?",
+   "hilfen": [
+    "Er redet mit jemandem, wenn er allein ist. Die Wand zur Malstube ist dünn.",
+    "Beim Blechkasten lässt sich ein Glas an die Wand halten. Und sein Musterkoffer ist nicht abgeschlossen."
+   ],
+   "wenn": [
+    "za_kette"
+   ],
+   "fertig": [
+    "f_selbst",
+    "f_fahrkarten"
+   ]
+  },
+  {
+   "id": "z_florentin",
+   "text": "Sprich mit Florentin über Paris.",
+   "hilfen": [
+    "Im Hof ist auch noch etwas zu sehen. Jemand ist im Kreis gelaufen.",
+    "Sprich ihn an und wähle „Zur Rede stellen“. Eine Fahrkarte ohne Loch war nie in einem Zug.",
+    "Er sagt, er sei nur kurz an der Luft gewesen. Die Spur um den Schneemann ist sehr lang."
+   ],
+   "wenn": [
+    "f_selbst",
+    "f_fahrkarten"
+   ],
+   "fertig": [
+    "verhoer:v_florentin"
+   ]
+  },
+  {
+   "id": "z_weiss",
+   "text": "Rosalie hat eine letzte Rose gemalt. Bring sie ihm.",
+   "hilfen": [
+    "Sprich mit Rosalie. Sie traut sich nicht allein hinein.",
+    "Er sitzt noch immer auf seinem Probierstuhl. Leg die Rose neben ihn."
+   ],
+   "wenn": [
+    "verhoer:v_florentin",
+    "za_rosenrecht"
+   ],
+   "fertig": [
+    "griff:beiihm.rose"
+   ]
+  },
+  {
+   "id": "z_gold",
+   "text": "Eine Farbe im Boden gehört nicht hierher.",
+   "hilfen": [
+    "Der Boden im Gießsaal ist ein Spiegel. Sieh hinein, da wo du gerade stehst.",
+    "Der goldene Punkt kommt aus der Ecke mit den Kesseln. Dort steht ein Schrank.",
+    "Mach den Schrank mit den Rührlöffeln auf. Er steht links von der Tür."
+   ],
+   "wenn": [
+    "griff:beiihm.rose"
+   ],
+   "fertig": [
+    "raetsel:r_schrank"
+   ]
+  },
+  {
+   "id": "z_bogen",
+   "text": "Schreib das zweite Pralinenpapier.",
+   "hilfen": [
+    "Oben auf dem Bild wartet das Papier.",
+    "Rosalie war in der Malstube, das beweisen die sieben Zettel. Und der Löffel riecht nach etwas aus einer Dose."
+   ],
+   "wenn": [
+    "raetsel:r_schrank"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_dose",
+   "text": "Politur für Kupfer. Wer hat hier davon gleich zwölf Dosen?",
+   "hilfen": [
+    "Du hast sie schon gesehen, im Marmorsaal.",
+    "Der Schrank mit den Putzmitteln steht rechts neben dem Marmortisch."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "fertig": [
+    "stelle:dosen"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "marzipankiste",
+   "zeilen": [
+    "Vierzig Pfund Marzipan. Jemand hat einen kleinen Stuhl daraus geformt. Er passt genau zum Igel."
+   ]
+  },
+  {
+   "id": "farbregal",
+   "zeilen": [
+    "Zweiunddreißigmal Rosa. Auf einem Glas steht: „Zu fröhlich“. Auf einem anderen: „Montag“."
+   ]
+  },
+  {
+   "id": "fahrplanschrank",
+   "zeilen": [
+    "Alle Fahrpläne Europas, nach Farben geordnet. Der von Paris ist ganz weich vom vielen Blättern."
+   ]
+  },
+  {
+   "id": "salonspiegel",
+   "zeilen": [
+    "Auf dem Glas steht mit Seife: „Sie sehen gut aus. Nehmen Sie noch eine. F. H.“"
+   ]
+  },
+  {
+   "id": "flurbank",
+   "zeilen": [
+    "Unter der Bank liegt ein roter Handschuh. Er ist viel zu klein für alle hier. Morgen früh steht der andere vor dem Tor."
+   ]
+  },
+  {
+   "id": "schneehaufen",
+   "zeilen": [
+    "Aus dem Schneehaufen ragt ein Stiel. Es ist ein Löffel. Jemand hat hier Schnee gekostet und ihn für zu mild befunden."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_spruch",
+   "zeilen": [
+    {
+     "wer": "rosalie",
+     "text": "Sagen Sie es den anderen?"
+    }
+   ],
+   "wenn": [
+    "thema:rosalie_sprueche"
+   ],
+   "titel": "Ein Geheimnis mit rosa Faden",
+   "wahl": {
+    "frage": "Zweihundert kleine Rollen",
+    "optionen": [
+     {
+      "id": "geheim",
+      "text": "Nein. Das bleibt zwischen uns und dem Igel.",
+      "zeilen": [
+       "Sie greift in den Kasten, ohne hinzusehen, und legt dir eine Rolle in die Hand. „Wer fragt, ist schon halb da“, steht darauf. „Den Rest machen die Füße.“"
+      ],
+      "gibt": [
+       "g_zart_sprueche_geheim"
+      ]
+     },
+     {
+      "id": "sagen",
+      "text": "Man sollte es ihnen sagen. Sie lesen sie alle.",
+      "zeilen": [
+       {
+        "wer": "rosalie",
+        "text": "Alle?"
+       },
+       {
+        "wer": "ich",
+        "text": "Fräulein Himmelreich hat eine unter der Schreibunterlage. Ich habe sie gesehen."
+       },
+       "Rosalie setzt sich auf den Hocker, neben den Igel. So sitzen die beiden eine ganze Weile."
+      ],
+      "gibt": [
+       "g_zart_sprueche_sagen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_paris",
+   "zeilen": [
+    {
+     "wer": "florentin",
+     "text": "Er hat mir jedes Jahr eine Fahrkarte gekauft. Nach dem Abschnitt hat er nie gefragt. Jetzt weiß ich nicht, ob er es wusste."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_florentin"
+   ],
+   "titel": "Neunzehnmal Paris",
+   "wahl": {
+    "frage": "Was sagst du ihm?",
+    "optionen": [
+     {
+      "id": "fahren",
+      "text": "Fahren Sie hin. Der nächste Zug geht um sechs Uhr zwölf.",
+      "zeilen": [
+       "Er wird blass. Dann holt er den Koffer mit den Messingecken unter dem Tisch hervor und macht den ersten Kratzer hinein, mit dem Fingernagel. „Damit er nicht so neu aussieht“, sagt er."
+      ],
+      "gibt": [
+       "g_zart_paris_fahren"
+      ]
+     },
+     {
+      "id": "schreiben",
+      "text": "Schreiben Sie weiter. Es war sehr schön dort.",
+      "zeilen": [
+       {
+        "wer": "florentin",
+        "text": "Finden Sie? Auch Wien?"
+       },
+       {
+        "wer": "ich",
+        "text": "Vor allem Wien."
+       },
+       "Er zieht ein Notizbuch heraus und schreibt eine Uhrzeit hinein. Dann schreibt er lange nichts, und dann sehr schnell."
+      ],
+      "gibt": [
+       "g_zart_paris_schreiben"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_tuer",
+   "zeilen": [
+    "Rosalie geht neben dir her durch den Flur, die Praline auf der flachen Hand. Vor den Laternen bleibt sie stehen und gibt sie dir.",
+    {
+     "wer": "rosalie",
+     "text": "Sagen Sie ihm, sie hat ein drittes Blatt."
+    }
+   ],
+   "wenn": [
+    "m_weisse_rose"
+   ],
+   "titel": "Bis zur Tür",
+   "personen": {
+    "rosalie": [
+     13.5,
+     10.5
+    ],
+    "valentin": [
+     9.5,
+     10.5
+    ]
+   }
+  },
+  {
+   "id": "e_farbe",
+   "zeilen": [
+    {
+     "wer": "rosalie",
+     "text": "Warten Sie. Nicht bewegen."
+    },
+    "Sie steht auf der Schwelle, macht ein Auge zu und misst mit dem Pinsel. Sie sieht nicht zu ihm. Sie sieht auf den Boden.",
+    {
+     "wer": "rosalie",
+     "text": "Da spiegelt sich etwas. Das Kupfer kenne ich, das ist rötlich. Die Lampen sind gelb. Aber dazwischen ist noch eine Farbe. Die haben wir sonst nur an einem einzigen Ding im Haus."
+    }
+   ],
+   "wenn": [
+    "griff:beiihm.rose"
+   ],
+   "titel": "Eine falsche Farbe"
+  },
+  {
+   "id": "e_politur",
+   "zeilen": [
+    {
+     "wer": "valentin",
+     "text": "Suchen Sie etwas?"
+    },
+    "Er steht hinter dir in der Tür. Er hat keine Schürze um. Es ist das erste Mal, dass du ihn ohne siehst, und er sieht aus wie ein Haus ohne Dach.",
+    {
+     "wer": "ich",
+     "text": "Politur."
+    },
+    "Er wird rot, langsam, von unten nach oben. Er fragt nicht, wozu."
+   ],
+   "wenn": [
+    "stelle:dosen"
+   ],
+   "titel": "Elf Dosen",
+   "personen": {
+    "valentin": [
+     18.5,
+     15.5
+    ]
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Das zweite Pralinenpapier",
+  "saetze": [
+   "Rosalie war im Nebel {wo}. Das beweist eine Kette aus {kette}.",
+   "Florentin Wunderlich war noch nie {paris}. Gelogen hat er trotzdem nur einmal.",
+   "Der Goldene Löffel hängt zwischen {holz}. Er riecht nach {riecht}."
+  ],
+  "hilfen": [
+   "Sieben Zettel, und jeder hält den nächsten fest.",
+   "Im Schrank hingen elf aus Buche. Darunter war ein blauer Tropfen."
+  ],
+  "luecken": {
+   "wo": {
+    "liste": "wo",
+    "wort": 0
+   },
+   "kette": {
+    "liste": "kette",
+    "wort": 2
+   },
+   "paris": {
+    "liste": "paris",
+    "wort": 1
+   },
+   "holz": {
+    "liste": "holz",
+    "wort": 0
+   },
+   "riecht": {
+    "liste": "riecht",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "wo": [
+    {
+     "text": "am Sprachrohr"
+    },
+    {
+     "text": "am Kamin"
+    },
+    {
+     "text": "in Brüssel"
+    }
+   ],
+   "kette": [
+    {
+     "text": "Pralinen"
+    },
+    {
+     "text": "Koffern"
+    },
+    {
+     "text": "Flüssen"
+    }
+   ],
+   "paris": [
+    {
+     "text": "im Bahnhofscafé"
+    },
+    {
+     "text": "in Paris"
+    },
+    {
+     "text": "am Schneemann"
+    }
+   ],
+   "holz": [
+    {
+     "text": "den Rührlöffeln"
+    },
+    {
+     "text": "den Kostlöffeln"
+    },
+    {
+     "text": "den Medaillen"
+    }
+   ],
+   "riecht": [
+    {
+     "text": "Veilchen"
+    },
+    {
+     "text": "Politur für Kupfer"
+    },
+    {
+     "text": "Senf"
+    }
+   ]
+  },
+  "wenn": [
+   "raetsel:r_schrank"
+  ]
+ }
+}

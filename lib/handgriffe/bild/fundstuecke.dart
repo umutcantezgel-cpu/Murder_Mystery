@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../../ui/pfade.dart';
+import 'rasierspiegel.dart' show maleFalschenBart, maleMelone;
 import 'stift.dart';
 
 part 'fundstuecke_papier.dart';

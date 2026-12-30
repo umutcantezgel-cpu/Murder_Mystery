@@ -501,6 +501,10 @@ def handgriff(d, b, felder, kapitel):
         if t.typ == 'anfang' and szene['handgriff'] in ('kochen', 'maschine', 'handwerk', 'chemie'):
             szene['anfang'] = zusammen(d, zeilen)
             continue
+        if t.typ == 'zettel' and szene['handgriff'] == 'handwerk':
+            # `+zettel`, darunter mit `- ` die Zeilen, die im Bild auf Papier stehen (`zweiplaene`, `zettelriss`)
+            szene['zeilen'] = t.worte_text('-')
+            continue
         if t.typ == 'schritt' and szene['handgriff'] == 'taschenuhr':
             # `+schritt krone` (krone, deckel, feder, schrauben, werk), darunter der Zettel dazu (kommt als Tipp)
             # und mit `! `, was man denkt, wenn es gelungen ist
@@ -958,6 +962,15 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'abdruck', 'rohr', 'heiss', 'da') and szene['handgriff'] == 'leitung':
+            # `+rohr kuehlraum`, darunter, woran man merkt, dass es das falsche ist. `+abdruck` viermal, der Reihe nach
+            if t.typ == 'rohr':
+                szene.setdefault('rohre', []).append({'id': t.id, 'text': zusammen(d, zeilen)})
+            elif t.typ == 'abdruck':
+                szene.setdefault('abdruecke', []).append(zusammen(d, zeilen))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('schatten', 'wort', 'anfang', 'allein', 'damals', 'heute', 'falsch', 'stimmt') and szene['handgriff'] == 'milchglas':
             if t.typ == 'schatten':
                 # `+schatten mandel`, darunter, was gerufen wird und was drinnen ankommt. `++wieder`: schaut noch einmal herein und sagt das
@@ -1248,6 +1261,10 @@ def handgriff(d, b, felder, kapitel):
             # `+etappe links sek=4.5` (gerade, links, rechts, stufe, tuer, beine), darunter, was der andere dabei sagt
             szene.setdefault('weg', []).append({'art': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen) if zeilen else ''})
             continue
+        if t.typ == 'anfang' and szene['handgriff'] == 'tragen':
+            # der erste Satz, wenn es keine Torte ist
+            szene['anfang'] = zusammen(d, zeilen)
+            continue
         if t.typ == 'rutscht' and szene['handgriff'] == 'tragen':
             # was jemand sagt, wenn die Torte an den Rand gerutscht ist, der Reihe nach
             szene.setdefault('rutscht', []).append(zusammen(d, zeilen))
@@ -1456,12 +1473,12 @@ def handgriff(d, b, felder, kapitel):
     if szene['handgriff'] == 'faehrte':
         w = szene.get('spuren', [])
         for x in w:
-            if x.get('art', 'stiefel') not in ('stiefel', 'schuh', 'pfote') or not re.fullmatch(r'[\d.]+,[\d.]+(\*\d+)?(;[\d.]+,[\d.]+(\*\d+)?)+', x.get('punkte', '')):
-                raise Fehler(f'Zeile {b.nr}: `+spur {x["id"]}` braucht `punkte=x,y;x,y;…` und als `art` stiefel, schuh oder pfote')
+            if x.get('art', 'stiefel') not in ('stiefel', 'schuh', 'absatz', 'filz', 'pfote', 'huf') or not re.fullmatch(r'[\d.]+,[\d.]+(\*\d+)?(;[\d.]+,[\d.]+(\*\d+)?)+', x.get('punkte', '')):
+                raise Fehler(f'Zeile {b.nr}: `+spur {x["id"]}` braucht `punkte=x,y;x,y;…` und als `art` stiefel, schuh, absatz, filz, pfote oder huf')
         ids = [x['id'] for x in w]
         if not ids or len(set(ids)) != len(ids) or not set(szene.get('folge', [])) <= set(ids) or szene.get('folge', []) != [i for i in ids if i in szene.get('folge', [])]:
             raise Fehler(f'Zeile {b.nr}: `$ folge` nennt Spuren in der Reihenfolge, in der sie auch dastehen: {ids}')
-        if 'wo' in szene and (szene['wo'] not in ('torhaus', 'tor', 'turm', 'keller') or 'frage' not in szene) or 'suche' in szene and not {'suchen', 'leer'} <= set(szene):
+        if 'wo' in szene and (szene['wo'] not in (('lager', 'probier', 'fabriktor', 'pfoertner', 'kontor', 'salon', 'muster', 'mal') if szene.get('hof') == 'fabrik' else ('torhaus', 'tor', 'turm', 'keller')) or 'frage' not in szene) or 'suche' in szene and not {'suchen', 'leer'} <= set(szene):
             raise Fehler(f'Zeile {b.nr}: zu `$ wo` gehört `+frage`, zu `$ suche` gehören `+suchen` und `+leer`')
     if szene['handgriff'] == 'stoppuhr':
         w = szene.get('werke', [])
@@ -1629,6 +1646,9 @@ def handgriff(d, b, felder, kapitel):
         allein = [x['id'] for x in frei if fest + x['watt'] > szene['grenze']]
         if not {x['id'] for x in g} <= {'teekocher', 'kaffee', 'handy', 'verstaerker', 'kette'} or not 3 <= len(frei) <= 4 or len(g) - len(frei) != 1 or len(paare) != 1 or allein:
             raise Fehler(f'Zeile {b.nr}: die Leiste braucht ein festes Gerät und drei oder vier freie, und genau zwei davon dürfen zusammen zu viel sein: {paare} {allein}')
+    if szene['handgriff'] == 'leitung':
+        if len(szene.get('abdruecke', [])) != 4 or {x['id'] for x in szene.get('rohre', [])} != {'wasser', 'kuehlraum', 'kontor', 'probiersaal'}:
+            raise Fehler(f'Zeile {b.nr}: die Leitung braucht viermal `+abdruck` und `+rohr` für wasser, kuehlraum, kontor und probiersaal')
     if szene['handgriff'] == 'milchglas':
         ids = [s['id'] for s in szene.get('schatten', [])] + [szene.get('bleibt')]
         if not 4 <= len(set(ids)) == len(ids) <= 8 or None in ids:
