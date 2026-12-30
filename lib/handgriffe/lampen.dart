@@ -171,6 +171,7 @@ class _LampenState extends AufgabeZustand<Lampen> {
       onZurueck: onZurueck,
       onTipp: ende ? null : tipp,
       onTaste: _taste,
+      tasten: HandgriffTaste.waehlen(l),
       werkzeuge: [
         HandgriffWerkzeug(l.handgriff_locken_vorn, Icons.replay_rounded, gewaehlt: false, onTap: () {
           if (ende) return;

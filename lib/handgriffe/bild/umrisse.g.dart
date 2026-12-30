@@ -105,6 +105,7 @@ const Map<String, String> umrisse = {
   'mondsiegel': '000007e01ff03ff87ffc7ffe7ffe7ffe7ffe7ffe7ffe3ffc1ff80ff007e00000',
   'motte': '000000006006799e7ffe7ffe7ffe7ffe7ffe3ffc1ff81ff80ff00e7000000000',
   'muellsack': '000003801ff03ff87ffc7ffc7ffe7ffe7ffe7ffe3ffe3ffc3ffc1ff80ff007e0',
+  'muenzrollen': '000003fc3ffc3ffe3ffe3ffe3ffc7ffc7ff0fff8fff8fff8fff87ff800700000',
   'nadel': '0003000300030007000700070007ffffffff0007000700070007000300030003',
   'nagel': '00004000400078007f807fe040e0403000180008000c00040006000200000000',
   'nikolaus': '018007e00ff00ff81ff81ff81ff83ffc3ffe7ffe7ffe7ffe7ffe7ffe7ffe3ffc',

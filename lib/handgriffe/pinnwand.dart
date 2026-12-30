@@ -510,6 +510,7 @@ abstract class PinnwandZustand<T extends StatefulWidget> extends AufgabeZustand<
       onZurueck: onZurueck,
       onTipp: ende ? null : tipp,
       onTaste: _taste,
+      tasten: HandgriffTaste.waehlen(l),
       meldung: meldung,
       fertig: bereit && !ende ? HandgriffFertig(l.handgriff_wand_pruefen, pruefe, schluessel: const Key('handgriff-pruefen')) : null,
     );

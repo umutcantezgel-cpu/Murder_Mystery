@@ -428,7 +428,7 @@ Auf der Rückseite klebt ein Streifen vom alten Bogen. „… and said nothing.�
 = Five names
 Winzig, untereinander, in fünf Tinten. Crane. Wren. Falk. Seidel. Und ganz unten, schwarz und gerade: M. Ellison.
 = Tiny, one below the other, in five inks. Crane. Wren. Falk. Seidel. And right at the bottom, black and straight: M. Ellison.
-+fund strich was=faden x=62 y=80 gross=0.8 farbe=15151a sicht=lampe
++fund strich was=faden x=62 y=80 gross=0.8 farbe=cfd3e6 sicht=lampe
 # Ein leerer Strich
 = An empty line
 Unter dem letzten Namen ist noch eine Zeile gezogen. Sie glänzt im flachen Licht. Die Tinte ist jünger als alles andere hier.

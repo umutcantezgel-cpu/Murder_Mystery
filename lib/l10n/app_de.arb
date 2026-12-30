@@ -5806,6 +5806,42 @@
   "@handgriff_tasten_scharf": {
     "description": "Handgriff Fernrohr, Tastenhilfe unten am PC: steht hinter den Bildern der Tasten Bild auf und Bild ab"
   },
+  "handgriff_tasten_waehlen": "wählen",
+  "@handgriff_tasten_waehlen": {
+    "description": "Handgriff, Tastenhilfe unten am PC: Aufgaben, in denen die Pfeile von Ding zu Ding springen: steht hinter dem Bild der Pfeiltasten"
+  },
+  "handgriff_tasten_drehen": "drehen",
+  "@handgriff_tasten_drehen": {
+    "description": "Handgriff, Tastenhilfe unten am PC: Schlösser und Scheiben: steht hinter dem Bild der Pfeiltasten"
+  },
+  "handgriff_tasten_tippen": "tippen",
+  "@handgriff_tasten_tippen": {
+    "description": "Handgriff, Tastenhilfe unten am PC: Zahlenschloss: steht hinter dem Bild der Ziffern- oder Buchstabentasten"
+  },
+  "handgriff_tasten_nehmen": "nehmen",
+  "@handgriff_tasten_nehmen": {
+    "description": "Handgriff, Tastenhilfe unten am PC: Tresor, Karten: steht hinter dem Bild der Taste E"
+  },
+  "handgriff_tasten_schieben": "schieben",
+  "@handgriff_tasten_schieben": {
+    "description": "Tastenhilfe: Die Pfeile schieben einen Streifen hin und her"
+  },
+  "handgriff_tasten_fragen": "fragen",
+  "@handgriff_tasten_fragen": {
+    "description": "Tastenhilfe: Die Taste stellt die gelegte Frage"
+  },
+  "handgriff_tasten_spielen": "spielen",
+  "@handgriff_tasten_spielen": {
+    "description": "Tastenhilfe: Die Taste schlägt den gewählten Ton am Klavier an"
+  },
+  "handgriff_tasten_hoeren": "hören",
+  "@handgriff_tasten_hoeren": {
+    "description": "Tastenhilfe: Die Taste lässt das Band oder die Stimme laufen und hält sie an"
+  },
+  "handgriff_tasten_spulen": "halten zum Spulen",
+  "@handgriff_tasten_spulen": {
+    "description": "Tastenhilfe: Solange man die Pfeile hält, spult das Tonband"
+  },
   "handgriff_tasten_klopfen": "klopfen",
   "@handgriff_tasten_klopfen": {
     "description": "Handgriff Klopfzeichen, Tastenhilfe unten am PC: steht hinter dem Bild der Taste E"

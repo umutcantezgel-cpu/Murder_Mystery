@@ -298,6 +298,7 @@ class _SchritteState extends HandgriffZustand<Schritte> {
         onZurueck: widget.onZurueck,
         onTipp: _ruht ? null : _tipp,
         onTaste: _tastatur,
+        tasten: HandgriffTaste.waehlen(l),
         onBlaettern: (um) => _ruht ? null : _hoere(_Lauf.nacht, ((_stueck ?? (um > 0 ? -1 : 0)) + um) % s.weg.length),
         meldung: meldung ?? (_begonnen ? null : l.handgriff_schritte_hilfe(s.raeume[s.weg.first]!.name)),
         werkzeuge: [

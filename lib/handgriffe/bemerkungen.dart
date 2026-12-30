@@ -118,6 +118,7 @@ const _saetze = <String, List<(String, String)>>{
   'fuellfeder': [('Ein Füllfederhalter. Eingetrocknet.', 'A fountain pen. Dried up.')],
   'garnrolle': [('Garn. Ordentlich aufgewickelt.', 'Thread. Neatly wound.')],
   'gartenzwerg': [('Ein Gartenzwerg. Er verrät nichts.', 'A garden gnome. He is not telling.'), ('Er lächelt. Das tut er immer.', 'He is smiling. He always does.')],
+  'muenzrollen': [('Zwei Rollen Münzen. Schwerer, als sie aussehen.', 'Two rolls of coins. Heavier than they look.')],
   'geldschein': [('Ein Geldschein. Du lässt ihn liegen.', 'A banknote. You leave it where it is.')],
   'giesskanne': [('Eine Gießkanne. Halb voll. Oder halb leer.', 'A watering can. Half full. Or half empty.')],
   'glassplitter': [('Vorsicht, scharf. Sonst nichts.', 'Careful, sharp. Nothing else.')],

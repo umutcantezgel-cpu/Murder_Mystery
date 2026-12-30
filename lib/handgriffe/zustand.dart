@@ -33,7 +33,10 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
   final _tasten = <LogicalKeyboardKey>{};
   Timer? _meldungAus;
   Duration _letzter = Duration.zero, _untenUm = Duration.zero;
-  Offset? _unten;
+  Offset? _unten, _raste;
+
+  /// Wohin die Pfeile zuletzt führten: Eingerastet wird nur nach vorn oder zur Seite, sonst käme man von einem Ding nicht mehr weg.
+  Offset _weg = Offset.zero;
   Offset _letzterOrt = Offset.zero;
 
   /// Sekunden, in denen die Uhr lief.
@@ -76,6 +79,10 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
   /// Ein Bild weiter. Wahr, solange sich noch etwas bewegt.
   bool schritt(double dt) => false;
 
+  /// Das nächste Ding, an dem das Fadenkreuz einrasten darf, wenn die Pfeile bei [p] losgelassen
+  /// werden. Kleines trifft man mit Tasten sonst schwer. Von selbst rastet nichts ein.
+  Offset? raste(Offset p) => null;
+
   /// Weitere Tasten der Szene.
   bool taste(KeyEvent e) => false;
 
@@ -95,13 +102,18 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
       double achse(LogicalKeyboardKey minus, LogicalKeyboardKey plus) => (_tasten.contains(plus) ? 1.0 : 0) - (_tasten.contains(minus) ? 1 : 0);
       final d = Offset(achse(LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight), achse(LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowDown));
       if (d != Offset.zero) {
-        final p = zeiger + d / d.distance * dt * tastenTempo;
+        _weg = d / d.distance;
+        final p = zeiger + _weg * dt * tastenTempo;
         _ziehe(Offset(p.dx.clamp(0, flaeche.width), p.dy.clamp(0, flaeche.height)));
       }
+    } else if (_raste case final ziel?) {
+      final rest = ziel - zeiger, weit = dt * tastenTempo * 0.6;
+      if (rest.distance <= weit) _raste = null;
+      _ziehe(rest.distance <= weit ? ziel : zeiger + rest / rest.distance * weit);
     }
     final lebt = schritt(dt);
     effekte.removeWhere((e) => zeit.value - e.seit > HandgriffEffekt.dauer);
-    if (!lebt && effekte.isEmpty && _tasten.isEmpty) {
+    if (!lebt && effekte.isEmpty && _tasten.isEmpty && _raste == null) {
       _ticker.stop();
       _letzter = Duration.zero;
     }
@@ -114,7 +126,20 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
     _ticker.start();
   }
 
-  void ruheTasten() => _tasten.clear();
+  void ruheTasten() {
+    _tasten.clear();
+    _raste = null;
+  }
+
+  void _rasteEin() {
+    if (gedrueckt || _tasten.isNotEmpty) return;
+    final ziel = raste(zeiger);
+    if (ziel == null) return;
+    final hin = ziel - zeiger;
+    if (hin.distance < 0.1 || (hin.dx * _weg.dx + hin.dy * _weg.dy) < -0.25 * hin.distance) return;
+    _raste = ziel;
+    lebe();
+  }
 
   /// Der Finger, der gerade gilt. Ein zweiter, der daneben aufliegt, zieht nichts mit.
   int? _finger;
@@ -172,9 +197,10 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
     final k = e.logicalKey;
     if (handgriffPfeile.contains(k)) {
       if (e is KeyUpEvent) {
-        _tasten.remove(k);
+        if (_tasten.remove(k)) _rasteEin();
       } else {
         finger = false;
+        _raste = null;
         _tasten.add(k);
         if (!zeigerSichtbar) setState(() => zeigerSichtbar = true);
         lebe();
@@ -185,6 +211,9 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
       if (e is KeyDownEvent) {
         // Wer mit der Taste drückt, muss sehen, worauf.
         if (!zeigerSichtbar) setState(() => zeigerSichtbar = true);
+        // Wer schon drückt, während es noch einrastet, meint das Ding.
+        if (_raste case final ziel?) _ziehe(ziel);
+        _raste = null;
         _drueckeAn(zeiger, e.timeStamp);
       }
       if (e is KeyUpEvent) _lasseLos(zeiger, e.timeStamp);
@@ -211,6 +240,7 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
           behavior: HitTestBehavior.opaque,
           onPointerHover: (e) {
             finger = false;
+            _raste = null;
             if (zeigerSichtbar) setState(() => zeigerSichtbar = false);
             _ziehe(e.localPosition / einheit);
           },
@@ -275,9 +305,9 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
   );
 }
 
-/// Fadenkreuz für den Zeiger, den die Tasten lenken.
-void maleZeiger(Canvas c, Offset o) {
-  final p = Paint()..style = PaintingStyle.stroke..strokeWidth = 0.3..color = const Color(0xE6FFFFFF);
+/// Fadenkreuz für den Zeiger, den die Tasten lenken. [an]: Darunter liegt etwas, das man anfassen kann.
+void maleZeiger(Canvas c, Offset o, {bool an = false}) {
+  final p = Paint()..style = PaintingStyle.stroke..strokeWidth = an ? 0.42 : 0.3..color = an ? const Color(0xFFFFD682) : const Color(0xE6FFFFFF);
   c
     ..drawCircle(o, 1.8, Paint()..style = PaintingStyle.stroke..strokeWidth = 0.7..color = const Color(0x88000000))
     ..drawCircle(o, 1.8, p);
