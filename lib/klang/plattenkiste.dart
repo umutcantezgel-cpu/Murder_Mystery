@@ -117,6 +117,7 @@ const platten = [
   Platte('abendfrieden', 'Ruheprobe', Color(0xFF8FBF5A), akte: 'abendfrieden', rueckseite: 'Letzte Lampions', zugabe: 'Heckenhöhe'),
   Platte('siegel', 'Tal des Mondes', Color(0xFFD9583B), akte: 'siegel', rueckseite: 'Glut', zugabe: 'Quadrat C, Fund vier'),
   Platte('zartbitter', 'Vierhundert Nikoläuse', Color(0xFFD6336C), akte: 'zartbitter', rueckseite: 'Zwei Löffel Zucker', zugabe: 'Krümel auf Marmor'),
+  Platte('maskenball', 'Zwanzig Minuten Sonne', Color(0xFFF7CE68), akte: 'maskenball', rueckseite: 'Wer tanzt da?', zugabe: 'Auf Strümpfen über Marmor'),
   Platte('aufloesung', 'Der Regen lässt nach', Color(0xFFF6C77E), ende: 'ende_meister'),
   Platte('aufloesung_dunkel', 'Zu spät', Color(0xFF9AA0A8), ende: 'ende_justizirrtum'),
   // Aus der langen Geschichte.
@@ -135,7 +136,7 @@ const platten = [
   Platte('ganz', 'Ganz', Color(0xFFF2DDB0), kapitel: 'geschichte_12', rueckseite: 'Danach', rueckstueck: 'danach'),
   // Das zweite Buch.
   Platte('zwei_stuehle', 'Zwei Stühle', Color(0xFFB5533C), kapitel: 'geschichte_13'),
-  Platte('maskenball', 'Bis Mitternacht', Color(0xFFE2C35A), kapitel: 'geschichte_14'),
+  Platte('bis_mitternacht', 'Bis Mitternacht', Color(0xFFE2C35A), kapitel: 'geschichte_14'),
   Platte('tauwetter', 'Guten Morgen, Frau Zumbusch', Color(0xFF8FC3C9), kapitel: 'geschichte_15'),
   Platte('fruehstueck', 'Frühstück auf dem Wasser', Color(0xFF6FA3B8), kapitel: 'geschichte_16', rueckseite: 'Luft holen', rueckstueck: 'atempause', zugabe: 'Zwei Enden', zugabestueck: 'zwei_enden'),
   Platte('unterwegs', 'Unterwegs', Color(0xFF7FA05A), kapitel: 'geschichte_17', rueckseite: 'Siebenundzwanzig Haltestellen', rueckstueck: 'haltestellen'),

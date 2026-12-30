@@ -2,6 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:mordakte_klang/mordakte_klang.dart' show musikDatei;
+
+import 'klang.dart' show Klang;
 
 /// Ein Geräusch in einer vorgelesenen Szene: Bei [ms] der Aufnahme erklingt
 /// [klang] ([mal]-mal), der Erzähler schweigt dafür [halt] Millisekunden.
@@ -93,8 +96,24 @@ class Aufnahmen {
   static String _name(String kennung) => kennung.replaceAll(RegExp('[.@]'), '-');
 
   /// Datei zum Baustein [kennung], wenn die Aufnahme zum [text] passt.
-  String? datei(String akte, String kennung, String text) =>
-      _verzeichnis[_platz(akte)]?[kennung] == pruefsumme(text) ? _wennDa(_pfad(akte, kennung)) : null;
+  String? datei(String akte, String kennung, String text) {
+    _geraeuscheHolen(_platz(akte));
+    return _verzeichnis[_platz(akte)]?[kennung] == pruefsumme(text) ? _wennDa(_pfad(akte, kennung)) : null;
+  }
+
+  final _geraeuscheGeholt = <String>{};
+
+  /// Sobald der erste Satz einer Akte gefragt ist, holen Handys alle Geräusche, von denen darin erzählt wird.
+  void _geraeuscheHolen(String platz) {
+    if (bald == null || !_geraeuscheGeholt.add(platz)) return;
+    final hier = '$_ordner/$platz/';
+    bald!(_klaenge([for (final e in _einsaetze.entries) if (e.key.startsWith(hier) && !e.key.substring(hier.length).contains('/')) ...e.value]));
+  }
+
+  static Set<String> _klaenge(Iterable<Einsatz> folge) => {
+    for (final e in folge)
+      if (Klang.szenenDatei(e.klang) case final d?) 'assets/klang/${musikDatei(d)}',
+  };
 
   /// Aufnahme des Bausteins [kennung], gleich zu welchem Wortlaut. Nur für
   /// Stellen, die keinen Text dazu zeigen (Kostprobe).
@@ -102,8 +121,10 @@ class Aufnahmen {
       _verzeichnis[_platz(akte)]?.containsKey(kennung) ?? false ? _wennDa(_pfad(akte, kennung)) : null;
 
   /// Holt diese Bausteine vor allen anderen, falls sie noch nicht auf dem Gerät liegen.
-  void zuerst(String akte, Iterable<String> kennungen) =>
-      bald?.call([for (final k in kennungen) if (_verzeichnis[_platz(akte)]?.containsKey(k) ?? false) _pfad(akte, k)]);
+  void zuerst(String akte, Iterable<String> kennungen) {
+    final pfade = [for (final k in kennungen) if (_verzeichnis[_platz(akte)]?.containsKey(k) ?? false) _pfad(akte, k)];
+    bald?.call([...pfade, ..._klaenge([for (final p in pfade) ...einsaetze(p)])]);
+  }
 
   /// Sprachen der [ansage]n.
   static const ansageSprachen = {'de', 'en'};

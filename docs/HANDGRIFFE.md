@@ -1091,6 +1091,16 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `papagei`: Stimmen aus einem Vogel
+
+Ein Papagei macht mehrere Leute durcheinander nach. Man zieht ihm ein Stück Zucker aus der Schale zum Schnabel, dann redet er: Jedes Wort ist eine Feder, jede Stimme hat ihre eigene Farbe, ihr eigenes Muster und ihre eigene Tonlage. Man fängt die Wörter in der richtigen Reihenfolge, in der Luft oder auf der Theke, sie hängen dann an der Schnur ihrer Stimme. Ist der Satz fertig, nimmt man seine Federn und steckt sie zu dem Ding, das dem Menschen gehört. Was der Vogel von sich aus sagt, kommt auf grauen Federn. Nichts läuft davon, liegen gebliebene Federn warten. Regeln: `papagei_spiel.dart`, Bild: `bild/papagei.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `stimmen` | zwei bis sechs: `id`, `satz` (mit Anführungszeichen, höchstens fünf Wörter), `ding` (ein Fundstück), `name` (Schild am Ding), `text` beim Antippen, `gut`, wenn beides beisammen ist, `farbe` (sonst von selbst) |
+| `runden` | wer zusammen redet: `stimmen` (eine bis drei Kennungen, bei dreien nur kurze Sätze) und `eigen`, Wörter mit Leerzeichen dazwischen. Zusammen höchstens fünfzehn Wörter |
+| `anfang`, `falsch` | was zuerst dasteht, und was kommt, wenn die Stimme nicht zum Ding gehört |
+
 ## `fleckenprobe`: denselben Fleck noch einmal machen
 
 Oben liegt, worauf der Fleck ist, darunter eine frische Serviette. Man nimmt etwas aus dem Regal und kleckert selbst: Tippen tropft, Wischen reibt ein, Festhalten drückt auf. Liegt genug darauf und ist einen Augenblick Ruhe, fährt die Lupe vom Fund zur eigenen Probe. Stimmt nur das Zeug oder nur die Art, sagt das Spiel, was von beidem falsch ist, und es gibt eine frische Serviette. Ein Fleck kann auch aus zweien bestehen. Regeln: `fleckenprobe_spiel.dart`, Bild: `bild/fleckenprobe.dart`.

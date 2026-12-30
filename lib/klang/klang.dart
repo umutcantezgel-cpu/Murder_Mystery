@@ -546,7 +546,7 @@ class Klang {
 
   /// Welten, die ihren Klang auch auf der Karte behalten: Die Karte kennt nur
   /// Kulisse und Wetter und ließe es im Fernsehstudio regnen.
-  static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_schneezug', 'atmo_hurrikan', 'atmo_schokolade', 'atmo_schokotag', 'atmo_schokonacht', 'atmo_schokonebel', 'atmo_schokofrueh', 'atmo_schokokalt'};
+  static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_schneezug', 'atmo_hurrikan', 'atmo_schokolade', 'atmo_schokotag', 'atmo_schokonacht', 'atmo_schokonebel', 'atmo_schokofrueh', 'atmo_schokokalt', 'atmo_palazzo', 'atmo_kanal', 'atmo_hochwasser'};
 
   /// Was von draußen kommt und im Haus leiser wird.
   static const _vonDraussen = {'atmo_regen', 'atmo_dampfer', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_moor', 'atmo_schnee', 'atmo_grabung', 'atmo_pool', 'atmo_nachsturm', 'atmo_sonntag', 'atmo_sandsturm', 'atmo_gartenfest', 'atmo_gartennacht', 'atmo_gartenfrueh', 'atmo_tauwetter', 'atmo_hafen', 'atmo_hafenebbe', 'atmo_hafenabend', 'atmo_burgjuni', 'atmo_burgnacht', 'atmo_freibad', 'atmo_freibadstill', 'atmo_freibadabend', 'atmo_see', 'atmo_seestill', 'atmo_seefrueh', 'atmo_pensionsgarten', 'atmo_schulhof', 'atmo_sternnacht', 'atmo_herbsthof', 'atmo_schneemorgen', 'atmo_schokofrueh'};
@@ -1049,7 +1049,8 @@ class Klang {
         if (s.getPosition(h).inMilliseconds < e.ms) return;
         if (++n == folge.length) uhr.cancel();
         _einsatz(e);
-        if (e.halt == 0) return;
+        // Ein Geräusch, das noch nicht auf dem Handy liegt, lässt den Erzähler nicht warten.
+        if (e.halt == 0 || !_liegtVor(e.klang)) return;
         s.setPause(h, true);
         _szeneHalt = Timer(Duration(milliseconds: e.halt), () {
           _szeneHalt = null;
@@ -1067,7 +1068,11 @@ class Klang {
     _szeneDunkel = false;
   }
 
-  /// Datei unter `musik/`, wenn [klang] nicht zu den Geräuschen der App gehört.
+  static bool _liegtVor(String klang) => switch (szenenDatei(klang)) {
+    final d? => Aufnahmen.instanz.da?.call('assets/klang/${musikDatei(d)}') ?? true,
+    null => true,
+  };
+
   /// Die Datei eines Szenengeräuschs; `null` für die kurzen aus dem Katalog.
   static String? szenenDatei(String klang) => klang.startsWith('fern_') ? '${klang}1' : (klang.startsWith('szene_') ? klang : null);
 

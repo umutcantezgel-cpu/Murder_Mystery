@@ -43,6 +43,7 @@ import 'package:mordakte/handgriffe/klappbuch_spiel.dart';
 import 'package:mordakte/handgriffe/bild/planbilder.dart';
 import 'package:mordakte/handgriffe/fleckenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/gegenton_spiel.dart';
+import 'package:mordakte/handgriffe/papagei_spiel.dart';
 import 'package:mordakte/handgriffe/planrolle_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
 import 'package:mordakte/handgriffe/tastenplan_spiel.dart';
@@ -364,6 +365,21 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('papagei')) {
+      final s = PapageiSpiel(szene), grund = '$stufe $saat';
+      expect(s.stimmen.length, const [3, 4, 5, 6, 6][stufe - 1], reason: grund);
+      expect({for (final v in s.stimmen) v.ding}, hasLength(s.stimmen.length), reason: grund);
+      expect(s.plaetze, lessThanOrEqualTo(15), reason: '$grund: so viele Federn passen nicht auf die Theke');
+      for (final r in s.runden) {
+        expect({for (final v in r.stimmen) v % 5}, hasLength(r.stimmen.length), reason: '$grund: zwei Stimmen mit demselben Muster');
+        expect(r.stimmen.every((v) => v >= 0 && s.stimmen[v].worte.length >= 2), true, reason: grund);
+      }
+      for (var i = 0; i < 6000 && !s.fertig; i++) {
+        if (i % 30 == 0) s.tipp((_, {feder, stimme, ding}) {});
+        s.schritt(0.05, (_, {feder, stimme, ding}) {});
+      }
+      expect((s.fertig, s.irrtum), (true, 0), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('fleckenprobe')) {
       final s = FleckenSpiel(szene), grund = '$stufe $saat';

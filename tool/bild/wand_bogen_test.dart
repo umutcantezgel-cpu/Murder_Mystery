@@ -197,6 +197,7 @@ import 'package:mordakte/handgriffe/bild/kopfhoerer.dart';
 import 'package:mordakte/handgriffe/bild/klappbuch.dart';
 import 'package:mordakte/handgriffe/bild/fleckenprobe.dart';
 import 'package:mordakte/handgriffe/bild/gegenton.dart';
+import 'package:mordakte/handgriffe/bild/papagei.dart';
 import 'package:mordakte/handgriffe/bild/planrolle.dart';
 import 'package:mordakte/handgriffe/bild/radiobau.dart';
 import 'package:mordakte/handgriffe/bild/tastenplan.dart';
@@ -212,6 +213,8 @@ import 'package:mordakte/handgriffe/fleckenprobe.dart';
 import 'package:mordakte/handgriffe/fleckenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/gegenton.dart';
 import 'package:mordakte/handgriffe/gegenton_spiel.dart';
+import 'package:mordakte/handgriffe/papagei.dart';
+import 'package:mordakte/handgriffe/papagei_spiel.dart';
 import 'package:mordakte/handgriffe/planrolle.dart';
 import 'package:mordakte/handgriffe/planrolle_spiel.dart';
 import 'package:mordakte/handgriffe/radiobau_spiel.dart';
@@ -1845,6 +1848,48 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'papagei') {
+        final zustand = t.state(find.byType(Papagei)) as dynamic, spiel = zustand.spiel as PapageiSpiel, plan = zustand.plan as Papageienplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        for (var r = 0; r < spiel.runden.length; r++) {
+          final f = await t.startGesture(plan.schale * u);
+          await f.moveTo((plan.schale + plan.schnabel) / 2 * u);
+          await _ruhe(t, 5);
+          if (r == 0) await knips();
+          await f.moveTo(plan.schnabel * u);
+          await _ruhe(t, 2);
+          await f.up();
+          for (var i = 0; i < 400 && spiel.dran == Papadran.worte; i++) {
+            await _ruhe(t, 3);
+            if (i == 18 || i == 34 && r == 0) await knips();
+            if (i < 34) continue;
+            final w = spiel.federn.where((f) => f.stimme != null && (f.lage == Papalage.liegt || f.lage == Papalage.luft) && f.wort == spiel.stimmen[f.stimme!].worte[spiel.stimmen[f.stimme!].steckt]).firstOrNull;
+            if (w == null) continue;
+            await t.tapAt((zustand.wo(w) as Offset) * u);
+            if (i == 37 && r == 0) await knips();
+          }
+          await _ruhe(t, 30);
+          await knips();
+          for (final v in [...spiel.jetzt]) {
+            final a = plan.schnuere[spiel.jetzt.indexOf(v)].center, z = plan.dinge[spiel.dinge.indexOf(v)].center, f = await t.startGesture(a * u);
+            for (var i = 1; i < 9; i++) {
+              await f.moveTo(Offset.lerp(a, z, i / 9)! * u);
+              await _ruhe(t, 1);
+            }
+            if (r == 0 && v == spiel.jetzt.first) await knips();
+            await f.moveTo(z * u);
+            await f.up();
+            await _ruhe(t, 16);
+          }
+          await knips();
+          await _ruhe(t, 50);
+        }
+        await knips();
         return;
       }
       if (s['handgriff'] == 'fleckenprobe') {

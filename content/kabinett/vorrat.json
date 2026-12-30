@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "papagei": {
+   "name": [
+    "Der Papagei",
+    "The parrot"
+   ],
+   "text": [
+    "Er redet mit allen Stimmen durcheinander. Fang seine Wörter und finde heraus, wen er nachmacht.",
+    "He talks in everybody’s voice at once. Catch his words and find out who he’s imitating."
+   ],
+   "was": "feder",
+   "farbe": "3E8E57"
+  },
   "fleckenprobe": {
    "name": [
     "Der eigene Fleck",
@@ -10903,6 +10915,558 @@
     [
      "Sonntag",
      "Sunday"
+    ]
+   ]
+  },
+  "papagei": {
+   "titel": [
+    [
+     "Wer redet denn da?",
+     "Who’s talking there?"
+    ],
+    [
+     "Der Zeuge mit den Federn",
+     "The witness with the feathers"
+    ],
+    [
+     "Alles nachgeplappert",
+     "Parrot fashion"
+    ],
+    [
+     "Ein Vogel, viele Stimmen",
+     "One bird, many voices"
+    ],
+    [
+     "Bitte nicht zitieren",
+     "Please do not quote"
+    ]
+   ],
+   "auftrag": [
+    "Fang seine Wörter. Wer ist das?",
+    "Catch his words. Who is it?"
+   ],
+   "anfang": [
+    [
+     "Er schielt nach dem Zucker. Du weißt, was das heißt.",
+     "He’s eyeing the sugar. You know what that means."
+    ],
+    [
+     "Er weiß alles. Er will nur Zucker dafür.",
+     "He knows everything. He just wants sugar for it."
+    ],
+    [
+     "Er tut, als wäre er ausgestopft. Der Zucker sagt etwas anderes.",
+     "He’s pretending to be stuffed. The sugar says otherwise."
+    ]
+   ],
+   "falsch": [
+    [
+     "Er schüttelt den Kopf. Das nimmt er persönlich.",
+     "He shakes his head. He takes that personally."
+    ],
+    [
+     "Er lacht. Leider mit deiner Stimme.",
+     "He laughs. In your voice, unfortunately."
+    ],
+    [
+     "Nein. Er dreht sich sogar kurz weg.",
+     "No. He even turns away for a moment."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Dieselbe Stimme hat immer dieselben Federn: gleiche Farbe, gleiches Muster.",
+     "The same voice always has the same feathers: same colour, same pattern."
+    ],
+    [
+     "Der Satz fängt mit einem großen Buchstaben an und hört mit einem Punkt auf.",
+     "The sentence begins with a capital letter and ends with a full stop."
+    ],
+    [
+     "Was er von sich aus sagt, hat graue Federn. Das brauchst du nicht.",
+     "What he says for himself comes on grey feathers. You don’t need that."
+    ]
+   ],
+   "gut": [
+    [
+     "Er nickt so heftig, dass er wackelt.",
+     "He nods so hard that he wobbles."
+    ],
+    [
+     "Genau so. Sogar die Pause stimmt.",
+     "Exactly like that. Even the pause is right."
+    ],
+    [
+     "Volltreffer. Er verbeugt sich.",
+     "Spot on. He takes a bow."
+    ],
+    [
+     "Unverkennbar. Leider auch die Lautstärke.",
+     "Unmistakable. So is the volume, unfortunately."
+    ],
+    [
+     "Stimmt. Und er macht gleich weiter.",
+     "Right. And he’s about to carry on."
+    ]
+   ],
+   "ende": [
+    [
+     "Er hat alles gesagt. Und er wird es wieder sagen.",
+     "He’s said it all. And he’ll say it again."
+    ],
+    [
+     "Als Zeuge taugt er nicht. Als Radio schon.",
+     "He’s no good as a witness. He’d make a fine radio."
+    ],
+    [
+     "Jetzt ist die Schale leer und der Fall klar.",
+     "Now the bowl’s empty and the case is clear."
+    ]
+   ],
+   "eigen": [
+    [
+     "Zucker!",
+     "Sugar!"
+    ],
+    [
+     "Kuckuck!",
+     "Cuckoo!"
+    ],
+    [
+     "Keks!",
+     "Biscuit!"
+    ],
+    [
+     "Ahoi!",
+     "Ahoy!"
+    ],
+    [
+     "Krah!",
+     "Squawk!"
+    ],
+    [
+     "Nüsse!",
+     "Nuts!"
+    ]
+   ],
+   "leute": [
+    [
+     "schaffner",
+     [
+      "Der Schaffner",
+      "The conductor"
+     ],
+     "fahrkarte",
+     [
+      "Gelocht, und zwar zweimal.",
+      "Punched. Twice, in fact."
+     ],
+     [
+      [
+       "Dieser Zug endet hier.",
+       "This train terminates here."
+      ],
+      [
+       "Bitte alle Fahrkarten noch einmal.",
+       "All tickets once more, please."
+      ]
+     ]
+    ],
+    [
+     "koechin",
+     [
+      "Die Köchin",
+      "The cook"
+     ],
+     "kochloeffel",
+     [
+      "Ein Kochlöffel mit Gebrauchsspuren. Auch an anderen Leuten.",
+      "A wooden spoon. It’s seen some use, and not just in pots."
+     ],
+     [
+      [
+       "Finger weg vom Teig.",
+       "Hands off that dough."
+      ],
+      [
+       "Erst probieren, dann meckern.",
+       "Taste first, moan later."
+      ]
+     ]
+    ],
+    [
+     "lehrer",
+     [
+      "Der Lehrer",
+      "The teacher"
+     ],
+     "lineal",
+     [
+      "Dreißig Zentimeter Strenge.",
+      "Twelve inches of discipline."
+     ],
+     [
+      [
+       "Setzen, und zwar alle.",
+       "Sit down, everybody."
+      ],
+      [
+       "Wer lacht, bleibt heute länger.",
+       "Whoever laughs stays behind today."
+      ]
+     ]
+    ],
+    [
+     "gaertnerin",
+     [
+      "Die Gärtnerin",
+      "The gardener"
+     ],
+     "giesskanne",
+     [
+      "Halb voll. Oder halb leer, je nach Wetter.",
+      "Half full. Or half empty, depending on the weather."
+     ],
+     [
+      [
+       "Das ist kein Unkraut.",
+       "That’s no weed."
+      ],
+      [
+       "Nicht auf die Tulpen treten.",
+       "Don’t step on the tulips."
+      ]
+     ]
+    ],
+    [
+     "bibliothek",
+     [
+      "Der Bibliothekar",
+      "The librarian"
+     ],
+     "buch",
+     [
+      "Seit elf Jahren überfällig.",
+      "Eleven years overdue."
+     ],
+     [
+      [
+       "Pst, hier wird gelesen.",
+       "Hush, people are reading."
+      ],
+      [
+       "Das war schon gestern fällig.",
+       "That was due back yesterday."
+      ]
+     ]
+    ],
+    [
+     "waechter",
+     [
+      "Die Nachtwächterin",
+      "The night watchwoman"
+     ],
+     "lampe",
+     [
+      "Eine Taschenlampe. Sie blendet gern.",
+      "A torch. It loves to dazzle."
+     ],
+     [
+      [
+       "Halt, wer ist da?",
+       "Halt, who goes there?"
+      ],
+      [
+       "Um zehn wird hier abgeschlossen.",
+       "We lock up at ten."
+      ]
+     ]
+    ],
+    [
+     "kapitaen",
+     [
+      "Die Kapitänin",
+      "The captain"
+     ],
+     "rettungsring",
+     [
+      "Ein Rettungsring. Das Schiff ist schon weiter.",
+      "A lifebelt. The ship has moved on."
+     ],
+     [
+      [
+       "Leinen los, volle Fahrt.",
+       "Cast off, full ahead."
+      ],
+      [
+       "Ein bisschen Seegang schadet nicht.",
+       "A little swell never hurts."
+      ]
+     ]
+    ],
+    [
+     "post",
+     [
+      "Der Briefträger",
+      "The postman"
+     ],
+     "umschlag",
+     [
+      "Versiegelt. Er würde nie hineinsehen. Sagt er.",
+      "Sealed. He’d never look inside. He says."
+     ],
+     [
+      [
+       "Bitte hier unterschreiben.",
+       "Please sign here."
+      ],
+      [
+       "Ihr Hund mag mich nicht.",
+       "Your dog doesn’t like me."
+      ]
+     ]
+    ],
+    [
+     "baecker",
+     [
+      "Der Bäcker",
+      "The baker"
+     ],
+     "brot",
+     [
+      "Von heute früh. Sehr früh.",
+      "From this morning. Very early this morning."
+     ],
+     [
+      [
+       "Die Brötchen sind alle.",
+       "We’re out of rolls."
+      ],
+      [
+       "Frisch aus dem Ofen.",
+       "Fresh from the oven."
+      ]
+     ]
+    ],
+    [
+     "uhrmacher",
+     [
+      "Die Uhrmacherin",
+      "The watchmaker"
+     ],
+     "uhr",
+     [
+      "Sie geht genau. Genau zwei Minuten vor.",
+      "It keeps perfect time. Two minutes fast."
+     ],
+     [
+      [
+       "Nicht so fest aufziehen.",
+       "Don’t wind it so tightly."
+      ],
+      [
+       "Die Zeit läuft trotzdem.",
+       "Time runs on regardless."
+      ]
+     ]
+    ],
+    [
+     "ansager",
+     [
+      "Der Ansager",
+      "The announcer"
+     ],
+     "mikrofon",
+     [
+      "Ein Mikrofon. Es ist noch an.",
+      "A microphone. It’s still on."
+     ],
+     [
+      [
+       "Und jetzt das Wetter.",
+       "And now the weather."
+      ],
+      [
+       "Meine Damen und Herren, Applaus.",
+       "Ladies and gentlemen, big applause."
+      ]
+     ]
+    ],
+    [
+     "detektivin",
+     [
+      "Die Detektivin",
+      "The detective"
+     ],
+     "lupe",
+     [
+      "Eine Lupe. Darunter wird alles verdächtig.",
+      "A magnifying glass. Everything looks suspicious under it."
+     ],
+     [
+      [
+       "Niemand verlässt den Raum.",
+       "Nobody leaves the room."
+      ],
+      [
+       "Und wo waren Sie gestern?",
+       "And where were you yesterday?"
+      ]
+     ]
+    ],
+    [
+     "friseur",
+     [
+      "Der Friseur",
+      "The barber"
+     ],
+     "kamm",
+     [
+      "Ein Kamm. Zwei Zinken sind im Ruhestand.",
+      "A comb. Two of its teeth have retired."
+     ],
+     [
+      [
+       "Bitte ganz still halten.",
+       "Keep very still, please."
+      ],
+      [
+       "Nur die Spitzen, ganz ehrlich.",
+       "Just the ends, I promise."
+      ]
+     ]
+    ],
+    [
+     "auskunft",
+     [
+      "Das Fräulein vom Amt",
+      "The operator"
+     ],
+     "telefon",
+     [
+      "Es klingelt nur, wenn man in der Wanne sitzt.",
+      "It only rings when you’re in the bath."
+     ],
+     [
+      [
+       "Bitte bleiben Sie dran.",
+       "Please hold the line."
+      ],
+      [
+       "Ich habe gar nicht mitgehört.",
+       "I wasn’t listening in. Honestly."
+      ]
+     ]
+    ],
+    [
+     "schneiderin",
+     [
+      "Die Schneiderin",
+      "The dressmaker"
+     ],
+     "garnrolle",
+     [
+      "Blauer Faden. Das andere Ende steckt in deiner Jacke.",
+      "Blue thread. The other end’s in your jacket."
+     ],
+     [
+      [
+       "Jetzt den Bauch einziehen.",
+       "Now breathe in."
+      ],
+      [
+       "Das war vorher schon eng.",
+       "It was tight before that."
+      ]
+     ]
+    ],
+    [
+     "dirigent",
+     [
+      "Die Dirigentin",
+      "The bandleader"
+     ],
+     "metronom",
+     [
+      "Tick. Tack. Es verzeiht nichts.",
+      "Tick. Tock. It forgives nothing."
+     ],
+     [
+      [
+       "Noch einmal von vorn.",
+       "Again, from the top."
+      ],
+      [
+       "Die Geigen sind zu laut.",
+       "The violins are too loud."
+      ]
+     ]
+    ],
+    [
+     "zauberer",
+     [
+      "Der Zauberer",
+      "The magician"
+     ],
+     "herzbube",
+     [
+      "Der Herzbube. Er steckt sonst im Ärmel.",
+      "The jack of hearts. He usually lives up a sleeve."
+     ],
+     [
+      [
+       "Ist das Ihre Karte?",
+       "Is this your card?"
+      ],
+      [
+       "Denken Sie an eine Zahl.",
+       "Just think of a number."
+      ]
+     ]
+    ],
+    [
+     "zahnarzt",
+     [
+      "Die Zahnärztin",
+      "The dentist"
+     ],
+     "spiegel",
+     [
+      "Ein Spiegel. Bitte einmal lächeln.",
+      "A mirror. Give us a smile."
+     ],
+     [
+      [
+       "Jetzt ganz weit aufmachen.",
+       "Now open very wide."
+      ],
+      [
+       "Das tut überhaupt nicht weh.",
+       "This won’t hurt a bit."
+      ]
+     ]
+    ],
+    [
+     "fischer",
+     [
+      "Die Fischverkäuferin",
+      "The fishmonger"
+     ],
+     "fischtuete",
+     [
+      "Fisch in Zeitung. Das Kreuzworträtsel ist halb gelöst.",
+      "Fish in newspaper. The crossword’s half done."
+     ],
+     [
+      [
+       "Mit oder ohne Kopf?",
+       "With or without head?"
+      ],
+      [
+       "Heute frisch, morgen ein Sonderangebot.",
+       "Fresh today, on offer tomorrow."
+      ]
+     ]
     ]
    ]
   },

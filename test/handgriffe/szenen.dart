@@ -1308,6 +1308,21 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const papageiSzene = <String, Object?>{
+  'handgriff': 'papagei',
+  'id': 'papagei',
+  'titel': 'Fünf Stimmen in einem Vogel',
+  'stimmen': [
+    {'id': 'tams', 'satz': '„Erst essen, dann fragen.“', 'ding': 'fischtuete', 'name': 'Frau Tams aus der Fischbude', 'text': 'Noch warm', 'gut': 'Genau so hat sie dich begrüßt'},
+    {'id': 'ohlsen', 'satz': '„Mir hat keiner was gesagt.“', 'ding': 'buch', 'name': 'Frau Ohlsen mit dem Buch'},
+    {'id': 'hein', 'satz': '„Ja, ja, und noch mal ja.“', 'ding': 'pantoffelspur', 'name': 'Einer, den dir keiner genannt hat'},
+  ],
+  'runden': [
+    {'stimmen': ['tams', 'ohlsen'], 'eigen': 'Zucker!'},
+    {'stimmen': ['hein'], 'eigen': 'Kuckuck! Zucker!'},
+  ],
+};
+
 const fleckenprobeSzene = <String, Object?>{
   'handgriff': 'fleckenprobe',
   'id': 'fleckenprobe',

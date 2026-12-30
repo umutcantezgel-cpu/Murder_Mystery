@@ -25,6 +25,7 @@ const Map<String, List<String>> kostproben = {
   'abendfrieden': ['intro.start', '0.4', 'glocke', 'intro.glocke', '1', 'gespraech.hilde.hilde_erstes.a', 'gespraech.tarek.tarek_erstes.a', 'gespraech.walter.walter_erstes.vertraut'],
   'siegel': ['intro.start', '0.4', 'intro.tuer', '1', 'gespraech.nadia.nadia_erstes.a', 'gespraech.pip.pip_erstes.a', 'gespraech.pip.pip_erstes.vertraut'],
   'zartbitter': ['intro.start', '0.5', 'intro.boden', '1', 'gespraech.balduin.balduin_erstes.a', '0.4', 'gespraech.finchen.finchen_erstes.a', 'gespraech.florentin.florentin_erstes.vertraut'],
+  'maskenball': ['intro.start', '1', 'gespraech.eusebio.eusebio_erstes.a', '0.3', 'gespraech.eusebio.eusebio_erstes.warm', '0.6', 'gespraech.bettina.bettina_erstes.a', '0.4', 'gespraech.aurora.aurora_erstes.a'],
 };
 
 /// Knopf auf dem Deckblatt einer Akte: spielt ihre Kostprobe über der Musik der
