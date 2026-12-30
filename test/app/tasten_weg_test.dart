@@ -478,6 +478,37 @@ void main() {
     expect(_gewaehlt(), 'Schritt 2');
   });
 
+  testWidgets('Fragt ein Fenster nach etwas Endgültigem, führt E allein nie zum Ja, mit einem Pfeil schon', (t) async {
+    final antworten = <bool?>[];
+    late BuildContext seite;
+    void frage() => showDialog<bool>(
+          context: seite,
+          builder: (c) => MKarteikartenDialog(titel: 'Du klagst Konrad an.', text: 'Das ist endgültig.', aktionen: [
+            MKnopf(text: 'Noch nicht', art: MKnopfArt.zweit, onPressed: () => Navigator.pop(c, false)),
+            MKnopf(text: 'Ja', art: MKnopfArt.gefahr, onPressed: () => Navigator.pop(c, true)),
+          ]),
+        ).then(antworten.add);
+    await _zeigen(t, Builder(builder: (c) => Center(child: MKnopf(text: 'Anklagen', onPressed: () {
+      seite = c;
+      frage();
+    }))));
+    for (var i = 0; i < 40 && antworten.length < 3; i++) {
+      await _taste(t, LogicalKeyboardKey.keyE);
+      await t.pump(const Duration(milliseconds: 400));
+    }
+    expect(antworten, [false, false, false]);
+    for (var i = 0; i < 4 && _gewaehlt() != 'Noch nicht'; i++) {
+      await _taste(t, LogicalKeyboardKey.keyE);
+      await t.pump(const Duration(milliseconds: 400));
+    }
+    expect(_gewaehlt(), 'Noch nicht');
+    await _taste(t, LogicalKeyboardKey.arrowRight);
+    expect(_gewaehlt(), 'Ja');
+    await _taste(t, LogicalKeyboardKey.keyE);
+    await t.pump(const Duration(milliseconds: 400));
+    expect(antworten.last, isTrue);
+  });
+
   testWidgets('E drückt den gewählten Knopf, im Textfeld bleibt es ein Buchstabe', (t) async {
     var gedrueckt = 0;
     await _zeigen(t, Column(children: [const TextField(), MKnopf(text: 'Weiter', onPressed: () => gedrueckt++)]));

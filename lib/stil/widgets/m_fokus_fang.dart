@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../fokus_rahmen.dart';
 import '../tokens.dart';
+import 'm_knopf.dart' show MKnopf, MKnopfArt;
 import 'm_rahmen.dart' show RahmenKnopf, RahmenNebensache;
 
 /// Zurück mit Escape oder der B-Taste des Controllers. Wer in seinem Bereich
@@ -33,10 +34,12 @@ abstract final class MFokus {
   static void alsSzene(FocusNode k) => _szenen[k] = true;
 
   /// Der erste freie Hauptknopf unter [bereich] oder, wenn [szene] gilt, die spielbare Szene. Ist keiner frei, fehlt noch eine
-  /// Wahl: dann die erste Karte im Inhalt, sonst der erste freie Knopf.
+  /// Wahl: dann die erste Karte im Inhalt, sonst der erste freie Knopf. Fragt ein Fenster nach etwas Endgültigem
+  /// ([MKnopfArt.gefahr]), liegt die Wahl nie schon auf dem Ja: Wer nur die eine Taste drückt, bleibt beim Nein.
   static FocusNode? hauptknopf(FocusNode bereich, {bool szene = true}) {
     FocusNode? karte;
     FocusNode? knopf;
+    FocusNode? gefahr;
     for (final k in bereich.traversalDescendants) {
       if (k.context == null || k is FocusScopeNode) continue;
       if (inSzene(k)) {
@@ -46,6 +49,8 @@ abstract final class MFokus {
       switch (_art(k)) {
         case RahmenKnopf(gesperrt: true) || RahmenNebensache():
           continue;
+        case MKnopf(art: MKnopfArt.gefahr) when ModalRoute.of(k.context!) is PopupRoute:
+          gefahr ??= k;
         case RahmenKnopf(hauptaktion: true):
           return k;
         case RahmenKnopf():
@@ -54,7 +59,7 @@ abstract final class MFokus {
           karte ??= k;
       }
     }
-    return karte ?? knopf;
+    return karte ?? knopf ?? gefahr;
   }
 
   /// Der freie Knopf unter [bereich], der [mitte] am nächsten liegt. Ohne [nebensachen] zählen
