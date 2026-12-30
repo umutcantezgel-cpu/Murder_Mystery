@@ -16,6 +16,7 @@ ein. Eine Zeile Text ist Erzählung, `koechin: …` spricht die Köchin, `ich: �
 ## Kopf und Leute
 
     @verhandlung akte=ravensmoor nach=ravensmoor_09 zeugen=3 angeklagt=butler saal=fenster
+    … rand=riss                              die halben Blätter sind abgerissen statt geschnitten (auch je `@halb`, oder `biss`)
     # Titel          * Untertitel          ~ wann es geschieht, ohne Jahreszahl
     @aus ravensmoor_09 butler neffe          Leute aus einem Kapitel, mit Name und Aussehen von dort
     @aus schlosskeller_09 richter=ebert      jemand aus dem Kapitel übernimmt hier eine Rolle
@@ -36,6 +37,7 @@ ergänzen sein. `bauen.py` rechnet beides vor: mit allen Funden und ohne die vom
     +antwort rm_ring stark                   passt ein Beweis genau, gewinnt er zwei Stühle
     ~ und die andere Hälfte, die den Satz zu Ende bringt.
     @zeuge koechin                           sechs Leute, drei darf man aufrufen
+    @zeuge brot gewinnt=baecker bild=brot    wer nicht antworten kann: eigener `# Name`, keine Fragen, `bild` wie in fundbilder.dart
     +frage aber gewinnt=baecker              eine Frage je Zeuge; `verliert` kostet einen Stuhl
     @satz ding                               Schlusswort: drei von sechs, zwei davon `falsch`
     @urteil ab=12 | ab=8 | ab=0

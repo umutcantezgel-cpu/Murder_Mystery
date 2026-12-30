@@ -13708,6 +13708,18 @@ abstract class L {
   /// Verhandlung nach einer gelösten Akte
   ///
   /// In de, this message translates to:
+  /// **'Hier wurde abgerissen.'**
+  String get gericht_riss;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Hier wurde abgebissen.'**
+  String get gericht_biss;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
   /// **'Welcher Beweis bringt die andere Hälfte zurück?'**
   String get gericht_aufgabe;
 

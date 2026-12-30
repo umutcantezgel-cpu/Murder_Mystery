@@ -2274,6 +2274,8 @@
   "gericht_titel": "Before the Court",
   "gericht_punkt": "Sentence {n} of {von}",
   "gericht_schnitt": "It was cut off here.",
+  "gericht_riss": "It was torn off here.",
+  "gericht_biss": "It was bitten off here.",
   "gericht_aufgabe": "Which piece of evidence brings back the other half?",
   "gericht_vorlegen": "Present it",
   "gericht_weitergeht": "The court moves on to the next point.",
