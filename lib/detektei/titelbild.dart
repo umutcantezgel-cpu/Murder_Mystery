@@ -132,6 +132,8 @@ class _Vorschau extends StatelessWidget {
     final a = akte;
     final rand = g.width * 0.055;
     final schrift = math.min(g.width * 0.135, g.height * 0.23);
+    // Im Hochformat richtet sich alles nach der Breite, und die Aufforderung steht unter dem Untertitel.
+    final hochkant = g.width < g.height, m = hochkant ? g.width * 1.2 : g.height;
     return MKulisse(
       offen: 1,
       child: MHintergrund(
@@ -179,7 +181,7 @@ class _Vorschau extends StatelessWidget {
                 child: AnimatedSwitcher(
                   layoutBuilder: mBlendstapel,
                   duration: MBewegung.normal(context),
-                  child: MAktentitel(key: ValueKey(a.id), akte: a.id, titel: a.titel, groesse: g.height * 0.052, fugen: false, farbe: f.akzentHell),
+                  child: MAktentitel(key: ValueKey(a.id), akte: a.id, titel: a.titel, groesse: m * 0.052, fugen: false, farbe: f.akzentHell),
                 ),
               ),
             Positioned(
@@ -192,22 +194,28 @@ class _Vorschau extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     MordakteWortmarke(groesse: schrift),
-                    SizedBox(height: g.height * 0.014),
-                    Row(
+                    SizedBox(height: m * 0.014),
+                    Flex(
+                      direction: hochkant ? Axis.vertical : Axis.horizontal,
+                      mainAxisSize: hochkant ? MainAxisSize.min : MainAxisSize.max,
+                      crossAxisAlignment: hochkant ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+                      spacing: hochkant ? m * 0.05 : 0,
                       children: [
-                        Expanded(
-                          child: Text(l.appSubtitle, style: MRohSchrift.erzaehler.copyWith(fontSize: g.height * 0.034)),
+                        Flexible(
+                          fit: hochkant ? FlexFit.loose : FlexFit.tight,
+                          child: Text(l.appSubtitle, style: MRohSchrift.erzaehler.copyWith(fontSize: m * 0.034)),
                         ),
                         AnimatedBuilder(
                           animation: uhr,
                           builder: (context, kind) => Opacity(opacity: 0.72 + 0.28 * math.cos(uhr.value * math.pi * 4), child: kind),
                           child: Row(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
-                              MSignalstrich(breite: g.height * 0.05, hoehe: g.height * 0.011),
-                              SizedBox(width: g.height * 0.018),
+                              MSignalstrich(breite: m * 0.05, hoehe: m * 0.011),
+                              SizedBox(width: m * 0.018),
                               Text(
                                 l.titel_taste,
-                                style: MRohSchrift.knopf.copyWith(fontSize: g.height * 0.034, color: f.papier),
+                                style: MRohSchrift.knopf.copyWith(fontSize: m * 0.034, color: f.papier),
                               ),
                             ],
                           ),
