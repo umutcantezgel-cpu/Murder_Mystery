@@ -667,6 +667,10 @@ flutter:
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/ravensmoor_09/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/rueckwaerts/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/rueckwaerts_haus/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/schlosskeller_01/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/schlosskeller_04/
