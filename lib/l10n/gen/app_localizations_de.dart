@@ -27204,6 +27204,120 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_fleckenprobe_auftrag =>
+      'Mach denselben Fleck noch einmal.';
+
+  @override
+  String get handgriff_fleckenprobe_probe => 'DEINE PROBE';
+
+  @override
+  String get handgriff_fleckenprobe_hilfe => 'Nimm dir etwas aus dem Regal.';
+
+  @override
+  String get handgriff_fleckenprobe_wie =>
+      'Tippen tropft. Wischen reibt ein. Festhalten drückt auf.';
+
+  @override
+  String get handgriff_fleckenprobe_mehr => 'Noch zu wenig. Da geht mehr.';
+
+  @override
+  String get handgriff_fleckenprobe_stoff =>
+      'Die Art stimmt. Das Zeug ist falsch.';
+
+  @override
+  String get handgriff_fleckenprobe_art =>
+      'Das Zeug stimmt. Aber so kam es nicht dahin.';
+
+  @override
+  String get handgriff_fleckenprobe_beides =>
+      'Nein. Falsches Zeug, falsche Art.';
+
+  @override
+  String get handgriff_fleckenprobe_noch =>
+      'So weit richtig. Aber da ist noch etwas.';
+
+  @override
+  String get handgriff_fleckenprobe_passt => 'Genau so sieht er aus.';
+
+  @override
+  String get handgriff_fleckenprobe_getropft => 'getropft';
+
+  @override
+  String get handgriff_fleckenprobe_gerieben => 'eingerieben';
+
+  @override
+  String get handgriff_fleckenprobe_gedrueckt => 'aufgedrückt';
+
+  @override
+  String get handgriff_gegenton_auftrag =>
+      'Schieb die Spuren übereinander, bis sie sich auslöschen.';
+
+  @override
+  String get handgriff_gegenton_oben => 'WAS DU GEHÖRT HAST';
+
+  @override
+  String get handgriff_gegenton_unten => 'WAS AUS DER BOX KAM';
+
+  @override
+  String get handgriff_gegenton_uebrig => 'WAS ÜBRIG BLEIBT';
+
+  @override
+  String get handgriff_gegenton_echt => 'WIRKLICH PASSIERT';
+
+  @override
+  String get handgriff_gegenton_hilfe =>
+      'Schieb die blaue Spur, bis sie zur goldenen passt.';
+
+  @override
+  String get handgriff_gegenton_laut =>
+      'Der Ort stimmt. Jetzt noch die Lautstärke.';
+
+  @override
+  String get handgriff_gegenton_sitzt =>
+      'Alles andere ist weg. Tipp an, was übrig bleibt.';
+
+  @override
+  String get handgriff_gegenton_erst => 'Da geht noch zu viel durcheinander.';
+
+  @override
+  String get handgriff_gegenton_band => 'Das war nicht echt. Es ist schon weg.';
+
+  @override
+  String get handgriff_planrolle_auftrag => 'Steck jeden Plan in seine Röhre.';
+
+  @override
+  String get handgriff_planrolle_hilfe => 'Tipp eine Rolle an.';
+
+  @override
+  String get handgriff_planrolle_zieh => 'Zieh die Rolle nach rechts auf.';
+
+  @override
+  String get handgriff_planrolle_beschwere =>
+      'Beschwer die Ecken, sonst rollt es sich wieder zu.';
+
+  @override
+  String get handgriff_planrolle_rohr =>
+      'Und jetzt in die richtige Röhre damit.';
+
+  @override
+  String get handgriff_planrolle_rutscht => 'Eins allein hält das nicht.';
+
+  @override
+  String get handgriff_planrolle_voll => 'Da steckt schon etwas drin.';
+
+  @override
+  String get handgriff_planrolle_erst => 'Leg zuerst einen Plan auf den Tisch.';
+
+  @override
+  String get handgriff_planrolle_falsch1 => 'Einer steckt noch falsch.';
+
+  @override
+  String get handgriff_planrolle_falsch2 => 'Zwei stecken noch falsch.';
+
+  @override
+  String get handgriff_planrolle_falschmehr => 'Da stecken noch einige falsch.';
+
+  @override
   String get handgriff_klappbuch_auftrag =>
       'Blättere, bis alles an der Figur stimmt.';
 

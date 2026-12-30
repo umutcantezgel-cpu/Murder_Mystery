@@ -187,38 +187,66 @@ Azad hängt trotzdem weiter Bilder auf. „Irgendwann wollt ihr sie sehen“, sa
 = Azad is putting up pictures all the same. “You’ll want to see them one day,” he says. “Just not today.” The latest one shows all of you from behind, by the fire, under blankets. It is the most beautiful one.
 
 // ------------------------------------------------------------- Rätsel
-@raetsel r_box art=zuordnen
+@raetsel r_box art=handgriff
 # Echt oder aus der Box?
 = Real, or from the speaker?
-Du kennst jetzt den Track und du kennst deine Ohren. Woher kam welches Geräusch?
-= Now you know the track, and you know your own ears. Where did each sound come from?
-+links
-Ein Klimpern wie Silber auf Blech
-= A clink like silver on tin
-Das Rasseln der Ketten
-= The rattling of the chains
-„Hab ich dich!“
-= “Got you!”
-Der lange Schrei
-= The long scream
-+rechts
-Echt, aus der Kaffeedose
-= Real, from the coffee tin
-Aus der Box, nach anderthalb Minuten
-= From the speaker, after a minute and a half
-Echt, vom Burgwart
-= Real, from the warden
-Aus der Box, nach drei Minuten
-= From the speaker, after three minutes
+Du kennst jetzt den Track und du kennst deine Ohren. Leg beides übereinander.
+= Now you know the track, and you know your own ears. Lay one over the other.
 ? Auf Emres Karte stehen nur Wind, Ketten und ein Schrei.
 = Emre’s card only mentions wind, chains and a scream.
 ? Was nicht auf der Karte steht, ist wirklich passiert.
 = Whatever isn’t on the card really happened.
-? Klimpern und Ruf sind echt. Ketten und Schrei sind vom Band.
-= Clink and shout are real. Chains and scream are recorded.
 ! Der Burgwart hat recht. Er hat nie geschrien. Geschrien hat ein Lautsprecher, zwei Minuten zu spät.
 = The warden is right. He never screamed. A loudspeaker did, two minutes too late.
-
+$ handgriff: "gegenton"
+$ versatz: 31
+$ laut: 0.8
+$ lautstart: 1.45
++anfang
+Oben Mitternacht, unten Emres Track. Schieb ihn darunter.
+= Midnight on top, Emre’s track below. Slide it underneath.
++band wind um=6 lang=92 stark=0.2 form=wind klang=szene_wind
+# Wind
+= Wind
+Der Wind weht auf Emres Karte. Hier drinnen war keiner.
+= The wind is blowing on Emre’s card. There wasn’t any in here.
++echt knall um=18 lang=9 stark=0.95 form=knall klang=knall
+# Knall
+= Bang
+Der Knall, und alles ist dunkel
+= The bang, and everything goes dark
++echt klimpern um=28 lang=8 stark=0.6 form=klimpern klang=szene_klimpern
+# Klimpern
+= Clink
+Ein Klimpern, hell, wie Silber auf Blech
+= A clink, bright, like silver on tin
++echt ruf um=37 lang=9 stark=0.75 form=ruf wer=burgwart
+# Ruf
+= Shout
+Eine tiefe Stimme ruft: „Hab ich dich!“
+= A deep voice shouts: “Got you!”
+! Hab ich dich!
+= Got you!
++echt dosen um=48 lang=8 stark=0.7 form=dumpf klang=szene_poltern
+# Dosen
+= Tins
+Ein dumpfer Schlag, dann rollen Dosen
+= A dull thud, then tins roll about
++band ketten um=58 lang=19 stark=0.8 form=rasseln klang=fern_kette1
+# Ketten
+= Chains
+Aus der Box, nach anderthalb Minuten
+= From the speaker, after a minute and a half
++echt tuer um=64 lang=9 stark=0.45 form=quietschen klang=szene_quietschen
+# Tür
+= Door
+Unter den Ketten quietscht noch einmal die Eisentür.
+= Underneath the chains the iron door squeaks once more.
++band schrei um=83 lang=13 stark=0.95 form=schrei klang=szene_schrei
+# Schrei
+= Scream
+Aus der Box, nach drei Minuten
+= From the speaker, after three minutes
 @raetsel r_code art=handgriff
 # Ein Zettel in Stücken
 = A slip in pieces

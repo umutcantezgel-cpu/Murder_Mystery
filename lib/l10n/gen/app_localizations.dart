@@ -43538,6 +43538,210 @@ abstract class L {
   /// **'Getippt hast du {n}.'**
   String probe_getippt(int n);
 
+  /// Auftrag: einen gefundenen Fleck mit dem richtigen Zeug und auf die richtige Art nachmachen
+  ///
+  /// In de, this message translates to:
+  /// **'Mach denselben Fleck noch einmal.'**
+  String get handgriff_fleckenprobe_auftrag;
+
+  /// Schildchen auf dem eigenen Stück Stoff
+  ///
+  /// In de, this message translates to:
+  /// **'DEINE PROBE'**
+  String get handgriff_fleckenprobe_probe;
+
+  /// Erste Hilfe: eines der Dinge antippen, mit denen man Flecken macht
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm dir etwas aus dem Regal.'**
+  String get handgriff_fleckenprobe_hilfe;
+
+  /// Die drei Arten, einen Fleck zu machen
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen tropft. Wischen reibt ein. Festhalten drückt auf.'**
+  String get handgriff_fleckenprobe_wie;
+
+  /// Auf dem eigenen Stoff ist noch zu wenig, um etwas zu erkennen
+  ///
+  /// In de, this message translates to:
+  /// **'Noch zu wenig. Da geht mehr.'**
+  String get handgriff_fleckenprobe_mehr;
+
+  /// Verglichen: richtig getropft oder gerieben, aber mit dem falschen Mittel
+  ///
+  /// In de, this message translates to:
+  /// **'Die Art stimmt. Das Zeug ist falsch.'**
+  String get handgriff_fleckenprobe_stoff;
+
+  /// Verglichen: richtiges Mittel, aber auf die falsche Art
+  ///
+  /// In de, this message translates to:
+  /// **'Das Zeug stimmt. Aber so kam es nicht dahin.'**
+  String get handgriff_fleckenprobe_art;
+
+  /// Verglichen: Mittel und Art sind falsch
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Falsches Zeug, falsche Art.'**
+  String get handgriff_fleckenprobe_beides;
+
+  /// Verglichen: Dieser Teil stimmt, der Fleck hat aber noch einen zweiten
+  ///
+  /// In de, this message translates to:
+  /// **'So weit richtig. Aber da ist noch etwas.'**
+  String get handgriff_fleckenprobe_noch;
+
+  /// Verglichen: Der eigene Fleck ist wie der gefundene
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so sieht er aus.'**
+  String get handgriff_fleckenprobe_passt;
+
+  /// So kam es auf den Stoff, steht hinter dem Namen des Mittels
+  ///
+  /// In de, this message translates to:
+  /// **'getropft'**
+  String get handgriff_fleckenprobe_getropft;
+
+  /// So kam es auf den Stoff, steht hinter dem Namen des Mittels
+  ///
+  /// In de, this message translates to:
+  /// **'eingerieben'**
+  String get handgriff_fleckenprobe_gerieben;
+
+  /// So kam es auf den Stoff, steht hinter dem Namen des Mittels
+  ///
+  /// In de, this message translates to:
+  /// **'aufgedrückt'**
+  String get handgriff_fleckenprobe_gedrueckt;
+
+  /// Auftrag: eine Tonspur unter die Erinnerung schieben, gleiche Geräusche heben sich auf
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Spuren übereinander, bis sie sich auslöschen.'**
+  String get handgriff_gegenton_auftrag;
+
+  /// Beschriftung der oberen Tonspur
+  ///
+  /// In de, this message translates to:
+  /// **'WAS DU GEHÖRT HAST'**
+  String get handgriff_gegenton_oben;
+
+  /// Beschriftung der unteren Tonspur, die man verschiebt, und Überschrift der Liste am Ende
+  ///
+  /// In de, this message translates to:
+  /// **'WAS AUS DER BOX KAM'**
+  String get handgriff_gegenton_unten;
+
+  /// Beschriftung der dritten Linie: Erinnerung minus Tonspur
+  ///
+  /// In de, this message translates to:
+  /// **'WAS ÜBRIG BLEIBT'**
+  String get handgriff_gegenton_uebrig;
+
+  /// Überschrift der Liste am Ende: Geräusche, die nicht vom Band kamen
+  ///
+  /// In de, this message translates to:
+  /// **'WIRKLICH PASSIERT'**
+  String get handgriff_gegenton_echt;
+
+  /// Erste Hilfe beim Übereinanderschieben
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die blaue Spur, bis sie zur goldenen passt.'**
+  String get handgriff_gegenton_hilfe;
+
+  /// Die Spur liegt richtig, nun fehlt noch der Lautstärkeregler
+  ///
+  /// In de, this message translates to:
+  /// **'Der Ort stimmt. Jetzt noch die Lautstärke.'**
+  String get handgriff_gegenton_laut;
+
+  /// Beide Spuren heben sich auf, nun die übrigen Geräusche antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Alles andere ist weg. Tipp an, was übrig bleibt.'**
+  String get handgriff_gegenton_sitzt;
+
+  /// Auf die dritte Linie getippt, bevor die Spuren übereinanderliegen
+  ///
+  /// In de, this message translates to:
+  /// **'Da geht noch zu viel durcheinander.'**
+  String get handgriff_gegenton_erst;
+
+  /// Etwas angetippt, das sich ausgelöscht hat
+  ///
+  /// In de, this message translates to:
+  /// **'Das war nicht echt. Es ist schon weg.'**
+  String get handgriff_gegenton_band;
+
+  /// Auftrag: zusammengerollte Baupläne ansehen und in die beschriftete Röhre stecken
+  ///
+  /// In de, this message translates to:
+  /// **'Steck jeden Plan in seine Röhre.'**
+  String get handgriff_planrolle_auftrag;
+
+  /// Erste Hilfe: eine der zusammengerollten Zeichnungen antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp eine Rolle an.'**
+  String get handgriff_planrolle_hilfe;
+
+  /// Zweite Hilfe: das Blatt auf dem Tisch aufziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Rolle nach rechts auf.'**
+  String get handgriff_planrolle_zieh;
+
+  /// Dritte Hilfe: Gegenstände auf die Ecken des Blatts legen
+  ///
+  /// In de, this message translates to:
+  /// **'Beschwer die Ecken, sonst rollt es sich wieder zu.'**
+  String get handgriff_planrolle_beschwere;
+
+  /// Vierte Hilfe: die passende Röhre antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt in die richtige Röhre damit.'**
+  String get handgriff_planrolle_rohr;
+
+  /// Ein einzelnes Gewicht ist abgerutscht, das Blatt rollt sich zu
+  ///
+  /// In de, this message translates to:
+  /// **'Eins allein hält das nicht.'**
+  String get handgriff_planrolle_rutscht;
+
+  /// Diese Röhre ist nicht frei
+  ///
+  /// In de, this message translates to:
+  /// **'Da steckt schon etwas drin.'**
+  String get handgriff_planrolle_voll;
+
+  /// Eine Röhre angetippt, obwohl kein Plan auf dem Tisch liegt
+  ///
+  /// In de, this message translates to:
+  /// **'Leg zuerst einen Plan auf den Tisch.'**
+  String get handgriff_planrolle_erst;
+
+  /// Alle Pläne stecken, einer davon in der falschen Röhre
+  ///
+  /// In de, this message translates to:
+  /// **'Einer steckt noch falsch.'**
+  String get handgriff_planrolle_falsch1;
+
+  /// Alle Pläne stecken, zwei davon in der falschen Röhre
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei stecken noch falsch.'**
+  String get handgriff_planrolle_falsch2;
+
+  /// Alle Pläne stecken, mehr als zwei davon in der falschen Röhre
+  ///
+  /// In de, this message translates to:
+  /// **'Da stecken noch einige falsch.'**
+  String get handgriff_planrolle_falschmehr;
+
   /// Auftrag: ein Klappbuch mit drei Streifen, Gesicht, Kostüm, Beine
   ///
   /// In de, this message translates to:
