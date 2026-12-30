@@ -3392,7 +3392,7 @@
   "saetze": [
    "Ferdinand hat seit neun Jahren {was}.",
    "Darum hat er die anderen gefragt und die Antworten {worauf} geschrieben.",
-   "Dabei riss er mitten im Satz ab, und jeder las nur {hälfte}.",
+   "Dabei riss er mitten im Satz ab, und jeder las nur {haelfte}.",
    "Den Goldenen Löffel hat eigentlich {wer} verdient."
   ],
   "hilfen": [
@@ -3408,8 +3408,8 @@
     "liste": "worauf",
     "wort": 0
    },
-   "hälfte": {
-    "liste": "hälfte",
+   "haelfte": {
+    "liste": "haelfte",
     "wort": 2
    },
    "wer": {
@@ -3440,7 +3440,7 @@
      "text": "auf seine Manschetten"
     }
    ],
-   "hälfte": [
+   "haelfte": [
     {
      "text": "die Überschrift"
     },

@@ -1357,8 +1357,8 @@ Ferdinand hat seit neun Jahren {was}.
 = For nine years Ferdinand {was}.
 Darum hat er die anderen gefragt und die Antworten {worauf} geschrieben.
 = That is why he asked the others and wrote the answers {worauf}.
-Dabei riss er mitten im Satz ab, und jeder las nur {hälfte}.
-= As he did so he tore them off in mid-sentence, and everybody read only {hälfte}.
+Dabei riss er mitten im Satz ab, und jeder las nur {haelfte}.
+= As he did so he tore them off in mid-sentence, and everybody read only {haelfte}.
 Den Goldenen Löffel hat eigentlich {wer} verdient.
 = The one who really deserved the Golden Spoon was {wer}.
 ? Lies im Notizbuch die erste Seite vom blauen Buch.
@@ -1379,7 +1379,7 @@ Den Goldenen Löffel hat eigentlich {wer} verdient.
 = in the snow in the yard
 - auf seine Manschetten
 = on his cuffs
-+liste hälfte hälfte=3
++liste haelfte haelfte=3
 - die Überschrift
 = the heading
 - die Rückseite
