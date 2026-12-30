@@ -4,7 +4,6 @@ import 'dart:ui';
 import '../../handgriffe/bild/fundstuecke.dart';
 import '../iso_math.dart';
 import '../szenen_erweiterung.dart';
-import 'menge.dart';
 import 'palette.dart';
 
 /// Tiere und kleine Dinge auf der Straße ([Kleines]). Alles ist in Pixeln um
@@ -14,13 +13,12 @@ abstract final class Kleintiere {
     'katze', 'dackel', 'gans', 'taube', 'moewe', 'reiher', 'eichhorn', 'igel', 'ente', 'entenfamilie', 'spatz', //
     'dohle', 'rotkehlchen', 'hase', 'maus', 'springmaus', 'eidechse', 'frosch', //
     'hut', 'ball', 'ballon', 'papierboot', 'schneemann', 'drachen', 'laterne', 'blumentisch', 'buehne', 'lichterbaum', 'lichterkette', //
-    'badeente', 'rosenblaetter', 'treibgut', 'menge', //
+    'badeente', 'rosenblaetter', 'treibgut', //
     'kaktus', 'tasse', 'topf', 'kerze', 'angelwinde', 'schrottreiher', 'kugelkiste',
   };
 
   /// Was gemalt wird, passt hier hinein.
   static Rect feld(Offset o, Kleines k) {
-    if (k.art == 'menge') return Menge.feld(o);
     final (b, h) = switch (k.art) { 'reiher' => (22.0, 44.0), 'schneemann' => (24.0, 54.0), 'ballon' || 'drachen' => (26.0, 60.0), 'entenfamilie' => (46.0, 26.0), 'blumentisch' => (36.0, 44.0), 'buehne' => (44.0, 104.0), 'lichterbaum' => (48.0, 132.0), 'angelwinde' => (34.0, 34.0), 'schrottreiher' => (44.0, 116.0), _ => (22.0, 34.0) };
     final fuss = o.translate(0, -k.z * Iso.unitZ);
     if (k.bis case (final x, final y, final z)) return Rect.fromPoints(fuss, Iso.toScreen(x, y, z)).inflate(_durchhang + 8);
@@ -28,7 +26,6 @@ abstract final class Kleintiere {
   }
 
   static void male(Canvas c, Offset o, Kleines k, double zeit) {
-    if (k.art == 'menge') return Menge.male(c, o, k.schritt.toInt(), zeit);
     final r = Iso.facingToScreen(k.blick).dx >= 0 ? 1.0 : -1.0;
     final t = zeit + k.id.hashCode % 17;
     if (k.bis != null) return _lichterkette(c, o.translate(0, -k.z * Iso.unitZ), k, t);

@@ -7,6 +7,7 @@ import '../../stil/schonung.dart';
 import '../iso_math.dart';
 import 'becken.dart';
 import 'delfinbecken.dart';
+import 'figure_painter.dart';
 import 'ding_oeffnung.dart';
 import 'ding_painter.dart' show DingPainter, Freibad, Museum, Schule;
 import 'floor_painter.dart';
@@ -15,6 +16,7 @@ import 'kulisse.dart';
 import 'kulisse_altstadt.dart';
 import 'kulisse_hafen.dart';
 import 'lighting.dart' show FensterLicht, GlowLight, WandLicht;
+import 'menge.dart';
 import 'sitze.dart';
 import 'palette.dart';
 import 'party_props.dart';
@@ -29,7 +31,7 @@ import 'wall_painter.dart';
 import 'wasserlauf.dart';
 import 'zug.dart';
 
-enum StaticKind { wall, door, prop, haus }
+enum StaticKind { wall, door, prop, haus, mensch }
 
 /// Ein gecachtes, statisches Objekt der Szene (Wand, Tür, Prop).
 class StaticDrawable {
@@ -79,8 +81,12 @@ class StaticDrawable {
     this.wall,
     this.door,
     this.picture,
+    this.schluessel,
     Rect? feld,
   }) : feld = feld ?? bounds;
+
+  /// Was gleich heißt, sieht gleich aus und teilt sich im Browser ein Bild.
+  final String? schluessel;
 
   /// Bildfeld samt allem, was dazukommen kann: aufschwingende Türen, Deckel.
   final Rect feld;
@@ -94,6 +100,10 @@ class StaticDrawable {
 
   /// Wer auf dieser Kachel steht, sitzt hier.
   Sitzplatz? sitz;
+
+  /// Einer aus einer Menge ([StaticScene.setzeMenge]). Setzt man sich selbst auf seinen Stuhl, ist er [fort].
+  Mensch? mensch;
+  bool fort = false;
 
   /// Grober Silhouetten-Test gegen ein Bildschirm-Rechteck (Spielerfigur).
   bool occludes(Rect r) {
@@ -194,6 +204,76 @@ class StaticScene {
           return (d: d, anfang: !auch(-1), ende: !auch(1));
         }(),
   ];
+
+  /// Wer gerade als Menge am Ort ist (siehe [setzeMenge]).
+  List<Mensch> menge = const [];
+  final List<StaticDrawable> leute = [];
+  static final _maler = FigurePainter();
+
+  /// Stellt [leute] an den Ort, statt derer, die vorher da waren. Zurück kommen die Felder, die sich dadurch ändern.
+  List<Rect> setzeMenge(List<Mensch> neue) {
+    final felder = <Rect>[];
+    drawables.removeWhere((d) {
+      if (d.kind != StaticKind.mensch) return false;
+      felder.add(d.feld);
+      _wuensche.removeWhere((w) => identical(w.$1, d));
+      d.picture?.dispose();
+      return true;
+    });
+    menge = neue;
+    leute.clear();
+    for (final m in neue) {
+      final stuhl = sitzplatz(m.x, m.y), o = Iso.toScreen(m.x, m.y), feld = Menge.feld(m).shift(o);
+      // Wer keinen Stuhl vorfindet, hat seinen eigenen dabei.
+      final quer = math.cos(m.blick).abs() > 0.5, rueck = (quer ? math.cos(m.blick) : math.sin(m.blick)) < 0;
+      final eigener = stuhl == null && m.lage == Lage.stuhl ? PropDef(type: 'chair', x: 0, y: 0, gestalt: 'klappstuhl') : null;
+      final sitz = stuhl?.sitz ?? (eigener == null ? null : Sitzplatz.auf(eigener, east: quer, rueck: rueck));
+      final rec = PictureRecorder(), c = Canvas(rec, feld);
+      final fuss = o + (sitz?.versatz ?? Offset.zero);
+      // Der Stuhl liegt schon an seinem Platz in der Welt.
+      void anDerStelle(void Function() malen) {
+        c
+          ..save()
+          ..translate(-fuss.dx, -fuss.dy);
+        malen();
+        c.restore();
+      }
+
+      void klappstuhl({bool nurLehne = false}) {
+        final mitte = Iso.toScreen(0.5, 0.5);
+        c
+          ..save()
+          ..translate(-mitte.dx, -mitte.dy);
+        if (nurLehne) c.clipPath(sitz!.lehne(0, 0));
+        propPainter.paint(c, eigener!, east: quer, rueck: rueck);
+        c.restore();
+      }
+
+      c.translate(fuss.dx, fuss.dy);
+      Menge.male(
+        c, _maler, m,
+        sitz: sitz?.hoehe,
+        blick: sitz?.blick,
+        stuhlDavor: sitz?.davor ?? false,
+        stuhl: eigener != null ? (_) => klappstuhl() : stuhl?.picture == null ? null : (_) => anDerStelle(() => c.drawPicture(stuhl!.picture!)),
+        lehne: eigener != null
+            ? (_) => klappstuhl(nurLehne: true)
+            : stuhl?.picture == null
+            ? null
+            : (_) => anDerStelle(() {
+                c.clipPath(sitz!.lehne(stuhl!.x, stuhl.y));
+                c.drawPicture(stuhl.picture!);
+              }),
+      );
+      felder.add(feld);
+      leute.add(
+        StaticDrawable(kind: StaticKind.mensch, x: m.x.floor(), y: m.y.floor(), depth: stuhl == null ? m.x + m.y : stuhl.depth + 0.01, bounds: feld, height: 1, tall: false, picture: rec.endRecording(), schluessel: '${m.schluessel}:${stuhl?.prop?.gestalt}:${sitz?.blick}')
+          ..mensch = m,
+      );
+    }
+    drawables.addAll(leute);
+    return felder;
+  }
 
   /// Das Möbel, auf dem jemand an dieser Stelle sitzt.
   StaticDrawable? sitzplatz(double x, double y) {
@@ -910,7 +990,7 @@ class StaticScene {
   final Map<String, BogenBild> _jeSchluessel = {};
 
   static String? _bildSchluessel(StaticDrawable d, bool tief) => switch (d.wall) {
-    null => null,
+    null => d.schluessel,
     final w => tief ? 'tief:${w.niedrig().bildSchluessel}' : w.bildSchluessel,
   };
 

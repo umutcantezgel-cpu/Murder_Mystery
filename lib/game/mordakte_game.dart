@@ -36,6 +36,7 @@ import 'standfelder.dart';
 import 'standfiguren.dart';
 import 'szenen_erweiterung.dart';
 import 'scene/markers.dart';
+import 'scene/menge.dart';
 import 'scene/morgensonne.dart';
 import 'scene/nebel.dart';
 import 'scene/palette.dart';
@@ -2886,6 +2887,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
     // 0) bis 3) Kulisse, Böden, Bodendekor und tiefensortierte Objekte
     _blendeObjekte(scene, cull);
+    _stelleMenge(scene);
     final dinge = _bewegteDinge(canvas, scene, cv, cull);
     if (!identical(_sonne?.scene, sonnig ? scene : null)) {
       // Mit der Sonne wechseln die Schatten auf dem Boden.
@@ -4303,6 +4305,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Zustand eines Objekts im Standbild; `null`, solange er sich ändert.
   int? _standVon(StaticDrawable d) {
+    if (d.mensch != null) return d.fort ? 1 : 0;
     if (_ruettelnBei(d.x, d.y) != 0) return null;
     var stand = 0;
     if (Schonung.an && d.alpha < 0.99) {
@@ -4478,6 +4481,18 @@ class MordakteGame extends Game with KeyboardEvents {
       if (d.haus case final h?) (je[h] ??= {}).add(d.cut);
     }
     return je.values;
+  }
+
+  /// Kommen viele Leute oder gehen sie, stehen sie ab jetzt am Ort. Auf wessen Stuhl man sich selbst setzt, der steht auf.
+  void _stelleMenge(StaticScene scene) {
+    final soll = session is SzenenMenge ? (session as SzenenMenge).menge : const <Mensch>[];
+    if (!identical(soll, scene.menge)) {
+      final felder = scene.setzeMenge(soll);
+      _standbild?.anderes(felder);
+    }
+    for (final d in scene.leute) {
+      d.fort = (_px - d.mensch!.x).abs() < 0.5 && (_py - d.mensch!.y).abs() < 0.5;
+    }
   }
 
   /// Alles, was sich zwischen den stehenden Objekten bewegt, mit Tiefe und Feld.
@@ -4908,7 +4923,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// [ruhig]: fürs Standbild, ohne alles, was sich regt. Verblasst wird dort nur im Browser.
   void _drawStatic(Canvas c, StaticDrawable d, StaticScene scene, {bool ruhig = false}) {
-    if (d.picture == null) return;
+    if (d.picture == null || d.fort) return;
     final faded = (!ruhig || Schonung.an) && d.alpha < 0.99;
     if (faded) {
       c.saveLayer(d.feld, Paint()..color = Color.fromRGBO(0, 0, 0, d.alpha));

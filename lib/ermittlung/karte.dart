@@ -11,6 +11,7 @@ import '../game/nebenbei.dart';
 import '../game/scene/ding_oeffnung.dart';
 import '../game/scene/figur_rig.dart' show fnv32;
 import '../game/scene/kleintiere.dart';
+import '../game/scene/menge.dart';
 import 'mengen.dart';
 import '../game/scene/prop_painter.dart';
 import '../game/scene/becken.dart';
@@ -36,7 +37,7 @@ import 'wohin.dart';
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
-class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenSpurensuche {
+class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenSpurensuche, SzenenMenge {
   ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
     _besiedle();
@@ -842,6 +843,26 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
 
   void _besiedle() => besiedle(_welt, samen: fnv32(stand.kapitel.id), meiden: [for (final o in stand.personen.values) ?_personPlatz(o)]);
 
+  int _mengenStand = 0;
+  List<Mensch> _menge = const [];
+
+  @override
+  List<Mensch> get menge {
+    final alle = mengen[stand.kapitel.id];
+    if (alle == null) return const [];
+    final da = [for (final m in alle) if (gilt(m.wenn, stand.weiss)) m], leute = [for (final o in stand.personen.values) ?_personPlatz(o)];
+    final neu = Object.hashAll([...da, ...leute]);
+    if (neu != _mengenStand) {
+      _mengenStand = neu;
+      _menge = [
+        for (final m in da)
+          for (final x in m.leute)
+            if (!leute.any((p) => (p.$1 - x.x).abs() < 0.6 && (p.$2 - x.y).abs() < 0.6)) x,
+      ];
+    }
+    return _menge;
+  }
+
   @override
   List<Kleines> get kleines => [
         ...super.kleines,
@@ -850,8 +871,6 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
             if (_ortZu(b) case final o?)
               for (var i = 0; i < b.zahl; i++) _aufstellen(b, o, i),
         for (final (was, x, y) in _umbau?.treibt ?? const <(String, double, double)>[]) Kleines('umbau/$was', was, x, y, z: Becken.spiegel),
-        for (final m in mengen[stand.kapitel.id] ?? const <Menschenmenge>[])
-          if (gilt(m.wenn, stand.weiss)) ...m.leute,
       ];
 
   Offset? _ortZu(Bleibt b) {
