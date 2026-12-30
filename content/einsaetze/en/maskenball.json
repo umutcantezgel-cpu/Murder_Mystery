@@ -1,0 +1,1435 @@
+{
+ "haus": {
+  "titel": "Letters to the lion",
+  "text": "In a palazzo stands a stone lion, and the whole quarter posts its complaints in its mouth. For a hundred years it kept quiet. Now it answers. Three nights beside a canal in Venice."
+ },
+ "einsaetze": [
+  {
+   "titel": "The lion has answered",
+   "untertitel": "Find out who empties the mouth of a stone lion",
+   "auftrag": [
+    "Signora Pasqua does the washing for half the quarter. The other day she complained to the stone lion about her neighbour, who sings out of tune every morning. That is what one does here. You put a note in the mouth, and then nothing happens.",
+    "This time, the next day, there was an answer between the teeth: “Put some breakfast out for him. The lion.” Since then the two of them have had breakfast together, and he only sings with his mouth full. Pasqua would like to say thank you. Take her letter to the lion, and see who it is that answers."
+   ],
+   "start": [
+    19.5,
+    27.5
+   ],
+   "ausgang": "auf_dem_steg",
+   "zeit": 240,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_zorzi",
+     "name": "The night watchman",
+     "look": {
+      "coat": "#3b4a63",
+      "skin": "#d9a680",
+      "hair": "#c9c4ba",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langer dunkelblauer Umhang, Wollschal, weiche Stiefel",
+      "feature": "Weißer Schnauzbart und ein großer Schlüsselbund"
+     },
+     "start": [
+      21.5,
+      14.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        21.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        11.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        13.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        11.5,
+        17.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        21.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        14.5,
+        23.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        22.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        23.5,
+        22.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        18.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_nunzia",
+     "name": "The cook",
+     "look": {
+      "coat": "#8a5a3c",
+      "skin": "#e3b48f",
+      "hair": "#3a261a",
+      "hat": "kopftuch",
+      "headColor": "#e8dcc4",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Braunes Kleid mit weißer Schürze, hochgekrempelte Ärmel",
+      "feature": "Mehl bis zu den Ellbogen"
+     },
+     "start": [
+      5.5,
+      22.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west",
+     "wenn": "!gewarnt"
+    },
+    {
+     "id": "w_nunzia2",
+     "name": "The cook, wide awake",
+     "look": {
+      "coat": "#8a5a3c",
+      "skin": "#e3b48f",
+      "hair": "#3a261a",
+      "hat": "kopftuch",
+      "headColor": "#e8dcc4",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Braunes Kleid mit weißer Schürze, hochgekrempelte Ärmel",
+      "feature": "Mehl bis zu den Ellbogen"
+     },
+     "start": [
+      5.5,
+      22.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        17.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        17.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        5.5,
+        22.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "brief",
+     "titel": "Post Pasqua’s letter in the lion’s mouth",
+     "name": "The stone lion",
+     "ort": "hallenbueste",
+     "art": "legen",
+     "was": "brief",
+     "text": "The letter slides in, and you wait for a soft little thud. There is none. Instead it slides and slides, on and on towards the west. This lion has a very long neck. Behind its ear the stonemason has scratched something: “Regards to my brother by the fire.”"
+    },
+    {
+     "id": "bruder",
+     "titel": "Look for the brother by the fire",
+     "name": "The lion by the fireplace",
+     "ort": "speisekamin",
+     "art": "handgriff",
+     "nach": [
+      "brief"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Inside the second lion",
+       "auftrag": "There is a flap under its paw. What is behind it?",
+       "grund": "nische",
+       "funde": [
+        {
+         "id": "stapel",
+         "was": "buendel",
+         "x": 50,
+         "y": 78,
+         "name": "Three piles of letters",
+         "text": "Tied up with ribbon and labelled: “Urgent”, “Not urgent” and “Only sad”.",
+         "gross": 1.4,
+         "dreh": 0
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tuch",
+         "x": 50,
+         "y": 76,
+         "lose": true,
+         "ueber": "stapel",
+         "gross": 1.6,
+         "farbe": "A8643C",
+         "text": "A kitchen cloth. Someone has tucked the letters in so they won’t be cold."
+        },
+        {
+         "was": "kerze",
+         "x": 20,
+         "y": 78,
+         "dreh": 0,
+         "text": "A stub of candle, about as long as a bedtime story."
+        },
+        {
+         "was": "kruemel",
+         "x": 80,
+         "y": 82
+        },
+        {
+         "was": "spinnwebe",
+         "x": 88,
+         "y": 14
+        }
+       ],
+       "grundfarbe": "8A7A6A"
+      },
+      {
+       "handgriff": "wenden",
+       "id": "mb1_post",
+       "grund": "stein",
+       "titel": "Urgent, not urgent, only sad",
+       "auftrag": "Read what the quarter writes to the lion.",
+       "karten": [
+        {
+         "farbe": "EFE4CC",
+         "tinte": "4A4A52",
+         "hand": -1,
+         "name": "Urgent",
+         "vorn": "Lion!\nMy neighbour\nsings off key.\nEvery morning.\nPasqua",
+         "hinten": "He is not\noff key. He is\nonly hungry."
+        },
+        {
+         "farbe": "E6DCC8",
+         "tinte": "4A4A52",
+         "hand": -1,
+         "name": "Not urgent",
+         "vorn": "The pigeons\nnever greet me.\nNine years now.\nA baker",
+         "hinten": "The pigeons say\nyou never\nstart either."
+        },
+        {
+         "farbe": "EFE4CC",
+         "tinte": "4A4A52",
+         "hand": -1,
+         "name": "Not urgent either",
+         "vorn": "My wife says\nI snore.\nThat is a lie.\nA fisherman",
+         "hinten": "I listened.\nYou can hear it\nat the bridge.\nIt sounds happy."
+        },
+        {
+         "farbe": "E9E2D4",
+         "tinte": "4A4A52",
+         "hand": -1,
+         "name": "Only sad",
+         "vorn": "Lion,\nI have no\ncomplaint at all.\nI only wanted\nto write.",
+         "hinten": "That is the best\ncomplaint of all.\nWrite again\nsoon.",
+         "dazu": "No name. The writing is a little shaky."
+        }
+       ]
+      }
+     ],
+     "was": "buendel",
+     "text": "The lion has read every note, sorted it and answered it on the back. It does all this in pencil, and it presses down very hard. Pasqua’s new letter is on top. It is still warm from the fire.",
+     "wahl": {
+      "frage": "What do you leave for the lion?",
+      "optionen": [
+       {
+        "id": "mb_frage",
+        "text": "A note: “Who are you?”",
+        "folge": "You put it on the “Urgent” pile. Then you move it to “Not urgent” after all. One doesn’t like to push."
+       },
+       {
+        "id": "mb_krapfen",
+        "text": "A doughnut from the table",
+        "folge": "You put the fattest one on top of the pile. Little is known about lions, but they surely like doughnuts."
+       }
+      ]
+     }
+    },
+    {
+     "id": "noten",
+     "titel": "Find the paper the lion writes on",
+     "name": "The music cupboard",
+     "ort": "notentruhe",
+     "art": "handgriff",
+     "nach": [
+      "bruder"
+     ],
+     "szenen": [
+      {
+       "handgriff": "dietrich",
+       "id": "mb1_noten",
+       "titel": "The music cupboard",
+       "auftrag": "Pasqua’s answer was on sheet music. Lift the pins.",
+       "stifte": 3,
+       "schwer": "leicht",
+       "schloss": "messing"
+      },
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Nothing but minuets",
+       "auftrag": "Somebody has been taking paper. And what else?",
+       "grund": "regal",
+       "funde": [
+        {
+         "id": "stift",
+         "was": "stiftstummel",
+         "x": 64,
+         "y": 58,
+         "name": "A chewed pencil",
+         "text": "You can see every single tooth. They are very small teeth.",
+         "gross": 1.3,
+         "dreh": 12
+        }
+       ],
+       "dinge": [
+        {
+         "was": "menuett",
+         "x": 64,
+         "y": 56,
+         "lose": true,
+         "ueber": "stift",
+         "gross": 1.3,
+         "text": "A minuet. The ending is missing, and none of the others has one any more."
+        },
+        {
+         "was": "menuett",
+         "x": 26,
+         "y": 30,
+         "lose": true,
+         "dreh": -4
+        },
+        {
+         "was": "kartenrolle",
+         "x": 44,
+         "y": 30
+        },
+        {
+         "was": "stimmgabel",
+         "x": 78,
+         "y": 30,
+         "dreh": 0,
+         "text": "A tuning fork. The only thing in the house that is always right."
+        },
+        {
+         "was": "buch",
+         "x": 24,
+         "y": 84
+        },
+        {
+         "was": "quaste",
+         "x": 86,
+         "y": 84,
+         "farbe": "B8863C"
+        },
+        {
+         "was": "spinnwebe",
+         "x": 90,
+         "y": 12
+        }
+       ],
+       "grundfarbe": "6A4A34"
+      }
+     ],
+     "was": "stiftstummel",
+     "text": "The last page is missing from every minuet. So anyone who starts to dance here can never stop again. You hold the pencil up to the light. Either the lion is very small, or it nibbles very politely."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "hofbrunnen",
+     "was": "knopf",
+     "name": "A button in the well",
+     "text": "Among all the coins lies a button. Somebody had no money, but they did have a wish. They have been wearing their jacket open ever since.",
+     "farbe": "C9A24A"
+    },
+    {
+     "id": "f2",
+     "ort": "gangbueste",
+     "was": "puderdose",
+     "name": "Powder for a marble nose",
+     "text": "The bust in the mirror gallery has just been powdered. It must have been shiny. In a passage with forty mirrors that sort of thing gets noticed."
+    },
+    {
+     "id": "f3",
+     "ort": "ballbank",
+     "was": "tanzschuh",
+     "name": "A danced-out shoe",
+     "text": "The sole has a hole in it the size of an orange. It was not a good shoe, but it must have been a very good evening."
+    }
+   ],
+   "verstecke": {
+    "hallenkiste": "Behind the sandbags",
+    "maskentruhe": "Inside the big chest",
+    "tafel_2": "Under the long table",
+    "orangenbaum_1": "Behind the orange tree",
+    "orangenbaum_3": "Behind the orange tree",
+    "mehlsaecke": "Behind the sack of flour",
+    "musikpalme": "Behind the potted palm"
+   },
+   "geraete": {
+    "pfau": {
+     "tun": "Wish the peacock a good evening",
+     "weite": 12,
+     "klang": "unruh_kraechz"
+    }
+   },
+   "ende": {
+    "gut": "Pasqua reads the back twice. “Only hungry,” she says and laughs. Then she lays the pencil next to her little finger and measures. “Lions,” she says slowly, “have bigger teeth than that.”",
+    "gesehen": "The night watchman has told all his friends about you, and most of his friends are made of stone. Pasqua lays the pencil next to her little finger and measures. “Lions,” she says slowly, “have bigger teeth than that.”"
+   },
+   "id": "maskenball_1",
+   "nr": 1
+  },
+  {
+   "titel": "Very small teeth",
+   "untertitel": "Find out where a lion sleeps",
+   "auftrag": [
+    "The steward has had enough. Since the lion began to answer, half the quarter has been standing in the water hall every morning, all of them in wet shoes. On Sunday the mason is coming to close up the mouth.",
+    "Before that happens Pasqua would like to shake the lion’s hand. Or its paw. So somebody has to find out where it lives. All you know so far is that it chews pencils and is awake at night. Look first to see whether it has answered you."
+   ],
+   "start": [
+    20.5,
+    27.5
+   ],
+   "ausgang": "auf_dem_steg",
+   "zeit": 330,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_zorzi",
+     "name": "The night watchman",
+     "look": {
+      "coat": "#3b4a63",
+      "skin": "#d9a680",
+      "hair": "#c9c4ba",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langer dunkelblauer Umhang, Wollschal, weiche Stiefel",
+      "feature": "Weißer Schnauzbart und ein großer Schlüsselbund"
+     },
+     "start": [
+      23.5,
+      22.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        18.5,
+        22.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        22.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        11.5,
+        15.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        11.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        18.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        28.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        11.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        21.5,
+        15.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        20.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_kind",
+     "name": "Someone very small",
+     "look": {
+      "coat": "#c98a3a",
+      "skin": "#e2b28c",
+      "hair": "#4a2f1f",
+      "hat": "bun",
+      "build": "child",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Gelbes Nachthemd bis zum Boden, darüber eine viel zu große Wolldecke",
+      "feature": "Zwei Zöpfe und ein Bleistift hinter dem Ohr"
+     },
+     "start": [
+      6.5,
+      21.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        6.5,
+        23.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        10.5,
+        22.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        10.5,
+        15.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        10.5,
+        22.5
+       ],
+       "pause": 1
+      }
+     ],
+     "tempo": 1.0
+    },
+    {
+     "id": "w_nunzia",
+     "name": "The cook",
+     "look": {
+      "coat": "#8a5a3c",
+      "skin": "#e3b48f",
+      "hair": "#3a261a",
+      "hat": "kopftuch",
+      "headColor": "#e8dcc4",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Braunes Kleid mit weißer Schürze, hochgekrempelte Ärmel",
+      "feature": "Mehl bis zu den Ellbogen"
+     },
+     "start": [
+      5.5,
+      17.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        14.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        9.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        11.5
+       ],
+       "pause": 1
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.95
+    }
+   ],
+   "verschlossen": {
+    "halle_boot": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "mb2_boot",
+      "titel": "The boathouse",
+      "auftrag": "An old padlock. It has been rusting in time with the waves for years.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "eisen"
+     },
+     "text": "Locked. Inside, wood knocks against wood, quite calmly, like someone asleep."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "antwort",
+     "titel": "See whether the lion has answered",
+     "name": "The lion by the fireplace",
+     "ort": "speisekamin",
+     "art": "ansehen",
+     "wenn": "mb_frage",
+     "was": "zettel",
+     "text": "Under your question “Who are you?” it says in thick letters: “The lion. It always says so at the bottom.” There is icing sugar all round the note, and in the middle of it the print of a very small hand."
+    },
+    {
+     "id": "antwort2",
+     "titel": "See whether the lion has answered",
+     "name": "The lion by the fireplace",
+     "ort": "speisekamin",
+     "art": "ansehen",
+     "wenn": "!mb_frage",
+     "was": "zettel",
+     "text": "The doughnut is gone. In its place is a note: “Thank you. I shared it. I am not saying who with.” There is icing sugar all round the note, and in the middle of it the print of a very small hand."
+    },
+    {
+     "id": "zucker",
+     "titel": "Follow the sugar to the sugar kitchen",
+     "name": "The shelf of sugar tins",
+     "ort": "puderregal",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "At the very bottom of the shelf",
+       "auftrag": "Shine your lamp low across the floor. Who stood here?",
+       "grund": "fliesen",
+       "funde": [
+        {
+         "id": "spur",
+         "was": "pantoffelspur",
+         "x": 40,
+         "y": 56,
+         "name": "Two small slippers",
+         "text": "They were standing on tiptoe. You can tell, because there are no heels.",
+         "sicht": "lampe",
+         "gross": 0.8,
+         "dreh": -8
+        },
+        {
+         "id": "leiter",
+         "was": "handabdruck",
+         "x": 72,
+         "y": 34,
+         "name": "A hand on the shelf",
+         "text": "It was holding on, at about the height of your knee.",
+         "sicht": "lampe",
+         "gross": 0.7,
+         "dreh": 14
+        }
+       ],
+       "dinge": [
+        {
+         "was": "pulver",
+         "x": 58,
+         "y": 74,
+         "gross": 1.3,
+         "farbe": "F4F0E8",
+         "text": "Icing sugar. It lies here like freshly fallen snow, only messier."
+        },
+        {
+         "was": "blechdose",
+         "x": 20,
+         "y": 24,
+         "farbe": "C9B48A"
+        },
+        {
+         "was": "blechdose",
+         "x": 34,
+         "y": 22,
+         "farbe": "B8A078"
+        },
+        {
+         "was": "loeffel",
+         "x": 78,
+         "y": 72,
+         "dreh": 40
+        },
+        {
+         "was": "krapfen",
+         "x": 20,
+         "y": 80,
+         "text": "A doughnut on the run."
+        },
+        {
+         "was": "kruemel",
+         "x": 50,
+         "y": 86
+        }
+       ],
+       "licht": "dunkel"
+      }
+     ],
+     "was": "pantoffelspur",
+     "text": "The lion wears slippers and can’t reach the upper tins. A note from the cook is stuck to the lowest one: “Forty doughnuts yesterday. Thirty-nine today. I am counting!” Underneath, in pencil: “So am I. The lion.”"
+    },
+    {
+     "id": "block",
+     "titel": "Find the place where the lion writes",
+     "name": "The dressing table",
+     "ort": "schminktisch",
+     "art": "handgriff",
+     "nach": [
+      "zucker"
+     ],
+     "szenen": [
+      {
+       "handgriff": "schraffur",
+       "id": "mb2_block",
+       "stift": "garnstift",
+       "titel": "An empty sheet",
+       "auftrag": "The lion presses hard. Rub across the next sheet.",
+       "format": "quer",
+       "text": "Dear Nonno,\nI am asleep.\nIt is warm\nin the gondola.",
+       "gruss": "Your lion",
+       "stellen": [
+        {
+         "id": "nonno",
+         "worte": "Dear Nonno",
+         "name": "Nonno",
+         "text": "That means grandfather. So it is a lion with a grandfather. And out there somebody is doing his rounds and talking to every statue."
+        },
+        {
+         "id": "gondel",
+         "worte": "in the gondola",
+         "name": "The gondola",
+         "text": "There are two of them in the boathouse. In one of them, it seems, more than the canopy is asleep."
+        }
+       ]
+      }
+     ],
+     "was": "zettel",
+     "text": "In front of the big mirror two boxes are piled up as a chair. The pencil lies parallel to the edge of the table. Anyone as tidy as this has very little else to call their own."
+    },
+    {
+     "id": "gondel",
+     "titel": "Look in the boathouse",
+     "name": "The second gondola",
+     "ort": "gondel_2",
+     "art": "handgriff",
+     "nach": [
+      "block"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "The lion’s den",
+       "auftrag": "A blanket, a pillow, a stub of candle. And underneath?",
+       "grund": "dielen",
+       "funde": [
+        {
+         "id": "heft",
+         "was": "naehheft",
+         "x": 52,
+         "y": 54,
+         "name": "An exercise book",
+         "text": "Sewn by hand, out of nothing but the last pages of minuets.",
+         "gross": 1.3,
+         "dreh": -5
+        }
+       ],
+       "dinge": [
+        {
+         "was": "decke",
+         "x": 52,
+         "y": 54,
+         "lose": true,
+         "ueber": "heft",
+         "gross": 1.7,
+         "farbe": "9A5A3A",
+         "text": "It is still warm. The lion is out just now."
+        },
+        {
+         "was": "kissen",
+         "x": 22,
+         "y": 30,
+         "farbe": "C8B48A",
+         "lose": true
+        },
+        {
+         "was": "kerze",
+         "x": 82,
+         "y": 26,
+         "dreh": 0
+        },
+        {
+         "was": "stiftstummel",
+         "x": 78,
+         "y": 72,
+         "dreh": 30,
+         "text": "Another stub. This one was dessert."
+        },
+        {
+         "was": "muschel",
+         "x": 24,
+         "y": 78,
+         "text": "A shell. Hold it to your ear and you can hear the sea. Here you can hear it without."
+        },
+        {
+         "was": "kruemel",
+         "x": 62,
+         "y": 84
+        }
+       ],
+       "rahmen": "kiste",
+       "grundfarbe": "3A3038"
+      }
+     ],
+     "was": "naehheft",
+     "text": "On the first page is the word “complaint”, twenty times over, with a different mistake in it every time. The twenty-first is right. Somebody has learned to read and write here all alone, from nothing but complaints. In the front is a name: “Tonina, aged nine”. And on the last page: “Nobody asked how the lion is today, again. Never mind.”",
+     "wahl": {
+      "frage": "What do you leave for her?",
+      "optionen": [
+       {
+        "id": "mb_gefragt",
+        "text": "A question: “How is the lion?”",
+        "folge": "You write it at the very bottom of the last page. Now the sentence above it is no longer true."
+       },
+       {
+        "id": "mb_stift",
+        "text": "Your own pencil",
+        "folge": "It is long, sharp and unchewed. You lay it parallel to the edge. She will appreciate that."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "hofbank",
+     "was": "feder",
+     "name": "A feather on the stone bench",
+     "text": "The peacock has lost it. Every evening since, he has been looking the other way for a very long time, so that nobody will notice.",
+     "farbe": "2F7F8F"
+    },
+    {
+     "id": "f2",
+     "ort": "federkorb",
+     "was": "motte",
+     "name": "A moth in the feather basket",
+     "text": "It is sitting on the most splendid feather and not moving. You can’t blame it. It has never been so well dressed."
+    },
+    {
+     "id": "f3",
+     "ort": "stegpfahl_1",
+     "was": "brief",
+     "name": "A letter to the fish",
+     "text": "A string hangs from the post into the water, with a letter on it: “Dear fish, is there anybody down there who is awake at night as well? The lion.” It is soaked through. Perhaps it has been read."
+    }
+   ],
+   "verstecke": {
+    "hallenkiste": "Behind the sandbags",
+    "maskentruhe": "Inside the big chest",
+    "tafel_2": "Under the long table",
+    "orangenbaum_1": "Behind the orange tree",
+    "orangenbaum_3": "Behind the orange tree",
+    "mehlsaecke": "Behind the sack of flour",
+    "gondel_1": "Under the canopy of the gondola"
+   },
+   "geraete": {
+    "pfau": {
+     "tun": "Wish the peacock a good evening",
+     "weite": 12,
+     "klang": "unruh_kraechz"
+    }
+   },
+   "ende": {
+    "gut": "“Nine,” says Pasqua, and has to sit down on the laundry basket. “And I asked her whether my neighbour is the right one for me.” Then she gets up again and fetches paper. A great deal of paper. “How is the lion,” she says. “We might have thought of that ourselves.”",
+    "gesehen": "Since today there has been a sign in the hall: “Please do not address complaints about the lion to the lion.” Pasqua sits on the laundry basket and shakes her head. “Nine,” she says. Then she fetches paper, a great deal of paper. “How is the lion. We might have thought of that ourselves.”"
+   },
+   "id": "maskenball_2",
+   "nr": 2
+  },
+  {
+   "titel": "How is the lion?",
+   "untertitel": "Deliver forty-one letters before the mason wakes up",
+   "auftrag": [
+    "Pasqua has been going from door to door. Now there is a laundry basket in front of you with forty-one letters to the lion in it. Not one of them is a complaint. All of them ask the same question.",
+    "Unfortunately the mason is here already, a day early. He has stuffed up the mouth and lain down to sleep beside it. Clear it again and post the letters. Then put the signatures of the whole quarter on the steward’s desk in the library. And Tonina must not see you, or it won’t be a surprise."
+   ],
+   "start": [
+    20.5,
+    27.5
+   ],
+   "ausgang": "auf_dem_steg",
+   "zeit": 410,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_zorzi",
+     "name": "The night watchman",
+     "look": {
+      "coat": "#3b4a63",
+      "skin": "#d9a680",
+      "hair": "#c9c4ba",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langer dunkelblauer Umhang, Wollschal, weiche Stiefel",
+      "feature": "Weißer Schnauzbart und ein großer Schlüsselbund"
+     },
+     "start": [
+      18.5,
+      10.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        11.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        11.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        14.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        13.5,
+        21.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        22.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        24.5,
+        22.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        18.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        21.5,
+        14.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        11.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        28.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_maurer",
+     "name": "The mason",
+     "look": {
+      "coat": "#7c7468",
+      "skin": "#cf9a73",
+      "hair": "#2f241c",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Graue Arbeitsjacke, Lederschürze, schwere Schuhe",
+      "feature": "Ein Maßband um den Hals und Kalk in den Augenbrauen"
+     },
+     "start": [
+      18.5,
+      23.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west"
+    },
+    {
+     "id": "w_traum",
+     "name": "Tonina, asleep while waiting",
+     "look": {
+      "coat": "#c98a3a",
+      "skin": "#e2b28c",
+      "hair": "#4a2f1f",
+      "hat": "bun",
+      "build": "child",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Gelbes Nachthemd bis zum Boden, darüber eine viel zu große Wolldecke",
+      "feature": "Zwei Zöpfe und ein Bleistift hinter dem Ohr"
+     },
+     "start": [
+      10.5,
+      15.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west",
+     "wenn": "mb_gefragt"
+    },
+    {
+     "id": "w_kind",
+     "name": "Tonina, wide awake",
+     "look": {
+      "coat": "#c98a3a",
+      "skin": "#e2b28c",
+      "hair": "#4a2f1f",
+      "hat": "bun",
+      "build": "child",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Gelbes Nachthemd bis zum Boden, darüber eine viel zu große Wolldecke",
+      "feature": "Zwei Zöpfe und ein Bleistift hinter dem Ohr"
+     },
+     "start": [
+      10.5,
+      15.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        10.5,
+        14.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        17.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        13.5,
+        22.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        17.5
+       ],
+       "pause": 1
+      }
+     ],
+     "wenn": "!mb_gefragt",
+     "tempo": 1.0
+    },
+    {
+     "id": "w_nunzia",
+     "name": "The cook",
+     "look": {
+      "coat": "#8a5a3c",
+      "skin": "#e3b48f",
+      "hair": "#3a261a",
+      "hat": "kopftuch",
+      "headColor": "#e8dcc4",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Braunes Kleid mit weißer Schürze, hochgekrempelte Ärmel",
+      "feature": "Mehl bis zu den Ellbogen"
+     },
+     "start": [
+      5.5,
+      22.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        17.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        14.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        17.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        5.5,
+        22.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "biblio_tuer": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "mb3_buecher",
+      "titel": "The library",
+      "auftrag": "A brass lion’s head holds the lock in its mouth. Of course.",
+      "stifte": 5,
+      "schwer": "mittel",
+      "schloss": "messing"
+     },
+     "text": "Locked. The lion on the door looks as if it knew all about it."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "pflock",
+     "titel": "Clear the lion’s mouth",
+     "name": "The stone lion",
+     "ort": "hallenbueste",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Down the lion’s throat",
+       "auftrag": "Take everything out. There is something right at the back.",
+       "grund": "nische",
+       "funde": [
+        {
+         "id": "alt",
+         "was": "kuvert",
+         "x": 56,
+         "y": 78,
+         "name": "A very old letter",
+         "text": "It is yellow and as hard as a rusk. It had been stuck here long before the straw came.",
+         "gross": 1.2,
+         "dreh": 0,
+         "farbe": "D8C08A"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "stroh",
+         "x": 56,
+         "y": 78,
+         "lose": true,
+         "ueber": "alt",
+         "gross": 1.9,
+         "text": "A handful of straw. It made the lion look like a scarecrow."
+        },
+        {
+         "was": "scheit",
+         "x": 28,
+         "y": 78,
+         "lose": true,
+         "gross": 1.4,
+         "dreh": 0,
+         "text": "The plug. It is made of beech and thinks a great deal of itself."
+        },
+        {
+         "was": "tuch",
+         "x": 78,
+         "y": 80,
+         "lose": true,
+         "gross": 1.3,
+         "farbe": "8A8478"
+        },
+        {
+         "was": "spinnwebe",
+         "x": 90,
+         "y": 14
+        }
+       ],
+       "licht": "dunkel",
+       "grundfarbe": "8E8778"
+      },
+      {
+       "handgriff": "wenden",
+       "id": "mb3_alt",
+       "grund": "stein",
+       "titel": "The first letter",
+       "auftrag": "It has been stuck for thirty years. What does it say?",
+       "karten": [
+        {
+         "farbe": "D8C08A",
+         "tinte": "4A4A52",
+         "hand": -1,
+         "name": "Zorzi",
+         "vorn": "Dear lion,\nit is very quiet\nhere at night.\nDo you know anyone\nwho talks? Zorzi",
+         "hinten": "Yes.\nMe.\nYour lion",
+         "dazu": "The ink has turned brown. He must have been a young man at the time."
+        }
+       ]
+      }
+     ],
+     "was": "kuvert",
+     "farbe": "D8C08A",
+     "text": "The front is thirty years old. The back is in pencil, and not three weeks old. So that is how it began: the first letter Tonina ever answered was her grandfather’s. Only it got stuck again, and to this day Zorzi talks to statues."
+    },
+    {
+     "id": "post",
+     "titel": "Check by the fire that the letters arrive",
+     "name": "The lion by the fireplace",
+     "ort": "speisekamin",
+     "art": "ansehen",
+     "nach": [
+      "pflock"
+     ],
+     "was": "buendel",
+     "text": "Forty-one letters have slid down the long neck, and not a single one has got stuck. The top one is from the baker: “How are you, lion? The pigeons send their regards too.” You tie a ribbon round them. It still needs a fourth label. You write: “Nice”."
+    },
+    {
+     "id": "zorzi",
+     "titel": "Put Zorzi’s answer in his bread basket",
+     "name": "Zorzi’s bread basket on the bench",
+     "ort": "hallenbank",
+     "art": "legen",
+     "nach": [
+      "pflock"
+     ],
+     "was": "kuvert",
+     "farbe": "D8C08A",
+     "text": "In the basket are half a loaf and half a doughnut, carefully wrapped. So that settles who the lion shares with. You lay the old letter on top, with the back facing up."
+    },
+    {
+     "id": "pult",
+     "titel": "Put the signatures on the desk in the library",
+     "name": "The standing desk",
+     "ort": "schreibpult_graf",
+     "art": "legen",
+     "was": "namensliste",
+     "text": "Forty-one names and three paw prints. At the top Pasqua has written: “For the first time we are complaining to the steward instead of the lion. You see, the lion answers.” You lay a quill beside it. There is room at the bottom for one more name."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "harfe",
+     "was": "muenze",
+     "name": "A coin between the strings",
+     "text": "That is why the lowest string has sounded like a spoon for years. Everyone took it for art."
+    },
+    {
+     "id": "f2",
+     "ort": "ruderstaender",
+     "was": "strohhut",
+     "name": "A straw hat with a ribbon",
+     "text": "Inside it says: “Belongs to the wind. Please throw back.” The wind seems to have had it returned several times already."
+    },
+    {
+     "id": "f3",
+     "ort": "biblio_globus",
+     "was": "nadel",
+     "name": "A pin in the globe",
+     "text": "It is stuck exactly in Venice. Beside it, very small, someone has written: “Here. This is as far as I have ever been.”"
+    }
+   ],
+   "verstecke": {
+    "hallenkiste": "Behind the sandbags",
+    "maskentruhe": "Inside the big chest",
+    "tafel_2": "Under the long table",
+    "orangenbaum_1": "Behind the orange tree",
+    "orangenbaum_3": "Behind the orange tree",
+    "mehlsaecke": "Behind the sack of flour",
+    "drehregal": "Behind the shelf on castors",
+    "musikpalme": "Behind the potted palm"
+   },
+   "geraete": {
+    "pfau": {
+     "tun": "Wish the peacock a good evening",
+     "weite": 12,
+     "klang": "unruh_kraechz"
+    }
+   },
+   "ende": {
+    "gut": "On Sunday the mason reads the list, scratches the lime out of his eyebrows and signs it as number forty-two. The mouth stays open. In the evening an answer to everyone hangs in it: “Thank you. The lion is well. The lion is nine.” And anyone who passes the palazzo at night can now hear two voices on the rounds.",
+    "gesehen": "Zorzi saw you. Then he saw what was in his bread basket, and for a very long time he said nothing. That never happens with him. The mouth stays open, and in the evening an answer to everyone hangs in it: “Thank you. The lion is well. The lion is nine.” Ever since, you can hear two voices on the rounds at the palazzo at night."
+   },
+   "id": "maskenball_3",
+   "nr": 3
+  }
+ ]
+}

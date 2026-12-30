@@ -2955,7 +2955,7 @@
   "altstadt_einleitung": "Walk through the town without a job. Get to know the people, do them favours, collect pictures.",
   "altstadt_titel": "The old town, just walking",
   "altstadt_stand": "{gefallen} of {alleGefallen} favours, {bilder} of {alleBilder} pictures",
-  "handgriff_locken_hilfe": "{tier, select, schwein{Tap a spot to put down a crooked chocolate. {name} only looks straight ahead.} other{Tap a spot to put down a leaf. {name} only looks straight ahead.}}",
+  "handgriff_locken_hilfe": "{tier, select, schwein{Tap a spot to put down a crooked chocolate. {name} only looks straight ahead.} pfau{Tap a spot to put down a piece of doughnut. {name} only looks straight ahead.} other{Tap a spot to put down a leaf. {name} only looks straight ahead.}}",
   "@handgriff_locken_hilfe": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
@@ -2964,7 +2964,7 @@
       }
     }
   },
-  "handgriff_locken_blind": "{tier, select, schwein{{name} can’t see that from there. Tap the chocolate to pick it up again.} other{{name} can’t see that from there. Tap the leaf to pick it up again.}}",
+  "handgriff_locken_blind": "{tier, select, schwein{{name} can’t see that from there. Tap the chocolate to pick it up again.} pfau{{name} can’t see that from there. Tap the piece to pick it up again.} other{{name} can’t see that from there. Tap the leaf to pick it up again.}}",
   "@handgriff_locken_blind": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
@@ -2973,7 +2973,7 @@
       }
     }
   },
-  "handgriff_locken_beere": "{tier, select, schwein{Potatoes! {name} has forgotten everything else. You carry it back. It is heavier than it looks.} other{A strawberry! {name} has forgotten everything else. You carry him back.}}",
+  "handgriff_locken_beere": "{tier, select, schwein{Potatoes! {name} has forgotten everything else. You carry it back. It is heavier than it looks.} pfau{A pigeon! {name} fans out his tail and has forgotten everything else. You carry him back. He graciously allows it.} other{A strawberry! {name} has forgotten everything else. You carry him back.}}",
   "@handgriff_locken_beere": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
@@ -3000,7 +3000,7 @@
       }
     }
   },
-  "handgriff_locken_tipp": "{tier, select, schwein{It can see that. And {name} can’t see any potatoes from there.} other{He can see that. And {name} can’t see any strawberries from there.}}",
+  "handgriff_locken_tipp": "{tier, select, schwein{It can see that. And {name} can’t see any potatoes from there.} pfau{He can see that. And {name} can’t see any pigeons from there.} other{He can see that. And {name} can’t see any strawberries from there.}}",
   "@handgriff_locken_tipp": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
@@ -3013,7 +3013,7 @@
   "@handgriff_locken_vorn": {
     "description": "Handgriff Locken (Schildkröte)"
   },
-  "handgriff_locken_rest": "{tier, select, schwein{{n} chocolates} other{{n} leaves}}",
+  "handgriff_locken_rest": "{tier, select, schwein{{n} chocolates} pfau{{n} pieces of doughnut} other{{n} leaves}}",
   "@handgriff_locken_rest": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
@@ -3022,7 +3022,7 @@
       }
     }
   },
-  "handgriff_locken_feld": "{tier, select, schwein{Row {reihe}, square {feld}: it would see a chocolate here.} other{Row {reihe}, square {feld}: he would see a leaf here.}}",
+  "handgriff_locken_feld": "{tier, select, schwein{Row {reihe}, square {feld}: it would see a chocolate here.} pfau{Row {reihe}, square {feld}: he would see a piece of doughnut here.} other{Row {reihe}, square {feld}: he would see a leaf here.}}",
   "@handgriff_locken_feld": {
     "description": "Handgriff Locken (Schildkröte)",
     "placeholders": {
@@ -9743,5 +9743,20 @@
   "saal_handy_text": "Your phone is the hand, not the stage. Open this address on the telly or the PC:",
   "saal_doch_handy": "This device is the stage",
   "saal_doch_handy_text": "This works if you are mirroring its screen to the telly. It cannot play as well.",
-  "kasse_saal": "A telly or PC becomes the stage, you play on your phones."
+  "kasse_saal": "A telly or PC becomes the stage, you play on your phones.",
+  "handgriff_statuen_wer": "And who is this? Pick a card.",
+  "handgriff_statuen_daneben": "Don’t shine the light on them, shine it next to them. In the half-dark somebody is about to give in.",
+  "handgriff_statuen_karte": "Somebody’s fidgeting here. This card fits.",
+  "handgriff_zuruf_waehle": "Pick a word first.",
+  "handgriff_zuruf_halten": "Hold to breathe in. Let go to shout.",
+  "handgriff_zuruf_leise": "Not enough breath. A duck may have heard that.",
+  "handgriff_zuruf_luft": "You can’t hold your breath any longer. Try again.",
+  "handgriff_zuruf_still": "The wind drops for a while. Watch which letters fall into the water.",
+  "handgriff_zuruf_trocken": "Only this word gets across dry. Hold, then let go.",
+  "handgriff_tanz_zusehen": "Watch where the feet go. Your turn is next.",
+  "handgriff_tanz_frueh": "Oops. Wait for the ring.",
+  "handgriff_tanz_daneben": "Step on the golden shoe.",
+  "handgriff_tanz_kurz": "Bow lower. Stay down until the circle closes.",
+  "handgriff_tanz_langsam": "The musical clock is running more slowly now. The next hint will lead you through.",
+  "handgriff_tanz_gefuehrt": "Somebody takes you by the hand. This figure dances itself."
 }

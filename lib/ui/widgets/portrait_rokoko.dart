@@ -365,6 +365,71 @@ extension _PortraetRokoko on PortraitPainter {
       c.drawLine(fuss, Offset.lerp(fuss, spitze, 0.9)!, _stift(shade(f, -0.45), 0.6));
     }
 
+    if (z.contains(Zier.gesichtsmaske)) {
+      // Eine schwarze Kapuze und ein weißes Gesicht. Dahinter bewegt sich nichts, nur die Augen glänzen.
+      const stoff = Color(0xFF211D28);
+      final haube = Path()
+        ..moveTo(50 - b * 1.5, 84)
+        ..cubicTo(50 - b * 1.95, 58, 50 - b * 2.1, o - 9, 50, o - 13)
+        ..cubicTo(50 + b * 2.1, o - 9, 50 + b * 1.95, 58, 50 + b * 1.5, 84)
+        ..quadraticBezierTo(50, 94, 50 - b * 1.5, 84)
+        ..close();
+      _stueck(c, haube, stoff, kante: 0.8);
+      final innen = Path()..addOval(Rect.fromLTRB(50 - b * 1.18, o - 4, 50 + b * 1.18, 72));
+      c.drawPath(innen, Paint()..color = const Color(0xFF0E0B12));
+      for (final (x, y) in const [(-1.42, 0.0), (1.36, 3.0), (-1.3, 14.0)]) {
+        c.drawPath(
+          Path()
+            ..moveTo(50 + b * x, 44 + y)
+            ..quadraticBezierTo(50 + b * x * 1.06, 60 + y, 50 + b * x * 0.9, 74 + y * 0.5),
+          _stift(const Color(0x40B8ACC8), 0.9),
+        );
+      }
+      final d = -v, w = b * 1.04, mitte = 50 + d * 1.2;
+      final maske = Path()
+        ..moveTo(mitte, o - 1)
+        ..cubicTo(mitte + w * 0.8, o - 1.4, mitte + w * 1.06, o + 10, mitte + w, o + 22)
+        ..cubicTo(mitte + w * 0.94, o + 34, mitte + w * 0.6, 64.5, mitte + d * 0.6, 66)
+        ..cubicTo(mitte - w * 0.6, 64.5, mitte - w * 0.94, o + 34, mitte - w, o + 22)
+        ..cubicTo(mitte - w * 1.06, o + 10, mitte - w * 0.8, o - 1.4, mitte, o - 1)
+        ..close();
+      c.drawPath(maske.shift(const Offset(0.8, 1.8)), Paint()..color = const Color(0x66000000));
+      _stueck(c, maske, const Color(0xFFF6F1E8), kante: 0.6);
+      c
+        ..save()
+        ..clipPath(maske)
+        ..drawPath(maske, Paint()..shader = ui.Gradient.radial(Offset(mitte - 5, o + 12), 40, const [Color(0x99FFFFFF), Color(0x00FFFFFF), Color(0x66705F78)], const [0, 0.45, 1]))
+        ..restore();
+      for (final s in const [-1.0, 1.0]) {
+        final q = Offset(mitte + s * m.abstand + d * 0.6, m.augenY);
+        final auge = Path()
+          ..moveTo(q.dx - s * 4.6, q.dy + 0.4)
+          ..quadraticBezierTo(q.dx - s * 0.4, q.dy - 4.2, q.dx + s * 5, q.dy - 0.8)
+          ..quadraticBezierTo(q.dx + s * 0.6, q.dy + 2.8, q.dx - s * 4.6, q.dy + 0.4)
+          ..close();
+        _fleck(c, q.translate(0, -0.6), 6.4, 4.4, const Color(0xFF8A7C90), 0.24);
+        c
+          ..drawPath(auge, Paint()..color = const Color(0xFF15101A))
+          ..drawPath(auge, _stift(const Color(0xFFA99E92), 0.5))
+          ..drawCircle(q.translate(d * 0.8, -0.5), 1.7, Paint()..color = const Color(0xFF3A3038))
+          ..drawCircle(q.translate(d * 0.8 - 0.6, -1.1), 0.55, Paint()..color = const Color(0xDDFFFFFF));
+      }
+      c
+        ..drawPath(
+          Path()
+            ..moveTo(mitte + d * 0.4, m.augenY - 1)
+            ..quadraticBezierTo(mitte + d * 3.4, m.nasenY - 1, mitte + d * 2.2, m.nasenY + 1.2)
+            ..quadraticBezierTo(mitte + d * 0.6, m.nasenY + 2.2, mitte - d * 1.2, m.nasenY + 0.8),
+          _stift(const Color(0xFFB4A99B), 0.8),
+        )
+        ..drawPath(
+          Path()
+            ..moveTo(mitte - 4.6 + d * 0.8, m.mundY + 1.4)
+            ..quadraticBezierTo(mitte + d * 0.8, m.mundY + 0.4, mitte + 4.6 + d * 0.8, m.mundY + 1.4)
+            ..quadraticBezierTo(mitte + d * 0.8, m.mundY + 3.2, mitte - 4.6 + d * 0.8, m.mundY + 1.4),
+          Paint()..color = const Color(0xFFCFC4B6),
+        );
+    }
     if (z.contains(Zier.federputz)) {
       final fuss = Offset(50 + v * b * 0.5, o - 20);
       feder(fuss, fuss.translate(v * 10, -15), 4.2, const Color(0xFFF3C9A8));

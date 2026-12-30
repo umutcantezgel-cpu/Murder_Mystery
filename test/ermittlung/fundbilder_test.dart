@@ -12,7 +12,7 @@ void main() {
 
   test('Kein Fund bleibt beim gelben Schild', () async {
     final alle = await Ermittlungen.verzeichnis(), fehler = <String>[];
-    for (final id in alle.kapitel) {
+    for (final id in [...alle.kapitel, ...alle.wartende]) {
       for (final f in (await alle.lade(id, mitgenommen: const {})).kapitel.fakten) {
         if (f.art != FaktArt.ding) continue;
         if (rissZu(f.id) case final wer?) {

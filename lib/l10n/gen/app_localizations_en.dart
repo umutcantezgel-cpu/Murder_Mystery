@@ -10219,6 +10219,8 @@ class LEn extends L {
     String _temp0 = intl.Intl.selectLogic(tier, {
       'schwein':
           'Tap a spot to put down a crooked chocolate. $name only looks straight ahead.',
+      'pfau':
+          'Tap a spot to put down a piece of doughnut. $name only looks straight ahead.',
       'other':
           'Tap a spot to put down a leaf. $name only looks straight ahead.',
     });
@@ -10230,6 +10232,8 @@ class LEn extends L {
     String _temp0 = intl.Intl.selectLogic(tier, {
       'schwein':
           '$name can’t see that from there. Tap the chocolate to pick it up again.',
+      'pfau':
+          '$name can’t see that from there. Tap the piece to pick it up again.',
       'other':
           '$name can’t see that from there. Tap the leaf to pick it up again.',
     });
@@ -10241,6 +10245,8 @@ class LEn extends L {
     String _temp0 = intl.Intl.selectLogic(tier, {
       'schwein':
           'Potatoes! $name has forgotten everything else. You carry it back. It is heavier than it looks.',
+      'pfau':
+          'A pigeon! $name fans out his tail and has forgotten everything else. You carry him back. He graciously allows it.',
       'other':
           'A strawberry! $name has forgotten everything else. You carry him back.',
     });
@@ -10262,6 +10268,7 @@ class LEn extends L {
     String _temp0 = intl.Intl.selectLogic(tier, {
       'schwein':
           'It can see that. And $name can’t see any potatoes from there.',
+      'pfau': 'He can see that. And $name can’t see any pigeons from there.',
       'other':
           'He can see that. And $name can’t see any strawberries from there.',
     });
@@ -10275,6 +10282,7 @@ class LEn extends L {
   String handgriff_locken_rest(String tier, int n) {
     String _temp0 = intl.Intl.selectLogic(tier, {
       'schwein': '$n chocolates',
+      'pfau': '$n pieces of doughnut',
       'other': '$n leaves',
     });
     return '$_temp0';
@@ -10284,6 +10292,8 @@ class LEn extends L {
   String handgriff_locken_feld(String tier, int reihe, int feld) {
     String _temp0 = intl.Intl.selectLogic(tier, {
       'schwein': 'Row $reihe, square $feld: it would see a chocolate here.',
+      'pfau':
+          'Row $reihe, square $feld: he would see a piece of doughnut here.',
       'other': 'Row $reihe, square $feld: he would see a leaf here.',
     });
     return '$_temp0';
@@ -29278,4 +29288,59 @@ class LEn extends L {
   @override
   String get kasse_saal =>
       'A telly or PC becomes the stage, you play on your phones.';
+
+  @override
+  String get handgriff_statuen_wer => 'And who is this? Pick a card.';
+
+  @override
+  String get handgriff_statuen_daneben =>
+      'Don’t shine the light on them, shine it next to them. In the half-dark somebody is about to give in.';
+
+  @override
+  String get handgriff_statuen_karte =>
+      'Somebody’s fidgeting here. This card fits.';
+
+  @override
+  String get handgriff_zuruf_waehle => 'Pick a word first.';
+
+  @override
+  String get handgriff_zuruf_halten => 'Hold to breathe in. Let go to shout.';
+
+  @override
+  String get handgriff_zuruf_leise =>
+      'Not enough breath. A duck may have heard that.';
+
+  @override
+  String get handgriff_zuruf_luft =>
+      'You can’t hold your breath any longer. Try again.';
+
+  @override
+  String get handgriff_zuruf_still =>
+      'The wind drops for a while. Watch which letters fall into the water.';
+
+  @override
+  String get handgriff_zuruf_trocken =>
+      'Only this word gets across dry. Hold, then let go.';
+
+  @override
+  String get handgriff_tanz_zusehen =>
+      'Watch where the feet go. Your turn is next.';
+
+  @override
+  String get handgriff_tanz_frueh => 'Oops. Wait for the ring.';
+
+  @override
+  String get handgriff_tanz_daneben => 'Step on the golden shoe.';
+
+  @override
+  String get handgriff_tanz_kurz =>
+      'Bow lower. Stay down until the circle closes.';
+
+  @override
+  String get handgriff_tanz_langsam =>
+      'The musical clock is running more slowly now. The next hint will lead you through.';
+
+  @override
+  String get handgriff_tanz_gefuehrt =>
+      'Somebody takes you by the hand. This figure dances itself.';
 }

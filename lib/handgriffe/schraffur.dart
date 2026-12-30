@@ -31,6 +31,7 @@ class Schraffur extends StatefulWidget {
 
 class _SchraffurState extends HandgriffZustand<Schraffur> {
   late final SchraffurSpiel _spiel = SchraffurSpiel(widget.szene);
+  late final String _stift = widget.szene.text('stift', 'bleistift');
   late final BriefSatz _satz = BriefSatz({...widget.szene, 'tinte': 'ffffff'}, _spiel.blatt);
   late final BriefSatz _tief = BriefSatz({...widget.szene, 'tinte': '000000'}, _spiel.blatt);
   _Bilder? _bilder;
@@ -386,7 +387,7 @@ class _Maler extends CustomPainter {
         ..rotate(2.42)
         ..scale(2.3 * z._mass.clamp(0.8, 1.6))
         ..translate(-5.2, 0);
-      maleFundstueck(c, 'bleistift', 3);
+      maleFundstueck(c, z._stift, 3);
       c.restore();
     } else if (tasten) {
       maleZeiger(c, z._zeiger);

@@ -121,7 +121,7 @@ void main() {
   test('Jedes Kapitel lässt sich zu Ende spielen, jeder Platz liegt auf der Karte', () async {
     final alle = await Ermittlungen.verzeichnis();
     final mitgenommen = <String>{};
-    for (final id in alle.kapitel) {
+    for (final id in [...alle.kapitel, ...alle.wartende]) {
       final g = await alle.lade(id, mitgenommen: mitgenommen);
       final bleibt = <String>{};
       for (var wahl = 0; wahl < 3; wahl++) {
@@ -161,7 +161,7 @@ void main() {
 
   test('Schritte in der Nacht: nur ein Weg klingt so', () async {
     final alle = await Ermittlungen.verzeichnis();
-    for (final id in alle.kapitel) {
+    for (final id in [...alle.kapitel, ...alle.wartende]) {
       final j = jsonDecode(await rootBundle.loadString('content/ermittlung/${id.replaceFirst(RegExp(r'_(?=[^_]*$)'), '/')}.json')) as Map;
       for (final r in (j['raetsel'] as List? ?? const []).cast<Map>()) {
         final szene = (r['szene'] as Map?)?.cast<String, Object?>();
@@ -174,9 +174,9 @@ void main() {
 
   test('Jede Zeile der Kapitel gibt es auf Englisch', () async {
     final alle = await Ermittlungen.verzeichnis();
-    for (final akte in {for (final k in alle.kapitel) k.substring(0, k.lastIndexOf('_'))}) {
+    for (final akte in {for (final k in [...alle.kapitel, ...alle.wartende]) k.substring(0, k.lastIndexOf('_'))}) {
       final tafel = ((jsonDecode(await rootBundle.loadString('content/sprachen/en/ermittlung_$akte.json')) as Map)['texte'] as Map).keys.toSet();
-      for (final k in alle.kapitel.where((k) => k.startsWith('${akte}_'))) {
+      for (final k in [...alle.kapitel, ...alle.wartende].where((k) => k.startsWith('${akte}_'))) {
         final j = jsonDecode(await rootBundle.loadString('content/ermittlung/$akte/${k.substring(akte.length + 1)}.json'));
         final fehlt = <String>[];
         void gehe(Object? o) {

@@ -202,6 +202,37 @@ extension _Rokoko on FigurRig {
       c.drawLine(fuss, Offset.lerp(fuss, spitze, 0.85)!, _linie(withAlpha(shade(f, -0.45), 0.7), 0.4));
     }
 
+    if (z.contains(Zier.gesichtsmaske)) {
+      // Schwarze Kapuze, weißes Gesicht. Von hinten sieht man nur die Kapuze.
+      const stoff = Color(0xFF1D1A22);
+      final haube = Path()
+        ..moveTo(k.dx - r * 1.28, k.dy + r * 1.25)
+        ..cubicTo(k.dx - r * 1.95, k.dy - r * 0.4, k.dx - r * 1.2, k.dy - r * 1.72, k.dx, k.dy - r * 1.75)
+        ..cubicTo(k.dx + r * 1.2, k.dy - r * 1.72, k.dx + r * 1.95, k.dy - r * 0.4, k.dx + r * 1.28, k.dy + r * 1.25)
+        ..quadraticBezierTo(k.dx, k.dy + r * 2.15, k.dx - r * 1.28, k.dy + r * 1.25)
+        ..close();
+      _umriss(c, haube, stoff, 0.9);
+      c.drawPath(haube, Paint()..color = stoff);
+      c.drawArc(Rect.fromCenter(center: k.translate(-r * 0.1, -r * 0.2), width: r * 2.1, height: r * 2.3), 3.5, 1.3, false, _linie(const Color(0x55A79CB8), 0.7));
+      if (p.front > -0.15) {
+        final x = p.seite * r * 0.62, b = r * (0.62 + 0.28 * p.frontAbs), o = k.translate(x, r * 0.1);
+        final gesicht = Path()
+          ..moveTo(o.dx, o.dy - r * 1.12)
+          ..cubicTo(o.dx + b, o.dy - r * 1.1, o.dx + b * 1.15, o.dy - r * 0.1, o.dx + b * 0.86, o.dy + r * 0.5)
+          ..quadraticBezierTo(o.dx + b * 0.4, o.dy + r * 1.1, o.dx, o.dy + r * 1.12)
+          ..quadraticBezierTo(o.dx - b * 0.4, o.dy + r * 1.1, o.dx - b * 0.86, o.dy + r * 0.5)
+          ..cubicTo(o.dx - b * 1.15, o.dy - r * 0.1, o.dx - b, o.dy - r * 1.1, o.dx, o.dy - r * 1.12)
+          ..close();
+        c.drawPath(gesicht, Paint()..color = const Color(0xFFF8F4EC));
+        c.drawPath(gesicht, _linie(const Color(0xFFB9AE9E), 0.4));
+        for (final s in const [-1.0, 1.0]) {
+          c.drawOval(Rect.fromCenter(center: o.translate(s * b * 0.44, -r * 0.14), width: b * 0.52, height: r * 0.26), Paint()..color = const Color(0xFF17121A));
+        }
+        c
+          ..drawLine(o.translate(p.seite * 0.8, -r * 0.1), o.translate(p.seite * 1.4, r * 0.34), _linie(const Color(0xFFC9BFB0), 0.6))
+          ..drawLine(o.translate(-b * 0.24, r * 0.68), o.translate(b * 0.24, r * 0.68), _linie(const Color(0xFFA79A8A), 0.6));
+      }
+    }
     if (z.contains(Zier.federputz)) {
       final o = k.translate(v * r * 0.4 - p.seite * r * 0.3, -r * 2.2);
       feder(o, Offset(v * 5, -6.4), const Color(0xFFF3C9A8));
