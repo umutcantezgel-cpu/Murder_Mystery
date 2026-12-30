@@ -21,7 +21,8 @@ fi
 
 flutter config --enable-swift-package-manager || true
 flutter pub get
-args=(--release --no-codesign --build-number "${MORDAKTE_BUILD_NUMMER:-${GITHUB_RUN_NUMBER:-1}}")
+# Die Tabellen für lesbare Absturzberichte liegen neben dem Archiv statt darin (store/README.md, „Absturzberichte lesen“).
+args=(--release --no-codesign --split-debug-info=build/store/symbole --build-number "${MORDAKTE_BUILD_NUMMER:-${GITHUB_RUN_NUMBER:-1}}")
 while IFS= read -r zeile; do
   if [ -n "$zeile" ]; then args+=("$zeile"); fi
 done < <(bash tool/ci/dart_defines.sh)

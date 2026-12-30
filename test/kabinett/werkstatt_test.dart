@@ -25,6 +25,7 @@ import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
 import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
 import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
+import 'package:mordakte/handgriffe/mitschrift_spiel.dart';
 import 'package:mordakte/handgriffe/schreibprobe_spiel.dart';
 import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
 import 'package:mordakte/handgriffe/zwilling_spiel.dart';
@@ -344,6 +345,23 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('mitschrift')) {
+      final s = MitschriftSpiel(szene), grund = '$stufe $saat';
+      expect(s.blaetter, hasLength(const [3, 3, 3, 4, 4][stufe - 1]), reason: grund);
+      expect(s.vorlage.laenge, inInclusiveRange(3, 22), reason: grund);
+      expect(s.vorlage.stuecke.every((x) => x.dauer >= 0.79), isTrue, reason: grund);
+      expect([for (final b in s.blaetter) if ('${b.stuecke.map((x) => x.dauer.toStringAsFixed(1))}' == '${s.vorlage.stuecke.map((x) => x.dauer.toStringAsFixed(1))}') b.nr], [s.ziele.single.blatt], reason: 'Genau einer klingt gleich. $grund');
+      expect([szene['anfang'], szene['ende'], s.ziele.single.text].every((t) => '$t'.isNotEmpty && !'$t'.contains('{')), isTrue, reason: grund);
+      expect(s.tipp(), Mitding.los);
+      for (var i = 0; i < 600 && s.phase != Mitphase.sucht; i++) {
+        s.schritt(0.05, (_) {});
+      }
+      expect((s.phase, s.versuche), (Mitphase.sucht, 1), reason: grund);
+      s
+        ..tipp()
+        ..tipp();
+      expect(s.geschafft && s.fehler == 0, isTrue, reason: 'Nur mit Tipps geht es auch. $grund');
     }
     for (final (stufe, saat, szene) in alle('zwilling')) {
       final s = ZwillingSpiel(szene), grund = '$stufe $saat';

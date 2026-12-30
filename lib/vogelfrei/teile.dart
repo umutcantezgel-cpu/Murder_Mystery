@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../elstern/beute.dart' show Beutebild;
 import '../elstern/netz.dart' show Richtung;
 import '../elstern/teile.dart' show Bahn;
+import '../klang/durchsage.dart';
 import '../l10n/lookup.dart';
 import '../passagiere/teile.dart' show Blatt, papierschrift;
 import '../stil/stil.dart';
@@ -152,6 +153,23 @@ class Fruehpost extends StatelessWidget {
   final Flucht t;
   final Fluchtvorrat vorrat;
 
+  String _fehlt(L l, String stadt) => l.vog_fehlt(vorrat.stadt(stadt), vorrat.europa.staedte[stadt]!.beute.name);
+
+  /// Emil Blatt ruft aus, was drinsteht, von der Schlagzeile bis zum Wetter.
+  List<(String?, String)> _ruft(L l, String kopf) {
+    final m = t.tage.last, morgen = t.nacht < t.plan.naechte ? t.wetterIn(t.nacht + 1) : null;
+    return [
+      for (final x in [
+        kopf,
+        for (final d in m.diebstahl) _fehlt(l, d),
+        if (m.nacht > 1) gesehen(l, m),
+        if (m.richtung case final r?) l.vog_s_richtung(richtungsname(l, r)),
+        if (morgen != null && morgen != Wetter.klar) l.vog_vorhersage(wettertext(l, morgen)),
+      ])
+        ('emil', x),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context), m = t.tage.last, breit = MRahmen.doppelseite(context), dieb = m.diebstahl, n = t.saat + m.nacht;
@@ -162,36 +180,43 @@ class Fruehpost extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Icon(icon, size: 24, color: farbe), const SizedBox(width: 10), Expanded(child: Text(text, style: zeile))]),
     );
     final morgen = t.nacht < t.plan.naechte ? t.wetterIn(t.nacht + 1) : null;
-    return Container(
-      padding: EdgeInsets.fromLTRB(breit ? 26 : 16, breit ? 16 : 12, breit ? 26 : 16, breit ? 20 : 14),
-      decoration: const BoxDecoration(color: Color(0xFFF6EFDC), boxShadow: [BoxShadow(color: Color(0x88000000), blurRadius: 18, offset: Offset(0, 8))]),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(child: Text(l.vog_blatt.toUpperCase(), maxLines: 1, style: MDruckSchrift.titel.copyWith(fontSize: breit ? 21 : 17, height: 1, letterSpacing: 2, color: Bahn.tinte))),
-              Text(l.vog_nach_nacht(m.nacht), style: MDruckSchrift.text.copyWith(fontSize: breit ? 16 : 14, height: 1, color: Bahn.tinte)),
-            ],
-          ),
-          Container(margin: const EdgeInsets.symmetric(vertical: 8), height: 3, color: Bahn.tinte),
-          Text(vorrat.satz(sprung ? 'zeitung sprung' : dieb.isEmpty ? 'zeitung ruhig' : 'zeitung dieb', n), style: MDruckSchrift.titel.copyWith(fontSize: breit ? 34 : 26, height: 1.05, color: Bahn.tinte)),
-          for (final d in dieb)
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Row(
-                children: [
-                  Container(width: breit ? 74 : 58, height: breit ? 74 : 58, alignment: Alignment.center, color: const Color(0xFFE7DCC0), child: Beutebild(vorrat.europa.staedte[d]!.beute.was, groesse: breit ? 58 : 46)),
-                  const SizedBox(width: 12),
-                  Expanded(child: Text(l.vog_fehlt(vorrat.stadt(d), vorrat.europa.staedte[d]!.beute.name), style: zeile.copyWith(fontWeight: FontWeight.w700))),
-                ],
-              ),
+    final kopf = vorrat.satz(sprung ? 'zeitung sprung' : dieb.isEmpty ? 'zeitung ruhig' : 'zeitung dieb', n);
+    return Durchsage(
+      zeilen: _ruft(l, kopf),
+      // Erst raschelt das Papier.
+      nach: const Duration(milliseconds: 600),
+      ruhe: const Duration(minutes: 2),
+      child: Container(
+        padding: EdgeInsets.fromLTRB(breit ? 26 : 16, breit ? 16 : 12, breit ? 26 : 16, breit ? 20 : 14),
+        decoration: const BoxDecoration(color: Color(0xFFF6EFDC), boxShadow: [BoxShadow(color: Color(0x88000000), blurRadius: 18, offset: Offset(0, 8))]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(child: Text(l.vog_blatt.toUpperCase(), maxLines: 1, style: MDruckSchrift.titel.copyWith(fontSize: breit ? 21 : 17, height: 1, letterSpacing: 2, color: Bahn.tinte))),
+                Text(l.vog_nach_nacht(m.nacht), style: MDruckSchrift.text.copyWith(fontSize: breit ? 16 : 14, height: 1, color: Bahn.tinte)),
+              ],
             ),
-          if (m.nacht > 1) reihe(fahrticon(m), gesehen(l, m)),
-          if (m.richtung case final r?) reihe(Icons.explore_rounded, l.vog_s_richtung(richtungsname(l, r))),
-          if (morgen != null && morgen != Wetter.klar) reihe(wettericon(morgen), l.vog_vorhersage(wettertext(l, morgen)), farbe: Bahn.rot),
-        ],
+            Container(margin: const EdgeInsets.symmetric(vertical: 8), height: 3, color: Bahn.tinte),
+            Text(kopf, style: MDruckSchrift.titel.copyWith(fontSize: breit ? 34 : 26, height: 1.05, color: Bahn.tinte)),
+            for (final d in dieb)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Row(
+                  children: [
+                    Container(width: breit ? 74 : 58, height: breit ? 74 : 58, alignment: Alignment.center, color: const Color(0xFFE7DCC0), child: Beutebild(vorrat.europa.staedte[d]!.beute.was, groesse: breit ? 58 : 46)),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text(_fehlt(l, d), style: zeile.copyWith(fontWeight: FontWeight.w700))),
+                  ],
+                ),
+              ),
+            if (m.nacht > 1) reihe(fahrticon(m), gesehen(l, m)),
+            if (m.richtung case final r?) reihe(Icons.explore_rounded, l.vog_s_richtung(richtungsname(l, r))),
+            if (morgen != null && morgen != Wetter.klar) reihe(wettericon(morgen), l.vog_vorhersage(wettertext(l, morgen)), farbe: Bahn.rot),
+          ],
+        ),
       ),
     );
   }

@@ -1501,11 +1501,9 @@
   },
   {
    "id": "r_pausen",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Gestern und heute",
-   "text": [
-    "Was ist heute anders als am Donnerstag? Zwei Dinge stimmen."
-   ],
+   "text": [],
    "hilfen": [
     "Eine Platte läuft drei Minuten. Dann muss jemand aufstehen, sie umdrehen und die Kurbel aufziehen.",
     "Harriet summt gestern und heute dasselbe Lied. Aber gestern kam sie über ein Wort nicht hinaus."
@@ -1516,16 +1514,54 @@
      "text": "„Mond“! Ich habe die ganze Zeit „Mond“ gehört. Ich dachte, das bin ich. Ich dachte, so ist das eben, wenn man Angst hat."
     }
    ],
-   "loesung": [
-    1,
-    3
-   ],
-   "optionen": [
-    "Heute ist die Musik lauter als gestern.",
-    "Heute gibt es alle drei Minuten eine Pause.",
-    "Heute läuft ein anderes Lied.",
-    "Gestern kam immer wieder dasselbe Wort."
-   ]
+   "szene": {
+    "titel": "Gestern und heute",
+    "auftrag": "Schreib mit, solange Musik da ist.",
+    "handgriff": "mitschrift",
+    "ort": "feldbett",
+    "wer": "harriet",
+    "klang": "szene_grammophon",
+    "pausenklang": "szene_kurbel",
+    "folge": [
+     9.4,
+     -3.6,
+     5.4
+    ],
+    "zeichen": [
+     0.6,
+     13.6
+    ],
+    "anfang": "Halt den Stift gedrückt, solange drüben Musik ist. Harriet malt die Monde.",
+    "dann": "Den hier habe ich gestern gemalt. Dann denke ich nicht so viel.",
+    "frage": "Was war gestern anders? Kreis zwei Stellen ein.",
+    "falsch": "Nein. Das klang gestern genauso.",
+    "name": "Heute",
+    "blaetter": [
+     {
+      "name": "Gestern",
+      "folge": [
+       18.4
+      ],
+      "klang": "szene_haengt",
+      "kreis": 0.769
+     }
+    ],
+    "ziele": [
+     {
+      "blatt": -1,
+      "text": "Eine Pause. Da steht jemand auf und kurbelt. Gestern stand keiner auf.",
+      "von": 9.4,
+      "bis": 13.0
+     },
+     {
+      "blatt": 0,
+      "text": "Lauter Monde. Immer nur dieses eine Wort.",
+      "von": 2.4,
+      "bis": 18.0
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_minuten",

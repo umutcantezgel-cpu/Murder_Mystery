@@ -20552,7 +20552,7 @@ abstract class L {
   /// No description provided for @ohr_marke.
   ///
   /// In de, this message translates to:
-  /// **'Acht Kisten Tonband'**
+  /// **'Sechzehn Kisten Tonband'**
   String get ohr_marke;
 
   /// No description provided for @ohr_beginnen.
@@ -28563,6 +28563,18 @@ abstract class L {
   /// **'Nimm den Zettel, der leuchtet.'**
   String get handgriff_schreibprobe_tipp;
 
+  /// No description provided for @abzeichen_heimweg.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Handelswert'**
+  String get abzeichen_heimweg;
+
+  /// No description provided for @abzeichen_heimweg_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschrifte alle Bänder in „Ein Koffer voll Wien“.'**
+  String get abzeichen_heimweg_text;
+
   /// Auftrag: auf einem Dienstplan den gesuchten Tag finden
   ///
   /// In de, this message translates to:
@@ -36068,6 +36080,396 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.'**
   String get abzeichen_federn_text;
+
+  /// No description provided for @hut_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Hut'**
+  String get hut_titel;
+
+  /// No description provided for @hut_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle schreiben Zettel. Dieselben Zettel kommen dann in jeder Runde wieder dran: erst erzählen, dann ein Wort, dann nur noch vormachen.'**
+  String get hut_unter;
+
+  /// No description provided for @hut_karte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure eigenen Zettel, dreimal hintereinander. Und jedes Mal dürft ihr weniger sagen.'**
+  String get hut_karte_text;
+
+  /// No description provided for @hut_aufstellen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut aufstellen'**
+  String get hut_aufstellen;
+
+  /// No description provided for @hut_fortsetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit dem Hut weiter'**
+  String get hut_fortsetzen;
+
+  /// No description provided for @hut_drin.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Der Hut ist leer} one{Ein Zettel im Hut} other{{n} Zettel im Hut}}'**
+  String hut_drin(int n);
+
+  /// No description provided for @hut_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'Schreib es auf'**
+  String get hut_feld;
+
+  /// No description provided for @hut_rein.
+  ///
+  /// In de, this message translates to:
+  /// **'In den Hut'**
+  String get hut_rein;
+
+  /// No description provided for @hut_anstoss_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Idee'**
+  String get hut_anstoss_neu;
+
+  /// No description provided for @hut_von_dir.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Zettel {n} von {m}'**
+  String hut_von_dir(int n, int m);
+
+  /// No description provided for @hut_doppelt.
+  ///
+  /// In de, this message translates to:
+  /// **'Liegt schon drin. Zwei Leute, ein Gedanke. Schreib etwas anderes.'**
+  String get hut_doppelt;
+
+  /// No description provided for @hut_voll.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr passt nicht hinein.'**
+  String get hut_voll;
+
+  /// No description provided for @hut_weitergeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine drei sind drin.'**
+  String get hut_weitergeben;
+
+  /// No description provided for @hut_weitergeben_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt schreibt die nächste Person. Was du geschrieben hast, sieht sie nicht.'**
+  String get hut_weitergeben_text;
+
+  /// No description provided for @hut_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich bin dran'**
+  String get hut_naechste;
+
+  /// No description provided for @hut_noch_einer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einer von mir'**
+  String get hut_noch_einer;
+
+  /// No description provided for @hut_ziehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Überraschung dazu'**
+  String get hut_ziehen;
+
+  /// No description provided for @hut_gezogen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Ein fremder Zettel liegt drin. Den kennt noch niemand.} other{{n} fremde Zettel liegen drin. Die kennt noch niemand.}}'**
+  String hut_gezogen(int n);
+
+  /// No description provided for @hut_auffuellen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf {n} auffüllen'**
+  String hut_auffuellen(int n);
+
+  /// No description provided for @hut_aus_schublade.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus eurer Schublade'**
+  String get hut_aus_schublade;
+
+  /// No description provided for @hut_alte_drin.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Ein alter Zettel von euch ist wieder dabei.} other{{n} alte Zettel von euch sind wieder dabei.}}'**
+  String hut_alte_drin(int n);
+
+  /// No description provided for @hut_schublade.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure Schublade'**
+  String get hut_schublade;
+
+  /// No description provided for @hut_schublade_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Was ihr selbst geschrieben habt. Es bleibt auf diesem Gerät.'**
+  String get hut_schublade_text;
+
+  /// No description provided for @hut_schublade_zeig.
+  ///
+  /// In de, this message translates to:
+  /// **'Schublade ansehen'**
+  String get hut_schublade_zeig;
+
+  /// No description provided for @hut_schublade_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles weg. Eure nächsten Zettel landen wieder hier.'**
+  String get hut_schublade_leer;
+
+  /// No description provided for @hut_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel wegwerfen'**
+  String get hut_weg;
+
+  /// No description provided for @hut_fehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Noch ein Zettel, dann geht es los.} other{Noch {n} Zettel, dann geht es los.}}'**
+  String hut_fehlen(int n);
+
+  /// No description provided for @hut_genug.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr könnt anfangen. Zwanzig Zettel sind gut, dreißig sind besser.'**
+  String get hut_genug;
+
+  /// No description provided for @hut_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut schütteln'**
+  String get hut_los;
+
+  /// No description provided for @hut_leeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut ausleeren'**
+  String get hut_leeren;
+
+  /// No description provided for @hut_leeren_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Wirklich alle Zettel weg?'**
+  String get hut_leeren_ja;
+
+  /// No description provided for @hut_zugabe.
+  ///
+  /// In de, this message translates to:
+  /// **'Zugabe: nur Geräusche'**
+  String get hut_zugabe;
+
+  /// No description provided for @hut_zugabe_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine vierte Runde. Dann wird nur noch gequakt, gequietscht und gebrummt.'**
+  String get hut_zugabe_text;
+
+  /// No description provided for @hut_art_einwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Person nur ein Wort'**
+  String get hut_art_einwort;
+
+  /// No description provided for @hut_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {n} von {m}'**
+  String hut_runde(int n, int m);
+
+  /// No description provided for @hut_r_erklaeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Erzählen'**
+  String get hut_r_erklaeren;
+
+  /// No description provided for @hut_r_einwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Wort'**
+  String get hut_r_einwort;
+
+  /// No description provided for @hut_r_vormachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vormachen'**
+  String get hut_r_vormachen;
+
+  /// No description provided for @hut_r_geraeusche.
+  ///
+  /// In de, this message translates to:
+  /// **'Geräusche'**
+  String get hut_r_geraeusche;
+
+  /// No description provided for @hut_t_erklaeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Sagt alles, was euch einfällt, nur nicht das, was auf dem Zettel steht.'**
+  String get hut_t_erklaeren;
+
+  /// No description provided for @hut_t_einwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Person sagt genau ein Wort. Dieselben Zettel wie eben, also erinnert euch gut.'**
+  String get hut_t_einwort;
+
+  /// No description provided for @hut_t_vormachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Ton mehr. Es gibt nur noch Hände, Füße und Gesichter.'**
+  String get hut_t_vormachen;
+
+  /// No description provided for @hut_t_geraeusche.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Wörter, keine Hände. Quakt, quietscht und brummt.'**
+  String get hut_t_geraeusche;
+
+  /// No description provided for @hut_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Hut war leer. Jetzt sind alle Zettel wieder drin.'**
+  String get hut_neu;
+
+  /// No description provided for @hut_rest.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Eine Sekunde ist noch übrig. Ihr fangt damit an.} other{{n} Sekunden sind noch übrig. Ihr fangt damit an.}}'**
+  String hut_rest(int n);
+
+  /// No description provided for @hut_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut leer!'**
+  String get hut_leer;
+
+  /// No description provided for @hut_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Hut ist leer'**
+  String get hut_ende;
+
+  /// No description provided for @hut_ende_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Immer dieselben Zettel, und trotzdem hat jemand gefragt, was das sein soll.'**
+  String get hut_ende_text;
+
+  /// No description provided for @hut_ende_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeden Zettel in jeder Runde erraten. Gebraucht habt ihr dafür {n} Anläufe.'**
+  String hut_ende_allein(int n);
+
+  /// No description provided for @hut_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel des Abends'**
+  String get hut_abend;
+
+  /// No description provided for @hut_zaeh.
+  ///
+  /// In de, this message translates to:
+  /// **'Der hartnäckigste'**
+  String get hut_zaeh;
+
+  /// No description provided for @hut_zaeh_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusammen {n} Sekunden lang oben'**
+  String hut_zaeh_text(int n);
+
+  /// No description provided for @hut_flink.
+  ///
+  /// In de, this message translates to:
+  /// **'Der schnellste'**
+  String get hut_flink;
+
+  /// No description provided for @hut_flink_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Erraten in einer Sekunde} other{Erraten in {n} Sekunden}}'**
+  String hut_flink_text(int n);
+
+  /// No description provided for @hut_wander.
+  ///
+  /// In de, this message translates to:
+  /// **'Der anhänglichste'**
+  String get hut_wander;
+
+  /// No description provided for @hut_wander_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n}-mal zurück in den Hut geflogen'**
+  String hut_wander_text(int n);
+
+  /// No description provided for @hut_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuer Hut'**
+  String get hut_nochmal;
+
+  /// Auftrag: mit dem Bleistift mitschreiben, wann etwas zu hören ist
+  ///
+  /// In de, this message translates to:
+  /// **'Schreib mit, was du hörst.'**
+  String get handgriff_mitschrift_auftrag;
+
+  /// Anleitung: gedrückt halten, solange ein Geräusch klingt, loslassen in den Pausen
+  ///
+  /// In de, this message translates to:
+  /// **'Halt den Stift gedrückt, solange du etwas hörst. Ist es still, heb ihn an.'**
+  String get handgriff_mitschrift_hilfe;
+
+  /// Es ist still, aber der Finger drückt noch
+  ///
+  /// In de, this message translates to:
+  /// **'Still. Heb den Stift.'**
+  String get handgriff_mitschrift_heb;
+
+  /// Der Strich geht durch die Pausen hindurch, noch einmal versuchen
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Strich hat keine Pausen, dabei war es zwischendurch still. Noch einmal.'**
+  String get handgriff_mitschrift_zuviel;
+
+  /// Der Strich hat Lücken, wo etwas zu hören war, noch einmal versuchen
+  ///
+  /// In de, this message translates to:
+  /// **'Da fehlt etwas. Halt den Stift gedrückt, solange du etwas hörst.'**
+  String get handgriff_mitschrift_luecke;
+
+  /// Beschriftung auf dem eigenen Zettel
+  ///
+  /// In de, this message translates to:
+  /// **'Deiner'**
+  String get handgriff_mitschrift_deiner;
+
+  /// Einen von mehreren Zetteln antippen, der dieselben Striche und Pausen hat
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Zettel klingt genauso wie deiner?'**
+  String get handgriff_mitschrift_frage;
+
+  /// Man hat den falschen Zettel angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Der klingt anders.'**
+  String get handgriff_mitschrift_falsch;
 
   /// No description provided for @els_titel.
   ///

@@ -6,6 +6,7 @@ Handy an die Stirn, und alle anderen verraten, was darauf steht (`/gesucht`, Pla
 - Vor jeder Runde sucht sich die Bande eine von drei **Schubladen** aus. In manchen wird beschrieben, in anderen nur vorgemacht, gequakt oder das Gesicht verzogen.
 - Wo geredet wird, gibt es einen **Sonderauftrag** (flüstern, reimen, reihum ein Wort). Wer ihn annimmt, bekommt für jeden Treffer zwei Punkte.
 - Nach der Runde lässt sich jeder Begriff noch umstellen. Am Ende hängt ein **Steckbrief** der Gewinner, der sich verschicken lässt.
+- **Der Hut** (`/gesucht?hut=1`): Alle schreiben eigene Zettel, und dieselben Zettel kommen in jeder Runde wieder dran: erzählen, ein Wort, vormachen, als Zugabe nur Geräusche.
 - Am Rechner setzt sich jemand mit dem Rücken zum Bildschirm, die anderen drücken Pfeil nach rechts oder links (oder D und A). Wer keinen Sensor hat oder ihn nicht erlaubt, tippt.
 
 ## Aufbau
@@ -20,11 +21,23 @@ Handy an die Stirn, und alle anderen verraten, was darauf steht (`/gesucht`, Pla
 | `lib/gesucht/gesucht_seite.dart` | Startseite, Wahl der Schublade, Abrechnung, Ende |
 | `lib/gesucht/steckbrief.dart` | der Steckbrief, auch zum Verschicken |
 | `lib/gesucht/teile.dart` | Banden, Schubladen, Fotos, das riesige Wort |
+| `lib/gesucht/hut.dart` | die Regeln vom Hut (`Hutspiel`), ohne Oberfläche: Zettel, Runden, Restzeit, Zettel des Abends |
+| `lib/gesucht/hut_seite.dart` | Zettel schreiben, weitergeben, Runden, Ende, die Schublade mit den eigenen Zetteln |
+| `lib/gesucht/hut_bild.dart` | der gemalte Zylinder, in den die Zettel fliegen |
 | `tool/gesucht/` | die Texte und `bauen.py` |
 
 Die App bleibt auf dem Handy hochkant. Quer vor der Stirn dreht darum nicht das System, sondern `RotatedBox` das Bild. Erst wenn das Handy fast eine Sekunde lang aufrecht steht, zählt die Runde herunter. Nach jedem Wink muss es wieder aufrecht stehen, sonst zählt der nächste nicht.
 
 Im Browser kommt die Lage aus `deviceorientation`. Safari auf dem iPhone fragt einmal um Erlaubnis, und nur direkt nach einem Tipp: Das macht der Knopf „Ich bin bereit“. Meldet sich 1,2 Sekunden lang kein Sensor, wird getippt.
+
+## Der Hut
+
+- Mindestens acht Zettel, ab zwanzig wird es schön, höchstens achtzig. Jede Person schreibt drei, dann geht das Gerät weiter. Fremde Zettel (`hut-ziehen`, `hut-auffuellen`) kommen aus den Schubladen, in denen beschrieben wird.
+- Wer in der Runde „ein Wort“ steht, sieht dieselben Zettel wie vorher. Überspringt eine Bande einen Zettel, wandert er zurück in den Hut.
+- Wird der Hut mitten in der Zeit leer und sind noch mindestens acht Sekunden übrig, nimmt die Bande sie mit in die nächste Runde.
+- Ein angefangener Hut überlebt, wenn die App geschlossen wird: fertige Runden, nicht die laufende.
+- Eigene Zettel bleiben nur auf dem Gerät (`Gesuchtstand.eigene`, die letzten 300) und sind in „Gesucht!“ ab zwölf Stück auch eine eigene Schublade.
+- `anstoesse.txt` sind die Zeilen über dem Schreibfeld.
 
 ## Begriffe schreiben
 
@@ -49,5 +62,6 @@ Schneebesen | whisk                                         (genau 60 Begriffe)
 flutter test --no-pub test/gesucht                              # Regeln, Nicken, drei ganze Spiele
 flutter test --no-pub tool/bild/gesucht_test.dart               # alle Seiten: build/bild/gesucht_*.png
 GERAET=pc flutter test --no-pub tool/bild/gesucht_test.dart     # am Rechner, dazu KLEIN=1, SPRACHE=en, BANDEN=4, SAAT=5
+flutter test --no-pub tool/bild/hut_test.dart                   # der Hut: build/bild/hut_*.png
 flutter test --no-pub tool/bild/gesucht_plakat_test.dart        # Plakat und Hintergrund
 ```

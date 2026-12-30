@@ -214,6 +214,7 @@ def griffzeilen(k):
                   *([*({'text': x.get('gut')} for x in h.get('zettel', ())), {'text': h.get('anfang')}] if h.get('handgriff') == 'schreibprobe' else ()),
                   *([*({'text': x.get('falsch')} for x in h.get('funde', ())), {'text': h.get('anfang')}, {'text': h.get('stern')}] if h.get('handgriff') == 'wochenplan' else ()),
                   *([*({'text': x.get(k), 'sagt': h.get('wer')} for x in h.get('leute', ()) for k in ('text', 'falsch')), {'text': h.get('anfang')}, *({'text': h.get(k), 'sagt': h.get('wer')} for k in ('helltext', 'farbtext', 'frage'))] if h.get('handgriff') == 'zwilling' else ()),
+                  *([{'text': h.get('anfang')}, *({'text': h.get(k), 'sagt': h.get('wer')} for k in ('dann', 'frage', 'falsch')), *({'text': z.get('text'), 'sagt': h.get('wer')} for z in h.get('ziele', ()))] if h.get('handgriff') == 'mitschrift' else ()),
                   *([*({'text': k.get('text')} for k in h.get('kanten', ())), *({'text': x} for x in h.get('nochmal', ())), *({'text': h.get(w)} for w in ('anfang', 'nochwie', 'ganz'))] if h.get('handgriff') == 'kantenprobe' else ()),
                   *([*({'text': x} for l in h.get('laute', ()) for x in (l.get('zettel'), l.get('text'))), *({'text': h.get(w)} for w in ('anfang', 'frage', 'ganz'))] if h.get('handgriff') == 'laermstreifen' else ()),
                   *([{'text': h.get('bricht')}, *({'text': z} for z in h.get('zeilen', ()))] if h.get('handgriff') == 'streifen' else ()),
@@ -515,22 +516,23 @@ def wachen(repo, arbeit, *nur):
 
 
 def ohrzeilen(repo):
-    """Was Poldi zu seinen Tonbändern sagt: aus den acht Kisten und aus dem Würfel für die losen Bänder."""
+    """Was Poldi zu seinen Tonbändern sagt, und was Ida schreibt und sagt (`brief`, `@ida`): aus den Kisten und aus dem Würfel für die losen Bänder."""
     paare = []
     for f in sorted((repo / 'content/ohrenzeuge').glob('*.txt')):
         for z in f.read_text().splitlines():
-            if m := re.match(r'(vor|tipp|nach|schluss) (.+?) \| (.+)', z):
+            if m := re.match(r'(brief|vor|tipp|nach|schluss) (.+?) \| (.+)', z):
                 paare.append(m.groups())
     wuerfel = (repo / 'lib/ohrenzeuge/wuerfel.dart').read_text()
     for wo, block in re.findall(r'const _(vor|tipp|nach) = \[(.*?)\n  \];', wuerfel, re.S):
         paare += [(wo, *m) for m in re.findall(r"Satz\('((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'\)", block)]
     paare += [('tipp', *m) for m in re.findall(r"tipp: .*?Satz\('((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'\)", wuerfel)]
-    return [(wo, (de if KURZ == 'de' else en).replace("\\'", "'").strip()) for wo, de, en in paare]
+    zeilen = [(wo, (de if KURZ == 'de' else en).replace("\\'", "'").strip()) for wo, de, en in paare]
+    return [(wo, 'ida' if wo == 'brief' or t.startswith('@ida ') else 'poldi', t.removeprefix('@ida ')) for wo, t in zeilen]
 
 
 def ohrenzeuge(repo, arbeit):
     """Poldi erzählt zu seinen Bändern, ein Band `ohrenzeuge` wie bei den Kapiteln."""
-    t = {f"{wo}|poldi|{i}|{json.dumps(BESETZUNG['ohrenzeuge']['poldi'])}": text for i, (wo, text) in enumerate(ohrzeilen(repo))}
+    t = {f"{wo}|{wer}|{i}|{json.dumps(BESETZUNG['ohrenzeuge'][wer])}": text for i, (wo, wer, text) in enumerate(ohrzeilen(repo))}
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps({'kapitel/ohrenzeuge': t}, ensure_ascii=False, indent=1))
     print(len(t), 'Zeilen,', sum(len(x.split()) for x in t.values()), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
@@ -906,6 +908,45 @@ def kalenderzeilen(repo):
 def kalender(repo, arbeit):
     """Die Stimmen des Abreißkalenders."""
     bandtexte(arbeit, kalenderzeilen(repo))
+
+
+# „Vogelfrei“: Frau Federlein hat ihre Stimme aus den Elstern mitgebracht, das darf man merken. Emil Blatt ruft die Zeitung aus.
+VOGELFREI = {
+    '': [None, 0], 'federlein': ['mary', -1.5, 'alt'], 'emil': ['charles', 2.5], 'kasimir': ['paul', 0.5], 'ottilie': ['anna', -1], 'luise': ['fantine', 0], 'vorsteher': ['michael', -2, 'alt'],
+}
+# Wer an den zwölf Abenden und am Morgen danach die Anführungen spricht, der Reihe nach: davor, gewonnen, verloren.
+VOGELREDEN = [
+    ('emil', '', ''), ('federlein', 'federlein', 'federlein'), ('', 'federlein', 'federlein'), ('ottilie federlein', '', ''), ('luise', '', 'luise'), ('kasimir kasimir', '', 'kasimir kasimir'),
+    ('federlein', 'federlein federlein', 'federlein'), ('federlein federlein', '', 'federlein'), ('vorsteher', '', ''), ('ottilie federlein', '', ''), ('kasimir federlein', '', ''), ('federlein federlein', 'federlein', 'federlein'),
+]
+
+
+def vogelzeilen(repo):
+    """Vogelfrei (content/vogelfrei): die Abende im Wartesaal und die ganze Morgenzeitung. Was man unterwegs erfragt, bleibt Text, darin steckt überall eine andere Stadt."""
+    v, i = json.loads((repo / 'content/vogelfrei/vorrat.json').read_text()), 0 if KURZ == 'de' else 1
+    staedte = json.loads((repo / 'content/elstern/vorrat.json').read_text())['staedte'].values()
+    t = json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text())
+    rolle = {k: [r[0] or STIMME, *r[1:]] for k, r in VOGELFREI.items()}
+
+    def erzaehlt(text, reden):
+        reden = reden.split()
+        assert len(reden) == len(ZITAT.findall(text)), text
+        return ('', text, rolle[''], [rolle[w] for w in reden])
+
+    z = [erzaehlt(a[k][i], r) for a, wer in zip(v['abende'], VOGELREDEN, strict=True) for k, r in zip(('vor', 'gut', 'schlecht'), wer)]
+    z += [erzaehlt(x[i], r) for x, r in zip(v['morgen']['text'], ('federlein', 'kasimir'), strict=True)]
+    z += [erzaehlt(x[i], 'federlein' * len(ZITAT.findall(x[i]))) for x in v['saetze']['fast']]
+    blatt = [x[i] for a in ('zeitung ruhig', 'zeitung dieb', 'zeitung sprung') for x in v['saetze'][a]]
+    blatt += [t['vog_fehlt'].replace('{stadt}', s['name'][i]).replace('{was}', s['beute']['name'][i]) for s in staedte]
+    blatt += [t[f'vog_s_{x}'] for x in ('nebel', 'bahn', 'schiff', 'nachtzug', 'nirgends', 'sprung')]
+    blatt += [t['vog_s_richtung'].replace('{richtung}', t[f'els_{r}']) for r in ('nord', 'nordost', 'ost', 'suedost', 'sued', 'suedwest', 'west', 'nordwest')]
+    blatt += [t['vog_vorhersage'].replace('{was}', t[f'vog_w_{x}_text']) for x in ('sturm', 'schnee', 'nebel', 'mond')]
+    return {'vogelfrei': z + [('emil', x, rolle['emil'], []) for x in dict.fromkeys(blatt)]}
+
+
+def vogelfrei(repo, arbeit):
+    """Die Stimmen von Vogelfrei."""
+    bandtexte(arbeit, vogelzeilen(repo))
 
 
 ZAPF = ['mary', -2, 'telefon', 'alt']
@@ -1930,7 +1971,7 @@ def bandinhalt(datei):
 def gueltig(repo, kennung):
     """Prüfsummen aller Zeilen, die das Kapitel heute hat, in der Sprache dieses Laufs."""
     if kennung == 'ohrenzeuge':
-        return {str(pruefsumme(f'poldi: {t}')) for _, t in ohrzeilen(repo)}
+        return {str(pruefsumme(f'{wer}: {t}')) for _, wer, t in ohrzeilen(repo)}
     if kennung == 'bunterabend':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in buntzeilen(repo)}
     if kennung in ('buero', 'buero_besuch'):
@@ -1953,6 +1994,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in kalenderzeilen(repo)[kennung]}
     if kennung in ('elstern', 'elstern_zeugen'):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in elsternzeilen(repo)[kennung]}
+    if kennung == 'vogelfrei':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in vogelzeilen(repo)[kennung]}
     if kennung == 'stammrunde':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in stammrundenzeilen(repo)}
     if kennung == 'stummfilm':
@@ -1967,6 +2010,10 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in sendezeilen(repo)[kennung]}
     if kennung.startswith('wachen_'):
         return set()  # Die Wachen eines Hauses kommen immer alle auf einmal.
+    if kennung.startswith('griff_'):
+        k, _, name = next(x for x in abende(repo) if x[0]['id'] == kennung)
+        tafel = json.loads((repo / f'content/sprachen/{KURZ}/{name}.json').read_text())['texte'] if KURZ != 'de' else {}
+        return {str(pruefsumme(f'{wer}: {tafel.get(t, t)}')) for _, wer, t in griffzeilen(k)}
     reihe, nr = kennung.rsplit('_', 1)
     k = json.loads((repo / f'content/ermittlung/{reihe}/{nr}.json').read_text())
     tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{reihe}.json').read_text())['texte'] if KURZ != 'de' else {}
@@ -2033,4 +2080,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, elstern, kalender, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, elstern, vogelfrei, kalender, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

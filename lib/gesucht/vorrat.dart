@@ -3,7 +3,15 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 /// Wie ein Begriff verraten wird.
-enum Fachart { erklaeren, vormachen, geraeusche, mienen }
+enum Fachart {
+  erklaeren,
+  vormachen,
+  geraeusche,
+  mienen,
+
+  /// Jede Person sagt genau ein Wort. Nur im Hut.
+  einwort,
+}
 
 /// Eine Schublade voller Begriffe.
 class Fach {
@@ -31,6 +39,7 @@ class Gesuchtvorrat {
     auftraege = zeilen('auftraege');
     zuletzt = zeilen('zuletzt');
     belohnung = zeilen('belohnung');
+    anstoesse = zeilen('anstoesse');
   }
 
   late final List<Fach> faecher;
@@ -40,6 +49,9 @@ class Gesuchtvorrat {
 
   /// Zeilen für den Steckbrief der Gewinner.
   late final List<String> zuletzt, belohnung;
+
+  /// Kleine Schubser für alle, denen für den Hut nichts einfällt.
+  late final List<String> anstoesse;
 
   static Future<Gesuchtvorrat> laden(String sprache, [AssetBundle? bundle]) async =>
       Gesuchtvorrat(jsonDecode(await (bundle ?? rootBundle).loadString('content/gesucht/vorrat.json')) as Map<String, dynamic>, sprache);

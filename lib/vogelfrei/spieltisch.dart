@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../ermittlung/bausteine.dart' show ZuKnopf;
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
@@ -394,7 +395,14 @@ class SpieltischState extends State<Spieltisch> {
     if (t.tage.isEmpty || t.phase != Fluchtphase.polizei) return const [];
     final l = L.of(context), m = t.tage.last, davor = _zahl - m.auskuenfte.length;
     return [
-      if (m.fast != null) Padding(padding: const EdgeInsets.only(top: 10), child: Text(widget.vorrat.satz('fast', t.saat + m.nacht), style: _text(context).copyWith(fontWeight: FontWeight.w700, color: MFarben.von(context).akzent))),
+      if (m.fast != null)
+        Durchsage(
+          zeilen: [(null, widget.vorrat.satz('fast', t.saat + m.nacht))],
+          // Erst rollt die Tür, dann wird davon erzählt.
+          nach: const Duration(milliseconds: 2300),
+          ruhe: const Duration(minutes: 2),
+          child: Padding(padding: const EdgeInsets.only(top: 10), child: Text(widget.vorrat.satz('fast', t.saat + m.nacht), style: _text(context).copyWith(fontWeight: FontWeight.w700, color: MFarben.von(context).akzent))),
+        ),
       for (final (i, a) in m.auskuenfte.indexed.toList().reversed.take(4))
         Padding(
           key: ValueKey('antwort-${m.nacht}-$i'),

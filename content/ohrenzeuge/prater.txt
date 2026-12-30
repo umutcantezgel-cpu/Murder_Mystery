@@ -1,0 +1,203 @@
+kiste prater | Im Prater, Nachsaison | The Prater, Out of Season
+unter Was im Kreis fährt, kommt wieder. Man muss nur mitzählen. | Whatever goes round comes back. You only have to keep count.
+jahr Oktober 1961
+atmo atmo_herbsthof 0.34
+vor Aus Montevideo kommt nichts mehr. Zum Markt hat sie geschrieben, zum Regen auch, und seit dem Klopfen: kein Band, kein Brief. Vielleicht hätte ich es nicht schicken sollen. Also geh ich in den Prater und nehm auf, was sich dreht. Es ist Oktober, die meisten Buden sind zu. Der Amtsrat und die Frau Blaha sind auch da. Rein zufällig, sagen sie. Beide. | Nothing comes from Montevideo any more. She wrote about the market, and about the rain, and since the knocking: no tape, no letter. Perhaps I shouldn't have sent it. So I am off to the Prater, recording whatever goes round. It is October, most of the stalls are shut. The councillor and Mrs Blaha are here as well. Pure coincidence, they say. Both of them.
+schluss Sechs Bänder Prater, und ich weiß nicht, ob sie noch jemand hört. Ich hab sie trotzdem eingepackt. Der Fredi sagt, das dritte Pferd quietscht so, dass man es bis Montevideo hören muss, auch ohne Band. | Six tapes of the Prater, and I don't know whether anybody is still listening. I packed them all the same. Fredi says the third horse squeaks so loudly they must be able to hear it in Montevideo without a tape.
+tuer allee -0.94,0.7 - | Hauptallee | Main avenue
+tuer rad 0.94,0.2 - | Zum Riesenrad | To the giant wheel
+ding watsche 0.74,0.72 hand_gurt bild=figur | Watschenmann | Slap-me man
+ding kassa -0.3,0.12 ding_lade bild=kasse | Kassa | Ticket booth
+ding deichsel 0.3,0.12 hand_rad bild=werkzeug | Kurbel | Crank
+boden laub laub -1,0.62 0.4,1 | Laub | Leaves
+boden kies kies 0.4,0.5 1,1 | Kies | Gravel
+boden ring diele -0.55,0.2 0.55,0.62 | Ringelspiel | Merry-go-round
+boden pflaster stein -1,0 1,0.2 | Pflaster | Paving
+person poldi | Poldi | Poldi | Links Herr, rechts Dame. Heute stiller als sonst. | Left foot gentleman, right foot lady. Quieter than usual today.
+gang leder 560 #4d7a4a zweiter=absatz eigen=raeusper
+person fredi | Fredi | Fredi | Elf Jahre, Sandalen. Seine Mutter sagt, es ist Oktober. Er sagt, es ist erst Oktober. | Eleven years old, sandals. His mother says it is October. He says it is only October.
+gang sandale 260 #e0a83c eigen=pfiff figur=kind laut=0.85
+person tuchmann | Amtsrat Tuchmann | Councillor Tuchmann | Gummisohlen. Hat heute keine Zeitung gelesen, nur gefaltet. | Rubber soles. Hasn't read his newspaper today, only folded it.
+gang gummi 600 #5a5f78 eigen=zeitung
+person blaha | Frau Blaha | Mrs Blaha | Holzschuhe, die guten. Sie summt. | Clogs, her good ones. She hums.
+gang holz 470 #b0603f eigen=summt figur=frau
+person sokol | Herr Sokol | Mr Sokol | Dem gehört das Ringelspiel. Eisensohlen, Schlüssel, und er kennt jedes Pferd beim Namen. | Owns the merry-go-round. Iron soles, keys, and he knows every horse by name.
+gang nagel 640 #7d5a3a eigen=schluessel
+person schimmel | Der Schimmel | The White Horse | Aus Holz. Quietscht nicht. | Made of wood. Doesn't squeak.
+gang ross 520 #cfc8b8 figur=pferd laut=0.8
+person resi | Das dritte Pferd | The Third Horse | Aus Holz. Quietscht. | Made of wood. Squeaks.
+gang ross 520 #b98a4a eigen=ross figur=pferd laut=0.8
+
+band Einmal rundherum | Once Around
+vor Der Herr Sokol lässt es für mich leer laufen. Ein Pferd quietscht. Jedes Mal, wenn es vorbeikommt, ist eine Runde um. | Mr Sokol is running it empty for me. One horse squeaks. Every time it comes past, that is one round.
+ohnespuren
+  sokol da -0.2,0.12
+  sokol eigen
+  resi da 0,0.28
+  sokol macht deichsel
+  resi kreist 5 3.2
+  still 1
+? Wie viele Runden dreht das quietschende Pferd? | How many rounds does the squeaking horse do?
+# 5
+! runden resi
+? Wer schaltet ein? | Who turns it on?
+= sokol
+- fredi
+- poldi
+? Wann ist es am lautesten? | When is it at its loudest?
+= Wenn das Pferd vorne vorbeikommt | When the horse comes past at the front
+- Wenn das Pferd hinten ist | When the horse is at the back
+- Es ist immer gleich laut | It is always equally loud
+tipp Es kommt, es geht, es kommt. Zählen Sie nur das Kommen. | It comes, it goes, it comes. Count only the coming.
+nach „Das ist die Resi“, hat der Herr Sokol gesagt. „Die quietscht seit 1947. Ich könnt sie ölen. Aber dann weiß ich nicht mehr, wann die Fahrt aus ist.“ | “That is Resi,” said Mr Sokol. “She has been squeaking since 1947. I could oil her. But then I'd never know when the ride is over.”
+
+band Der Watschenmann | The Slap-Me Man
+vor Eine Lederpuppe, der man eine Ohrfeige gibt, und ein Zeiger sagt, wie stark man ist. Die Leute haben immer jemand Bestimmten im Kopf. Hören Sie, wer sich traut. | A leather dummy you slap in the face, and a needle tells you how strong you are. People always have somebody particular in mind. Listen to who dares.
+  tuchmann da 0.3,0.8
+  blaha da -0.4,0.8
+  fredi kommt allee watsche
+  fredi macht watsche 0.6
+  fredi eigen
+  fredi zu 0.1,0.72
+  blaha zu watsche
+  blaha macht watsche 1 0.86 x2/0.6
+  blaha eigen
+  blaha zu 0.44,0.84
+  still 0.4
+  tuchmann eigen
+? Wie viele Ohrfeigen fallen insgesamt? | How many slaps are there altogether?
+# 3
+! zaehl hand_gurt
+? Wer schlägt zweimal zu? | Who slaps twice?
+= blaha
+- fredi
+- tuchmann
+? Wer schaut nur zu? | Who is only watching?
+= tuchmann
+- fredi
+- blaha
+tipp Es klatscht erst, wenn jemand über den Kies gekommen ist. Der, der die Zeitung faltet, steht nur dabei. | The slap only comes after somebody has crossed the gravel. The one folding the newspaper is just standing there.
+nach Ich hab die Frau Blaha gefragt, an wen sie gedacht hat. „An die Erbsen“, hat sie gesagt. „Im Radio.“ | I asked Mrs Blaha who she had been thinking of. “Of the dried peas,” she said. “On the radio.”
+
+band Das dritte Pferd | The Third Horse
+vor Jetzt laufen zwei. Der Fredi sitzt auf einem davon und pfeift, sooft ihm danach ist. Verwechseln Sie mir das Pfeifen nicht mit dem Quietschen. | Now there are two of them. Fredi is riding one and whistles whenever he feels like it. Don't confuse the whistling with the squeaking, please.
+ohnespuren
+  sokol da -0.2,0.12
+  resi da 0,0.3
+  schimmel da 0,0.24
+  sokol macht deichsel
+  schimmel kreist 3 2.6
+  +0.7 resi kreist 4 3
+  still 0.8
+  sokol eigen
+? Wie viele Runden schafft das quietschende Pferd? | How many rounds does the squeaking horse manage?
+# 4
+! runden resi
+? Und das andere? | And the other one?
+# 3
+! runden schimmel
+? Wer bleibt zuerst stehen? | Which one stops first?
+= schimmel
+- resi
+tipp Hören Sie einmal nur auf das Quietschen und beim zweiten Mal nur auf die Hufe. | First listen only to the squeak, and the second time only to the hooves.
+nach Der Fredi wollte noch eine Runde. Der Herr Sokol hat gesagt, die Resi hat jetzt Feierabend, aber wenn er sie striegelt, denkt sie darüber nach. | Fredi wanted another round. Mr Sokol said Resi had finished work for the day, but if he brushed her down she would think about it.
+
+band Hauptallee | The Main Avenue
+vor Laub ist ehrlich. Niemand geht leise durch Laub, nicht einmal der Amtsrat. Drei Leute, ein Weg. Zwei davon treffen sich. Rein zufällig. | Leaves are honest. Nobody walks quietly through leaves, not even the councillor. Three people, one path. Two of them meet. Pure coincidence.
+  blaha kommt allee -0.2,0.8
+  blaha eigen
+  still 0.4
+  tuchmann kommt rad 0.5,0.8
+  tuchmann eigen
+  still 0.6
+  blaha zu 0.1,0.8
+  +0.4 tuchmann zu 0.24,0.8
+  still 0.8
+  fredi kommt allee -0.4,0.72
+  fredi eigen
+  fredi geht allee
+  still 0.8
+? Wer bleibt im Kies stehen, bevor sie sich treffen? | Who stops on the gravel before they meet?
+= tuchmann
+- blaha
+- fredi
+? Wer macht kehrt, als er die beiden sieht? | Who turns back at the sight of the two of them?
+= fredi
+- blaha
+- tuchmann
+! geht 1
+? Wo stehen die zwei am Ende? | Where are the two of them standing at the end?
+= Mitten im Laub | In the middle of the leaves
+- Beim Watschenmann | By the slap-me man
+- An der Kassa | At the ticket booth
+tipp Laub raschelt unter allen gleich. Hören Sie auf das, was darunter klopft: Holz oder Gummi. | Leaves rustle the same under everybody. Listen for what knocks beneath: wood or rubber.
+nach Der Fredi ist ganz still zurückgekommen und hat gesagt, dort hinten gibt es nichts aufzunehmen. Er hat zum ersten Mal gelogen, und er hat es gut gemacht. | Fredi came back very quietly and said there was nothing to record over there. It was the first time he ever lied, and he did it well.
+
+band Wer steigt auf? | Who Gets On?
+vor Der Herr Sokol hat gesagt, eine Fahrt geht aufs Haus. Holz klingt anders als Kies: Man hört, wer das Ringelspiel betritt. Und wer sich nicht traut. | Mr Sokol said one ride was on the house. Boards sound different from gravel: you can hear who steps onto the merry-go-round. And who doesn't dare.
+  sokol da -0.3,0.1
+  blaha da 0.7,0.62
+  tuchmann da 0.72,0.84
+  poldi da -0.7,0.76
+  sokol eigen
+  blaha zu 0.2,0.42
+  blaha eigen
+  still 0.4
+  tuchmann zu 0.5,0.7
+  still 0.9
+  tuchmann zu 0.32,0.46
+  still 0.4
+  poldi zu -0.66,0.68
+  poldi eigen
+  still 0.3
+  sokol macht deichsel 1 x2/0.5
+  still 0.8
+? Wer steigt zuerst auf? | Who gets on first?
+= blaha
+- tuchmann
+- poldi
+? Wer zögert auf halbem Weg und steigt dann doch auf? | Who hesitates halfway and gets on after all?
+- blaha
+= tuchmann
+- poldi
+? Wer bleibt im Laub stehen? | Who stays standing in the leaves?
+- blaha
+- tuchmann
+= poldi
+tipp Kies, dann Bretter: der steigt auf. Laub, dann Räuspern: der nicht. | Gravel, then boards: getting on. Leaves, then throat-clearing: not getting on.
+nach Ich hab gesagt, einer muss ja das Mikrofon halten. Der Amtsrat ist auf dem Schimmel gesessen, kerzengerade, und hat den Hut festgehalten, obwohl kein Wind war. | I said somebody had to hold the microphone. The councillor sat on the white horse, bolt upright, holding on to his hat although there was no wind.
+
+band Letzte Runde | Last Round
+vor Der Herr Sokol sperrt zu, bis März. Er lässt es noch einmal laufen, für niemanden. Zählen Sie mit. Es ist die letzte für heuer. | Mr Sokol is closing until March. He lets it run once more, for nobody. Count along. It is the last one this year.
+  sokol da 0.1,0.12
+  poldi da -0.7,0.78
+  resi da 0,0.28
+  schimmel da 0,0.24
+  sokol macht deichsel
+  resi kreist 3 3
+  still 0.4
+  resi kreist 1 4.4
+  still 1.2
+  sokol zu kassa
+  sokol macht kassa
+  sokol eigen
+  sokol geht rad
+  still 1.2
+  poldi eigen
+  poldi zu -0.5,0.74
+  still 0.4
+  poldi geht allee
+? Wie viele Runden sind es, wenn Sie die langsame mitzählen? | How many rounds are there, counting the slow one?
+# 4
+! runden resi
+? Wer geht als Letzter? | Who is the last to leave?
+= poldi
+- sokol
+- fredi
+! geht 2
+? Was macht der Herr Sokol, bevor er geht? | What does Mr Sokol do before he leaves?
+= Er macht die Kassa zu | He closes the ticket booth
+- Er ölt die Resi | He oils Resi
+- Er schlägt den Watschenmann | He slaps the slap-me man
+tipp Die Resi wird langsamer, bevor sie stehen bleibt. Das zählt noch. | Resi slows down before she stops. That still counts.
+nach Seit dem Klopfen sind es sechs Wochen. Ich hab beim Funkhaus angerufen und gefragt, ob die Kurzwelle noch geht. Sie geht. | It has been six weeks since the knocking. I rang the broadcasting house and asked whether the short wave was still working. It is.

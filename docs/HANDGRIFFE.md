@@ -1030,6 +1030,26 @@ eigene Weg entsteht als zweiter Streifen unter dem gehörten. Ein Schritt zurüc
 | `wege` | was man zu einem Weg denkt: `von`, `nach`, `text`, dazu `klang`, wenn es nur für genau diesen gilt |
 | `person`, `anfang` | wer bei `P` sitzt und was dasteht, bis man etwas tut |
 
+## `mitschrift`: was ist da drüben los?
+
+Man hält den Stift gedrückt, solange etwas zu hören ist, und lässt los, wenn es still wird. Der Strich läuft von selbst über den Zettel und zittert so laut, wie es
+klingt. Danach kommen Zettel von anderen Tagen dazu, und man kreist ein, was dort anders ist, oder tippt den Zettel an, der genauso klingt. Wer nichts hört, sieht es:
+an den Schatten auf der Zeltwand oder daran, wie das Bild an der Wand wackelt. Nach jedem missglückten Versuch wird es etwas leichter, und mit einem Tipp schreibt der
+Stift allein. Regeln: `mitschrift_spiel.dart`, Bild: `bild/mitschrift.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `ort` | `feldbett`: man liegt unter einem Feldbett und sieht auf ein Zelt mit Grammophon; sonst eine Wand mit einem Bild |
+| `motiv` | was auf dem Bild an der Wand ist, ein Fundstück |
+| `klang`, `pausenklang` | was man hört und was in der Stille zu hören ist: eine Aufnahme (`szene_…`) oder ein Dauerton (`quelle_…`) |
+| `folge` | Sekunden, abwechselnd laut (über null) und still (unter null), zusammen höchstens zwanzig |
+| `zeichen` | wann jemand anders einen kleinen Mond danebenmalt, in Sekunden |
+| `name` | was auf dem eigenen Zettel steht, sonst „Deiner“ |
+| `blaetter` | eins bis vier: `name`, `folge`, dazu `klang` (wird beim Zeigen kurz vorgespielt) und `kreis` (alle so viele Sekunden dasselbe Stück, immer mit Mond) |
+| `ziele` | eins bis drei: `blatt` (−1 ist der eigene Zettel, 0 der erste andere), `von` und `bis` in Sekunden (ohne: der ganze Zettel), `text` |
+| `wer` | wer die Zettel kennt und dazu etwas sagt |
+| `anfang`, `dann`, `frage`, `falsch` | am Anfang, wenn die anderen Zettel kommen, beim Suchen, und wenn die Stelle überall gleich ist |
+
 ## `zwilling`: wessen Handy sieht so aus?
 
 Oben ist die Leiste eines Bildschirmfotos, darunter der eigene Nachbau. Die Farbe steckt in einer runden Scheibe (außen kräftig, zur Mitte hin schwarz), der Rest in

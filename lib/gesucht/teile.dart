@@ -38,6 +38,8 @@ abstract final class Bande {
   'kueche' => (farbe: const Color(0xFFA8432F), bild: Icons.soup_kitchen_rounded),
   'klein' => (farbe: const Color(0xFF3F7FB5), bild: Icons.toys_rounded),
   'gruselig' => (farbe: const Color(0xFF353A63), bild: Icons.nights_stay_rounded),
+  'hut' => (farbe: const Color(0xFF5A3473), bild: Icons.auto_awesome_rounded),
+  'eigene' => (farbe: const Color(0xFF8A6A1C), bild: Icons.draw_rounded),
   _ => (farbe: const Color(0xFF55606B), bild: Icons.format_quote_rounded),
 };
 
@@ -46,6 +48,7 @@ String artname(L l, Fachart a) => switch (a) {
   Fachart.vormachen => l.gesucht_art_vormachen,
   Fachart.geraeusche => l.gesucht_art_geraeusche,
   Fachart.mienen => l.gesucht_art_mienen,
+  Fachart.einwort => l.hut_art_einwort,
 };
 
 /// Die Front einer Schublade mit Messinggriff. Gewählt steht sie offen: Dann sieht man die Karteikarten.
@@ -401,4 +404,124 @@ class Reglerreihe extends StatelessWidget {
       ),
     ],
   );
+}
+
+/// Was gerade hochkam, Zeile für Zeile: Ein Tipp macht aus erraten nicht erraten und umgekehrt.
+class Trefferliste extends StatelessWidget {
+  const Trefferliste({super.key, required this.zeilen, required this.onTipp});
+  final List<({String text, bool richtig})> zeilen;
+  final ValueChanged<int> onTipp;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context), text = MSchrift.von(context).text.copyWith(fontSize: MRahmen.doppelseite(context) ? 20 : 17, height: 1.2, color: f.papier);
+    return Column(
+      children: [
+        for (final (i, z) in zeilen.indexed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Semantics(
+              checked: z.richtig,
+              child: MTipp(
+                key: ValueKey('gesucht-treffer-$i'),
+                onTap: () {
+                  Klang.instanz.spiele('tippen', varianten: 3, laut: 0.5);
+                  onTipp(i);
+                },
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(12, 9, 14, 10),
+                  decoration: BoxDecoration(color: z.richtig ? const Color(0xFF2E7D3C) : const Color(0x33000000), borderRadius: BorderRadius.circular(MMass.r6), border: Border.all(color: z.richtig ? const Color(0xFF9FE08A) : f.linieStark, width: 1.5)),
+                  child: Row(
+                    children: [
+                      Icon(z.richtig ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, size: 26, color: z.richtig ? const Color(0xFFCFF5B8) : f.papier),
+                      const SizedBox(width: 12),
+                      Expanded(child: Text(z.text, style: text.copyWith(fontWeight: z.richtig ? FontWeight.w700 : FontWeight.w400))),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Der Zwischenstand: jede Bande mit ihren Punkten, die nächste im Rampenlicht. Ohne [amZug] nach Punkten geordnet.
+class Bandentafel extends StatelessWidget {
+  const Bandentafel({super.key, required this.banden, required this.punkte, required this.leute, required this.breite, this.amZug});
+  final List<int> banden, punkte;
+  final Alibivorrat leute;
+  final double breite;
+  final int? amZug;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), reihe = [for (var i = 0; i < banden.length; i++) i];
+    if (reihe.length == 1) return MChip(l.gesucht_punkte(punkte.first), icon: Icons.star_rounded, gefuellt: true);
+    if (amZug == null) reihe.sort((a, b) => punkte[b] != punkte[a] ? punkte[b] - punkte[a] : a - b);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final b = math.min((box.maxWidth - 10 * (reihe.length - 1)) / reihe.length, breite);
+        return Row(
+          mainAxisAlignment: amZug == null ? MainAxisAlignment.center : MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (p, i) in reihe.indexed) ...[
+              if (p > 0) const SizedBox(width: 10),
+              Opacity(
+                opacity: amZug == null || i == amZug ? 1 : 0.6,
+                child: Fahndungsfoto(look: Bande.look(leute, banden[i]), name: Bande.name(l, banden[i]), dazu: l.gesucht_punkte(punkte[i]), farbe: Bande.farbe(i), breite: b, dreh: p.isEven ? -0.015 : 0.02),
+              ),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Ein angehefteter Zettel, den man annehmen kann.
+class Zusatzzettel extends StatelessWidget {
+  const Zusatzzettel({super.key, this.marke, required this.titel, this.text, required this.an, this.onTap});
+  final String? marke, text;
+  final String titel;
+  final bool an;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final zettel = Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 13, 16, 14),
+      decoration: BoxDecoration(
+        color: an ? const Color(0xFFFFF0C2) : const Color(0xFFE7DAC0),
+        borderRadius: BorderRadius.circular(3),
+        border: Border.all(color: an ? const Color(0xFF1C7A68) : Colors.transparent, width: 3),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (onTap != null) Padding(padding: const EdgeInsets.only(right: 12), child: Icon(an ? Icons.check_box_rounded : Icons.check_box_outline_blank_rounded, size: 30, color: an ? const Color(0xFF1C7A68) : MDruck.tinte)),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (marke case final m?) Text(m.toUpperCase(), style: MRohSchrift.marke.copyWith(fontSize: 13, letterSpacing: 1.4, color: const Color(0xFFB3261E))),
+                Text(titel, style: MDruckSchrift.titel.copyWith(fontSize: 21, height: 1.15)),
+                if (text case final t?) Padding(padding: const EdgeInsets.only(top: 3), child: Text(t, style: MDruckSchrift.text.copyWith(fontSize: 16, height: 1.25))),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    if (onTap == null) return zettel;
+    void tipp() {
+      Klang.instanz.spiele('zettel', laut: 0.6);
+      onTap!();
+    }
+
+    return Semantics(checked: an, child: MTipp(onTap: tipp, child: zettel));
+  }
 }

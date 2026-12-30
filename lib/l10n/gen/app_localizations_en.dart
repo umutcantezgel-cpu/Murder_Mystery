@@ -12573,7 +12573,7 @@ class LEn extends L {
   String get ohr_unter => 'You see nothing. You hear everything.';
 
   @override
-  String get ohr_marke => 'Eight boxes of tape';
+  String get ohr_marke => 'Sixteen boxes of tape';
 
   @override
   String get ohr_beginnen => 'Thread a tape';
@@ -17673,6 +17673,13 @@ class LEn extends L {
   String get handgriff_schreibprobe_tipp => 'Take the note that’s glowing.';
 
   @override
+  String get abzeichen_heimweg => 'No Commercial Value';
+
+  @override
+  String get abzeichen_heimweg_text =>
+      'Label every tape in “A Suitcase Full of Vienna”.';
+
+  @override
   String get handgriff_wochenplan_auftrag => 'Which day was it?';
 
   @override
@@ -22460,6 +22467,277 @@ class LEn extends L {
   @override
   String get abzeichen_federn_text =>
       'Win “Flight Risk” five times as the magpie and five times with the railway police.';
+
+  @override
+  String get hut_titel => 'The Hat';
+
+  @override
+  String get hut_unter =>
+      'Everybody writes slips. The same slips then come up in every round: first you talk, then you get one word, then you only act.';
+
+  @override
+  String get hut_karte_text =>
+      'Your own slips, three times in a row. And each time you may say less.';
+
+  @override
+  String get hut_aufstellen => 'Set up the hat';
+
+  @override
+  String get hut_fortsetzen => 'Carry on with the hat';
+
+  @override
+  String hut_drin(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n slips in the hat',
+      one: 'One slip in the hat',
+      zero: 'The hat is empty',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_feld => 'Write it down';
+
+  @override
+  String get hut_rein => 'Into the hat';
+
+  @override
+  String get hut_anstoss_neu => 'Another idea';
+
+  @override
+  String hut_von_dir(int n, int m) {
+    return 'Your slip $n of $m';
+  }
+
+  @override
+  String get hut_doppelt =>
+      'Already in there. Two people, one thought. Write something else.';
+
+  @override
+  String get hut_voll => 'It will not take any more.';
+
+  @override
+  String get hut_weitergeben => 'Your three are in.';
+
+  @override
+  String get hut_weitergeben_text =>
+      'Now the next person writes. They cannot see what you wrote.';
+
+  @override
+  String get hut_naechste => 'I am next';
+
+  @override
+  String get hut_noch_einer => 'One more from me';
+
+  @override
+  String get hut_ziehen => 'Add a surprise';
+
+  @override
+  String hut_gezogen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n strangers’ slips are in there. Nobody knows them yet.',
+      one: 'A stranger’s slip is in there. Nobody knows it yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hut_auffuellen(int n) {
+    return 'Fill up to $n';
+  }
+
+  @override
+  String get hut_aus_schublade => 'From your drawer';
+
+  @override
+  String hut_alte_drin(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n of your old slips are back in.',
+      one: 'One of your old slips is back in.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_schublade => 'Your Drawer';
+
+  @override
+  String get hut_schublade_text =>
+      'What you wrote yourselves. It stays on this device.';
+
+  @override
+  String get hut_schublade_zeig => 'Look in the drawer';
+
+  @override
+  String get hut_schublade_leer =>
+      'All gone. Your next slips will end up here again.';
+
+  @override
+  String get hut_weg => 'Throw this slip away';
+
+  @override
+  String hut_fehlen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more slips and you can start.',
+      one: 'One more slip and you can start.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_genug =>
+      'You can start. Twenty slips are good, thirty are better.';
+
+  @override
+  String get hut_los => 'Shake the hat';
+
+  @override
+  String get hut_leeren => 'Empty the hat';
+
+  @override
+  String get hut_leeren_ja => 'Really throw all slips away?';
+
+  @override
+  String get hut_zugabe => 'Encore: noises only';
+
+  @override
+  String get hut_zugabe_text =>
+      'A fourth round. Then there is nothing but quacking, squeaking and humming.';
+
+  @override
+  String get hut_art_einwort => 'One word per person';
+
+  @override
+  String hut_runde(int n, int m) {
+    return 'Round $n of $m';
+  }
+
+  @override
+  String get hut_r_erklaeren => 'Tell';
+
+  @override
+  String get hut_r_einwort => 'One word';
+
+  @override
+  String get hut_r_vormachen => 'Act';
+
+  @override
+  String get hut_r_geraeusche => 'Noises';
+
+  @override
+  String get hut_t_erklaeren =>
+      'Say whatever comes to mind, just not what is on the slip.';
+
+  @override
+  String get hut_t_einwort =>
+      'Each person says exactly one word. The same slips as before, so remember well.';
+
+  @override
+  String get hut_t_vormachen =>
+      'Not a sound. All you have left are hands, feet and faces.';
+
+  @override
+  String get hut_t_geraeusche => 'No words, no hands. Quack, squeak and hum.';
+
+  @override
+  String get hut_neu => 'The hat was empty. Now all the slips are back in.';
+
+  @override
+  String hut_rest(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n seconds are left over. You start with them.',
+      one: 'One second is left over. You start with it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_leer => 'Hat empty!';
+
+  @override
+  String get hut_ende => 'The hat is empty';
+
+  @override
+  String get hut_ende_text =>
+      'The same slips every time, and still somebody asked what that was supposed to be.';
+
+  @override
+  String hut_ende_allein(int n) {
+    return 'Every slip guessed in every round. It took you $n goes.';
+  }
+
+  @override
+  String get hut_abend => 'Slips of the evening';
+
+  @override
+  String get hut_zaeh => 'The most stubborn';
+
+  @override
+  String hut_zaeh_text(int n) {
+    return 'On top for $n seconds in all';
+  }
+
+  @override
+  String get hut_flink => 'The quickest';
+
+  @override
+  String hut_flink_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Guessed in $n seconds',
+      one: 'Guessed in one second',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_wander => 'The most attached';
+
+  @override
+  String hut_wander_text(int n) {
+    return 'Went back into the hat $n times';
+  }
+
+  @override
+  String get hut_nochmal => 'New hat';
+
+  @override
+  String get handgriff_mitschrift_auftrag => 'Write down what you hear.';
+
+  @override
+  String get handgriff_mitschrift_hilfe =>
+      'Hold the pencil down while you can hear something. Lift it when it goes quiet.';
+
+  @override
+  String get handgriff_mitschrift_heb => 'Quiet. Lift the pencil.';
+
+  @override
+  String get handgriff_mitschrift_zuviel =>
+      'Your line has no gaps, but it did go quiet. Once more.';
+
+  @override
+  String get handgriff_mitschrift_luecke =>
+      'Something is missing. Hold the pencil down while you can hear it.';
+
+  @override
+  String get handgriff_mitschrift_deiner => 'Yours';
+
+  @override
+  String get handgriff_mitschrift_frage => 'Which note sounds just like yours?';
+
+  @override
+  String get handgriff_mitschrift_falsch => 'That one sounds different.';
 
   @override
   String get els_titel => 'The Magpies';
