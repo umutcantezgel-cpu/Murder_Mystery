@@ -22,15 +22,14 @@ class AnkunftPolitur extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_zb4_laeuten, Icons.notifications_none_rounded, mal: 1, ab: 1, klang: (n) => Klang.instanz.spiele('tisch_glocke', varianten: 2, laut: 0.25, tonhoehe: 1.3))),
+    Augenblick(zeile: 0, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_zb4_laeuten, Icons.notifications_none_rounded, mal: 1, ab: 1, klang: (_) => Klang.instanz.einmal('szene_toreins', laut: 0.8))),
     Augenblick(zeile: _marmor, nach: 1.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_zb4_ansehen, Icons.open_in_full_rounded, dauer: 5, ab: 0.8, klang: (n) {
       if (n % 5 == 1) Klang.instanz.spiele('ticken', varianten: 2, laut: 0.4);
       if (n % 4 == 0) Klang.instanz.spiele('schritt_stein', varianten: 5, laut: 0.12, tonhoehe: 0.7 + 0.02 * n);
     })),
     Augenblick(zeile: _regal, nach: 2.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_zb4_vorstellen, Icons.cloud_outlined, dauer: 5, ab: 1, klang: (n) {
-      if (n == 3) Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.5);
-      if (n == 9) Klang.instanz.spiele('eigen_seufzt', varianten: 2, laut: 0.3, tonhoehe: 1.3);
-      if (n == 19) Klang.instanz.spiele('hand_becher', varianten: 2, laut: 0.4);
+      if (n == 1) Klang.instanz.einmal('szene_insregal', laut: 0.8);
+      if (n == 14) Klang.instanz.spiele('eigen_seufzt', varianten: 2, laut: 0.3, tonhoehe: 1.3);
     })),
     Augenblick(zeile: _deckel, nach: 2.8, tat: Tat.halten((l) => l.ankunft_zb4_ausstrecken, Icons.back_hand_outlined, dauer: 4, ab: 0.8, klang: (n) {
       if (n % 5 == 1) Klang.instanz.spiele('ding_poch', varianten: 3, laut: 0.3, tonhoehe: 0.8);

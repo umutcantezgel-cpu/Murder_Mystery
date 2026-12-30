@@ -43688,90 +43688,6 @@ abstract class L {
   /// **'aufgedrückt'**
   String get handgriff_fleckenprobe_gedrueckt;
 
-  /// Auftrag: alte Gegenstände ausprobieren, bis klar ist, wozu sie dienen
-  ///
-  /// In de, this message translates to:
-  /// **'Finde heraus, wofür die alten Dinge gut sind.'**
-  String get handgriff_ausprobieren_auftrag;
-
-  /// Erste Hilfe: ein Ding vom Brett in das große Bild ziehen
-  ///
-  /// In de, this message translates to:
-  /// **'Was könnte helfen? Zieh etwas davon ins Bild.'**
-  String get handgriff_ausprobieren_anfang;
-
-  /// Das Ding liegt richtig, jetzt mit einer Bewegung nach oben benutzen
-  ///
-  /// In de, this message translates to:
-  /// **'Das passt. Jetzt zieh nach oben.'**
-  String get handgriff_ausprobieren_hoch;
-
-  /// Das Ding liegt richtig, jetzt nach unten schieben
-  ///
-  /// In de, this message translates to:
-  /// **'Das passt. Jetzt schieb es nach unten hinein.'**
-  String get handgriff_ausprobieren_runter;
-
-  /// Die Schere liegt richtig, einmal antippen
-  ///
-  /// In de, this message translates to:
-  /// **'Das passt. Ein Schnipp genügt.'**
-  String get handgriff_ausprobieren_tippen;
-
-  /// Das Ding liegt richtig, gedrückt halten
-  ///
-  /// In de, this message translates to:
-  /// **'Das passt. Jetzt halt es fest gedrückt.'**
-  String get handgriff_ausprobieren_halten;
-
-  /// Der Rückenkratzer liegt richtig, hin und her reiben
-  ///
-  /// In de, this message translates to:
-  /// **'Das passt. Jetzt hin und her, bis es gut ist.'**
-  String get handgriff_ausprobieren_reiben;
-
-  /// Falsches Ding ausprobiert
-  ///
-  /// In de, this message translates to:
-  /// **'Schön ausgedacht. Dafür war es nur nie gemacht.'**
-  String get handgriff_ausprobieren_falsch;
-
-  /// Das richtige Ding wurde benutzt und bekommt seinen Namen
-  ///
-  /// In de, this message translates to:
-  /// **'Das ist es also: {ding}.'**
-  String handgriff_ausprobieren_gut(String ding);
-
-  /// Auftrag: verlorene Sachen im Treppenhaus den richtigen Türen zuordnen
-  ///
-  /// In de, this message translates to:
-  /// **'Bring jedem, was ihm gehört.'**
-  String get handgriff_treppenhaus_auftrag;
-
-  /// Erste Hilfe: oben an der Tür lauschen, unten durch den Schlitz schauen
-  ///
-  /// In de, this message translates to:
-  /// **'Halt das Ohr an eine Tür. Oder schau unten durch den Briefschlitz.'**
-  String get handgriff_treppenhaus_anfang;
-
-  /// Das nächste Ding ist dran
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh das Nächste zu der Tür, hinter der jemand darauf wartet.'**
-  String get handgriff_treppenhaus_weiter;
-
-  /// Das Ding gehört hierher
-  ///
-  /// In de, this message translates to:
-  /// **'Eine Hand nimmt es. Drinnen freut sich jemand.'**
-  String get handgriff_treppenhaus_gut;
-
-  /// Das Ding gehört nicht hierher
-  ///
-  /// In de, this message translates to:
-  /// **'Die Tür geht auf. Die Tür geht zu. Das war es nicht.'**
-  String get handgriff_treppenhaus_falsch;
-
   /// Auftrag: Zeichen in einem Souffleurbuch durch Ausprobieren verstehen
   ///
   /// In de, this message translates to:
@@ -46447,6 +46363,342 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Hinsehen'**
   String get ankunft_zb9_hinsehen;
+
+  /// No description provided for @haende_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Vier Hände'**
+  String get haende_titel;
+
+  /// No description provided for @haende_spaeter.
+  ///
+  /// In de, this message translates to:
+  /// **'Später'**
+  String get haende_spaeter;
+
+  /// No description provided for @haende_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'{ding}. Dafür braucht es vier Hände.'**
+  String haende_neu(String ding);
+
+  /// No description provided for @haende_anpacken.
+  ///
+  /// In de, this message translates to:
+  /// **'Anpacken'**
+  String get haende_anpacken;
+
+  /// No description provided for @haende_rufen.
+  ///
+  /// In de, this message translates to:
+  /// **'Die anderen rufen'**
+  String get haende_rufen;
+
+  /// No description provided for @haende_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Ruf ist draußen. Wer zuerst kommt, packt mit an.'**
+  String get haende_wartet;
+
+  /// No description provided for @haende_ruft.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} braucht noch zwei Hände: {ding}.'**
+  String haende_ruft(String name, String ding);
+
+  /// No description provided for @haende_komme.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich komme'**
+  String get haende_komme;
+
+  /// No description provided for @haende_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade nicht'**
+  String get haende_nicht;
+
+  /// No description provided for @haende_hilft.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit {name}'**
+  String haende_hilft(String name);
+
+  /// No description provided for @haende_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} steht zufällig in der Nähe und hat gerade nichts zu tun.'**
+  String haende_allein(String name);
+
+  /// No description provided for @haende_zusammen.
+  ///
+  /// In de, this message translates to:
+  /// **'Du kannst rufen, wer sonst noch hier unterwegs ist.'**
+  String get haende_zusammen;
+
+  /// No description provided for @haende_keiner.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade ist sonst niemand in diesem Kapitel.'**
+  String get haende_keiner;
+
+  /// No description provided for @haende_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist gerade nicht mehr da. Ihr könnt es später noch einmal versuchen.'**
+  String haende_weg(String name);
+
+  /// No description provided for @haende_lassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Rest überspringen'**
+  String get haende_lassen;
+
+  /// No description provided for @haende_rand.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Rand des Dienstbuchs'**
+  String get haende_rand;
+
+  /// No description provided for @haende_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuklappen'**
+  String get haende_zu;
+
+  /// No description provided for @haende_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Was schreibt ihr darunter?'**
+  String get haende_frage;
+
+  /// No description provided for @haende_frage_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Was schreibst du darunter?'**
+  String get haende_frage_allein;
+
+  /// No description provided for @haende_einig.
+  ///
+  /// In de, this message translates to:
+  /// **'Einigt euch, dann steht es da.'**
+  String get haende_einig;
+
+  /// No description provided for @haende_verzeiht.
+  ///
+  /// In de, this message translates to:
+  /// **'Dafür drückt der Bericht einmal ein Auge zu.'**
+  String get haende_verzeiht;
+
+  /// No description provided for @haende_tut.
+  ///
+  /// In de, this message translates to:
+  /// **'hat gerade alle Hände voll zu tun'**
+  String get haende_tut;
+
+  /// No description provided for @haende_sammlung.
+  ///
+  /// In de, this message translates to:
+  /// **'Randnotizen'**
+  String get haende_sammlung;
+
+  /// No description provided for @haende_sammlung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Lenz schreibt mit Bleistift, Marlies himmelblau. Beide glaubten, das liest sonst niemand.'**
+  String get haende_sammlung_text;
+
+  /// No description provided for @haende_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch steht nichts am Rand. In jedem Kapitel gibt es eine Stelle, an der man allein nicht weiterkommt. Dahinter wird es lesenswert.'**
+  String get haende_leer;
+
+  /// No description provided for @haende_zahl.
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {alle} gefunden'**
+  String haende_zahl(int da, int alle);
+
+  /// No description provided for @haende_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier fehlt noch eine Notiz.'**
+  String get haende_fehlt;
+
+  /// No description provided for @haende_deine.
+  ///
+  /// In de, this message translates to:
+  /// **'Darunter steht'**
+  String get haende_deine;
+
+  /// No description provided for @abzeichen_haende.
+  ///
+  /// In de, this message translates to:
+  /// **'Vier Hände'**
+  String get abzeichen_haende;
+
+  /// No description provided for @abzeichen_haende_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Finde in zehn Kapiteln, was nur zu zweit zu finden ist.'**
+  String get abzeichen_haende_text;
+
+  /// No description provided for @abzeichen_randnotiz.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis an den Rand gelesen'**
+  String get abzeichen_randnotiz;
+
+  /// No description provided for @abzeichen_randnotiz_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Finde alle Notizen, die Lenz und Marlies an den Rand geschrieben haben.'**
+  String get abzeichen_randnotiz_text;
+
+  /// No description provided for @haende_besetzt.
+  ///
+  /// In de, this message translates to:
+  /// **'{a} und {b} haben hier gerade alle Hände voll zu tun.'**
+  String haende_besetzt(String a, String b);
+
+  /// No description provided for @haende_geschafft.
+  ///
+  /// In de, this message translates to:
+  /// **'{a} und {b} haben am Rand des Dienstbuchs etwas gefunden. Du kannst es im Archiv unter Randnotizen nachlesen.'**
+  String haende_geschafft(String a, String b);
+
+  /// Auftrag: auf einem Fest Leute zu Paaren zusammenführen
+  ///
+  /// In de, this message translates to:
+  /// **'Bring zusammen, wer zusammengehört.'**
+  String get handgriff_zuzweit_auftrag;
+
+  /// Erste Hilfe: Gäste antippen, danach führt man sie zueinander
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp die Leute an und schau, was sie den ganzen Tag machen.'**
+  String get handgriff_zuzweit_anfang;
+
+  /// Zwei wurden zusammengeführt und schweigen noch
+  ///
+  /// In de, this message translates to:
+  /// **'Da stehen die beiden. Wer traut sich zuerst?'**
+  String get handgriff_zuzweit_redet;
+
+  /// Die beiden passen zusammen
+  ///
+  /// In de, this message translates to:
+  /// **'Na also. Die beiden hören gar nicht mehr auf.'**
+  String get handgriff_zuzweit_gut;
+
+  /// Die beiden passen nicht zusammen, erster Satz
+  ///
+  /// In de, this message translates to:
+  /// **'Beide loben das Wetter. Danach ist nichts mehr zu loben.'**
+  String get handgriff_zuzweit_falsch1;
+
+  /// Die beiden passen nicht zusammen, zweiter Satz
+  ///
+  /// In de, this message translates to:
+  /// **'Lange Stille. Jemand entdeckt die eigenen Schuhe.'**
+  String get handgriff_zuzweit_falsch2;
+
+  /// Die beiden passen nicht zusammen, dritter Satz
+  ///
+  /// In de, this message translates to:
+  /// **'Sehr nett. Und sehr kurz.'**
+  String get handgriff_zuzweit_falsch3;
+
+  /// Tipp: zwei Gäste leuchten, die zusammengehören
+  ///
+  /// In de, this message translates to:
+  /// **'Die beiden, die gerade leuchten. Führ sie zueinander.'**
+  String get handgriff_zuzweit_tipp;
+
+  /// Auftrag: alte Gegenstände ausprobieren, bis klar ist, wozu sie dienen
+  ///
+  /// In de, this message translates to:
+  /// **'Finde heraus, wofür die alten Dinge gut sind.'**
+  String get handgriff_ausprobieren_auftrag;
+
+  /// Erste Hilfe: ein Ding vom Brett in das große Bild ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Was könnte helfen? Zieh etwas davon ins Bild.'**
+  String get handgriff_ausprobieren_anfang;
+
+  /// Das Ding liegt richtig, jetzt mit einer Bewegung nach oben benutzen
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt. Jetzt zieh nach oben.'**
+  String get handgriff_ausprobieren_hoch;
+
+  /// Das Ding liegt richtig, jetzt nach unten schieben
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt. Jetzt schieb es nach unten hinein.'**
+  String get handgriff_ausprobieren_runter;
+
+  /// Die Schere liegt richtig, einmal antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt. Ein Schnipp genügt.'**
+  String get handgriff_ausprobieren_tippen;
+
+  /// Das Ding liegt richtig, gedrückt halten
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt. Jetzt halt es fest gedrückt.'**
+  String get handgriff_ausprobieren_halten;
+
+  /// Der Rückenkratzer liegt richtig, hin und her reiben
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt. Jetzt hin und her, bis es gut ist.'**
+  String get handgriff_ausprobieren_reiben;
+
+  /// Falsches Ding ausprobiert
+  ///
+  /// In de, this message translates to:
+  /// **'Schön ausgedacht. Dafür war es nur nie gemacht.'**
+  String get handgriff_ausprobieren_falsch;
+
+  /// Das richtige Ding wurde benutzt und bekommt seinen Namen
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist es also: {ding}.'**
+  String handgriff_ausprobieren_gut(String ding);
+
+  /// Auftrag: verlorene Sachen im Treppenhaus den richtigen Türen zuordnen
+  ///
+  /// In de, this message translates to:
+  /// **'Bring jedem, was ihm gehört.'**
+  String get handgriff_treppenhaus_auftrag;
+
+  /// Erste Hilfe: oben an der Tür lauschen, unten durch den Schlitz schauen
+  ///
+  /// In de, this message translates to:
+  /// **'Halt das Ohr an eine Tür. Oder schau unten durch den Briefschlitz.'**
+  String get handgriff_treppenhaus_anfang;
+
+  /// Das nächste Ding ist dran
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Nächste zu der Tür, hinter der jemand darauf wartet.'**
+  String get handgriff_treppenhaus_weiter;
+
+  /// Das Ding gehört hierher
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Hand nimmt es. Drinnen freut sich jemand.'**
+  String get handgriff_treppenhaus_gut;
+
+  /// Das Ding gehört nicht hierher
+  ///
+  /// In de, this message translates to:
+  /// **'Die Tür geht auf. Die Tür geht zu. Das war es nicht.'**
+  String get handgriff_treppenhaus_falsch;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -30,9 +30,9 @@ class AnkunftBelegVierhundertzwoelf extends Ankunftsbild {
     })),
     Augenblick(zeile: 1, nach: 2.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_af9_damals, Icons.history_rounded, mal: 3, ab: 1, pause: 0.7, klang: (n) => Klang.instanz.spiele(n == 1 ? 'hand_uhrdeckel' : 'regung_schere', varianten: 1, laut: 0.45, tonhoehe: n == 3 ? 0.9 : 1))),
     Augenblick(zeile: 2, nach: 2.4, schnitt: true, tat: Tat.tippen((l) => l.ankunft_af9_leeren, Icons.back_hand_outlined, mal: 3, ab: 0.7, pause: 0.6, klang: (n) {
-      Klang.instanz.spiele(n == 3 ? 'muenze' : 'hand_blatt', varianten: n == 3 ? 1 : 3, laut: n == 3 ? 0.6 : 0.45);
+      n == 3 ? Klang.instanz.einmal('szene_kleinemuenze', laut: 0.9) : Klang.instanz.spiele('hand_blatt', varianten: 3, laut: 0.45);
     })),
-    Augenblick(zeile: 3, nach: 2.8, tat: Tat.tippen((l) => l.ankunft_af9_zuknoepfen, Icons.checkroom_rounded, mal: 3, ab: 0.9, pause: 0.55, klang: (n) => Klang.instanz.spiele('hand_tuch', varianten: 1, laut: 0.4, tonhoehe: 0.94 + 0.08 * n))),
+    Augenblick(zeile: 3, nach: 2.8, tat: Tat.tippen((l) => l.ankunft_af9_zuknoepfen, Icons.checkroom_rounded, mal: 3, ab: 0.9, pause: 0.55, klang: (_) => Klang.instanz.einmal('szene_strickmantel', laut: 0.9))),
   ];
 
   late final _du = Fussgaenger(look, karton: false);

@@ -25,10 +25,7 @@ class AnkunftZweiToene extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 2.4, schnitt: true, tat: Tat.tippen((l) => l.ankunft_af6_horchen, Icons.hearing_rounded, mal: 4, ab: 0.8, pause: 0.6, klang: (n) {
-      Klang.instanz.spiele('eigen_seufzt', varianten: 1, laut: 0.35, tonhoehe: const [0.7, 0.9, 1.1, 0.8][n - 1]);
-      Klang.instanz.spiele('hand_zisch', varianten: 1, laut: 0.3, tonhoehe: 1.1, nach: const Duration(milliseconds: 260));
-    })),
+    Augenblick(zeile: 0, nach: 2.4, schnitt: true, tat: Tat.tippen((l) => l.ankunft_af6_horchen, Icons.hearing_rounded, mal: 4, ab: 0.8, pause: 0.6, klang: (n) => Klang.instanz.einmal(const ['szene_schnarchfilter', 'szene_schnarchmuehle', 'szene_schnarchkanne', 'szene_schnarchsieb'][n - 1], laut: 0.75))),
     Augenblick(zeile: 1, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_af6_blaettern, Icons.auto_stories_outlined, mal: 4, ab: 0.8, pause: 0.5, klang: (n) => Klang.instanz.spiele(n == 4 ? 'tisch_knoechel' : 'hand_blatt', varianten: n == 4 ? 1 : 3, laut: 0.5))),
     Augenblick(zeile: 2, nach: 1.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_af6_pfeifen, Icons.music_note_rounded, mal: 3, ab: 0.7, pause: 0.5, klang: (n) => Klang.instanz.spiele('eigen_pfiff', varianten: 1, laut: 0.35, tonhoehe: const [1.0, 1.12, 0.94][n - 1]))),
     Augenblick(zeile: 3, nach: 2, schnitt: true, tat: Tat.halten((l) => l.ankunft_af6_standhalten, Icons.visibility_outlined, dauer: 4, ab: 0.7, klang: (n) {
@@ -36,8 +33,8 @@ class AnkunftZweiToene extends Ankunftsbild {
       if (n == 19) Klang.instanz.spiele('eigen_seufzt', varianten: 1, laut: 0.45);
     })),
     Augenblick(zeile: 4, nach: 2.8, tat: Tat.ziehen((l) => l.ankunft_af6_nebeneinander, Icons.compare_arrows_rounded, dauer: 2.6, weg: 0.65, ab: 1.4, klang: (n) {
-      if (n == 7) Klang.instanz.spiele('morse_kurz', varianten: 1, laut: 0.35);
-      if (n == 14) Klang.instanz.spiele('ding_poch', varianten: 1, laut: 0.6);
+      if (n == 7) Klang.instanz.einmal('szene_zacken', laut: 0.8);
+      if (n == 14) Klang.instanz.einmal('szene_dumpferschlag', laut: 0.9);
       if (n == 1) Klang.instanz.spiele('spule', varianten: 1, laut: 0.35);
     })),
   ];

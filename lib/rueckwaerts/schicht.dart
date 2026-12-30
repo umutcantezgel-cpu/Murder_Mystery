@@ -16,12 +16,15 @@ typedef Funkspruch = ({int nr, int platz, String text, bool ruf});
 /// Eine Aufgabe, so wie sie dieses Gerät erlebt: der eigene Posten, die Leitung zum anderen und, wenn man allein ist,
 /// Oma Dietrich am anderen Ende. Der Stand selbst liegt im [Nachttisch].
 class Schicht extends ChangeNotifier {
-  Schicht({required this.vorrat, required this.tisch, required this.platz, required this.looks, required this.auftrag, required this.zieh, required this.winke, required this.klang}) : station = tisch().station, spiel = tisch().spiel {
+  Schicht({required this.vorrat, required this.tisch, required this.platz, required this.looks, required this.auftrag, required this.zieh, required this.winke, required this.klang, this.akte = false}) : station = tisch().station, spiel = tisch().spiel {
     _baue();
   }
 
   final Nachtvorrat vorrat;
   final Nachttisch Function() tisch;
+
+  /// Mitten in einem langen Kapitel: Am anderen Ende ist dann jemand aus dem Kapitel und nicht Oma Dietrich.
+  final bool akte;
 
   /// Der eigene Platz in [Nachttisch.leute].
   final int platz;
@@ -67,8 +70,9 @@ class Schicht extends ChangeNotifier {
         rolle: rolle,
         look: look,
         wirt: auftrag.gesicht,
+        akte: akte,
         onTu: (r, was) => _tu(paar[r], r, was),
-        onSag: (satz, mit) => _spricht(paar[1 - rolle], vorrat.satz(satz, mit), ruf: false),
+        onSag: (satz, mit) => akte ? null : _spricht(paar[1 - rolle], vorrat.satz(satz, mit), ruf: false),
         onRuf: (ruf) {
           onGerufen?.call(ruf);
           _spricht(paar[1 - rolle], worte(ruf), ruf: true);
@@ -85,6 +89,7 @@ class Schicht extends ChangeNotifier {
         sag: (_, _) {},
         look: look,
         wirt: auftrag.gesicht,
+        akte: akte,
       );
       posten = zimmerdienst ? bauePosten(_aufgabe, rolle, funk) : WiegePosten(_aufgabe, rolle, funk, () => zieh(platz, ['summ', station, tisch().gesummt(platz) + 1]));
     }

@@ -95,6 +95,7 @@ import '../ui/screens/hub_screen.dart';
 import '../ui/screens/lobby_screen.dart';
 import '../ui/screens/online_screen.dart';
 import '../ui/screens/profile_screen.dart';
+import '../vierhaendig/sammlung.dart';
 import 'app_state.dart';
 
 /// Routen des Spiels.
@@ -229,6 +230,7 @@ abstract final class Routes {
   static const geschichteAbzeichenAusProfil = '/geschichte/abzeichen?aus=profil';
   static const geschichteKartei = '/geschichte/kartei';
   static const geschichteAsservate = '/geschichte/asservate';
+  static const geschichteRand = '/geschichte/randnotizen';
   static const geschichteWege = '/geschichte/wege';
   static const geschichteGericht = '/geschichte/gericht';
   static String gerichtVon(String akte) => '$geschichteGericht?akte=$akte';
@@ -560,6 +562,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(
       path: Routes.geschichteAsservate,
       pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, AsservatenSeite(reihe: s.uri.queryParameters['reihe']))),
+    ),
+    GoRoute(
+      path: Routes.geschichteRand,
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, RandnotizenSeite(reihe: s.uri.queryParameters['reihe']))),
     ),
     GoRoute(
       path: Routes.geschichteKartei,

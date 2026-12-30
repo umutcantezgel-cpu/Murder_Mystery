@@ -27210,60 +27210,6 @@ class LEn extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'pressed on';
 
   @override
-  String get handgriff_ausprobieren_auftrag =>
-      'Find out what the old things are for.';
-
-  @override
-  String get handgriff_ausprobieren_anfang =>
-      'What might help? Drag one of these into the picture.';
-
-  @override
-  String get handgriff_ausprobieren_hoch => 'That fits. Now pull upwards.';
-
-  @override
-  String get handgriff_ausprobieren_runter =>
-      'That fits. Now push it down inside.';
-
-  @override
-  String get handgriff_ausprobieren_tippen => 'That fits. One snip will do.';
-
-  @override
-  String get handgriff_ausprobieren_halten => 'That fits. Now press and hold.';
-
-  @override
-  String get handgriff_ausprobieren_reiben =>
-      'That fits. Now back and forth until it feels right.';
-
-  @override
-  String get handgriff_ausprobieren_falsch =>
-      'Nicely thought of. It just was never made for that.';
-
-  @override
-  String handgriff_ausprobieren_gut(String ding) {
-    return 'So that’s what it is: $ding.';
-  }
-
-  @override
-  String get handgriff_treppenhaus_auftrag =>
-      'Bring everyone what belongs to them.';
-
-  @override
-  String get handgriff_treppenhaus_anfang =>
-      'Put your ear to a door. Or peek through the letter slot below.';
-
-  @override
-  String get handgriff_treppenhaus_weiter =>
-      'Drag the next one to the door where somebody’s waiting for it.';
-
-  @override
-  String get handgriff_treppenhaus_gut =>
-      'A hand takes it. Somebody inside is very pleased.';
-
-  @override
-  String get handgriff_treppenhaus_falsch =>
-      'The door opens. The door shuts. That wasn’t it.';
-
-  @override
   String get handgriff_regiebuch_auftrag =>
       'Find out what the signs in the margin mean.';
 
@@ -28727,4 +28673,212 @@ class LEn extends L {
 
   @override
   String get ankunft_zb9_hinsehen => 'Look closely';
+
+  @override
+  String get haende_titel => 'Four Hands';
+
+  @override
+  String get haende_spaeter => 'Later';
+
+  @override
+  String haende_neu(String ding) {
+    return '$ding. That takes four hands.';
+  }
+
+  @override
+  String get haende_anpacken => 'Lend a hand';
+
+  @override
+  String get haende_rufen => 'Call the others';
+
+  @override
+  String get haende_wartet =>
+      'You have called. Whoever gets here first lends a hand.';
+
+  @override
+  String haende_ruft(String name, String ding) {
+    return '$name needs two more hands: $ding.';
+  }
+
+  @override
+  String get haende_komme => 'On my way';
+
+  @override
+  String get haende_nicht => 'Not just now';
+
+  @override
+  String haende_hilft(String name) {
+    return 'With $name';
+  }
+
+  @override
+  String haende_allein(String name) {
+    return '$name happens to be nearby and has nothing to do just now.';
+  }
+
+  @override
+  String get haende_zusammen => 'You can call whoever else is about.';
+
+  @override
+  String get haende_keiner => 'Nobody else is in this chapter just now.';
+
+  @override
+  String haende_weg(String name) {
+    return '$name has stepped away. You can try again later.';
+  }
+
+  @override
+  String get haende_lassen => 'Skip the rest';
+
+  @override
+  String get haende_rand => 'In the margin of the casebook';
+
+  @override
+  String get haende_zu => 'Close the book';
+
+  @override
+  String get haende_frage => 'What do you two write underneath?';
+
+  @override
+  String get haende_frage_allein => 'What do you write underneath?';
+
+  @override
+  String get haende_einig => 'Agree on one and it goes in.';
+
+  @override
+  String get haende_verzeiht =>
+      'In return the report will turn a blind eye once.';
+
+  @override
+  String get haende_tut => 'has both hands full';
+
+  @override
+  String get haende_sammlung => 'Margin Notes';
+
+  @override
+  String get haende_sammlung_text =>
+      'Lenz writes in pencil, Marlies in sky blue. Neither thought anybody else would read it.';
+
+  @override
+  String get haende_leer =>
+      'Nothing in the margins yet. Every chapter has one spot where a single pair of hands is not enough. Behind it, things get worth reading.';
+
+  @override
+  String haende_zahl(int da, int alle) {
+    return '$da of $alle found';
+  }
+
+  @override
+  String get haende_fehlt => 'There is a note missing here.';
+
+  @override
+  String get haende_deine => 'Underneath it says';
+
+  @override
+  String get abzeichen_haende => 'Four Hands';
+
+  @override
+  String get abzeichen_haende_text =>
+      'In ten chapters, find what only two can find.';
+
+  @override
+  String get abzeichen_randnotiz => 'Read to the Margins';
+
+  @override
+  String get abzeichen_randnotiz_text =>
+      'Find every note Lenz and Marlies left in the margins.';
+
+  @override
+  String haende_besetzt(String a, String b) {
+    return '$a and $b have their hands full here just now.';
+  }
+
+  @override
+  String haende_geschafft(String a, String b) {
+    return '$a and $b have found something in the margin of the casebook. You can read it in the archive under Margin Notes.';
+  }
+
+  @override
+  String get handgriff_zuzweit_auftrag =>
+      'Bring together the ones who belong together.';
+
+  @override
+  String get handgriff_zuzweit_anfang =>
+      'Tap the people and see what they do all day.';
+
+  @override
+  String get handgriff_zuzweit_redet =>
+      'There they are, the two of them. Who’ll go first?';
+
+  @override
+  String get handgriff_zuzweit_gut => 'There you go. Those two won’t stop now.';
+
+  @override
+  String get handgriff_zuzweit_falsch1 =>
+      'They both praise the weather. Then there’s nothing left to praise.';
+
+  @override
+  String get handgriff_zuzweit_falsch2 =>
+      'A long silence. Somebody discovers their own shoes.';
+
+  @override
+  String get handgriff_zuzweit_falsch3 => 'Very nice. And very short.';
+
+  @override
+  String get handgriff_zuzweit_tipp =>
+      'The two who are glowing. Lead them to each other.';
+
+  @override
+  String get handgriff_ausprobieren_auftrag =>
+      'Find out what the old things are for.';
+
+  @override
+  String get handgriff_ausprobieren_anfang =>
+      'What might help? Drag one of these into the picture.';
+
+  @override
+  String get handgriff_ausprobieren_hoch => 'That fits. Now pull upwards.';
+
+  @override
+  String get handgriff_ausprobieren_runter =>
+      'That fits. Now push it down inside.';
+
+  @override
+  String get handgriff_ausprobieren_tippen => 'That fits. One snip will do.';
+
+  @override
+  String get handgriff_ausprobieren_halten => 'That fits. Now press and hold.';
+
+  @override
+  String get handgriff_ausprobieren_reiben =>
+      'That fits. Now back and forth until it feels right.';
+
+  @override
+  String get handgriff_ausprobieren_falsch =>
+      'Nicely thought of. It just was never made for that.';
+
+  @override
+  String handgriff_ausprobieren_gut(String ding) {
+    return 'So that’s what it is: $ding.';
+  }
+
+  @override
+  String get handgriff_treppenhaus_auftrag =>
+      'Bring everyone what belongs to them.';
+
+  @override
+  String get handgriff_treppenhaus_anfang =>
+      'Put your ear to a door. Or peek through the letter slot below.';
+
+  @override
+  String get handgriff_treppenhaus_weiter =>
+      'Drag the next one to the door where somebody’s waiting for it.';
+
+  @override
+  String get handgriff_treppenhaus_gut =>
+      'A hand takes it. Somebody inside is very pleased.';
+
+  @override
+  String get handgriff_treppenhaus_falsch =>
+      'The door opens. The door shuts. That wasn’t it.';
 }

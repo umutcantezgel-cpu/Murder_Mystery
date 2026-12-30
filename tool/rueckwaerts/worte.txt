@@ -69,6 +69,7 @@ punkte: gepunktet | spotted
 name: Die Lampe | The Lamp
 null: Du hältst die Lampe, siehst aber nur Katze und Teppich. Leuchte dorthin, wohin man dich ruft, und nie auf die Katze. | You hold the lamp but can only see the cat and the rug. Shine it where you are told, and never at the cat.
 eins: Du siehst nur, was im Licht liegt. Heb alle Murmeln auf, und lass die Quietscheenten liegen. | You see only what the light falls on. Pick up all the marbles, and leave the squeaky ducks alone.
+akte_eins: Du siehst nur, was im Licht liegt. Heb alle Murmeln auf, und lass die Glöckchen liegen, sie klingeln. | You see only what the light falls on. Pick up all the marbles, and leave the little bells alone, they ring.
 
 [klopfen]
 name: Klopfzeichen | Knocking
@@ -79,6 +80,7 @@ eins: Hier darf niemand reden. Wer den Zettel hat, klopft den Rhythmus. Wer horc
 name: Schmiere stehen | Keeping Lookout
 null: Du stehst draußen im Busch. Schau nach links und rechts, und ruf Psst, bevor der Wachmann ins Fenster leuchtet. | You are outside in the bushes. Look left and right, and call shh before the watchman shines his lantern in.
 eins: Halte gedrückt, um die Schubladen zu durchsuchen. Leuchtet es herein, musst du losgelassen haben. | Hold down to search the drawers. When light falls in, you must have let go.
+akte_null: Du stehst draußen im Busch. Schau nach links und rechts, und ruf Psst, bevor jemand ins Fenster leuchtet. | You are outside in the bushes. Look left and right, and call shh before anybody shines a lantern in.
 
 [tragen]
 name: Die Truhe | The Trunk

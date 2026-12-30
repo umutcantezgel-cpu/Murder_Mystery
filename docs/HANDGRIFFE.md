@@ -861,7 +861,8 @@ Zu allen Gesten einer Runde darf nur eine Karte passen, das prüft `test/handgri
 `schuetteln`, `karpfen`, `trinken`, `ruehren`, `heiss`, `gross`, `laut`, `reiten`, `kurbeln`, `schneiden`, `schreiben`,
 `schlafen`, `klopfen`, `drehen`, `schnuppern`, `piksen`, `pusten`, `frieren`, `blick`, `kaemmen`, `lesen`, `telefon`, `giessen`,
 `schminken`, `wickeln`, `angeln`, `graben`, `schwitzen`, `essen`, `loeffeln`, `zaehlen`, `uhr`, `singen`, `dunkel`, `verliebt`,
-`anstecken`, `naehen`, `denken`, `ziehen`, `malen`, `saegen`, `knipsen`, `tippen`, `anreissen`. Eine neue kommt in `Geste`
+`anstecken`, `naehen`, `denken`, `ziehen`, `malen`, `saegen`, `knipsen`, `tippen`, `anreissen`, `klavier`,
+`daumen`, `mischen`, `heben`. Eine neue kommt in `Geste`
 (`pantomime_spiel.dart`) und als Bewegung in `lib/handgriffe/bild/mime.dart`: wo die Hände sind, wie die Finger stehen und wie
 das Gesicht schaut, zu jedem Zeitpunkt. `Mime` bewegt jede Person des Spiels so.
 
@@ -1093,6 +1094,18 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `gewichte` | zwei Dinge aus `fundstuecke`, sonst Tintenfass und Kiesel |
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
+
+## `zuzweit`: Lauter Leute, die sich nicht trauen
+
+Ein Fest mit vier bis zwölf Gästen. Wen man antippt, von dem erfährt man etwas, und danach macht er seine Marotte immer wieder vor. Zieht man jemanden zu jemand anderem, stehen die beiden erst verlegen da. Gehören sie zusammen, lachen sie, bleiben im warmen Licht beieinander, und an der Lichterkette gehen Birnen an. Sonst sehen sie aneinander vorbei, und jeder geht zurück an seinen Platz.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `gaeste` | vier bis zwölf, gerade Zahl, in der Reihenfolge, in der sie stehen: `id` (Person des Kapitels, sonst mit `aussehen`), `name`, `text`, `geste` (siehe `pantomime`), `falsch` (freiwillig, was bei den Falschen geschieht) |
+| `paare` | `a`, `b`, `text` (was geschieht, wenn sie sich finden) |
+| `ort` | `terrasse` (Winternacht, Stadt im Tal), `saal`, `garten` |
+| `daneben` | Sätze für alle, die nicht zusammenpassen, der Reihe nach |
+| `anfang` | was zuerst dasteht |
 
 ## `ausprobieren`: Wozu war das gut?
 

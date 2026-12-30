@@ -17934,34 +17934,6 @@
   "@handgriff_fleckenprobe_gerieben": {"description": "So kam es auf den Stoff, steht hinter dem Namen des Mittels"},
   "handgriff_fleckenprobe_gedrueckt": "aufgedrückt",
   "@handgriff_fleckenprobe_gedrueckt": {"description": "So kam es auf den Stoff, steht hinter dem Namen des Mittels"},
-  "handgriff_ausprobieren_auftrag": "Finde heraus, wofür die alten Dinge gut sind.",
-  "@handgriff_ausprobieren_auftrag": {"description": "Auftrag: alte Gegenstände ausprobieren, bis klar ist, wozu sie dienen"},
-  "handgriff_ausprobieren_anfang": "Was könnte helfen? Zieh etwas davon ins Bild.",
-  "@handgriff_ausprobieren_anfang": {"description": "Erste Hilfe: ein Ding vom Brett in das große Bild ziehen"},
-  "handgriff_ausprobieren_hoch": "Das passt. Jetzt zieh nach oben.",
-  "@handgriff_ausprobieren_hoch": {"description": "Das Ding liegt richtig, jetzt mit einer Bewegung nach oben benutzen"},
-  "handgriff_ausprobieren_runter": "Das passt. Jetzt schieb es nach unten hinein.",
-  "@handgriff_ausprobieren_runter": {"description": "Das Ding liegt richtig, jetzt nach unten schieben"},
-  "handgriff_ausprobieren_tippen": "Das passt. Ein Schnipp genügt.",
-  "@handgriff_ausprobieren_tippen": {"description": "Die Schere liegt richtig, einmal antippen"},
-  "handgriff_ausprobieren_halten": "Das passt. Jetzt halt es fest gedrückt.",
-  "@handgriff_ausprobieren_halten": {"description": "Das Ding liegt richtig, gedrückt halten"},
-  "handgriff_ausprobieren_reiben": "Das passt. Jetzt hin und her, bis es gut ist.",
-  "@handgriff_ausprobieren_reiben": {"description": "Der Rückenkratzer liegt richtig, hin und her reiben"},
-  "handgriff_ausprobieren_falsch": "Schön ausgedacht. Dafür war es nur nie gemacht.",
-  "@handgriff_ausprobieren_falsch": {"description": "Falsches Ding ausprobiert"},
-  "handgriff_ausprobieren_gut": "Das ist es also: {ding}.",
-  "@handgriff_ausprobieren_gut": {"description": "Das richtige Ding wurde benutzt und bekommt seinen Namen", "placeholders": {"ding": {"type": "String"}}},
-  "handgriff_treppenhaus_auftrag": "Bring jedem, was ihm gehört.",
-  "@handgriff_treppenhaus_auftrag": {"description": "Auftrag: verlorene Sachen im Treppenhaus den richtigen Türen zuordnen"},
-  "handgriff_treppenhaus_anfang": "Halt das Ohr an eine Tür. Oder schau unten durch den Briefschlitz.",
-  "@handgriff_treppenhaus_anfang": {"description": "Erste Hilfe: oben an der Tür lauschen, unten durch den Schlitz schauen"},
-  "handgriff_treppenhaus_weiter": "Zieh das Nächste zu der Tür, hinter der jemand darauf wartet.",
-  "@handgriff_treppenhaus_weiter": {"description": "Das nächste Ding ist dran"},
-  "handgriff_treppenhaus_gut": "Eine Hand nimmt es. Drinnen freut sich jemand.",
-  "@handgriff_treppenhaus_gut": {"description": "Das Ding gehört hierher"},
-  "handgriff_treppenhaus_falsch": "Die Tür geht auf. Die Tür geht zu. Das war es nicht.",
-  "@handgriff_treppenhaus_falsch": {"description": "Das Ding gehört nicht hierher"},
   "handgriff_regiebuch_auftrag": "Finde heraus, was die Zeichen am Rand bedeuten.",
   "@handgriff_regiebuch_auftrag": {"description": "Auftrag: Zeichen in einem Souffleurbuch durch Ausprobieren verstehen"},
   "handgriff_regiebuch_anfang": "Oben wird gespielt. Beim Zeichen bist du dran.",
@@ -18532,5 +18504,200 @@
   "ankunft_zb9_also": "Also …",
   "ankunft_zb9_nun": "Nun ja …",
   "ankunft_zb9_tja": "Tja …",
-  "ankunft_zb9_hinsehen": "Hinsehen"
+  "ankunft_zb9_hinsehen": "Hinsehen",
+  "haende_titel": "Vier Hände",
+  "haende_spaeter": "Später",
+  "haende_neu": "{ding}. Dafür braucht es vier Hände.",
+  "@haende_neu": {
+    "placeholders": {
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
+  "haende_anpacken": "Anpacken",
+  "haende_rufen": "Die anderen rufen",
+  "haende_wartet": "Dein Ruf ist draußen. Wer zuerst kommt, packt mit an.",
+  "haende_ruft": "{name} braucht noch zwei Hände: {ding}.",
+  "@haende_ruft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
+  "haende_komme": "Ich komme",
+  "haende_nicht": "Gerade nicht",
+  "haende_hilft": "Mit {name}",
+  "@haende_hilft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "haende_allein": "{name} steht zufällig in der Nähe und hat gerade nichts zu tun.",
+  "@haende_allein": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "haende_zusammen": "Du kannst rufen, wer sonst noch hier unterwegs ist.",
+  "haende_keiner": "Gerade ist sonst niemand in diesem Kapitel.",
+  "haende_weg": "{name} ist gerade nicht mehr da. Ihr könnt es später noch einmal versuchen.",
+  "@haende_weg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "haende_lassen": "Den Rest überspringen",
+  "haende_rand": "Am Rand des Dienstbuchs",
+  "haende_zu": "Zuklappen",
+  "haende_frage": "Was schreibt ihr darunter?",
+  "haende_frage_allein": "Was schreibst du darunter?",
+  "haende_einig": "Einigt euch, dann steht es da.",
+  "haende_verzeiht": "Dafür drückt der Bericht einmal ein Auge zu.",
+  "haende_tut": "hat gerade alle Hände voll zu tun",
+  "haende_sammlung": "Randnotizen",
+  "haende_sammlung_text": "Lenz schreibt mit Bleistift, Marlies himmelblau. Beide glaubten, das liest sonst niemand.",
+  "haende_leer": "Noch steht nichts am Rand. In jedem Kapitel gibt es eine Stelle, an der man allein nicht weiterkommt. Dahinter wird es lesenswert.",
+  "haende_zahl": "{da} von {alle} gefunden",
+  "@haende_zahl": {
+    "placeholders": {
+      "da": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "haende_fehlt": "Hier fehlt noch eine Notiz.",
+  "haende_deine": "Darunter steht",
+  "abzeichen_haende": "Vier Hände",
+  "abzeichen_haende_text": "Finde in zehn Kapiteln, was nur zu zweit zu finden ist.",
+  "abzeichen_randnotiz": "Bis an den Rand gelesen",
+  "abzeichen_randnotiz_text": "Finde alle Notizen, die Lenz und Marlies an den Rand geschrieben haben.",
+  "haende_besetzt": "{a} und {b} haben hier gerade alle Hände voll zu tun.",
+  "@haende_besetzt": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "haende_geschafft": "{a} und {b} haben am Rand des Dienstbuchs etwas gefunden. Du kannst es im Archiv unter Randnotizen nachlesen.",
+  "@haende_geschafft": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_zuzweit_auftrag": "Bring zusammen, wer zusammengehört.",
+  "@handgriff_zuzweit_auftrag": {
+    "description": "Auftrag: auf einem Fest Leute zu Paaren zusammenführen"
+  },
+  "handgriff_zuzweit_anfang": "Tipp die Leute an und schau, was sie den ganzen Tag machen.",
+  "@handgriff_zuzweit_anfang": {
+    "description": "Erste Hilfe: Gäste antippen, danach führt man sie zueinander"
+  },
+  "handgriff_zuzweit_redet": "Da stehen die beiden. Wer traut sich zuerst?",
+  "@handgriff_zuzweit_redet": {
+    "description": "Zwei wurden zusammengeführt und schweigen noch"
+  },
+  "handgriff_zuzweit_gut": "Na also. Die beiden hören gar nicht mehr auf.",
+  "@handgriff_zuzweit_gut": {
+    "description": "Die beiden passen zusammen"
+  },
+  "handgriff_zuzweit_falsch1": "Beide loben das Wetter. Danach ist nichts mehr zu loben.",
+  "@handgriff_zuzweit_falsch1": {
+    "description": "Die beiden passen nicht zusammen, erster Satz"
+  },
+  "handgriff_zuzweit_falsch2": "Lange Stille. Jemand entdeckt die eigenen Schuhe.",
+  "@handgriff_zuzweit_falsch2": {
+    "description": "Die beiden passen nicht zusammen, zweiter Satz"
+  },
+  "handgriff_zuzweit_falsch3": "Sehr nett. Und sehr kurz.",
+  "@handgriff_zuzweit_falsch3": {
+    "description": "Die beiden passen nicht zusammen, dritter Satz"
+  },
+  "handgriff_zuzweit_tipp": "Die beiden, die gerade leuchten. Führ sie zueinander.",
+  "@handgriff_zuzweit_tipp": {
+    "description": "Tipp: zwei Gäste leuchten, die zusammengehören"
+  },
+  "handgriff_ausprobieren_auftrag": "Finde heraus, wofür die alten Dinge gut sind.",
+  "@handgriff_ausprobieren_auftrag": {
+    "description": "Auftrag: alte Gegenstände ausprobieren, bis klar ist, wozu sie dienen"
+  },
+  "handgriff_ausprobieren_anfang": "Was könnte helfen? Zieh etwas davon ins Bild.",
+  "@handgriff_ausprobieren_anfang": {
+    "description": "Erste Hilfe: ein Ding vom Brett in das große Bild ziehen"
+  },
+  "handgriff_ausprobieren_hoch": "Das passt. Jetzt zieh nach oben.",
+  "@handgriff_ausprobieren_hoch": {
+    "description": "Das Ding liegt richtig, jetzt mit einer Bewegung nach oben benutzen"
+  },
+  "handgriff_ausprobieren_runter": "Das passt. Jetzt schieb es nach unten hinein.",
+  "@handgriff_ausprobieren_runter": {
+    "description": "Das Ding liegt richtig, jetzt nach unten schieben"
+  },
+  "handgriff_ausprobieren_tippen": "Das passt. Ein Schnipp genügt.",
+  "@handgriff_ausprobieren_tippen": {
+    "description": "Die Schere liegt richtig, einmal antippen"
+  },
+  "handgriff_ausprobieren_halten": "Das passt. Jetzt halt es fest gedrückt.",
+  "@handgriff_ausprobieren_halten": {
+    "description": "Das Ding liegt richtig, gedrückt halten"
+  },
+  "handgriff_ausprobieren_reiben": "Das passt. Jetzt hin und her, bis es gut ist.",
+  "@handgriff_ausprobieren_reiben": {
+    "description": "Der Rückenkratzer liegt richtig, hin und her reiben"
+  },
+  "handgriff_ausprobieren_falsch": "Schön ausgedacht. Dafür war es nur nie gemacht.",
+  "@handgriff_ausprobieren_falsch": {
+    "description": "Falsches Ding ausprobiert"
+  },
+  "handgriff_ausprobieren_gut": "Das ist es also: {ding}.",
+  "@handgriff_ausprobieren_gut": {
+    "description": "Das richtige Ding wurde benutzt und bekommt seinen Namen",
+    "placeholders": {
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_treppenhaus_auftrag": "Bring jedem, was ihm gehört.",
+  "@handgriff_treppenhaus_auftrag": {
+    "description": "Auftrag: verlorene Sachen im Treppenhaus den richtigen Türen zuordnen"
+  },
+  "handgriff_treppenhaus_anfang": "Halt das Ohr an eine Tür. Oder schau unten durch den Briefschlitz.",
+  "@handgriff_treppenhaus_anfang": {
+    "description": "Erste Hilfe: oben an der Tür lauschen, unten durch den Schlitz schauen"
+  },
+  "handgriff_treppenhaus_weiter": "Zieh das Nächste zu der Tür, hinter der jemand darauf wartet.",
+  "@handgriff_treppenhaus_weiter": {
+    "description": "Das nächste Ding ist dran"
+  },
+  "handgriff_treppenhaus_gut": "Eine Hand nimmt es. Drinnen freut sich jemand.",
+  "@handgriff_treppenhaus_gut": {
+    "description": "Das Ding gehört hierher"
+  },
+  "handgriff_treppenhaus_falsch": "Die Tür geht auf. Die Tür geht zu. Das war es nicht.",
+  "@handgriff_treppenhaus_falsch": {
+    "description": "Das Ding gehört nicht hierher"
+  }
 }

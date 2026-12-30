@@ -35,7 +35,7 @@ class WiegePosten extends Posten {
     _getroffen = schlag;
     _seit = 0;
     _noten.add((t, reihe));
-    funk.klang('summ', 0.7);
+    funk.klang('summ_$reihe', 0.7);
     if (++reihe < 3) return;
     reihe = 0;
     summ();

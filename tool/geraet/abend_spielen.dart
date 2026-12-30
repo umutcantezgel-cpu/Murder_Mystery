@@ -41,6 +41,7 @@ import 'package:mordakte/party/datei_knopf.dart';
 import 'package:mordakte/party/gespraechsbuehne.dart' show Antwortbalken;
 import 'package:mordakte/party/personenkachel.dart';
 import 'package:mordakte/stil/stil.dart';
+import 'package:mordakte/vierhaendig/fenster.dart' show Haendefenster;
 
 import '../../test/ermittlung/kapitel_test.dart' show spiele;
 import '../ermittlung/wege.dart';
@@ -526,6 +527,7 @@ class _Spieler {
         await _liesAus();
       }
     }
+    await _haende(karte);
     if (k.verhoere.firstOrNull case final v?) await _verhoer(karte, v);
     spiele(stand);
     await _warten(1000);
@@ -540,6 +542,29 @@ class _Spieler {
     GoRouter.of(find.byType(EndeFenster).evaluate().first).go('/');
     await _bis(find.byType(MKnopf), 'Die Detektei');
     await _warten(2500);
+  }
+
+  /// Packt an der Stelle für zwei mit an, sieht sich die Aufgabe ein paar Sekunden lang an und geht wieder.
+  Future<void> _haende(ErmittlungsKarte karte) async {
+    for (var i = 0; karte.stand.fortschritt < ErmittlungsKarte.haendeAb; i++) {
+      karte.stand.merke('m_probe_$i');
+    }
+    await _liesAus();
+    final (x, y) = karte.haendeKachel!;
+    karte.versetze(Platz.kachel(x + 0.5, y + 1.2));
+    karte.onHaende!();
+    await _bis(find.byType(Haendefenster), 'Die Stelle für vier Hände');
+    await _warten(800);
+    await _bild('kapitel-haende');
+    if (!await _tippen(find.byKey(const ValueKey('haende-los')), 'jemand hilft')) throw StateError('Niemand hilft');
+    if (!await _tippen(find.byKey(const ValueKey('haende-bereit')), 'anpacken')) throw StateError('Die Aufgabe beginnt nicht');
+    await _warten(3500);
+    await _bild('kapitel-haende-aufgabe');
+    final fenster = _hand.widget<Haendefenster>(find.byType(Haendefenster));
+    if (fenster.v.schicht == null) throw StateError('Die Aufgabe läuft nicht');
+    fenster.v.gehe();
+    fenster.onZu();
+    await _warten(800);
   }
 
   /// Zieht in jeder Runde den passenden Beweis auf den falschen Satz.
@@ -565,15 +590,24 @@ class _Spieler {
     await _warten(1500);
     await _liesAus(schliessen: false);
     if (!await _tippen(find.byIcon(Icons.gavel_rounded), 'zur Rede stellen')) throw StateError('Kein Verhör mit ${v.person}');
-    for (final (nr, r) in v.runden.indexed) {
+    bool weiter(int nr) => stand.weiss('verhoer:${v.id}') || stand.verhoerStand(v).runde > nr;
+    for (var (nr, zug) = (0, 0); nr < v.runden.length; zug++) {
+      if (zug > v.runden.length + 3) throw StateError('Der Beweis kommt nicht an');
+      final r = v.runden[nr];
       await _liesAus(schliessen: false);
       final satz = r.behauptungen.indexWhere((b) => b.bricht.isNotEmpty), beweis = r.behauptungen[satz].bricht.firstWhere(stand.weiss);
       final hand = find.descendant(of: find.byType(Beweishand), matching: find.byType(Scrollable));
       // Auf langsamen Geräten kommt die Szene davor erst, wenn das Lesen schon vorbei schien.
-      for (var i = 0; i < 40 && hand.evaluate().isEmpty; i++) {
+      for (var i = 0; i < 40 && hand.evaluate().isEmpty && !weiter(nr); i++) {
         await _liesAus(schliessen: false);
       }
-      await _bis(hand, 'Die Hand im Verhör');
+      if (!weiter(nr)) await _bis(hand, 'Die Hand im Verhör');
+      // Zählt der letzte Beweis erst jetzt, liegt gleich die nächste Szene über dem Tisch.
+      await _warten(400);
+      if (weiter(nr) || hand.evaluate().isEmpty) {
+        if (weiter(nr)) nr++;
+        continue;
+      }
       final blatt = _hand.state<ScrollableState>(hand.first).position;
       final ziel = find.byKey(ValueKey('karte-$beweis'));
       // Ein Bild kann auf dem Emulator eine halbe Sekunde brauchen; erst danach liegen die Karten da.
@@ -596,8 +630,13 @@ class _Spieler {
       await _warten(300);
       if (nr == 0) await _bild('kapitel-verhoer');
       await finger.up();
+      // Auf langsamen Geräten zählt der Beweis erst Sekunden später.
+      for (var i = 0; i < 16 && !weiter(nr); i++) {
+        await _warten(400);
+      }
       await _warten(1200);
       _notiz('Verhör, Runde ${nr + 1}: ${stand.verhoerStand(v)}');
+      if (weiter(nr)) nr++;
     }
     if (!stand.weiss('verhoer:${v.id}')) throw StateError('Das Verhör ist nicht zu Ende');
     await _liesAus();

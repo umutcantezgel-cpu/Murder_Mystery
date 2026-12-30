@@ -23,12 +23,11 @@ class AnkunftDieNetteDame extends Ankunftsbild {
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg8_aufschlagen, Icons.menu_book_rounded, mal: 1, ab: 1.6, klang: (_) => Klang.instanz.spiele('hand_blatt', varianten: 3, laut: 0.55))),
     Augenblick(zeile: 1, nach: 2.4, tat: Tat.wischen((l) => l.ankunft_sg8_unterstreichen, Icons.format_underlined_rounded, mal: 2, hin: const Rect.fromLTRB(0.3, 0.3, 0.7, 0.5), klang: (n) {
-      if (n == 1 || n == 11) Klang.instanz.spiele('stift', varianten: 1, laut: 0.5);
+      if (n == 1 || n == 11) Klang.instanz.einmal('szene_unterstreicht', laut: 0.8);
     })),
     Augenblick(zeile: 2, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg8_anzuenden, Icons.lightbulb_outline_rounded, mal: 4, ab: 0.8, pause: 0.7, klang: (n) => Klang.instanz.spiele('streichholz', varianten: 1, laut: 0.4, tonhoehe: 0.94 + 0.04 * n))),
     Augenblick(zeile: 3, nach: 2.8, schnitt: true, tat: Tat.halten((l) => l.ankunft_sg8_weiterlesen, Icons.arrow_downward_rounded, dauer: 4, ab: 0.8, klang: (n) {
-      if (n % 4 == 1 && n < 18) Klang.instanz.spiele('stift', varianten: 1, laut: 0.25, tonhoehe: 1.1);
-      if (n == 20) Klang.instanz.spiele('ding_poch', varianten: 1, laut: 0.7, tonhoehe: 0.8);
+      if (n == 1) Klang.instanz.einmal('szene_satzzu', laut: 0.9);
     })),
   ];
 

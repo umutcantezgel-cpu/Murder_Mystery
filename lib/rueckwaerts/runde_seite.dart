@@ -15,6 +15,7 @@ import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../ermittlung/gemeinsam/runde.dart';
 import '../ermittlung/gemeinsam/teile.dart';
 import '../klang/klang.dart';
+import '../klang/regie.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../puppenhaus/tage.dart' show Nachtkalender;
@@ -157,6 +158,7 @@ class NachtrundeState extends State<Nachtrunde> with Inhaltholer<Nachtrunde>, Am
       kopf: tischkopf(context),
       gefunden: (nr) => meta.rueckwaerts.gefunden(nr),
       onFund: (nr) => meta.rueckwaerts.finde(nr),
+      spricht: () => runde.gastgeber || Musikregie.instanz.gastHoert.value,
       schluss: pokalzeile,
       schlussknoepfe: _weiter,
     );

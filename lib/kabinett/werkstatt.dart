@@ -165,6 +165,7 @@ class Werkstatt {
         'regiebuch' => _regiebuch(r, s, v),
         'treppenhaus' => _treppenhaus(r, s, v),
         'ausprobieren' => _ausprobieren(r, s, v),
+        'zuzweit' => _zuzweit(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
@@ -787,6 +788,26 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Ein Fest: Jeder Gast hat eine Marotte, und zu jeder gibt es genau eine, die sie ergänzt.
+  Json _zuzweit(Rng r, int s, Json v) {
+    final n = const [2, 3, 4, 5, 6][s], paare = ([...(v['paare']! as List).cast<Json>()]..shuffleMit(r)).take(n).toList();
+    final wer = [...(v['leute']! as List).cast<Json>()]..shuffleMit(r);
+    final gaeste = [
+      for (final (i, p) in paare.indexed)
+        for (final (k, seite) in const ['a', 'b'].indexed)
+          {'id': '$seite$i', 'name': wer[i * 2 + k]['name'], 'geste': (p[seite]! as List).first, 'text': _satz((p[seite]! as List).sublist(1), {'A': wer[i * 2 + k]['name']! as String}), 'aussehen': {...wer[i * 2 + k]}..remove('name')},
+    ];
+    // Wer zusammengehört, soll nicht schon zu Beginn nebeneinanderstehen.
+    do {
+      gaeste.shuffleMit(r);
+    } while (n > 1 && [for (var i = 0; i < gaeste.length; i += 2) '${gaeste[i]['id']}'.substring(1) == '${gaeste[i + 1]['id']}'.substring(1)].contains(true));
+    return {
+      'ort': r.pick(v['orte']! as List),
+      'gaeste': gaeste,
+      'paare': [for (final (i, p) in paare.indexed) {'a': 'a$i', 'b': 'b$i', 'text': _t(p['gut']! as List)}],
+    };
+  }
+
   /// Kleine Notlagen und alte Dinge. Später liegen mehr Dinge da, als man braucht, und sie sagen nicht mehr, wie sie aussehen.
   Json _ausprobieren(Rng r, int s, Json v) {
     final n = const [3, 4, 5, 5, 6][s], m = const [4, 5, 6, 7, 8][s];

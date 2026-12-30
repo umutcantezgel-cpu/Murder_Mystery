@@ -111,7 +111,8 @@ for kopf, inhalt in bloecke('worte.txt'):
         a, b = z.split(':', 1)
         e[a] = paar(b, kopf)
     if kopf in ARTEN:
-        if set(e) != {'name', 'null', 'eins'}:
+        # `akte_…` gilt mitten in einem langen Kapitel (`lib/vierhaendig/`), wo es manches noch nicht gab.
+        if set(e) - {'akte_null', 'akte_eins'} != {'name', 'null', 'eins'}:
             fehler.append(f'{kopf}: braucht name, null und eins')
         aus['arten'][kopf] = e
     else:

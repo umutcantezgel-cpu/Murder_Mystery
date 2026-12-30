@@ -47,6 +47,8 @@ import 'package:mordakte/handgriffe/anschrauben_spiel.dart';
 import 'package:mordakte/handgriffe/tischrunde_spiel.dart';
 import 'package:mordakte/handgriffe/ausprobieren_spiel.dart';
 import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
+import 'package:mordakte/handgriffe/zuzweit_spiel.dart';
+import 'package:mordakte/handgriffe/pantomime_spiel.dart' as mimik show Geste;
 import 'package:mordakte/handgriffe/treppenhaus_spiel.dart';
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschNamen;
 import 'package:mordakte/handgriffe/papagei_spiel.dart';
@@ -371,6 +373,23 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('zuzweit')) {
+      final s = ZuzweitSpiel(szene), grund = '$stufe $saat';
+      expect(s.gaeste, hasLength(2 * stufe + 2), reason: grund);
+      expect({for (final g in s.gaeste) g.name}, hasLength(s.gaeste.length), reason: grund);
+      expect(s.gaeste.every((g) => g.partner >= 0 && g.gut.isNotEmpty && g.aussehen != null && g.platz ^ 1 != s.gaeste[g.partner].platz), isTrue, reason: grund);
+      for (final j in (szene['gaeste']! as List).cast<Map<String, Object?>>()) {
+        expect(mimik.Geste.values.asNameMap().keys, contains(j['geste']), reason: grund);
+      }
+      for (var i = 0; i < 4000 && !s.fertig; i++) {
+        if (s.lage == Festlage.frei && !s.geschafft) {
+          final g = s.gaeste.firstWhere((g) => !g.zuZweit);
+          expect(s.fuehre(g.nr, g.partner, (_, {required gast, required mit}) {}), isTrue, reason: grund);
+        }
+        s.schritt(0.05, (_, {required gast, required mit}) {});
+      }
+      expect((s.fertig, s.irrtum, s.ergebnis.guete), (true, 0, 3), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('ausprobieren')) {
       final s = AusprobierenSpiel(szene), grund = '$stufe $saat';

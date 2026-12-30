@@ -27,7 +27,7 @@ class AnkunftNordfluegel extends Ankunftsbild {
       if (n.isOdd && n < 18) Klang.instanz.spiele('taste_spieluhr_69', varianten: 1, laut: 0.35, tonhoehe: 1.05 - 0.03 * n);
       if (n == 20) Klang.instanz.spiele('spule', varianten: 1, laut: 0.35, tonhoehe: 0.7);
     })),
-    Augenblick(zeile: 1, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg7_abziehen, Icons.receipt_long_outlined, mal: 3, ab: 1.6, pause: 0.8, klang: (n) => Klang.instanz.spiele('kal_abriss', varianten: 3, laut: 0.35, tonhoehe: 1.1 + 0.06 * n))),
+    Augenblick(zeile: 1, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sg7_abziehen, Icons.receipt_long_outlined, mal: 3, ab: 1.6, pause: 0.8, klang: (_) => Klang.instanz.einmal('szene_sonnenbrand', laut: 0.8))),
     Augenblick(zeile: 2, nach: 1.8, schnitt: true, tat: Tat.halten((l) => l.ankunft_sg7_zusehen, Icons.grain_rounded, dauer: 3.8, ab: 0.8, klang: (n) {
       if (n % 3 == 1) Klang.instanz.spiele('ruettel', varianten: 1, laut: 0.3);
     })),

@@ -1,0 +1,76 @@
+# Vales Dienstbuch. Lenz und Marlies lesen es im ersten gemeinsamen Winter. Lenz siezt, nennt sie noch Fräulein Engel und wartet.
+
+[ravensmoor_01 | crate_28_5 | tragen 0 | gaertner]
+name: Die Kiste mit den Puddingformen | The Crate of Pudding Moulds
+anlass: Mrs. Hobbs braucht die Kiste in der Küche, und zwar vor dem Läuten. Obenauf steht eine Vase, die Lord Edmund nie gemocht hat und die gerade deshalb heil bleiben muss. | Mrs. Hobbs needs the crate in the kitchen, and before the gong. On top stands a vase that Lord Edmund never liked, which is exactly why it must stay in one piece.
+L: Fräulein Engel, in die alten Bücher dürfen Sie hineinschreiben. Nur bitte nicht in den Text. | Miss Engel, you may write in the old books. Only not in the text, please.
+M: Womit denn? | What with?
+L: Mit dem, was Sie in der Hand haben. | With whatever is in your hand.
+M: Himmelblau. Etwas anderes hatte das Fernsehen nicht. | Sky blue. Television had nothing else.
+
+[ravensmoor_02 | sofa_5_11 | lampe 0 | zofe]
+name: Unter dem Sofa im Salon | Under the Drawing Room Sofa
+anlass: Beim Donnerschlag ist Julians altes Murmelglas vom Kamin gefallen. Wer jetzt in Socken durch das Haus läuft, merkt es sofort. Einer hält die Lampe, einer kriecht. | When the thunder struck, Julian’s old jar of marbles fell off the mantelpiece. Anyone walking through the house in socks will notice at once. One of you holds the lamp, the other crawls.
+L: Zehn Minuten Dunkelheit. Ich hätte mich hingesetzt. | Ten minutes of darkness. I would have sat down.
+M: Ich hätte weitergesprochen. Solange man spricht, weiß jeder, wo man steht. | I would have gone on talking. As long as you talk, everyone knows where you are.
+L: Manchmal möchte man das nicht. | Sometimes one would rather they didn’t.
+M: Dann hat man eine schöne Stimme umsonst. | Then a good voice is wasted on you.
+
+[ravensmoor_03 | cabinet_27_8 | schmiere 1 | zofe]
+name: Die Schubladen der Anrichte | The Sideboard Drawers
+anlass: In der Anrichte liegen alte Programmzettel, und einer davon muss von Constance Duval erzählen. Pell geht mit der Laterne seine Runde. Einer passt auf, einer zieht die Schubladen auf. | There are old theatre bills in the sideboard, and one of them must mention Constance Duval. Pell is doing his rounds with the lantern. One of you keeps watch, the other opens the drawers.
+L: Sie sagt, sie habe nie gesungen. Schade um das Lied. | She says she never sang. A pity about the song.
+M: Sonst fragt jemand, warum sie aufgehört hat. | Otherwise somebody would ask why she stopped.
+L: Ich frage nicht. | I am not asking.
+M: Das ist sehr freundlich. Es ist sogar ein wenig unheimlich. | That is very kind. It is even a little uncanny.
+
+[ravensmoor_04 | candles_22_8 | plan 0 | zofe]
+name: Der dunkle Speisesaal | The Dark Dining Room
+anlass: Die Kerzen sind aus, und Doktor Marsh hat gute Ohren. Tilly weiß seit Jahren, welche Diele hier knarrt, und hat es aufgemalt. Einer hat den Plan, einer die kalten Füße. | The candles are out, and Doctor Marsh has sharp ears. Tilly has known for years which boards creak in here, and she has drawn them. One of you has the plan, the other has the cold feet.
+L: Ein Kasten, der nicht aufgeht. Vale hat lange davorgesessen und dann doch gefragt. | A box that will not open. Vale sat in front of it for a long time, and then asked after all.
+M: Und Sie? | And you?
+L: Ich hätte länger gewartet. | I would have waited longer.
+M: Wie lange denn, ungefähr? | How long, roughly?
+
+[ravensmoor_05 | barrel_23_1 | klopfen 1 | aerztin]
+name: Klopfzeichen an der Kellertür | Knocking at the Cellar Door
+anlass: Hinter der Tür sitzt Doktor Marsh, und Mr. Crane hört jedes Wort mit. Klopfen kann er nicht zitieren. Einer klopft den Rhythmus, einer horcht, wo er ankommt. | Doctor Marsh is behind the door, and Mr. Crane overhears every word. He can’t quote a knock. One of you knocks the rhythm, the other listens for where it arrives.
+L: Mr. Crane behauptet nichts. Er hält nur eine Flasche hoch. | Mr. Crane claims nothing. He merely holds up a bottle.
+M: Solche Leute sind immer sehr höflich. Sie geben einem etwas in die Hand und sagen danke. | People like that are always very polite. They put something in your hand and say thank you.
+L: Sie schreiben das, als hätten Sie jemanden vor Augen. | You write that as if you had somebody in mind.
+M: Ach, beim Fernsehen sind alle höflich. | Oh, everyone in television is polite.
+
+[ravensmoor_06 | cabinet_19_8 | foto 1 | koechin]
+name: Der Geschirrschrank auf dem Foto | The China Cabinet in the Photograph
+anlass: Im Sommer hat ein Fotograf Lady Constance aufgenommen. Sie hat sich bewegt, der Geschirrschrank dahinter nicht. Er ist gestochen scharf, und heute steht darin alles anders. | In the summer a photographer took Lady Constance’s picture. She moved, but the china cabinet behind her didn’t. It is perfectly sharp, and today everything in it stands differently.
+L: Vale fragt alle, was in der Dunkelheit gefehlt hat. | Vale asks everyone what was missing in the dark.
+M: Vielleicht wartet jemand darauf, dass man es richtig fragt. | Perhaps somebody is waiting to be asked the right way.
+L: Ich warte lieber. Dabei macht man weniger falsch. | I prefer to wait. One gets less wrong that way.
+M: Und wenn man zu lange wartet? | And if one waits too long?
+L: Dann ist der Kaffee kalt. | Then the coffee is cold.
+
+[ravensmoor_07 | cabinet_10_2 | safe 1 | witwe]
+name: Das Fach in Edmunds Sekretär | The Compartment in Edmund’s Bureau
+anlass: Hinten im Sekretär sitzt ein kleines Fach mit einem Zahlenrad. Lord Edmund hat die Zahlen jedes Jahr geändert und jedes Jahr vergessen. Einer dreht, einer hat das Ohr am Holz. | At the back of the bureau is a small compartment with a dial. Lord Edmund changed the numbers every year and forgot them every year. One of you turns, the other keeps an ear to the wood.
+L: Wer so lange poliert, der will etwas nicht mehr sehen. | Anyone who polishes for that long wants to stop seeing something.
+M: Oder er kann nicht schlafen. | Or cannot sleep.
+L: Bei uns klappern nachts die Tassen. | Our cups rattle at night.
+M: Das bin ich. Danach schläft man sehr gut. | That is me. One sleeps very well afterwards.
+
+[ravensmoor_08 | cabinet_9_8 | schluessel 1 | neffe]
+name: Der Schrank mit den zwei Schlössern | The Cabinet with Two Locks
+anlass: In diesem Schrank liegen die alten Briefe des Hauses. Er geht nur auf, wenn zwei sich einig sind. In dieser Familie blieb er deshalb meistens zu. | The old letters of the house are kept in this cabinet. It only opens when two people agree. In this family it therefore mostly stayed shut.
+L: Lord Edmund hat nie etwas gerade abgerissen. Daran hat Vale es gemerkt. | Lord Edmund never tore anything off straight. That is how Vale knew.
+M: Dass man an so etwas hängen bleibt. An einer Kante. | Fancy getting caught on a thing like that. On an edge.
+L: Ich bleibe immer an Kanten hängen. Der Rest sieht ja gut aus. | I always get caught on edges. Everything else looks fine, after all.
+M: Ab morgen schneide ich das Brot schief. | From tomorrow I shall cut the bread crooked.
+
+[ravensmoor_09 | torbusch | seil 1 | gaertner]
+name: Der Korb am Seil | The Basket on the Rope
+anlass: Ein Korb voller Hemden muss hinauf in die Kleiderkammer, und unten im Korb liegt etwas, das kein Hemd ist. Silas kennt das Seil. Geht ein Laden auf, hält man still. | A basket of shirts has to go up to the clothing store, and at the bottom of it lies something that isn’t a shirt. Silas knows the rope. If a shutter opens, keep still.
+L: Zwei Schreibtische. Einer blieb frei, falls Vale rechtzeitig fragt. | Two desks. One stayed empty, in case Vale asked in time.
+M: Und? Hat Vale gefragt? | Well? Did Vale ask?
+L: Das steht nicht da. Der Tisch soll noch im Haus sein. | It doesn’t say. The desk is supposed to be in the house still.
+M: Dann frage ich lieber nicht nach. | Then I had better not ask.
+L: Sie sitzen gut, wo Sie sitzen. | You are fine where you are.
+M: Das ist kein Satz für einen Rand. Der gehört nach vorn. | That is no sentence for a margin. It belongs up front.

@@ -230,7 +230,7 @@ abstract interface class SzenenSpiel {
 
 /// Bildzeichen einer Handlung in der Szene: ansprechen, untersuchen, sich
 /// umsehen, die Ebene wechseln oder hinterhergehen.
-enum Handlungsbild { sprechen, suchen, umsehen, treppe, folgen }
+enum Handlungsbild { sprechen, suchen, umsehen, treppe, folgen, haende }
 
 /// Zeichen an einer freien Stelle der Szene. Mit [wichtig] ein goldener Anstecker
 /// mit Wegweiser am Bildrand; sonst ein kleines Zeichen ohne Schein. Ist [id] eine

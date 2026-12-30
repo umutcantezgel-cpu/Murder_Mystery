@@ -55,7 +55,8 @@
    "look": {
     "coat": "#6d4a52",
     "hair": "#7a6a5c",
-    "hat": "none",
+    "hat": "beret",
+    "headColor": "#b03a30",
     "build": "normal",
     "outfit": "dress",
     "gender": "w"
@@ -2681,11 +2682,9 @@
   },
   {
    "id": "r_paare12",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Wer hält mit wem?",
-   "text": [
-    "Such zu jedem jemanden, der die richtige Frage schon hat und sich nur nicht traut."
-   ],
+   "text": [],
    "hilfen": [
     "Beide haben jahrelang etwas hinaufgeschickt und nie erfahren, ob es ankommt.",
     "Ein Arzt und ein Hausmeister haben denselben Beruf. Es kommt nur darauf an, was klopft."
@@ -2693,22 +2692,126 @@
    "geloest": [
     "Merle verteilt die Wunderkerzen, immer eine für zwei. „Und wenn man nichts zu fragen weiß?“, fragt Herr Petersen. „Das war schon eine“, sagt Merle."
    ],
-   "links": [
-    "Herr Wenk hat dreißig Jahre lang Post durch ein Rohr nach oben geschickt",
-    "Frau Nothnagel kann alles messen, nur kein Alter",
-    "Herr Habicht stimmt seit fünfzig Jahren Klaviere und spielt nie",
-    "Die Frau mit der roten Mütze hat neun Jahre keine Karten angefasst",
-    "Frau Doktor Yilmaz horcht den ganzen Tag, ob es irgendwo klopft",
-    "Rosi Sacht tippt mit zehn Fingern und ohne hinzusehen"
-   ],
-   "rechts": [
-    "Enzo. Er hat dreißig Jahre lang Kisten nach oben geschickt",
-    "Der Burgwart. Bei ihm ist alles fünfhundert Jahre alt",
-    "Frau Sommerfeld. Sie spielt jeden Tag und hört nie, was verstimmt ist",
-    "Herr Petersen. Er hat seit heute ein Kartenspiel in der Tasche und fragt jeden",
-    "Herr Kubin. Er macht dasselbe mit Heizkesseln",
-    "Can. Er tippt mit zwei Daumen und ohne nachzudenken"
-   ]
+   "szene": {
+    "titel": "Wer hält mit wem?",
+    "auftrag": "Such zu jedem jemanden, der die richtige Frage schon hat und sich nur nicht traut.",
+    "handgriff": "zuzweit",
+    "ort": "terrasse",
+    "gaeste": [
+     {
+      "id": "wenk",
+      "geste": "heben",
+      "name": "Herr Wenk",
+      "text": "Herr Wenk hat dreißig Jahre lang Post durch ein Rohr nach oben geschickt."
+     },
+     {
+      "id": "sommerfeld",
+      "geste": "klavier",
+      "name": "Frau Sommerfeld",
+      "text": "Frau Sommerfeld. Sie spielt jeden Tag und hört nie, was verstimmt ist."
+     },
+     {
+      "id": "nothnagel",
+      "geste": "gross",
+      "name": "Frau Nothnagel",
+      "text": "Frau Nothnagel kann alles messen, nur kein Alter."
+     },
+     {
+      "id": "can",
+      "geste": "daumen",
+      "name": "Can",
+      "text": "Can. Er tippt mit zwei Daumen und ohne nachzudenken."
+     },
+     {
+      "id": "petersen",
+      "geste": "mischen",
+      "name": "Herr Petersen",
+      "text": "Herr Petersen. Er hat seit heute ein Kartenspiel in der Tasche und fragt jeden."
+     },
+     {
+      "id": "yilmaz",
+      "geste": "ohr",
+      "name": "Frau Yilmaz",
+      "text": "Frau Doktor Yilmaz horcht den ganzen Tag, ob es irgendwo klopft."
+     },
+     {
+      "id": "burgwart",
+      "geste": "blick",
+      "name": "Der Burgwart",
+      "text": "Der Burgwart. Bei ihm ist alles fünfhundert Jahre alt."
+     },
+     {
+      "id": "rosi",
+      "geste": "tippen",
+      "name": "Rosi Sacht",
+      "text": "Rosi Sacht tippt mit zehn Fingern und ohne hinzusehen."
+     },
+     {
+      "id": "kubin",
+      "geste": "klopfen",
+      "name": "Herr Kubin",
+      "text": "Herr Kubin. Er horcht auch, aber an Heizkesseln."
+     },
+     {
+      "id": "gast11",
+      "geste": "frieren",
+      "name": "Die rote Mütze",
+      "text": "Die Frau mit der roten Mütze hat neun Jahre keine Karten angefasst."
+     },
+     {
+      "id": "enzo",
+      "geste": "heben",
+      "name": "Enzo",
+      "text": "Enzo. Er hat dreißig Jahre lang Kisten nach oben geschickt."
+     },
+     {
+      "id": "habicht",
+      "geste": "drehen",
+      "name": "Herr Habicht",
+      "text": "Herr Habicht stimmt seit fünfzig Jahren Klaviere und spielt nie."
+     }
+    ],
+    "paare": [
+     {
+      "a": "wenk",
+      "b": "enzo",
+      "text": "Beide sehen nach oben. Dann sehen sie sich an."
+     },
+     {
+      "a": "nothnagel",
+      "b": "burgwart",
+      "text": "Sie holt den Zirkel heraus. Er hält still wie ein Denkmal."
+     },
+     {
+      "a": "habicht",
+      "b": "sommerfeld",
+      "text": "Einer hört, was falsch ist, eine hört, was schön ist."
+     },
+     {
+      "a": "gast11",
+      "b": "petersen",
+      "text": "Das Kartenspiel bleibt in der Tasche. Noch. Man sieht die Beule."
+     },
+     {
+      "a": "yilmaz",
+      "b": "kubin",
+      "text": "„Hören Sie das auch?“, fragen beide gleichzeitig."
+     },
+     {
+      "a": "rosi",
+      "b": "can",
+      "text": "Zehn Finger und zwei Daumen. Es klappert bis zur Treppe."
+     }
+    ],
+    "daneben": [
+     "Sie nicken sich zu. Zweimal. Das war alles.",
+     "Beide loben die Aussicht. Es ist stockdunkel.",
+     "Sie sagen gleichzeitig „Ach so“ und gehen wieder.",
+     "Höflich bis in die Zehenspitzen. Aber da funkt nichts.",
+     "Eine lange Pause. Oben auf dem Mast blinkt etwas. Zum Glück."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_auf12",

@@ -219,6 +219,7 @@ def griffzeilen(k):
                   *([*({'text': x.get(k), 'sagt': None if x.get('stuhl') else x.get('wer')} for x in h.get('leute', ()) for k in ('vor', 'dank', 'nein')), *({'text': x.get('name')} for x in h.get('dinge', ())), *({'text': h.get(k)} for k in ('anfang', 'frage', 'falsch'))] if h.get('handgriff') == 'verteilen' else ()),
                   *([*({'text': x.get(k)} for x in (*h.get('schloesser', ()), *h.get('schluessel', ())) for k in ('text', 'auf')), *({'text': h.get(k)} for k in ('anfang', 'ganz'))] if h.get('handgriff') == 'schluesselbund' else ()),
                   *([*({'text': x.get(k), 'sagt': x.get('wer') if k == 'leicht' or w == 'wackelt' else None} for w in ('lasten', 'gegen', 'wackelt') for x in h.get(w, ()) for k in ('text', 'leicht', 'falsch')), {'text': h.get('anfang')}] if h.get('handgriff') == 'entlasten' else ()),
+                  *([{'text': h.get('anfang')}, *({'text': x.get(w)} for x in h.get('gaeste', ()) for w in ('text', 'falsch')), *({'text': x.get('text')} for x in h.get('paare', ())), *({'text': x} for x in h.get('daneben', ()))] if h.get('handgriff') == 'zuzweit' else ()),
                   *([{'text': h.get('anfang')}, *({'text': x.get(w)} for x in h.get('faelle', ()) for w in ('text', 'gut')), *({'text': y} for x in h.get('faelle', ()) for y in (x.get('falsch') or {}).values()), *({'text': x.get(w)} for x in h.get('dinge', ()) for w in ('text', 'falsch'))] if h.get('handgriff') == 'ausprobieren' else ()),
                   *([{'text': h.get('anfang')}, *({'text': x.get(w)} for x in h.get('tueren', ()) for w in ('hoert', 'sieht', 'gut', 'falsch')), *({'text': x.get('text')} for x in h.get('dinge', ()))] if h.get('handgriff') == 'treppenhaus' else ()),
                   *([*({'text': x.get(w)} for x in h.get('zeichen', ()) for w in ('text', 'gut')), *({'text': x['text'], 'sagt': h.get('stimme')} for x in h.get('zeilen', ())), *({'text': x} for x in (h.get('falsch') or {}).values())] if h.get('handgriff') == 'regiebuch' else ()),
@@ -1040,6 +1041,9 @@ def rueckwaertszeilen(repo):
                 alle = [a.replace('{' + k + '}', w) for a in alle for w in (liste if '{' + k + '}' in a else ['']) if '{muster}' not in s[i] or w != v['ding']['leer'][i]]
             haupt += oma(*(a[0].upper() + a[1:] for a in alle), rolle=funk)
     haupt += oma(*(x[i] for x in r['ruhe']), rolle=funk)
+    # Spielt sie die andere Hälfte, ruft sie auch die kurzen Worte, sagt die Frage aus dem Hörer durch und liest vor, was an der Wand hängt.
+    haupt += oma(*(x[i] for k, x in v['rufe'].items() if not k.endswith('_lesen')), *(x[i] + '?' for x in v['platz'].values()), rolle=funk)
+    haupt += oma(*(x[i] for g in v['gespraeche'].values() for x in (*(f['frage'] for f in g['fragen']), *(d['text'] for d in g['dinge']))), rolle=funk)
 
     haus = [(f'wirt{n}', x[i], [*rolle, 'leise'], []) for n, rolle in enumerate(WIRTE) for w in v['wach'] for x in (w['frage'], *(a['dann'] for a in w['antworten']))]
     for n, nacht in enumerate(v['naechte']):

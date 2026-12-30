@@ -28,12 +28,12 @@ class AnkunftWannIstMorgen extends Ankunftsbild {
       if (n == 20) Klang.instanz.spiele('rasten', varianten: 3, laut: 0.7, tonhoehe: 0.8);
     })),
     Augenblick(zeile: _tinte, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_zb6_eintauchen, Icons.water_drop_outlined, mal: 3, ab: 1.6, pause: 0.9, klang: (n) {
-      Klang.instanz.spiele('hand_platsch', varianten: 2, laut: 0.4, tonhoehe: 0.8 + 0.1 * n);
-      if (n == 2) Klang.instanz.spiele('feder', varianten: 3, laut: 0.6, nach: const Duration(milliseconds: 300));
+      Klang.instanz.einmal('szene_nachttinte', laut: 0.8);
+      if (n == 2) Klang.instanz.spiele('feder', varianten: 3, laut: 0.6, nach: const Duration(milliseconds: 500));
     })),
     Augenblick(zeile: _uhr, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_zb6_hinhoeren, Icons.hearing_rounded, mal: 3, ab: 1, pause: 0.9, klang: (n) {
       if (n < 3) Klang.instanz.spiele('ticken', varianten: 2, laut: 0.8, tonhoehe: n == 1 ? 1.1 : 0.95);
-      if (n == 3) Klang.instanz.spiele('eigen_raeusper', varianten: 2, laut: 0.3, tonhoehe: 1.5);
+      if (n == 3) Klang.instanz.einmal('szene_waechteruhr', laut: 0.9);
     })),
     Augenblick(zeile: _morgen, nach: 3.2, tat: Tat.halten((l) => l.ankunft_zb6_abwarten, Icons.hourglass_bottom_rounded, dauer: 5, ab: 2.4, klang: (n) {
       if (n % 4 == 1) Klang.instanz.spiele('rasten', varianten: 3, laut: 0.25, tonhoehe: 0.7 + 0.02 * n);

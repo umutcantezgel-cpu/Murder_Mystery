@@ -341,6 +341,10 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/ravensmoor_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/rueckwaerts/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/rueckwaerts_haus/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/schlosskeller_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/schlosskeller_02/
@@ -805,6 +809,7 @@ flutter:
     - content/vogelfrei/
     - content/butler/
     - content/rueckwaerts/
+    - content/vierhaendig/
     - content/maulwurf/
     - content/stammrunde/
     - content/unruh/

@@ -132,6 +132,7 @@ import 'tischdecken.dart';
 import 'tischrunde.dart';
 import 'treppenhaus.dart';
 import 'verteilen.dart';
+import 'zuzweit.dart';
 import 'zweimonde.dart';
 import 'zwilling.dart';
 import 'zwinkern.dart';
@@ -280,6 +281,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.tastenplan => Tastenplan(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.entlasten => Entlasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.fleckenprobe => Fleckenprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.zuzweit => Zuzweit(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.ausprobieren => Ausprobieren(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.treppenhaus => Treppenhaus(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.regiebuch => Regiebuch(szene: szene, onFertig: onFertig, onZurueck: zurueck),

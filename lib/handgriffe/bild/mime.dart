@@ -914,6 +914,55 @@ Haltung _geste(Geste g, double t, Mime mime) {
         ..eb = const Offset(0.9, 0.5)
         ..wischB = brennt ? 0 : _stoss(t % 1.0, 0.2, 0.3)
         ..miene = brennt ? 'staunt' : 'runter';
+    case Geste.klavier:
+      // Beide Hände wandern über eine Tastatur, die nicht da ist. Beim lauten Ton geht der Kopf nach hinten.
+      final x = _s(t, 0.38), laut = _stoss(t % 2.6, 1.9, 0.6);
+      h
+        ..a = Offset(34 + 8 * x, brust + 14 + 2.4 * _s(t, 3.8).abs())
+        ..b = Offset(66 + 8 * x, brust + 14 + 2.4 * _s(t, 3.8, 0.25).abs())
+        ..ha = Hand(w: 2.95, f: [0.8, 0.7 + 0.3 * _s(t, 3.8), 0.7 + 0.3 * _s(t, 3.8, 0.35), 0.7 + 0.3 * _s(t, 3.8, 0.7), 0.8], spreiz: 0.9, d: -1)
+        ..hb = Hand(w: -2.95, f: [0.8, 0.7 + 0.3 * _s(t, 3.3), 0.7 + 0.3 * _s(t, 3.3, 0.35), 0.7 + 0.3 * _s(t, 3.3, 0.7), 0.8], spreiz: 0.9)
+        ..ea = const Offset(1, 0.1)
+        ..eb = const Offset(1, 0.1)
+        ..kopf = 0.05 * x
+        ..kopfweg = Offset(3 * x, -2.4 * laut)
+        ..lid = laut > 0.3 ? 1 : 0
+        ..miene = 'froh';
+    case Geste.daumen:
+      // Zwei Daumen auf etwas ganz Kleinem, die Nase dicht davor.
+      h
+        ..a = Offset(45, brust + 7 + 0.5 * _s(t, 5.1))
+        ..b = Offset(55, brust + 7 + 0.5 * _s(t, 5.1, 0.5))
+        ..ha = Hand(w: 0.35, f: [0.55 + 0.45 * _s(t, 5.1), 0.1, 0.05, 0.05, 0.1], spreiz: 0)
+        ..hb = Hand(w: -0.35, f: [0.55 + 0.45 * _s(t, 5.1, 0.5), 0.1, 0.05, 0.05, 0.1], spreiz: 0, d: -1)
+        ..ea = const Offset(0.8, 0.6)
+        ..eb = const Offset(0.8, 0.6)
+        ..kopfweg = Offset(0.6 * _s(t, 0.4), 2.6)
+        ..miene = t > 1.9 ? 'froh' : 'runter';
+    case Geste.mischen:
+      // Karten fliegen von einer Hand in die andere, dann wird eine angeboten.
+      final bietet = _auf(t, 1.7, 2.0), x = _s(t, 2.6) * (1 - bietet);
+      h
+        ..a = Offset(41 + 3 * x, brust + 10 - 2 * x)
+        ..b = _von(Offset(59 - 3 * x, brust + 6 + 2 * x), Offset(74, brust - 6), bietet)
+        ..ha = Hand.offen.mit(w: 1.1, f: const [0.9, 0.5, 0.45, 0.4, 0.4], spreiz: 0.1)
+        ..hb = Hand.mische(Hand.offen.mit(w: -1.1, f: const [0.9, 0.5, 0.45, 0.4, 0.4], spreiz: 0.1, d: -1), Hand.spitz.mit(w: 0.1, d: -1, f: const [1, 0.9, 0.1, 0.05, 0.05]), bietet)
+        ..ea = const Offset(1, 0.4)
+        ..eb = const Offset(1, 0.4)
+        ..wischB = 0.7 * x.abs()
+        ..miene = bietet > 0.5 ? 'froh' : 'runter';
+    case Geste.heben:
+      // Etwas mit beiden Händen nach oben schieben und ihm nachsehen.
+      final x = _auf(t, 0.2, 1.0) - _auf(t, 2.0, 2.5);
+      h
+        ..a = _von(Offset(36, brust + 12), const Offset(30, 18), x)
+        ..b = _von(Offset(64, brust + 12), const Offset(70, 18), x)
+        ..ha = Hand.flach.mit(w: 0.9 - 0.7 * x)
+        ..hb = Hand.flach.mit(w: -0.9 + 0.7 * x, d: -1)
+        ..ea = const Offset(1, 0.3)
+        ..eb = const Offset(1, 0.3)
+        ..weg = Offset(0, 1.6 * _stoss(t, 0, 0.3) - 1.2 * x)
+        ..miene = x > 0.5 ? 'hoch' : 'ruhig';
   }
   return h;
 }
