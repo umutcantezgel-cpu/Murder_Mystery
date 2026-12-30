@@ -149,11 +149,14 @@ class Meldung extends StatelessWidget {
 
 /// Die Zeitung am Morgen: was fehlt, womit sie fuhr und wie die nächste Nacht wird.
 class Fruehpost extends StatelessWidget {
-  const Fruehpost({super.key, required this.t, required this.vorrat});
+  const Fruehpost({super.key, required this.t, required this.vorrat, this.still = false});
   final Flucht t;
   final Fluchtvorrat vorrat;
 
   String _fehlt(L l, String stadt) => l.vog_fehlt(vorrat.stadt(stadt), vorrat.europa.staedte[stadt]!.beute.name);
+
+  /// Liegt dieselbe Zeitung zweimal da, liest nur eine vor.
+  final bool still;
 
   /// Emil Blatt ruft aus, was drinsteht, von der Schlagzeile bis zum Wetter.
   List<(String?, String)> _ruft(L l, String kopf) {
@@ -182,7 +185,7 @@ class Fruehpost extends StatelessWidget {
     final morgen = t.nacht < t.plan.naechte ? t.wetterIn(t.nacht + 1) : null;
     final kopf = vorrat.satz(sprung ? 'zeitung sprung' : dieb.isEmpty ? 'zeitung ruhig' : 'zeitung dieb', n);
     return Durchsage(
-      zeilen: _ruft(l, kopf),
+      zeilen: still ? const [] : _ruft(l, kopf),
       // Erst raschelt das Papier.
       nach: const Duration(milliseconds: 600),
       ruhe: const Duration(minutes: 2),

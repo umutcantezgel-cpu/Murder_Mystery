@@ -112,7 +112,7 @@ class _TreppenhausState extends HandgriffZustand<Treppenhaus> {
     final unten = _plan!.amSchlitz(t, p);
     if ((unten ? s.guckt : s.lauscht) != t) {
       Haptics.selection();
-      if (unten) _klinge('tisch_blech', 0.2, 1.7);
+      if (unten) _klinge('hand_briefschlitz', 0.6);
       _ton = 0;
       _bisTon = 0.12;
     }

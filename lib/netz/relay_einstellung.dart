@@ -62,5 +62,11 @@ String? rundenLink(String code, {String? ziel, Uri? seite}) {
   return link == null || ziel == null ? link : '$link&ziel=${Uri.encodeQueryComponent(ziel)}';
 }
 
+/// Wo man am Fernseher oder PC die große Bühne aufbaut, zum Abtippen kurz. Ohne Webadresse `null`.
+String? buehnenAdresse([Uri? seite]) {
+  final link = beitrittsLink('', seite);
+  return link == null ? null : Uri.parse(link).replace(queryParameters: const {}).toString().replaceFirst('?', '').replaceFirst(RegExp('^https?://'), '').replaceFirst(RegExp('/?#/beitreten.*'), '/#/buehne');
+}
+
 /// Raumcode zum Anzeigen: `ABC-DEF`.
 String raumCodeAnzeige(String code) => code.length == 6 ? '${code.substring(0, 3)}-${code.substring(3)}' : code;

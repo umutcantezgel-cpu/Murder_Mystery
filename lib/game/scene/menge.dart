@@ -8,8 +8,8 @@ import 'ruhestatt.dart';
 import 'sitzgelegenheit.dart';
 
 /// Was die Leute anhaben: im Wüstenlager, an Silvester, im Freibad, bei der Feier auf der Burg, in der Schulklasse, dieselbe
-/// Klasse im Schnee.
-enum Tracht { wueste, silvester, bad, fest, klasse, winter }
+/// Klasse im Schnee, nachts im Heim, am Nikolausmorgen vor der Fabrik.
+enum Tracht { wueste, silvester, bad, fest, klasse, winter, morgenmantel, laternenkind }
 
 enum Lage { sitzt, stuhl, steht, schlaeft, wunderkerze, lampe, liegt }
 
@@ -117,6 +117,32 @@ abstract final class Menge {
           build: 'child',
           weiblich: frau,
           kleidung: const ['Winterjacke, Schal', 'Dicke Jacke, Jeans, Schal', 'Kapuzenjacke', 'Wollmantel, Schal'][i % 4],
+        );
+      case Tracht.morgenmantel:
+        // Niemand ist unter siebzig, und alle sind aus dem Bett gekommen.
+        return FigureLook(
+          coat: aus(const [Color(0xFF7D8FB3), Color(0xFFB37D8C), Color(0xFF7FA08A), Color(0xFFC9A66B), Color(0xFF8C7BA8), Color(0xFFA85F57), Color(0xFF5E7F92), Color(0xFFCFC3AE)], 3),
+          skin: aus(_haut, 2),
+          hair: _grau[(i * 3 + i ~/ 4) % 4],
+          hatColor: const Color(0xFFD9D6D0),
+          hat: hut(const ['none', 'bun', 'none', 'none', 'none', 'bun', 'none']),
+          build: aus(const ['slim', 'normal', 'small', 'normal', 'broad', 'small'], 1),
+          weiblich: frau,
+          kleidung: const ['Hausrock', 'Strickjacke, langes Kleid', 'Hausrock, Schal', 'Hausrock', 'Strickjacke, Hemd'][i % 5],
+        );
+      case Tracht.laternenkind:
+        const jungen = ['Kurze Jacke, Kniehose, Schal', 'Wollmantel, Schal', 'Jacke, Weste, Schal'];
+        const maedchen = ['Wollmantel, Schal', 'Kleid mit Schürze, Schal', 'Langer Mantel'];
+        return FigureLook(
+          coat: aus(const [Color(0xFF5F6B52), Color(0xFF7B4B3A), Color(0xFF465468), Color(0xFF8A7048), Color(0xFF6B4A5E), Color(0xFF4E5E5A), Color(0xFF93583E)], 3),
+          skin: aus(_haut.sublist(0, 3), 2),
+          hair: aus(_haar, 3),
+          hatColor: aus(const [Color(0xFF5B4632), Color(0xFF3C4552), Color(0xFF8E3F3A), Color(0xFF6E6A58)], 1),
+          hat: frau ? const ['kopftuch', 'beret', 'kopftuch'][i ~/ 2 % 3] : const ['cap', 'beret', 'cap'][i ~/ 2 % 3],
+          build: 'child',
+          weiblich: frau,
+          dress: frau && i % 3 == 0,
+          kleidung: (frau ? maedchen : jungen)[(i ~/ 2) % 3],
         );
       case Tracht.klasse:
         return FigureLook(

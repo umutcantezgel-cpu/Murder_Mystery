@@ -397,6 +397,16 @@ class Ratetafel extends StatelessWidget {
   }
 }
 
+/// Was es in dieser Runde war, in einem Satz.
+String wasEsWar(L l, Alibispiel s) {
+  final r = s.r;
+  return switch (r.motiv) {
+    (final t, final m) => l.alibi_motiv_war(s.vorrat.motive[t].motive[m]),
+    null when r.anderer != null => l.alibi_ihr_und(s.vorrat.orte[r.ort!].wo, s.leute[r.falsch].name, s.vorrat.orte[r.anderer!].wo),
+    null => l.alibi_ihr_wart(s.vorrat.orte[r.ort!].wo),
+  };
+}
+
 /// Nach jeder Runde: was es war und wie es steht.
 class Punkteblatt extends StatelessWidget {
   const Punkteblatt(this.spiel, {super.key, required this.onVerschicken});
@@ -407,11 +417,7 @@ class Punkteblatt extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context), s = spiel, r = s.r, breit = MRahmen.doppelseite(context), f = MFarben.von(context);
     final text = MSchrift.von(context).text.copyWith(fontSize: breit ? 21 : 17, height: 1.25);
-    final war = switch (r.motiv) {
-      (final t, final m) => l.alibi_motiv_war(s.vorrat.motive[t].motive[m]),
-      null when r.anderer != null => l.alibi_ihr_und(s.vorrat.orte[r.ort!].wo, s.leute[r.falsch].name, s.vorrat.orte[r.anderer!].wo),
-      null => l.alibi_ihr_wart(s.vorrat.orte[r.ort!].wo),
-    };
+    final war = wasEsWar(l, s);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

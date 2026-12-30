@@ -16,6 +16,7 @@ import '../party_stil.dart';
 import '../sitzung.dart';
 import '../spurenweg.dart';
 import '../teilen.dart';
+import '../umhoeren/aussprache.dart';
 import 'einfluss_teile.dart' show EinflussAufloesungAnsicht;
 import 'erzaehlerpult.dart' show ErzaehlerpultZudecken;
 import 'moment.dart' show EinflussDarstellung;
@@ -51,6 +52,7 @@ class _AufloesungBildschirmState extends State<AufloesungBildschirm> {
   Widget _einzeln() {
     final kennungen = [for (final k in s.erzaehler) if (s.hatText(k)) k];
     String? rolle(int nr) => nr < kennungen.length ? _rolle(kennungen[nr]) : null;
+    final zusammen = AussprachBild.moeglich(s);
     final weiter = PartyKnopf(text: s.ui('ui.allgemein.weiter'), onPressed: s.kannWeiter ? s.weiter : null);
     final alle = PartyKnopf(key: const ValueKey('aufloesung-alle'), text: oberflaeche.aufloesung_alle, icon: Icons.groups_rounded, haupt: _nochMehr, onPressed: () => setState(() => _alle = true));
     return ErzaehlerSzene(
@@ -58,8 +60,11 @@ class _AufloesungBildschirmState extends State<AufloesungBildschirm> {
       kennungen: s.erzaehler,
       marke: s.ui('ui.aufloesung.marke'),
       titel: s.ui('ui.aufloesung.titel'),
+      // Alle stehen noch zusammen, und wer dran ist, tritt vor.
+      bild: zusammen ? (context, kennung) => AussprachBild(key: const ValueKey('aufloesung-bild'), sitzung: s, dran: _rolle(kennung)) : null,
       figuren: (context, nr) => switch (rolle(nr)) {
         final r? => Gespraechsbuehne(sprecher: s.figurAussehen(r), farbe: s.figurFarbe(r), stimmung: stimmungZu(s.text(kennungen[nr]))),
+        null when zusammen => null,
         null => Personenreihe(leute: [for (final r in s.besetzt) (look: s.figurAussehen(r), farbe: s.figurFarbe(r), hell: true)]),
       },
       kopf: (context, nr) => switch (rolle(nr)) {

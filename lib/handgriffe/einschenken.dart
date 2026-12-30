@@ -157,7 +157,7 @@ class _EinschenkState extends HandgriffZustand<Einschenken> {
           melde(l.handgriff_einschenken_voll);
         case Einschenkereignis.gut:
           Haptics.light();
-          Klang.instanz.spiele('stock', laut: 0.3, tonhoehe: 1.4);
+          Klang.instanz.spiele('hand_kannezurueck', laut: 0.6);
           final t = _spiel.tassen.where((t) => t.gut).reduce((a, b) => a.seit < b.seit ? a : b);
           zeigeEffekt(p.tassen[_spiel.tassen.indexOf(t)].topCenter, funkeln: true);
           melde(t.text.isEmpty ? null : t.text);

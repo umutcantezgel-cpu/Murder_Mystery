@@ -12,6 +12,7 @@ import '../gespraechsbuehne.dart';
 import '../party_stil.dart';
 import '../schon_gesagt.dart';
 import '../sitzung.dart';
+import '../umhoeren/seite.dart';
 
 /// Der Mensch bleibt Detektiv: eine öffentliche Aussage nach der anderen,
 /// ohne Rollenwechsel, Gesprächsuhr oder Zugriff auf ein fremdes Dossier.
@@ -20,6 +21,8 @@ import '../sitzung.dart';
 /// Gespräch zwei Leute groß im Bild; was sie sagen, läuft als Untertitel.
 /// Gespräche, in denen niemand etwas zur Nacht sagt, stehen am Ende zur Wahl:
 /// Wer mag, hört hinein.
+///
+/// Im Spiel läuft man dafür selbst durchs Haus ([Umhoeren]); die Seiten hier bekommt, wer lieber liest.
 class SoloGespraecheBildschirm extends StatefulWidget {
   const SoloGespraecheBildschirm({super.key, required this.sitzung});
   final PartySitzung sitzung;
@@ -46,6 +49,15 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
     return i < 0 ? liste.length : i;
   }
 
+  /// Gespräche, die schon unten im Haus gehört sind: Die Seiten überspringen sie.
+  Set<String> _ausDemHaus = const {};
+
+  void _lies() => setState(() {
+        Umhoeren.lieberLesen = true;
+        _ausDemHaus = {for (final n in s.soloNotizen) n.id};
+        _nummer = _ersteUngehoerte();
+      });
+
   String get _runde => s.ui('ui.allgemein.runde', {'nr': '${s.runde}'});
 
   Widget _zurKarte() => PartyKnopf(text: s.ui('ui.runde.weiter'), onPressed: s.weiter);
@@ -55,7 +67,8 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
         listenable: s,
         builder: (context, _) {
           final liste = s.soloPflicht, amRande = s.soloAmRande;
-          if (_beginn) return _erzaehler();
+          if (_beginn) return _erzaehler(context);
+          if (!Umhoeren.lieberLesen && Umhoeren.moeglich(context, s)) return Umhoeren(sitzung: s, onNacheinander: _lies);
           if (_nummer < liste.length) return _gespraech(liste);
           final offen = amRande.where((g) => g.id == _amRande).firstOrNull;
           if (offen != null) return _randgespraech(offen);
@@ -63,14 +76,26 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
         },
       );
 
-  Widget _erzaehler() => ErzaehlerSzene(
+  Widget _erzaehler(BuildContext context) => ErzaehlerSzene(
         sitzung: s,
         kennungen: s.erzaehler,
         kulisse: 1 + s.runde,
         figuren: (context, nr) => nr == 0 ? rundenTitel(context, s) : null,
         hinweis: const ErstHinweis(Ersthinweis.zuhoeren, solo: true, rand: EdgeInsets.only(bottom: 16)),
         onEnde: _beginne,
-        danach: [PartyKnopf(key: const ValueKey('solo-beginnen'), text: oberflaeche.einstimmung_weiter, icon: Icons.arrow_forward_rounded, onPressed: _beginne)],
+        danach: [
+          if (Umhoeren.lieberLesen && Umhoeren.moeglich(context, s))
+            PartyKnopf(
+              key: const ValueKey('solo-umhoeren'),
+              text: oberflaeche.umhoeren_selbst,
+              haupt: false,
+              onPressed: () {
+                Umhoeren.lieberLesen = false;
+                _beginne();
+              },
+            ),
+          PartyKnopf(key: const ValueKey('solo-beginnen'), text: oberflaeche.einstimmung_weiter, icon: Icons.arrow_forward_rounded, onPressed: _beginne),
+        ],
       );
 
   void _beginne() => setState(() => _beginn = false);
@@ -79,7 +104,11 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
     final g = liste[_nummer];
     void gehoert() {
       s.soloGespraechGelesen(g.id);
-      setState(() => _nummer++);
+      setState(() {
+        do {
+          _nummer++;
+        } while (_nummer < liste.length && _ausDemHaus.contains(liste[_nummer].id));
+      });
     }
 
     return GespraechsAnsicht(
@@ -89,14 +118,7 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
       onTippen: gehoert,
       aktionen: [
         if (_nummer > 0) PartyKnopf(text: s.ui('ui.solo.vorheriges'), haupt: false, onPressed: () => setState(() => _nummer--)),
-        if (s.zweifelhaft(g))
-          PartyKnopf(
-            key: const ValueKey('solo-zweifeln'),
-            text: s.zweifelt(g.id) ? oberflaeche.solo_glauben : oberflaeche.solo_zweifeln,
-            haupt: false,
-            icon: s.zweifelt(g.id) ? Icons.undo_rounded : Icons.psychology_alt_rounded,
-            onPressed: () => s.zweifeln(g.id, an: !s.zweifelt(g.id)),
-          ),
+        if (s.zweifelhaft(g)) ZweifelKnopf(sitzung: s, gespraech: g),
         PartyKnopf(text: s.ui(_nummer + 1 < liste.length ? 'ui.solo.gehoert' : 'ui.allgemein.weiter'), onPressed: gehoert),
       ],
     );
@@ -154,13 +176,36 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
       );
 }
 
+/// „Das glaube ich nicht“ unter einer Aussage zur Nacht, und zurück.
+class ZweifelKnopf extends StatelessWidget {
+  const ZweifelKnopf({super.key, required this.sitzung, required this.gespraech});
+
+  final PartySitzung sitzung;
+  final BotGespraech gespraech;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = sitzung, g = gespraech;
+    return PartyKnopf(
+      key: const ValueKey('solo-zweifeln'),
+      text: s.zweifelt(g.id) ? oberflaeche.solo_glauben : oberflaeche.solo_zweifeln,
+      haupt: false,
+      icon: s.zweifelt(g.id) ? Icons.undo_rounded : Icons.psychology_alt_rounded,
+      onPressed: () => s.zweifeln(g.id, an: !s.zweifelt(g.id)),
+    );
+  }
+}
+
 /// Eine öffentliche Aussage als Szene: wer spricht, wer zuhört, worum es geht, was gesagt wird.
 class GespraechsAnsicht extends StatefulWidget {
-  const GespraechsAnsicht({super.key, required this.sitzung, required this.gespraech, required this.marke, required this.aktionen, this.onTippen});
+  const GespraechsAnsicht({super.key, required this.sitzung, required this.gespraech, required this.marke, required this.aktionen, this.onTippen, this.ueberKarte = false});
 
   final PartySitzung sitzung;
   final BotGespraech gespraech;
   final String marke;
+
+  /// Dahinter ist schon das Haus zu sehen, in dem die beiden stehen.
+  final bool ueberKarte;
   final List<Widget> aktionen;
   final VoidCallback? onTippen;
 
@@ -178,6 +223,7 @@ class _GespraechsAnsichtState extends State<GespraechsAnsicht> {
     return PartySzene(
       kulisse: 1 + (s.runde + g.id.hashCode) % 4,
       offen: 0.8,
+      durchsichtig: widget.ueberKarte,
       marke: widget.marke,
       titel: g.thema,
       onTippen: widget.onTippen,

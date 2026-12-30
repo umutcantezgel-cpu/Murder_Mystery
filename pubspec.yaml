@@ -491,6 +491,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/zartbitter_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zeitung_roman2/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden_02/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden_03/
@@ -504,6 +506,8 @@ flutter:
     - path: assets/klang/stimme/en/abendfrieden_07/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden_08/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/abendfrieden_09/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/altstadt/
       platforms: [web, windows, linux, macos]
@@ -657,6 +661,12 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/ravensmoor_01/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor_02/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor_03/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor_04/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/ravensmoor_05/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/ravensmoor_06/
@@ -667,11 +677,27 @@ flutter:
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/ravensmoor_09/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/rueckwaerts/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/rueckwaerts_haus/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/schlosskeller_01/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_02/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_03/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/schlosskeller_04/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_05/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_06/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/schlosskeller_07/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_08/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_09/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_01/
       platforms: [web, windows, linux, macos]
@@ -719,6 +745,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_uebung/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_01/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/siegel_02/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/siegel_03/
@@ -847,6 +875,7 @@ flutter:
     - content/ermittlung/schlosskeller/
     - content/ermittlung/siegel/
     - content/ermittlung/zartbitter/
+    - content/ermittlung/maskenball/
     - content/ermittlung/nachtexpress/
     - content/ermittlung/sendeschluss/
     - content/party/zusatz/schlosskeller/

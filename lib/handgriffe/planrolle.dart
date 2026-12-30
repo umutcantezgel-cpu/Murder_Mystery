@@ -202,10 +202,10 @@ class _PlanrolleState extends HandgriffZustand<Planrolle> {
         ruheTasten();
         _klinge('hand_blatt', 0.4, 0.9);
       case Rollding.offen:
-        _klinge('blatt', 0.35, 0.9);
+        _klinge('hand_rolleauf', 0.7);
         if (plan != null && plan.text.isNotEmpty) melde(plan.text, wer: plan.wer.isEmpty ? null : plan.wer);
       case Rollding.zu:
-        _klinge('hand_blatt', 0.4, 1.2);
+        _klinge('hand_rollezu', 0.7);
       case Rollding.beschwert || Rollding.haelt:
         Haptics.light();
         _klinge('stiftsitz', 0.55, was == Rollding.haelt ? 0.6 : 0.7);
@@ -213,6 +213,7 @@ class _PlanrolleState extends HandgriffZustand<Planrolle> {
       case Rollding.rutscht:
         Haptics.light();
         _klinge('stiftfall', 0.5, 0.7);
+        _klinge('hand_rollezu', 0.8, 1.1, 90);
         melde(l.handgriff_planrolle_rutscht);
       case Rollding.steckt:
         Haptics.light();

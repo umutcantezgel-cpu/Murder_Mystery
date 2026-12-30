@@ -8,6 +8,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
@@ -112,6 +113,10 @@ import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
 import 'package:mordakte/handgriffe/mitschrift.dart';
 import 'package:mordakte/handgriffe/mitschrift_spiel.dart';
+import 'package:mordakte/handgriffe/statuen.dart';
+import 'package:mordakte/handgriffe/statuen_spiel.dart';
+import 'package:mordakte/handgriffe/zuruf.dart';
+import 'package:mordakte/handgriffe/zuruf_spiel.dart';
 import 'package:mordakte/handgriffe/zwilling.dart';
 import 'package:mordakte/handgriffe/zwilling_spiel.dart';
 import 'package:mordakte/handgriffe/wochenplan.dart';
@@ -147,6 +152,8 @@ import 'package:mordakte/handgriffe/milchglas_spiel.dart';
 import 'package:mordakte/handgriffe/steckdosen.dart';
 import 'package:mordakte/handgriffe/steckdosen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/augen.dart';
+import 'package:mordakte/handgriffe/tanz.dart';
+import 'package:mordakte/handgriffe/tanz_spiel.dart';
 import 'package:mordakte/handgriffe/doppellupe.dart';
 import 'package:mordakte/handgriffe/doppellupe_spiel.dart';
 import 'package:mordakte/handgriffe/bild/doppellupe.dart';
@@ -603,6 +610,121 @@ void main() {
         await _ruhe(t, 70);
         await _bild(t, '${id}_4');
         await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'tanz') {
+        final zustand = t.state(find.byType(Tanz)) as dynamic, spiel = zustand.spiel as TanzSpiel, u = zustand.einheit as double;
+        var n = 1, bei = -1;
+        await _ruhe(t, 30);
+        for (var i = 0; i < 6000 && !spiel.fertig; i++) {
+          await t.pump(const Duration(milliseconds: 20));
+          final marke = spiel.stand * 1000 + spiel.phase.index * 100 + spiel.uhr.floor() ~/ 3;
+          if (marke != bei && spiel.uhr % 1 > 0.6) {
+            bei = marke;
+            await _bild(t, '${id}_${'${n++}'.padLeft(2, '0')}');
+          }
+          final ziel = spiel.ziel;
+          if (ziel == null || spiel.uhr < ziel + 0.05) continue;
+          final g = await t.startGesture((zustand.weg as Tanzweg).ziel(ziel) * u);
+          await _ruhe(t, spiel.jetzt == Tanzschritt.verbeugung ? 10 : 1);
+          if (spiel.jetzt == Tanzschritt.verbeugung) {
+            await _bild(t, '${id}_${'${n++}'.padLeft(2, '0')}');
+            await _ruhe(t, 20);
+          }
+          await g.up();
+        }
+        await _bild(t, '${id}_zz');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'statuen') {
+        final zustand = t.state(find.byType(Statuen)) as dynamic, spiel = zustand.spiel as StatuenSpiel, u = zustand.einheit as double, fuesse = zustand.fuesse as List<Offset>, hoch = 14 * (zustand.g as double);
+        var n = 1;
+        Future<void> bild() => _bild(t, '${id}_${'${n++}'.padLeft(2, '0')}');
+        await _ruhe(t, 30);
+        await bild();
+        final maus = await t.createGesture(kind: PointerDeviceKind.mouse);
+        await maus.addPointer(location: Offset.zero);
+        for (final (k, i) in spiel.karten.indexed) {
+          // Die Laterne steht zwei Plätze daneben, bis er sich verrät.
+          final daneben = fuesse[i] + Offset(((i % 4) < 2 ? 1.5 : -1.5) * (zustand.abstand as double), -hoch);
+          await maus.moveTo(daneben * u);
+          for (var x = 0; x < 900 && (spiel.regung[i] ?? 0) < 0.4 * spiel.statuen[i].art.dauer; x++) {
+            await t.pump(const Duration(milliseconds: 20));
+          }
+          await bild();
+          for (var x = 0; x < 12; x++) {
+            await t.pump(const Duration(milliseconds: 20));
+          }
+          await bild();
+          await maus.moveTo((fuesse[i] - Offset(0, hoch)) * u);
+          await t.pump(const Duration(milliseconds: 60));
+          if (k == 0) {
+            // Einmal der Falsche.
+            spiel
+              ..waehleFigur(spiel.statuen.indexWhere((x) => !x.zappelt))
+              ..waehleKarte(k);
+            for (var x = 0; x < 50; x++) {
+              await t.pump(const Duration(milliseconds: 20));
+            }
+            await maus.moveTo((fuesse[spiel.hebt!] - Offset(0, hoch)) * u);
+            await t.pump(const Duration(milliseconds: 60));
+            await bild();
+          }
+          spiel.waehleFigur(i);
+          await t.pump(const Duration(milliseconds: 60));
+          if (k == 1) await bild();
+          spiel.waehleKarte(k);
+          for (var x = 0; x < 45; x++) {
+            await t.pump(const Duration(milliseconds: 20));
+          }
+          await bild();
+        }
+        await _ruhe(t, 60);
+        await bild();
+        await maus.removePointer();
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'zuruf') {
+        final zustand = t.state(find.byType(ZurufSzene)) as dynamic, spiel = zustand.spiel as ZurufSpiel, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> bild() => _bild(t, '${id}_${'${n++}'.padLeft(2, '0')}');
+        await _ruhe(t, 40);
+        await bild();
+        // Erst ein falsches Wort, beim zweiten Mal in den Wind, dann das richtige.
+        Future<void> ruf(int i, {required bool wind}) async {
+          final g = await t.startGesture((zustand.zettel as List<Rect>)[i].center * u);
+          for (var k = 0; k < 900 && (spiel.luft < 0.95 || spiel.stuermt != wind); k++) {
+            await t.pump(const Duration(milliseconds: 20));
+          }
+          await bild();
+          await g.up();
+          for (final x in const [30, 25, 20]) {
+            for (var k = 0; k < x; k++) {
+              await t.pump(const Duration(milliseconds: 20));
+            }
+            await bild();
+          }
+          for (var k = 0; k < 90; k++) {
+            await t.pump(const Duration(milliseconds: 20));
+          }
+          await bild();
+          spiel.weiter();
+          await _ruhe(t, 6);
+        }
+
+        for (var r = 0; r < spiel.rufe.length; r++) {
+          final worte = spiel.ruf.worte, richtig = worte.indexWhere((w) => w.richtig);
+          if (r < 2) await ruf(worte.indexWhere((w) => !w.richtig), wind: r == 1);
+          await ruf(richtig, wind: false);
+        }
+        await _ruhe(t, 30);
+        await bild();
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
         return;
       }
       if (s['handgriff'] == 'takt') {

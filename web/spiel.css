@@ -87,6 +87,32 @@ h1 b { display: table; margin-top: .06em; padding: .06em .3em .03em .22em; font-
 .paar .handy:last-child { position: relative; }
 .haelfte .links { margin-top: 5rem; }
 
+/* Ein Fernseher mit Kanälen zum Umschalten, davor das Handy: Oben sehen es alle, unten nur eine Person. */
+.fernseher { --akzent: #FFCB5C; --signal: #C8402F; background: #170A14; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4.5rem); align-items: center; padding-inline: max(var(--rand), calc(50vw - 46rem)); overflow: hidden; }
+.fernseher > .raum { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+.fernseher::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #170A14, transparent 26% 74%, #170A14), radial-gradient(60% 60% at 34% 48%, transparent, rgba(23, 10, 20, .82)); }
+.fernseher > div { position: relative; z-index: 2; }
+.wohnzimmer { padding: 0 13% 0 0; }
+.roehre { position: relative; box-sizing: content-box; aspect-ratio: 16 / 9; border: solid #0B0A0D; border-width: clamp(6px, 1vw, 14px) clamp(6px, 1vw, 14px) clamp(12px, 1.8vw, 24px); border-radius: 12px; background: #0B0A0D; box-shadow: 0 0 0 1.5px rgba(255, 203, 92, .28), 0 0 90px rgba(255, 190, 110, .2), 0 40px 90px rgba(0, 0, 0, .75); }
+.roehre::after { content: ""; position: absolute; left: 50%; bottom: clamp(-34px, -2.9vw, -20px); width: 38%; height: 10px; transform: translateX(-50%); border-radius: 0 0 10px 10px; background: #0B0A0D; box-shadow: 0 10px 24px rgba(0, 0, 0, .6); }
+.roehre img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hand { position: absolute; right: 0; top: 16%; width: 21%; box-sizing: content-box; aspect-ratio: 540 / 1169; border: clamp(4px, .5vw, 7px) solid #08080A; border-radius: clamp(16px, 2vw, 28px); overflow: hidden; background: #08080A; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--akzent) 45%, #1a1a1e), 0 24px 60px rgba(0, 0, 0, .75); transform: rotate(3deg); }
+.hand img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.roehre img, .hand img { visibility: hidden; opacity: 0; transition: opacity .35s, visibility .35s; }
+.wohnzimmer:has(input[value=foyer]:checked) .foyer, .wohnzimmer:has(input[value=vogelfrei]:checked) .vogelfrei, .wohnzimmer:has(input[value=maulwurf]:checked) .maulwurf, .wohnzimmer:has(input[value=gesucht]:checked) .gesucht { visibility: visible; opacity: 1; }
+@supports not selector(:has(*)) { .roehre .foyer, .hand .foyer { visibility: visible; opacity: 1; } .wohnzimmer fieldset { display: none; } }
+.wohnzimmer fieldset { margin: clamp(2.6rem, 5vw, 4rem) 0 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.wohnzimmer legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.wohnzimmer label { position: relative; cursor: pointer; }
+.wohnzimmer input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.wohnzimmer label span { display: block; padding: .6rem 1.3rem .5rem 1.1rem; clip-path: polygon(0 0, 100% 0, calc(100% - .5rem) 100%, 0 100%); background: #3A2030; color: var(--papier); font: 800 1.2rem var(--plakat); text-transform: uppercase; }
+.wohnzimmer label:hover span { background: #54303F; }
+.wohnzimmer input:checked + span { background: var(--akzent); color: #24101C; }
+.wohnzimmer input:focus-visible + span { outline: 3px solid #FFF; outline-offset: -4px; }
+.fernseher dl { margin: 2rem 0 2.2rem; display: grid; gap: 1.3rem; }
+.fernseher dl div { padding-left: 1.2rem; border-left: 3px solid var(--signal); }
+.fernseher dt { font-size: 1.5rem; margin-bottom: .3rem; }
+
 /* Immer zwei Bühnen nebeneinander, jede in ihrem Licht. Das Handy steht im Boden. */
 .zwischendurch { padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .zwischendurch > div { --akzent: #F2C14E; --signal: #C64A2B; --f: #0B1A22; position: relative; overflow: hidden; display: flex; flex-direction: column; background: var(--f); }
@@ -135,7 +161,7 @@ h1 b { display: table; margin-top: .06em; padding: .06em .3em .03em .22em; font-
 .film button::before { content: ''; width: .8rem; height: .95rem; border: solid #FFF; border-width: 0 .27rem; }
 .film button[aria-pressed=true]::before { box-sizing: content-box; width: 0; height: 0; margin-left: .2rem; border-width: .5rem 0 .5rem .85rem; border-color: transparent transparent transparent #FFF; }
 .film button:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .film button { display: none; } .plakat { transition: none; } .plakat:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .roehre img, .hand img { transition: none; } .film button { display: none; } .plakat { transition: none; } .plakat:hover { transform: none; } }
 
 .hilfe { background: #0F0408; padding-inline: max(var(--rand), calc(50vw - 23rem)); }
 .hilfe h2 { margin-bottom: 1.6rem; }
@@ -150,7 +176,9 @@ footer a { display: inline-block; padding: .4rem 0; margin-right: 1.5rem; }
 @media (max-width: 1000px) {
   .akten ul { gap: 2rem 1rem; }
   .akten li { flex-basis: calc((100% - 1rem) / 2); }
-  .haelfte, .taeglich { grid-template-columns: minmax(0, 1fr); }
+  .haelfte, .taeglich, .fernseher { grid-template-columns: minmax(0, 1fr); }
+  .fernseher .ansage { order: -1; }
+  .wohnzimmer { width: min(100%, 44rem); margin-inline: auto; }
   .taeglich .blatt { max-width: 40rem; margin-inline: auto; }
   .paar { max-width: 34rem; margin-inline: auto; }
   .paar .handy:first-child { margin-top: 3rem; margin-bottom: 0; }
@@ -158,6 +186,10 @@ footer a { display: inline-block; padding: .4rem 0; margin-right: 1.5rem; }
   .haelfte .links { order: 1; margin-top: 0; }
 }
 @media (max-width: 760px) {
+  .wohnzimmer { padding: 0 0 9rem; }
+  .hand { width: 31%; top: auto; bottom: 0; right: 4%; }
+  .wohnzimmer fieldset { position: absolute; left: 0; bottom: 0; width: 60%; margin: 0; justify-content: flex-start; gap: .45rem; }
+  .wohnzimmer label span { padding: .7rem 1.1rem .6rem .9rem; font-size: 1.1rem; }
   .zwischendurch { grid-template-columns: minmax(0, 1fr); }
   .held { min-height: 0; }
   .held::before { background: linear-gradient(0deg, var(--nacht) 40%, transparent 72%), linear-gradient(180deg, color-mix(in srgb, var(--nacht) 70%, transparent), transparent 20%); }

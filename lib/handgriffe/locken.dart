@@ -10,6 +10,7 @@ import '../ui/haptics.dart';
 import '../ui/pfade.dart';
 import 'aufgabe.dart';
 import 'bild/ferkel.dart';
+import 'bild/pfauenhof.dart';
 import 'bild/fundstuecke.dart';
 import 'bild/stift.dart';
 import 'bild/untergrund.dart';
@@ -38,7 +39,7 @@ enum _Tun { sitzt, laeuft, frisst, getragen }
 class _LockenState extends AufgabeZustand<Locken> {
   late final LockenSpiel _spiel = LockenSpiel(widget.szene)..uebernimm(widget.vorher);
   late final String _name = szene.text('name', 'Albert'), _tier = szene.text('tier', 'schildkroete');
-  late final bool _schwein = _tier == 'schwein';
+  late final bool _schwein = _tier == 'schwein', _pfau = _tier == 'pfau';
   _Feldbild? _bild;
 
   _Tun _tut = _Tun.sitzt;
@@ -56,8 +57,8 @@ class _LockenState extends AufgabeZustand<Locken> {
 
   static const _biss = 1.1, _trage = 0.9;
 
-  /// Ein Schwein hat es eiliger.
-  double get _tempo => _schwein ? 4.2 : 2.3;
+  /// Ein Schwein hat es eiliger. Ein Pfau hat es auch eilig, zeigt es aber nicht.
+  double get _tempo => _schwein ? 4.2 : (_pfau ? 3.2 : 2.3);
 
   @override
   Map<String, Object?> get szene => widget.szene;
@@ -90,7 +91,7 @@ class _LockenState extends AufgabeZustand<Locken> {
   void feiere(VoidCallback danach) {
     _danach = danach;
     Haptics.heavy();
-    Klang.instanz.spiele(_schwein ? 'hand_tuch' : 'faden_reisst', laut: 0.6);
+    Klang.instanz.spiele(_schwein ? 'hand_tuch' : (_pfau ? 'regung_seide' : 'faden_reisst'), laut: _pfau ? 1 : 0.6);
     lebe();
   }
 
@@ -133,7 +134,7 @@ class _LockenState extends AufgabeZustand<Locken> {
   bool takt(double dt) {
     if (ende) {
       if (_band == 1) return false;
-      _band = ruhig ? 1 : math.min(1, _band + dt / 0.9);
+      _band = ruhig ? 1 : math.min(1, _band + dt / (_pfau ? 1.7 : 0.9));
       if (_band == 1) _danach?.call();
       return true;
     }
@@ -156,7 +157,7 @@ class _LockenState extends AufgabeZustand<Locken> {
         final vor = _weit.floor();
         _weit = math.min(_weg.length - 1.0, _weit + dt * _tempo);
         _uhr += dt;
-        if (_weit.floor() != vor) Klang.instanz.spiele(_schwein ? 'schritt_stein' : 'schritt_gras', laut: 0.16);
+        if (_weit.floor() != vor) Klang.instanz.spiele(_schwein || _pfau ? 'schritt_stein' : 'schritt_gras', laut: 0.16);
         if (_weit < _weg.length - 1) return true;
         _angekommen();
         return true;
@@ -202,7 +203,7 @@ class _LockenState extends AufgabeZustand<Locken> {
     }
     _tut = _Tun.frisst;
     _uhr = 0;
-    Klang.instanz.spiele('blatt', laut: 0.4);
+    Klang.instanz.spiele('hand_schmatzt', laut: 0.8);
     Haptics.light();
     merke();
   }
@@ -223,13 +224,13 @@ class _LockenState extends AufgabeZustand<Locken> {
     if (_tut != _Tun.sitzt) return melde(l.handgriff_locken_eilt(_name), sekunden: 3);
     if (_spiel.liegt.contains(f)) {
       setState(() => _spiel.nimm(f));
-      Klang.instanz.spiele('blatt', laut: 0.4);
+      Klang.instanz.spiele('hand_loewenzahn', laut: 0.6, tonhoehe: 1.15);
       melde(null);
       return merke();
     }
     if (!_spiel.darf(f)) return;
     setState(() => _spiel.lege(f));
-    Klang.instanz.spiele('blatt', laut: 0.6);
+    Klang.instanz.spiele('hand_loewenzahn', laut: 0.9);
     Haptics.medium();
     melde(_spiel.lockt == null ? l.handgriff_locken_blind(_tier, _name) : null);
     merke();
@@ -304,7 +305,7 @@ class _LockenState extends AufgabeZustand<Locken> {
           final frei = Rect.fromLTRB(10, polster.top + HandgriffRahmen.oben, s.width - 10, math.max(polster.top + HandgriffRahmen.oben + 200, s.height - polster.bottom - HandgriffRahmen.unten - 38));
           if (_bild?.pixel != s || _bild?.frei != frei) {
             _bild?.dispose();
-            _bild = _Feldbild(_spiel, s, frei, math.min(MediaQuery.devicePixelRatioOf(context), 2), schwein: _schwein);
+            _bild = _Feldbild(_spiel, s, frei, math.min(MediaQuery.devicePixelRatioOf(context), 2), schwein: _schwein, pfau: _pfau);
           }
           final b = _bild!;
           final sicht = {if (_tut == _Tun.sitzt && !ende) for (var r = 0; r < 4; r++) ..._spiel.blick(_spiel.platz, r)};
@@ -324,7 +325,9 @@ class _LockenState extends AufgabeZustand<Locken> {
                     b,
                     wo: _wo(),
                     winkel: _winkel,
-                    phase: _tut == _Tun.laeuft ? _uhr * (_schwein ? 2.6 : 1.5) : 0,
+                    phase: _tut == _Tun.laeuft ? _uhr * (_schwein ? 2.6 : (_pfau ? 1.8 : 1.5)) : 0,
+                    // Vor einer Taube schlägt er ein Rad, vor dem Spiegel erst recht.
+                    rad: !_pfau ? 0 : (ende ? ((_band - 0.4) / 0.6).clamp(0.0, 1.0) : (_beere != null && _tut == _Tun.frisst ? (_uhr / 0.6).clamp(0.0, 1.0) : (_tut == _Tun.getragen ? 1 - (_uhr / _trage).clamp(0.0, 1.0) : 0.0))),
                     kopf: switch (_tut) { _Tun.frisst => 0.75 + 0.25 * math.sin(_uhr * 14), _Tun.getragen => 0.1, _ => 1 },
                     hoch: _tut == _Tun.getragen ? math.sin((_uhr / _trage).clamp(0, 1) * math.pi) : 0,
                     sicht: sicht,
@@ -358,7 +361,7 @@ class _LockenState extends AufgabeZustand<Locken> {
 
 /// Maße des Feldes und alles, was stehen bleibt, einmal gerastert.
 class _Feldbild {
-  _Feldbild(this.spiel, this.pixel, this.frei, double dichte, {this.schwein = false}) {
+  _Feldbild(this.spiel, this.pixel, this.frei, double dichte, {this.schwein = false, this.pfau = false}) {
     // Auf breiten Bildschirmen liegt das Feld auf der Seite.
     quer = (frei.width > frei.height) == (spiel.hoehe > spiel.breite);
     final b = quer ? spiel.hoehe : spiel.breite, h = quer ? spiel.breite : spiel.hoehe;
@@ -369,6 +372,11 @@ class _Feldbild {
       if (schwein) {
         maleKesselboden(c, Offset.zero & pixel, k, 31);
         _maleKesselhaus(c);
+        return;
+      }
+      if (pfau) {
+        maleHofboden(c, Offset.zero & pixel, k, 37);
+        _maleHof(c);
         return;
       }
       const u = 6.0;
@@ -388,6 +396,9 @@ class _Feldbild {
 
   /// Trüffel hinter den Kohlen statt der Schildkröte im Gras.
   final bool schwein;
+
+  /// Ein Pfau im nächtlichen Hof: Kübel, Dornen, Wasser, und die Tauben lenken ab.
+  final bool pfau;
   late final bool quer;
   late final double k;
   late final Rect feld;
@@ -444,6 +455,41 @@ class _Feldbild {
     c
       ..drawRect(Offset.zero & pixel, Paint()..shader = ui.Gradient.radial(z, pixel.longestSide * 0.62, const [Color(0x55FFA048), Color(0x22FF8A3A), Color(0x00FF8A3A)], const [0, 0.45, 1]))
       ..drawRect(Offset.zero & pixel, Paint()..shader = ui.Gradient.radial(Offset.lerp(z, feld.center, 0.7)!, pixel.longestSide * 0.72, const [Color(0x00000000), Color(0x33100804), Color(0xDD080402)], const [0, 0.5, 1]));
+  }
+
+  void _maleHof(Canvas c) {
+    for (var f = 0; f < spiel.felder; f++) {
+      final (x, y) = spiel.ort(f);
+      if ((x + y).isEven) c.drawRect(kachel(f), Paint()..color = const Color(0x12D8E6FF));
+      if (spiel.ziel(f)) bei(c, mitte(f), 5, maleHofspiegel, gross: 1.04);
+    }
+    c.drawRect(feld.inflate(1), Paint()..style = PaintingStyle.stroke..strokeWidth = 2..color = const Color(0x44C8D8F0));
+    final wasser = [for (var f = 0; f < spiel.felder; f++) if (spiel.was(f) == 'w') f];
+    if (wasser.isNotEmpty) {
+      var p = Path();
+      for (final f in wasser) {
+        p = verschneide(PathOperation.union, p, Path()..addRRect(RRect.fromRectAndRadius(kachel(f).inflate(k * 0.02), Radius.circular(k * 0.36))));
+      }
+      maleHoflache(c, p, k);
+    }
+    for (var f = 0; f < spiel.felder; f++) {
+      final samen = f * 7 + 3;
+      switch (spiel.was(f)) {
+        case 'n':
+          bei(c, mitte(f), samen, maleDornen);
+        case 's':
+          bei(c, mitte(f), samen, maleOrangenkuebel, gross: 1.02);
+        case 'b':
+          bei(c, mitte(f), samen, maleHofbank);
+        case 'e':
+          bei(c, mitte(f), samen, maleHoftaube, gross: 1.15, winkel: (f % 4) * 1.57);
+      }
+    }
+    // Aus den Fenstern fällt warmes Licht, beim Spiegel am meisten.
+    final z = mitte([for (var f = 0; f < spiel.felder; f++) if (spiel.ziel(f)) f].first);
+    c
+      ..drawRect(Offset.zero & pixel, Paint()..shader = ui.Gradient.radial(z, pixel.longestSide * 0.5, const [Color(0x4AFFC26A), Color(0x1EFFB050), Color(0x00FFB050)], const [0, 0.45, 1]))
+      ..drawRect(Offset.zero & pixel, Paint()..shader = ui.Gradient.radial(feld.center, pixel.longestSide * 0.72, const [Color(0x00000000), Color(0x33060A18), Color(0xDD04060E)], const [0, 0.5, 1]));
   }
 
   void _male(Canvas c) {
@@ -516,11 +562,11 @@ class _Feldbild {
 }
 
 class _LockMaler extends CustomPainter {
-  _LockMaler(this.b, {required this.wo, required this.winkel, required this.phase, required this.kopf, required this.hoch, required this.sicht, required this.liegt, required this.marke, required this.band});
+  _LockMaler(this.b, {required this.wo, required this.winkel, required this.phase, required this.kopf, required this.hoch, required this.sicht, required this.liegt, required this.marke, required this.band, this.rad = 0});
 
   final _Feldbild b;
   final Offset wo;
-  final double winkel, phase, kopf, hoch, band;
+  final double winkel, phase, kopf, hoch, band, rad;
   final Set<int> sicht;
   final List<int> liegt;
   final int marke;
@@ -533,15 +579,15 @@ class _LockMaler extends CustomPainter {
     for (final f in sicht) {
       if (b.spiel.frei(f) && !liegt.contains(f)) c.drawCircle(b.mitte(f), k * 0.09, Paint()..color = const Color(0x99FFF3B0));
     }
-    if (!b.schwein) _zielband(c);
+    if (!b.schwein && !b.pfau) _zielband(c);
     for (final f in liegt) {
-      b.bei(c, b.mitte(f), f, b.schwein ? maleSchiefePraline : fundstuecke['loewenzahn']!.male, gross: 0.95);
+      b.bei(c, b.mitte(f), f, b.schwein ? maleSchiefePraline : b.pfau ? maleKrapfenstueck : fundstuecke['loewenzahn']!.male, gross: 0.95);
     }
     if (marke >= 0) {
       c.drawRRect(RRect.fromRectAndRadius(b.kachel(marke).deflate(2), Radius.circular(k * 0.16)), Paint()..style = PaintingStyle.stroke..strokeWidth = 3..color = const Color(0xFFF3EAD6));
     }
     final w = b.quer ? math.pi / 2 - winkel : winkel;
-    b.bei(c, b.punkt(wo.dx, wo.dy).translate(0, -hoch * k * 0.7), 5, (s) => b.schwein ? maleFerkel(s, phase: phase, kopf: kopf) : maleSchildkroete(s, phase: phase, kopf: kopf), gross: (b.schwein ? 1.3 : 1.22) + hoch * 0.25, winkel: w);
+    b.bei(c, b.punkt(wo.dx, wo.dy).translate(0, -hoch * k * 0.7), 5, (s) => b.schwein ? maleFerkel(s, phase: phase, kopf: kopf) : b.pfau ? malePfau(s, phase: phase, kopf: kopf, rad: rad) : maleSchildkroete(s, phase: phase, kopf: kopf), gross: (b.schwein ? 1.3 : (b.pfau ? 1.6 + 0.3 * rad : 1.22)) + hoch * 0.25, winkel: b.pfau && band > 0 ? ui.lerpDouble((w + math.pi) % (2 * math.pi) - math.pi, -math.pi / 2, Curves.easeInOut.transform((band * 2).clamp(0.0, 1.0)))! : w);
   }
 
   /// Zwei Pfosten und ein rot-weißes Band, das reißt, wenn sie da ist.
@@ -576,5 +622,5 @@ class _LockMaler extends CustomPainter {
 
   @override
   bool shouldRepaint(_LockMaler alt) =>
-      alt.b != b || alt.wo != wo || alt.winkel != winkel || alt.phase != phase || alt.kopf != kopf || alt.hoch != hoch || alt.band != band || alt.marke != marke || alt.liegt.length != liegt.length || alt.sicht.length != sicht.length || !sicht.containsAll(alt.sicht) || !liegt.every(alt.liegt.contains);
+      alt.b != b || alt.wo != wo || alt.winkel != winkel || alt.phase != phase || alt.kopf != kopf || alt.hoch != hoch || alt.band != band || alt.rad != rad || alt.marke != marke || alt.liegt.length != liegt.length || alt.sicht.length != sicht.length || !sicht.containsAll(alt.sicht) || !liegt.every(alt.liegt.contains);
 }

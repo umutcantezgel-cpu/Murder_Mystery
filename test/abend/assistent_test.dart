@@ -6,6 +6,7 @@
 import 'dart:convert';
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/services.dart';
@@ -42,8 +43,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Startet die App auf einem Handy. Akte und Daten lädt die App über rootBundle;
 /// der Zwischenspeicher wird vorab gefüllt, damit die Schritte ohne Wartezeit laufen.
-Future<AppState> oeffnen(WidgetTester tester, {String ort = Routes.abendNeu, MetaStore? meta}) async {
-  tester.view.physicalSize = const Size(390, 844);
+Future<AppState> oeffnen(WidgetTester tester, {String ort = Routes.abendNeu, MetaStore? meta, Size groesse = const Size(390, 844)}) async {
+  tester.view.physicalSize = groesse;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
@@ -126,6 +127,43 @@ void main() {
     expect(knopf(tester, 'Weiter').onPressed, isNull, reason: 'Ohne Spielweise kein Weiter');
     await tippen(tester, 'Solo mit Bots');
     expect(knopf(tester, 'Weiter').onPressed, isNotNull);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+  });
+
+  testWidgets('Wer dieselbe Spielweise noch einmal drückt, geht weiter', (tester) async {
+    final state = await oeffnen(tester);
+    await tippen(tester, 'Weiter');
+    await tippen(tester, 'Solo mit Bots');
+    expect(find.text('Wie spielt ihr?'), findsOneWidget, reason: 'Einmal drücken wählt nur aus');
+    await tippen(tester, 'Solo mit Bots');
+    expect(find.text('Schritt 3 von 4'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+  });
+
+  testWidgets('Nur mit der Taste E durch das Einrichten: Fehlt noch eine Wahl, steht sie auf der ersten Karte, nie auf Zurück', variant: TargetPlatformVariant.only(TargetPlatform.windows), (tester) async {
+    final state = await oeffnen(tester, groesse: const Size(1920, 1080));
+    Future<void> e() async {
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await warten(tester);
+    }
+
+    // Erst die Maus, dann die Taste: So kam man auf „Zurück“ heraus.
+    final maus = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await maus.addPointer(location: tester.getCenter(find.text('Spuk im Gewölbe').last));
+    await maus.down(tester.getCenter(find.text('Spuk im Gewölbe').last));
+    await maus.up();
+    await warten(tester);
+    await e();
+    expect(find.text('Schritt 2 von 4'), findsOneWidget);
+    for (var i = 0; i < 3 && find.text('Schritt 3 von 4').evaluate().isEmpty; i++) {
+      await e();
+      expect(find.text('Schritt 1 von 4'), findsNothing, reason: 'E führt nicht zurück');
+    }
+    expect(find.text('Schritt 3 von 4'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();

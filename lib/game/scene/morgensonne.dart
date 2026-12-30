@@ -298,8 +298,20 @@ class Morgensonne {
 
   final List<Rect> _hausFelder = [];
 
-  /// Im Schnee nimmt das Licht hellen Farben etwas weg. Das kann keine Farbe vorwegnehmen ([licht]).
-  bool get nimmtLicht => _schnee;
+  /// Scheint sie auf Schnee?
+  bool get amSchnee => _schnee;
+
+  /// Im Schnee nimmt das Licht hellen Farben etwas weg ([_schneeHell]). Das kann eine Farbe allein nicht vorwegnehmen
+  /// ([licht]): Was mit den Füßen bei [fuss] in der Sonne steht, bekommt dort diesen Filter. `null`, wo [licht] genügt.
+  ImageFilter? schneelicht(Offset fuss, double schleier, Color schleierfarbe) {
+    if (!_schnee || !scheintAuf(fuss)) return null;
+    // Erst so weit aufgehellt, dass die hellste erlaubte Farbe gerade noch in den Bereich passt, dann wieder zurück: Alles darüber ist abgeschnitten.
+    final b = _bahn(fuss.translate(0, -32)) * 255, w = _bahnFarbe;
+    return ImageFilter.compose(
+      outer: ColorFilter.matrix([_schneeHell.r, 0, 0, 0, b * w.r, 0, _schneeHell.g, 0, 0, b * w.g, 0, 0, _schneeHell.b, 0, b * w.b, 0, 0, 0, 1, 0]),
+      inner: tageslicht(schleier, schleierfarbe, sonne: _dodge, bis: _schneeHell),
+    );
+  }
 
   /// Liegt über ganz [feld] dieselbe Sonne? Wer vor einem Haus steht, ragt mit dem Kopf in dessen Schatten.
   bool gleichmaessig(Rect feld) {
@@ -312,18 +324,18 @@ class Morgensonne {
   ColorFilter licht(Offset fuss, double schleier, Color schleierfarbe) =>
       tageslicht(schleier, schleierfarbe, sonne: scheintAuf(fuss) ? _dodge : const Color(0xFF000000), dazu: _bahn(fuss.translate(0, -32)), warm: _bahnFarbe);
 
-  /// Dasselbe ohne Sonne: nur der [schleier].
-  static ColorFilter tageslicht(double schleier, Color schleierfarbe, {Color sonne = const Color(0xFF000000), double dazu = 0, Color warm = const Color(0xFF000000)}) {
+  /// Dasselbe ohne Sonne: nur der [schleier]. Was am Ende so hell wie [bis] wäre, wird weiß.
+  static ColorFilter tageslicht(double schleier, Color schleierfarbe, {Color sonne = const Color(0xFF000000), double dazu = 0, Color warm = const Color(0xFF000000), Color bis = const Color(0xFFFFFFFF)}) {
     final v = schleier > 0.005 ? schleier : 0.0;
-    List<double> zeile(int nr, double s, double nebel, double w) {
-      final k = 1 / (1 - s);
+    List<double> zeile(int nr, double s, double nebel, double w, double hell) {
+      final k = 1 / (1 - s) / hell;
       return [for (var i = 0; i < 4; i++) i == nr ? (1 - v) * k : 0, (v * nebel * k + dazu * w) * 255];
     }
 
     return ColorFilter.matrix([
-      ...zeile(0, sonne.r, schleierfarbe.r, warm.r),
-      ...zeile(1, sonne.g, schleierfarbe.g, warm.g),
-      ...zeile(2, sonne.b, schleierfarbe.b, warm.b),
+      ...zeile(0, sonne.r, schleierfarbe.r, warm.r, bis.r),
+      ...zeile(1, sonne.g, schleierfarbe.g, warm.g, bis.g),
+      ...zeile(2, sonne.b, schleierfarbe.b, warm.b, bis.b),
       ...const [0, 0, 0, 1, 0],
     ]);
   }

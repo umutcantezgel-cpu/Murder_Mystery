@@ -8,6 +8,7 @@ import 'stuecke/burg.dart';
 import 'stuecke/butler.dart';
 import 'stuecke/detektei.dart';
 import 'stuecke/finale.dart';
+import 'stuecke/foyer.dart';
 import 'stuecke/gipfel.dart';
 import 'stuecke/freibad.dart';
 import 'stuecke/fruehling.dart';
@@ -25,6 +26,13 @@ import 'stuecke/nacht.dart';
 import 'stuecke/nachtexpress.dart';
 import 'stuecke/fips.dart';
 import 'stuecke/nebel.dart';
+import 'stuecke/lange_bahn.dart';
+import 'stuecke/lange_buehne.dart';
+import 'stuecke/lange_burg.dart';
+import 'stuecke/lange_garten.dart';
+import 'stuecke/lange_insel.dart';
+import 'stuecke/lange_villa.dart';
+import 'stuecke/lange_wueste.dart';
 import 'stuecke/martin.dart';
 import 'stuecke/rand.dart';
 import 'stuecke/ravensmoor.dart';
@@ -95,6 +103,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'spiel_bunt': spielBunt,
   'spiel_bunt_ansage': spielBuntAnsage,
   'spiel_bunt_hinten': spielBuntHinten,
+  'foyer': foyer,
   'spiel_sendung': spielSendung,
   'spiel_ohr': spielOhr,
   'spiel_peilwagen': spielPeilwagen,
@@ -200,6 +209,31 @@ final Map<String, Partitur Function()> musikKatalog = {
   // Mittwochnacht im Haus am Hang
   'donnerstag': donnerstag,
   'verhoer_habicht': verhoerHabicht,
+  // Für die langen Kapitel der Fälle: je Haus drei Stücke mehr
+  'neunzehn_loeffel': neunzehnLoeffel,
+  'zwoelftes_brot': zwoelftesBrot,
+  'zuckerguss': zuckerguss,
+  'zwanzig_decken': zwanzigDecken,
+  'spiegelverkehrt': spiegelverkehrt,
+  'sieben_spuren': siebenSpuren,
+  'vier_minuten_ei': vierMinutenEi,
+  'gassenhauer': gassenhauer,
+  'silas_rudert': silasRudert,
+  'bis_an_die_fenster': bisAnDieFenster,
+  'veilchen': veilchen,
+  'er_rollt': erRollt,
+  'vierzig_schwaene': vierzigSchwaene,
+  'frisch_gewaschen': frischGewaschen,
+  'pelikan': pelikan,
+  'klebeband_viereck': klebebandViereck,
+  'leere_buegel': leereBuegel,
+  'suppe_um_eins': suppeUmEins,
+  'keine_glocke': keineGlocke,
+  'himmelblau': himmelblau,
+  'lehmofen': lehmofen,
+  'vanille': vanille,
+  'einmal_je_minute': einmalJeMinute,
+  'zwei_doerfer': zweiDoerfer,
   // Silvester auf der Tannenhöhe
   'hundert_stuehle': hundertStuehle,
   'fuenf_leitungen': fuenfLeitungen,

@@ -538,6 +538,15 @@ gerechnet, keine Aufnahme.
 `szene_fadenstraff` und der Saal mit dem Fensterputzer vor den Scheiben. Alles gerechnet.
 `werkstatt/acht.py`: „Ich.“, „Danke!“ und „Das ist die Heizung.“ sagen acht Leute auf einmal. Es sind die Stimmen der Figuren (siehe Stimmen), gemischt mit eigenem Hall.
 
+`handarbeit.dart`: 35 Geräusche für die Aufgaben in den langen Kapiteln, von `hand_knarz` bis `hand_sprechtaste`: Kastanien, Stricknadeln,
+Kleiderbügel, Löwenzahn, Glühbirnen, Draht, Schraubsicherungen, große Pläne, Papageienflügel. Alles gerechnet.
+
+`werkstatt/gemurmel.py`: `quelle_gemurmel_paar`, `_frauen` und `_maenner`, zwei Leute, die leise miteinander reden, ohne ein Wort. Es sind
+Silben aus unseren eigenen Aufnahmen der Krimiabende (Stimmen jane, charles, vera, mary, george, paul, siehe Stimmen), neu zusammengelegt.
+
+`fallzeichen.dart`: „Geschafft“ und „daneben“ für jeden der zehn Fälle und für die große Geschichte, 33 kurze Einsätze mit den
+Instrumenten und in der Tonart der jeweiligen Musik. Eigene Noten, gerechnete Instrumente.
+
 `szenen_vorher.dart`: 51 Geräusche für die gespielten Anfänge von Abendfrieden, Siegel und Zartbitter ab Kapitel 2, von
 `szene_scheibeklopf` bis `szene_schornsteinleer`. Schläfer, Kamele, die Flüsterrunde am Schlüsselloch und das Lied beim Wischen sind
 gerechnete Stimmen ohne Worte, die Zeile ist eigene.
@@ -590,3 +599,17 @@ sonst im Spiel reden (Kyutai Pocket TTS, Stimmen aus dem VCTK-Korpus, CC BY 4.0)
 
 `musik/vogelfrei.dart`: die Klänge für „Vogelfrei“ (`vogel_…`), alle gerechnet: eine Brieftaube, ein Dackel, ein Telegraf, eine Schranke, eine
 Lokomotive, ein Fernrohr und jemand, der gerade noch entwischt.
+
+## Die langen Kapitel der acht Fälle
+
+Je Haus drei Stücke mehr, nur auf PC und Web (`stuecke/lange_burg.dart`, `lange_villa.dart`, `lange_bahn.dart`, `lange_insel.dart`,
+`lange_buehne.dart`, `lange_garten.dart`, `lange_wueste.dart`): `neunzehn_loeffel`, `zwoelftes_brot`, `zuckerguss` (Schlosskeller),
+`zwanzig_decken`, `spiegelverkehrt`, `sieben_spuren` (Gewölbe), `vier_minuten_ei`, `gassenhauer`, `silas_rudert` (Ravensmoor),
+`bis_an_die_fenster`, `veilchen`, `er_rollt` (Nachtexpress), `vierzig_schwaene`, `frisch_gewaschen`, `pelikan` (Blue Palm),
+`klebeband_viereck`, `leere_buegel`, `suppe_um_eins` (Sendeschluss), `keine_glocke`, `himmelblau`, `lehmofen` (Abendfrieden), `vanille`,
+`einmal_je_minute`, `zwei_doerfer` (Das Siegel). Alle sind für dieses Spiel geschrieben und gerechnet, bis auf ein Thema: `vierzig_schwaene`
+spielt das Schwanenthema aus „Schwanensee“ von Pjotr Iljitsch Tschaikowsky (gestorben 1893, Uraufführung 1877), gemeinfrei, in eigenem Satz.
+`vier_minuten_ei` dauert genau zwei Minuten, damit das Ei nach dem zweiten Mal fertig ist, und in `einmal_je_minute` schlägt das Tamtam genau
+alle sechzig Sekunden: Wer dort das Tempo ändert, macht beides kaputt.
+
+`stuecke/foyer.dart`: `foyer` („Bitte Platz nehmen“, B-Dur) läuft auf der Großen Bühne, solange die Leute ihre Handys suchen. Eigenes Stück.

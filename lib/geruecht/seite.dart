@@ -16,6 +16,7 @@ import '../augenzeuge/tischrunde.dart' show Schritte, tischsterne;
 import '../ermittlung/gemeinsam/reihum.dart';
 import '../ermittlung/gemeinsam/runde.dart';
 import '../ermittlung/gemeinsam/teile.dart';
+import '../grosse_buehne/handblick.dart';
 import '../kabinett/siegerehrung.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
@@ -25,6 +26,7 @@ import '../puppenhaus/tage.dart' show Nachtkalender;
 import '../stammrunde/melden.dart';
 import '../stammrunde/stand.dart' show Glanz;
 import '../stil/stil.dart';
+import 'gross.dart';
 import 'kritzelei.dart';
 import 'teile.dart';
 import 'tisch.dart';
@@ -225,6 +227,17 @@ class GeruechtrundeTischState extends State<GeruechtrundeTisch> with Inhaltholer
   }
 
   String _namen(Iterable<int> plaetze) => [for (final i in plaetze) tisch.leute[i].name].join(', ');
+  // Für die große Bühne (`gross.dart`).
+  Geruechtvorrat get vorrat => _v!;
+  Titelblatt? get titelblatt => _titelblatt;
+  Widget kopf(int i, double groesse) => Kopf(_platz(tisch.leute[i]), stiftVon(tisch.leute[i].id), groesse: groesse, name: false);
+
+  /// Alles steht auf der Bühne. Hier bleibt das eigene Gesicht und, was dazukam.
+  Widget _blick({int? dazu}) => switch (tisch.platz(meineId)) {
+    final i? => Handblick(ich: _platz(tisch.leute[i]), farbe: stiftVon(meineId), dazu: dazu, punkte: neben == null && tisch.leute.length > 2 ? tisch.leute[i].punkte : null),
+    null => const SizedBox.shrink(),
+  };
+
   Platz _platz(Schwaetzer m) => (look: lookVon(m.id), name: m.name);
 
   // --- Seiten ----------------------------------------------------------------------
@@ -235,6 +248,7 @@ class GeruechtrundeTischState extends State<GeruechtrundeTisch> with Inhaltholer
   @override
   Widget build(BuildContext context) {
     if (_v == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
+    if (runde.buehne) return MZurueck(onZurueck: raus, child: Geruechtsaal(this));
     return MZurueck(onZurueck: raus, child: mitZuruf(context, tisch.leute.isEmpty || _stelltAuf ? _aufstellung(context) : _inhalt(context)));
   }
 
@@ -486,9 +500,9 @@ class GeruechtrundeTischState extends State<GeruechtrundeTisch> with Inhaltholer
       titel: e == null ? l.geruecht_anfang : (e.bild != null ? l.geruecht_malte(name) : l.geruecht_sah(name)),
       text: !ichLese ? l.geruecht_liest(t.leute[t.vorleser].name) : (t.offen == 0 || !_eng(context) ? l.geruecht_lies : null),
       knoepfe: [if (ichLese) MKnopf(key: const ValueKey('geruecht-weiter'), text: l.abend_weiter, icon: Icons.arrow_forward_rounded, gross: true, onPressed: () => zieh('weiter'))],
-      child: Column(
+      child: schautHoch && !ichLese ? _blick() : Column(
         children: [
-          if (t.offen > 0) ...[_Kette(tisch: t, zettel: z, bis: t.offen), const SizedBox(height: 14)],
+          if (t.offen > 0) ...[Zettelkette(tisch: t, zettel: z, bis: t.offen), const SizedBox(height: 14)],
           if (e == null) ...[
             const SizedBox(height: 20),
             Satzzettel(z.anfang, _v!, gross: true),
@@ -583,7 +597,7 @@ class GeruechtrundeTischState extends State<GeruechtrundeTisch> with Inhaltholer
             onPressed: () => zieh('fertig'),
           ),
       ],
-      child: Column(
+      child: schautHoch ? _blick(dazu: t.leute.length > 2 ? t.leute.elementAtOrNull(t.platz(meineId) ?? -1)?.dazu ?? 0 : null) : Column(
         children: [
           if (b != null) Titelbild(b, breite: math.min(breit ? 520 : 380, math.min(MediaQuery.sizeOf(context).width - 36, hoch * 0.8 * (breit ? 0.95 : 0.8))), dreh: -0.01),
           const SizedBox(height: MMass.s24),
@@ -600,11 +614,16 @@ class GeruechtrundeTischState extends State<GeruechtrundeTisch> with Inhaltholer
     );
   }
 
+  /// Wer am Ende noch einen Satz bekommt.
+  ({Schwaetzer? hand, Schwaetzer? auge, Schwaetzer? titel}) get ehren {
+    Schwaetzer? spitze(int Function(Schwaetzer) wert) => tisch.rangfolge.where((m) => wert(m) > 0).fold<Schwaetzer?>(null, (a, m) => a == null || wert(m) > wert(a) ? m : a);
+    return (hand: spitze((m) => m.gezeichnet), auge: spitze((m) => m.geraten), titel: spitze((m) => m.stimmen));
+  }
+
   Widget _ende(BuildContext context) {
     final l = L.of(context), t = tisch, rang = t.rangfolge, f = MFarben.von(context), breit = MRahmen.doppelseite(context), s = MSchrift.von(context), zusammen = t.einGeraet || t.leute.length == 2;
     final text = s.text.copyWith(fontSize: breit ? 21 : 17.5, height: 1.25), sterne = tischsterne(t.heil, math.max(1, t.haette));
-    Schwaetzer? spitze(int Function(Schwaetzer) wert) => rang.where((m) => wert(m) > 0).fold<Schwaetzer?>(null, (a, m) => a == null || wert(m) > wert(a) ? m : a);
-    final hand = spitze((m) => m.gezeichnet), auge = spitze((m) => m.geraten), titel = spitze((m) => m.stimmen);
+    final (:hand, :auge, :titel) = ehren;
     return _seite(
       context,
       key: const ValueKey('geruecht-ende'),
@@ -706,15 +725,16 @@ class Geruechtwahl extends StatelessWidget {
 }
 
 /// Durch wessen Hände der Zettel schon ging, mit allem, was dabei entstand, ganz klein.
-class _Kette extends StatelessWidget {
-  const _Kette({required this.tisch, required this.zettel, required this.bis});
+class Zettelkette extends StatelessWidget {
+  const Zettelkette({super.key, required this.tisch, required this.zettel, required this.bis, this.groesse});
+  final double? groesse;
   final Geruechttisch tisch;
   final Zettelweg zettel;
   final int bis;
 
   @override
   Widget build(BuildContext context) {
-    final st = zettel.stationen, f = MFarben.von(context), g = MRahmen.doppelseite(context) ? 58.0 : 40.0;
+    final st = zettel.stationen, f = MFarben.von(context), g = groesse ?? (MRahmen.doppelseite(context) ? 58.0 : 40.0);
     return ExcludeSemantics(
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,

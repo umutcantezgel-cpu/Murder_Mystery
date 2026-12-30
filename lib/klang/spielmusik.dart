@@ -59,6 +59,7 @@ const Map<String, Klangbild> spielKlang = {
   '/hotel/runde': _hotel,
   '/kabinett/runde': _wette,
   '/bunterabend': Klangbild(musik: 'spiel_bunt', pegel: 0.7, atmosphaere: null),
+  '/buehne': Klangbild(musik: 'spiel_bunt', pegel: 0.55, atmosphaere: null),
   '/generalprobe': Klangbild(musik: 'spiel_bunt', pegel: 0.6, atmosphaere: null),
   bunteAnsage: Klangbild(musik: 'spiel_bunt_ansage', pegel: 0.7, atmosphaere: null),
   bunteKulisse: Klangbild(musik: 'spiel_bunt_hinten', pegel: 0.6, atmosphaere: null),
@@ -163,7 +164,7 @@ class SpielMusik extends StatefulWidget {
 
 class _SpielMusikState extends State<SpielMusik> {
   static bool _zuGast(String ort) => switch (Ermittlungsrunde.laufend.value) {
-    final r? => !r.gastgeber && (ort.endsWith('/runde') || ort == '/gemeinsam' || ort.contains('bunterabend') || ort.startsWith('rueckwaerts:') || ort == unruhAmSchrank),
+    final r? => !r.fuehrtKlang && (ort.endsWith('/runde') || ort == '/gemeinsam' || ort.contains('bunterabend') || ort.startsWith('rueckwaerts:') || ort == unruhAmSchrank),
     null => false,
   };
 

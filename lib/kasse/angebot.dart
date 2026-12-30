@@ -170,6 +170,7 @@ abstract final class Kassenbuch {
     Angebot('maulwurf', von: 5, bis: Wunsch.viele, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.lachen, Lust.erzaehlen, Lust.knobeln, Lust.schleichen}, womit: Womit.jeder, weg: Routes.maulwurfTreffen, wert: 3),
     Angebot('augenzeuge', von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.jeder, weg: Routes.zeugenrundeTreffen),
     Angebot('bunterabend', von: 2, bis: 8, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.jeder, weg: Routes.bunterabendTreffen, wert: 4),
+    Angebot('grosse_buehne', von: 2, bis: Wunsch.viele, zeiten: [Zeit.abend, Zeit.stunde, Zeit.kurz], lust: {Lust.lachen, Lust.knobeln, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.grosseBuehne, wert: 3),
   ];
 
   /// Der große Krimiabend mit verteilten Rollen, je Akte und Spielweise eine Karte. Bis zu [hoechstens] Rollen hat die

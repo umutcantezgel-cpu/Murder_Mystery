@@ -78,6 +78,7 @@ import 'kasse.dart';
 import 'dirigieren.dart';
 import 'doppellupe.dart';
 import 'doppelsinn.dart';
+import 'tanz.dart';
 import 'entlasten.dart';
 import 'fleckenprobe.dart';
 import 'gegenton.dart';
@@ -132,7 +133,9 @@ import 'wunderkerzen.dart';
 import 'zustellen.dart';
 import 'zahlenschloss.dart';
 import 'zeitraffer.dart';
+import 'zuruf.dart';
 import 'zwerge.dart';
+import 'statuen.dart';
 import 'stofflupe.dart';
 import 'stoppuhr.dart';
 import 'stricken.dart';
@@ -258,6 +261,9 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.blitz => Blitzkamera(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dunkelgang => Dunkelgang(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.protokoll => Protokolltippen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.statuen => Statuen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.zuruf => ZurufSzene(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.tanz => Tanz(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.doppellupe => Doppellupe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.fragestreifen => Fragestreifen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.steckdosen => Steckdosen(szene: szene, onFertig: onFertig, onZurueck: zurueck),

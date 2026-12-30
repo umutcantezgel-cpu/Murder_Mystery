@@ -106,4 +106,19 @@ const bleibendes = <String, List<Bleibt>>{
     Bleibt('kuchenstueck', 'griff:kuchen9.stueck', wo: (26, 14.8), z: 0.62, zahl: 7, gross: 7, reihe: 0.36, richtung: 0),
     Bleibt('loeffel', 'griff:kuchen9.platz', wo: (24.45, 14.8), z: 0.62, gross: 7, liegt: true),
   ],
+  'maskenball_01': [
+    Bleibt('weissmaske', 'griff:werktisch.bauen', gross: 12, dx: 0.1),
+    Bleibt('teller', 'griff:zuckertisch.verteilen', wo: (15.5, 15.5), z: 0.62, zahl: 3, gross: 7, liegt: true, reihe: 0.5, richtung: 0),
+    Bleibt('wasserschuessel', 'griff:stufen.stiefel', gross: 10, liegt: true),
+  ],
+  'maskenball_02': [
+    Bleibt('blatt', 'griff:pult.reiben', gross: 8, liegt: true),
+    Bleibt('sonnenmaske', 'griff:gang.haken', gross: 13, dx: 0.2),
+    Bleibt('sprachrohr', 'griff:laterne.rufen', wo: (20.4, 28.3), z: 0, gross: 15, liegt: true, dreh: 0.4),
+  ],
+  'maskenball_03': [
+    Bleibt('spiegel', 'griff:casanova.locken', wo: (24.6, 14.6), z: 0, gross: 15),
+    Bleibt('halbblatt', 'griff:vergleich.legen', wo: (12.8, 14.7), z: 0.62, gross: 7, liegt: true),
+    Bleibt('eselsmaske', 'griff:truhe.boden', wo: (10.4, 24.4), z: 0, gross: 12, liegt: true, zahl: 3, reihe: 0.6, richtung: 0),
+  ],
 };

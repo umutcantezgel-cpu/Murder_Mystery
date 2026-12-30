@@ -173,7 +173,7 @@ class _DrahtschattenState extends HandgriffZustand<Drahtschatten> {
     _gedreht += g.abs() + n.abs();
     if (_gedreht > 0.7) {
       _gedreht = 0;
-      Klang.instanz.spiele('hand_eisen', laut: 0.12, tonhoehe: 1.5 + _glut * 0.5, spuerbar: false);
+      Klang.instanz.spiele('hand_draht', laut: 0.3, tonhoehe: 1 + _glut * 0.5, spuerbar: false);
     }
     _hoere(_spiel.drehe(g, n));
   }
@@ -210,7 +210,7 @@ class _DrahtschattenState extends HandgriffZustand<Drahtschatten> {
     switch (was) {
       case Drahtding.genommen:
         Haptics.selection();
-        klinge('hand_eisen', 0.4, 1.3);
+        klinge('hand_draht', 0.8);
         melde(null);
       case Drahtding.erkannt:
         Haptics.medium();

@@ -777,6 +777,73 @@ const augenSzene = <String, Object?>{
   ],
 };
 
+const tanzSzene = <String, Object?>{
+  'handgriff': 'tanz',
+  'id': 'tanz',
+  'titel': 'Eins, zwei, drei',
+  'auftrag': 'Tritt auf den goldenen Schuh, wenn der Ring ihn erreicht.',
+  'wer': 'tazio',
+  'schuhe': 'stiefel',
+  'anfang': 'Ich tanze vor.',
+  'figuren': [
+    {'id': 'schritt', 'titel': 'Der Schritt', 'bahn': 'gerade', 'schritte': ['r', 'l', '-', 'r', 'l', '-'], 'text': 'Zwei Schritte, eine Pause.', 'gut': 'Schön.', 'nochmal': 'Noch einmal.'},
+    {'id': 'kreis', 'titel': 'Der Hüpfer', 'bahn': 'kreis', 'schritte': ['l', 'r', 'l', 'h', '-', 'v'], 'text': 'Und hier hüpft man.', 'gut': 'Da!', 'nochmal': 'Fast.'},
+  ],
+};
+
+const statuenSzene = <String, Object?>{
+  'handgriff': 'statuen',
+  'id': 'statuen',
+  'titel': 'Acht Statuen',
+  'auftrag': 'Vier von ihnen können nicht stillstehen. Wer ist wer?',
+  'wer': 'eusebio',
+  'anfang': 'Ich ziehe sie auf, und dann bin ich auch eine.',
+  'statuen': [
+    {'id': 'bettina', 'name': 'Bettina', 'irrtum': 'Ich bin es nur.'},
+    {'id': 'nico', 'name': 'Nico', 'art': 'knistert', 'merkmal': 'knistert beim Atmen', 'gut': 'Das ist nur die Luft!', 'irrtum': 'Ich? Ich stehe doch!'},
+    {'id': 'oreste', 'name': 'Oreste', 'irrtum': 'Ich ruhe.'},
+    {'id': 'tazio', 'name': 'Tazio', 'art': 'wippt', 'merkmal': 'hört nie auf zu zählen', 'gut': 'Der Fuß war es, nicht ich.', 'irrtum': 'Unerhört!'},
+    {'id': 'ginevra', 'name': 'Ginevra', 'art': 'kichert', 'merkmal': 'denkt immer an etwas Lustiges', 'gut': 'Entschuldigung!', 'irrtum': 'Falsch! Aber schön.'},
+    {'id': 'eusebio', 'name': 'Eusebio', 'irrtum': 'Ich melde mich.'},
+    {'id': 'fiammetta', 'name': 'Fiammetta', 'art': 'niest', 'merkmal': 'hat Gips in der Nase', 'gut': 'Hatschi! Ja, ich!', 'irrtum': 'Nein!'},
+    {'id': 'aurora', 'name': 'Aurora', 'irrtum': 'Ich übe Schweigen, mein Schatz.'},
+  ],
+  'ende': 'Vier von acht.',
+};
+
+const zurufSzene = <String, Object?>{
+  'handgriff': 'zuruf',
+  'id': 'zuruf',
+  'titel': 'Über das Wasser',
+  'auftrag': 'Ruf hinüber, was ankommt.',
+  'drueben': 'grimani',
+  'anfang': 'Hinter dem Wasser stehen drei mit einer Laterne.',
+  'verweht': 'Was? Der Wind redet dazwischen!',
+  'rufe': [
+    {
+      'id': 'was',
+      'frage': 'Was ist geschehen?',
+      'antwort': 'Der Graf? Tot?!',
+      'worte': [
+        {'id': 'lebt', 'text': 'ER LEBT NICHT MEHR', 'echo': 'Er liebt Nichte mehr?'},
+        {'id': 'graf', 'text': 'GRAF TOT', 'richtig': true},
+        {'id': 'verschieden', 'text': 'VERSCHIEDEN', 'echo': 'Verschieden? Wovon?'},
+      ],
+    },
+    {
+      'id': 'wo',
+      'frage': 'Wo liegt er?',
+      'antwort': 'Bei den Büchern!',
+      'worte': [
+        {'id': 'saal', 'text': 'BUCHSAAL', 'richtig': true},
+        {'id': 'bibliothek', 'text': 'BIBLIOTHEK', 'echo': 'Bei der Apotheke?'},
+        {'id': 'lesezimmer', 'text': 'LESEZIMMER', 'echo': 'Nebelzimmer?'},
+      ],
+    },
+  ],
+  'ende': 'Drüben setzt sich einer auf seinen Hut.',
+};
+
 const doppellupeSzene = <String, Object?>{
   'handgriff': 'doppellupe',
   'id': 'doppellupe',
