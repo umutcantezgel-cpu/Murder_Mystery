@@ -139,7 +139,8 @@ class GeneralprobeSeiteState extends State<GeneralprobeSeite> with Inhaltholer<G
     _gleich = Timer(Duration(milliseconds: p.plan.nummern[_nr] == Nummernart.butler ? 0 : 1100), () {
       if (!mounted) return;
       final n = Probe.maeuseFuer(p.beifall[p.plan.nummern[_nr]]!);
-      if (n > 0) Klang.instanz.spiele('bunt_applaus', varianten: 3, laut: 0.25 + 0.06 * n);
+      // So viele Pfoten, wie Mäuse wach sind. Ist es keine, hustet wenigstens jemand.
+      n > 0 ? Klang.instanz.einmal('probe_pfoten$n', laut: 0.3 + 0.045 * n) : Klang.instanz.spiele('probe_husten', varianten: 2, laut: 0.5);
       setState(() => _wo = _Wo.ergebnis);
     });
   }
@@ -153,7 +154,14 @@ class GeneralprobeSeiteState extends State<GeneralprobeSeite> with Inhaltholer<G
   void _weiter() {
     if (!probe!.fertig) return _sagAn();
     final l = L.of(context), guete = Probe.guete(probe!.maeuse, probe!.plaetze);
-    Klang.instanz.spiele('bunt_applaus', varianten: 3, laut: 0.4 + 0.14 * guete);
+    switch (guete) {
+      case _ when probe!.maeuse == 0:
+        Klang.instanz.spiele('probe_husten', varianten: 2, laut: 0.55);
+      case 4:
+        Klang.instanz.spiele('probe_jubel', laut: 0.95);
+      default:
+        Klang.instanz.einmal('probe_pfoten_saal${guete < 2 ? 1 : 2}', laut: 0.5 + 0.12 * guete);
+    }
     _philomena.sag([_schlusswort(l, guete)], warte: const Duration(milliseconds: 1900));
     setState(() => _wo = _Wo.schluss);
   }

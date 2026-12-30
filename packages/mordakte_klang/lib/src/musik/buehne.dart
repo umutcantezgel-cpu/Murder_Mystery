@@ -16,6 +16,10 @@ final Map<String, (Bus Function(int v), double)> _buehne = {
   'bunt_torte': (_buntTorte, -23),
   'bunt_vorhang_zu': (_buntVorhangZu, -23),
   'bunt_vorhang_auf': (_buntVorhangAuf, -23),
+  'probe_pfoten': (_probePfoten, -23),
+  'probe_pfoten_saal': (_probePfotenSaal, -21),
+  'probe_jubel': (_probeJubel, -19),
+  'probe_husten': (_probeHusten, -25),
 };
 
 /// Graben und Saal: Was in [b] liegt, klingt zu [hall] Teilen im Raum nach.
@@ -232,3 +236,91 @@ Bus _buntVorhangZu(int v) => _tischvorhang(KlangZufall(9890 + v), zu: true);
 
 /// Und wieder auf. Etwas fehlt.
 Bus _buntVorhangAuf(int v) => _tischvorhang(KlangZufall(9895 + v), zu: false);
+
+// Die Generalprobe: Im Parkett sitzen keine Leute, sondern Mäuse.
+
+/// Eine Maus klatscht. Kleine Pfoten sind schnell, weich und trocken, und jede Maus hat ihr eigenes Tempo.
+void _mausKlatscht(Bus b, KlangZufall z, {required double ab, required double bis, required double g, required double lage}) {
+  final p = Float64List(_n(bis - ab + 0.1)), f = 1500 + 1500 * z.naechste(), tempo = 7.2 + 3.6 * z.naechste();
+  var t = 0.0, k = 0;
+  while (t < bis - ab) {
+    final u = t / (bis - ab), a = (0.55 + 0.45 * z.naechste()) * weich(u / 0.05 + 0.3) * (1 - 0.55 * u);
+    // Ballen auf Ballen: vorn ein weiches „Pf“, darüber ein winziger Klaps.
+    _stoss(p, z, t, 0.55 * a, 0.0042, [Filter.band(f * 0.62, q: 0.9)], an: 0.0012);
+    _stoss(p, z, t + 0.0008, 0.5 * a, 0.0021, [Filter.band(f * 1.9, q: 1.1)], an: 0.0005);
+    // Zum Ende hin werden die Pfoten müde.
+    t += (1 / tempo) * (0.9 + 0.2 * z.naechste()) * (1 + 0.7 * u * u);
+    k++;
+    // Dazwischen muss sich eine Maus auch einmal an der Nase kratzen.
+    if (k % 9 == 8 && z.naechste() < 0.3) t += 0.18;
+  }
+  b.mische(Probe.mono(p), _n(ab), g: g, lage: lage);
+}
+
+/// Ein Fiepen, hoch und kurz: „Da capo“, auf Mäusisch.
+void _mausFiept(Bus b, KlangZufall z, double t, double g, double lage, {double f0 = 3300, double hoch = 0.35, double d = 0.13}) {
+  final p = Float64List(_n(d)), s = Schwinger(), o = Schwinger(), hauch = Filter.band(f0 * 1.3, q: 1.5);
+  for (var i = 0; i < p.length; i++) {
+    final u = i / p.length, f = f0 * (1 + hoch * math.sin(math.pi * math.min(1, u * 1.3)));
+    p[i] = weich(u / 0.12) * weich((1 - u) / 0.4) * (0.8 * s.sinus(f) + 0.16 * o.sinus(2 * f) + 0.12 * hauch.schritt(z.rauschen()));
+  }
+  b.mische(Probe.mono(p), _n(t), g: g, lage: lage);
+}
+
+/// So viele Mäuse, wie die Nummer wach gehalten hat: Fassung 0 ist eine einzige, Fassung 9 sind zehn. Man kann sie fast zählen.
+Bus _probePfoten(int v) {
+  final z = KlangZufall(9900 + v), leute = v + 1, lang = 1.35 + 0.09 * leute, b = Bus(_n(lang + 0.35), ring: false);
+  for (var k = 0; k < leute; k++) {
+    final ab = k == 0 ? 0.0 : 0.05 + 0.5 * z.naechste();
+    _mausKlatscht(b, z, ab: ab, bis: lang * (0.72 + 0.28 * z.naechste()), g: 0.8 / math.pow(leute, 0.35), lage: leute == 1 ? 0 : -0.8 + 1.6 * k / (leute - 1));
+  }
+  return _imVariete(b, hall: 0.13, nach: 0.3);
+}
+
+/// Zum Schluss klatschen alle, die noch da sind: einmal das halbe Parkett, einmal das ganze.
+Bus _probePfotenSaal(int v) {
+  final z = KlangZufall(9920 + v), leute = v == 0 ? 18 : 42, lang = v == 0 ? 2.3 : 2.9, b = Bus(_n(lang + 0.4), ring: false);
+  for (var k = 0; k < leute; k++) {
+    _mausKlatscht(b, z, ab: 0.7 * math.pow(z.naechste(), 1.5).toDouble(), bis: lang * (0.66 + 0.34 * z.naechste()), g: 0.3 * (0.5 + 0.5 * z.naechste()), lage: 0.95 * z.rauschen());
+  }
+  return _imVariete(b, hall: 0.2, nach: 0.5);
+}
+
+/// Alle sechzig stehen auf den Sitzen. Sie fiepen, und ein Klappsitz gibt nach.
+Bus _probeJubel(int v) {
+  final z = KlangZufall(9930 + v), b = Bus(_n(3.9), ring: false);
+  for (var k = 0; k < 58; k++) {
+    _mausKlatscht(b, z, ab: 0.55 * z.naechste(), bis: 3.5 * (0.7 + 0.3 * z.naechste()), g: 0.27 * (0.5 + 0.5 * z.naechste()), lage: 0.95 * z.rauschen());
+  }
+  for (var k = 0; k < 15; k++) {
+    final t = 0.25 + 2.7 * z.naechste();
+    _mausFiept(b, z, t, 0.05 + 0.05 * z.naechste(), 0.85 * z.rauschen(), f0: 2600 + 1500 * z.naechste(), hoch: 0.2 + 0.35 * z.naechste(), d: 0.09 + 0.1 * z.naechste());
+  }
+  final sitz = Float64List(_n(0.5));
+  _stoss(sitz, z, 0, 0.7, 0.012, [Filter.band(420, q: 1.2)]);
+  _koerper(sitz, z, 0.002, 0.3, const [(230, 1, 0.12), (610, 0.6, 0.07), (1240, 0.3, 0.04)]);
+  _stoss(sitz, z, 0.17, 0.3, 0.01, [Filter.band(480, q: 1.2)]);
+  b.mische(Probe.mono(sitz), _n(1.62), g: 0.4, lage: 0.45);
+  return _imVariete(b, hall: 0.22, nach: 0.6);
+}
+
+/// Niemand klatscht. Dann hustet eine Maus, und das ist ihr sofort peinlich.
+Bus _probeHusten(int v) {
+  final z = KlangZufall(9940 + v), b = Bus(_n(1.7), ring: false), lage = v == 0 ? 0.4 : -0.5;
+  void hust(double t, double a, double d) {
+    final p = Float64List(_n(d + 0.05)), s = Schwinger(), rachen = Filter.band(1500 + 200 * z.naechste(), q: 2.2), nase = Filter.band(3500, q: 2.6), kehle = Filter.band(2300, q: 3);
+    for (var i = 0; i < p.length; i++) {
+      final u = i / _n(d), r = z.rauschen(), huelle = u < 1 ? math.min(1, i / (0.0022 * musikRate)) * math.exp(-3.4 * u) : math.exp(-3.4) * weich(1 - (u - 1) * d / 0.05);
+      p[i] = huelle * (0.9 * rachen.schritt(r) + 0.45 * nase.schritt(r) + 0.55 * kehle.schritt(s.saege(760 * (1 - 0.35 * math.min(1, u)))));
+    }
+    b.mische(Probe.mono(p), _n(t), g: a, lage: lage);
+  }
+
+  hust(0.03, 0.75, 0.07);
+  hust(v == 0 ? 0.19 : 0.17, 0.95, 0.1);
+  if (v == 1) hust(0.34, 0.5, 0.06);
+  // Und ganz klein: „Verzeihung.“
+  _mausFiept(b, z, 0.86, 0.2, lage, f0: 3500, hoch: -0.18, d: 0.1);
+  _mausFiept(b, z, 1.0, 0.16, lage, f0: 3000, hoch: -0.22, d: 0.13);
+  return _imVariete(b, hall: 0.2, nach: 0.6);
+}

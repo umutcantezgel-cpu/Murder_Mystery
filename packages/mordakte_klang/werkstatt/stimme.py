@@ -667,8 +667,10 @@ def buntzeilen(repo):
     hinten = [z for f in folgen for z in [*(('philomena', t) for t in f['vorspiel']), *((x['wer'], x['sagt']) for x in f['leute']), *((x['wer'], x['text']) for x in f['loesung'])]]
     # Kassandra sitzt auch an der Abendkasse (lib/kasse). Ihre Sprüche dort stehen bei den Texten der Oberfläche.
     kasse = [('kassandra', {KURZ: t}) for k, t in json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text()).items() if k.startswith('kasse_spruch_')]
+    # „Die Generalprobe“ sagt sie auch an, vor den Mäusen (lib/generalprobe).
+    probe = [('philomena', {KURZ: t}) for k, t in json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text()).items() if k in ('probe_gruss', 'probe_wieder', 'probe_schon') or k.startswith('probe_ende_')]
     # Dieselbe Person sagt denselben Satz nur einmal.
-    return list({(wer, t[KURZ]): (wer, t[KURZ], ENSEMBLE[wer]) for wer, t in [*(('philomena', t) for t in alle if '{wer}' not in t[KURZ]), *hinten, *kasse]}.values())
+    return list({(wer, t[KURZ]): (wer, t[KURZ], ENSEMBLE[wer]) for wer, t in [*(('philomena', t) for t in alle if '{wer}' not in t[KURZ]), *hinten, *kasse, *probe]}.values())
 
 
 def bunterabend(repo, arbeit):
@@ -1111,6 +1113,14 @@ def stadtzeilen(repo):
         brett += [('timo', t) for t in schach['lehre'].values()]
         h = schach['heft']
         brett += [(h['wer'], t) for k in ('start', 'richtig', 'falsch') for t in h[k]] + [(h['wer'], h[k]) for k in ('vierzehn', 'fertig')]
+    if boule := dazu('boule'):
+        # Emils zwölf Würfe liest er selbst vor, auch was auf der Rückseite steht.
+        for g in boule['gegner']:
+            for s in (s for v in g.values() if isinstance(v, list) for satz in v for s in ([satz] if isinstance(satz, str) else satz)):
+                if not s.startswith('>'):
+                    brett.append(('', s[2:]) if s.startswith('# ') else (g['id'], s))
+        brett += [('emil', k[x]) for k in boule['kunst'] for x in ('text', 'rueck')]
+        brett += [('', t) for t in (boule['kiste'], boule['platz'], boule['karten'], *boule['brief'].split('\n\n'), *(s['text'] for s in boule['sets']), *(knoepfe['boule_kugeln_neu'].replace('{name}', s['name']) for s in boule['sets']))]
     if k := dazu('kanal'):
         kanal = [*(k[x] for x in ('schild', 'wieder', 'leer', 'fertig')), *(f['text'] for g in k['sammlungen'] for f in g['funde']), *(t for x in k['schrott'] for t in x['texte'])]
         kanal += [*(x['text'] for w in ('laterne', 'verein') for x in k[w]), k['kassette']['text'], *k['kassette']['blatt'], k['kassette']['ende'], k['kleid']['text']]
