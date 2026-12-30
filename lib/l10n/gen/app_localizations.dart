@@ -36879,6 +36879,18 @@ abstract class L {
   /// **'Wer steht noch mit leeren Händen da?'**
   String get handgriff_verteilen_frage;
 
+  /// Alles ist verteilt, ein Ding gehört niemandem; man tippt es an und dreht es um
+  ///
+  /// In de, this message translates to:
+  /// **'Eins bleibt übrig. Dreh es um.'**
+  String get handgriff_verteilen_bleibt;
+
+  /// Die Rückseite des letzten Dings ist leer
+  ///
+  /// In de, this message translates to:
+  /// **'Auf der Rückseite steht nichts.'**
+  String get handgriff_verteilen_rest;
+
   /// Steht da, wenn man bei der letzten Frage jemanden antippt, der sein Ding schon hat
   ///
   /// In de, this message translates to:

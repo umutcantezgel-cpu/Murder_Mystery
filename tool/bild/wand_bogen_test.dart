@@ -2754,7 +2754,7 @@ void main() {
         await t.tapAt(plan.plaetze[1].center * u);
         await _ruhe(t, 12);
         await knips();
-        for (final (i, d) in spiel.dinge.indexed) {
+        for (final (i, d) in spiel.dinge.where((d) => !d.herrenlos).indexed) {
           final falsch = spiel.leute.firstWhere((p) => p.wer != d.wem);
           for (final ziel in [if (i == 0) falsch, spiel.wem(d)]) {
             final a = plan.dingplaetze[d.nr].center, b = plan.plaetze[ziel.nr].center + const Offset(0, 3), f = await t.startGesture(a * u);
@@ -2771,7 +2771,11 @@ void main() {
         }
         await _ruhe(t, 80);
         await knips();
-        if (spiel.leer case final q?) {
+        if (spiel.rest case final d?) {
+          await t.tapAt(plan.dingplaetze[d.nr].center * u);
+          await _ruhe(t, 7);
+          await knips();
+        } else if (spiel.leer case final q?) {
           await t.tapAt(plan.plaetze[q.nr].center * u);
           await _ruhe(t, 14);
           await knips();

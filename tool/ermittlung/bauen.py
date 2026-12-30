@@ -858,7 +858,7 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
-        if t.typ in ('anfang', 'frage', 'falsch', 'person', 'ding') and szene['handgriff'] == 'verteilen':
+        if t.typ in ('anfang', 'frage', 'falsch', 'rest', 'person', 'ding') and szene['handgriff'] == 'verteilen':
             # `+person leyla` mit `# ` (Name), darunter, was sie sagt, wenn sie ihres bekommt; `? ` davor: was sie von sich erzählt, `! `: wenn es das Falsche ist.
             # `+person niemand stuhl=ja` ist ein leerer Platz. `+ding bild=rucksack wem=tugba drin=zettel,klebeband` mit `# ` (Name), darunter, was man darin sieht;
             # haube=ja: unter einer silbernen Haube; farbe=2F7F86.
@@ -876,7 +876,7 @@ def handgriff(d, b, felder, kapitel):
                     p['look'] = aus
                 szene.setdefault('leute', []).append(p)
             elif t.typ == 'ding':
-                g = {'bild': t.werte['bild'], 'wem': t.werte['wem'], 'name': titel(t)}
+                g = {'bild': t.werte['bild'], 'wem': t.werte.get('wem', ''), 'name': titel(t)}
                 if zeilen:
                     g['text'] = zusammen(d, zeilen)
                 if 'drin' in t.werte:
@@ -1824,9 +1824,11 @@ def handgriff(d, b, felder, kapitel):
     if szene['handgriff'] == 'mitschrift' and (not szene.get('folge') or szene['folge'][0] <= 0 or not szene.get('blaetter') or not szene.get('ziele') or any(z['blatt'] >= len(szene['blaetter']) for z in szene['ziele'])):
         raise Fehler(f'Zeile {b.nr}: `mitschrift` braucht `$ folge: [9.4, -3.6, 5]` (zuerst Klang), mindestens ein `+blatt` und je gesuchter Stelle ein `+ziel`')
     if szene['handgriff'] == 'verteilen':
-        wer, wem = [p['wer'] for p in szene.get('leute', [])], [g['wem'] for g in szene.get('dinge', [])]
-        if not 2 <= len(wer) <= 8 or not 2 <= len(wem) <= 8 or len(set(wer)) != len(wer) or set(wem) - set(wer) or len(set(wer) - set(wem)) > 1:
-            raise Fehler(f'Zeile {b.nr}: `verteilen` braucht zwei bis acht `+person` und `+ding`; jedes gehört einer davon, und höchstens eine geht leer aus')
+        wer, alle_ = [p['wer'] for p in szene.get('leute', [])], [g['wem'] for g in szene.get('dinge', [])]
+        wem = [w for w in alle_ if w]
+        # Ein Ding ohne `wem` bleibt übrig, dann darf aber niemand leer ausgehen.
+        if not 2 <= len(wer) <= 8 or not 2 <= len(alle_) <= 8 or len(set(wer)) != len(wer) or set(wem) - set(wer) or len(set(wer) - set(wem)) + len(alle_) - len(wem) > 1:
+            raise Fehler(f'Zeile {b.nr}: `verteilen` braucht zwei bis acht `+person` und `+ding`; jedes gehört einer davon, höchstens eine geht leer aus oder höchstens ein Ding bleibt übrig')
     if szene['handgriff'] == 'schluesselbund':
         def geht(k, s):
             a, b_ = k.get('stiel', 'voll'), s.get('stiel', 'voll')

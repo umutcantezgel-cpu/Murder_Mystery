@@ -23101,6 +23101,12 @@ class LDe extends L {
       'Wer steht noch mit leeren Händen da?';
 
   @override
+  String get handgriff_verteilen_bleibt => 'Eins bleibt übrig. Dreh es um.';
+
+  @override
+  String get handgriff_verteilen_rest => 'Auf der Rückseite steht nichts.';
+
+  @override
   String get handgriff_verteilen_hat => 'Da ist schon etwas in der Hand.';
 
   @override

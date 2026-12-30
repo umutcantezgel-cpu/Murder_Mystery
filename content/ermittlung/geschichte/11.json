@@ -2017,11 +2017,9 @@
   },
   {
    "id": "r_stimmen11",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Wer war dabei?",
-   "text": [
-    "Zu jeder Lücke gehört ein Mensch, der sie füllen kann."
-   ],
+   "text": [],
    "hilfen": [
     "Zu einem Zettel passt niemand im ganzen Haus. Leg ihn zuletzt.",
     "Das Telegramm hieß: „Ruth Kowalski gefunden.“ Einer im Studio heißt auch so."
@@ -2032,26 +2030,150 @@
    "gibt": [
     "f_stimmen11"
    ],
-   "links": [
-    "Mr Crane auf dem sechsten Stuhl",
-    "Der fehlende Donnerstag mit Miss Wren",
-    "Greta Falk hat das Telegramm getippt",
-    "Die dritte Zeile auf Quasts letztem Blatt",
-    "Beleg vierhundertzwölf",
-    "Wer in der Woche davor im Schloss war",
-    "Aufgabe neunzig und der zweite Zettel",
-    "Vier Minuten in Florida"
-   ],
-   "rechts": [
-    "Milo. Er hat zweimal gezählt",
-    "Herr Nachtweih. Ihm hat selbst einer gefehlt",
-    "Frank. Es ging um seine Mutter",
-    "Marlies. Sie hat den Umschlag getragen",
-    "Jutta. Sie überspringt nie eine Zahl",
-    "Herr Schneider. Er hat die Tür aufgemacht",
-    "Rojda. Sie hat beide hingelegt",
-    "Hier fällt dir niemand ein"
-   ]
+   "szene": {
+    "titel": "Wer war dabei?",
+    "auftrag": "Gib jeden Zettel dem Menschen, der die Lücke füllen kann.",
+    "handgriff": "verteilen",
+    "ort": "nacht",
+    "tisch": "4A3A30",
+    "anfang": "Stell dir vor, sie stehen alle schon hier. Tipp die Zettel an, und hör dir an, was die Leute sagen.",
+    "dinge": [
+     {
+      "bild": "zettel",
+      "wem": "marlies",
+      "name": "Lücke vier",
+      "text": "Die dritte Zeile auf Quasts letztem Blatt.",
+      "drin": [
+       "halbblatt"
+      ],
+      "farbe": "9CC7E4"
+     },
+     {
+      "bild": "zettel",
+      "wem": "milo",
+      "name": "Lücke eins",
+      "text": "Mr Crane auf dem sechsten Stuhl.",
+      "drin": [
+       "namensliste"
+      ],
+      "farbe": "9CC7E4"
+     },
+     {
+      "bild": "zettel",
+      "wem": "",
+      "name": "Lücke acht",
+      "text": "Vier Minuten in Florida.",
+      "drin": [
+       "armbanduhr"
+      ],
+      "farbe": "9CC7E4"
+     },
+     {
+      "bild": "zettel",
+      "wem": "schneider",
+      "name": "Lücke sechs",
+      "text": "Wer in der Woche davor im Schloss war.",
+      "drin": [
+       "schluessel"
+      ],
+      "farbe": "9CC7E4"
+     },
+     {
+      "bild": "zettel",
+      "wem": "frank",
+      "name": "Lücke drei",
+      "text": "Greta Falk hat das Telegramm getippt.",
+      "drin": [
+       "telegramm"
+      ],
+      "farbe": "9CC7E4"
+     },
+     {
+      "bild": "zettel",
+      "wem": "rojda",
+      "name": "Lücke sieben",
+      "text": "Aufgabe neunzig und der zweite Zettel.",
+      "drin": [
+       "briefblock"
+      ],
+      "farbe": "9CC7E4"
+     },
+     {
+      "bild": "zettel",
+      "wem": "nachtweih",
+      "name": "Lücke zwei",
+      "text": "Der fehlende Donnerstag mit Miss Wren.",
+      "drin": [
+       "backkalender"
+      ],
+      "farbe": "9CC7E4"
+     },
+     {
+      "bild": "zettel",
+      "wem": "jutta",
+      "name": "Lücke fünf",
+      "text": "Beleg vierhundertzwölf.",
+      "drin": [
+       "quittung"
+      ],
+      "farbe": "9CC7E4"
+     }
+    ],
+    "leute": [
+     {
+      "wer": "milo",
+      "name": "Milo",
+      "dank": "Sechs. Hab ich doch gesagt.",
+      "vor": "Ich zähl Stühle immer zweimal. Beim ersten Mal lügen sie.",
+      "nein": "Das ist nichts zum Zählen."
+     },
+     {
+      "wer": "nachtweih",
+      "name": "Herr Nachtweih",
+      "dank": "Mein Donnerstag! Ich habe überall gesucht!",
+      "vor": "Mir hat einmal ein ganzer Tag gefehlt. Ich hatte ihn nicht einmal ausgeliehen.",
+      "nein": "Im Dienst nehme ich nichts an. Und bei mir war das auch nicht."
+     },
+     {
+      "wer": "frank",
+      "name": "Frank",
+      "dank": "Ja. Das gehört zu meiner Mutter. Also zu mir.",
+      "vor": "Meine Mutter hat Klavier gespielt. Den Rest hab ich aus einem Koffer.",
+      "nein": "Nee. Glaub ich. Nee."
+     },
+     {
+      "wer": "marlies",
+      "name": "Marlies",
+      "dank": "Die dritte Zeile. Die kann ich auswendig.",
+      "vor": "Ich habe einmal einen Umschlag getragen. Er war ganz leicht. Das hat getäuscht.",
+      "nein": "Das ist nicht durch meine Hände gegangen. Das wüsste ich."
+     },
+     {
+      "wer": "jutta",
+      "name": "Jutta",
+      "dank": "Na also. Jetzt stimmt die Reihe wieder.",
+      "vor": "Nach vierhundertelf kommt vierhundertzwölf. Da kann kommen, wer will.",
+      "nein": "Das hat keine Nummer. Damit kann ich nichts anfangen."
+     },
+     {
+      "wer": "schneider",
+      "name": "Herr Schneider",
+      "dank": "Darüber spreche ich gern. Und zwar bis zum Schluss.",
+      "vor": "Wenn es klingelt, mache ich auf. Und ich merke mir, wer davorsteht.",
+      "nein": "Darüber könnte ich viel sagen. Aber es wäre alles falsch."
+     },
+     {
+      "wer": "rojda",
+      "name": "Rojda",
+      "dank": "Der zweite Zettel. Ja, ja. Ich sag’s ja schon.",
+      "vor": "Es waren zwei Zettel. Ich hab beide hingelegt. Gesagt hab ich nur was von einem.",
+      "nein": "Nicht von mir. Meine Zettel haben Kaffeeflecken."
+     }
+    ],
+    "frage": "Für den letzten fällt dir niemand ein. Dreh ihn um. Vielleicht steht hinten etwas.",
+    "rest": "Nichts. Kein Name, kein Punkt, kein einziges Wort."
+   },
+   "funde": {}
   },
   {
    "id": "r_anrufer11",

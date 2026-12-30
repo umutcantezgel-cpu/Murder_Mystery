@@ -1373,7 +1373,7 @@ ihn zeigen. Regeln: `verteilen_spiel.dart`, Bild: `bild/verteilen.dart`.
 | `anfang`, `falsch` | was zuerst dasteht, und was bei der falschen Person dasteht, wenn sie selbst nichts sagt |
 | `frage` | wenn alles verteilt ist und jemand leer ausgeht. Was diese Person dann sagt, steht in ihrem `dank` |
 
-Höchstens eine Person darf leer ausgehen. Eine kann auch mehrere Dinge bekommen.
+Höchstens eine Person darf leer ausgehen. Eine kann auch mehrere Dinge bekommen. Ein Ding ohne `wem` gehört niemandem: Es bleibt bis zuletzt liegen, dann dreht man es um, und es steht da, was in `rest` steht. Beides zugleich geht nicht.
 
 ## `mitschrift`: was ist da drüben los?
 

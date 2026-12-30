@@ -23032,6 +23032,12 @@ class LEn extends L {
       'Who is still standing there empty-handed?';
 
   @override
+  String get handgriff_verteilen_bleibt => 'One’s left over. Turn it round.';
+
+  @override
+  String get handgriff_verteilen_rest => 'There’s nothing on the back.';
+
+  @override
   String get handgriff_verteilen_hat => 'Those hands are already full.';
 
   @override
