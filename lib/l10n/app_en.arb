@@ -8670,5 +8670,12 @@
   "bunt_butler_bereit": "The same for everyone.\nTap when you are ready.",
   "bunt_butler_loesung": "End of shift",
   "bunt_butler_loesung_text": "Three points for the best, then two and one. Eight white gloves earn one more.",
-  "bunt_butler_wert": "{gut} of {alle}, {zeit} s"
+  "bunt_butler_wert": "{gut} of {alle}, {zeit} s",
+  "treff_marke": "About to start",
+  "treff_gleich": "{name} is about to open this one. {text}",
+  "treff_lust": "What do you fancy?",
+  "treff_lust_text": "Tap whatever you would like to play. The others can see it.",
+  "treff_wuensche": "The others would like",
+  "treff_ab": "{n} people or more",
+  "treff_bis": "up to {n} people"
 }

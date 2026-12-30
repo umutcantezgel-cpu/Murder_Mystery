@@ -40981,6 +40981,48 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{gut} von {alle}, {zeit} s'**
   String bunt_butler_wert(int gut, int alle, String zeit);
+
+  /// No description provided for @treff_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich geht es los'**
+  String get treff_marke;
+
+  /// No description provided for @treff_gleich.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} schlägt das hier gleich auf. {text}'**
+  String treff_gleich(String name, String text);
+
+  /// No description provided for @treff_lust.
+  ///
+  /// In de, this message translates to:
+  /// **'Worauf hast du Lust?'**
+  String get treff_lust;
+
+  /// No description provided for @treff_lust_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe an, was du gern spielen würdest. Die anderen sehen es.'**
+  String get treff_lust_text;
+
+  /// No description provided for @treff_wuensche.
+  ///
+  /// In de, this message translates to:
+  /// **'Das wünschen sich die anderen'**
+  String get treff_wuensche;
+
+  /// No description provided for @treff_ab.
+  ///
+  /// In de, this message translates to:
+  /// **'ab {n} Leuten'**
+  String treff_ab(int n);
+
+  /// No description provided for @treff_bis.
+  ///
+  /// In de, this message translates to:
+  /// **'bis {n} Leute'**
+  String treff_bis(int n);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

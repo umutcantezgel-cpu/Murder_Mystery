@@ -25583,4 +25583,32 @@ class LDe extends L {
   String bunt_butler_wert(int gut, int alle, String zeit) {
     return '$gut von $alle, $zeit s';
   }
+
+  @override
+  String get treff_marke => 'Gleich geht es los';
+
+  @override
+  String treff_gleich(String name, String text) {
+    return '$name schlägt das hier gleich auf. $text';
+  }
+
+  @override
+  String get treff_lust => 'Worauf hast du Lust?';
+
+  @override
+  String get treff_lust_text =>
+      'Tippe an, was du gern spielen würdest. Die anderen sehen es.';
+
+  @override
+  String get treff_wuensche => 'Das wünschen sich die anderen';
+
+  @override
+  String treff_ab(int n) {
+    return 'ab $n Leuten';
+  }
+
+  @override
+  String treff_bis(int n) {
+    return 'bis $n Leute';
+  }
 }
