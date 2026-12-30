@@ -78,11 +78,13 @@ class _GeschichteSeiteState extends State<GeschichteSeite> {
             );
           }
           final g = alles.g;
-          final weiter = g.naechstes(meta);
+          final dran = g.naechstes(meta);
           // Aufgeschlagen: die eigene Wahl, sonst der Teil mit dem nächsten Kapitel, sonst der letzte offene.
           final teil = g.teile.where((t) => t.id == _teil).firstOrNull ??
-              g.teile.where((t) => t.kapitel.any((k) => k.id == weiter?.id)).firstOrNull ??
+              g.teile.where((t) => t.kapitel.any((k) => k.id == dran?.id)).firstOrNull ??
               g.teile.lastWhere((t) => g.teilOffen(meta, t), orElse: () => g.teile.first);
+          // Was für sich steht, geht bei sich weiter.
+          final weiter = teil.frei ? teil.naechstes(meta) ?? dran : dran;
           final sicht = _Sicht(alles: alles, meta: meta, teil: teil, weiter: weiter, onWahl: (t) => setState(() => _teil = t.id));
           return AkteThema(
             akte: teil.akte ?? '',
@@ -107,7 +109,7 @@ class _Sicht {
   final MetaStore meta;
   final GeschichteTeil teil;
 
-  /// Das nächste ungelöste Kapitel der ganzen Geschichte.
+  /// Das nächste ungelöste Kapitel der ganzen Geschichte, in einem freien Teil dessen eigenes.
   final GeschichteKapitel? weiter;
   final ValueChanged<GeschichteTeil> onWahl;
 
@@ -341,7 +343,8 @@ class _Weiter extends StatelessWidget {
     final k = s.weiter;
     if (k == null) return const SizedBox.shrink();
     final l = L.of(context);
-    final neu = s.meta.ermittlungFertig(s.g.kapitel.first.id) == null && s.meta.ermittlungsStand(k.id) == null;
+    final anfang = s.teil.frei ? s.teil.kapitel.first : s.g.kapitel.first;
+    final neu = s.meta.ermittlungFertig(anfang.id) == null && s.meta.ermittlungsStand(k.id) == null;
     return Column(
       crossAxisAlignment: breit ? CrossAxisAlignment.stretch : CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -354,7 +357,7 @@ class _Weiter extends StatelessWidget {
   }
 }
 
-/// Alle zehn Teile nebeneinander an einem roten Faden. Was noch nicht dran war, ist eine leere
+/// Alle Teile nebeneinander an einem roten Faden; was für sich steht, hängt nicht daran. Was noch nicht dran war, ist eine leere
 /// Karte, was gerade läuft, ein halber Schattenriss.
 class _Teilreihe extends StatefulWidget {
   const _Teilreihe(this.s, {required this.breite, required this.rand});
@@ -402,7 +405,7 @@ class _TeilreiheState extends State<_Teilreihe> {
   @override
   Widget build(BuildContext context) {
     final teile = widget.s.g.teile;
-    final gespannt = teile.lastIndexWhere((t) => widget.s.g.teilOffen(widget.s.meta, t));
+    final gespannt = teile.lastIndexWhere((t) => !t.frei && widget.s.g.teilOffen(widget.s.meta, t));
     final breite = widget.breite;
     final reihe = 2 * widget.rand + teile.length * breite + (teile.length - 1) * _luecke;
     return LayoutBuilder(

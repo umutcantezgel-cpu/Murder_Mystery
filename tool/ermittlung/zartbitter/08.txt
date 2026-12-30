@@ -803,7 +803,7 @@ Rosalies Rosen sollten bleiben, wie sie sind. Valentin sollte Direktor werden. E
 
 // ---------------------------------------------------------------- Was hinten im Buch steckt
 
-@raetsel r_tasche art=handgriff gibt=f_tasche
+@raetsel r_tasche art=handgriff gibt=f_innentasche
 # Eine Tasche im Buchdeckel
 = A pocket in the cover
 Sieh nach, was er hinten im Buch aufgehoben hat.
@@ -834,7 +834,7 @@ Das Kesselhaus. Du kennst diese Zeichnung. Aber das ist nicht das Blatt, das bei
 = The boiler house. You know this drawing. But this isn't the sheet that was hanging behind Kaspar's boards. This one still has all its corners.
 ! Ein Deckel für Eugenie, ein Brief für Rosalie. Und ein Bogen, den du erst einmal nicht ganz auffaltest. Der gehört jemand anderem.
 = A lid for Eugenie, a letter for Rosalie. And a sheet that you don't unfold completely for now. It belongs to somebody else.
-@fakt f_tasche ding
+@fakt f_innentasche ding
 # Hinten im blauen Buch
 = In the back of the blue book
 Ein goldener Schachteldeckel, ein Brief nach Brüssel und ein zweiter Bauplan vom Kesselhaus. Alles lag bereit für Mitternacht.

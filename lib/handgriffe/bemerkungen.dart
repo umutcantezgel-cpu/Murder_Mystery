@@ -153,6 +153,7 @@ const _saetze = <String, List<(String, String)>>{
   'pelz': [('Ein Pelz. Er haart.', 'A fur. It sheds.')],
   'perle': [('Eine Perle. Sie rollt ein Stück und bleibt liegen.', 'A pearl. It rolls a little and stops.')],
   'peruecke': [('Eine Perücke. Dir steht sie nicht.', 'A wig. It does not suit you.')],
+  'hufspur': [('Vier kleine Hufe. Sie hatten es eilig.', 'Four little hooves. They were in a hurry.')],
   'pfotenabdruck': [('Ein Pfotenabdruck. Diese Zeugin sagt nicht aus.', 'A paw print. This witness will not talk.')],
   'pflanzschild': [('Ein Pflanzschild. Die Pflanze ist größer als gedacht.', 'A plant label. The plant is bigger than expected.')],
   'pinsel': [('Ein Pinsel. Die Farbe ist trocken.', 'A brush. The paint is dry.')],
