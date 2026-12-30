@@ -14,6 +14,9 @@ class Vorleser extends InheritedWidget {
 
   final Kapitelstimme? stimme;
 
+  /// Die geliehenen Stimmen, um sie einer Seite mitzugeben, die über allem liegt.
+  static Kapitelstimme? von(BuildContext context) => _von(context);
+
   static Kapitelstimme? _von(BuildContext context) => context.getInheritedWidgetOfExactType<Vorleser>()?.stimme;
 
   /// Liest [text] vor, als [wer] oder als Erzähler, je nachdem, was aufgenommen

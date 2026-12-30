@@ -12,7 +12,7 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'buero': {'erfolg', 'klopfen', 'pech', 'pinsel', 'rasten', 'regung_stoff', 'regung_stuhl', 'schalter', 'schublade', 'telefon'},
   'bunterabend': {'aufhorchen', 'bunt_applaus', 'bunt_jubel', 'bunt_schlag', 'bunt_tusch', 'bunt_wirbel', 'ding_korken', 'ding_pendel', 'erfolg', 'foto', 'lampen_an', 'lampen_aus', 'pech', 'ruettel', 'schalter', 'tisch_glocke', 'tisch_hupe', 'vorhang'},
   'einsatz': {'erfolg', 'muenze', 'rad', 'riegel', 'schalter', 'schlossauf', 'schublade'},
-  'elstern': {'aufhorchen', 'bunt_applaus', 'bunt_glueck', 'bunt_tusch', 'eigen_pfiff', 'eigen_schluessel', 'hand_feder', 'hand_zisch', 'karte_ab', 'klopfen', 'pass_ablegen', 'pech', 'rasten', 'ruettel', 'schritt_holz', 'ticken', 'tisch_glocke', 'tuer_eisen', 'tuer_glocke', 'tuer_quietsch', 'tuer_schieb'},
+  'elstern': {'aufhorchen', 'bunt_applaus', 'bunt_glueck', 'bunt_tusch', 'eigen_pfiff', 'eigen_schluessel', 'els_bremst', 'els_faehrt_an', 'els_faehrt_weg', 'els_klappe', 'els_pfiff', 'els_tafel', 'hand_feder', 'karte_ab', 'klopfen', 'pass_ablegen', 'pech', 'rasten', 'schritt_holz', 'ticken', 'tisch_glocke', 'tuer_eisen', 'tuer_glocke', 'tuer_quietsch', 'tuer_schieb'},
   'ermittlung': {'dia', 'foto', 'schritt_holz', 'spule', 'stift', 'zettel'},
   'game': {'donner', 'erfolg', 'pech', 'riegel', 'ruettel', 'schalter', 'schritt_gras', 'schritt_sand', 'schritt_teppich', 'schublade'},
   'geruecht': {'buntstift', 'druckmaschine', 'erfolg', 'geruecht_halb', 'geruecht_heil', 'geruecht_verdreht', 'walze_sitzt', 'zettel_weiter'},

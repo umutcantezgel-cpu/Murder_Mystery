@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show Rng, RngRandom;
 
 import '../alibi/teile.dart' show Tischseite;
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../passagiere/teile.dart' show Blatt, papierschrift;
@@ -41,9 +42,13 @@ class _AbteilState extends State<Abteil> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    Klang.instanz
-      ..spiele(widget.fahrt.art == Zugart.schiff ? 'pass_ablegen' : 'eigen_pfiff', varianten: widget.fahrt.art == Zugart.schiff ? 1 : 2, laut: 0.8)
-      ..spiele('hand_zisch', varianten: 3, laut: 0.5, nach: const Duration(milliseconds: 900));
+    if (widget.fahrt.art == Zugart.schiff) {
+      Klang.instanz.spiele('pass_ablegen', laut: 0.8);
+    } else {
+      Klang.instanz
+        ..spiele('els_pfiff', varianten: 2, laut: 0.7)
+        ..spiele('els_faehrt_an', varianten: 2, laut: 0.8, nach: const Duration(milliseconds: 1100));
+    }
   }
 
   @override
@@ -102,7 +107,11 @@ class _AbteilState extends State<Abteil> with SingleTickerProviderStateMixin {
             ),
           ),
           const SizedBox(height: 12),
-          Blatt(child: Text(b.text, style: s)),
+          Durchsage(
+            zeilen: [(null, w == null ? b.text : b.wahl[w].text)],
+            nach: w == null ? const Duration(milliseconds: 2600) : const Duration(milliseconds: 300),
+            child: Blatt(child: Text(b.text, style: s)),
+          ),
           if (w != null) ...[
             const SizedBox(height: 10),
             Blatt(rand: Bahn.blau, child: Text(b.wahl[w].text, style: s)),

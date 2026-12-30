@@ -31,7 +31,7 @@ class _AbfahrtstafelState extends State<Abfahrtstafel> {
   @override
   void initState() {
     super.initState();
-    Klang.instanz.spiele('rasten', varianten: 3, laut: 0.7);
+    Klappen.rattert(ganze: true);
   }
 
   void _waehle(int i) {

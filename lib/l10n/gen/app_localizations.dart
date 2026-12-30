@@ -16668,48 +16668,6 @@ abstract class L {
   /// **'Im Augenblick hat dich niemand um etwas gebeten. Wer etwas auf dem Herzen hat, trägt ein kleines Zeichen über dem Kopf.'**
   String get altstadt_keine_gefallen;
 
-  /// Leere rechte Seite im Notizbuch, Blatt Leute.
-  ///
-  /// In de, this message translates to:
-  /// **'Such dir links jemanden aus. Hier steht dann, was du schon weißt.'**
-  String get altstadt_buch_leute;
-
-  /// Leere rechte Seite im Notizbuch, Blatt Fotos.
-  ///
-  /// In de, this message translates to:
-  /// **'Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.'**
-  String get altstadt_buch_fotos;
-
-  /// Person im Notizbuch, von der man noch nichts gehört hat.
-  ///
-  /// In de, this message translates to:
-  /// **'Noch keine Geschichte. Redet miteinander, dann steht hier, was du gehört hast.'**
-  String get altstadt_buch_noch_nichts;
-
-  /// Leere rechte Seite im Notizbuch, Blatt Gefallen.
-  ///
-  /// In de, this message translates to:
-  /// **'Hier trägst du ein, was geschafft ist.'**
-  String get altstadt_buch_nichts_erledigt;
-
-  /// Knopf im Notizbuch: Der Detektiv geht zu dieser Person.
-  ///
-  /// In de, this message translates to:
-  /// **'Hingehen'**
-  String get altstadt_hingehen;
-
-  /// Zielzeile, wenn man im Notizbuch jemanden zum Besuchen ausgesucht hat.
-  ///
-  /// In de, this message translates to:
-  /// **'Du willst zu {wer}.'**
-  String altstadt_besuch(String wer);
-
-  /// Überschrift über den Geschichten einer Person im Notizbuch.
-  ///
-  /// In de, this message translates to:
-  /// **'Was du gehört hast'**
-  String get altstadt_buch_gehoert;
-
   /// Dieser Gefallen steht oben im Bild (Bildschirmleser).
   ///
   /// In de, this message translates to:
@@ -31287,336 +31245,6 @@ abstract class L {
   /// **'Spiel zu fünfundzwanzig Restefilmen Klavier.'**
   String get abzeichen_reste_text;
 
-  /// No description provided for @abzeichen_nachtwache.
-  ///
-  /// In de, this message translates to:
-  /// **'Zehn Nächte unsichtbar'**
-  String get abzeichen_nachtwache;
-
-  /// No description provided for @abzeichen_nachtwache_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Bring zehn Nachteinsätze zu Ende.'**
-  String get abzeichen_nachtwache_text;
-
-  /// No description provided for @abzeichen_meisterdieb.
-  ///
-  /// In de, this message translates to:
-  /// **'Dieb mit Dienstausweis'**
-  String get abzeichen_meisterdieb;
-
-  /// No description provided for @abzeichen_meisterdieb_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Hol in zwölf Nachteinsätzen alle drei Sterne.'**
-  String get abzeichen_meisterdieb_text;
-
-  /// No description provided for @abzeichen_schatten.
-  ///
-  /// In de, this message translates to:
-  /// **'Drei Schritte dahinter'**
-  String get abzeichen_schatten;
-
-  /// No description provided for @abzeichen_schatten_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Erledige alle zehn Beschattungen.'**
-  String get abzeichen_schatten_text;
-
-  /// No description provided for @abzeichen_gefallen.
-  ///
-  /// In de, this message translates to:
-  /// **'Eine Hand wäscht die andere'**
-  String get abzeichen_gefallen;
-
-  /// No description provided for @abzeichen_gefallen_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Tu den Leuten in der Altstadt zwanzig Gefallen.'**
-  String get abzeichen_gefallen_text;
-
-  /// No description provided for @abzeichen_album.
-  ///
-  /// In de, this message translates to:
-  /// **'Bitte lächeln'**
-  String get abzeichen_album;
-
-  /// No description provided for @abzeichen_album_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Kleb vierzig Bilder in dein Stadtalbum.'**
-  String get abzeichen_album_text;
-
-  /// No description provided for @abzeichen_magnet.
-  ///
-  /// In de, this message translates to:
-  /// **'Der Sache auf den Grund'**
-  String get abzeichen_magnet;
-
-  /// No description provided for @abzeichen_magnet_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.'**
-  String get abzeichen_magnet_text;
-
-  /// No description provided for @abzeichen_matt.
-  ///
-  /// In de, this message translates to:
-  /// **'Schachmatt'**
-  String get abzeichen_matt;
-
-  /// No description provided for @abzeichen_matt_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Gewinn in der Altstadt eine Partie Schach.'**
-  String get abzeichen_matt_text;
-
-  /// No description provided for @abzeichen_tagesfall.
-  ///
-  /// In de, this message translates to:
-  /// **'Jeden Tag ein Fall'**
-  String get abzeichen_tagesfall;
-
-  /// No description provided for @abzeichen_tagesfall_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Löse fünfzehn Fälle des Tages.'**
-  String get abzeichen_tagesfall_text;
-
-  /// No description provided for @abzeichen_portier.
-  ///
-  /// In de, this message translates to:
-  /// **'Ja oder nein?'**
-  String get abzeichen_portier;
-
-  /// No description provided for @abzeichen_portier_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Löse zwölf Geschichten im Hotel Sonderbar.'**
-  String get abzeichen_portier_text;
-
-  /// No description provided for @abzeichen_schluessel.
-  ///
-  /// In de, this message translates to:
-  /// **'Alle Schlüssel am Brett'**
-  String get abzeichen_schluessel;
-
-  /// No description provided for @abzeichen_schluessel_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Löse alle achtundvierzig Geschichten im Hotel Sonderbar.'**
-  String get abzeichen_schluessel_text;
-
-  /// No description provided for @abzeichen_ankunft.
-  ///
-  /// In de, this message translates to:
-  /// **'Land in Sicht'**
-  String get abzeichen_ankunft;
-
-  /// No description provided for @abzeichen_ankunft_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Bring die Kormoran einmal heil in den Hafen.'**
-  String get abzeichen_ankunft_text;
-
-  /// No description provided for @abzeichen_kartei.
-  ///
-  /// In de, this message translates to:
-  /// **'Ohne Fahrkarte'**
-  String get abzeichen_kartei;
-
-  /// No description provided for @abzeichen_kartei_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Erwisch fünfundzwanzig verschiedene blinde Passagiere.'**
-  String get abzeichen_kartei_text;
-
-  /// No description provided for @abzeichen_orkan.
-  ///
-  /// In de, this message translates to:
-  /// **'Windstärke zwölf'**
-  String get abzeichen_orkan;
-
-  /// No description provided for @abzeichen_orkan_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Komm bei Windstärke zwölf ans Ziel.'**
-  String get abzeichen_orkan_text;
-
-  /// No description provided for @abzeichen_gelogen.
-  ///
-  /// In de, this message translates to:
-  /// **'Glatt gelogen'**
-  String get abzeichen_gelogen;
-
-  /// No description provided for @abzeichen_gelogen_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.'**
-  String get abzeichen_gelogen_text;
-
-  /// No description provided for @abzeichen_zug.
-  ///
-  /// In de, this message translates to:
-  /// **'Dich kenn ich doch'**
-  String get abzeichen_zug;
-
-  /// No description provided for @abzeichen_zug_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.'**
-  String get abzeichen_zug_text;
-
-  /// No description provided for @abzeichen_vorhang.
-  ///
-  /// In de, this message translates to:
-  /// **'Vorhang auf'**
-  String get abzeichen_vorhang;
-
-  /// No description provided for @abzeichen_vorhang_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Bring fünf bunte Abende bis zum Schlussapplaus.'**
-  String get abzeichen_vorhang_text;
-
-  /// No description provided for @abzeichen_schlagzeile.
-  ///
-  /// In de, this message translates to:
-  /// **'Schlagzeile'**
-  String get abzeichen_schlagzeile;
-
-  /// No description provided for @abzeichen_schlagzeile_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Bring fünf Gerüchte auf die Titelseite.'**
-  String get abzeichen_schlagzeile_text;
-
-  /// No description provided for @abzeichen_stirn.
-  ///
-  /// In de, this message translates to:
-  /// **'Zettel an der Stirn'**
-  String get abzeichen_stirn;
-
-  /// No description provided for @abzeichen_stirn_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Spiel zehnmal „Gesucht!“ bis zum Schluss.'**
-  String get abzeichen_stirn_text;
-
-  /// No description provided for @abzeichen_grubenlicht.
-  ///
-  /// In de, this message translates to:
-  /// **'Das Licht bleibt an'**
-  String get abzeichen_grubenlicht;
-
-  /// No description provided for @abzeichen_grubenlicht_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Rette in „Maulwurf im Haus“ drei Nächte.'**
-  String get abzeichen_grubenlicht_text;
-
-  /// No description provided for @abzeichen_hausfriede.
-  ///
-  /// In de, this message translates to:
-  /// **'Ruhe im Haus'**
-  String get abzeichen_hausfriede;
-
-  /// No description provided for @abzeichen_hausfriede_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Öffne alle vierundzwanzig Schränke im Haus Unruh.'**
-  String get abzeichen_hausfriede_text;
-
-  /// No description provided for @abzeichen_briefpaar.
-  ///
-  /// In de, this message translates to:
-  /// **'Zwei Hälften, ein Brief'**
-  String get abzeichen_briefpaar;
-
-  /// No description provided for @abzeichen_briefpaar_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Lies im Haus Unruh von allen Briefen beide Hälften.'**
-  String get abzeichen_briefpaar_text;
-
-  /// No description provided for @abzeichen_regal.
-  ///
-  /// In de, this message translates to:
-  /// **'Einmal quer durchs Regal'**
-  String get abzeichen_regal;
-
-  /// No description provided for @abzeichen_regal_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Spiel jedes der acht Spiele für den Tisch mindestens einmal.'**
-  String get abzeichen_regal_text;
-
-  /// No description provided for @abzeichen_stammplatz.
-  ///
-  /// In de, this message translates to:
-  /// **'Stammplatz'**
-  String get abzeichen_stammplatz;
-
-  /// No description provided for @abzeichen_stammplatz_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Trag zehn Spiele ins Buch der Stammrunde ein.'**
-  String get abzeichen_stammplatz_text;
-
-  /// No description provided for @abzeichen_hinterzimmer.
-  ///
-  /// In de, this message translates to:
-  /// **'Das Hinterzimmer ist voll'**
-  String get abzeichen_hinterzimmer;
-
-  /// No description provided for @abzeichen_hinterzimmer_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.'**
-  String get abzeichen_hinterzimmer_text;
-
-  /// No description provided for @abzeichen_anfang.
-  ///
-  /// In de, this message translates to:
-  /// **'Für den Anfang'**
-  String get abzeichen_anfang;
-
-  /// No description provided for @abzeichen_nah.
-  ///
-  /// In de, this message translates to:
-  /// **'Fast geschafft'**
-  String get abzeichen_nah;
-
-  /// No description provided for @abzeichen_gruppe_geschichte.
-  ///
-  /// In de, this message translates to:
-  /// **'Die lange Geschichte'**
-  String get abzeichen_gruppe_geschichte;
-
-  /// No description provided for @abzeichen_gruppe_stadt.
-  ///
-  /// In de, this message translates to:
-  /// **'Büro, Nacht und Altstadt'**
-  String get abzeichen_gruppe_stadt;
-
-  /// No description provided for @abzeichen_gruppe_knobeln.
-  ///
-  /// In de, this message translates to:
-  /// **'Zum Knobeln'**
-  String get abzeichen_gruppe_knobeln;
-
-  /// No description provided for @abzeichen_gruppe_ton.
-  ///
-  /// In de, this message translates to:
-  /// **'Ton und Film'**
-  String get abzeichen_gruppe_ton;
-
-  /// No description provided for @abzeichen_gruppe_tisch.
-  ///
-  /// In de, this message translates to:
-  /// **'Am Spieltisch'**
-  String get abzeichen_gruppe_tisch;
-
   /// No description provided for @hotel_titel.
   ///
   /// In de, this message translates to:
@@ -35343,6 +34971,540 @@ abstract class L {
   /// **'Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?'**
   String get kino_wer_text;
 
+  /// No description provided for @stamm_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Stammrunde'**
+  String get stamm_titel;
+
+  /// No description provided for @stamm_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure Leute, euer Pokal, euer Buch.'**
+  String get stamm_unter;
+
+  /// No description provided for @stamm_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Partyspiele, ein Pokal: Wer gewinnt, nimmt ihn mit, und im Buch steht, wie es wirklich war.'**
+  String get stamm_zeile;
+
+  /// No description provided for @stamm_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Für eure Runde · ab 2 Personen'**
+  String get stamm_marke;
+
+  /// No description provided for @stamm_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{spiele, plural, =1{Ein Spiel im Buch} other{{spiele} Spiele im Buch}}'**
+  String stamm_plakat_stand(int spiele);
+
+  /// No description provided for @stamm_rein.
+  ///
+  /// In de, this message translates to:
+  /// **'Ins Hinterzimmer'**
+  String get stamm_rein;
+
+  /// No description provided for @stamm_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielt, was ihr wollt. Jedes Partyspiel trägt sich hier von selbst ein.'**
+  String get stamm_1;
+
+  /// No description provided for @stamm_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer gewinnt, bekommt den Wanderpokal. Mit jeder Übergabe hängt etwas mehr daran.'**
+  String get stamm_2;
+
+  /// No description provided for @stamm_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Vierundzwanzig Vorhaben füllen das Zimmer: Uhr, Kuchen, Kronleuchter und eine ungeladene Katze.'**
+  String get stamm_3;
+
+  /// No description provided for @stamm_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer ist heute da?'**
+  String get stamm_wer;
+
+  /// No description provided for @stamm_wer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt an, wer mitspielt. Neue Leute setzt ihr unten dazu.'**
+  String get stamm_wer_text;
+
+  /// No description provided for @stamm_wer_erste.
+  ///
+  /// In de, this message translates to:
+  /// **'Setzt euch! Gesicht antippen zum Tauschen, Namen eintragen, fertig.'**
+  String get stamm_wer_erste;
+
+  /// No description provided for @stamm_neue.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu dabei'**
+  String get stamm_neue;
+
+  /// No description provided for @stamm_name.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie heißt eure Runde?'**
+  String get stamm_name;
+
+  /// No description provided for @stamm_name_vorschlag.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorschlag'**
+  String get stamm_name_vorschlag;
+
+  /// No description provided for @stamm_sitzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle sitzen'**
+  String get stamm_sitzen;
+
+  /// No description provided for @stamm_zahl.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Noch niemand} =1{Eine Person, es fehlt noch jemand} other{{n} Leute am Tisch}}'**
+  String stamm_zahl(int n);
+
+  /// No description provided for @stamm_was.
+  ///
+  /// In de, this message translates to:
+  /// **'Was spielen wir?'**
+  String get stamm_was;
+
+  /// No description provided for @stamm_sucht_aus.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht aus'**
+  String stamm_sucht_aus(String name);
+
+  /// No description provided for @stamm_sucht_aus_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hinten liegt, darf aussuchen. Reißt eine Karte ab.'**
+  String get stamm_sucht_aus_text;
+
+  /// No description provided for @stamm_ein_geraet.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Gerät für alle'**
+  String get stamm_ein_geraet;
+
+  /// No description provided for @stamm_jeder.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder am eigenen'**
+  String get stamm_jeder;
+
+  /// No description provided for @stamm_andere.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Karten'**
+  String get stamm_andere;
+
+  /// No description provided for @stamm_fremd.
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas anderes gespielt'**
+  String get stamm_fremd;
+
+  /// No description provided for @stamm_fremd_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Auch fremde Spiele kommen ins Buch. Wer hat gewonnen?'**
+  String get stamm_fremd_text;
+
+  /// No description provided for @stamm_fremd_name.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie hieß das Spiel?'**
+  String get stamm_fremd_name;
+
+  /// No description provided for @stamm_fremd_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'ein fremdes Spiel'**
+  String get stamm_fremd_ohne;
+
+  /// No description provided for @stamm_fremd_zusammen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zusammen geschafft'**
+  String get stamm_fremd_zusammen;
+
+  /// No description provided for @stamm_eintragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ins Buch damit'**
+  String get stamm_eintragen;
+
+  /// No description provided for @stamm_umsetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Es fehlt jemand'**
+  String get stamm_umsetzen;
+
+  /// No description provided for @stamm_schluss.
+  ///
+  /// In de, this message translates to:
+  /// **'Schluss für heute'**
+  String get stamm_schluss;
+
+  /// No description provided for @stamm_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück ins Zimmer'**
+  String get stamm_zurueck;
+
+  /// No description provided for @stamm_buch.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Protokollbuch'**
+  String get stamm_buch;
+
+  /// No description provided for @stamm_buch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Geführt von Willibald Zwirn, Schriftführer.'**
+  String get stamm_buch_text;
+
+  /// No description provided for @stamm_buch_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch steht nichts darin.'**
+  String get stamm_buch_leer;
+
+  /// No description provided for @stamm_buch_aelter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter zurückblättern'**
+  String get stamm_buch_aelter;
+
+  /// No description provided for @stamm_leute.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer dazugehört'**
+  String get stamm_leute;
+
+  /// No description provided for @stamm_leute_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter jedem Gesicht hängen die Türschilder. Sie gehören, wem sie gerade zustehen.'**
+  String get stamm_leute_text;
+
+  /// No description provided for @stamm_spiele.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{ein Spiel} other{{n} Spiele}}'**
+  String stamm_spiele(int n);
+
+  /// No description provided for @stamm_siege.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{noch kein Sieg} =1{ein Sieg} other{{n} Siege}}'**
+  String stamm_siege(int n);
+
+  /// No description provided for @stamm_pokale.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Der Pokal war noch nie hier} =1{Einmal den Pokal geholt} other{{n} Mal den Pokal geholt}}'**
+  String stamm_pokale(int n);
+
+  /// No description provided for @stamm_gern.
+  ///
+  /// In de, this message translates to:
+  /// **'Am liebsten: {spiel}'**
+  String stamm_gern(String spiel);
+
+  /// No description provided for @stamm_gegner.
+  ///
+  /// In de, this message translates to:
+  /// **'Verliert am häufigsten gegen {name}'**
+  String stamm_gegner(String name);
+
+  /// No description provided for @stamm_schild_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch zu vergeben'**
+  String get stamm_schild_frei;
+
+  /// No description provided for @stamm_ruht.
+  ///
+  /// In de, this message translates to:
+  /// **'Setzt aus'**
+  String get stamm_ruht;
+
+  /// No description provided for @stamm_ruht_tun.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} aussetzen lassen'**
+  String stamm_ruht_tun(String name);
+
+  /// No description provided for @stamm_ruht_da.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} zurückholen'**
+  String stamm_ruht_da(String name);
+
+  /// No description provided for @stamm_vorhaben.
+  ///
+  /// In de, this message translates to:
+  /// **'Was wir vorhaben'**
+  String get stamm_vorhaben;
+
+  /// No description provided for @stamm_vorhaben_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {alle} geschafft. Jedes bringt etwas ins Zimmer.'**
+  String stamm_vorhaben_text(int da, int alle);
+
+  /// No description provided for @stamm_dafuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Dafür: {ding}'**
+  String stamm_dafuer(String ding);
+
+  /// No description provided for @stamm_neu_im_zimmer.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu im Zimmer: {ding}'**
+  String stamm_neu_im_zimmer(String ding);
+
+  /// No description provided for @stamm_pokal.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Wanderpokal'**
+  String get stamm_pokal;
+
+  /// No description provided for @stamm_pokal_bei.
+  ///
+  /// In de, this message translates to:
+  /// **'Er steht bei {name}.'**
+  String stamm_pokal_bei(String name);
+
+  /// No description provided for @stamm_pokal_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Er war einmal eine Kaffeekanne und wartet auf jemanden, der gewinnt.'**
+  String get stamm_pokal_frei;
+
+  /// No description provided for @stamm_pokal_wege.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer ihn schon hatte'**
+  String get stamm_pokal_wege;
+
+  /// No description provided for @stamm_pokal_daran.
+  ///
+  /// In de, this message translates to:
+  /// **'Was daran hängt'**
+  String get stamm_pokal_daran;
+
+  /// No description provided for @stamm_umdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Umdrehen'**
+  String get stamm_umdrehen;
+
+  /// No description provided for @stamm_zurueckdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wieder hinstellen'**
+  String get stamm_zurueckdrehen;
+
+  /// No description provided for @stamm_geht_an.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Pokal geht an {name}'**
+  String stamm_geht_an(String name);
+
+  /// No description provided for @stamm_bleibt_bei.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} behält den Pokal'**
+  String stamm_bleibt_bei(String name);
+
+  /// No description provided for @stamm_mal.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Mal hintereinander'**
+  String stamm_mal(int n);
+
+  /// No description provided for @stamm_zusammen_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusammen geschafft!'**
+  String get stamm_zusammen_ja;
+
+  /// No description provided for @stamm_zusammen_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal nicht'**
+  String get stamm_zusammen_nein;
+
+  /// No description provided for @stamm_steht_im_buch.
+  ///
+  /// In de, this message translates to:
+  /// **'Steht im Buch'**
+  String get stamm_steht_im_buch;
+
+  /// No description provided for @stamm_ding_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu daran: {ding}'**
+  String stamm_ding_neu(String ding);
+
+  /// No description provided for @stamm_rede.
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, ein paar Worte!'**
+  String stamm_rede(String name);
+
+  /// No description provided for @stamm_rede_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Dankesrede dauert eine halbe Minute. Diese drei Wörter müssen vorkommen:'**
+  String get stamm_rede_text;
+
+  /// No description provided for @stamm_rede_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Rede halten'**
+  String get stamm_rede_los;
+
+  /// No description provided for @stamm_rede_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber nicht'**
+  String get stamm_rede_nein;
+
+  /// No description provided for @stamm_rede_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Beifall bitte!'**
+  String get stamm_rede_fertig;
+
+  /// No description provided for @stamm_klatschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Klatscht!'**
+  String get stamm_klatschen;
+
+  /// No description provided for @stamm_klatschen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt, so schnell ihr könnt, alle zusammen.'**
+  String get stamm_klatschen_text;
+
+  /// No description provided for @stamm_beifall_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Verlegenes Hüsteln'**
+  String get stamm_beifall_0;
+
+  /// No description provided for @stamm_beifall_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Höflicher Beifall'**
+  String get stamm_beifall_1;
+
+  /// No description provided for @stamm_beifall_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Kräftiger Beifall'**
+  String get stamm_beifall_2;
+
+  /// No description provided for @stamm_beifall_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Der ganze Tisch steht!'**
+  String get stamm_beifall_3;
+
+  /// No description provided for @stamm_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get stamm_weiter;
+
+  /// No description provided for @stamm_bild.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild vom Abend'**
+  String get stamm_bild;
+
+  /// No description provided for @stamm_bild_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild verschicken'**
+  String get stamm_bild_knopf;
+
+  /// No description provided for @stamm_bild_pokal.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit dem Pokal nach Hause: {name}'**
+  String stamm_bild_pokal(String name);
+
+  /// No description provided for @stamm_zur_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Stammrunde'**
+  String get stamm_zur_runde;
+
+  /// No description provided for @stamm_steht.
+  ///
+  /// In de, this message translates to:
+  /// **'Eingetragen ins Buch der Stammrunde'**
+  String get stamm_steht;
+
+  /// No description provided for @stamm_mehr_leute.
+  ///
+  /// In de, this message translates to:
+  /// **'Mindestens zwei Leute'**
+  String get stamm_mehr_leute;
+
+  /// No description provided for @stamm_spiel_krimi.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Krimiabend'**
+  String get stamm_spiel_krimi;
+
+  /// No description provided for @stamm_versteckt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das verrät Zwirn erst ganz am Schluss.'**
+  String get stamm_versteckt;
+
+  /// No description provided for @stamm_seite_dabei.
+  ///
+  /// In de, this message translates to:
+  /// **'Dabei: {namen}'**
+  String stamm_seite_dabei(String namen);
+
+  /// No description provided for @stamm_wer_gewann.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hat gewonnen?'**
+  String get stamm_wer_gewann;
+
+  /// No description provided for @stamm_wer_gewann_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Sagt es Zwirn, er wartet mit dem Stift.'**
+  String get stamm_wer_gewann_text;
+
+  /// No description provided for @stamm_wer_gewann_seite.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt an, wer in der Siegerbande war.'**
+  String get stamm_wer_gewann_seite;
+
   /// No description provided for @els_titel.
   ///
   /// In de, this message translates to:
@@ -36686,545 +36848,383 @@ abstract class L {
   /// **'Was du weißt, sieht man nicht. Klopf an und hör genau hin.'**
   String get els_klopf_an;
 
-  /// No description provided for @stamm_titel.
+  /// Leere rechte Seite im Notizbuch, Blatt Leute.
   ///
   /// In de, this message translates to:
-  /// **'Die Stammrunde'**
-  String get stamm_titel;
+  /// **'Such dir links jemanden aus. Hier steht dann, was du schon weißt.'**
+  String get altstadt_buch_leute;
 
-  /// No description provided for @stamm_unter.
+  /// Leere rechte Seite im Notizbuch, Blatt Fotos.
   ///
   /// In de, this message translates to:
-  /// **'Eure Leute, euer Pokal, euer Buch.'**
-  String get stamm_unter;
+  /// **'Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.'**
+  String get altstadt_buch_fotos;
 
-  /// No description provided for @stamm_zeile.
+  /// Person im Notizbuch, von der man noch nichts gehört hat.
   ///
   /// In de, this message translates to:
-  /// **'Alle Partyspiele, ein Pokal: Wer gewinnt, nimmt ihn mit, und im Buch steht, wie es wirklich war.'**
-  String get stamm_zeile;
+  /// **'Noch keine Geschichte. Redet miteinander, dann steht hier, was du gehört hast.'**
+  String get altstadt_buch_noch_nichts;
 
-  /// No description provided for @stamm_marke.
+  /// Leere rechte Seite im Notizbuch, Blatt Gefallen.
   ///
   /// In de, this message translates to:
-  /// **'Für eure Runde · ab 2 Personen'**
-  String get stamm_marke;
+  /// **'Hier trägst du ein, was geschafft ist.'**
+  String get altstadt_buch_nichts_erledigt;
 
-  /// No description provided for @stamm_plakat_stand.
+  /// Knopf im Notizbuch: Der Detektiv geht zu dieser Person.
   ///
   /// In de, this message translates to:
-  /// **'{spiele, plural, =1{Ein Spiel im Buch} other{{spiele} Spiele im Buch}}'**
-  String stamm_plakat_stand(int spiele);
+  /// **'Hingehen'**
+  String get altstadt_hingehen;
 
-  /// No description provided for @stamm_rein.
+  /// Zielzeile, wenn man im Notizbuch jemanden zum Besuchen ausgesucht hat.
   ///
   /// In de, this message translates to:
-  /// **'Ins Hinterzimmer'**
-  String get stamm_rein;
+  /// **'Du willst zu {wer}.'**
+  String altstadt_besuch(String wer);
 
-  /// No description provided for @stamm_1.
+  /// Überschrift über den Geschichten einer Person im Notizbuch.
   ///
   /// In de, this message translates to:
-  /// **'Spielt, was ihr wollt. Jedes Partyspiel trägt sich hier von selbst ein.'**
-  String get stamm_1;
+  /// **'Was du gehört hast'**
+  String get altstadt_buch_gehoert;
 
-  /// No description provided for @stamm_2.
+  /// No description provided for @abzeichen_nachtwache.
   ///
   /// In de, this message translates to:
-  /// **'Wer gewinnt, bekommt den Wanderpokal. Mit jeder Übergabe hängt etwas mehr daran.'**
-  String get stamm_2;
+  /// **'Zehn Nächte unsichtbar'**
+  String get abzeichen_nachtwache;
 
-  /// No description provided for @stamm_3.
+  /// No description provided for @abzeichen_nachtwache_text.
   ///
   /// In de, this message translates to:
-  /// **'Vierundzwanzig Vorhaben füllen das Zimmer: Uhr, Kuchen, Kronleuchter und eine ungeladene Katze.'**
-  String get stamm_3;
+  /// **'Bring zehn Nachteinsätze zu Ende.'**
+  String get abzeichen_nachtwache_text;
 
-  /// No description provided for @stamm_wer.
+  /// No description provided for @abzeichen_meisterdieb.
   ///
   /// In de, this message translates to:
-  /// **'Wer ist heute da?'**
-  String get stamm_wer;
+  /// **'Dieb mit Dienstausweis'**
+  String get abzeichen_meisterdieb;
 
-  /// No description provided for @stamm_wer_text.
+  /// No description provided for @abzeichen_meisterdieb_text.
   ///
   /// In de, this message translates to:
-  /// **'Tippt an, wer mitspielt. Neue Leute setzt ihr unten dazu.'**
-  String get stamm_wer_text;
+  /// **'Hol in zwölf Nachteinsätzen alle drei Sterne.'**
+  String get abzeichen_meisterdieb_text;
 
-  /// No description provided for @stamm_wer_erste.
+  /// No description provided for @abzeichen_schatten.
   ///
   /// In de, this message translates to:
-  /// **'Setzt euch! Gesicht antippen zum Tauschen, Namen eintragen, fertig.'**
-  String get stamm_wer_erste;
+  /// **'Drei Schritte dahinter'**
+  String get abzeichen_schatten;
 
-  /// No description provided for @stamm_neue.
+  /// No description provided for @abzeichen_schatten_text.
   ///
   /// In de, this message translates to:
-  /// **'Neu dabei'**
-  String get stamm_neue;
+  /// **'Erledige alle zehn Beschattungen.'**
+  String get abzeichen_schatten_text;
 
-  /// No description provided for @stamm_name.
+  /// No description provided for @abzeichen_gefallen.
   ///
   /// In de, this message translates to:
-  /// **'Wie heißt eure Runde?'**
-  String get stamm_name;
+  /// **'Eine Hand wäscht die andere'**
+  String get abzeichen_gefallen;
 
-  /// No description provided for @stamm_name_vorschlag.
+  /// No description provided for @abzeichen_gefallen_text.
   ///
   /// In de, this message translates to:
-  /// **'Vorschlag'**
-  String get stamm_name_vorschlag;
+  /// **'Tu den Leuten in der Altstadt zwanzig Gefallen.'**
+  String get abzeichen_gefallen_text;
 
-  /// No description provided for @stamm_sitzen.
+  /// No description provided for @abzeichen_album.
   ///
   /// In de, this message translates to:
-  /// **'Alle sitzen'**
-  String get stamm_sitzen;
+  /// **'Bitte lächeln'**
+  String get abzeichen_album;
 
-  /// No description provided for @stamm_zahl.
+  /// No description provided for @abzeichen_album_text.
   ///
   /// In de, this message translates to:
-  /// **'{n, plural, =0{Noch niemand} =1{Eine Person, es fehlt noch jemand} other{{n} Leute am Tisch}}'**
-  String stamm_zahl(int n);
+  /// **'Kleb vierzig Bilder in dein Stadtalbum.'**
+  String get abzeichen_album_text;
 
-  /// No description provided for @stamm_was.
+  /// No description provided for @abzeichen_magnet.
   ///
   /// In de, this message translates to:
-  /// **'Was spielen wir?'**
-  String get stamm_was;
+  /// **'Der Sache auf den Grund'**
+  String get abzeichen_magnet;
 
-  /// No description provided for @stamm_sucht_aus.
+  /// No description provided for @abzeichen_magnet_text.
   ///
   /// In de, this message translates to:
-  /// **'{name} sucht aus'**
-  String stamm_sucht_aus(String name);
+  /// **'Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.'**
+  String get abzeichen_magnet_text;
 
-  /// No description provided for @stamm_sucht_aus_text.
+  /// No description provided for @abzeichen_matt.
   ///
   /// In de, this message translates to:
-  /// **'Wer hinten liegt, darf aussuchen. Reißt eine Karte ab.'**
-  String get stamm_sucht_aus_text;
+  /// **'Schachmatt'**
+  String get abzeichen_matt;
 
-  /// No description provided for @stamm_ein_geraet.
+  /// No description provided for @abzeichen_matt_text.
   ///
   /// In de, this message translates to:
-  /// **'Ein Gerät für alle'**
-  String get stamm_ein_geraet;
+  /// **'Gewinn in der Altstadt eine Partie Schach.'**
+  String get abzeichen_matt_text;
 
-  /// No description provided for @stamm_jeder.
+  /// No description provided for @abzeichen_tagesfall.
   ///
   /// In de, this message translates to:
-  /// **'Jeder am eigenen'**
-  String get stamm_jeder;
+  /// **'Jeden Tag ein Fall'**
+  String get abzeichen_tagesfall;
 
-  /// No description provided for @stamm_andere.
+  /// No description provided for @abzeichen_tagesfall_text.
   ///
   /// In de, this message translates to:
-  /// **'Andere Karten'**
-  String get stamm_andere;
+  /// **'Löse fünfzehn Fälle des Tages.'**
+  String get abzeichen_tagesfall_text;
 
-  /// No description provided for @stamm_fremd.
+  /// No description provided for @abzeichen_portier.
   ///
   /// In de, this message translates to:
-  /// **'Etwas anderes gespielt'**
-  String get stamm_fremd;
+  /// **'Ja oder nein?'**
+  String get abzeichen_portier;
 
-  /// No description provided for @stamm_fremd_text.
+  /// No description provided for @abzeichen_portier_text.
   ///
   /// In de, this message translates to:
-  /// **'Auch fremde Spiele kommen ins Buch. Wer hat gewonnen?'**
-  String get stamm_fremd_text;
+  /// **'Löse zwölf Geschichten im Hotel Sonderbar.'**
+  String get abzeichen_portier_text;
 
-  /// No description provided for @stamm_fremd_name.
+  /// No description provided for @abzeichen_schluessel.
   ///
   /// In de, this message translates to:
-  /// **'Wie hieß das Spiel?'**
-  String get stamm_fremd_name;
+  /// **'Alle Schlüssel am Brett'**
+  String get abzeichen_schluessel;
 
-  /// No description provided for @stamm_fremd_ohne.
+  /// No description provided for @abzeichen_schluessel_text.
   ///
   /// In de, this message translates to:
-  /// **'ein fremdes Spiel'**
-  String get stamm_fremd_ohne;
+  /// **'Löse alle achtundvierzig Geschichten im Hotel Sonderbar.'**
+  String get abzeichen_schluessel_text;
 
-  /// No description provided for @stamm_fremd_zusammen.
+  /// No description provided for @abzeichen_ankunft.
   ///
   /// In de, this message translates to:
-  /// **'Alle zusammen geschafft'**
-  String get stamm_fremd_zusammen;
+  /// **'Land in Sicht'**
+  String get abzeichen_ankunft;
 
-  /// No description provided for @stamm_eintragen.
+  /// No description provided for @abzeichen_ankunft_text.
   ///
   /// In de, this message translates to:
-  /// **'Ins Buch damit'**
-  String get stamm_eintragen;
+  /// **'Bring die Kormoran einmal heil in den Hafen.'**
+  String get abzeichen_ankunft_text;
 
-  /// No description provided for @stamm_umsetzen.
+  /// No description provided for @abzeichen_kartei.
   ///
   /// In de, this message translates to:
-  /// **'Es fehlt jemand'**
-  String get stamm_umsetzen;
+  /// **'Ohne Fahrkarte'**
+  String get abzeichen_kartei;
 
-  /// No description provided for @stamm_schluss.
+  /// No description provided for @abzeichen_kartei_text.
   ///
   /// In de, this message translates to:
-  /// **'Schluss für heute'**
-  String get stamm_schluss;
+  /// **'Erwisch fünfundzwanzig verschiedene blinde Passagiere.'**
+  String get abzeichen_kartei_text;
 
-  /// No description provided for @stamm_zurueck.
+  /// No description provided for @abzeichen_orkan.
   ///
   /// In de, this message translates to:
-  /// **'Zurück ins Zimmer'**
-  String get stamm_zurueck;
+  /// **'Windstärke zwölf'**
+  String get abzeichen_orkan;
 
-  /// No description provided for @stamm_buch.
+  /// No description provided for @abzeichen_orkan_text.
   ///
   /// In de, this message translates to:
-  /// **'Das Protokollbuch'**
-  String get stamm_buch;
+  /// **'Komm bei Windstärke zwölf ans Ziel.'**
+  String get abzeichen_orkan_text;
 
-  /// No description provided for @stamm_buch_text.
+  /// No description provided for @abzeichen_gelogen.
   ///
   /// In de, this message translates to:
-  /// **'Geführt von Willibald Zwirn, Schriftführer.'**
-  String get stamm_buch_text;
+  /// **'Glatt gelogen'**
+  String get abzeichen_gelogen;
 
-  /// No description provided for @stamm_buch_leer.
+  /// No description provided for @abzeichen_gelogen_text.
   ///
   /// In de, this message translates to:
-  /// **'Noch steht nichts darin.'**
-  String get stamm_buch_leer;
+  /// **'Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.'**
+  String get abzeichen_gelogen_text;
 
-  /// No description provided for @stamm_buch_aelter.
+  /// No description provided for @abzeichen_zug.
   ///
   /// In de, this message translates to:
-  /// **'Weiter zurückblättern'**
-  String get stamm_buch_aelter;
+  /// **'Dich kenn ich doch'**
+  String get abzeichen_zug;
 
-  /// No description provided for @stamm_leute.
+  /// No description provided for @abzeichen_zug_text.
   ///
   /// In de, this message translates to:
-  /// **'Wer dazugehört'**
-  String get stamm_leute;
+  /// **'Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.'**
+  String get abzeichen_zug_text;
+
+  /// No description provided for @abzeichen_vorhang.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorhang auf'**
+  String get abzeichen_vorhang;
+
+  /// No description provided for @abzeichen_vorhang_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring fünf bunte Abende bis zum Schlussapplaus.'**
+  String get abzeichen_vorhang_text;
+
+  /// No description provided for @abzeichen_schlagzeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Schlagzeile'**
+  String get abzeichen_schlagzeile;
+
+  /// No description provided for @abzeichen_schlagzeile_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring fünf Gerüchte auf die Titelseite.'**
+  String get abzeichen_schlagzeile_text;
+
+  /// No description provided for @abzeichen_stirn.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel an der Stirn'**
+  String get abzeichen_stirn;
+
+  /// No description provided for @abzeichen_stirn_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel zehnmal „Gesucht!“ bis zum Schluss.'**
+  String get abzeichen_stirn_text;
+
+  /// No description provided for @abzeichen_grubenlicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Licht bleibt an'**
+  String get abzeichen_grubenlicht;
+
+  /// No description provided for @abzeichen_grubenlicht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Rette in „Maulwurf im Haus“ drei Nächte.'**
+  String get abzeichen_grubenlicht_text;
+
+  /// No description provided for @abzeichen_hausfriede.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruhe im Haus'**
+  String get abzeichen_hausfriede;
+
+  /// No description provided for @abzeichen_hausfriede_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffne alle vierundzwanzig Schränke im Haus Unruh.'**
+  String get abzeichen_hausfriede_text;
+
+  /// No description provided for @abzeichen_briefpaar.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Hälften, ein Brief'**
+  String get abzeichen_briefpaar;
+
+  /// No description provided for @abzeichen_briefpaar_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Lies im Haus Unruh von allen Briefen beide Hälften.'**
+  String get abzeichen_briefpaar_text;
+
+  /// No description provided for @abzeichen_regal.
+  ///
+  /// In de, this message translates to:
+  /// **'Einmal quer durchs Regal'**
+  String get abzeichen_regal;
+
+  /// No description provided for @abzeichen_regal_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel jedes der acht Spiele für den Tisch mindestens einmal.'**
+  String get abzeichen_regal_text;
+
+  /// No description provided for @abzeichen_stammplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Stammplatz'**
+  String get abzeichen_stammplatz;
+
+  /// No description provided for @abzeichen_stammplatz_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Trag zehn Spiele ins Buch der Stammrunde ein.'**
+  String get abzeichen_stammplatz_text;
+
+  /// No description provided for @abzeichen_hinterzimmer.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Hinterzimmer ist voll'**
+  String get abzeichen_hinterzimmer;
+
+  /// No description provided for @abzeichen_hinterzimmer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.'**
+  String get abzeichen_hinterzimmer_text;
+
+  /// No description provided for @abzeichen_anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Für den Anfang'**
+  String get abzeichen_anfang;
+
+  /// No description provided for @abzeichen_nah.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast geschafft'**
+  String get abzeichen_nah;
+
+  /// No description provided for @abzeichen_gruppe_geschichte.
+  ///
+  /// In de, this message translates to:
+  /// **'Die lange Geschichte'**
+  String get abzeichen_gruppe_geschichte;
+
+  /// No description provided for @abzeichen_gruppe_stadt.
+  ///
+  /// In de, this message translates to:
+  /// **'Büro, Nacht und Altstadt'**
+  String get abzeichen_gruppe_stadt;
+
+  /// No description provided for @abzeichen_gruppe_knobeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Knobeln'**
+  String get abzeichen_gruppe_knobeln;
+
+  /// No description provided for @abzeichen_gruppe_ton.
+  ///
+  /// In de, this message translates to:
+  /// **'Ton und Film'**
+  String get abzeichen_gruppe_ton;
+
+  /// No description provided for @abzeichen_gruppe_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Spieltisch'**
+  String get abzeichen_gruppe_tisch;
 
   /// No description provided for @stamm_weitere.
   ///
   /// In de, this message translates to:
   /// **'{n} weitere'**
   String stamm_weitere(int n);
-
-  /// No description provided for @stamm_leute_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Unter jedem Gesicht hängen die Türschilder. Sie gehören, wem sie gerade zustehen.'**
-  String get stamm_leute_text;
-
-  /// No description provided for @stamm_spiele.
-  ///
-  /// In de, this message translates to:
-  /// **'{n, plural, =1{ein Spiel} other{{n} Spiele}}'**
-  String stamm_spiele(int n);
-
-  /// No description provided for @stamm_siege.
-  ///
-  /// In de, this message translates to:
-  /// **'{n, plural, =0{noch kein Sieg} =1{ein Sieg} other{{n} Siege}}'**
-  String stamm_siege(int n);
-
-  /// No description provided for @stamm_pokale.
-  ///
-  /// In de, this message translates to:
-  /// **'{n, plural, =0{Der Pokal war noch nie hier} =1{Einmal den Pokal geholt} other{{n} Mal den Pokal geholt}}'**
-  String stamm_pokale(int n);
-
-  /// No description provided for @stamm_gern.
-  ///
-  /// In de, this message translates to:
-  /// **'Am liebsten: {spiel}'**
-  String stamm_gern(String spiel);
-
-  /// No description provided for @stamm_gegner.
-  ///
-  /// In de, this message translates to:
-  /// **'Verliert am häufigsten gegen {name}'**
-  String stamm_gegner(String name);
-
-  /// No description provided for @stamm_schild_frei.
-  ///
-  /// In de, this message translates to:
-  /// **'Noch zu vergeben'**
-  String get stamm_schild_frei;
-
-  /// No description provided for @stamm_ruht.
-  ///
-  /// In de, this message translates to:
-  /// **'Setzt aus'**
-  String get stamm_ruht;
-
-  /// No description provided for @stamm_ruht_tun.
-  ///
-  /// In de, this message translates to:
-  /// **'{name} aussetzen lassen'**
-  String stamm_ruht_tun(String name);
-
-  /// No description provided for @stamm_ruht_da.
-  ///
-  /// In de, this message translates to:
-  /// **'{name} zurückholen'**
-  String stamm_ruht_da(String name);
-
-  /// No description provided for @stamm_vorhaben.
-  ///
-  /// In de, this message translates to:
-  /// **'Was wir vorhaben'**
-  String get stamm_vorhaben;
-
-  /// No description provided for @stamm_vorhaben_text.
-  ///
-  /// In de, this message translates to:
-  /// **'{da} von {alle} geschafft. Jedes bringt etwas ins Zimmer.'**
-  String stamm_vorhaben_text(int da, int alle);
-
-  /// No description provided for @stamm_dafuer.
-  ///
-  /// In de, this message translates to:
-  /// **'Dafür: {ding}'**
-  String stamm_dafuer(String ding);
-
-  /// No description provided for @stamm_neu_im_zimmer.
-  ///
-  /// In de, this message translates to:
-  /// **'Neu im Zimmer: {ding}'**
-  String stamm_neu_im_zimmer(String ding);
-
-  /// No description provided for @stamm_pokal.
-  ///
-  /// In de, this message translates to:
-  /// **'Der Wanderpokal'**
-  String get stamm_pokal;
-
-  /// No description provided for @stamm_pokal_bei.
-  ///
-  /// In de, this message translates to:
-  /// **'Er steht bei {name}.'**
-  String stamm_pokal_bei(String name);
-
-  /// No description provided for @stamm_pokal_frei.
-  ///
-  /// In de, this message translates to:
-  /// **'Er war einmal eine Kaffeekanne und wartet auf jemanden, der gewinnt.'**
-  String get stamm_pokal_frei;
-
-  /// No description provided for @stamm_pokal_wege.
-  ///
-  /// In de, this message translates to:
-  /// **'Wer ihn schon hatte'**
-  String get stamm_pokal_wege;
-
-  /// No description provided for @stamm_pokal_daran.
-  ///
-  /// In de, this message translates to:
-  /// **'Was daran hängt'**
-  String get stamm_pokal_daran;
-
-  /// No description provided for @stamm_umdrehen.
-  ///
-  /// In de, this message translates to:
-  /// **'Umdrehen'**
-  String get stamm_umdrehen;
-
-  /// No description provided for @stamm_zurueckdrehen.
-  ///
-  /// In de, this message translates to:
-  /// **'Wieder hinstellen'**
-  String get stamm_zurueckdrehen;
-
-  /// No description provided for @stamm_geht_an.
-  ///
-  /// In de, this message translates to:
-  /// **'Der Pokal geht an {name}'**
-  String stamm_geht_an(String name);
-
-  /// No description provided for @stamm_bleibt_bei.
-  ///
-  /// In de, this message translates to:
-  /// **'{name} behält den Pokal'**
-  String stamm_bleibt_bei(String name);
-
-  /// No description provided for @stamm_mal.
-  ///
-  /// In de, this message translates to:
-  /// **'{n} Mal hintereinander'**
-  String stamm_mal(int n);
-
-  /// No description provided for @stamm_zusammen_ja.
-  ///
-  /// In de, this message translates to:
-  /// **'Zusammen geschafft!'**
-  String get stamm_zusammen_ja;
-
-  /// No description provided for @stamm_zusammen_nein.
-  ///
-  /// In de, this message translates to:
-  /// **'Diesmal nicht'**
-  String get stamm_zusammen_nein;
-
-  /// No description provided for @stamm_steht_im_buch.
-  ///
-  /// In de, this message translates to:
-  /// **'Steht im Buch'**
-  String get stamm_steht_im_buch;
-
-  /// No description provided for @stamm_ding_neu.
-  ///
-  /// In de, this message translates to:
-  /// **'Neu daran: {ding}'**
-  String stamm_ding_neu(String ding);
-
-  /// No description provided for @stamm_rede.
-  ///
-  /// In de, this message translates to:
-  /// **'{name}, ein paar Worte!'**
-  String stamm_rede(String name);
-
-  /// No description provided for @stamm_rede_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Die Dankesrede dauert eine halbe Minute. Diese drei Wörter müssen vorkommen:'**
-  String get stamm_rede_text;
-
-  /// No description provided for @stamm_rede_los.
-  ///
-  /// In de, this message translates to:
-  /// **'Rede halten'**
-  String get stamm_rede_los;
-
-  /// No description provided for @stamm_rede_nein.
-  ///
-  /// In de, this message translates to:
-  /// **'Lieber nicht'**
-  String get stamm_rede_nein;
-
-  /// No description provided for @stamm_rede_fertig.
-  ///
-  /// In de, this message translates to:
-  /// **'Beifall bitte!'**
-  String get stamm_rede_fertig;
-
-  /// No description provided for @stamm_klatschen.
-  ///
-  /// In de, this message translates to:
-  /// **'Klatscht!'**
-  String get stamm_klatschen;
-
-  /// No description provided for @stamm_klatschen_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Tippt, so schnell ihr könnt, alle zusammen.'**
-  String get stamm_klatschen_text;
-
-  /// No description provided for @stamm_beifall_0.
-  ///
-  /// In de, this message translates to:
-  /// **'Verlegenes Hüsteln'**
-  String get stamm_beifall_0;
-
-  /// No description provided for @stamm_beifall_1.
-  ///
-  /// In de, this message translates to:
-  /// **'Höflicher Beifall'**
-  String get stamm_beifall_1;
-
-  /// No description provided for @stamm_beifall_2.
-  ///
-  /// In de, this message translates to:
-  /// **'Kräftiger Beifall'**
-  String get stamm_beifall_2;
-
-  /// No description provided for @stamm_beifall_3.
-  ///
-  /// In de, this message translates to:
-  /// **'Der ganze Tisch steht!'**
-  String get stamm_beifall_3;
-
-  /// No description provided for @stamm_weiter.
-  ///
-  /// In de, this message translates to:
-  /// **'Weiter'**
-  String get stamm_weiter;
-
-  /// No description provided for @stamm_bild.
-  ///
-  /// In de, this message translates to:
-  /// **'Bild vom Abend'**
-  String get stamm_bild;
-
-  /// No description provided for @stamm_bild_knopf.
-  ///
-  /// In de, this message translates to:
-  /// **'Bild verschicken'**
-  String get stamm_bild_knopf;
-
-  /// No description provided for @stamm_bild_pokal.
-  ///
-  /// In de, this message translates to:
-  /// **'Mit dem Pokal nach Hause: {name}'**
-  String stamm_bild_pokal(String name);
-
-  /// No description provided for @stamm_zur_runde.
-  ///
-  /// In de, this message translates to:
-  /// **'Zur Stammrunde'**
-  String get stamm_zur_runde;
-
-  /// No description provided for @stamm_steht.
-  ///
-  /// In de, this message translates to:
-  /// **'Eingetragen ins Buch der Stammrunde'**
-  String get stamm_steht;
-
-  /// No description provided for @stamm_mehr_leute.
-  ///
-  /// In de, this message translates to:
-  /// **'Mindestens zwei Leute'**
-  String get stamm_mehr_leute;
-
-  /// No description provided for @stamm_spiel_krimi.
-  ///
-  /// In de, this message translates to:
-  /// **'Der Krimiabend'**
-  String get stamm_spiel_krimi;
-
-  /// No description provided for @stamm_versteckt.
-  ///
-  /// In de, this message translates to:
-  /// **'Das verrät Zwirn erst ganz am Schluss.'**
-  String get stamm_versteckt;
-
-  /// No description provided for @stamm_seite_dabei.
-  ///
-  /// In de, this message translates to:
-  /// **'Dabei: {namen}'**
-  String stamm_seite_dabei(String namen);
-
-  /// No description provided for @stamm_wer_gewann.
-  ///
-  /// In de, this message translates to:
-  /// **'Wer hat gewonnen?'**
-  String get stamm_wer_gewann;
-
-  /// No description provided for @stamm_wer_gewann_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Sagt es Zwirn, er wartet mit dem Stift.'**
-  String get stamm_wer_gewann_text;
-
-  /// No description provided for @stamm_wer_gewann_seite.
-  ///
-  /// In de, this message translates to:
-  /// **'Tippt an, wer in der Siegerbande war.'**
-  String get stamm_wer_gewann_seite;
 
   /// No description provided for @kal_titel.
   ///

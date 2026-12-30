@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../alibi/teile.dart' show Tischseite;
 import '../ermittlung/zitat.dart';
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../passagiere/teile.dart' show Blatt, papierschrift;
@@ -14,6 +15,9 @@ import 'notizen.dart';
 import 'teile.dart';
 import 'vorrat.dart';
 import 'zeichenbild.dart';
+
+/// Welche der acht Stimmen der Bande spricht (`ELSTERN` in `werkstatt/stimme.py`).
+String elsternstimme(Elster wer) => 'elster${wer.nr % 4 + (wer.weiblich ? 0 : 4)}';
 
 /// Ein Kopf aus der Kartei.
 class Elsternkopf extends StatelessWidget {
@@ -165,9 +169,9 @@ class _SteckbriefseiteState extends State<Steckbriefseite> {
 
 /// Die Karteikarte: wer es ist, woran man die Person erkennt und, wenn man sie schon hatte, was sie gestanden hat.
 class Karteiblatt extends StatelessWidget {
-  const Karteiblatt(this.wer, {super.key, this.gestaendnis = false});
+  const Karteiblatt(this.wer, {super.key, this.gestaendnis = false, this.stumm = false});
   final Elster wer;
-  final bool gestaendnis;
+  final bool gestaendnis, stumm;
 
   @override
   Widget build(BuildContext context) {
@@ -194,7 +198,10 @@ class Karteiblatt extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [for (final z in Zeichen.values) Tooltip(message: zeichenname(l, z, wer.zeichen[z.index]), child: Zeichenbild(z, wer.zeichen[z.index], groesse: breit ? 56 : 42))],
           ),
-          if (gestaendnis) ...[const SizedBox(height: 10), Text(zitat(l, wer.gestaendnis), style: s.copyWith(fontStyle: MKlareSchrift.kursive))],
+          if (gestaendnis) ...[
+            const SizedBox(height: 10),
+            Durchsage(zeilen: [if (!stumm) (elsternstimme(wer), wer.gestaendnis)], nach: const Duration(milliseconds: 500), child: Text(zitat(l, wer.gestaendnis), style: s.copyWith(fontStyle: MKlareSchrift.kursive))),
+          ],
         ],
       ),
     );

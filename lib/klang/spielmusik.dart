@@ -28,11 +28,11 @@ const Map<String, Klangbild> spielKlang = {
   passagiereImSturm: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_dampfersturm', pausen: true),
   passagiereImNebel: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.4, atmosphaere: 'atmo_dampfernebel', pausen: true),
   // Quer durch Europa: das Dienstzimmer am Bahnhof, die Straßen, der Speisewagen und der Bahnsteig, wenn es ernst wird.
-  '/elstern': Klangbild(musik: 'spiel_zeitung', pegel: 0.6, atmosphaere: 'atmo_bahnhof', pausen: true, wechsel: ['raetsel_2']),
-  elsternInDerStadt: Klangbild(musik: 'spiel_jagd', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_altstadt', pausen: true, wechsel: ['raetsel_3']),
-  elsternImZug: Klangbild(musik: 'spiel_zeitung', pegel: 0.4, atmosphaere: 'atmo_zug', pausen: true),
-  elsternAufDemSchiff: Klangbild(musik: 'spiel_zeitung', pegel: 0.4, atmosphaere: 'atmo_dampfer', pausen: true),
-  elsternAmGleis: Klangbild(musik: 'spiel_jagd', zweispurig: true, pegel: 0.55, spannung: 0.7, atmosphaere: 'atmo_bahnsteig'),
+  '/elstern': Klangbild(musik: 'spiel_elstern', zweispurig: true, pegel: 0.55, atmosphaere: 'atmo_bahnhof', pausen: true, wechsel: ['raetsel_2']),
+  elsternInDerStadt: Klangbild(musik: 'spiel_elstern', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_altstadt', pausen: true, wechsel: ['raetsel_3', 'spiel_zeitung']),
+  elsternImZug: Klangbild(musik: 'spiel_elstern_abteil', pegel: 0.45, atmosphaere: 'atmo_zug', pausen: true),
+  elsternAufDemSchiff: Klangbild(musik: 'spiel_elstern_abteil', pegel: 0.45, atmosphaere: 'atmo_dampfer', pausen: true),
+  elsternAmGleis: Klangbild(musik: 'spiel_elstern', zweispurig: true, pegel: 0.55, spannung: 0.7, atmosphaere: 'atmo_bahnsteig'),
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
   '/hotel': Klangbild(musik: 'spiel_hotel', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   '/kabinett/runde': _wette,
