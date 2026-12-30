@@ -386,5 +386,491 @@
     ]
    ]
   }
- ]
+ ],
+ "sets": [
+  {
+   "id": "messing",
+   "name": "Brass",
+   "text": "From the box. A bit dented, but they roll."
+  },
+  {
+   "id": "murmel",
+   "von": "mila",
+   "name": "Mila’s marbles",
+   "text": "Glass with a swirl inside. Mila says it is weather."
+  },
+  {
+   "id": "eiche",
+   "von": "albert",
+   "name": "Oak",
+   "text": "Albert turned them himself. There is lead inside and patience outside."
+  },
+  {
+   "id": "moos",
+   "von": "gustl",
+   "name": "Verdigris",
+   "text": "They spent a whole winter in the leaves. Gustl raked them up."
+  },
+  {
+   "id": "buehne",
+   "von": "rosa",
+   "name": "Opening night",
+   "text": "Red lacquer with a gold band. Rosa only throws them in front of an audience."
+  },
+  {
+   "id": "post",
+   "von": "emil",
+   "name": "Express mail",
+   "text": "Yellow, with a postmark. They always arrive."
+  },
+  {
+   "id": "sterne",
+   "von": "karten",
+   "name": "Starry sky",
+   "text": "They came in the envelope with no address. Too lovely to play with, so just right."
+  }
+ ],
+ "karten": "There is a stack of cards in the box, in Emil’s handwriting: twelve throws nobody believes.",
+ "kunst": [
+  {
+   "id": "naeher",
+   "name": "Warming up",
+   "text": "Get closer to the jack than the other boule.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.25,
+     6.7
+    ]
+   ],
+   "ziel": {
+    "punkte": 1
+   },
+   "loesung": [
+    [
+     "legen",
+     -0.1,
+     6.9
+    ]
+   ],
+   "rueck": "Card one. If you can read this, you hit it. In that case, let me tell you something."
+  },
+  {
+   "id": "platzda",
+   "name": "Make way",
+   "text": "Knock the other boule at least a metre away.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0,
+     6.8
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      1.0
+     ]
+    ]
+   },
+   "loesung": [
+    [
+     "schiessen",
+     0,
+     5.2
+    ]
+   ],
+   "rueck": "There is a letter in my bag that I have not been able to deliver for eleven years. There is no street on it and no name."
+  },
+  {
+   "id": "hinten",
+   "name": "Just short of the beam",
+   "text": "The jack is almost at the far beam. Get closer than the other boule, no more than three hands away.",
+   "sau": [
+    0,
+    10.4
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.2,
+     10.1
+    ]
+   ],
+   "ziel": {
+    "punkte": 1,
+    "sauNah": 0.3
+   },
+   "loesung": [
+    [
+     "legen",
+     0,
+     10.4
+    ]
+   ],
+   "rueck": "The envelope says: To the person who throws best in the park. Nothing else. The stamp has a chestnut leaf on it."
+  },
+  {
+   "id": "schubs",
+   "name": "A little push",
+   "text": "Your own boule fell short. Push it up to the jack with the next one.",
+   "sau": [
+    0.2,
+    7.5
+   ],
+   "kugeln": [
+    [
+     "ich",
+     0.2,
+     6.8
+    ],
+    [
+     "gegner",
+     0.55,
+     7.6
+    ]
+   ],
+   "ziel": {
+    "heran": [
+     0,
+     0.3
+    ],
+    "punkte": 1
+   },
+   "loesung": [
+    [
+     "rollen",
+     0.3,
+     7.7
+    ]
+   ],
+   "rueck": "I thought of Gustl first. Gustl looked at the envelope for a long time and said: I only do the raking."
+  },
+  {
+   "id": "briefkasten",
+   "name": "The letter box",
+   "text": "Right between the two of them, into the circle. Do not touch any other boule.",
+   "sau": [
+    0.9,
+    8.6
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.46,
+     7
+    ],
+    [
+     "gegner",
+     0.06,
+     7
+    ]
+   ],
+   "ziel": {
+    "nah": [
+     -0.2,
+     7,
+     0.16
+    ],
+    "still": true
+   },
+   "loesung": [
+    [
+     "legen",
+     -0.2,
+     6.9
+    ]
+   ],
+   "rueck": "Then of Rosa. Rosa said: best? Most beautifully, my dear! Sadly that is a different address."
+  },
+  {
+   "id": "tausch",
+   "name": "Trading places",
+   "text": "Knock the other boule away and end up closest yourself.",
+   "sau": [
+    0.3,
+    7.2
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.42,
+     6.9
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      0.6
+     ]
+    ],
+    "sauNah": 0.7,
+    "punkte": 1
+   },
+   "loesung": [
+    [
+     "legen",
+     0.5,
+     8.0
+    ]
+   ],
+   "rueck": "Albert held the letter up to the light. He says the envelope is neatly folded. From Albert that is a compliment."
+  },
+  {
+   "id": "mauer",
+   "name": "Over the wall",
+   "text": "Four boules are in the way. Get over them without touching any and stay close to the jack.",
+   "sau": [
+    0,
+    7.6
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.45,
+     6.6
+    ],
+    [
+     "gegner",
+     -0.15,
+     6.6
+    ],
+    [
+     "gegner",
+     0.15,
+     6.6
+    ],
+    [
+     "gegner",
+     0.45,
+     6.6
+    ]
+   ],
+   "ziel": {
+    "sauNah": 0.5,
+    "still": true
+   },
+   "loesung": [
+    [
+     "schiessen",
+     0.2,
+     7.4
+    ]
+   ],
+   "rueck": "Mila asked whether the letter is sad because it never arrives. Ever since, it has been allowed to peek out of the bag when the sun is shining."
+  },
+  {
+   "id": "streich",
+   "name": "Two in one go",
+   "text": "Knock both of the other boules away with a single throw.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.14,
+     6.8
+    ],
+    [
+     "gegner",
+     0.14,
+     6.8
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.3
+     ]
+    ]
+   },
+   "loesung": [
+    [
+     "rollen",
+     0.1,
+     9.8
+    ]
+   ],
+   "rueck": "So I practised myself. Not so that the letter would be mine. So that I would know whose it is."
+  },
+  {
+   "id": "karo",
+   "name": "Straight swap",
+   "text": "Hit the other boule and stay exactly where it was.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.1,
+     6.75
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      0.6
+     ]
+    ],
+    "nah": [
+     -0.1,
+     6.75,
+     0.35
+    ]
+   },
+   "loesung": [
+    [
+     "rollen",
+     -0.1,
+     9.4
+    ]
+   ],
+   "rueck": "I thought up twelve throws. Whoever can do all of them, I told myself, gets a letter."
+  },
+  {
+   "id": "bande",
+   "name": "Off the beam",
+   "text": "The straight way is blocked. Use the beam on the right and do not touch any other boule.",
+   "sau": [
+    1.55,
+    8.2
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     1.05,
+     7.7
+    ],
+    [
+     "gegner",
+     1.25,
+     7.55
+    ],
+    [
+     "gegner",
+     1.45,
+     7.4
+    ]
+   ],
+   "ziel": {
+    "bande": true,
+    "punkte": 1,
+    "still": true
+   },
+   "loesung": [
+    [
+     "schiessen",
+     0.6,
+     6.6
+    ]
+   ],
+   "rueck": "The cards lay in this box for nine years. Nobody turned them over. I checked every morning."
+  },
+  {
+   "id": "umzug",
+   "name": "The jack moves house",
+   "text": "Two of your own boules are further back. Bring the jack to them until three boules count.",
+   "sau": [
+    0,
+    6.6
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.2,
+     6.5
+    ],
+    [
+     "gegner",
+     -0.35,
+     6.7
+    ],
+    [
+     "ich",
+     -0.35,
+     8.2
+    ],
+    [
+     "ich",
+     0.25,
+     8.4
+    ]
+   ],
+   "ziel": {
+    "punkte": 3
+   },
+   "loesung": [
+    [
+     "rollen",
+     0.1,
+     8.9
+    ]
+   ],
+   "rueck": "This morning the gravel looked different. Somebody is practising. I am a postman, I know every track on every path."
+  },
+  {
+   "id": "krone",
+   "wuerfe": 2,
+   "name": "The crown",
+   "text": "Two throws against three other boules. In the end both of yours are in front.",
+   "sau": [
+    -0.5,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.68,
+     6.85
+    ],
+    [
+     "gegner",
+     -0.32,
+     6.85
+    ],
+    [
+     "gegner",
+     -0.5,
+     7.25
+    ]
+   ],
+   "ziel": {
+    "punkte": 2
+   },
+   "loesung": [
+    [
+     "rollen",
+     -0.6,
+     8.8
+    ],
+    [
+     "rollen",
+     0.56,
+     7.96
+    ]
+   ],
+   "rueck": "That was the last card. The envelope is at the very bottom of the box. I believe it is for you."
+  }
+ ],
+ "brief": "Good day! I often sit on the bench by the statue and watch you. When you throw, everything goes quiet for a moment, even the goose. I have been meaning to thank you for that. The boules are for you. I always thought they were too lovely to play with.\n\nSomeone from the bench"
 }

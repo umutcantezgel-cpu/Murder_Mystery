@@ -110,6 +110,13 @@ Neben der Bank am Denkmal liegt ein Kiesplatz, an der Kiste mit den Kugeln wähl
 - Gezielt wird mit Maus, Pfeilen oder Finger. Halten holt aus, der Ring wird im Takt klein und groß, Loslassen wirft. Gezählt wird Bild für Bild: Es gilt der Ring, den man sieht, auch wenn der Rechner einmal hängt.
 - Drei Würfe: Rollen, Legen, Schießen.
 
+**Emils Karten** sind zwölf Kunststücke für eine Person (`kunst` in `boule.py`, Regeln in `lib/boule/kunst.dart`). Jede Karte legt Kugeln und Sau aus und nennt ein Ziel: `punkte`, `nah`, `sauNah`, `weg`, `heran`, `still`, `bande`. Vorn steht die Aufgabe, hinten nach dem Gelingen ein Stück der Geschichte, und nach der zwölften liegt ein Brief in der Kiste.
+
+- Jede Karte braucht eine `loesung`. `test/boule/kunst_test.dart` wirft sie nach.
+- Nach vier Fehlversuchen zeigt Emil mit einem Kreidestern, wohin er zielen würde.
+- **Kugelsätze** (`sets`): Wer jemanden zum ersten Mal schlägt, darf auch dessen Kugeln nehmen. Der siebte Satz liegt bei Emils Brief. Gezeichnet sind sie in `lib/boule/platz_bild.dart` (`Kugelart`).
+- Bilder: `SZENEN="0/0/tuer_nord_2/karte:mauer 0/0/tuer_nord_2/karte:mauer:hinten 0/0/tuer_nord_2/karte:krone:brief"`.
+
 `test/altstadt/boule_test.dart` spielt eine ganze Partie nur mit der Taste E, eine Runde mit der Maus und zielt mit dem Finger auf drei Handygrößen. Bilder: `SZENEN="0/0/43.5,28.6/strasse 0/0/tuer_nord_2/boule 0/0/tuer_nord_2/boule:gustl"`, das Spielfeld allein mit `flutter test --no-pub tool/bild/boule_bogen_test.dart`.
 
 ## Magnetangeln

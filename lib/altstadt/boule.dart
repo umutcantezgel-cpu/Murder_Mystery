@@ -2,7 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../boule/kunst.dart';
 import '../boule/partie.dart';
+import '../boule/platz_bild.dart' show Kugelart;
 import '../boule/regeln.dart';
 import '../l10n/sprache.dart';
 
@@ -14,6 +16,20 @@ class Bouleheft {
 
   String get kiste => _j['kiste']! as String;
   String get platz => _j['platz']! as String;
+
+  /// Emils Karten: was auf dem Stapel steht, die Kunststücke und der Brief ganz unten.
+  String get karten => _j['karten']! as String;
+  String get brief => _j['brief']! as String;
+  late final List<Kunststueck> kunst = [for (final k in _j['kunst']! as List) Kunststueck((k as Map).cast())];
+
+  /// Womit man werfen kann, der Reihe nach.
+  late final List<Kugelsatz> saetze = [for (final k in _j['sets']! as List) Kugelsatz((k as Map).cast())];
+
+  bool frei(Kugelsatz k, Boulestand s) => switch (k.von) {
+    null => true,
+    'karten' => kunst.every((x) => s.kunst.contains(x.id)),
+    final wer => (s.bilanz[wer]?.first ?? 0) > 0,
+  };
 
   /// Wo die Kiste mit den Kugeln steht: am Anfang des Bouleplatzes, neben der Kastanie.
   static const kistenort = (41.45, 31.5);
@@ -29,6 +45,17 @@ class Bouleheft {
     final pfad = sprache.value == 'de' ? 'content/altstadt/boule.json' : 'content/altstadt/${sprache.value}/boule.json';
     return _geladen[pfad] ??= rootBundle.loadString(pfad).then((t) => Bouleheft((jsonDecode(t) as Map).cast()));
   }
+}
+
+/// Ein Satz Kugeln. [von] sagt, wer ihn nach der ersten verlorenen Partie hergibt.
+class Kugelsatz {
+  Kugelsatz(this._j);
+  final Map<String, Object?> _j;
+  String get id => _j['id']! as String;
+  String get name => _j['name']! as String;
+  String get text => _j['text']! as String;
+  String? get von => _j['von'] as String?;
+  Kugelart get art => Kugelart.von(id);
 }
 
 class Boulegegner {
@@ -63,7 +90,10 @@ class Boulestand {
   Boulestand();
 
   factory Boulestand.ausJson(Map<String, Object?> j) {
-    final s = Boulestand()..kann = j['kann'] as bool? ?? false;
+    final s = Boulestand()
+      ..kann = j['kann'] as bool? ?? false
+      ..kunst.addAll((j['kunst'] as List? ?? const []).cast<String>())
+      ..kugeln = Kugelart.von(j['kugeln'] as String? ?? '');
     for (final e in (j['bilanz'] as Map? ?? const {}).entries) {
       s.bilanz[e.key as String] = (e.value as List).cast<int>().toList();
     }
@@ -82,12 +112,18 @@ class Boulestand {
   /// Hat schon geworfen und braucht keine Erklärung mehr.
   bool kann = false;
 
+  /// Welche von Emils Karten geschafft sind, und womit man wirft.
+  final Set<String> kunst = {};
+  Kugelart kugeln = Kugelart.messing;
+
   List<int> mit(String wer) => bilanz[wer] ??= [0, 0];
   int gespielt(String wer) => (bilanz[wer] ?? const [0]).fold(0, (a, b) => a + b);
 
   Map<String, Object?> toJson() => {
     'bilanz': bilanz,
     'kann': kann,
+    'kunst': [...kunst],
+    'kugeln': kugeln.name,
     'partie': ?switch (partie) { null => null, final p => {'gegner': p.gegner, 'ich': p.ich, 'er': p.er, 'anwurf': p.anwurf.name, 'runde': p.runde} },
   };
 }

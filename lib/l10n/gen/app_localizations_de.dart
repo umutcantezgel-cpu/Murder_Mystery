@@ -22194,6 +22194,69 @@ class LDe extends L {
   String get boule_noch => 'Noch eine Partie';
 
   @override
+  String get boule_allein => 'Allein üben';
+
+  @override
+  String get boule_karten => 'Emils Karten';
+
+  @override
+  String boule_karten_stand(int n, int alle) {
+    return '$n von $alle geschafft';
+  }
+
+  @override
+  String boule_karte_nr(int n, int alle) {
+    return 'Karte $n von $alle';
+  }
+
+  @override
+  String boule_versuch(int n) {
+    return 'Versuch $n';
+  }
+
+  @override
+  String get boule_noch_wurf => 'Und jetzt der zweite Wurf.';
+
+  @override
+  String get boule_geschafft => 'Geschafft!';
+
+  @override
+  String get boule_nicht_ganz => 'Nicht ganz. Alles liegt wieder am Platz.';
+
+  @override
+  String get boule_andere_karte => 'Andere Karte';
+
+  @override
+  String get boule_naechste_karte => 'Nächste Karte';
+
+  @override
+  String get boule_umschlag => 'Umschlag öffnen';
+
+  @override
+  String get boule_zur_kiste => 'Zurück zur Kiste';
+
+  @override
+  String boule_tipp_emil(String art) {
+    return 'Emils Stern zeigt, wohin er gezielt hat. Wurf: $art';
+  }
+
+  @override
+  String get boule_kugeln => 'Deine Kugeln';
+
+  @override
+  String boule_kugeln_zu(String name) {
+    return 'Gibt es für einen Sieg über $name.';
+  }
+
+  @override
+  String get boule_kugeln_karten => 'Gibt es für alle zwölf Karten.';
+
+  @override
+  String boule_kugeln_neu(String name) {
+    return 'Neu in deiner Kiste: $name';
+  }
+
+  @override
   String get boule_platz_verlassen => 'Platz verlassen';
 
   @override

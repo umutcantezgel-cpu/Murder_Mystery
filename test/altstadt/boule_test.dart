@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/altstadt/boule.dart';
 import 'package:mordakte/altstadt/boulespiel.dart';
 import 'package:mordakte/altstadt/stand.dart';
+import 'package:mordakte/boule/platz_bild.dart' show Kugelart;
 import 'package:mordakte/boule/regeln.dart';
 
 import '../party_widgets/hilfe.dart';
@@ -75,6 +76,7 @@ void main() {
     final b = p.seite.leben!.stand.boule;
     expect(b.mit('mila'), [1, 0], reason: 'Wer immer ruhig loslässt, schlägt Mila');
     expect(b.partie, isNull);
+    expect([for (final k in s.heft!.saetze) if (s.heft!.frei(k, b)) k.id], ['messing', 'murmel'], reason: 'Milas Murmeln gibt es für den Sieg');
     // Nach dem Schluss kommt eine Geschichte, dann noch eine Partie.
     expect(find.byKey(const ValueKey('boule-weiter')), findsOneWidget);
     for (var i = 0; i < 12 && s.phase == Boulephase.aus; i++) {
@@ -146,6 +148,63 @@ void main() {
       expect(t.takeException(), isNull);
     });
   }
+
+  testWidgets('Emils Karten: alle zwölf nur mit E, danach der Umschlag und die Kugeln darin', (t) async {
+    groesse(t, const Size(1280, 720));
+    final p = await Altstadtprobe.oeffne(t, tastatur: true);
+    await p.hinaus();
+    p.seite.spieleBoule();
+    await p.warteAuf(find.byKey(const ValueKey('boule-karten')));
+    await p.tippe('boule-kugeln-sterne');
+    expect(p.seite.leben!.stand.boule.kugeln, Kugelart.messing, reason: 'Noch nicht freigespielt');
+    await t.sendKeyEvent(LogicalKeyboardKey.keyK);
+    await p.warte(3);
+    final s = spiel(t), boule = p.seite.leben!.stand.boule;
+    Future<void> wirf(Wurfart art, double x, double y) async {
+      await bis(p, () => s.phase == Boulephase.zielen);
+      await t.sendKeyEvent(const [LogicalKeyboardKey.digit1, LogicalKeyboardKey.digit2, LogicalKeyboardKey.digit3][art.index]);
+      s
+        ..zielX = x
+        ..zielY = y;
+      await t.sendKeyDownEvent(LogicalKeyboardKey.keyE);
+      await ruhig(t);
+      await t.sendKeyUpEvent(LogicalKeyboardKey.keyE);
+      expect(s.phase, Boulephase.fliegt);
+    }
+
+    // Fünfmal daneben: Alles liegt wieder da, und Emil hilft mit einem Stern.
+    for (var i = 0; i < 4; i++) {
+      await wirf(Wurfart.legen, -1.5, 4);
+    }
+    await bis(p, () => s.phase == Boulephase.zielen);
+    expect((s.versuch, s.bild.stern?.x), (5, s.kunst!.loesung.first.x));
+    expect(boule.kunst, isEmpty);
+    // Weiterblättern geht auch ungelöst, und zurück.
+    final erste = s.kunst!.id;
+    await t.sendKeyEvent(LogicalKeyboardKey.keyK);
+    expect(s.kunst!.id, isNot(erste));
+    await t.sendKeyEvent(LogicalKeyboardKey.pageUp);
+    expect((s.kunst!.id, s.versuch), (erste, 1));
+    for (var i = 0; i < 12; i++) {
+      final k = s.kunst!;
+      expect(boule.kunst, isNot(contains(k.id)));
+      for (final w in k.loesung) {
+        await wirf(w.art, w.x, w.y);
+      }
+      await bis(p, () => s.phase == Boulephase.gezaehlt);
+      await p.warte(8);
+      expect(boule.kunst, contains(k.id));
+      expect(find.text(k.rueck), findsOneWidget, reason: 'Die Karte dreht sich um');
+      await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await p.warte(2);
+    }
+    expect(find.byKey(const ValueKey('boule-brief')), findsOneWidget);
+    await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await p.warte(3);
+    await p.tippe('boule-kugeln-sterne');
+    final neu = Stadtstand.ausJson((jsonDecode(jsonEncode(p.seite.leben!.stand.toJson())) as Map).cast()).boule;
+    expect((neu.kunst.length, neu.kugeln), (12, Kugelart.sterne));
+  });
 
   test('Die Gegner werfen verschieden gut, und jeder hat etwas zu sagen', () {
     final heft = Bouleheft((jsonDecode(File('content/altstadt/boule.json').readAsStringSync()) as Map).cast()), en = Bouleheft((jsonDecode(File('content/altstadt/en/boule.json').readAsStringSync()) as Map).cast());

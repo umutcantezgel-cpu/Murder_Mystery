@@ -22124,6 +22124,69 @@ class LEn extends L {
   String get boule_noch => 'Play again';
 
   @override
+  String get boule_allein => 'Practise on your own';
+
+  @override
+  String get boule_karten => 'Emil’s cards';
+
+  @override
+  String boule_karten_stand(int n, int alle) {
+    return '$n of $alle done';
+  }
+
+  @override
+  String boule_karte_nr(int n, int alle) {
+    return 'Card $n of $alle';
+  }
+
+  @override
+  String boule_versuch(int n) {
+    return 'Attempt $n';
+  }
+
+  @override
+  String get boule_noch_wurf => 'And now the second throw.';
+
+  @override
+  String get boule_geschafft => 'Done!';
+
+  @override
+  String get boule_nicht_ganz => 'Not quite. Everything is back in place.';
+
+  @override
+  String get boule_andere_karte => 'Another card';
+
+  @override
+  String get boule_naechste_karte => 'Next card';
+
+  @override
+  String get boule_umschlag => 'Open the envelope';
+
+  @override
+  String get boule_zur_kiste => 'Back to the box';
+
+  @override
+  String boule_tipp_emil(String art) {
+    return 'Emil’s star shows where he aimed. Throw: $art';
+  }
+
+  @override
+  String get boule_kugeln => 'Your boules';
+
+  @override
+  String boule_kugeln_zu(String name) {
+    return 'Yours once you beat $name.';
+  }
+
+  @override
+  String get boule_kugeln_karten => 'Yours once you finish all twelve cards.';
+
+  @override
+  String boule_kugeln_neu(String name) {
+    return 'New in your box: $name';
+  }
+
+  @override
   String get boule_platz_verlassen => 'Leave the pitch';
 
   @override

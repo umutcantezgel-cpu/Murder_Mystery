@@ -13,6 +13,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/altstadt/boule.dart';
+import 'package:mordakte/altstadt/boulespiel.dart';
+import 'package:mordakte/boule/platz_bild.dart' show Kugelart;
 import 'package:mordakte/altstadt/faelle.dart';
 import 'package:mordakte/altstadt/karte.dart';
 import 'package:mordakte/altstadt/seite.dart';
@@ -128,9 +131,40 @@ void main() {
             await t.pump();
             await p.hoereZu();
           // boule: die Kiste, boule:rosa: vor dem ersten Wurf
+          // karte:mauer: eines von Emils Kunststücken, karte:mauer:hinten: geschafft, brief: der Umschlag
           case ['boule', ...final wer]:
             p.seite.spieleBoule(wer.firstOrNull);
             await p.warte(40);
+          case ['karte', final id, ...final rest]:
+            final heft = (await t.runAsync(Bouleheft.laden))!, boule = p.seite.leben!.stand.boule;
+            boule.kunst.addAll([for (final k in heft.kunst) if (rest.contains('brief') ? k.id != id : heft.kunst.indexOf(k) < 4) k.id]);
+            boule.bilanz.addAll({'mila': [1, 0], 'rosa': [2, 1]});
+            boule.kugeln = Kugelart.buehne;
+            p.seite.spieleBoule();
+            await p.warte(40);
+            final spiel = t.state<BoulespielState>(find.byType(Boulespiel))..nimmKarte(heft.kunst.firstWhere((k) => k.id == id));
+            await p.warte(8);
+            if (rest.isEmpty) break;
+            for (final w in spiel.kunst!.loesung) {
+              while (spiel.phase != Boulephase.zielen) {
+                await p.warte(1);
+              }
+              spiel
+                ..art = w.art
+                ..zielX = w.x
+                ..zielY = w.y
+                ..holeAus();
+              for (var s = 0.0; s < BoulespielState.umlauf / 2; s += 0.05) {
+                await t.pump(const Duration(milliseconds: 50));
+              }
+              spiel.lassLos();
+            }
+            for (var i = 0; i < 200 && spiel.phase != Boulephase.gezaehlt; i++) {
+              await p.warte(1);
+            }
+            await p.warte(20);
+            if (rest.contains('brief')) spiel.weiter();
+            await p.warte(5);
           // schach:timo, schach:berta (Rätselheft), schach:martha:e2e4:… mit schon gemachten Zügen
           case ['schach', final wer, ...final zuege]:
             if (zuege.isNotEmpty) p.seite.leben!.stand.schach.partie = (gegner: wer, weiss: true, zuege: [for (final z in zuege) feldVon(z.substring(0, 2)) | feldVon(z.substring(2)) << 6]);

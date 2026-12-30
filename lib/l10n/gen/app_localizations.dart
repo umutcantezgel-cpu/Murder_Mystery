@@ -35559,6 +35559,108 @@ abstract class L {
   /// **'Noch eine Partie'**
   String get boule_noch;
 
+  /// Überschrift an der Kugelkiste über den Kunststücken für eine Person.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein üben'**
+  String get boule_allein;
+
+  /// Eintrag an der Kugelkiste: zwölf Kunststücke zum Alleinüben.
+  ///
+  /// In de, this message translates to:
+  /// **'Emils Karten'**
+  String get boule_karten;
+
+  /// Wie viele Kunststücke geschafft sind.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle} geschafft'**
+  String boule_karten_stand(int n, int alle);
+
+  /// Über dem Kunststück: die wievielte Karte das ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte {n} von {alle}'**
+  String boule_karte_nr(int n, int alle);
+
+  /// Der wievielte Versuch bei diesem Kunststück gerade läuft.
+  ///
+  /// In de, this message translates to:
+  /// **'Versuch {n}'**
+  String boule_versuch(int n);
+
+  /// Kunststück mit zwei Würfen: der erste ist geworfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt der zweite Wurf.'**
+  String get boule_noch_wurf;
+
+  /// Das Kunststück ist gelungen.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft!'**
+  String get boule_geschafft;
+
+  /// Das Kunststück ist misslungen, die Kugeln liegen wieder wie am Anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht ganz. Alles liegt wieder am Platz.'**
+  String get boule_nicht_ganz;
+
+  /// Knopf: ein anderes Kunststück vornehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Karte'**
+  String get boule_andere_karte;
+
+  /// Knopf nach einem geschafften Kunststück.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Karte'**
+  String get boule_naechste_karte;
+
+  /// Knopf nach dem letzten Kunststück: Darin liegt ein Brief.
+  ///
+  /// In de, this message translates to:
+  /// **'Umschlag öffnen'**
+  String get boule_umschlag;
+
+  /// Knopf: zurück zur Auswahl, wer mitspielt und was man übt.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zur Kiste'**
+  String get boule_zur_kiste;
+
+  /// Hilfe nach einigen Versuchen: Auf dem Kies liegt ein Stern, und so wurde geworfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Emils Stern zeigt, wohin er gezielt hat. Wurf: {art}'**
+  String boule_tipp_emil(String art);
+
+  /// Überschrift über der Auswahl, mit welchen Kugeln man wirft.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kugeln'**
+  String get boule_kugeln;
+
+  /// Diese Kugeln sind noch nicht frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Gibt es für einen Sieg über {name}.'**
+  String boule_kugeln_zu(String name);
+
+  /// Diese Kugeln sind noch nicht frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Gibt es für alle zwölf Karten.'**
+  String get boule_kugeln_karten;
+
+  /// Nach dem ersten Sieg: Man darf jetzt mit den Kugeln des anderen werfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu in deiner Kiste: {name}'**
+  String boule_kugeln_neu(String name);
+
   /// Knopf: vom Bouleplatz zurück in den Park.
   ///
   /// In de, this message translates to:

@@ -162,6 +162,87 @@ class Platzkulisse {
   }
 }
 
+/// Womit man wirft. Mehr als Messing gibt es erst, wenn man jemanden geschlagen oder alle Karten geschafft hat.
+enum Kugelart {
+  messing(Color(0xFFFFF3CF), Color(0xFFD9A441), Color(0xFF6B4312)),
+  murmel(Color(0xFFF2FFFB), Color(0xFF66C7B4), Color(0xFF14544E)),
+  eiche(Color(0xFFF6DDB4), Color(0xFFB57A42), Color(0xFF4E2C12)),
+  moos(Color(0xFFDDF3DC), Color(0xFF6FA98C), Color(0xFF6A3A1C)),
+  buehne(Color(0xFFFFC9BE), Color(0xFFC42B33), Color(0xFF4F0A14)),
+  post(Color(0xFFFFFAD0), Color(0xFFF2C81E), Color(0xFF7A5200)),
+  sterne(Color(0xFFC9B8FF), Color(0xFF4A2F94), Color(0xFF160B3C));
+
+  const Kugelart(this.hell, this.mitte, this.dunkel);
+  final Color hell, mitte, dunkel;
+
+  static Kugelart von(String id) => values.asNameMap()[id] ?? messing;
+
+  /// Was darauf zu sehen ist, um die Mitte gemalt und schon auf die Kugel beschnitten. [d] wandert beim Rollen.
+  void zier(Canvas c, double r, double d) {
+    Paint strich(Color f, double b) => Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(0.8, r * b)
+      ..color = f;
+    void reif(double y, Paint p, [double h = 0.5]) => c.drawOval(Rect.fromCenter(center: Offset(0, d + r * y), width: r * 2, height: r * h), p);
+    switch (this) {
+      case messing:
+        final p = strich(dunkel.withValues(alpha: 0.75), 0.09);
+        reif(-0.2, p);
+        reif(0.2, p);
+      case murmel:
+        for (final (i, f) in const [Color(0xFFF6C445), Color(0xFFE8637A), Color(0xFFFFFFFF)].indexed) {
+          final y = d + r * (i - 1) * 0.34;
+          c.drawPath(
+            Path()
+              ..moveTo(-r, y + r * 0.3)
+              ..cubicTo(-r * 0.4, y - r * 0.7, r * 0.3, y + r * 0.8, r, y - r * 0.25),
+            strich(f.withValues(alpha: 0.85), 0.17),
+          );
+        }
+      case eiche:
+        final p = strich(dunkel.withValues(alpha: 0.6), 0.055);
+        for (final g in const [0.3, 0.75, 1.2, 1.65]) {
+          c.drawOval(Rect.fromCenter(center: Offset(r * 0.2, d + r * 0.1), width: r * g * 1.15, height: r * g * 0.8), p);
+        }
+      case moos:
+        for (final (x, y, g) in const [(-0.5, -0.2, 0.3), (0.3, -0.5, 0.22), (0.45, 0.3, 0.34), (-0.2, 0.5, 0.26), (0.0, 0.0, 0.16)]) {
+          c.drawCircle(Offset(x * r, y * r + d * 0.7), g * r, Paint()..color = const Color(0xFFB0713C).withValues(alpha: 0.8));
+        }
+        reif(0, strich(dunkel.withValues(alpha: 0.7), 0.08));
+      case buehne:
+        reif(0, strich(const Color(0xFF7E1018), 0.42), 0.6);
+        reif(0, strich(const Color(0xFFF5CC62), 0.24), 0.6);
+      case post:
+        // Der Stempel: ein Kreis und drei Wellen.
+        final p = strich(const Color(0xFF3A2C10).withValues(alpha: 0.85), 0.08);
+        c.drawCircle(Offset(-r * 0.25, d), r * 0.4, p);
+        for (final y in const [-0.24, 0.0, 0.24]) {
+          c.drawPath(
+            Path()
+              ..moveTo(r * 0.12, d + y * r)
+              ..quadraticBezierTo(r * 0.35, d + (y - 0.16) * r, r * 0.55, d + y * r)
+              ..quadraticBezierTo(r * 0.78, d + (y + 0.16) * r, r, d + y * r),
+            p,
+          );
+        }
+      case sterne:
+        for (final (x, y, g) in const [(-0.45, -0.1, 0.24), (0.35, -0.45, 0.17), (0.3, 0.32, 0.27), (-0.2, 0.62, 0.15), (-0.1, -0.66, 0.13)]) {
+          c.drawPath(stern(Offset(x * r, y * r + d * 0.7), g * r), Paint()..color = const Color(0xFFFFE08A));
+        }
+        c.drawCircle(Offset.zero, r * 0.96, strich(const Color(0xFFE9B94E), 0.1));
+    }
+  }
+
+  static Path stern(Offset o, double r) {
+    final p = Path();
+    for (var i = 0; i < 10; i++) {
+      final w = -math.pi / 2 + i * math.pi / 5, g = i.isEven ? r : r * 0.45, q = o + Offset(math.cos(w) * g, math.sin(w) * g);
+      i == 0 ? p.moveTo(q.dx, q.dy) : p.lineTo(q.dx, q.dy);
+    }
+    return p..close();
+  }
+}
+
 /// Wohin gerade gezielt wird.
 typedef Zielbild = ({Wurfziel ziel, double ring, bool holtAus});
 
@@ -180,6 +261,13 @@ class Platzbild extends ChangeNotifier {
   /// Welche Kugeln gerade gezählt werden, und das Maßband zur nächsten.
   Set<int> zaehlt = const {};
   ({Kugel kugel, String text})? band;
+
+  /// Womit die eigene Figur wirft.
+  Kugelart art = Kugelart.messing;
+
+  /// Bei Emils Karten: der Kreidekreis, in dem die Kugel liegen soll, und der Stern, der sagt, wohin er selbst gezielt hat.
+  ({double x, double y, double r})? kreis;
+  ({double x, double y})? stern;
 
   /// Farben der Ärmel und Hände: eigene Figur und Gegenüber.
   ({Color aermel, Color haut}) ich = (aermel: const Color(0xFF7A2530), haut: const Color(0xFFE0B89A)), er = (aermel: const Color(0xFF3A5068), haut: const Color(0xFFE0B89A));
@@ -209,10 +297,8 @@ class Platzmaler extends CustomPainter {
     return aus;
   }();
 
-  static const metall = {
-    Seite.ich: (hell: Color(0xFFFFF3CF), mitte: Color(0xFFD9A441), dunkel: Color(0xFF6B4312)),
-    Seite.gegner: (hell: Color(0xFFE9F2FA), mitte: Color(0xFF6D8296), dunkel: Color(0xFF1E2A36)),
-  };
+  /// Die Kugeln der anderen.
+  static const stahl = (hell: Color(0xFFE9F2FA), mitte: Color(0xFF6D8296), dunkel: Color(0xFF1E2A36));
 
   @override
   void paint(Canvas c, Size s) {
@@ -226,6 +312,7 @@ class Platzmaler extends CustomPainter {
     _spuren(c, a, l);
     final w = b.welt;
     if (w != null) {
+      _kreide(c, a);
       if (b.band case final band?) _band(c, a, w, band.kugel, band.text);
       final reihe = [...w.kugeln]..sort((p, q) => q.y.compareTo(p.y));
       for (final k in reihe) {
@@ -382,17 +469,41 @@ class Platzmaler extends CustomPainter {
     );
   }
 
+  /// Was Emil mit Kreide auf den Kies gemalt hat.
+  void _kreide(Canvas c, Auge a) {
+    if (b.kreis case final k?) {
+      final p = Path();
+      for (var i = 0; i <= 36; i++) {
+        final o = a.p(k.x + math.cos(i * math.pi / 18) * k.r, k.y + math.sin(i * math.pi / 18) * k.r, 0.01);
+        i == 0 ? p.moveTo(o.dx, o.dy) : p.lineTo(o.dx, o.dy);
+      }
+      c
+        ..drawPath(p, Paint()..color = const Color(0x40FFFFFF))
+        ..drawPath(p, Paint()..style = PaintingStyle.stroke..strokeWidth = 4..color = const Color(0xEEFFFFFF));
+    }
+    if (b.stern case final s?) {
+      final o = a.p(s.x, s.y, 0.01), g = math.max(9.0, a.mass(s.y) * 0.13);
+      c
+        ..save()
+        ..translate(o.dx, o.dy)
+        ..scale(1, 0.55)
+        ..drawPath(Kugelart.stern(Offset.zero, g), Paint()..style = PaintingStyle.stroke..strokeWidth = 5..strokeJoin = StrokeJoin.round..color = const Color(0x99000000))
+        ..drawPath(Kugelart.stern(Offset.zero, g), Paint()..color = const Color(0xFFFFE27A))
+        ..restore();
+    }
+  }
+
   void _kugel(Canvas c, Auge a, Kugel k, Platzlicht l) {
     if (k.y < a.b.y + 0.6) return;
     final o = a.p(k.x, k.y, k.z), r = k.r * a.mass(k.y, k.z);
     if (b.zaehlt.contains(k.nr)) {
       c.drawCircle(o, r + 5, Paint()..style = PaintingStyle.stroke..strokeWidth = 2.5..color = akzent);
     }
-    kugel(c, o, r, k.seite, l, dreh: k.dreh);
+    kugel(c, o, r, k.seite, l, dreh: k.dreh, art: b.art);
   }
 
   /// Eine Kugel oder das Schweinchen, auch für Hand und Anzeige.
-  static void kugel(Canvas c, Offset o, double r, Seite? seite, Platzlicht l, {double dreh = 0}) {
+  static void kugel(Canvas c, Offset o, double r, Seite? seite, Platzlicht l, {double dreh = 0, Kugelart art = Kugelart.messing}) {
     if (seite == null) {
       final rosa = l.faerbe(const Color(0xFFF28DA0));
       c.drawCircle(o, r, Paint()..shader = ui.Gradient.radial(o.translate(-r * 0.35, -r * 0.4), r * 1.5, [Color.lerp(rosa, Colors.white, 0.55)!, rosa, Color.lerp(rosa, const Color(0xFF5A1C2C), 0.55)!], const [0, 0.5, 1]));
@@ -408,28 +519,26 @@ class Platzmaler extends CustomPainter {
       }
       return;
     }
-    final m = metall[seite]!, mitte = l.faerbe(m.mitte);
+    final m = seite == Seite.ich ? (hell: art.hell, mitte: art.mitte, dunkel: art.dunkel) : stahl, mitte = l.faerbe(m.mitte);
     c.drawCircle(
       o,
       r,
       Paint()..shader = ui.Gradient.radial(o.translate(-r * 0.38, -r * 0.44), r * 1.62, [l.abend ? Color.lerp(m.hell, mitte, 0.4)! : m.hell, mitte, m.dunkel, Color.lerp(m.dunkel, l.kies, 0.3)!], const [0, 0.38, 0.86, 1]),
     );
-    // Rillen: zwei für die eigenen, ein Kreuz für die anderen. So erkennt man sie auch ohne Farbe.
+    // Die anderen tragen ein Kreuz, die eigenen nie. So erkennt man sie auch ohne Farbe.
     c
       ..save()
       ..clipPath(Path()..addOval(Rect.fromCircle(center: o, radius: r)))
       ..translate(o.dx, o.dy)
       ..rotate(seite == Seite.ich ? -0.5 : 0.4);
-    final rille = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = math.max(0.8, r * 0.09)
-      ..color = m.dunkel.withValues(alpha: 0.75);
     final d = math.sin(dreh) * r * 0.5;
     if (seite == Seite.ich) {
-      c
-        ..drawOval(Rect.fromCenter(center: Offset(0, d - r * 0.2), width: r * 2, height: r * 0.5), rille)
-        ..drawOval(Rect.fromCenter(center: Offset(0, d + r * 0.2), width: r * 2, height: r * 0.5), rille);
+      art.zier(c, r, d);
     } else {
+      final rille = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(0.8, r * 0.09)
+        ..color = m.dunkel.withValues(alpha: 0.75);
       c
         ..drawOval(Rect.fromCenter(center: Offset(0, d), width: r * 2, height: r * 0.6), rille)
         ..drawOval(Rect.fromCenter(center: Offset(d, 0), width: r * 0.6, height: r * 2), rille);
@@ -524,7 +633,7 @@ class Platzmaler extends CustomPainter {
       final an = hand + quer * (i - 0.5) * 22.0 * k * r;
       c.drawLine(an, an + weg * (54 - (i - 0.5).abs() * 7) * k, Paint()..shader = fleisch.shader..strokeWidth = 23 * k..strokeCap = StrokeCap.round);
     }
-    if (b.arm < 0.55) kugel(c, mitte, rk, b.handSau ? null : wer, l);
+    if (b.arm < 0.55) kugel(c, mitte, rk, b.handSau ? null : wer, l, art: b.art);
     final daumen = hand + quer * -r * 38 * k;
     c.drawLine(daumen, daumen + weg * 34 * k + quer * r * 14 * k, Paint()..color = Color.lerp(haut, const Color(0xFF5A2A1A), 0.1)!..strokeWidth = 22 * k..strokeCap = StrokeCap.round);
   }

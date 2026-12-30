@@ -314,6 +314,8 @@ def pruefe_boule(d, leute):
     fehler = [f"Boule: {g['id']} kennt niemand" for g in d['gegner'] if g['id'] not in leute]
     fehler += [f"Boule {g['id']}: {f} fehlt" for g in d['gegner'] for f in felder if not g.get(f)]
     fehler += [f"Boule {g['id']}: Stufe oder Geschichten" for g in d['gegner'] if not 1 <= g['stufe'] <= 5 or not g['geschichten']]
+    fehler += [f"Boule {x['id']}: {x['von']} spielt nicht mit" for x in d['sets'][1:] if x['von'] not in {'karten', *(g['id'] for g in d['gegner'])}]
+    fehler += [f"Boule {k['id']}: eine Lösung je Wurf" for k in d['kunst'] if len(k['loesung']) != k.get('wuerfe', 1)]
     return fehler + zweisprachig(d, 'Boule')
 
 

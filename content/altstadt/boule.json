@@ -386,5 +386,491 @@
     ]
    ]
   }
- ]
+ ],
+ "sets": [
+  {
+   "id": "messing",
+   "name": "Messing",
+   "text": "Aus der Kiste. Etwas verbeult, rollen trotzdem."
+  },
+  {
+   "id": "murmel",
+   "von": "mila",
+   "name": "Milas Murmeln",
+   "text": "Glas mit einem Wirbel darin. Mila sagt, das ist Wetter."
+  },
+  {
+   "id": "eiche",
+   "von": "albert",
+   "name": "Eiche",
+   "text": "Albert hat sie selbst gedrechselt. Innen steckt Blei, außen Geduld."
+  },
+  {
+   "id": "moos",
+   "von": "gustl",
+   "name": "Grünspan",
+   "text": "Lagen einen Winter lang im Laub. Gustl hat sie beim Harken gefunden."
+  },
+  {
+   "id": "buehne",
+   "von": "rosa",
+   "name": "Premiere",
+   "text": "Roter Lack mit goldenem Reif. Rosa wirft sie nur vor Publikum."
+  },
+  {
+   "id": "post",
+   "von": "emil",
+   "name": "Eilpost",
+   "text": "Gelb, mit Stempel. Kommen immer an."
+  },
+  {
+   "id": "sterne",
+   "von": "karten",
+   "name": "Sternenhimmel",
+   "text": "Sie lagen im Umschlag ohne Anschrift. Zu schön zum Spielen, also genau richtig."
+  }
+ ],
+ "karten": "In der Kiste steckt ein Stapel Karten mit Emils Schrift: Zwölf Würfe, die mir keiner glaubt.",
+ "kunst": [
+  {
+   "id": "naeher",
+   "name": "Zum Warmwerden",
+   "text": "Näher ans Schweinchen legen als die andere Kugel.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.25,
+     6.7
+    ]
+   ],
+   "ziel": {
+    "punkte": 1
+   },
+   "loesung": [
+    [
+     "legen",
+     -0.1,
+     6.9
+    ]
+   ],
+   "rueck": "Karte eins. Wer das hier liest, hat getroffen. Dann erzähle ich Ihnen etwas."
+  },
+  {
+   "id": "platzda",
+   "name": "Platz da",
+   "text": "Die fremde Kugel mindestens einen Meter weit wegstoßen.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0,
+     6.8
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      1.0
+     ]
+    ]
+   },
+   "loesung": [
+    [
+     "schiessen",
+     0,
+     5.2
+    ]
+   ],
+   "rueck": "In meiner Tasche steckt ein Brief, den ich seit elf Jahren nicht loswerde. Es steht keine Straße darauf und kein Name."
+  },
+  {
+   "id": "hinten",
+   "name": "Kurz vor dem Balken",
+   "text": "Das Schweinchen liegt fast am hinteren Balken. Näher heran als die andere Kugel, höchstens drei Handbreit.",
+   "sau": [
+    0,
+    10.4
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.2,
+     10.1
+    ]
+   ],
+   "ziel": {
+    "punkte": 1,
+    "sauNah": 0.3
+   },
+   "loesung": [
+    [
+     "legen",
+     0,
+     10.4
+    ]
+   ],
+   "rueck": "Auf dem Umschlag steht: An die Person, die im Stadtpark am besten wirft. Mehr nicht. Die Marke zeigt ein Kastanienblatt."
+  },
+  {
+   "id": "schubs",
+   "name": "Ein kleiner Schubs",
+   "text": "Die eigene Kugel ist zu kurz geraten. Mit der nächsten ans Schweinchen schieben.",
+   "sau": [
+    0.2,
+    7.5
+   ],
+   "kugeln": [
+    [
+     "ich",
+     0.2,
+     6.8
+    ],
+    [
+     "gegner",
+     0.55,
+     7.6
+    ]
+   ],
+   "ziel": {
+    "heran": [
+     0,
+     0.3
+    ],
+    "punkte": 1
+   },
+   "loesung": [
+    [
+     "rollen",
+     0.3,
+     7.7
+    ]
+   ],
+   "rueck": "Ich dachte zuerst an Gustl. Gustl hat den Umschlag lange angesehen und gesagt: Ich harke nur."
+  },
+  {
+   "id": "briefkasten",
+   "name": "Der Briefkasten",
+   "text": "Genau zwischen die beiden, in den Kreis. Keine andere Kugel berühren.",
+   "sau": [
+    0.9,
+    8.6
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.46,
+     7
+    ],
+    [
+     "gegner",
+     0.06,
+     7
+    ]
+   ],
+   "ziel": {
+    "nah": [
+     -0.2,
+     7,
+     0.16
+    ],
+    "still": true
+   },
+   "loesung": [
+    [
+     "legen",
+     -0.2,
+     6.9
+    ]
+   ],
+   "rueck": "Dann an Rosa. Rosa sagte: Am besten? Am schönsten, mein Lieber! Das ist leider eine andere Anschrift."
+  },
+  {
+   "id": "tausch",
+   "name": "Platz tauschen",
+   "text": "Die fremde Kugel wegstoßen und danach selbst am nächsten liegen.",
+   "sau": [
+    0.3,
+    7.2
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.42,
+     6.9
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      0.6
+     ]
+    ],
+    "sauNah": 0.7,
+    "punkte": 1
+   },
+   "loesung": [
+    [
+     "legen",
+     0.5,
+     8.0
+    ]
+   ],
+   "rueck": "Albert hat den Brief gegen das Licht gehalten. Er sagt, der Umschlag ist sauber gefaltet. Von Albert ist das ein Kompliment."
+  },
+  {
+   "id": "mauer",
+   "name": "Über die Mauer",
+   "text": "Vier Kugeln stehen im Weg. Hinüber, ohne eine zu berühren, und nah am Schweinchen bleiben.",
+   "sau": [
+    0,
+    7.6
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.45,
+     6.6
+    ],
+    [
+     "gegner",
+     -0.15,
+     6.6
+    ],
+    [
+     "gegner",
+     0.15,
+     6.6
+    ],
+    [
+     "gegner",
+     0.45,
+     6.6
+    ]
+   ],
+   "ziel": {
+    "sauNah": 0.5,
+    "still": true
+   },
+   "loesung": [
+    [
+     "schiessen",
+     0.2,
+     7.4
+    ]
+   ],
+   "rueck": "Mila wollte wissen, ob der Brief traurig ist, weil er nie ankommt. Seitdem darf er bei Sonne oben aus der Tasche schauen."
+  },
+  {
+   "id": "streich",
+   "name": "Zwei auf einen Streich",
+   "text": "Beide fremden Kugeln mit einem einzigen Wurf wegstoßen.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.14,
+     6.8
+    ],
+    [
+     "gegner",
+     0.14,
+     6.8
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.3
+     ]
+    ]
+   },
+   "loesung": [
+    [
+     "rollen",
+     0.1,
+     9.8
+    ]
+   ],
+   "rueck": "Also habe ich selbst geübt. Nicht, damit der Brief mir gehört. Damit ich erkenne, wem er gehört."
+  },
+  {
+   "id": "karo",
+   "name": "Eingetauscht",
+   "text": "Die fremde Kugel treffen und genau dort liegen bleiben, wo sie lag.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.1,
+     6.75
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      0.6
+     ]
+    ],
+    "nah": [
+     -0.1,
+     6.75,
+     0.35
+    ]
+   },
+   "loesung": [
+    [
+     "rollen",
+     -0.1,
+     9.4
+    ]
+   ],
+   "rueck": "Zwölf Würfe habe ich mir ausgedacht. Wer die alle kann, sagte ich mir, bekommt Post."
+  },
+  {
+   "id": "bande",
+   "name": "Über die Bande",
+   "text": "Der gerade Weg ist zu. Den rechten Balken zu Hilfe nehmen und keine andere Kugel berühren.",
+   "sau": [
+    1.55,
+    8.2
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     1.05,
+     7.7
+    ],
+    [
+     "gegner",
+     1.25,
+     7.55
+    ],
+    [
+     "gegner",
+     1.45,
+     7.4
+    ]
+   ],
+   "ziel": {
+    "bande": true,
+    "punkte": 1,
+    "still": true
+   },
+   "loesung": [
+    [
+     "schiessen",
+     0.6,
+     6.6
+    ]
+   ],
+   "rueck": "Neun Jahre lagen die Karten hier in der Kiste. Umgedreht hat sie keiner. Ich habe jeden Morgen nachgesehen."
+  },
+  {
+   "id": "umzug",
+   "name": "Das Schweinchen zieht um",
+   "text": "Zwei eigene Kugeln liegen weiter hinten. Das Schweinchen zu ihnen bringen, bis drei Kugeln zählen.",
+   "sau": [
+    0,
+    6.6
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.2,
+     6.5
+    ],
+    [
+     "gegner",
+     -0.35,
+     6.7
+    ],
+    [
+     "ich",
+     -0.35,
+     8.2
+    ],
+    [
+     "ich",
+     0.25,
+     8.4
+    ]
+   ],
+   "ziel": {
+    "punkte": 3
+   },
+   "loesung": [
+    [
+     "rollen",
+     0.1,
+     8.9
+    ]
+   ],
+   "rueck": "Heute früh lag der Kies anders als sonst. Da übt jemand. Ich bin Briefträger, ich kenne jede Spur auf jedem Weg."
+  },
+  {
+   "id": "krone",
+   "wuerfe": 2,
+   "name": "Die Krone",
+   "text": "Zwei Würfe gegen drei fremde Kugeln. Am Ende liegen beide eigenen vorn.",
+   "sau": [
+    -0.5,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.68,
+     6.85
+    ],
+    [
+     "gegner",
+     -0.32,
+     6.85
+    ],
+    [
+     "gegner",
+     -0.5,
+     7.25
+    ]
+   ],
+   "ziel": {
+    "punkte": 2
+   },
+   "loesung": [
+    [
+     "rollen",
+     -0.6,
+     8.8
+    ],
+    [
+     "rollen",
+     0.56,
+     7.96
+    ]
+   ],
+   "rueck": "Das war die letzte Karte. Ganz unten in der Kiste liegt der Umschlag. Ich glaube, er ist für Sie."
+  }
+ ],
+ "brief": "Guten Tag! Ich sitze oft auf der Bank am Denkmal und schaue Ihnen zu. Wenn Sie werfen, wird es hier einen Augenblick lang ganz still, sogar die Gans. Dafür wollte ich mich einmal bedanken. Die Kugeln sind für Sie. Mir waren sie immer zu schön zum Spielen.\n\nJemand von der Bank"
 }
