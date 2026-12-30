@@ -8829,5 +8829,10 @@
   "ankunft_g22_warten": "Wait",
   "ankunft_g22_nicken": "Nod",
   "ankunft_g22_darf": "May I?",
-  "ankunft_g22_tuch": "Look under the cloth"
+  "ankunft_g22_tuch": "Look under the cloth",
+  "ankunft_g23_hochsehen": "Look up",
+  "ankunft_g23_dose": "Take a quick peek",
+  "ankunft_g23_auspacken": "Keep unpacking",
+  "ankunft_g23_november": "Wait for November",
+  "ankunft_g23_aussteigen": "Get off"
 }

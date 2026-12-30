@@ -26065,4 +26065,19 @@ class LEn extends L {
 
   @override
   String get ankunft_g22_tuch => 'Look under the cloth';
+
+  @override
+  String get ankunft_g23_hochsehen => 'Look up';
+
+  @override
+  String get ankunft_g23_dose => 'Take a quick peek';
+
+  @override
+  String get ankunft_g23_auspacken => 'Keep unpacking';
+
+  @override
+  String get ankunft_g23_november => 'Wait for November';
+
+  @override
+  String get ankunft_g23_aussteigen => 'Get off';
 }

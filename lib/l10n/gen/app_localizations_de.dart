@@ -26140,4 +26140,19 @@ class LDe extends L {
 
   @override
   String get ankunft_g22_tuch => 'Unter das Tuch sehen';
+
+  @override
+  String get ankunft_g23_hochsehen => 'Nach oben sehen';
+
+  @override
+  String get ankunft_g23_dose => 'Kurz hineinsehen';
+
+  @override
+  String get ankunft_g23_auspacken => 'Weiter auspacken';
+
+  @override
+  String get ankunft_g23_november => 'Bis November warten';
+
+  @override
+  String get ankunft_g23_aussteigen => 'Aussteigen';
 }
