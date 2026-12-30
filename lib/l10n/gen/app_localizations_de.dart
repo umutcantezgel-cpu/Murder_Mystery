@@ -28919,6 +28919,25 @@ class LDe extends L {
       'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.';
 
   @override
+  String get handgriff_zauberwand_auftrag =>
+      'Die Wand spielt mit. Finde heraus, was zusammengehört.';
+
+  @override
+  String get handgriff_zauberwand_anfang =>
+      'Zieh ein Zeichen auf ein anderes und sieh, was passiert.';
+
+  @override
+  String get handgriff_zauberwand_nichts => 'Nichts. Nicht einmal Staub.';
+
+  @override
+  String get handgriff_zauberwand_tipp =>
+      'Die beiden, die leuchten, gehören zusammen.';
+
+  @override
+  String get handgriff_zauberwand_tippen =>
+      'Tipp auf das Zeichen, das leuchtet.';
+
+  @override
   String get handgriff_schlupfloch_auftrag =>
       'Jede Vorschrift hat irgendwo ein Loch. Wirf das Stück hindurch.';
 

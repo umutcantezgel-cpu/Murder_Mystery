@@ -28844,6 +28844,24 @@ class LEn extends L {
       'This is the piece you want. One more tip and you’ll see how it’s knitted.';
 
   @override
+  String get handgriff_zauberwand_auftrag =>
+      'The wall plays along. Find out what belongs together.';
+
+  @override
+  String get handgriff_zauberwand_anfang =>
+      'Drag one sign onto another and see what happens.';
+
+  @override
+  String get handgriff_zauberwand_nichts => 'Nothing. Not even dust.';
+
+  @override
+  String get handgriff_zauberwand_tipp =>
+      'The two that are glowing belong together.';
+
+  @override
+  String get handgriff_zauberwand_tippen => 'Tap the sign that’s glowing.';
+
+  @override
   String get handgriff_schlupfloch_auftrag =>
       'Every rule has a hole somewhere. Throw the item through it.';
 

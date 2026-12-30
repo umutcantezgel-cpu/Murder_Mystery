@@ -46640,6 +46640,36 @@ abstract class L {
   /// **'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.'**
   String get handgriff_stricken_tipp;
 
+  /// Auftrag: Zeichen aufeinanderziehen, bis alle Zeilen im Heft stehen
+  ///
+  /// In de, this message translates to:
+  /// **'Die Wand spielt mit. Finde heraus, was zusammengehört.'**
+  String get handgriff_zauberwand_auftrag;
+
+  /// Erste Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh ein Zeichen auf ein anderes und sieh, was passiert.'**
+  String get handgriff_zauberwand_anfang;
+
+  /// Zwei Zeichen haben nichts miteinander zu tun
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts. Nicht einmal Staub.'**
+  String get handgriff_zauberwand_nichts;
+
+  /// Tipp: zwei Zeichen leuchten
+  ///
+  /// In de, this message translates to:
+  /// **'Die beiden, die leuchten, gehören zusammen.'**
+  String get handgriff_zauberwand_tipp;
+
+  /// Tipp: ein Zeichen leuchtet, man muss es nur antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf das Zeichen, das leuchtet.'**
+  String get handgriff_zauberwand_tippen;
+
   /// Auftrag: für jedes Stück den Satz finden, der es durchlässt
   ///
   /// In de, this message translates to:

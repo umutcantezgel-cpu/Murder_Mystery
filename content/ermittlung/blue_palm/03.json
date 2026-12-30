@@ -1633,11 +1633,9 @@
   },
   {
    "id": "r_ausreden",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Ausreden, nur echte",
-   "text": [
-    "Sol hat die Namen auf die Rückseite geschrieben. Wer hat was gesagt, als es ans Bezahlen ging?"
-   ],
+   "text": [],
    "hilfen": [
     "Fang mit der Ziege an. Von Ziegen erzählt hier nur einer.",
     "Der Letzte braucht keine Ausrede. Er redet nur nicht gern."
@@ -1645,22 +1643,98 @@
    "geloest": [
     "Bei Frank hat Sol etwas dazugeschrieben: „Früher immer mit einem Hunderter, und nie das Wechselgeld genommen. Seit zwei Jahren mit Münzen, genau abgezählt. Ich habe nicht gefragt.“"
    ],
-   "links": [
-    "„Meine Schuhe haben keine Taschen.“",
-    "„Ich wollte gerade, aber die Ziege …“",
-    "„Ich schreibe ein Lied über dich.“",
-    "„Gegen Rechnungen bin ich versichert.“",
-    "„Ein Schwan hat das Geld gefaltet.“",
-    "„Hier. Stimmt so.“"
-   ],
-   "rechts": [
-    "Viv",
-    "Gus",
-    "Toby",
-    "Dale",
-    "Dottie",
-    "Frank"
-   ]
+   "szene": {
+    "titel": "Ausreden, nur echte",
+    "auftrag": "Sol hat die Namen auf die Rückseite geschrieben. Wer hat was gesagt, als es ans Bezahlen ging?",
+    "handgriff": "verteilen",
+    "ort": "holz",
+    "wand": "2F5A5C",
+    "tisch": "8A5236",
+    "anfang": "Stell dir vor, sie stehen alle an der Theke. Vor dir liegt, was statt Geld kam.",
+    "leute": [
+     {
+      "wer": "viv",
+      "name": "Viv",
+      "dank": "Keine einzige Tasche. Sieh ruhig nach.",
+      "vor": "Ich zahle mit einem Lied, Schätzchen. Oder mit zwei.",
+      "nein": "Guter Satz. Leider nicht von mir."
+     },
+     {
+      "wer": "gus",
+      "name": "Gus",
+      "dank": "Die Ziege war zuerst! Da steht es! Schriftlich!",
+      "vor": "Ich zahle sofort! Ich muss dir nur noch schnell etwas erzählen!",
+      "nein": "Nein! Da fehlt etwas! Da fehlt ein Tier!"
+     },
+     {
+      "wer": "toby",
+      "name": "Toby",
+      "dank": "Es ist fast fertig. Mir fehlt nur noch ein Reim auf Pfannkuchen.",
+      "vor": "Entschuldigung. Auf Rechnung reimt sich leider nichts.",
+      "nein": "Das reimt sich nicht auf mich."
+     },
+     {
+      "wer": "dale",
+      "name": "Dale",
+      "dank": "Gegen Rechnungen! Mit Selbstbeteiligung, leider.",
+      "vor": "Ein Kunde in Amarillo hat seine Rechnung einmal aufgegessen!",
+      "nein": "Das ist nicht gedeckt!"
+     },
+     {
+      "wer": "dottie",
+      "name": "Dottie",
+      "dank": "Ein sehr ordentlicher Schwan, Kindchen. Ich habe ihm nur gezeigt, wie es geht.",
+      "vor": "Geld liegt immer so unordentlich herum, Kindchen.",
+      "nein": "Das ist nicht meins, Kindchen. Es ist ja nicht einmal gefaltet."
+     },
+     {
+      "wer": "frank",
+      "name": "Frank",
+      "dank": "Stimmt so.",
+      "vor": "Ich zahle.",
+      "nein": "Nein."
+     }
+    ],
+    "dinge": [
+     {
+      "bild": "serviettenschwan",
+      "wem": "dottie",
+      "name": "Ein Schwan aus einer Serviette",
+      "text": "„Ein Schwan hat das Geld gefaltet.“"
+     },
+     {
+      "bild": "urkunde",
+      "wem": "dale",
+      "name": "Eine Police mit goldenem Siegel",
+      "text": "„Gegen Rechnungen bin ich versichert.“"
+     },
+     {
+      "bild": "tanzschuh",
+      "wem": "viv",
+      "name": "Ein Schuh mit einer Schnalle",
+      "text": "„Meine Schuhe haben keine Taschen.“"
+     },
+     {
+      "bild": "muenzreihe",
+      "wem": "frank",
+      "name": "Münzen, der Größe nach",
+      "text": "„Hier. Stimmt so.“"
+     },
+     {
+      "bild": "notentuch",
+      "wem": "toby",
+      "name": "Ein Tuch voller Noten",
+      "text": "„Ich schreibe ein Lied über dich.“"
+     },
+     {
+      "bild": "glocke",
+      "wem": "gus",
+      "name": "Eine Glocke, die nach Ziege riecht",
+      "text": "„Ich wollte gerade, aber die Ziege …“"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_laden",

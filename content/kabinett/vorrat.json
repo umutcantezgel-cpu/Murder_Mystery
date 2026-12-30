@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "zauberwand": {
+   "name": [
+    "Bilderschrift",
+    "Picture writing"
+   ],
+   "text": [
+    "Eine uralte Wand mit einem fürchterlichen Fluch. Zieh die Zeichen aufeinander, dann werden sie lebendig, und du erfährst, was dort wirklich steht.",
+    "An ancient wall with a dreadful curse. Drag the signs onto each other and they come alive, and you’ll find out what it really says."
+   ],
+   "was": "skarabaeus",
+   "farbe": "7A5426"
+  },
   "schlupfloch": {
    "name": [
     "Das Loch in der Vorschrift",
@@ -11925,6 +11937,546 @@
      ]
     }
    }
+  },
+  "zauberwand": {
+   "titel": [
+    [
+     "Der Fluch der Kammer",
+     "The curse of the chamber"
+    ],
+    [
+     "Was da wirklich steht",
+     "What it really says"
+    ],
+    [
+     "Warnung in Stein",
+     "A warning in stone"
+    ],
+    [
+     "Die redselige Wand",
+     "The talkative wall"
+    ],
+    [
+     "Ein sehr altes Schild",
+     "A very old sign"
+    ]
+   ],
+   "auftrag": [
+    "Zieh Zeichen aufeinander und lies, was sie bedeuten.",
+    "Drag signs onto each other and read what they mean."
+   ],
+   "hilfen": [
+    [
+     "Im Heft stehen die Zeichen, die zusammengehören.",
+     "The notebook shows which signs belong together."
+    ],
+    [
+     "Überleg, was man damit zu Hause täte.",
+     "Think about what you’d do with them at home."
+    ],
+    [
+     "Manches muss man danach noch antippen. Manches öfter.",
+     "Some things need a tap afterwards. Some need several."
+    ]
+   ],
+   "ende": [
+    [
+     "Kein Fluch. Eine Hausordnung. Seit dreitausend Jahren hält sich niemand daran.",
+     "Not a curse. House rules. Nobody’s followed them for three thousand years."
+    ],
+    [
+     "Die Gelehrten hatten es mit „ewiger Finsternis“ übersetzt. Knapp daneben.",
+     "The scholars had translated it as “eternal darkness”. Close, but no."
+    ],
+    [
+     "Jemand hat das in Stein gemeißelt, weil Zettel immer verschwinden.",
+     "Somebody carved it in stone because notes always go missing."
+    ]
+   ],
+   "stumm": [
+    [
+     "Die beiden kennen sich nicht.",
+     "These two have never met."
+    ],
+    [
+     "Nichts. Nicht einmal Staub.",
+     "Nothing. Not even dust."
+    ],
+    [
+     "Ein höfliches Schweigen.",
+     "A polite silence."
+    ],
+    [
+     "Die Wand räuspert sich.",
+     "The wall clears its throat."
+    ],
+    [
+     "Das hat der Steinmetz auch probiert.",
+     "The mason tried that too."
+    ]
+   ],
+   "sonst": {
+    "eule": [
+     "Eine Eule. Sie weiß Bescheid und sagt nichts.",
+     "An owl. It knows everything and says nothing."
+    ],
+    "schleife": [
+     "Eine Schleife. Da hat sich jemand etwas merken wollen.",
+     "A bow. Somebody was trying to remember something."
+    ],
+    "arm": [
+     "Ein Arm. Der Rest hatte keinen Platz.",
+     "An arm. There wasn’t room for the rest."
+    ],
+    "vogel": [
+     "Ein Vogel. Er sitzt nur hier, weil es windstill ist.",
+     "A bird. It’s only here because there’s no wind."
+    ],
+    "auge": [
+     "Ein Auge. Es hat dich zuerst gesehen.",
+     "An eye. It saw you first."
+    ],
+    "mund": [
+     "Ein Mund. Er hat dazu nichts zu sagen.",
+     "A mouth. It’s got nothing to say about this."
+    ],
+    "kaefer": [
+     "Ein Käfer. Er hat heute frei.",
+     "A beetle. It’s got the day off."
+    ],
+    "sand": [
+     "Ein Haufen Punkte. Hier hat jemand gefegt.",
+     "A heap of dots. Somebody’s been sweeping."
+    ],
+    "strich2": [
+     "Zwei Striche. Der Steinmetz hat den Meißel ausprobiert.",
+     "Two strokes. The mason was trying out the chisel."
+    ],
+    "topf": [
+     "Ein Krug. Leer, wie immer.",
+     "A jug. Empty, as usual."
+    ]
+   },
+   "sprueche": [
+    {
+     "id": "zwiebeln",
+     "bilder": "zwiebel,messer",
+     "text": [
+      "Zwei Zwiebeln, fein geschnitten.",
+      "Two onions, finely chopped."
+     ],
+     "zeichen": "zwiebel,zwiebel,messer",
+     "bleibt": "messer",
+     "regeln": [
+      {
+       "was": "messer",
+       "auf": "zwiebel",
+       "wird": "zwiebel_klein",
+       "mal": 2,
+       "zeile": 1,
+       "texte": [
+        [
+         "Ein Schnitt, zwei Hälften. Sauber gearbeitet.",
+         "One cut, two halves. A tidy job."
+        ],
+        [
+         "Die zweite auch. Es riecht schon.",
+         "The second one too. You can smell it already."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "weinen",
+     "bilder": "zwiebel,messer,auge",
+     "text": [
+      "Wer Zwiebeln schneidet, wird weinen.",
+      "Whoever cuts onions shall weep."
+     ],
+     "zeichen": "zwiebel,messer,auge",
+     "bleibt": "messer",
+     "regeln": [
+      {
+       "was": "messer",
+       "auf": "zwiebel",
+       "wird": "zwiebel_klein",
+       "texte": [
+        [
+         "Die Zwiebel fällt auseinander. Und nun?",
+         "The onion falls apart. Now what?"
+        ]
+       ]
+      },
+      {
+       "was": "zwiebel_klein",
+       "auf": "auge",
+       "wird": "auge_weint",
+       "zeile": 1,
+       "texte": [
+        [
+         "Dem Auge ist jetzt alles klar. Es läuft über.",
+         "It’s all clear to the eye now. It’s running over."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "teig",
+     "bilder": "aehre,welle,haende",
+     "text": [
+      "Kneten, bis der Arm müde wird.",
+      "Knead until your arm gets tired."
+     ],
+     "zeichen": "aehre,welle,haende",
+     "bleibt": "",
+     "regeln": [
+      {
+       "was": "aehre",
+       "auf": "haende",
+       "wird": "haende_mehl",
+       "rest": "weg",
+       "texte": [
+        [
+         "Mehl in den Händen. Noch staubt es.",
+         "Flour in the hands. Still a bit dusty."
+        ]
+       ]
+      },
+      {
+       "was": "aehre",
+       "auf": "haende_wasser",
+       "wird": "haende_beides",
+       "rest": "weg",
+       "texte": [
+        [
+         "Mehl ins Wasser. Jetzt klebt es.",
+         "Flour into the water. Now it’s sticky."
+        ]
+       ]
+      },
+      {
+       "was": "welle",
+       "auf": "haende",
+       "wird": "haende_wasser",
+       "rest": "weg",
+       "texte": [
+        [
+         "Die Hände halten das Wasser fest. Noch.",
+         "The hands are holding the water. For now."
+        ]
+       ]
+      },
+      {
+       "was": "welle",
+       "auf": "haende_mehl",
+       "wird": "haende_beides",
+       "rest": "weg",
+       "texte": [
+        [
+         "Wasser ins Mehl. Jetzt klebt es.",
+         "Water into the flour. Now it’s sticky."
+        ]
+       ]
+      },
+      {
+       "auf": "haende_beides",
+       "wird": "teig",
+       "mal": 3,
+       "zeile": 1,
+       "texte": [
+        [
+         "Die Hände kneten. Von allein hören sie nicht auf.",
+         "The hands are kneading. They won’t stop by themselves."
+        ],
+        [
+         "Noch einmal.",
+         "Once more."
+        ],
+        [
+         "Rund und glatt. Der Arm ist müde.",
+         "Round and smooth. The arm’s tired."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "blume",
+     "bilder": "sonne,knospe",
+     "text": [
+      "Die Blume gehört ans Fenster.",
+      "The flower belongs by the window."
+     ],
+     "zeichen": "sonne,knospe",
+     "bleibt": "sonne",
+     "regeln": [
+      {
+       "was": "sonne",
+       "auf": "knospe",
+       "wird": "bluete",
+       "zeile": 1,
+       "texte": [
+        [
+         "Die Knospe geht auf. Darauf wartet sie seit der vierten Dynastie.",
+         "The bud opens. It’s been waiting since the Fourth Dynasty."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kitzeln",
+     "bilder": "feder,bein",
+     "text": [
+      "Den Herrscher nicht kitzeln. Er tritt.",
+      "Don’t tickle the ruler. He kicks."
+     ],
+     "zeichen": "feder,bein",
+     "bleibt": "feder",
+     "regeln": [
+      {
+       "was": "feder",
+       "auf": "bein",
+       "wird": "bein_tritt",
+       "zeile": 1,
+       "texte": [
+        [
+         "Das Bein tritt aus. Man hatte es ja hingeschrieben.",
+         "The leg kicks out. Well, they did write it down."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "korb",
+     "bilder": "schlange,korb",
+     "text": [
+      "Erst anklopfen, dann den Deckel heben.",
+      "Knock first, then lift the lid."
+     ],
+     "zeichen": "schlange,korb",
+     "bleibt": "",
+     "regeln": [
+      {
+       "was": "schlange",
+       "auf": "korb",
+       "wird": "korb_voll",
+       "rest": "weg",
+       "texte": [
+        [
+         "Die Schlange zieht ein. Zwei Augen schauen heraus.",
+         "The snake moves in. Two eyes peep out."
+        ]
+       ]
+      },
+      {
+       "auf": "korb_voll",
+       "wird": "korb_tanzt",
+       "zeile": 1,
+       "texte": [
+        [
+         "Angeklopft. Sie kommt heraus und tanzt, weil es sich gehört.",
+         "You knock. Out it comes and dances, as is only polite."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "giessen",
+     "bilder": "welle,schilf",
+     "text": [
+      "Donnerstags die Pflanzen gießen.",
+      "Water the plants on Thursdays."
+     ],
+     "zeichen": "welle,schilf",
+     "bleibt": "welle",
+     "regeln": [
+      {
+       "was": "welle",
+       "auf": "schilf",
+       "wird": "schilf_hoch",
+       "zeile": 1,
+       "texte": [
+        [
+         "Es wächst. Offenbar ist Donnerstag.",
+         "It’s growing. It must be Thursday."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "krug",
+     "bilder": "welle,topf",
+     "text": [
+      "Wer den Krug leert, füllt ihn auch wieder.",
+      "Whoever empties the jug fills it up again."
+     ],
+     "zeichen": "welle,topf",
+     "bleibt": "welle",
+     "regeln": [
+      {
+       "was": "welle",
+       "auf": "topf",
+       "wird": "topf_voll",
+       "zeile": 1,
+       "texte": [
+        [
+         "Voll bis zum Rand. Irgendjemand muss es ja tun.",
+         "Full to the brim. Somebody has to do it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "feierabend",
+     "bilder": "kaefer,sonne",
+     "text": [
+      "Feierabend ist, wenn der Käfer kommt.",
+      "The working day ends when the beetle comes."
+     ],
+     "zeichen": "kaefer,sonne",
+     "bleibt": "",
+     "regeln": [
+      {
+       "was": "kaefer",
+       "auf": "sonne",
+       "wird": "sonne_weg",
+       "rest": "weg",
+       "zeile": 1,
+       "texte": [
+        [
+         "Der Käfer schiebt die Sonne nach Hause. Für heute reicht es.",
+         "The beetle pushes the sun home. That’ll do for today."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fenster",
+     "bilder": "vogel,brot",
+     "text": [
+      "Das Brot nicht am offenen Fenster kühlen.",
+      "Don’t cool the bread at an open window."
+     ],
+     "zeichen": "vogel,brot",
+     "bleibt": "vogel",
+     "regeln": [
+      {
+       "was": "vogel",
+       "auf": "brot",
+       "wird": "brot_krume",
+       "zeile": 1,
+       "texte": [
+        [
+         "Ein paar Krümel bleiben übrig. Der Vogel schaut in die andere Richtung.",
+         "A few crumbs are left. The bird’s looking the other way."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ofen",
+     "bilder": "brot,ofen,strich",
+     "text": [
+      "Nicht dauernd die Ofentür aufmachen.",
+      "Don’t keep opening the oven door."
+     ],
+     "zeichen": "brot,ofen,strich",
+     "bleibt": "",
+     "regeln": [
+      {
+       "was": "brot",
+       "auf": "ofen",
+       "wird": "ofen_brot",
+       "rest": "weg",
+       "texte": [
+        [
+         "Das Brot ist im Ofen. Ob es schon fertig ist?",
+         "The bread’s in the oven. I wonder if it’s done?"
+        ]
+       ]
+      },
+      {
+       "auf": "ofen_brot",
+       "wird": "ofen_aus",
+       "malt": "strich",
+       "zeile": 1,
+       "texte": [
+        [
+         "Nur kurz geschaut, und das Feuer ist aus. Dafür also der Strich.",
+         "Just a quick look, and the fire’s out. So that’s what the stroke is for."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mund",
+     "bilder": "brot,mund",
+     "text": [
+      "Mit vollem Mund wird nicht beschworen.",
+      "No conjuring with your mouth full."
+     ],
+     "zeichen": "brot,mund",
+     "bleibt": "",
+     "regeln": [
+      {
+       "was": "brot",
+       "auf": "mund",
+       "wird": "mund_kaut",
+       "rest": "weg",
+       "zeile": 1,
+       "texte": [
+        [
+         "Der Mund kaut. Die Beschwörung verschiebt sich.",
+         "The mouth’s chewing. The conjuring’s been postponed."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tuer",
+     "bilder": "tuer,strich,strich2",
+     "text": [
+      "Dreimal klopfen, sonst hört es keiner.",
+      "Knock three times or nobody will hear."
+     ],
+     "zeichen": "tuer,strich,strich2",
+     "bleibt": "",
+     "regeln": [
+      {
+       "auf": "tuer",
+       "wird": "tuer_auf",
+       "malt": "strich,strich2",
+       "mal": 3,
+       "zeile": 1,
+       "texte": [
+        [
+         "Einmal geklopft. Nichts.",
+         "You knock once. Nothing."
+        ],
+        [
+         "Zweimal. Drinnen seufzt jemand.",
+         "Twice. Somebody sighs inside."
+        ],
+        [
+         "Dreimal. Zwei Augen, sehr müde, aber höflich.",
+         "Three times. Two eyes, very tired but polite."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   },
   "schlupfloch": {
    "leute": [

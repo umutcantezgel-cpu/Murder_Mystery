@@ -217,6 +217,9 @@ import 'package:mordakte/handgriffe/bild/nachstellen.dart';
 import 'package:mordakte/handgriffe/bild/dirigieren.dart';
 import 'package:mordakte/handgriffe/bild/herauslocken.dart';
 import 'package:mordakte/handgriffe/bild/schlupfloch.dart';
+import 'package:mordakte/handgriffe/bild/zauberwand.dart';
+import 'package:mordakte/handgriffe/zauberwand.dart';
+import 'package:mordakte/handgriffe/zauberwand_spiel.dart';
 import 'package:mordakte/handgriffe/bild/sprechstunde.dart';
 import 'package:mordakte/handgriffe/schlupfloch.dart';
 import 'package:mordakte/handgriffe/schlupfloch_spiel.dart';
@@ -1911,6 +1914,36 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'zauberwand') {
+        final zustand = t.state(find.byType(Zauberwand)) as dynamic, spiel = zustand.spiel as ZauberSpiel, plan = zustand.plan as Zauberplan, u = zustand.einheit as double;
+        var n = 0;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 14);
+        await knips();
+        while (!spiel.fertig) {
+          final (_, von, nach) = spiel.naechstes!;
+          if (von == null) {
+            await t.tapAt(plan.orte[nach].center * u);
+          } else {
+            final a = plan.orte[von].center, b = plan.orte[nach].center;
+            final f = await t.startGesture(a * u);
+            await f.moveTo((a + const Offset(0, -2)) * u);
+            await f.moveTo((Offset.lerp(a, b, 0.6)! + Offset(0, plan.hoch ? 4 : 2)) * u);
+            await _ruhe(t, 4);
+            if (n < 4 || spiel.erledigt == 2) await knips();
+            await f.moveTo((b + Offset(0, plan.hoch ? 4 : 2)) * u);
+            await _ruhe(t, 2);
+            await f.up();
+          }
+          await _ruhe(t, 5);
+          if (von == null) await knips();
+          await _ruhe(t, 35);
+          await knips();
+        }
+        await _ruhe(t, 50);
+        await knips();
         return;
       }
       if (s['handgriff'] == 'schlupfloch') {
