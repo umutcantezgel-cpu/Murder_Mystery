@@ -145,6 +145,21 @@ void main() {
     expect(game.tippen(ziel.mitte), isTrue);
     final ende = game.tippWeg!.last;
     expect((ende - ziel.ort).distance, lessThan(Tuning.interactRange), reason: 'Der Weg endet in Reichweite des Ziels');
+    // Unterwegs gleitet der Wegweiser am Rand entlang. Wer ihn eben noch dort gesehen hat, trifft ihn trotzdem.
+    var gewandert = 0.0;
+    for (var i = 0; i < 90 && gewandert < 40; i++) {
+      game.update(1 / 60);
+      final rec = PictureRecorder();
+      game.render(Canvas(rec));
+      rec.endRecording().dispose();
+      final jetzt = game.wegweiser.where((w) => w.id == ziel.id).firstOrNull;
+      if (jetzt == null) break;
+      final d = (jetzt.mitte - ziel.mitte).distance;
+      if (d > gewandert && i < 55) gewandert = d;
+      // Steht dort inzwischen ein anderer Wegweiser, gilt der.
+      if (d >= 24 && i < 55 && !game.wegweiser.any((w) => (w.mitte - ziel.mitte).distance < 45)) expect(game.zielUnter(ziel.mitte), ziel.id, reason: 'Nach $i Bildern, $d Punkte weiter');
+    }
+    expect(gewandert, greaterThan(24), reason: 'Sonst prüft das hier nichts.');
   });
 
   test('Der Detektiv steht neben dem Ziel, nicht davor', () {

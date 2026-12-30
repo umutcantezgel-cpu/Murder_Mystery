@@ -666,6 +666,13 @@ class MordakteGame extends Game with KeyboardEvents {
     for (final z in _wegweiser) {
       if ((local - z.mitte).distance < 24 * _wegweiserMass) return (z.id, z.ort);
     }
+    // Geht die Person dahinter spazieren, gleitet ihr Wegweiser am Rand entlang: Er gilt auch, wo er eben noch war.
+    for (final z in _wegweiserSpur.reversed) {
+      if ((local - z.mitte).distance >= 24 * _wegweiserMass) continue;
+      for (final w in _wegweiser) {
+        if (w.id == z.id) return (w.id, w.ort);
+      }
+    }
     if (_scene case final scene?) {
       for (final w in _wahlOrte(scene)) {
         final d = (local - _ansteckerMitte(w.spitze)).distance;
@@ -711,7 +718,11 @@ class MordakteGame extends Game with KeyboardEvents {
     if (best != null) return best;
     if (_dingUnter(local) case final d?) return d;
     // Knapp neben einem Zeichen der Wahl ist das Zeichen gemeint, nicht der Boden dahinter.
-    return _wahlUnter(local);
+    if (_wahlUnter(local) case final w?) return w;
+    for (final z in _wegweiser) {
+      if ((local - z.mitte).distance < 38 * _wegweiserMass) return (z.id, z.ort);
+    }
+    return null;
   }
 
   /// Freie Möbel und Türen: nur, wer den Körper trifft, meint das Ding und
@@ -3637,6 +3648,9 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Wegweiser am Bildrand aus dem letzten Bild (zum Antippen).
   final List<({String id, Offset ort, Offset mitte})> _wegweiser = [];
 
+  /// Wo die Wegweiser in der letzten Sekunde waren.
+  final List<({double zeit, String id, Offset mitte})> _wegweiserSpur = [];
+
   double get _wegweiserMass => (math.min(size.x, size.y) / 430).clamp(1.0, 1.8);
 
   /// Wegweiser am Bildrand (Tests).
@@ -3683,6 +3697,9 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Wegweiser am Rand. Nennt das Ziel nichts beim Namen, weisen sie nur auf die
   /// nächsten drei: Ein Rand voller Pfeile weist nirgendwohin.
   void _zeichneWegweiser(Canvas c, StaticScene scene) {
+    _wegweiserSpur
+      ..removeWhere((z) => (_time - z.zeit).abs() > 1)
+      ..addAll([for (final z in _wegweiser) (zeit: _time, id: z.id, mitte: z.mitte)]);
     _wegweiser.clear();
     if (_fuehrung?.eingabeGesperrt == true || !_hasPos || _ext?.kamera != null || _intro >= 0) return;
     final frei = _freierBereich();
