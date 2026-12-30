@@ -71,6 +71,7 @@ import 'kantenprobe.dart';
 import 'kasse.dart';
 import 'doppellupe.dart';
 import 'klebelade.dart';
+import 'kopfhoerer.dart';
 import 'kuerzen.dart';
 import 'packen.dart';
 import 'pantomime.dart';
@@ -259,6 +260,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.nachtragen => Nachtragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.schluesselbund => Schluesselbund(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.hausstrom => Hausstrom(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kopfhoerer => Kopfhoerer(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zeichensprache => Zeichensprache(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.querschnitt => Querschnitt(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.verteilen => Verteilen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

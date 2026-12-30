@@ -36561,6 +36561,54 @@ abstract class L {
   /// **'Er klemmt. Die Punkte auf dem Griff sind andere.'**
   String get handgriff_schluesselbund_punkte;
 
+  /// Auftrag am Mischpult mit Kopfhörer
+  ///
+  /// In de, this message translates to:
+  /// **'Finde heraus, welcher Regler zu welchem Mikrofon gehört.'**
+  String get handgriff_kopfhoerer_auftrag;
+
+  /// Erste Hilfe: den Stecker in eine der Buchsen ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Steck den Kopfhörer in eine Buchse und hör hinein.'**
+  String get handgriff_kopfhoerer_hilfe;
+
+  /// Man hat hineingehört und soll jetzt den Ort bestimmen
+  ///
+  /// In de, this message translates to:
+  /// **'Wo ist das? Tippe auf das Bild, das im selben Takt lebt.'**
+  String get handgriff_kopfhoerer_kleben;
+
+  /// Man will ein Schild ankleben, bevor man zugehört hat
+  ///
+  /// In de, this message translates to:
+  /// **'Hör erst einen Augenblick hinein.'**
+  String get handgriff_kopfhoerer_zuerst;
+
+  /// Die Buchse knistert, der Stecker muss gedreht werden
+  ///
+  /// In de, this message translates to:
+  /// **'Wackelkontakt. Dreh den Stecker, bis es klar wird.'**
+  String get handgriff_kopfhoerer_wackelt;
+
+  /// Am Mikrofon ist es sehr leise, am runden Knopf drehen
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist fast nichts. Dreh den Kopfhörer lauter.'**
+  String get handgriff_kopfhoerer_leise;
+
+  /// Der Kopfhörer ist zu weit aufgedreht
+  ///
+  /// In de, this message translates to:
+  /// **'Das war zu laut. Jetzt hört man auf einem Ohr das Meer.'**
+  String get handgriff_kopfhoerer_laut;
+
+  /// Das falsche Schild an den Regler geklebt
+  ///
+  /// In de, this message translates to:
+  /// **'Das klingt anders. Hör noch einmal hin.'**
+  String get handgriff_kopfhoerer_nein;
+
   /// Auftrag am Sicherungskasten eines Hauses
   ///
   /// In de, this message translates to:

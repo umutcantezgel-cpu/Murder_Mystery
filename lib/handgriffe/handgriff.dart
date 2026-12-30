@@ -68,6 +68,9 @@ enum HandgriffArt {
   /// Sicherungen herausdrehen und nachsehen, wo im Haus das Licht ausgeht (`hausstrom_spiel.dart`).
   hausstrom,
 
+  /// Den Kopfhörer in eine Buchse stecken und hören, wo das Mikrofon hängt (`kopfhoerer_spiel.dart`).
+  kopfhoerer,
+
   /// Jemandem Zeichen mit den eigenen Händen nachmachen und dann selbst ohne Ton etwas sagen (`zeichensprache_spiel.dart`).
   zeichensprache,
 

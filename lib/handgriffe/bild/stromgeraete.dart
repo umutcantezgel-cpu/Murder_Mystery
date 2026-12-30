@@ -128,6 +128,12 @@ void _bild(Stift s, Offset o, double b, double h, Color f) {
     ..koerper(_eck(o.dx - b / 2 + 0.28, o.dy - h / 2 + 0.28, o.dx + b / 2 - 0.28, o.dy + h / 2 - 0.28), f, h: 0, kante: 0);
 }
 
+/// Wand und Boden eines Zimmers, auch für andere Bilder. [muster]: `glatt`, `streifen`, `kachel`, `stein` oder `tupfen`.
+void maleZimmer(Stift s, Rect r, Color wand, Color boden, {String muster = 'glatt'}) => _zimmer(s, r, wand, boden, _Wand.values.byName(muster));
+
+/// Die dunklen Ecken, zum Schluss über alles.
+void maleZimmerecken(Stift s, Rect r) => _ecken(s, r);
+
 /// Ein Tischchen mit zwei Beinen.
 void _tischchen(Stift s, double l, double r, double y, Color f) {
   for (final x in [l + 0.7, r - 0.7]) {
