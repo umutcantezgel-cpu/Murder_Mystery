@@ -17,8 +17,8 @@ class Schokoboden extends Maschinenbild {
   double get _gang => hoch ? -math.pi / 2 : 0;
 
   static const _u = [1.0, 21.0, 41.0, 61.0], _v = 14.0;
-  Offset get _laterne => hoch ? const Offset(41, 77) : const Offset(94, 12);
-  Offset get _stapel => hoch ? const Offset(15, 78.5) : const Offset(91, 43);
+  Offset get _laterne => hoch ? const Offset(41, 75.5) : const Offset(94, 12);
+  Offset get _stapel => hoch ? const Offset(15, 77) : const Offset(91, 43);
 
   Rect _tafel(int i) => Rect.fromPoints(_p(_u[i], -_v), _p(_u[i + 1], _v));
 
