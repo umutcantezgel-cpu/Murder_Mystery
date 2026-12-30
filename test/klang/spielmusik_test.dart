@@ -15,11 +15,11 @@ void main() {
 
   test('Zu jedem Eintrag gibt es eine Seite und alle Stücke', () {
     final wege = File('lib/app/router.dart').readAsStringSync();
-    final ohneSeite = {...butlerImDienst, butlerStille, auftaktImRegen, bunteAnsage, bunteKulisse, unruhAmSchrank, gesuchtAnDerStirn, passagiereAmTisch, passagiereImSturm, passagiereImNebel, elsternInDerStadt, elsternImZug, elsternAufDemSchiff, elsternAmGleis, vogelAmBrett, vogelImWartesaal};
+    final ohneSeite = {rueckwaertsInDerKueche, rueckwaertsImHaus, rueckwaertsWach, ...butlerImDienst, butlerStille, auftaktImRegen, bunteAnsage, bunteKulisse, unruhAmSchrank, gesuchtAnDerStirn, passagiereAmTisch, passagiereImSturm, passagiereImNebel, elsternInDerStadt, elsternImZug, elsternAufDemSchiff, elsternAmGleis, vogelAmBrett, vogelImWartesaal};
     for (final (ort, bild) in spielKlang.entries.map((e) => (e.key, e.value))) {
       if (!ohneSeite.contains(ort)) expect(wege, contains("= '$ort'"), reason: ort);
       if (bild.musik == null) {
-        expect(ort, butlerStille);
+        expect(ort, anyOf(butlerStille, rueckwaertsWach));
         continue;
       }
       for (final d in weitereSpuren(bild.musik!, zweispurig: bild.zweispurig)) {

@@ -116,6 +116,8 @@ class FerneLaute {
     'atmo_dampfersaal': ['tuer', 'schritte', 'knarz'],
     'atmo_dampfersturm': ['kette', 'tuer', 'knarz'],
     'atmo_dampfernebel': ['seil', 'schritte'],
+    'atmo_omakueche': ['turm', 'bahn'],
+    'atmo_schlafhaus': ['turm', 'kauz', 'hund'],
     'atmo_pension': ['schritte', 'knarz'],
     // Eine Schule hört man durch die Wände. Und nachts nur noch von außen.
     'atmo_schule': ['tuer', 'schritte', 'heizung'],
