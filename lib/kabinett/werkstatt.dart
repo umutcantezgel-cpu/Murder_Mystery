@@ -146,6 +146,7 @@ class Werkstatt {
         'laufweg' => _laufweg(r, s, v),
         'schreibprobe' => _schreibprobe(r, s, v),
         'wochenplan' => _wochenplan(r, s, v),
+        'zwilling' => _zwilling(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -660,6 +661,31 @@ class Werkstatt {
       'anfang': _satz(r.pick(v['start']! as List), a),
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Eine Farbe und ein bis drei Schieber. Je schwerer, desto dunkler die Farbe und desto kleiner der Spielraum.
+  Json _zwilling(Rng r, int s, Json v) {
+    const was = [['akku'], ['schrift'], ['schrift', 'akku'], ['schrift', 'punkt', 'uhr'], ['akku', 'punkt', 'uhr']];
+    final a = {'A': r.pick([for (final l in leute.values) l.name])}, dunkel = s == 1 || s == 3 || (s == 4 && r.nextInt(2) == 0), grad = r.nextInt(360);
+    // Jeder Schieber fängt weit weg von seinem Ziel an.
+    Json schieber(String w) {
+      final ziel = 12 + r.nextInt(77);
+      return {'was': w, 'von': ziel > 50 ? 4 + r.nextInt(ziel - 34) : 96 - r.nextInt(66 - ziel), 'ziel': ziel};
+    }
+
+    return {
+      'uhr': '${'${r.nextInt(24)}'.padLeft(2, '0')}:${'${r.nextInt(60)}'.padLeft(2, '0')}',
+      'dunkel': dunkel,
+      'genau': const [1.3, 1.15, 1.0, 0.85, 0.7][s],
+      'farbe': {'grad': grad, 'stark': const [70, 55, 45, 34, 26][s] + r.nextInt(24), if (!dunkel && s < 3) 'von': (grad + 90 + r.nextInt(180)) % 360},
+      'akku': 8 + r.nextInt(90),
+      'schrift': 45 + r.nextInt(30),
+      'punkt': 30 + r.nextInt(30),
+      'regler': [for (final w in was[s]) schieber(w)],
+      'anfang': _satz(r.pick(v[dunkel ? 'dunkel' : 'start']! as List), a),
+      'farbtext': _satz(r.pick(v['farbtext']! as List), a),
+      'ende': _satz(r.pick(v['ende']! as List), a),
     };
   }
 

@@ -53,6 +53,9 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Die Leiste eines Bildschirmfotos nachbauen, bis keine Naht mehr zu sehen ist, und sagen, wessen Handy so aussieht (`zwilling_spiel.dart`).
+  zwilling,
+
   /// Fundstücke auf ihren Tag im Dienstplan legen und ausradierte Sterne freireiben, bis ein Tag übrig bleibt (`wochenplan_spiel.dart`).
   wochenplan,
 

@@ -27,6 +27,7 @@ import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
 import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
 import 'package:mordakte/handgriffe/schreibprobe_spiel.dart';
 import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
+import 'package:mordakte/handgriffe/zwilling_spiel.dart';
 import 'package:mordakte/handgriffe/laufweg_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
 import 'package:mordakte/handgriffe/kleiderstange_spiel.dart';
@@ -343,6 +344,22 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('zwilling')) {
+      final s = ZwillingSpiel(szene), grund = '$stufe $saat';
+      expect(s.regler, hasLength(const [1, 1, 2, 3, 3][stufe - 1]), reason: grund);
+      expect(s.farbziel.distance, lessThanOrEqualTo(0.95), reason: grund);
+      expect((s.farbe - s.farbziel).distance, greaterThan(s.farbraum * 1.5), reason: 'Die Farbe stimmt nicht schon am Anfang. $grund');
+      for (final x in s.regler) {
+        expect((x.wert - x.ziel).abs(), greaterThan(14), reason: '$grund ${x.was}');
+        expect(x.wert, inInclusiveRange(0, 100), reason: grund);
+      }
+      expect([szene['anfang'], szene['ende'], szene['farbtext']].every((t) => '$t'.isNotEmpty && !'$t'.contains('{')), isTrue, reason: grund);
+      for (var i = 0; i < 2000 && !s.fertig; i++) {
+        s.tipp();
+        s.schritt(0.05, (_) {});
+      }
+      expect(s.fertig && s.fehler == 0, isTrue, reason: 'Nur mit Tipps geht es auch. $grund');
     }
     for (final (stufe, saat, szene) in alle('wochenplan')) {
       final s = WochenplanSpiel(szene), grund = '$stufe $saat';

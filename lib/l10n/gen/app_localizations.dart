@@ -38113,6 +38113,54 @@ abstract class L {
   /// In de, this message translates to:
   /// **'An dem Tag hatte {name} Dienst.'**
   String handgriff_wochenplan_andere(String name);
+
+  /// Auftrag: die obere Leiste eines Bildschirmfotos nachbauen, bis kein Unterschied mehr zu sehen ist
+  ///
+  /// In de, this message translates to:
+  /// **'Bau die Leiste nach, bis die Naht verschwindet.'**
+  String get handgriff_zwilling_auftrag;
+
+  /// Beschriftung über der Leiste, die man nachbauen soll
+  ///
+  /// In de, this message translates to:
+  /// **'Das Bild'**
+  String get handgriff_zwilling_vorlage;
+
+  /// Beschriftung unter der Leiste, die man selbst einstellt
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Nachbau'**
+  String get handgriff_zwilling_bau;
+
+  /// Anleitung: oben das Vorbild, darunter die eigene Leiste, die Farbe in der runden Scheibe suchen
+  ///
+  /// In de, this message translates to:
+  /// **'Oben ist das Bild, darunter dein Nachbau. Misch zuerst die Farbe.'**
+  String get handgriff_zwilling_hilfe;
+
+  /// Man sucht eine Farbe, aber der Bildschirm ist noch zu dunkel eingestellt (Regler mit einer Sonne)
+  ///
+  /// In de, this message translates to:
+  /// **'So dunkel sieht alles gleich aus. Dreh die Sonne hoch.'**
+  String get handgriff_zwilling_dunkel;
+
+  /// Alles stimmt überein, jetzt eines der Gesichter antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Unterschied mehr. Wessen Handy sieht so aus?'**
+  String get handgriff_zwilling_frage;
+
+  /// Man tippt ein Gesicht an, bevor der Nachbau fertig ist
+  ///
+  /// In de, this message translates to:
+  /// **'Von diesem Handy weißt du noch nichts.'**
+  String get handgriff_zwilling_erst;
+
+  /// Man hat das falsche Gesicht angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'So sieht dieses Handy nicht aus.'**
+  String get handgriff_zwilling_falsch;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

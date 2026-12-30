@@ -1146,6 +1146,18 @@
    "was": "schuhabdruck",
    "farbe": "6B5A3E"
   },
+  "zwilling": {
+   "name": [
+    "Zum Verwechseln",
+    "Spitting image"
+   ],
+   "text": [
+    "Oben das Bild, unten dein Nachbau. Misch und schieb, bis du keine Naht mehr siehst.",
+    "The picture on top, your copy below. Mix and slide until you can’t see a seam."
+   ],
+   "was": "handy",
+   "farbe": "4E6E8A"
+  },
   "wochenplan": {
    "name": [
     "Der Tag dazwischen",
@@ -10536,6 +10548,96 @@
     [
      "Werkstatt",
      "Workshop"
+    ]
+   ]
+  },
+  "zwilling": {
+   "titel": [
+    [
+     "Zum Verwechseln",
+     "Spitting image"
+    ],
+    [
+     "Ohne Naht",
+     "Seamless"
+    ],
+    [
+     "Welches ist das echte?",
+     "Which one is real?"
+    ],
+    [
+     "Abgeguckt",
+     "Copycat"
+    ]
+   ],
+   "hilfen": [
+    [
+     "Zieh den Ring durch die Farbscheibe. Je näher du bist, desto höher klingt es.",
+     "Drag the ring across the colour disc. The closer you are, the higher it sounds."
+    ],
+    [
+     "Außen sind die Farben kräftig, zur Mitte hin werden sie dunkler.",
+     "Colours are strong at the edge and get darker towards the middle."
+    ],
+    [
+     "Was passt, rastet von selbst ein. Dann ist das Nächste dran.",
+     "Whatever fits clicks into place by itself. Then move on to the next one."
+    ]
+   ],
+   "start": [
+    [
+     "Oben das Bild, unten dein Nachbau. Misch zuerst die Farbe.",
+     "The picture on top, your copy below. Mix the colour first."
+    ],
+    [
+     "{A} sagt, das kann niemand nachbauen. Fang mit der Farbe an.",
+     "{A} says nobody can copy this. Start with the colour."
+    ],
+    [
+     "{A} hat das Bild geschickt. Mach eines, das genauso aussieht.",
+     "{A} sent the picture. Make one that looks exactly the same."
+    ]
+   ],
+   "dunkel": [
+    [
+     "Oben das Bild, unten dein Nachbau. Dreh zuerst die Sonne hoch.",
+     "The picture on top, your copy below. Turn the sun up first."
+    ],
+    [
+     "{A} macht nachts immer alles dunkel. Dreh zuerst die Sonne hoch.",
+     "{A} always keeps it dark at night. Turn the sun up first."
+    ]
+   ],
+   "farbtext": [
+    [
+     "Sitzt. Die Naht ist weg.",
+     "That’s it. The seam is gone."
+    ],
+    [
+     "Genau diese Farbe. {A} hat noch einen Schal davon.",
+     "Exactly that colour. {A} has a scarf to match."
+    ],
+    [
+     "Die Farbe stimmt. Jetzt der Rest.",
+     "The colour is right. Now for the rest."
+    ]
+   ],
+   "ende": [
+    [
+     "{A} sieht zweimal hin. Dann noch einmal. „Welches ist jetzt meins?“",
+     "{A} looks twice. Then once more. “So which one is mine?”"
+    ],
+    [
+     "{A} wischt über beide. Bei einem passiert etwas.",
+     "{A} swipes across both. One of them reacts."
+    ],
+    [
+     "„Das merkt keiner“, sagt {A}. {A} hat es auch nicht gemerkt.",
+     "“Nobody will notice,” says {A}. {A} didn’t notice either."
+    ],
+    [
+     "{A} lädt jetzt das falsche Handy auf.",
+     "{A} is now charging the wrong phone."
     ]
    ]
   },

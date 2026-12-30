@@ -787,6 +787,30 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'frage', 'hell', 'farbe', 'regler', 'handy') and szene['handgriff'] == 'zwilling':
+            # `+regler was=schrift von=4 ziel=62`, `+farbe grad=150 stark=45` und darunter, was dabei auffällt, `+hell` ebenso.
+            # `+handy wer=ahmet was=akku ab=85 bis=100` mit `# ` (Name), darunter, woran man es erkennt und was dasteht, wenn man es fälschlich wählt.
+            # `+handy wer=can richtig=ja` ist das gesuchte.
+            if t.typ == 'regler':
+                szene.setdefault('regler', []).append({'was': t.werte['was'], 'von': float(t.werte['von']), 'ziel': float(t.werte['ziel'])})
+            elif t.typ == 'handy':
+                p = {'wer': t.werte['wer'], 'name': titel(t)}
+                if t.werte.get('richtig') == 'ja':
+                    p['richtig'] = True
+                else:
+                    if len(zeilen) != 2:
+                        raise Fehler(f'Zeile {t.nr}: `+handy` braucht zwei Zeilen: woran man es erkennt und was dasteht, wenn man es fälschlich wählt')
+                    p |= {'was': t.werte['was'], 'ab': float(t.werte['ab']), 'bis': float(t.werte['bis']), 'text': zeilen[0], 'falsch': zeilen[1]}
+                if aus := {k: t.werte[k] for k in ('coat', 'hair', 'skin', 'hat', 'build', 'outfit', 'gender', 'headColor') if k in t.werte}:
+                    p['look'] = aus
+                szene.setdefault('leute', []).append(p)
+            elif t.typ == 'farbe':
+                szene['farbe'] = {'grad': float(t.werte['grad']), 'stark': float(t.werte['stark'])}
+                if zeilen:
+                    szene['farbtext'] = zusammen(d, zeilen)
+            else:
+                szene['helltext' if t.typ == 'hell' else t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1432,6 +1456,8 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: Ein Zettel muss von hier sein und einer nicht, und jeder passt auf drei Zeilen zu achtzehn Zeichen')
     if szene['handgriff'] == 'wochenplan' and (not {'nach', 'vor'} >= {f['seite'] for f in szene.get('funde', [])} or not 1 <= len(szene.get('funde', [])) <= 3 or not szene.get('dienst') or 'mitte' not in szene):
         raise Fehler(f'Zeile {b.nr}: `wochenplan` braucht ein bis drei `+fund` mit seite=nach oder seite=vor, `+dienst` und `+mitte`')
+    if szene['handgriff'] == 'zwilling' and (not 1 <= len(szene.get('regler', [])) <= 3 or 'farbe' not in szene or (szene.get('leute') and sum('richtig' in p for p in szene['leute']) != 1)):
+        raise Fehler(f'Zeile {b.nr}: `zwilling` braucht `+farbe`, ein bis drei `+regler` und unter den `+handy` genau eines mit richtig=ja')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':

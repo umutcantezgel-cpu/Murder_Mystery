@@ -23787,4 +23787,33 @@ class LDe extends L {
   String handgriff_wochenplan_andere(String name) {
     return 'An dem Tag hatte $name Dienst.';
   }
+
+  @override
+  String get handgriff_zwilling_auftrag =>
+      'Bau die Leiste nach, bis die Naht verschwindet.';
+
+  @override
+  String get handgriff_zwilling_vorlage => 'Das Bild';
+
+  @override
+  String get handgriff_zwilling_bau => 'Dein Nachbau';
+
+  @override
+  String get handgriff_zwilling_hilfe =>
+      'Oben ist das Bild, darunter dein Nachbau. Misch zuerst die Farbe.';
+
+  @override
+  String get handgriff_zwilling_dunkel =>
+      'So dunkel sieht alles gleich aus. Dreh die Sonne hoch.';
+
+  @override
+  String get handgriff_zwilling_frage =>
+      'Kein Unterschied mehr. Wessen Handy sieht so aus?';
+
+  @override
+  String get handgriff_zwilling_erst =>
+      'Von diesem Handy weißt du noch nichts.';
+
+  @override
+  String get handgriff_zwilling_falsch => 'So sieht dieses Handy nicht aus.';
 }

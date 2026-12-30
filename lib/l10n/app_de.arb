@@ -15818,5 +15818,37 @@
         "type": "String"
       }
     }
+  },
+  "handgriff_zwilling_auftrag": "Bau die Leiste nach, bis die Naht verschwindet.",
+  "@handgriff_zwilling_auftrag": {
+    "description": "Auftrag: die obere Leiste eines Bildschirmfotos nachbauen, bis kein Unterschied mehr zu sehen ist"
+  },
+  "handgriff_zwilling_vorlage": "Das Bild",
+  "@handgriff_zwilling_vorlage": {
+    "description": "Beschriftung über der Leiste, die man nachbauen soll"
+  },
+  "handgriff_zwilling_bau": "Dein Nachbau",
+  "@handgriff_zwilling_bau": {
+    "description": "Beschriftung unter der Leiste, die man selbst einstellt"
+  },
+  "handgriff_zwilling_hilfe": "Oben ist das Bild, darunter dein Nachbau. Misch zuerst die Farbe.",
+  "@handgriff_zwilling_hilfe": {
+    "description": "Anleitung: oben das Vorbild, darunter die eigene Leiste, die Farbe in der runden Scheibe suchen"
+  },
+  "handgriff_zwilling_dunkel": "So dunkel sieht alles gleich aus. Dreh die Sonne hoch.",
+  "@handgriff_zwilling_dunkel": {
+    "description": "Man sucht eine Farbe, aber der Bildschirm ist noch zu dunkel eingestellt (Regler mit einer Sonne)"
+  },
+  "handgriff_zwilling_frage": "Kein Unterschied mehr. Wessen Handy sieht so aus?",
+  "@handgriff_zwilling_frage": {
+    "description": "Alles stimmt überein, jetzt eines der Gesichter antippen"
+  },
+  "handgriff_zwilling_erst": "Von diesem Handy weißt du noch nichts.",
+  "@handgriff_zwilling_erst": {
+    "description": "Man tippt ein Gesicht an, bevor der Nachbau fertig ist"
+  },
+  "handgriff_zwilling_falsch": "So sieht dieses Handy nicht aus.",
+  "@handgriff_zwilling_falsch": {
+    "description": "Man hat das falsche Gesicht angetippt"
   }
 }
