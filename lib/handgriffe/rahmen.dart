@@ -112,7 +112,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
 
   void _tippe() {
     if (widget.onTipp == null || _bietet) return;
-    if (Beistand.von(context)?.zaehle() ?? false) return setState(() => _bietet = true);
+    if (Beistand.von(context)?.zaehle(widget.stand) ?? false) return setState(() => _bietet = true);
     widget.onTipp!();
   }
 
