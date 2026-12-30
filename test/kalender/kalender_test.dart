@@ -71,11 +71,13 @@ void main() {
     m.kalender.merkeAntwort(0, 2, stimmt: true);
     m.kalender.merkeAntwort(0, 1, stimmt: false);
     final Kalenderstand k = m.kalender;
-    expect((k.blaetter, k.zuletzt, k.antwort(0), k.richtig, k.sterne), (1, '2027-01-09', 2, {0}, 2));
+    expect((k.blaetter, k.zuletzt, k.antwort(0), k.sterne), (1, '2027-01-09', 2, 2));
+    expect(k.richtig, {0});
     expect((k.fund(48), k.gesammelt(48)), (0, 1));
     // Kaputte Angaben kippen den Kalender nicht um.
     final wirr = Kalenderstand({'blaetter': 3.0, 'antworten': {'x': 1, '2': 'a', '1': 0}, 'richtig': ['q', 1]});
-    expect((wirr.blaetter, wirr.antwort(1), wirr.antwort(2), wirr.richtig), (3, 0, null, {1}));
+    expect((wirr.blaetter, wirr.antwort(1), wirr.antwort(2)), (3, 0, null));
+    expect(wirr.richtig, {1});
   });
 
   test('Drei verschiedene Zettel an jedem Tag, und alle kommen in vier Wochen einmal vor', () {
