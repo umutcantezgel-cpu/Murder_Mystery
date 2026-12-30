@@ -696,27 +696,49 @@ Der ganze Winter auf einem Blatt, mit dem Lineal gezogen. Jemand hat neben die S
 +griff suchen15 wenn=f_beutel15 raetsel=r_dienst15
 # Nachsehen, wer an welchem Tag hier war
 = See who was here on which day
-@raetsel r_dienst15 art=auswahl gibt=f_wann15
+@raetsel r_dienst15 art=handgriff gibt=f_wann15
 # Zwischen Tannennadeln und Gold
 = Between fir needles and gold
-Die Tüte lag über dem Adventskranz und unter den Luftschlangen. Welcher Eintrag passt?
-= The bag was lying above the Advent wreath and below the streamers. Which entry fits?
-$ loesung: [2]
-+optionen
-Samstag, neunzehnter Dezember: Immel. Alles zugestellt.
-= Saturday, nineteenth of December: Immel. Everything delivered.
-Montag, einundzwanzigster Dezember: Immel. Alles zugestellt.
-= Monday, twenty-first of December: Immel. Everything delivered.
-Bis Neujahr: Straße gesperrt wegen Schnee. Keine Zustellung.
-= Until New Year: street closed because of snow. No deliveries.
-Zweite Januarwoche: Vertretung Dombrowsky. Zwei Beschwerden.
-= Second week of January: Dombrowsky standing in. Two complaints.
+An welchem Tag kam die Tüte dorthin?
+= Which day did the bag get there?
+$ handgriff: "wochenplan"
+$ von: "12-7"
+$ bis: "1-10"
+$ frei: ["12-25","12-26","1-1"]
+$ sterne: ["12-22:12-31"]
+$ kritzel: {"12-9":"schneemann","1-6":"dackel"}
 ? Der vierte Advent war ein Sonntag. Vorher kann die Tüte nicht dort gelegen haben.
 = The fourth Sunday in Advent comes first. The bag can’t have been there before that.
 ? Bis Neujahr kam niemand mehr durch. Es bleibt nur ein einziger Tag.
 = After that nobody got through until New Year. That leaves one single day.
 ! Montag, der einundzwanzigste Dezember. „Alles zugestellt“, steht da, in ihrer Schrift. Sie hat nicht gelogen. Sie hat nur nicht dazugeschrieben, wohin.
 = Monday, the twenty-first of December. “Everything delivered,” it says, in her handwriting. She wasn’t lying. She just didn’t add where to.
++anfang
+Unten Nadeln, oben Gold. Zieh beides auf seinen Tag.
+= Needles below, gold on top. Drag both onto their day.
++stern
+Ein Stern, ausradiert. Ein Schneetag. Da kam niemand durch.
+= A star, rubbed out. A snowy day. Nobody got through.
++dienst wer=Immel von=12-7 bis=1-2
++dienst wer=Dombrowsky von=1-4 bis=1-9
++mitte bild=broetchentuete
+# Tüte
+= Bag
++fund bild=adventskranz tag=12-20 seite=nach
+# Kranz
+= Wreath
+Der Adventskranz der Konditorei. Er flog am vierten Advent hinaus.
+= The cake shop’s Advent wreath. It was thrown out on the fourth Sunday in Advent.
+Der vierte Advent ist der letzte Sonntag vor Heiligabend.
+= The fourth Sunday in Advent is the last Sunday before Christmas Eve.
++fund bild=luftschlangen tag=12-31 seite=vor
+# Luftschlangen
+= Streamers
+Goldene Luftschlangen, von Silvester.
+= Gold paper streamers, from New Year’s Eve.
+Silvester ist der letzte Tag im Dezember.
+= New Year’s Eve is the last day of December.
+
 @fakt f_wann15 schrift
 # „Alles zugestellt“
 = “Everything delivered”

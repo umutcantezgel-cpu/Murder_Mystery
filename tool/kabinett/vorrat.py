@@ -105,6 +105,8 @@ FAECHER = {
     'kastanien': (['Kastanienleute', 'Chestnut people'], ['Stups sie an, leuchte ihnen ins Gesicht, läute an der Tür. Von wem ist hier die Rede?', 'Nudge them, shine a light in their faces, ring the bell. Who is it all about?'], 'glocke', '6B4A2E'),
     'tuchprobe': (['Mit geschlossenen Augen', 'With eyes closed'], ['Zieh Tücher ganz langsam über eine Hand. Welches war es, damals im Dunkeln?', 'Draw cloths very slowly across a hand. Which one was it, back there in the dark?'], 'koffer', '3F6B66'),
     'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
+    'zwilling': (['Zum Verwechseln', 'Spitting image'], ['Oben das Bild, unten dein Nachbau. Misch und schieb, bis du keine Naht mehr siehst.', 'The picture on top, your copy below. Mix and slide until you can’t see a seam.'], 'handy', '4E6E8A'),
+    'wochenplan': (['Der Tag dazwischen', 'The day between'], ['Was unten liegt, war zuerst da. Leg alles auf seinen Tag und reib die ausradierten Sterne frei.', 'What lies at the bottom came first. Put everything on its day and rub the erased stars free.'], 'plan', '6A7A5A'),
     'schreibprobe': (['Klapperkiste', 'Rattletrap'], ['Jede alte Schreibmaschine hat ihre Macken. Tipp es ab und leg es übereinander.', 'Every old typewriter has its quirks. Copy the note and lay one over the other.'], 'schreibmaschine', '7A5560'),
     'hausordnung': (['Paragrafenreiten', 'By the book'], ['Es steht alles in der Hausordnung. Du musst nur beweisen, dass es gerade gilt.', 'It’s all in the house rules. You only have to prove that they apply right now.'], 'stempel', '3F5A4A'),
     'handyfoto': (['Zwei Sekunden', 'Two seconds'], ['Ein Foto, das sich bewegt. Spul vor und zurück und kreis ein, was seltsam ist.', 'A picture that moves. Wind it back and forth and circle whatever is odd.'], 'handy', '2F5A58'),
@@ -985,6 +987,52 @@ AUFGABEN['laufweg'] = dict(
     start=[['{A} lag wach, hat alles gehört und sofort angerufen. Tipp auf den Hörer.', '{A} was lying awake, heard everything and rang at once. Tap the receiver.'], ['{A} wohnt darunter. Nachts um drei ging oben jemand spazieren. Tipp auf den Hörer.', '{A} lives downstairs. At three in the morning somebody went for a walk up here. Tap the receiver.'], ['„Ich lausche nicht“, sagt {A} am Telefon. „Ich höre nur gut.“ Tipp auf den Hörer.', '“I don’t eavesdrop,” says {A} on the telephone. “I just hear well.” Tap the receiver.'], ['{A} hat mitgezählt und will jetzt recht behalten. Tipp auf den Hörer.', '{A} kept count and now wants to be right. Tap the receiver.']],
     ende=[['Es war {B}. {B} wollte nur nachsehen, ob der Pudding schon schläft.', 'It was {B}, who only wanted to see whether the pudding was asleep yet.'], ['{B} gibt alles zu. Es ging um das letzte Stück Kuchen.', '{B} admits everything. It was about the last piece of cake.'], ['{A} ist zufrieden und legt auf. Zwei Minuten später klingelt es wieder.', '{A} is satisfied and hangs up. Two minutes later the telephone rings again.'], ['Das war {B}, in geborgten Schuhen. Die eigenen quietschen.', 'That was {B}, in borrowed shoes. The other pair squeaks.'], ['{B} suchte nur die eigene Brille. Sie saß die ganze Zeit auf der Nase.', '{B} was only looking for a pair of glasses. They were on that very nose the whole time.']],
     tueren=[['Küche', 'Kitchen'], ['Garten', 'Garden'], ['Keller', 'Cellar'], ['Salon', 'Parlour'], ['Treppe', 'Stairs'], ['Bad', 'Bathroom'], ['Balkon', 'Balcony'], ['Flur', 'Hall'], ['Kammer', 'Pantry'], ['Werkstatt', 'Workshop']],
+)
+
+AUFGABEN['zwilling'] = dict(
+    titel=[['Zum Verwechseln', 'Spitting image'], ['Ohne Naht', 'Seamless'], ['Welches ist das echte?', 'Which one is real?'], ['Abgeguckt', 'Copycat']],
+    hilfen=[['Zieh den Ring durch die Farbscheibe. Je näher du bist, desto höher klingt es.', 'Drag the ring across the colour disc. The closer you are, the higher it sounds.'], ['Außen sind die Farben kräftig, zur Mitte hin werden sie dunkler.', 'Colours are strong at the edge and get darker towards the middle.'], ['Was passt, rastet von selbst ein. Dann ist das Nächste dran.', 'Whatever fits clicks into place by itself. Then move on to the next one.']],
+    start=[['Oben das Bild, unten dein Nachbau. Misch zuerst die Farbe.', 'The picture on top, your copy below. Mix the colour first.'], ['{A} sagt, das kann niemand nachbauen. Fang mit der Farbe an.', '{A} says nobody can copy this. Start with the colour.'], ['{A} hat das Bild geschickt. Mach eines, das genauso aussieht.', '{A} sent the picture. Make one that looks exactly the same.']],
+    dunkel=[['Oben das Bild, unten dein Nachbau. Dreh zuerst die Sonne hoch.', 'The picture on top, your copy below. Turn the sun up first.'], ['{A} macht nachts immer alles dunkel. Dreh zuerst die Sonne hoch.', '{A} always keeps it dark at night. Turn the sun up first.']],
+    farbtext=[['Sitzt. Die Naht ist weg.', 'That’s it. The seam is gone.'], ['Genau diese Farbe. {A} hat noch einen Schal davon.', 'Exactly that colour. {A} has a scarf to match.'], ['Die Farbe stimmt. Jetzt der Rest.', 'The colour is right. Now for the rest.']],
+    ende=[['{A} sieht zweimal hin. Dann noch einmal. „Welches ist jetzt meins?“', '{A} looks twice. Then once more. “So which one is mine?”'], ['{A} wischt über beide. Bei einem passiert etwas.', '{A} swipes across both. One of them reacts.'], ['„Das merkt keiner“, sagt {A}. {A} hat es auch nicht gemerkt.', '“Nobody will notice,” says {A}. {A} didn’t notice either.'], ['{A} lädt jetzt das falsche Handy auf.', '{A} is now charging the wrong phone.']],
+)
+
+AUFGABEN['wochenplan'] = dict(
+    titel=[['Der Tag dazwischen', 'The day between'], ['Ausradiert', 'Rubbed out'], ['Wann war das noch?', 'When was that again?'], ['Schicht für Schicht', 'Layer by layer']],
+    hilfen=[['Was unten liegt, kam zuerst. Was oben liegt, kam später.', 'What lies at the bottom came first. What lies on top came later.'], ['Zähl an den Wochentagen ab: Der erste Freitag ist der, der im Monat als Erster kommt.', 'Count along the weekdays: the first Friday is the one that comes first in the month.'], ['Liegt alles auf seinem Tag, reib mit dem Bleistift über die Tage dazwischen.', 'Once everything is on its day, rub the pencil over the days in between.']],
+    start=[['Was unten liegt, war zuerst da. Zieh alles auf seinen Tag.', 'What lies at the bottom was there first. Drag everything onto its day.'], ['{A} wirft nie etwas weg. Zum Glück. Zieh alles auf seinen Tag.', '{A} never throws anything away. Luckily. Drag everything onto its day.'], ['Ein ganzer Monat auf einem Haufen. Zieh alles auf seinen Tag.', 'A whole month in one heap. Drag everything onto its day.']],
+    stern=[['Ein Stern. An dem Tag war geschlossen.', 'A star. They were closed that day.'], ['Ein Stern. An dem Tag fiel der Strom aus.', 'A star. There was a power cut that day.'], ['Ein Stern. Da waren alle beim Chor.', 'A star. Everybody was at choir practice.'], ['Ein Stern. Da hatten alle Schnupfen.', 'A star. Everybody had a cold that day.']],
+    ende=[['{A} schreibt den Tag auf einen Zettel. Und legt ihn auf den Haufen.', '{A} writes the day down on a note. And puts it on the heap.'], ['„Ich habe nichts ausradiert“, sagt {A}, mit einem Radiergummi in der Hand.', '“I haven’t rubbed anything out,” says {A}, holding a rubber.'], ['{A} malt für diesen Tag einen Stern. Mit Tinte.', '{A} draws a star for that day. In ink.'], ['{A} will jetzt jeden Haufen untersuchen. Angefangen mit der Wäsche.', '{A} now wants to examine every heap. Starting with the laundry.']],
+    mitte=[
+        ['schluessel', ['Schlüssel', 'Key'], ['Wann verschwand der Schlüssel?', 'When did the key go missing?'], ['Wann nahm {A} den Schlüssel?', 'When did {A} take the key?']],
+        ['brille', ['Brille', 'Glasses'], ['Wann verschwand die Brille?', 'When did the glasses go missing?'], ['Wann fand {A} die Brille?', 'When did {A} find the glasses?']],
+        ['handschuh', ['Handschuh', 'Glove'], ['Wann fiel der Handschuh?', 'When was the glove dropped?'], ['Wann verlor {A} den Handschuh?', 'When did {A} lose the glove?']],
+        ['ohrring', ['Ohrring', 'Earring'], ['Wann verschwand der Ohrring?', 'When did the earring go missing?'], ['Wann verlor {A} den Ohrring?', 'When did {A} lose the earring?']],
+        ['mondsiegel', ['Siegel', 'Seal'], ['Wann brach das Siegel?', 'When was the seal broken?'], ['Wann brach {A} das Siegel?', 'When did {A} break the seal?']],
+        ['krone', ['Krone', 'Crown'], ['Wann verschwand die Krone?', 'When did the crown go missing?'], ['Wann trug {A} die Krone?', 'When did {A} wear the crown?']],
+    ],
+    funde=[
+        ['fahrkarte', ['Fahrkarte', 'Ticket'], ['Der Zug fuhr {P} ab.', 'The train left {P}.']],
+        ['quittung', ['Quittung', 'Receipt'], ['Bezahlt wurde {P}.', 'It was paid {P}.']],
+        ['telegramm', ['Telegramm', 'Telegram'], ['Das Telegramm kam {P}.', 'The telegram came {P}.']],
+        ['postkarte', ['Postkarte', 'Postcard'], ['Die Karte kam {P} an.', 'The card arrived {P}.']],
+        ['zeitung', ['Zeitung', 'Newspaper'], ['Die Zeitung erschien {P}.', 'The paper came out {P}.']],
+        ['stulle', ['Stulle', 'Sandwich'], ['Die Stulle wurde {P} geschmiert. Man riecht es.', 'The sandwich was made {P}. You can smell it.']],
+        ['ahornblatt', ['Blatt', 'Leaf'], ['Das Blatt fiel {P} vom Baum.', 'The leaf fell off the tree {P}.']],
+        ['eisbecher', ['Eis', 'Ice cream'], ['Das Eis gab es {P}.', 'The ice cream was served {P}.']],
+        ['bluete', ['Blüte', 'Blossom'], ['Die Blüte ging {P} auf.', 'The blossom opened {P}.']],
+    ],
+    falsch=['Noch einmal langsam: {P}.', 'Slowly, once more: {P}.'],
+    am=['am {n} {w}', 'on the {n} {w}'],
+    # Wie weit ein Tag von einem anderen weg ist, den man leicht findet.
+    weg=[[-7, ['eine Woche vor dem {n} {w}', 'a week before the {n} {w}']], [-2, ['zwei Tage vor dem {n} {w}', 'two days before the {n} {w}']], [-1, ['am Tag vor dem {n} {w}', 'the day before the {n} {w}']], [1, ['am Tag nach dem {n} {w}', 'the day after the {n} {w}']], [2, ['zwei Tage nach dem {n} {w}', 'two days after the {n} {w}']], [7, ['eine Woche nach dem {n} {w}', 'a week after the {n} {w}']]],
+    zwischen=['genau zwischen dem {x} und dem {y}', 'exactly halfway between the {x} and the {y}'],
+    wievielter=[['ersten', 'first'], ['zweiten', 'second'], ['dritten', 'third'], ['vierten', 'fourth'], ['letzten', 'last']],
+    wochentage=[['Montag', 'Monday'], ['Dienstag', 'Tuesday'], ['Mittwoch', 'Wednesday'], ['Donnerstag', 'Thursday'], ['Freitag', 'Friday'], ['Samstag', 'Saturday'], ['Sonntag', 'Sunday']],
+    tage=[[a, b] for a, b in zip(
+        'Ersten Zweiten Dritten Vierten Fünften Sechsten Siebten Achten Neunten Zehnten Elften Zwölften Dreizehnten Vierzehnten Fünfzehnten Sechzehnten Siebzehnten Achtzehnten Neunzehnten Zwanzigsten Einundzwanzigsten Zweiundzwanzigsten Dreiundzwanzigsten Vierundzwanzigsten Fünfundzwanzigsten Sechsundzwanzigsten Siebenundzwanzigsten Achtundzwanzigsten Neunundzwanzigsten Dreißigsten Einunddreißigsten'.split(),
+        'first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth twenty-first twenty-second twenty-third twenty-fourth twenty-fifth twenty-sixth twenty-seventh twenty-eighth twenty-ninth thirtieth thirty-first'.split())],
 )
 
 AUFGABEN['schreibprobe'] = dict(

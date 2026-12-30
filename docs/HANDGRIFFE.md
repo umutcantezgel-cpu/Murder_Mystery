@@ -1030,6 +1030,45 @@ eigene Weg entsteht als zweiter Streifen unter dem gehörten. Ein Schritt zurüc
 | `wege` | was man zu einem Weg denkt: `von`, `nach`, `text`, dazu `klang`, wenn es nur für genau diesen gilt |
 | `person`, `anfang` | wer bei `P` sitzt und was dasteht, bis man etwas tut |
 
+## `zwilling`: wessen Handy sieht so aus?
+
+Oben ist die Leiste eines Bildschirmfotos, darunter der eigene Nachbau. Die Farbe steckt in einer runden Scheibe (außen kräftig, zur Mitte hin schwarz), der Rest in
+Schiebern. Solange die Farbe nicht stimmt, sieht man zwischen beiden eine Naht, und beim Suchen klingt es umso höher, je näher man ist. Was passt, rastet ein. Unterwegs
+kommen die Schieber an den Einstellungen anderer Leute vorbei, dann klebt deren Leiste unter ihrem Gesicht. Zum Schluss tippt man an, wessen Handy so aussieht. Ohne
+`leute` ist man fertig, sobald alles passt. Regeln: `zwilling_spiel.dart`, Bild: `bild/zwilling.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `farbe` | `grad` (Farbton, 0 ist rot, 120 grün) und `stark` (0 bis 100, je kleiner, desto dunkler), dazu `von`: mit welchem Farbton es losgeht, sonst mit Schwarz |
+| `regler` | eins bis drei: `was` (`schrift`, `akku`, `punkt`, `uhr`), `von` und `ziel` von 0 bis 100; bei `schrift` ist 0 riesig, bei `uhr` sind zehn Schritte zwölf Minuten |
+| `uhr` | was oben auf der Uhr steht, sonst `23:14` |
+| `dunkel` | der Bildschirm ist noch so dunkel, dass jede Farbe schwarz aussieht, erst die Sonne hochdrehen |
+| `tasten` | ganz links auf dem Schieber für die Schrift (unter 15) stehen Klötzchen wie auf einem Handy mit Tasten |
+| `genau` | Spielraum, 1 ist üblich, 0.7 streng |
+| `leute` | `wer`, `name`, `look`, dazu `was`, `ab`, `bis` (daran erkennt man das Handy), `text` und `falsch`; genau eine Person mit `richtig` |
+| `wer` | wer das alles sagt |
+| `anfang`, `helltext`, `farbtext`, `frage` | was am Anfang dasteht, wenn es hell wird, wenn die Farbe sitzt und wenn alles passt |
+
+## `wochenplan`: welcher Tag bleibt übrig?
+
+Was darunter lag, war vorher da, was darüber lag, kam später. Man zieht die Fundstücke aus einem Haufen auf ihren Tag im Dienstplan, damit scheidet alles davor und
+danach aus. Dann reibt man mit dem flachen Bleistift über die Tage dazwischen (streichen oder antippen), bis die ausradierten Sterne wieder da sind. Jeder Stern bringt
+einen Ton eines Kinderlieds mit. Der Tag ohne Stern ist es. Regeln: `wochenplan_spiel.dart`, Bild: `bild/wochenplan.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `von`, `bis`, `wochentag` | erster und letzter Tag als `12-7` (Monat und Tag), dazu der Wochentag des ersten (eins ist Montag, so auch ohne Angabe); höchstens sechs Wochen |
+| `dienst` | `wer`, `von`, `bis`: wer an welchen Tagen da war; sonntags nie |
+| `frei` | Tage ohne Dienst, auch als Spanne `12-25:12-26` |
+| `sterne`, `kritzel` | ausradierte Sterne (auch als Spanne) und Bildchen ohne Bedeutung: `schneemann`, `dackel`, `herz`, `mond`, `fisch`, `krone` |
+| `funde` | eins bis drei: `name`, `bild`, `tag`, `seite` (`nach`: lag darunter, `vor`: lag darüber), `text` (was man davon weiß), `falsch` (beim falschen Tag) |
+| `mitte` | `bild` und `name` von dem, um das es geht |
+| `wer` | nur Tage, an denen diese Person Dienst hatte |
+| `stapel` | woraus der Haufen ist: `schnee`, `laub`, `sand`, `papier` |
+| `anfang`, `stern` | was am Anfang und beim ersten Stern dasteht |
+
+Es muss genau ein Tag übrig bleiben, der Tag eines Fundes selbst zählt noch mit.
+
 ## `schreibprobe`: auf welcher Maschine wurde das getippt?
 
 Jede alte Schreibmaschine hat ihre Macken: ein Buchstabe fehlt, einer hüpft, einer steht schief. Man nimmt einen Zettel, tippt ihn ab (irgendwo auf die Tasten tippen,

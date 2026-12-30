@@ -102,6 +102,7 @@ import 'waehlscheibe.dart';
 import 'waage.dart';
 import 'wand.dart';
 import 'wenden.dart';
+import 'wochenplan.dart';
 import 'wunderkerzen.dart';
 import 'zahlenschloss.dart';
 import 'zeitraffer.dart';
@@ -110,6 +111,7 @@ import 'stofflupe.dart';
 import 'stoppuhr.dart';
 import 'tischdecken.dart';
 import 'zweimonde.dart';
+import 'zwilling.dart';
 import 'zwinkern.dart';
 
 export 'handgriff.dart';
@@ -244,6 +246,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.hausordnung => Hausordnung(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.laufweg => Laufweg(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.schreibprobe => Schreibprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.wochenplan => Wochenplan(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.zwilling => Zwillingsbild(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.haelften => Haelften(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

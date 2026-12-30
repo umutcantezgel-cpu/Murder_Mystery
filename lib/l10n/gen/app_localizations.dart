@@ -28479,6 +28479,138 @@ abstract class L {
   /// **'Nimm den Zettel, der leuchtet.'**
   String get handgriff_schreibprobe_tipp;
 
+  /// Auftrag: auf einem Dienstplan den gesuchten Tag finden
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Tag war es?'**
+  String get handgriff_wochenplan_auftrag;
+
+  /// Überschrift auf dem gezeichneten Dienstplan
+  ///
+  /// In de, this message translates to:
+  /// **'Dienstplan'**
+  String get handgriff_wochenplan_kopf;
+
+  /// Kurze Wochentage ab Montag, mit Komma getrennt, ohne Leerzeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Mo,Di,Mi,Do,Fr,Sa,So'**
+  String get handgriff_wochenplan_tage;
+
+  /// Monatsnamen ab Januar, mit Komma getrennt, ohne Leerzeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember'**
+  String get handgriff_wochenplan_monate;
+
+  /// Anleitung: Dinge aus einem Haufen auf den Tag im Plan legen, von dem sie sind
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Fundstücke auf ihren Tag.'**
+  String get handgriff_wochenplan_hilfe;
+
+  /// Das Fundstück liegt auf dem falschen Tag
+  ///
+  /// In de, this message translates to:
+  /// **'An dem Tag war das nicht.'**
+  String get handgriff_wochenplan_falsch;
+
+  /// Alle Fundstücke liegen, jetzt ausradierte Zeichen mit dem flachen Bleistift freireiben
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt der Bleistift: Reib über die Tage, die noch übrig sind.'**
+  String get handgriff_wochenplan_reib;
+
+  /// Unter dem Bleistift kommt ein ausradierter Stern hervor, der Tag scheidet aus
+  ///
+  /// In de, this message translates to:
+  /// **'Ein ausradierter Stern. An dem Tag ging gar nichts.'**
+  String get handgriff_wochenplan_stern;
+
+  /// Alle anderen Tage scheiden aus
+  ///
+  /// In de, this message translates to:
+  /// **'Nur ein Tag bleibt übrig. Tipp ihn an.'**
+  String get handgriff_wochenplan_letzter;
+
+  /// Man tippt auf einen Tag, aber andere sind noch nicht ausgeschlossen
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Tage passen auch noch. Reib weiter.'**
+  String get handgriff_wochenplan_offen;
+
+  /// Man tippt auf einen Tag, aber es liegen noch nicht alle Fundstücke
+  ///
+  /// In de, this message translates to:
+  /// **'Leg erst die Fundstücke auf ihren Tag.'**
+  String get handgriff_wochenplan_erst;
+
+  /// Man tippt auf einen Tag, der schon ausgeschlossen ist
+  ///
+  /// In de, this message translates to:
+  /// **'Der Tag scheidet schon aus.'**
+  String get handgriff_wochenplan_vorbei;
+
+  /// Man tippt auf einen Tag ohne Dienst
+  ///
+  /// In de, this message translates to:
+  /// **'An dem Tag hatte niemand Dienst.'**
+  String get handgriff_wochenplan_niemand;
+
+  /// Man tippt auf einen Tag, an dem jemand anders Dienst hatte
+  ///
+  /// In de, this message translates to:
+  /// **'An dem Tag hatte {name} Dienst.'**
+  String handgriff_wochenplan_andere(String name);
+
+  /// Auftrag: die obere Leiste eines Bildschirmfotos nachbauen, bis kein Unterschied mehr zu sehen ist
+  ///
+  /// In de, this message translates to:
+  /// **'Bau die Leiste nach, bis die Naht verschwindet.'**
+  String get handgriff_zwilling_auftrag;
+
+  /// Beschriftung über der Leiste, die man nachbauen soll
+  ///
+  /// In de, this message translates to:
+  /// **'Das Bild'**
+  String get handgriff_zwilling_vorlage;
+
+  /// Beschriftung unter der Leiste, die man selbst einstellt
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Nachbau'**
+  String get handgriff_zwilling_bau;
+
+  /// Anleitung: oben das Vorbild, darunter die eigene Leiste, die Farbe in der runden Scheibe suchen
+  ///
+  /// In de, this message translates to:
+  /// **'Oben ist das Bild, darunter dein Nachbau. Misch zuerst die Farbe.'**
+  String get handgriff_zwilling_hilfe;
+
+  /// Man sucht eine Farbe, aber der Bildschirm ist noch zu dunkel eingestellt (Regler mit einer Sonne)
+  ///
+  /// In de, this message translates to:
+  /// **'So dunkel sieht alles gleich aus. Dreh die Sonne hoch.'**
+  String get handgriff_zwilling_dunkel;
+
+  /// Alles stimmt überein, jetzt eines der Gesichter antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Unterschied mehr. Wessen Handy sieht so aus?'**
+  String get handgriff_zwilling_frage;
+
+  /// Man tippt ein Gesicht an, bevor der Nachbau fertig ist
+  ///
+  /// In de, this message translates to:
+  /// **'Von diesem Handy weißt du noch nichts.'**
+  String get handgriff_zwilling_erst;
+
+  /// Man hat das falsche Gesicht angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'So sieht dieses Handy nicht aus.'**
+  String get handgriff_zwilling_falsch;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

@@ -218,27 +218,60 @@ Tim hat die Kaffeemaschine an einer anderen Steckdose angeschlossen. Er steht da
 = Tim has plugged the coffee machine into a different socket. He is standing next to it with a bucket of sand at the ready. The coffee is very good.
 
 // ------------------------------------------------------------- Rätsel
-@raetsel r_handy art=auswahl gibt=f_wer_schnitt
+@raetsel r_handy art=handgriff gibt=f_wer_schnitt
 # Wessen Handy?
 = Whose phone?
-Dunkelgrüner Hintergrund, drei Prozent Akku, vierzehn nach elf in der Nacht. Vier Leute sind in der Gruppe. Wer hat das Bild gemacht?
-= Dark green background, three per cent battery, fourteen minutes past eleven at night. There are four people in the group. Who took the picture?
-$ loesung: [4]
-+optionen
-Herr Schneider, sein Handy hat noch Tasten
-= Mr. Schneider, whose phone still has buttons
-Frau Ebert, sie geht um neun ins Bett und schreibt in Großbuchstaben
-= Ms. Ebert, who goes to bed at nine and writes in capitals
-Ahmet, er lädt sein Handy, sobald es unter neunzig fällt
-= Ahmet, who charges his phone as soon as it drops below ninety
-Can, sein Akku ist seit der Schulzeit leer
-= Can, whose battery has been empty since his schooldays
+Baut die Leiste nach, bis die Naht verschwindet.
+= Rebuild the bar until the seam disappears.
+$ handgriff: "zwilling"
+$ wer: "fatma"
+$ uhr: "23:14"
+$ dunkel: true
+$ tasten: true
 ? Drei Prozent. Wem passiert das?
 = Three per cent. Who does that happen to?
 ? Ahmet hat Angst vor leeren Akkus. Frau Ebert schläft um elf. Bleibt einer, der Leuchtfarbe mag.
 = Ahmet is afraid of empty batteries. Ms. Ebert is asleep at eleven. That leaves one person, who likes glowing paint.
 ! Dunkelgrün. Er hat sogar sein Handy zum Leuchten gebracht.
 = Dark green. He even managed to make his phone glow.
++anfang
+Oben ihr Bild, unten euer Nachbau. Dreh die Sonne hoch.
+= Her picture on top, your copy below. Turn the sun up.
++hell
+Siehst du? Nicht schwarz. Such du die Farbe, ich halte still.
+= See? Not black. You find the colour, I’ll keep still.
++farbe grad=152 stark=36
+Dunkelgrün. Fast, als sollte es leuchten.
+= Dark green. Almost as if it were meant to glow.
++frage
+Vier Leute sind in der Gruppe. Wer von denen hat so ein Handy?
+= There are four people in the group. Which of them has a phone like this?
++regler was=schrift von=4 ziel=66
++regler was=akku von=99 ziel=3
++handy wer=schneider was=schrift ab=0 bis=14
+# Herr Schneider
+= Mr. Schneider
+Klötzchen? So sieht es bei Herrn Schneider aus. Sein Handy hat noch Tasten.
+= Little blocks? That’s what Mr. Schneider’s looks like. His phone still has buttons.
+Herr Schneider? Der sucht heute noch den Knopf für Fotos.
+= Mr. Schneider? He is still looking for the photo button.
++handy wer=ebert was=schrift ab=18 bis=32 coat=#4c5a4a hair=#c9c4bb hat=none build=small outfit=suit gender=w
+# Frau Ebert
+= Ms. Ebert
+So riesig? Das ist Frau Ebert. Sie schreibt auch so.
+= That huge? That’s Ms. Ebert. She writes like that, too.
+Frau Ebert geht um neun ins Bett. Um vierzehn nach elf schläft sogar ihr Handy.
+= Ms. Ebert goes to bed at nine. At fourteen minutes past eleven even her phone is asleep.
++handy wer=ahmet was=akku ab=86 bis=100
+# Ahmet
+= Ahmet
+Fast voll? Das ist Ahmet. Er lädt, sobald es unter neunzig fällt.
+= Nearly full? That’s Ahmet. He charges it as soon as it drops below ninety.
+Ahmet und drei Prozent? Da wäre er längst umgefallen.
+= Ahmet and three per cent? He would have fainted long ago.
++handy wer=can richtig=ja
+# Can
+= Can
 
 @raetsel r_zeile art=scheibe gibt=f_quittung_eule
 # Dreh so weit, wie wir senden

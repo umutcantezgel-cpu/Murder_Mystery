@@ -1184,6 +1184,48 @@ const schreibprobeSzene = <String, Object?>{
   ],
 };
 
+const wochenplanSzene = <String, Object?>{
+  'handgriff': 'wochenplan',
+  'id': 'wochenplan',
+  'titel': 'Wann war das?',
+  'von': '12-14',
+  'bis': '1-10',
+  'dienst': [
+    {'wer': 'Immel', 'von': '12-14', 'bis': '1-2'},
+    {'wer': 'Dombrowsky', 'von': '1-4', 'bis': '1-9'},
+  ],
+  'frei': ['12-25', '12-26', '1-1'],
+  'sterne': ['12-22:12-31'],
+  'kritzel': {'12-16': 'schneemann', '1-5': 'dackel'},
+  'mitte': {'bild': 'broetchentuete', 'name': 'Tüte'},
+  'funde': [
+    {'name': 'Kranz', 'bild': 'adventskranz', 'tag': '12-20', 'seite': 'nach', 'text': 'Der Kranz flog am vierten Advent hinaus.', 'falsch': 'Das ist der letzte Sonntag vor Heiligabend.'},
+    {'name': 'Luftschlangen', 'bild': 'luftschlangen', 'tag': '12-31', 'seite': 'vor', 'text': 'Die sind von Silvester.', 'falsch': 'Silvester ist der letzte Tag im Jahr.'},
+  ],
+};
+
+const zwillingSzene = <String, Object?>{
+  'handgriff': 'zwilling',
+  'id': 'zwilling',
+  'titel': 'Wessen Handy?',
+  'uhr': '23:14',
+  'dunkel': true,
+  'tasten': true,
+  'farbe': {'grad': 150, 'stark': 45},
+  'farbtext': 'Dunkelgrün. Fast, als sollte es leuchten.',
+  'frage': 'Wer von den vieren hat so ein Handy?',
+  'regler': [
+    {'was': 'schrift', 'von': 4, 'ziel': 66},
+    {'was': 'akku', 'von': 99, 'ziel': 3},
+  ],
+  'leute': [
+    {'wer': 'schneider', 'name': 'Schneider', 'was': 'schrift', 'ab': 0, 'bis': 14, 'text': 'Das hat noch Tasten.', 'falsch': 'Mit Tasten geht so ein Bild nicht.'},
+    {'wer': 'ebert', 'name': 'Ebert', 'was': 'schrift', 'ab': 18, 'bis': 30, 'text': 'So riesig schreibt nur Frau Ebert.', 'falsch': 'Um elf schläft sie längst.', 'look': {'hair': '#c9c4bb', 'gender': 'w'}},
+    {'wer': 'ahmet', 'name': 'Ahmet', 'was': 'akku', 'ab': 85, 'bis': 100, 'text': 'Fast voll, das ist Ahmet.', 'falsch': 'Bei drei Prozent wäre Ahmet umgefallen.'},
+    {'wer': 'can', 'name': 'Can', 'richtig': true},
+  ],
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',
