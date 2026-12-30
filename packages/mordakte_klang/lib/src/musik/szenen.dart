@@ -971,6 +971,7 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_tuerfliegt': (_tuerfliegt, -21),
   'szene_zahnplopp': (_zahnplopp, -24),
   'szene_letztescheibe': (_letztescheibe, -24),
+  'szene_fadenstraff': (_fadenstraff, -27),
 };
 
 int _n(double s) => (s * musikRate).round();

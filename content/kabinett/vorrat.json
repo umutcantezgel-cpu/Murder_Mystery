@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "tastenplan": {
+   "name": [
+    "Ein Haus voller Töne",
+    "A house full of notes"
+   ],
+   "text": [
+    "Das Klavier meint mit jeder Taste ein Zimmer. Find es, dann spiel selbst.",
+    "With every key the piano means a room. Find it, then play it yourself."
+   ],
+   "was": "metronom",
+   "farbe": "26324F"
+  },
   "radiobau": {
    "name": [
     "Das wird ein Radio",
@@ -10831,6 +10843,311 @@
     [
      "Sonntag",
      "Sunday"
+    ]
+   ]
+  },
+  "tastenplan": {
+   "titel": [
+    [
+     "Das Haus spielt mit",
+     "The house plays along"
+    ],
+    [
+     "Wo brennt noch Licht?",
+     "Who left the light on?"
+    ],
+    [
+     "Klavier mit Zimmern",
+     "A piano with rooms"
+    ],
+    [
+     "Einmal durchs Haus",
+     "Once around the house"
+    ],
+    [
+     "Hausmusik",
+     "House music"
+    ]
+   ],
+   "auftrag": [
+    "Jede Taste ist ein Zimmer.",
+    "Every key is a room."
+   ],
+   "hilfen": [
+    [
+     "Die Farbe der Taste sagt dir die Seite des Hauses.",
+     "The colour of the key tells you which side of the house."
+    ],
+    [
+     "Schau, wie weit links die Taste liegt. Lies vorher den Rand, manchmal gilt es umgekehrt.",
+     "See how far to the left the key is. Read the margin first, sometimes it’s the other way round."
+    ],
+    [
+     "Jedes Zimmer hat mehrere Tasten. Es muss nicht genau die eine sein.",
+     "Every room has several keys. It doesn’t have to be one in particular."
+    ]
+   ],
+   "rand": [
+    [
+     "Bitte nicht vierhändig.",
+     "No duets, please."
+    ],
+    [
+     "Schuhe aus, Ohren auf.",
+     "Shoes off, ears open."
+    ],
+    [
+     "Wer klopft, hat verloren.",
+     "If you knock, you lose."
+    ],
+    [
+     "Das Fis klemmt, wenn es regnet.",
+     "The F sharp sticks when it rains."
+    ],
+    [
+     "Nach zehn nur noch leise Zimmer.",
+     "After ten, quiet rooms only."
+    ]
+   ],
+   "raeume": [
+    [
+     "klavier",
+     [
+      "Musikzimmer",
+      "Music room"
+     ],
+     [
+      "Das Musikzimmer. Das Klavier meint sich selbst.",
+      "The music room. The piano means itself."
+     ],
+     [
+      "Lauter geht es nicht, das Klavier steht daneben.",
+      "It doesn’t get any louder, the piano’s right there."
+     ]
+    ],
+    [
+     "bett",
+     [
+      "Schlafzimmer",
+      "Bedroom"
+     ],
+     [
+      "Das Schlafzimmer. Der Ton klingt auch etwas müde.",
+      "The bedroom. The note sounds a little tired too."
+     ],
+     [
+      "Im Schlafzimmer dreht sich die Decke auf die andere Seite.",
+      "In the bedroom, the blanket turns over."
+     ]
+    ],
+    [
+     "schreibtisch",
+     [
+      "Büro",
+      "Study"
+     ],
+     [
+      "Das Büro. Dort tut jemand sehr beschäftigt.",
+      "The study. Somebody in there is looking very busy."
+     ],
+     [
+      "Im Büro hebt sich kurz ein Blatt und legt sich wieder hin.",
+      "In the study a sheet of paper lifts and lies down again."
+     ]
+    ],
+    [
+     "palme",
+     [
+      "Wintergarten",
+      "Winter garden"
+     ],
+     [
+      "Der Wintergarten. Die Palme hat zuerst genickt.",
+      "The winter garden. The palm tree nodded first."
+     ],
+     [
+      "Im Wintergarten zittert genau ein Blatt.",
+      "In the winter garden exactly one leaf is trembling."
+     ]
+    ],
+    [
+     "kessel",
+     [
+      "Keller",
+      "Cellar"
+     ],
+     [
+      "Der Keller. Es brummt, aber musikalisch.",
+      "The cellar. It’s humming, but in tune."
+     ],
+     [
+      "Der Heizkessel summt eine zweite Stimme.",
+      "The boiler hums a second part."
+     ]
+    ],
+    [
+     "tassen",
+     [
+      "Teeküche",
+      "Tea kitchen"
+     ],
+     [
+      "Die Teeküche. Drei Tassen klirren zustimmend.",
+      "The tea kitchen. Three cups clink in agreement."
+     ],
+     [
+      "Die Tassen klirren, alle in derselben Tonart.",
+      "The cups clink, all in the same key."
+     ]
+    ],
+    [
+     "pforte",
+     [
+      "Eingang",
+      "Entrance"
+     ],
+     [
+      "Der Eingang. Der Baum mit den Kugeln wusste es auch.",
+      "The entrance. The tree with the baubles knew it too."
+     ],
+     [
+      "Am Eingang klingelt niemand. Es war nur das Klavier.",
+      "Nobody’s ringing at the entrance. It was only the piano."
+     ]
+    ],
+    [
+     "bank",
+     [
+      "Terrasse",
+      "Terrace"
+     ],
+     [
+      "Die Terrasse. Sogar die Bank rückt ein Stück.",
+      "The terrace. Even the bench moves over a little."
+     ],
+     [
+      "Draußen hört man ihn auch, nur kälter.",
+      "You can hear it outside too, only colder."
+     ]
+    ],
+    [
+     "buecher",
+     [
+      "Bibliothek",
+      "Library"
+     ],
+     [
+      "Die Bibliothek. Der Ton entschuldigt sich sofort.",
+      "The library. The note apologises at once."
+     ],
+     [
+      "In der Bibliothek macht ein Buch leise pst.",
+      "In the library a book quietly says shh."
+     ]
+    ],
+    [
+     "wanne",
+     [
+      "Badezimmer",
+      "Bathroom"
+     ],
+     [
+      "Das Badezimmer. Dort klingt jeder Ton doppelt so gut.",
+      "The bathroom. Every note sounds twice as good in there."
+     ],
+     [
+      "Im Badezimmer singt der Hahn eine Oktave höher.",
+      "In the bathroom the tap sings an octave higher."
+     ]
+    ],
+    [
+     "tisch",
+     [
+      "Esszimmer",
+      "Dining room"
+     ],
+     [
+      "Das Esszimmer. Sechs Stühle haben mitgehört.",
+      "The dining room. Six chairs were listening in."
+     ],
+     [
+      "Im Esszimmer klingt eine Gabel nach.",
+      "In the dining room a fork is still ringing."
+     ]
+    ],
+    [
+     "sessel",
+     [
+      "Salon",
+      "Parlour"
+     ],
+     [
+      "Der Salon. Zwei Sessel sehen einander vielsagend an.",
+      "The parlour. Two armchairs exchange a meaningful look."
+     ],
+     [
+      "Im Salon seufzt ein Sessel. Es war ein schöner Ton.",
+      "In the parlour an armchair sighs. It was a lovely note."
+     ]
+    ],
+    [
+     "herd",
+     [
+      "Küche",
+      "Kitchen"
+     ],
+     [
+      "Die Küche. Der Ton riecht nach Zimt.",
+      "The kitchen. The note smells of cinnamon."
+     ],
+     [
+      "In der Küche hüpft ein Topfdeckel im Takt.",
+      "In the kitchen a saucepan lid is hopping in time."
+     ]
+    ],
+    [
+     "treppe",
+     [
+      "Treppenhaus",
+      "Staircase"
+     ],
+     [
+      "Das Treppenhaus. Der Ton nimmt immer zwei Stufen.",
+      "The staircase. The note takes two steps at a time."
+     ],
+     [
+      "Im Treppenhaus läuft der Ton noch bis unters Dach.",
+      "On the staircase the note runs all the way up to the roof."
+     ]
+    ],
+    [
+     "kiste",
+     [
+      "Abstellraum",
+      "Box room"
+     ],
+     [
+      "Der Abstellraum. Dort steht noch ein kaputtes Metronom.",
+      "The box room. There’s still a broken metronome in there."
+     ],
+     [
+      "Im Abstellraum fällt etwas um, aber im richtigen Moment.",
+      "In the box room something falls over, but right on time."
+     ]
+    ]
+   ],
+   "ende": [
+    [
+     "Du klappst den Deckel zu. Irgendwo im Haus geht ein Licht aus.",
+     "You close the lid. Somewhere in the house a light goes out."
+    ],
+    [
+     "Ab jetzt weiß das ganze Haus, wo du bist. Es ist aber freundlich gemeint.",
+     "From now on the whole house knows where you are. But it means well."
+    ],
+    [
+     "Beim nächsten Mal bitte mit zwei Händen und einem Dachboden.",
+     "Next time, two hands and an attic, please."
     ]
    ]
   },

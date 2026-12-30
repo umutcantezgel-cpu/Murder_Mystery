@@ -221,6 +221,81 @@ Partitur stichGefasst() {
   return p;
 }
 
+/// „Ein halbes Rezept“: nachts in der Schokoladenfabrik. Das Klavier fängt jeden Satz an und weiß nicht weiter, die Celesta
+/// hat die andere Hälfte auf ihrem Zettel. Weit hinten geht der Nachtwächter vorbei und singt, und so lange bewegt sich niemand.
+Partitur schleichenSchoko() {
+  final p = Partitur(tempo: 98, zaehler: 4, takte: 40, swing: 0.56, raum: Raum.gewoelbe, samen: 705);
+  const aa = 'D4+F4+A4 C#4+F4+A4 C4+F4+A4 B3+D4+G4 Bb3+D4+A4 Bb3+D4+G4 A3+D4+E4 A3+C#4+G4';
+  const fern = 'D4+F4+Bb4 D4+G4+Bb4 C4+Eb4+G4 C4+F4+A4 D4+G4+Bb4 C4+Eb4+G4 C4+F4+A4 A3+C#4+G4';
+  const heim = 'Bb3+D4+F4 Bb3+C4+E4 A3+C4+F4 A3+C#4+G4 A3+D4+F4 Bb3+D4+G4 A3+C#4+G4 A3+D4+F4';
+
+  // Zwei Socken: ein Schritt, noch einer, stehen bleiben, horchen.
+  const zehen = 'D2:.5 r:1 F2:.5@.5 A2:.5 r:1.5 | C#2:.5 r:1 F2:.5@.5 A2:.5 r:1.5 | C2:.5 r:1 F2:.5@.5 A2:.5 r:1.5 | B1:.5 r:1 D2:.5@.5 G2:.5 r:1.5 | Bb1:.5 r:1 D2:.5@.5 F2:.5 r:1.5 | G1:.5 r:1 Bb1:.5@.5 E2:.5 r:1.5 | A1:.5 r:1 D2:.5@.5 E2:.5 r:1.5 | A1:.5 r:3.5 |';
+  p.stimme('bass', klang: kontrabass, pegel: -23, hall: 0.08, locker: 0.006)
+    ..spiele(zehen, v: 0.62)
+    ..spiele(zehen, takt: 9, v: 0.64)
+    ..spiele('Bb1:3.6@.4 r:.4 | r:4 | C2:3.6@.4 r:.4 | r:4 | G1:3.6@.4 r:.4 | r:4 | F1:3.6@.4 r:.4 | r:4 |', takt: 17, v: 0.4)
+    ..spiele(zehen, takt: 25, v: 0.64)
+    ..spiele('Bb1:.5 r:1 D2:.5@.5 F2:.5 r:1.5 | C2:.5 r:1 E2:.5@.5 G2:.5 r:1.5 | F2:.5 r:1 A2:.5@.5 C2:.5 r:1.5 | A1:.5 r:1 C#2:.5@.5 E2:.5 r:1.5 | D2:.5 r:1 F2:.5@.5 A2:.5 r:1.5 | G1:.5 r:1 Bb1:.5@.5 E2:.5 r:1.5 | A1:.5 r:1.5 A1:.5@.5 r:1.5 | D2:.5 r:3.5 |', takt: 33, v: 0.62);
+  p.stimme('zupfer', klang: pizzicato, pegel: -26, hall: 0.24, lage: -0.3, locker: 0.006)
+    ..begleite(aa, const ['1:.4@.4 3:.4@.34', '1:.4@.4 3.5:.3@.3'], um: -12, v: 0.44)
+    ..begleite(aa, const ['1:.4@.4 3:.4@.34', '1:.4@.4 2.5:.3@.3 3:.4@.34'], takt: 9, um: -12, v: 0.46)
+    ..begleite(aa, const ['1:.4@.4 3:.4@.34', '1:.4@.4 3.5:.3@.3'], takt: 25, um: -12, v: 0.46)
+    ..begleite(heim, const ['1:.4@.4 3:.4@.34'], takt: 33, um: -12, v: 0.44);
+
+  // Die erste Hälfte.
+  const halb = 'r:1 A4:.4 r:.1 D5:.4 r:.1 F5:.8 r:.2 E5:.4 r:.1 D5:.4 r:.1 | C#5:.9 r:3.1 | r:1 A4:.4 r:.1 C5:.4 r:.1 F5:.8 r:.2 G5:.4 r:.1 A5:.4 r:.1 | G5:.9 r:3.1 | r:1 D5:.4 r:.1 F5:.4 r:.1 A5:.8 r:.2 G5:.4 r:.1 F5:.4 r:.1 | E5:.9 r:3.1 | r:1 E5:.4 r:.1 G5:.4 r:.1 A5:.8 r:.2 G5:.4 r:.1 E5:.4 r:.1 | C#5:.4 r:.1 E5:.4 r:3.1 |';
+  p.stimme('klavier', klang: filzklavier, pegel: -20.5, hall: 0.26, lage: -0.12, locker: 0.012)
+    ..spiele(halb, v: 0.5)
+    ..spiele(halb, takt: 9, v: 0.54)
+    ..spiele('r:1 D5:.4 r:.1 F5:.4 r:.1 Bb5:.8 r:.2 A5:.4 r:.1 G5:.4 r:.1 | E5:.9 r:3.1 | r:1 C5:.4 r:.1 F5:.4 r:.1 A5:.8 r:.2 G5:.4 r:.1 F5:.4 r:.1 | C#5:.9 r:3.1 | D5:.9 r:.1 F5:.9 r:.1 A5:1.8 r:.2 | Bb5:.9 r:.1 G5:.9 r:.1 D5:1.8 r:.2 | C#5:.9 r:.1 E5:.9 r:.1 G5:.9 r:1.1 | F5:.5 r:3.5 |', takt: 33, v: 0.5);
+  // Die zweite. Beim ersten Mal fehlt ihr der Schluss.
+  const rest = 'r:4 | r:2 A5:.5 F5:.5 E5:.9 r:.1 | r:4 | r:2 D6:.5 B5:.5 G5:.9 r:.1 | r:4 | r:2 Bb5:.5 G5:.5 D5:.9 r:.1 | r:4 | ';
+  p.stimme('celesta', klang: celesta, pegel: -25.5, hall: 0.42, lage: 0.35, locker: 0.006)
+    ..spiele('$rest r:4 |', v: 0.42)
+    ..spiele('$rest r:2 E6:.5 C#6:.5 A5:.9 r:.1 |', takt: 9, v: 0.46)
+    ..spiele('r:4 | r:3 D6:.4 r:.6 | r:4 | r:3 C6:.4 r:.6 | r:4 | r:3 Eb6:.4 r:.6 | r:4 | r:3 A5:.5 C#6:.5 |', takt: 17, v: 0.3)
+    ..spiele('$rest r:2 E6:.5 C#6:.5 A5:.9 r:.1 |', takt: 25, v: 0.46)
+    ..spiele('r:4 | r:2 G5:.5 C6:.5 E6:.9 r:.1 | r:4 | r:2 E6:.5 G5:.5 A5:.9 r:.1 | F5:.9 r:.1 A5:.9 r:.1 D6:1.8 r:.2 | D6:.9 r:.1 Bb5:.9 r:.1 G5:1.8 r:.2 | E5:.9 r:.1 G5:.9 r:.1 C#6:.9 r:1.1 | A5+D6:.9 r:3.1 |', takt: 33, v: 0.44);
+  p.stimme('klarinette', linie: LinienArt.klarinette, pegel: -25, hall: 0.32, lage: 0.2, locker: 0.012).spiele('r:2 A4:.4 r:.1 G4:.4 r:.1 F4:.8 r:.2 | r:4 | r:2 A4:.4 r:.1 G4:.4 r:.1 F4:.8 r:.2 | r:4 | r:2 F4:.4 r:.1 A4:.4 r:.1 D5:.8 r:.2 | r:4 | r:2 D5:.4 r:.1 C5:.4 r:.1 A4:.8 r:.2 | r:4 |', takt: 25, v: 0.4);
+
+  // Er singt immer auf der Runde. Man hört ihn durch drei Türen.
+  p.stimme('summen', linie: LinienArt.summen, pegel: -25.5, hall: 0.75, lage: 0.45, locker: 0.02).spiele('D4:1 F4:1 Bb4:1.8 r:.2 | G4:1 F4:1 D4:1.7 r:.3 | Eb4:1 G4:1 C5:1.8 r:.2 | A4:1 G4:1 F4:1.7 r:.3 | Bb4:1 A4:.5 G4:.5 D4:1.8 r:.2 | Eb4:1 D4:1 C4:1.7 r:.3 | F4:1 G4:1 A4:1 C5:.9 r:.1 | A4:2 r:2 |', takt: 17, v: 0.5);
+  p.stimme('atem', klang: gedaempfteStreicher, pegel: -30, hall: 0.5, lage: 0.05, locker: 0.02).begleite(fern, const ['0:3.8'], takt: 17, um: -12, v: 0.34);
+  p.stimme('filz', klang: besenTipp, pegel: -35, hall: 0.1, lage: -0.1, locker: 0.012)
+    ..muster('5..34...', anzahl: 16)
+    ..muster('5..34...', takt: 25, anzahl: 15);
+  // Der Kessel ist noch warm und tropft.
+  p.stimme('tropfen', klang: xylophon, pegel: -35, hall: 0.4, lage: 0.55, locker: 0.02)
+    ..spiele('r:14.5 D6:.25 r:1.25 | r:15 A5:.25 r:.75 |', v: 0.4)
+    ..spiele('r:14.5 D6:.25 r:1.25 | r:15 A5:.25 r:.75 |', takt: 25, v: 0.4);
+
+  // --- Entdeckt? Dann zählt nur noch, wer die leiseren Socken hat. ---
+  const toene = [
+    [('D3', 'F3'), ('C#3', 'F3'), ('C3', 'F3'), ('B2', 'D3'), ('Bb2', 'D3'), ('G2', 'Bb2'), ('A2', 'D3'), ('A2', 'C#3')],
+    [('Bb2', 'D3'), ('G2', 'Bb2'), ('C3', 'Eb3'), ('F2', 'A2'), ('G2', 'Bb2'), ('C3', 'Eb3'), ('F2', 'A2'), ('A2', 'C#3')],
+    [('Bb2', 'D3'), ('C3', 'E3'), ('F2', 'A2'), ('A2', 'C#3'), ('D3', 'F3'), ('G2', 'Bb2'), ('A2', 'C#3'), ('D3', 'F3')],
+  ];
+  const folge = [0, 0, 1, 0, 2];
+  String renn((String, String) x) => '${x.$1}:.5@.8 ${x.$1}:.25@.42 ${x.$1}:.25@.5 ${x.$2}:.5@.7 ${x.$1}:.5@.45 ${x.$1}:.5@.75 ${x.$1}:.25@.42 ${x.$1}:.25@.5 ${x.$2}:.25@.7 ${x.$2}:.25@.5 ${x.$1}:.5@.45 |';
+  final lauf = p.stimme('lauf', klang: staccato, pegel: -22.5, hall: 0.16, lage: -0.2, locker: 0.004, stamm: 'spannung');
+  final loeffel = p.stimme('loeffel', klang: xylophon, pegel: -27.5, hall: 0.2, lage: 0.3, locker: 0.004, stamm: 'spannung');
+  final zitter = p.stimme('zitter', klang: zitterstreicher, pegel: -26, hall: 0.35, lage: 0.12, stamm: 'spannung');
+  final tuba = p.stimme('fagott', linie: LinienArt.fagott, pegel: -23.5, hall: 0.16, lage: 0.05, locker: 0.006, stamm: 'spannung');
+  final kessel = p.stimme('kessel', klang: heizrohr, pegel: -30, hall: 0.3, lage: 0.4, stamm: 'spannung', locker: 0);
+  for (final (k, teil) in folge.indexed) {
+    final takt = 1 + 8 * k, akk = const [aa, fern, heim][teil];
+    lauf.spiele(toene[teil].map(renn).join(' '), takt: takt, v: 0.62);
+    loeffel.zerlege(akk, '0.12.1200.12.210', takt: takt, um: 12, v: 0.46);
+    zitter.begleite(akk, const ['0:3.9'], takt: takt, v: 0.5);
+    kessel.spiele(toene[teil].map((x) => 'r:1 ${x.$1}:.5@.6 r:1.5 ${x.$1}:.5@.7 r:.25 ${x.$1}:.25@.4 |').join(' '), takt: takt, v: 0.6);
+    tuba.spiele(toene[teil].map((x) => '${x.$1}:.4@.8 r:.6 ${x.$2}:.4@.6 r:.6 ${x.$1}:.4@.8 r:.6 ${x.$2}:.4@.6 r:.1 ${x.$2}:.4@.5 r:.1 |').join(' '), takt: takt, um: -12, v: 0.6);
+  }
+  p.stimme('trommel', klang: trommelDum, pegel: -25, hall: 0.14, stamm: 'spannung', locker: 0).muster('8..5..7.8..5.7.5', anzahl: 40);
+  p.stimme('besen', klang: hihat, pegel: -34, hall: 0.06, lage: 0.25, stamm: 'spannung', locker: 0).muster('4.6.4.6.4.6.4.65', anzahl: 40);
+  return p;
+}
+
 /// Draußen, ungesehen: Das Motiv auf Zehenspitzen, und am Ende ein Zwinkern in Dur.
 Partitur stichHinaus() {
   final p = _ruck(112, 2, 2.6, 493);

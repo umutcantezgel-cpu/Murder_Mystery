@@ -55,7 +55,8 @@ def teile(x):
         else:
             stuecke.append([i, i])
     stuecke = [(a, b) for a, b in stuecke if b - a >= 12]
-    return [x[max(0, a - 2) * h:(b + 5) * h] for a, b in stuecke] if len(stuecke) == MAL else []
+    # Wer das Wort einmal weniger sagt, hat es immerhin zweimal gesagt.
+    return [x[max(0, a - 2) * h:(b + 5) * h] for a, b in stuecke] if len(stuecke) in (MAL, MAL - 1) else []
 
 
 def ganz(x):
@@ -63,8 +64,8 @@ def ganz(x):
     return [x[max(0, laut[0] - 400):laut[-1] + 1200]]
 
 
-def _lage(x, halbtoene):
-    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(S.RATE), '-ac', '1', '-i', '-', '-af', f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:formant=shifted',
+def _lage(x, halbtoene, tempo=1.0):
+    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(S.RATE), '-ac', '1', '-i', '-', '-af', f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:tempo={tempo:.4f}:formant=shifted',
                                          '-f', 'f32le', '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4').astype(float)
 
 
@@ -103,14 +104,26 @@ def ich(leute, z):
 
 def heizung(leute, z):
     """Sieben Leute gleichzeitig, sehr sicher."""
-    x = np.zeros(int(4.0 * S.RATE))
-    lang = np.median([len(r[0]) for r in leute.values()])
+    def huelle(y):
+        n = S.RATE // 25
+        e = np.convolve(np.abs(y), np.ones(n) / n, 'same')
+        return e - e.mean()
+
+    x = np.zeros(int(3.0 * S.RATE))
+    lang = float(np.median([len(r[0]) for r in leute.values()]))
+    rand = S.RATE // 8
     for k, (w, rufe) in enumerate((w, r) for w, r in leute.items() if w != 'schutz_klein'):
         y = min(rufe, key=lambda y: abs(len(y) - lang))
-        ab = int((0.05 + 0.02 * ((k * 3) % 7)) * S.RATE)
+        # Alle gleich lang, dann so weit schieben, bis die Silben aufeinanderliegen.
+        y = _lage(y, 0, len(y) / lang)
+        ab = rand
+        if k:
+            e, g = huelle(x), huelle(y)
+            ab = max(range(0, 2 * rand, 60), key=lambda a: float(np.dot(e[a:a + len(g)], g[:len(e) - a])))
+        ab = max(0, ab + int(z.uniform(-0.012, 0.018) * S.RATE))
         y = y[:len(x) - ab]
-        x[ab:ab + len(y)] += y * z.uniform(0.75, 1.1)
-    return x + 0.3 * _hall(x, 0.32, 180, 3000, z)
+        x[ab:ab + len(y)] += y * z.uniform(0.8, 1.05)
+    return x + 0.2 * _hall(x, 0.3, 180, 3000, z)
 
 
 def danke(leute, z):

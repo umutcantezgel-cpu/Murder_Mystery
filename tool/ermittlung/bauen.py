@@ -920,6 +920,16 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'dann', 'rand', 'raum', 'besuch') and szene['handgriff'] == 'tastenplan':
+            # `+raum winter seite=berg b=9 bild=palme` mit `# ` und dem Namen auf dem Plan, darunter, was dasteht, wenn man es zu seinem Ton gefunden hat.
+            # `+besuch winter`: Dorthin geht der Hut, darunter, was dasteht, wenn der Ton wirklich kommt. `+rand`: noch eine Zeile am Rand des Plans.
+            if t.typ == 'raum':
+                szene.setdefault('raeume', []).append({'id': t.id, 'name': titel(t), 'seite': t.werte.get('seite', 'berg'), 'b': float(t.werte.get('b', 1)), 'bild': t.werte.get('bild', ''), **({'text': zusammen(d, zeilen)} if zeilen else {})})
+            elif t.typ == 'besuch':
+                szene.setdefault('runde', []).append({'raum': t.id, **({'text': zusammen(d, zeilen)} if zeilen else {})})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'strom', 'wackelt', 'teil', 'fleck') and szene['handgriff'] == 'radiobau':
             # `+teil platz=antenne was=eierschneider wer=student` mit `# ` und dem Namen, darunter, was `wer` sagt, wenn es sitzt, `! `: wenn es falsch liegt. Ohne `platz` taugt es zu nichts.
             # `+fleck klang=quelle_pfeifton hoehe=0.8 wer=student`: eine Stelle auf dem Kristall, mit `richtig=ja` die gesuchte. `+wackelt wer=…`: wer sich so freut, dass die Nadel rutscht.
@@ -1671,6 +1681,17 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'tastenplan':
+        zimmer, hoert, geht = szene.get('raeume', ()), [x for x in str(szene.get('hoert', '')).split(',') if x], [x['raum'] for x in szene.get('runde', ())]
+        kennt = [x['id'] for x in zimmer]
+        if len(set(kennt)) != len(kennt) or not {*hoert, *geht} <= set(kennt):
+            raise Fehler(f'Zeile {b.nr}: `$ hoert` und `+besuch` nennen nur Zimmer, die es als `+raum` gibt, jedes `+raum` genau einmal')
+        for seite in ('berg', 'tal'):
+            breit = [x['b'] for x in zimmer if x['seite'] == seite]
+            if not 1 <= len(breit) <= 5 or min(breit) / sum(breit) < 0.14:
+                raise Fehler(f'Zeile {b.nr}: `tastenplan` braucht auf der Seite {seite} ein bis fünf `+raum`, keines schmaler als ein Siebtel des Hauses')
+        if len(set(hoert)) != len(hoert) or not hoert and not geht:
+            raise Fehler(f'Zeile {b.nr}: `$ hoert: "a,b"` nennt jedes Zimmer höchstens einmal, und ganz ohne `hoert` und `+besuch` gibt es nichts zu tun')
     if szene['handgriff'] == 'radiobau':
         bilder = ''.join(p.read_text(encoding='utf-8') for p in sorted((WURZEL / 'lib/handgriffe/bild').glob('fundstuecke*.dart')))
         tl, fl, vier = szene.get('teile', ()), szene.get('flecken', ()), ['antenne', 'detektor', 'lautsprecher', 'strom']

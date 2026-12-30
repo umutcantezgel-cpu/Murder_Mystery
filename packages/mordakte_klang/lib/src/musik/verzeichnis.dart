@@ -249,6 +249,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'schleichen_haus': schleichenHaus,
   'schleichen_sand': schleichenSand,
   'schleichen_neon': schleichenNeon,
+  'schleichen_schoko': schleichenSchoko,
 };
 
 /// Kurze Einsätze ohne Schleife (Dateiname ohne Endung → Partitur).

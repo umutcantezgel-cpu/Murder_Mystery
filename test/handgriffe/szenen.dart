@@ -1308,6 +1308,29 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const tastenplanSzene = <String, Object?>{
+  'handgriff': 'tastenplan',
+  'id': 'tastenplan',
+  'titel': 'Ein Haus mit Tasten',
+  'rand': 'Bitte nur einmal anschlagen.',
+  'raeume': [
+    {'id': 'zimmer', 'name': 'Heddas Zimmer', 'seite': 'berg', 'b': 10, 'bild': 'bett', 'text': 'Der tiefste Ton im ganzen Haus.'},
+    {'id': 'schwester', 'name': 'Schwestern', 'seite': 'berg', 'b': 8, 'bild': 'schreibtisch'},
+    {'id': 'tages', 'name': 'Tagesraum', 'seite': 'berg', 'b': 12, 'bild': 'klavier'},
+    {'id': 'winter', 'name': 'Wintergarten', 'seite': 'berg', 'b': 9, 'bild': 'palme'},
+    {'id': 'keller', 'name': 'Keller', 'seite': 'tal', 'b': 11, 'bild': 'kessel'},
+    {'id': 'kueche', 'name': 'Teeküche', 'seite': 'tal', 'b': 7, 'bild': 'tassen'},
+    {'id': 'eingang', 'name': 'Eingang', 'seite': 'tal', 'b': 12, 'bild': 'pforte', 'text': 'An der Pforte. Hoch und schwarz.'},
+    {'id': 'terrasse', 'name': 'Terrasse', 'seite': 'tal', 'b': 9, 'bild': 'bank'},
+  ],
+  'hoert': 'zimmer,eingang,winter',
+  'runde': [
+    {'raum': 'kueche', 'text': 'Vierzig Tassen und ein Ton.'},
+    {'raum': 'zimmer', 'text': 'Der tiefste, den er hat.'},
+  ],
+  'eile': 8,
+};
+
 const radiobauSzene = <String, Object?>{
   'handgriff': 'radiobau',
   'id': 'radiobau',

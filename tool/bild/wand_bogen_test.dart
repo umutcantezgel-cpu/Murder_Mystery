@@ -195,12 +195,15 @@ import 'package:mordakte/handgriffe/nachtragen.dart';
 import 'package:mordakte/handgriffe/bild/hausstrom.dart';
 import 'package:mordakte/handgriffe/bild/kopfhoerer.dart';
 import 'package:mordakte/handgriffe/bild/radiobau.dart';
+import 'package:mordakte/handgriffe/bild/tastenplan.dart';
 import 'package:mordakte/handgriffe/hausstrom.dart';
 import 'package:mordakte/handgriffe/hausstrom_spiel.dart';
 import 'package:mordakte/handgriffe/kopfhoerer.dart';
 import 'package:mordakte/handgriffe/kopfhoerer_spiel.dart';
 import 'package:mordakte/handgriffe/radiobau.dart';
 import 'package:mordakte/handgriffe/radiobau_spiel.dart';
+import 'package:mordakte/handgriffe/tastenplan.dart';
+import 'package:mordakte/handgriffe/tastenplan_spiel.dart';
 import 'package:mordakte/handgriffe/bild/schluesselbund.dart';
 import 'package:mordakte/handgriffe/schluesselbund.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
@@ -1735,6 +1738,50 @@ void main() {
           await drehe(x);
         }
         await _ruhe(t, 40);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'tastenplan') {
+        final zustand = t.state(find.byType(Tastenplan)) as dynamic, spiel = zustand.spiel as TastenplanSpiel, plan = zustand.blatt as Tastenblatt, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_00');
+        await _ruhe(t, 34);
+        await knips();
+        // Erst ein falsches Zimmer, dann alle richtigen.
+        await t.tapAt(plan.raeume[spiel.raeume.firstWhere((r) => r != spiel.gesucht).nr].center * u);
+        await _ruhe(t, 5);
+        await knips();
+        for (var i = 0; spiel.phase == Hausphase.hoeren; i++) {
+          await _ruhe(t, 70);
+          if (i == 2) await knips();
+          await t.tapAt(plan.raeume[spiel.gesucht!.nr].center * u);
+          await _ruhe(t, 8);
+          if (i < 2) await knips();
+        }
+        await knips();
+        for (var i = 0; spiel.phase == Hausphase.spielen && i < 20; i++) {
+          for (var k = 0; k < 400 && !spiel.wartet; k++) {
+            if (k == 40 && i < 2) await knips();
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 12);
+          if (i == 0) {
+            await knips();
+            await t.tapAt(plan.griff(plantasten.firstWhere((x) => spiel.raumVon(x) != spiel.gesucht)) * u);
+            await _ruhe(t, 5);
+            await knips();
+          }
+          await t.tapAt(plan.griff(spiel.tasteFuer(spiel.gesucht!)) * u);
+          await _ruhe(t, 5);
+          if (i < 2) await knips();
+          await _ruhe(t, 18);
+          if (i < 2) await knips();
+          await _ruhe(t, 10);
+        }
+        await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
         return;

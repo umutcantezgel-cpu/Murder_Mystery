@@ -205,3 +205,21 @@ Bus _letztescheibe(KlangZufall z) {
   b.addiere(_mandelsaal(4514).hall(b), 0.4);
   return b..blende(ein: 0.002, aus: 1.4);
 }
+
+/// Der Faden wird straff: Er knarzt an der Klinke, wird höher, und dann schwingt er. Niemand im Saal sagt etwas.
+Bus _fadenstraff(KlangZufall z) {
+  final p = Float64List(_n(1.5));
+  final harz = Filter.band(620, q: 2.2), holz = Filter.tief(1500);
+  var ph = 0.0;
+  for (var i = 0, n = _n(0.62); i < n; i++) {
+    final u = i / n, f = 38 + 74 * u * u;
+    ph += f / musikRate;
+    final zahn = ph - ph.floorToDouble();
+    p[_n(0.02) + i] += 0.5 * holz.schritt(harz.schritt((zahn < 0.12 ? 1 - zahn / 0.12 : 0) + 0.12 * z.rauschen())) * weich(u / 0.1) * weich((1 - u) / 0.08) * (0.5 + 0.5 * u);
+  }
+  final b = Bus(p.length, ring: false)..mische(Probe.mono(p), 0, lage: 0.2);
+  b.mische(pizzicato(_hz(76), 0.9, 0.5, z), _n(0.63), g: 0.5, lage: 0.25);
+  b.mische(pizzicato(_hz(83), 0.8, 0.25, z), _n(0.66), g: 0.24, lage: 0.3);
+  b.addiere(_mandelsaal(4515).hall(b), 0.22);
+  return b..blende(ein: 0.002, aus: 0.4);
+}
