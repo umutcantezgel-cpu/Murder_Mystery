@@ -37669,6 +37669,60 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Drei kleine Aufgaben für heute'**
   String get kal_kurz_dazu;
+
+  /// No description provided for @auftakt_losgehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Losgehen'**
+  String get auftakt_losgehen;
+
+  /// No description provided for @auftakt_hinweis_taste.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte D oder → gedrückt, oder klick auf die Straße.'**
+  String get auftakt_hinweis_taste;
+
+  /// No description provided for @auftakt_hinweis_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte den Finger auf die Straße, um zu gehen.'**
+  String get auftakt_hinweis_finger;
+
+  /// No description provided for @auftakt_brief_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Brief öffnen'**
+  String get auftakt_brief_auf;
+
+  /// No description provided for @auftakt_brief_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Einstecken'**
+  String get auftakt_brief_weg;
+
+  /// No description provided for @auftakt_laeuten.
+  ///
+  /// In de, this message translates to:
+  /// **'Läuten'**
+  String get auftakt_laeuten;
+
+  /// No description provided for @auftakt_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal läuten'**
+  String get auftakt_nochmal;
+
+  /// No description provided for @auftakt_eintreten.
+  ///
+  /// In de, this message translates to:
+  /// **'Eintreten'**
+  String get auftakt_eintreten;
+
+  /// No description provided for @auftakt_ueberspringen.
+  ///
+  /// In de, this message translates to:
+  /// **'Überspringen'**
+  String get auftakt_ueberspringen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

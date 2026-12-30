@@ -8118,5 +8118,14 @@
   "abzeichen_finderlohn": "Finder’s Reward",
   "abzeichen_finderlohn_text": "Return twenty-four finds to the right person at the first try.",
   "kal_kurz": "Calendar sheet",
-  "kal_kurz_dazu": "Three small tasks for today"
+  "kal_kurz_dazu": "Three small tasks for today",
+  "auftakt_losgehen": "Set off",
+  "auftakt_hinweis_taste": "Hold D or →, or click on the street.",
+  "auftakt_hinweis_finger": "Hold your finger on the street to walk.",
+  "auftakt_brief_auf": "Open the letter",
+  "auftakt_brief_weg": "Put it away",
+  "auftakt_laeuten": "Ring the bell",
+  "auftakt_nochmal": "Ring once more",
+  "auftakt_eintreten": "Go in",
+  "auftakt_ueberspringen": "Skip"
 }

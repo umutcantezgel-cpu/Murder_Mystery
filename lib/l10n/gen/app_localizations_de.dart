@@ -23515,4 +23515,33 @@ class LDe extends L {
 
   @override
   String get kal_kurz_dazu => 'Drei kleine Aufgaben für heute';
+
+  @override
+  String get auftakt_losgehen => 'Losgehen';
+
+  @override
+  String get auftakt_hinweis_taste =>
+      'Halte D oder → gedrückt, oder klick auf die Straße.';
+
+  @override
+  String get auftakt_hinweis_finger =>
+      'Halte den Finger auf die Straße, um zu gehen.';
+
+  @override
+  String get auftakt_brief_auf => 'Den Brief öffnen';
+
+  @override
+  String get auftakt_brief_weg => 'Einstecken';
+
+  @override
+  String get auftakt_laeuten => 'Läuten';
+
+  @override
+  String get auftakt_nochmal => 'Noch einmal läuten';
+
+  @override
+  String get auftakt_eintreten => 'Eintreten';
+
+  @override
+  String get auftakt_ueberspringen => 'Überspringen';
 }

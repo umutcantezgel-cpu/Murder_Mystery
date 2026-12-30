@@ -23454,4 +23454,32 @@ class LEn extends L {
 
   @override
   String get kal_kurz_dazu => 'Three small tasks for today';
+
+  @override
+  String get auftakt_losgehen => 'Set off';
+
+  @override
+  String get auftakt_hinweis_taste => 'Hold D or →, or click on the street.';
+
+  @override
+  String get auftakt_hinweis_finger =>
+      'Hold your finger on the street to walk.';
+
+  @override
+  String get auftakt_brief_auf => 'Open the letter';
+
+  @override
+  String get auftakt_brief_weg => 'Put it away';
+
+  @override
+  String get auftakt_laeuten => 'Ring the bell';
+
+  @override
+  String get auftakt_nochmal => 'Ring once more';
+
+  @override
+  String get auftakt_eintreten => 'Go in';
+
+  @override
+  String get auftakt_ueberspringen => 'Skip';
 }

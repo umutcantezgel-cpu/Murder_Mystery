@@ -23,6 +23,7 @@ import 'detektei/detektei_seite.dart';
 import 'detektei/name_dialog.dart';
 import 'karten/katalog_laden.dart';
 import 'geraet/stimmlager.dart';
+import 'geschichte/auftakt/auftakt.dart';
 import 'meta/meta_store.dart';
 import 'session/scenario_repository.dart';
 import 'stil/kino.dart' show Kulissenbild;
@@ -83,6 +84,7 @@ Future<void> main() async {
   if (initial == Routes.start && Rechner.aktiv) initial = Routes.titel;
   // Im Browser steht das Bild: Die Fahrt zeichnete dort ohne Pause die ganze Seite neu.
   Kulissenbild.fahrt = !Schonung.an;
+  Auftakt.an = true;
   if (kIsWeb) await anzeige;
   if (gleichStart) {
     await programm;

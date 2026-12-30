@@ -15576,5 +15576,14 @@
   "abzeichen_finderlohn": "Finderlohn",
   "abzeichen_finderlohn_text": "Gib vierundzwanzig Fundstücke gleich beim ersten Versuch richtig zurück.",
   "kal_kurz": "Kalenderblatt",
-  "kal_kurz_dazu": "Drei kleine Aufgaben für heute"
+  "kal_kurz_dazu": "Drei kleine Aufgaben für heute",
+  "auftakt_losgehen": "Losgehen",
+  "auftakt_hinweis_taste": "Halte D oder → gedrückt, oder klick auf die Straße.",
+  "auftakt_hinweis_finger": "Halte den Finger auf die Straße, um zu gehen.",
+  "auftakt_brief_auf": "Den Brief öffnen",
+  "auftakt_brief_weg": "Einstecken",
+  "auftakt_laeuten": "Läuten",
+  "auftakt_nochmal": "Noch einmal läuten",
+  "auftakt_eintreten": "Eintreten",
+  "auftakt_ueberspringen": "Überspringen"
 }
