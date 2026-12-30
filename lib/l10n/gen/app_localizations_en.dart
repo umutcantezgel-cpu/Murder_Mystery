@@ -25627,4 +25627,28 @@ class LEn extends L {
 
   @override
   String get ankunft_g18_gruss => 'Greetings from Silberhau';
+
+  @override
+  String get ankunft_g19_eis => 'Throw in an ice cube';
+
+  @override
+  String get ankunft_g19_kasse => 'Count the till again';
+
+  @override
+  String get ankunft_g19_schildkasse => 'Tickets';
+
+  @override
+  String get ankunft_g19_hoch => 'Look up';
+
+  @override
+  String get ankunft_g19_gesperrt => 'Closed';
+
+  @override
+  String get ankunft_g19_gehen => 'Walk through the heat';
+
+  @override
+  String get ankunft_g19_kreuz => 'Through the turnstile';
+
+  @override
+  String get ankunft_g19_fest => 'Larkfield Lido, 75 years';
 }

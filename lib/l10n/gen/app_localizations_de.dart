@@ -25705,4 +25705,28 @@ class LDe extends L {
 
   @override
   String get ankunft_g18_gruss => 'Grüße aus Silberhau';
+
+  @override
+  String get ankunft_g19_eis => 'Eiswürfel hineinwerfen';
+
+  @override
+  String get ankunft_g19_kasse => 'Kasse nachzählen';
+
+  @override
+  String get ankunft_g19_schildkasse => 'Kasse';
+
+  @override
+  String get ankunft_g19_hoch => 'Hinaufsehen';
+
+  @override
+  String get ankunft_g19_gesperrt => 'Gesperrt';
+
+  @override
+  String get ankunft_g19_gehen => 'Durch die Hitze gehen';
+
+  @override
+  String get ankunft_g19_kreuz => 'Durchs Drehkreuz';
+
+  @override
+  String get ankunft_g19_fest => '75 Jahre Freibad Lerchenfeld';
 }

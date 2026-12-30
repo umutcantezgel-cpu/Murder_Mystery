@@ -41221,6 +41221,54 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Grüße aus Silberhau'**
   String get ankunft_g18_gruss;
+
+  /// No description provided for @ankunft_g19_eis.
+  ///
+  /// In de, this message translates to:
+  /// **'Eiswürfel hineinwerfen'**
+  String get ankunft_g19_eis;
+
+  /// No description provided for @ankunft_g19_kasse.
+  ///
+  /// In de, this message translates to:
+  /// **'Kasse nachzählen'**
+  String get ankunft_g19_kasse;
+
+  /// No description provided for @ankunft_g19_schildkasse.
+  ///
+  /// In de, this message translates to:
+  /// **'Kasse'**
+  String get ankunft_g19_schildkasse;
+
+  /// No description provided for @ankunft_g19_hoch.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinaufsehen'**
+  String get ankunft_g19_hoch;
+
+  /// No description provided for @ankunft_g19_gesperrt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesperrt'**
+  String get ankunft_g19_gesperrt;
+
+  /// No description provided for @ankunft_g19_gehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Durch die Hitze gehen'**
+  String get ankunft_g19_gehen;
+
+  /// No description provided for @ankunft_g19_kreuz.
+  ///
+  /// In de, this message translates to:
+  /// **'Durchs Drehkreuz'**
+  String get ankunft_g19_kreuz;
+
+  /// No description provided for @ankunft_g19_fest.
+  ///
+  /// In de, this message translates to:
+  /// **'75 Jahre Freibad Lerchenfeld'**
+  String get ankunft_g19_fest;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

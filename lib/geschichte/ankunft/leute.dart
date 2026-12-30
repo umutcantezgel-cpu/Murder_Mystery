@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../auftakt/fussgaenger.dart';
+import 'pinsel.dart';
 
 /// Wer in der großen Geschichte dabei ist, von der Seite. Farben wie auf den Karten der Kapitel
 /// (`content/ermittlung/orte/*/figuren.json`).
@@ -94,4 +95,17 @@ abstract final class Leute {
   static final marcy = Mensch('#A8483A', '#f1c9a5', '#cfc6ba');
   static final nachtweih = Mensch('#3F6C8F', '#e9c6a8', '#8f8a86', kopf: 'cap', breit: 1.14);
   static final tamme = Mensch('#C9A227', '#e8c4a0', '#c9a15a', kopf: 'cap', hoch: 1.09);
+}
+
+/// Die Schirmmütze der Bahn und die von Milo: Mitte des Kopfs im Nullpunkt.
+void schirmmuetze(Canvas c, Color f, {double winkel = 0, Offset schub = Offset.zero, bool bahn = false}) {
+  c
+    ..save()
+    ..translate(schub.dx, schub.dy - 1.2)
+    ..rotate(winkel)
+    ..drawPath(Path()..moveTo(-3.2, 0)..quadraticBezierTo(-3.6, -3.4, 0, -3.3)..quadraticBezierTo(3.4, -3.2, 3, 0)..close(), Paint()..color = f)
+    ..drawPath(Path()..moveTo(1.6, -0.5)..lineTo(5, 0.1)..lineTo(4.8, 0.7)..lineTo(1.2, 0.4)..close(), Paint()..color = mische(f, Colors.black, bahn ? 0.6 : 0.3))
+    ..drawRect(const Rect.fromLTRB(-3.2, -0.8, 3, 0.2), Paint()..color = bahn ? const Color(0xFFB2333C) : mische(f, Colors.black, 0.2));
+  if (bahn) c.drawCircle(const Offset(1.6, -1.9), 0.5, Paint()..color = const Color(0xFFD7AE5C));
+  c.restore();
 }

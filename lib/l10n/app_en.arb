@@ -8710,5 +8710,13 @@
   "ankunft_g18_quer": "Turn the card sideways",
   "ankunft_g18_fahren": "Ride to Silberhau",
   "ankunft_g18_hinauf": "Climb the rest",
-  "ankunft_g18_gruss": "Greetings from Silberhau"
+  "ankunft_g18_gruss": "Greetings from Silberhau",
+  "ankunft_g19_eis": "Throw in an ice cube",
+  "ankunft_g19_kasse": "Count the till again",
+  "ankunft_g19_schildkasse": "Tickets",
+  "ankunft_g19_hoch": "Look up",
+  "ankunft_g19_gesperrt": "Closed",
+  "ankunft_g19_gehen": "Walk through the heat",
+  "ankunft_g19_kreuz": "Through the turnstile",
+  "ankunft_g19_fest": "Larkfield Lido, 75 years"
 }

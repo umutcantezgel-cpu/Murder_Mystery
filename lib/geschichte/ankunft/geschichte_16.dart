@@ -108,19 +108,6 @@ class AnkunftFruehzug extends Ankunftsbild {
     ..drawArc(const Rect.fromLTRB(-1.5, -1, 1.5, 3), math.pi, math.pi, false, strich(const Color(0xFF5A2338), 0.4))
     ..drawRRect(RRect.fromLTRBR(-2.1, 1, 2.1, 4, const Radius.circular(0.8)), Paint()..color = const Color(0xFF7A2E4A));
 
-  /// Die Schirmmütze der Bahn und die von Milo: Mitte des Kopfs im Nullpunkt.
-  static void _schirmmuetze(Canvas c, Color f, {double winkel = 0, Offset schub = Offset.zero, bool bahn = false}) {
-    c
-      ..save()
-      ..translate(schub.dx, schub.dy - 1.2)
-      ..rotate(winkel)
-      ..drawPath(Path()..moveTo(-3.2, 0)..quadraticBezierTo(-3.6, -3.4, 0, -3.3)..quadraticBezierTo(3.4, -3.2, 3, 0)..close(), Paint()..color = f)
-      ..drawPath(Path()..moveTo(1.6, -0.5)..lineTo(5, 0.1)..lineTo(4.8, 0.7)..lineTo(1.2, 0.4)..close(), Paint()..color = mische(f, Colors.black, bahn ? 0.6 : 0.3))
-      ..drawRect(const Rect.fromLTRB(-3.2, -0.8, 3, 0.2), Paint()..color = bahn ? const Color(0xFFB2333C) : mische(f, Colors.black, 0.2));
-    if (bahn) c.drawCircle(const Offset(1.6, -1.9), 0.5, Paint()..color = const Color(0xFFD7AE5C));
-    c.restore();
-  }
-
   // ------------------------------------------------------------------ Gleis zwei, damals und heute
 
   void _amGleis(Canvas c, Buehne b, Ankunftsstand a, bool schmal) {
@@ -249,7 +236,7 @@ class AnkunftFruehzug extends Ankunftsbild {
     Leute.marlies.sitze(c, Offset(m + weit, 0.8), zeit: t, links: true, sitz: 6.4, nickt: 0.05, beugt: 0.06 * zu, andere: const Offset(4, -12.6), inDerAnderen: _handtasche);
     Leute.enzo.sitze(c, Offset(m - weit, 0.8), zeit: t, nickt: 0.04 + 0.05 * zu, beugt: 0.05 * zu);
     // Der Schaffner hält die Luft an.
-    _schaffner.male(c, Offset(m + (schmal ? 3 : 6), 3), zeit: n > 0 && f < 0 ? 0 : t, nickt: 0.16 + 0.05 * zu, beugt: 0.1 + 0.05 * zu, hand: const Offset(6.4, -16.4), andere: const Offset(7.4, -17.6), hutDafuer: (c) => _schirmmuetze(c, const Color(0xFF33466E), bahn: true), inDerHand: (c) {
+    _schaffner.male(c, Offset(m + (schmal ? 3 : 6), 3), zeit: n > 0 && f < 0 ? 0 : t, nickt: 0.16 + 0.05 * zu, beugt: 0.1 + 0.05 * zu, hand: const Offset(6.4, -16.4), andere: const Offset(7.4, -17.6), hutDafuer: (c) => schirmmuetze(c, const Color(0xFF33466E), bahn: true), inDerHand: (c) {
       c
         ..drawLine(const Offset(0, 0), const Offset(3, -2.4), strich(const Color(0xFF6A7482), 0.8))
         ..drawLine(const Offset(0.4, 1), const Offset(3.4, -1.6), strich(const Color(0xFF6A7482), 0.8));
@@ -315,7 +302,7 @@ class AnkunftFruehzug extends Ankunftsbild {
     Bahn.bahnsteig(c, b, 9);
     // Zweimal rutscht sie wieder. Beim dritten Mal nicht.
     final schief = n >= 3 ? -0.62 * (1 - sanft(a.seit, 0.1, 0.4)) : n == 0 ? -0.62 : -0.62 * sanft(a.seit, 0.5, 0.78) - 0.62 * (1 - sanft(a.seit, 0.08, 0.3)) * (a.seit < 0.3 ? 1 : 0);
-    Leute.milo.male(c, Offset(m + 7, 2), zeit: t, links: true, nickt: -0.12 + 0.1 * griff, hand: const Offset(-1.2, -9.4), andere: const Offset(1.8, -10), inDerAnderen: (c) => _koffer(c, f: const Color(0xFFE0B22E), g: 0.7), hutDafuer: (c) => _schirmmuetze(c, const Color(0xFF3F7A56), winkel: schief, schub: Offset(-1.3 * (schief / -0.62), 0.4 * (schief / -0.62))));
+    Leute.milo.male(c, Offset(m + 7, 2), zeit: t, links: true, nickt: -0.12 + 0.1 * griff, hand: const Offset(-1.2, -9.4), andere: const Offset(1.8, -10), inDerAnderen: (c) => _koffer(c, f: const Color(0xFFE0B22E), g: 0.7), hutDafuer: (c) => schirmmuetze(c, const Color(0xFF3F7A56), winkel: schief, schub: Offset(-1.3 * (schief / -0.62), 0.4 * (schief / -0.62))));
     _brenner.male(c, Offset(m - 7, 2.2), zeit: t, beugt: 0.2 + 0.06 * griff, nickt: 0.18 - (f > 0.4 ? 0.05 : 0), hand: Offset.lerp(const Offset(6.4, -15.6), const Offset(10, -20.4), griff)!, andere: Offset.lerp(const Offset(5.4, -14.6), const Offset(8.8, -21.4), griff)!);
     c
       ..save()
@@ -338,7 +325,7 @@ class AnkunftFruehzug extends Ankunftsbild {
     Bahn.wagen(c, mitte - 60, lang: 120, drin: (c, i, r) {
       if (i == (schmal ? 2 : 2)) Leute.marlies.male(c, Offset(r.center.dx, r.bottom + 13.4), zeit: t, links: true, nickt: 0.04);
       if (i == 3) Leute.enzo.male(c, Offset(r.center.dx, r.bottom + 10), zeit: t, links: true);
-      if (i == 0) Leute.milo.male(c, Offset(r.center.dx, r.bottom + 9), zeit: t, nickt: -0.05, hutDafuer: (c) => _schirmmuetze(c, const Color(0xFF3F7A56)));
+      if (i == 0) Leute.milo.male(c, Offset(r.center.dx, r.bottom + 9), zeit: t, nickt: -0.05, hutDafuer: (c) => schirmmuetze(c, const Color(0xFF3F7A56)));
     });
     c.restore();
     Bahn.bahnsteig(c, b, weg);
@@ -450,7 +437,7 @@ class AnkunftFruehzug extends Ankunftsbild {
     final du = b.breit * (schmal ? 0.17 : 0.2), ab = schmal ? 9.4 : 12.0, milo = du + ab * 3 + (schmal ? 0 : 2);
     Leute.enzo.male(c, Offset(du + ab, 2.2), zeit: t, weg: weg, tempo: a.tempo * 0.8, andere: const Offset(-2.4, -9.6), inDerAnderen: (c) => _koffer(c, f: const Color(0xFF3F5A6E)), nickt: f > 0 ? -0.04 : 0);
     Leute.marlies.male(c, Offset(du + ab * 2, 2.8), zeit: t, weg: weg, tempo: a.tempo * 0.8, andere: const Offset(-1, -10), inDerAnderen: _handtasche, nickt: f > 0.8 ? 0.16 : 0);
-    Leute.milo.male(c, Offset(milo, 3.4), zeit: t, weg: weg, tempo: a.tempo, hand: f > 0.4 ? const Offset(8.4, -19.6) : null, nickt: f > 0.4 ? -0.08 : 0, hutDafuer: (c) => _schirmmuetze(c, const Color(0xFF3F7A56)));
+    Leute.milo.male(c, Offset(milo, 3.4), zeit: t, weg: weg, tempo: a.tempo, hand: f > 0.4 ? const Offset(8.4, -19.6) : null, nickt: f > 0.4 ? -0.08 : 0, hutDafuer: (c) => schirmmuetze(c, const Color(0xFF3F7A56)));
     c
       ..save()
       ..translate(du, 4.2);
