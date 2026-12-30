@@ -7613,6 +7613,14 @@
   "@gericht_schnitt": {
     "description": "Verhandlung nach einer gelösten Akte"
   },
+  "gericht_riss": "Hier wurde abgerissen.",
+  "@gericht_riss": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_biss": "Hier wurde abgebissen.",
+  "@gericht_biss": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
   "gericht_aufgabe": "Welcher Beweis bringt die andere Hälfte zurück?",
   "@gericht_aufgabe": {
     "description": "Verhandlung nach einer gelösten Akte"
@@ -15167,6 +15175,22 @@
   "@handgriff_schluesselbund_klemmt": {"description": "Der Bart stößt im Schloss an einen Ring"},
   "handgriff_schluesselbund_punkte": "Er klemmt. Die Punkte auf dem Griff sind andere.",
   "@handgriff_schluesselbund_punkte": {"description": "Flacher Schlüssel, der nicht passt: Die eingeschlagenen Punkte stimmen nicht"},
+  "handgriff_kopfhoerer_auftrag": "Finde heraus, welcher Regler zu welchem Mikrofon gehört.",
+  "@handgriff_kopfhoerer_auftrag": {"description": "Auftrag am Mischpult mit Kopfhörer"},
+  "handgriff_kopfhoerer_hilfe": "Steck den Kopfhörer in eine Buchse und hör hinein.",
+  "@handgriff_kopfhoerer_hilfe": {"description": "Erste Hilfe: den Stecker in eine der Buchsen ziehen"},
+  "handgriff_kopfhoerer_kleben": "Wo ist das? Tippe auf das Bild, das im selben Takt lebt.",
+  "@handgriff_kopfhoerer_kleben": {"description": "Man hat hineingehört und soll jetzt den Ort bestimmen"},
+  "handgriff_kopfhoerer_zuerst": "Hör erst einen Augenblick hinein.",
+  "@handgriff_kopfhoerer_zuerst": {"description": "Man will ein Schild ankleben, bevor man zugehört hat"},
+  "handgriff_kopfhoerer_wackelt": "Wackelkontakt. Dreh den Stecker, bis es klar wird.",
+  "@handgriff_kopfhoerer_wackelt": {"description": "Die Buchse knistert, der Stecker muss gedreht werden"},
+  "handgriff_kopfhoerer_leise": "Da ist fast nichts. Dreh den Kopfhörer lauter.",
+  "@handgriff_kopfhoerer_leise": {"description": "Am Mikrofon ist es sehr leise, am runden Knopf drehen"},
+  "handgriff_kopfhoerer_laut": "Das war zu laut. Jetzt hört man auf einem Ohr das Meer.",
+  "@handgriff_kopfhoerer_laut": {"description": "Der Kopfhörer ist zu weit aufgedreht"},
+  "handgriff_kopfhoerer_nein": "Das klingt anders. Hör noch einmal hin.",
+  "@handgriff_kopfhoerer_nein": {"description": "Das falsche Schild an den Regler geklebt"},
   "handgriff_hausstrom_auftrag": "Finde heraus, welche Sicherung wozu gehört.",
   "@handgriff_hausstrom_auftrag": {"description": "Auftrag am Sicherungskasten eines Hauses"},
   "handgriff_hausstrom_hilfe": "Rate, häng das Schild an, und dann dreh die Sicherung heraus.",

@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "kopfhoerer": {
+   "name": [
+    "Regler ohne Schild",
+    "Faders without labels"
+   ],
+   "text": [
+    "Steck den Kopfhörer ein, hör hinein und finde heraus, wo das Mikrofon hängt.",
+    "Plug in the headphones, listen in and find out where the microphone is."
+   ],
+   "was": "mikrofon",
+   "farbe": "3A4A44"
+  },
   "schluesselbund": {
    "name": [
     "Der schwere Bund",
@@ -10807,6 +10819,206 @@
     [
      "Sonntag",
      "Sunday"
+    ]
+   ]
+  },
+  "kopfhoerer": {
+   "titel": [
+    [
+     "Bitte nicht reden",
+     "No talking please"
+    ],
+    [
+     "Wo hängt das Mikrofon?",
+     "Where is the microphone?"
+    ],
+    [
+     "Alle Schilder sind weg",
+     "All the labels are gone"
+    ],
+    [
+     "Ganz Ohr",
+     "All ears"
+    ],
+    [
+     "Da ist doch jemand",
+     "Somebody’s there"
+    ]
+   ],
+   "auftrag": [
+    "Hör hinein. Wo hängt das Mikrofon?",
+    "Listen in. Where’s the microphone?"
+   ],
+   "hilfen": [
+    [
+     "Schau auf die Nadel: Sie zuckt im selben Takt wie eines der Bilder.",
+     "Watch the needle: it twitches to the same beat as one of the pictures."
+    ],
+    [
+     "Wenn es knistert, dreh den Stecker in der Buchse.",
+     "If it crackles, turn the plug in the socket."
+    ],
+    [
+     "Hörst du fast nichts? Der runde Knopf macht lauter.",
+     "Can you hardly hear anything? The round knob turns it up."
+    ]
+   ],
+   "orte": [
+    [
+     "foyer",
+     [
+      "Foyer",
+      "Foyer"
+     ],
+     [
+      "Viele Leute, ein Räuspern und ein Bonbon",
+      "Lots of people, one throat being cleared and one sweet"
+     ]
+    ],
+    [
+     "studio",
+     [
+      "Sitzungssaal",
+      "Meeting room"
+     ],
+     [
+      "Holz auf Holz, und niemand gibt es zu",
+      "Wood on wood, and nobody will own up"
+     ]
+    ],
+    [
+     "bergstation",
+     [
+      "Bergstation",
+      "Top station"
+     ],
+     [
+      "Etwas Großes dreht sich, und jemand summt mit",
+      "Something large is turning, and somebody is humming along"
+     ]
+    ],
+    [
+     "telefon",
+     [
+      "Vermittlung",
+      "Exchange"
+     ],
+     [
+      "Es tutet, und jedes Mal ein wenig anders",
+      "It beeps, a little differently each time"
+     ]
+    ],
+    [
+     "kabine",
+     [
+      "Sprecherkabine",
+      "Speaker’s booth"
+     ],
+     [
+      "Jemand holt Luft und sagt dann doch nichts",
+      "Somebody takes a breath and then says nothing after all"
+     ]
+    ],
+    [
+     "kueche",
+     [
+      "Küche",
+      "Kitchen"
+     ],
+     [
+      "Es blubbert, und ein Deckel will hinaus",
+      "It’s bubbling, and a lid wants to get out"
+     ]
+    ],
+    [
+     "uhren",
+     [
+      "Uhrenladen",
+      "Clock shop"
+     ],
+     [
+      "Alle ticken. Einer ruft dazwischen.",
+      "They’re all ticking. One of them keeps interrupting."
+     ]
+    ],
+    [
+     "gans",
+     [
+      "Gänsestall",
+      "Goose shed"
+     ],
+     [
+      "Eine Beschwerde in drei Teilen",
+      "A complaint in three parts"
+     ]
+    ],
+    [
+     "regen",
+     [
+      "Hinterhof",
+      "Back yard"
+     ],
+     [
+      "Es tropft, und jemand hat einen Eimer hingestellt",
+      "It’s dripping, and somebody has put a bucket there"
+     ]
+    ],
+    [
+     "schmiede",
+     [
+      "Schmiede",
+      "Smithy"
+     ],
+     [
+      "Dreimal Eisen auf Eisen, dann eine Pause zum Schauen",
+      "Iron on iron three times, then a pause for a look"
+     ]
+    ],
+    [
+     "naehstube",
+     [
+      "Nähstube",
+      "Sewing room"
+     ],
+     [
+      "Etwas rattert los und hält erst am Saum",
+      "Something rattles off and only stops at the hem"
+     ]
+    ],
+    [
+     "schlafzimmer",
+     [
+      "Gästezimmer",
+      "Guest room"
+     ],
+     [
+      "Jemand sägt sehr viel Holz und hat keine Säge",
+      "Somebody is sawing a lot of wood without a saw"
+     ]
+    ]
+   ],
+   "ganz": [
+    [
+     "Alle Schilder kleben. Jetzt darf wieder geredet werden.",
+     "All the labels are up. You may talk again."
+    ],
+    [
+     "Fertig. Du nimmst den Kopfhörer ab, und es ist erstaunlich still.",
+     "Done. You take off the headphones, and it’s surprisingly quiet."
+    ]
+   ],
+   "ende": [
+    [
+     "Der Tonmeister nickt. Mehr sagt er nie, er hört ja lieber zu.",
+     "The sound engineer nods. That’s all anybody ever gets. Listening is so much nicer."
+    ],
+    [
+     "Auf einem Schild steht jetzt ein Schreibfehler. Den hört man zum Glück nicht.",
+     "There’s a spelling mistake on one of the labels now. Luckily you can’t hear it."
+    ],
+    [
+     "Im Kopfhörer rauscht es noch ein bisschen. Vielleicht bist das auch du.",
+     "There’s still a faint hiss in the headphones. That may also be you."
     ]
    ]
   },

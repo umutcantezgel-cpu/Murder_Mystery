@@ -507,6 +507,13 @@ D-Dur), `verhoer_philippa` („Vierzigmal kauen“, g-Moll), `verhoer_kaspar` (�
 `zart_stunde` („Für eine Stunde“, D-Dur).
 `szenen_fabrik.dart`: einunddreißig Geräusche dazu von `szene_ventilknall` bis `szene_sprachrohr`, alle gerechnet, auch das Lachen der Kinder
 (`szene_kinderlachen`) und Valentins gesummter Walzer (`szene_spachtelwalzer`, eigene Weise).
+`zart_klonk` („Klonk“, D-Dur, 104 Schläge, 111 Sekunden): eigene Komposition für das letzte Kapitel. Sie beginnt mit einem einzelnen Schlag an ein Heizungsrohr
+und hört mit einem auf.
+`szenen_kessel.dart`: einundzwanzig Geräusche für dieses Kapitel von `szene_kohlenklappe` bis `szene_neunatmen`, alle gerechnet, auch Kaspars Lachen
+(`szene_rohrlacht`) und der Gesang der drei Könige im Flur (`szene_sternsinger`, eigene Weise).
+`szenen_zahnweh.dart` und `atmo_russfenster`: die Verhandlung „Mandelbruck gegen Kaspar Lohmann“, vierzehn Geräusche von `szene_lappen` bis
+`szene_letztescheibe` und der Saal mit dem Fensterputzer vor den Scheiben. Alles gerechnet.
+`werkstatt/acht.py`: „Ich.“, „Danke!“ und „Das ist die Heizung.“ sagen acht Leute auf einmal. Es sind die Stimmen der Figuren (siehe Stimmen), gemischt mit eigenem Hall.
 
 `musik/stammrunde.dart`: drei Klänge für „Die Stammrunde“, alle gerechnet: der Wanderpokal, wenn er über den Tisch geht (`stamm_pokal`) und wenn er
 hingestellt wird (`stamm_pokal_steht`), und ein einzelnes Klatschen von fünf Paar Händen (`stamm_klatscht`).

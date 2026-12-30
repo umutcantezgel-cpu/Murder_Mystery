@@ -513,7 +513,7 @@ aylin: Nein. Das hat jemand für sie getan. Er wollte nicht, dass sie es erfähr
 Jetzt weiß sie es, und vierzig andere auch. Ahmet sieht unter die Bank, als läge dort ein Ausgang.
 = Now she knows, and so do forty other people. Ahmet looks under the bench as if there might be an exit there.
 
-@zeuge brot gewinnt=baecker
+@zeuge brot gewinnt=baecker bild=brot
 # Ein Kastenbrot
 = A tin loaf
 * Vertritt den Kollegen vom Geburtstag

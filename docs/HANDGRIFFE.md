@@ -1071,6 +1071,22 @@ Regeln: `querschnitt_spiel.dart`, Bild: `bild/querschnitt.dart`, alle Zimmer: `b
 Zimmer: `bett`, `tuer`, `pult`, `fenster`, `kueche`, `speisekammer`, `karten`, `haeuschen`, `gepaeck`, `uebergang`, `schreibabteil`, `etagenbett`, `abteil`, `sofa`, `zeichenzelt`, `teezelt`, `generatorzelt`, `funkzelt`, `salonzelt`, `amtszelt`, `vorratszelt`, `pressezelt`, `bogentuer`, `eiskuebel`, `buffet`, `kaminbank`, `regie`, `kamera`, `maske`, `kieskiste`, `punkt`, `keksdose`, `klavier`, `praxis`, `radiozimmer`, `heizkeller`, `strickstuhl`, `suppentopf`, `haengematte`, `kasse`, `schreibtisch`. Ein neues ist eine Zeile in `raumbilder` mit einem Maler für hinten und einem für vorn. Zwei Zimmer hintereinander in der Liste
 (das erste und zweite, das dritte und vierte) liegen immer nebeneinander.
 
+## `kopfhoerer`: wo hängt das Mikrofon?
+
+Ein Mischpult mit bis zu sechs Reglern, deren Schilder abgefallen sind, und bis zu acht lebendige Bilder von Orten. Man zieht den Stecker des Kopfhörers in eine Buchse (oder
+tippt sie an) und hört hinein: Schleife und einzelne Geräusche des Ortes, im selben Takt zuckt die Nadel, und im selben Takt rührt sich das richtige Bild. Wer ohne Ton spielt,
+vergleicht Nadel und Bild. Nach knapp drei Sekunden steht auch da, was man hört. Dann zieht man das Kreppband des Ortes an den Regler oder tippt das Bild an.
+Knistert es, dreht man den Stecker in der Buchse, bis es klar wird. Ist fast nichts zu hören, dreht man am runden Knopf lauter (zu laut geht auch).
+Regeln und Takte: `kopfhoerer_spiel.dart`, Pult: `bild/kopfhoerer.dart`, Orte: `bild/kopfhoerer_orte.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `regler` | zwei bis sechs, von links nach rechts: `nr` (die Zahl auf dem Blech), `ort`, `name` (auf dem Schild), `text` (was man hört), `dazu` und `wer` (was jemand sagt, wenn das Schild klebt), `wackelt` (Wackelkontakt), `leise` (erst aufdrehen) |
+| `ort` | `foyer`, `studio`, `bergstation`, `telefon`, `kabine`, `kueche`, `uhren`, `gans`, `regen`, `schmiede`, `naehstube`, `schlafzimmer`; jeder nur einmal |
+| `leer` | Orte ohne Mikrofon: `ort`, `name` |
+| `bilder` | die Reihenfolge der Bilder, Orte mit Komma ohne Leerzeichen |
+| `anfang`, `ganz` | was zuerst und was zum Schluss dasteht |
+
 ## `schluesselbund`: welcher Schlüssel passt?
 
 Ein großer Ring mit bis zu neun Schlüsseln und bis zu vier Schlösser. Auf dem Blech jedes Schlosses sind Rillen: Dort sitzt innen ein Ring, und genau dort braucht der Bart eine

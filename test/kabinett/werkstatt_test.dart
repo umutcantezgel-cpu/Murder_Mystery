@@ -34,6 +34,7 @@ import 'package:mordakte/handgriffe/bild/raeume.dart' show raumbilder;
 import 'package:mordakte/handgriffe/querschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/zeichensprache_spiel.dart';
 import 'package:mordakte/handgriffe/hausstrom_spiel.dart';
+import 'package:mordakte/handgriffe/kopfhoerer_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
 import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
 import 'package:mordakte/handgriffe/zwilling_spiel.dart';
@@ -353,6 +354,21 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('kopfhoerer')) {
+      final s = KopfhoererSpiel(szene), grund = '$stufe $saat', leer = const [0, 0, 0, 1, 2][stufe - 1];
+      expect(s.kanaele, hasLength(const [3, 4, 5, 5, 6][stufe - 1]), reason: grund);
+      expect(s.bilder, hasLength(s.kanaele.length + leer), reason: grund);
+      expect({for (final b in s.bilder) b.ort}, hasLength(s.bilder.length), reason: grund);
+      expect({for (final k in s.kanaele) k.zahl}, hasLength(s.kanaele.length), reason: grund);
+      expect(s.kanaele.every((k) => k.text.isNotEmpty && s.bild(k).name.isNotEmpty), isTrue, reason: grund);
+      expect(s.kanaele.where((k) => k.wackelt).length + s.kanaele.where((k) => k.leise).length, stufe == 1 ? 0 : greaterThan(0), reason: grund);
+      for (var i = 0; i < 4000 && !s.fertig; i++) {
+        s
+          ..tipp()
+          ..schritt(0.05, (_, _) {});
+      }
+      expect((s.fertig, s.irrtum), (true, 0), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('schluesselbund')) {
       final s = SchluesselbundSpiel(szene), grund = '$stufe $saat';

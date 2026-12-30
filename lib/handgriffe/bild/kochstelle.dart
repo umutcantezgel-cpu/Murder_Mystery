@@ -76,6 +76,8 @@ class Kochstoff {
     'vanille': Kochstoff(Color(0xFF6B4026), 0.66, 0.12, 'schote', 2),
     'butter': Kochstoff(Color(0xFF54301C), 0.66, 0.5, 'auge', 14),
     'salz': Kochstoff(Color(0xFF6B4026), 0.66, 0.02),
+    'mus': Kochstoff(Color(0xFFB4321E), 0.52, 1, 'klumpen', 18),
+    'honig': Kochstoff(Color(0xFFC8501F), 0.62, 0.5, 'auge', 12),
   };
 }
 
@@ -701,6 +703,8 @@ abstract final class Kochbild {
     'zucker': Color(0xFFFBF8F0),
     'butter': Color(0xFFF2DE9C),
     'salz': Color(0xFFFFFFFF),
+    'mus': Color(0xFFB4321E),
+    'honig': Color(0xFFE0A030),
   };
 
   static void ding(Canvas c, String id, {bool leer = false}) {
@@ -837,6 +841,39 @@ abstract final class Kochbild {
         _schale(s, const Color(0xFFD9DEE2), 6.4, 6.4);
         s.koerper(ovalPfad(const Offset(0, -2), 10.6, 5.2), const Color(0xFFFFFFFF), h: 0.1, glanz: 0.4, tief: 0.1);
         s.koernung(ovalPfad(const Offset(0, -2), 9.6, 4.4), 60, const Color(0xAAFFFFFF), const Color(0x44808A90), r: 0.14);
+      case 'mus':
+        // Hagebuttenmus im Glas, mit Tuch und Schnur zugebunden.
+        final glas = Path()..moveTo(-5.4, -4.2)..cubicTo(-6.6, -3, -6.4, 2, -6, 7)..quadraticBezierTo(0, 9, 6, 7)..cubicTo(6.4, 2, 6.6, -3, 5.4, -4.2)..close();
+        s
+          ..koerper(glas, leer ? const Color(0xFFD9C8BE) : const Color(0xFFB4321E), h: 0.9, glanz: 0.45, tief: 0.34)
+          ..glas(glas, const Color(0xFFDCE8E8), h: 0, dichte: 0.2)
+          ..papier(eckPfad(const Offset(0, 2), 8.4, 5, 0.3), const Color(0xFFF0E6CC), h: 0.1, fasern: 6);
+        for (final (x, y) in const [(-1.6, 2.4), (1.6, 2.7), (0.1, 1.0)]) {
+          s.koerper(ovalPfad(Offset(x, y), 1.9, 2.2), const Color(0xFFC63A22), h: 0, kante: 0.1);
+        }
+        s
+          ..koerper(vieleck([for (var i = 0; i < 28; i++) Offset(math.cos(i * math.pi / 14) * (i.isEven ? 7.6 : 6.9), math.sin(i * math.pi / 14) * (i.isEven ? 3.5 : 3.0) - 5)]), const Color(0xFFE9E2D2), h: 0.3, glanz: 0.3, tief: 0.2)
+          ..koerper(ovalPfad(const Offset(0, -5.6), 10.4, 3.8), const Color(0xFFF5F0E4), h: 0, glanz: 0.4, tief: 0.1)
+          ..linie(Path()..moveTo(-5.4, -4.4)..quadraticBezierTo(0, -2.2, 5.4, -4.4), const Color(0xFFB08A50), 0.44);
+        for (var x = -4.0; x <= 4; x += 2) {
+          s.strich(Offset(x, -7.2), Offset(x * 1.08, -4), const Color(0x66B4321E), 0.4);
+        }
+      case 'honig':
+        // Ein Honigtopf aus Ton, der Löffel mit den Rillen steckt noch darin.
+        final topf = Path()..moveTo(-5, -4)..cubicTo(-8.4, -1, -7.4, 6, -4.6, 7.4)..quadraticBezierTo(0, 9, 4.6, 7.4)..cubicTo(7.4, 6, 8.4, -1, 5, -4)..close();
+        s
+          ..strich(const Offset(1.4, -4.4), const Offset(5.6, -10.4), const Color(0xFFB98A52), 0.9)
+          ..koerper(topf, const Color(0xFFC98F4A), h: 1, glanz: 0.45, tief: 0.34)
+          ..koerper(ovalPfad(const Offset(0, -4.2), 11, 4), const Color(0xFFB57C3A), h: 0, glanz: 0.35)
+          ..koerper(ovalPfad(const Offset(0, -4.1), 9.4, 3), const Color(0xFFE9AA2E), h: 0, glanz: 0.5, tief: 0.3)
+          ..koerper(Path()..moveTo(-3, -3.4)..cubicTo(-3.4, 0, -2.6, 2.4, -2, 2.4)..cubicTo(-1.4, 2.4, -1.2, 0, -1, -3)..close(), const Color(0xFFEDB53C), h: 0.1, glanz: 0.6);
+        for (final (x, y) in const [(2.0, 1.4), (4.0, 4.0)]) {
+          s
+            ..koerper(ovalPfad(Offset(x, y), 2.2, 1.5), const Color(0xFFF0C24A), h: 0, kante: 0.1)
+            ..strich(Offset(x - 0.2, y - 0.7), Offset(x - 0.2, y + 0.7), const Color(0xFF5A3A1A), 0.34)
+            ..kreis(Offset(x - 0.5, y - 1.0), 0.5, const Color(0xAAFFFFFF))
+            ..kreis(Offset(x + 0.4, y - 1.0), 0.5, const Color(0xAAFFFFFF));
+        }
       case 'tuch':
         s.koerper(eckPfad(const Offset(0, 1.6), 15, 9.4, 1.6), const Color(0xFF93A2A2), h: 0.9, glanz: 0.35);
         s.koerper(eckPfad(const Offset(-0.4, 0), 14.4, 8.6, 1.6), const Color(0xFFABB8B6), h: 0.3, glanz: 0.35);

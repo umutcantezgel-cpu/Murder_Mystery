@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import '../ermittlung/bausteine.dart' show faktZeichen;
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
+import '../ui/pfade.dart';
 import '../ui/widgets/portrait.dart';
 import 'schattenriss.dart';
 import 'verhandlung.dart';
@@ -179,8 +180,9 @@ class _Karte extends StatelessWidget {
 /// Der halbe Satz der Anklage auf einem sauber beschnittenen Blatt. Ist er ergänzt, liegt die andere Hälfte
 /// genau an der Schnittkante, mit der kleinen Scharte der Schere.
 class Schnittblatt extends StatelessWidget {
-  const Schnittblatt({super.key, required this.satz, this.rest, this.wartet = false, this.getroffen = false, required this.breit});
+  const Schnittblatt({super.key, required this.satz, this.rand = Blattrand.schnitt, this.rest, this.wartet = false, this.getroffen = false, required this.breit});
   final String satz;
+  final Blattrand rand;
   final String? rest;
 
   /// Eine Karte ist in der Hand, [getroffen]: Sie schwebt darüber.
@@ -193,14 +195,14 @@ class Schnittblatt extends StatelessWidget {
     final f = MFarben.von(context);
     final gross = breit ? 25.0 : (satz.length > 80 ? 18.5 : 20.0);
     final maschine = TextStyle(fontFamily: MSchriftFamilie.maschine, fontWeight: FontWeight.w600, fontSize: gross, height: 1.26, color: const Color(0xFF211B17));
-    final rand = EdgeInsets.fromLTRB(breit ? 30 : 20, breit ? 22 : 16, breit ? 30 : 20, 18);
+    final innen = EdgeInsets.fromLTRB(breit ? 30 : 20, breit ? 22 : 16, breit ? 30 : 20, rand == Blattrand.biss ? 26 : 18);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
         CustomPaint(
-          painter: _Blatthaelfte(oben: true, rand: getroffen ? f.signal : null),
-          child: Padding(padding: rand, child: Text(satz, style: maschine)),
+          painter: _Blatthaelfte(oben: true, art: rand, rand: getroffen ? f.signal : null),
+          child: Padding(padding: innen, child: Text(satz, style: maschine)),
         ),
         AnimatedSwitcher(
           duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 620),
@@ -218,9 +220,9 @@ class Schnittblatt extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.content_cut_rounded, size: 18, color: wartet ? f.papier : f.papierLeise),
+                          Icon(switch (rand) { Blattrand.schnitt => Icons.content_cut_rounded, Blattrand.riss => Icons.insert_page_break_rounded, Blattrand.biss => Icons.cookie_rounded }, size: 18, color: wartet ? f.papier : f.papierLeise),
                           const SizedBox(width: 10),
-                          Flexible(child: Text(l.gericht_schnitt, style: MSchrift.von(context).leise.copyWith(fontSize: breit ? 18 : 16, color: wartet ? f.papier : null))),
+                          Flexible(child: Text(switch (rand) { Blattrand.schnitt => l.gericht_schnitt, Blattrand.riss => l.gericht_riss, Blattrand.biss => l.gericht_biss }, style: MSchrift.von(context).leise.copyWith(fontSize: breit ? 18 : 16, color: wartet ? f.papier : null))),
                         ],
                       ),
                     ),
@@ -228,8 +230,8 @@ class Schnittblatt extends StatelessWidget {
                 )
               : CustomPaint(
                   key: ValueKey(rest),
-                  painter: const _Blatthaelfte(oben: false),
-                  child: Padding(padding: rand.copyWith(top: 6, bottom: breit ? 20 : 14), child: Semantics(liveRegion: true, child: Text(rest!, style: maschine.copyWith(color: const Color(0xFF9B1C28))))),
+                  painter: _Blatthaelfte(oben: false, art: rand),
+                  child: Padding(padding: innen.copyWith(top: 6, bottom: breit ? 20 : 14), child: Semantics(liveRegion: true, child: Text(rest!, style: maschine.copyWith(color: const Color(0xFF9B1C28))))),
                 ),
         ),
       ],
@@ -237,18 +239,39 @@ class Schnittblatt extends StatelessWidget {
   }
 }
 
-/// Fast gerade geschnitten, mit einem kleinen Hopser an immer derselben Stelle.
-List<Offset> _kante(double w) => [const Offset(0, -2), Offset(w * 0.62, -5), Offset(w * 0.627, -9), Offset(w * 0.636, -5.2), Offset(w, -7)];
+/// Wo ein Blatt aufhört. Die Schere schneidet fast gerade, mit einem kleinen Hopser an immer derselben
+/// Stelle. Von Hand gerissen läuft die Kante in feinen Zacken, und drei runde Bisse stammen von einem
+/// Schwein, dessen dritter Zahn ein bisschen schief sitzt.
+List<Offset> _kante(double w, Blattrand art) {
+  switch (art) {
+    case Blattrand.schnitt:
+      return [const Offset(0, -2), Offset(w * 0.62, -5), Offset(w * 0.627, -9), Offset(w * 0.636, -5.2), Offset(w, -7)];
+    case Blattrand.riss:
+      final zufall = math.Random(12), n = math.max(24, w ~/ 9);
+      return [for (var i = 0; i <= n; i++) Offset(w * i / n, -5.5 - 2.4 * math.sin(i * 0.23) - zufall.nextDouble() * 3.4)];
+    case Blattrand.biss:
+      final weit = math.min(30.0, w * 0.07);
+      return [
+        const Offset(0, -3),
+        for (var b = 0; b < 6; b++) ...[
+          for (var i = 0; i <= 10; i++)
+            Offset(w * 0.5 + weit * ((b - 3) * 2 + 1 - math.cos(math.pi * i / 10)), -3 - (b % 3 == 2 ? 11 : 17) * math.sin(math.pi * math.pow(i / 10, b % 3 == 2 ? 1.7 : 1))),
+        ],
+        Offset(w, -3),
+      ];
+  }
+}
 
 class _Blatthaelfte extends CustomPainter {
-  const _Blatthaelfte({required this.oben, this.rand});
+  const _Blatthaelfte({required this.oben, required this.art, this.rand});
   final bool oben;
+  final Blattrand art;
   final Color? rand;
 
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
-    final kante = [for (final p in _kante(w)) oben ? p.translate(0, h) : p];
+    final kante = [for (final p in _kante(w, art)) oben ? p.translate(0, h) : p];
     final blatt = Path()..addPolygon(oben ? [Offset.zero, Offset(w, 0), ...kante.reversed] : [...kante, Offset(w, h), Offset(0, h)], true);
     canvas.drawShadow(blatt, Colors.black, oben ? 9 : 5, false);
     if (rand case final r?) canvas.drawPath(blatt, Paint()..color = r..style = PaintingStyle.stroke..strokeWidth = 6);
@@ -259,7 +282,7 @@ class _Blatthaelfte extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Blatthaelfte alt) => alt.oben != oben || alt.rand != rand;
+  bool shouldRepaint(_Blatthaelfte alt) => alt.oben != oben || alt.art != art || alt.rand != rand;
 }
 
 class _Fehlt extends CustomPainter {
@@ -313,7 +336,11 @@ enum Saalart {
 
   /// Dicke Burgmauern und in der Mitte eine alte Eichentür. Für jeden überzeugten Stuhl geht sie eine
   /// Handbreit weiter auf, und dahinter liegt der Hof in der Sonne.
-  eichentuer(Color(0xFF46424A), Color(0xFF28252C), Color(0xFF100E13), Color(0xFFFFE3B0));
+  eichentuer(Color(0xFF46424A), Color(0xFF28252C), Color(0xFF100E13), Color(0xFFFFE3B0)),
+
+  /// Ein hohes Fenster mit zwölf Scheiben, schwarz vom Ruß. Für jeden überzeugten Stuhl wischt der
+  /// Fensterputzer draußen eine davon sauber.
+  russfenster(Color(0xFF3A322A), Color(0xFF241F1A), Color(0xFF0E0C0A), Color(0xFFFFEFC8));
 
   const Saalart(this.oben, this.mitte, this.unten, this.licht);
   final Color oben, mitte, unten, licht;
@@ -369,6 +396,153 @@ class Gerichtssaal extends CustomPainter {
       case Saalart.eichentuer:
         _burgmauer(canvas, size);
         _eichentuer(canvas, size);
+      case Saalart.russfenster:
+        _russfenster(canvas, size);
+    }
+  }
+
+  void _russfenster(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, boden = h * 0.74, quer = w > h * 0.85, spalten = quer ? 4 : 3, reihen = 12 ~/ spalten;
+    final breit = quer ? math.min(w * 0.72, h * 1.02) : w * 0.84, hoch = math.min(h * 0.6, breit * (quer ? 0.6 : 1.42));
+    final r = Rect.fromLTWH((w - breit) / 2, h * 0.055, breit, hoch), pw = breit / spalten, ph = hoch / reihen;
+    // Er fängt unten an und steigt mit der Leiter höher. Ganz oben wartet der Schornstein.
+    Rect scheibe(int i) => Rect.fromLTWH(r.left + (i ~/ spalten % 2 == 0 ? i % spalten : spalten - 1 - i % spalten) * pw, r.bottom - (i ~/ spalten + 1) * ph, pw, ph);
+
+    // Holz bis zur halben Höhe, darüber Putz.
+    canvas.drawRect(Rect.fromLTRB(0, boden, w, h), Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [const Color(0xFF2E2119), art.unten]).createShader(Rect.fromLTRB(0, boden, w, h)));
+    final fuge = Paint()..color = const Color(0x55000000)..strokeWidth = 2;
+    for (var x = w * 0.5 % 64; x < w; x += 64) {
+      canvas.drawLine(Offset(x, boden), Offset(x, h), fuge);
+    }
+    canvas
+      ..drawRect(Rect.fromLTWH(0, boden, w, 5), Paint()..color = const Color(0xFF4A382A))
+      ..drawRect(r.inflate(breit * 0.03), Paint()..color = const Color(0xFF5A4C3E))
+      ..drawRect(r.inflate(breit * 0.012), Paint()..color = const Color(0xFF17120E))
+      ..save()
+      ..clipRect(r);
+    _stadt(canvas, r);
+    if (stand < 12) _putzer(canvas, scheibe(stand.floor()), stand - stand.floor(), r.bottom);
+
+    final zufall = math.Random(17);
+    for (var i = 0; i < 12; i++) {
+      final p = scheibe(i), sauber = (stand - i).clamp(0.0, 1.0), ton = zufall.nextDouble(), saat = zufall.nextInt(1000);
+      if (sauber >= 1) {
+        // Ein paar Schlieren bleiben immer.
+        final schliere = Paint()
+          ..color = Colors.white.withValues(alpha: 0.07)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = ph * 0.05;
+        canvas.drawArc(Rect.fromCenter(center: p.center.translate(-pw * 0.1, ph * 0.5), width: pw * 1.1, height: ph * 1.2), -2.4, 1.3 + ton * 0.4, false, schliere);
+        continue;
+      }
+      canvas
+        ..save()
+        ..clipRect(p);
+      final schmutz = Path()..addRect(p);
+      // Woran er gerade wischt, sieht man schon ein rundes Loch. Von dort aus wird es größer.
+      final loch = i == stand.floor() ? Path() : null;
+      if (loch != null) {
+        final weite = 0.16 + 0.95 * sauber;
+        loch.addPolygon([for (var k = 0; k < 40; k++) p.center + Offset(math.cos(k * math.pi / 20) * pw * weite, math.sin(k * math.pi / 20) * ph * weite) * (1 + 0.05 * math.sin(k * math.pi * 0.15 + saat) + 0.04 * math.sin(k * math.pi * 0.35))], true);
+      }
+      canvas.drawPath(loch == null ? schmutz : verschneide(PathOperation.difference, schmutz, loch), Paint()..color = Color.lerp(const Color(0xFF14100D), const Color(0xFF231B15), ton)!);
+      _russ(canvas, p, saat, loch);
+      canvas.restore();
+    }
+    // Davor steht viel Schrift, darum bleibt es dämmrig. Erst mit der letzten Scheibe scheint die Sonne herein.
+    final daemmer = 1 - 0.75 * (stand - 11).clamp(0.0, 1.0);
+    canvas.drawRect(r, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.black.withValues(alpha: 0.36 * daemmer), const Color(0xFF120C08).withValues(alpha: 0.58 * daemmer)]).createShader(r));
+
+    // Sprossen
+    final holz = Paint()..color = const Color(0xFF3B2E24), licht = Paint()..color = const Color(0x3DFFE9C8), dick = math.max(5.0, breit * 0.014);
+    for (var i = 1; i < spalten; i++) {
+      canvas
+        ..drawRect(Rect.fromLTWH(r.left + i * pw - dick / 2, r.top, dick, hoch), holz)
+        ..drawRect(Rect.fromLTWH(r.left + i * pw - dick / 2, r.top, 1.2, hoch), licht);
+    }
+    for (var i = 1; i < reihen; i++) {
+      canvas
+        ..drawRect(Rect.fromLTWH(r.left, r.top + i * ph - dick / 2, breit, dick), holz)
+        ..drawRect(Rect.fromLTWH(r.left, r.top + i * ph - dick / 2, breit, 1.2), licht);
+    }
+    canvas
+      ..restore()
+      ..drawRect(Rect.fromLTWH(r.left - breit * 0.05, r.bottom + breit * 0.01, breit * 1.1, h * 0.022), Paint()..color = const Color(0xFF4E3C2D));
+
+    // Jede saubere Scheibe wirft ihr Licht schräg in den Saal.
+    for (var i = 0; i < 12; i++) {
+      final p = scheibe(i), sauber = (stand - i).clamp(0.0, 1.0);
+      if (sauber == 0) continue;
+      final weg = Offset(-w * 0.1 - (p.left - r.left) * 0.12, h * 0.34);
+      canvas.drawPath(
+        Path()..addPolygon([p.bottomLeft + weg * 0.4, p.bottomRight + weg * 0.4, p.bottomRight + weg * 1.6, p.bottomLeft + weg * 1.6], true),
+        Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [art.licht.withValues(alpha: 0), art.licht.withValues(alpha: 0.055 * sauber), art.licht.withValues(alpha: 0)], stops: const [0, 0.3, 1]).createShader(Rect.fromLTWH(0, p.bottom + weg.dy * 0.4, w, weg.dy * 1.2)),
+      );
+    }
+  }
+
+  /// Draußen: ein heller Märztag, Dächer und weit hinten der Schornstein mit seiner Wolke.
+  void _stadt(Canvas canvas, Rect r) {
+    canvas.drawRect(r, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF7FA6B8), Color(0xFFBFD0CB), Color(0xFFF1DDB4)], stops: [0, 0.55, 1]).createShader(r));
+    final b = r.width, ho = r.height, zufall = math.Random(4);
+    final wolke = Paint()..color = const Color(0xFFFBF7EC);
+    final schlot = Offset(r.left + b * 0.665, r.top + ho * 0.3);
+    for (final (x, y, g) in const [(0.0, -0.03, 0.028), (0.03, -0.08, 0.042), (0.085, -0.115, 0.054), (0.15, -0.14, 0.05), (0.205, -0.13, 0.036)]) {
+      canvas.drawCircle(schlot.translate(x * b, y * ho), g * b, wolke);
+    }
+    // Hinten die Fabrik, davor drei Reihen Dächer.
+    canvas
+      ..drawRect(Rect.fromLTRB(schlot.dx - b * 0.016, schlot.dy, schlot.dx + b * 0.016, r.bottom), Paint()..color = const Color(0xFF8A5A48))
+      ..drawRect(Rect.fromLTWH(schlot.dx - b * 0.021, schlot.dy, b * 0.042, ho * 0.018), Paint()..color = const Color(0xFF6B4336));
+    for (final (i, farbe) in const [Color(0xFF86979A), Color(0xFF6A6F72), Color(0xFF4D4A4C)].indexed) {
+      final dach = Paint()..color = farbe;
+      for (var x = r.left - b * 0.05; x < r.right;) {
+        final breit = b * (0.09 + zufall.nextDouble() * 0.09), oben = r.top + ho * (0.68 + i * 0.09 + zufall.nextDouble() * 0.05), first = b * (0.03 + zufall.nextDouble() * 0.03);
+        canvas.drawPath(Path()..addPolygon([Offset(x, r.bottom), Offset(x, oben), Offset(x + breit / 2, oben - first), Offset(x + breit, oben), Offset(x + breit, r.bottom)], true), dach);
+        if (i == 2) canvas.drawRect(Rect.fromLTWH(x + breit * 0.4, oben + ho * 0.03, breit * 0.16, ho * 0.03), Paint()..color = const Color(0xFFF3CF87));
+        x += breit;
+      }
+    }
+  }
+
+  /// Der Mann auf der Leiter, als Umriss vor dem hellen Himmel.
+  void _putzer(Canvas canvas, Rect p, double hub, double unten) {
+    final farbe = Paint()..color = const Color(0xFF2A2A30), g = p.height, m = p.center.translate(p.width * 0.06, g * 0.18);
+    final holm = Paint()
+      ..color = const Color(0xFF3A322C)
+      ..strokeWidth = math.max(2, g * 0.035);
+    for (final x in [-0.17, 0.17]) {
+      canvas.drawLine(Offset(m.dx + x * g, p.top + g * 0.55), Offset(m.dx + x * g * 1.3, unten), holm);
+    }
+    for (var y = p.top + g * 0.7; y < unten; y += g * 0.17) {
+      canvas.drawLine(Offset(m.dx - g * 0.19, y), Offset(m.dx + g * 0.19, y), holm);
+    }
+    final hand = p.center + Offset(math.cos(hub * 12) * 0.16, -0.12 + math.sin(hub * 12) * 0.12) * g;
+    canvas
+      ..drawCircle(m.translate(0, -g * 0.12), g * 0.1, farbe)
+      ..drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: m.translate(0, -g * 0.19), width: g * 0.25, height: g * 0.05), Radius.circular(g * 0.02)), farbe)
+      ..drawRRect(RRect.fromRectAndRadius(Rect.fromLTRB(m.dx - g * 0.15, m.dy - g * 0.01, m.dx + g * 0.15, m.dy + g * 0.6), Radius.circular(g * 0.09)), farbe)
+      ..drawLine(
+        m.translate(-g * 0.11, g * 0.06),
+        hand,
+        Paint()
+          ..color = farbe.color
+          ..strokeWidth = g * 0.075
+          ..strokeCap = StrokeCap.round,
+      )
+      ..drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: hand, width: g * 0.15, height: g * 0.1), Radius.circular(g * 0.03)), Paint()..color = const Color(0xFFE8DCC4));
+  }
+
+  /// Ruß läuft in Bahnen herunter und sammelt sich in den Ecken.
+  void _russ(Canvas canvas, Rect p, int saat, Path? loch) {
+    final zufall = math.Random(saat);
+    for (var i = 0; i < 7; i++) {
+      final x = p.left + zufall.nextDouble() * p.width, oben = p.top + zufall.nextDouble() * p.height * 0.4, breit = p.width * (0.012 + zufall.nextDouble() * 0.03);
+      if (loch != null && (x - p.center.dx).abs() < p.width * 0.24) continue;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Rect.fromLTWH(x, oben, breit, p.height * (0.3 + zufall.nextDouble() * 0.5)), Radius.circular(breit)),
+        Paint()..color = (i.isEven ? const Color(0xFF5A4634) : Colors.black).withValues(alpha: 0.16),
+      );
     }
   }
 

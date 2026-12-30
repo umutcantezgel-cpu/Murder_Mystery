@@ -8145,6 +8145,12 @@ class LEn extends L {
   String get gericht_schnitt => 'It was cut off here.';
 
   @override
+  String get gericht_riss => 'It was torn off here.';
+
+  @override
+  String get gericht_biss => 'It was bitten off here.';
+
+  @override
   String get gericht_aufgabe =>
       'Which piece of evidence brings back the other half?';
 
@@ -23115,6 +23121,37 @@ class LEn extends L {
   @override
   String get handgriff_schluesselbund_punkte =>
       'It’s stuck. The dots on the handle are different.';
+
+  @override
+  String get handgriff_kopfhoerer_auftrag =>
+      'Find out which fader belongs to which microphone.';
+
+  @override
+  String get handgriff_kopfhoerer_hilfe =>
+      'Plug the headphones into a socket and listen in.';
+
+  @override
+  String get handgriff_kopfhoerer_kleben =>
+      'Where is that? Tap the picture that moves to the same beat.';
+
+  @override
+  String get handgriff_kopfhoerer_zuerst => 'Listen in for a moment first.';
+
+  @override
+  String get handgriff_kopfhoerer_wackelt =>
+      'A loose contact. Turn the plug until it comes through clearly.';
+
+  @override
+  String get handgriff_kopfhoerer_leise =>
+      'There’s hardly anything there. Turn the headphones up.';
+
+  @override
+  String get handgriff_kopfhoerer_laut =>
+      'That was too loud. Now you can hear the sea in one ear.';
+
+  @override
+  String get handgriff_kopfhoerer_nein =>
+      'That sounds different. Listen again.';
 
   @override
   String get handgriff_hausstrom_auftrag =>

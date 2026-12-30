@@ -154,6 +154,7 @@ class Werkstatt {
         'zeichensprache' => _zeichensprache(r, s, v),
         'hausstrom' => _hausstrom(r, s, v),
         'schluesselbund' => _schluesselbund(r, s, v),
+        'kopfhoerer' => _kopfhoerer(r, s, v),
         'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
@@ -769,6 +770,31 @@ class Werkstatt {
       'ganz': _t(r.pick(v['ganz']! as List)),
       'ende': _satz(r.pick(v['ende']! as List), {'A': wer.last.value.name}),
       if (dunkel) 'hilfen': [for (final h in v['horchhilfen']! as List) _t(h)],
+    };
+  }
+
+  /// Drei bis sechs Regler, und ab der vierten Stufe Orte, an denen gar kein Mikrofon hängt. Dazu Wackelkontakte und sehr leise Leute.
+  Json _kopfhoerer(Rng r, int s, Json v) {
+    final n = const [3, 4, 5, 5, 6][s], leer = const [0, 0, 0, 1, 2][s], orte = ([...v['orte']! as List]..shuffleMit(r)).take(n + leer).cast<List<Object?>>().toList(), zahlen = ([for (var i = 1; i <= 24; i++) i]..shuffleMit(r)).take(n).toList()..sort();
+    final wackelt = {if (s > 0) r.nextInt(n), if (s > 2) r.nextInt(n)}, leise = {if (s > 1) r.nextInt(n), if (s > 3) r.nextInt(n)};
+    // Kein Bild steht dort, wo sein Regler steht.
+    final folge = [for (var i = 0; i < orte.length; i++) i];
+    for (var k = 0; k < 40; k++) {
+      folge.shuffleMit(r);
+      if (!folge.indexed.any((e) => e.$1 == e.$2)) break;
+    }
+    return {
+      'auftrag': _t(v['auftrag']),
+      'regler': [
+        for (var i = 0; i < n; i++) {'nr': '${zahlen[i]}', 'ort': orte[i][0], 'name': _t(orte[i][1]), 'text': _t(orte[i][2]), if (wackelt.contains(i)) 'wackelt': true, if (leise.contains(i)) 'leise': true},
+      ],
+      if (leer > 0)
+        'leer': [
+          for (final o in orte.skip(n)) {'ort': o[0], 'name': _t(o[1])},
+        ],
+      'bilder': [for (final i in folge) orte[i][0]].join(','),
+      'ganz': _t(r.pick(v['ganz']! as List)),
+      'ende': _t(r.pick(v['ende']! as List)),
     };
   }
 

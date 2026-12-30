@@ -142,6 +142,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er im falschen Zimmer steht, und was dasteht, wenn er im richtigen ist
         if zeichen == '?' and teil.typ == 'schloss' and any(w == 'handgriff' and 'schluesselbund' in t for _, w, t in b.texte):
             return teil  # was dasteht, wenn man das Schloss antippt
+        if zeichen == '!' and teil.typ == 'regler' and any(w == 'handgriff' and 'kopfhoerer' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn das Schild am Regler klebt
         if zeichen == '?' and teil.typ == 'leitung' and any(w == 'handgriff' and 'hausstrom' in t for _, w, t in b.texte):
             return teil  # was auf dem Zettel neben der Sicherung steht
         if zeichen == '!' and teil.typ == 'zeichen' and any(w == 'handgriff' and 'zeichensprache' in t for _, w, t in b.texte):
@@ -916,6 +918,20 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'ganz', 'regler', 'leer') and szene['handgriff'] == 'kopfhoerer':
+            # `+regler nr=12 ort=kabine leise=ja wackelt=ja wer=hedda` mit `# ` und dem Schild, darunter, was man hört, `! `: was `wer` sagt, wenn das Schild klebt.
+            # `+leer ort=gans` mit `# `: ein Ort, an dem kein Mikrofon hängt.
+            if t.typ in ('regler', 'leer'):
+                x = {k: v == 'ja' if k in ('leise', 'wackelt') else v for k, v in t.werte.items()}
+                x['name'] = titel(t)
+                if zeilen:
+                    x['text'] = zusammen(d, zeilen)
+                if t.worte_text('!'):
+                    x['dazu'] = zusammen(d, t.worte_text('!'))
+                szene.setdefault(t.typ, []).append(x)
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'frage', 'falsch', 'ganz', 'leitung') and szene['handgriff'] == 'hausstrom':
             # `+leitung geraet=laterne` mit `# ` und dem Schild, `? ` und dem Zettel, darunter, was dasteht, wenn die Sicherung draußen ist.
             if t.typ == 'leitung':
@@ -1636,6 +1652,14 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'kopfhoerer':
+        dart = (WURZEL / 'lib/handgriffe/kopfhoerer_spiel.dart').read_text(encoding='utf-8')
+        kennt, r = set(re.findall(r"^  (\w+)\('\w*', [\d.]+, ", dart, re.M)), szene.get('regler', ())
+        w = [x.get('ort') for x in (*r, *szene.get('leer', ()))]
+        if not (2 <= len(r) <= 6 and len(w) <= 8) or len(set(w)) < len(w) or set(w) - kennt or len({x.get('nr') for x in r}) < len(r):
+            raise Fehler(f'Zeile {b.nr}: `kopfhoerer` braucht zwei bis sechs `+regler nr=… ort=…`, mit `+leer` höchstens acht verschiedene Orte aus {", ".join(sorted(kennt))}')
+        if set(szene.get('bilder', ','.join(w)).split(',')) != set(w):
+            raise Fehler(f'Zeile {b.nr}: `$ bilder` nennt jeden Ort einmal')
     if szene['handgriff'] == 'hausstrom':
         dart = (WURZEL / 'lib/handgriffe/hausstrom_spiel.dart').read_text(encoding='utf-8')
         kennt, w = set(re.findall(r"^  (\w+)\('\w*'\)[,;]", dart, re.M)), [x['geraet'] for x in szene.get('leitungen', ())]

@@ -8173,6 +8173,12 @@ class LDe extends L {
   String get gericht_schnitt => 'Hier wurde abgeschnitten.';
 
   @override
+  String get gericht_riss => 'Hier wurde abgerissen.';
+
+  @override
+  String get gericht_biss => 'Hier wurde abgebissen.';
+
+  @override
   String get gericht_aufgabe =>
       'Welcher Beweis bringt die andere Hälfte zurück?';
 
@@ -23186,6 +23192,37 @@ class LDe extends L {
   @override
   String get handgriff_schluesselbund_punkte =>
       'Er klemmt. Die Punkte auf dem Griff sind andere.';
+
+  @override
+  String get handgriff_kopfhoerer_auftrag =>
+      'Finde heraus, welcher Regler zu welchem Mikrofon gehört.';
+
+  @override
+  String get handgriff_kopfhoerer_hilfe =>
+      'Steck den Kopfhörer in eine Buchse und hör hinein.';
+
+  @override
+  String get handgriff_kopfhoerer_kleben =>
+      'Wo ist das? Tippe auf das Bild, das im selben Takt lebt.';
+
+  @override
+  String get handgriff_kopfhoerer_zuerst => 'Hör erst einen Augenblick hinein.';
+
+  @override
+  String get handgriff_kopfhoerer_wackelt =>
+      'Wackelkontakt. Dreh den Stecker, bis es klar wird.';
+
+  @override
+  String get handgriff_kopfhoerer_leise =>
+      'Da ist fast nichts. Dreh den Kopfhörer lauter.';
+
+  @override
+  String get handgriff_kopfhoerer_laut =>
+      'Das war zu laut. Jetzt hört man auf einem Ohr das Meer.';
+
+  @override
+  String get handgriff_kopfhoerer_nein =>
+      'Das klingt anders. Hör noch einmal hin.';
 
   @override
   String get handgriff_hausstrom_auftrag =>

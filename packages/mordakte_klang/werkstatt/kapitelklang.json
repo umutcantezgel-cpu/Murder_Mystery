@@ -14603,5 +14603,317 @@
    "laut": 0.6,
    "halt": 4300
   }
+ ],
+ "zartbitter_09": [
+  {
+   "de": "klingelt es um acht Uhr früh",
+   "en": "your doorbell rings at eight",
+   "klang": "szene_klingel",
+   "laut": 0.7,
+   "halt": 1900
+  },
+  {
+   "de": "dann ziehst du richtig",
+   "en": "then you pull properly",
+   "klang": "szene_kohlenklappe",
+   "laut": 0.8,
+   "halt": 3900
+  },
+  {
+   "de": "Er zieht mit beiden Füßen",
+   "en": "He is pulling with both feet",
+   "klang": "szene_ruehrholz",
+   "laut": 0.8,
+   "halt": 2700
+  },
+  {
+   "de": "Eine Scheibe Kakao fällt vom Messer",
+   "en": "A slice of cocoa falls off the knife",
+   "klang": "szene_kakaoscheibe",
+   "laut": 0.7,
+   "halt": 1300
+  },
+  {
+   "de": "zündet ein Streichholz an",
+   "en": "strikes a match and holds it",
+   "klang": "szene_streichholzhoeflich",
+   "laut": 0.8,
+   "halt": 2000
+  },
+  {
+   "de": "Aus dem Flur kommt Gesang",
+   "en": "There is singing in the hall",
+   "klang": "szene_sternsinger",
+   "laut": 0.7,
+   "halt": 6300
+  },
+  {
+   "de": "Die Kreide quietscht",
+   "en": "The chalk squeaks",
+   "klang": "szene_kreidequietscht",
+   "laut": 0.7,
+   "halt": 2500
+  },
+  {
+   "de": "Dann malt sie dahinter",
+   "en": "Then she adds a fifth",
+   "klang": "szene_kreide",
+   "laut": 0.5,
+   "halt": 2700
+  },
+  {
+   "de": "Eines davon hat drei Nägel",
+   "en": "One pair has three nails",
+   "klang": "szene_dreipaar",
+   "laut": 0.9,
+   "halt": 5900
+  },
+  {
+   "de": "Beim dritten runzelt er die Stirn",
+   "en": "At the third he frowns",
+   "klang": "szene_dreirohre",
+   "laut": 0.9,
+   "halt": 5800
+  },
+  {
+   "de": "Es knistert. Ein Span",
+   "en": "There is a crackle",
+   "klang": "szene_spanfeuer",
+   "laut": 0.8,
+   "halt": 3600
+  },
+  {
+   "de": "sagt etwas „klonk“",
+   "en": "something goes “clonk”",
+   "klang": "szene_klonkfern",
+   "laut": 0.9,
+   "halt": 2300
+  },
+  {
+   "de": "Es knackt. Etwas rutscht",
+   "en": "Something cracks. Something slides",
+   "klang": "szene_eistaut",
+   "laut": 0.8,
+   "halt": 4200
+  },
+  {
+   "de": "zuletzt im ganzen Haus",
+   "en": "finally all through the house",
+   "klang": "szene_klonkhaus",
+   "laut": 1,
+   "halt": 7400
+  },
+  {
+   "de": "zufriedenes Schmatzen",
+   "en": "contented smacking sound",
+   "klang": "szene_schmatzen",
+   "laut": 0.8,
+   "halt": 3900
+  },
+  {
+   "de": "als hätte es ein Ziel",
+   "en": "as if it had somewhere to be",
+   "klang": "szene_wasserziel",
+   "laut": 0.8,
+   "halt": 3000
+  },
+  {
+   "de": "als würde ein altes Rohr warm",
+   "en": "like an old pipe warming up",
+   "klang": "szene_rohrlacht",
+   "laut": 0.9,
+   "halt": 5400
+  },
+  {
+   "de": "legt es auf den Tellerrand",
+   "en": "puts it on the edge of his plate",
+   "klang": "szene_bohneteller",
+   "laut": 0.7,
+   "halt": 1100
+  },
+  {
+   "de": "Es raschelt sehr zufrieden",
+   "en": "It is rustling very contentedly",
+   "klang": "szene_scheinfrisst",
+   "laut": 0.8,
+   "halt": 2900
+  },
+  {
+   "de": "Man hört nur die Rohre",
+   "en": "You can only hear the pipes",
+   "klang": "szene_rohreknacken",
+   "laut": 0.7,
+   "halt": 3200
+  },
+  {
+   "de": "streicht ihn glatt",
+   "en": "smooths it out",
+   "klang": "szene_aushangglatt",
+   "laut": 0.6,
+   "halt": 1500
+  },
+  {
+   "de": "hört jemand auf zu kauen",
+   "en": "somebody stops chewing",
+   "klang": "szene_kauenstoppt",
+   "laut": 0.8,
+   "halt": 2200
+  },
+  {
+   "de": "über die Brücke und über die ganze Stadt",
+   "en": "over the bridge and over the whole town",
+   "klang": "szene_stadtpfiff",
+   "laut": 0.8,
+   "halt": 6200
+  },
+  {
+   "de": "schreibst deinen Namen in das leere Feld",
+   "en": "write your name in the empty box",
+   "klang": "szene_kreidequietscht",
+   "laut": 0.6,
+   "halt": 2500
+  },
+  {
+   "de": "sagt jemand: „Klonk",
+   "en": "somebody says: “Clonk",
+   "klang": "szene_klonkzuletzt",
+   "laut": 1,
+   "halt": 3600
+  },
+  {
+   "de": "Der Zug fährt um sechs",
+   "en": "The train leaves at six",
+   "klang": "szene_anfahrt",
+   "laut": 0.6,
+   "halt": 3000
+  },
+  {
+   "de": "Du brichst sie in der Mitte durch",
+   "en": "You break it in half",
+   "klang": "szene_tafelbricht",
+   "laut": 0.8,
+   "halt": 1700
+  }
+ ],
+ "gericht_zartbitter": [
+  {
+   "de": "Da quietscht es",
+   "en": "Then something squeaks",
+   "klang": "szene_lappen",
+   "laut": 0.9,
+   "halt": 4400
+  },
+  {
+   "de": "kurz auf zu quietschen",
+   "en": "stops squeaking for a moment",
+   "klang": "szene_lappenhalt",
+   "laut": 0.9,
+   "halt": 2800
+  },
+  {
+   "de": "grunzt es, ziemlich laut",
+   "en": "something grunts, rather loudly",
+   "klang": "szene_heizunggrunzt",
+   "laut": 0.8,
+   "halt": 1700
+  },
+  {
+   "de": "Von hinten kommt ein leises Grunzen",
+   "en": "From the back comes a quiet grunt",
+   "klang": "szene_grunztleise",
+   "laut": 0.9,
+   "halt": 1200
+  },
+  {
+   "de": "Trüffel grunzt",
+   "en": "Truffle grunts",
+   "klang": "szene_zeugegrunzt",
+   "laut": 0.8,
+   "halt": 2100
+  },
+  {
+   "de": "Hinten grunzt jemand empört",
+   "en": "At the back somebody grunts indignantly",
+   "klang": "szene_grunztempoert",
+   "laut": 0.8,
+   "halt": 900
+  },
+  {
+   "de": "kratzt der Fensterputzer an einer schwierigen Stelle",
+   "en": "the window cleaner is scraping at a difficult spot",
+   "klang": "szene_scheibekratzt",
+   "laut": 0.9,
+   "halt": 2300
+  },
+  {
+   "de": "machen sehr vorsichtig die Tür hinter sich zu",
+   "en": "very carefully close the door behind them",
+   "klang": "szene_zahnfaden",
+   "laut": 0.9,
+   "halt": 6400
+  },
+  {
+   "de": "zwölf Leute wollen gleichzeitig herein",
+   "en": "twelve people all want to come in at once",
+   "klang": "szene_tuerfliegt",
+   "laut": 0.9,
+   "halt": 2100
+  },
+  {
+   "de": "„Plopp“, macht es",
+   "en": "“Pop,” it goes",
+   "klang": "szene_zahnplopp",
+   "laut": 1,
+   "halt": 2500
+  },
+  {
+   "de": "läuft die letzte Scheibe hinunter",
+   "en": "runs down the last pane",
+   "klang": "szene_letztescheibe",
+   "laut": 0.8,
+   "halt": 4200
+  },
+  {
+   "de": "Valentin am längsten",
+   "en": "Valentin laughs the longest",
+   "klang": "szene_valentinlacht",
+   "laut": 0.8,
+   "halt": 4400
+  },
+  {
+   "de": "Auf der Bank räuspert sich jemand",
+   "en": "On the bench somebody clears their throat",
+   "klang": "szene_raeuspern",
+   "laut": 0.8,
+   "halt": 900
+  },
+  {
+   "de": "merkt es erst beim dritten Mal",
+   "en": "only notices at the third clap",
+   "klang": "szene_dreiklatscht",
+   "laut": 0.9,
+   "halt": 1900
+  },
+  {
+   "de": "Durch die Tür hört man sie reden",
+   "en": "You can hear them talking through the door",
+   "klang": "szene_zwoelfreden",
+   "laut": 0.4,
+   "halt": 4600
+  },
+  {
+   "de": "hört man nur den Lappen am Fenster",
+   "en": "you can hear only the cloth on the window",
+   "klang": "szene_nurlappen",
+   "laut": 1,
+   "halt": 5600
+  },
+  {
+   "de": "Der Faden wird straff",
+   "en": "The string goes tight",
+   "klang": "taste_faden_57",
+   "laut": 0.8,
+   "halt": 900
+  }
  ]
 }

@@ -193,8 +193,11 @@ import 'package:mordakte/handgriffe/tragen.dart';
 import 'package:mordakte/handgriffe/tragen_spiel.dart';
 import 'package:mordakte/handgriffe/nachtragen.dart';
 import 'package:mordakte/handgriffe/bild/hausstrom.dart';
+import 'package:mordakte/handgriffe/bild/kopfhoerer.dart';
 import 'package:mordakte/handgriffe/hausstrom.dart';
 import 'package:mordakte/handgriffe/hausstrom_spiel.dart';
+import 'package:mordakte/handgriffe/kopfhoerer.dart';
+import 'package:mordakte/handgriffe/kopfhoerer_spiel.dart';
 import 'package:mordakte/handgriffe/bild/schluesselbund.dart';
 import 'package:mordakte/handgriffe/schluesselbund.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
@@ -1729,6 +1732,60 @@ void main() {
           await drehe(x);
         }
         await _ruhe(t, 40);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'kopfhoerer') {
+        final zustand = t.state(find.byType(Kopfhoerer)) as dynamic, spiel = zustand.spiel as KopfhoererSpiel, plan = zustand.plan as Hoerplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_00');
+        for (final k in spiel.kanaele) {
+          final von = plan.stecker, hin = plan.buchsen[k.nr], f = await t.startGesture(von * u);
+          for (var i = 1; i <= 8; i++) {
+            await f.moveTo(Offset.lerp(von, hin, i / 8)! * u);
+            await _ruhe(t, 1);
+            if (k.nr < 2 && i == 6) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 10);
+          if (k.wackelt) {
+            await knips();
+            final g = await t.startGesture((hin + const Offset(2.4, 0)) * u);
+            for (var i = 1; i <= 60 && spiel.klar(k) < 1; i++) {
+              await g.moveTo((hin + Offset.fromDirection(i * 0.12, 2.4)) * u);
+              await _ruhe(t, 1);
+            }
+            await g.up();
+          }
+          if (k.leise) {
+            await _ruhe(t, 50);
+            await knips();
+            final g = await t.startGesture((plan.knopf + Offset(plan.knopfradius, 0)) * u);
+            for (var i = 1; i <= 30; i++) {
+              await g.moveTo((plan.knopf + Offset.fromDirection(i * 0.08, plan.knopfradius)) * u);
+              await _ruhe(t, 1);
+            }
+            await g.up();
+          }
+          await _ruhe(t, 34);
+          await knips();
+          await _ruhe(t, 46);
+          await knips();
+          final b = spiel.bild(k), a = plan.daheim[b.nr].mitte, e = plan.felder[k.nr].mitte, h = await t.startGesture(a * u);
+          for (var i = 1; i <= 8; i++) {
+            await h.moveTo(Offset.lerp(a, e, i / 8)! * u);
+            await _ruhe(t, 1);
+            if (k.nr == 1 && i == 5) await knips();
+          }
+          await h.up();
+          await _ruhe(t, 12);
+          await knips();
+          await _ruhe(t, 50);
+        }
+        await _ruhe(t, 30);
         await knips();
         expect(spiel.fertig, isTrue);
         return;

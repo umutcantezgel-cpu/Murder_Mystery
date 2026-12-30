@@ -522,7 +522,7 @@ hannes: Ich hab ihm Zitrone in den Tee gekippt. Und er hat meine Miete bezahlt.
 Er hält sich am Suppentopf fest. Auf der Bank rechnet jemand nach, wie viele Leute an diesem Tisch einen Grund hatten. Es hilft Jutta nicht.
 = He holds on to his soup pot. In the jury box somebody is adding up how many people at that table had a reason. It doesn't help Jutta.
 
-@zeuge kopfende gewinnt=kaestchen
+@zeuge kopfende gewinnt=kaestchen bild=moebel:chair
 # Ein leerer Stuhl
 = An empty chair
 * Aus dem Vereinsheim, Kopfende
