@@ -1108,6 +1108,27 @@ const kleiderstangeSzene = <String, Object?>{
   'ganz': 'Der Briefträger ist übrig.',
 };
 
+const handyfotoSzene = <String, Object?>{
+  'handgriff': 'handyfoto',
+  'id': 'handyfoto',
+  'titel': 'Zwei Sekunden',
+  'auftrag': 'Drei Dinge sind seltsam.',
+  'anfang': 'Niemand hat beim Knipsen hingesehen.',
+  'uhrzeit': '23:51',
+  'mantel': '#A23560',
+  'dinge': [
+    {'art': 'umschlag', 'text': 'Ein Umschlag, fest umarmt.'},
+    {'art': 'finger', 'text': 'Ein Finger, der recht hat.'},
+    {'art': 'gesicht', 'text': 'Da schaut jemand zur Seite.'},
+    {'art': 'daumen', 'text': 'Ein Daumen vor der Linse.'},
+    {'art': 'fenster', 'text': 'Ein Kellerfenster.'},
+    {'art': 'vorhang', 'text': 'Ein Vorhang.'},
+    {'art': 'tasche', 'text': 'Viel zu schwer.', 'von': 34, 'bis': 100, 'seltsam': true},
+    {'art': 'glitzer', 'text': 'Es glitzert.', 'von': 50, 'bis': 62, 'seltsam': true},
+    {'art': 'gemaelde', 'text': 'Er zwinkert.', 'von': 70, 'bis': 84, 'seltsam': true},
+  ],
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

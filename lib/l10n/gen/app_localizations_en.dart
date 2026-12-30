@@ -17431,6 +17431,48 @@ class LEn extends L {
   String get handgriff_stange_tippzeile => 'Look at this line.';
 
   @override
+  String get handgriff_handyfoto_auftrag => 'What’s odd in this picture?';
+
+  @override
+  String get handgriff_handyfoto_los =>
+      'The picture moves. Drag the strip below it back and forth.';
+
+  @override
+  String get handgriff_handyfoto_kreis =>
+      'Tap to get closer. Draw a circle around anything odd.';
+
+  @override
+  String get handgriff_handyfoto_tasten =>
+      'The magnifiers get you closer. Press on anything odd.';
+
+  @override
+  String get handgriff_handyfoto_richtig => 'Circled. That really is odd.';
+
+  @override
+  String get handgriff_handyfoto_nichts =>
+      'There’s nothing odd about that at this moment.';
+
+  @override
+  String get handgriff_handyfoto_leer => 'Nothing there. Just wall.';
+
+  @override
+  String get handgriff_handyfoto_gross => 'That takes in too much. Get closer.';
+
+  @override
+  String get handgriff_handyfoto_offen =>
+      'The circle is still open. Go all the way round.';
+
+  @override
+  String get handgriff_handyfoto_schon => 'That’s circled already.';
+
+  @override
+  String get handgriff_handyfoto_tippzeit =>
+      'Stop the strip where it lights up.';
+
+  @override
+  String get handgriff_handyfoto_tippstelle => 'Here. Get really close.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

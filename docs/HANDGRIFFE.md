@@ -1014,6 +1014,20 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `handyfoto`: was ist auf dem Bild seltsam?
+
+Ein bewegtes Foto auf einem Handy, zwei Sekunden lang. Vorn streiten zwei, hinten kommt jemand aus dem Durchgang. Den Streifen unter dem Bild zieht man hin und her,
+Antippen, zwei Finger, Mausrad oder die Lupen holen heran, und mit dem Finger malt man einen Kreis um alles, was seltsam ist. Manches sieht man nur für einen Augenblick,
+und beim Hin und Her ist dazu etwas zu hören. Ein Kreis, in den zu viel passt, zählt nicht. Regeln: `handyfoto_spiel.dart`, Bild: `bild/handyfoto.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `dinge` | `art`, `text` (was man dazu denkt), `seltsam` (das soll man finden), `von` und `bis` (wann es zu sehen ist, in Hundertsteln der zwei Sekunden) |
+| `art` | seltsam sein können `tasche` (schwer), `glitzer` (nur im Blitz, bestimmt, wann es blitzt), `uhr` (läuft rückwärts), `gemaelde` (zwinkert), `fenster` (jemand schaut herein), `vorhang` (hat Schuhe), `teller` (eine Hand nimmt einen Keks). Immer gewöhnlich sind `finger`, `umschlag`, `gesicht`, `daumen` |
+| `vorn`, `hinten` | wer streitet (zwei Kennungen) und wer hinten kommt |
+| `mantel`, `uhrzeit` | Farbe des Mantels hinten (`#A23560`) und Zeit des Bildes (`23:51`), die Wanduhr zeigt sie auch |
+| `anfang` | steht da, bis man etwas tut |
+
 ## `kleiderstange`: welches Kostüm fehlt auf der Quittung?
 
 An einer Stange auf Rollen hängen leere Bügel. Man schiebt sie mit dem Finger auseinander, sie klappern und schaukeln, und um den Bügel, den man ansieht, wird Platz.

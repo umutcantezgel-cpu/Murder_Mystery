@@ -23,6 +23,7 @@ import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
 import 'package:mordakte/handgriffe/schritte_spiel.dart';
 import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
 import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
+import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
 import 'package:mordakte/handgriffe/kleiderstange_spiel.dart';
 import 'package:mordakte/handgriffe/tuchprobe_spiel.dart';
@@ -319,6 +320,26 @@ void main() {
       expect((szene['fragen']! as List).length, s.ziele.length);
       expect(s.baende.where((b) => b.titel.isNotEmpty).length, 6 * const [3, 4, 5, 5, 6][stufe - 1]);
       expect({for (final z in s.ziele) z.feld}.length, s.ziele.length);
+    }
+    for (final (stufe, saat, szene) in alle('handyfoto')) {
+      final s = HandyfotoSpiel(szene), grund = '$stufe $saat';
+      expect(s.gesucht, hasLength(const [1, 2, 3, 3, 4][stufe - 1]), reason: grund);
+      expect(s.dinge.length, greaterThanOrEqualTo(s.gesucht.length + 5), reason: grund);
+      for (final d in [...s.gesucht]) {
+        expect(d.von >= 0.05 && d.bis <= 1 && d.bis - d.von > 0.1, isTrue, reason: '$grund ${d.art}');
+        final vorher = s.gefunden;
+        s.spule(d.bis > 0.99 ? 0.8 : (d.von + d.bis) / 2, null);
+        final (o, g) = HandyfotoSpiel.ort(d.art, s.zeit);
+        final (_, was) = s.kreise(HandyfotoSpiel.ring(o, g * 1.2));
+        expect(was, d, reason: 'Ein Kreis darum trifft auch das Richtige. $grund ${d.art}');
+        expect(s.gefunden, vorher + 1);
+      }
+      expect(s.geschafft && s.fehler == 0, isTrue, reason: grund);
+      final t = HandyfotoSpiel(szene);
+      for (var i = 0; i < 40 && !t.geschafft; i++) {
+        t.tipp();
+      }
+      expect(t.geschafft, isTrue, reason: 'Nur mit Tipps geht es auch. $grund');
     }
     for (final (stufe, saat, szene) in alle('kleiderstange')) {
       final s = StangenSpiel(szene), grund = '$stufe $saat';

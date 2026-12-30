@@ -17485,6 +17485,50 @@ class LDe extends L {
   String get handgriff_stange_tippzeile => 'Sieh dir diese Zeile an.';
 
   @override
+  String get handgriff_handyfoto_auftrag => 'Was ist auf diesem Bild seltsam?';
+
+  @override
+  String get handgriff_handyfoto_los =>
+      'Das Bild bewegt sich. Zieh den Streifen darunter hin und her.';
+
+  @override
+  String get handgriff_handyfoto_kreis =>
+      'Tippen holt heran. Mal einen Kreis um alles, was seltsam ist.';
+
+  @override
+  String get handgriff_handyfoto_tasten =>
+      'Die Lupen holen heran. Drück auf alles, was seltsam ist.';
+
+  @override
+  String get handgriff_handyfoto_richtig =>
+      'Eingekreist. Das ist wirklich seltsam.';
+
+  @override
+  String get handgriff_handyfoto_nichts =>
+      'In diesem Augenblick ist daran nichts seltsam.';
+
+  @override
+  String get handgriff_handyfoto_leer => 'Da ist nichts. Nur Wand.';
+
+  @override
+  String get handgriff_handyfoto_gross =>
+      'Da passt zu viel hinein. Geh näher heran.';
+
+  @override
+  String get handgriff_handyfoto_offen =>
+      'Der Kreis ist noch offen. Mal ihn ganz herum.';
+
+  @override
+  String get handgriff_handyfoto_schon => 'Das ist schon eingekreist.';
+
+  @override
+  String get handgriff_handyfoto_tippzeit =>
+      'Halt den Streifen an, wo er leuchtet.';
+
+  @override
+  String get handgriff_handyfoto_tippstelle => 'Hier. Geh ganz nah heran.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

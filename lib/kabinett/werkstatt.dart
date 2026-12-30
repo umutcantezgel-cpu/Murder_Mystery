@@ -138,6 +138,7 @@ class Werkstatt {
         'kastanien' => _kastanien(r, s, v),
         'tuchprobe' => _tuchprobe(r, s, v),
         'kleiderstange' => _kleiderstange(r, s, v),
+        'handyfoto' => _handyfoto(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -652,6 +653,33 @@ class Werkstatt {
       'anfang': _satz(r.pick(v['start']! as List), a),
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Ein bis vier Dinge, die nur für einen Augenblick seltsam sind. Je höher die Stufe, desto kürzer.
+  Json _handyfoto(Rng r, int s, Json v) {
+    final wer = (leute.keys.toList()..shuffleMit(r)).take(3).toList(), a = {'A': leute[wer[0]]!.name, 'B': leute[wer[1]]!.name, 'C': leute[wer[2]]!.name};
+    final seltsam = v['seltsam']! as Map, normal = v['normal']! as Map, arten = seltsam.keys.cast<String>().toList()..shuffleMit(r), n = const [1, 2, 3, 3, 4][s], breit = const [34, 26, 20, 15, 11][s];
+    (int, int) wann(String art) {
+      // Hinten ist es am Anfang noch dunkel, und eine schwere Tasche bleibt schwer.
+      if (art == 'tasche') return (34 + r.nextInt(20), 100);
+      final ab = art == 'glitzer' ? 40 : 6;
+      final von = ab + r.nextInt(94 - ab - breit);
+      return (von, von + breit);
+    }
+
+    return {
+      'vorn': wer.take(2).toList(),
+      'hinten': wer[2],
+      'mantel': '#${r.pick(v['maentel']! as List)}',
+      'uhrzeit': '${20 + r.nextInt(4)}:${10 + r.nextInt(50)}',
+      'dinge': [
+        for (final art in ['finger', 'umschlag', 'gesicht', 'daumen', ...arten.skip(n).where((x) => x != 'glitzer').take(const [2, 3, 3, 4, 4][s])]) {'art': art, 'text': _satz(normal[art]! as List, a)},
+        for (final art in arten.take(n))
+          if (wann(art) case (final von, final bis)) {'art': art, 'text': _satz(r.pick(seltsam[art]! as List) as List, a), 'von': von, 'bis': bis, 'seltsam': true},
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'ende': _satz(r.pick(v['ende']! as List), a),
     };
   }
 
