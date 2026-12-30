@@ -34,6 +34,10 @@ class AnkunftVonWem extends Ankunftsbild {
       nach: 2,
       schnitt: true,
       tat: Tat.tippen((l) => l.ankunft_g13_tippen, Icons.park_rounded, mal: 3, pause: 1, ab: 1.6, klang: (n) {
+        if (n == 3) {
+          Klang.instanz.einmal('szene_baumnadelt', laut: 0.9);
+          return;
+        }
         Klang.instanz.spiele('sache_schelle', varianten: 3, laut: 0.5);
         Klang.instanz.spiele('nadel', varianten: 2, laut: 0.5, nach: const Duration(milliseconds: 260), spuerbar: false);
       }),

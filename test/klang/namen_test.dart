@@ -22,4 +22,15 @@ void main() {
     expect(gefunden, greaterThan(300));
     expect(fehlt, isEmpty, reason: 'Diese Namen gibt es nicht, dort bliebe es still.');
   });
+
+  test('jede genannte Atmosphäre gibt es auch als Datei', () {
+    final da = {for (final f in Directory('assets/klang').listSync(recursive: true).whereType<File>()) f.uri.pathSegments.last.split('.').first};
+    final fehlt = <String>[];
+    for (final f in Directory('lib').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart'))) {
+      for (final m in RegExp(r"'(atmo_[a-z0-9_]+)'").allMatches(f.readAsStringSync())) {
+        if (!da.contains(m[1])) fehlt.add('${f.path}: ${m[1]}');
+      }
+    }
+    expect(fehlt, isEmpty, reason: 'Diese Orte blieben still.');
+  });
 }

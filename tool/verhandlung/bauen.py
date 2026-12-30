@@ -20,6 +20,7 @@ import stil  # noqa: E402
 ZIEL = WURZEL / 'content/verhandlung'
 ERMITTLUNG = WURZEL / 'content/ermittlung'
 ARTEN = ('ding', 'aussage', 'schrift', 'gedanke')
+RAENDER = ('schnitt', 'riss', 'biss')
 
 
 class Fehler(Exception):
@@ -97,6 +98,7 @@ def lies(pfad):
         ps = paare(zeilen)
         szene = [satz(p, leute) for p in ps if not p[1]]
         if was == 'verhandlung':
+            rand = felder.get('rand', 'schnitt')
             k |= {'akte': felder['akte'], 'nach': felder['nach'], 'aufrufe': int(felder['zeugen']), 'angeklagt': felder['angeklagt'], 'saal': felder.get('saal', 'fenster'), 'titel': eins(ps, '#', wo), 'untertitel': eins(ps, '*', wo), 'wann': eins(ps, '~', wo)}
         elif was == 'aus':
             continue
@@ -115,13 +117,17 @@ def lies(pfad):
                 _, w, _ = kopf(z)
                 qs = paare(inhalt)
                 antworten.append({'fakt': w[0], 'stark': 'stark' in w[1:], 'rest': eins(qs, '~', f'{pfad.name}:{n}'), 'zeilen': [satz(q, leute) for q in qs if not q[1]]})
-            k['halbe'].append({'id': worte[0], 'auftakt': szene, 'satz': eins(ps, '#', wo), 'hilfe': eins(ps, '?', wo), 'falsch': eins(ps, '!', wo), 'antworten': antworten})
+            kante = felder.get('rand', rand)
+            if kante not in RAENDER:
+                raise Fehler(f'{wo}: rand={kante} gibt es nicht')
+            k['halbe'].append({'id': worte[0], **({'rand': kante} if kante != 'schnitt' else {}), 'auftakt': szene, 'satz': eins(ps, '#', wo), 'hilfe': eins(ps, '?', wo), 'falsch': eins(ps, '!', wo), 'antworten': antworten})
         elif was == 'zeuge':
             z = {'person': worte[0], 'rolle': eins(ps, '*', wo), 'auftakt': szene, 'fragen': []}
             if any(p[1] == '#' for p in ps):
                 z['name'] = eins(ps, '#', wo)
-            if 'gewinnt' in felder:
-                z['gewinnt'] = felder['gewinnt']
+            for x in ('gewinnt', 'bild'):
+                if x in felder:
+                    z[x] = felder[x]
             for n, zz, inhalt in dazu:
                 _, w, fe = kopf(zz)
                 qs = paare(inhalt)

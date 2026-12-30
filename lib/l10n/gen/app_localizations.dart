@@ -13708,6 +13708,18 @@ abstract class L {
   /// Verhandlung nach einer gelösten Akte
   ///
   /// In de, this message translates to:
+  /// **'Hier wurde abgerissen.'**
+  String get gericht_riss;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Hier wurde abgebissen.'**
+  String get gericht_biss;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
   /// **'Welcher Beweis bringt die andere Hälfte zurück?'**
   String get gericht_aufgabe;
 
@@ -14850,12 +14862,6 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Der Fall ist gelöst. Etwas fehlt.'**
   String get geschichte_plakat;
-
-  /// No description provided for @pralinen_plakat.
-  ///
-  /// In de, this message translates to:
-  /// **'Du hast eine Schokoladenfabrik gewonnen, für einen ganzen Tag. Am Abend fehlt der Fabrikant.'**
-  String get pralinen_plakat;
 
   /// No description provided for @geschichte_plakat_weiter.
   ///
@@ -16768,48 +16774,6 @@ abstract class L {
     int bilder,
     int alleBilder,
   );
-
-  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
-  ///
-  /// In de, this message translates to:
-  /// **'Leg die Hand auf das Rohr und zieh sie weiter. Oder tippe dorthin, wo sie hin soll.'**
-  String get handgriff_leitung_hilfe;
-
-  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
-  ///
-  /// In de, this message translates to:
-  /// **'Such mit der Hand den Weg. Sehen kannst du ihn nicht.'**
-  String get handgriff_leitung_auftrag;
-
-  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
-  ///
-  /// In de, this message translates to:
-  /// **'Ein Abdruck aus Ruß. Hier hat sich schon jemand festgehalten.'**
-  String get handgriff_leitung_abdruck;
-
-  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
-  ///
-  /// In de, this message translates to:
-  /// **'Hier geht es nicht weiter.'**
-  String get handgriff_leitung_falsch;
-
-  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
-  ///
-  /// In de, this message translates to:
-  /// **'Viel zu heiß! Deine Hand ist schon wieder am Abzweig, bevor du es merkst.'**
-  String get handgriff_leitung_heiss;
-
-  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
-  ///
-  /// In de, this message translates to:
-  /// **'Pling. Deine Hand liegt auf einem Rad aus Eisen.'**
-  String get handgriff_leitung_da;
-
-  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
-  ///
-  /// In de, this message translates to:
-  /// **'Hier entlang. Bis zur nächsten Biegung.'**
-  String get handgriff_leitung_tipp;
 
   /// Handgriff Locken (Schildkröte)
   ///
@@ -26993,66 +26957,6 @@ abstract class L {
   /// **'Turm'**
   String get handgriff_faehrte_turm;
 
-  /// Tür an einem Fabrikhof, kurzes Schild
-  ///
-  /// In de, this message translates to:
-  /// **'Kakaolager'**
-  String get handgriff_faehrte_lager;
-
-  /// Tür an einem Fabrikhof, kurzes Schild
-  ///
-  /// In de, this message translates to:
-  /// **'Probiersaal'**
-  String get handgriff_faehrte_probier;
-
-  /// Tür an einem Fabrikhof, kurzes Schild
-  ///
-  /// In de, this message translates to:
-  /// **'Fabriktor'**
-  String get handgriff_faehrte_fabriktor;
-
-  /// Tür an einem Fabrikhof, kurzes Schild
-  ///
-  /// In de, this message translates to:
-  /// **'Pförtnerhaus'**
-  String get handgriff_faehrte_pfoertner;
-
-  /// Tür an einem Fabrikhof, kurzes Schild
-  ///
-  /// In de, this message translates to:
-  /// **'Kontor'**
-  String get handgriff_faehrte_kontor;
-
-  /// Tür an einem Fabrikhof, kurzes Schild
-  ///
-  /// In de, this message translates to:
-  /// **'Salon'**
-  String get handgriff_faehrte_salon;
-
-  /// Tür an einem Fabrikhof, kurzes Schild
-  ///
-  /// In de, this message translates to:
-  /// **'Musterzimmer'**
-  String get handgriff_faehrte_muster;
-
-  /// Tür an einem Fabrikhof, kurzes Schild
-  ///
-  /// In de, this message translates to:
-  /// **'Malstube'**
-  String get handgriff_faehrte_mal;
-
-  /// Blick durch die Lupe auf einen Abdruck
-  ///
-  /// In de, this message translates to:
-  /// **'Ein kleiner Huf, vorn in zwei Hälften geteilt.'**
-  String get handgriff_faehrte_huf;
-
-  /// Blick durch die Lupe auf einen Abdruck
-  ///
-  /// In de, this message translates to:
-  /// **'Eine weiche Sohle ohne Absatz.'**
-  String get handgriff_faehrte_filz;
-
   /// Treppe vom Burghof in den Keller, kurzes Schild
   ///
   /// In de, this message translates to:
@@ -35505,348 +35409,6 @@ abstract class L {
   /// **'Ende'**
   String get kino_eigen_ende;
 
-  /// Antwort im Gespräch in der Altstadt: zusammen auf den Bouleplatz gehen.
-  ///
-  /// In de, this message translates to:
-  /// **'Eine Runde Boule?'**
-  String get boule_frage;
-
-  /// Antwort im Gespräch: eine angefangene Boulepartie fortsetzen.
-  ///
-  /// In de, this message translates to:
-  /// **'Spielen wir unsere Partie Boule weiter?'**
-  String get boule_frage_weiter;
-
-  /// Titel der Seite, auf der man sich jemanden zum Boulespielen aussucht.
-  ///
-  /// In de, this message translates to:
-  /// **'Boule im Stadtpark'**
-  String get boule_titel;
-
-  /// Name der Holzkiste am Bouleplatz.
-  ///
-  /// In de, this message translates to:
-  /// **'Kiste mit den Kugeln'**
-  String get boule_kiste;
-
-  /// Knopf an der Kiste am Bouleplatz.
-  ///
-  /// In de, this message translates to:
-  /// **'Boule spielen'**
-  String get boule_spielen;
-
-  /// Spielregeln von Boule in drei Sätzen.
-  ///
-  /// In de, this message translates to:
-  /// **'Wer am Ende näher am Schweinchen liegt, bekommt einen Punkt, und für jede weitere bessere Kugel noch einen. Es wirft immer, wer gerade hinten liegt. Gespielt wird bis sieben.'**
-  String get boule_regel;
-
-  /// Überschrift über der Liste der Leute, die gerade Boule spielen könnten.
-  ///
-  /// In de, this message translates to:
-  /// **'Wer spielt mit?'**
-  String get boule_wer;
-
-  /// Steht statt der Liste, wenn niemand da ist.
-  ///
-  /// In de, this message translates to:
-  /// **'Gerade ist niemand unterwegs, der mitspielt. Komm zu einer anderen Zeit wieder.'**
-  String get boule_keiner;
-
-  /// Steht unter der Liste, wenn manche Mitspieler zu Hause sind.
-  ///
-  /// In de, this message translates to:
-  /// **'Die anderen sind gerade nicht unterwegs.'**
-  String get boule_andere;
-
-  /// Vorlesetext: wie gut jemand Boule spielt.
-  ///
-  /// In de, this message translates to:
-  /// **'Wirft mit Stufe {n} von fünf'**
-  String boule_stufe(int n);
-
-  /// Bilanz der eigenen Boulepartien gegen eine Person.
-  ///
-  /// In de, this message translates to:
-  /// **'Bisher {a} gewonnen, {b} verloren'**
-  String boule_bilanz(int a, int b);
-
-  /// Die eigene Zeile auf der Punktetafel.
-  ///
-  /// In de, this message translates to:
-  /// **'Du'**
-  String get boule_ich;
-
-  /// Vorlesetext der Punktetafel.
-  ///
-  /// In de, this message translates to:
-  /// **'Punkte: du {ich}, {name} {er}. Gespielt wird bis sieben.'**
-  String boule_stand(int ich, String name, int er);
-
-  /// Wurfart: flach werfen, die Kugel rollt fast den ganzen Weg.
-  ///
-  /// In de, this message translates to:
-  /// **'Rollen'**
-  String get boule_rollen;
-
-  /// Wurfart: in hohem Bogen, die Kugel rollt nur noch ein Stück.
-  ///
-  /// In de, this message translates to:
-  /// **'Legen'**
-  String get boule_legen;
-
-  /// Wurfart: hart und gerade auf eine Kugel, die weg soll.
-  ///
-  /// In de, this message translates to:
-  /// **'Schießen'**
-  String get boule_schiessen;
-
-  /// Knopf: beim Zielen dichter an die Kugeln herangehen.
-  ///
-  /// In de, this message translates to:
-  /// **'Näher hinsehen'**
-  String get boule_naeher;
-
-  /// Knopf auf dem Handy: gedrückt halten und loslassen.
-  ///
-  /// In de, this message translates to:
-  /// **'Werfen'**
-  String get boule_werfen;
-
-  /// Erklärung der Wurfart Rollen.
-  ///
-  /// In de, this message translates to:
-  /// **'Rollt fast den ganzen Weg und zieht dabei nach links, zum Teich hin.'**
-  String get boule_tipp_rollen;
-
-  /// Erklärung der Wurfart Legen.
-  ///
-  /// In de, this message translates to:
-  /// **'Fliegt im Bogen bis zum Kreuz und rollt dann noch bis zum Ring.'**
-  String get boule_tipp_legen;
-
-  /// Erklärung der Wurfart Schießen.
-  ///
-  /// In de, this message translates to:
-  /// **'Trifft genau dort, wo der Ring ist. Gut, um eine Kugel wegzustoßen.'**
-  String get boule_tipp_schiessen;
-
-  /// Anleitung vor dem ersten Wurf am Rechner.
-  ///
-  /// In de, this message translates to:
-  /// **'Ziel mit der Maus oder den Pfeilen. Halte dann E oder die Maustaste gedrückt und lass los, wenn der Ring klein und grün ist.'**
-  String get boule_hilfe_pc;
-
-  /// Anleitung vor dem ersten Wurf auf dem Handy.
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh den Ring mit dem Finger ans Ziel. Halte dann „Werfen“ gedrückt und lass los, wenn der Ring klein und grün ist.'**
-  String get boule_hilfe_finger;
-
-  /// Steht unten, wenn man selbst die Zielkugel wirft.
-  ///
-  /// In de, this message translates to:
-  /// **'Du wirfst das Schweinchen, die kleine Zielkugel.'**
-  String get boule_sau_du;
-
-  /// Steht unten, wenn der andere die Zielkugel wirft.
-  ///
-  /// In de, this message translates to:
-  /// **'{name} wirft das Schweinchen.'**
-  String boule_sau_er(String name);
-
-  /// Die Zielkugel lag außerhalb der erlaubten Strecke.
-  ///
-  /// In de, this message translates to:
-  /// **'Das Schweinchen lag zu nah oder zu weit weg. Es kommt auf seinen Platz.'**
-  String get boule_sau_kurz;
-
-  /// Steht unten, wenn man selbst wirft.
-  ///
-  /// In de, this message translates to:
-  /// **'Du bist dran.'**
-  String get boule_du;
-
-  /// Steht unten, wenn der andere wirft.
-  ///
-  /// In de, this message translates to:
-  /// **'{name} ist dran.'**
-  String boule_er(String name);
-
-  /// Kurzes Lob, wenn man genau im richtigen Augenblick losgelassen hat.
-  ///
-  /// In de, this message translates to:
-  /// **'Ruhige Hand!'**
-  String get boule_ruhig;
-
-  /// Kurze Rückmeldung nach dem Wurf.
-  ///
-  /// In de, this message translates to:
-  /// **'Ein wenig zu früh losgelassen'**
-  String get boule_frueh;
-
-  /// Kurze Rückmeldung nach dem Wurf.
-  ///
-  /// In de, this message translates to:
-  /// **'Ein wenig zu spät losgelassen'**
-  String get boule_spaet;
-
-  /// Zwischenstand nach einem Wurf.
-  ///
-  /// In de, this message translates to:
-  /// **'Deine Kugel liegt vorn.'**
-  String get boule_vorn_ich;
-
-  /// Zwischenstand nach einem Wurf.
-  ///
-  /// In de, this message translates to:
-  /// **'{name} liegt vorn.'**
-  String boule_vorn_er(String name);
-
-  /// Ergebnis einer Runde.
-  ///
-  /// In de, this message translates to:
-  /// **'{n, plural, =1{Ein Punkt für dich} other{{n} Punkte für dich}}'**
-  String boule_runde_ich(int n);
-
-  /// Ergebnis einer Runde.
-  ///
-  /// In de, this message translates to:
-  /// **'{n, plural, =1{Ein Punkt für {name}} other{{n} Punkte für {name}}}'**
-  String boule_runde_er(int n, String name);
-
-  /// Abstand am Maßband.
-  ///
-  /// In de, this message translates to:
-  /// **'{n} cm'**
-  String boule_cm(int n);
-
-  /// Ende der Boulepartie.
-  ///
-  /// In de, this message translates to:
-  /// **'Gewonnen!'**
-  String get boule_gewonnen;
-
-  /// Ende der Boulepartie.
-  ///
-  /// In de, this message translates to:
-  /// **'{name} gewinnt.'**
-  String boule_verloren(String name);
-
-  /// Knopf nach der Boulepartie.
-  ///
-  /// In de, this message translates to:
-  /// **'Noch eine Partie'**
-  String get boule_noch;
-
-  /// Überschrift an der Kugelkiste über den Kunststücken für eine Person.
-  ///
-  /// In de, this message translates to:
-  /// **'Allein üben'**
-  String get boule_allein;
-
-  /// Eintrag an der Kugelkiste: zwölf Kunststücke zum Alleinüben.
-  ///
-  /// In de, this message translates to:
-  /// **'Emils Karten'**
-  String get boule_karten;
-
-  /// Wie viele Kunststücke geschafft sind.
-  ///
-  /// In de, this message translates to:
-  /// **'{n} von {alle} geschafft'**
-  String boule_karten_stand(int n, int alle);
-
-  /// Über dem Kunststück: die wievielte Karte das ist.
-  ///
-  /// In de, this message translates to:
-  /// **'Karte {n} von {alle}'**
-  String boule_karte_nr(int n, int alle);
-
-  /// Der wievielte Versuch bei diesem Kunststück gerade läuft.
-  ///
-  /// In de, this message translates to:
-  /// **'Versuch {n}'**
-  String boule_versuch(int n);
-
-  /// Kunststück mit zwei Würfen: der erste ist geworfen.
-  ///
-  /// In de, this message translates to:
-  /// **'Und jetzt der zweite Wurf.'**
-  String get boule_noch_wurf;
-
-  /// Das Kunststück ist gelungen.
-  ///
-  /// In de, this message translates to:
-  /// **'Geschafft!'**
-  String get boule_geschafft;
-
-  /// Das Kunststück ist misslungen, die Kugeln liegen wieder wie am Anfang.
-  ///
-  /// In de, this message translates to:
-  /// **'Nicht ganz. Alles liegt wieder am Platz.'**
-  String get boule_nicht_ganz;
-
-  /// Knopf: ein anderes Kunststück vornehmen.
-  ///
-  /// In de, this message translates to:
-  /// **'Andere Karte'**
-  String get boule_andere_karte;
-
-  /// Knopf nach einem geschafften Kunststück.
-  ///
-  /// In de, this message translates to:
-  /// **'Nächste Karte'**
-  String get boule_naechste_karte;
-
-  /// Knopf nach dem letzten Kunststück: Darin liegt ein Brief.
-  ///
-  /// In de, this message translates to:
-  /// **'Umschlag öffnen'**
-  String get boule_umschlag;
-
-  /// Knopf: zurück zur Auswahl, wer mitspielt und was man übt.
-  ///
-  /// In de, this message translates to:
-  /// **'Zurück zur Kiste'**
-  String get boule_zur_kiste;
-
-  /// Hilfe nach einigen Versuchen: Auf dem Kies liegt ein Stern, und so wurde geworfen.
-  ///
-  /// In de, this message translates to:
-  /// **'Emils Stern zeigt, wohin er gezielt hat. Wurf: {art}'**
-  String boule_tipp_emil(String art);
-
-  /// Überschrift über der Auswahl, mit welchen Kugeln man wirft.
-  ///
-  /// In de, this message translates to:
-  /// **'Deine Kugeln'**
-  String get boule_kugeln;
-
-  /// Diese Kugeln sind noch nicht frei.
-  ///
-  /// In de, this message translates to:
-  /// **'Gibt es für einen Sieg über {name}.'**
-  String boule_kugeln_zu(String name);
-
-  /// Diese Kugeln sind noch nicht frei.
-  ///
-  /// In de, this message translates to:
-  /// **'Gibt es für alle zwölf Karten.'**
-  String get boule_kugeln_karten;
-
-  /// Nach dem ersten Sieg: Man darf jetzt mit den Kugeln des anderen werfen.
-  ///
-  /// In de, this message translates to:
-  /// **'Neu in deiner Kiste: {name}'**
-  String boule_kugeln_neu(String name);
-
-  /// Knopf: vom Bouleplatz zurück in den Park.
-  ///
-  /// In de, this message translates to:
-  /// **'Platz verlassen'**
-  String get boule_platz_verlassen;
-
   /// No description provided for @kino_drehtag.
   ///
   /// In de, this message translates to:
@@ -37010,528 +36572,6 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Er klemmt. Die Punkte auf dem Griff sind andere.'**
   String get handgriff_schluesselbund_punkte;
-
-  /// Auftrag: einen gefundenen Fleck mit dem richtigen Zeug und auf die richtige Art nachmachen
-  ///
-  /// In de, this message translates to:
-  /// **'Mach denselben Fleck noch einmal.'**
-  String get handgriff_fleckenprobe_auftrag;
-
-  /// Schildchen auf dem eigenen Stück Stoff
-  ///
-  /// In de, this message translates to:
-  /// **'DEINE PROBE'**
-  String get handgriff_fleckenprobe_probe;
-
-  /// Erste Hilfe: eines der Dinge antippen, mit denen man Flecken macht
-  ///
-  /// In de, this message translates to:
-  /// **'Nimm dir etwas aus dem Regal.'**
-  String get handgriff_fleckenprobe_hilfe;
-
-  /// Die drei Arten, einen Fleck zu machen
-  ///
-  /// In de, this message translates to:
-  /// **'Tippen tropft. Wischen reibt ein. Festhalten drückt auf.'**
-  String get handgriff_fleckenprobe_wie;
-
-  /// Auf dem eigenen Stoff ist noch zu wenig, um etwas zu erkennen
-  ///
-  /// In de, this message translates to:
-  /// **'Noch zu wenig. Da geht mehr.'**
-  String get handgriff_fleckenprobe_mehr;
-
-  /// Verglichen: richtig getropft oder gerieben, aber mit dem falschen Mittel
-  ///
-  /// In de, this message translates to:
-  /// **'Die Art stimmt. Das Zeug ist falsch.'**
-  String get handgriff_fleckenprobe_stoff;
-
-  /// Verglichen: richtiges Mittel, aber auf die falsche Art
-  ///
-  /// In de, this message translates to:
-  /// **'Das Zeug stimmt. Aber so kam es nicht dahin.'**
-  String get handgriff_fleckenprobe_art;
-
-  /// Verglichen: Mittel und Art sind falsch
-  ///
-  /// In de, this message translates to:
-  /// **'Nein. Falsches Zeug, falsche Art.'**
-  String get handgriff_fleckenprobe_beides;
-
-  /// Verglichen: Dieser Teil stimmt, der Fleck hat aber noch einen zweiten
-  ///
-  /// In de, this message translates to:
-  /// **'So weit richtig. Aber da ist noch etwas.'**
-  String get handgriff_fleckenprobe_noch;
-
-  /// Verglichen: Der eigene Fleck ist wie der gefundene
-  ///
-  /// In de, this message translates to:
-  /// **'Genau so sieht er aus.'**
-  String get handgriff_fleckenprobe_passt;
-
-  /// So kam es auf den Stoff, steht hinter dem Namen des Mittels
-  ///
-  /// In de, this message translates to:
-  /// **'getropft'**
-  String get handgriff_fleckenprobe_getropft;
-
-  /// So kam es auf den Stoff, steht hinter dem Namen des Mittels
-  ///
-  /// In de, this message translates to:
-  /// **'eingerieben'**
-  String get handgriff_fleckenprobe_gerieben;
-
-  /// So kam es auf den Stoff, steht hinter dem Namen des Mittels
-  ///
-  /// In de, this message translates to:
-  /// **'aufgedrückt'**
-  String get handgriff_fleckenprobe_gedrueckt;
-
-  /// Auftrag: eine Tonspur unter die Erinnerung schieben, gleiche Geräusche heben sich auf
-  ///
-  /// In de, this message translates to:
-  /// **'Schieb die Spuren übereinander, bis sie sich auslöschen.'**
-  String get handgriff_gegenton_auftrag;
-
-  /// Beschriftung der oberen Tonspur
-  ///
-  /// In de, this message translates to:
-  /// **'WAS DU GEHÖRT HAST'**
-  String get handgriff_gegenton_oben;
-
-  /// Beschriftung der unteren Tonspur, die man verschiebt, und Überschrift der Liste am Ende
-  ///
-  /// In de, this message translates to:
-  /// **'WAS AUS DER BOX KAM'**
-  String get handgriff_gegenton_unten;
-
-  /// Beschriftung der dritten Linie: Erinnerung minus Tonspur
-  ///
-  /// In de, this message translates to:
-  /// **'WAS ÜBRIG BLEIBT'**
-  String get handgriff_gegenton_uebrig;
-
-  /// Überschrift der Liste am Ende: Geräusche, die nicht vom Band kamen
-  ///
-  /// In de, this message translates to:
-  /// **'WIRKLICH PASSIERT'**
-  String get handgriff_gegenton_echt;
-
-  /// Erste Hilfe beim Übereinanderschieben
-  ///
-  /// In de, this message translates to:
-  /// **'Schieb die blaue Spur, bis sie zur goldenen passt.'**
-  String get handgriff_gegenton_hilfe;
-
-  /// Die Spur liegt richtig, nun fehlt noch der Lautstärkeregler
-  ///
-  /// In de, this message translates to:
-  /// **'Der Ort stimmt. Jetzt noch die Lautstärke.'**
-  String get handgriff_gegenton_laut;
-
-  /// Beide Spuren heben sich auf, nun die übrigen Geräusche antippen
-  ///
-  /// In de, this message translates to:
-  /// **'Alles andere ist weg. Tipp an, was übrig bleibt.'**
-  String get handgriff_gegenton_sitzt;
-
-  /// Auf die dritte Linie getippt, bevor die Spuren übereinanderliegen
-  ///
-  /// In de, this message translates to:
-  /// **'Da geht noch zu viel durcheinander.'**
-  String get handgriff_gegenton_erst;
-
-  /// Etwas angetippt, das sich ausgelöscht hat
-  ///
-  /// In de, this message translates to:
-  /// **'Das war nicht echt. Es ist schon weg.'**
-  String get handgriff_gegenton_band;
-
-  /// Auftrag: zusammengerollte Baupläne ansehen und in die beschriftete Röhre stecken
-  ///
-  /// In de, this message translates to:
-  /// **'Steck jeden Plan in seine Röhre.'**
-  String get handgriff_planrolle_auftrag;
-
-  /// Erste Hilfe: eine der zusammengerollten Zeichnungen antippen
-  ///
-  /// In de, this message translates to:
-  /// **'Tipp eine Rolle an.'**
-  String get handgriff_planrolle_hilfe;
-
-  /// Zweite Hilfe: das Blatt auf dem Tisch aufziehen
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh die Rolle nach rechts auf.'**
-  String get handgriff_planrolle_zieh;
-
-  /// Dritte Hilfe: Gegenstände auf die Ecken des Blatts legen
-  ///
-  /// In de, this message translates to:
-  /// **'Beschwer die Ecken, sonst rollt es sich wieder zu.'**
-  String get handgriff_planrolle_beschwere;
-
-  /// Vierte Hilfe: die passende Röhre antippen
-  ///
-  /// In de, this message translates to:
-  /// **'Und jetzt in die richtige Röhre damit.'**
-  String get handgriff_planrolle_rohr;
-
-  /// Ein einzelnes Gewicht ist abgerutscht, das Blatt rollt sich zu
-  ///
-  /// In de, this message translates to:
-  /// **'Eins allein hält das nicht.'**
-  String get handgriff_planrolle_rutscht;
-
-  /// Diese Röhre ist nicht frei
-  ///
-  /// In de, this message translates to:
-  /// **'Da steckt schon etwas drin.'**
-  String get handgriff_planrolle_voll;
-
-  /// Eine Röhre angetippt, obwohl kein Plan auf dem Tisch liegt
-  ///
-  /// In de, this message translates to:
-  /// **'Leg zuerst einen Plan auf den Tisch.'**
-  String get handgriff_planrolle_erst;
-
-  /// Alle Pläne stecken, einer davon in der falschen Röhre
-  ///
-  /// In de, this message translates to:
-  /// **'Einer steckt noch falsch.'**
-  String get handgriff_planrolle_falsch1;
-
-  /// Alle Pläne stecken, zwei davon in der falschen Röhre
-  ///
-  /// In de, this message translates to:
-  /// **'Zwei stecken noch falsch.'**
-  String get handgriff_planrolle_falsch2;
-
-  /// Alle Pläne stecken, mehr als zwei davon in der falschen Röhre
-  ///
-  /// In de, this message translates to:
-  /// **'Da stecken noch einige falsch.'**
-  String get handgriff_planrolle_falschmehr;
-
-  /// Auftrag: ein Klappbuch mit drei Streifen, Gesicht, Kostüm, Beine
-  ///
-  /// In de, this message translates to:
-  /// **'Blättere, bis alles an der Figur stimmt.'**
-  String get handgriff_klappbuch_auftrag;
-
-  /// Überschrift auf dem oberen Streifen des Klappbuchs, neben dem Gesicht
-  ///
-  /// In de, this message translates to:
-  /// **'WER'**
-  String get handgriff_klappbuch_wer;
-
-  /// Überschrift auf dem mittleren Streifen, neben dem Kostüm
-  ///
-  /// In de, this message translates to:
-  /// **'ALS WAS'**
-  String get handgriff_klappbuch_als;
-
-  /// Überschrift auf dem unteren Streifen, neben den Beinen
-  ///
-  /// In de, this message translates to:
-  /// **'TUT WAS'**
-  String get handgriff_klappbuch_tut;
-
-  /// Erste Hilfe im Klappbuch
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh jeden Streifen für sich zur Seite.'**
-  String get handgriff_klappbuch_hilfe;
-
-  /// Zweite Hilfe im Klappbuch, nach den ersten umgeblätterten Streifen: die Wäscheklammer antippen
-  ///
-  /// In de, this message translates to:
-  /// **'Passt die ganze Figur? Dann kommt die Klammer dran.'**
-  String get handgriff_klappbuch_klammer;
-
-  /// Falsche Mischung, aber zwei von drei Streifen passen zusammen
-  ///
-  /// In de, this message translates to:
-  /// **'Zwei Teile gehören zusammen. Das dritte noch nicht.'**
-  String get handgriff_klappbuch_zwei;
-
-  /// Falsche Mischung, kein Streifen passt zum anderen
-  ///
-  /// In de, this message translates to:
-  /// **'Hier passt noch gar nichts zusammen. Lustig ist es trotzdem.'**
-  String get handgriff_klappbuch_keins;
-
-  /// Auftrag: auf einer Waage Verdächtigungen mit passenden Gegenbeweisen leicht machen
-  ///
-  /// In de, this message translates to:
-  /// **'Nimm jedem Verdacht sein Gewicht.'**
-  String get handgriff_entlasten_auftrag;
-
-  /// Erste Hilfe: Gegenbeweise auf die Gewichte ziehen
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh von unten etwas auf den Verdacht, zu dem es passt.'**
-  String get handgriff_entlasten_hilfe;
-
-  /// Ein Gegenbeweis hat gepasst, das Gewicht fliegt davon
-  ///
-  /// In de, this message translates to:
-  /// **'Und schon wiegt der Verdacht nichts mehr.'**
-  String get handgriff_entlasten_leicht;
-
-  /// Gegenbeweis auf den falschen Verdacht gelegt
-  ///
-  /// In de, this message translates to:
-  /// **'Das eine hat mit dem anderen nichts zu tun.'**
-  String get handgriff_entlasten_falsch;
-
-  /// Etwas Nettes auf die Waage gelegt, das nichts beweist
-  ///
-  /// In de, this message translates to:
-  /// **'Das ist nett. Auf der Waage merkt man davon nichts.'**
-  String get handgriff_entlasten_nichts;
-
-  /// Letzter Schritt: den Namen des Entlasteten durchstreichen
-  ///
-  /// In de, this message translates to:
-  /// **'Fahr mit dem Stift über den Namen. Er gehört hier nicht her.'**
-  String get handgriff_entlasten_streichen;
-
-  /// Auftrag: ein Grundriss liegt über einer Klaviertastatur
-  ///
-  /// In de, this message translates to:
-  /// **'Jede Taste ist ein Zimmer. Nur welches?'**
-  String get handgriff_tastenplan_auftrag;
-
-  /// Auf dem Plan, über dem Haus: dort geht es den Hang hinauf
-  ///
-  /// In de, this message translates to:
-  /// **'Bergseite'**
-  String get handgriff_tastenplan_berg;
-
-  /// Auf dem Plan, unter dem Haus: dort geht es den Hang hinunter
-  ///
-  /// In de, this message translates to:
-  /// **'Talseite'**
-  String get handgriff_tastenplan_tal;
-
-  /// Regel am Rand des Plans: Farbe der Taste und Seite des Hauses
-  ///
-  /// In de, this message translates to:
-  /// **'Weiß ist Bergseite. Schwarz ist Talseite.'**
-  String get handgriff_tastenplan_weiss;
-
-  /// Regel am Rand des Plans, andersherum
-  ///
-  /// In de, this message translates to:
-  /// **'Schwarz ist Bergseite. Weiß ist Talseite.'**
-  String get handgriff_tastenplan_schwarz;
-
-  /// Regel am Rand des Plans: links auf der Tastatur ist links im Haus
-  ///
-  /// In de, this message translates to:
-  /// **'Links ist links.'**
-  String get handgriff_tastenplan_gerade;
-
-  /// Regel am Rand des Plans: links auf der Tastatur ist rechts im Haus
-  ///
-  /// In de, this message translates to:
-  /// **'Links ist rechts. Leider.'**
-  String get handgriff_tastenplan_gespiegelt;
-
-  /// Erste Hilfe: zum gespielten Ton das Zimmer antippen
-  ///
-  /// In de, this message translates to:
-  /// **'Hör hin und schau auf die Taste. Tippe auf ihr Zimmer.'**
-  String get handgriff_tastenplan_hilfe;
-
-  /// Zimmer auf der falschen Seite des Hauses angetippt
-  ///
-  /// In de, this message translates to:
-  /// **'Falsche Seite. Schau, ob die Taste weiß oder schwarz ist.'**
-  String get handgriff_tastenplan_seite;
-
-  /// Zimmer auf der richtigen Seite, aber an der falschen Stelle
-  ///
-  /// In de, this message translates to:
-  /// **'Die Seite stimmt. Wie weit links liegt die Taste?'**
-  String get handgriff_tastenplan_platz;
-
-  /// Zweiter Teil: jemand geht durchs Haus, man drückt die passende Taste
-  ///
-  /// In de, this message translates to:
-  /// **'Nun andersherum: Das Licht geht durchs Haus, du spielst dazu.'**
-  String get handgriff_tastenplan_dann;
-
-  /// Im ersten Teil eine Taste gedrückt statt eines Zimmers
-  ///
-  /// In de, this message translates to:
-  /// **'Erst zuhören. Such das Zimmer oben auf dem Plan.'**
-  String get handgriff_tastenplan_oben;
-
-  /// Im zweiten Teil ein Zimmer angetippt statt einer Taste
-  ///
-  /// In de, this message translates to:
-  /// **'Jetzt sind die Tasten dran. Drück die für dieses Zimmer.'**
-  String get handgriff_tastenplan_unten;
-
-  /// Falsche Taste, das gemeinte Zimmer ist gerade schraffiert
-  ///
-  /// In de, this message translates to:
-  /// **'Diese Taste meint das Zimmer mit den Strichen.'**
-  String get handgriff_tastenplan_anders;
-
-  /// Richtige Taste, das echte Klavier spielt denselben Ton
-  ///
-  /// In de, this message translates to:
-  /// **'Und da kommt derselbe Ton vom Klavier.'**
-  String get handgriff_tastenplan_stimmt;
-
-  /// Zu lange gewartet
-  ///
-  /// In de, this message translates to:
-  /// **'Der Ton war schneller. Das Zimmer kommt noch einmal.'**
-  String get handgriff_tastenplan_spaet;
-
-  /// Auftrag: aus Haushaltsdingen ein Radio bauen
-  ///
-  /// In de, this message translates to:
-  /// **'Ein Radio braucht vier Dinge. Ihr habt vier andere.'**
-  String get handgriff_radiobau_auftrag;
-
-  /// Beschriftung eines Platzes auf dem Brett, kurz
-  ///
-  /// In de, this message translates to:
-  /// **'Antenne'**
-  String get handgriff_radiobau_antenne;
-
-  /// Was die Antenne tut, steht unter ihrem Namen, klein und kurz
-  ///
-  /// In de, this message translates to:
-  /// **'fängt alles auf'**
-  String get handgriff_radiobau_antenne_tut;
-
-  /// Beschriftung eines Platzes auf dem Brett, kurz
-  ///
-  /// In de, this message translates to:
-  /// **'Detektor'**
-  String get handgriff_radiobau_detektor;
-
-  /// Was der Detektor tut, steht unter seinem Namen, klein und kurz
-  ///
-  /// In de, this message translates to:
-  /// **'sucht das Richtige aus'**
-  String get handgriff_radiobau_detektor_tut;
-
-  /// Beschriftung eines Platzes auf dem Brett, kurz
-  ///
-  /// In de, this message translates to:
-  /// **'Strom'**
-  String get handgriff_radiobau_strom;
-
-  /// Was die Batterie tut, steht unter ihrem Namen, klein und kurz
-  ///
-  /// In de, this message translates to:
-  /// **'hält alles wach'**
-  String get handgriff_radiobau_strom_tut;
-
-  /// Beschriftung eines Platzes auf dem Brett, kurz
-  ///
-  /// In de, this message translates to:
-  /// **'Lautsprecher'**
-  String get handgriff_radiobau_lautsprecher;
-
-  /// Was der Lautsprecher tut, steht unter seinem Namen, klein und kurz
-  ///
-  /// In de, this message translates to:
-  /// **'sagt es weiter'**
-  String get handgriff_radiobau_lautsprecher_tut;
-
-  /// Erste Hilfe: Dinge auf die Plätze des Bretts ziehen
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh jedes Ding dorthin, wo es etwas taugt.'**
-  String get handgriff_radiobau_hilfe;
-
-  /// Ein Teil auf den falschen Platz gelegt
-  ///
-  /// In de, this message translates to:
-  /// **'Es liegt gut da. Es tut dort nur nichts.'**
-  String get handgriff_radiobau_woanders;
-
-  /// Ein Ding, das man gar nicht braucht, auf das Brett gelegt
-  ///
-  /// In de, this message translates to:
-  /// **'Sehr nützlich. Nur leider nicht für ein Radio.'**
-  String get handgriff_radiobau_unnuetz;
-
-  /// Alle Teile sitzen, jetzt Drähte von Schraube zu Schraube ziehen
-  ///
-  /// In de, this message translates to:
-  /// **'Nun die Drähte, nach Plan. Sie dürfen einander nie berühren.'**
-  String get handgriff_radiobau_draehte;
-
-  /// Zwei blanke Drähte haben sich berührt, es hat gefunkt
-  ///
-  /// In de, this message translates to:
-  /// **'Ein Kurzschluss. Er war sehr hübsch und sehr kurz.'**
-  String get handgriff_radiobau_kurz;
-
-  /// Zwei Teile verbunden, die laut Plan nicht verbunden sind
-  ///
-  /// In de, this message translates to:
-  /// **'Die beiden haben laut Plan nichts miteinander zu tun.'**
-  String get handgriff_radiobau_quer;
-
-  /// Die Batterie falsch herum angeschlossen
-  ///
-  /// In de, this message translates to:
-  /// **'Plus und Minus sind vertauscht. Schau auf den Plan.'**
-  String get handgriff_radiobau_verpolt;
-
-  /// An der Schraube ist schon ein Draht
-  ///
-  /// In de, this message translates to:
-  /// **'Da sitzt schon ein Draht. Tippe auf ihn, dann geht er ab.'**
-  String get handgriff_radiobau_belegt;
-
-  /// Zwei Teile sollen ein zweites Mal verbunden werden
-  ///
-  /// In de, this message translates to:
-  /// **'Die beiden sind schon verbunden.'**
-  String get handgriff_radiobau_schon;
-
-  /// Für einen weiteren Draht ist kein Weg frei
-  ///
-  /// In de, this message translates to:
-  /// **'Da kommt keiner mehr durch. Nimm erst einen Draht weg.'**
-  String get handgriff_radiobau_zu;
-
-  /// Der letzte Draht sitzt, das Radio rauscht
-  ///
-  /// In de, this message translates to:
-  /// **'Es rauscht. Das ist bei Radios ein sehr gutes Zeichen.'**
-  String get handgriff_radiobau_rauscht;
-
-  /// Dritter Schritt: auf dem Kristall die empfindliche Stelle suchen
-  ///
-  /// In de, this message translates to:
-  /// **'Schieb die Nadel über den Kristall, bis jemand spricht.'**
-  String get handgriff_radiobau_nadel;
-
-  /// Die Nadel steht an der richtigen Stelle
-  ///
-  /// In de, this message translates to:
-  /// **'Da! Jetzt ganz ruhig halten.'**
-  String get handgriff_radiobau_halt;
-
-  /// Die Nadel ist weggerutscht, weil sich jemand gefreut hat
-  ///
-  /// In de, this message translates to:
-  /// **'Vor Freude gewackelt. Such die Stelle noch einmal.'**
-  String get handgriff_radiobau_rutscht;
 
   /// Auftrag am Mischpult mit Kopfhörer
   ///
@@ -42308,6 +41348,690 @@ abstract class L {
   /// **'{gut} von {alle}, {zeit} s'**
   String bunt_butler_wert(int gut, int alle, String zeit);
 
+  /// No description provided for @pralinen_plakat.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast eine Schokoladenfabrik gewonnen, für einen ganzen Tag. Am Abend fehlt der Fabrikant.'**
+  String get pralinen_plakat;
+
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Leg die Hand auf das Rohr und zieh sie weiter. Oder tippe dorthin, wo sie hin soll.'**
+  String get handgriff_leitung_hilfe;
+
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Such mit der Hand den Weg. Sehen kannst du ihn nicht.'**
+  String get handgriff_leitung_auftrag;
+
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Abdruck aus Ruß. Hier hat sich schon jemand festgehalten.'**
+  String get handgriff_leitung_abdruck;
+
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier geht es nicht weiter.'**
+  String get handgriff_leitung_falsch;
+
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Viel zu heiß! Deine Hand ist schon wieder am Abzweig, bevor du es merkst.'**
+  String get handgriff_leitung_heiss;
+
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Pling. Deine Hand liegt auf einem Rad aus Eisen.'**
+  String get handgriff_leitung_da;
+
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier entlang. Bis zur nächsten Biegung.'**
+  String get handgriff_leitung_tipp;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Kakaolager'**
+  String get handgriff_faehrte_lager;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Probiersaal'**
+  String get handgriff_faehrte_probier;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Fabriktor'**
+  String get handgriff_faehrte_fabriktor;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Pförtnerhaus'**
+  String get handgriff_faehrte_pfoertner;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Kontor'**
+  String get handgriff_faehrte_kontor;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Salon'**
+  String get handgriff_faehrte_salon;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Musterzimmer'**
+  String get handgriff_faehrte_muster;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Malstube'**
+  String get handgriff_faehrte_mal;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Ein kleiner Huf, vorn in zwei Hälften geteilt.'**
+  String get handgriff_faehrte_huf;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Eine weiche Sohle ohne Absatz.'**
+  String get handgriff_faehrte_filz;
+
+  /// Auftrag: aus Haushaltsdingen ein Radio bauen
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Radio braucht vier Dinge. Ihr habt vier andere.'**
+  String get handgriff_radiobau_auftrag;
+
+  /// Beschriftung eines Platzes auf dem Brett, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'Antenne'**
+  String get handgriff_radiobau_antenne;
+
+  /// Was die Antenne tut, steht unter ihrem Namen, klein und kurz
+  ///
+  /// In de, this message translates to:
+  /// **'fängt alles auf'**
+  String get handgriff_radiobau_antenne_tut;
+
+  /// Beschriftung eines Platzes auf dem Brett, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'Detektor'**
+  String get handgriff_radiobau_detektor;
+
+  /// Was der Detektor tut, steht unter seinem Namen, klein und kurz
+  ///
+  /// In de, this message translates to:
+  /// **'sucht das Richtige aus'**
+  String get handgriff_radiobau_detektor_tut;
+
+  /// Beschriftung eines Platzes auf dem Brett, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'Strom'**
+  String get handgriff_radiobau_strom;
+
+  /// Was die Batterie tut, steht unter ihrem Namen, klein und kurz
+  ///
+  /// In de, this message translates to:
+  /// **'hält alles wach'**
+  String get handgriff_radiobau_strom_tut;
+
+  /// Beschriftung eines Platzes auf dem Brett, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'Lautsprecher'**
+  String get handgriff_radiobau_lautsprecher;
+
+  /// Was der Lautsprecher tut, steht unter seinem Namen, klein und kurz
+  ///
+  /// In de, this message translates to:
+  /// **'sagt es weiter'**
+  String get handgriff_radiobau_lautsprecher_tut;
+
+  /// Erste Hilfe: Dinge auf die Plätze des Bretts ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh jedes Ding dorthin, wo es etwas taugt.'**
+  String get handgriff_radiobau_hilfe;
+
+  /// Ein Teil auf den falschen Platz gelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Es liegt gut da. Es tut dort nur nichts.'**
+  String get handgriff_radiobau_woanders;
+
+  /// Ein Ding, das man gar nicht braucht, auf das Brett gelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Sehr nützlich. Nur leider nicht für ein Radio.'**
+  String get handgriff_radiobau_unnuetz;
+
+  /// Alle Teile sitzen, jetzt Drähte von Schraube zu Schraube ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Nun die Drähte, nach Plan. Sie dürfen einander nie berühren.'**
+  String get handgriff_radiobau_draehte;
+
+  /// Zwei blanke Drähte haben sich berührt, es hat gefunkt
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Kurzschluss. Er war sehr hübsch und sehr kurz.'**
+  String get handgriff_radiobau_kurz;
+
+  /// Zwei Teile verbunden, die laut Plan nicht verbunden sind
+  ///
+  /// In de, this message translates to:
+  /// **'Die beiden haben laut Plan nichts miteinander zu tun.'**
+  String get handgriff_radiobau_quer;
+
+  /// Die Batterie falsch herum angeschlossen
+  ///
+  /// In de, this message translates to:
+  /// **'Plus und Minus sind vertauscht. Schau auf den Plan.'**
+  String get handgriff_radiobau_verpolt;
+
+  /// An der Schraube ist schon ein Draht
+  ///
+  /// In de, this message translates to:
+  /// **'Da sitzt schon ein Draht. Tippe auf ihn, dann geht er ab.'**
+  String get handgriff_radiobau_belegt;
+
+  /// Zwei Teile sollen ein zweites Mal verbunden werden
+  ///
+  /// In de, this message translates to:
+  /// **'Die beiden sind schon verbunden.'**
+  String get handgriff_radiobau_schon;
+
+  /// Für einen weiteren Draht ist kein Weg frei
+  ///
+  /// In de, this message translates to:
+  /// **'Da kommt keiner mehr durch. Nimm erst einen Draht weg.'**
+  String get handgriff_radiobau_zu;
+
+  /// Der letzte Draht sitzt, das Radio rauscht
+  ///
+  /// In de, this message translates to:
+  /// **'Es rauscht. Das ist bei Radios ein sehr gutes Zeichen.'**
+  String get handgriff_radiobau_rauscht;
+
+  /// Dritter Schritt: auf dem Kristall die empfindliche Stelle suchen
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Nadel über den Kristall, bis jemand spricht.'**
+  String get handgriff_radiobau_nadel;
+
+  /// Die Nadel steht an der richtigen Stelle
+  ///
+  /// In de, this message translates to:
+  /// **'Da! Jetzt ganz ruhig halten.'**
+  String get handgriff_radiobau_halt;
+
+  /// Die Nadel ist weggerutscht, weil sich jemand gefreut hat
+  ///
+  /// In de, this message translates to:
+  /// **'Vor Freude gewackelt. Such die Stelle noch einmal.'**
+  String get handgriff_radiobau_rutscht;
+
+  /// Auftrag: ein Grundriss liegt über einer Klaviertastatur
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Taste ist ein Zimmer. Nur welches?'**
+  String get handgriff_tastenplan_auftrag;
+
+  /// Auf dem Plan, über dem Haus: dort geht es den Hang hinauf
+  ///
+  /// In de, this message translates to:
+  /// **'Bergseite'**
+  String get handgriff_tastenplan_berg;
+
+  /// Auf dem Plan, unter dem Haus: dort geht es den Hang hinunter
+  ///
+  /// In de, this message translates to:
+  /// **'Talseite'**
+  String get handgriff_tastenplan_tal;
+
+  /// Regel am Rand des Plans: Farbe der Taste und Seite des Hauses
+  ///
+  /// In de, this message translates to:
+  /// **'Weiß ist Bergseite. Schwarz ist Talseite.'**
+  String get handgriff_tastenplan_weiss;
+
+  /// Regel am Rand des Plans, andersherum
+  ///
+  /// In de, this message translates to:
+  /// **'Schwarz ist Bergseite. Weiß ist Talseite.'**
+  String get handgriff_tastenplan_schwarz;
+
+  /// Regel am Rand des Plans: links auf der Tastatur ist links im Haus
+  ///
+  /// In de, this message translates to:
+  /// **'Links ist links.'**
+  String get handgriff_tastenplan_gerade;
+
+  /// Regel am Rand des Plans: links auf der Tastatur ist rechts im Haus
+  ///
+  /// In de, this message translates to:
+  /// **'Links ist rechts. Leider.'**
+  String get handgriff_tastenplan_gespiegelt;
+
+  /// Erste Hilfe: zum gespielten Ton das Zimmer antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Hör hin und schau auf die Taste. Tippe auf ihr Zimmer.'**
+  String get handgriff_tastenplan_hilfe;
+
+  /// Zimmer auf der falschen Seite des Hauses angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Falsche Seite. Schau, ob die Taste weiß oder schwarz ist.'**
+  String get handgriff_tastenplan_seite;
+
+  /// Zimmer auf der richtigen Seite, aber an der falschen Stelle
+  ///
+  /// In de, this message translates to:
+  /// **'Die Seite stimmt. Wie weit links liegt die Taste?'**
+  String get handgriff_tastenplan_platz;
+
+  /// Zweiter Teil: jemand geht durchs Haus, man drückt die passende Taste
+  ///
+  /// In de, this message translates to:
+  /// **'Nun andersherum: Das Licht geht durchs Haus, du spielst dazu.'**
+  String get handgriff_tastenplan_dann;
+
+  /// Im ersten Teil eine Taste gedrückt statt eines Zimmers
+  ///
+  /// In de, this message translates to:
+  /// **'Erst zuhören. Such das Zimmer oben auf dem Plan.'**
+  String get handgriff_tastenplan_oben;
+
+  /// Im zweiten Teil ein Zimmer angetippt statt einer Taste
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt sind die Tasten dran. Drück die für dieses Zimmer.'**
+  String get handgriff_tastenplan_unten;
+
+  /// Falsche Taste, das gemeinte Zimmer ist gerade schraffiert
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Taste meint das Zimmer mit den Strichen.'**
+  String get handgriff_tastenplan_anders;
+
+  /// Richtige Taste, das echte Klavier spielt denselben Ton
+  ///
+  /// In de, this message translates to:
+  /// **'Und da kommt derselbe Ton vom Klavier.'**
+  String get handgriff_tastenplan_stimmt;
+
+  /// Zu lange gewartet
+  ///
+  /// In de, this message translates to:
+  /// **'Der Ton war schneller. Das Zimmer kommt noch einmal.'**
+  String get handgriff_tastenplan_spaet;
+
+  /// Antwort im Gespräch in der Altstadt: zusammen auf den Bouleplatz gehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Runde Boule?'**
+  String get boule_frage;
+
+  /// Antwort im Gespräch: eine angefangene Boulepartie fortsetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielen wir unsere Partie Boule weiter?'**
+  String get boule_frage_weiter;
+
+  /// Titel der Seite, auf der man sich jemanden zum Boulespielen aussucht.
+  ///
+  /// In de, this message translates to:
+  /// **'Boule im Stadtpark'**
+  String get boule_titel;
+
+  /// Name der Holzkiste am Bouleplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Kiste mit den Kugeln'**
+  String get boule_kiste;
+
+  /// Knopf an der Kiste am Bouleplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Boule spielen'**
+  String get boule_spielen;
+
+  /// Spielregeln von Boule in drei Sätzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer am Ende näher am Schweinchen liegt, bekommt einen Punkt, und für jede weitere bessere Kugel noch einen. Es wirft immer, wer gerade hinten liegt. Gespielt wird bis sieben.'**
+  String get boule_regel;
+
+  /// Überschrift über der Liste der Leute, die gerade Boule spielen könnten.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer spielt mit?'**
+  String get boule_wer;
+
+  /// Steht statt der Liste, wenn niemand da ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade ist niemand unterwegs, der mitspielt. Komm zu einer anderen Zeit wieder.'**
+  String get boule_keiner;
+
+  /// Steht unter der Liste, wenn manche Mitspieler zu Hause sind.
+  ///
+  /// In de, this message translates to:
+  /// **'Die anderen sind gerade nicht unterwegs.'**
+  String get boule_andere;
+
+  /// Vorlesetext: wie gut jemand Boule spielt.
+  ///
+  /// In de, this message translates to:
+  /// **'Wirft mit Stufe {n} von fünf'**
+  String boule_stufe(int n);
+
+  /// Bilanz der eigenen Boulepartien gegen eine Person.
+  ///
+  /// In de, this message translates to:
+  /// **'Bisher {a} gewonnen, {b} verloren'**
+  String boule_bilanz(int a, int b);
+
+  /// Die eigene Zeile auf der Punktetafel.
+  ///
+  /// In de, this message translates to:
+  /// **'Du'**
+  String get boule_ich;
+
+  /// Vorlesetext der Punktetafel.
+  ///
+  /// In de, this message translates to:
+  /// **'Punkte: du {ich}, {name} {er}. Gespielt wird bis sieben.'**
+  String boule_stand(int ich, String name, int er);
+
+  /// Wurfart: flach werfen, die Kugel rollt fast den ganzen Weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Rollen'**
+  String get boule_rollen;
+
+  /// Wurfart: in hohem Bogen, die Kugel rollt nur noch ein Stück.
+  ///
+  /// In de, this message translates to:
+  /// **'Legen'**
+  String get boule_legen;
+
+  /// Wurfart: hart und gerade auf eine Kugel, die weg soll.
+  ///
+  /// In de, this message translates to:
+  /// **'Schießen'**
+  String get boule_schiessen;
+
+  /// Knopf: beim Zielen dichter an die Kugeln herangehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Näher hinsehen'**
+  String get boule_naeher;
+
+  /// Knopf auf dem Handy: gedrückt halten und loslassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Werfen'**
+  String get boule_werfen;
+
+  /// Erklärung der Wurfart Rollen.
+  ///
+  /// In de, this message translates to:
+  /// **'Rollt fast den ganzen Weg und zieht dabei nach links, zum Teich hin.'**
+  String get boule_tipp_rollen;
+
+  /// Erklärung der Wurfart Legen.
+  ///
+  /// In de, this message translates to:
+  /// **'Fliegt im Bogen bis zum Kreuz und rollt dann noch bis zum Ring.'**
+  String get boule_tipp_legen;
+
+  /// Erklärung der Wurfart Schießen.
+  ///
+  /// In de, this message translates to:
+  /// **'Trifft genau dort, wo der Ring ist. Gut, um eine Kugel wegzustoßen.'**
+  String get boule_tipp_schiessen;
+
+  /// Anleitung vor dem ersten Wurf am Rechner.
+  ///
+  /// In de, this message translates to:
+  /// **'Ziel mit der Maus oder den Pfeilen. Halte dann E oder die Maustaste gedrückt und lass los, wenn der Ring klein und grün ist.'**
+  String get boule_hilfe_pc;
+
+  /// Anleitung vor dem ersten Wurf auf dem Handy.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den Ring mit dem Finger ans Ziel. Halte dann „Werfen“ gedrückt und lass los, wenn der Ring klein und grün ist.'**
+  String get boule_hilfe_finger;
+
+  /// Steht unten, wenn man selbst die Zielkugel wirft.
+  ///
+  /// In de, this message translates to:
+  /// **'Du wirfst das Schweinchen, die kleine Zielkugel.'**
+  String get boule_sau_du;
+
+  /// Steht unten, wenn der andere die Zielkugel wirft.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} wirft das Schweinchen.'**
+  String boule_sau_er(String name);
+
+  /// Die Zielkugel lag außerhalb der erlaubten Strecke.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Schweinchen lag zu nah oder zu weit weg. Es kommt auf seinen Platz.'**
+  String get boule_sau_kurz;
+
+  /// Steht unten, wenn man selbst wirft.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist dran.'**
+  String get boule_du;
+
+  /// Steht unten, wenn der andere wirft.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist dran.'**
+  String boule_er(String name);
+
+  /// Kurzes Lob, wenn man genau im richtigen Augenblick losgelassen hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruhige Hand!'**
+  String get boule_ruhig;
+
+  /// Kurze Rückmeldung nach dem Wurf.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein wenig zu früh losgelassen'**
+  String get boule_frueh;
+
+  /// Kurze Rückmeldung nach dem Wurf.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein wenig zu spät losgelassen'**
+  String get boule_spaet;
+
+  /// Zwischenstand nach einem Wurf.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kugel liegt vorn.'**
+  String get boule_vorn_ich;
+
+  /// Zwischenstand nach einem Wurf.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} liegt vorn.'**
+  String boule_vorn_er(String name);
+
+  /// Ergebnis einer Runde.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Punkt für dich} other{{n} Punkte für dich}}'**
+  String boule_runde_ich(int n);
+
+  /// Ergebnis einer Runde.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Punkt für {name}} other{{n} Punkte für {name}}}'**
+  String boule_runde_er(int n, String name);
+
+  /// Abstand am Maßband.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} cm'**
+  String boule_cm(int n);
+
+  /// Ende der Boulepartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewonnen!'**
+  String get boule_gewonnen;
+
+  /// Ende der Boulepartie.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} gewinnt.'**
+  String boule_verloren(String name);
+
+  /// Knopf nach der Boulepartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Partie'**
+  String get boule_noch;
+
+  /// Überschrift an der Kugelkiste über den Kunststücken für eine Person.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein üben'**
+  String get boule_allein;
+
+  /// Eintrag an der Kugelkiste: zwölf Kunststücke zum Alleinüben.
+  ///
+  /// In de, this message translates to:
+  /// **'Emils Karten'**
+  String get boule_karten;
+
+  /// Wie viele Kunststücke geschafft sind.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle} geschafft'**
+  String boule_karten_stand(int n, int alle);
+
+  /// Über dem Kunststück: die wievielte Karte das ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte {n} von {alle}'**
+  String boule_karte_nr(int n, int alle);
+
+  /// Der wievielte Versuch bei diesem Kunststück gerade läuft.
+  ///
+  /// In de, this message translates to:
+  /// **'Versuch {n}'**
+  String boule_versuch(int n);
+
+  /// Kunststück mit zwei Würfen: der erste ist geworfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt der zweite Wurf.'**
+  String get boule_noch_wurf;
+
+  /// Das Kunststück ist gelungen.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft!'**
+  String get boule_geschafft;
+
+  /// Das Kunststück ist misslungen, die Kugeln liegen wieder wie am Anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht ganz. Alles liegt wieder am Platz.'**
+  String get boule_nicht_ganz;
+
+  /// Knopf: ein anderes Kunststück vornehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Karte'**
+  String get boule_andere_karte;
+
+  /// Knopf nach einem geschafften Kunststück.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Karte'**
+  String get boule_naechste_karte;
+
+  /// Knopf nach dem letzten Kunststück: Darin liegt ein Brief.
+  ///
+  /// In de, this message translates to:
+  /// **'Umschlag öffnen'**
+  String get boule_umschlag;
+
+  /// Knopf: zurück zur Auswahl, wer mitspielt und was man übt.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zur Kiste'**
+  String get boule_zur_kiste;
+
+  /// Hilfe nach einigen Versuchen: Auf dem Kies liegt ein Stern, und so wurde geworfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Emils Stern zeigt, wohin er gezielt hat. Wurf: {art}'**
+  String boule_tipp_emil(String art);
+
+  /// Überschrift über der Auswahl, mit welchen Kugeln man wirft.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kugeln'**
+  String get boule_kugeln;
+
+  /// Diese Kugeln sind noch nicht frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Gibt es für einen Sieg über {name}.'**
+  String boule_kugeln_zu(String name);
+
+  /// Diese Kugeln sind noch nicht frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Gibt es für alle zwölf Karten.'**
+  String get boule_kugeln_karten;
+
+  /// Nach dem ersten Sieg: Man darf jetzt mit den Kugeln des anderen werfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu in deiner Kiste: {name}'**
+  String boule_kugeln_neu(String name);
+
+  /// Knopf: vom Bouleplatz zurück in den Park.
+  ///
+  /// In de, this message translates to:
+  /// **'Platz verlassen'**
+  String get boule_platz_verlassen;
+
   /// No description provided for @treff_marke.
   ///
   /// In de, this message translates to:
@@ -43033,6 +42757,1398 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Grüß Gott!'**
   String get ankunft_zb_gruessgott;
+
+  /// Auftrag: auf einer Waage Verdächtigungen mit passenden Gegenbeweisen leicht machen
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm jedem Verdacht sein Gewicht.'**
+  String get handgriff_entlasten_auftrag;
+
+  /// Erste Hilfe: Gegenbeweise auf die Gewichte ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh von unten etwas auf den Verdacht, zu dem es passt.'**
+  String get handgriff_entlasten_hilfe;
+
+  /// Ein Gegenbeweis hat gepasst, das Gewicht fliegt davon
+  ///
+  /// In de, this message translates to:
+  /// **'Und schon wiegt der Verdacht nichts mehr.'**
+  String get handgriff_entlasten_leicht;
+
+  /// Gegenbeweis auf den falschen Verdacht gelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Das eine hat mit dem anderen nichts zu tun.'**
+  String get handgriff_entlasten_falsch;
+
+  /// Etwas Nettes auf die Waage gelegt, das nichts beweist
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist nett. Auf der Waage merkt man davon nichts.'**
+  String get handgriff_entlasten_nichts;
+
+  /// Letzter Schritt: den Namen des Entlasteten durchstreichen
+  ///
+  /// In de, this message translates to:
+  /// **'Fahr mit dem Stift über den Namen. Er gehört hier nicht her.'**
+  String get handgriff_entlasten_streichen;
+
+  /// No description provided for @spaet_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle fragen denselben Nachtportier aus. Wer zuerst weiß, was im Zimmer los war, klingelt.'**
+  String get spaet_unter;
+
+  /// No description provided for @spaet_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Herr Leise erzählt, was in einem Zimmer Seltsames geschah. Reihum stellt ihr ihm eine Frage, und alle hören die Antwort. Wer es zu wissen glaubt, klingelt: je früher, desto mehr Punkte.'**
+  String get spaet_text;
+
+  /// No description provided for @spaet_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'An die Rezeption'**
+  String get spaet_hin;
+
+  /// No description provided for @spaet_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Nachtportier erzählt eine Geschichte, an der etwas fehlt. Wer dran ist, stellt ihm eine von drei Fragen.'**
+  String get spaet_1;
+
+  /// No description provided for @spaet_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle hören die Antwort. Bringt deine Frage etwas ans Licht, bekommst du einen Punkt.'**
+  String get spaet_2;
+
+  /// No description provided for @spaet_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Du weißt, was los war? Klingel und such die richtige Erklärung aus. Je früher, desto mehr ist sie wert, aber danach fragst du nicht mehr mit.'**
+  String get spaet_3;
+
+  /// No description provided for @spaet_wie_viele.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viele Zimmer heute Nacht?'**
+  String get spaet_wie_viele;
+
+  /// No description provided for @spaet_nummer.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschichte {n} von {ganz}'**
+  String spaet_nummer(int n, int ganz);
+
+  /// No description provided for @spaet_du_fragst.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist dran. Was fragst du ihn?'**
+  String get spaet_du_fragst;
+
+  /// No description provided for @spaet_fragt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} überlegt sich eine Frage.'**
+  String spaet_fragt(String name);
+
+  /// No description provided for @spaet_klingeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich weiß es!'**
+  String get spaet_klingeln;
+
+  /// No description provided for @spaet_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Punkt} other{{n} Punkte}}'**
+  String spaet_punkte(int n);
+
+  /// No description provided for @spaet_letzte.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Fragen sind gestellt. Die richtige Erklärung bringt noch einen Punkt.'**
+  String get spaet_letzte;
+
+  /// No description provided for @spaet_abgegeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Erklärung liegt beim Portier. Verrate nichts!'**
+  String get spaet_abgegeben;
+
+  /// No description provided for @spaet_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Portier wartet noch auf eine Erklärung.'**
+  String get spaet_wartet;
+
+  /// No description provided for @spaet_bisher.
+  ///
+  /// In de, this message translates to:
+  /// **'Schon gefragt'**
+  String get spaet_bisher;
+
+  /// No description provided for @spaet_geschichte.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Geschichte'**
+  String get spaet_geschichte;
+
+  /// No description provided for @spaet_richtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Das stimmt'**
+  String get spaet_richtig;
+
+  /// No description provided for @spaet_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Darauf ist niemand gekommen.'**
+  String get spaet_niemand;
+
+  /// No description provided for @spaet_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Hat nichts gesagt'**
+  String get spaet_ohne;
+
+  /// No description provided for @spaet_naechstes.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Zimmer'**
+  String get spaet_naechstes;
+
+  /// No description provided for @spaet_ruht.
+  ///
+  /// In de, this message translates to:
+  /// **'Herr Leise erzählt erst weiter, wenn wenigstens zwei Leute am Pult stehen.'**
+  String get spaet_ruht;
+
+  /// No description provided for @spaet_ehre_wissen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wusste am öftesten, was los war'**
+  String get spaet_ehre_wissen;
+
+  /// No description provided for @spaet_ehre_fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Die besten Fragen'**
+  String get spaet_ehre_fragen;
+
+  /// No description provided for @spaet_geklingelt.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Hat schon geklingelt: {namen}} other{Haben schon geklingelt: {namen}}}'**
+  String spaet_geklingelt(int n, String namen);
+
+  /// No description provided for @bunt_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerecht geteilt'**
+  String get bunt_teilen;
+
+  /// No description provided for @bunt_teilen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein einziger Schnitt, und beide Stücke sollen gleich groß sein.'**
+  String get bunt_teilen_text;
+
+  /// No description provided for @bunt_teilen_zieh.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Messer quer über die Torte'**
+  String get bunt_teilen_zieh;
+
+  /// No description provided for @bunt_teilen_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Pfeile schieben und drehen, Eingabe schneidet'**
+  String get bunt_teilen_tasten;
+
+  /// No description provided for @bunt_teilen_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Kreuz schiebt und dreht, A schneidet'**
+  String get bunt_teilen_pad;
+
+  /// No description provided for @bunt_teilen_torte.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine schiefe Torte von oben'**
+  String get bunt_teilen_torte;
+
+  /// No description provided for @bunt_teilen_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den Krümel genau!'**
+  String get bunt_teilen_genau;
+
+  /// No description provided for @bunt_teilen_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast perfekt!'**
+  String get bunt_teilen_gut;
+
+  /// No description provided for @bunt_teilen_geht.
+  ///
+  /// In de, this message translates to:
+  /// **'Da meckert niemand'**
+  String get bunt_teilen_geht;
+
+  /// No description provided for @bunt_teilen_streit.
+  ///
+  /// In de, this message translates to:
+  /// **'Das gibt Streit'**
+  String get bunt_teilen_streit;
+
+  /// No description provided for @bunt_teilen_daneben.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ging an der Torte vorbei. Noch einmal!'**
+  String get bunt_teilen_daneben;
+
+  /// No description provided for @bunt_teilen_wert.
+  ///
+  /// In de, this message translates to:
+  /// **'{klein} zu {gross}'**
+  String bunt_teilen_wert(String klein, String gross);
+
+  /// No description provided for @bunt_teilen_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau in der Mitte?'**
+  String get bunt_teilen_loesung;
+
+  /// No description provided for @bunt_teilen_loesung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Punkte für den gerechtesten Schnitt, danach zwei und einer. Genau die Hälfte bringt einen dazu.'**
+  String get bunt_teilen_loesung_text;
+
+  /// No description provided for @bunt_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Was fehlt?'**
+  String get bunt_fehlt;
+
+  /// No description provided for @bunt_fehlt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Merk dir, was auf dem Tisch liegt. Dann geht der Vorhang zu, und danach ist etwas weg. Das geht dreimal so.'**
+  String get bunt_fehlt_text;
+
+  /// No description provided for @bunt_fehlt_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorhang auf'**
+  String get bunt_fehlt_los;
+
+  /// No description provided for @bunt_fehlt_merk.
+  ///
+  /// In de, this message translates to:
+  /// **'Merk dir alles!'**
+  String get bunt_fehlt_merk;
+
+  /// No description provided for @bunt_fehlt_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Die besten Augen im Haus'**
+  String get bunt_fehlt_loesung;
+
+  /// No description provided for @bunt_sache.
+  ///
+  /// In de, this message translates to:
+  /// **'{was, select, pokal{Pokal} krone{Krone} maske{Maske} akkordeon{Akkordeon} strohhut{Strohhut} melone{Melone} flamingo{Flamingo} koffer{Koffer} telefon{Telefon} uhr{Taschenuhr} brille{Brille} lupe{Lupe} giesskanne{Gießkanne} rose{Rose} apfel{Apfel} zitrone{Zitrone} osterei{Osterei} papierlaterne{Laterne} glocke{Glocke} schachfigur{Schachpferd} zinnsoldat{Zinnsoldat} teetasse{Teetasse} torte{Torte} schluessel{Schlüssel} brautstrauss{Blumenstrauß} schildkroete{Schildkröte} muschel{Muschel} gartenzwerg{Gartenzwerg} stiefel{Stiefel} socken{Socken} peruecke{Perücke} bart{Falscher Bart} mikrofon{Mikrofon} garnrolle{Garnrolle} filmkamera{Filmkamera} spieluhr{Spieluhr} schreibmaschine{Schreibmaschine} papierkranich{Papierkranich} moehre{Möhre} kokosnuss{Kokosnuss} honigglas{Honigglas} zahnrad{Zahnrad} schere{Schere} eimer{Eimer} other{Knopf}}'**
+  String bunt_sache(String was);
+
+  /// No description provided for @bunt_monokel.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Monokel'**
+  String get bunt_monokel;
+
+  /// No description provided for @bunt_monokel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Male einen Kreis in einem Zug. Je runder, desto besser sitzt das Glas.'**
+  String get bunt_monokel_text;
+
+  /// No description provided for @bunt_monokel_mal.
+  ///
+  /// In de, this message translates to:
+  /// **'Male einen Kreis auf den Spiegel'**
+  String get bunt_monokel_mal;
+
+  /// No description provided for @bunt_monokel_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Eingabe setzt an, Pfeile halten den Kreis rund'**
+  String get bunt_monokel_tasten;
+
+  /// No description provided for @bunt_monokel_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'A setzt an, das Kreuz hält den Kreis rund'**
+  String get bunt_monokel_pad;
+
+  /// No description provided for @bunt_monokel_halte.
+  ///
+  /// In de, this message translates to:
+  /// **'Rechts macht weiter, links macht enger'**
+  String get bunt_monokel_halte;
+
+  /// No description provided for @bunt_monokel_offen.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Kreis ist noch offen. Noch einmal!'**
+  String get bunt_monokel_offen;
+
+  /// No description provided for @bunt_monokel_klein.
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt auf kein Auge. Größer, bitte!'**
+  String get bunt_monokel_klein;
+
+  /// No description provided for @bunt_monokel_spiegel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Schminkspiegel mit Philomena Samt'**
+  String get bunt_monokel_spiegel;
+
+  /// No description provided for @bunt_monokel_wert.
+  ///
+  /// In de, this message translates to:
+  /// **'{prozent} % rund'**
+  String bunt_monokel_wert(String prozent);
+
+  /// No description provided for @bunt_monokel_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie gedrechselt!'**
+  String get bunt_monokel_genau;
+
+  /// No description provided for @bunt_monokel_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Das sitzt!'**
+  String get bunt_monokel_gut;
+
+  /// No description provided for @bunt_monokel_geht.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast rund'**
+  String get bunt_monokel_geht;
+
+  /// No description provided for @bunt_monokel_ei.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein schönes Ei'**
+  String get bunt_monokel_ei;
+
+  /// No description provided for @bunt_monokel_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer sieht damit am besten aus?'**
+  String get bunt_monokel_loesung;
+
+  /// No description provided for @bunt_monokel_loesung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Person trägt, was sie gemalt hat. Drei Punkte für das rundeste Glas, danach zwei und einer.'**
+  String get bunt_monokel_loesung_text;
+
+  /// No description provided for @bunt_applaus.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Applaus'**
+  String get bunt_applaus;
+
+  /// No description provided for @bunt_applaus_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Philomena klatscht vor. Klatsch es genauso nach, dreimal.'**
+  String get bunt_applaus_text;
+
+  /// No description provided for @bunt_applaus_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorklatschen'**
+  String get bunt_applaus_los;
+
+  /// No description provided for @bunt_applaus_hoer.
+  ///
+  /// In de, this message translates to:
+  /// **'Hör genau zu'**
+  String get bunt_applaus_hoer;
+
+  /// No description provided for @bunt_applaus_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt du! Tippe im Takt'**
+  String get bunt_applaus_du;
+
+  /// No description provided for @bunt_applaus_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt du! Eingabe klatscht'**
+  String get bunt_applaus_tasten;
+
+  /// No description provided for @bunt_applaus_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt du! A klatscht'**
+  String get bunt_applaus_pad;
+
+  /// No description provided for @bunt_applaus_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter so'**
+  String get bunt_applaus_weiter;
+
+  /// No description provided for @bunt_applaus_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau!'**
+  String get bunt_applaus_genau;
+
+  /// No description provided for @bunt_applaus_frueh.
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas früh'**
+  String get bunt_applaus_frueh;
+
+  /// No description provided for @bunt_applaus_spaet.
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas spät'**
+  String get bunt_applaus_spaet;
+
+  /// No description provided for @bunt_applaus_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Da fehlte noch etwas'**
+  String get bunt_applaus_fehlt;
+
+  /// No description provided for @bunt_applaus_flaeche.
+  ///
+  /// In de, this message translates to:
+  /// **'Klatschen'**
+  String get bunt_applaus_flaeche;
+
+  /// No description provided for @bunt_applaus_wert.
+  ///
+  /// In de, this message translates to:
+  /// **'{sekunden} s daneben'**
+  String bunt_applaus_wert(String sekunden);
+
+  /// No description provided for @bunt_applaus_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hat den Takt?'**
+  String get bunt_applaus_loesung;
+
+  /// No description provided for @probe_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Generalprobe'**
+  String get probe_titel;
+
+  /// No description provided for @probe_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Sechs kurze Nummern, und kein Mensch im Saal. Nur die Mäuse schauen zu, und die klatschen nie aus Höflichkeit.'**
+  String get probe_unter;
+
+  /// No description provided for @probe_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur wir beide, sechs Nummern und ein leerer Saal. Fast leer. Im Parkett raschelt es.'**
+  String get probe_gruss;
+
+  /// No description provided for @probe_wieder.
+  ///
+  /// In de, this message translates to:
+  /// **'Da bist du ja! Die Mäuse sitzen schon, ich habe Krümel gestreut.'**
+  String get probe_wieder;
+
+  /// No description provided for @probe_schon.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Programm von heute hatten wir schon. Mir fällt aber immer noch etwas ein.'**
+  String get probe_schon;
+
+  /// No description provided for @probe_ende_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau dafür ist eine Generalprobe da. Morgen weiß das niemand mehr.'**
+  String get probe_ende_0;
+
+  /// No description provided for @probe_ende_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein paar sind wach geblieben. Das schafft nicht jeder Tenor.'**
+  String get probe_ende_1;
+
+  /// No description provided for @probe_ende_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Das war ordentlich. Die dritte Reihe hat sogar aufgehört zu kauen.'**
+  String get probe_ende_2;
+
+  /// No description provided for @probe_ende_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Hörst du das? So klingt es, wenn sich sehr viele kleine Pfoten Mühe geben.'**
+  String get probe_ende_3;
+
+  /// No description provided for @probe_ende_4.
+  ///
+  /// In de, this message translates to:
+  /// **'Sie stehen auf den Sitzen! Verbeug dich tief, sonst sehen sie dein Gesicht nicht.'**
+  String get probe_ende_4;
+
+  /// No description provided for @probe_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Programm von heute'**
+  String get probe_heute;
+
+  /// No description provided for @probe_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Probe beginnen'**
+  String get probe_los;
+
+  /// No description provided for @probe_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Freie Probe'**
+  String get probe_frei;
+
+  /// No description provided for @probe_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorhang auf'**
+  String get probe_auf;
+
+  /// No description provided for @probe_einzeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Nummer üben'**
+  String get probe_einzeln;
+
+  /// No description provided for @probe_einzeln_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zählt nicht mit, aber der beste Beifall bleibt stehen.'**
+  String get probe_einzeln_text;
+
+  /// No description provided for @probe_nie.
+  ///
+  /// In de, this message translates to:
+  /// **'noch nie'**
+  String get probe_nie;
+
+  /// No description provided for @probe_von_zehn.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 10'**
+  String probe_von_zehn(int n);
+
+  /// No description provided for @probe_stamm.
+  ///
+  /// In de, this message translates to:
+  /// **'Stammgäste'**
+  String get probe_stamm;
+
+  /// No description provided for @probe_stamm_bis.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Nur noch eine Maus muss klatschen, dann kommt jemand Neues.} other{Noch {n} Mäuse müssen klatschen, dann kommt jemand Neues.}}'**
+  String probe_stamm_bis(int n);
+
+  /// No description provided for @probe_stamm_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle sind da. Die erste Reihe war noch nie so gut besetzt.'**
+  String get probe_stamm_alle;
+
+  /// No description provided for @probe_stamm_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hier wohl sitzt?'**
+  String get probe_stamm_wer;
+
+  /// No description provided for @probe_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Nummer {n} von {m}'**
+  String probe_nr(int n, int m);
+
+  /// No description provided for @probe_uebung.
+  ///
+  /// In de, this message translates to:
+  /// **'Übung'**
+  String get probe_uebung;
+
+  /// No description provided for @probe_klatschen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Niemand klatscht. Jemand hustet.} =1{Eine einzige Maus klatscht. Aber wie!} other{{n} von 10 Mäusen klatschen.}}'**
+  String probe_klatschen(int n);
+
+  /// No description provided for @probe_klatschen_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zehn Mäuse klatschen!'**
+  String get probe_klatschen_alle;
+
+  /// No description provided for @probe_schluss.
+  ///
+  /// In de, this message translates to:
+  /// **'Schlussapplaus'**
+  String get probe_schluss;
+
+  /// No description provided for @probe_ergebnis.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m} Mäusen'**
+  String probe_ergebnis(int n, int m);
+
+  /// No description provided for @probe_zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Programm'**
+  String get probe_zettel;
+
+  /// No description provided for @probe_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu in der ersten Reihe'**
+  String get probe_neu;
+
+  /// No description provided for @probe_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitersagen'**
+  String get probe_teilen;
+
+  /// No description provided for @probe_teilen_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Generalprobe am {tag}: {muster}\n{n} von {m} Mäusen haben geklatscht. Und bei dir?'**
+  String probe_teilen_heute(String tag, String muster, int n, int m);
+
+  /// No description provided for @probe_teilen_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Bei meiner Generalprobe haben {n} von {m} Mäusen geklatscht. Und bei dir?'**
+  String probe_teilen_frei(int n, int m);
+
+  /// No description provided for @probe_schein.
+  ///
+  /// In de, this message translates to:
+  /// **'Sechs kurze Nummern, und sechzig Mäuse schauen zu.'**
+  String get probe_schein;
+
+  /// No description provided for @probe_kasse.
+  ///
+  /// In de, this message translates to:
+  /// **'Sechs kurze Nummern für dich allein. Im Saal sitzen nur Mäuse.'**
+  String get probe_kasse;
+
+  /// No description provided for @probe_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein proben'**
+  String get probe_hin;
+
+  /// No description provided for @probe_heute_war.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute haben {n} von {m} Mäusen geklatscht.'**
+  String probe_heute_war(int n, int m);
+
+  /// No description provided for @probe_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get probe_nochmal;
+
+  /// No description provided for @probe_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter mit Nummer {n}'**
+  String probe_weiter(int n);
+
+  /// No description provided for @probe_tag_vom.
+  ///
+  /// In de, this message translates to:
+  /// **'Programm vom {tag}'**
+  String probe_tag_vom(String tag);
+
+  /// No description provided for @probe_getippt.
+  ///
+  /// In de, this message translates to:
+  /// **'Getippt hast du {n}.'**
+  String probe_getippt(int n);
+
+  /// Auftrag: einen gefundenen Fleck mit dem richtigen Zeug und auf die richtige Art nachmachen
+  ///
+  /// In de, this message translates to:
+  /// **'Mach denselben Fleck noch einmal.'**
+  String get handgriff_fleckenprobe_auftrag;
+
+  /// Schildchen auf dem eigenen Stück Stoff
+  ///
+  /// In de, this message translates to:
+  /// **'DEINE PROBE'**
+  String get handgriff_fleckenprobe_probe;
+
+  /// Erste Hilfe: eines der Dinge antippen, mit denen man Flecken macht
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm dir etwas aus dem Regal.'**
+  String get handgriff_fleckenprobe_hilfe;
+
+  /// Die drei Arten, einen Fleck zu machen
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen tropft. Wischen reibt ein. Festhalten drückt auf.'**
+  String get handgriff_fleckenprobe_wie;
+
+  /// Auf dem eigenen Stoff ist noch zu wenig, um etwas zu erkennen
+  ///
+  /// In de, this message translates to:
+  /// **'Noch zu wenig. Da geht mehr.'**
+  String get handgriff_fleckenprobe_mehr;
+
+  /// Verglichen: richtig getropft oder gerieben, aber mit dem falschen Mittel
+  ///
+  /// In de, this message translates to:
+  /// **'Die Art stimmt. Das Zeug ist falsch.'**
+  String get handgriff_fleckenprobe_stoff;
+
+  /// Verglichen: richtiges Mittel, aber auf die falsche Art
+  ///
+  /// In de, this message translates to:
+  /// **'Das Zeug stimmt. Aber so kam es nicht dahin.'**
+  String get handgriff_fleckenprobe_art;
+
+  /// Verglichen: Mittel und Art sind falsch
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Falsches Zeug, falsche Art.'**
+  String get handgriff_fleckenprobe_beides;
+
+  /// Verglichen: Dieser Teil stimmt, der Fleck hat aber noch einen zweiten
+  ///
+  /// In de, this message translates to:
+  /// **'So weit richtig. Aber da ist noch etwas.'**
+  String get handgriff_fleckenprobe_noch;
+
+  /// Verglichen: Der eigene Fleck ist wie der gefundene
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so sieht er aus.'**
+  String get handgriff_fleckenprobe_passt;
+
+  /// So kam es auf den Stoff, steht hinter dem Namen des Mittels
+  ///
+  /// In de, this message translates to:
+  /// **'getropft'**
+  String get handgriff_fleckenprobe_getropft;
+
+  /// So kam es auf den Stoff, steht hinter dem Namen des Mittels
+  ///
+  /// In de, this message translates to:
+  /// **'eingerieben'**
+  String get handgriff_fleckenprobe_gerieben;
+
+  /// So kam es auf den Stoff, steht hinter dem Namen des Mittels
+  ///
+  /// In de, this message translates to:
+  /// **'aufgedrückt'**
+  String get handgriff_fleckenprobe_gedrueckt;
+
+  /// Auftrag: eine Tonspur unter die Erinnerung schieben, gleiche Geräusche heben sich auf
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Spuren übereinander, bis sie sich auslöschen.'**
+  String get handgriff_gegenton_auftrag;
+
+  /// Beschriftung der oberen Tonspur
+  ///
+  /// In de, this message translates to:
+  /// **'WAS DU GEHÖRT HAST'**
+  String get handgriff_gegenton_oben;
+
+  /// Beschriftung der unteren Tonspur, die man verschiebt, und Überschrift der Liste am Ende
+  ///
+  /// In de, this message translates to:
+  /// **'WAS AUS DER BOX KAM'**
+  String get handgriff_gegenton_unten;
+
+  /// Beschriftung der dritten Linie: Erinnerung minus Tonspur
+  ///
+  /// In de, this message translates to:
+  /// **'WAS ÜBRIG BLEIBT'**
+  String get handgriff_gegenton_uebrig;
+
+  /// Überschrift der Liste am Ende: Geräusche, die nicht vom Band kamen
+  ///
+  /// In de, this message translates to:
+  /// **'WIRKLICH PASSIERT'**
+  String get handgriff_gegenton_echt;
+
+  /// Erste Hilfe beim Übereinanderschieben
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die blaue Spur, bis sie zur goldenen passt.'**
+  String get handgriff_gegenton_hilfe;
+
+  /// Die Spur liegt richtig, nun fehlt noch der Lautstärkeregler
+  ///
+  /// In de, this message translates to:
+  /// **'Der Ort stimmt. Jetzt noch die Lautstärke.'**
+  String get handgriff_gegenton_laut;
+
+  /// Beide Spuren heben sich auf, nun die übrigen Geräusche antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Alles andere ist weg. Tipp an, was übrig bleibt.'**
+  String get handgriff_gegenton_sitzt;
+
+  /// Auf die dritte Linie getippt, bevor die Spuren übereinanderliegen
+  ///
+  /// In de, this message translates to:
+  /// **'Da geht noch zu viel durcheinander.'**
+  String get handgriff_gegenton_erst;
+
+  /// Etwas angetippt, das sich ausgelöscht hat
+  ///
+  /// In de, this message translates to:
+  /// **'Das war nicht echt. Es ist schon weg.'**
+  String get handgriff_gegenton_band;
+
+  /// Auftrag: zusammengerollte Baupläne ansehen und in die beschriftete Röhre stecken
+  ///
+  /// In de, this message translates to:
+  /// **'Steck jeden Plan in seine Röhre.'**
+  String get handgriff_planrolle_auftrag;
+
+  /// Erste Hilfe: eine der zusammengerollten Zeichnungen antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp eine Rolle an.'**
+  String get handgriff_planrolle_hilfe;
+
+  /// Zweite Hilfe: das Blatt auf dem Tisch aufziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Rolle nach rechts auf.'**
+  String get handgriff_planrolle_zieh;
+
+  /// Dritte Hilfe: Gegenstände auf die Ecken des Blatts legen
+  ///
+  /// In de, this message translates to:
+  /// **'Beschwer die Ecken, sonst rollt es sich wieder zu.'**
+  String get handgriff_planrolle_beschwere;
+
+  /// Vierte Hilfe: die passende Röhre antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt in die richtige Röhre damit.'**
+  String get handgriff_planrolle_rohr;
+
+  /// Ein einzelnes Gewicht ist abgerutscht, das Blatt rollt sich zu
+  ///
+  /// In de, this message translates to:
+  /// **'Eins allein hält das nicht.'**
+  String get handgriff_planrolle_rutscht;
+
+  /// Diese Röhre ist nicht frei
+  ///
+  /// In de, this message translates to:
+  /// **'Da steckt schon etwas drin.'**
+  String get handgriff_planrolle_voll;
+
+  /// Eine Röhre angetippt, obwohl kein Plan auf dem Tisch liegt
+  ///
+  /// In de, this message translates to:
+  /// **'Leg zuerst einen Plan auf den Tisch.'**
+  String get handgriff_planrolle_erst;
+
+  /// Alle Pläne stecken, einer davon in der falschen Röhre
+  ///
+  /// In de, this message translates to:
+  /// **'Einer steckt noch falsch.'**
+  String get handgriff_planrolle_falsch1;
+
+  /// Alle Pläne stecken, zwei davon in der falschen Röhre
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei stecken noch falsch.'**
+  String get handgriff_planrolle_falsch2;
+
+  /// Alle Pläne stecken, mehr als zwei davon in der falschen Röhre
+  ///
+  /// In de, this message translates to:
+  /// **'Da stecken noch einige falsch.'**
+  String get handgriff_planrolle_falschmehr;
+
+  /// Auftrag: ein Klappbuch mit drei Streifen, Gesicht, Kostüm, Beine
+  ///
+  /// In de, this message translates to:
+  /// **'Blättere, bis alles an der Figur stimmt.'**
+  String get handgriff_klappbuch_auftrag;
+
+  /// Überschrift auf dem oberen Streifen des Klappbuchs, neben dem Gesicht
+  ///
+  /// In de, this message translates to:
+  /// **'WER'**
+  String get handgriff_klappbuch_wer;
+
+  /// Überschrift auf dem mittleren Streifen, neben dem Kostüm
+  ///
+  /// In de, this message translates to:
+  /// **'ALS WAS'**
+  String get handgriff_klappbuch_als;
+
+  /// Überschrift auf dem unteren Streifen, neben den Beinen
+  ///
+  /// In de, this message translates to:
+  /// **'TUT WAS'**
+  String get handgriff_klappbuch_tut;
+
+  /// Erste Hilfe im Klappbuch
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh jeden Streifen für sich zur Seite.'**
+  String get handgriff_klappbuch_hilfe;
+
+  /// Zweite Hilfe im Klappbuch, nach den ersten umgeblätterten Streifen: die Wäscheklammer antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Passt die ganze Figur? Dann kommt die Klammer dran.'**
+  String get handgriff_klappbuch_klammer;
+
+  /// Falsche Mischung, aber zwei von drei Streifen passen zusammen
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Teile gehören zusammen. Das dritte noch nicht.'**
+  String get handgriff_klappbuch_zwei;
+
+  /// Falsche Mischung, kein Streifen passt zum anderen
+  ///
+  /// In de, this message translates to:
+  /// **'Hier passt noch gar nichts zusammen. Lustig ist es trotzdem.'**
+  String get handgriff_klappbuch_keins;
+
+  /// No description provided for @ankunft_ziehen_maus.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh mit gedrückter Maustaste in Richtung {pfeil}, oder halte {pfeil} gedrückt.'**
+  String ankunft_ziehen_maus(Object pfeil);
+
+  /// No description provided for @ankunft_ziehen_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh mit dem Finger in Richtung {pfeil}.'**
+  String ankunft_ziehen_finger(Object pfeil);
+
+  /// No description provided for @ankunft_treffen_taste.
+  ///
+  /// In de, this message translates to:
+  /// **'Drück E oder klick, wenn das Licht in der Mitte ist.'**
+  String get ankunft_treffen_taste;
+
+  /// No description provided for @ankunft_treffen_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf das Bild, wenn das Licht in der Mitte ist.'**
+  String get ankunft_treffen_finger;
+
+  /// No description provided for @ankunft_ra2_runter.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinuntergehen'**
+  String get ankunft_ra2_runter;
+
+  /// No description provided for @ankunft_ra2_umsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Umsehen'**
+  String get ankunft_ra2_umsehen;
+
+  /// No description provided for @ankunft_ra2_tuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Tür öffnen'**
+  String get ankunft_ra2_tuer;
+
+  /// No description provided for @ankunft_ra2_naeher.
+  ///
+  /// In de, this message translates to:
+  /// **'Näher treten'**
+  String get ankunft_ra2_naeher;
+
+  /// No description provided for @ankunft_ra2_nichts.
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts sagen'**
+  String get ankunft_ra2_nichts;
+
+  /// No description provided for @ankunft_ra3_folgen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dem Lied folgen'**
+  String get ankunft_ra3_folgen;
+
+  /// No description provided for @ankunft_ra3_atem.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht atmen'**
+  String get ankunft_ra3_atem;
+
+  /// No description provided for @ankunft_ra3_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter lauschen'**
+  String get ankunft_ra3_lauschen;
+
+  /// No description provided for @ankunft_ra4_schleichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schleichen'**
+  String get ankunft_ra4_schleichen;
+
+  /// No description provided for @ankunft_ra4_tuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Tür aufschieben'**
+  String get ankunft_ra4_tuer;
+
+  /// No description provided for @ankunft_ra4_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Platz machen'**
+  String get ankunft_ra4_platz;
+
+  /// No description provided for @ankunft_ra4_schnuppern.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnuppern'**
+  String get ankunft_ra4_schnuppern;
+
+  /// No description provided for @ankunft_ra5_leuchter.
+  ///
+  /// In de, this message translates to:
+  /// **'Kerzen anzünden'**
+  String get ankunft_ra5_leuchter;
+
+  /// No description provided for @ankunft_ra5_flasche.
+  ///
+  /// In de, this message translates to:
+  /// **'Flasche hinstellen'**
+  String get ankunft_ra5_flasche;
+
+  /// No description provided for @ankunft_ra5_hut.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut gerade rücken'**
+  String get ankunft_ra5_hut;
+
+  /// No description provided for @ankunft_ra6_haende.
+  ///
+  /// In de, this message translates to:
+  /// **'Hände woandershin'**
+  String get ankunft_ra6_haende;
+
+  /// No description provided for @ankunft_ra6_tee.
+  ///
+  /// In de, this message translates to:
+  /// **'Tee eingießen'**
+  String get ankunft_ra6_tee;
+
+  /// No description provided for @ankunft_ra6_fenster.
+  ///
+  /// In de, this message translates to:
+  /// **'Fenster öffnen'**
+  String get ankunft_ra6_fenster;
+
+  /// No description provided for @ankunft_ra6_nicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicken'**
+  String get ankunft_ra6_nicken;
+
+  /// No description provided for @ankunft_ra7_spuelen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tasse spülen'**
+  String get ankunft_ra7_spuelen;
+
+  /// No description provided for @ankunft_ra7_loeffel.
+  ///
+  /// In de, this message translates to:
+  /// **'Löffel ablegen'**
+  String get ankunft_ra7_loeffel;
+
+  /// No description provided for @ankunft_ra7_notieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufschreiben'**
+  String get ankunft_ra7_notieren;
+
+  /// No description provided for @ankunft_ra7_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Nein.'**
+  String get ankunft_ra7_nein;
+
+  /// No description provided for @ankunft_ra7_katze.
+  ///
+  /// In de, this message translates to:
+  /// **'Katze kraulen'**
+  String get ankunft_ra7_katze;
+
+  /// No description provided for @ankunft_ra8_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Lauschen'**
+  String get ankunft_ra8_lauschen;
+
+  /// No description provided for @ankunft_ra8_decke.
+  ///
+  /// In de, this message translates to:
+  /// **'Decke hochziehen'**
+  String get ankunft_ra8_decke;
+
+  /// No description provided for @ankunft_ra8_rudern.
+  ///
+  /// In de, this message translates to:
+  /// **'Rudern'**
+  String get ankunft_ra8_rudern;
+
+  /// No description provided for @ankunft_ra8_rand.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Rand ansehen'**
+  String get ankunft_ra8_rand;
+
+  /// No description provided for @ankunft_ra9_zuhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuhören'**
+  String get ankunft_ra9_zuhoeren;
+
+  /// No description provided for @ankunft_ra9_seil.
+  ///
+  /// In de, this message translates to:
+  /// **'Kahn heranziehen'**
+  String get ankunft_ra9_seil;
+
+  /// No description provided for @ankunft_ra9_nachsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachsehen'**
+  String get ankunft_ra9_nachsehen;
+
+  /// No description provided for @ankunft_ra9_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Hingehen'**
+  String get ankunft_ra9_hin;
+
+  /// No description provided for @ankunft_n2_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf ein Geräusch warten'**
+  String get ankunft_n2_lauschen;
+
+  /// No description provided for @ankunft_n2_schnarchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterschnarchen'**
+  String get ankunft_n2_schnarchen;
+
+  /// No description provided for @ankunft_n2_rubbeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Stirn abreiben'**
+  String get ankunft_n2_rubbeln;
+
+  /// No description provided for @ankunft_n2_sanduhr.
+  ///
+  /// In de, this message translates to:
+  /// **'Sanduhr umdrehen'**
+  String get ankunft_n2_sanduhr;
+
+  /// No description provided for @ankunft_n3_kissen.
+  ///
+  /// In de, this message translates to:
+  /// **'Kissen aufschütteln'**
+  String get ankunft_n3_kissen;
+
+  /// No description provided for @ankunft_n3_zaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachzählen'**
+  String get ankunft_n3_zaehlen;
+
+  /// No description provided for @ankunft_n3_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Bordküche gehen'**
+  String get ankunft_n3_hin;
+
+  /// No description provided for @ankunft_n3_dampf.
+  ///
+  /// In de, this message translates to:
+  /// **'In den Dampf schauen'**
+  String get ankunft_n3_dampf;
+
+  /// No description provided for @ankunft_n4_wischen.
+  ///
+  /// In de, this message translates to:
+  /// **'Teller wischen'**
+  String get ankunft_n4_wischen;
+
+  /// No description provided for @ankunft_n4_ticken.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf das Ticken hören'**
+  String get ankunft_n4_ticken;
+
+  /// No description provided for @ankunft_n4_lupe.
+  ///
+  /// In de, this message translates to:
+  /// **'Lupe darüberschieben'**
+  String get ankunft_n4_lupe;
+
+  /// No description provided for @ankunft_n5_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'In den Gang horchen'**
+  String get ankunft_n5_lauschen;
+
+  /// No description provided for @ankunft_n5_klopfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anklopfen'**
+  String get ankunft_n5_klopfen;
+
+  /// No description provided for @ankunft_n5_gesundheit.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesundheit sagen'**
+  String get ankunft_n5_gesundheit;
+
+  /// No description provided for @ankunft_n5_kratzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tropfen abkratzen'**
+  String get ankunft_n5_kratzen;
+
+  /// No description provided for @ankunft_n6_herein.
+  ///
+  /// In de, this message translates to:
+  /// **'Hereinwinken'**
+  String get ankunft_n6_herein;
+
+  /// No description provided for @ankunft_n6_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf die Uhr zeigen'**
+  String get ankunft_n6_zeigen;
+
+  /// No description provided for @ankunft_n6_nicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicken'**
+  String get ankunft_n6_nicken;
+
+  /// No description provided for @ankunft_n6_gaehnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitgähnen'**
+  String get ankunft_n6_gaehnen;
+
+  /// No description provided for @ankunft_n7_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal von vorn'**
+  String get ankunft_n7_nochmal;
+
+  /// No description provided for @ankunft_n7_sagen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dem Spiegelbild sagen'**
+  String get ankunft_n7_sagen;
+
+  /// No description provided for @ankunft_n7_taschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Taschen ausleeren'**
+  String get ankunft_n7_taschen;
+
+  /// No description provided for @ankunft_n7_schauen.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Nächste, bitte'**
+  String get ankunft_n7_schauen;
+
+  /// No description provided for @ankunft_n8_pfeifen.
+  ///
+  /// In de, this message translates to:
+  /// **'Pfeifen lassen'**
+  String get ankunft_n8_pfeifen;
+
+  /// No description provided for @ankunft_n8_schleichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorbeischleichen'**
+  String get ankunft_n8_schleichen;
+
+  /// No description provided for @ankunft_n8_zuklappen.
+  ///
+  /// In de, this message translates to:
+  /// **'Koffer zuklappen'**
+  String get ankunft_n8_zuklappen;
+
+  /// No description provided for @ankunft_n8_niesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht niesen'**
+  String get ankunft_n8_niesen;
+
+  /// No description provided for @ankunft_n9_balkon.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Balkon hinaufsehen'**
+  String get ankunft_n9_balkon;
+
+  /// No description provided for @ankunft_n9_fuehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachfühlen'**
+  String get ankunft_n9_fuehlen;
+
+  /// No description provided for @ankunft_n9_zaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schritte zählen'**
+  String get ankunft_n9_zaehlen;
+
+  /// No description provided for @ankunft_n9_niesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Niesen'**
+  String get ankunft_n9_niesen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

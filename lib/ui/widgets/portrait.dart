@@ -175,6 +175,12 @@ class PortraitPainter extends CustomPainter {
     return _cache[Object.hash(l.coat, l.skin, l.hair, l.hatColor, l.hat, l.build, l.dress, l.weiblich, l.kleidung, l.merkmal)] ??= aussehenAus(l);
   }
 
+  /// Wo das vordere Auge sitzt, in Hundertsteln der Bildbreite: für alles, was man jemandem aufsetzt.
+  static Offset augeVon(LookDef look) {
+    final m = _Masse.fuer(PortraitPainter(look: look)._a);
+    return Offset(m.mitte - m.dreh * m.abstand, m.augenY);
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     final (a, m) = _bereit(size);

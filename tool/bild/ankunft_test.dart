@@ -89,11 +89,15 @@ void main() {
             while (find.byKey(const ValueKey('ankunft-tat')).evaluate().isEmpty) {
               await warte(0.2);
             }
+            final laeuft = tat.griff == Griff.halten || tat.griff == Griff.ziehen;
             for (var n = 0; n < tat.mal + 4 && stand.fertigHer(i) < 0; n++) {
+              for (var k = 0; k < 90 && tat.griff == Griff.treffen && stand.pendel.abs() > 0.15; k++) {
+                await warte(0.034);
+              }
               await t.tap(find.byKey(const ValueKey('ankunft-tat')));
-              await warte(tat.griff == Griff.halten ? tat.dauer * 0.5 : 0.5);
+              await warte(laeuft ? tat.dauer * 0.5 : 0.5);
               if (n == (tat.mal - 1) ~/ 2) await knips(i, 'b');
-              if (tat.griff == Griff.halten) await warte(tat.dauer * 0.5 + 1.5);
+              if (laeuft) await warte(tat.dauer * 0.5 + 1.5);
               await warte(tat.griff == Griff.wischen ? 0.4 : tat.pause);
               if (n == 0 && tat.mal > 1) await knips(i, 'd');
             }

@@ -154,7 +154,8 @@ Finale: `live` (Live auf der Tannenhöhe), `ohne_schnitt` (Ohne Schnitt).
 
 Nachteinsätze (`stuecke/schleichen.dart`, alle in d, mit zweiter Spur für die
 Verfolgung): `schleichen` (Auf Socken), nur für PC und Web `schleichen_haus` (Die
-dritte Stufe knarrt), `schleichen_sand` (Barfuß im Sand), `schleichen_neon` (Hinterausgang).
+dritte Stufe knarrt), `schleichen_sand` (Barfuß im Sand), `schleichen_neon` (Hinterausgang),
+`schleichen_schoko` (Ein halbes Rezept; weit hinten summt der Nachtwächter sein Lied aus `zart_runde`).
 
 Museum am Markt, nur PC und Web (`stuecke/museum.dart`): `museum` (Guten Abend,
 Stopfpilz, F-Dur), `verhoer_museum` (Mit Zitrone. Allein., g-Moll, mit zweiter Spur).
@@ -465,9 +466,12 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_geschichte_auftakt`, `…_s1` bis `…_s5` | Fünf Laternen | Der gespielte Anfang der Geschichte: erst das Klavier allein, mit jeder Laterne eine Schicht mehr; am Titelbild folgt `stich_titelbild` |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
 
-Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfzehn Klänge für
-den bunten Abend (`bunt_tusch1` bis `bunt_eile2`): Tusch, Trommelwirbel, Schlag auf Trommel und Becken, Beifall, Jubel und Zwischenrufe.
+Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfundzwanzig Klänge für
+den bunten Abend (`bunt_tusch1` bis `bunt_vorhang_auf`): Tusch, Trommelwirbel, Schlag auf Trommel und Becken, Beifall, Jubel und Zwischenrufe,
+ein Klatschen in Handschuhen und eines ohne, ein Schnitt durch die Torte und ein kleiner Vorhang.
 Auch das Publikum ist gerechnet, niemand wurde dafür aufgenommen.
+Für die Generalprobe klatschen Mäuse: `probe_pfoten1` bis `probe_pfoten10` sind genau so viele Pfotenpaare, dazu das halbe und das ganze Parkett
+(`probe_pfoten_saal`), alle auf den Sitzen (`probe_jubel`) und eine, der ihr Husten peinlich ist (`probe_husten`).
 
 Philomena Samt, die durch den bunten Abend führt, spricht mit `fantine` (VCTK), anderthalb Halbtöne tiefer. Ihr Band liegt in
 `assets/klang/stimme/bunterabend/`, gesprochen mit `werkstatt/stimme.py bunterabend`.
@@ -507,6 +511,15 @@ D-Dur), `verhoer_philippa` („Vierzigmal kauen“, g-Moll), `verhoer_kaspar` (�
 `zart_stunde` („Für eine Stunde“, D-Dur).
 `szenen_fabrik.dart`: einunddreißig Geräusche dazu von `szene_ventilknall` bis `szene_sprachrohr`, alle gerechnet, auch das Lachen der Kinder
 (`szene_kinderlachen`) und Valentins gesummter Walzer (`szene_spachtelwalzer`, eigene Weise).
+`zart_klonk` („Klonk“, D-Dur, 104 Schläge, 111 Sekunden): eigene Komposition für das letzte Kapitel. Sie beginnt mit einem einzelnen Schlag an ein Heizungsrohr
+und hört mit einem auf.
+`szenen_kessel.dart`: einundzwanzig Geräusche für dieses Kapitel von `szene_kohlenklappe` bis `szene_neunatmen`, alle gerechnet, auch Kaspars Lachen
+(`szene_rohrlacht`) und der Gesang der drei Könige im Flur (`szene_sternsinger`, eigene Weise).
+`szenen_ankommen.dart`: sechzehn Geräusche für die gespielten Anfänge der Kapitel 13 bis 24 und von „Zartbitter 1908“, von
+`szene_baumnadelt` bis `szene_schneehaufen`, alle gerechnet und im Takt der Bilder.
+`szenen_zahnweh.dart` und `atmo_russfenster`: die Verhandlung „Mandelbruck gegen Kaspar Lohmann“, fünfzehn Geräusche von `szene_lappen` bis
+`szene_fadenstraff` und der Saal mit dem Fensterputzer vor den Scheiben. Alles gerechnet.
+`werkstatt/acht.py`: „Ich.“, „Danke!“ und „Das ist die Heizung.“ sagen acht Leute auf einmal. Es sind die Stimmen der Figuren (siehe Stimmen), gemischt mit eigenem Hall.
 
 `musik/stammrunde.dart`: drei Klänge für „Die Stammrunde“, alle gerechnet: der Wanderpokal, wenn er über den Tisch geht (`stamm_pokal`) und wenn er
 hingestellt wird (`stamm_pokal_steht`), und ein einzelnes Klatschen von fünf Paar Händen (`stamm_klatscht`).

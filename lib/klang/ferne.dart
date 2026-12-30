@@ -81,6 +81,7 @@ class FerneLaute {
     'atmo_hanghaus': ['schritte', 'tuer', 'heizung', 'kauz'],
     'atmo_saal': ['tuer', 'knarz'],
     'atmo_saalstill': [],
+    'atmo_russfenster': [],
     'atmo_leerbuehne': ['knarz', 'heizung', 'turm'],
     // Die Tannenhöhe: ein sehr altes Haus auf einem sehr windigen Berg.
     'atmo_tannenhoehe': ['seil', 'heizung', 'schritte', 'tuer', 'eis'],

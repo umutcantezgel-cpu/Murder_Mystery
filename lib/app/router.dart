@@ -20,6 +20,8 @@ import '../geruecht/geruecht_seite.dart';
 import '../geruecht/seite.dart';
 import '../gesucht/gemeinsam/seite.dart';
 import '../gesucht/gesucht_seite.dart';
+import '../generalprobe/probe_seite.dart';
+import '../hotel/gemeinsam/seite.dart';
 import '../hotel/hotel_seite.dart';
 import '../maulwurf/maulwurf_seite.dart';
 import '../maulwurf/seite.dart';
@@ -166,6 +168,8 @@ abstract final class Routes {
   static const kabinett = '/kabinett';
   static const bunterabend = '/bunterabend';
   static const bunterabendReihum = '/bunterabend/reihum';
+  /// Die kurzen Nummern daraus für eine Person, vor einem Saal voller Mäuse.
+  static const generalprobe = '/generalprobe';
   static const bunterabendTreffen = '/gemeinsam?ziel=${RundenKapitel.bunterabend}';
   /// Die Stammrunde: Hinterzimmer, Wanderpokal und Protokollbuch für alle Partyspiele.
   static const stammrunde = '/stammrunde';
@@ -186,6 +190,10 @@ abstract final class Routes {
   static const vogelfreiTreffen = '/gemeinsam?ziel=${RundenKapitel.vogelfrei}';
   static const hotel = '/hotel';
   static const hotelRunde = '/hotel?runde=1';
+
+  /// Dasselbe Hotel mit einem Gerät für jeden, und wo man sich dafür trifft.
+  static const hotelrunde = '/hotel/runde';
+  static const hotelTreffen = '/gemeinsam?ziel=${RundenKapitel.hotel}';
   static const unruh = '/unruh';
   static const unruhBuch = '/unruh/handbuch';
   static const unruhRunde = '/unruh/runde';
@@ -409,6 +417,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.zeugenrunde, pageBuilder: (c, s) => _fade(c, s, const ZeugenrundeSeite())),
     GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
     GoRoute(path: Routes.bunterabendReihum, pageBuilder: (c, s) => _fade(c, s, BunterabendReihumSeite(leute: _leute(s)))),
+    GoRoute(
+      path: Routes.generalprobe,
+      pageBuilder: (c, s) {
+        final tag = s.uri.queryParameters['tag'];
+        return _fade(c, s, GeneralprobeSeite(key: ValueKey(tag), zurueck: _woher(s), tag: tag == null ? null : Nachtkalender.lies(tag)));
+      },
+    ),
     GoRoute(path: Routes.stammrunde, pageBuilder: (c, s) => _fade(c, s, StammrundeSeite(zurueck: _woher(s), spiel: s.uri.queryParameters['spiel']))),
     GoRoute(
       path: Routes.butler,
@@ -445,6 +460,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
         return _fade(c, s, ElsternSeite(key: ValueKey('$tag $los'), zurueck: _woher(s), tag: tag == null ? null : (Nachtkalender.lies(tag) ?? Nachtkalender.heute), los: ElsternSeite.lies(los)));
       },
     ),
+    GoRoute(path: Routes.hotelrunde, pageBuilder: (c, s) => _fade(c, s, const HotelrundeSeite())),
     GoRoute(path: Routes.hotel, pageBuilder: (c, s) => _fade(c, s, HotelSeite(key: ValueKey(s.uri.queryParameters['runde']), zurueck: _woher(s), runde: s.uri.queryParameters['runde'] == '1'))),
     GoRoute(path: Routes.unruh, pageBuilder: (c, s) => _fade(c, s, UnruhSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(

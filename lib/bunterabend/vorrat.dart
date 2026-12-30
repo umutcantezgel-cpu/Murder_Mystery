@@ -9,6 +9,8 @@ import '../butler/vorrat.dart';
 import '../geruecht/vorrat.dart';
 import '../gesucht/gemeinsam/tisch.dart' show Fahndungstisch;
 import '../gesucht/vorrat.dart';
+import '../hotel/gemeinsam/tisch.dart' show Gaestetisch;
+import '../hotel/vorrat.dart';
 import '../kabinett/werkstatt.dart';
 import '../unruh/vorrat.dart';
 import 'nummer.dart';
@@ -23,12 +25,13 @@ const philomena = LookDef(coat: '#2F6F73', skin: '#F0C9A4', hair: '#A4472E', gen
 /// Alle Worte zum bunten Abend, dazu die Vorräte der großen Spiele. Die eigenen Texte kommen aus
 /// `content/bunterabend/` (geschrieben in `tool/bunterabend/`).
 class Bunterabendvorrat {
-  Bunterabendvorrat(this._j, {required this.alibi, required this.zeugen, required this.werkstatt, required this.unruh, required this.geruecht, required this.gesucht, required this.butler, required this.staffel, required this.sprache});
+  Bunterabendvorrat(this._j, {required this.alibi, required this.zeugen, required this.werkstatt, required this.unruh, required this.geruecht, required this.gesucht, required this.hotel, required this.butler, required this.staffel, required this.sprache});
 
   static Future<Bunterabendvorrat> laden(String sprache, [AssetBundle? bundle]) async {
     final b = bundle ?? rootBundle;
-    final (j, s, alibi, zeugen, werkstatt, unruh, geruecht, gesucht, butler) = await (b.loadString('content/bunterabend/vorrat.json'), b.loadString('content/bunterabend/staffel.json'), Alibivorrat.laden(sprache, b), Zeugenvorrat.laden(sprache, b), Werkstatt.laden(sprache, b), Unruhvorrat.laden(sprache, b), Geruechtvorrat.laden(sprache, b), Gesuchtvorrat.laden(sprache, b), Butlervorrat.laden(sprache, b)).wait;
-    return Bunterabendvorrat(jsonDecode(j) as _Json, alibi: alibi, zeugen: zeugen, werkstatt: werkstatt, unruh: unruh, geruecht: geruecht, gesucht: gesucht, butler: butler, staffel: Staffel(jsonDecode(s) as _Json, sprache), sprache: sprache);
+    // Mehr als neun auf einmal kann Dart nicht erwarten.
+    final ((j, s, alibi, zeugen, werkstatt, unruh, geruecht, gesucht, butler), hotel) = await ((b.loadString('content/bunterabend/vorrat.json'), b.loadString('content/bunterabend/staffel.json'), Alibivorrat.laden(sprache, b), Zeugenvorrat.laden(sprache, b), Werkstatt.laden(sprache, b), Unruhvorrat.laden(sprache, b), Geruechtvorrat.laden(sprache, b), Gesuchtvorrat.laden(sprache, b), Butlervorrat.laden(sprache, b)).wait, Hotelvorrat.laden(sprache, b)).wait;
+    return Bunterabendvorrat(jsonDecode(j) as _Json, alibi: alibi, zeugen: zeugen, werkstatt: werkstatt, unruh: unruh, geruecht: geruecht, gesucht: gesucht, hotel: hotel, butler: butler, staffel: Staffel(jsonDecode(s) as _Json, sprache), sprache: sprache);
   }
 
   final _Json _j;
@@ -38,6 +41,7 @@ class Bunterabendvorrat {
   final Unruhvorrat unruh;
   final Geruechtvorrat geruecht;
   final Gesuchtvorrat gesucht;
+  final Hotelvorrat hotel;
   final Butlervorrat butler;
   final Staffel staffel;
   final String sprache;
@@ -49,7 +53,7 @@ class Bunterabendvorrat {
   }
 
   late final List<String> fragen = _texte(_j['fragen']);
-  late final Buntvorrat regeln = Buntvorrat(alibi: alibi, zeugen: zeugen, frische: werkstatt.frische, geruecht: geruecht.fassung, gesucht: Fahndungstisch.fassungVon(gesucht), fragen: fragen.length, faelle: [for (final f in staffel.folgen) f.regel]);
+  late final Buntvorrat regeln = Buntvorrat(alibi: alibi, zeugen: zeugen, frische: werkstatt.frische, geruecht: geruecht.fassung, gesucht: Fahndungstisch.fassungVon(gesucht), hotel: Gaestetisch.regeln(hotel), fragen: fragen.length, faelle: [for (final f in staffel.folgen) f.regel]);
 
   String ansage(Nummernart n, int saat) => _einer('ansagen', n.name, saat);
   String eroeffnung(int saat) => _einer('ansagen', 'eroeffnung', saat);

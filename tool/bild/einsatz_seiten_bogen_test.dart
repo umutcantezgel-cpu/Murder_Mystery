@@ -1,5 +1,6 @@
 // Bildwerkstatt: Auswahl, Auftrag und Ergebnis der Nachteinsätze.
 // Aufruf: GERAET=hoch|quer|pc flutter test tool/bild/einsatz_seiten_bogen_test.dart  →  build/bild/nacht_*.png
+// EINSATZ=zartbitter_1 zeigt den Auftrag einer anderen Nacht.
 // Ein Gerät je Aufruf: Geladene Texte überleben den Wechsel der Testuhr nicht.
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
@@ -93,7 +94,10 @@ void main() {
 
       await warte();
       await bild('1_auswahl');
-      wege.push('/einsatz/ravensmoor_3');
+      t.state<ScrollableState>(find.byType(Scrollable).first).position.jumpTo(99999);
+      await warte();
+      await bild('1_unten');
+      wege.push('/einsatz/${Platform.environment['EINSATZ'] ?? 'ravensmoor_3'}');
       await warte();
       await bild('2_auftrag');
 

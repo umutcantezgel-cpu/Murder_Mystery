@@ -3,6 +3,7 @@
 //   flutter test tool/bild/geschichte_bogen_test.dart  →  build/bild/geschichte/<gerät>_<seite>.png
 //   NUR=verhoer,wahl GERAET=handy SPRACHE=en flutter test …
 //   BROWSER=1 zeichnet wie im Browser (lib/stil/schonung.dart)
+//   AKTE=zartbitter SATZ=6 NUR=gericht … eine andere Verhandlung, und welcher halbe Satz
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:math' as math;
@@ -465,7 +466,7 @@ void main() {
       }
 
       // Vor Gericht: Auftakt, halber Satz, ergänzt, Zeugen, Schlusswort, Urteil.
-      final akte = Platform.environment['AKTE'] ?? 'ravensmoor';
+      final akte = Platform.environment['AKTE'] ?? 'ravensmoor', nummer = int.parse(Platform.environment['SATZ'] ?? '3') - 1;
       final gericht = await t.runAsync(() => Verhandlung.laden(meta, akte));
       Future<void> lies(Finder ziel) async {
         await bis(find.byType(Geschworenenbank));
@@ -493,7 +494,7 @@ void main() {
           await t.pump(const Duration(milliseconds: 600));
         });
         await bild('gericht_auftakt', (_) => seite, vorher: () => bis(find.byKey(const ValueKey('szene-tippen'))));
-        saal(2, stuehle.take(3).toList());
+        saal(nummer, stuehle.take(3).toList());
         await bild('gericht_satz', (_) => seite, vorher: () async {
           await lies(hilfe);
           await bildJetzt('gericht_satz');
@@ -504,7 +505,7 @@ void main() {
           await t.tap(hilfe);
           await warte(200);
         });
-        saal(2, stuehle.take(3).toList());
+        saal(nummer, stuehle.take(3).toList());
         await bild('gericht_ergaenzt', (_) => seite, vorher: () async {
           await lies(hilfe);
           final p = Prozess(gericht, stand: meta.prozess(akte));

@@ -10,9 +10,9 @@ const alleWege = [
   Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.altstadt, '${Routes.geschichteGericht}?akte=ravensmoor', Routes.profilErfolge, //
   Routes.geschichte, Routes.geschichteAbzeichen, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteWege, Routes.unruh, //
   '${Routes.unruh}?tag=heute', Routes.unruhBuch, '${Routes.unruhBuch}?auflage=87', Routes.alibi, Routes.augenzeuge, Routes.bunterabendReihum, //
-  Routes.geruecht, Routes.geruechtTreffen, Routes.gesuchtTreffen, Routes.gemeinsam, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, Routes.profile, //
+  Routes.geruecht, Routes.geruechtTreffen, Routes.gesuchtTreffen, Routes.hotelTreffen, Routes.gemeinsam, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, Routes.profile, //
   '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', //
   Routes.bunterabendTreffen, Routes.wettrundeTreffen, Routes.bunterabend, Routes.alibirundeTreffen, Routes.zeugenrundeTreffen, Routes.jagdrundeTreffen, //
   Routes.unruhTreffen, Routes.puppenrundeTreffen, Routes.stummfilm, '${Routes.stummfilm}?los=1', '${Routes.stummfilm}?zuzweit=1', Routes.gesucht, '${Routes.gesucht}?hut=1', Routes.passagiere, '${Routes.passagiere}?tag=heute', Routes.elstern, '${Routes.elstern}?tag=heute', '${Routes.elstern}?los=4711-5', Routes.vogelfrei, '${Routes.vogelfrei}?tag=heute', Routes.vogelfreiTreffen, Routes.butler, '${Routes.butler}?tag=heute', '${Routes.butler}?duell=1', Routes.hotel, Routes.hotelRunde, //
-  '${Routes.gemeinsam}?ziel=bunterabend', Routes.maulwurf, Routes.maulwurfTreffen, Routes.stammrunde, //
+  '${Routes.gemeinsam}?ziel=bunterabend', Routes.maulwurf, Routes.maulwurfTreffen, Routes.stammrunde, Routes.generalprobe, '${Routes.generalprobe}?tag=heute', //
 ];

@@ -19,6 +19,7 @@ import '../ermittlung/gemeinsam/zugfolge.dart';
 import '../ermittlung/gespraech.dart' show Fragestreifen;
 import '../ermittlung/kapitel.dart';
 import '../ermittlung/zitat.dart';
+import '../ermittlung/fundfoto.dart';
 import '../geraet/stimmen_anzeige.dart' show StimmenZeile;
 import '../geraet/stimmlager.dart';
 import '../geraet/wach_bleiben.dart' show Wachhalter;
@@ -993,7 +994,7 @@ class _BeweisfuehrungState extends State<_Beweisfuehrung> with SingleTickerProvi
     final karte = _karte == null ? null : _hand.fakt(_karte!);
     final blatt = Padding(
       padding: EdgeInsets.fromLTRB(seite, 8, seite, 0),
-      child: Schnittblatt(key: _blatt, satz: widget.satz.satz, rest: mit?.rest, wartet: _gezogen != null, getroffen: _ueber, breit: breit),
+      child: Schnittblatt(key: _blatt, satz: widget.satz.satz, rand: widget.satz.rand, rest: mit?.rest, wartet: _gezogen != null, getroffen: _ueber, breit: breit),
     );
     final spott = widget.spott;
     final unter = Padding(
@@ -1186,6 +1187,7 @@ class _Zeugenliste extends StatelessWidget {
                                 decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Color(0xFF5A3A22), width: 7))),
                                 child: switch (v.leute[z.person]) {
                                   final p? => Portrait(look: p.look, size: bild, background: false),
+                                  _ when z.bild != null => SizedBox.square(dimension: bild, child: ClipRect(child: Fundfoto(z.bild!, 7))),
                                   // Von manchen kennt man nur den Umriss.
                                   null => SizedBox.square(dimension: bild, child: Center(child: Schattenriss(wer: z.person, breite: bild * 0.72))),
                                 },

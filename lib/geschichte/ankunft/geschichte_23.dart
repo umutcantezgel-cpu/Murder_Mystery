@@ -64,12 +64,10 @@ class AnkunftMartinsabend extends Ankunftsbild {
       zeile: _hang,
       nach: 4,
       schnitt: true,
-      klang: () => Klang.instanz.spiele('strab_bremse', laut: 0.4),
+      klang: () => Klang.instanz.einmal('szene_bushaelt', laut: 0.7),
       tat: Tat.tippen((l) => l.ankunft_g23_aussteigen, Icons.directions_bus_rounded, mal: 3, pause: 1.2, ab: 1.6, klang: (n) {
         Klang.instanz.spiele('schritt_schnee', varianten: 5, laut: 0.8, nach: const Duration(milliseconds: 420));
-        if (n == 3) {
-          Klang.instanz.spiele('strab_anfahrt', laut: 0.4, nach: const Duration(milliseconds: 1700));
-        }
+        if (n == 3) Klang.instanz.einmal('szene_busfaehrt', laut: 0.7);
       }),
     ),
   ];

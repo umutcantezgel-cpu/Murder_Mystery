@@ -236,59 +236,63 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
     final l = L.of(context), t = MSchrift.von(context), f = MFarben.von(context);
     final stand = context.watch<MetaStore>().beschattung(a.id);
     final ziel = a.abschnitte.first.ziel;
-    return MRahmen(
-      marke: '${l.beschattung_titel}  ·  ${l.beschattung_nr(a.nr)}',
-      titel: a.titel,
-      untertitel: a.untertitel,
-      aktionen: [
-        MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: _raus),
-        MKnopf(key: const ValueKey('los'), text: l.beschattung_los, icon: Icons.directions_walk_rounded, ganzeWorte: true, taste: 'E', onPressed: _los),
-      ],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              ExcludeSemantics(child: LebendesPortrait(look: ziel.look, size: 132, kante: f.akzent, accent: f.akzent)),
-              const SizedBox(width: MMass.s16),
-              Expanded(
-                child: Column(
+    return MLaufstart(
+      onLos: _los,
+      pfeile: false,
+      child: MRahmen(
+        marke: '${l.beschattung_titel}  ·  ${l.beschattung_nr(a.nr)}',
+        titel: a.titel,
+        untertitel: a.untertitel,
+        aktionen: [
+          MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: _raus),
+          MKnopf(key: const ValueKey('los'), text: l.beschattung_los, icon: Icons.directions_walk_rounded, ganzeWorte: true, taste: 'E', onPressed: _los),
+        ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                ExcludeSemantics(child: LebendesPortrait(look: ziel.look, size: 132, kante: f.akzent, accent: f.akzent)),
+                const SizedBox(width: MMass.s16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(ziel.name, style: t.zwischentitel.copyWith(color: f.akzentHell)),
+                      const SizedBox(height: MMass.s4),
+                      Text(a.woran, style: t.text.copyWith(fontSize: 18, height: 1.45)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: MMass.s16),
+            BeschattungsSterne([for (final s in const [1, 2, 4]) stand & s != 0]),
+            const SizedBox(height: MMass.s24),
+            Text(l.beschattung_hilfe_titel, style: t.zwischentitel),
+            const SizedBox(height: MMass.s8),
+            for (final (icon, text) in [
+              (Icons.social_distance_rounded, l.beschattung_hilfe_abstand),
+              (Icons.newspaper_rounded, l.beschattung_hilfe_tarnung),
+              (Icons.photo_camera_rounded, l.beschattung_hilfe_kamera),
+              (Icons.checkroom_rounded, l.beschattung_hilfe_mantel),
+              (Icons.contact_support_rounded, l.beschattung_hilfe_fragen),
+            ])
+              Padding(
+                padding: const EdgeInsets.only(bottom: MMass.s8),
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(ziel.name, style: t.zwischentitel.copyWith(color: f.akzentHell)),
-                    const SizedBox(height: MMass.s4),
-                    Text(a.woran, style: t.text.copyWith(fontSize: 18, height: 1.45)),
+                    Icon(icon, size: 22, color: f.akzentHell),
+                    const SizedBox(width: MMass.s12),
+                    Expanded(child: Text(text, style: t.text)),
                   ],
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: MMass.s16),
-          BeschattungsSterne([for (final s in const [1, 2, 4]) stand & s != 0]),
-          const SizedBox(height: MMass.s24),
-          Text(l.beschattung_hilfe_titel, style: t.zwischentitel),
-          const SizedBox(height: MMass.s8),
-          for (final (icon, text) in [
-            (Icons.social_distance_rounded, l.beschattung_hilfe_abstand),
-            (Icons.newspaper_rounded, l.beschattung_hilfe_tarnung),
-            (Icons.photo_camera_rounded, l.beschattung_hilfe_kamera),
-            (Icons.checkroom_rounded, l.beschattung_hilfe_mantel),
-            (Icons.contact_support_rounded, l.beschattung_hilfe_fragen),
-          ])
-            Padding(
-              padding: const EdgeInsets.only(bottom: MMass.s8),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(icon, size: 22, color: f.akzentHell),
-                  const SizedBox(width: MMass.s12),
-                  Expanded(child: Text(text, style: t.text)),
-                ],
-              ),
-            ),
-          const SizedBox(height: MMass.s16),
-        ],
+            const SizedBox(height: MMass.s16),
+          ],
+        ),
       ),
     );
   }

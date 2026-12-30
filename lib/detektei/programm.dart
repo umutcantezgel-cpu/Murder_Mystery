@@ -271,6 +271,8 @@ class Programm {
       marke: l.bunt_marke,
       spielen: () => context.go(Routes.bunterabendTreffen),
       spielenText: l.bunt_hin,
+      ansehen: () => context.go(Routes.generalprobe),
+      ansehenText: l.probe_hin,
       vermerk: abende == 0 ? null : l.bunt_plakat_stand(abende),
     );
   }
