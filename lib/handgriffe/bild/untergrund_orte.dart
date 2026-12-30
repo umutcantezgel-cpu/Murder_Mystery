@@ -269,6 +269,27 @@ extension _Orte on Untergrund {
     _brett(Rect.fromLTRB(0, boden + math.min(b, h) * 0.034, b, h), ton(f, -0.1));
   }
 
+  /// Der Schrank mit den Rührlöffeln: oben eine Leiste mit Messinghaken, unten der Boden voller Kakaostaub.
+  void _loeffelschrank(Color f) {
+    _schrankkasten(f);
+    final dick = math.min(b, h) * 0.07, y = Untergrund.loeffelhaken(h) - 1 - dick * 0.6;
+    final schatten = Rect.fromLTWH(0, y + dick, b, dick * 0.8);
+    c.drawRect(schatten, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x99050302), Color(0x00050302)]).createShader(schatten));
+    _brett(Rect.fromLTWH(0, y, b, dick), ton(f, 0.16), dichte: 0.9);
+    c.drawRect(Rect.fromLTWH(0, y, b, 0.3), Paint()..color = const Color(0x66FFE6C0));
+    for (var i = 1; i <= 7; i++) {
+      final o = Offset(b * i / 8, y + dick * 0.5);
+      s.metall(_eck(Rect.fromCenter(center: o, width: 1.7, height: dick * 0.7), 0.4), const Color(0xFFB8963F), h: 0.4);
+      s.strang(Path()..moveTo(o.dx, o.dy - 0.4)..cubicTo(o.dx + 0.2, o.dy + 2.4, o.dx + 2.2, o.dy + 2.4, o.dx + 1.9, o.dy + 0.5), const Color(0xFFC9A54A), 0.42);
+    }
+    final boden = h * 0.93;
+    _bord(boden, f);
+    _brett(Rect.fromLTRB(0, boden + math.min(b, h) * 0.034, b, h), ton(f, -0.1));
+    for (var i = 0; i < 90; i++) {
+      s.kreis(Offset(z.zwischen(b * 0.05, b * 0.95), boden - z.zwischen(0, 1.6)), z.zwischen(0.06, 0.2), const Color(0x884A2A1C));
+    }
+  }
+
   /// Offenes Regal mit drei Brettern.
   void _regal(Color f) {
     _schrankkasten(f);

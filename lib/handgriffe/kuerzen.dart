@@ -307,7 +307,7 @@ class _KuerzenState extends HandgriffZustand<Kuerzen> {
       _ueber = 0;
       _zuletzt = was;
     }
-    final h = _ort == Kuerzort.telefon ? amHoerer(_wer!, zeit.value, was: was) : Kuerzorte.haltung(_ort, _wer!, zeit.value, was: was);
+    final h = _ort.amApparat ? amHoerer(_wer!, zeit.value, was: was) : Kuerzorte.haltung(_ort, _wer!, zeit.value, was: was);
     return _letzte = _von == null || _ueber >= 1 ? h : Haltung.mische(_von!, h, Curves.easeInOut.transform(_ueber));
   }
 
@@ -379,7 +379,7 @@ class _Maler extends CustomPainter {
       ..clipPath(drueben);
     if (z._schnee < 0.98) {
       final h = z._haltung;
-      z._wer!.male(c, Offset(p.steht.dx - p.breite / 2, p.steht.dy - p.breite * Mime.hoehe * 0.84), p.breite, h, davor: () => z._ort == Kuerzort.telefon ? Kuerzmaler.hoerer(c, z._wer!, h.kopfweg) : Kuerzorte.davor(c, z._ort, z._wer!, h, t, z._zuletzt));
+      z._wer!.male(c, Offset(p.steht.dx - p.breite / 2, p.steht.dy - p.breite * Mime.hoehe * 0.84), p.breite, h, davor: () => z._ort.amApparat ? Kuerzmaler.hoerer(c, z._wer!, h.kopfweg) : Kuerzorte.davor(c, z._ort, z._wer!, h, t, z._zuletzt));
       z._ort == Kuerzort.telefon ? Kuerzmaler.flimmern(c, p, t) : Kuerzorte.vorn(c, p, z._ort, t, z._klappert);
     }
     Kuerzmaler.schnee(c, p, t, z._schnee);

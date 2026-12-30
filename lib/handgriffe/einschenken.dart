@@ -52,7 +52,7 @@ class _EinschenkState extends HandgriffZustand<Einschenken> {
   Gefaess get _art => switch (widget.szene.text('gefaess')) { 'glas' => Gefaess.teeglas, 'glaeschen' => Gefaess.glaeschen, _ => Gefaess.becher };
   bool get _tee => widget.szene.text('was') == 'tee';
   bool get _kalt => widget.szene['kalt'] == true;
-  Color get _nass => !_tee ? Theke.kaffee : _kalt ? Theke.kalterTee : Theke.tee;
+  Color get _nass => widget.szene.text('was') == 'kakao' ? Theke.kakao : !_tee ? Theke.kaffee : _kalt ? Theke.kalterTee : Theke.tee;
   bool get _glaskanne => widget.szene.text('kanne') == 'glas';
   Color get _farbe => Theke.farben[widget.szene.text('farbe')] ?? Theke.farben['creme']!;
   double get _drehung => -_spiel.neigung * 0.95;

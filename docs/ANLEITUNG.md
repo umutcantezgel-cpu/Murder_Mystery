@@ -28,6 +28,8 @@ Mordakte ist zweierlei: eine **lange Krimigeschichte** in mehr als 90 Kapiteln, 
 
 - **Die andere Hälfte** heißt die Geschichte. Du gehst selbst durch die Schauplätze, sprichst mit den Leuten, suchst,
   knobelst und führst Verhöre (Abschnitt 3.1).
+- **Wie schmeckt sie?** ist eine zweite, kürzere Geschichte in neun Kapiteln: „Zartbitter 1908“ zum Alleinspielen oder zu
+  viert. Sie steht für sich und ist von Anfang an offen.
 - **Nachteinsätze** und **Beschattungen** sind eigene kleine Aufträge für zwischendurch (Abschnitt 3.2).
 - **Ein Abend** mit einer Akte dauert so lange wie ein Brettspiel. Davon handeln die Abschnitte 4 bis 10.
 

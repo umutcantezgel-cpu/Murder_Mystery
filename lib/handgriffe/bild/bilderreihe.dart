@@ -18,7 +18,8 @@ import 'stift.dart';
 
 /// Worauf die Bilder sind: alte Fotos im Schaukasten, gezeichnete Blätter auf einem Tisch, Laternen an einer Stange, Daumen an
 /// Konrads Werkzeugwand, Wachsmalkreide auf dem Boden im Teppichlager, Ausdrucke mit Magneten an Tugbas Tafel, Zettel
-/// mit dem, was durchs Fernrohr zu sehen war. Geräusche sind Licht im Dunkeln, Tonspuren auf einem Schirm, Filzstift auf Servietten oder Bleistift im Dienstbuch.
+/// mit dem, was durchs Fernrohr zu sehen war. Geräusche sind Licht im Dunkeln, Tonspuren auf einem Schirm, Filzstift auf Servietten, Bleistift im Dienstbuch oder Buntstift
+/// auf Pralinenpapier, während man im Nebel sitzt.
 enum Reihenart {
   fotos(Size(40, 30), Size(43.4, 33.4)),
   blaetter(Size(30, 38), Size(30, 38)),
@@ -30,7 +31,8 @@ enum Reihenart {
   dunkel(Size(34, 30), Size(34, 30)),
   spur(Size(34, 30), Size(34, 30)),
   tischtuch(Size(34, 30), Size(34, 30)),
-  notiz(Size(34, 30), Size(34, 30));
+  notiz(Size(34, 30), Size(34, 30)),
+  nebel(Size(34, 30), Size(34, 30));
 
   const Reihenart(this.bild, this.ganz);
 
@@ -118,7 +120,7 @@ abstract final class Reihenmaler {
         Reihentafel.raum(c, s, r);
       case Reihenart.hof:
         Reihenhof.raum(c, s, r);
-      case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch || Reihenart.notiz:
+      case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch || Reihenart.notiz || Reihenart.nebel:
         Reihentoene.raum(c, s, r, p);
     }
     for (var i = 0; i < p.zahl; i++) {
@@ -284,7 +286,7 @@ abstract final class Reihenmaler {
         Reihentafel.male(c, b.motiv, i, look);
       case Reihenart.hof:
         Reihenhof.male(c, b.motiv, i);
-      case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch || Reihenart.notiz:
+      case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch || Reihenart.notiz || Reihenart.nebel:
         Reihentoene.karte(c, art, b, i, offen: offen);
     }
   }

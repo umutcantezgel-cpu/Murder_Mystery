@@ -8971,6 +8971,10 @@ class LEn extends L {
   String get geschichte_plakat => 'The case is solved. Something is missing.';
 
   @override
+  String get pralinen_plakat =>
+      'You have won a chocolate factory for one whole day. By evening its owner is missing.';
+
+  @override
   String geschichte_plakat_weiter(String titel) {
     return 'Next up: “$titel”.';
   }
@@ -10139,18 +10143,62 @@ class LEn extends L {
   }
 
   @override
-  String handgriff_locken_hilfe(String name) {
-    return 'Tap a spot to put down a leaf. $name only looks straight ahead.';
+  String get handgriff_leitung_hilfe =>
+      'Put your hand on the pipe and pull it along. Or tap where you want it to go.';
+
+  @override
+  String get handgriff_leitung_auftrag =>
+      'Find the way with your hand. You can’t see it.';
+
+  @override
+  String get handgriff_leitung_abdruck =>
+      'A print in soot. Somebody has held on here before.';
+
+  @override
+  String get handgriff_leitung_falsch => 'This doesn’t lead anywhere.';
+
+  @override
+  String get handgriff_leitung_heiss =>
+      'Much too hot! Your hand is back at the junction before you know it.';
+
+  @override
+  String get handgriff_leitung_da =>
+      'Ping. Your hand is resting on an iron wheel.';
+
+  @override
+  String get handgriff_leitung_tipp => 'This way. As far as the next bend.';
+
+  @override
+  String handgriff_locken_hilfe(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          'Tap a spot to put down a crooked chocolate. $name only looks straight ahead.',
+      'other':
+          'Tap a spot to put down a leaf. $name only looks straight ahead.',
+    });
+    return '$_temp0';
   }
 
   @override
-  String handgriff_locken_blind(String name) {
-    return '$name can’t see that from there. Tap the leaf to pick it up again.';
+  String handgriff_locken_blind(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          '$name can’t see that from there. Tap the chocolate to pick it up again.',
+      'other':
+          '$name can’t see that from there. Tap the leaf to pick it up again.',
+    });
+    return '$_temp0';
   }
 
   @override
-  String handgriff_locken_beere(String name) {
-    return 'A strawberry! $name has forgotten everything else. You carry him back.';
+  String handgriff_locken_beere(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          'Potatoes! $name has forgotten everything else. You carry it back. It is heavier than it looks.',
+      'other':
+          'A strawberry! $name has forgotten everything else. You carry him back.',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -10164,21 +10212,35 @@ class LEn extends L {
   }
 
   @override
-  String handgriff_locken_tipp(String name) {
-    return 'He can see that. And $name can’t see any strawberries from there.';
+  String handgriff_locken_tipp(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          'It can see that. And $name can’t see any potatoes from there.',
+      'other':
+          'He can see that. And $name can’t see any strawberries from there.',
+    });
+    return '$_temp0';
   }
 
   @override
   String get handgriff_locken_vorn => 'Start over';
 
   @override
-  String handgriff_locken_rest(int n) {
-    return '$n leaves';
+  String handgriff_locken_rest(String tier, int n) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein': '$n chocolates',
+      'other': '$n leaves',
+    });
+    return '$_temp0';
   }
 
   @override
-  String handgriff_locken_feld(int reihe, int feld) {
-    return 'Row $reihe, square $feld: he would see a leaf here.';
+  String handgriff_locken_feld(String tier, int reihe, int feld) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein': 'Row $reihe, square $feld: it would see a chocolate here.',
+      'other': 'Row $reihe, square $feld: he would see a leaf here.',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -16685,6 +16747,37 @@ class LEn extends L {
 
   @override
   String get handgriff_faehrte_turm => 'Tower';
+
+  @override
+  String get handgriff_faehrte_lager => 'Cocoa store';
+
+  @override
+  String get handgriff_faehrte_probier => 'Tasting room';
+
+  @override
+  String get handgriff_faehrte_fabriktor => 'Factory gate';
+
+  @override
+  String get handgriff_faehrte_pfoertner => 'Gatehouse';
+
+  @override
+  String get handgriff_faehrte_kontor => 'Office';
+
+  @override
+  String get handgriff_faehrte_salon => 'Drawing room';
+
+  @override
+  String get handgriff_faehrte_muster => 'Sample room';
+
+  @override
+  String get handgriff_faehrte_mal => 'Painting room';
+
+  @override
+  String get handgriff_faehrte_huf =>
+      'A small hoof, split in two at the front.';
+
+  @override
+  String get handgriff_faehrte_filz => 'A soft sole without a heel.';
 
   @override
   String get handgriff_faehrte_keller => 'Cellar steps';

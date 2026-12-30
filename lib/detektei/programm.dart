@@ -53,22 +53,28 @@ class Programm {
     return _gelesen[kuerzel] = Programm(akten: await AktenKatalog.laden(), geschichte: await geschichte, naechte: await naechte, auftraege: await auftraege);
   }
 
-  /// Die lange Geschichte als erster Film: weiter im nächsten Kapitel, alle Kapitel auf ihrer Seite.
-  Filmtitel _geschichte(BuildContext context, L l, Geschichte g, MetaStore meta) {
-    final fertig = g.kapitel.where((k) => meta.ermittlungFertig(k.id) != null).length;
-    final weiter = g.naechstes(meta);
+  /// Eine lange Geschichte als Film: weiter im nächsten Kapitel, alle Kapitel auf ihrer Seite. Die große zeigt ihre ganze
+  /// Reihe, ein Teil, der für sich steht, nur sich selbst.
+  Filmtitel _geschichte(BuildContext context, L l, MetaStore meta, List<GeschichteTeil> teile, {required String id, required String titel, required String zeile}) {
+    final zahl = teile.fold(0, (n, t) => n + t.kapitel.length), fertig = teile.fold(0, (n, t) => n + t.geschafft(meta));
+    final dran = teile.where((t) => t.naechstes(meta) != null).firstOrNull, weiter = dran?.naechstes(meta);
+    final alle = '${Routes.geschichte}?teil=${(dran ?? teile.last).id}';
     return Filmtitel(
-      id: 'haelfte',
-      titel: g.titel,
-      zeile: fertig == 0 || weiter == null ? l.geschichte_plakat : l.geschichte_plakat_weiter(weiter.titel),
-      marke: l.geschichte_umfang(g.kapitel.length, (g.minuten / 60).round()),
-      spielen: () => context.go(weiter == null ? Routes.geschichte : Routes.ermittlungVon(weiter.id)),
+      id: id,
+      titel: titel,
+      zeile: fertig == 0 || weiter == null ? zeile : l.geschichte_plakat_weiter(weiter.titel),
+      marke: l.geschichte_umfang(zahl, (teile.fold(0, (n, t) => n + t.minuten) / 60).round()),
+      spielen: () => context.go(weiter == null ? alle : Routes.ermittlungVon(weiter.id)),
       spielenText: fertig == 0 ? l.geschichte_beginnen : l.geschichte_weiter,
-      ansehen: () => context.go(Routes.geschichte),
+      ansehen: () => context.go(alle),
       ansehenText: l.geschichte_alle_kapitel,
-      vermerk: fertig == 0 ? null : l.geschichte_fortschritt(fertig, g.kapitel.length),
+      vermerk: fertig == 0 ? null : l.geschichte_fortschritt(fertig, zahl),
+      geloest: weiter == null,
     );
   }
+
+  /// Teile der langen Geschichte, die für sich stehen und ein eigenes Plakat haben.
+  static const _freieFilme = {'zartbitter': 'pralinen'};
 
   /// Die Nachteinsätze als zweiter Film: gleich in die nächste offene Nacht, alle auf ihrer Seite.
   Filmtitel _einsaetze(BuildContext context, L l, MetaStore meta) {
@@ -440,7 +446,15 @@ class Programm {
   /// Alles, was auf dem Programm steht, nach Abschnitten. Leere Abschnitte fallen weg.
   List<(String, List<Filmtitel>)> gruppen(BuildContext context, L l, MetaStore meta) => [
     for (final gruppe in [
-      (l.detektei_reihe_geschichte, [if (geschichte case final g? when g.kapitel.isNotEmpty) _geschichte(context, l, g, meta)]),
+      (
+        l.detektei_reihe_geschichte,
+        [
+          if (geschichte case final g? when g.reihe.any((t) => t.kapitel.isNotEmpty))
+            _geschichte(context, l, meta, [for (final t in g.reihe) if (t.kapitel.isNotEmpty) t], id: 'haelfte', titel: g.titel, zeile: l.geschichte_plakat),
+          for (final t in geschichte?.teile ?? const <GeschichteTeil>[])
+            if (_freieFilme[t.id] case final film? when t.kapitel.isNotEmpty) _geschichte(context, l, meta, [t], id: film, titel: t.titel, zeile: l.pralinen_plakat),
+        ],
+      ),
       (
         l.detektei_reihe_abende,
         [

@@ -1,0 +1,1354 @@
+// Zartbitter 1908, Kapitel 7: Kaspar. Was unter der Schokolade liegt, acht Paar Schuhe und zwei Schaufeln.
+@kapitel minuten=70 start=im_flur zeit=nacht tot=ferdinand ende=ereignis:e_faden braucht=za_kaspar_weg,za_leitung,za_plan,za_zugedeckt,za_sechs,za_luecke,za_sack,za_angebissen nimmt=za_knoepfe,za_neubau,za_alle_wissen,za_trueffel,za_glocke,za_warme_fuesse,za_halb_eugenie
+# Ein Knopf mit einer Flamme
+= A Button with a Flame
+* Eine Decke aus Schokolade, acht Paar Schuhe und einer, der nie lernt, um etwas zu bitten.
+= A blanket of chocolate, eight pairs of shoes and a man who never learned to ask for anything.
+
+@vorspann
+Es ist fünf Uhr am Nikolausmorgen. Draußen ist es noch dunkel. Der Schnee fällt sehr leise, als wollte er niemanden wecken.
+= It is five o'clock on St Nicholas morning. It is still dark outside. The snow is falling very quietly, as if it didn't want to wake anybody.
+Vor der Tür zum Gießsaal steht Valentin. In der einen Hand hält er einen Spachtel, in der anderen eine Laterne. Er wärmt den Spachtel über dem Licht. Das tut er schon eine ganze Weile.
+= Valentin is standing outside the door to the moulding hall. In one hand he is holding a scraper, in the other a lantern. He is warming the scraper over the light. He has been doing that for quite some time.
+„Eine Decke“, sagt er, „hebt man an einer Ecke hoch. Und ganz langsam. Man weiß ja nie, wer darunter schläft.“
+= “A blanket,” he says, “is something you lift by one corner. And very slowly. You never know who's asleep underneath.”
+
+@personen valentin=an_der_giesstuer finchen=20.5/4.5 rosalie=am_maltisch florentin=29.5/9.5 kaspar=am_grossen_rad balduin=4.5/24.5 eugenie=10.5/24.5 philippa=9.5/24.5 ferdinand=13.5/3.5
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_decke fertig=raetsel:r_decke
+# Unter der Schokolade liegen die Schritte. Hilf Valentin, die Decke abzuheben.
+= The footsteps are under the chocolate. Help Valentin to lift the blanket.
+? Valentin steht vor der Tür zum Gießsaal, links von dir im Flur.
+= Valentin is outside the door to the moulding hall, to your left in the hall.
+? Frag ihn, wie man so etwas abhebt. Dann sieh dir die Tür an.
+= Ask him how you lift something like that. Then have a look at the door.
+@ziel z_socken wenn=raetsel:r_decke fertig=raetsel:r_schuhe
+# Zu jeder Spur gehört ein Schuh. Such die Sohle mit dem Faden.
+= Every footprint belongs to a shoe. Find the sole with the thread.
+? Finchen hat alle Schuhe eingesammelt. Sie steht damit im Flur.
+= Finchen has collected all the shoes. She is in the hall with them.
+? Frag sie, was sie da macht. Dann sieh dir die Schuhreihe an.
+= Ask her what she is doing. Then have a look at the row of shoes.
+@ziel z_versteck wenn=raetsel:r_schuhe fertig=ereignis:e_bett
+# Acht Paar Schuhe, und alle sind leer. Wo hat Ferdinand die Säckchen versteckt?
+= Eight pairs of shoes, and all of them empty. Where did Ferdinand hide the little bags?
+? Frag Finchen nach dem Versteck. Sie kennt sein Rätsel.
+= Ask Finchen about the hiding place. She knows his riddle.
+? Der Tapferste im ganzen Haus hat Angst im Dunkeln und geht trotzdem jede Nacht hinaus.
+= The bravest person in the house is afraid of the dark and still goes out into it every night.
+? Geh zu Balduin ins Pförtnerhaus und frag ihn, was unter seinem Bett ist.
+= Go and see Balduin in the gatehouse and ask him what is under his bed.
+@ziel z_saeckchen wenn=ereignis:e_bett fertig=ereignis:e_zehn
+# Verteil die Säckchen. Um sechs wird in die Schuhe gesehen.
+= Hand out the little bags. Everybody looks in their shoes at six.
+? Die Schuhe stehen im Flur, gleich neben Finchen.
+= The shoes are in the hall, right beside Finchen.
+? Auf den Säckchen stehen keine Namen. Lies die Sätze und sieh dir die Schuhe an.
+= There are no names on the bags. Read the sentences and look at the shoes.
+@ziel z_hahn wenn=ereignis:e_zehn fertig=raetsel:r_hahn
+# Die Spuren enden am großen Hahn. Wer hat ihn aufgedreht?
+= The footprints end at the big tap. Who turned it on?
+? Frag Valentin, wie schwer der Hahn geht.
+= Ask Valentin how stiff the tap is.
+? Dann geh in den Gießsaal. Der große Hahn sitzt unten am großen Kessel.
+= Then go into the moulding hall. The big tap is at the bottom of the big kettle.
+@ziel z_knopf wenn=raetsel:r_hahn fertig=thema:eugenie_sechs7
+# Ein Messingknopf mit einer Flamme. Wie viele gibt es davon?
+= A brass button with a flame. How many of them are there?
+? Was jemand einmal bezahlt hat, weiß Eugenie. Sie ist im Kontor.
+= If anybody ever paid for something, Eugenie knows about it. She is in the office.
+@ziel z_faden wenn=thema:eugenie_sechs7 fertig=za_angenaeht
+# Am Knopf hängt ein Faden. So einen hast du heute schon gesehen.
+= There is a thread hanging from the button. You have seen one like it today.
+? Schlag das Notizbuch auf und leg zwei Funde zusammen.
+= Open your notebook and put two finds together.
+? Leg den Knopf und die Sohle mit dem Bindfaden zusammen.
+= Put the button and the sole with the string together.
+@ziel z_ablauf wenn=za_angenaeht fertig=raetsel:r_ablauf
+# Stell die sechs Minuten nach. Einmal nur, und dann nie wieder.
+= Re-enact the six minutes. Just once, and then never again.
+? Ferdinands Probiertisch steht im Gießsaal, gleich neben seinem Stuhl.
+= Ferdinand's tasting table is in the moulding hall, right beside his chair.
+? Um sechs nach halb zehn klingelt das Glöckchen. Rechne von dort zurück.
+= The little bell rings at nine thirty-six. Work backwards from there.
+@ziel z_papier wenn=raetsel:r_ablauf fertig=bericht
+# Das sechste Pralinenpapier. Es ist das kleinste und das schwerste.
+= The sixth chocolate wrapper. It is the smallest and the heaviest.
+? Tippe oben auf „Bericht“. Es geht um Spuren, einen Faden und einen Knopf.
+= Tap “Report” at the top. It is about footprints, a thread and a button.
+@ziel z_weste wenn=bericht fertig=ereignis:e_weste
+# Geh zu Kaspar. Du musst gar nicht viel sagen.
+= Go and see Kaspar. You don't have to say much.
+? Kaspar ist im Kesselhaus, ganz oben links.
+= Kaspar is in the boiler house, at the very top left.
+? Zeig ihm den Knopf.
+= Show him the button.
+@ziel z_heizen wenn=ereignis:e_weste fertig=raetsel:r_heizen
+# Um sechs soll es warm sein. Hilf Kaspar beim Heizen.
+= It ought to be warm at six. Help Kaspar with the fire.
+? Die zweite Schaufel lehnt am Dampfkessel.
+= The second shovel is leaning against the steam boiler.
+? Eine Schaufel du, eine Schaufel er. Lass ihm Zeit.
+= One shovelful for you, one for him. Give him time.
+@ziel z_tor wenn=ereignis:e_alle fertig=ereignis:e_tor
+# Es ist gleich sechs. Geh zu Balduin ans Tor.
+= It is nearly six. Go and join Balduin at the gate.
+? Balduin steht am Fabriktor, links unten im Hof.
+= Balduin is at the factory gate, at the bottom left of the yard.
+@ziel z_stiefel wenn=ereignis:e_tor fertig=ereignis:e_faden
+# Kaspar steht immer noch in Socken da. Bring ihm seine Stiefel.
+= Kaspar is still standing there in his socks. Take him his boots.
+? Die Stiefel stehen im Flur in der Schuhreihe.
+= The boots are in the row of shoes in the hall.
+? Kaspar ist dort, wo ihr es ausgemacht habt: am Tor oder am großen Rad.
+= Kaspar is where the two of you agreed: at the gate or at the big wheel.
+
+// ---------------------------------------------------------------- Die Decke
+
+@gespraech valentin wenn=!ereignis:e_zehn
+Er trägt seine Schürze über dem Nachthemd. Geschlafen hat er nicht. Es war nur so spät, dass man ein Nachthemd anziehen musste.
+= He is wearing his apron over his nightshirt. He hasn't slept. It was just so late that one had to put on a nightshirt.
++thema decke7
+# Wie hebt man vierhundert Liter Schokolade an?
+= How do you lift four hundred litres of chocolate?
+valentin: Wie jede andere auch. Der Spachtel muss warm sein und die Hand kalt. Umgekehrt wird es Soße.
+= Like any other chocolate. The scraper has to be warm and your hand cold. The other way round you get sauce.
+ich: Und wenn etwas darunter ist?
+= And if there's something underneath?
+valentin: Dann hebt man noch langsamer.
+= Then you lift even more slowly.
+Er hält dir den Spachtel hin. Er selbst sieht lieber zur Decke. Zur anderen, der oben.
+= He holds the scraper out to you. He would rather look at the ceiling himself.
++thema kinder7
+# Gießen Sie daraus noch Nikoläuse?
+= Will you make St Nicholases out of it after all?
+valentin: Die lag auf dem Boden! So etwas gibt man keinem Kind.
+= It's been on the floor! You don't give that to a child.
+ich: Was wird dann daraus?
+= Then what will become of it?
+valentin: Der Schneemann hat gesagt, ihm ist das gleich.
+= The snowman says he doesn't mind.
++thema fuss7 wenn=raetsel:r_decke
+# Wem gehören diese Spuren?
+= Whose footprints are these?
+valentin: Ich sehe mir an, was in der Form ist. Nie, wer sie hingestellt hat.
+= I look at what's in the mould. Never at who put it there.
+ich: Herr Brückner.
+= Mr Brückner.
+valentin: Fragen Sie die Schuhe. Bitte. Dann muss es keiner von uns sagen.
+= Ask the shoes. Please. Then none of us has to say it.
++zeige za_leitung
+valentin: Diese Leitung habe ich nie bemerkt. Dreiundzwanzig Jahre lang habe ich meine Milch daran gewärmt.
+= I never noticed that pipe. I've been warming my milk on it for twenty-three years.
++nichts
+valentin: Legen Sie es hin. Ich rühre es später unter.
+= Put it down. I'll fold it in later.
+
+@stelle boden7 ort=giess_tuer wenn=thema:valentin_decke7
+# Die Schwelle zum Gießsaal
+= The threshold of the moulding hall
+Von hier bis zu Ferdinands Stuhl liegt alles unter einer glatten braunen Decke. Zwei Lampen stehen darin auf dem Kopf. Man könnte sich darin die Haare kämmen.
+= From here to Ferdinand's chair everything lies under a smooth brown blanket. Two lamps are standing on their heads in it. You could comb your hair in it.
++griff heben raetsel=r_decke
+# In die Knie gehen und die Schokolade abheben
+= Kneel down and lift the chocolate
+Die Platten liegen auf einem Stapel. Valentin hat ein Tuch darübergelegt, aus Gewohnheit.
+= The slabs are in a pile. Valentin has put a cloth over them, out of habit.
+@raetsel r_decke art=handgriff gibt=za_spuren
+# Was die Decke zudeckt
+= What the blanket is covering
+Wärm den Spachtel, schneide die Schokolade in Platten und heb sie ab.
+= Warm the scraper, cut the chocolate into slabs and lift them off.
+? Halt den Spachtel über die Laterne, bis er warm ist.
+= Hold the scraper over the lantern until it is warm.
+? Erst die beiden langen Schnitte, dann die zwei quer.
+= First the two long cuts, then the two across.
+? Trag jede Platte auf den Stapel. Danach fegst du die Krümel weg.
+= Carry each slab to the pile. Then sweep away the crumbs.
+! Große Stiefel. Sie gehen bis zum Stuhl. Dort stehen sie eine Weile nebeneinander, die Spitzen nach vorn. Dann gehen sie wieder hinaus.
+= Big boots. They go as far as the chair. There they stand side by side for a while, toes to the front. Then they go out again.
+$ handgriff: "handwerk"
+$ bild: "schokoboden"
++anfang
+„Nicht drücken“, sagt Valentin zur Decke hinauf. „Fragen. Mit einer warmen Klinge.“
+= “Don't push,” says Valentin, up to the ceiling. “Ask. With a warm blade.”
++schritt waerme teil=waerme art=druecken sek=2
+Den Spachtel über die Laterne halten
+= Hold the scraper over the lantern
+! Er zischt nicht. Er seufzt nur. Dann ist er warm genug.
+= It doesn't hiss. It only sighs. That means it is warm enough.
++schritt kanten teil=kante1,kante2 art=ziehen
+Zwei lange Schnitte, von der Schwelle bis zum Stuhl
+= Two long cuts, from the threshold to the chair
+! Die Klinge läuft wie durch Butter. Valentin hat aufgehört zu atmen, damit du nicht zitterst.
+= The blade runs as if through butter. Valentin has stopped breathing so that your hand won't shake.
+> „Mit einer kalten Klinge? Da springt sie Ihnen ins Gesicht!“
+= “With a cold blade? It'll jump up in your face!”
++schritt quer teil=quer1,quer2 art=ziehen
+Zwei Schnitte quer
+= Two cuts across
+! Drei Platten. Sie sehen aus wie sehr große Tafeln. Er hätte gelacht.
+= Three slabs. They look like very big bars of chocolate. He would have laughed.
+> „Erst längs! Dann quer! Sonst wird es ein Puzzle!“
+= “Lengthwise first! Then across! Or it'll be a jigsaw puzzle!”
++schritt tafeln teil=tafel1,tafel2,tafel3 art=tragen
+Die Platten abheben und auf den Stapel legen
+= Lift the slabs and put them on the pile
+! Darunter sind Kacheln. Und auf den Kacheln ist jemand gegangen.
+= There are tiles underneath. And somebody has walked on the tiles.
+> „Die hängt noch fest. Rundherum schneiden!“
+= “It's still stuck. Cut all the way round!”
++schritt krumen teil=krumen art=wischen
+Die Krümel wegfegen
+= Sweep away the crumbs
+! Ein ganzer Stiefel, so deutlich wie ein Stempel. Lauter kleine Nägel, schön am Rand entlang.
+= A whole boot, as clear as a rubber stamp. Lots of little nails, neatly along the edge.
++schritt faden teil=faden art=klopfen mal=1
+Den deutlichsten Abdruck ansehen
+= Look at the clearest print
+! Quer über die Sohle laufen zwei dünne Striche. In der Mitte sitzt ein Knoten. Das ist kein Nagel. Das ist ein Faden.
+= Two thin lines run across the sole. There is a knot in the middle. That isn't a nail. That is a thread.
+> „Da liegen noch Krümel. Erst fegen.“
+= “There are still crumbs on it. Sweep first.”
++ruf los
+„Nur noch einen Augenblick. Kalt klebt sie.“
+= “Just a moment longer. It sticks when it's cold.”
+@fakt za_spuren ding bleibt
+# Schritte unter der Decke
+= Footsteps under the blanket
+Unter der Schokolade gehen große Stiefel zu Ferdinands Stuhl und wieder hinaus. Erst danach lief der Hahn. Um eine Sohle ist ein Faden gebunden.
+= Under the chocolate, big boots go to Ferdinand's chair and out again. The tap was only turned on after that. There is a thread tied round one of the soles.
+
+@ereignis e_socken wenn=raetsel:r_decke
+# Alle in Socken
+= Everybody in their socks
+Valentin steht neben dir. Du siehst auf seine Füße. Er hat keine Schuhe an. Aus der linken Socke schaut ein Zeh, und der Zeh schämt sich.
+= Valentin is standing next to you. You look at his feet. He isn't wearing any shoes. A toe is peeping out of his left sock, and the toe is embarrassed.
+ich: Wo sind Ihre Schuhe?
+= Where are your shoes?
+valentin: Im Flur. Finchen hat sie eingesammelt. Alle. Man kann ihr das nicht abschlagen. Sie fragt mit Ausrufezeichen.
+= In the hall. Finchen has collected them. All of them. You can't refuse her. She asks with exclamation marks.
+Im selben Augenblick zupft dich jemand am Ärmel.
+= At that very moment somebody tugs at your sleeve.
+finchen: Ihre auch!
+= Yours as well!
+Du siehst sie an. Sie hat ein sehr rotes Gesicht und sehr kalte Zehen. Du ziehst die Schuhe aus.
+= You look at her. Her face is very red and her toes are very cold. You take off your shoes.
++personen finchen=im_flur
+
+// ---------------------------------------------------------------- Acht Paar Schuhe
+
+@gespraech finchen wenn=!raetsel:r_decke
+Sechzig Mützen, sechzig Nikoläuse. Finchen geht die Reihe ab wie ein General. Sie rückt jede einzelne Mütze gerade und dann wieder ein bisschen schief.
+= Sixty hats, sixty St Nicholases. Finchen is walking along the row like a general. She straightens every single hat and then makes it a little crooked again.
++thema fertig7
+# Alle sechzig?
+= All sixty?
+finchen: Alle! Der letzte hat meine Mütze bekommen! Jetzt friere ich an den Ohren, aber er sieht großartig aus!
+= All of them! The last one got my own hat! Now my ears are cold, but he looks magnificent!
++nichts
+finchen: Bitte nichts Schweres! Wenn ich mich hinsetze, schlafe ich ein!
+= Nothing heavy, please! If I sit down I'll fall asleep!
+
+@gespraech finchen wenn=raetsel:r_decke
+Sie steht im Flur zwischen lauter Schuhen. Sie stellt sie in zwei Reihen, die Spitzen zur Wand.
+= She is standing in the hall in the middle of a lot of shoes. She is arranging them in two rows, toes to the wall.
++thema schuhe7
+# Was machen Sie mit all den Schuhen?
+= What are you doing with all those shoes?
+finchen: Es ist doch Nikolaus! Um fünf stellt jeder seine Schuhe hin, und Herr Himmelreich geht mit einem Korb herum und tut etwas hinein! Jedes Jahr! Er macht das doch immer um fünf!
+= But it's St Nicholas! Everybody puts their shoes out at five, and Mr Himmelreich goes round with a basket and puts something in! Every year! He always does it at five!
+Sie sieht auf die Uhr. Es ist zehn nach fünf.
+= She looks at the clock. It is ten past five.
+finchen: Er kommt nicht.
+= He isn't coming.
+Es ist der erste Satz ohne Ausrufezeichen, den du von ihr hörst. Du würdest ihr sofort eins schenken.
+= It is the first sentence without an exclamation mark that you have ever heard from her. You would give her one of yours at once.
+ich: Hinstellen kann man sie trotzdem.
+= You can still put them out.
+finchen: Ja. Das habe ich auch gedacht. Damit die Schuhe es nicht merken.
+= Yes. That's what I thought. So that the shoes don't notice.
++thema versteck7 wenn=raetsel:r_schuhe
+# Wo hat er die Geschenke denn versteckt?
+= Where did he hide the presents, then?
+finchen: Das sagt er nie! Er sagt nur jedes Jahr dasselbe: „Sie liegen beim Tapfersten im ganzen Haus. Und der weiß es nicht!“ Ich habe schon bei Kaspar gesucht! Und bei Fräulein Himmelreich!
+= He never says! He only says the same thing every year: “They're with the bravest person in the house. And that person doesn't know!” I've looked at Kaspar's! And at Miss Himmelreich's!
+ich: Wer ist denn tapfer?
+= So who is brave?
+finchen: Kaspar, der kann glühende Kohlen riechen! Und Fräulein Himmelreich, die kann Leuten sagen, was sie schulden!
+= Kaspar, he can smell when coal is glowing! And Miss Himmelreich, she can tell people what they owe!
+ich: Und wer hat Angst und geht trotzdem?
+= And who is afraid and goes anyway?
+Sie macht den Mund auf. Dann macht sie ihn ganz langsam wieder zu.
+= She opens her mouth. Then she closes it again very slowly.
+finchen: Oh!
+= Oh!
++thema traurig7 wenn=ereignis:e_zehn
+# Geht es wieder?
+= Feeling better?
+finchen: Er hat an alle gedacht! Mittags schon! Das hat er doch gar nicht gewusst, dass er dann … Dass er nicht …
+= He thought of everybody! At noon already! He couldn't have known that he'd … That he wouldn't …
+Sie sucht das passende Satzzeichen und findet keins. Du auch nicht.
+= She searches for the right punctuation mark and can't find one. Neither can you.
+finchen: Ich mache das nächstes Jahr. Um fünf! Mit dem Korb! Einer muss es ja machen!
+= I'll do it next year. At five! With the basket! Somebody has to!
++zeige za_bindfaden
+finchen: Die hat er selbst geflickt! Er flickt alles selbst! Auch meine! Einmal hat er mir einen Knopf angenäht, den hat man nie wieder abbekommen!
+= He mended those himself! He mends everything himself! Mine as well! He once sewed a button on for me, and nobody ever got it off again!
++nichts
+finchen: Nicht auf die Schuhe treten! Die sind geputzt!
+= Don't step on the shoes! They've been polished!
+
+@stelle reihe7 ort=21.5/10.5 wenn=thema:finchen_schuhe7
+# Acht Paar Schuhe
+= Eight pairs of shoes
+Sie stehen auf dem roten Läufer, geputzt und leer. Am Rand steht noch ein Paar. Das sind deine. Finchen hat ihnen die Schnürsenkel gebügelt.
+= They are standing on the red runner, polished and empty. There is one more pair at the edge. Those are yours. Finchen has ironed the laces.
++griff wenden raetsel=r_schuhe
+# Die Schuhe umdrehen
+= Turn the shoes over
+Du hast alle wieder hingestellt, die Spitzen zur Wand. Bei einem Paar hast du dir besonders viel Mühe gegeben.
+= You have put them all back, toes to the wall. You took special care with one of the pairs.
++griff fuellen wenn=ereignis:e_bett raetsel=r_saeckchen
+# Die Säckchen verteilen
+= Hand out the little bags
+In jedem Schuh steckt jetzt etwas. Von oben sieht es aus wie acht Paar volle Backen.
+= There is something in every shoe now. From above it looks like eight pairs of full cheeks.
++griff stiefel wenn=ereignis:e_tor gibt=m_stiefel
+# Kaspars Stiefel nehmen
+= Take Kaspar's boots
+Sie sind so schwer wie zwei kleine Öfen. Im linken raschelt es.
+= They are as heavy as two small stoves. Something rustles in the left one.
+@raetsel r_schuhe art=handgriff gibt=za_bindfaden
+# Acht Paar Sohlen
+= Eight pairs of soles
+Dreh ein Paar nach dem anderen um. Zu jedem gibt es einen Satz.
+= Turn over one pair after another. There is a sentence for each.
+? Ein Schuh verrät, wo er war. Manche verraten, wo sie nie waren.
+= A shoe tells you where it has been. Some tell you where they have never been.
+? Von oben sieht man es auch: Farbe, Holz, Filz, Knöpfe, Zeitungspapier.
+= You can see it from above as well: paint, wood, felt, buttons, newspaper.
+! Du stellst den Stiefel wieder hin. Drei Nägel, dann ein Faden. Drei Nägel, dann ein Faden.
+= You put the boot down again. Three nails, then a thread. Three nails, then a thread.
+$ handgriff: "handwerk"
+$ bild: "schuhreihe"
++anfang
+Finchen hält die Laterne. Schuhe von unten anzusehen ist, als läse man fremde Tagebücher. Du flüsterst.
+= Finchen is holding the lantern. Looking at shoes from below is like reading other people's diaries. You are whispering.
++schritt rosalie teil=rosalie art=klopfen mal=1
+Diese Schuhe haben mehr gemalt als mancher Maler.
+= These shoes have done more painting than many a painter.
+! Rosa, Gelb und ein bisschen Himmel. Rosalie hat unterwegs überall kleine Rosen hinterlassen und es nie gemerkt.
+= Pink, yellow and a bit of sky. Rosalie has been leaving little roses everywhere she goes and has never noticed.
++schritt valentin teil=valentin art=klopfen mal=1
+Diese sind aus Holz und kommen trotzdem aus dem Tanzsaal.
+= These are made of wood and come from the ballroom all the same.
+! Vorn ist eine Stelle ganz blank. Dort hat sich Valentin gedreht. Immer auf demselben Fuß.
+= There is one spot at the front that is perfectly shiny. That is where Valentin turned. Always on the same foot.
+> „Das Paar kommt auch noch dran!“, flüstert Finchen. „Erst das, was im Satz steht!“
+= “We'll get to that pair!” whispers Finchen. “First the ones in the sentence!”
++schritt florentin teil=florentin art=klopfen mal=1
+Diese waren schon in Paris, Mailand und Madrid. Sagt man.
+= These have been to Paris, Milan and Madrid. They say.
+! Die Sohlen glänzen wie am ersten Tag. Neunzehn Jahre, und sie kennen nur diesen Hof.
+= The soles shine as they did on the first day. Nineteen years, and this yard is all they know.
+> „Der war doch noch gar nicht dran! Der ist sehr schüchtern!“
+= “It isn't that one's turn yet! That one's very shy!”
++schritt balduin teil=balduin art=klopfen mal=1
+Diese hört man nie. Das ist Absicht.
+= You never hear these. That is on purpose.
+! Dicker Filz. Er geht so leise, damit das Dunkle ihn nicht hört. Das Dunkle geht leider genauso leise.
+= Thick felt. He walks this quietly so that the dark won't hear him. Unfortunately the dark walks just as quietly.
+> „Pst! Die schlafen!“
+= “Shh! Those are asleep!”
++schritt philippa teil=philippa art=klopfen mal=1
+Diese waren an diesem Abend am weitesten im Schnee. Sie geben es nur ungern zu.
+= These went furthest into the snow this evening. They don't like to admit it.
+! Zwei schmale, spitze Absätze. An einem klebt noch ein rotes Haar aus dem Bart von Herrn Schmidt.
+= Two narrow, pointed heels. A red hair from Mr Schmidt's beard is still stuck to one of them.
+> „Die sind aus Hamburg! Die muss man siezen!“
+= “Those are from Hamburg! You have to be polite to them!”
++schritt finchen teil=finchen art=klopfen mal=1
+In diesen steckt vorn eine Zeitung.
+= There is a newspaper in the toes of these.
+! Zwei Nummern zu groß. „Ich wachse noch hinein!“, sagt Finchen. Sie sagt es seit drei Jahren.
+= Two sizes too big. “I'll grow into them!” says Finchen. She has been saying that for three years.
+> „Später! Erst raten!“
+= “Later! Guess first!”
++schritt eugenie teil=eugenie art=klopfen mal=1
+Diese stehen so gerade, dass man daran ein Bild aufhängen könnte.
+= These are standing so straight that you could hang a picture by them.
+! Gleichmäßig abgelaufen, links wie rechts. Vermutlich hat sie es jeden Abend nachgemessen.
+= Evenly worn, left and right. She probably measured them every evening.
+> „Die nicht verrücken! Sie merkt es!“
+= “Don't move those! She'll notice!”
++schritt kaspar teil=kaspar art=klopfen mal=1
+Eins ist noch übrig. Du hast es bis zum Schluss stehen lassen.
+= There is one pair left. You have been putting it off until the end.
+! Lauter Nägel, schön am Rand entlang. In der Mitte ist die Sohle mit Bindfaden festgebunden. Zweimal herum, und dann ein Knoten.
+= Lots of nails, neatly along the edge. In the middle the sole is tied on with string. Twice round, and then a knot.
+> „Die sind so schwer! Die machen wir zuletzt!“
+= “Those are so heavy! Let's do them last!”
+@fakt za_bindfaden ding bleibt
+# Drei Nägel, dann ein Faden
+= Three nails, then a thread
+Kaspars Stiefel sind mit Bindfaden geflickt, zweimal um die Sohle und dann ein Knoten. Genau so ein Abdruck liegt unter der Schokolade, vor Ferdinands Stuhl.
+= Kaspar's boots have been mended with string, twice round the sole and then a knot. There is a print exactly like that under the chocolate, in front of Ferdinand's chair.
+@ereignis e_leer wenn=raetsel:r_schuhe
+# Leere Schuhe
+= Empty shoes
+Finchen hat den Faden auch gesehen. Sie sagt nichts. Sie nimmt den Stiefel, haucht darauf und poliert die Spitze mit ihrem Ärmel.
+= Finchen has seen the thread as well. She says nothing. She takes the boot, breathes on it and polishes the toe with her sleeve.
+finchen: Der bekommt aber trotzdem etwas hinein.
+= But this one still gets something put in it.
+ich: Ja. Der auch.
+= Yes. This one, too.
+finchen: Es ist bloß nichts da! Er hat sie doch immer versteckt!
+= Only there's nothing here! He always hid them!
+
+// ---------------------------------------------------------------- Beim Tapfersten im ganzen Haus
+
+@gespraech balduin wenn=!ereignis:e_bett
+Er sitzt auf dem Feldbett und hat zwei Paar Socken übereinander an. Trüffel liegt auf dem inneren Paar.
+= He is sitting on the camp bed, wearing two pairs of socks, one on top of the other. Truffle is lying on the inner pair.
++thema mut7
+# Wer ist der Tapferste im ganzen Haus?
+= Who is the bravest person in the house?
+balduin: Der Kaspar. Oder das Fräulein Himmelreich. Ich jedenfalls nicht, ich habe schon Angst vor dem Wort.
+= Kaspar. Or Miss Himmelreich. Not me, anyway, even the word frightens me.
+ich: Sie gehen seit dreißig Jahren jede Nacht hinaus.
+= You've been going out there every night for thirty years.
+balduin: Ja. Aber doch mit Angst!
+= Yes. But I'm frightened when I do!
+ich: Genau das meine ich.
+= That's exactly what I mean.
++thema bett7 wenn=thema:finchen_versteck7
+# Was ist eigentlich unter Ihrem Bett?
+= What is under your bed, actually?
+Er zieht sofort die Füße hoch. Trüffel fällt dabei um.
+= He pulls up his feet at once. Truffle falls over.
+balduin: Das weiß niemand. Da sehe ich nicht nach. Seit dreißig Jahren nicht. Da unten ist es dunkel, und wer weiß, wer sich da etwas denkt.
+= Nobody knows. I never look. I haven't for thirty years. It's dark down there, and who knows who's thinking what.
+ich: Und wer wusste, dass Sie da nie nachsehen?
+= And who knew that you never look there?
+balduin: Der Herr Himmelreich. Er hat gesagt, das sei der sicherste Ort der ganzen Fabrik.
+= Mr Himmelreich. He said it was the safest place in the whole factory.
+Ihr seht euch an. Dann seht ihr beide nach unten.
+= You look at each other. Then you both look down.
++nichts
+balduin: Zeigen Sie es lieber der Laterne. Die sieht besser als ich.
+= You'd better show it to the lantern. It can see better than I can.
+
+@ereignis e_bett wenn=thema:balduin_bett7
+# Unter dem Bett
+= Under the bed
+balduin: Ich mache das. Das ist mein Bett und mein Dunkel.
+= I'll do it. It's my bed and my dark.
+Er kniet sich hin. Er schiebt die Laterne vor, dann den Arm und dann, nach einer sehr langen Pause, den Kopf. Trüffel kriecht hinterher, damit er nicht so allein ist.
+= He kneels down. He pushes the lantern in first, then his arm and then, after a very long pause, his head. Truffle crawls in after him so that he won't be so alone.
+balduin: Da ist ja gar nichts Schlimmes! Da ist mein Hausschuh! Den suche ich seit vier Jahren!
+= There's nothing bad here at all! Here's my slipper! I've been looking for that for four years!
+Dann ist es eine Weile still. Dann schiebt sich ein Korb ins Licht. Er ist voller kleiner Säckchen aus rotem Stoff. Oben liegt ein Zettel, braune Tinte, bergauf: „Für morgen früh, fünf Uhr. F.“
+= Then it is quiet for a while. Then a basket comes sliding into the light. It is full of little bags made of red cloth. On top lies a note, brown ink, uphill: “For tomorrow morning, five o'clock. F.”
+balduin: Dann hat er ja mich gemeint. Dreißig Jahre lang. Mit dem Tapfersten.
+= Then he meant me. For thirty years. The bravest one.
+Er setzt die Mütze ab, sieht hinein und setzt sie wieder auf. Sie sitzt jetzt anders.
+= He takes off his cap, looks inside and puts it on again. It sits differently now.
+
+// ---------------------------------------------------------------- Neun Leute, zehn Säckchen
+
+@raetsel r_saeckchen art=zuordnen
+# Säckchen ohne Namen
+= Bags without names
+Ferdinand hat keine Namen darauf geschrieben. Namen konnte er sich merken. Er fand sie nur zu kurz.
+= Ferdinand didn't write any names on them. He could remember names. He just thought they were too short.
++links
+„Für die linke Schulter.“
+= “For the left shoulder.”
+„Für die Hand, die auch um Mitternacht nicht zittert.“
+= “For the hand that doesn't shake, not even at midnight.”
+„Für die, die immer recht hat. Auch heute.“
+= “For the one who is always right. Today as well.”
+„Für den, der immer ein Stück rutscht.“
+= “For the one who always moves up a bit.”
+„Für das Ausrufezeichen!“
+= “For the exclamation mark!”
+„Für unterwegs. Diesmal wirklich.“
+= “For the journey. For real this time.”
+„Für den Tapfersten im ganzen Haus.“
+= “For the bravest person in the house.”
+„Für den netten Herrn mit den Damenschuhen.“
+= “For the nice gentleman in the ladies' shoes.”
++rechts
+Holzschuhe, vorn blank getanzt
+= Clogs, danced shiny at the front
+Kleine Schuhe mit rosa Klecksen
+= Small shoes with pink blots
+Blaue Schuhe, genau parallel
+= Blue shoes, exactly parallel
+Stiefel, mit Bindfaden geflickt
+= Boots, mended with string
+Schuhe mit einer Zeitung darin
+= Shoes with a newspaper in them
+Reiseschuhe mit nagelneuen Sohlen
+= Travelling shoes with brand new soles
+Schuhe aus dickem Filz
+= Shoes made of thick felt
+Rote Schuhe mit sehr schmalen Absätzen
+= Red shoes with very narrow heels
+? Auf welcher Schulter lag jeden Morgen seine Hand? Und wer rutscht auf der Kesselbank?
+= Which shoulder did his hand rest on every morning? And who moves up on the boiler bench?
+? Den Tapfersten habt ihr gerade gefunden. Er lag unter seinem eigenen Bett.
+= You have just found the bravest person. He was lying under his own bed.
+! Acht Säckchen, acht Paar Schuhe. Es passt alles. Er hat jeden von ihnen ganz genau gekannt.
+= Eight little bags, eight pairs of shoes. It all fits. He knew every one of them so very well.
+
+@ereignis e_zehn wenn=raetsel:r_saeckchen gibt=za_zehntes
+# Eins zu viel
+= One too many
+Zwei Säckchen liegen noch im Korb. Auf dem einen steht: „Für unseren Gast. Zwei ganze Stücke.“
+= There are two little bags left in the basket. One of them says: “For our guest. Two whole pieces.”
+Das bist du. Du stellst es in deinen linken Schuh und musst dabei sehr lange die Schleife richten.
+= That is you. You put it in your left shoe, and it takes you a very long time to straighten the bow.
+finchen: Neun Leute! Neun Säckchen! Und das da?
+= Nine people! Nine bags! And that one?
+Auf dem zehnten steht gar kein Satz. Da ist nur ein Kringel, mit brauner Tinte. Er dreht sich zweimal um sich selbst und hat ein lustiges Ende.
+= There is no sentence at all on the tenth. There is only a curl, in brown ink. It turns round itself twice and has a funny end.
+finchen: Was soll das denn sein? Eine Schnecke?
+= What's that supposed to be? A snail?
+Du kennst jemanden mit so einem Kringel. Er sitzt hinten.
+= You know somebody with a curl like that. It is at the back.
+ich: Er hat es gewusst.
+= He knew.
++wahl
+# Wohin mit dem zehnten Säckchen?
+= Where should the tenth bag go?
+++option stiefel gibt=g_zart_zehn_stiefel
+# Neben Kaspars Stiefel. Dort gehört es hin.
+= Next to Kaspar's boots. That's where it belongs.
+Du stellst es genau dazwischen. Es sieht aus, als hätten die Stiefel ein Kind bekommen.
+= You put it exactly in between. It looks as if the boots have had a baby.
+++option tasche gibt=g_zart_zehn_tasche
+# In deine Tasche. Du gibst es ihm selbst.
+= In your pocket. You'll give it to him yourself.
+Es ist warm und riecht nach Kartoffeln. Finchen sieht dich an und fragt nichts. Das muss sie große Mühe kosten.
+= It is warm and smells of potatoes. Finchen looks at you and doesn't ask. That must be very hard for her.
+@fakt za_zehntes schrift bleibt
+# Das zehnte Säckchen
+= The tenth bag
+Ferdinand hat zehn Säckchen gepackt, für neun Leute. Auf dem zehnten steht kein Satz, da ist nur ein Kringel. Es riecht nach Kartoffeln. Ferdinand hat also gewusst, wer hinter den Kohlen wohnt.
+= Ferdinand packed ten little bags for nine people. There is no sentence on the tenth, only a curl. It smells of potatoes. So Ferdinand knew who was living behind the coal.
+
+// ---------------------------------------------------------------- Der große Hahn
+
+@gespraech valentin wenn=ereignis:e_zehn
+Er steht auf der Schwelle, in Socken. Die Zehen hat er über die Kante gebogen, als stünde er an einem Schwimmbecken.
+= He is standing on the threshold in his socks. His toes are curled over the edge as if he were at a swimming pool.
++thema hahn7
+# Wie dreht man den großen Hahn auf?
+= How do you turn on the big tap?
+valentin: Mit der Brust. Mit den Händen allein rührt der sich nicht. Man lehnt sich dagegen und denkt an etwas Schweres.
+= With your chest. It won't budge if you only use your hands. You lean against it and think of something heavy.
+ich: Und wenn man eine Weste trägt?
+= And if you're wearing a waistcoat?
+Er antwortet nicht. Er streicht nur seine Schürze glatt. An der Schürze ist kein einziger Knopf.
+= He doesn't answer. He only smooths his apron. There isn't a single button on the apron.
+valentin: Darum trage ich Schleifen.
+= That's why I wear bows.
++thema schuhe7v wenn=!raetsel:r_hahn
+# Waren Sie heute Nacht an diesem Hahn?
+= Were you at this tap last night?
+valentin: Um halb fünf, zum Füllen. Danach fasst ihn keiner mehr an. Er tropft sonst, und dann weint er die ganze Nacht.
+= At half past four, to fill the kettle. After that nobody touches it. Otherwise it drips, and then it cries all night.
++zeige za_knopf
+Er sieht den Knopf an. Dann sieht er sehr lange den Kessel an.
+= He looks at the button. Then he looks at the kettle for a very long time.
+valentin: Er hat ihn immer mit dem Daumen poliert. Beim Zuhören. Den obersten.
+= He always used to polish it with his thumb. While he was listening. The top one.
++zeige za_zehntes
+valentin: Ein Kringel. Ja. So eine Form habe ich ihm im Sommer gegossen. Er hat gesagt, es sei für eine Schnecke.
+= A curl. Yes. I made him a mould like that in the summer. He said it was for a snail.
++nichts
+valentin: Ich sehe es mir an, wenn ich wieder etwas sehen kann.
+= I'll look at it once I can see properly again.
+
+@stelle hahn7 ort=schokohahn wenn=thema:valentin_hahn7
+# Der große Hahn
+= The big tap
+Ein rotes Rad, so groß wie ein Wagenrad. Darüber hängt das Glöckchen. Rechts unten hat sich die Schokolade gestaut und ist hart geworden. Der Stiefel mit dem Faden stand genau hier, die Spitze am Rad.
+= A red wheel, as big as a cartwheel. The little bell hangs above it. At the bottom right the chocolate has piled up and gone hard. The boot with the thread stood right here, toe to the wheel.
++griff drehen raetsel=r_hahn
+# Sich gegen das Rad stemmen
+= Lean against the wheel
+Das Glöckchen schwingt noch ein bisschen nach. Es klingelt nicht. Es denkt nur daran.
+= The little bell is still swinging a bit. It doesn't ring. It is only thinking about it.
+@raetsel r_hahn art=handgriff gibt=za_knopf
+# Mit der ganzen Brust
+= With all your weight
+Dreh am großen Hahn. Dann sieh nach, was dahinter liegt.
+= Turn the big tap. Then see what is lying behind it.
+? Das Rad dreht man im Kreis. Der Kessel ist leer, es kommt nichts mehr heraus.
+= Turn the wheel in a circle. The kettle is empty, nothing will come out.
+? Unten rechts blitzt etwas in der harten Schokolade. Häng die Laterne davor.
+= Something is glinting in the hard chocolate at the bottom right. Put the lantern in front of it.
+? Leg es auf das Tuch, reib es sauber und dreh es um.
+= Put it on the cloth, rub it clean and turn it over.
+! Du legst den Knopf in deine Hand und machst sie zu. Er ist sehr klein. Er wird darin warm.
+= You put the button in your hand and close it. It is very small. It gets warm in there.
+$ handgriff: "handwerk"
+$ bild: "grosserhahn"
++anfang
+Du legst beide Hände auf das Rad. Es ist kalt und denkt nicht daran, sich zu drehen.
+= You put both hands on the wheel. It is cold and has no intention of turning.
++schritt rad teil=rad art=drehen mal=0.5
+Mit der Brust gegen das Rad lehnen und drehen
+= Lean your chest against the wheel and turn it
+! Es gibt nach, mit einem Ruck. Etwas drückt dich dabei gegen das Brustbein. Genau dort, wo bei einer Weste der oberste Knopf sitzt.
+= It gives way with a jerk. Something presses against your breastbone. Right where the top button of a waistcoat would be.
++schritt laterne teil=laterne art=tragen
+Die Laterne vor die harte Schokolade halten
+= Hold the lantern up to the hard chocolate
+! Da sitzt etwas Rundes. Es glänzt an einer Seite wie ein halber Mond.
+= There is something round in there. One side of it is shining like a half moon.
+> „Erst das Rad“, sagt Valentin hinter dir. „Der Reihe nach. So war es ja auch.“
+= “The wheel first,” says Valentin behind you. “One thing after another. That's how it was, after all.”
++schritt waerme teil=waerme art=druecken sek=2
+Warten, bis die Schokolade weich wird
+= Wait until the chocolate goes soft
+! Sie seufzt und lässt los.
+= It sighs and lets go.
+> Das sitzt fest. Mit Gewalt zerbricht es.
+= That is stuck. If you force it, it will break.
++schritt knopf teil=knopf art=tragen
+Es herausziehen und auf das Tuch legen
+= Pull it out and put it on the cloth
+! Es ist so groß wie eine Münze und schwerer, als es aussieht.
+= It is as big as a coin and heavier than it looks.
+> Das sitzt fest. Erst muss es warm werden.
+= That is stuck. It has to get warm first.
++schritt reiben teil=reiben art=wischen
+Die Schokolade abreiben
+= Rub off the chocolate
+! Eine kleine Flamme. Aus Messing, sauber geprägt. Du hast sie gestern schon gesehen, sechsmal untereinander.
+= A little flame. Made of brass, neatly stamped. You saw it yesterday, six of them in a row.
++schritt wenden teil=wenden art=klopfen mal=1
+Den Knopf umdrehen
+= Turn the button over
+! Hinten hängt noch der Faden. Zweimal herum, und dann ein Knoten.
+= The thread is still hanging from the back. Twice round, and then a knot.
+> Du willst es umdrehen. Dann reibst du es doch erst sauber. Du hast es auf einmal nicht mehr eilig.
+= You want to turn it over. But then you decide to rub it clean first. All of a sudden you are in no hurry.
++ruf los
+Noch ein bisschen. Weich ist etwas anderes.
+= A little longer. That isn't soft yet.
++ruf glocke
+Pling. Alle im Flur drehen sich um. Dann dreht sich keiner mehr um.
+= Ping. Everybody in the hall turns round. Then nobody does.
+@fakt za_knopf ding bleibt
+# Der Knopf hinter dem Rad
+= The button behind the wheel
+Hinter dem Rad vom großen Hahn klebte ein Messingknopf in der Schokolade. Vorn ist eine kleine Flamme darauf. Hinten hängt noch ein Stück Bindfaden, mit einem Knoten.
+= A brass button was stuck in the chocolate behind the wheel of the big tap. There is a little flame on the front. A piece of string is still hanging from the back, with a knot in it.
+
+// ---------------------------------------------------------------- Sechs Stück, kein siebtes
+
+@gespraech eugenie
+Sie sitzt sehr aufrecht. Unter dem Schreibtisch sieht man ihre Füße. Ein Strumpf ist blau. Der andere ist schwarz.
+= She is sitting very upright. You can see her feet under the desk. One stocking is blue. The other is black.
++thema strumpf7
+# Fräulein Himmelreich, Ihre Strümpfe …
+= Miss Himmelreich, your stockings …
+eugenie: Sind in Ordnung. Dieses Paar kommt zweimal vor. Das andere liegt in der Schublade und sieht genauso aus.
+= Are in order. There are two of this pair. The other one is in the drawer and looks exactly the same.
+Philippa hat davon gewusst. Man sieht es daran, wie sie nicht lacht.
+= Philippa knew. You can tell by the way she isn't laughing.
++thema sechs7 wenn=raetsel:r_hahn gibt=za_kein_siebter
+# Wie viele Knöpfe mit einer Flamme gibt es?
+= How many buttons with a flame are there?
+Sie muss nicht nachsehen. Sie sieht trotzdem nach.
+= She doesn't need to look it up. She looks it up all the same.
+eugenie: Sechs Stück, Messing, handgeprägt. Zum zwanzigsten Jahr. Ferdinand wollte sieben bestellen. Einen in Reserve.
+= Six pieces, brass, stamped by hand. For his twentieth year. Ferdinand wanted to order seven. One as a spare.
+ich: Und?
+= And?
+eugenie: Ich habe den siebten gestrichen. „Kaspar verliert nichts“, habe ich gesagt.
+= I crossed out the seventh. “Kaspar never loses anything,” I said.
+Du legst den Knopf auf den Tisch, mitten auf eine leere Zeile. Er passt genau hinein.
+= You put the button on the desk, right on an empty line. It fits exactly.
+eugenie: Dann hatte ich unrecht.
+= Then I was wrong.
+Es ist sehr still. Philippa schiebt ihr das Lineal hin. Eugenie schiebt es zurück.
+= It is very quiet. Philippa pushes the ruler over to her. Eugenie pushes it back.
++zeige za_spuren
+eugenie: Unter der Schokolade. Natürlich. Unter allem liegt etwas. Darum räume ich ja auf.
+= Under the chocolate. Of course. There's something under everything. That's why I tidy up.
++zeige za_zehntes
+eugenie: Zehn. Er hat mir gesagt, er hätte sich verzählt. Verzählt hat er sich nie. Es war das Einzige, was wir gemeinsam hatten.
+= Ten. He told me he had miscounted. He never miscounted. It was the only thing we had in common.
++nichts
+eugenie: Dafür gibt es keine Spalte. Und heute mache ich auch keine neue auf.
+= There's no column for that. And I'm not opening a new one today.
+@fakt za_kein_siebter aussage bleibt
+# Kein siebter Knopf
+= No seventh button
+Ferdinand hat für Kaspars zwanzigstes Jahr sechs Messingknöpfe prägen lassen. Einen siebten gibt es nicht. Eugenie hat ihn gestrichen, denn Kaspar verliert nichts.
+= Ferdinand had six brass buttons made for Kaspar's twentieth year. There is no seventh. Eugenie crossed it out, because Kaspar never loses anything.
+
+@schluss za_knopf,za_bindfaden gibt=za_angenaeht
+Du hältst den Knopf neben die Sohle. Zweimal herum, und dann ein Knoten. Es ist derselbe Bindfaden, dieselbe Hand und dieselbe Geduld. Wer so flickt, will, dass etwas hält.
+= You hold the button next to the sole. Twice round, and then a knot. It is the same string, the same hand and the same patience. Anyone who mends things like that wants them to hold.
+@fakt za_angenaeht gedanke bleibt
+# Dieselbe Hand
+= The same hand
+Der Knopf war mit demselben Bindfaden angenäht, mit dem Kaspars Stiefel geflickt sind. Kaspar stand am Stuhl, und Kaspar stand am großen Hahn.
+= The button was sewn on with the same string that Kaspar's boots are mended with. Kaspar stood by the chair, and Kaspar stood at the big tap.
+
+// ---------------------------------------------------------------- Sechs Minuten
+
+@stelle probiertisch7 ort=probiertisch wenn=za_angenaeht
+# Ferdinands Probiertisch
+= Ferdinand's tasting table
+Ein kleiner Löffel, eine Serviette und eine Karte, auf der noch nichts steht. Du stellst zwei Pralinen darauf. Eine ist rund und trägt eine Fliege aus Zucker. Die andere ist groß und ein bisschen schief.
+= A small spoon, a napkin and a card with nothing written on it yet. You put two chocolates on it. One is round and wears a sugar bow tie. The other is big and a bit crooked.
++griff stellen raetsel=r_ablauf
+# Die sechs Minuten nachstellen
+= Re-enact the six minutes
+Du nimmst die beiden Pralinen wieder herunter. Du isst sie nicht.
+= You take the two chocolates away again. You don't eat them.
+@raetsel r_ablauf art=handgriff gibt=za_ablauf
+# Von halb zehn bis Viertel vor zehn
+= From half past nine to a quarter to ten
+Stell Kaspar an seine Plätze, Minute für Minute. Ferdinand bleibt sitzen.
+= Put Kaspar in his places, minute by minute. Ferdinand stays in his chair.
+$ handgriff: "tathergang"
+$ figuren: ["kaspar", "ferdinand"]
++platz rad ort=am_grossen_rad
+# Großes Rad
+= Big wheel
++platz rohr x=8.5 y=9.5
+# Warmes Rohr
+= Warm pipe
++platz hinten x=10.5 y=4.5
+# Hinter dem Stuhl
+= Behind the chair
++platz sitz ort=bei_ferdinand
+# Probierstuhl
+= Tasting chair
++platz hahn ort=am_grossen_kessel
+# Großer Hahn
+= Big tap
++aussagen
+- Balduins Papier: Zwei Löcher, eins für jede Minute. Dann sechzehn Minuten lang nichts. Danach geht es weiter.
+= Balduin's paper: Two holes, one for each minute. Then nothing for sixteen minutes. After that it goes on.
+- Der Weg: Vom großen Rad bis zum großen Hahn sind es am warmen Rohr entlang zwei Minuten.
+= The way: Along the warm pipe it takes two minutes from the big wheel to the big tap.
+- Die Spuren: Hinein bis zum Stuhl, dann zum Hahn. Beim Hahn hören sie auf.
+= The footprints: In as far as the chair, then to the tap. At the tap they stop.
+- Balduin: „Um sechs nach halb zehn hat das Glöckchen geläutet. Einmal.“
+= Balduin: “The little bell rang at nine thirty-six. Once.”
+- Ferdinand ist nicht aufgestanden. Er saß dort jeden Abend und hat gekostet.
+= Ferdinand didn't get up. He sat there every evening and tasted.
++moment 21:31 kaspar=rad ferdinand=sitz
+Der erste Pfiff ist vorbei. Die Nadel fällt einen Strich, dann noch einen.
+= The first whistle is over. The needle drops by one mark, then by another.
+! kaspar: Das zweite Loch auf dem Papier. Da hat noch jemand gedreht.
+= The second hole in the paper. Somebody was still turning then.
+! ferdinand: Er hat gekostet, wie jeden Abend. Dabei saß er.
+= He was tasting, as he did every evening. He sat down for that.
++moment 21:34 kaspar=rohr ferdinand=sitz
+Alles ist weiß. Eine Hand liegt auf einem warmen Rohr.
+= Everything is white. A hand is lying on a warm pipe.
+! kaspar: Jetzt fehlen die Löcher. Und angekommen ist er noch nicht.
+= The holes are missing now. And he hasn't arrived yet.
+! ferdinand: Er hat gekostet, wie jeden Abend. Dabei saß er.
+= He was tasting, as he did every evening. He sat down for that.
++moment 21:35 kaspar=hinten ferdinand=sitz
+Zwei Stiefel stehen nebeneinander, die Spitzen nach vorn. Jemand sagt freundlich etwas über Schokolade.
+= Two boots are standing side by side, toes to the front. Somebody says something kind about chocolate.
+! kaspar: Dort standen die Stiefel eine Weile nebeneinander.
+= That is where the boots stood side by side for a while.
+! ferdinand: Er hat gekostet, wie jeden Abend. Dabei saß er.
+= He was tasting, as he did every evening. He sat down for that.
++moment 21:36 kaspar=hahn ferdinand=sitz
+Pling.
+= Ping.
+! kaspar: Das Glöckchen läutet nur, wenn jemand den Hahn aufdreht.
+= The little bell only rings when somebody turns on the tap.
+! ferdinand: Er ist nicht mehr aufgestanden.
+= He never got up again.
++moment 21:48 kaspar=rad ferdinand=sitz
+Die Nadel fällt achtzehn Striche auf einmal. Im Pförtnerhaus lacht jemand vor Erleichterung.
+= The needle drops eighteen marks at once. In the gatehouse somebody laughs with relief.
+! kaspar: Nach sechzehn Minuten dreht wieder jemand am Rad.
+= After sixteen minutes somebody is turning the wheel again.
+! ferdinand: Er ist nicht mehr aufgestanden.
+= He never got up again.
++ende
+So war es. Du hast es jetzt gesehen. Du würdest es gern zurückgeben.
+= That is how it was. Now you have seen it. You would like to give it back.
+@fakt za_ablauf gedanke bleibt
+# Sechs Minuten
+= Six minutes
+Zwei Minuten am Rad, zwei Minuten am warmen Rohr, eine Weile hinter dem Stuhl. Dann ging der große Hahn auf. Zwischen dem Hahn und dem Rad fehlen noch einige Minuten. In dieser Zeit verschwand das blaue Buch.
+= Two minutes at the wheel, two minutes along the warm pipe, a while behind the chair. Then the big tap was turned on. Between the tap and the wheel a few minutes are still missing. That is when the blue book disappeared.
+
+// ---------------------------------------------------------------- Bericht
+
+@bericht wenn=raetsel:r_ablauf
+# Das sechste Pralinenpapier
+= The sixth chocolate wrapper
+Unter der Schokolade gehen Stiefel {wohin}.
+= Under the chocolate, boots go {wohin}.
+Um die Sohle ist {womit} gebunden, und daran hing auch {was}.
+= There is {womit} tied round the sole, and {was} was hanging from the same kind.
+Um sechs nach halb zehn stand {wer} am großen Hahn.
+= At nine thirty-six {wer} was standing at the big tap.
+Ferdinand hat davon {merken}.
+= Ferdinand {merken}.
+? Lies im Notizbuch, was unter der Decke lag.
+= Read in your notebook what was under the blanket.
+? Ein einziger Schlag, von hinten. Das stand schon auf dem zweiten Papier.
+= A single blow, from behind. That was already on the second wrapper.
++liste wohin wohin=2
+- nur hinein
+= only in
+- hinein und wieder hinaus
+= in and out again
+- immer im Kreis
+= round and round
++liste womit womit=3
+- ein Geschenkband
+= a gift ribbon
+- ein Schnürsenkel
+= a shoelace
+- ein Bindfaden
+= some string
++liste was was=1
+- der Knopf mit der Flamme
+= the button with the flame
+- der Goldene Löffel
+= the Golden Spoon
+- ein Glöckchen aus Zucker
+= a little sugar bell
++liste wer wer=3
+- Valentin
+= Valentin
+- Philippa
+= Philippa
+- Kaspar
+= Kaspar
++liste merken merken=1
+- nichts gemerkt
+= knew nothing about it
+- alles gewusst
+= knew everything about it
+
+// ---------------------------------------------------------------- Eine Lücke
+
+@gespraech kaspar wenn=!bericht
+Er schaufelt Kohlen, in dicken grauen Socken. Sein Kittel ist bis oben zugeknöpft. „Um sechs“, sagt sein Rücken.
+= He is shovelling coal in thick grey socks. His work coat is buttoned right up to the top. “At six,” says his back.
++thema stiefel7
+# Finchen hat auch Ihre Stiefel bekommen?
+= So Finchen got your boots as well?
+kaspar: Hat gefragt.
+= She asked.
+ich: Und wenn Sie nicht gewollt hätten?
+= And if you hadn't wanted to?
+kaspar: Hat gefragt.
+= She asked.
++nichts
+kaspar: Um sechs.
+= At six.
+
+@gespraech kaspar wenn=bericht,!raetsel:r_heizen
+Er hört auf zu schaufeln, bevor du etwas gesagt hast. Er stellt sich vor das Feuer, damit du nicht im Zug stehst.
+= He stops shovelling before you have said anything. He stands in front of the fire so that you are out of the draught.
++thema weste7
+# Machen Sie bitte den Kittel auf, Herr Lohmann.
+= Please open your coat, Mr Lohmann.
+kaspar: Ist kalt draußen.
+= It's cold outside.
+ich: Wir sind drinnen.
+= We're inside.
+kaspar: Ja.
+= Yes.
+Er tut es nicht. Er wartet. Er wartet, bis du ihm zeigst, was du in der Hand hast.
+= He doesn't do it. He waits. He is waiting for you to show him what you have in your hand.
++zeige za_knopf gibt=f_weste
+Du machst die Hand auf. Er sieht hinein, wie man in ein Nest sieht.
+= You open your hand. He looks into it the way you look into a nest.
+kaspar: Den habe ich gesucht.
+= I was looking for that.
++zeige za_spuren
+Er sieht auf seine Socken hinunter.
+= He looks down at his socks.
+kaspar: Hat eine Menge Schokolade gebraucht.
+= Took a lot of chocolate.
++zeige za_ablauf
+kaspar: Sie haben gut gerechnet. Der Balduin auch.
+= You worked it out well. So did Balduin.
++nichts
+kaspar: Das ist es nicht. Sie wissen, was es ist.
+= That's not it. You know what it is.
+@fakt f_weste aussage
+# „Den habe ich gesucht“
+= “I was looking for that”
+Kaspar hat den Knopf sofort erkannt. Er sagt nicht, dass er ihm nicht gehört.
+= Kaspar recognised the button at once. He doesn't say that it isn't his.
+
+@ereignis e_weste wenn=f_weste
+# Fünf Knöpfe
+= Five buttons
+Kaspar knöpft den Kittel auf. Er fängt unten an, damit es länger dauert. Darunter trägt er die gute Weste. Eine Flamme, noch eine, noch eine, noch eine, noch eine. Ganz oben hängt nur ein Stück Bindfaden.
+= Kaspar unbuttons his coat. He starts at the bottom so that it takes longer. Under it he is wearing his good waistcoat. One flame, another, another, another, another. Right at the top there is only a bit of string.
+kaspar: Er hat gesagt: „Damit du immer eine Flamme hast. Auch wenn der Kessel aus ist.“
+= He said: “So that you'll always have a flame. Even when the boiler's out.”
+Du sagst nichts. Manchmal ist das die beste Frage.
+= You say nothing. Sometimes that is the best question.
+kaspar: Ich habe gesagt: danach.
+= I said: after that.
+ich: Es ist noch eine halbe Stunde bis sechs.
+= There's still half an hour until six.
+Er sieht auf deine Füße. Du bist zweimal in Socken über den Hof gelaufen. Um dich herum hat sich ein kleiner See gebildet.
+= He looks at your feet. You have crossed the yard twice in your socks. A small lake has formed around you.
+kaspar: Ausziehen.
+= Take those off.
+Er hängt deine Socken über das warme Rohr, sehr ordentlich, eine neben die andere. Dann gibt er dir die zweite Schaufel.
+= He hangs your socks over the warm pipe, very neatly, one beside the other. Then he hands you the second shovel.
+kaspar: Zu zweit geht es schneller.
+= It goes faster with two.
+
+@stelle feuer7 ort=dampfkessel wenn=ereignis:e_weste
+# Die Feuerklappe
+= The fire door
+Der Druck ist niedrig, die Glut ist rot. Zwei Haufen Kohlen liegen bereit. Der linke ist kleiner und sauberer. Den hat er für dich gemacht.
+= The pressure is low, the embers are red. Two heaps of coal are ready. The one on the left is smaller and cleaner. He made that one for you.
++griff heizen raetsel=r_heizen
+# Mit Kaspar heizen
+= Stoke the fire with Kaspar
+Es ist jetzt so warm, dass am Fenster die Eisblumen wieder Wasser werden.
+= It is so warm now that the frost flowers on the window are turning back into water.
+@raetsel r_heizen art=handgriff gibt=za_gestaendnis
+# Eine Schaufel du, eine Schaufel er
+= One shovelful for you, one for him
+Heizt den Kessel zusammen. Nach jeder Schaufel ist er dran. Lass ihm Zeit.
+= Stoke the boiler together. After each of your shovelfuls it is his turn. Give him time.
+? Zieh die Klappe nach links auf. Dann bring eine Schaufel Kohlen ins Feuer.
+= Pull the door open to the left. Then carry a shovelful of coal to the fire.
+? Wenn Kaspar dran ist, lass die Hände still. Er redet nur, wenn ihn keiner drängt.
+= When it is Kaspar's turn, keep your hands still. He only talks if nobody rushes him.
+? Der Zug sitzt unter der Klappe. Man dreht ihn im Kreis.
+= The draught wheel is under the door. You turn it in a circle.
+! Kaspar stellt die Schaufel an die Wand. Er stellt sie so hin, dass sie nicht umfällt, wenn morgen ein anderer kommt.
+= Kaspar leans the shovel against the wall. He places it so that it won't fall over when somebody else comes tomorrow.
+$ handgriff: "handwerk"
+$ bild: "feuerklappe"
++anfang
+Er zeigt es dir nicht. Er fängt auch nicht an. Er wartet, bis du so weit bist.
+= He doesn't show you how. He doesn't start, either. He waits until you are ready.
++schritt klappe teil=klappe art=ziehen
+Die Feuerklappe aufziehen
+= Pull open the fire door
+! Es wird hell in seinem Gesicht. Er sieht müde aus und jünger als sonst.
+= His face lights up. He looks tired, and younger than usual.
++schritt kohle1 teil=kohle1 art=tragen
+Eine Schaufel Kohlen ins Feuer
+= A shovelful of coal on the fire
+! Es knistert. Jetzt ist er dran.
+= It crackles. Now it is his turn.
+> „Erst die Klappe“, sagt Kaspar.
+= “The door first,” says Kaspar.
++schritt er1 teil=er1 art=warten sek=4
+Kaspar ist dran
+= It is Kaspar's turn
+! „Zwanzig Jahre. Er ist jeden Tag gekommen. Hat gefragt, wie es dem Kessel geht. Nie, wie es mir geht. Ich habe gedacht, er weiß es.“
+= “Twenty years. He came every day. Asked how the boiler was. Never how I was. I thought he knew.”
++schritt kohle2 teil=kohle2 art=tragen
+Noch eine Schaufel
+= Another shovelful
+! Der Zeiger steigt einen Strich.
+= The needle goes up by one mark.
+> „Sachte“, sagt Kaspar. „Eine nach der anderen.“
+= “Easy,” says Kaspar. “One at a time.”
++schritt er2 teil=er2 art=warten sek=5
+Kaspar ist dran
+= It is Kaspar's turn
+! „Und dann liegt da der Plan. ‚Abreißen.‘ Er wollte uns abreißen. Mich. Den Kessel. Und noch jemanden. Wo sollen die denn hin.“
+= “And then the plan's lying there. ‘Pull down.’ He wanted to pull us down. Me. The boiler. And somebody else. Where are they supposed to go.”
++schritt zug teil=zug art=drehen mal=1
+Den Zug aufdrehen
+= Open the draught wheel
+! Das Feuer holt Luft. Kaspar auch.
+= The fire takes a breath. So does Kaspar.
+> „Noch nicht. Sonst zieht es die Glut hinaus.“
+= “Not yet. It'll suck the embers out.”
++schritt kohle3 teil=kohle3 art=tragen
+Noch eine Schaufel
+= Another shovelful
+! Du siehst nicht zu ihm hin. Man hört besser, wenn man ins Feuer sieht.
+= You don't look at him. You can hear better when you are looking into the fire.
++schritt er3 teil=er3 art=warten sek=5
+Kaspar ist dran
+= It is Kaspar's turn
+! „Drei Tage habe ich gewartet, dass er etwas sagt. Er hat auch gewartet. Das weiß ich jetzt. Ich habe gesehen, dass er etwas auf der Zunge hat. Und dann hat er wieder nur vorzüglich gesagt.“
+= “Three days I waited for him to say something. He was waiting too. I know that now. I could see there was something on the tip of his tongue. And then all he said was exquisite again.”
++schritt kohle4 teil=kohle4 art=tragen
+Die letzte Schaufel
+= The last shovelful
+! Sie ist die schwerste. Das kommt dir nicht nur so vor.
+= It is the heaviest. You aren't just imagining it.
++schritt er4 teil=er4 art=warten sek=6
+Kaspar ist dran
+= It is Kaspar's turn
+! „Im Nebel hat er mich gehört. Er hat sich nicht umgedreht. ‚Ah‘, hat er gesagt, ‚da kommt jemand, der nach Feuer riecht.‘ Er hat sich gefreut. Da war es schon zu spät.“
+= “He heard me in the fog. He didn't turn round. ‘Ah,’ he said, ‘here comes somebody who smells of fire.’ He was pleased. It was already too late by then.”
++schritt zu teil=klappe art=ziehen nach=0
+Die Klappe schließen
+= Close the door
+! Der Zeiger steht im Grünen. Bis in den letzten Winkel vom Haus knacken die warmen Rohre.
+= The needle is in the green. The warm pipes are creaking in every last corner of the house.
+> „Offen lassen. Wir sind noch nicht fertig.“
+= “Leave it open. We're not done yet.”
++ruf ungeduld
+Er hört mitten im Schwung auf. Du nimmst die Hände wieder weg. Er braucht einfach ein bisschen länger.
+= He stops in mid-swing. You take your hands away again. He just needs a little longer.
+@fakt za_gestaendnis aussage bleibt
+# Was Kaspar beim Heizen sagte
+= What Kaspar said while stoking
+Kaspar war es. Er dachte, Ferdinand wolle das Kesselhaus abreißen, mit ihm und Trüffel. Drei Tage lang hat er gewartet, dass Ferdinand etwas sagt. Ferdinand hat auch gewartet. Dann kam der Nebel.
+= It was Kaspar. He thought that Ferdinand meant to pull down the boiler house, and him and Truffle with it. For three days he waited for Ferdinand to say something. Ferdinand was waiting, too. Then came the fog.
+
+// ---------------------------------------------------------------- Alle
+
+@ereignis e_tuer_geheim wenn=raetsel:r_heizen,!g_zart_trueffel_sagen gibt=f_alle_da
+# Sechzehn Socken
+= Sixteen socks
+Es räuspert sich jemand. In der Tür stehen sie, alle auf einmal, in Socken. Balduin hat zwei Paar an. Vorn in der Mitte sitzt Trüffel, mit einem Schal um den Hals.
+= Somebody clears their throat. They are standing in the doorway, all of them at once, in their socks. Balduin is wearing two pairs. At the front in the middle sits Truffle with a scarf round his neck.
+Kaspar stellt sich davor, breit wie eine Tür. Es ist zu spät dafür, und er weiß es. Er tut es trotzdem.
+= Kaspar stands in front of him, as wide as a door. It is too late for that, and he knows it. He does it all the same.
+kaspar: Das ist der Kessel.
+= That's the boiler.
+eugenie: Kaspar. Wir wissen es. Seit Juni.
+= Kaspar. We know. We've known since June.
++personen valentin=6.5/6.5 finchen=5.5/7.5 rosalie=5.5/6.5 florentin=7.5/7.5 eugenie=6.5/5.5 philippa=7.5/5.5 balduin=4.5/7.5 kaspar=am_grossen_rad
+@ereignis e_tuer_sagen wenn=raetsel:r_heizen,g_zart_trueffel_sagen gibt=f_alle_da
+# Sechzehn Socken
+= Sixteen socks
+Es räuspert sich jemand. In der Tür stehen sie, alle auf einmal, in Socken. Balduin hat zwei Paar an. Kaspar sieht dich an. Du nickst.
+= Somebody clears their throat. They are standing in the doorway, all of them at once, in their socks. Balduin is wearing two pairs. Kaspar looks at you. You nod.
+Er geht zu den Brettern und zieht eins weg. Er hat es damals mit sechs Nägeln festgemacht. Jetzt nimmt er zwei Finger.
+= He goes over to the boards and pulls one away. He once fixed it with six nails. Now he uses two fingers.
+kaspar: Das ist Trüffel. Ich hätte fragen müssen. Es wohnt hier seit Juni.
+= This is Truffle. I should have asked. He's been living here since June.
+Trüffel tritt ins Licht. Es hat den Schal um und sehr viel Kohle im Gesicht. Niemand schreit. Niemand ist auch nur erstaunt.
+= Truffle steps into the light. He is wearing the scarf and has a lot of coal on his face. Nobody screams. Nobody is even surprised.
+eugenie: Kaspar. Wir wissen es. Seit Juni.
+= Kaspar. We know. We've known since June.
++personen valentin=6.5/6.5 finchen=5.5/7.5 rosalie=5.5/6.5 florentin=7.5/7.5 eugenie=6.5/5.5 philippa=7.5/5.5 balduin=4.5/7.5 kaspar=am_grossen_rad
+
+@ereignis e_alle wenn=f_alle_da gibt=za_gefragt
+# „Sie alle?“
+= “All of you?”
+kaspar: Sie alle?
+= All of you?
+valentin: Was glauben Sie, warum bei mir so viel schief wird?
+= Why do you think so much of mine comes out crooked?
+rosalie: Ich habe es gemalt. Achtzehnmal. Einmal mit Hut.
+= I painted him. Eighteen times. Once with a hat.
+florentin: Wir handeln miteinander. Kekse gegen Kohle. Ein sehr ehrlicher Geschäftspartner.
+= We do business. Biscuits for coal. A very honest trading partner.
+eugenie: „Kohlen, weich.“ Haben Sie wirklich geglaubt, ich kann das nicht lesen?
+= “Coal, soft.” Did you really think I couldn't read that?
+philippa: In Hamburg ist es eine Ziege.
+= In Hamburg it's a goat.
+finchen: Ich mache ihm immer eine Nougatfüllung extra!
+= I always make an extra nougat one for him!
+balduin: Mir hat es keiner gesagt!
+= Nobody told me!
+Kaspar sieht von einem zum anderen. Er bleibt an jedem Gesicht hängen, als stünde dort etwas in einer Sprache, die er einmal gekonnt hat.
+= Kaspar looks from one to the next. His eyes catch on every face, as if something were written there in a language he used to know.
+kaspar: Dann hätte ich fragen können.
+= Then I could have asked.
+Niemand antwortet. Eugenie nimmt ihre Brille ab. Valentin sieht auf den Zeh, der aus seiner Socke schaut.
+= Nobody answers. Eugenie takes off her glasses. Valentin looks at the toe peeping out of his sock.
+kaspar: Dann hätte ich ihn fragen können.
+= Then I could have asked him.
+Trüffel geht zu ihm hinüber und legt ihm den Kopf auf die Socken. Die Bank ist leer. Kaspar setzt sich darauf, ganz an den Rand. Er lässt sehr viel Platz.
+= Truffle walks over to him and lays his head on Kaspar's socks. The bench is empty. Kaspar sits down on it, right at the edge. He leaves a lot of room.
+Es dauert lange. Dann setzt sich Valentin.
+= It takes a long time. Then Valentin sits down.
++personen balduin=am_tor
+@fakt f_alle_da gedanke
+# Alle in der Tür
+= Everybody in the doorway
+Alle sind ins Kesselhaus gekommen, in Socken. Von Trüffel haben sie längst gewusst.
+= Everybody has come to the boiler house in their socks. They have known about Truffle for a long time.
+@fakt za_gefragt gedanke bleibt
+# Eine einzige Frage
+= A single question
+Alle haben von Trüffel gewusst, auch Ferdinand. Alle haben gewartet, dass Kaspar etwas sagt. Kaspar hat gewartet, dass Ferdinand etwas sagt. Es hätte eine einzige Frage gereicht.
+= Everybody knew about Truffle, even Ferdinand. Everybody was waiting for Kaspar to say something. Kaspar was waiting for Ferdinand to say something. A single question would have been enough.
+
+@gespraech kaspar wenn=ereignis:e_alle,!ereignis:e_tor
+Er sitzt auf der Kesselbank, zwischen Valentin und dem Rand. Man hört nur den Kessel.
+= He is sitting on the boiler bench, between Valentin and the edge. All you can hear is the boiler.
++thema loeffel7
+# Warum haben Sie den Goldenen Löffel genommen?
+= Why did you take the Golden Spoon?
+kaspar: Er hat ihn jeden Abend angesehen. Mich nicht. Dann habe ich ihn geputzt. Ich putze alles, was ich benutze.
+= He looked at it every evening. Never at me. Then I polished it. I polish everything I use.
++thema buch7
+# Wo ist das blaue Buch?
+= Where is the blue book?
+Er schüttelt den Kopf. Er sagt nicht nein. Er sagt: noch nicht.
+= He shakes his head. He isn't saying no. He is saying: not yet.
+kaspar: Erst die Kinder.
+= The children first.
++nichts
+kaspar: Es ist gleich sechs.
+= It's nearly six.
+
+// ---------------------------------------------------------------- Sechs Uhr
+
+@gespraech balduin wenn=ereignis:e_alle
+Er steht am Tor, mit Laterne und Wächteruhr. Trüffel sitzt vor ihm. Hinter ihm ist es zum ersten Mal ganz egal, wie dunkel es ist.
+= He is standing at the gate with his lantern and the watchman's clock. Truffle is sitting in front of him. Behind him, for the first time, it doesn't matter at all how dark it is.
++thema sechs7b wenn=!ereignis:e_tor
+# Wie lange noch?
+= How much longer?
+balduin: Eine Minute. Das Tor geht von selbst auf. Ich muss es nur anschauen, damit es sich traut.
+= One minute. The gate opens by itself. I only have to look at it so that it dares to.
++thema polizei7
+# Und die beiden Schutzleute?
+= And the two policemen?
+balduin: Stehen noch davor. Um fünf haben sie dreimal geklopft. Das heißt: „Uns ist kalt.“ Ich habe zweimal zurückgeklopft. Das war gelogen.
+= They're still outside. At five they knocked three times. That means: “We're cold.” I knocked back twice. That was a lie.
++nichts
+balduin: Nachher. Jetzt muss ich hinschauen.
+= Later. I have to keep looking now.
+
+@ereignis e_tor wenn=thema:balduin_sechs7b
+# Sechs Uhr
+= Six o'clock
+Balduin dreht den Schlüssel in der Wächteruhr. Das letzte Loch der Nacht. Im selben Augenblick macht es im Schloss klack, und das Tor geht auf, ganz von allein.
+= Balduin turns the key in the watchman's clock. The last hole of the night. At that very moment there is a click in the lock, and the gate opens, all by itself.
+Draußen ist es blau. Davor stehen Kinder. Es sind sehr viele, mit Laternen, Mützen und roten Nasen. Hinter ihnen stehen zwei Schutzleute, die sich ein Paar Handschuhe teilen.
+= It is blue outside. There are children standing there. There are a great many of them, with lanterns, hats and red noses. Behind them stand two policemen who are sharing one pair of gloves.
+Keines sagt etwas. Sie schauen an dir vorbei. Sie suchen jemanden mit einem runden Bauch.
+= Not one of them says anything. They look past you. They are looking for somebody with a round tummy.
+Finchen kommt über den Hof, mit dem ersten Tablett. Sie ist sehr blass. Da fährt der Wind um die Ecke und nimmt dem vordersten Nikolaus die Mütze ab.
+= Finchen comes across the yard with the first tray. She is very pale. Then the wind comes round the corner and takes the hat off the St Nicholas at the front.
+Zwei lange Ohren stehen in der Morgenluft.
+= Two long ears are standing up in the morning air.
+Ein kleines Mädchen macht einen Schritt nach vorn. Es sieht den Nikolaus an, sehr ernst und sehr lange.
+= A little girl takes a step forward. She looks at the St Nicholas, very seriously and for a very long time.
+„Der ist verkleidet“, sagt es. „Damit Ostern ihn nicht erkennt.“
+= “He's in disguise,” she says. “So that Easter won't recognise him.”
+Dann lacht jemand, und dann lachen alle, und dann wollen alle einen mit Ohren haben. Es sind genug da. Es sind sechzig.
+= Then somebody laughs, and then they all laugh, and then they all want one with ears. There are enough to go round. There are sixty.
+Kaspar steht im Hof, im Schnee, in Socken. Niemand hat ihn gerufen. Er hält zwei Paar dicke Handschuhe in der Hand. Er gibt sie den beiden Schutzleuten.
+= Kaspar is standing in the yard, in the snow, in his socks. Nobody called him. He is holding two pairs of thick gloves. He gives them to the two policemen.
+kaspar: Für Sie. Ich komme mit. Aber nicht gleich, wenn es geht.
+= For you. I'll come with you. But not straight away, if that's all right.
+Die beiden sehen ihn an, dann die Kinder und dann dich.
+= The two of them look at him, then at the children and then at you.
++wahl
+# Wo soll Kaspar die letzte Stunde sein?
+= Where should Kaspar spend the last hour?
+++option tor gibt=g_zart_kaspar_tor
+# „Am Tor. Jemand muss die Nikoläuse verteilen. Und zwar im Knien.“
+= “At the gate. Somebody has to hand out the St Nicholases. On their knees.”
+Kaspar geht in den Schnee hinunter, erst mit dem einen Knie, dann mit dem anderen. Er ist auch so noch groß. Das kleine Mädchen klopft ihm die Kohle von der Schulter.
+= Kaspar goes down in the snow, first on one knee, then on the other. He is still big like that. The little girl brushes the coal off his shoulder.
+++option heizen gibt=g_zart_kaspar_heizen
+# „Am Kessel. Die Kinder sollen hereinkommen, und es soll warm sein.“
+= “At the boiler. Let the children come inside, and let it be warm.”
+Kaspar nickt. Fünf Minuten später sitzen sechzig Kinder im Flur an der warmen Wand. Eins sagt, das Haus schnurrt. Es ist das Schönste, was je einer über seinen Kessel gesagt hat.
+= Kaspar nods. Five minutes later sixty children are sitting in the hall against the warm wall. One of them says that the house is purring. It is the nicest thing anybody has ever said about his boiler.
+
+@ereignis e_steht_tor wenn=wahl:e_tor=tor
+# Auf den Knien
+= On his knees
+Er kann es nicht so gut wie Ferdinand. Er sagt nichts dabei, und er sieht jedes Kind an, als müsste er es sich merken. Aber keines geht ohne Nikolaus fort.
+= He isn't as good at it as Ferdinand was. He doesn't say anything, and he looks at every child as if he had to remember them. But not one of them leaves without a St Nicholas.
++personen kaspar=4.5/20.5 finchen=5.5/20.5
+@ereignis e_steht_kessel wenn=wahl:e_tor=heizen
+# Eine warme Wand
+= A warm wall
+Die beiden Schutzleute sitzen mitten unter den Kindern. Einer hat einen Nikolaus mit Ohren bekommen und tut so, als wäre er für zu Hause.
+= The two policemen are sitting in the middle of the children. One of them has been given a St Nicholas with ears and is pretending it is for somebody at home.
++personen kaspar=am_grossen_rad finchen=im_flur
+
+// ---------------------------------------------------------------- Zwanzig weitere Jahre
+
+@gespraech kaspar wenn=ereignis:e_tor
+Er tritt von einem Fuß auf den anderen. Er würde nie sagen, dass er friert.
+= He is shifting from one foot to the other. He would never say that he is cold.
++thema anziehen7 wenn=m_stiefel
+# Ihre Stiefel, Herr Lohmann.
+= Your boots, Mr Lohmann.
+kaspar: Das war nicht nötig.
+= There was no need for that.
+ich: Doch.
+= Yes, there was.
+Er nimmt den rechten und fährt hinein. Beim linken hält er inne. Etwas ist darin.
+= He takes the right one and slips into it. With the left one he stops. There is something in it.
++nichts
+kaspar: Später. Wenn es ein Später gibt.
+= Later. If there is a later.
+
+@ereignis e_faden wenn=thema:kaspar_anziehen7 gibt=za_rolle
+# Im linken Stiefel
+= In the left boot
+Es ist das rote Säckchen. Er dreht es um und liest, was darauf steht. „Für den, der immer ein Stück rutscht.“ Er liest langsam, mit dem Finger unter jedem Wort.
+= It is the little red bag. He turns it over and reads what it says. “For the one who always moves up a bit.” He reads slowly, with his finger under every word.
+kaspar: Hat er das geschrieben?
+= Did he write that?
+ich: Gestern Mittag.
+= Yesterday at noon.
+Er zieht die Schleife auf. Darin liegt eine Praline, schief. Und darunter liegt eine Rolle Bindfaden, nagelneu, die größte, die es zu kaufen gibt. Um die Rolle ist ein Zettel gewickelt.
+= He undoes the bow. Inside there is a chocolate, a crooked one. And under it is a ball of string, brand new, the biggest you can buy. There is a note wrapped round the ball.
+„Mein lieber Kaspar. Das müsste für die nächsten zwanzig Jahre reichen. F.“
+= “My dear Kaspar. This ought to last for the next twenty years. F.”
+Kaspar liest es. Er liest es noch einmal. Dann sieht er dich an, und zum ersten Mal in dieser Nacht versteht er etwas nicht, und es tut ihm weh.
+= Kaspar reads it. He reads it once more. Then he looks at you, and for the first time tonight there is something he doesn't understand, and it hurts him.
+kaspar: Zwanzig Jahre. Wo denn? Wenn er doch alles abreißt?
+= Twenty years. But where? If he was going to pull it all down?
+ich: Hat er das irgendwo erklärt?
+= Did he explain that anywhere?
+kaspar: Im Buch vielleicht. Im blauen. Ich habe es mitgenommen. Ich wollte wissen, warum. Und dann habe ich mich nicht getraut.
+= In the book, maybe. The blue one. I took it with me. I wanted to know why. And then I didn't dare.
+ich: Sie haben nicht hineingesehen?
+= You didn't look inside?
+Er schüttelt den Kopf. Er wickelt den Bindfaden auf und wieder ab.
+= He shakes his head. He winds the string on and off again.
+kaspar: Lesen Sie es mir vor. Bitte.
+= Read it to me. Please.
+Du glaubst, es ist das erste Mal, dass er jemanden um etwas gebeten hat.
+= You think it is the first time he has ever asked anybody for anything.
+@fakt za_rolle ding bleibt
+# Eine Rolle für zwanzig Jahre
+= A ball of string for twenty years
+In Kaspars Säckchen lag eine riesige Rolle Bindfaden. Dazu schrieb Ferdinand: „Das müsste für die nächsten zwanzig Jahre reichen.“ Wer jemanden fortschickt, schreibt so etwas nicht.
+= There was an enormous ball of string in Kaspar's little bag. Ferdinand wrote with it: “This ought to last for the next twenty years.” You don't write that to somebody you are sending away.
+
+@abspann
+Es wird hell. Balduin hatte recht, darauf zu bestehen. Er steht im offenen Tor, dreht sich um und sieht nach, was die ganze Zeit hinter ihm war. Es ist ein Hof mit Schnee. Er ist ein bisschen enttäuscht.
+= It is getting light. Balduin was right to insist. He is standing in the open gate, and he turns round to see what has been behind him all this time. It is a yard with snow in it. He is a little disappointed.
+Hinter Kaspars Namen auf deinem Zettel hast du jetzt etwas gemalt. Es ist ein Knopf. Du hast lange überlegt, ob du die Flamme mitmalen sollst. Du hast sie mitgemalt.
+= You have drawn something after Kaspar's name on your list now. It is a button. You thought for a long time about whether to draw the flame as well. You drew it.
+Der Knopf selbst liegt in deiner Westentasche. Du gibst ihn heute noch zurück. Es gibt keinen siebten.
+= The button itself is in your waistcoat pocket. You will give it back before the day is over. There is no seventh.
+Bleibt das blaue Buch. Darin steht, warum ein Mann abreißen lässt, was er liebt, und dazu Bindfaden für zwanzig Jahre kauft. „Lesen Sie es mir vor“, hat Kaspar gesagt. Dazu musst du es erst einmal finden. Er hat es dort versteckt, wo es nach nichts aussieht.
+= That leaves the blue book. It says why a man has the thing he loves pulled down and buys string for twenty years to go with it. “Read it to me,” said Kaspar. First you will have to find it. He has hidden it where it looks like nothing much.
+
+// ---------------------------------------------------------------- Die anderen in Socken
+
+@gespraech philippa
+Sie sitzt auf Eugenies Tisch und lässt die Beine baumeln. Ihre Strümpfe sind aus Seide. An der linken Ferse sind sie gestopft, sehr sorgfältig, mit rotem Garn.
+= She is sitting on Eugenie's desk, dangling her legs. Her stockings are silk. The left heel has been darned, very carefully, with red yarn.
++thema strumpf7p
+# Haben Sie die selbst gestopft?
+= Did you darn those yourself?
+philippa: Ich habe vierhundert Angestellte. Natürlich habe ich sie selbst gestopft. Wenn das jemand anderer täte, wüsste er ja, dass ich ein Loch habe.
+= I have four hundred employees. Of course I darned them myself. If anybody else did it, they'd know I had a hole.
++thema sack7p wenn=ereignis:e_zehn
+# In Ihren Schuhen steckt übrigens etwas.
+= There's something in your shoes, by the way.
+philippa: In meinen? Ich bin die Konkurrenz.
+= In mine? I'm the competition.
+ich: „Für den netten Herrn mit den Damenschuhen.“
+= “For the nice gentleman in the ladies' shoes.”
+Sie sieht auf ihre Füße. Sie schaut sehr lange nicht wieder auf.
+= She looks at her feet. She doesn't look up again for a very long time.
++zeige za_knopf
+philippa: Mein Heizer in Hamburg hat dreißig Jahre lang keine Knöpfe von mir bekommen. Er bekommt welche. Schreiben Sie das auf, sonst vergesse ich es.
+= In thirty years my boiler man in Hamburg never got any buttons from me. He's going to get some. Write that down or I'll forget.
++nichts
+philippa: Ich sage nichts. Ich habe kalte Füße, und zwar in jeder Hinsicht.
+= I'm saying nothing. I've got cold feet, in every sense.
+
+@gespraech rosalie
+Sie hat keine Socken an. Auf jeden Zeh hat sie eine winzige Rose gemalt. Bei der kleinen Zehe war kein Platz mehr, da ist es eine Knospe.
+= She isn't wearing any socks. She has painted a tiny rose on every toe. There was no room left on the little one, so it is a bud.
++thema zehen7
+# Seit wann malen Sie die?
+= How long have you been painting those?
+rosalie: Seit dem ersten Tag. Man muss einen Ort haben, an dem niemand kostet.
+= Since the first day. You have to have one place where nobody tastes.
++thema plan7 wenn=raetsel:r_hahn
+# Er hat große Fenster gezeichnet. Für wen wohl?
+= He drew big windows. Who for, do you think?
+rosalie: Fenster zeichnet man für den, der hinaussehen soll. Für den, der weg soll, zeichnet man eine Tür.
+= You draw windows for somebody who's meant to look out. For somebody who's meant to leave, you draw a door.
++zeige za_knopf
+Sie legt ihn auf ihre Handfläche und dreht ihn ins Licht.
+= She puts it on her palm and turns it to the light.
+rosalie: Die Flamme habe ich gezeichnet. Sie sollte aussehen, als würde sie nie ausgehen.
+= I drew that flame. It was supposed to look as if it would never go out.
++nichts
+rosalie: Das ist mir zu grau. Kommen Sie wieder, wenn es hell wird.
+= That's too grey for me. Come back when it gets light.
+
+@gespraech florentin wenn=!f_alle_da
+Er sitzt auf der Flurbank. Auf seine Socken sind Städte gestickt, eine unter der anderen. Links endet es bei Lyon. Rechts ist noch viel Platz.
+= He is sitting on the hall bench. There are cities embroidered on his socks, one below the other. The left one ends at Lyon. There is still plenty of room on the right one.
++thema staedte7
+# Haben Sie das gestickt?
+= Did you embroider those?
+florentin: Im Bahnhof in … Nein. Hier auf dieser Bank. Immer im November, da ist wenig los auf der Welt.
+= At the station in … No. Here on this bench. Always in November, when there's not much going on in the world.
++thema gestern7 wenn=raetsel:r_schuhe
+# Ihre Sohlen sind neunzehn Jahre alt und ganz neu.
+= Your soles are nineteen years old and completely new.
+florentin: Ich habe sie geschont. Für die Reise.
+= I've been saving them. For the journey.
+Er sieht zur Schuhreihe hinüber. Er überlegt.
+= He looks across at the row of shoes. He is thinking.
+florentin: Vielleicht ist das falsch herum gedacht.
+= Perhaps I've been thinking about that the wrong way round.
++nichts
+florentin: Dazu fällt mir eine Geschichte ein. Aber sie wäre nicht wahr, und heute bin ich mit der Wahrheit unterwegs.
+= That reminds me of a story. But it wouldn't be true, and today I'm travelling with the truth.
+
+@ereignis e_socken_alle wenn=thema:eugenie_strumpf7,thema:philippa_strumpf7p,thema:rosalie_zehen7,thema:florentin_staedte7,thema:kaspar_stiefel7,thema:balduin_mut7 gibt=za_socken
+# Was in den Schuhen war
+= What was in the shoes
+Du kennst jetzt acht Leute in Socken. Es ist erstaunlich, was man alles nicht weiß, solange jemand Schuhe anhat.
+= You now know eight people in their socks. It is astonishing how much you don't know about somebody as long as they are wearing shoes.
+@fakt za_socken gedanke bleibt amRand
+# Acht Leute in Socken
+= Eight people in their socks
+Eugenie trägt zwei verschiedene Strümpfe. Philippa stopft ihre selbst. Rosalie hat Rosen auf den Zehen. Auf Florentins Socken stehen Städte. Keiner hat es je einem anderen erzählt.
+= Eugenie is wearing odd stockings. Philippa darns her own. Rosalie has roses on her toes. There are cities on Florentin's socks. Not one of them has ever told anybody else.
+
+// ---------------------------------------------------------------- Kleine Überraschungen
+
+@ding schneemann
+Der Schneemann hat eine Tafel Schokolade im Arm, so groß wie eine Tür. Er sieht aus wie jemand, der endlich Nachtisch bekommt.
+= The snowman is holding a bar of chocolate as big as a door. He looks like somebody who is finally getting his dessert.
+@ding flurpalme
+Auch die Palme hat etwas hingestellt. Vor dem Kübel steht ein Kinderschuh. Darin liegt ein Kekskrümel.
+= Even the palm has put something out. There is a child's shoe in front of the tub. There is a biscuit crumb in it.
+@ding nikolausregal
+Das Regal ist leer. Nur auf dem obersten Brett steht noch einer. An seinem Fuß hängt ein Zettel: „Reserve. Falls einer weint. F. K.“
+= The shelf is empty. There is just one left on the top board. There is a note tied to its foot: “Spare. In case somebody cries. F. K.”
+@ding schokokessel
+Der Kessel ist leer. Wenn man hineinruft, antwortet er sehr freundlich.
+= The kettle is empty. If you call into it, it answers very kindly.
+@ding probierstuhl
+Ferdinands Stuhl. An der Rückenlehne hängt noch ein Taschentuch. Er hat es immer dabeigehabt, falls jemand sich freut.
+= Ferdinand's chair. There is still a handkerchief hanging over the back. He always had one with him in case somebody was happy.
+@ding pfoertnerbett
+Unter dem Bett brennt jetzt eine kleine Laterne. Balduin sagt, das Dunkle soll es auch einmal schön haben.
+= There is a little lantern burning under the bed now. Balduin says the dark ought to have it nice for once, too.
+@ding kesseleimer
+In dem Eimer stehen zwei Paar Socken zum Einweichen. Keins davon gehört Kaspar. Er hat sie trotzdem hineingestellt.
+= Two pairs of socks are soaking in the bucket. Neither of them is Kaspar's. He put them in all the same.
+@ding kohlenhaufen
+Der Haufen ist kleiner geworden. Obenauf liegt eine Praline. Es ist die schönste vom ganzen Tisch, und Valentin sieht woandershin.
+= The heap has got smaller. There is a chocolate on top. It is the finest one on the whole table, and Valentin is looking the other way.

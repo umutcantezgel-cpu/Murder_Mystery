@@ -53,6 +53,7 @@ import 'laermstreifen.dart';
 import 'lampen.dart';
 import 'landkarte.dart';
 import 'laufweg.dart';
+import 'leitung.dart';
 import 'locken.dart';
 import 'magnet.dart';
 import 'magnettafel.dart';
@@ -201,6 +202,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.schritte => Schritte(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischordnung => Tischordnung(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
         HandgriffArt.wenden => KartenWenden(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.leitung => Leitung(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.locken => Locken(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.lampen => Lampen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.klopfen => Klopfen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
@@ -209,7 +211,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.blicke => Blicke(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.gebote => Gebote(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
         HandgriffArt.fernrohr => Fernrohr(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
-        HandgriffArt.stille => Stille(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.stille => Stille(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.daneben => Daneben(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.schraffur => Schraffur(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.aufschneiden => Aufschneiden(szene: szene, onFertig: onFertig, onZurueck: zurueck),

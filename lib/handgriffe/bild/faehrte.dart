@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../faehrte_spiel.dart';
 import '../handgriff.dart';
+import 'fabrikhof.dart';
 import 'fundstuecke.dart' show maleFundstueck, stiefelsohle;
 import 'geraet.dart';
 import 'stift.dart';
@@ -57,7 +58,7 @@ typedef Druckbild = ({Spur spur, Abdruck druck, double hell, double deckt, Offse
 
 abstract final class Hofmaler {
   static const nacht = Color(0xFF475A86), warm = Color(0xFFFFEBC4), geleucht = Color(0xFFA9D6D9);
-  static const _wand = Color(0xFF7D7F8C), _schiefer = Color(0xFF565F78), _weiss = Color(0xFFE9EFF8), _eiche = Color(0xFF5E4330);
+  static const wandfarbe = Color(0xFF7D7F8C), schiefer = Color(0xFF565F78), weiss = Color(0xFFE9EFF8), eiche = Color(0xFF5E4330);
   static const _brunnen = Offset(37.5, 28.5);
 
   static Color mal(Color a, Color b) => Color.from(alpha: a.a * b.a, red: a.r * b.r, green: a.g * b.g, blue: a.b * b.b);
@@ -65,25 +66,29 @@ abstract final class Hofmaler {
   // ------------------------------------------------------------- Der Burghof
 
   /// Alles, was sich nicht bewegt, bei Tageslicht. Die Nacht kommt erst beim Malen dazu.
-  static void hof(Canvas c, {required bool schnee, List<Map<String, Object?>> dinge = const []}) {
+  static void hof(Canvas c, {required bool schnee, bool fabrik = false, List<Map<String, Object?>> dinge = const []}) {
     const g = FaehrteSpiel.feld, h = FaehrteSpiel.hof;
     final s = Stift(c, 2201);
     c
       ..save()
       ..clipRRect(RRect.fromRectAndRadius(Offset.zero & g, const Radius.circular(1.6)));
-    c.drawRect(Offset.zero & g, Paint()..color = _wand);
-    schnee ? _schnee(c, s, h) : _pflaster(c, s, h);
+    c.drawRect(Offset.zero & g, Paint()..color = wandfarbe);
+    schnee ? schneeboden(c, s, h) : _pflaster(c, s, h);
     // Die Mauern werfen einen weichen Schatten in den Hof.
     for (final (a, b) in [(h.topLeft, const Offset(0, 5)), (h.topLeft, const Offset(4, 0)), (h.topRight, const Offset(-4, 0))]) {
       c.drawRect(h, Paint()..shader = ui.Gradient.linear(a, a + b, const [Color(0x66202A44), Color(0x00202A44)]));
     }
-    _mauern(c, s, h);
-    _torhaus(c, s);
-    _tor(c, s);
-    _turm(c, s);
-    _keller(c, s);
-    _ziehbrunnen(c, s);
-    _kram(c, s);
+    if (fabrik) {
+      Fabrikhof.male(c, s, h);
+    } else {
+      _mauern(c, s, h);
+      _torhaus(c, s);
+      _tor(c, s);
+      _turm(c, s);
+      _keller(c, s);
+      _ziehbrunnen(c, s);
+      _kram(c, s);
+    }
     for (final (i, d) in dinge.indexed) {
       c
         ..save()
@@ -116,7 +121,7 @@ abstract final class Hofmaler {
     }
   }
 
-  static void _schnee(Canvas c, Stift s, Rect h) {
+  static void schneeboden(Canvas c, Stift s, Rect h) {
     c.drawRect(h, Paint()..color = const Color(0xFFE6EDF8));
     for (var i = 0; i < 46; i++) {
       final o = Offset(s.z.zwischen(h.left, h.right), s.z.zwischen(h.top, h.bottom)), r = s.z.zwischen(3, 8);
@@ -133,14 +138,14 @@ abstract final class Hofmaler {
     const g = FaehrteSpiel.feld;
     // Der Wehrgang: Steinplatten, außen die Zinnen, jede mit einer Haube aus Schnee.
     void gang(Rect r, {required bool quer, required bool aussenOben}) {
-      s.koerper(Path()..addRect(r), _wand, h: 0.6, glanz: 0.1, tief: 0.14);
+      s.koerper(Path()..addRect(r), wandfarbe, h: 0.6, glanz: 0.1, tief: 0.14);
       for (var a = quer ? r.left : r.top; a < (quer ? r.right : r.bottom); a += 3.4) {
         quer ? s.strich(Offset(a, r.top), Offset(a, r.bottom), const Color(0x44202430), 0.16) : s.strich(Offset(r.left, a), Offset(r.right, a), const Color(0x44202430), 0.16);
       }
       for (var a = (quer ? r.left : r.top) + 1.6; a < (quer ? r.right : r.bottom) - 1; a += 4.6) {
         final m = quer ? Offset(a, aussenOben ? r.top + 1.1 : r.bottom - 1.1) : Offset(aussenOben ? r.left + 1.1 : r.right - 1.1, a);
-        s.koerper(eckPfad(m, quer ? 2.7 : 1.9, quer ? 1.9 : 2.7, 0.2), ton(_wand, 0.08), h: 0.7);
-        c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: m + const Offset(-0.1, -0.15), width: quer ? 2.4 : 1.6, height: quer ? 1.6 : 2.4), const Radius.circular(0.6)), Paint()..color = _weiss);
+        s.koerper(eckPfad(m, quer ? 2.7 : 1.9, quer ? 1.9 : 2.7, 0.2), ton(wandfarbe, 0.08), h: 0.7);
+        c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: m + const Offset(-0.1, -0.15), width: quer ? 2.4 : 1.6, height: quer ? 1.6 : 2.4), const Radius.circular(0.6)), Paint()..color = weiss);
       }
     }
 
@@ -151,8 +156,8 @@ abstract final class Hofmaler {
   }
 
   /// Schiefer in Reihen, darauf Schnee, der unten schon abgerutscht ist.
-  static void _dach(Canvas c, Stift s, Path p, {bool liegend = true}) {
-    s.koerper(p, _schiefer, h: 1.2, glanz: 0.14, tief: 0.24);
+  static void dach(Canvas c, Stift s, Path p, {bool liegend = true}) {
+    s.koerper(p, schiefer, h: 1.2, glanz: 0.14, tief: 0.24);
     final b = p.getBounds();
     c
       ..save()
@@ -177,13 +182,13 @@ abstract final class Hofmaler {
         ..save()
         ..clipPath(p)
         ..drawPath(n.shift(const Offset(0.1, 0.5)), Paint()..color = const Color(0x552A3452))
-        ..drawPath(n, Paint()..color = _weiss)
+        ..drawPath(n, Paint()..color = weiss)
         ..restore();
     }
   }
 
-  static void _tuerblatt(Canvas c, Stift s, Offset m, double b, double t, {Offset klinke = const Offset(0.9, 0)}) {
-    s.koerper(eckPfad(m, b, t, 0.15), _eiche, h: 0.4);
+  static void tuerblatt(Canvas c, Stift s, Offset m, double b, double t, {Offset klinke = const Offset(0.9, 0)}) {
+    s.koerper(eckPfad(m, b, t, 0.15), eiche, h: 0.4);
     for (var i = 1; i < 4; i++) {
       b > t ? s.strich(m + Offset(-b / 2 + b * i / 4, -t / 2), m + Offset(-b / 2 + b * i / 4, t / 2), const Color(0x66201208), 0.12) : s.strich(m + Offset(-b / 2, -t / 2 + t * i / 4), m + Offset(b / 2, -t / 2 + t * i / 4), const Color(0x66201208), 0.12);
     }
@@ -191,7 +196,7 @@ abstract final class Hofmaler {
   }
 
   static void _torhaus(Canvas c, Stift s) {
-    _dach(c, s, Path()..addRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(4, 0.6, 35, 11.4), const Radius.circular(0.5))));
+    dach(c, s, Path()..addRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(4, 0.6, 35, 11.4), const Radius.circular(0.5))));
     // First und Schornstein.
     s
       ..strich(const Offset(4.4, 5.6), const Offset(34.6, 5.6), const Color(0x55485470), 0.5)
@@ -199,11 +204,11 @@ abstract final class Hofmaler {
       ..kreis(const Offset(29.6, 3.4), 0.8, const Color(0xFF2A1E1C));
     // Die Tür unter einem kleinen Vordach, davor eine Stufe.
     s.koerper(eckPfad(const Offset(17.5, 13.9), 6, 1.4, 0.2), const Color(0xFF9A9CA8), h: 0.4);
-    _tuerblatt(c, s, const Offset(17.5, 12.5), 4.4, 1.5, klinke: const Offset(1.6, 0.1));
+    tuerblatt(c, s, const Offset(17.5, 12.5), 4.4, 1.5, klinke: const Offset(1.6, 0.1));
     // Zwei Fenster, von denen man nur die Bänke sieht.
     for (final x in const [9.0, 26.0]) {
       s.koerper(eckPfad(Offset(x, 12), 3.8, 1, 0.15), const Color(0xFFA8755A), h: 0.3);
-      c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, 11.8), width: 3.4, height: 0.7), const Radius.circular(0.3)), Paint()..color = _weiss);
+      c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, 11.8), width: 3.4, height: 0.7), const Radius.circular(0.3)), Paint()..color = weiss);
     }
   }
 
@@ -211,7 +216,7 @@ abstract final class Hofmaler {
     // Zwei runde Türmchen, dazwischen die Flügel mit ihren Eisenbändern.
     s.koerper(Path()..addRect(const Rect.fromLTRB(45, 9.6, 56, 13)), const Color(0xFF4A3426), h: 0.6);
     for (final x in const [47.7, 53.3]) {
-      s.koerper(eckPfad(Offset(x, 11.6), 5.2, 2, 0.2), _eiche, h: 0.5);
+      s.koerper(eckPfad(Offset(x, 11.6), 5.2, 2, 0.2), eiche, h: 0.5);
       for (final y in const [11.1, 12.2]) {
         s.strich(Offset(x - 2.4, y), Offset(x + 2.4, y), const Color(0xFF2C2A30), 0.26);
       }
@@ -220,8 +225,8 @@ abstract final class Hofmaler {
     for (final x in const [41.6, 59.4]) {
       final m = Offset(x, 7);
       s
-        ..koerper(kreisPfad(m, 5.2), _schiefer, h: 1.2)
-        ..koerper(kreisPfad(m + const Offset(-0.3, -0.4), 4.5), _weiss, h: 0.1, glanz: 0.1, tief: 0.12);
+        ..koerper(kreisPfad(m, 5.2), schiefer, h: 1.2)
+        ..koerper(kreisPfad(m + const Offset(-0.3, -0.4), 4.5), weiss, h: 0.1, glanz: 0.1, tief: 0.12);
       for (var i = 0; i < 8; i++) {
         s.strich(m, m + Offset.fromDirection(i * math.pi / 4 + 0.2, 4.9), const Color(0x334A5878), 0.16);
       }
@@ -232,14 +237,14 @@ abstract final class Hofmaler {
   static void _turm(Canvas c, Stift s) {
     const m = Offset(82.4, 18.4);
     s
-      ..koerper(kreisPfad(m, 9.2), _wand, h: 1.4)
-      ..koerper(kreisPfad(m, 7.8), _schiefer, h: 0.8)
-      ..koerper(kreisPfad(m + const Offset(-0.2, -0.3), 6.9), _weiss, h: 0.1, glanz: 0.1, tief: 0.12);
+      ..koerper(kreisPfad(m, 9.2), wandfarbe, h: 1.4)
+      ..koerper(kreisPfad(m, 7.8), schiefer, h: 0.8)
+      ..koerper(kreisPfad(m + const Offset(-0.2, -0.3), 6.9), weiss, h: 0.1, glanz: 0.1, tief: 0.12);
     for (var i = 0; i < 12; i++) {
       s.strich(m, m + Offset.fromDirection(i * math.pi / 6 + 0.1, 7.5), const Color(0x334A5878), 0.16);
     }
     s.koerper(eckPfad(const Offset(73.3, 18), 1.4, 5.8, 0.2), const Color(0xFF9A9CA8), h: 0.4);
-    _tuerblatt(c, s, const Offset(74.7, 18), 1.5, 4.2, klinke: const Offset(-0.1, 1.5));
+    tuerblatt(c, s, const Offset(74.7, 18), 1.5, 4.2, klinke: const Offset(-0.1, 1.5));
   }
 
   static void _keller(Canvas c, Stift s) {
@@ -266,10 +271,10 @@ abstract final class Hofmaler {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = 1
-      ..color = _weiss);
+      ..color = weiss);
     // Der Balken, an dem die Laterne hängt.
     s
-      ..koerper(eckPfad(_brunnen, 9.4, 0.9, 0.2), _eiche, h: 0.8)
+      ..koerper(eckPfad(_brunnen, 9.4, 0.9, 0.2), eiche, h: 0.8)
       ..metall(kreisPfad(_brunnen, 1.05), const Color(0xFF8FA0A4), h: 0.6)
       ..kreis(_brunnen, 0.62, const Color(0xFFE6FBFB));
   }
@@ -277,19 +282,19 @@ abstract final class Hofmaler {
   static void _kram(Canvas c, Stift s) {
     // Eine Bank, ein Handkarren und zwei Buchsbäume, alle zugeschneit.
     s.koerper(eckPfad(const Offset(61, 42.8), 9, 2.4, 0.3), const Color(0xFF7A5638), h: 0.8);
-    c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: const Offset(61, 42.6), width: 8.5, height: 1.9), const Radius.circular(0.9)), Paint()..color = _weiss);
+    c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: const Offset(61, 42.6), width: 8.5, height: 1.9), const Radius.circular(0.9)), Paint()..color = weiss);
     for (final o in const [Offset(8.2, 17), Offset(26.8, 16.4)]) {
       s
         ..koerper(eckPfad(o, 3.4, 3.4, 0.5), const Color(0xFF8A5A40), h: 0.7)
         ..koerper(s.klecks(o, 1.9, 1.9, unruhe: 0.12), const Color(0xFF3E6048), h: 0.6);
-      c.drawPath(s.klecks(o + const Offset(-0.2, -0.25), 1.4, 1.3, unruhe: 0.2), Paint()..color = _weiss);
+      c.drawPath(s.klecks(o + const Offset(-0.2, -0.25), 1.4, 1.3, unruhe: 0.2), Paint()..color = weiss);
     }
     s
       ..strich(const Offset(31.8, 43.6), const Offset(38.6, 41.2), const Color(0xFF7A5638), 0.4)
       ..strich(const Offset(32.8, 44.6), const Offset(39.4, 42.6), const Color(0xFF7A5638), 0.4);
     final karren = gedreht(eckPfad(Offset.zero, 6.6, 3.8, 0.4), -0.3, const Offset(43, 41.6));
     s.koerper(karren, const Color(0xFF6E4C30), h: 0.9);
-    c.drawPath(gedreht(eckPfad(Offset.zero, 5.8, 3, 1.2), -0.3, const Offset(42.9, 41.4)), Paint()..color = _weiss);
+    c.drawPath(gedreht(eckPfad(Offset.zero, 5.8, 3, 1.2), -0.3, const Offset(42.9, 41.4)), Paint()..color = weiss);
   }
 
   /// Was hinter den Mauern liegt: Nacht, und Tannen von oben.
@@ -317,7 +322,7 @@ abstract final class Hofmaler {
   static const _b = 10.0, _h = 24.0, _px = 8.0;
 
   /// Alle Stempel in einem Bild: oben, was die Sohle berührt, darunter, was sich tief eindrückt.
-  static ui.Image stempel() => rastere(const Size(_b * 6 * _px, _h * 2 * _px), (c) {
+  static ui.Image stempel() => rastere(const Size(_b * 10 * _px, _h * 2 * _px), (c) {
     c.scale(_px);
     final voll = Paint()
       ..color = const Color(0xFFFFFFFF)
@@ -367,11 +372,49 @@ abstract final class Hofmaler {
       krallen.addPath(gedreht(ovalPfad(const Offset(0, -2.3), 0.4, 1.1), w, Offset(x, y)), Offset.zero);
     }
     zelle(5, ballen..addPath(krallen, Offset.zero), krallen);
+    // Ein Damenschuh: vorn spitz, in der Mitte nichts, hinten ein Absatz wie ein Fingerhut.
+    final dame = Path()
+      ..moveTo(-0.5, -11)
+      ..cubicTo(1.6, -9.6, 3, -6.6, 2.8, -3.6)
+      ..cubicTo(2.6, -1.2, 1.5, 0.4, 0.6, 1.6)
+      ..quadraticBezierTo(-0.4, 2.2, -1.2, 1.4)
+      ..cubicTo(-2.4, -0.8, -2.9, -3.4, -2.7, -5.8)
+      ..cubicTo(-2.5, -8.2, -1.6, -10.2, -0.5, -11)
+      ..close();
+    final fingerhut = Path()..addRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(-1.7, 6.6, 1.5, 10.2), const Radius.circular(1.3)));
+    zelle(6, Path()..addPath(dame, Offset.zero)..addPath(fingerhut, Offset.zero), fingerhut);
+    zelle(7, spiegel(Path()..addPath(dame, Offset.zero)..addPath(fingerhut, Offset.zero)), spiegel(fingerhut));
+    // Ein Filzschuh: rund und breit und ohne jede Kante. Tief ist nur der Ballen.
+    zelle(
+      8,
+      Path()
+        ..moveTo(0, -11)
+        ..cubicTo(4.6, -11, 4.8, -4, 3.6, 0)
+        ..cubicTo(3, 2.6, 4, 6, 3, 8.6)
+        ..quadraticBezierTo(1.8, 11, 0, 11)
+        ..quadraticBezierTo(-1.8, 11, -3, 8.6)
+        ..cubicTo(-4, 6, -3, 2.6, -3.6, 0)
+        ..cubicTo(-4.8, -4, -4.6, -11, 0, -11)
+        ..close(),
+      ovalPfad(const Offset(0, -5.4), 5.4, 7),
+    );
+    // Ein kleiner Huf: zwei Hälften, dahinter zwei Punkte.
+    final huf = Path(), klaue = Path();
+    for (final x in const [-1.0, 1.0]) {
+      huf
+        ..addPath(gedreht(ovalPfad(Offset.zero, 2.1, 4.6), x * 0.14, Offset(x * 1.35, -1)), Offset.zero)
+        ..addPath(ovalPfad(Offset(x * 1.9, 3.1), 0.9, 1.1), Offset.zero);
+      klaue.addPath(gedreht(ovalPfad(Offset.zero, 0.9, 2.6), x * 0.14, Offset(x * 1.4, -1.6)), Offset.zero);
+    }
+    zelle(9, huf, klaue);
   });
 
   static int _zelle(Spur s, Abdruck a) => switch (s.art) {
     'pfote' => 5,
     'schuh' => a.links ? 3 : 4,
+    'absatz' => a.links ? 6 : 7,
+    'filz' => 8,
+    'huf' => 9,
     _ => a.links ? (s.luecke ? 1 : 0) : 2,
   };
 
@@ -536,7 +579,7 @@ abstract final class Hofmaler {
   }
 
   /// Wer den Weg noch einmal geht.
-  static void marke(Canvas c, Offset o, double r, ui.Image? kopf, double hebt) {
+  static void marke(Canvas c, Offset o, double r, ui.Image? kopf, double hebt, {bool fuchs = true}) {
     final s = Stift(c, 2250), m = o - Offset(0, r * (0.5 + hebt));
     c.drawOval(Rect.fromCenter(center: o + Offset(0, r * 0.5), width: r * (1.7 - hebt * 0.6), height: r * 0.55), Paint()..color = const Color(0x66060A18));
     s
@@ -549,6 +592,10 @@ abstract final class Hofmaler {
         ..clipPath(Path()..addOval(b))
         ..drawImageRect(kopf, Rect.fromLTWH(0, 0, kopf.width.toDouble(), kopf.height.toDouble()), b, Paint()..filterQuality = FilterQuality.medium)
         ..restore();
+      return;
+    }
+    if (!fuchs) {
+      maleText(c, '?', m, r * 1.3, const Color(0xFFFFF3D6));
       return;
     }
     // Der Fuchs.

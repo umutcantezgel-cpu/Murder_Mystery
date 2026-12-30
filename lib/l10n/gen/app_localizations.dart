@@ -14851,6 +14851,12 @@ abstract class L {
   /// **'Der Fall ist gelöst. Etwas fehlt.'**
   String get geschichte_plakat;
 
+  /// No description provided for @pralinen_plakat.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast eine Schokoladenfabrik gewonnen, für einen ganzen Tag. Am Abend fehlt der Fabrikant.'**
+  String get pralinen_plakat;
+
   /// No description provided for @geschichte_plakat_weiter.
   ///
   /// In de, this message translates to:
@@ -16763,23 +16769,65 @@ abstract class L {
     int alleBilder,
   );
 
-  /// Handgriff Locken (Schildkröte)
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
   ///
   /// In de, this message translates to:
-  /// **'Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.'**
-  String handgriff_locken_hilfe(String name);
+  /// **'Leg die Hand auf das Rohr und zieh sie weiter. Oder tippe dorthin, wo sie hin soll.'**
+  String get handgriff_leitung_hilfe;
+
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Such mit der Hand den Weg. Sehen kannst du ihn nicht.'**
+  String get handgriff_leitung_auftrag;
+
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Abdruck aus Ruß. Hier hat sich schon jemand festgehalten.'**
+  String get handgriff_leitung_abdruck;
+
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier geht es nicht weiter.'**
+  String get handgriff_leitung_falsch;
+
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Viel zu heiß! Deine Hand ist schon wieder am Abzweig, bevor du es merkst.'**
+  String get handgriff_leitung_heiss;
+
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Pling. Deine Hand liegt auf einem Rad aus Eisen.'**
+  String get handgriff_leitung_da;
+
+  /// Handgriff Leitung (im Nebel am warmen Rohr entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier entlang. Bis zur nächsten Biegung.'**
+  String get handgriff_leitung_tipp;
 
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.'**
-  String handgriff_locken_blind(String name);
+  /// **'{tier, select, schwein{Tippe auf eine Stelle und leg eine schiefe Praline hin. {name} schaut nur geradeaus.} other{Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.}}'**
+  String handgriff_locken_hilfe(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.'**
-  String handgriff_locken_beere(String name);
+  /// **'{tier, select, schwein{Das sieht {name} von dort nicht. Tippe die Praline an, dann nimmst du sie wieder.} other{Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.}}'**
+  String handgriff_locken_blind(String tier, String name);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'{tier, select, schwein{Kartoffeln! {name} hat alles andere vergessen. Du trägst es zurück. Es ist schwerer, als es aussieht.} other{Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.}}'**
+  String handgriff_locken_beere(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
   ///
@@ -16796,8 +16844,8 @@ abstract class L {
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'Das sieht er. Und Erdbeeren sieht {name} von dort keine.'**
-  String handgriff_locken_tipp(String name);
+  /// **'{tier, select, schwein{Das sieht es. Und Kartoffeln sieht {name} von dort keine.} other{Das sieht er. Und Erdbeeren sieht {name} von dort keine.}}'**
+  String handgriff_locken_tipp(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
   ///
@@ -16808,14 +16856,14 @@ abstract class L {
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{n} Blätter'**
-  String handgriff_locken_rest(int n);
+  /// **'{tier, select, schwein{{n} Pralinen} other{{n} Blätter}}'**
+  String handgriff_locken_rest(String tier, int n);
 
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.'**
-  String handgriff_locken_feld(int reihe, int feld);
+  /// **'{tier, select, schwein{Reihe {reihe}, Feld {feld}: Hier sieht es eine Praline.} other{Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.}}'**
+  String handgriff_locken_feld(String tier, int reihe, int feld);
 
   /// Handgriff Lampen (Grubenlampen im Stollen)
   ///
@@ -26944,6 +26992,66 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Turm'**
   String get handgriff_faehrte_turm;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Kakaolager'**
+  String get handgriff_faehrte_lager;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Probiersaal'**
+  String get handgriff_faehrte_probier;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Fabriktor'**
+  String get handgriff_faehrte_fabriktor;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Pförtnerhaus'**
+  String get handgriff_faehrte_pfoertner;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Kontor'**
+  String get handgriff_faehrte_kontor;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Salon'**
+  String get handgriff_faehrte_salon;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Musterzimmer'**
+  String get handgriff_faehrte_muster;
+
+  /// Tür an einem Fabrikhof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Malstube'**
+  String get handgriff_faehrte_mal;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Ein kleiner Huf, vorn in zwei Hälften geteilt.'**
+  String get handgriff_faehrte_huf;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Eine weiche Sohle ohne Absatz.'**
+  String get handgriff_faehrte_filz;
 
   /// Treppe vom Burghof in den Keller, kurzes Schild
   ///

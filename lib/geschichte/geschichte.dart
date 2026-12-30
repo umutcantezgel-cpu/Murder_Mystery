@@ -16,6 +16,7 @@ class GeschichteTeil {
     required this.bild,
     required this.kapitel,
     this.akte,
+    this.frei = false,
   });
 
   final String id;
@@ -30,11 +31,20 @@ class GeschichteTeil {
   /// Die Akte, deren Abend dazugehört; Prolog und Finale haben keine.
   final String? akte;
 
+  /// Steht für sich und ist von Anfang an offen: Wer ihn spielt, braucht nichts davor, und nichts danach wartet auf ihn.
+  final bool frei;
+
   /// Kennungen der geschriebenen Kapitel in Spielfolge.
   final List<GeschichteKapitel> kapitel;
 
+  /// Das nächste ungelöste Kapitel dieses Teils.
+  GeschichteKapitel? naechstes(MetaStore m) => kapitel.where((k) => m.ermittlungFertig(k.id) == null).firstOrNull;
+
   bool fertig(MetaStore m) => kapitel.isNotEmpty && kapitel.every((k) => m.ermittlungFertig(k.id) != null);
   int geschafft(MetaStore m) => kapitel.where((k) => m.ermittlungFertig(k.id) != null).length;
+
+  /// Minuten aller Kapitel dieses Teils.
+  int get minuten => kapitel.fold(0, (a, k) => a + k.minuten);
 }
 
 /// Was die Übersicht von einem Kapitel wissen muss.
@@ -56,12 +66,23 @@ class Geschichte {
   /// Alle Kapitel in Spielfolge.
   List<GeschichteKapitel> get kapitel => [for (final t in teile) ...t.kapitel];
 
-  /// Das nächste offene Kapitel; `null`, wenn alles Geschriebene gelöst ist.
-  GeschichteKapitel? naechstes(MetaStore m) => kapitel.where((k) => m.ermittlungFertig(k.id) == null).firstOrNull;
+  /// Die Teile der Reihe, ohne was für sich steht.
+  List<GeschichteTeil> get reihe => [for (final t in teile) if (!t.frei) t];
 
-  /// Ein Kapitel ist offen, sobald alle davor gelöst sind.
+  /// Das nächste offene Kapitel; `null`, wenn alles Geschriebene gelöst ist. Erst kommt die Reihe, dann, was für sich steht.
+  /// Ist davon etwas angefangen und in der Reihe gerade nichts, geht es dort weiter.
+  GeschichteKapitel? naechstes(MetaStore m) {
+    GeschichteKapitel? erstes(bool frei) => teile.where((t) => t.frei == frei).map((t) => t.naechstes(m)).nonNulls.firstOrNull;
+    final reihe = erstes(false);
+    if (reihe == null) return erstes(true);
+    if (m.ermittlungsStand(reihe.id) != null) return reihe;
+    return teile.where((t) => t.frei).map((t) => t.naechstes(m)).nonNulls.where((k) => m.ermittlungsStand(k.id) != null).firstOrNull ?? reihe;
+  }
+
+  /// Ein Kapitel ist offen, sobald alle davor gelöst sind; in einem freien Teil zählen nur dessen eigene.
   bool offen(MetaStore m, String id) {
-    for (final k in kapitel) {
+    final frei = teile.any((t) => t.frei && t.kapitel.any((k) => k.id == id));
+    for (final k in [for (final t in teile) if (frei ? t.kapitel.any((k) => k.id == id) : !t.frei) ...t.kapitel]) {
       if (k.id == id) return true;
       if (m.ermittlungFertig(k.id) == null) return false;
     }
@@ -69,9 +90,6 @@ class Geschichte {
   }
 
   bool teilOffen(MetaStore m, GeschichteTeil t) => t.kapitel.isNotEmpty && offen(m, t.kapitel.first.id);
-
-  /// Minuten aller geschriebenen Kapitel.
-  int get minuten => kapitel.fold(0, (a, k) => a + k.minuten);
 
   static Future<Geschichte> laden([AssetBundle? bundle]) async {
     final b = inhalte(bundle ?? rootBundle);
@@ -103,6 +121,7 @@ class Geschichte {
         text: t['text'] as String,
         bild: t['bild'] as String,
         akte: t['akte'] as String?,
+        frei: t['frei'] == true,
         kapitel: [for (final id in ids) kapitelVon(id)],
       ));
     }
