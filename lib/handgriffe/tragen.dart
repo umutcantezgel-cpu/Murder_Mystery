@@ -39,6 +39,9 @@ class _TorteTragenState extends HandgriffZustand<TorteTragen> {
   TragenSpiel get spiel => _spiel;
   late final _rutscht = [for (final f in widget.szene['rutscht'] as List? ?? const []) '$f'];
   late final _look = widget.leute?.call(widget.szene.text('mit'))?.look ?? const LookDef();
+
+  /// Statt der Torte ein Block Eis, und statt der Burg der Flur einer Fabrik (`was: eis`).
+  late final _eis = widget.szene.text('was') == 'eis';
   late Tragplan _plan;
   final _blaetter = <String, ui.Image>{}, _koepfe = <_Gesicht, ui.Image>{};
   Size? _groesse;
@@ -175,7 +178,7 @@ class _TorteTragenState extends HandgriffZustand<TorteTragen> {
       onZurueck: widget.onZurueck,
       onTipp: _spiel.geschafft ? null : _tipp,
       onTaste: verarbeiteTaste,
-      meldung: meldung ?? (_begonnen ? null : l.handgriff_tragen_hilfe),
+      meldung: meldung ?? (_begonnen ? null : widget.szene.text('anfang').isEmpty ? l.handgriff_tragen_hilfe : widget.szene.text('anfang')),
       fertig: _spiel.fertig ? HandgriffFertig(l.handgriff_weiter, _fertig, schluessel: const Key('tragen-fertig')) : null,
       auflage: _ende ? HandgriffAuflage(titel: widget.szene.text('titel'), text: widget.szene.text('ende'), knopf: l.handgriff_weiter, onKnopf: () => widget.onFertig(_spiel.ergebnis)) : null,
       szene: spielflaeche(flaechenKey: const Key('tragen-flaeche'), cursor: SystemMouseCursors.grab, maler: () => _Maler(this, ruhig: MediaQuery.disableAnimationsOf(context))),
@@ -249,7 +252,7 @@ class _Maler extends CustomPainter {
       final farbe = Paint()
         ..colorFilter = ColorFilter.mode(Color.fromRGBO(255, 222, 165, dunst), BlendMode.srcATop)
         ..color = Color.fromRGBO(0, 0, 0, nah);
-      _blatt(c, z._blatt('bogen$licht', k, 0.62, (c) => Tortenbild.bogen(c, licht)), Rect.fromLTRB(mitte(d) + k.left * s, boden(d) + k.top * s, mitte(d) + k.right * s, boden(d) + k.bottom * s), farbe);
+      _blatt(c, z._blatt('bogen$licht', k, 0.62, (c) => Tortenbild.bogen(c, licht, fabrik: z._eis)), Rect.fromLTRB(mitte(d) + k.left * s, boden(d) + k.top * s, mitte(d) + k.right * s, boden(d) + k.bottom * s), farbe);
     }
   }
 
@@ -299,6 +302,11 @@ class _Maler extends CustomPainter {
       ..translate(spiel.x * 10, 0)
       ..drawOval(Rect.fromCenter(center: const Offset(0.6, 0.9), width: 28, height: 7.6), Paint()..color = const Color(0x66301C08)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.9));
     final lehnt = ruhig ? 0.0 : spiel.lehnt.clamp(-0.5, 0.5);
+    if (z._eis) {
+      _blatt(c, z._blatt('eis', Tortenbild.eisblatt, 1.1, Tortenbild.eisblock), Tortenbild.eisblatt);
+      c.restore();
+      return;
+    }
     void stock(int i) {
       if (i == 3) return Tortenbild.spitze(c, ruhig ? 0 : t, lehnt);
       final r = Tortenbild.stockblatt(i);
@@ -318,7 +326,7 @@ class _Maler extends CustomPainter {
 
   /// Am Ziel kommt der gedeckte Tisch unter das Brett.
   void _tisch(Canvas c, TragenSpiel spiel, Tragplan p) {
-    if (!spiel.geschafft) return;
+    if (!spiel.geschafft || z._eis) return;
     const r = Tortenbild.tischblatt;
     final m = p.m, o = p.brett + Offset(0, 60 * m * math.pow(1 - (spiel.vorbei / 0.7).clamp(0.0, 1.0), 3)), breit = math.max(1.0, z.flaeche.width / (r.width * m));
     _blatt(c, z._blatt('tisch', r, 0.8, Tortenbild.tisch), Rect.fromLTRB(o.dx + r.left * m * breit, o.dy + r.top * m, o.dx + r.right * m * breit, o.dy + r.bottom * m));

@@ -53,6 +53,7 @@ import 'laermstreifen.dart';
 import 'lampen.dart';
 import 'landkarte.dart';
 import 'laufweg.dart';
+import 'leitung.dart';
 import 'locken.dart';
 import 'magnet.dart';
 import 'magnettafel.dart';
@@ -60,7 +61,9 @@ import 'maschine.dart';
 import 'milchglas.dart';
 import 'mitschrift.dart';
 import 'nachtragen.dart';
+import 'hausstrom.dart';
 import 'querschnitt.dart';
+import 'schluesselbund.dart';
 import 'zeichensprache.dart';
 import 'nahaufnahme.dart';
 import 'handyfoto.dart';
@@ -201,6 +204,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.schritte => Schritte(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischordnung => Tischordnung(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
         HandgriffArt.wenden => KartenWenden(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.leitung => Leitung(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.locken => Locken(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.lampen => Lampen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.klopfen => Klopfen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
@@ -209,7 +213,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.blicke => Blicke(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.gebote => Gebote(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
         HandgriffArt.fernrohr => Fernrohr(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
-        HandgriffArt.stille => Stille(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.stille => Stille(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.daneben => Daneben(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.schraffur => Schraffur(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.aufschneiden => Aufschneiden(szene: szene, onFertig: onFertig, onZurueck: zurueck),
@@ -255,6 +259,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.zwilling => Zwillingsbild(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.mitschrift => Mitschreiben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.nachtragen => Nachtragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.schluesselbund => Schluesselbund(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.hausstrom => Hausstrom(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zeichensprache => Zeichensprache(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.querschnitt => Querschnitt(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.verteilen => Verteilen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

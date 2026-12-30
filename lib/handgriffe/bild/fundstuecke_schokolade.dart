@@ -168,6 +168,26 @@ final Map<String, Fundstueck> _schokolade = {
     s.koerper(ovalPfad(const Offset(12.4, 0), 2, 6.8), const Color(0xFF1E1D20), h: 0, kante: 0.3);
     s.koernung(p, 80, const Color(0x22FFFFFF), const Color(0x44000000));
   }, deckt: true),
+  // Eine kleine eiserne Feuertür, hinter der nichts mehr brennt: Reif am Rand, Eiszapfen an der Unterkante.
+  'eisklappe': Fundstueck(17, 15, (s) {
+    final f = s.wahl(const Color(0xFF3A3D42));
+    s
+      ..koerper(eckPfad(const Offset(0, -1), 16, 12.6, 2), f, h: 0.6, glanz: 0.3)
+      ..koerper(eckPfad(const Offset(0.6, -1), 10.4, 7.4, 1.2), const Color(0xFF1B1E24), h: 0.2)
+      ..strich(const Offset(-6.6, -2.6), const Offset(-6.6, 0.6), const Color(0xFFB9BDC2), 0.8);
+    for (var i = 0; i < 4; i++) {
+      s.strich(Offset(-3 + i * 2.4, -3.8), Offset(-3 + i * 2.4, 1.8), const Color(0xFF50555E), 0.6);
+    }
+    final reif = Paint()..color = const Color(0xCCEAF3FA);
+    for (var i = 0; i < 90; i++) {
+      final oben = i % 3 != 0, x = s.z.zwischen(-8, 8);
+      s.c.drawCircle(oben ? Offset(x, -7.2 + s.z.zwischen(0, 1) * s.z.zwischen(0, 2.6)) : Offset(x, 5.1 - s.z.zwischen(0, 1.2)), s.z.zwischen(0.14, 0.5), reif);
+    }
+    for (var i = 0; i < 9; i++) {
+      final x = -7 + i * 1.75, l = s.z.zwischen(0.8, 2.3);
+      s.c.drawPath(vieleck([Offset(x - 0.5, 5.1), Offset(x + 0.5, 5.1), Offset(x, 5.1 + l)]), reif);
+    }
+  }, deckt: true),
   // Turm aus Marzipan mit Zinnen und Fähnchen.
   'marzipanturm': Fundstueck(11, 19, (s) {
     final f = s.wahl(_marzipan);
@@ -210,6 +230,39 @@ final Map<String, Fundstueck> _schokolade = {
     s.kreis(const Offset(-2.5, -0.1), 0.24, const Color(0xFF2A1A14));
     s.strich(const Offset(-3.2, -0.9), const Offset(-2.1, -0.4), const Color(0xFF2A1A14), 0.2);
   }),
+  // Rührlöffel aus Buche, so lang wie ein Arm. Er hängt an einer Schlaufe, die Kelle unten.
+  'ruehrloeffel': Fundstueck(7, 31, (s) {
+    final f = s.wahl(const Color(0xFFC69A64));
+    s.strang(Path()..moveTo(-0.1, -13.2)..cubicTo(-1.5, -15.6, 1.5, -15.6, 0.1, -13.2), const Color(0xFF8E7A58), 0.3);
+    final stiel = Path()
+      ..moveTo(-0.75, -13.9)
+      ..quadraticBezierTo(0, -14.6, 0.75, -13.9)
+      ..lineTo(0.55, 5.6)
+      ..lineTo(-0.55, 5.6)
+      ..close();
+    s.koerper(stiel, f, h: 0.7, glanz: 0.26);
+    s.kreis(const Offset(0, -13.2), 0.26, const Color(0xCC2A1709));
+    final kelle = Path()
+      ..moveTo(-0.6, 4.6)
+      ..cubicTo(-1.2, 6.4, -3, 7.2, -3, 10.2)
+      ..cubicTo(-3, 13.4, -1.6, 14.9, 0, 14.9)
+      ..cubicTo(1.6, 14.9, 3, 13.4, 3, 10.2)
+      ..cubicTo(3, 7.2, 1.2, 6.4, 0.6, 4.6)
+      ..close();
+    s.koerper(kelle, f, h: 0.8, glanz: 0.26);
+    s.koerper(ovalPfad(const Offset(0, 10.7), 4.4, 6.4), ton(f, -0.16), h: 0, tief: 0.3);
+    // Vom Rühren ist das Holz unten dunkel geworden.
+    s.c.save();
+    s.c.clipPath(kelle);
+    s.hauch(const Offset(0, 14.6), 4.6, const Color(0x99402012));
+    s.c.restore();
+    for (final x in const [-0.24, 0.2]) {
+      s.linie(Path()..moveTo(x, -12)..quadraticBezierTo(x + 0.14, -4, x, 4.6), ton(f, -0.26).withValues(alpha: 0.6), 0.09);
+    }
+    for (final x in const [-1.1, 0.0, 1.1]) {
+      s.linie(Path()..moveTo(x * 0.7, 8.2)..quadraticBezierTo(x * 1.3, 10.8, x * 0.7, 13.2), ton(f, -0.32).withValues(alpha: 0.55), 0.1);
+    }
+  }),
   // Der Preis der Weltausstellung.
   'goldloeffel': Fundstueck(21, 4.6, (s) {
     final p = verschneide(
@@ -241,7 +294,120 @@ final Map<String, Fundstueck> _schokolade = {
     s.linie(Path()..moveTo(-2, -3)..quadraticBezierTo(0, -3.8, 2, -3), const Color(0xFFF3D78A), 0.6);
     s.metall(vieleck(const [Offset(-0.45, -5.8), Offset(0.45, -5.8), Offset(0.45, -4), Offset(-0.45, -4)]), _gold, h: 0);
     s.linie(Path()..moveTo(-1.4, -4.8)..quadraticBezierTo(-2, 0.6, -2.6, 5.4), const Color(0x66FFFFFF), 0.3);
+  }),  // Dieselbe Figur, aber von hinten ein Hase: zwei lange Ohren und ein runder Schwanz.
+  'hasenikolaus': Fundstueck(10, 20, (s) {
+    for (final d in const [-1.0, 1.0]) {
+      s
+        ..koerper(Path()..moveTo(d * 0.4, -2)..cubicTo(d * 0.5, -5.6, d * 0.9, -9.4, d * 1.9, -9.8)..cubicTo(d * 3.3, -9.6, d * 3.1, -4.8, d * 2.2, -2)..close(), _kakao, h: 0.5, glanz: 0.5, tief: 0.35)
+        ..koerper(Path()..moveTo(d * 1, -3.6)..cubicTo(d * 1.1, -6, d * 1.5, -8, d * 2, -8.6)..cubicTo(d * 2.6, -7.8, d * 2.4, -5.4, d * 1.9, -3.6)..close(), const Color(0xFFE3A9A0), h: 0, glanz: 0.1, kante: 0);
+    }
+    s
+      ..koerper(kreisPfad(const Offset(3.9, 6.6), 0.95), const Color(0xFFF3ECE0), h: 0.4)
+      ..koerper(Path()..moveTo(-2.2, 1.4)..cubicTo(-4.4, 3.4, -4.4, 7.4, -4, 9.4)..lineTo(4, 9.4)..cubicTo(4.4, 7.4, 4.4, 3.4, 2.2, 1.4)..close(), const Color(0xFFC23A45), h: 0.8, glanz: 0.5, tief: 0.35)
+      ..koerper(Path()..moveTo(-4.1, 8.4)..quadraticBezierTo(0, 9.2, 4.1, 8.4)..lineTo(4, 9.6)..quadraticBezierTo(0, 10.2, -4, 9.6)..close(), const Color(0xFFFBF7EE), h: 0.2)
+      ..koerper(ovalPfad(const Offset(0, 0), 5.8, 5.2), _kakao, h: 0.6, glanz: 0.45, tief: 0.3)
+      ..koerper(ovalPfad(const Offset(0, 0.1), 4.4, 3.5), const Color(0xFFF6D6BA), h: 0, kante: 0)
+      ..koerper(Path()..moveTo(-2.4, 0.4)..cubicTo(-3.2, 3, -1.8, 5.6, 0, 6.3)..cubicTo(1.8, 5.6, 3.2, 3, 2.4, 0.4)..quadraticBezierTo(1.2, 1.5, 0, 1.1)..quadraticBezierTo(-1.2, 1.5, -2.4, 0.4)..close(), const Color(0xFFFBF7EE), h: 0.25, glanz: 0.2)
+      ..kreis(const Offset(-0.95, -0.5), 0.26, _druck)
+      ..kreis(const Offset(0.95, -0.5), 0.26, _druck)
+      ..kreis(const Offset(0, 0.2), 0.34, const Color(0xFFE79A86))
+      ..linie(Path()..moveTo(-0.7, 1.6)..quadraticBezierTo(0, 2.1, 0.7, 1.6), const Color(0xFF8A4A3A), 0.16);
+    for (final x in const [-1.7, 1.7]) {
+      s.hauch(Offset(x, 0.4), 0.6, const Color(0x55E0605A));
+    }
   }),
+  // Zum Umhängen, mit einem Gummi hinter den Ohren.
+  'bart': Fundstueck(23, 18, (s) {
+    s.c.translate(0, -2.6);
+    maleFalschenBart(s, 1);
+  }),
+  'melone': Fundstueck(28, 18, (s) => maleMelone(s, const Offset(0, 4.4), 1)),
+  // Silberpapier, erst zerknüllt und dann wieder glatt gestrichen, weil es zu schade zum Wegwerfen ist.
+  'silberpapier': Fundstueck(17, 14, (s) {
+    final z = s.z, o = [for (final (x, y) in const [(-7.4, -5.8), (-2.0, -6.4), (3.4, -5.6), (7.6, -6.0), (7.0, -0.6), (7.8, 5.4), (2.0, 6.2), (-3.0, 5.4), (-7.8, 6.0), (-7.0, 0.4)]) Offset(x + z.zwischen(-0.4, 0.4), y + z.zwischen(-0.4, 0.4))];
+    s.metall(vieleck(o), s.wahl(const Color(0xFFC9CED6)), h: 0.4);
+    s.c.save();
+    s.c.clipPath(vieleck(o));
+    for (var i = 0; i < 26; i++) {
+      final a = Offset(z.zwischen(-8, 8), z.zwischen(-6.4, 6.4)), b = a + Offset.fromDirection(z.zwischen(0, 6.3), z.zwischen(2, 5)), q = a + Offset.fromDirection(z.zwischen(0, 6.3), z.zwischen(1.5, 4));
+      s.c.drawPath(vieleck([a, b, q]), Paint()..color = i.isEven ? const Color(0x3CFFFFFF) : const Color(0x2A3E4656));
+      s.strich(a, b, i % 3 == 0 ? const Color(0xAAFFFFFF) : const Color(0x55525A68), 0.16);
+    }
+    // Acht flache Felder: So viele Stücke hat eine Tafel.
+    for (var i = 1; i < 4; i++) {
+      s.strich(Offset(-6.4 + i * 3.2, -4.6), Offset(-6.4 + i * 3.2, 4.6), const Color(0x44404858), 0.2);
+    }
+    s.strich(const Offset(-6.4, 0), const Offset(6.4, 0), const Color(0x44404858), 0.2);
+    s.c.restore();
+  }, deckt: true),
+  // Eine Visitenkarte mit einer kleinen Mausefalle darauf.
+  'visitenkarte': Fundstueck(16, 10, (s) {
+    s.papier(eckPfad(Offset.zero, 15.4, 9.4, 0.3), const Color(0xFFF4EDDC), h: 0.35, fasern: 24);
+    s.linie(Path()..addRect(Rect.fromCenter(center: Offset.zero, width: 14, height: 8)), const Color(0x885A3A26), 0.14);
+    for (final (y, b) in const [(-1.9, 6.6), (0.3, 4.8), (1.7, 5.6)]) {
+      s.strich(Offset(-5.8, y), Offset(-5.8 + b, y), const Color(0xCC3A2A22), y < -1 ? 0.62 : 0.26);
+    }
+    s
+      ..koerper(eckPfad(const Offset(4.2, 0.4), 4.4, 3, 0.2), const Color(0xFFC79A66), h: 0.15)
+      ..linie(Path()..moveTo(2.8, -0.6)..lineTo(5.4, -0.6)..lineTo(5.4, 1.4)..lineTo(2.8, 1.4), const Color(0xFF5E646C), 0.24)
+      ..kreis(const Offset(3.6, 0.4), 0.42, const Color(0xFFE9C25A));
+  }, deckt: true),
+  'streichprobe': Fundstueck(24, 17, (s) {
+    final f = s.wahl(_kakao);
+    s.papier(eckPfad(Offset.zero, 23.4, 16.4, 0.3), const Color(0xFFF3ECDB), h: 0.3, fasern: 40);
+    final p = Path()..moveTo(-9.6, -5.4);
+    p
+      ..cubicTo(-5, -7, 2, -5.8, 8.8, -6.2)
+      ..cubicTo(11, -5, 10, 0, 10.2, 4.6)
+      ..cubicTo(8, 6.8, 0, 5.6, -8.6, 6.2)
+      ..cubicTo(-11, 5, -10.2, 0, -9.6, -5.4)
+      ..close();
+    s.koerper(p, f, h: 0.7, glanz: 0.35, tief: 0.32);
+    s.c.save();
+    s.c.clipPath(p);
+    for (var i = 0; i < 7; i++) {
+      final y = -5 + i * 1.8;
+      s.linie(Path()..moveTo(-11, y + s.z.zwischen(-0.3, 0.3))..cubicTo(-4, y - 0.8, 3, y + 0.9, 11, y + s.z.zwischen(-0.4, 0.4)), ton(f, 0.18).withValues(alpha: 0.4), 0.22);
+    }
+    s.hauch(const Offset(-4, -2.4), 5, const Color(0x38FFF0E0));
+    s.c.restore();
+  }, deckt: true),
+  'osterei': Fundstueck(5.4, 7, (s) {
+    final f = s.wahl(const Color(0xFF7FB4C9)), p = Path()..moveTo(0, -3.3)..cubicTo(2, -3.2, 2.6, -0.4, 2.5, 0.8)..cubicTo(2.3, 3.9, -2.3, 3.9, -2.5, 0.8)..cubicTo(-2.6, -0.4, -2, -3.2, 0, -3.3)..close();
+    s.koerper(p, f, h: 0.6, glanz: 0.5, tief: 0.3);
+    s.c.save();
+    s.c.clipPath(p);
+    s.linie(Path()..moveTo(-3, 0.5)..lineTo(-1.8, -0.4)..lineTo(-0.6, 0.5)..lineTo(0.6, -0.4)..lineTo(1.8, 0.5)..lineTo(3, -0.4), const Color(0xFFF7F1E2), 0.4);
+    for (final (x, y) in const [(-1.2, -1.6), (0.2, -2.1), (1.3, -1.4), (-1.5, 1.7), (0.0, 2.1), (1.4, 1.6)]) {
+      s.kreis(Offset(x, y), 0.36, const Color(0xFFF2C14E));
+    }
+    s.c.restore();
+    s.hauch(const Offset(-0.9, -1.4), 0.8, const Color(0x99FFFFFF));
+  }),
+  // „Kupferglanz, die gute Politur“, darunter ein Topf, der lacht.
+  'politurdose': Fundstueck(10, 12, (s) {
+    final f = s.wahl(const Color(0xFFB87340));
+    s
+      ..koerper(eckPfad(const Offset(0, 0.9), 9, 9.8, 0.5), f, h: 1, glanz: 0.45, tief: 0.4)
+      ..metall(eckPfad(const Offset(0, -4.6), 9.6, 2.2, 0.6), ton(f, 0.1), h: 0.5)
+      ..strich(const Offset(-4.6, -4.2), const Offset(4.6, -4.2), ton(f, -0.4), 0.16)
+      ..koerper(eckPfad(const Offset(0, 1.1), 8.9, 7, 0.1), const Color(0xFFF1E3C2), h: 0, glanz: 0.12, tief: 0.24, kante: 0.05)
+      ..koerper(eckPfad(const Offset(0, -1.3), 8.9, 1.7, 0.05), const Color(0xFF8E2F2A), h: 0, glanz: 0.1, tief: 0.2, kante: 0);
+    for (var i = 0; i < 9; i++) {
+      s.strich(Offset(-3.2 + i * 0.8, -1.65), Offset(-3.2 + i * 0.8 + (i.isEven ? 0.1 : 0.34), -0.95), const Color(0xFFF7E9C8), 0.2);
+    }
+    // Der Topf.
+    s
+      ..linie(Path()..addArc(const Rect.fromLTRB(-2.9, 0.8, 2.9, 3.2), math.pi, math.pi * 0.02), _druck, 0.2)
+      ..koerper(Path()..moveTo(-2, 0.7)..lineTo(2, 0.7)..lineTo(1.7, 3.6)..quadraticBezierTo(0, 4.3, -1.7, 3.6)..close(), const Color(0xFFC77B4A), h: 0, glanz: 0.35, tief: 0.3)
+      ..strich(const Offset(-2.4, 0.7), const Offset(2.4, 0.7), const Color(0xFF7A4524), 0.36)
+      ..linie(Path()..addOval(const Rect.fromLTRB(-3.1, 1.2, -1.9, 2.4)), const Color(0xFF7A4524), 0.24)
+      ..linie(Path()..addOval(const Rect.fromLTRB(1.9, 1.2, 3.1, 2.4)), const Color(0xFF7A4524), 0.24)
+      ..kreis(const Offset(-0.7, 1.7), 0.2, _druck)
+      ..kreis(const Offset(0.7, 1.7), 0.2, _druck)
+      ..linie(Path()..moveTo(-1, 2.4)..quadraticBezierTo(0, 3.6, 1, 2.4), _druck, 0.22);
+  }),
+
   // Eisernes Rad am großen Hahn.
   'absperrrad': Fundstueck(38, 38, (s) {
     final f = s.wahl(const Color(0xFF7E3B34));
@@ -258,6 +424,7 @@ final Map<String, Fundstueck> _schokolade = {
     s.koerper(vieleck([for (var i = 0; i < 6; i++) Offset(math.cos(i * math.pi / 3), math.sin(i * math.pi / 3)) * 1.7]), _stahl, h: 0.3);
   }),
   // Ein großes Stück vom Schokoladenboden, zum Abheben.
+  // Eine frisch gestrichene Platte auf einem Bogen Papier, noch nicht in Tafeln gebrochen.
   'schokoplatte': Fundstueck(26, 20, (s) {
     final f = s.wahl(_kakao);
     final p = s.klecks(Offset.zero, 12.6, 9.6, ecken: 11, unruhe: 0.12, eckig: true);
@@ -280,5 +447,143 @@ final Map<String, Fundstueck> _schokolade = {
     s.linie(Path()..moveTo(-5, -1.6)..cubicTo(-4, -3.4, -3.4, 0, -2.6, -1.8)..cubicTo(-1.6, -3.2, -1, 0, 0, -1.7)..cubicTo(1, -3.2, 1.8, 0, 2.8, -1.8)..cubicTo(3.6, -3, 4.2, -0.4, 5, -1.7), _gold, 0.34);
     s.linie(Path()..moveTo(-2.4, 1.6)..cubicTo(-1.6, 0.2, -1, 2.8, 0, 1.3)..cubicTo(0.8, 0.3, 1.4, 2.6, 2.4, 1.3), _gold, 0.3);
     s.strich(const Offset(-3, 1.6), const Offset(3, 1.4), _druck, 0.3);
+  }),
+  // Der neue Deckel, ganz in Gold. Zwei Namen, genau gleich lang, mit dem Lineal gezogen.
+  'golddeckel': Fundstueck(15, 11, (s) {
+    final f = s.wahl(const Color(0xFFCB9F48));
+    s.koerper(eckPfad(Offset.zero, 14.6, 10.6, 0.5), f, h: 0.6, glanz: 0.7);
+    s.linie(eckPfad(Offset.zero, 13.2, 9.2, 0.35), ton(f, -0.45), 0.2);
+    s.linie(eckPfad(Offset.zero, 12.5, 8.5, 0.3), ton(f, 0.4), 0.12);
+    const l = Color(0xFF5A3716);
+    s.linie(Path()..moveTo(-4.8, -1.5)..cubicTo(-4.1, -3.4, -3.4, -0.1, -2.6, -1.7)..cubicTo(-1.7, -3.1, -1, -0.1, 0, -1.6)..cubicTo(1, -3.1, 1.8, -0.1, 2.7, -1.7)..cubicTo(3.5, -2.9, 4.1, -0.5, 4.8, -1.6), l, 0.36);
+    s.linie(Path()..moveTo(-4.8, 1.8)..cubicTo(-4, 0.2, -3.2, 3.1, -2.4, 1.6)..cubicTo(-1.6, 0.3, -0.8, 3, 0.1, 1.6)..cubicTo(1, 0.3, 1.8, 3, 2.6, 1.6)..cubicTo(3.4, 0.5, 4.1, 2.7, 4.8, 1.7), l, 0.36);
+    // Oben und unten eine Bohne als Zierde.
+    for (final y in const [-3.5, 3.6]) {
+      s.linie(Path()..addOval(Rect.fromCenter(center: Offset(0, y), width: 1.5, height: 0.9)), l, 0.18);
+      s.strich(Offset(-0.6, y), Offset(0.6, y), l, 0.12);
+    }
+    for (final x in const [-3.2, 3.2]) {
+      s.strich(Offset(x - 1.9, -3.5), Offset(x + 1.9, -3.5), l, 0.1);
+      s.strich(Offset(x - 1.9, 3.6), Offset(x + 1.9, 3.6), l, 0.1);
+    }
+  }),
+  // Derselbe Bauplan noch einmal, ordentlich gefaltet und mit allen Ecken. Man sieht nur das Dach und etwas Kleines daneben.
+  'bauplan_zu': Fundstueck(17, 13, (s) {
+    s
+      ..papier(s.blatt(16.2, 12.2, wellig: 0.05).shift(const Offset(0.35, 0.3)), ton(const Color(0xFFE9DFC4), -0.14), h: 0.3, fasern: 20)
+      ..papier(s.blatt(16.2, 12.2, wellig: 0.05), s.wahl(const Color(0xFFE9DFC4)), h: 0.4, fasern: 80);
+    const l = Color(0xFF7B4B33);
+    s.c
+      ..save()
+      ..clipRect(const Rect.fromLTRB(-7.8, -5.8, 7.8, 5.8));
+    s
+      ..linie(Path()..moveTo(-9.8, 3.4)..lineTo(-2, -1)..lineTo(5.8, 3.4)..close(), l, 0.24)
+      ..linie(Path()..addRect(const Rect.fromLTRB(-9, 3.4, 5, 12)), l, 0.24)
+      ..linie(Path()..addRect(const Rect.fromLTRB(1.8, -2.6, 3.4, 2)), l, 0.2)
+      ..schrift(const Rect.fromLTRB(-7, -5, 0.6, -2.4), 2, const Color(0xAA7B4B33), gedruckt: true);
+    for (final x in const [-6.4, -3.4, 1.1]) {
+      s.linie(Path()..moveTo(x, 7)..lineTo(x, 6)..quadraticBezierTo(x + 1.5, 3.9, x + 3, 6)..lineTo(x + 3, 7), l, 0.2);
+    }
+    s.c.restore();
+    // Zweimal gefaltet: ein Knick quer, einer längs.
+    s
+      ..strich(const Offset(-8, 0.1), const Offset(8, 0), const Color(0x387B4B33), 0.16)
+      ..strich(const Offset(-8, 0.3), const Offset(8, 0.2), const Color(0x66FFFFFF), 0.14)
+      ..strich(const Offset(0.1, -6), const Offset(0, 6), const Color(0x2E7B4B33), 0.16)
+      ..linie(Path()..moveTo(-8, 5.9)..lineTo(8, 5.9), const Color(0x447B4B33), 0.16);
+  }),
+  // Eine Kesselhausfront mit sehr großen Fenstern. Unten fehlt ein Bissen, und zwar mehr als einer.
+  'bauplan': Fundstueck(26, 20, (s) {
+    var p = s.blatt(25.4, 19.4, wellig: 0.1);
+    for (final (x, y, r) in const [(-11.6, 9.8, 1.7), (-8.6, 10.3, 2.3), (-4.6, 9.9, 2.6), (-0.4, 9.1, 2.7), (3.9, 9.3, 2.6), (7.8, 8.3, 2.9), (11.6, 7.2, 2.8), (13.4, 4.2, 1.6)]) {
+      p = verschneide(PathOperation.difference, p, kreisPfad(Offset(x, y), r));
+    }
+    s.papier(p, s.wahl(const Color(0xFFE9DFC4)), h: 0.35, fasern: 120);
+    s.c
+      ..save()
+      ..clipPath(p);
+    const l = Color(0xFF7B4B33);
+    // Boden, Haus, Dach, Schornstein.
+    s
+      ..strich(const Offset(-12, 6.2), const Offset(13, 6.2), l, 0.2)
+      ..linie(Path()..addRect(const Rect.fromLTRB(-9, -2.6, 5, 6.2)), l, 0.24)
+      ..linie(Path()..moveTo(-9.8, -2.6)..lineTo(-2, -7)..lineTo(5.8, -2.6)..close(), l, 0.24)
+      ..linie(Path()..addRect(const Rect.fromLTRB(1.8, -8.6, 3.4, -4)), l, 0.2);
+    for (final x in const [-7.9, -3.4, 1.1]) {
+      final f = Path()
+        ..moveTo(x, 5)
+        ..lineTo(x, 0.2)
+        ..quadraticBezierTo(x + 1.5, -1.9, x + 3, 0.2)
+        ..lineTo(x + 3, 5)
+        ..close();
+      s.c.drawPath(f, Paint()..color = const Color(0x33E0A23C));
+      s
+        ..linie(f, l, 0.2)
+        ..strich(Offset(x + 1.5, -0.9), Offset(x + 1.5, 5), l, 0.12)
+        ..strich(Offset(x, 1.6), Offset(x + 3, 1.6), l, 0.12)
+        ..strich(Offset(x, 3.3), Offset(x + 3, 3.3), l, 0.12);
+    }
+    // Rechts fing noch etwas Kleines an, mit einem eigenen Dach.
+    s
+      ..linie(Path()..moveTo(6.6, 3)..lineTo(9.2, 1)..lineTo(12.4, 3.2), l, 0.2)
+      ..strich(const Offset(7.2, 2.7), const Offset(7.2, 6.2), l, 0.2);
+    // Maße am Rand, und quer über das Haus ein Wort in brauner Tinte, bergauf.
+    for (final x in const [-9.0, -2.0, 5.0]) {
+      s.strich(Offset(x, 7), Offset(x, 7.8), l, 0.12);
+    }
+    s
+      ..strich(const Offset(-9, 7.4), const Offset(5, 7.4), l, 0.1)
+      ..schrift(const Rect.fromLTRB(-12, -9, -4.6, -6.6), 2, const Color(0xAA7B4B33), gedruckt: true);
+    // Eine dicke Feder, unleserlich genug für jede Sprache.
+    s.c
+      ..save()
+      ..translate(-2, -0.4)
+      ..rotate(-0.17);
+    final w = Path()
+      ..moveTo(-7, 1.8)
+      ..cubicTo(-6.4, -0.4, -5.4, -4.2, -4.9, -2.8)
+      ..cubicTo(-4.5, -1.4, -4.7, 1.3, -4.1, 1.2);
+    for (var i = 0; i < 7; i++) {
+      final x = -4.1 + i * 1.42, h = i == 1 || i == 4 ? 3.4 : 1.7;
+      w
+        ..cubicTo(x + 0.3, 1.1, x + 0.7, 1 - h, x + 0.95, 1.1 - h)
+        ..cubicTo(x + 1.2, 1.3 - h, x + 0.8, 1.2, x + 1.42, 1.1);
+    }
+    s
+      ..linie(w, const Color(0xFF4A2412), 0.46)
+      ..strich(const Offset(-6.6, 0.4), const Offset(-4, 0.1), const Color(0xFF4A2412), 0.34);
+    s.c.restore();
+    s.c.restore();
+    s
+      ..strich(const Offset(-0.1, -9.6), const Offset(0.1, 6.4), const Color(0x22503A20), 0.3)
+      ..linie(kreisPfad(const Offset(0, -9), 0.35), const Color(0xAA3A2A20), 0.18);
+  }, deckt: true),
+  // Eine Nacht auf Papier: Ringe für die Stunden, Löcher für alles, was nachts war.
+  'lochscheibe': Fundstueck(17, 17, (s) {
+    s.papier(kreisPfad(Offset.zero, 8.4), s.wahl(const Color(0xFFEFE3C6)), h: 0.3, fasern: 70);
+    const l = Color(0x776A4A3A);
+    for (var i = 0; i < 7; i++) {
+      s.linie(kreisPfad(Offset.zero, 7.4 - i * 0.8), l, 0.07);
+    }
+    for (var i = 0; i < 60; i++) {
+      final d = Offset.fromDirection(i * math.pi / 30);
+      s.strich(d * (i % 5 == 0 ? 7.5 : 7.8), d * 8.1, l, i % 5 == 0 ? 0.14 : 0.08);
+    }
+    s.koerper(kreisPfad(Offset.zero, 0.7), const Color(0xFF3A2A20), h: 0, kante: 0);
+    for (var i = 0; i < 12; i++) {
+      s.koerper(kreisPfad(Offset.fromDirection(-0.3 + i * 0.105, 6.6), 0.2), const Color(0xFF3A2418), h: 0, kante: 0);
+    }
+    for (var i = 0; i < 9; i++) {
+      s.koerper(kreisPfad(Offset.fromDirection(1.7 + s.z.zwischen(0, 3.6), 6.6 - (i % 5) * 0.8), 0.19), const Color(0xFF3A2418), h: 0, kante: 0);
+    }
+  }, deckt: true),
+  'kartoffel': Fundstueck(8, 6, (s) {
+    final f = s.wahl(const Color(0xFFB98B56));
+    s.koerper(s.klecks(Offset.zero, 3.6, 2.5, ecken: 9, unruhe: 0.1), f, h: 1.6, glanz: 0.2, tief: 0.42);
+    for (final (x, y) in const [(-1.7, -0.7), (0.5, -1.1), (1.6, 0.5), (-0.4, 0.9)]) {
+      s
+        ..linie(Path()..addArc(Rect.fromCenter(center: Offset(x, y), width: 0.9, height: 0.5), 0.2, 2.6), ton(f, -0.45), 0.16)
+        ..koerper(kreisPfad(Offset(x, y + 0.05), 0.14), ton(f, -0.6), h: 0, kante: 0);
+    }
   }),
 };

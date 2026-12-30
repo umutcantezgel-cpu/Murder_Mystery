@@ -112,7 +112,7 @@ class _DiktatState extends HandgriffZustand<Diktat> {
       c.scale(einheit * d);
       male(c);
     });
-    _raum = bild((c) => Diktatmaler.raum(c, p, widget.szene.text('kopf')));
+    _raum = bild((c) => Diktatmaler.raum(c, p, widget.szene.text('kopf'), ort: widget.szene.text('ort')));
     _tisch = bild((c) => Diktatmaler.tisch(c, p));
     _unten = bild((c) => Diktatmaler.unten(c, p));
     _stift = _ruheplatz;

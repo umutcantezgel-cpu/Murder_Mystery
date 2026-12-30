@@ -1054,40 +1054,64 @@ Fünf dicke Porzellansicherungen. Unter jeder klebt ein Schildchen mit einer seh
 # Die Handkurbel nehmen
 = Take the hand crank
 
-@raetsel r_sicherung8 art=zuordnen
+@raetsel r_sicherung8 art=handgriff
 # Ein Vorgänger mit Humor
 = A predecessor with a sense of humour
 Fünf Schildchen, fünf Sicherungen. Welche gehört wozu?
 = Five labels, five fuses. Which belongs to what?
-+links
-Weint im Sommer und brummt im Winter
-= Weeps in summer and hums in winter
-Geht hinauf und kommt nie an
-= Goes up and never arrives
-Steht die ganze Nacht im Hof und wartet auf niemanden
-= Stands in the courtyard all night, waiting for nobody
-Wärmt das ganze Haus und will keinen Dank
-= Warms the whole building and wants no thanks
-Meldet Besuch, meistens falschen
-= Announces visitors, mostly the wrong ones
-+rechts
-Der Kühlschrank in der Teeküche
-= The fridge in the kitchen
-Der Fahrstuhl
-= The lift
-Die Laterne
-= The lamp
-Der Heizkessel
-= The boiler
-Die Klingeln
-= The doorbells
 ? Wer im Sommer weint, der taut.
 = If it weeps in summer, it’s thawing.
 ? Nur eines von diesen Dingen kann überhaupt hinauf.
 = Only one of these things can go up at all.
 ! „Geht hinauf und kommt nie an.“ Du drehst die Sicherung heraus. Oben im Schacht sagt jemand: „Jetzt ist es dunkel. Das ist richtig so.“
 = “Goes up and never arrives.” You unscrew the fuse. Up in the shaft somebody says: “It’s dark now. That’s as it should be.”
-
+$ handgriff: "hausstrom"
+$ haus: "kuehlschrank,fahrstuhl,laterne,heizkessel,klingel"
+$ zuletzt: "fahrstuhl"
++leitung geraet=klingel
+# Klingeln
+= Doorbells
+? Meldet Besuch, meistens falschen
+= Announces visitors, mostly the wrong ones
+Das Läuten hört auf. Erst jetzt merkt man, dass es da war.
+= The ringing stops. Only now do you notice it was there.
++leitung geraet=fahrstuhl
+# Fahrstuhl
+= Lift
+? Geht hinauf und kommt nie an
+= Goes up and never arrives
+„Noch nicht“, ruft es aus dem Schacht. „Erst muss ich sitzen.“
+= “Not yet,” comes a voice from the shaft. “I need to sit down first.”
++leitung geraet=kuehlschrank
+# Kühlschrank
+= Fridge
+? Weint im Sommer und brummt im Winter
+= Weeps in summer and hums in winter
+Der Kühlschrank seufzt und wird still. Dann fängt er an zu tropfen.
+= The fridge sighs and goes quiet. Then it starts to drip.
++leitung geraet=laterne
+# Laterne
+= Lamp
+? Steht die ganze Nacht im Hof und wartet auf niemanden
+= Stands in the courtyard all night, waiting for nobody
+Im Hof wird es dunkel. Dafür sind auf einmal alle Sterne da.
+= The courtyard goes dark. All at once, though, the stars are out.
++leitung geraet=heizkessel
+# Heizkessel
+= Boiler
+? Wärmt das ganze Haus und will keinen Dank
+= Warms the whole building and wants no thanks
+Das Feuer legt sich schlafen. Dafür wacht die Kellerkatze auf.
+= The fire goes to sleep. The cellar cat wakes up instead.
++frage
+Eine bleibt jetzt draußen: Der Fahrstuhl soll keinen Strom mehr haben.
+= One stays out now: the lift is not to have any more power.
++falsch
+Die nicht. Die braucht das Haus noch.
+= Not that one. The building still needs it.
++ganz
+Die steckst du in die Tasche. Sicher ist sicher.
+= That one goes into your pocket. Better safe than sorry.
 @raetsel r_kurbel8 art=handgriff
 # Der Reihe nach!
 = In the right order!

@@ -13,10 +13,10 @@ part 'untergrund_kleidung.dart';
 /// [groesse] ist die Fläche in Einheiten der Szene.
 const untergruende = [
   'schreibtisch', 'dielen', 'parkett', 'teppich', 'laeufer', 'erde', 'gras', 'stein', 'pflaster', 'fliesen', 'sand', 'schnee', //
-  'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser', //
+  'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser', 'schokolade', 'marmor', //
   'fenster', 'eisfenster', 'fensterplatz', 'klavier', 'schreibmaschine', 'schrank', 'regal', 'wand', 'uhrkasten', 'muenztelefon', //
   'sessel', 'steintuer', 'tor', 'kessel', 'hutschachtel', 'nische', 'liegestuhl', 'untermregal', //
-  'jacke', 'kittel', 'helm', 'tischchen', 'spieltisch',
+  'jacke', 'kittel', 'helm', 'tischchen', 'spieltisch', 'loeffelschrank',
 ];
 
 /// Wände um die Fläche (Feld `rahmen`): eine Schublade, ein Koffer, ein Kamin, eine Grube, ein Handschuhfach, eine Tasche.
@@ -31,6 +31,9 @@ class Untergrund {
 
   /// Höhe der Kleiderstange, wenn die Fläche [h] hoch ist. Ein Mantel reicht fast bis zum Boden.
   static double stange(double h) => math.max(h * 0.13, h * schrankboden - 40);
+
+  /// Höhe der Haken im Schrank mit den Rührlöffeln.
+  static double loeffelhaken(double h) => h * 0.16 + 1;
 
   /// Worauf Dinge an diesem Ort stehen, als Anteil der Höhe. Leer, wo man von oben schaut.
   static List<double> standflaechen(String grund) => switch (grund) {
@@ -97,6 +100,10 @@ class Untergrund {
         _koernig(farbe ?? const Color(0xFF9C6B3E), 5200, 0.34);
       case 'wasser':
         _wasser(farbe ?? const Color(0xFF3FA3BE));
+      case 'schokolade':
+        _schokolade(farbe ?? const Color(0xFF4A2A19));
+      case 'marmor':
+        maleMarmor(s, alles);
       case 'fenster':
         _fenster(farbe ?? const Color(0xFF6B4427), frost: false);
       case 'eisfenster':
@@ -109,6 +116,8 @@ class Untergrund {
         _schreibmaschine(farbe ?? const Color(0xFF23262C));
       case 'schrank':
         _schrank(farbe ?? const Color(0xFF6B4023));
+      case 'loeffelschrank':
+        _loeffelschrank(farbe ?? const Color(0xFF6D4A2E));
       case 'regal':
         _regal(farbe ?? const Color(0xFF6B4023));
       case 'wand':
@@ -543,6 +552,32 @@ class Untergrund {
     }
   }
 
+  /// Fest gewordene Schokolade, glatt wie ein Spiegel: Oben hängen die Lampen des Saals kopfüber darin.
+  void _schokolade(Color f) {
+    c.drawRect(alles, Paint()..shader = LinearGradient(begin: const Alignment(-0.6, -1), end: const Alignment(0.6, 1), colors: [ton(f, 0.16), f, ton(f, -0.28)], stops: const [0, 0.45, 1]).createShader(alles));
+    for (final (x, k) in const [(0.16, 0.9), (0.5, 0.6), (0.83, 1.0)]) {
+      final o = Offset(b * x, h * 0.1 * k), laenge = h * (0.42 + 0.26 * k);
+      final schein = Rect.fromCenter(center: o + Offset(0, laenge * 0.42), width: b * 0.1, height: laenge);
+      c
+        ..save()
+        ..translate(schein.center.dx, schein.center.dy)
+        ..scale(schein.width / 2, schein.height / 2)
+        ..drawCircle(Offset.zero, 1, Paint()..shader = const RadialGradient(colors: [Color(0x66FFD69A), Color(0x26E8A860), Color(0x00E8A860)], stops: [0, 0.45, 1]).createShader(Rect.fromCircle(center: Offset.zero, radius: 1)))
+        ..restore()
+        ..drawOval(Rect.fromCenter(center: o, width: b * 0.05, height: h * 0.03), Paint()..color = const Color(0xAAFFF0D0));
+    }
+    // Zwei weite, ruhige Wellen, wo sie zuletzt gelaufen ist.
+    for (final (y, d) in const [(0.62, 0.05), (0.86, -0.04)]) {
+      final p = Path()..moveTo(-2, h * y)..cubicTo(b * 0.3, h * (y + d), b * 0.66, h * (y - d), b + 2, h * (y + d * 0.4));
+      s
+        ..linie(p, const Color(0x24FFE2BC), 1.6)
+        ..linie(p.shift(const Offset(0, 1.1)), const Color(0x2A140904), 1.4);
+    }
+    for (var i = 0; i < 7; i++) {
+      s.hauch(Offset(z.zwischen(0, b), z.zwischen(0, h)), z.zwischen(8, 22), i.isEven ? const Color(0x18FFD9A8) : const Color(0x1E120703));
+    }
+  }
+
   void _metall(Color f) {
     c.drawRect(alles, _verlauf(f, hell: 0.3, dunkel: 0.3));
     final p = Paint()..strokeWidth = 0.1;
@@ -641,4 +676,35 @@ class Untergrund {
     }
     s.linie(Path()..addRect(innen), const Color(0x77FFE2B4), 0.2);
   }
+}
+
+/// Eine Platte aus hellem Marmor mit grauen Adern, so groß, dass man ihr Ende nicht sieht.
+void maleMarmor(Stift s, Rect r) {
+  final c = s.c, z = s.z;
+  c
+    ..save()
+    ..clipRect(r)
+    ..drawRect(r, Paint()..shader = LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: const [Color(0xFFF1EEE9), Color(0xFFDCD7D0)]).createShader(r));
+  for (var i = 0; i < 26; i++) {
+    s.hauch(Offset(z.zwischen(r.left, r.right), z.zwischen(r.top, r.bottom)), z.zwischen(6, 17), i.isEven ? const Color(0x20FFFFFF) : const Color(0x187E8790));
+  }
+  void ader(Offset o, double w, double l, double dick, int tiefe) {
+    final p = Path()..moveTo(o.dx, o.dy);
+    var q = o, richtung = w;
+    for (var i = 0; i < l; i++) {
+      richtung += z.zwischen(-0.42, 0.42);
+      final n = q + Offset.fromDirection(richtung, z.zwischen(3, 6)), k = q + Offset.fromDirection(richtung + z.zwischen(-0.5, 0.5), 2.4);
+      p.quadraticBezierTo(k.dx, k.dy, n.dx, n.dy);
+      q = n;
+      if (tiefe > 0 && z.naechste() < 0.22) ader(q, richtung + z.zwischen(-1.2, 1.2), l * 0.4, dick * 0.5, tiefe - 1);
+    }
+    c
+      ..drawPath(p, Paint()..style = PaintingStyle.stroke..strokeWidth = dick * 4..color = const Color(0x167A8088)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1))
+      ..drawPath(p, Paint()..style = PaintingStyle.stroke..strokeWidth = dick..strokeCap = StrokeCap.round..color = const Color(0x4A6C727B));
+  }
+
+  for (var i = 0; i < 9; i++) {
+    ader(Offset(r.left + r.width * z.naechste(), r.top - 2), 0.9 + z.zwischen(-0.4, 0.5), 22, z.zwischen(0.16, 0.42), 2);
+  }
+  c.restore();
 }

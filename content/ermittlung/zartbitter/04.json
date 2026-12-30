@@ -1,0 +1,2458 @@
+{
+ "format": "ermittlung/1",
+ "id": "zartbitter_04",
+ "akte": "zartbitter",
+ "nr": 4,
+ "titel": "Politur",
+ "untertitel": "Der Goldene Löffel riecht nach Politur, und ein Mann hat elf Dosen davon. In keiner ist, was draufsteht.",
+ "minuten": 60,
+ "start": "am_putzbord",
+ "zeit": "nacht",
+ "braucht": [
+  "za_tatloeffel",
+  "za_faser",
+  "za_halb_rosalie",
+  "za_streifen",
+  "za_alibis",
+  "za_januar",
+  "za_kette",
+  "za_links",
+  "za_schlag",
+  "za_strich"
+ ],
+ "nimmt": [
+  "za_senf",
+  "za_salz",
+  "za_kittel",
+  "za_fund_rosalie",
+  "za_nie_bestellt",
+  "za_zugedeckt",
+  "za_lappen",
+  "za_wunsch",
+  "za_neunjahre"
+ ],
+ "ende": [
+  "ereignis:e_schmidt"
+ ],
+ "tot": [
+  "ferdinand"
+ ],
+ "vorspann": [
+  "Es schlägt eins. Die Glocke am Tor tut es ganz leise, als wüsste sie Bescheid.",
+  "Valentin Brückner steht in der Tür zum Marmorsaal und sieht dich an. Du stehst vor seinem Putzschrank. Zwischen euch liegt sehr viel Marmor.",
+  "Er ist der größte Mann in dieser Fabrik. Er könnte dich mit einer Hand vom Boden heben und auf ein Regal stellen, zu den Hasen.",
+  "„Bitte“, sagt er. „Machen Sie den Deckel nicht auf.“"
+ ],
+ "abspann": [
+  "Auf der Rückseite vom Pralinenpapier stehen jetzt vier Namen. Bei Valentin hast du eine kleine Gurke danebengemalt. Bei Finchen zwei Ohren.",
+  "Im Kühlraum schneidet jemand rotes Papier. Man hört die Schere bis in den Flur. Beim zwanzigsten Mal klingt sie schon wie ein Walzer.",
+  "Zwei halbe Blätter hast du jetzt. Zwei Leute haben geglaubt, dass man sie nicht mehr braucht. Und jedes Mal war kurz vorher einer da gewesen und hatte gefragt, wie es schmeckt.",
+  "Morgen ist gleich. Und auf der Liste steht ein Herr, den es im ganzen Haus nur freitags gibt."
+ ],
+ "personen": {
+  "valentin": [
+   18.5,
+   15.5
+  ],
+  "finchen": "an_der_langen_tafel",
+  "rosalie": [
+   13.5,
+   10.5
+  ],
+  "florentin": [
+   28.5,
+   10.5
+  ],
+  "eugenie": "an_der_rechenmaschine",
+  "philippa": "im_salon",
+  "kaspar": "am_grossen_rad",
+  "balduin": "am_tor",
+  "ferdinand": [
+   13.5,
+   3.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "f_gluckst",
+   "titel": "Eine Dose gluckst",
+   "text": "Zehn Dosen sind leer und ausgewaschen. Die elfte gluckst und riecht nach Essig und Dill.",
+   "art": "ding"
+  },
+  {
+   "id": "f_luecke",
+   "titel": "Ein blanker Kreis im Staub",
+   "text": "Rechts unten im Putzschrank fehlt eine Dose. Sie stand gestern noch da.",
+   "art": "ding"
+  },
+  {
+   "id": "f_gurken",
+   "titel": "Keine Politur",
+   "text": "In Valentins Dose sind saure Gurken. Sehr viele.",
+   "art": "ding"
+  },
+  {
+   "id": "za_halb_valentin",
+   "titel": "Das halbe Blatt aus der Gurkendose",
+   "text": "„Valentin wird ab Januar nicht mehr gebraucht“, in Ferdinands Schrift. Der Rest ist abgerissen.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "za_gleicher_riss",
+   "titel": "Zweimal derselbe Riss",
+   "text": "Rosalies Blatt und Valentins Zettel wurden auf dieselbe Weise geteilt: Kniff, Daumennagel, und hinten ein brauner Strich. Die unteren Hälften hat jemand mitgenommen.",
+   "art": "gedanke",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "za_echte_dose",
+   "titel": "Die einzige echte Dose",
+   "text": "In Valentins Dosen sind Gurken oder gar nichts. Nur eine war echte Politur. Sie stand rechts unten, jeder durfte sie nehmen. Seit heute fehlt sie. Mit ihr wurde der Goldene Löffel geputzt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "za_glanz",
+   "titel": "Eine Tafel ohne grauen Strich",
+   "text": "Wer beim Streichen eine Pause macht, hinterlässt einen grauen Strich. In der Tafel aus dem Nebel ist keiner. Valentin hat den Marmortisch keine halbe Minute verlassen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "za_walzer",
+   "titel": "Beiderseits der Wand",
+   "text": "Finchen schrieb im Nebel auf, was sie von Valentin hörte. Valentin hörte sie niesen. Es passt Zeile für Zeile. Beide waren zwanzig Minuten lang da, wo sie sagen.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "za_seife",
+   "titel": "Eine ganze Praline aus Seife",
+   "text": "Im März aß Ferdinand eine Praline voll Kernseife auf, bis zum letzten Krümel. Er verzog keine Miene. Dann fragte er Finchen, wie sie ihr schmeckt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "za_schreibt",
+   "titel": "Er schreibt auf, was andere schmecken",
+   "text": "Wenn jemand Ferdinand sagte, wie etwas schmeckt, schrieb er es auf die Rückseite von irgendeinem Papier, riss es ab und steckte es ein.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "za_muetzen",
+   "titel": "Sechzig Mützen",
+   "text": "Sechzig Nikoläuse haben Hasenohren. Finchen macht jedem eine hohe Mütze aus rotem Papier. Um sechs kommen die Kinder.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "za_barthaar",
+   "titel": "Ein fuchsrotes Haar mit Leim",
+   "text": "Wo die echte Dose stand, klebte ein langes rotes Haar am Holz. Es ist Rosshaar, mit einem Tropfen Leim daran. So etwas klebt man sich ins Gesicht.",
+   "art": "ding",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "regal4",
+   "ort": "putzbord",
+   "titel": "Elf Dosen und ein runder Rand",
+   "text": [
+    "„Kupferglanz, die gute Politur“, steht auf jeder. Darunter ist ein Topf abgebildet, der lacht."
+   ],
+   "handgriffe": [
+    {
+     "id": "klopfen",
+     "text": "An die Dosen klopfen",
+     "zeilen": [
+      "Hinter dir macht Valentin ein Geräusch wie ein Schrank, der sich setzt."
+     ],
+     "raetsel": "r_dosen"
+    },
+    {
+     "id": "oeffnen",
+     "text": "Die Dose öffnen, die gluckst",
+     "zeilen": [
+      "Du machst den Deckel wieder zu, ganz vorsichtig, wie man eine Tür zumacht, hinter der jemand schläft."
+     ],
+     "wenn": [
+      "raetsel:r_dosen"
+     ],
+     "raetsel": "r_gurken"
+    },
+    {
+     "id": "daneben",
+     "text": "Den Zettel neben Rosalies Blatt halten",
+     "zeilen": [
+      "Beide sind genau in der Mitte abgerissen. Beide haben zuerst einen Kniff bekommen und dann einen Daumennagel. Und auf beiden Rückseiten läuft unten ein brauner Strich in den Riss hinein.",
+      "Jemand hat zwei Leuten einen Schrecken eingejagt. Und jemand hat zwei halbe Blätter mitgenommen. Du glaubst nicht mehr, dass er das eine gewollt hat."
+     ],
+     "gibt": [
+      "za_gleicher_riss"
+     ],
+     "wenn": [
+      "za_halb_valentin"
+     ]
+    },
+    {
+     "id": "kreis",
+     "text": "Den runden Rand im Staub ansehen",
+     "zeilen": [
+      "Du leuchtest hinein. Am Holz klebt ein Haar. Es ist lang, dick und fuchsrot. Es ist gar kein Haar von einem Menschen. Es ist Rosshaar, und daran hängt ein Tropfen Leim."
+     ],
+     "gibt": [
+      "za_barthaar"
+     ],
+     "wenn": [
+      "bericht"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marmor4",
+   "ort": "marmortisch",
+   "titel": "Der Marmortisch",
+   "text": [
+    "Er ist so kalt, dass deine Finger daran kleben bleiben möchten. In einem kleinen Kupfertopf steht warme Schokolade bereit."
+   ],
+   "wenn": [
+    "m_spachtel"
+   ],
+   "handgriffe": [
+    {
+     "id": "streichen",
+     "text": "Selbst Schokolade streichen",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Dreimal haben Sie überlegt. Macht nichts. Ich habe im ersten Jahr nur überlegt."
+      }
+     ],
+     "raetsel": "r_marmor"
+    },
+    {
+     "id": "vergleichen",
+     "text": "Drei Tafeln nebeneinanderlegen",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Sehen Sie? Sie redet. Man muss sie nur flach genug beleuchten."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_marmor"
+     ],
+     "raetsel": "r_glanz"
+    }
+   ]
+  },
+  {
+   "id": "heft",
+   "ort": "tafel_3",
+   "titel": "Finchens Heft, die Nebelseite",
+   "text": [
+    "Die Buchstaben steigen übereinander wie Leute in einem dunklen Treppenhaus."
+   ],
+   "wenn": [
+    "m_heft"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen",
+     "text": "Sechs Zeilen und sechsmal Valentin",
+     "zeilen": [
+      "Du liest Valentins Seite und Finchens Seite nebeneinander. Es ist, als stünde man genau auf der Wand."
+     ],
+     "wenn": [
+      "m_niesen"
+     ],
+     "raetsel": "r_walzer"
+    }
+   ]
+  },
+  {
+   "id": "tuch4",
+   "ort": "nikolausregal",
+   "titel": "Ein weißes Tuch mit Spitzen",
+   "text": [
+    "Es ist über ein ganzes Regal gebreitet. Darunter zeichnen sich viele kleine Gestalten ab. Jede hat oben zwei Spitzen."
+   ],
+   "wenn": [
+    "ereignis:e_weg"
+   ],
+   "handgriffe": [
+    {
+     "id": "heben",
+     "text": "Das Tuch heben",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Ich habe die Formen verwechselt. Von hinten sehen sie doch alle gleich aus!"
+      }
+     ],
+     "raetsel": "r_ohren"
+    }
+   ]
+  },
+  {
+   "id": "bastel",
+   "ort": "kuehltisch",
+   "titel": "Rotes Papier und eine Schere",
+   "text": [
+    "Es ist das Papier, in das man die Nikoläuse wickelt. Es ist noch sehr viel davon da."
+   ],
+   "wenn": [
+    "m_papier"
+   ],
+   "handgriffe": [
+    {
+     "id": "muetze",
+     "text": "Eine Bischofsmütze machen",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Neunundfünfzig noch! Das schaffe ich! Und wenn einer die Mütze abnimmt, dann hat er eben noch eine Überraschung!"
+      }
+     ],
+     "raetsel": "r_muetze"
+    }
+   ]
+  },
+  {
+   "id": "tafel4",
+   "ort": "an_der_langen_tafel",
+   "titel": "Die lange Tafel um halb zwei",
+   "text": [
+    "Alle sitzen da, wo sie immer sitzen. Vor dem leeren Stuhl steht die Tasse mit dem Sprung. Finchen hat sie noch einmal warm gemacht. Kaspar steht in der Tür und kommt nicht ganz herein."
+   ],
+   "wenn": [
+    "ereignis:e_halb"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen",
+     "text": "Dich dazusetzen",
+     "zeilen": [
+      "Jemand schiebt dir eine Tasse hin. Du weißt nicht, wer. Es könnten alle gewesen sein."
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "valentin",
+   "gruss": [
+    {
+     "wer": "valentin",
+     "text": "Ich kann das erklären. Ich weiß nur nicht, wo man da anfängt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "valentin_viel",
+     "frage": "Wozu brauchen Sie so viel Politur?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Zum Polieren."
+      },
+      {
+       "wer": "ich",
+       "text": "Zwölf Dosen im Monat?"
+      },
+      {
+       "wer": "valentin",
+       "text": "Es ist eine sehr große Fabrik."
+      },
+      "Er sieht sich um. Es ist eine ziemlich kleine Fabrik. Das merkt er auch gerade."
+     ]
+    },
+    {
+     "id": "valentin_schuerze",
+     "frage": "Wo ist Ihre Schürze?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Die habe ich ihm unter den Kopf gelegt. Er liegt nicht gern hart."
+      },
+      "Danach sagt er lange nichts, und du auch nicht."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_tatloeffel"
+     ],
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Zwischen meinen Rührlöffeln?"
+      },
+      "Er wird so blass, wie ein großer Mann werden kann. Das dauert ein bisschen.",
+      {
+       "wer": "valentin",
+       "text": "Heute Nachmittag habe ich jeden davon in der Hand gehabt. Da waren es zwölf. Alle aus Buche."
+      }
+     ],
+     "gibt": [
+      "m_loeffel_v"
+     ]
+    },
+    {
+     "fakt": [
+      "za_halb_valentin"
+     ],
+     "zeilen": [
+      "Er hat sich an den Marmortisch gelehnt. Der Tisch ist sehr stabil. Er braucht das jetzt.",
+      {
+       "wer": "valentin",
+       "text": "Stellen Sie mich ruhig zur Rede. Ich habe seit Donnerstag geübt, was ich sage. Ich habe es alles wieder vergessen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Bitte. Nicht die Dosen."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_valentin"
+   ]
+  },
+  {
+   "person": "valentin",
+   "gruss": [
+    "Er hat die Ärmel wieder hochgekrempelt. Es steht ihm."
+   ],
+   "themen": [
+    {
+     "id": "valentin_beweis",
+     "frage": "Finchen sagt, Sie haben sechsmal gesummt.",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Das würde sie auch sagen, wenn es nicht stimmt. Sie hat mich gern. Das ist für Sie jetzt ungünstig."
+      },
+      {
+       "wer": "ich",
+       "text": "Gibt es jemanden, der Sie nicht gern hat?"
+      },
+      "Er denkt lange nach. Es fällt ihm niemand ein. Dann legt er die Hand auf den Tisch.",
+      {
+       "wer": "valentin",
+       "text": "Fragen Sie die Schokolade. Die hat mir noch nie einen Gefallen getan. Hier. Nehmen Sie den Spachtel."
+      }
+     ],
+     "gibt": [
+      "m_spachtel"
+     ]
+    },
+    {
+     "id": "valentin_wielange",
+     "frage": "Wie lange dauert der Walzer?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Drei Minuten und zwanzig Sekunden. Sechsmal, das sind genau zwanzig Minuten. So lange braucht eine gute Tafel."
+      }
+     ],
+     "wenn": [
+      "thema:valentin_beweis"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_links"
+     ],
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Ein Sack auf der linken Schulter? Ich trage, wo gerade Platz ist. Fragen Sie meinen Rücken, der merkt sich so etwas."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "za_nie_bestellt"
+     ],
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Nie bestellt? Und ich habe Rosalie die ganze Woche angesehen, als wäre jemand krank."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "za_fund_rosalie"
+     ],
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Bei ihr auch? Mittwoch? Mit der Schrift nach oben?"
+      },
+      "Man sieht ihm an, wie er zwei Dinge zusammenrührt. Sie werden noch nicht fest."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Erst die Schokolade. Sie wird sonst kalt."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_valentin",
+    "!za_glanz"
+   ],
+   "id": "valentin#2"
+  },
+  {
+   "person": "valentin",
+   "gruss": [
+    "Er hat die Tafel aus dem Nebel in Papier gewickelt und seinen Namen daraufgeschrieben. Dann hat er ihn wieder durchgestrichen."
+   ],
+   "themen": [
+    {
+     "id": "valentin_nebenan",
+     "frage": "Haben Sie im Nebel etwas von nebenan gehört?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Die ganze Zeit. Sie redet beim Kochen mit den Töpfen. Und einmal hat sie geniest. Ich habe Gesundheit gesagt."
+      },
+      {
+       "wer": "ich",
+       "text": "Hat sie es gehört?"
+      },
+      {
+       "wer": "valentin",
+       "text": "Fragen Sie ihr Heft. Sie schreibt alles auf. Auch das, was man lieber nicht gesagt hätte."
+      }
+     ],
+     "gibt": [
+      "m_niesen"
+     ]
+    },
+    {
+     "id": "valentin_ihn",
+     "frage": "Hat er jemals selbst gekostet?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Jeden Tag. Jede Sorte. Und dann hat er mich angesehen und gewartet."
+      },
+      {
+       "wer": "ich",
+       "text": "Worauf?"
+      },
+      {
+       "wer": "valentin",
+       "text": "Dass ich etwas sage. Ich dachte immer, er prüft mich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_links"
+     ],
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Ein Sack auf der linken Schulter? Ich trage, wo gerade Platz ist. Fragen Sie meinen Rücken, der merkt sich so etwas."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "za_neunjahre"
+     ],
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Neun Jahre? Vor neun Jahren hat er mich zum ersten Mal gefragt, wie sie schmeckt. Vorher hat er es mir immer gesagt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Eins, zwei. Es geht schon wieder. Drei."
+    }
+   ],
+   "wenn": [
+    "za_glanz",
+    "!ereignis:e_schmidt"
+   ],
+   "id": "valentin#3"
+  },
+  {
+   "person": "finchen",
+   "gruss": [
+    "Sie hat die Tassen jetzt nach der Größe sortiert. Es sind alle gleich groß."
+   ],
+   "themen": [
+    {
+     "id": "finchen_heft4",
+     "frage": "Haben Sie im Nebel mitgeschrieben?",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Natürlich! Ich habe nur das Papier nicht gesehen. Darum geht es ein bisschen über den Rand."
+      },
+      "Sie schlägt das Heft auf. Es geht auch über den Tisch."
+     ],
+     "gibt": [
+      "m_heft"
+     ],
+     "wenn": [
+      "za_glanz"
+     ]
+    },
+    {
+     "id": "finchen_gurken4",
+     "frage": "Sie bringen Valentin jeden Montag Gurken.",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Politur! Ich bringe ihm Politur! Mit Dill, weil … weil Dill so gut gegen Rost ist!"
+      },
+      {
+       "wer": "ich",
+       "text": "Er hat es mir gesagt."
+      },
+      {
+       "wer": "finchen",
+       "text": "Ach so. Dann sind es Gurken."
+      }
+     ],
+     "wenn": [
+      "verhoer:v_valentin"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_senf"
+     ],
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Er hat sie alle gegessen. Alle drei Hefte. Und jetzt weiß ich nie, ob eine gut war."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "finchen",
+     "text": "Das kommt in das dicke Heft."
+    },
+    {
+     "wer": "finchen",
+     "text": "Schreiben Sie das auch auf Papierchen? Die sind doch viel zu klein!"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_weg"
+   ]
+  },
+  {
+   "person": "finchen",
+   "gruss": [
+    "Sie steht mit ausgebreiteten Armen vor einem Regal. Das Tuch dahinter ist viel größer als sie.",
+    {
+     "wer": "finchen",
+     "text": "Altes Blech! Sehr altes! Es schläft!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "finchen",
+     "text": "Hier gibt es nichts zu sehen! Und schon gar keine Ohren!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_weg",
+    "!raetsel:r_ohren"
+   ],
+   "id": "finchen#2"
+  },
+  {
+   "person": "finchen",
+   "gruss": [
+    "Sie sitzt auf einem Eimer zwischen den Regalen und zählt an den Fingern. Es sind zu wenige Finger."
+   ],
+   "themen": [
+    {
+     "id": "finchen_kinder",
+     "frage": "Was ist mit den Kindern?",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Jedes Jahr am Nikolausmorgen stehen sie vor dem Tor. Herr Himmelreich gibt jedem einen in die Hand. Selbst! Er geht dafür in die Knie, sogar im Schnee."
+      },
+      {
+       "wer": "finchen",
+       "text": "Und jetzt ist er nicht da, und sie haben Ohren!"
+      },
+      "Du siehst den Nikolaus an. Dann siehst du auf einen Bogen rotes Papier.",
+      {
+       "wer": "ich",
+       "text": "Was trägt ein Nikolaus auf dem Kopf?"
+      }
+     ],
+     "gibt": [
+      "m_papier"
+     ]
+    },
+    {
+     "id": "finchen_wusste",
+     "frage": "Hat Herr Himmelreich davon gewusst?",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Er war am Donnerstag hier! Er hat das Tuch gerade gezogen! Und dann hat er gesagt: „Schön warm eingepackt.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Dann hat er es gewusst."
+      },
+      "Sie denkt nach. Man kann dabei zusehen, wie ihr sechzig Steine vom Herzen fallen, einer nach dem anderen."
+     ]
+    },
+    {
+     "id": "finchen_seife",
+     "frage": "Hat er nie gesagt, dass etwas scheußlich war?",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Nie! Nicht einmal bei der Seife!"
+      },
+      {
+       "wer": "ich",
+       "text": "Bei der Seife?"
+      },
+      {
+       "wer": "finchen",
+       "text": "Im März! Ich habe Kernseife geraspelt statt Marzipan. Er hat sie ganz aufgegessen. Aus seinem Mund kam eine Blase! Und dann hat er gesagt: „Interessant. Und wie schmeckt sie dir?“"
+      }
+     ],
+     "gibt": [
+      "za_seife"
+     ],
+     "wenn": [
+      "thema:finchen_kinder"
+     ]
+    },
+    {
+     "id": "finchen_schreibt",
+     "frage": "Und was haben Sie geantwortet?",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Dass es wie Waschtag schmeckt, aber mit Sonne. Da hat er sich so gefreut! Er hat es gleich aufgeschrieben. Auf irgendwas. Ich glaube, auf eine Rechnung."
+      },
+      {
+       "wer": "ich",
+       "text": "Auf die Rückseite?"
+      },
+      {
+       "wer": "finchen",
+       "text": "Und dann hat er es abgerissen und eingesteckt. Das macht er immer. Machen das nicht alle?"
+      }
+     ],
+     "gibt": [
+      "za_schreibt"
+     ],
+     "wenn": [
+      "thema:finchen_seife"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_wunsch"
+     ],
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Ein Fall, in dem nichts fehlt? Mein Wunsch steht auch in dem Buch! Dahinter steht aber nichts mehr."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "finchen",
+     "text": "Neunundfünfzig. Achtundfünfzig. Nein, jetzt habe ich mich verzählt!"
+    }
+   ],
+   "wenn": [
+    "raetsel:r_ohren",
+    "!ereignis:e_vorlesen"
+   ],
+   "id": "finchen#3"
+  },
+  {
+   "person": "valentin",
+   "gruss": [
+    {
+     "wer": "valentin",
+     "text": "Einen Bart wie ein Besen. Ich habe mich immer gefragt, wie er damit isst."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Mehr weiß ich von ihm nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_schmidt"
+   ],
+   "id": "valentin#4"
+  },
+  {
+   "person": "finchen",
+   "gruss": [
+    "Um sie herum stehen schon zwölf Nikoläuse mit Mütze. Einer hat zwei.",
+    {
+     "wer": "finchen",
+     "text": "Nicht anstoßen! Der Leim ist noch nass!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "finchen",
+     "text": "Kann ich nachher? Ich habe gerade beide Hände voll Nikolaus."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vorlesen"
+   ],
+   "id": "finchen#4"
+  },
+  {
+   "person": "eugenie",
+   "gruss": [
+    "Sie hat die Bleistifte nachgemessen. Einer war zu kurz. Sie hat ihm über den Kopf gestrichen."
+   ],
+   "themen": [
+    {
+     "id": "eugenie_dill",
+     "frage": "Zwölf Dosen Politur im Monat. Ist Ihnen das nie aufgefallen?",
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Auf der Rechnung steht: „Politur, zwölf Dosen, mit Dill.“ Ich bin Buchhalterin. Mir fällt alles auf."
+      },
+      {
+       "wer": "ich",
+       "text": "Und Sie haben nichts gesagt?"
+      },
+      {
+       "wer": "eugenie",
+       "text": "Man hat mich nicht gefragt. Außerdem ist er danach immer so freundlich."
+      }
+     ],
+     "wenn": [
+      "f_gluckst"
+     ]
+    },
+    {
+     "id": "eugenie_freitag",
+     "frage": "Wer ist Herr Schmidt?",
+     "zeilen": [
+      "Ihr Bleistift bricht ab. Es ist der, den sie eben noch gestreichelt hat.",
+      {
+       "wer": "eugenie",
+       "text": "Ein Vertreter. Für Mäusefallen."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_schmidt"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "eugenie",
+     "text": "Das führe ich nicht."
+    }
+   ]
+  },
+  {
+   "person": "rosalie",
+   "gruss": [
+    "Sie hält Wache bei den Laternen, mit dem Pinsel hinter dem Ohr."
+   ],
+   "themen": [
+    {
+     "id": "rosalie_etikett",
+     "frage": "Haben Sie gewusst, was in Valentins Dosen ist?",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Ich male ihm doch die Etiketten nach, wenn sie blass werden. Er glaubt, die Firma schickt sie so. Haben Sie den Topf gesehen? Der lacht erst seit drei Jahren."
+      }
+     ],
+     "wenn": [
+      "f_gluckst"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rosalie",
+     "text": "Leise. Er mag es, wenn man vor der Tür ein bisschen flüstert."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halb"
+   ]
+  },
+  {
+   "person": "rosalie",
+   "gruss": [
+    {
+     "wer": "rosalie",
+     "text": "Ich male ihm eine Tasse. Mit einem Sprung."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rosalie",
+     "text": "Rosa? Nein. Das ist grau."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_halb"
+   ],
+   "id": "rosalie#2"
+  },
+  {
+   "person": "florentin",
+   "gruss": [
+    "Er hat ein Notizbuch auf den Knien und einen Fahrplan auf dem Kopf."
+   ],
+   "themen": [
+    {
+     "id": "florentin_neuer",
+     "frage": "Packen Sie?",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Ich habe schon einen Schuh eingepackt! Man soll nichts überstürzen!"
+      }
+     ],
+     "wenn": [
+      "g_zart_paris_fahren"
+     ]
+    },
+    {
+     "id": "florentin_neuer2",
+     "frage": "Woran schreiben Sie?",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "An heute. Es ist das erste Mal, dass ich dabei war."
+      }
+     ],
+     "wenn": [
+      "g_zart_paris_schreiben"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "florentin",
+     "text": "Darüber gibt es in Madrid ein Sprichwort. Ich denke mir noch eins aus."
+    }
+   ]
+  },
+  {
+   "person": "philippa",
+   "gruss": [
+    "Sie hat Handschuhe an und zieht sie aus und zieht sie wieder an."
+   ],
+   "themen": [
+    {
+     "id": "philippa_polieren",
+     "frage": "Womit putzt man bei Ihnen das Kupfer?",
+     "zeilen": [
+      {
+       "wer": "philippa",
+       "text": "Mit Zitrone. Es wird nie so blank wie das hier. Woher ich das weiß? Man … hört so etwas."
+      }
+     ],
+     "wenn": [
+      "f_gluckst"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "philippa",
+     "text": "Dazu äußere ich mich nicht. Weder als Konkurrenz noch als Gast."
+    }
+   ]
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er ölt eine Schraube, die schon sehr gut geölt ist."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_blank",
+     "frage": "Womit putzen Sie Ihre Rohre?",
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Mit einem Lappen."
+      },
+      {
+       "wer": "ich",
+       "text": "Und womit noch?"
+      },
+      {
+       "wer": "kaspar",
+       "text": "Mit Geduld."
+      }
+     ],
+     "wenn": [
+      "f_luecke"
+     ]
+    },
+    {
+     "id": "kaspar_januar4",
+     "frage": "Haben Sie auch einen Zettel gefunden?",
+     "zeilen": [
+      "Er dreht die Schraube fest. Dann dreht er sie noch einmal fest.",
+      {
+       "wer": "kaspar",
+       "text": "Hier liegt viel Papier herum. Ich heize damit."
+      }
+     ],
+     "wenn": [
+      "za_halb_valentin"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Kann ich nichts zu sagen."
+    }
+   ]
+  },
+  {
+   "person": "balduin",
+   "gruss": [
+    "Er sitzt am Schlüsselloch. Draußen klatscht jemand mit Handschuhen.",
+    {
+     "wer": "balduin",
+     "text": "Zweiter Akt. Sie wollten eine Zugabe."
+    }
+   ],
+   "themen": [
+    {
+     "id": "balduin_klinken",
+     "frage": "Wer putzt hier die Türklinken?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Ich! Jeden Donnerstag! Mit der Politur aus dem Marmorsaal, der rechts unten. Am Donnerstag war sie noch halb voll."
+      }
+     ],
+     "wenn": [
+      "f_luecke"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "balduin",
+     "text": "Um zwei mache ich meine Runde. Vorher bin ich nicht mutig genug."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_valentin",
+   "person": "valentin",
+   "titel": "Der Mann, der die Schokolade macht",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "valentin",
+       "text": "Ich mache Schokolade, seit ich fünfzehn bin. Mehr gibt es über mich nicht zu sagen."
+      }
+     ],
+     "hilfe": "In keiner seiner Dosen ist das, was draufsteht.",
+     "behauptungen": [
+      {
+       "text": "Ich habe dreiundzwanzig Jahre an diesem Tisch gestanden.",
+       "mehr": [
+        {
+         "wer": "valentin",
+         "text": "Hier ist eine Stelle, da ist der Marmor hohl. Das sind meine Ellenbogen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "In den Dosen ist Politur für den Marmor.",
+       "mehr": [
+        {
+         "wer": "valentin",
+         "text": "Eine besondere. Für besonderen Marmor. Mit Kräutern."
+        }
+       ],
+       "bruch": [
+        "Du stellst die offene Dose auf den Tisch. Es riecht nach Sommer und Markttag. Er sieht hinein, und dann schluckt er. Er kann nichts dafür."
+       ],
+       "bricht": [
+        "f_gurken"
+       ]
+      },
+      {
+       "text": "Ich koste nie bei der Arbeit.",
+       "mehr": [
+        {
+         "wer": "valentin",
+         "text": "Das ist wahr. Das ist wahrer, als Sie glauben."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "valentin",
+       "text": "Am ersten Tag hat Herr Himmelreich zu mir gesagt: Junge, iss, so viel du willst. Ich war fünfzehn. Ich wollte sehr viel."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann?"
+      },
+      {
+       "wer": "valentin",
+       "text": "Dann war ich drei Tage krank. Seitdem mache ich die beste Schokolade des Landes, und ich kann sie nicht einmal ansehen, wenn sie auf einem Teller liegt."
+      },
+      {
+       "wer": "valentin",
+       "text": "So. Jetzt wissen Sie es. Ich dachte, danach fühlt man sich leichter. Man fühlt sich nur leerer."
+      }
+     ],
+     "hilfe": "Er freut sich auf den Januar, sagt er. In seiner Dose steht etwas anderes.",
+     "behauptungen": [
+      {
+       "text": "Finchen holt mir jeden Montag frische vom Markt.",
+       "mehr": [
+        {
+         "wer": "valentin",
+         "text": "Dafür sehe ich im Kühlraum nicht unter ein bestimmtes Tuch. Es ist ein gutes Geschäft."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Auf den Januar habe ich mich immer gefreut.",
+       "mehr": [
+        {
+         "wer": "valentin",
+         "text": "Im Januar ist es ruhig. Man hat viel Zeit. Sehr viel Zeit."
+        }
+       ],
+       "bruch": [
+        "Du legst das halbe Blatt neben die Gurken. Er muss es nicht lesen. Seine Lippen bewegen sich trotzdem mit."
+       ],
+       "bricht": [
+        "za_halb_valentin"
+       ]
+      },
+      {
+       "text": "Die Säcke habe ich nur getragen, weil es feucht war.",
+       "mehr": [
+        {
+         "wer": "valentin",
+         "text": "Und weil ich wissen wollte, ob ich es noch kann. Man muss ja von etwas leben, wenn man nicht mehr gebraucht wird."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "za_halb_valentin"
+   ],
+   "gibt": [
+    "za_echte_dose"
+   ],
+   "falsch": [
+    {
+     "wer": "valentin",
+     "text": "Nein. Da haben Sie in den falschen Topf gegriffen."
+    },
+    {
+     "wer": "valentin",
+     "text": "Eins, zwei, drei. Nein. Es passt nicht in den Takt."
+    },
+    {
+     "wer": "valentin",
+     "text": "Das hat mit mir nichts zu tun. Leider. Ich hätte es gern erklärt."
+    },
+    {
+     "wer": "valentin",
+     "text": "Nein. Das andere tut mehr weh."
+    }
+   ],
+   "abbruch": [
+    "Er isst eine Gurke, ganz langsam, mit geschlossenen Augen. Danach bittet er dich um Entschuldigung und fängt noch einmal an."
+   ],
+   "ende": [
+    {
+     "wer": "valentin",
+     "text": "Der Zettel lag am Mittwoch hier auf dem Tisch. Er war kurz vorher da gewesen, hatte etwas Neues mitgebracht und gefragt, wie sie schmeckt. Ich sagte: zart. Mit einem Hauch bitter."
+    },
+    {
+     "wer": "valentin",
+     "text": "Und dann war er fort, und das lag da. Ich habe sechsmal gelesen, dass ich nicht mehr gebraucht werde. Beim siebten Mal habe ich es eingelegt."
+    },
+    {
+     "wer": "ich",
+     "text": "Und wer benutzt Politur, wenn nicht Sie?"
+    },
+    {
+     "wer": "valentin",
+     "text": "Eine Dose war immer echt. Die rechts unten. Die ist für alle, für die Kessel, die Rohre und die Klinken. Jeder nimmt sie, und jeder stellt sie wieder hin."
+    },
+    "Er sieht auf den runden Rand im Staub.",
+    {
+     "wer": "valentin",
+     "text": "Bis heute."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_dosen",
+   "art": "handgriff",
+   "titel": "Kupferglanz",
+   "text": [],
+   "hilfen": [
+    "Die Dose links außen steht ein bisschen schwerer da als die anderen.",
+    "Unten rechts ist eine Lücke. Halte die Lampe hinein."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Kupferglanz",
+    "auftrag": "Klopf an. Was antwortet, ist nicht leer.",
+    "handgriff": "nahaufnahme",
+    "grund": "regal",
+    "grundfarbe": "7a5a3c",
+    "funde": [
+     {
+      "was": "politurdose",
+      "x": 14,
+      "y": 28,
+      "gross": 1,
+      "farbe": "b87340",
+      "id": "essig",
+      "name": "Sie gluckst",
+      "text": "Es gluckst, und dann kommt eine kleine Wolke heraus. Essig und Dill. So eine Politur möchtest du auch einmal kosten."
+     },
+     {
+      "was": "politurdose",
+      "x": 50,
+      "y": 28,
+      "gross": 1,
+      "farbe": "c07c48",
+      "id": "hohl",
+      "name": "Hohl",
+      "text": "Klong. Es ist nichts darin. Sie ist sogar ausgewaschen. Und die daneben auch."
+     },
+     {
+      "was": "tassenrand",
+      "x": 84,
+      "y": 82,
+      "gross": 1,
+      "sicht": "lampe",
+      "id": "kreis",
+      "name": "Ein runder Rand",
+      "text": "Hier stand noch eine. Der Staub ringsherum ist dick, der Kreis ist blank. Sie ist noch keinen Tag fort."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "politurdose",
+      "x": 32,
+      "y": 28,
+      "gross": 1,
+      "farbe": "b4703c"
+     },
+     {
+      "was": "politurdose",
+      "x": 68,
+      "y": 28,
+      "gross": 1,
+      "farbe": "b87340"
+     },
+     {
+      "was": "politurdose",
+      "x": 86,
+      "y": 28,
+      "gross": 1,
+      "farbe": "bf7a46"
+     },
+     {
+      "was": "politurdose",
+      "x": 14,
+      "y": 54,
+      "gross": 1,
+      "farbe": "b4703c"
+     },
+     {
+      "was": "politurdose",
+      "x": 32,
+      "y": 54,
+      "gross": 1,
+      "farbe": "c07c48"
+     },
+     {
+      "was": "politurdose",
+      "x": 50,
+      "y": 54,
+      "gross": 1,
+      "farbe": "b87340"
+     },
+     {
+      "was": "politurdose",
+      "x": 68,
+      "y": 54,
+      "gross": 1,
+      "farbe": "b4703c"
+     },
+     {
+      "was": "politurdose",
+      "x": 26,
+      "y": 80,
+      "gross": 1,
+      "farbe": "bf7a46"
+     },
+     {
+      "was": "politurdose",
+      "x": 50,
+      "y": 80,
+      "gross": 1,
+      "farbe": "b87340"
+     }
+    ]
+   },
+   "funde": {
+    "essig": [
+     "f_gluckst"
+    ],
+    "kreis": [
+     "f_luecke"
+    ]
+   }
+  },
+  {
+   "id": "r_gurken",
+   "art": "handgriff",
+   "titel": "Eine Politur mit Dill",
+   "text": [],
+   "hilfen": [
+    "Schieb die Gurken an den Rand. Sie rollen von allein.",
+    "Unter ihnen liegen zwei Zettel. Einer davon ist sehr nass."
+   ],
+   "geloest": [
+    "Valentin hat die Augen zugemacht. Er sieht aus wie ein Junge, der im Schrank steht und hofft, dass ihn keiner findet."
+   ],
+   "gibt": [
+    "f_gurken"
+   ],
+   "szene": {
+    "titel": "Eine Politur mit Dill",
+    "auftrag": "Sieh nach, was unter dem lachenden Topf wirklich steckt.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "grundfarbe": "8c8f86",
+    "rahmen": "dose",
+    "funde": [
+     {
+      "was": "halbblatt",
+      "x": 42,
+      "y": 44,
+      "gross": 1.2,
+      "dreh": -12,
+      "id": "zettel",
+      "name": "Ein halber Zettel in Wachspapier",
+      "text": "„Valentin wird ab Januar nicht mehr gebraucht“, steht darauf, in brauner Tinte und mit vielen Schnörkeln. Dann kommt ein Riss."
+     },
+     {
+      "was": "zettel",
+      "x": 64,
+      "y": 62,
+      "gross": 1,
+      "dreh": 14,
+      "id": "rezept",
+      "name": "Ein Rezept",
+      "text": "Es ist für noch mehr Gurken. Am Rand steht: „Doppelte Menge. Für schwere Tage.“"
+     },
+     {
+      "was": "glattstelle",
+      "x": 52,
+      "y": 78,
+      "gross": 1,
+      "noetig": false,
+      "id": "nichts",
+      "name": "Der Boden der Dose",
+      "text": "Blankes Blech. Hier war noch nie auch nur ein Löffel voll Politur."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "gurke",
+      "x": 36,
+      "y": 40,
+      "gross": 2.4,
+      "dreh": 20,
+      "lose": true,
+      "ueber": "zettel"
+     },
+     {
+      "was": "gurke",
+      "x": 46,
+      "y": 50,
+      "gross": 2.2,
+      "dreh": -30,
+      "lose": true,
+      "ueber": "zettel"
+     },
+     {
+      "was": "gurke",
+      "x": 62,
+      "y": 56,
+      "gross": 2.4,
+      "dreh": 70,
+      "lose": true,
+      "ueber": "rezept"
+     },
+     {
+      "was": "gurke",
+      "x": 68,
+      "y": 68,
+      "gross": 2.2,
+      "dreh": -10,
+      "lose": true,
+      "ueber": "rezept"
+     },
+     {
+      "was": "gurke",
+      "x": 54,
+      "y": 30,
+      "gross": 2.3,
+      "dreh": 5,
+      "lose": true
+     },
+     {
+      "was": "gurke",
+      "x": 26,
+      "y": 66,
+      "gross": 2.2,
+      "dreh": -50,
+      "lose": true
+     },
+     {
+      "was": "gurke",
+      "x": 80,
+      "y": 44,
+      "gross": 2.3,
+      "dreh": 35,
+      "lose": true
+     },
+     {
+      "was": "gurke",
+      "x": 40,
+      "y": 70,
+      "gross": 2.1,
+      "dreh": 12,
+      "lose": true
+     },
+     {
+      "was": "zweig",
+      "x": 24,
+      "y": 36,
+      "gross": 0.8,
+      "dreh": 40,
+      "lose": true
+     }
+    ]
+   },
+   "funde": {
+    "zettel": [
+     "za_halb_valentin"
+    ]
+   }
+  },
+  {
+   "id": "r_marmor",
+   "art": "handgriff",
+   "titel": "Eins, zwei, drei",
+   "text": [],
+   "hilfen": [
+    "Erst ausgießen, dann mit dem Spachtel überall breit streichen.",
+    "Von jedem Rand in die Mitte schieben. Die Reihenfolge ist ihr egal.",
+    "Das Ganze noch einmal. Dann einen Klecks auf das Papier."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Eins, zwei, drei",
+    "auftrag": "Streich Schokolade, bis sie glänzt. Valentin summt dazu.",
+    "handgriff": "handwerk",
+    "bild": "marmortisch",
+    "anfang": "„Im Dreivierteltakt“, sagt Valentin. „Sonst merkt sie, dass Sie fremd sind.“",
+    "schritte": [
+     {
+      "id": "giessen",
+      "teil": "topf",
+      "art": "ziehen",
+      "text": "Die warme Schokolade auf den Marmor gießen",
+      "gut": "„Jetzt läuft die Uhr. Ab jetzt wird nicht mehr nachgedacht.“"
+     },
+     {
+      "id": "breit",
+      "teil": "breit",
+      "art": "wischen",
+      "text": "Mit dem Spachtel breit streichen, bis an den Rand",
+      "gut": "„So dünn, dass man das Haus darunter ahnt.“",
+      "frueh": "„Erst muss sie überall liegen.“"
+     },
+     {
+      "id": "mitte",
+      "teil": "links,rechts,oben,unten",
+      "art": "ziehen",
+      "text": "Von allen Seiten in die Mitte schaben",
+      "gut": "„Hören Sie? Sie klingt schon anders. Dicker.“",
+      "frueh": "„Erst breit, dann zusammen. Wie beim Tanzen.“"
+     },
+     {
+      "id": "nochmal",
+      "teil": "breit2",
+      "art": "wischen",
+      "text": "Und noch einmal breit",
+      "gut": "„Das ist die Stelle, an der alle aufhören. Sie nicht.“"
+     },
+     {
+      "id": "mitte2",
+      "teil": "links2,rechts2,oben2,unten2",
+      "art": "ziehen",
+      "text": "Und noch einmal zusammen",
+      "gut": "„Schön. Jetzt will sie bei Ihnen bleiben.“"
+     },
+     {
+      "id": "probe",
+      "teil": "probe",
+      "art": "tragen",
+      "text": "Einen Klecks auf das Papier setzen",
+      "gut": "„Jetzt nicht atmen.“",
+      "frueh": "„Die Probe kommt zum Schluss. Das Leben ist so.“"
+     },
+     {
+      "id": "warten",
+      "teil": "probe",
+      "art": "warten",
+      "sek": 4,
+      "text": "Warten, bis sie glänzt",
+      "gut": "„Da! Haben Sie gesehen? In dem Augenblick hat sie Ja gesagt.“"
+     }
+    ],
+    "rufe": [
+     {
+      "id": "eile",
+      "text": "„Sie jagen sie. Man jagt sie nicht. Man begleitet sie.“"
+     },
+     {
+      "id": "ungeduld",
+      "text": "„Wer jetzt tippt, bekommt einen Fingerabdruck. Den isst dann niemand.“"
+     },
+     {
+      "id": "gurke",
+      "text": "„Die ist für danach.“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_glanz",
+   "art": "handgriff",
+   "titel": "Drei Tafeln",
+   "text": [],
+   "hilfen": [
+    "Nimm die Lampe. Was ein Mensch getan hat, sieht man nur von der Seite.",
+    "Wo der Spachtel stillstand, ist ein grauer Strich."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Drei Tafeln",
+    "auftrag": "Eine ist von dir, eine vom Montag und eine aus dem Nebel. Leuchte flach darüber.",
+    "handgriff": "nahaufnahme",
+    "grund": "marmor",
+    "funde": [
+     {
+      "was": "kratzer",
+      "x": 20,
+      "y": 34,
+      "gross": 1.3,
+      "dreh": 10,
+      "sicht": "lampe",
+      "id": "meine",
+      "name": "Deine Tafel",
+      "text": "Drei graue Striche. Bei jedem weißt du noch, was du gedacht hast."
+     },
+     {
+      "was": "kratzer",
+      "x": 50,
+      "y": 66,
+      "gross": 1.3,
+      "dreh": -20,
+      "sicht": "lampe",
+      "id": "montag",
+      "name": "Die Tafel vom Montag",
+      "text": "Ein einziger Strich, mitten hindurch. „Da kam der Briefträger“, sagt Valentin. „Eine halbe Minute. Sie vergisst nichts.“"
+     },
+     {
+      "was": "glattstelle",
+      "x": 80,
+      "y": 34,
+      "gross": 1.4,
+      "sicht": "lampe",
+      "id": "nebel",
+      "name": "Die Tafel aus dem Nebel",
+      "text": "Nichts. Du siehst nur dich selbst, mit einer Lampe in der Hand. Zwanzig Minuten lang hat hier niemand auch nur Luft geholt."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "streichprobe",
+      "x": 20,
+      "y": 34,
+      "gross": 1.15,
+      "farbe": "5a3420"
+     },
+     {
+      "was": "streichprobe",
+      "x": 50,
+      "y": 66,
+      "gross": 1.15,
+      "farbe": 523019
+     },
+     {
+      "was": "streichprobe",
+      "x": 80,
+      "y": 34,
+      "gross": 1.15,
+      "farbe": 432414
+     }
+    ]
+   },
+   "funde": {
+    "nebel": [
+     "za_glanz"
+    ]
+   }
+  },
+  {
+   "id": "r_walzer",
+   "art": "zuordnen",
+   "titel": "Beiderseits der Wand",
+   "text": [
+    "Links steht, was Finchen gehört hat. Rechts steht, was Valentin dir erzählt hat. Was gehört zusammen?"
+   ],
+   "hilfen": [
+    "Ein Mann, der so groß ist, kichert tiefer als andere.",
+    "Wer hüpft, dem ist etwas auf den Fuß gefallen."
+   ],
+   "geloest": [
+    "Eine Wand, zwei Leute, und jeder hat den anderen gehört. So genau lügt keiner, und zu zweit schon gar nicht."
+   ],
+   "gibt": [
+    "za_walzer"
+   ],
+   "links": [
+    "Eins: Nebenan kichert ein Bär.",
+    "Zwei: Es scheppert. Dann hüpft jemand im Takt.",
+    "Drei: „Ach, die auch noch“, sagt er.",
+    "Vier: Er seufzt. Sehr lang.",
+    "Fünf: Zu viel Pfeffer. Die Wand sagt Gesundheit!",
+    "Sechs: Den Schluss summt er zweimal."
+   ],
+   "rechts": [
+    "Ich sah meine eigenen Hände nicht und musste lachen.",
+    "Der Spachtel ist mir auf den Fuß gefallen.",
+    "Meine Schürze hing in der Schokolade.",
+    "Ich habe an den Januar gedacht.",
+    "Sie hat geniest. Das gehört sich so.",
+    "Da glänzte sie, und es war so schön."
+   ]
+  },
+  {
+   "id": "r_ohren",
+   "art": "handgriff",
+   "titel": "Sechzig",
+   "text": [],
+   "hilfen": [
+    "Das Tuch lässt sich ziehen.",
+    "Einer in der unteren Reihe hält etwas im Arm, das nicht zum Dezember passt."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Sechzig",
+    "auftrag": "Zieh das Tuch weg und sieh sie dir an. Sie sehen zurück.",
+    "handgriff": "nahaufnahme",
+    "grund": "regal",
+    "grundfarbe": "8fa6b4",
+    "funde": [
+     {
+      "was": "hasenikolaus",
+      "x": 30,
+      "y": 30,
+      "gross": 0.86,
+      "id": "ohren",
+      "name": "Ein Nikolaus mit langen Ohren",
+      "text": "Vorn ein Bart, oben zwei Löffel, und hinten ein kleiner runder Schwanz. Er lächelt, als wäre das so gedacht."
+     },
+     {
+      "was": "zettel",
+      "x": 72,
+      "y": 30,
+      "gross": 0.8,
+      "dreh": 8,
+      "id": "zettel",
+      "name": "Ein Zettel am Regal",
+      "text": "„Fehler: sechzig“, steht darauf, in Finchens Schrift. Darunter, viel kleiner: „Bitte lieber Gott lass es Weihnachten werden bevor es wer merkt.“"
+     },
+     {
+      "was": "osterei",
+      "x": 62,
+      "y": 80,
+      "gross": 1,
+      "id": "ei",
+      "name": "Ein Osterei",
+      "text": "Einer von ihnen trägt ein Ei im Arm, mit Punkten. Er sieht am zufriedensten aus von allen."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "hasenikolaus",
+      "x": 50,
+      "y": 30,
+      "gross": 0.86
+     },
+     {
+      "was": "hasenikolaus",
+      "x": 18,
+      "y": 56,
+      "gross": 0.86
+     },
+     {
+      "was": "hasenikolaus",
+      "x": 38,
+      "y": 56,
+      "gross": 0.86
+     },
+     {
+      "was": "hasenikolaus",
+      "x": 60,
+      "y": 56,
+      "gross": 0.86
+     },
+     {
+      "was": "hasenikolaus",
+      "x": 82,
+      "y": 56,
+      "gross": 0.86
+     },
+     {
+      "was": "hasenikolaus",
+      "x": 22,
+      "y": 80,
+      "gross": 0.86
+     },
+     {
+      "was": "hasenikolaus",
+      "x": 54,
+      "y": 80,
+      "gross": 0.86
+     },
+     {
+      "was": "tuch",
+      "farbe": "f3f0ea",
+      "x": 33,
+      "y": 32,
+      "gross": 1.25,
+      "lose": true,
+      "ueber": "ohren"
+     },
+     {
+      "was": "tuch",
+      "farbe": "f3f0ea",
+      "x": 60,
+      "y": 80,
+      "gross": 1.2,
+      "lose": true,
+      "ueber": "ei"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_muetze",
+   "art": "handgriff",
+   "titel": "Eine Mütze für zwei Ohren",
+   "text": [],
+   "hilfen": [
+    "Zieh die rechte Hälfte vom Papier nach links hinüber.",
+    "Die Schere fährt an der gestrichelten Linie nach oben.",
+    "Der Stern muss festgedrückt werden. Und ein Ohr macht, was es will."
+   ],
+   "geloest": [
+    "Er sieht sehr würdig aus. Nur du und Finchen wissen, warum er so eine hohe Mütze braucht."
+   ],
+   "gibt": [
+    "za_muetzen"
+   ],
+   "szene": {
+    "titel": "Eine Mütze für zwei Ohren",
+    "auftrag": "Falte, schneide und kleb. Der erste Nikolaus hält schon still.",
+    "handgriff": "handwerk",
+    "bild": "nikolausmuetze",
+    "anfang": "„Hoch muss sie sein“, sagt Finchen. „Sehr hoch. Und ohne Löcher!“",
+    "schritte": [
+     {
+      "id": "falten",
+      "teil": "falz",
+      "art": "ziehen",
+      "text": "Das Papier in der Mitte falten",
+      "gut": "„Jetzt schneidet man nur eine Seite, und es werden trotzdem zwei!“"
+     },
+     {
+      "id": "schneiden",
+      "teil": "schere",
+      "art": "ziehen",
+      "text": "An der Linie entlangschneiden, von unten nach oben",
+      "gut": "Du klappst es auf. Es ist eine Bischofsmütze. Es ist sogar eine ziemlich gute.",
+      "frueh": "„Erst falten! Sonst wird es eine halbe Mütze!“"
+     },
+     {
+      "id": "stern",
+      "teil": "stern",
+      "art": "tragen",
+      "text": "Den goldenen Stern daraufsetzen",
+      "gut": "„Ein bisschen schief. Das ist gut. Dann sieht man, dass ein Mensch dabei war.“",
+      "frueh": "„Der Stern kommt auf die Mütze! Und die gibt es noch gar nicht!“"
+     },
+     {
+      "id": "fest",
+      "teil": "fest",
+      "art": "druecken",
+      "sek": 1.5,
+      "text": "Fest andrücken, bis der Leim hält",
+      "gut": "„Hält!“"
+     },
+     {
+      "id": "auf",
+      "teil": "muetze",
+      "art": "tragen",
+      "text": "Dem Nikolaus die Mütze aufsetzen",
+      "gut": "Sie passt. Fast. Ein Ohr schaut heraus und winkt."
+     },
+     {
+      "id": "ohr",
+      "teil": "ohr",
+      "art": "klopfen",
+      "mal": 2,
+      "text": "Das Ohr hineinstupsen",
+      "gut": "„So. Und jetzt ganz ernst gucken“, sagt Finchen zu ihm."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "los",
+      "text": "„Noch nicht loslassen! Er rutscht!“"
+     },
+     {
+      "id": "schwanz",
+      "text": "„Den sieht man nur von hinten. Von hinten guckt am Nikolausmorgen keiner.“"
+     }
+    ]
+   },
+   "funde": {}
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_dosen",
+   "text": "Elf Dosen Politur. Klopf einmal an.",
+   "hilfen": [
+    "Der Schrank mit den Putzmitteln steht gleich neben dir im Marmorsaal.",
+    "Eine volle Dose klingt anders als eine leere."
+   ],
+   "fertig": [
+    "raetsel:r_dosen"
+   ]
+  },
+  {
+   "id": "z_gurken",
+   "text": "Eine Dose gluckst. Sieh hinein, auch wenn jemand Bitte sagt.",
+   "hilfen": [
+    "Es ist die ganz links. Man riecht sie.",
+    "Schieb beiseite, was obenauf schwimmt. Darunter liegt etwas aus Papier."
+   ],
+   "wenn": [
+    "raetsel:r_dosen"
+   ],
+   "fertig": [
+    "za_halb_valentin"
+   ]
+  },
+  {
+   "id": "z_reden",
+   "text": "Sprich mit Valentin. Er hat sich dafür schon hingestellt.",
+   "hilfen": [
+    "Sprich ihn an und wähle „Zur Rede stellen“.",
+    "In keiner seiner Dosen ist Politur. Und den Zettel darin hat er selbst versteckt."
+   ],
+   "wenn": [
+    "za_halb_valentin"
+   ],
+   "fertig": [
+    "verhoer:v_valentin"
+   ]
+  },
+  {
+   "id": "z_beweis",
+   "text": "War er im Nebel wirklich am Marmor? Finde einen besseren Zeugen als Finchen.",
+   "hilfen": [
+    "Frag Valentin, wer für ihn sprechen könnte. Seine Antwort liegt auf dem Tisch.",
+    "Streich selbst Schokolade auf dem Marmortisch. Danach vergleiche die drei Tafeln.",
+    "Halte die Lampe ganz flach. Wer Pause macht, hinterlässt einen grauen Strich."
+   ],
+   "wenn": [
+    "verhoer:v_valentin"
+   ],
+   "fertig": [
+    "za_glanz"
+   ]
+  },
+  {
+   "id": "z_finchen",
+   "text": "Und Finchen? Für sie spricht bisher nur Valentin.",
+   "hilfen": [
+    "Frag Valentin, was er im Nebel von nebenan gehört hat.",
+    "Finchen schreibt immer mit. Frag sie nach ihrem Heft. Sie sitzt an der langen Tafel.",
+    "Lies die Seite auf der Tafel. Leg zu jeder Zeile, was Valentin dabei getan hat."
+   ],
+   "wenn": [
+    "za_glanz"
+   ],
+   "fertig": [
+    "za_walzer"
+   ]
+  },
+  {
+   "id": "z_tuch",
+   "text": "Finchen ist in den Kühlraum gelaufen. Dort steht etwas unter einem weißen Tuch.",
+   "hilfen": [
+    "Der Kühlraum liegt oben in der Mitte. Das Regal steht gleich links.",
+    "Heb das Tuch an. Sie wird es überleben."
+   ],
+   "wenn": [
+    "za_walzer"
+   ],
+   "fertig": [
+    "raetsel:r_ohren"
+   ]
+  },
+  {
+   "id": "z_muetze",
+   "text": "In fünf Stunden stehen die Kinder am Tor. Hilf Finchen mit den Ohren.",
+   "hilfen": [
+    "Sprich mit Finchen. Frag sie nach den Kindern.",
+    "Am Kühltisch liegt rotes Papier. Eine Bischofsmütze ist hoch genug für zwei Ohren."
+   ],
+   "wenn": [
+    "raetsel:r_ohren"
+   ],
+   "fertig": [
+    "raetsel:r_muetze"
+   ]
+  },
+  {
+   "id": "z_tafel",
+   "text": "Um Mitternacht wollte er vorlesen. Jetzt sitzen alle da, und keiner liest.",
+   "hilfen": [
+    "Geh in den Probiersaal und setz dich zu ihnen an die lange Tafel."
+   ],
+   "wenn": [
+    "raetsel:r_muetze"
+   ],
+   "fertig": [
+    "ereignis:e_vorlesen"
+   ]
+  },
+  {
+   "id": "z_papier",
+   "text": "Schreib auf das dritte Pralinenpapier, wer es nicht war.",
+   "hilfen": [
+    "Tippe oben auf „Bericht“. Es geht um Valentin, um Finchen und um eine Dose, die fehlt."
+   ],
+   "wenn": [
+    "ereignis:e_vorlesen"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_kreis",
+   "text": "Eine Dose war echt, und genau die ist fort. Sieh dir ihren Platz an.",
+   "hilfen": [
+    "Im Putzschrank im Marmorsaal ist ein runder Rand im Staub."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "fertig": [
+    "ereignis:e_schmidt"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "walzwerk",
+   "zeilen": [
+    "Zwei Walzen aus Granit. Auf der oberen steht mit Bleistift: „Finger weg. Ich meine es nett. V. B.“"
+   ]
+  },
+  {
+   "id": "zuckertopf",
+   "zeilen": [
+    "Puderzucker, so fein, dass er dich ansieht und davonfliegt."
+   ]
+  },
+  {
+   "id": "spachtelregal",
+   "zeilen": [
+    "Vierzehn Spachtel, der Größe nach. Der kleinste ist aus Holz. „Für Finchen, bis sie groß ist“, steht am Griff."
+   ]
+  },
+  {
+   "id": "eisblock",
+   "zeilen": [
+    "Im Eis steckt ein Ahornblatt vom letzten Herbst. Es ist so rot, als hätte ihm keiner etwas gesagt."
+   ]
+  },
+  {
+   "id": "gewuerzregal",
+   "zeilen": [
+    "Neunzig Gläser. Neben „Zimt“ steht „Auch Zimt“. Neben „Pfeffer“ steht „Vorsicht, siehe Heft zwei“."
+   ]
+  },
+  {
+   "id": "medaillenschrank",
+   "zeilen": [
+    "Sechzehn Medaillen. Auf dem Kissen der siebzehnten liegt ein Karamellbonbon. Es ist poliert."
+   ]
+  },
+  {
+   "id": "laufband_1",
+   "zeilen": [
+    "Das Laufband steht. Eine einzige Praline ist auf halbem Weg liegen geblieben. Morgen kommt sie an."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_gurke",
+   "zeilen": [
+    "Er hält dir die Dose hin. Du nimmst eine. Sie knackt so laut, dass es im ganzen Saal hallt.",
+    {
+     "wer": "valentin",
+     "text": "Vierzehn Pralinen am Tag, ein ganzes Haus voller Zucker. Und das ist das Beste, was es hier gibt. Man darf es nur niemandem sagen."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_valentin"
+   ],
+   "titel": "Eine Gurke unter Freunden",
+   "wahl": {
+    "frage": "Ein Schokoladenmeister, der keine Schokolade mag",
+    "optionen": [
+     {
+      "id": "dose",
+      "text": "Von mir erfährt es keiner. Es ist sehr gute Politur.",
+      "zeilen": [
+       "Er macht den Deckel zu und stellt sie zurück, mit dem lachenden Topf nach vorn. Dann rückt er sie noch ein bisschen gerade."
+      ],
+      "gibt": [
+       "g_zart_gurken_geheim"
+      ]
+     },
+     {
+      "id": "sagen",
+      "text": "Sagen Sie es ihnen. Es wird keiner lachen.",
+      "zeilen": [
+       {
+        "wer": "valentin",
+        "text": "Finchen hat gelacht."
+       },
+       {
+        "wer": "ich",
+        "text": "Und danach?"
+       },
+       {
+        "wer": "valentin",
+        "text": "Dann hat sie gefragt, ob man sie glasieren kann."
+       }
+      ],
+      "gibt": [
+       "g_zart_gurken_sagen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_weg",
+   "zeilen": [
+    "Finchen sieht auf die Uhr über dem Kamin. Dann wird sie weiß bis in die Zöpfe.",
+    {
+     "wer": "finchen",
+     "text": "Um sechs! Um sechs geht das Tor auf, und dann stehen sie da! Alle! Und ich habe …"
+    },
+    "Sie rennt. Ein Kochlöffel bleibt in der Luft hängen und fällt erst um, als sie schon fort ist."
+   ],
+   "wenn": [
+    "za_walzer"
+   ],
+   "titel": "Fünf Stunden",
+   "personen": {
+    "finchen": [
+     20.5,
+     4.5
+    ]
+   }
+  },
+  {
+   "id": "e_halb",
+   "zeilen": [
+    "Aus dem Probiersaal hört man Stühle. Einer nach dem anderen wird gerückt. Es hat niemand gerufen. Sie sind einfach gekommen."
+   ],
+   "wenn": [
+    "raetsel:r_muetze"
+   ],
+   "titel": "Es ist halb zwei",
+   "personen": {
+    "finchen": [
+     24.5,
+     13.5
+    ],
+    "valentin": [
+     25.5,
+     13.5
+    ],
+    "rosalie": [
+     23.5,
+     15.5
+    ],
+    "florentin": [
+     24.5,
+     15.5
+    ],
+    "eugenie": [
+     26.5,
+     13.5
+    ],
+    "philippa": [
+     26.5,
+     15.5
+    ],
+    "balduin": [
+     22.5,
+     16.5
+    ],
+    "kaspar": [
+     20.5,
+     16.5
+    ]
+   }
+  },
+  {
+   "id": "e_vorlesen",
+   "zeilen": [
+    {
+     "wer": "eugenie",
+     "text": "Um Mitternacht wollte er uns vorlesen. Ich habe gewartet. Es ist albern. Ich habe wirklich dagesessen und gewartet."
+    },
+    {
+     "wer": "balduin",
+     "text": "Er hat immer so gelesen, dass man die Pausen auch gehört hat."
+    },
+    "Sie sehen alle dich an. Du bist der Gast. Gäste dürfen so etwas."
+   ],
+   "wenn": [
+    "griff:tafel4.setzen"
+   ],
+   "titel": "Wer liest?",
+   "wahl": {
+    "frage": "Was liest du ihnen vor?",
+    "optionen": [
+     {
+      "id": "reise",
+      "text": "Florentins Bericht aus Wien",
+      "zeilen": [
+       "Du liest von einem Bahnsteig im Regen, von einem Mann, der seinen Schirm verschenkt, und von Kuchen, so hoch wie ein Hut. Alle wissen jetzt, dass er nie dort war. Keiner sagt es.",
+       {
+        "wer": "philippa",
+        "text": "Dort möchte man hin."
+       },
+       "Florentin macht den Mund auf und wieder zu. Es ist das erste Mal, dass er nichts verbessert."
+      ],
+      "gibt": [
+       "g_zart_lesen_reise"
+      ]
+     },
+     {
+      "id": "heft",
+      "text": "Die letzte Seite aus Finchens Heft",
+      "zeilen": [
+       "Auf der letzten Seite steht, was etwas geworden ist. Es ist nur eine einzige Zeile. Du liest sie langsam, damit sie länger dauert.",
+       "„Kakao um zehn, alle zusammen. Nichts dran ändern.“",
+       "Finchen hält sich das Heft vors Gesicht. Valentin legt ihr eine Hand auf den Kopf. Darunter verschwindet sie fast ganz."
+      ],
+      "gibt": [
+       "g_zart_lesen_heft"
+      ]
+     },
+     {
+      "id": "still",
+      "text": "Nichts. Ihr sitzt einfach da.",
+      "zeilen": [
+       "Nach einer Weile hört man die Löffel nicht mehr. Dann hört man den Schnee. Balduin fängt an zu summen, ganz tief, und beim zweiten Mal summen alle mit.",
+       "Kaspar nicht. Er sieht auf seine Hände."
+      ],
+      "gibt": [
+       "g_zart_lesen_still"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_auseinander",
+   "zeilen": [
+    {
+     "wer": "kaspar",
+     "text": "Muss nach dem Kessel sehen."
+    },
+    "Er ist als Erster fort. Seine Tasse ist noch voll."
+   ],
+   "wenn": [
+    "ereignis:e_vorlesen"
+   ],
+   "titel": "Kurz vor zwei",
+   "personen": {
+    "kaspar": "am_grossen_rad",
+    "balduin": "am_telefon",
+    "eugenie": "an_der_rechenmaschine",
+    "philippa": "im_salon",
+    "florentin": "im_flur",
+    "rosalie": "am_maltisch",
+    "valentin": "am_marmortisch",
+    "finchen": [
+     20.5,
+     4.5
+    ]
+   }
+  },
+  {
+   "id": "e_schmidt",
+   "zeilen": [
+    {
+     "wer": "valentin",
+     "text": "Das kenne ich. Das ist von Herrn Schmidt."
+    },
+    {
+     "wer": "ich",
+     "text": "Wer ist Herr Schmidt?"
+    },
+    {
+     "wer": "valentin",
+     "text": "Er kommt jeden Freitag. Ein kleiner Herr mit einem sehr großen Bart. Er besucht das Kontor, und dann findet er den Ausgang nicht und läuft durch den ganzen Marmorsaal."
+    },
+    "Er überlegt.",
+    {
+     "wer": "valentin",
+     "text": "Gestern hat er mich gefragt, womit wir unser Kupfer putzen. Er wollte es ganz genau wissen. Und er hatte Handschuhe an, so feine. Wie eine Dame."
+    }
+   ],
+   "wenn": [
+    "griff:regal4.kreis"
+   ],
+   "titel": "Ein Herr mit Bart"
+  }
+ ],
+ "bericht": {
+  "titel": "Das dritte Pralinenpapier",
+  "saetze": [
+   "Valentin stand im Nebel {wo}. Das sagt nicht nur Finchen. Das sagt auch {zeuge}.",
+   "Finchen war {nebenan}. Unter ihrem Tuch stehen sechzig {tuch}.",
+   "In Valentins Dosen sind {inhalt}. Die einzige echte Dose stand {platz}. Seit heute fehlt sie."
+  ],
+  "hilfen": [
+   "Wer Pause macht, hinterlässt einen grauen Strich. In der Nebeltafel ist keiner.",
+   "Rechts unten im Putzschrank ist ein blanker Kreis im Staub."
+  ],
+  "luecken": {
+   "wo": {
+    "liste": "wo",
+    "wort": 1
+   },
+   "zeuge": {
+    "liste": "zeuge",
+    "wort": 0
+   },
+   "nebenan": {
+    "liste": "nebenan",
+    "wort": 2
+   },
+   "tuch": {
+    "liste": "tuch",
+    "wort": 1
+   },
+   "inhalt": {
+    "liste": "inhalt",
+    "wort": 0
+   },
+   "platz": {
+    "liste": "platz",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "wo": [
+    {
+     "text": "im Kakaolager"
+    },
+    {
+     "text": "am Marmortisch"
+    },
+    {
+     "text": "im Hof"
+    }
+   ],
+   "zeuge": [
+    {
+     "text": "die Schokolade"
+    },
+    {
+     "text": "die Gurke"
+    },
+    {
+     "text": "der Briefträger"
+    }
+   ],
+   "nebenan": [
+    {
+     "text": "im Salon"
+    },
+    {
+     "text": "am Tor"
+    },
+    {
+     "text": "in der Versuchsküche"
+    }
+   ],
+   "tuch": [
+    {
+     "text": "Osterhasen"
+    },
+    {
+     "text": "Nikoläuse mit Ohren"
+    },
+    {
+     "text": "alte Bleche"
+    }
+   ],
+   "inhalt": [
+    {
+     "text": "Gurken oder gar nichts"
+    },
+    {
+     "text": "Politur und Dill"
+    },
+    {
+     "text": "Pralinen"
+    }
+   ],
+   "platz": [
+    {
+     "text": "unter dem Kamin"
+    },
+    {
+     "text": "im Gießsaal"
+    },
+    {
+     "text": "rechts unten im Putzschrank"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:e_vorlesen"
+  ]
+ }
+}

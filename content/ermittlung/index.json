@@ -95,7 +95,16 @@
   "geschichte_21",
   "geschichte_22",
   "geschichte_23",
-  "geschichte_24"
+  "geschichte_24",
+  "zartbitter_01",
+  "zartbitter_02",
+  "zartbitter_03",
+  "zartbitter_04",
+  "zartbitter_05",
+  "zartbitter_06",
+  "zartbitter_07",
+  "zartbitter_08",
+  "zartbitter_09"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -877,7 +886,7 @@
     "de": "Heiligabend, sechs Uhr. Die Suppe ist fertig, und im ganzen Haus geht keine Tür auf.",
     "en": "Christmas Eve, six o’clock. The soup is ready, and not a single door in the building opens."
    },
-   "minuten": 125
+   "minuten": 130
   },
   "abendfrieden_01": {
    "titel": {
@@ -1153,6 +1162,105 @@
     "en": "It fits on any postcard. All it has to do now is arrive."
    },
    "minuten": 160
+  },
+  "zartbitter_01": {
+   "titel": {
+    "de": "Einmal so viel naschen, wie man will",
+    "en": "As much as you can nibble"
+   },
+   "untertitel": {
+    "de": "Dezember 1908. Du hast etwas gewonnen, zum ersten Mal in deinem Leben. Es ist eine ganze Schokoladenfabrik, für einen Tag.",
+    "en": "December 1908. You have won something, for the first time in your life. It is a whole chocolate factory, for one day."
+   },
+   "minuten": 80
+  },
+  "zartbitter_02": {
+   "titel": {
+    "de": "Weiß",
+    "en": "White"
+   },
+   "untertitel": {
+    "de": "Um halb zehn steht die ganze Fabrik im Nebel. Zwanzig Minuten lang bleibt jeder, wo er ist. Fast jeder.",
+    "en": "At half past nine the whole factory is full of fog. For twenty minutes everybody stays where they are. Almost everybody."
+   },
+   "minuten": 70
+  },
+  "zartbitter_03": {
+   "titel": {
+    "de": "Ein Fluss namens Quitte",
+    "en": "A river called the Quince"
+   },
+   "untertitel": {
+    "de": "Unter einem Igel aus Marzipan liegt ein halbes Blatt. Und jemand erzählt von Paris, als wäre es ein Wartesaal.",
+    "en": "Half a sheet of paper is lying under a marzipan hedgehog. And somebody talks about Paris as if it were a waiting room."
+   },
+   "minuten": 60
+  },
+  "zartbitter_04": {
+   "titel": {
+    "de": "Politur",
+    "en": "Polish"
+   },
+   "untertitel": {
+    "de": "Der Goldene Löffel riecht nach Politur, und ein Mann hat elf Dosen davon. In keiner ist, was draufsteht.",
+    "en": "The Golden Spoon smells of polish, and one man has eleven tins of it. Not one of them contains what it says."
+   },
+   "minuten": 55
+  },
+  "zartbitter_05": {
+   "titel": {
+    "de": "Herr Schmidt",
+    "en": "Mr Schmidt"
+   },
+   "untertitel": {
+    "de": "Er kommt jeden Freitag, er hat einen Bart wie ein Besen, und im ganzen Haus will ihn keiner kennen.",
+    "en": "He comes every Friday, he has a beard like a broom, and nobody in the whole house admits to knowing him."
+   },
+   "minuten": 70
+  },
+  "zartbitter_06": {
+   "titel": {
+    "de": "Zwanzig Minuten",
+    "en": "Twenty Minutes"
+   },
+   "untertitel": {
+    "de": "Eine Nadel, die friert, ein Kessel, der schmatzt, und zwei, die füreinander schweigen.",
+    "en": "A needle that is cold, a boiler that smacks its lips, and two people keeping quiet for each other."
+   },
+   "minuten": 60
+  },
+  "zartbitter_07": {
+   "titel": {
+    "de": "Ein Knopf mit einer Flamme",
+    "en": "A Button with a Flame"
+   },
+   "untertitel": {
+    "de": "Eine Decke aus Schokolade, acht Paar Schuhe und einer, der nie lernt, um etwas zu bitten.",
+    "en": "A blanket of chocolate, eight pairs of shoes and a man who never learned to ask for anything."
+   },
+   "minuten": 60
+  },
+  "zartbitter_08": {
+   "titel": {
+    "de": "Wie schmeckt sie?",
+    "en": "How does it taste?"
+   },
+   "untertitel": {
+    "de": "Ein blaues Buch in einem Ofenrohr, ein Rezept ohne Namen und eine Frage, die neun Jahre alt ist.",
+    "en": "A blue book in a stovepipe, a recipe without a name and a question that is nine years old."
+   },
+   "minuten": 85
+  },
+  "zartbitter_09": {
+   "titel": {
+    "de": "Für eine Stunde",
+    "en": "For one hour"
+   },
+   "untertitel": {
+    "de": "Der Kessel ist aus. Sieben Leute wollen es gewesen sein. Und nur einer könnte ihm helfen.",
+    "en": "The boiler has gone out. Seven people insist that they did it. And only one person could help him."
+   },
+   "minuten": 95
   }
  },
  "bleibende": {
@@ -2142,7 +2250,117 @@
   "f_streifen23": "geschichte_23",
   "f_karte23": "geschichte_23",
   "f_wort24": "geschichte_24",
-  "f_danke24": "geschichte_24"
+  "f_danke24": "geschichte_24",
+  "za_uhrwerk": "zartbitter_01",
+  "za_fragt": "zartbitter_01",
+  "za_papier": "zartbitter_01",
+  "za_gloeckchen": "zartbitter_01",
+  "za_kostloeffel": "zartbitter_01",
+  "za_senf": "zartbitter_01",
+  "za_knoepfe": "zartbitter_01",
+  "za_druck": "zartbitter_01",
+  "za_pfeife": "zartbitter_01",
+  "za_grunzen": "zartbitter_01",
+  "za_sohn": "zartbitter_01",
+  "za_januar": "zartbitter_01",
+  "za_wunsch": "zartbitter_01",
+  "za_salz": "zartbitter_01",
+  "za_urkunde": "zartbitter_01",
+  "za_goldloeffel": "zartbitter_01",
+  "za_einladung": "zartbitter_01",
+  "za_neunjahre": "zartbitter_01",
+  "za_rede": "zartbitter_01",
+  "za_haken": "zartbitter_01",
+  "za_rotes_buch": "zartbitter_02",
+  "za_lebt": "zartbitter_02",
+  "za_glocke": "zartbitter_02",
+  "za_klopfen": "zartbitter_02",
+  "za_kittel": "zartbitter_02",
+  "za_ordnung": "zartbitter_02",
+  "za_spiegel": "zartbitter_02",
+  "za_zugedeckt": "zartbitter_02",
+  "za_loeffel_weg": "zartbitter_02",
+  "za_schon_weg": "zartbitter_02",
+  "za_lappen": "zartbitter_02",
+  "za_sechs": "zartbitter_02",
+  "za_balduin_laterne": "zartbitter_02",
+  "za_alibis": "zartbitter_02",
+  "za_rosalie_tuer": "zartbitter_02",
+  "za_schlag": "zartbitter_02",
+  "za_buch_weg": "zartbitter_02",
+  "za_streifen": "zartbitter_02",
+  "za_halb_rosalie": "zartbitter_03",
+  "za_strich": "zartbitter_03",
+  "za_fund_rosalie": "zartbitter_03",
+  "za_rosenrecht": "zartbitter_03",
+  "za_umschreiben": "zartbitter_03",
+  "za_kette": "zartbitter_03",
+  "za_links": "zartbitter_03",
+  "za_tatloeffel": "zartbitter_03",
+  "za_faser": "zartbitter_03",
+  "za_nie_bestellt": "zartbitter_03",
+  "za_halb_valentin": "zartbitter_04",
+  "za_gleicher_riss": "zartbitter_04",
+  "za_echte_dose": "zartbitter_04",
+  "za_glanz": "zartbitter_04",
+  "za_walzer": "zartbitter_04",
+  "za_seife": "zartbitter_04",
+  "za_schreibt": "zartbitter_04",
+  "za_muetzen": "zartbitter_04",
+  "za_barthaar": "zartbitter_04",
+  "za_absatz": "zartbitter_05",
+  "za_waechteruhr": "zartbitter_05",
+  "za_hufe": "zartbitter_05",
+  "za_schmidt": "zartbitter_05",
+  "za_handschuh": "zartbitter_05",
+  "za_keine_fallen": "zartbitter_05",
+  "za_maeuse": "zartbitter_05",
+  "za_dose_abends": "zartbitter_05",
+  "za_vierzig": "zartbitter_05",
+  "za_halb_eugenie": "zartbitter_05",
+  "za_gewusst": "zartbitter_05",
+  "za_schal": "zartbitter_05",
+  "za_zu_zweit": "zartbitter_06",
+  "za_maerz": "zartbitter_06",
+  "za_luecke": "zartbitter_06",
+  "za_kartoffeln": "zartbitter_06",
+  "za_trueffel": "zartbitter_06",
+  "za_plan": "zartbitter_06",
+  "za_angebissen": "zartbitter_06",
+  "za_dose_kohlen": "zartbitter_06",
+  "za_warme_fuesse": "zartbitter_06",
+  "za_absicht": "zartbitter_06",
+  "za_schulter": "zartbitter_06",
+  "za_sack": "zartbitter_06",
+  "za_leitung": "zartbitter_06",
+  "za_kaspar_weg": "zartbitter_06",
+  "za_neubau": "zartbitter_06",
+  "za_alle_wissen": "zartbitter_06",
+  "za_spuren": "zartbitter_07",
+  "za_bindfaden": "zartbitter_07",
+  "za_zehntes": "zartbitter_07",
+  "za_knopf": "zartbitter_07",
+  "za_kein_siebter": "zartbitter_07",
+  "za_angenaeht": "zartbitter_07",
+  "za_ablauf": "zartbitter_07",
+  "za_gestaendnis": "zartbitter_07",
+  "za_gefragt": "zartbitter_07",
+  "za_rolle": "zartbitter_07",
+  "za_socken": "zartbitter_07",
+  "za_blaues_buch": "zartbitter_08",
+  "za_seite_eins": "zartbitter_08",
+  "za_allen": "zartbitter_08",
+  "za_antworten": "zartbitter_08",
+  "za_ganz": "zartbitter_08",
+  "za_stall": "zartbitter_08",
+  "za_bohnen": "zartbitter_08",
+  "za_sein_loeffel": "zartbitter_08",
+  "za_erledigt": "zartbitter_08",
+  "za_letzte_seite": "zartbitter_08",
+  "za_zettel": "zartbitter_08",
+  "za_sechs_flammen": "zartbitter_08",
+  "za_schein": "zartbitter_09",
+  "za_einmal": "zartbitter_09"
  },
  "folgen": {
   "g_af_jutta_hilft": [
@@ -2330,6 +2548,30 @@
   ],
   "g_wojtek_spaeter": [
    "schlosskeller_09"
+  ],
+  "g_zart_bruecke": [
+   "zartbitter_02"
+  ],
+  "g_zart_gleich": [
+   "zartbitter_02"
+  ],
+  "g_zart_ofen": [
+   "zartbitter_02"
+  ],
+  "g_zart_paris_fahren": [
+   "zartbitter_04"
+  ],
+  "g_zart_paris_schreiben": [
+   "zartbitter_04"
+  ],
+  "g_zart_sonntag": [
+   "zartbitter_02"
+  ],
+  "g_zart_trueffel_sagen": [
+   "zartbitter_07"
+  ],
+  "g_zart_warten": [
+   "zartbitter_02"
   ],
   "g_zb_bild_haengt": [
    "geschichte_24"

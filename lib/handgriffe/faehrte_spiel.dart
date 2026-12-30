@@ -34,7 +34,7 @@ class Spur {
       text = d.text('text'),
       lupe = d.text('lupe'),
       halt = d.text('halt') {
-    drucke = _laufe(d.text('punkte'), d.zahl('schritt', art == 'pfote' ? 1.9 : 3.2).toDouble());
+    drucke = _laufe(d.text('punkte'), d.zahl('schritt', tier ? 1.9 : 3.2).toDouble());
     // Hier hat der Wind gefegt.
     if (d.text('verweht').split(',') case [final a, final b]) {
       final n = drucke.length, von = double.parse(a), bis = double.parse(b);
@@ -42,8 +42,10 @@ class Spur {
     }
   }
 
-  /// `stiefel`, `schuh` oder `pfote`.
+  /// `stiefel`, `schuh`, `absatz` (ein Damenschuh), `filz` (ohne Absatz), `pfote` oder `huf`.
   final String id, art, wer;
+
+  bool get tier => art == 'pfote' || art == 'huf';
 
   /// Links fehlt hinten ein Stollen.
   final bool luecke;
@@ -83,7 +85,7 @@ class Spur {
     final aus = <Abdruck>[];
     var links = false, seit = schritt * 0.5;
     void setze(Offset o, double w, {bool halt = false}) {
-      final quer = Offset(math.cos(w), math.sin(w)) * ((art == 'pfote' ? 0.42 : 0.82) * gross * (links ? -1 : 1));
+      final quer = Offset(math.cos(w), math.sin(w)) * ((tier ? 0.42 : 0.82) * gross * (links ? -1 : 1));
       aus.add(Abdruck(o + quer, w + (links ? -0.09 : 0.09), links: links, halt: halt));
       links = !links;
     }
@@ -132,16 +134,30 @@ class FaehrteSpiel extends ChangeNotifier {
         }
       }
     }
-    licht = ziel = tueren[szene.text('start', 'keller')]! * 0.8 + hof.center * 0.2;
+    licht = ziel = orte[szene.text('start', fabrik ? 'pfoertner' : 'keller')]! * 0.8 + hof.center * 0.2;
   }
 
   static const feld = Size(80, 52), hof = Rect.fromLTRB(5, 13.5, 75, 45);
   static const tueren = <String, Offset>{'torhaus': Offset(17.5, 12.6), 'tor': Offset(50.5, 12.6), 'turm': Offset(74.4, 18), 'keller': Offset(17.5, 45.4)};
+  static const fabriktueren = <String, Offset>{
+    'lager': Offset(11, 12.6),
+    'probier': Offset(61, 12.6),
+    'fabriktor': Offset(5.4, 29),
+    'pfoertner': Offset(11, 45.6),
+    'kontor': Offset(24, 45.6),
+    'salon': Offset(39, 45.6),
+    'muster': Offset(53, 45.6),
+    'mal': Offset(67, 45.6),
+  };
 
   /// Wie weit die Laterne leuchtet, wie weit man darin lesen kann, und wie schnell man damit geht.
   static const radius = 11.0, liest = 7.2, tempo = 44.0;
 
   final Map<String, Object?> szene;
+
+  /// Ein Burghof, oder der Hof einer Schokoladenfabrik mit einem Schneemann in der Mitte.
+  late final bool fabrik = szene.text('hof') == 'fabrik';
+  Map<String, Offset> get orte => fabrik ? fabriktueren : tueren;
   late final List<Spur> spuren;
   late final List<List<bool>> gelesen;
 
@@ -212,7 +228,7 @@ class FaehrteSpiel extends ChangeNotifier {
   }
 
   String? tuer(Offset p) {
-    for (final MapEntry(:key, :value) in tueren.entries) {
+    for (final MapEntry(:key, :value) in orte.entries) {
       if ((value - p).distance < 6.5) return key;
     }
     return null;
@@ -356,7 +372,7 @@ class FaehrteSpiel extends ChangeNotifier {
       zuletzt = (n, schritte);
       final a = s.drucke[schritte++];
       gelesen[n][schritte - 1] = true;
-      _warte = a.halt ? 0.3 : (s.art == 'pfote' ? 0.08 : 0.17);
+      _warte = a.halt ? 0.3 : (s.tier ? 0.08 : 0.17);
       if (schritte == s.drucke.length) _warte += laufspur == laeufe.length - 1 ? 0.2 : 1.1;
       return Faehrtending.tritt;
     }
@@ -375,7 +391,7 @@ class FaehrteSpiel extends ChangeNotifier {
       case Faehrtenphase.lesen when frei && nurLupe:
       case Faehrtenphase.wo:
         if (war != null) return zeige(wo);
-        glimmt = tueren[wo];
+        glimmt = orte[wo];
       case Faehrtenphase.lesen:
         for (final (i, s) in spuren.indexed) {
           if (!s.muss) continue;

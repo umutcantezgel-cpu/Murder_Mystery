@@ -69,7 +69,7 @@ class Tuchmaler {
       c
         ..scale(p.k * dichte)
         ..translate(_handmass.width / 2, 27);
-      _hand(Stift(c, 21));
+      flacheHand(Stift(c, 21));
     });
     for (final t in s.tuecher) {
       final r = p.faecher[t.nr].size;
@@ -155,27 +155,27 @@ class Tuchmaler {
   }
 
   /// Eine flache Hand von oben, der Arm kommt von gegenüber.
-  static void _hand(Stift st) {
+  static void flacheHand(Stift st, {Color aermel = const Color(0xFF4A6178), Color haut = _haut}) {
     final c = st.c;
     // Der Ärmel einer Arbeitsjacke.
     final arm = Path()..moveTo(-5.8, -29)..lineTo(-4.6, -8.6)..quadraticBezierTo(0, -7.6, 4.6, -8.6)..lineTo(6, -29)..close();
-    st.koerper(arm, const Color(0xFF4A6178), h: 0.7, glanz: 0.12);
+    st.koerper(arm, aermel, h: 0.7, glanz: 0.12);
     for (final (a, b) in const [(Offset(-3.6, -20), Offset(-2.4, -10)), (Offset(1.4, -24), Offset(2.8, -11)), (Offset(-0.8, -17), Offset(0.2, -10.4)), (Offset(3.2, -27), Offset(4.2, -20)), (Offset(-2.6, -28), Offset(-1.2, -21))]) {
       st.linie(Path()..moveTo(a.dx, a.dy)..quadraticBezierTo((a.dx + b.dx) / 2 + 0.9, (a.dy + b.dy) / 2, b.dx, b.dy), const Color(0x40101820), 0.4);
     }
     st
-      ..koerper(Path()..moveTo(-4.9, -10.6)..quadraticBezierTo(0, -9.4, 4.9, -10.6)..lineTo(4.7, -7.8)..quadraticBezierTo(0, -6.6, -4.7, -7.8)..close(), const Color(0xFF3E5368), h: 0.4)
+      ..koerper(Path()..moveTo(-4.9, -10.6)..quadraticBezierTo(0, -9.4, 4.9, -10.6)..lineTo(4.7, -7.8)..quadraticBezierTo(0, -6.6, -4.7, -7.8)..close(), ton(aermel, -0.16), h: 0.4)
       ..kreis(const Offset(3.2, -8.7), 0.42, const Color(0xFF25313E));
     // Die Finger, danach der Rücken darüber.
     void finger(Offset a, Offset b, Offset e, double d) {
       final w = Path()..moveTo(a.dx, a.dy)..quadraticBezierTo(b.dx, b.dy, e.dx, e.dy);
       c
         ..drawPath(w.shift(const Offset(0.45, 0.6)), _z(const Color(0x66140A04), d)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.5))
-        ..drawPath(w, _z(ton(_haut, -0.34), d))
-        ..drawPath(w.shift(const Offset(-0.08, -0.08)), _z(_haut, d * 0.86))
-        ..drawPath(w.shift(Offset(-d * 0.14, -0.1)), _z(ton(_haut, 0.2).withValues(alpha: 0.7), d * 0.3)..maskFilter = MaskFilter.blur(BlurStyle.normal, d * 0.12));
+        ..drawPath(w, _z(ton(haut, -0.34), d))
+        ..drawPath(w.shift(const Offset(-0.08, -0.08)), _z(haut, d * 0.86))
+        ..drawPath(w.shift(Offset(-d * 0.14, -0.1)), _z(ton(haut, 0.2).withValues(alpha: 0.7), d * 0.3)..maskFilter = MaskFilter.blur(BlurStyle.normal, d * 0.12));
       final r = (e - b).direction, n = e - Offset.fromDirection(r, d * 0.02);
-      st.koerper(gedreht(eckPfad(Offset.zero, d * 0.62, d * 0.5, d * 0.22), r, n), const Color(0xFFF0CDB2), h: 0, kante: 0.1);
+      st.koerper(gedreht(eckPfad(Offset.zero, d * 0.62, d * 0.5, d * 0.22), r, n), ton(haut, 0.24), h: 0, kante: 0.1);
       for (final t in const [0.42, 0.5]) {
         final o = Offset.lerp(b, e, t - 0.2)!, u = Offset.fromDirection(r + math.pi / 2, d * 0.3);
         st.strich(o - u, o + u, const Color(0x59704028), 0.14);
@@ -196,10 +196,10 @@ class Tuchmaler {
       ..close();
     c
       ..drawPath(ruecken.shift(const Offset(0.4, 0.6)), Paint()..color = const Color(0x40140A04)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.5))
-      ..drawPath(ruecken, Paint()..shader = ui.Gradient.linear(const Offset(-5, -6), const Offset(5, 6), [ton(_haut, 0.12), _haut, ton(_haut, -0.16)], const [0, 0.5, 1]));
+      ..drawPath(ruecken, Paint()..shader = ui.Gradient.linear(const Offset(-5, -6), const Offset(5, 6), [ton(haut, 0.12), haut, ton(haut, -0.16)], const [0, 0.5, 1]));
     for (final (x, y) in const [(-3.5, 2.9), (-1.4, 3.6), (0.9, 3.7), (3.1, 3.3)]) {
       c
-        ..drawCircle(Offset(x, y), 1.05, Paint()..color = ton(_haut, 0.18).withValues(alpha: 0.65)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.4))
+        ..drawCircle(Offset(x, y), 1.05, Paint()..color = ton(haut, 0.18).withValues(alpha: 0.65)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.4))
         ..drawArc(Rect.fromCircle(center: Offset(x, y), radius: 0.8), 0.4, 2.3, false, _z(const Color(0x59704028), 0.16));
     }
     // Adern, Sehnen und zwei alte Narben von der Drehbank.

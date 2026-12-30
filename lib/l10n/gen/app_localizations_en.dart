@@ -10139,18 +10139,36 @@ class LEn extends L {
   }
 
   @override
-  String handgriff_locken_hilfe(String name) {
-    return 'Tap a spot to put down a leaf. $name only looks straight ahead.';
+  String handgriff_locken_hilfe(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          'Tap a spot to put down a crooked chocolate. $name only looks straight ahead.',
+      'other':
+          'Tap a spot to put down a leaf. $name only looks straight ahead.',
+    });
+    return '$_temp0';
   }
 
   @override
-  String handgriff_locken_blind(String name) {
-    return '$name can’t see that from there. Tap the leaf to pick it up again.';
+  String handgriff_locken_blind(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          '$name can’t see that from there. Tap the chocolate to pick it up again.',
+      'other':
+          '$name can’t see that from there. Tap the leaf to pick it up again.',
+    });
+    return '$_temp0';
   }
 
   @override
-  String handgriff_locken_beere(String name) {
-    return 'A strawberry! $name has forgotten everything else. You carry him back.';
+  String handgriff_locken_beere(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          'Potatoes! $name has forgotten everything else. You carry it back. It is heavier than it looks.',
+      'other':
+          'A strawberry! $name has forgotten everything else. You carry him back.',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -10164,21 +10182,35 @@ class LEn extends L {
   }
 
   @override
-  String handgriff_locken_tipp(String name) {
-    return 'He can see that. And $name can’t see any strawberries from there.';
+  String handgriff_locken_tipp(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          'It can see that. And $name can’t see any potatoes from there.',
+      'other':
+          'He can see that. And $name can’t see any strawberries from there.',
+    });
+    return '$_temp0';
   }
 
   @override
   String get handgriff_locken_vorn => 'Start over';
 
   @override
-  String handgriff_locken_rest(int n) {
-    return '$n leaves';
+  String handgriff_locken_rest(String tier, int n) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein': '$n chocolates',
+      'other': '$n leaves',
+    });
+    return '$_temp0';
   }
 
   @override
-  String handgriff_locken_feld(int reihe, int feld) {
-    return 'Row $reihe, square $feld: he would see a leaf here.';
+  String handgriff_locken_feld(String tier, int reihe, int feld) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein': 'Row $reihe, square $feld: it would see a chocolate here.',
+      'other': 'Row $reihe, square $feld: he would see a leaf here.',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -22757,6 +22789,73 @@ class LEn extends L {
   String get hut_nochmal => 'New hat';
 
   @override
+  String get handgriff_schluesselbund_auftrag =>
+      'Find the right key for every lock.';
+
+  @override
+  String get handgriff_schluesselbund_hilfe =>
+      'The rings in the plate show where the key needs gaps.';
+
+  @override
+  String get handgriff_schluesselbund_drehen =>
+      'It goes in. Now turn it clockwise.';
+
+  @override
+  String get handgriff_schluesselbund_andersherum =>
+      'The other way. Clockwise to open.';
+
+  @override
+  String get handgriff_schluesselbund_dick =>
+      'That bit is too wide for this hole.';
+
+  @override
+  String get handgriff_schluesselbund_duenn =>
+      'That one just spins. Its bit is too narrow.';
+
+  @override
+  String get handgriff_schluesselbund_stift =>
+      'There’s a pin in the hole. This needs a hollow key.';
+
+  @override
+  String get handgriff_schluesselbund_schlitz =>
+      'That’s only a slot. This needs a flat key.';
+
+  @override
+  String get handgriff_schluesselbund_rund =>
+      'A flat key and a round hole. No.';
+
+  @override
+  String get handgriff_schluesselbund_klemmt =>
+      'It’s stuck. Compare the bit with the rings in the plate.';
+
+  @override
+  String get handgriff_schluesselbund_punkte =>
+      'It’s stuck. The dots on the handle are different.';
+
+  @override
+  String get handgriff_hausstrom_auftrag =>
+      'Find out which fuse belongs to what.';
+
+  @override
+  String get handgriff_hausstrom_hilfe =>
+      'Guess, hang up the sign, and then unscrew the fuse.';
+
+  @override
+  String get handgriff_hausstrom_drehen =>
+      'Now unscrew it, anticlockwise. Where does it go dark?';
+
+  @override
+  String get handgriff_hausstrom_andersherum =>
+      'The other way. Anticlockwise to open.';
+
+  @override
+  String get handgriff_hausstrom_zuletzt => 'And now one of them stays out.';
+
+  @override
+  String get handgriff_hausstrom_falsch =>
+      'Not that one. That one goes back in.';
+
+  @override
   String get handgriff_zeichensprache_auftrag => 'Copy it with your hands.';
 
   @override
@@ -25631,6 +25730,67 @@ class LEn extends L {
   String bunt_butler_wert(int gut, int alle, String zeit) {
     return '$gut of $alle, $zeit s';
   }
+
+  @override
+  String get pralinen_plakat =>
+      'You have won a chocolate factory for one whole day. By evening its owner is missing.';
+
+  @override
+  String get handgriff_leitung_hilfe =>
+      'Put your hand on the pipe and pull it along. Or tap where you want it to go.';
+
+  @override
+  String get handgriff_leitung_auftrag =>
+      'Find the way with your hand. You can’t see it.';
+
+  @override
+  String get handgriff_leitung_abdruck =>
+      'A print in soot. Somebody has held on here before.';
+
+  @override
+  String get handgriff_leitung_falsch => 'This doesn’t lead anywhere.';
+
+  @override
+  String get handgriff_leitung_heiss =>
+      'Much too hot! Your hand is back at the junction before you know it.';
+
+  @override
+  String get handgriff_leitung_da =>
+      'Ping. Your hand is resting on an iron wheel.';
+
+  @override
+  String get handgriff_leitung_tipp => 'This way. As far as the next bend.';
+
+  @override
+  String get handgriff_faehrte_lager => 'Cocoa store';
+
+  @override
+  String get handgriff_faehrte_probier => 'Tasting room';
+
+  @override
+  String get handgriff_faehrte_fabriktor => 'Factory gate';
+
+  @override
+  String get handgriff_faehrte_pfoertner => 'Gatehouse';
+
+  @override
+  String get handgriff_faehrte_kontor => 'Office';
+
+  @override
+  String get handgriff_faehrte_salon => 'Drawing room';
+
+  @override
+  String get handgriff_faehrte_muster => 'Sample room';
+
+  @override
+  String get handgriff_faehrte_mal => 'Painting room';
+
+  @override
+  String get handgriff_faehrte_huf =>
+      'A small hoof, split in two at the front.';
+
+  @override
+  String get handgriff_faehrte_filz => 'A soft sole without a heel.';
 
   @override
   String get treff_marke => 'About to start';

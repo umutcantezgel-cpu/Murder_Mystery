@@ -1170,6 +1170,30 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "schluesselbund": {
+   "name": [
+    "Der schwere Bund",
+    "The heavy bunch"
+   ],
+   "text": [
+    "Zu viele Schlüssel, zu wenige Schlösser. Vergleich den Bart mit den Ringen im Blech, steck ihn hinein und dreh.",
+    "Too many keys, too few locks. Compare the bit with the rings in the plate, push it in and turn."
+   ],
+   "was": "schluesselbund",
+   "farbe": "5E4A3A"
+  },
+  "hausstrom": {
+   "name": [
+    "Wo geht das Licht aus?",
+    "Where does the light go out?"
+   ],
+   "text": [
+    "Ein Kasten voller Sicherungen und ein Vorgänger mit Humor. Rate, dreh heraus und sieh nach, wo es dunkel wird.",
+    "A box full of fuses and a predecessor with a sense of humour. Guess, unscrew and see where it goes dark."
+   ],
+   "was": "gluehbirne",
+   "farbe": "6A5230"
+  },
   "zeichensprache": {
    "name": [
     "Reden ohne Ton",
@@ -10771,6 +10795,546 @@
     [
      "Sonntag",
      "Sunday"
+    ]
+   ]
+  },
+  "schluesselbund": {
+   "titel": [
+    [
+     "Einer passt",
+     "One of them fits"
+    ],
+    [
+     "Bitte nicht rütteln",
+     "Please don’t rattle"
+    ],
+    [
+     "Der Hausherr ist verreist",
+     "The master is away"
+    ],
+    [
+     "Klimpern im Dunkeln",
+     "Jingling in the dark"
+    ],
+    [
+     "Mehr Schlüssel als Türen",
+     "More keys than doors"
+    ]
+   ],
+   "auftrag": [
+    "Welcher Schlüssel passt wo?",
+    "Which key fits where?"
+   ],
+   "hilfen": [
+    [
+     "Wo im Blech ein Ring ist, braucht der Bart eine Lücke.",
+     "Where there is a ring in the plate, the bit needs a gap."
+    ],
+    [
+     "Steht im Loch ein Stift, muss der Schlüssel hohl sein.",
+     "If there’s a pin in the hole, the key has to be hollow."
+    ],
+    [
+     "Bei flachen Schlüsseln zählen die Punkte auf dem Griff.",
+     "With flat keys it’s the dots on the handle that count."
+    ]
+   ],
+   "orte": [
+    [
+     "tor",
+     [
+      "Tor",
+      "Gate"
+     ],
+     [
+      "Das Tor ächzt wie jemand, der aufstehen soll.",
+      "The gate groans like somebody told to get up."
+     ]
+    ],
+    [
+     "tuer",
+     [
+      "Turmtür",
+      "Tower door"
+     ],
+     [
+      "Dahinter ist eine Treppe. Natürlich ist dahinter eine Treppe.",
+      "Behind it is a staircase. Of course there is a staircase."
+     ]
+    ],
+    [
+     "vitrine",
+     [
+      "Vitrine",
+      "Display case"
+     ],
+     [
+      "Ein Klick, so leise wie ein Kompliment.",
+      "A click as quiet as a compliment."
+     ]
+    ],
+    [
+     "kasten",
+     [
+      "Blechkasten",
+      "Tin box"
+     ],
+     [
+      "Darin liegt der Schlüssel für einen anderen Blechkasten.",
+      "Inside is the key to another tin box."
+     ]
+    ],
+    [
+     "truhe",
+     [
+      "Truhe",
+      "Chest"
+     ],
+     [
+      "Voller Wintermützen. Jemand hat sie sehr vermisst.",
+      "Full of winter hats. Somebody has missed them badly."
+     ]
+    ],
+    [
+     "schrank",
+     [
+      "Bauernschrank",
+      "Farm cupboard"
+     ],
+     [
+      "Es riecht nach Lavendel und nach Sonntag.",
+      "It smells of lavender and of Sundays."
+     ]
+    ],
+    [
+     "tagebuch",
+     [
+      "Tagebuch",
+      "Diary"
+     ],
+     [
+      "Auf der ersten Seite steht: „Ich wusste es.“",
+      "The first page says: “I knew it.”"
+     ]
+    ],
+    [
+     "garten",
+     [
+      "Gartentor",
+      "Garden gate"
+     ],
+     [
+      "Dahinter wartet ein Zwerg. Er ist aus Ton und trotzdem ungeduldig.",
+      "A gnome is waiting behind it. It’s made of clay and impatient all the same."
+     ]
+    ]
+   ],
+   "schluessel": [
+    [
+     "Schwerer, als er aussieht.",
+     "Heavier than it looks."
+    ],
+    [
+     "Er riecht nach Hosentasche.",
+     "It smells of trouser pocket."
+    ],
+    [
+     "Daran hing einmal ein Schild. Schade.",
+     "There used to be a tag on this. Pity."
+    ],
+    [
+     "Den hat jemand verbogen und wieder gerade gebogen.",
+     "Somebody bent this and bent it back."
+    ],
+    [
+     "Kalt wie ein Montag.",
+     "Cold as a Monday."
+    ],
+    [
+     "Der wurde oft gesucht. Das merkt man ihm an.",
+     "This one has been looked for a lot. You can tell."
+    ],
+    [
+     "Ein Schlüssel mit Haltung.",
+     "A key with good posture."
+    ],
+    [
+     "Darauf steht: „Nicht dieser.“",
+     "It says: “Not this one.”"
+    ],
+    [
+     "Den nimmt man gern in die Hand.",
+     "This one sits nicely in your hand."
+    ],
+    [
+     "Er klemmt schon beim Anschauen.",
+     "It gets stuck just by being looked at."
+    ],
+    [
+     "Unter dem Griff klebt ein Rest Kuchen.",
+     "There’s a bit of cake stuck under the handle."
+    ],
+    [
+     "Vielleicht ist er auch nur zur Zierde da.",
+     "Maybe it’s only here to look pretty."
+    ]
+   ],
+   "ganz": [
+    [
+     "Der Rest klimpert beleidigt.",
+     "The others jingle, offended."
+    ],
+    [
+     "Alles offen. Jetzt nur noch hineingehen.",
+     "Everything is open. Now all you have to do is walk in."
+    ]
+   ],
+   "ende": [
+    [
+     "Du hängst den Bund zurück. Er ist kein bisschen leichter geworden.",
+     "You hang the bunch back up. It hasn’t got any lighter."
+    ],
+    [
+     "Irgendwo gibt es noch die Türen zu den anderen Schlüsseln. Irgendwann.",
+     "Somewhere there are doors for the other keys. Some day."
+    ],
+    [
+     "Du schließt alles wieder ab. Ordnung muss sein.",
+     "You lock everything up again. There must be order."
+    ]
+   ]
+  },
+  "hausstrom": {
+   "titel": [
+    [
+     "Der Hausmeister ist im Urlaub",
+     "The caretaker is on holiday"
+    ],
+    [
+     "Ein Kasten voller Rätsel",
+     "A box full of riddles"
+    ],
+    [
+     "Bitte nicht die vom Bad",
+     "Please not the bathroom one"
+    ],
+    [
+     "Alte Schrift, altes Haus",
+     "Old writing, old house"
+    ],
+    [
+     "Einer sitzt immer im Dunkeln",
+     "Somebody always ends up in the dark"
+    ]
+   ],
+   "auftrag": [
+    "Welche Sicherung gehört wozu?",
+    "Which fuse belongs to what?"
+   ],
+   "hilfen": [
+    [
+     "Rate zuerst. Wer richtig rät, bekommt drei Sterne.",
+     "Guess first. Guess right and you get three stars."
+    ],
+    [
+     "Dreh links herum, bis die Sicherung in der Hand liegt.",
+     "Turn anticlockwise until the fuse is in your hand."
+    ],
+    [
+     "Was im Haus dunkel wird, hing an dieser Leitung.",
+     "Whatever goes dark in the house was on that line."
+    ]
+   ],
+   "geraete": [
+    [
+     "kuehlschrank",
+     [
+      "Kühlschrank",
+      "Fridge"
+     ],
+     [
+      [
+       "Weint im Sommer und brummt im Winter",
+       "Weeps in summer and hums in winter"
+      ],
+      [
+       "Hat Licht, aber nur für Leute mit Hunger",
+       "Has a light, but only for hungry people"
+      ]
+     ],
+     [
+      "Er seufzt, wird still und fängt an zu tropfen.",
+      "It sighs, goes quiet and starts to drip."
+     ]
+    ],
+    [
+     "fahrstuhl",
+     [
+      "Fahrstuhl",
+      "Lift"
+     ],
+     [
+      [
+       "Geht hinauf und kommt nie an",
+       "Goes up and never arrives"
+      ],
+      [
+       "Kennt jedes Stockwerk und wohnt in keinem",
+       "Knows every floor and lives on none"
+      ]
+     ],
+     [
+      "Im Schacht wird es finster. Jemand räuspert sich.",
+      "The shaft goes dark. Somebody clears their throat."
+     ]
+    ],
+    [
+     "laterne",
+     [
+      "Laterne",
+      "Lamp post"
+     ],
+     [
+      [
+       "Steht die ganze Nacht im Hof und wartet auf niemanden",
+       "Stands in the yard all night, waiting for nobody"
+      ],
+      [
+       "Hat den ganzen Tag frei und jede Nacht Dienst",
+       "Has every day off and works every night"
+      ]
+     ],
+     [
+      "Im Hof wird es dunkel. Dafür sind alle Sterne da.",
+      "The yard goes dark. All the stars are out, though."
+     ]
+    ],
+    [
+     "heizkessel",
+     [
+      "Heizkessel",
+      "Boiler"
+     ],
+     [
+      [
+       "Wärmt das ganze Haus und will keinen Dank",
+       "Warms the whole house and wants no thanks"
+      ],
+      [
+       "Wohnt im Keller und hat es am schönsten warm",
+       "Lives in the cellar and is the cosiest of all"
+      ]
+     ],
+     [
+      "Das Feuer legt sich schlafen. Die Katze wacht auf.",
+      "The fire goes to sleep. The cat wakes up."
+     ]
+    ],
+    [
+     "klingel",
+     [
+      "Klingeln",
+      "Doorbells"
+     ],
+     [
+      [
+       "Meldet Besuch, meistens falschen",
+       "Announces visitors, mostly the wrong ones"
+      ],
+      [
+       "Schreit jedes Mal, wenn man sie berührt",
+       "Screams every time you touch it"
+      ]
+     ],
+     [
+      "Es läutet nicht mehr. Der Besuch wundert sich.",
+      "The ringing stops. The visitor is puzzled."
+     ]
+    ],
+    [
+     "radio",
+     [
+      "Radio",
+      "Radio"
+     ],
+     [
+      [
+       "Redet den ganzen Tag und hört nie zu",
+       "Talks all day and never listens"
+      ],
+      [
+       "Kennt jedes Lied und hat keinen Mund",
+       "Knows every song and has no mouth"
+      ]
+     ],
+     [
+      "Mitten im Lied ist Schluss. Der Rest fehlt jetzt allen.",
+      "The song breaks off. Everybody misses the rest."
+     ]
+    ],
+    [
+     "waschmaschine",
+     [
+      "Waschmaschine",
+      "Washer"
+     ],
+     [
+      [
+       "Nimmt zwei Socken und gibt eine zurück",
+       "Takes two socks and gives one back"
+      ],
+      [
+       "Dreht sich im Kreis, bis alles gut ist",
+       "Goes round in circles until all is well"
+      ]
+     ],
+     [
+      "Die Trommel bleibt stehen. Eine Socke klebt am Glas.",
+      "The drum stops. A sock is stuck to the glass."
+     ]
+    ],
+    [
+     "ventilator",
+     [
+      "Ventilator",
+      "Fan"
+     ],
+     [
+      [
+       "Dreht durch, sobald es heiß wird",
+       "Loses its head as soon as it gets hot"
+      ],
+      [
+       "Macht viel Wind um nichts",
+       "Makes a lot of wind about nothing"
+      ]
+     ],
+     [
+      "Die bunten Bänder lassen sich hängen.",
+      "The coloured ribbons go limp."
+     ]
+    ],
+    [
+     "aquarium",
+     [
+      "Aquarium",
+      "Aquarium"
+     ],
+     [
+      [
+       "Voll besetzt, und keiner sagt ein Wort",
+       "Fully booked, and nobody says a word"
+      ],
+      [
+       "Viel Wasser und kein Hahn",
+       "Plenty of water and no tap"
+      ]
+     ],
+     [
+      "Drei Fische bleiben stehen und warten auf morgen.",
+      "Three fish stop and wait for tomorrow."
+     ]
+    ],
+    [
+     "eisenbahn",
+     [
+      "Modellbahn",
+      "Toy train"
+     ],
+     [
+      [
+       "Fährt seit Jahren und war noch nie weg",
+       "Has been travelling for years and never been away"
+      ],
+      [
+       "Immer pünktlich und immer im Kreis",
+       "Always on time and always in circles"
+      ]
+     ],
+     [
+      "Der Zug hält. Eine Durchsage gibt es nicht.",
+      "The train stops. There is no announcement."
+     ]
+    ],
+    [
+     "fernseher",
+     [
+      "Fernseher",
+      "Television"
+     ],
+     [
+      [
+       "Alle sehen ihn an, und er sieht keinen",
+       "Everybody looks at it, and it sees nobody"
+      ],
+      [
+       "Erzählt alles und hat nichts erlebt",
+       "Tells you everything and has been nowhere"
+      ]
+     ],
+     [
+      "Das Bild schrumpft zu einem Punkt. Dann geht der Punkt.",
+      "The picture shrinks to a dot. Then the dot leaves."
+     ]
+    ],
+    [
+     "baum",
+     [
+      "Christbaum",
+      "Yule tree"
+     ],
+     [
+      [
+       "Arbeitet nur im Dezember und verliert dabei die Haare",
+       "Only works in December and loses its hair over it"
+      ],
+      [
+       "Steht im Zimmer und gehört in den Wald",
+       "Stands in the parlour and belongs in the woods"
+      ]
+     ],
+     [
+      "Jetzt ist er wieder nur ein Baum.",
+      "Now it is just a tree again."
+     ]
+    ]
+   ],
+   "frage": [
+    "Eine bleibt jetzt draußen. Auf dem Schild steht: {A}.",
+    "One stays out now. The sign says: {A}."
+   ],
+   "falsch": [
+    [
+     "Die nicht. Die braucht das Haus noch.",
+     "Not that one. The house still needs it."
+    ],
+    [
+     "Daneben. Irgendwo ruft jemand „He!“",
+     "Wrong one. Somewhere somebody shouts “Hey!”"
+    ]
+   ],
+   "ganz": [
+    [
+     "Die steckst du in die Tasche. Sicher ist sicher.",
+     "That one goes into your pocket. Better safe than sorry."
+    ],
+    [
+     "Klack. Die bleibt draußen.",
+     "Click. That one stays out."
+    ]
+   ],
+   "ende": [
+    [
+     "Du klappst den Kasten zu. Auf der Tür steht: „Na also.“",
+     "You close the box. On the door it says: “There you go.”"
+    ],
+    [
+     "Der alte Hausmeister hätte gelacht. Einmal, kurz, nach innen.",
+     "The old caretaker would have laughed. Once, briefly, inwardly."
+    ],
+    [
+     "Alles hat jetzt ein Schild. Sogar du, denn eins war übrig.",
+     "Everything has a sign now. Even you, because there was one left over."
     ]
    ]
   },

@@ -9103,24 +9103,24 @@
   "@altstadt_titel": {"description": "Name der freien Altstadt."},
   "altstadt_stand": "{gefallen} von {alleGefallen} Gefallen, {bilder} von {alleBilder} Bildern",
   "@altstadt_stand": {"description": "Stand auf der Karte.", "placeholders": {"gefallen": {"type": "int"}, "alleGefallen": {"type": "int"}, "bilder": {"type": "int"}, "alleBilder": {"type": "int"}}},
-  "handgriff_locken_hilfe": "Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.",
-  "@handgriff_locken_hilfe": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
-  "handgriff_locken_blind": "Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.",
-  "@handgriff_locken_blind": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
-  "handgriff_locken_beere": "Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.",
-  "@handgriff_locken_beere": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
+  "handgriff_locken_hilfe": "{tier, select, schwein{Tippe auf eine Stelle und leg eine schiefe Praline hin. {name} schaut nur geradeaus.} other{Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.}}",
+  "@handgriff_locken_hilfe": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"tier": {"type": "String"}, "name": {"type": "String"}}},
+  "handgriff_locken_blind": "{tier, select, schwein{Das sieht {name} von dort nicht. Tippe die Praline an, dann nimmst du sie wieder.} other{Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.}}",
+  "@handgriff_locken_blind": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"tier": {"type": "String"}, "name": {"type": "String"}}},
+  "handgriff_locken_beere": "{tier, select, schwein{Kartoffeln! {name} hat alles andere vergessen. Du trägst es zurück. Es ist schwerer, als es aussieht.} other{Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.}}",
+  "@handgriff_locken_beere": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"tier": {"type": "String"}, "name": {"type": "String"}}},
   "handgriff_locken_neu": "{name} sitzt wieder am Anfang und tut, als wäre nichts gewesen.",
   "@handgriff_locken_neu": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_locken_eilt": "{name} beeilt sich schon.",
   "@handgriff_locken_eilt": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
-  "handgriff_locken_tipp": "Das sieht er. Und Erdbeeren sieht {name} von dort keine.",
-  "@handgriff_locken_tipp": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
+  "handgriff_locken_tipp": "{tier, select, schwein{Das sieht es. Und Kartoffeln sieht {name} von dort keine.} other{Das sieht er. Und Erdbeeren sieht {name} von dort keine.}}",
+  "@handgriff_locken_tipp": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"tier": {"type": "String"}, "name": {"type": "String"}}},
   "handgriff_locken_vorn": "Von vorn",
   "@handgriff_locken_vorn": {"description": "Handgriff Locken (Schildkröte)"},
-  "handgriff_locken_rest": "{n} Blätter",
-  "@handgriff_locken_rest": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"n": {"type": "int"}}},
-  "handgriff_locken_feld": "Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.",
-  "@handgriff_locken_feld": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"reihe": {"type": "int"}, "feld": {"type": "int"}}},
+  "handgriff_locken_rest": "{tier, select, schwein{{n} Pralinen} other{{n} Blätter}}",
+  "@handgriff_locken_rest": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"tier": {"type": "String"}, "n": {"type": "int"}}},
+  "handgriff_locken_feld": "{tier, select, schwein{Reihe {reihe}, Feld {feld}: Hier sieht es eine Praline.} other{Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.}}",
+  "@handgriff_locken_feld": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"tier": {"type": "String"}, "reihe": {"type": "int"}, "feld": {"type": "int"}}},
   "handgriff_lampen_hilfe": "Tippe auf den Gang und häng eine Lampe auf. Sie scheint geradeaus bis zum Fels.",
   "@handgriff_lampen_hilfe": {"description": "Handgriff Lampen (Grubenlampen im Stollen)"},
   "handgriff_lampen_kreide": "Jeder Strich am Fels heißt: Direkt daneben hängt eine Lampe. Ein Kreis heißt: keine.",
@@ -14996,6 +14996,40 @@
   "@hut_wander_text": {"placeholders": {"n": {"type": "int"}}},
   "hut_nochmal": "Neuer Hut",
   "@hut_nochmal": {"placeholders": {}},
+  "handgriff_schluesselbund_auftrag": "Finde zu jedem Schloss den richtigen Schlüssel.",
+  "@handgriff_schluesselbund_auftrag": {"description": "Auftrag am Schlüsselbund"},
+  "handgriff_schluesselbund_hilfe": "Die Ringe im Blech zeigen, wo der Bart Lücken braucht.",
+  "@handgriff_schluesselbund_hilfe": {"description": "Erste Hilfe: Bart am Bund mit den Rillen auf dem Schlossblech vergleichen"},
+  "handgriff_schluesselbund_drehen": "Er geht hinein. Jetzt dreh ihn rechts herum.",
+  "@handgriff_schluesselbund_drehen": {"description": "Ein Schlüssel steckt, jetzt mit dem Finger im Kreis drehen"},
+  "handgriff_schluesselbund_andersherum": "Andersherum. Rechts herum geht es auf.",
+  "@handgriff_schluesselbund_andersherum": {"description": "Der Schlüssel wird in die falsche Richtung gedreht"},
+  "handgriff_schluesselbund_dick": "Der Bart ist zu breit für dieses Loch.",
+  "@handgriff_schluesselbund_dick": {"description": "Der Schlüssel geht nicht hinein, sein Bart ist zu breit"},
+  "handgriff_schluesselbund_duenn": "Der dreht leer durch. Sein Bart ist zu schmal.",
+  "@handgriff_schluesselbund_duenn": {"description": "Der Schlüssel ist zu klein für das Schloss"},
+  "handgriff_schluesselbund_stift": "Im Loch steht ein Stift. Hier muss ein hohler hinein.",
+  "@handgriff_schluesselbund_stift": {"description": "Voller Schlüssel in einem Schloss für hohle Schlüssel"},
+  "handgriff_schluesselbund_schlitz": "Das ist nur ein Schlitz. Hier muss ein flacher hinein.",
+  "@handgriff_schluesselbund_schlitz": {"description": "Schlüssel mit Bart in einem Schloss für flache Schlüssel"},
+  "handgriff_schluesselbund_rund": "Ein flacher Schlüssel und ein rundes Loch. Nein.",
+  "@handgriff_schluesselbund_rund": {"description": "Flacher Schlüssel in einem alten Schloss"},
+  "handgriff_schluesselbund_klemmt": "Er klemmt. Vergleich den Bart mit den Ringen im Blech.",
+  "@handgriff_schluesselbund_klemmt": {"description": "Der Bart stößt im Schloss an einen Ring"},
+  "handgriff_schluesselbund_punkte": "Er klemmt. Die Punkte auf dem Griff sind andere.",
+  "@handgriff_schluesselbund_punkte": {"description": "Flacher Schlüssel, der nicht passt: Die eingeschlagenen Punkte stimmen nicht"},
+  "handgriff_hausstrom_auftrag": "Finde heraus, welche Sicherung wozu gehört.",
+  "@handgriff_hausstrom_auftrag": {"description": "Auftrag am Sicherungskasten eines Hauses"},
+  "handgriff_hausstrom_hilfe": "Rate, häng das Schild an, und dann dreh die Sicherung heraus.",
+  "@handgriff_hausstrom_hilfe": {"description": "Erste Hilfe: Schilder aus den Zimmern an die Sicherungen ziehen"},
+  "handgriff_hausstrom_drehen": "Jetzt dreh sie links herum heraus. Wo wird es dunkel?",
+  "@handgriff_hausstrom_drehen": {"description": "Das erste Schild hängt, jetzt die Sicherung mit dem Finger im Kreis drehen"},
+  "handgriff_hausstrom_andersherum": "Andersherum. Links herum geht es auf.",
+  "@handgriff_hausstrom_andersherum": {"description": "Die Sicherung wird in die falsche Richtung gedreht"},
+  "handgriff_hausstrom_zuletzt": "Und jetzt bleibt eine davon draußen.",
+  "@handgriff_hausstrom_zuletzt": {"description": "Alle Schilder stimmen, eine Sicherung soll draußen bleiben"},
+  "handgriff_hausstrom_falsch": "Die nicht. Die kommt wieder hinein.",
+  "@handgriff_hausstrom_falsch": {"description": "Am Ende die falsche Sicherung herausgedreht"},
   "handgriff_zeichensprache_auftrag": "Mach es mit den Händen nach.",
   "@handgriff_zeichensprache_auftrag": {"description": "Auftrag: Handzeichen nachmachen"},
   "handgriff_zeichensprache_hilfe": "Schau hin. Dann zieh eine Hand auf dein Spiegelbild und mach es nach.",
@@ -16577,6 +16611,75 @@
   "@bunt_butler_loesung_text": {"placeholders": {}},
   "bunt_butler_wert": "{gut} von {alle}, {zeit} s",
   "@bunt_butler_wert": {"placeholders": {"gut": {"type": "int"}, "alle": {"type": "int"}, "zeit": {"type": "String"}}},
+  "pralinen_plakat": "Du hast eine Schokoladenfabrik gewonnen, für einen ganzen Tag. Am Abend fehlt der Fabrikant.",
+  "handgriff_leitung_hilfe": "Leg die Hand auf das Rohr und zieh sie weiter. Oder tippe dorthin, wo sie hin soll.",
+  "@handgriff_leitung_hilfe": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_leitung_auftrag": "Such mit der Hand den Weg. Sehen kannst du ihn nicht.",
+  "@handgriff_leitung_auftrag": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_leitung_abdruck": "Ein Abdruck aus Ruß. Hier hat sich schon jemand festgehalten.",
+  "@handgriff_leitung_abdruck": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_leitung_falsch": "Hier geht es nicht weiter.",
+  "@handgriff_leitung_falsch": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_leitung_heiss": "Viel zu heiß! Deine Hand ist schon wieder am Abzweig, bevor du es merkst.",
+  "@handgriff_leitung_heiss": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_leitung_da": "Pling. Deine Hand liegt auf einem Rad aus Eisen.",
+  "@handgriff_leitung_da": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_leitung_tipp": "Hier entlang. Bis zur nächsten Biegung.",
+  "@handgriff_leitung_tipp": {
+    "description": "Handgriff Leitung (im Nebel am warmen Rohr entlang)"
+  },
+  "handgriff_faehrte_lager": "Kakaolager",
+  "@handgriff_faehrte_lager": {
+    "description": "Tür an einem Fabrikhof, kurzes Schild"
+  },
+  "handgriff_faehrte_probier": "Probiersaal",
+  "@handgriff_faehrte_probier": {
+    "description": "Tür an einem Fabrikhof, kurzes Schild"
+  },
+  "handgriff_faehrte_fabriktor": "Fabriktor",
+  "@handgriff_faehrte_fabriktor": {
+    "description": "Tür an einem Fabrikhof, kurzes Schild"
+  },
+  "handgriff_faehrte_pfoertner": "Pförtnerhaus",
+  "@handgriff_faehrte_pfoertner": {
+    "description": "Tür an einem Fabrikhof, kurzes Schild"
+  },
+  "handgriff_faehrte_kontor": "Kontor",
+  "@handgriff_faehrte_kontor": {
+    "description": "Tür an einem Fabrikhof, kurzes Schild"
+  },
+  "handgriff_faehrte_salon": "Salon",
+  "@handgriff_faehrte_salon": {
+    "description": "Tür an einem Fabrikhof, kurzes Schild"
+  },
+  "handgriff_faehrte_muster": "Musterzimmer",
+  "@handgriff_faehrte_muster": {
+    "description": "Tür an einem Fabrikhof, kurzes Schild"
+  },
+  "handgriff_faehrte_mal": "Malstube",
+  "@handgriff_faehrte_mal": {
+    "description": "Tür an einem Fabrikhof, kurzes Schild"
+  },
+  "handgriff_faehrte_huf": "Ein kleiner Huf, vorn in zwei Hälften geteilt.",
+  "@handgriff_faehrte_huf": {
+    "description": "Blick durch die Lupe auf einen Abdruck"
+  },
+  "handgriff_faehrte_filz": "Eine weiche Sohle ohne Absatz.",
+  "@handgriff_faehrte_filz": {
+    "description": "Blick durch die Lupe auf einen Abdruck"
+  },
   "treff_marke": "Gleich geht es los",
   "treff_gleich": "{name} schlägt das hier gleich auf. {text}",
   "@treff_gleich": {"placeholders": {"name": {"type": "String"}, "text": {"type": "String"}}},

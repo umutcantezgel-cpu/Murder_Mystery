@@ -78,11 +78,13 @@ class _GeschichteSeiteState extends State<GeschichteSeite> {
             );
           }
           final g = alles.g;
-          final weiter = g.naechstes(meta);
+          final dran = g.naechstes(meta);
           // Aufgeschlagen: die eigene Wahl, sonst der Teil mit dem nächsten Kapitel, sonst der letzte offene.
           final teil = g.teile.where((t) => t.id == _teil).firstOrNull ??
-              g.teile.where((t) => t.kapitel.any((k) => k.id == weiter?.id)).firstOrNull ??
+              g.teile.where((t) => t.kapitel.any((k) => k.id == dran?.id)).firstOrNull ??
               g.teile.lastWhere((t) => g.teilOffen(meta, t), orElse: () => g.teile.first);
+          // Was für sich steht, geht bei sich weiter.
+          final weiter = teil.frei ? teil.naechstes(meta) ?? dran : dran;
           final sicht = _Sicht(alles: alles, meta: meta, teil: teil, weiter: weiter, onWahl: (t) => setState(() => _teil = t.id));
           return AkteThema(
             akte: teil.akte ?? '',
@@ -107,12 +109,17 @@ class _Sicht {
   final MetaStore meta;
   final GeschichteTeil teil;
 
-  /// Das nächste ungelöste Kapitel der ganzen Geschichte.
+  /// Das nächste ungelöste Kapitel der ganzen Geschichte, in einem freien Teil dessen eigenes.
   final GeschichteKapitel? weiter;
   final ValueChanged<GeschichteTeil> onWahl;
 
   Geschichte get g => alles.g;
-  int get fertig => g.kapitel.where((k) => meta.ermittlungFertig(k.id) != null).length;
+
+  /// Was die Marke über dem Titel zählt: die Reihe der großen Geschichte, in einem freien Teil nur dessen Kapitel.
+  List<GeschichteTeil> get reihe => teil.frei ? [teil] : g.reihe;
+  int get fertig => reihe.fold(0, (n, t) => n + t.geschafft(meta));
+  int get zahl => reihe.fold(0, (n, t) => n + t.kapitel.length);
+  bool get gespielt => g.kapitel.any((k) => meta.ermittlungFertig(k.id) != null);
 }
 
 Widget _zurueck(BuildContext context) =>
@@ -285,7 +292,7 @@ class _Handzettel extends StatelessWidget {
                 _Weiter(s, breit: true),
                 const SizedBox(height: MMass.s12),
                 MKnopf(text: l.gemeinsam_titel, art: MKnopfArt.zweit, breit: true, icon: Icons.group_outlined, onPressed: () => context.go(Routes.gemeinsam)),
-                if (s.fertig > 0) ...[const SizedBox(height: MMass.s12), const _Faecher()],
+                if (s.gespielt) ...[const SizedBox(height: MMass.s12), const _Faecher()],
               ]),
             ),
             const SizedBox(height: MMass.s24),
@@ -315,11 +322,11 @@ class _Titelblock extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('${s.g.titel}  ·  ${l.geschichte_fortschritt(s.fertig, s.g.kapitel.length)}', style: MPapierSchrift.marke.copyWith(color: f.akzentHell)),
+        Text('${t.frei ? t.datum : s.g.titel}  ·  ${l.geschichte_fortschritt(s.fertig, s.zahl)}', style: MPapierSchrift.marke.copyWith(color: f.akzentHell)),
         SizedBox(height: groesse * 0.1),
         MAktentitel(akte: t.akte ?? '', titel: t.titel, groesse: groesse),
         SizedBox(height: groesse * 0.08),
-        Text('${t.datum}. ${t.untertitel}.', style: MPapierSchrift.leise.copyWith(fontSize: text ? 19 : 16, color: f.papier)),
+        Text(t.frei ? '${t.untertitel}.' : '${t.datum}. ${t.untertitel}.', style: MPapierSchrift.leise.copyWith(fontSize: text ? 19 : 16, color: f.papier)),
         if (text) ...[
           const SizedBox(height: MMass.s12),
           ConstrainedBox(constraints: const BoxConstraints(maxWidth: 580), child: Text(t.text, style: MPapierSchrift.erzaehler.copyWith(fontSize: 22))),
@@ -341,7 +348,8 @@ class _Weiter extends StatelessWidget {
     final k = s.weiter;
     if (k == null) return const SizedBox.shrink();
     final l = L.of(context);
-    final neu = s.meta.ermittlungFertig(s.g.kapitel.first.id) == null && s.meta.ermittlungsStand(k.id) == null;
+    final anfang = s.teil.frei ? s.teil.kapitel.first : s.g.kapitel.first;
+    final neu = s.meta.ermittlungFertig(anfang.id) == null && s.meta.ermittlungsStand(k.id) == null;
     return Column(
       crossAxisAlignment: breit ? CrossAxisAlignment.stretch : CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -354,7 +362,7 @@ class _Weiter extends StatelessWidget {
   }
 }
 
-/// Alle zehn Teile nebeneinander an einem roten Faden. Was noch nicht dran war, ist eine leere
+/// Alle Teile nebeneinander an einem roten Faden; was für sich steht, hängt nicht daran. Was noch nicht dran war, ist eine leere
 /// Karte, was gerade läuft, ein halber Schattenriss.
 class _Teilreihe extends StatefulWidget {
   const _Teilreihe(this.s, {required this.breite, required this.rand});
@@ -402,7 +410,7 @@ class _TeilreiheState extends State<_Teilreihe> {
   @override
   Widget build(BuildContext context) {
     final teile = widget.s.g.teile;
-    final gespannt = teile.lastIndexWhere((t) => widget.s.g.teilOffen(widget.s.meta, t));
+    final gespannt = teile.lastIndexWhere((t) => !t.frei && widget.s.g.teilOffen(widget.s.meta, t));
     final breite = widget.breite;
     final reihe = 2 * widget.rand + teile.length * breite + (teile.length - 1) * _luecke;
     return LayoutBuilder(

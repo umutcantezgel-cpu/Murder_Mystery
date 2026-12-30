@@ -236,13 +236,84 @@ abstract final class Diktatmaler {
   static const _stein = Color(0xFF6B645C);
 
   /// Das Gewölbe am Morgen danach, der Tisch, und darunter das Blatt.
-  static void raum(Canvas c, Diktatplan p, String kopf) {
-    final s = Stift(c, 511), z = MaterialZufall(512), b = p.buehne, alles = Offset.zero & p.g;
-    maleHolz(s, Path()..addRect(alles), const Color(0xFF3B2A20), h: 0);
+  static void raum(Canvas c, Diktatplan p, String kopf, {String ort = ''}) {
+    final s = Stift(c, 511), b = p.buehne;
+    maleHolz(s, Path()..addRect(Offset.zero & p.g), const Color(0xFF3B2A20), h: 0);
     c
       ..save()
-      ..clipRect(b)
-      ..drawRect(b, Paint()..shader = ui.Gradient.linear(b.topLeft, b.bottomRight, const [Color(0xFF3A3531), Color(0xFF57504A)]));
+      ..clipRect(b);
+    ort == 'pforte' ? _pforte(c, s, p) : _gewoelbe(c, s, p);
+    c.restore();
+
+    // Das Blatt, so groß wie ein Fensterflügel.
+    final r = p.blatt;
+    s.papier(eckPfad(r.center, r.width, r.height, 0.4), const Color(0xFFF6F0DF), h: 1);
+    final t = TextPainter(text: TextSpan(text: kopf, style: TextStyle(fontFamily: MSchriftFamilie.papierMaschine, fontSize: math.min(2.7, p.kopf * 0.56), color: const Color(0xFF4A453E))), textDirection: TextDirection.ltr)..layout();
+    t
+      ..paint(c, Offset(r.left + 2.2, r.top + p.kopf * 0.56 - t.height / 2))
+      ..dispose();
+    s.strich(Offset(r.left + 2, r.top + p.kopf), Offset(r.right - 2, r.top + p.kopf), const Color(0x774A453E), 0.18);
+  }
+
+  /// Ein Pförtnerhaus im Winter: grüne Täfelung, Schlüsselbrett, ein Fenster mit Schnee, ein Kurbeltelefon an der Wand.
+  static void _pforte(Canvas c, Stift s, Diktatplan p) {
+    final b = p.buehne, k = p.breite / 30, sockel = b.bottom - p.breite * 0.5;
+    c.drawRect(b, Paint()..shader = ui.Gradient.linear(b.topLeft, b.bottomRight, const [Color(0xFF7D7A66), Color(0xFF9A9479)]));
+    for (var x = b.left - 1; x < b.right; x += 5.4 * k) {
+      s.koerper(Path()..addRect(Rect.fromLTRB(x + 0.1, sockel, x + 5.4 * k - 0.1, b.bottom)), const Color(0xFF4C5F53), h: 0.2, tief: 0.3);
+    }
+    s.koerper(Path()..addRect(Rect.fromLTRB(b.left - 1, sockel - 1.1 * k, b.right + 1, sockel + 0.3 * k)), const Color(0xFF3D4E45), h: 0.5);
+    // Rechts das Fenster. Draußen ist es Winter, und auf dem Sims liegt Schnee.
+    final f = Offset(b.right - b.width * 0.15, b.top + b.height * 0.47), fb = p.breite * 0.34, fh = p.breite * 0.5;
+    final scheibe = Rect.fromCenter(center: f, width: fb, height: fh);
+    s.koerper(Path()..addRect(scheibe.inflate(1.3 * k)), const Color(0xFFD8D0BC), h: 0.6);
+    c
+      ..drawRect(scheibe, Paint()..shader = ui.Gradient.linear(scheibe.topCenter, scheibe.bottomCenter, const [Color(0xFF8FA6BC), Color(0xFFE6EBEE)]))
+      ..save()
+      ..clipRect(scheibe);
+    final z = MaterialZufall(513), flocke = Paint()..color = const Color(0xCCFFFFFF);
+    for (var i = 0; i < 26; i++) {
+      c.drawCircle(Offset(z.zwischen(scheibe.left, scheibe.right), z.zwischen(scheibe.top, scheibe.bottom)), z.zwischen(0.12, 0.34) * k, flocke);
+    }
+    c
+      ..drawPath(ovalPfad(Offset(f.dx - 2 * k, scheibe.bottom + 0.4 * k), fb * 1.1, 4.4 * k), Paint()..color = const Color(0xFFF4F7F8))
+      ..drawPath(ovalPfad(Offset(f.dx + 4 * k, scheibe.bottom + 0.6 * k), fb * 0.8, 3.2 * k), Paint()..color = const Color(0xFFFFFFFF))
+      ..restore();
+    s
+      ..strich(scheibe.topCenter, scheibe.bottomCenter, const Color(0xFFD8D0BC), 0.8 * k)
+      ..strich(scheibe.centerLeft, scheibe.centerRight, const Color(0xFFD8D0BC), 0.8 * k)
+      ..koerper(Path()..addRect(Rect.fromCenter(center: scheibe.bottomCenter + Offset(0, 1.7 * k), width: fb + 5 * k, height: 1.3 * k)), const Color(0xFFD8D0BC), h: 0.6)
+      ..hauch(f, fh * 1.4, const Color(0x44DCE8F2));
+    // Links das Telefon mit der Kurbel und darüber das Schlüsselbrett. Ein Haken ist leer.
+    final t = Offset(b.left + b.width * 0.14, sockel - 5.4 * k);
+    s
+      ..koerper(Path()..addRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: t, width: 6 * k, height: 9 * k), Radius.circular(0.6 * k))), const Color(0xFF6E4426), h: 0.6)
+      ..koerper(kreisPfad(t + Offset(-1.3 * k, -3 * k), 1.1 * k), messing, h: 0.2)
+      ..koerper(kreisPfad(t + Offset(1.3 * k, -3 * k), 1.1 * k), messing, h: 0.2)
+      ..koerper(vieleck([t + Offset(-0.7 * k, -0.4 * k), t + Offset(0.7 * k, -0.4 * k), t + Offset(1.3 * k, 1.6 * k), t + Offset(-1.3 * k, 1.6 * k)]), const Color(0xFF23201E), h: 0.5)
+      ..koerper(ovalPfad(t + Offset(0, 1.6 * k), 2.8 * k, 1.2 * k), const Color(0xFF34302D), h: 0.3)
+      ..strich(t + Offset(3 * k, 0), t + Offset(4.4 * k, 0), const Color(0xFF9A8A5C), 0.5 * k)
+      ..strich(t + Offset(4.4 * k, 0), t + Offset(4.4 * k, 2 * k), const Color(0xFF9A8A5C), 0.5 * k)
+      ..koerper(kreisPfad(t + Offset(4.4 * k, 2.2 * k), 0.6 * k), const Color(0xFF23201E), h: 0.2)
+      ..strich(t + Offset(-3 * k, -1.4 * k), t + Offset(-4 * k, -1.4 * k), const Color(0xFF9A8A5C), 0.4 * k)
+      ..koerper(Path()..addRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: t + Offset(-4.2 * k, 0.8 * k), width: 1.2 * k, height: 4.6 * k), Radius.circular(0.6 * k))), const Color(0xFF23201E), h: 0.4);
+    final brett = t + Offset(1 * k, -8.6 * k);
+    s.koerper(Path()..addRect(Rect.fromCenter(center: brett, width: 11 * k, height: 1.6 * k)), const Color(0xFF7A5637), h: 0.4);
+    for (var i = 0; i < 5; i++) {
+      final o = brett + Offset((i - 2) * 2 * k, 0.2 * k);
+      s.koerper(kreisPfad(o, 0.25 * k), messing, h: 0.1);
+      if (i == 3) continue;
+      s
+        ..linie(kreisPfad(o + Offset(0, 0.9 * k), 0.6 * k), const Color(0xFFB9B2A2), 0.25 * k)
+        ..strich(o + Offset(0, 1.5 * k), o + Offset(0, 3.2 * k), const Color(0xFFB9B2A2), 0.3 * k)
+        ..strich(o + Offset(0, 3 * k), o + Offset(0.7 * k, 3 * k), const Color(0xFFB9B2A2), 0.35 * k);
+    }
+    c.drawRect(b, Paint()..shader = ui.Gradient.radial(f, b.width, const [Color(0x00000000), Color(0x66101410)]));
+  }
+
+  static void _gewoelbe(Canvas c, Stift s, Diktatplan p) {
+    final z = MaterialZufall(512), b = p.buehne;
+    c.drawRect(b, Paint()..shader = ui.Gradient.linear(b.topLeft, b.bottomRight, const [Color(0xFF3A3531), Color(0xFF57504A)]));
     // Quader, keiner wie der andere.
     final h = p.breite * 0.13;
     for (var y = b.top - 1, r = 0; y < b.bottom; y += h, r++) {
@@ -271,18 +342,7 @@ abstract final class Diktatmaler {
       final o = da((i + 0.5) / 6), g = p.breite * 0.036;
       s.koerper(vieleck([o + Offset(-g, 0), o + Offset(g, 0.1), o + Offset(0, g * 2.3)]), const [Color(0xFFC9973A), Color(0xFF5C7F8C), Color(0xFF7D8F55), Color(0xFFB5653F)][i % 4], h: 0.2);
     }
-    c
-      ..drawRect(b, Paint()..shader = ui.Gradient.radial(f, b.width, const [Color(0x00000000), Color(0x77140E0A)]))
-      ..restore();
-
-    // Das Blatt, so groß wie ein Fensterflügel.
-    final r = p.blatt;
-    s.papier(eckPfad(r.center, r.width, r.height, 0.4), const Color(0xFFF6F0DF), h: 1);
-    final t = TextPainter(text: TextSpan(text: kopf, style: TextStyle(fontFamily: MSchriftFamilie.papierMaschine, fontSize: math.min(2.7, p.kopf * 0.56), color: const Color(0xFF4A453E))), textDirection: TextDirection.ltr)..layout();
-    t
-      ..paint(c, Offset(r.left + 2.2, r.top + p.kopf * 0.56 - t.height / 2))
-      ..dispose();
-    s.strich(Offset(r.left + 2, r.top + p.kopf), Offset(r.right - 2, r.top + p.kopf), const Color(0x774A453E), 0.18);
+    c.drawRect(b, Paint()..shader = ui.Gradient.radial(f, b.width, const [Color(0x00000000), Color(0x77140E0A)]));
   }
 
   /// Was vor ihm auf dem Tisch steht. Seine Mütze liegt daneben.
