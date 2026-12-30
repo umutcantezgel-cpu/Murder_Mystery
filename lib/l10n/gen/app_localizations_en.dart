@@ -23070,6 +23070,12 @@ class LEn extends L {
       'Who is still standing there empty-handed?';
 
   @override
+  String get handgriff_verteilen_bleibt => 'One’s left over. Turn it round.';
+
+  @override
+  String get handgriff_verteilen_rest => 'There’s nothing on the back.';
+
+  @override
   String get handgriff_verteilen_hat => 'Those hands are already full.';
 
   @override
@@ -27208,6 +27214,75 @@ class LEn extends L {
 
   @override
   String get handgriff_fleckenprobe_gedrueckt => 'pressed on';
+
+  @override
+  String get handgriff_stricken_auftrag =>
+      'Knit the piece that goes with each hour.';
+
+  @override
+  String get handgriff_stricken_anfang =>
+      'Hold a ball of wool and the needles start clicking. Close to the needles it’s loose, further away it’s tight.';
+
+  @override
+  String get handgriff_stricken_los =>
+      'Let go for a moment and a stitch drops. Let go for good and the piece is finished.';
+
+  @override
+  String get handgriff_stricken_faellt => 'Whoops. A stitch has dropped.';
+
+  @override
+  String get handgriff_stricken_anders =>
+      'There’s a piece like that in the scarf. But that was another hour.';
+
+  @override
+  String get handgriff_stricken_farbe =>
+      'Knitted exactly like that. It’s just the wrong wool.';
+
+  @override
+  String get handgriff_stricken_wellig =>
+      'Now loose, now tight. Keep your hand very still.';
+
+  @override
+  String get handgriff_stricken_kurz =>
+      'Too short, you can’t tell anything from that yet. Hold on for longer.';
+
+  @override
+  String get handgriff_stricken_nichts =>
+      'A lovely piece. There just isn’t one like it in the scarf.';
+
+  @override
+  String get handgriff_stricken_tipp =>
+      'This is the piece you want. One more tip and you’ll see how it’s knitted.';
+
+  @override
+  String get handgriff_doppelsinn_auftrag =>
+      'Find a line for each message that only one of them will understand.';
+
+  @override
+  String get handgriff_doppelsinn_anfang =>
+      'The yellow note says what has to get across. Drag a line to the microphone.';
+
+  @override
+  String get handgriff_doppelsinn_gut =>
+      'One of them understands. The other just smiles.';
+
+  @override
+  String get handgriff_doppelsinn_klar => 'Much too plain. Now they both know.';
+
+  @override
+  String get handgriff_doppelsinn_wirr =>
+      'Nobody understands that. Not even you.';
+
+  @override
+  String get handgriff_doppelsinn_anders =>
+      'Nicely put. But something else gets across.';
+
+  @override
+  String get handgriff_doppelsinn_ganz => 'And this is the whole thing:';
+
+  @override
+  String get handgriff_doppelsinn_tipp =>
+      'The slip that is glowing. Read it with two heads.';
 
   @override
   String get handgriff_regiebuch_auftrag =>

@@ -1095,6 +1095,28 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `stricken`: ein Schal als Tagebuch
+
+Links liegt ein Schal, unten die ältesten Maschen, oben an der Nadel die letzten. Rechts liegen Karten mit Stunden, die oberste ist dran (antippen legt sie unter den Stapel). Zu jeder Stunde strickt man das Stück nach, das dabei entstanden sein muss. Hält man ein Knäuel fest, klappern die Nadeln von selbst. Die Hand führt den Faden: nah an den Nadeln wird es locker, weit weg fest. Kurz loslassen und wieder zugreifen lässt eine Masche fallen, ganz loslassen beendet das Stück. Dann fliegt es an seinen Platz im Schal oder wird aufgeribbelt. Ein Stück im Schal nennt beim Antippen, wie es aussieht.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `garne` | `id`, `farbe` (sechs Ziffern), je eins ein Knäuel |
+| `stuecke` | zwei bis sechs, das älteste zuerst: `garn`, `art`, `stunde` (steht auf der Karte), `name` (wie es aussieht), `danach` (was man dann sieht) |
+| `art` | `locker`, `fest` (ab zwei Reihen), `gefallen` (eine Masche verloren), `gleich` (elf Reihen ohne Wackeln), `halb` (nicht einmal eine Reihe, nur ganz am Ende) |
+
+## `doppelsinn`: Alle hören es, nur einer versteht es
+
+Zwei Leute hören dieselbe Durchsage. Auf dem gelben Zettel steht, was beim ersten ankommen soll, ohne dass der zweite es merkt. Unten (quer daneben) liegen Zettel mit Sätzen. Einen davon zieht man ans Mikrofon oder tippt ihn an. Dann heben beide den Kopf, und über jedem geht eine Gedankenblase auf: Man sieht, woran er dabei denkt. Ein Satz, der die Sache verrät, lässt den zweiten mitschreiben. Bei einem sinnlosen denken beide an dasselbe Falsche.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `freund`, `fremd` | wer verstehen soll und wer nicht (Personen des Kapitels), sonst `freund_aussehen`, `fremd_aussehen`; dazu `…_name` und `…_ort`: `boot`, `amt`, `kammer`, `stube` |
+| `botschaften` | `id`, `text`, in der Reihenfolge, in der sie drankommen |
+| `saetze` | höchstens neun: `text`, `folge` (was dabei herauskommt), `freund`, `fremd` (woran die beiden denken: ein Fundstück oder `flut`, `boot`, `rueckwaerts`, `herz`, `sechs`, `wolke`), `fuer` (die Botschaft) oder `art`: `klar` (verrät alles), `wirr` (versteht niemand) |
+| `stimme` | wer die Sätze spricht |
+| `anfang` | was zuerst dasteht |
+
 ## `zuzweit`: Lauter Leute, die sich nicht trauen
 
 Ein Fest mit vier bis zwölf Gästen. Wen man antippt, von dem erfährt man etwas, und danach macht er seine Marotte immer wieder vor. Zieht man jemanden zu jemand anderem, stehen die beiden erst verlegen da. Gehören sie zusammen, lachen sie, bleiben im warmen Licht beieinander, und an der Lichterkette gehen Birnen an. Sonst sehen sie aneinander vorbei, und jeder geht zurück an seinen Platz.
@@ -1364,7 +1386,7 @@ ihn zeigen. Regeln: `verteilen_spiel.dart`, Bild: `bild/verteilen.dart`.
 | `anfang`, `falsch` | was zuerst dasteht, und was bei der falschen Person dasteht, wenn sie selbst nichts sagt |
 | `frage` | wenn alles verteilt ist und jemand leer ausgeht. Was diese Person dann sagt, steht in ihrem `dank` |
 
-Höchstens eine Person darf leer ausgehen. Eine kann auch mehrere Dinge bekommen.
+Höchstens eine Person darf leer ausgehen. Eine kann auch mehrere Dinge bekommen. Ein Ding ohne `wem` gehört niemandem: Es bleibt bis zuletzt liegen, dann dreht man es um, und es steht da, was in `rest` steht. Beides zugleich geht nicht.
 
 ## `mitschrift`: was ist da drüben los?
 
