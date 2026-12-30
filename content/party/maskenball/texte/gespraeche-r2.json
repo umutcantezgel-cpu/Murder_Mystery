@@ -1,0 +1,293 @@
+{
+  "settingId": "maskenball",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 2, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_ginevra_2_1",
+      "rolle": "ginevra",
+      "runde": 2,
+      "nr": 1,
+      "partner": "oreste",
+      "thema": "Sehr lange Briefe",
+      "ziel": "Ich will wissen, ob jemand in meine Mappe geschaut hat.",
+      "preisgabe": [
+        "luege:luege_ginevra_mappe"
+      ],
+      "text": "In der Mappe sind Briefe an meine Tante. Sie ist sehr alt und freut sich über jede Kleinigkeit, darum werden es immer vierzig Seiten. Hat jemand danach gefragt?"
+    },
+    {
+      "id": "g_ginevra_2_2",
+      "rolle": "ginevra",
+      "runde": 2,
+      "nr": 2,
+      "partner": "eusebio",
+      "thema": "Schritte in der Nacht",
+      "ziel": "Ich will wissen, wer nachts durch das Haus geht.",
+      "preisgabe": [],
+      "text": "Du hörst doch jeden, der hier nachts herumläuft. Ich meine nicht mich, ich hole nur Tinte. War in den letzten Nächten noch jemand unterwegs?"
+    },
+    {
+      "id": "g_ginevra_2_3",
+      "rolle": "ginevra",
+      "runde": 2,
+      "nr": 3,
+      "partner": "tazio",
+      "thema": "Eins, zwei, Onkel",
+      "ziel": "Ich will wissen, ob die andere Person Streit mit meinem Onkel hatte.",
+      "preisgabe": [],
+      "text": "Zwölf Jahre lang hat er denselben Schritt falsch gemacht. Du hast jedes Mal gelächelt, und einmal habe ich dich danach im Schrank schreien gehört. Hat er dir je etwas Böses gesagt?"
+    },
+    {
+      "id": "g_nico_2_1",
+      "rolle": "nico",
+      "runde": 2,
+      "nr": 1,
+      "partner": "aurora",
+      "thema": "Fisch unter Fischen",
+      "ziel": "Ich will prüfen, ob jemand an meiner Seekiste war.",
+      "preisgabe": [
+        "luege:luege_nico_wasser"
+      ],
+      "text": "Ich bin praktisch im Wasser geboren. Schwimmen konnte ich vor dem Laufen, das sagen alle. Also, ich sage es. Warum fragst du?"
+    },
+    {
+      "id": "g_nico_2_2",
+      "rolle": "nico",
+      "runde": 2,
+      "nr": 2,
+      "partner": "ginevra",
+      "thema": "Was wird aus den Booten",
+      "ziel": "Ich will wissen, ob die andere Person vom Zettel weiß.",
+      "preisgabe": [],
+      "text": "Wenn hier etwas verkauft werden soll, dann hörst du es doch zuerst. Zum Beispiel ein Boot. Hat dein Onkel etwas gesagt?"
+    },
+    {
+      "id": "g_nico_2_3",
+      "rolle": "nico",
+      "runde": 2,
+      "nr": 3,
+      "partner": "fiammetta",
+      "thema": "Ein ehrliches Gesicht",
+      "ziel": "Ich will wissen, was die andere Person mir ansieht.",
+      "preisgabe": [],
+      "text": "Du siehst einen Menschen einmal an und weißt Bescheid. Das finde ich ein bisschen unheimlich. Was steht heute in meinem Gesicht?"
+    },
+    {
+      "id": "g_tazio_2_1",
+      "rolle": "tazio",
+      "runde": 2,
+      "nr": 1,
+      "partner": "nico",
+      "thema": "Ein Hut für Sonntag",
+      "ziel": "Ich will wissen, ob jemand an meiner Schachtel war.",
+      "preisgabe": [
+        "luege:luege_tazio_schachtel"
+      ],
+      "text": "In der Hutschachtel ist ein Hut. Ein sehr empfindlicher, der verträgt kein Licht und keine Fragen. Hat jemand danach gefragt?"
+    },
+    {
+      "id": "g_tazio_2_2",
+      "rolle": "tazio",
+      "runde": 2,
+      "nr": 2,
+      "partner": "fiammetta",
+      "thema": "Kunst auf Rechnung",
+      "ziel": "Ich will wissen, ob die andere Person auch Ärger mit dem Grafen hatte.",
+      "preisgabe": [],
+      "text": "Mir hat er immer Danke gesagt, und dir hat er immer „morgen“ gesagt. Davon kann man keine Miete bezahlen, von beidem nicht. Hat dich das gewurmt?"
+    },
+    {
+      "id": "g_tazio_2_3",
+      "rolle": "tazio",
+      "runde": 2,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Nicht auf die Füße schauen",
+      "ziel": "Ich will wissen, wie weit der Kommissar ist.",
+      "preisgabe": [],
+      "text": "Anfänger schauen immer nach unten, und dann stolpern sie erst recht. Schauen Sie lieber den Leuten ins Gesicht. Haben Sie schon einen Takt gefunden?"
+    },
+    {
+      "id": "g_fiammetta_2_1",
+      "rolle": "fiammetta",
+      "runde": 2,
+      "nr": 1,
+      "partner": "eusebio",
+      "thema": "Lappen und Schleifen",
+      "ziel": "Ich will wissen, ob jemand an meiner Truhe war.",
+      "preisgabe": [
+        "luege:luege_fiammetta_truhe"
+      ],
+      "text": "In der Truhe liegen alte Lappen. Sehr alte, die brauchen Ruhe, darum die zwölf Schleifen. Hat sich jemand dafür interessiert?"
+    },
+    {
+      "id": "g_fiammetta_2_2",
+      "rolle": "fiammetta",
+      "runde": 2,
+      "nr": 2,
+      "partner": "nico",
+      "thema": "Wie schwer ist die Sonne",
+      "ziel": "Ich will wissen, wer in den Mantel passt.",
+      "preisgabe": [],
+      "text": "Der Goldmantel wiegt so viel wie ein nasser Hund. Den trägt nicht jeder zwanzig Minuten lang und tanzt noch dabei. Würdest du das schaffen?"
+    },
+    {
+      "id": "g_fiammetta_2_3",
+      "rolle": "fiammetta",
+      "runde": 2,
+      "nr": 3,
+      "partner": "bettina",
+      "thema": "Mehl im Gesicht",
+      "ziel": "Ich will wissen, ob die andere Person etwas bemerkt hat.",
+      "preisgabe": [],
+      "text": "Halt still, du hast da Mehl. Jetzt siehst du endlich aus wie du. Was hast du heute Abend gesehen, das nicht so aussah wie sonst?"
+    },
+    {
+      "id": "g_aurora_2_1",
+      "rolle": "aurora",
+      "runde": 2,
+      "nr": 1,
+      "partner": "nico",
+      "thema": "Die Tante",
+      "ziel": "Ich will wissen, ob die andere Person das auch seltsam findet.",
+      "preisgabe": [
+        "beobachtung:b_aurora_tante"
+      ],
+      "text": "Ginevra schreibt jeden Tag lange Briefe an ihre Tante. Ich kenne die Familie seit dreißig Jahren, und eine Tante war nie dabei. Hast du je einen von diesen Briefen befördert?"
+    },
+    {
+      "id": "g_aurora_2_2",
+      "rolle": "aurora",
+      "runde": 2,
+      "nr": 2,
+      "partner": "eusebio",
+      "thema": "Glasklar",
+      "ziel": "Ich will prüfen, ob jemand hinter dem Vorhang war.",
+      "preisgabe": [
+        "luege:luege_aurora_c"
+      ],
+      "text": "Mein hohes C ist besser denn je. Neulich ist davon eine Scheibe gesprungen, und ich stand gar nicht in der Nähe. Du hast doch so gute Ohren. Ist dir etwas aufgefallen?"
+    },
+    {
+      "id": "g_aurora_2_3",
+      "rolle": "aurora",
+      "runde": 2,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Bitte mit Gefühl",
+      "ziel": "Ich will wissen, ob der Kommissar mich verdächtigt.",
+      "preisgabe": [],
+      "text": "Fragen Sie mich ruhig, ob ich es war. Ich kann es Ihnen empört verneinen oder unter Tränen. Was wäre Ihnen lieber?"
+    },
+    {
+      "id": "g_bettina_2_1",
+      "rolle": "bettina",
+      "runde": 2,
+      "nr": 1,
+      "partner": "oreste",
+      "thema": "Wo ist der Hut",
+      "ziel": "Ich will wissen, ob die andere Person auch etwas bemerkt hat.",
+      "preisgabe": [
+        "beobachtung:b_bettina_schachtel"
+      ],
+      "text": "Tazio trägt seine Hutschachtel jeden Morgen selbst nach oben. Er lässt niemanden helfen. Einen Hut habe ich an ihm aber noch nie gesehen. Du etwa?"
+    },
+    {
+      "id": "g_bettina_2_2",
+      "rolle": "bettina",
+      "runde": 2,
+      "nr": 2,
+      "partner": "ginevra",
+      "thema": "Bitte nicht kosten",
+      "ziel": "Ich will wissen, ob jemand etwas gemerkt hat.",
+      "preisgabe": [
+        "luege:luege_bettina_puder"
+      ],
+      "text": "Die Perücken sind mit feinstem Reispuder gepudert. Wer sagt, es sei etwas anderes, der irrt sich. Warum leckst du dir die Lippen?"
+    },
+    {
+      "id": "g_bettina_2_3",
+      "rolle": "bettina",
+      "runde": 2,
+      "nr": 3,
+      "partner": "nico",
+      "thema": "Giovanni ist noch da",
+      "ziel": "Ich will die andere Person zum Lachen bringen.",
+      "preisgabe": [],
+      "text": "Der letzte Krapfen heißt bei mir immer Giovanni. Heute hat ihn niemand gegessen, er sitzt da ganz allein. Willst du ihm Gesellschaft leisten?"
+    },
+    {
+      "id": "g_oreste_2_1",
+      "rolle": "oreste",
+      "runde": 2,
+      "nr": 1,
+      "partner": "bettina",
+      "thema": "Zwölf Schleifen",
+      "ziel": "Ich will wissen, ob die andere Person das auch komisch findet.",
+      "preisgabe": [
+        "beobachtung:b_oreste_truhe"
+      ],
+      "text": "An Fiammettas Truhe sind zwölf Schleifen. Heute Nachmittag wollte ich eine aufziehen, da flüsterte sie: „Leise! Da schläft jemand.“ Hast du dort je ein Schnarchen gehört?"
+    },
+    {
+      "id": "g_oreste_2_2",
+      "rolle": "oreste",
+      "runde": 2,
+      "nr": 2,
+      "partner": "tazio",
+      "thema": "Bewegung hilft",
+      "ziel": "Ich will wissen, wie es dem Bein der anderen Person geht.",
+      "preisgabe": [],
+      "text": "Du humpelst ein klein wenig, links. Ich würde das Bein gern abtasten, das mache ich sehr sanft. Oder ist es dir unangenehm?"
+    },
+    {
+      "id": "g_oreste_2_3",
+      "rolle": "oreste",
+      "runde": 2,
+      "nr": 3,
+      "partner": "aurora",
+      "thema": "Heiße Milch mit Honig",
+      "ziel": "Ich will wissen, was die andere Person über den Grafen weiß.",
+      "preisgabe": [],
+      "text": "Für die Stimme empfehle ich warme Milch und einen Platz im Stroh. Im Bett, meine ich. Du kennst den Grafen am längsten. War er eigentlich je krank?"
+    },
+    {
+      "id": "g_eusebio_2_1",
+      "rolle": "eusebio",
+      "runde": 2,
+      "nr": 1,
+      "partner": "aurora",
+      "thema": "Er saß darauf",
+      "ziel": "Ich will wissen, ob die andere Person das auch bemerkt hat.",
+      "preisgabe": [
+        "beobachtung:b_eusebio_kiste"
+      ],
+      "text": "An Nicos Seekiste kommt niemand heran. Heute Nachmittag wollte ich sie nur verschieben. Da hat er sich daraufgesetzt und ist eine halbe Stunde sitzen geblieben. Was hat er wohl darin?"
+    },
+    {
+      "id": "g_eusebio_2_2",
+      "rolle": "eusebio",
+      "runde": 2,
+      "nr": 2,
+      "partner": "fiammetta",
+      "thema": "Scharf wie eh und je",
+      "ziel": "Ich will wissen, ob jemand über meine Augen redet.",
+      "preisgabe": [
+        "luege:luege_eusebio_augen"
+      ],
+      "text": "Ich sehe wie ein Falke. Dass ich vorhin den Schirmständer gesiezt habe, war reine Höflichkeit. Hat jemand etwas anderes gesagt?"
+    },
+    {
+      "id": "g_eusebio_2_3",
+      "rolle": "eusebio",
+      "runde": 2,
+      "nr": 3,
+      "partner": "tazio",
+      "thema": "Ein guter Herr",
+      "ziel": "Ich will wissen, was die andere Person vom Grafen hielt.",
+      "preisgabe": [],
+      "text": "Zu meinem Namenstag hat er jedes Jahr mich bedient. Er war sehr schlecht darin und sehr glücklich. Wie war er zu dir?"
+    }
+  ]
+}

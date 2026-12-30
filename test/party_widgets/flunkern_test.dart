@@ -86,7 +86,7 @@ void main() {
     ohne.dispose();
   });
 
-  for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter']) {
+  for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter', 'maskenball']) {
     test('$akte: genug zu durchschauen, und in jeder Akte steht dazu, was wirklich war', () {
       final s = _abend(akte);
       _durchspielen(s, _gelogen);

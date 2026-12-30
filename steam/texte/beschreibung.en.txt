@@ -17,7 +17,7 @@ Every case begins with your own arrival: ask the moor politely for your carriage
 [img]{STEAM_APP_IMAGE}/extras/fallwand.gif[/img]
 Everything you know hangs on your case wall. Connect two finds that belong together and something new comes out of it.
 
-[h2]Nine cases[/h2]
+[h2]Ten cases[/h2]
 [img]{STEAM_APP_IMAGE}/extras/akten.gif[/img]
 [list]
 [*][b]Spooks in the Castle Cellar[/b]: a party behind thick castle walls, a bang, then darkness
@@ -29,6 +29,7 @@ Everything you know hangs on your case wall. Connect two finds that belong toget
 [*][b]Murder at Evenrest Gardens[/b]: ten minutes of perfect silence on the allotments, and the chairman never rings the bell again
 [*][b]The Red Seal[/b]: a tomb nobody has opened, and the professor is sitting in it
 [*][b]Bittersweet 1908[/b]: a dead man in the middle of a chocolate floor, and not one footprint
+[*][b]Last Dance 1764[/b]: upstairs the host sits dead, downstairs in the ballroom he is still dancing
 [/list]
 
 [h2]A murder mystery night for 1 to 20 people[/h2]
@@ -51,7 +52,7 @@ The Regulars meet in the back room. Say once who is here, and every game enters 
 [*][b]The False Alibi:[/b] Everyone was at the same place, and only one of you does not know which. Ask questions, draw a picture together and vote on who is bluffing. For three to eight people.
 [*][b]The Rumour:[/b] pass it on, with crayons, for two to eight people. You draw a sentence, the next person guesses it. What is left ends up in the paper.
 [*][b]The House of Unruh:[/b] You stand before a locked cabinet, and the others hold the handbook. The clock is running. For two to eight people.
-[*][b]Hotel Peculiar:[/b] At three in the morning the night porter has time for stories. He answers with nothing but yes or no, until you know what went on in that room. 49 rooms, alone or with friends.
+[*][b]Hotel Peculiar:[/b] At three in the morning the night porter has time for stories. He answers with nothing but yes or no. 49 rooms, alone or with friends.
 [*][b]Variety Night:[/b] every party game in one show, for two to eight people on their own phones, or passing one device around.
 [/list]
 
@@ -60,13 +61,13 @@ The Regulars meet in the back room. Say once who is here, and every game enters 
 [*][b]The Dollhouse:[/b] something has gone missing, and every doll tells you about its evening. Only one of them is lying. 96 nights, or plan a theft of your own.
 [*][b]The Lantern:[/b] a new newspaper every day, with a crossword and a picture puzzle, a weekly whodunit that adds a clue each day, and a serial novel in which you help decide what happens next.
 [*][b]The Eyewitness:[/b] A train goes by, and someone is sitting behind a lit window. Rebuild the face from memory. As a group, one person describes it and the others build.
-[*][b]Crank and Keys:[/b] Vienna, 1928. The film is silent, and you sit at the piano beneath it. Everything on the screen moves exactly as fast as you play, and if you stop, the film burns. Twelve evenings, alone or as a pair.
+[*][b]Crank and Keys:[/b] Vienna, 1928. The film is silent, and you sit at the piano beneath it. Everything on the screen moves exactly as fast as you play. Twelve evenings, alone or as a pair.
 [*][b]The Magpies:[/b] A very polite gang steals the oddest things all over Europe and takes the next train. Ask your way through 42 cities and knock at the right compartment. Thirty hunts, plus a new one every day.
 [*][b]Stowaways:[/b] There are people without a ticket at the captain’s table, and anyone without a ticket lies. Every table is drawn afresh and can always be solved without guessing. Four crossings.
 [*][b]On the Air:[/b] Vienna in the late fifties, twenty radio plays performed live. You make the sounds: coconuts turn into horses, dried peas into rain. Alone or with up to four.
 [*][b]The Detector Van:[/b] Vienna, 1959. Somewhere in the city, someone is broadcasting without a licence. You turn the aerial until it goes quiet and draw a line on the map, for sixteen nights.
 [*][b]Earwitness:[/b] a tape, a dark room, and nothing but footsteps. Recognise people by the way they walk and work out what happened. 48 tapes.
-[*][b]The Puzzle Cabinet:[/b] an old cupboard with a drawer for every kind of puzzle, from safes to secret writing. A new round every day, plus a tournament for two to six people on one device.
+[*][b]The Puzzle Cabinet:[/b] an old cupboard with a drawer for every kind of puzzle, from safes to secret writing. A new round every day, plus a tournament for two to six people.
 [*][b]Night missions:[/b] quietly through dark houses, past torches and over creaking floorboards.
 [*][b]Tailing jobs:[/b] ten assignments in broad daylight. Follow, stay unnoticed and press the shutter at the right moment.
 [*][b]Your office:[/b] solved cases earn stars. Use them to furnish the agency the way you like it, and people from your cases drop by.

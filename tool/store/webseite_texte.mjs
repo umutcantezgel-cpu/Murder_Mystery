@@ -11,12 +11,13 @@ export const akten = [
   { id: 'abendfrieden', titel: { de: 'Mord im|Abend-|frieden', en: 'Murder at|Evenrest|Gardens' }, de: 'Ein Sommerfest, zehn Minuten Stille, und einer bleibt für immer still.', en: 'A summer party, ten minutes of silence, and one man who never speaks again.' },
   { id: 'siegel', titel: { de: 'Das rote|Siegel', en: 'The Red|Seal' }, de: 'Ägypten 1927. Ein Toter in einer Kammer, die seit dreitausend Jahren versiegelt ist.', en: 'Egypt 1927. A dead man in a chamber that has been sealed for three thousand years.' },
   { id: 'zartbitter', titel: { de: 'Zartbitter|1908', en: 'Bittersweet|1908' }, de: 'Ein Toter mitten im frischen Schokoladenboden. Und nirgends eine Fußspur.', en: 'A dead man in the middle of a fresh chocolate floor. And not a single footprint.' },
+  { id: 'maskenball', titel: { de: 'Letzter|Tanz|1764', en: 'Last|Dance|1764' }, de: 'Oben in der Bibliothek sitzt der Gastgeber und ist tot. Unten im Ballsaal tanzt er noch.', en: 'Upstairs in the library sits the host, and he is dead. Downstairs in the ballroom he is still dancing.' },
 ];
 
 export const texte = {
   de: {
     titel: 'Mordakte: Einer von euch war es',
-    beschreibung: 'Mordakte macht aus eurem Abend einen Krimi. Neun lösbare Akten für 4 bis 20 Personen, allein mit Bots, mit einem Handy für alle oder jeder am eigenen Gerät.',
+    beschreibung: 'Mordakte macht aus eurem Abend einen Krimi. Zehn lösbare Akten für 4 bis 20 Personen, allein mit Bots, mit einem Handy für alle oder jeder am eigenen Gerät.',
     andere: 'English',
     einladung: { titel: 'Mordakte: Einer von euch war es', text: 'Ein Krimi-Abend für 4 bis 20 Personen. Öffnen, Namen eintragen, mitspielen. Ohne Installation.' },
     spielen: 'Im Browser spielen',
@@ -27,8 +28,8 @@ export const texte = {
     held: ['Einer von euch', 'war es.'],
     einstieg: 'Mordakte macht aus eurem Abend einen Krimi. Ihr spielt die Gäste, einer von euch ist es gewesen, und bis zum Morgen muss die Wahrheit auf dem Tisch liegen.',
     bald: 'Für Android, iPhone, iPad und Steam in Vorbereitung.',
-    aktenTitel: 'Neun Akten, jede lösbar',
-    aktenText: 'Acht der neun Akten haben vier mögliche Täter. Ein neuer Abend bringt meistens jemand anderen, und die Spuren bleiben fair.',
+    aktenTitel: 'Zehn Akten, jede lösbar',
+    aktenText: 'Neun der zehn Akten haben vier mögliche Täter. Ein neuer Abend bringt meistens jemand anderen, und die Spuren bleiben fair.',
     haelfteTitel: 'Die andere Hälfte',
     haelfteText: 'Hinter den Akten steckt eine lange Geschichte, die du Kapitel für Kapitel aufdeckst. Dazu kommt „Wie schmeckt sie?“, neun Kapitel in einer verschneiten Schokoladenfabrik. Zusammen sind das mehr als {kapitel} Kapitel und über {stunden} Stunden Ermittlung.',
     haelfte: [
@@ -114,7 +115,7 @@ export const texte = {
   },
   en: {
     titel: 'Mordakte: One of you did it',
-    beschreibung: 'Mordakte turns your evening into a murder mystery. Nine solvable cases for 4 to 20 players, solo with bots, on one shared phone or everyone on their own device.',
+    beschreibung: 'Mordakte turns your evening into a murder mystery. Ten solvable cases for 4 to 20 players, solo with bots, on one shared phone or everyone on their own device.',
     andere: 'Deutsch',
     spielen: 'Play in the browser',
     vorschau: 'A murder mystery night for 4 to 20',
@@ -124,8 +125,8 @@ export const texte = {
     held: ['One of you', 'did it.'],
     einstieg: 'Mordakte turns your evening into a murder mystery. You play the guests, one of you did it, and the truth has to be on the table by morning.',
     bald: 'Coming to Android, iPhone, iPad and Steam.',
-    aktenTitel: 'Nine cases, all of them solvable',
-    aktenText: 'Eight of the nine cases have four possible culprits. A new evening usually brings a different one, and the clues stay fair.',
+    aktenTitel: 'Ten cases, all of them solvable',
+    aktenText: 'Nine of the ten cases have four possible culprits. A new evening usually brings a different one, and the clues stay fair.',
     haelfteTitel: 'The Other Half',
     haelfteText: 'Behind the cases lies one long story that you uncover chapter by chapter. Then there is “How does it taste?”, nine chapters in a snowbound chocolate factory. Together they make more than {kapitel} chapters and over {stunden} hours of detective work.',
     haelfte: [

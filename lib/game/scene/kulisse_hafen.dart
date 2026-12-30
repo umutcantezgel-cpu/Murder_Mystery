@@ -10,6 +10,7 @@ import 'palette.dart';
 import 'verteiler.dart';
 
 part 'kulisse_kanal.dart';
+part 'kulisse_lagune.dart';
 part 'kulisse_see.dart';
 
 /// Räume, die schwimmen. Sie liegen im Wasser vor der Kaimauer.
@@ -30,6 +31,7 @@ class Hafen {
   static Hafen? aus(MapDef map, String kulisse, ScenePalette pal, {int reichweite = 16, double Function(num d)? deckkraft, bool schnee = false}) => switch (kulisse) {
         'hafen' => Hafen(map, reichweite, pal, deckkraft ?? (_) => 1),
         'see' => See(map, reichweite, pal, deckkraft ?? (_) => 1),
+        'lagune' => Lagune(map, reichweite, pal, deckkraft ?? (_) => 1),
         'altstadt' when Stadtkanal.passt(map) => Stadtkanal(map, reichweite, pal, deckkraft ?? (_) => 1, schnee: schnee),
         _ => null,
       };

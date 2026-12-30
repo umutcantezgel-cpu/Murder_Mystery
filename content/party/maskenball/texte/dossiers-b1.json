@@ -1,0 +1,146 @@
+{
+  "settingId": "maskenball",
+  "bereich": "dossier",
+  "hinweis": "Dossiers der Besetzungsplätze 1 bis 4.",
+  "eintraege": [
+    {
+      "rolle": "tazio",
+      "wer": "Du bist Tazio Ballarin, Tanzmeister. Du trägst einen pfauenblauen Frack, einen Spitzenkragen und blütenweiße Seidenstrümpfe. Du hast der halben Stadt das Tanzen beigebracht. Die andere Hälfte hat Kinder, und die kommen am Dienstag. Über deine Waden gibt es zwei Gedichte und ein Lied.",
+      "weiss": [
+        {
+          "text": "Du hast heute Nachmittag die Schritte für den Sonnentanz mit Kreide auf den Boden gemalt. Der Graf stand daneben und hat sie wieder weggewischt, aus Versehen."
+        },
+        {
+          "ref": "beobachtung:b_tazio_gold"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Seit zwölf Jahren eröffnest du hier jeden Ball. Bedankt hat sich der Graf jedes Mal, und du hast jedes Mal so getan, als wäre es nichts."
+        },
+        {
+          "ref": "beobachtung:b_tazio_wippen"
+        },
+        {
+          "ref": "beobachtung:b_tazio_pfau"
+        },
+        {
+          "ref": "nebendelikt:nd_waden"
+        },
+        {
+          "ref": "luege:luege_tazio_schachtel"
+        },
+        {
+          "ref": "luege:luege_tazio_fasten"
+        },
+        {
+          "text": "Du schweigst, weil ein Tanzmeister mit falschen Waden so komisch ist wie ein Gondoliere, der Angst vor Wasser hat."
+        }
+      ],
+      "ziel": "Niemand soll deine Hutschachtel öffnen.",
+      "besetzung": "Jede Person kann Tazio spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "fiammetta",
+      "wer": "Du bist Fiammetta Zorzi, Maskenmacherin. Du trägst ein flammenrotes Kleid und eine Lederschürze mit zwölf Taschen, und in deinem Haar steckt ein Pinsel. Du siehst einem Menschen einmal ins Gesicht und kennst es besser als er selbst. Sagen darfst du das niemandem.",
+      "weiss": [
+        {
+          "text": "Du hast nach dem Tanz den Dienergang aufschließen wollen, damit der Kakao hinauskann. Er war gar nicht abgeschlossen."
+        },
+        {
+          "ref": "beobachtung:b_fiammetta_mantel"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Der Graf trug seit sieben Jahren nur Masken von dir. Bezahlt hat er noch keine. Die Rechnung hast du immer dabei, und sie wird jedes Jahr länger."
+        },
+        {
+          "ref": "beobachtung:b_fiammetta_niesen"
+        },
+        {
+          "ref": "nebendelikt:nd_eselsohren"
+        },
+        {
+          "ref": "luege:luege_fiammetta_truhe"
+        },
+        {
+          "ref": "luege:luege_fiammetta_rechnung"
+        },
+        {
+          "text": "Du schweigst, weil der Doge keinen Spaß versteht. Und weil er so gut getroffen ist."
+        }
+      ],
+      "ziel": "Niemand soll den Samtdeckel heben.",
+      "besetzung": "Jede Person kann Fiammetta spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "nico",
+      "wer": "Du bist Nico Vianello, Gondoliere. Du trägst eine kanalgrüne Jacke, ein gestreiftes Hemd und ein rotes Tuch. Du kommst durch Kanäle, durch die sonst nur Katzen kommen. Unter jeder Brücke singst du dieselbe Zeile, denn die zweite ist dir noch nicht eingefallen.",
+      "weiss": [
+        {
+          "text": "Du hast nach dem Tanz sofort nachgesehen, ob beide Gondeln noch da sind. Sie sind noch da und schaukeln."
+        },
+        {
+          "ref": "beobachtung:b_nico_rede"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Das erste Ruder hat dir der Graf geschenkt, da warst du neun. Es war viel zu lang. Er hat gesagt, das Ruder wartet gern."
+        },
+        {
+          "ref": "beobachtung:b_nico_knistern"
+        },
+        {
+          "ref": "nebendelikt:nd_kork"
+        },
+        {
+          "ref": "luege:luege_nico_wasser"
+        },
+        {
+          "ref": "luege:luege_nico_gondel"
+        },
+        {
+          "text": "Du schweigst, weil niemand mit einem Gondoliere fahren will, der sich in der Badewanne festhält."
+        }
+      ],
+      "ziel": "Niemand soll in deine Seekiste schauen.",
+      "besetzung": "Jede Person kann Nico spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "ginevra",
+      "wer": "Du bist Ginevra Serafin, die Nichte des Grafen. Du trägst ein tintenviolettes Kleid und Spitzenhandschuhe ohne Finger. In deinem Haar stecken zwei Schreibfedern, falls eine bricht. Du findest das Leben sehr komisch und bist damit in diesem Haus fast allein.",
+      "weiss": [
+        {
+          "text": "Du hast dem Grafen nach dem Essen noch seinen Schal gebracht. Er hat gesagt: „Morgen erzähle ich dir eine sehr gute Geschichte.“"
+        },
+        {
+          "ref": "beobachtung:b_ginevra_loewe"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Dein Onkel wollte dich mit einem Herzog verheiraten. Das Bild hat er dir selbst um den Hals gehängt. Er hat dabei gekichert, und du fandest das gemein."
+        },
+        {
+          "ref": "beobachtung:b_ginevra_feder"
+        },
+        {
+          "ref": "nebendelikt:nd_komoedien"
+        },
+        {
+          "ref": "luege:luege_ginevra_mappe"
+        },
+        {
+          "ref": "luege:luege_ginevra_herzog"
+        },
+        {
+          "text": "Du schweigst, weil ganz Venedig über den geizigen Onkel lacht. Und weil der echte jedes Mal am lautesten gelacht hat."
+        }
+      ],
+      "ziel": "Niemand soll die Mappe auf deinem Schreibtisch lesen.",
+      "besetzung": "Jede Person kann Ginevra spielen, egal welches Geschlecht sie hat."
+    }
+  ]
+}

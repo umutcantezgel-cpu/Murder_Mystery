@@ -22,6 +22,7 @@ part 'portrait_leben.dart';
 part 'portrait_miene.dart';
 part 'portrait_standfoto.dart';
 part 'portrait_zier.dart';
+part 'portrait_rokoko.dart';
 
 /// Code-gezeichnete Büste einer Figur (Verdächtige, Detektive).
 class Portrait extends StatelessWidget {
@@ -215,7 +216,7 @@ class PortraitPainter extends CustomPainter {
   (double, double) _lage(FigurAussehen a, Size size) {
     // Statur im Bild: Kleine stehen tiefer, Große höher; Hüte brauchen Luft.
     final (faktor, tiefer) = switch (a.statur) { 'small' => (0.95, 4.0), 'child' => (0.94, 8.0), 'tall' => (1.05, -0.5), 'broad' => (1.06, 0.0), _ => (1.06, 0.0) };
-    final (hf, ht) = switch (a.hut) { 'top' => (0.9, 6.5), 'fedora' || 'bowler' || 'strohhut' || 'tropenhut' => (0.95, 3.0), 'bun' => (0.98, 1.5), _ => (1.0, 0.0) };
+    final (hf, ht) = switch (a.hut) { 'top' => (0.9, 6.5), 'fedora' || 'bowler' || 'strohhut' || 'tropenhut' => (0.95, 3.0), 'bun' => (0.98, 1.5), 'dreispitz' || 'pesthut' => (0.94, 4.0), _ when a.frisur == Frisur.peruecke => a.weiblich ? (0.78, 13.5) : (0.96, 3.0), _ => (1.0, 0.0) };
     // Je kleiner das Bild, desto näher rückt die Kamera ans Gesicht: Sonst ist es kaum zu erkennen.
     final klein = _fein ? 0.0 : ((128 - size.width) / 64).clamp(0.0, 1.0) * (hf < 1 ? 0.6 : 1);
     // Große Bilder rücken so nah, dass die Schultern den Rand erreichen.

@@ -156,8 +156,8 @@ class _Ding {
 
   Rect get grenzen {
     final f = fuss;
-    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'laube' || 'unterfuehrung' => 120.0, 'damm' || 'sendemast' => 150.0, 'technikhaus' => 80.0, 'telegrafenmast' => 250.0, 'seile' => 720.0, 'gueterwagen' => 260.0, 'seilstuetze' => 70.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, 'stadthaus' => 260.0, 'kirchturm' || 'brunnen' => 100.0, 'marktstand' || 'bank' => 90.0, 'speicher' => 330.0, 'hafenkran' => 340.0, 'frachter' => 620.0, 'schute' => 230.0, 'jolle' => 130.0, 'seerosen' => 60.0, 'schlepper' => 190.0, 'poller' || 'raeder' => 60.0, 'kastanie' => 72.0, 'eiswagen' => 100.0, _ => 40.0 } * groesse;
-    return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + (switch (art) { 'stadthaus' => 100, 'speicher' => 150, 'frachter' => 380, 'schute' || 'schlepper' => 130, 'hafenkran' => 90, 'dalben' || 'boje' || 'seerosen' || 'schwan' => 60, 'jolle' => 110, 'brunnen' || 'marktstand' || 'kirchturm' => 46, _ => 22 }) * groesse);
+    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'laube' || 'unterfuehrung' => 120.0, 'damm' || 'sendemast' => 150.0, 'technikhaus' => 80.0, 'telegrafenmast' => 250.0, 'seile' => 720.0, 'gueterwagen' => 260.0, 'seilstuetze' => 70.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, 'stadthaus' => 260.0, 'kirchturm' || 'brunnen' => 100.0, 'marktstand' || 'bank' => 90.0, 'speicher' => 330.0, 'palazzo' => 250.0, 'campanile' => 90.0, 'kuppelkirche' => 190.0, 'gondel' => 130.0, 'pali' => 40.0, 'hafenkran' => 340.0, 'frachter' => 620.0, 'schute' => 230.0, 'jolle' => 130.0, 'seerosen' => 60.0, 'schlepper' => 190.0, 'poller' || 'raeder' => 60.0, 'kastanie' => 72.0, 'eiswagen' => 100.0, _ => 40.0 } * groesse;
+    return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + (switch (art) { 'stadthaus' => 100, 'speicher' => 150, 'palazzo' => 150, 'campanile' => 60, 'kuppelkirche' => 90, 'gondel' => 110, 'pali' => 60, 'frachter' => 380, 'schute' || 'schlepper' => 130, 'hafenkran' => 90, 'dalben' || 'boje' || 'seerosen' || 'schwan' => 60, 'jolle' => 110, 'brunnen' || 'marktstand' || 'kirchturm' => 46, _ => 22 }) * groesse);
   }
 }
 
@@ -173,10 +173,10 @@ class _Plan {
   /// Kutschen statt Autos ([ThemeDef.kutschen]).
   final bool kutschen;
 
-  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' || 'hafen' || 'see' || 'freibad' => 16, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
+  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' || 'hafen' || 'see' || 'freibad' || 'lagune' => 16, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
 
   /// Bis zu diesem Abstand ist die Kulisse voll deckend.
-  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' || 'hafen' || 'see' || 'freibad' => 9, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
+  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' || 'hafen' || 'see' || 'freibad' || 'lagune' => 9, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
 
   /// Blick vom Turm hinab (Kulisse `hoehe`).
   late final Hoehenblick? blick = art == 'hoehe' ? Hoehenblick(w, h, karte, pal) : null;
@@ -191,7 +191,7 @@ class _Plan {
   late final Kolonie? kolonie = art == 'kleingarten' || art == 'freibad' ? Kolonie(w, h, pal, schnee: schnee) : null;
 
   /// Häuserzeilen und Marktplatz der Kulisse `altstadt`; auch am Freibad stehen solche Häuser.
-  late final Altstadt? stadt = art == 'altstadt' || art == 'freibad' ? Altstadt(w, h, pal, schnee: schnee) : null;
+  late final Altstadt? stadt = art == 'altstadt' || art == 'freibad' || art == 'lagune' ? Altstadt(w, h, pal, schnee: schnee) : null;
 
   /// Straße, Kastanienallee und Liegewiese um das Freibad.
   late final Freibad? bad = art == 'freibad' ? Freibad(w, h, pal) : null;
@@ -282,7 +282,8 @@ class _Plan {
         'bergbahnhof' => 'schnee',
         'hafen' when hafen!.nass(t.x, t.y) => 'becken',
         'hafen' => 'kopfstein',
-        'see' when hafen!.nass(t.x, t.y) => 'becken',
+        'see' || 'lagune' when hafen!.nass(t.x, t.y) => 'becken',
+        'lagune' => 'platten',
         _ => 'rasen',
       };
     }
@@ -317,6 +318,8 @@ class _Plan {
         _hafen(Rng(0x686166));
       case 'see':
         _see(Rng(0x736565));
+      case 'lagune':
+        _lagune(Rng(0x6c6167));
     }
   }
 
@@ -384,12 +387,12 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'laube': 1.75, 'hecke': 0.5, 'zaun': 0.48, 'beet': 0.5, 'sonnenblumen': 1.0, 'tonne': 0.65, 'damm': 4.2, 'unterfuehrung': 1.9, 'sendemast': 9.8, 'technikhaus': 1.35, 'stange': 0.95, 'absperrung': 0.7, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'seile': 9.0, 'seilstuetze': 5.2, 'gueterwagen': 1.6, 'lichtsignal': 1.6, 'surfbretter': 1.1, 'sonnenschirm': 1.15, 'stadthaus': 6.6, 'kirchturm': 11.2, 'litfass': 1.8, 'kandelaber': 1.95, 'brunnen': 1.65, 'marktstand': 1.4, 'bank': 0.66, 'poller': 0.6, 'kuebel': 0.95, 'raeder': 0.78, 'telefonzelle': 1.72, 'speicher': 7.4, 'hafenkran': 8.4, 'frachter': 9.0, 'schute': 0.3, 'schlepper': 0.9, 'dalben': 0.75, 'boje': 0.4, 'ladung': 0.9, 'hafenpoller': 0.45, 'seerosen': 0.2, 'schwan': 0.6, 'jolle': 1.0, 'kastanie': 2.9, 'handtuch': 0.05, 'schirm': 1.25, 'eiswagen': 2.1};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'laube': 1.75, 'hecke': 0.5, 'zaun': 0.48, 'beet': 0.5, 'sonnenblumen': 1.0, 'tonne': 0.65, 'damm': 4.2, 'unterfuehrung': 1.9, 'sendemast': 9.8, 'technikhaus': 1.35, 'stange': 0.95, 'absperrung': 0.7, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'seile': 9.0, 'seilstuetze': 5.2, 'gueterwagen': 1.6, 'lichtsignal': 1.6, 'surfbretter': 1.1, 'sonnenschirm': 1.15, 'stadthaus': 6.6, 'kirchturm': 11.2, 'litfass': 1.8, 'kandelaber': 1.95, 'brunnen': 1.65, 'marktstand': 1.4, 'bank': 0.66, 'poller': 0.6, 'kuebel': 0.95, 'raeder': 0.78, 'telefonzelle': 1.72, 'speicher': 7.4, 'palazzo': 6.6, 'campanile': 13.2, 'kuppelkirche': 8.4, 'gondel': 0.7, 'pali': 1.7, 'hafenkran': 8.4, 'frachter': 9.0, 'schute': 0.3, 'schlepper': 0.9, 'dalben': 0.75, 'boje': 0.4, 'ladung': 0.9, 'hafenpoller': 0.45, 'seerosen': 0.2, 'schwan': 0.6, 'jolle': 1.0, 'kastanie': 2.9, 'handtuch': 0.05, 'schirm': 1.25, 'eiswagen': 2.1};
 
   static const _imMoor = {'schilf', 'bult', 'moorbaum', 'bruestung', 'pfeiler'};
 
   /// Höhere Dinge, die mit genug Abstand auch vor der Karte stehen dürfen.
-  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche', 'saeule', 'laster', 'laube', 'sonnenblumen', 'litfass', 'brunnen', 'marktstand', 'telefonzelle', 'kandelaber', 'gueterwagen', 'lichtsignal', 'schlepper', 'schirm'};
+  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche', 'saeule', 'laster', 'laube', 'sonnenblumen', 'litfass', 'brunnen', 'marktstand', 'telefonzelle', 'kandelaber', 'gueterwagen', 'lichtsignal', 'schlepper', 'schirm', 'pali'};
 
   /// Setzt ein Ding, wenn die Kachel zur Kulisse gehört, frei ist und es
   /// nichts von der Karte verdeckt.
@@ -1164,6 +1167,62 @@ class _Plan {
     }
   }
 
+  /// Häuserzeilen am anderen Ufer der schmalen Kanäle, Turm und Kuppel dahinter, Gondeln und bunte Pfähle im Wasser.
+  void _lagune(Rng rng) {
+    final f = hafen! as Lagune, r = reichweite;
+    if (setze('kuppelkirche', (w * 0.62).round(), -11, rng)) lichter.add(GlowLight(w * 0.62 + 1.5, -9.4, 2.2, 5.0, const Color(0xFFFFC777), 0.6));
+    if (setze('campanile', -11, -11, rng)) lichter.add(const GlowLight(-9.6, -9.6, 7.8, 4.4, Color(0xFFFFC777), 0.7));
+    const breiten = [5, 4, 3, 5, 4, 5, 3, 4];
+    void haus(int x, int y, int b, bool ost, {bool ecke = false}) {
+      if (!setze('palazzo', x, y, rng, farbe: '${ost ? 'o' : 's'}$b${ecke ? 'e' : ''}')) return;
+      final d = deckkraft(abstand[Pt(x, y)]!), m = b / 2;
+      final (lx, ly) = ost ? (x + 1.4, y + m + 0.4) : (x + m + 0.4, y + 1.4);
+      lichter
+        ..add(GlowLight(lx, ly, 0.9, 2.9, const Color(0xFFFFD08A), 0.8 * d))
+        ..add(GlowLight(lx, ly, 2.0, 3.0, const Color(0xFFFFC777), 0.42 * d));
+    }
+
+    haus(-10, Lagune.front, 5, false, ecke: true);
+    var i = 0;
+    for (var x = 0; x < w + 10; i++) {
+      final b = breiten[i % 8];
+      // Hin und wieder bleibt eine schmale Gasse frei.
+      haus(x, Lagune.front, b, false, ecke: i % 4 == 3);
+      x += b + (i % 4 == 3 ? 1 : 0);
+    }
+    i = 2;
+    final gang = f.brueckeY.floor();
+    for (var y = 0; y < h + 10; i++) {
+      var b = breiten[i % 8];
+      if (y <= gang && y + b > gang) {
+        // Hinter der Brücke öffnet sich eine Gasse.
+        if (gang - y >= 3) haus(Lagune.front, y, gang - y, true);
+        y = gang + 2;
+        continue;
+      }
+      haus(Lagune.front, y, b, true);
+      y += b;
+    }
+    for (final (x, y) in [(Lagune.weg, gang - 1), (Lagune.weg, gang + 3), (6, Lagune.weg), (17, Lagune.weg), (28, Lagune.weg)]) {
+      if (setze('kandelaber', x, y, rng)) lichter.add(GlowLight(x + 0.5, y + 0.5, 1.8, 3.4, const Color(0xFFFFDDA4), 1));
+    }
+    // Im Wasser: Gondeln, bunte Pfähle, weiter draußen Bündel aus Holz.
+    final s = f.kaiSued, o = f.kaiOst;
+    for (final (x, y, quer) in [(4, s + 1, true), (11, s + 1, true), (o + 1, 4, false), (o + 1, h - 9, false), (9, -2, true), (-2, 21, false), ((w * 0.86).round(), s + 3, true)]) {
+      if (setze('gondel', x, y, rng, farbe: quer ? 'q' : null)) lichter.add(GlowLight(x + (quer ? 2.3 : 0.5), y + (quer ? 0.5 : 2.3), 0, 1.5, const Color(0xFFFFD79A), 0.7));
+    }
+    for (final (x, y, rot) in [(1, s, false), (7, s + 1, true), (14, s + 1, false), (28, s, true), (w - 4, s + 2, false), (o, 1, true), (o, 8, false), (o, h - 13, true), (o, h - 5, false)]) {
+      setze('pali', x, y, rng, farbe: rot ? 'r' : null);
+    }
+    for (final (x, y) in [((w * 0.3).round(), s + 7), ((w * 0.68).round(), s + 9), (o + 7, (h * 0.45).round()), (-3, s + 6)]) {
+      setze('dalben', x, y, rng, rand: 1);
+    }
+    for (final t in _ringGeordnet) {
+      if (f.nass(t.x, t.y) || t.y > Lagune.weg && t.x > Lagune.weg || t.x < -r || !rng.chance(0.05)) continue;
+      if (t.y == Lagune.weg && t.x > 0 || t.x == Lagune.weg && t.y > 0) setze('kuebel', t.x, t.y, rng, rand: 1);
+    }
+  }
+
   /// Liegt ab Kachel ([x], [y]) auf [breit] Kacheln schon ein Raum der Karte?
   bool _schwimmtBei(int x, int y, int breit) => [for (var i = -1; i <= breit; i++) for (var j = 0; j < 4; j++) map.charAt(x + i, y + j)].any((z) => z != TileChar.void_);
 
@@ -1387,8 +1446,10 @@ class _Plan {
     // keine Baumspitze über dem Dunkel hängen. Ferne Dinge werden Schattenriss.
     for (final d in ds) {
       // Beim Eckhaus zählt die Ecke, die der Karte am nächsten steht.
-      final nah = (d.art == 'stadthaus' || d.art == 'speicher') && d.farbe!.endsWith('e') ? int.parse(d.farbe![1]) - 1 : 0;
-      final a = deckkraft(abstand[Pt(d.x + nah, d.y)]!);
+      final nah = (d.art == 'stadthaus' || d.art == 'speicher' || d.art == 'palazzo') && d.farbe!.endsWith('e') ? int.parse(d.farbe![1]) - 1 : 0;
+      final fern = deckkraft(abstand[Pt(d.x + nah, d.y)]!);
+      // Turm und Kuppel stehen über der Stadt, auch wenn ihr Fuß schon im Dunkeln liegt.
+      final a = d.art == 'campanile' || d.art == 'kuppelkirche' ? math.max(fern, 0.8) : fern;
       if (d.art == 'frachter') {
         _schiff(c, d);
         continue;
@@ -1836,6 +1897,16 @@ class _Plan {
       case 'speicher':
         final k = d.farbe!, west = k.startsWith('w');
         bauten.speicher(west ? IsoPen(c, d.x.toDouble(), d.y.toDouble(), east: true) : pen, rng, d.samen, breit: int.parse(k[1]), ecke: k.endsWith('e'), amWasser: west);
+      case 'palazzo':
+        final k = d.farbe!, ost = k.startsWith('o');
+        (hafen! as Lagune).palazzo(ost ? IsoPen(c, d.x.toDouble(), d.y.toDouble(), east: true) : pen, rng, d.samen, breit: int.parse(k[1]), ecke: k.endsWith('e'));
+      case 'campanile':
+        (hafen! as Lagune).campanile(pen, rng);
+      case 'kuppelkirche':
+        (hafen! as Lagune).kuppelkirche(pen, rng);
+      case 'gondel' || 'pali':
+        c.translate(0, Hafen.tief * Iso.unitZ);
+        d.art == 'pali' ? Lagune.pali(pen, rng, rot: d.farbe == 'r') : Lagune.gondel(pen, rng, quer: d.farbe == 'q');
       case 'hafenkran':
         bauten.kran(pen, rng, last: d.farbe == '1');
       case 'hafenpoller':

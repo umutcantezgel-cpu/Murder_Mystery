@@ -282,7 +282,8 @@ class NahaufnahmeSpiel extends ChangeNotifier {
   }
 
   static Offset _innen(Offset o, SuchDing d, Rect r) {
-    final b = math.min(d.halbeBreite * 0.6, r.width / 2), h = math.min(d.halbeHoehe * 0.6, r.height / 2);
+    // Ein Hauch weniger als die Hälfte: Gerundet könnte sonst links größer sein als rechts.
+    final b = math.min(d.halbeBreite * 0.6, r.width * 0.499), h = math.min(d.halbeHoehe * 0.6, r.height * 0.499);
     return Offset(o.dx.clamp(r.left + b, r.right - b), o.dy.clamp(r.top + h, r.bottom - h));
   }
 

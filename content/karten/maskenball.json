@@ -1,0 +1,403 @@
+{
+  "hinweis": "Sammelkarten der Akte „Letzter Tanz 1764“: je Rolle zwei Karten (eine gewöhnliche, eine seltene), die vier Pfad-Personen zusätzlich eine Täterkarte, dazu die legendäre Meisterkarte. Motive und Namen stammen aus Aussehen, Beruf und Alltag der Figuren, nie aus einem Beweisstück oder einem Geheimnis. Die Wirkung kommt allein aus dem geschlossenen Katalog (Komfort, nie Wissen). Abstecher-Karten gehören nur Rollen, die auf keinem Pfad die Täterrolle haben.",
+  "akte": "maskenball",
+  "karten": [
+    {
+      "id": "maskenball:fiammetta:spachtel",
+      "akte": "maskenball",
+      "figur": "fiammetta",
+      "seltenheit": "gewoehnlich",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Fiammettas Modellierholz",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "modellierholz neben einem klumpen ton",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:fiammetta:haarpinsel",
+      "akte": "maskenball",
+      "figur": "fiammetta",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Fiammettas Haarpinsel",
+      "text": "Ein Pinsel im Haar, nur fürs Aussehen.",
+      "motiv": "feiner pinsel in einem haarknoten",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:fiammetta:ertappt",
+      "akte": "maskenball",
+      "figur": "fiammetta",
+      "seltenheit": "selten",
+      "art": "nochmal",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Ertappt: Fiammetta",
+      "text": "Ein Nochmal nach Pech kostet keine Nachtminuten.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:nico:sanduhr",
+      "akte": "maskenball",
+      "figur": "nico",
+      "seltenheit": "gewoehnlich",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 3,
+      "titel": "Nicos Sanduhr",
+      "text": "+3 Nachtminuten in dieser Runde.",
+      "motiv": "kleine sanduhr an einem roten tuch",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:nico:bugeisen",
+      "akte": "maskenball",
+      "figur": "nico",
+      "seltenheit": "selten",
+      "art": "abstecher",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Nicos Bugeisen",
+      "text": "Ein Abstecher kostet keine Nachtminuten.",
+      "motiv": "silbernes bugeisen im mondlicht",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:nico:ertappt",
+      "akte": "maskenball",
+      "figur": "nico",
+      "seltenheit": "selten",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 4,
+      "titel": "Ertappt: Nico",
+      "text": "+4 Nachtminuten in dieser Runde.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:tazio:taktstock",
+      "akte": "maskenball",
+      "figur": "tazio",
+      "seltenheit": "gewoehnlich",
+      "art": "gruendlich",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Tazios Taktstock",
+      "text": "„Gründlich“ ohne Zeitkosten.",
+      "motiv": "eleganter taktstock mit blauer schleife",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:tazio:spitzenkragen",
+      "akte": "maskenball",
+      "figur": "tazio",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Tazios Spitzenkragen",
+      "text": "Ein weißer Spitzenkragen, nur fürs Aussehen.",
+      "motiv": "weißer spitzenkragen auf samt",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:tazio:ertappt",
+      "akte": "maskenball",
+      "figur": "tazio",
+      "seltenheit": "selten",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Ertappt: Tazio",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:ginevra:lesezeichen",
+      "akte": "maskenball",
+      "figur": "ginevra",
+      "seltenheit": "gewoehnlich",
+      "art": "marke",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Ginevras Lesezeichen",
+      "text": "Eine Seifenblasen-Marke in den Bestand.",
+      "motiv": "schmales lesezeichen mit einer quaste",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:ginevra:opernglas",
+      "akte": "maskenball",
+      "figur": "ginevra",
+      "seltenheit": "selten",
+      "art": "erinnerung",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Ginevras Opernglas",
+      "text": "Zeigt die Sprechblasen der letzten Runde noch einmal.",
+      "motiv": "kleines opernglas mit perlmutt",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:ginevra:ertappt",
+      "akte": "maskenball",
+      "figur": "ginevra",
+      "seltenheit": "selten",
+      "art": "umweg",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Ertappt: Ginevra",
+      "text": "Ein Umweg nach Pech kostet keine Nachtminuten.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:aurora:honigtopf",
+      "akte": "maskenball",
+      "figur": "aurora",
+      "seltenheit": "gewoehnlich",
+      "art": "nochmal",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Auroras Honigtopf",
+      "text": "Ein Nochmal nach Pech kostet keine Nachtminuten.",
+      "motiv": "topf mit honig und einem holzlöffel",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:aurora:rosenstrauss",
+      "akte": "maskenball",
+      "figur": "aurora",
+      "seltenheit": "selten",
+      "art": "umweg",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Auroras Rosenstrauß",
+      "text": "Ein Umweg nach Pech kostet keine Nachtminuten.",
+      "motiv": "rosenstrauß mit einer langen schleife",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "harfe_musikzimmer"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:aurora:faecher",
+      "akte": "maskenball",
+      "figur": "aurora",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Auroras Fächer",
+      "text": "Ein großer Federfächer, nur fürs Aussehen.",
+      "motiv": "fächer aus aprikosenfarbenen federn",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "herzogin_spiegelgang"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:bettina:tablett",
+      "akte": "maskenball",
+      "figur": "bettina",
+      "seltenheit": "gewoehnlich",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Bettinas Tablett",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "silbernes tablett mit einem krapfen",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:bettina:zuckerherz",
+      "akte": "maskenball",
+      "figur": "bettina",
+      "seltenheit": "selten",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 4,
+      "titel": "Bettinas Zuckerherz",
+      "text": "+4 Nachtminuten in dieser Runde.",
+      "motiv": "durchsichtiges herz aus zucker",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "brunnen_hof"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:oreste:hut",
+      "akte": "maskenball",
+      "figur": "oreste",
+      "seltenheit": "gewoehnlich",
+      "art": "gruendlich",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Orestes Hut",
+      "text": "„Gründlich“ ohne Zeitkosten.",
+      "motiv": "breiter schwarzer hut mit einer feder",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:oreste:moehre",
+      "akte": "maskenball",
+      "figur": "oreste",
+      "seltenheit": "selten",
+      "art": "marke",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Orestes Möhre",
+      "text": "Eine Seifenblasen-Marke in den Bestand.",
+      "motiv": "möhre mit einer roten schleife",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "tafel_speisesaal"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:oreste:keksdose",
+      "akte": "maskenball",
+      "figur": "oreste",
+      "seltenheit": "selten",
+      "art": "erinnerung",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Orestes Keksdose",
+      "text": "Zeigt die Sprechblasen der letzten Runde noch einmal.",
+      "motiv": "offene dose mit mandelkeksen",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "zuckertisch_kueche"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:eusebio:teetasse",
+      "akte": "maskenball",
+      "figur": "eusebio",
+      "seltenheit": "gewoehnlich",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 3,
+      "titel": "Eusebios Teetasse",
+      "text": "+3 Nachtminuten in dieser Runde.",
+      "motiv": "feine tasse mit goldenem rand",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:eusebio:knopf",
+      "akte": "maskenball",
+      "figur": "eusebio",
+      "seltenheit": "selten",
+      "art": "abstecher",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Eusebios Livreeknopf",
+      "text": "Ein Abstecher kostet keine Nachtminuten.",
+      "motiv": "blanker silberner knopf auf nassem holz",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "laterne_steg"
+        }
+      ]
+    },
+    {
+      "id": "maskenball:leone:peruecke",
+      "akte": "maskenball",
+      "figur": "leone",
+      "seltenheit": "legendaer",
+      "art": "zeit",
+      "ladungen": 2,
+      "wert": 5,
+      "titel": "Leones Perücke",
+      "text": "+5 Nachtminuten in dieser Runde.",
+      "motiv": "schiefe silberne lockenperücke",
+      "quellen": [
+        {
+          "art": "meister"
+        }
+      ]
+    }
+  ]
+}

@@ -34,7 +34,7 @@ extension _Kopf on FigurRig {
     final form = _kopfForm(p, k, r);
     final vorn = p.front > -0.15;
     // Ohren: vorn beide knapp, seitlich das nahe.
-    if (a.hut != 'kopftuch' && vorn) _ohren(c, k, r, p);
+    if (a.hut != 'kopftuch' && a.frisur != Frisur.peruecke && vorn) _ohren(c, k, r, p);
     _umriss(c, form, a.haut, 1.6);
     c.drawPath(
       form,
@@ -106,7 +106,7 @@ extension _Kopf on FigurRig {
 
   /// Das zum Betrachter gewandte Ohr im Halbprofil und Profil.
   void _ohrSeitlich(Canvas c, Offset k, double r, _Pose p) {
-    if (p.seiteAbs <= 0.3 || p.a.frisur == Frisur.lang && !p.a.hochgesteckt || p.a.frisur == Frisur.locken) return;
+    if (p.a.frisur == Frisur.peruecke || p.seiteAbs <= 0.3 || p.a.frisur == Frisur.lang && !p.a.hochgesteckt || p.a.frisur == Frisur.locken) return;
     if (p.a.frisur == Frisur.seitenscheitel && p.a.weiblich) return;
     _ohr(c, Offset(k.dx - p.seite.sign * r * (1.02 - 0.48 * p.seiteAbs), k.dy + r * 0.16), -p.seite.sign, p);
   }
@@ -313,6 +313,7 @@ extension _Kopf on FigurRig {
   void _haarHinten(Canvas c, Offset k, double r, _Pose p) {
     final a = p.a;
     if (a.hut == 'kopftuch' || a.frisur == Frisur.glatze) return;
+    if (a.frisur == Frisur.peruecke) return _perueckeHinten(c, k, r, p);
     final f = _stoff(a.haar);
     final vorn = p.front > -0.15;
     if (!vorn) return;
@@ -358,6 +359,7 @@ extension _Kopf on FigurRig {
 
   void _haarVorn(Canvas c, Offset k, double r, _Pose p) {
     final a = p.a;
+    if (a.frisur == Frisur.peruecke) return _peruecke(c, k, r, p);
     final f = _stoff(a.haar);
     final paint = _haarfarbe(k, r, f);
     final s = p.seite;
@@ -394,6 +396,8 @@ extension _Kopf on FigurRig {
 
     final hutAuf = a.hut != 'none' && !a.hochgesteckt;
     switch (a.frisur) {
+      case Frisur.peruecke:
+        break;
       case Frisur.glatze:
         for (final v in const [-1.0, 1.0]) {
           if (p.seiteAbs > 0.3 && v == p.nahSeite) continue;
@@ -529,6 +533,7 @@ extension _Kopf on FigurRig {
   /// fällt über den Rücken, der Zopf hängt hinunter.
   void _hinterkopf(Canvas c, Offset k, double r, _Pose p) {
     final a = p.a;
+    if (a.frisur == Frisur.peruecke) return _peruecke(c, k, r, p);
     final s = p.seite;
     final f = _stoff(a.haar);
     final haar = _haarfarbe(k, r, f);
@@ -639,6 +644,17 @@ extension _Kopf on FigurRig {
     }
 
     switch (a.hut) {
+      case 'dreispitz':
+        _dreispitz(c, p, col);
+      case 'pesthut':
+        krempe(Rect.fromCenter(center: const Offset(0, -3.2), width: 29, height: 9.4), col);
+        final form = Path()
+          ..moveTo(-6.6, -3.6)
+          ..cubicTo(-6.8, -12.4, 6.8, -12.4, 6.6, -3.6)
+          ..quadraticBezierTo(0, -1.6, -6.6, -3.6)
+          ..close();
+        krone(form, col);
+        band(form, -5.6, -3.2, shade(col, 0.3));
       case 'bowler':
         krempe(Rect.fromCenter(center: const Offset(0, -3.6), width: 19, height: 5.2), col);
         final form = Path()

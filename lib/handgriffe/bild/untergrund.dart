@@ -15,7 +15,7 @@ const untergruende = [
   'schreibtisch', 'dielen', 'parkett', 'teppich', 'laeufer', 'erde', 'gras', 'stein', 'pflaster', 'fliesen', 'sand', 'schnee', //
   'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser', 'schokolade', 'marmor', //
   'fenster', 'eisfenster', 'fensterplatz', 'klavier', 'schreibmaschine', 'schrank', 'regal', 'wand', 'uhrkasten', 'muenztelefon', //
-  'sessel', 'steintuer', 'tor', 'kessel', 'hutschachtel', 'nische', 'liegestuhl', 'untermregal', //
+  'sessel', 'steintuer', 'tor', 'kessel', 'hutschachtel', 'nische', 'liegestuhl', 'untermregal', 'puppenbuehne', //
   'jacke', 'kittel', 'helm', 'tischchen', 'spieltisch', 'loeffelschrank',
 ];
 
@@ -27,7 +27,7 @@ class Untergrund {
 
   /// Oberkanten der drei Bretter im Regal, als Anteil der Höhe.
   static const borde = [0.36, 0.61, 0.855];
-  static const schrankboden = 0.87, fensterbank = 0.88, wandfuss = 0.8, fensterteppich = 0.33, nischenboden = 0.84;
+  static const schrankboden = 0.87, fensterbank = 0.88, wandfuss = 0.8, fensterteppich = 0.33, nischenboden = 0.84, buehnenboden = 0.8;
 
   /// Höhe der Kleiderstange, wenn die Fläche [h] hoch ist. Ein Mantel reicht fast bis zum Boden.
   static double stange(double h) => math.max(h * 0.13, h * schrankboden - 40);
@@ -41,6 +41,7 @@ class Untergrund {
     'schrank' || 'uhrkasten' => const [schrankboden],
     'wand' => const [0.85],
     'nische' => const [nischenboden - 0.03],
+    'puppenbuehne' => const [buehnenboden],
     'fenster' || 'eisfenster' => const [fensterbank],
     'fensterplatz' => const [fensterbank * (1 - fensterteppich)],
     _ => const [],
@@ -138,6 +139,8 @@ class Untergrund {
         _hutschachtel(farbe ?? const Color(0xFFA86A7C));
       case 'nische':
         _nische(farbe ?? const Color(0xFF7C7870));
+      case 'puppenbuehne':
+        _puppenbuehne(farbe ?? const Color(0xFF8C2440));
       case 'liegestuhl':
         _liegestuhl(farbe ?? const Color(0xFFD9A63A));
       case 'untermregal':

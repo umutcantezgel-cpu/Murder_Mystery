@@ -1,0 +1,52 @@
+{
+  "settingId": "maskenball",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung ginevra.",
+  "eintraege": [
+    {
+      "rolle": "ginevra",
+      "tarnung": "Du sagst: Du hast im Musikzimmer gestanden, und dir ist dabei sehr viel eingefallen. Bleib dabei kühl. Wenn jemand deine Hände ansehen will, sag, Tinte sei in deiner Familie erblich.",
+      "tatwissen": [
+        {
+          "text": "Am Vormittag findest du im Schreibzimmer einen Zettel deines Onkels."
+        },
+        {
+          "ref": "spur:spur_mappe_zettel"
+        },
+        {
+          "text": "Nach dem Essen nimmst du den silbernen Löwen von der Spieluhr und legst ihn in deinen Muff."
+        },
+        {
+          "text": "Um zwanzig nach neun gehst du in die Bibliothek. Dein Onkel sitzt allein in seinem Lesesessel. Danach ist es in der Bibliothek still, und die Stundenkerze ist aus."
+        },
+        {
+          "text": "Du nimmst das rote Büchlein mit. An deinen Platz stellst du einen Besen mit Maske und Umhang. Dann tanzt du als goldene Sonne."
+        },
+        {
+          "ref": "spur:spur_mantel_ginevra"
+        },
+        {
+          "text": "Nach dem Tanz klebst du an deinem Puppentheater einen Turm fest. Dahinter liegt jetzt das Büchlein."
+        },
+        {
+          "ref": "spur:spur_theater_buch"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_ginevra_mappe"
+        },
+        {
+          "ref": "luege:luege_ginevra_herzog"
+        },
+        {
+          "ref": "nebendelikt:nd_komoedien"
+        },
+        {
+          "text": "Kommt es heraus, wird aus deiner Komödie ein Trauerspiel, und das kannst du nicht ausstehen."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

@@ -22,6 +22,7 @@ export const farben = {
   stammrunde: { nacht: '#07191C', grund: '#1F5A5E', akzent: '#F4C35A', signal: '#C43C28', auf: '#FFFFFF' },
   siegel: { nacht: '#1A0F06', grund: '#4A2B12', akzent: '#F2C47E', signal: '#127E77', auf: '#FFFFFF' },
   zartbitter: { nacht: '#150A06', grund: '#3B2016', akzent: '#A6DEC2', signal: '#BF3565', auf: '#FFFFFF' },
+  maskenball: { nacht: '#0B0A22', grund: '#332C7C', akzent: '#F7CE68', signal: '#C23B5E', auf: '#FFFFFF' },
 };
 export const papier = '#F5EFE3';
 

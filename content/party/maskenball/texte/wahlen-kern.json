@@ -1,0 +1,79 @@
+{
+  "settingId": "maskenball",
+  "bereich": "wahl",
+  "hinweis": "Gruppenwahl der vier Kernrollen, mit Sabotage.",
+  "eintraege": [
+    {
+      "id": "gw_ginevra_1",
+      "a": "Ich gestehe dem Kommissar, dass meine Tante sehr zurückgezogen lebt. So zurückgezogen, dass es sie nicht gibt.",
+      "b": "Ich schweige und setze mich auf die Mappe. Das ist nicht elegant, aber wirksam.",
+      "sabotage": "Ich halte mich zurück und lese dem Kommissar lieber ein Gedicht vor. Es hat einunddreißig Strophen."
+    },
+    {
+      "id": "gw_ginevra_2",
+      "a": "Ich sage dem Kommissar, dass Aurora beim Sonnentanz direkt neben mir stand und alles gehört hat. Damit bringe ich sie in eine schwierige Lage.",
+      "b": "Aurora hat mir die erste Theaterkarte meines Lebens geschenkt. Ich halte zu ihr und sage nichts.",
+      "sabotage": "Ich erkläre dem Kommissar lieber, wie man eine Feder richtig spitzt. An drei Beispielen."
+    },
+    {
+      "id": "gw_ginevra_3",
+      "a": "Ich sage offen: Signor Topolino, das bin ich. Und ja, der Onkel ist abgeschrieben.",
+      "b": "Ich halte dicht. Ein berühmter Mann zu sein ist so angenehm, das gebe ich nicht einfach her.",
+      "sabotage": "Ich halte mich zurück und spiele dem Kommissar lieber ein Stück mit Puppen vor. Alle Rollen selbst."
+    },
+    {
+      "id": "gw_nico_1",
+      "a": "Ich deute dem Kommissar an, dass mein Bäuchlein nicht vom Essen kommt. Mehr bringe ich nicht heraus.",
+      "b": "Ich schweige und atme so flach wie möglich. Es knistert trotzdem.",
+      "sabotage": "Ich halte mich zurück und bringe dem Kommissar lieber sieben Knoten bei. Der achte hält ihn fest."
+    },
+    {
+      "id": "gw_nico_2",
+      "a": "Ich sage dem Kommissar, dass Eusebio unten neben mir stand und jeden Schritt gehört hat. Damit bringe ich ihn in eine schwierige Lage.",
+      "b": "Eusebio wartet jede Nacht am Wassertor auf mich und tut, als würde er fegen. Ich halte zu ihm und sage nichts.",
+      "sabotage": "Ich zeige dem Kommissar lieber jede nasse Stufe einzeln. Es werden gerade mehr."
+    },
+    {
+      "id": "gw_nico_3",
+      "a": "Ich gebe zu: Ich kann nicht schwimmen. Kein bisschen. Ich kann nicht einmal gut baden.",
+      "b": "Ich halte dicht. Meine Weste übrigens auch, dafür ist sie da.",
+      "sabotage": "Ich halte mich zurück und singe dem Kommissar lieber meine eine Zeile vor. Immer wieder."
+    },
+    {
+      "id": "gw_tazio_1",
+      "a": "Ich sage dem Kommissar, dass an mir nicht alles gewachsen ist. Den Rest muss er selbst finden.",
+      "b": "Ich stelle mich in die dritte Position und schweige. Das sieht bei mir immer nach Absicht aus.",
+      "sabotage": "Ich halte mich zurück und übe mit dem Kommissar lieber die Verbeugung. Bis sie sitzt."
+    },
+    {
+      "id": "gw_tazio_2",
+      "a": "Ich sage dem Kommissar, dass Bettina beim Sonnentanz meine Füße gesehen hat. Damit bringe ich sie in eine schwierige Lage.",
+      "b": "Bettina übt jeden Abend heimlich mit dem Besen das Menuett. Ich halte zu ihr und sage nichts.",
+      "sabotage": "Ich lasse den Kommissar lieber zwanzig Minuten still stehen. Damit er weiß, wie das ist."
+    },
+    {
+      "id": "gw_tazio_3",
+      "a": "Ich gebe zu: Die Waden sind aus Wolle. Bitte hören Sie auf zu klatschen, das macht es nicht leichter.",
+      "b": "Ich schweige. Über diese Beine gibt es ein Lied, und das wird morgen noch gesungen.",
+      "sabotage": "Ich halte mich zurück und erkläre dem Kommissar lieber das Menuett. Von hinten nach vorn."
+    },
+    {
+      "id": "gw_fiammetta_1",
+      "a": "Ich deute dem Kommissar an, dass Lappen selten schlafen. Mehr sage ich nicht.",
+      "b": "Die Schleifen bleiben zu. Ich lächle und binde noch eine dreizehnte dazu.",
+      "sabotage": "Ich halte mich zurück und nehme beim Kommissar lieber Maß für eine Maske. Die Nase zuletzt, das kitzelt."
+    },
+    {
+      "id": "gw_fiammetta_2",
+      "a": "Ich sage dem Kommissar, dass der Doktor neben mir stand und jedes Niesen gezählt hat. Damit bringe ich ihn in eine schwierige Lage.",
+      "b": "Der Doktor hat mir zwei Daumen verbunden und nichts dafür verlangt. Ich halte zu ihm und sage nichts.",
+      "sabotage": "Ich zeige dem Kommissar lieber hundert Masken und frage, welche ihm ähnlich sieht. Es dauert."
+    },
+    {
+      "id": "gw_fiammetta_3",
+      "a": "Ich sage es laut, damit es alle hören: Die Eselsohren sind von mir. Auch die vom Dogen, und ja, sie wackeln.",
+      "b": "Ich schweige. Ein Esel, den alle kennen, ist nur halb so lustig.",
+      "sabotage": "Ich halte mich zurück und lasse den Kommissar lieber raten, in welcher Tasche der Pinsel steckt. Es sind zwölf."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "settingId": "maskenball",
+  "bereich": "erzaehler",
+  "hinweis": "Intro: intro.start, intro.lacher.<id>.<besetzt|npc>, intro.auftrag.<m|w>.",
+  "eintraege": [
+    {
+      "id": "intro.start",
+      "text": "Venedig, der sechste März siebzehnhundertvierundsechzig, die letzte Nacht des Karnevals. Im Palazzo Serafin brennen tausend Kerzen. Um halb zehn beginnt der Sonnentanz. Alle tragen dieselbe weiße Maske und stehen still wie Statuen. Nur einer tanzt durch jedes Zimmer, mit einer goldenen Sonne vor dem Gesicht: Graf Leone Serafin, der Gastgeber. Nach zwanzig Minuten verbeugt er sich, und alle klatschen."
+    },
+    {
+      "id": "intro.bibliothek",
+      "text": "Um fünf nach zehn öffnet jemand die Bibliothek. Dort sitzt Graf Leone Serafin in Hausschuhen in seinem Lesesessel. Er ist tot. Seine Stundenkerze fiel schon um zwanzig nach neun um. Da hatte der Tanz noch gar nicht begonnen. Auch sein rotes Büchlein ist weg. Alle schauen sich an, Maske für Maske. Wem haben wir da eigentlich zugeklatscht?"
+    },
+    {
+      "id": "intro.lacher.lacher_puder.besetzt",
+      "text": "Am Nachmittag puderte Bettina elf Perücken. Seitdem folgen dem Doktor drei Tauben durch das ganze Haus, und eine davon sitzt auf ihm."
+    },
+    {
+      "id": "intro.lacher.lacher_puder.npc",
+      "text": "Am Nachmittag puderte die Zuckerbäckerin elf Perücken. Seitdem folgen dem Doktor drei Tauben durch das ganze Haus, und eine davon sitzt auf ihm."
+    },
+    {
+      "id": "intro.lacher.lacher_ansage.besetzt",
+      "text": "Am Eingang meldete Eusebio feierlich die Herzogin von Parma. Es war die Stehlampe. Alle haben sich verbeugt, und einer hat sie zum Tanz gebeten."
+    },
+    {
+      "id": "intro.lacher.lacher_ansage.npc",
+      "text": "Am Eingang meldete der Haushofmeister feierlich die Herzogin von Parma. Es war die Stehlampe. Alle haben sich verbeugt, und einer hat sie zum Tanz gebeten."
+    },
+    {
+      "id": "intro.lacher.lacher_schnabel.besetzt",
+      "text": "Beim Essen verbeugte sich Doktor Oreste mit seiner Schnabelmaske über die Suppe. Danach hatte er eine Nudel im Schnabel und war sehr zufrieden."
+    },
+    {
+      "id": "intro.lacher.lacher_schnabel.npc",
+      "text": "Beim Essen verbeugte sich der Doktor mit seiner Schnabelmaske über die Suppe. Danach hatte er eine Nudel im Schnabel und war sehr zufrieden."
+    },
+    {
+      "id": "intro.auftrag.m",
+      "text": "Du bist Kommissar und nur hier, weil dein Zimmernachbar Schnupfen hat. Um fünf nach halb elf ruft jemand vom anderen Ufer durch ein Sprachrohr. Es sind die Herren der Nacht, so heißt hier die Polizei: „Das Wasser ist zu hoch! Wir kommen erst bei Sonnenaufgang! Sie sind doch vom Fach. Und Sie sind schon drüben!“"
+    },
+    {
+      "id": "intro.auftrag.w",
+      "text": "Du bist Kommissarin und nur hier, weil dein Zimmernachbar Schnupfen hat. Um fünf nach halb elf ruft jemand vom anderen Ufer durch ein Sprachrohr. Es sind die Herren der Nacht, so heißt hier die Polizei: „Das Wasser ist zu hoch! Wir kommen erst bei Sonnenaufgang! Sie sind doch vom Fach. Und Sie sind schon drüben!“"
+    }
+  ]
+}
