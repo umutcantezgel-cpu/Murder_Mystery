@@ -92,6 +92,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/siegel/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/maskenball/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/zartbitter/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/tagesfall/
@@ -566,6 +568,8 @@ flutter:
     - path: assets/klang/stimme/en/griff_blue_palm/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/griff_gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_maskenball/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/griff_nachtexpress/
       platforms: [web, windows, linux, macos]
