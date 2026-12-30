@@ -1030,6 +1030,41 @@ eigene Weg entsteht als zweiter Streifen unter dem gehörten. Ein Schritt zurüc
 | `wege` | was man zu einem Weg denkt: `von`, `nach`, `text`, dazu `klang`, wenn es nur für genau diesen gilt |
 | `person`, `anfang` | wer bei `P` sitzt und was dasteht, bis man etwas tut |
 
+## `nachtragen`: wie geht der Satz weiter?
+
+Auf dem Papier stehen halbe Sätze, die jemand für ganze gehalten hat. Darunter ist ein dicker Strich oder ein Ende, das sich jemand nur dazugedacht hat. Man reibt es mit
+dem Radiergummi weg, dann erscheinen drei Pünktchen. Auf den Funden daneben steht, wie es wirklich weitergeht: antippen liest vor, auf den Satz ziehen schreibt es mit dem
+Bleistift hin. Passt es nicht, kringelt sich eine Welle darunter, und man radiert es wieder weg. Regeln: `nachtragen_spiel.dart`, Bild: `bild/nachtragen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `saetze` | drei bis sechs: `halb`, `rest` (steht auf dem Fund und wird abgeschrieben), `bild` (Fundstück), `farbe`, `alt` (ein falsches Ende, das schon dasteht), `dazu` (was gesagt wird, wenn der Satz ganz ist), `wer` (wessen Satz es ist: mit Gesicht und Stimme), `look` |
+| `strich` | unter jedem halben Satz ohne `alt` steht ein dicker Strich, der erst weg muss |
+| `uebrig` | Funde, die zu keinem Satz gehören: `bild`, `text`. Zusammen höchstens acht Funde |
+| `form` | `heft` (ein Notizblock) oder `karten` (jeder Satz auf seinem eigenen Zettel) |
+| `raster` | `liniert` statt kariert; dazu `papier`, `tisch` und `schrift` als Farbe |
+| `anfang`, `sauber`, `falsch`, `ganz` | was zuerst dasteht, nach dem ersten Radieren, beim falschen Ende und zum Schluss |
+
+Anführungszeichen und Pünktchen gehören in den Text (`„Ich gehe …“`), auf dem Papier steht der Satz ohne sie.
+
+## `verteilen`: wem gehört das?
+
+Oben stehen die Leute hinter einem Brett mit ihren Namen, unten liegen die Sachen. Wer eine antippt, sieht hinein (oder hebt die silberne Haube), wer jemanden antippt,
+hört, was er von sich erzählt. Dann zieht man jedes Ding zu dem Menschen, dem es gehört. Alle sehen hin, wenn etwas vom Tisch genommen wird, und wer gemeint sein
+könnte, streckt die Hand aus. Beim ersten Hineinsehen macht die richtige Person einen Augenblick lang große Augen. Liegt für jemanden nichts da, muss man am Ende auf
+ihn zeigen. Regeln: `verteilen_spiel.dart`, Bild: `bild/verteilen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `leute` | zwei bis acht: `wer`, `name`, `dank` (wenn die Sache da ist), `vor` (was jemand von sich erzählt), `nein` (wenn es die falsche ist), dazu `look`, wenn die Figur im Kapitel nicht vorkommt oder hier anders aussieht: `{"hat": "none"}` nimmt ihr nur den Hut ab |
+| `stuhl` | an diesem Platz sitzt niemand, da steht nur ein Stuhl |
+| `dinge` | zwei bis acht: `bild` (Fundstück), `wem`, `name` (von außen), `text` (was man darin sieht), `drin` (bis zu drei Fundstücke, die dann herausschauen), `farbe`, `haube`. Bei `oelflasche` und `oeltuch` ist `drin` ein Duft: Er steigt auf und verfliegt |
+| `ort` | `gewoelbe`, `tapete`, `holz`, `nacht`, `zelt`, `halle`, `garten` (Schrebergarten am Morgen) oder `schiff` (unter Deck); dazu `wand` und `tisch` als Farbe, `tuch`: ein Tischtuch statt Holz, `preis`: an allem hängt ein gemaltes Preisschild |
+| `anfang`, `falsch` | was zuerst dasteht, und was bei der falschen Person dasteht, wenn sie selbst nichts sagt |
+| `frage` | wenn alles verteilt ist und jemand leer ausgeht. Was diese Person dann sagt, steht in ihrem `dank` |
+
+Höchstens eine Person darf leer ausgehen. Eine kann auch mehrere Dinge bekommen.
+
 ## `mitschrift`: was ist da drüben los?
 
 Man hält den Stift gedrückt, solange etwas zu hören ist, und lässt los, wenn es still wird. Der Strich läuft von selbst über den Zettel und zittert so laut, wie es

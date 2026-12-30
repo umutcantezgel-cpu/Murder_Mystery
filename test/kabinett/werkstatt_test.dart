@@ -27,6 +27,8 @@ import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
 import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
 import 'package:mordakte/handgriffe/mitschrift_spiel.dart';
 import 'package:mordakte/handgriffe/schreibprobe_spiel.dart';
+import 'package:mordakte/handgriffe/verteilen_spiel.dart';
+import 'package:mordakte/handgriffe/nachtragen_spiel.dart';
 import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
 import 'package:mordakte/handgriffe/zwilling_spiel.dart';
 import 'package:mordakte/handgriffe/laufweg_spiel.dart';
@@ -345,6 +347,32 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('nachtragen')) {
+      final s = NachtragenSpiel(szene), grund = '$stufe $saat';
+      expect(s.saetze, hasLength(const [3, 4, 4, 5, 6][stufe - 1]), reason: grund);
+      expect(s.belege, hasLength(const [3, 5, 6, 7, 8][stufe - 1]), reason: grund);
+      expect({for (final b in s.belege) b.bild}, hasLength(s.belege.length), reason: 'Keine zwei Funde sehen gleich aus. $grund');
+      expect([for (final x in s.saetze) ...[x.halb, x.rest], szene['ende']].every((t) => '$t'.length > 4 && !'$t'.contains('{')), isTrue, reason: grund);
+      expect(s.saetze.every((x) => x.halb.endsWith('…“') || x.halb.endsWith('…”')), isTrue, reason: grund);
+      for (var i = 0; i < 4000 && !s.fertig; i++) {
+        if (i % 40 == 0) s.tipp();
+        s.schritt(0.05, (_, _) {});
+      }
+      expect((s.fertig, s.fehler), (true, 0), reason: grund);
+    }
+    for (final (stufe, saat, szene) in alle('verteilen')) {
+      final s = VerteilenSpiel(szene), grund = '$stufe $saat';
+      expect(s.leute, hasLength(const [3, 4, 5, 5, 6][stufe - 1]), reason: grund);
+      expect(s.dinge, hasLength(s.leute.length - (stufe > 2 ? 1 : 0)), reason: grund);
+      expect({for (final d in s.dinge) d.bild}, hasLength(s.dinge.length), reason: 'Keine zwei Taschen sehen gleich aus. $grund');
+      expect(s.leer == null, stufe < 3, reason: grund);
+      for (final d in s.dinge) {
+        expect(s.gib(d, s.leute.firstWhere((p) => p.wer != d.wem)), Verteilding.nein, reason: grund);
+        expect(s.gib(d, s.wem(d)), Verteilding.passt, reason: grund);
+      }
+      if (s.leer case final p?) expect(s.zeige(p), Verteilding.geschafft, reason: grund);
+      expect(s.geschafft, isTrue, reason: grund);
     }
     for (final (stufe, saat, szene) in alle('mitschrift')) {
       final s = MitschriftSpiel(szene), grund = '$stufe $saat';

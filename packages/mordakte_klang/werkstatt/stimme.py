@@ -156,7 +156,7 @@ def kapitelzeilen(k):
         if h.get('handgriff') == 'kuerzen':
             # Was nach dem Streichen übrig bleibt, wird vorgelesen.
             yield from zeilen('band', [x['kurz'] for x in h['saetze']])
-        elif h.get('handgriff') != 'fragestreifen':
+        elif h.get('handgriff') not in ('fragestreifen', 'nachtragen'):
             yield from zeilen('band', h.get('saetze'))
         yield from zeilen('band', h.get('schnipsel'))
         yield from zeilen('anruf', [h['anruf']] if h.get('anruf') else ())
@@ -215,6 +215,8 @@ def griffzeilen(k):
                   *([*({'text': x.get('falsch')} for x in h.get('funde', ())), {'text': h.get('anfang')}, {'text': h.get('stern')}] if h.get('handgriff') == 'wochenplan' else ()),
                   *([*({'text': x.get(k), 'sagt': h.get('wer')} for x in h.get('leute', ()) for k in ('text', 'falsch')), {'text': h.get('anfang')}, *({'text': h.get(k), 'sagt': h.get('wer')} for k in ('helltext', 'farbtext', 'frage'))] if h.get('handgriff') == 'zwilling' else ()),
                   *([{'text': h.get('anfang')}, *({'text': h.get(k), 'sagt': h.get('wer')} for k in ('dann', 'frage', 'falsch')), *({'text': z.get('text'), 'sagt': h.get('wer')} for z in h.get('ziele', ()))] if h.get('handgriff') == 'mitschrift' else ()),
+                  *([*({'text': x.get(k), 'sagt': None if x.get('stuhl') else x.get('wer')} for x in h.get('leute', ()) for k in ('vor', 'dank', 'nein')), *({'text': x.get('name')} for x in h.get('dinge', ())), *({'text': h.get(k)} for k in ('anfang', 'frage', 'falsch'))] if h.get('handgriff') == 'verteilen' else ()),
+                  *([*({'text': x.get(k), 'sagt': None if k == 'rest' else x.get('wer')} for x in h.get('saetze', ()) for k in ('halb', 'rest', 'dazu')), *({'text': x.get('text')} for x in h.get('uebrig', ())), *({'text': h.get(k)} for k in ('anfang', 'sauber', 'falsch', 'ganz'))] if h.get('handgriff') == 'nachtragen' else ()),
                   *([*({'text': k.get('text')} for k in h.get('kanten', ())), *({'text': x} for x in h.get('nochmal', ())), *({'text': h.get(w)} for w in ('anfang', 'nochwie', 'ganz'))] if h.get('handgriff') == 'kantenprobe' else ()),
                   *([*({'text': x} for l in h.get('laute', ()) for x in (l.get('zettel'), l.get('text'))), *({'text': h.get(w)} for w in ('anfang', 'frage', 'ganz'))] if h.get('handgriff') == 'laermstreifen' else ()),
                   *([{'text': h.get('bricht')}, *({'text': z} for z in h.get('zeilen', ()))] if h.get('handgriff') == 'streifen' else ()),

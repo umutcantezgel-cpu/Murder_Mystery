@@ -12,7 +12,7 @@ Map<String, dynamic> _json(String pfad) => jsonDecode(File(pfad).readAsStringSyn
 
 void main() {
   final alibi = _json('content/alibi/vorrat.json'), zeuge = _json('content/augenzeuge/vorrat.json'), gesucht = _json('content/gesucht/vorrat.json');
-  for (final s in ['de']) {
+  for (final s in ['de', 'en']) {
     test('Protokoll, Schaffner und Fahndung sagen alles, was auf dem Tisch liegt ($s)', () {
       final band = Kapitelstimme.aus('tisch', File('assets/klang/stimme/${s == 'de' ? '' : 'en/'}tisch/zeilen.band').readAsBytesSync()), t = _json('lib/l10n/app_$s.arb');
       List<String> liste(Object? was) => [for (final x in was! as List) (x as Map)[s] as String];

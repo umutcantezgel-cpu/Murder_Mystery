@@ -53,6 +53,12 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Hineinsehen, zuhören und jedem das Seine in die Hand geben (`verteilen_spiel.dart`).
+  verteilen,
+
+  /// Einen Strich wegradieren und den halben Satz darüber zu Ende schreiben (`nachtragen_spiel.dart`).
+  nachtragen,
+
   /// Mit dem Bleistift mitschreiben, solange etwas zu hören ist, und die Zettel vergleichen (`mitschrift_spiel.dart`).
   mitschrift,
 

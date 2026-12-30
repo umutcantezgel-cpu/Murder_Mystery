@@ -168,8 +168,9 @@ class Mime {
   Offset imBild(Offset p, Offset o, double b) => o + (Offset(50, masse.hoch) + (p - const Offset(50, 50)) * masse.mass) * (b / 100);
 
   /// Malt die Figur so, dass ihr Bild die Breite [b] hat und seine Ecke bei [o] liegt. [davor] kommt zwischen Leib und Hände,
-  /// [binde] verbindet ihr mit einem Geschirrtuch dieser Farbe die Augen.
-  void male(Canvas c, Offset o, double b, Haltung h, {Color? binde, VoidCallback? davor}) {
+  /// [binde] verbindet ihr mit einem Geschirrtuch dieser Farbe die Augen. Steht etwas zwischen allen und ihren Händen, malt man
+  /// erst die einen ohne [arme] und dann die anderen ohne [leib].
+  void male(Canvas c, Offset o, double b, Haltung h, {Color? binde, VoidCallback? davor, bool leib = true, bool arme = true}) {
     final fein = Paint()..filterQuality = FilterQuality.medium, m = masse;
     c
       ..save()
@@ -187,6 +188,17 @@ class Mime {
       ..translate(-50, -m.hoch);
     zurBueste();
     c.translate(h.weg.dx, h.weg.dy);
+    if (leib) _leibUndKopf(c, h, bild, vonDerBueste, binde);
+    davor?.call();
+    if (arme) {
+      _arm(c, h, false);
+      _arm(c, h, true);
+    }
+    c.restore();
+  }
+
+  void _leibUndKopf(Canvas c, Haltung h, void Function(ui.Image) bild, VoidCallback vonDerBueste, Color? binde) {
+    final m = masse;
     c.save();
     vonDerBueste();
     bild(_rumpf);
@@ -205,10 +217,6 @@ class Mime {
     if (binde != null) _augenbinde(c, binde);
     c.restore();
     if (h.hauch > 0) _pusten(c, h);
-    davor?.call();
-    _arm(c, h, false);
-    _arm(c, h, true);
-    c.restore();
   }
 
   /// Ein gefaltetes Geschirrtuch um den Kopf, auf der Seite geknotet, auf der das Ohr zu sehen ist.

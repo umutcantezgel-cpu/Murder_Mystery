@@ -8,7 +8,7 @@ import 'package:mordakte/kalender/vorrat.dart';
 import 'package:mordakte/klang/kapitelstimme.dart';
 
 void main() {
-  for (final s in ['de']) {
+  for (final s in ['de', 'en']) {
     test('Zu jedem Fundstück reden Kolb und die drei, die es vermissen ($s)', () {
       final band = Kapitelstimme.aus('kalender', File('assets/klang/stimme/${s == 'de' ? '' : 'en/'}kalender/zeilen.band').readAsBytesSync());
       final alle = [

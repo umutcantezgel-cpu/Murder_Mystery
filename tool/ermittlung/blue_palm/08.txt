@@ -448,33 +448,14 @@ Fünf halbe Sätze, alle in deiner Schrift. Unter jeden hast du gestern einen St
 +griff ergaenzen raetsel=r_haelften gibt=bp_ganze_saetze
 # Die zweiten Hälften dazuschreiben
 = Add the second halves
-@raetsel r_haelften art=zuordnen
+@raetsel r_haelften art=handgriff
 # Nach der Pause
 = After the pause
 Eins. Zwei. Drei. Was kam danach?
 = One. Two. Three. What came next?
-+links
-„Sol bekommt keinen Cent …“
-= “Sol won’t get a cent …”
-„Mit dem Lied ist Schluss …“
-= “That song is finished …”
-„Den Bus nach Nashville kannst du vergessen …“
-= “You can forget about that bus to Nashville …”
-„Nächste Woche brauche ich keinen Hausmeister …“
-= “Next week I won’t need a janitor …”
-„Montag rufe ich in Houston an …“
-= “Monday I’m calling Houston …”
-+rechts
-„… sie bekommt das ganze Haus.“
-= “… she’s getting the whole house.”
-„… ab jetzt singt sie ihre eigenen.“
-= “… from now on she’s singing her own.”
-„… vorn links steht etwas Besseres.“
-= “… there’s something better out front on the left.”
-„… du gehst nämlich angeln.“
-= “… because you’re going fishing.”
-„… und sage ihr, was für einen Sohn sie hat.“
-= “… to tell her what kind of son she’s got.”
+$ handgriff: "nachtragen"
+$ strich: true
+$ tisch: "5A3F33"
 ? Fang mit dem Tresor an. „Sie bezahlt dafür keinen Cent.“
 = Start with the safe. “She won’t pay a cent for it.”
 ? Der Bus und der blaue Wagen gehören zusammen. Die Angeln standen hinter dem Trockner.
@@ -483,6 +464,53 @@ Eins. Zwei. Drei. Was kam danach?
 = Five people hated him yesterday, each because of a pause. There was a present inside every pause.
 ! Nachgefragt hat keiner. Du liest es noch einmal. Du zählst dich mit. Sechs.
 = None of them asked. You read it again. You count yourself in. Six.
++anfang
+Unter jedem Satz ein Strich, als wäre er fertig. Radier ihn weg.
+= A line under every sentence, as if it were finished. Rub it out.
++sauber
+Eins. Zwei. Drei. Da kommt noch etwas.
+= One. Two. Three. There’s more to come.
++falsch
+Das war eine andere Pause. Radier es wieder weg.
+= That was a different pause. Rub it out again.
++ganz
+Jetzt steht alles da. Einen Tag zu spät.
+= Now it’s all there. One day too late.
++satz bild=urkunde
+# „Sol bekommt keinen Cent …“
+= “Sol won’t get a cent …”
+„… sie bekommt das ganze Haus.“
+= “… she’s getting the whole house.”
+! Sol hat nur „keinen Cent“ gehört.
+= All Sol heard was “won’t get a cent.”
++satz bild=mikrofon
+# „Mit dem Lied ist Schluss …“
+= “That song is finished …”
+„… ab jetzt singt sie ihre eigenen.“
+= “… from now on she’s singing her own.”
+! Viv hat nur „Schluss“ gehört.
+= All Viv heard was “finished.”
++satz bild=autoschluessel
+# „Den Bus nach Nashville kannst du vergessen …“
+= “You can forget about that bus to Nashville …”
+„… vorn links steht etwas Besseres.“
+= “… there’s something better out front on the left.”
+! Toby hat nur „vergessen“ gehört.
+= All Toby heard was “forget.”
++satz bild=angelruten
+# „Nächste Woche brauche ich keinen Hausmeister …“
+= “Next week I won’t need a janitor …”
+„… du gehst nämlich angeln.“
+= “… because you’re going fishing.”
+! Gus hat nur „keinen Hausmeister“ gehört.
+= All Gus heard was “won’t need a janitor.”
++satz bild=postkarte
+# „Montag rufe ich in Houston an …“
+= “Monday I’m calling Houston …”
+„… und sage ihr, was für einen Sohn sie hat.“
+= “… to tell her what kind of son she’s got.”
+! Dale hat nur „Houston“ gehört.
+= All Dale heard was “Houston.”
 @fakt bp_ganze_saetze gedanke bleibt
 # Was nach der Pause kam
 = What came after the pause

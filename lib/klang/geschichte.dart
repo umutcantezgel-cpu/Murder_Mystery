@@ -65,7 +65,7 @@ enum Kapitelszene {
 /// Oud, Neon und Sendehaus mit Synthbass. Auf dem Handy klingt überall die erste.
 String _schleichen(String? akte) => switch (akte) {
   _ when _handy => 'schleichen',
-  'schlosskeller' || 'gewoelbe' || 'ravensmoor' => 'schleichen_haus',
+  'schlosskeller' || 'gewoelbe' || 'ravensmoor' || 'zartbitter' => 'schleichen_haus',
   'siegel' => 'schleichen_sand',
   'blue_palm' || 'sendeschluss' => 'schleichen_neon',
   _ => 'schleichen',
@@ -76,7 +76,7 @@ String _schleichen(String? akte) => switch (akte) {
 String _verhoer(String? akte) => switch (akte) {
   'gewoelbe' || 'ravensmoor' => 'verhoer_schloss',
   'nachtexpress' || 'blue_palm' || 'sendeschluss' => 'verhoer_nacht',
-  'schlosskeller' || 'abendfrieden' => 'verhoer_garten',
+  'schlosskeller' || 'abendfrieden' || 'zartbitter' => 'verhoer_garten',
   'siegel' => 'verhoer_siegel',
   _ => 'verhoer',
 };
@@ -119,10 +119,20 @@ const Map<String, String> kapitelVerhoer = {
   'blue_palm_03/v_viv': 'verhoer_viv',
   'blue_palm_05': 'verhoer_dale',
   'blue_palm_07': 'verhoer_frank',
+  // Ferdinand findet alles interessant, Rosalie hört vor dem letzten Ton auf, Florentin verpasst jeden Zug, Valentin
+  // zählt bis drei, bei Philippa antwortet immer noch jemand, und Kaspar muss heizen.
+  'zartbitter_01': 'verhoer_ferdinand',
+  'zartbitter_02': 'verhoer_rosalie',
+  'zartbitter_03': 'verhoer_florentin',
+  'zartbitter_04': 'verhoer_valentin',
+  'zartbitter_05': 'verhoer_philippa',
+  'zartbitter_06': 'verhoer_kaspar',
+  'zartbitter_08': 'verhoer_kaspar',
 };
 
-/// Verhöre, die leiser spielen als die anderen. Bei Vera lebt alles davon, dass fast nichts da ist.
-const Map<String, double> verhoerPegel = {'verhoer_vera': 0.4};
+/// Verhöre, die leiser spielen als die anderen. Bei Vera lebt alles davon, dass fast nichts da ist. Steht ein Kapitel
+/// davor, gilt es nur dort: Am Tisch der Schokoladenfabrik wird Kaspar nicht verhört, sondern überredet.
+const Map<String, double> verhoerPegel = {'verhoer_vera': 0.4, 'zartbitter_08/verhoer_kaspar': 0.4};
 
 /// Szenen, die der Kern als Verhör führt und die keins sind. Wer im
 /// Souffleurkasten sitzt, hört Marlies und hundertelf Leute, sonst nichts.
@@ -177,6 +187,14 @@ const Map<String, String> kapitelOrt = {
   // Das rote Licht brennt, und hundert Leute atmen so leise sie können.
   'geschichte_11': 'atmo_rotlicht',
   'geschichte_12': 'atmo_neujahr',
+  // Am Samstagnachmittag läuft jedes Band. Nach der Tat steht alles, nur der Kessel atmet, und am sechsten Januar nicht einmal der.
+  'zartbitter_01': 'atmo_schokotag',
+  'zartbitter_03': 'atmo_schokonacht',
+  'zartbitter_04': 'atmo_schokonacht',
+  'zartbitter_05': 'atmo_schokonacht',
+  'zartbitter_06': 'atmo_schokonacht',
+  'zartbitter_07': 'atmo_schokonacht',
+  'zartbitter_09': 'atmo_schokokalt',
 };
 
 /// Was sich mitten im Kapitel ändert: Hat der Spieler das Merkmal erreicht,
@@ -263,6 +281,12 @@ const Map<String, List<(String, String?)>> kapitelWende = {
   'blue_palm_07': [('ereignis:e_zurueck', 'atmo_wagen'), ('ereignis:e_hinein', 'atmo_hurrikan')],
   // Auf einmal ist es still, und diesmal bleibt es so.
   'blue_palm_08': [('ereignis:e_sieben', 'atmo_nachsturm')],
+  // Es wird dunkel, und die Bänder gehen aus.
+  'zartbitter_01': [('ereignis:e_kakao', 'atmo_schokolade')],
+  // Zwanzig Minuten lang sieht niemand seine eigene Hand. Nach Mitternacht steht die Fabrik still.
+  'zartbitter_02': [('ereignis:e_nebel', 'atmo_schokonebel'), ('ereignis:e_klar', null), ('ereignis:e_fund', 'atmo_schokonacht')],
+  // Sechs Uhr: Das Tor geht auf, und davor steht sehr viel Vorfreude.
+  'zartbitter_07': [('ereignis:e_tor', 'atmo_schokofrueh')],
 };
 
 /// Orte, an denen die Filmmusik ganz schweigt, solange man sich umsieht oder
@@ -474,6 +498,39 @@ const Map<String, List<(String?, List<String>)>> kapitelMusik = {
     ('ereignis:zurueck24', ['fruehstueck', 'ein_wort']),
     ('ereignis:danke24', ['ein_wort', 'danach']),
     ('ereignis:schluss24', []),
+  ],
+  // Im Nebel spielt niemand, und danach ist es erst wieder laut und dann sehr still.
+  'zartbitter_02': [
+    (null, ['zartbitter', 'zartbitter_ruhig']),
+    ('ereignis:e_nebel', []),
+    ('ereignis:e_klar', ['zartbitter_ruhig', 'zartbitter_spur']),
+    ('ereignis:e_fund', []),
+    ('ereignis:e_laternen', ['zartbitter_nacht', 'zartbitter_spur']),
+    ('ereignis:e_zwoelf', ['zartbitter_nacht', 'zartbitter_ruhig']),
+  ],
+  // Balduin geht seine Runde, bis er vor Herrn Schmidt die Mütze abnimmt.
+  'zartbitter_05': [
+    (null, ['zart_runde', 'zartbitter_spur']),
+    ('ereignis:e_geschmolzen', ['zartbitter_ruhig', 'zartbitter_nacht', 'zartbitter_spur']),
+  ],
+  // Zwanzig Löcher im Papier sind an der Wand lauter Sterne.
+  'zartbitter_06': [
+    (null, ['zartbitter_nacht', 'zartbitter_spur']),
+    ('ereignis:e_sterne', ['zart_runde', 'zartbitter_nacht', 'zartbitter_spur']),
+  ],
+  'zartbitter_07': [
+    (null, ['zartbitter_nacht', 'zartbitter_spur']),
+    ('ereignis:e_alle', ['zart_stunde', 'zartbitter_nacht']),
+    ('ereignis:e_tor', ['zart_stunde', 'zartbitter_ruhig']),
+  ],
+  // Das blaue Buch liest man in die Stille hinein, und das Wort „Stall“ auch.
+  'zartbitter_08': [
+    (null, ['zartbitter_ruhig', 'zartbitter_nacht']),
+    ('ereignis:e_seite1', []),
+    ('ereignis:e_stall', []),
+  ],
+  'zartbitter_09': [
+    (null, ['zart_stunde', 'zartbitter_ruhig']),
   ],
 };
 
@@ -812,7 +869,22 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
     ('ereignis:schiff24', {'barkasse': 'quelle_barkasse', 'frachtschiff': 'quelle_frachter', 'klang/barkasse': 'atmo_laengsseits'}),
     ('ereignis:zurueck24', {'barkasse': null, 'frachtschiff': null, 'klang/barkasse': 'atmo_unterdeck'}),
   ],
+  // Um neun hält Valentin die Bänder an. Nachts läuft nur, was von allein läuft, und am sechsten Januar nichts mehr.
+  'zartbitter_02': _feierabend,
+  'zartbitter_03': _feierabend,
+  'zartbitter_04': _feierabend,
+  'zartbitter_05': _feierabend,
+  'zartbitter_06': _feierabend,
+  'zartbitter_07': _feierabend,
+  'zartbitter_09': [
+    (null, {'schoko_kessel': null, 'schoko_laufband': null, 'schoko_walzwerk': null, 'schoko_druck': null, 'schoko_brunnen': null}),
+  ],
 };
+
+/// Die Schokoladenfabrik nach der Arbeit: Die Bänder und das Walzwerk stehen.
+const _feierabend = <(String?, Map<String, String?>)>[
+  (null, {'schoko_laufband': null, 'schoko_walzwerk': null}),
+];
 
 /// Das Motel ohne Leitung: Musik, Wäsche und Schild stehen still, draußen läuft Helena.
 const _notstrom = <(String?, Map<String, String?>)>[
@@ -861,7 +933,7 @@ const Map<String, String> schauplatz = {
 
 /// Kapitel, zu deren Filmplakat ein eigenes Stück läuft. In Blue Palm singen am Ende
 /// alle das Lied zu Ende, um das es neun Kapitel lang ging.
-const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_07': 'kammerspiele', 'geschichte_08': 'einer_mehr', 'geschichte_09': 'donnerstag', 'geschichte_10': 'hundert_stuehle', 'geschichte_11': 'live', 'geschichte_12': 'ganz', 'geschichte_13': 'zwei_stuehle', 'geschichte_14': 'maskenball', 'geschichte_15': 'tauwetter', 'geschichte_16': 'atempause', 'geschichte_17': 'haltestellen', 'geschichte_18': 'glueck_auf', 'geschichte_19': 'von_hier', 'geschichte_20': 'letzter_halt', 'geschichte_21': 'da_ist_er', 'geschichte_22': 'alle_zehn', 'geschichte_23': 'angekommen', 'geschichte_24': 'zwoelf_karten', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
+const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_07': 'kammerspiele', 'geschichte_08': 'einer_mehr', 'geschichte_09': 'donnerstag', 'geschichte_10': 'hundert_stuehle', 'geschichte_11': 'live', 'geschichte_12': 'ganz', 'geschichte_13': 'zwei_stuehle', 'geschichte_14': 'maskenball', 'geschichte_15': 'tauwetter', 'geschichte_16': 'atempause', 'geschichte_17': 'haltestellen', 'geschichte_18': 'glueck_auf', 'geschichte_19': 'von_hier', 'geschichte_20': 'letzter_halt', 'geschichte_21': 'da_ist_er', 'geschichte_22': 'alle_zehn', 'geschichte_23': 'angekommen', 'geschichte_24': 'zwoelf_karten', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht', 'zartbitter_09': 'zart_stunde'};
 
 /// Vor Gericht: Durchs Fenster kommt je Saal etwas anderes (`Saalart`), und die zweite Spur zählt,
 /// wie viele Stühle noch leer sind.
@@ -925,7 +997,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
             : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur', if (!_handy) '${akte}_nacht']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
     Kapitelszene.verhoer when verhoerStumm.contains('$kapitel/$verhoer') => Klangbild(musik: null, atmosphaere: ort, ortGilt: true),
-    Kapitelszene.verhoer => Klangbild(musik: eigenes, zweispurig: true, pegel: verhoerPegel[eigenes] ?? 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
+    Kapitelszene.verhoer => Klangbild(musik: eigenes, zweispurig: true, pegel: verhoerPegel['$kapitel/$eigenes'] ?? verhoerPegel[eigenes] ?? 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
     Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['raetsel_2', 'raetsel_3'], reihum: true),
     Kapitelszene.archiv => fest('archiv', 0.7, atmosphaere: 'atmo_buero'),
     Kapitelszene.nachtradio => const Klangbild(musik: 'nachtradio', pegel: 0.6, atmosphaere: null),

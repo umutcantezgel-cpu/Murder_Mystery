@@ -1514,11 +1514,9 @@
   },
   {
    "id": "r_haelften",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Was sie lasen und was dahinterstand",
-   "text": [
-    "Links steht, was jemand gesehen hat. Rechts steht, was Quast vermutlich vorhatte."
-   ],
+   "text": [],
    "hilfen": [
     "Ganz unten auf dem verworfenen Abspann steht etwas in sehr kleiner Schrift.",
     "Der Kalender hängt im Autorenzimmer, über den Krimis."
@@ -1526,16 +1524,44 @@
    "geloest": [
     "Dreimal ein halbes Blatt. Dreimal hat jemand die andere Hälfte selbst dazugeschrieben, und jedes Mal wurde sie böse."
    ],
-   "links": [
-    "Voss sah seinen Namen, durchgestrichen",
-    "Thea hörte ihre Sätze im Fernsehen",
-    "Bruno sah seinen Bruder als Gärtner"
-   ],
-   "rechts": [
-    "Er wollte ihn größer schreiben",
-    "Er wollte fragen und wusste nicht, wie",
-    "Er schrieb auf seinen Kalender: Vordertür"
-   ]
+   "szene": {
+    "titel": "Was sie lasen und was dahinterstand",
+    "auftrag": "Radier weg, was nur gedacht war.",
+    "handgriff": "nachtragen",
+    "raster": "liniert",
+    "papier": "EFE6CC",
+    "tisch": "4C3A2C",
+    "anfang": "Oben, was jemand gesehen hat. Darunter, was er sich dazugedacht hat.",
+    "falsch": "Das gehört auf eine andere Seite. Radier es wieder weg.",
+    "ganz": "Dreimal etwas Freundliches. Nur war niemand mehr da, um es zu sagen.",
+    "saetze": [
+     {
+      "halb": "Voss sah seinen Namen, durchgestrichen",
+      "rest": "Er wollte ihn größer schreiben",
+      "bild": "textheft",
+      "alt": "Quast wollte ihn loswerden"
+     },
+     {
+      "halb": "Thea hörte ihre Sätze im Fernsehen",
+      "rest": "Er wollte fragen und wusste nicht, wie",
+      "bild": "brief",
+      "alt": "Quast hat sie bestohlen"
+     },
+     {
+      "halb": "Bruno sah seinen Bruder als Gärtner",
+      "rest": "Er schrieb auf seinen Kalender: Vordertür",
+      "bild": "backkalender",
+      "alt": "Quast hat sich lustig gemacht"
+     }
+    ],
+    "uebrig": [
+     {
+      "bild": "kuchenstueck",
+      "text": "Am Montag gibt es Bienenstich"
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

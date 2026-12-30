@@ -2360,9 +2360,6 @@
     }
   },
   "abend_fortsetzen_verwerfen": "Abend verwerfen",
-  "@abend_fortsetzen_verwerfen": {
-    "description": "Detektei: den abgelegten Abend löschen"
-  },
   "abend_fortsetzen_fehler": "Der Abend lässt sich gerade nicht öffnen. Versuch es gleich noch einmal.",
   "@abend_fortsetzen_fehler": {
     "description": "Detektei: Laden des abgelegten Abends gescheitert; der Stand bleibt"
@@ -2382,6 +2379,9 @@
   "abend_ersetzen_nein": "Zurück",
   "@abend_ersetzen_nein": {
     "description": "Assistent: nicht ersetzen"
+  },
+  "@abend_fortsetzen_verwerfen": {
+    "description": "Detektei: den abgelegten Abend löschen"
   },
   "teilen_knopf": "Teilen",
   "@teilen_knopf": {
@@ -6819,9 +6819,9 @@
     "description": "Geheimscheibe: zweiter Tipp, die Scheibe steht richtig"
   },
   "einsatz_plakat": "Alle schlafen. Fast alle.",
-  "@einsatz_plakat": {"description": "Der eine Satz unter dem Titel der Nachteinsätze auf ihrem Plakat."},
   "einsatz_umfang": "{anzahl, plural, =1{Eine Nacht} other{{anzahl} Nächte}} zum Schleichen, allein",
   "@einsatz_umfang": {"description": "Über dem Titel der Nachteinsätze auf der Startseite: wie viele Nächte es gibt.", "placeholders": {"anzahl": {"type": "int"}}},
+  "@einsatz_plakat": {"description": "Der eine Satz unter dem Titel der Nachteinsätze auf ihrem Plakat."},
   "einsatz_titel": "Nachteinsätze",
   "@einsatz_titel": {"description": "Titel der Seite mit allen Nachteinsätzen: allein nachts in ein fremdes Haus schleichen."},
   "einsatz_einleitung": "Manches findet man nur heraus, wenn alle schlafen. Allein hinein, ungesehen wieder hinaus.",
@@ -10710,6 +10710,13 @@
   "ohr_tag_text": "Für alle dasselbe, montags leicht, sonntags schwer.",
   "ohr_tag_fertig": "Für heute beschriftet. Morgen liegt ein neues da.",
   "ohr_serie": "{n, plural, =1{Ein Tag am Stück} other{{n} Tage am Stück}}",
+  "ohr_lose": "Lose Bänder",
+  "ohr_lose_text": "Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.",
+  "ohr_leicht": "Leicht",
+  "ohr_mittel": "Mittel",
+  "ohr_schwer": "Schwer",
+  "ohr_lose_stand": "{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}",
+  "ohr_fund": "Fund {nr}",
   "@ohr_serie": {
     "placeholders": {
       "n": {
@@ -10717,12 +10724,6 @@
       }
     }
   },
-  "ohr_lose": "Lose Bänder",
-  "ohr_lose_text": "Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.",
-  "ohr_leicht": "Leicht",
-  "ohr_mittel": "Mittel",
-  "ohr_schwer": "Schwer",
-  "ohr_lose_stand": "{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}",
   "@ohr_lose_stand": {
     "placeholders": {
       "n": {
@@ -10730,7 +10731,6 @@
       }
     }
   },
-  "ohr_fund": "Fund {nr}",
   "@ohr_fund": {
     "placeholders": {
       "nr": {
@@ -16136,6 +16136,42 @@
   "ankunft_af_betrag": "9,90",
   "vog_tag_text": "Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.",
   "@vog_tag_text": {"placeholders": {}},
+  "handgriff_verteilen_auftrag": "Gib jedem, was ihm gehört.",
+  "@handgriff_verteilen_auftrag": {
+    "description": "Auftrag: Dinge vom Tisch nehmen und den Leuten geben, denen sie gehören"
+  },
+  "handgriff_verteilen_hilfe": "Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.",
+  "@handgriff_verteilen_hilfe": {
+    "description": "Erste Hilfe: Ding antippen öffnet es, ziehen gibt es jemandem, Personen antippen lässt sie etwas sagen"
+  },
+  "handgriff_verteilen_falsch": "Das gehört jemand anderem.",
+  "@handgriff_verteilen_falsch": {
+    "description": "Steht da, wenn man jemandem das falsche Ding gibt"
+  },
+  "handgriff_verteilen_frage": "Wer steht noch mit leeren Händen da?",
+  "@handgriff_verteilen_frage": {
+    "description": "Frage, wenn alles verteilt ist und eine Person nichts bekommen hat; man tippt sie an"
+  },
+  "handgriff_verteilen_hat": "Da ist schon etwas in der Hand.",
+  "@handgriff_verteilen_hat": {
+    "description": "Steht da, wenn man bei der letzten Frage jemanden antippt, der sein Ding schon hat"
+  },
+  "handgriff_nachtragen_auftrag": "Schreib die Sätze zu Ende.",
+  "@handgriff_nachtragen_auftrag": {
+    "description": "Auftrag: halbe Sätze auf Papier mit dem zu Ende schreiben, was auf gefundenen Dingen steht"
+  },
+  "handgriff_nachtragen_hilfe": "Radier den Strich weg. Dann zieh einen Fund an den Satz.",
+  "@handgriff_nachtragen_hilfe": {
+    "description": "Erste Hilfe: erst den Strich unter dem Satz wegreiben, dann ein Fundstück darauf ziehen, der Stift schreibt es ab"
+  },
+  "handgriff_nachtragen_falsch": "Der Satz stolpert. Radier das wieder weg.",
+  "@handgriff_nachtragen_falsch": {
+    "description": "Steht da, wenn das falsche Ende hingeschrieben wurde"
+  },
+  "handgriff_nachtragen_erst": "Da steht schon etwas. Radier es erst weg.",
+  "@handgriff_nachtragen_erst": {
+    "description": "Steht da, wenn man auf eine Zeile schreiben will, die noch nicht leer ist"
+  },
   "but_titel": "Der Butler war’s!",
   "but_unter": "Es klingelt, das ganze Haus wartet, und du hast fünf Sekunden.",
   "but_1": "Eine Glocke klingelt, ein Wort erscheint, und du tust es sofort.",
@@ -16143,12 +16179,27 @@
   "but_3": "Es wird immer schneller. Am Ende wartet der Hauptgang.",
   "but_abende": "Zwölf Abende",
   "but_abende_text": "{n} von {von} Abenden gedient",
-  "@but_abende_text": {"placeholders": {"n": {"type": "int"}, "von": {"type": "int"}}},
+  "@but_abende_text": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
   "but_abende_unter": "In jedem Haus verschwindet etwas. Und es war natürlich der Butler.",
   "but_erster": "Zum Probedienst",
   "but_naechster": "Zum nächsten Abend",
   "but_abend_nr": "Abend {n}",
-  "@but_abend_nr": {"placeholders": {"n": {"type": "int"}}},
+  "@but_abend_nr": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "but_abend_zu": "Dieses Haus hat noch nicht geklingelt.",
   "but_tag": "Dienst des Tages",
   "but_tag_text": "Heute klingelt es überall gleich.",
@@ -16156,13 +16207,34 @@
   "but_ohneende": "Überstunden",
   "but_ohneende_text": "Ohne Ende, bis alle Handschuhe voller Flecken sind.",
   "but_ohneende_rekord": "Dein Rekord: {n, plural, =1{eine Klingel} other{{n} Klingeln}}",
-  "@but_ohneende_rekord": {"placeholders": {"n": {"type": "int"}}},
+  "@but_ohneende_rekord": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "but_uebung": "Übungsraum",
   "but_uebung_text": "{n} von {von} Aufgaben gekonnt",
-  "@but_uebung_text": {"placeholders": {"n": {"type": "int"}, "von": {"type": "int"}}},
+  "@but_uebung_text": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
   "but_uebung_unter": "Eine Aufgabe, immer wieder. Drei Fehler sind erlaubt.",
   "but_reihe": "Beste Reihe: {n}",
-  "@but_reihe": {"placeholders": {"n": {"type": "int"}}},
+  "@but_reihe": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "but_nie": "Noch nicht gekonnt",
   "but_unbekannt": "Hat noch nicht geklingelt",
   "but_reihum": "Reihum",
@@ -16180,48 +16252,135 @@
   "but_weiter": "Weiter",
   "but_feierabend": "Feierabend machen",
   "but_zahl": "Klingel {n} von {von}",
-  "@but_zahl": {"placeholders": {"n": {"type": "int"}, "von": {"type": "int"}}},
+  "@but_zahl": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
   "but_klingel": "Klingel {n}",
-  "@but_klingel": {"placeholders": {"n": {"type": "int"}}},
+  "@but_klingel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "but_schneller": "Schneller!",
   "but_an_die_glocken": "An die Glocken",
   "but_vermisst": "Vermisst wird: {ding}",
-  "@but_vermisst": {"placeholders": {"ding": {"type": "String"}}},
+  "@but_vermisst": {
+    "placeholders": {
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
   "but_nochmal": "Noch einmal",
   "but_hilfe": "Jemand räumt heimlich auf",
   "but_hilfe_text": "Die Geschichte geht weiter, Sterne gibt es dafür keine.",
   "but_rekord_neu": "Neuer Rekord!",
   "but_geschafft": "{n, plural, =0{Keine Klingel geschafft} =1{Eine Klingel geschafft} other{{n} Klingeln geschafft}}",
-  "@but_geschafft": {"placeholders": {"n": {"type": "int"}}},
+  "@but_geschafft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "but_flecken": "{n, plural, =0{Kein einziger Fleck} =1{Ein Fleck} other{{n} Flecken}}",
-  "@but_flecken": {"placeholders": {"n": {"type": "int"}}},
+  "@but_flecken": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "but_zeugnis": "Arbeitszeugnis",
   "but_zeugnis_agentur": "Agentur {name}",
-  "@but_zeugnis_agentur": {"placeholders": {"name": {"type": "String"}}},
+  "@but_zeugnis_agentur": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "but_zeugnis_motto": "Haltung, auch wenn das Dach brennt",
   "but_zeugnis_kopf": "{n, plural, =1{Hat bei uns an einer Klingel gedient.} other{Hat bei uns an {n} Klingeln gedient.}}",
-  "@but_zeugnis_kopf": {"placeholders": {"n": {"type": "int"}}},
+  "@but_zeugnis_kopf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "but_klartext": "Im Klartext:",
   "but_teilen": "Zeugnis verschicken",
   "but_teilen_text": "Mein Arbeitszeugnis als Butler. Und wie ist deins?",
   "but_teilen_tag": "Dienst des Tages, {tag}: {sterne} Und du?",
-  "@but_teilen_tag": {"placeholders": {"tag": {"type": "String"}, "sterne": {"type": "String"}}},
+  "@but_teilen_tag": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "sterne": {
+        "type": "String"
+      }
+    }
+  },
   "but_dran": "{name}, es klingelt!",
-  "@but_dran": {"placeholders": {"name": {"type": "String"}}},
+  "@but_dran": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "but_nehmen": "Tippen, sobald du das Gerät hast",
   "but_raus": "{name} hat keine Handschuhe mehr",
-  "@but_raus": {"placeholders": {"name": {"type": "String"}}},
+  "@but_raus": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "but_sieger": "{name} behält die weiße Weste",
-  "@but_sieger": {"placeholders": {"name": {"type": "String"}}},
+  "@but_sieger": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "but_sieger_text": "Alle anderen helfen beim Abwasch.",
   "but_punkte": "{a} zu {b}",
-  "@but_punkte": {"placeholders": {"a": {"type": "int"}, "b": {"type": "int"}}},
+  "@but_punkte": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
   "but_beide": "Beide gleich schnell",
   "but_du_schneller": "Schneller! Zwei Punkte",
   "but_du_auch": "Geschafft, ein Punkt",
   "but_du_nicht": "Daneben",
   "but_duell_sieg": "{name} gewinnt das Duell",
-  "@but_duell_sieg": {"placeholders": {"name": {"type": "String"}}},
+  "@but_duell_sieg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "but_revanche": "Revanche",
   "but_schluss": "Das Ende noch einmal lesen",
   "but_wer": "Wer spielt mit?",
@@ -16229,7 +16388,13 @@
   "but_marke": "Allein, zu zweit oder bis zu acht Leute",
   "but_hin": "Es klingelt",
   "but_plakat_stand": "{n, plural, =1{Ein Dienst} other{{n} Dienste}}",
-  "@but_plakat_stand": {"placeholders": {"n": {"type": "int"}}},
+  "@but_plakat_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "but_tag_schein": "Zwölf Aufgaben und ein Hauptgang. Heute klingelt es überall gleich.",
   "abzeichen_haltung": "Haltung!",
   "abzeichen_haltung_text": "Diene in „Der Butler war’s!“ an allen zwölf Abenden.",

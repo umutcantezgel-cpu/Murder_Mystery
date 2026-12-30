@@ -39824,6 +39824,60 @@ abstract class L {
   /// **'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.'**
   String get vog_tag_text;
 
+  /// Auftrag: Dinge vom Tisch nehmen und den Leuten geben, denen sie gehören
+  ///
+  /// In de, this message translates to:
+  /// **'Gib jedem, was ihm gehört.'**
+  String get handgriff_verteilen_auftrag;
+
+  /// Erste Hilfe: Ding antippen öffnet es, ziehen gibt es jemandem, Personen antippen lässt sie etwas sagen
+  ///
+  /// In de, this message translates to:
+  /// **'Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.'**
+  String get handgriff_verteilen_hilfe;
+
+  /// Steht da, wenn man jemandem das falsche Ding gibt
+  ///
+  /// In de, this message translates to:
+  /// **'Das gehört jemand anderem.'**
+  String get handgriff_verteilen_falsch;
+
+  /// Frage, wenn alles verteilt ist und eine Person nichts bekommen hat; man tippt sie an
+  ///
+  /// In de, this message translates to:
+  /// **'Wer steht noch mit leeren Händen da?'**
+  String get handgriff_verteilen_frage;
+
+  /// Steht da, wenn man bei der letzten Frage jemanden antippt, der sein Ding schon hat
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist schon etwas in der Hand.'**
+  String get handgriff_verteilen_hat;
+
+  /// Auftrag: halbe Sätze auf Papier mit dem zu Ende schreiben, was auf gefundenen Dingen steht
+  ///
+  /// In de, this message translates to:
+  /// **'Schreib die Sätze zu Ende.'**
+  String get handgriff_nachtragen_auftrag;
+
+  /// Erste Hilfe: erst den Strich unter dem Satz wegreiben, dann ein Fundstück darauf ziehen, der Stift schreibt es ab
+  ///
+  /// In de, this message translates to:
+  /// **'Radier den Strich weg. Dann zieh einen Fund an den Satz.'**
+  String get handgriff_nachtragen_hilfe;
+
+  /// Steht da, wenn das falsche Ende hingeschrieben wurde
+  ///
+  /// In de, this message translates to:
+  /// **'Der Satz stolpert. Radier das wieder weg.'**
+  String get handgriff_nachtragen_falsch;
+
+  /// Steht da, wenn man auf eine Zeile schreiben will, die noch nicht leer ist
+  ///
+  /// In de, this message translates to:
+  /// **'Da steht schon etwas. Radier es erst weg.'**
+  String get handgriff_nachtragen_erst;
+
   /// No description provided for @but_titel.
   ///
   /// In de, this message translates to:

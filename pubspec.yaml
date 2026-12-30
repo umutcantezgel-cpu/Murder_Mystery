@@ -134,6 +134,10 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/bunterabend/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/elstern/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/elstern_zeugen/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gericht_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gericht_blue_palm/
@@ -426,6 +430,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/unruh/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/vogelfrei/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_blue_palm/
@@ -510,6 +516,8 @@ flutter:
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/gewoelbe_09/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/kalender/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/maulwurf/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/nachtexpress_01/
@@ -656,7 +664,11 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/stummfilm/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/tisch/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/unruh/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/vogelfrei/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_abendfrieden/
       platforms: [web, windows, linux, macos]

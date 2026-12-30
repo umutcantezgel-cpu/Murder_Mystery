@@ -1358,11 +1358,9 @@
   },
   {
    "id": "r_ausschnitte",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Wo Zeitungen nie aufhören",
-   "text": [
-    "Links kleben die Ausschnitte vom Büro. Rechts liegen Sätze aus den ganzen Zeitungen, die Quast sich später besorgt hat. Was gehört wohin?"
-   ],
+   "text": [],
    "hilfen": [
     "Der Butler fand einen Brief. Im Wüstensand stand ein Lager.",
     "Karl Kessel ist Dreher. Er arbeitet an einer Drehbank."
@@ -1370,18 +1368,35 @@
    "geloest": [
     "Viermal ein Geständnis oder ein Urteil. Viermal ein Satz danach. Und immer derselbe winzige Zacken in der Kante."
    ],
-   "links": [
-    "Achtzehnhunderteinundneunzig: „Der Butler hat gestanden.“",
-    "Neunzehnhundertsiebenundzwanzig: „Es war kein Fluch.“",
-    "Neunzehnhunderteinunddreißig: „Der Zug hat Paris erreicht.“",
-    "Neunzehnhundertsiebenundfünfzig: „Kessel muss drei Jahre sitzen.“"
-   ],
-   "rechts": [
-    "„Ein Gast namens Vale fragt, wer ihm den Brief hingelegt hat.“",
-    "„Gesucht wird eine Dame, die im Lager Schattenrisse schnitt.“",
-    "„Das Fräulein, das die Telegramme tippte, war nicht zu sprechen.“",
-    "„Drei Zeugen hatten ihn zur selben Zeit an der Drehbank gesehen.“"
-   ]
+   "szene": {
+    "titel": "Wo Zeitungen nie aufhören",
+    "auftrag": "Leg an jeden Ausschnitt, was fehlt.",
+    "handgriff": "haelften",
+    "schrift": "druck",
+    "saat": 3,
+    "anfang": "Links liegen die Ausschnitte vom Büro. Rechts liegt, was in den ganzen Zeitungen gleich danach kam.",
+    "falsch": "Da scheint Licht hindurch. Das stand in einer anderen Zeitung.",
+    "ganz": "Vier Zeitungen, und in jeder war ein Satz mehr.",
+    "paare": [
+     {
+      "links": "1891: „Der Butler hat gestanden.“",
+      "rechts": "„Ein Gast namens Vale fragt, wer ihm den Brief hingelegt hat.“"
+     },
+     {
+      "links": "1927: „Es war kein Fluch.“",
+      "rechts": "„Gesucht wird eine Dame, die im Lager Schattenrisse schnitt.“"
+     },
+     {
+      "links": "1931: „Der Zug hat Paris erreicht.“",
+      "rechts": "„Das Fräulein, das die Telegramme tippte, war nicht zu sprechen.“"
+     },
+     {
+      "links": "1957: „Kessel muss drei Jahre sitzen.“",
+      "rechts": "„Drei Zeugen hatten ihn zur selben Zeit an der Drehbank gesehen.“"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_abspann",
