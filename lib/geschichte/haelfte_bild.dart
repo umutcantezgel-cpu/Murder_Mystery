@@ -10,24 +10,30 @@ import 'schattenriss.dart';
 /// Hälfte mit Hut und Mantelkragen, rechts fehlt das Gesicht; nur ein gestrichelter Umriss sagt,
 /// wo es war. Ein roter Faden führt aus dem Bild. Füllt den Platz, unten bündig.
 class HaelfteBild extends StatelessWidget {
-  const HaelfteBild({super.key});
+  const HaelfteBild({super.key, this.gezogen = 1});
+
+  /// Wie weit der Faden schon gezogen ist, 0 bis 1.
+  final double gezogen;
 
   @override
-  Widget build(BuildContext context) => const RepaintBoundary(
-    child: CustomPaint(painter: HaelfteMaler(), size: Size.infinite),
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: CustomPaint(painter: HaelfteMaler(gezogen: gezogen), size: Size.infinite),
   );
 }
 
 /// Der Maler dazu, auch für die Bilder der Shopseite (tool/steam/figuren.dart).
 class HaelfteMaler extends CustomPainter {
-  const HaelfteMaler({this.faden = true});
+  const HaelfteMaler({this.faden = true, this.gezogen = 1});
 
   /// Der rote Faden vom Blatt bis an den rechten Rand.
   final bool faden;
+  final double gezogen;
 
   static const _papier = Color(0xFFF1E9DA);
   static const _schwarz = Color(0xFF121013);
-  static const _faden = Color(0xFFD5162F);
+  
+  /// Das Rot des Fadens, der durch die ganze Geschichte führt.
+  static const rot = Color(0xFFD5162F);
 
   /// Der Riss: eine gezackte Linie von oben nach unten um die Mitte des Kopfes.
   static Path _riss(double x, double oben, double unten, int samen, double weite) {
@@ -104,10 +110,11 @@ class HaelfteMaler extends CustomPainter {
 
     // Der Faden: vom Blatt quer durch das, was fehlt, und aus dem Bild.
     if (!faden) return canvas.restore();
-    final linie = Path()
+    final ganz = Path()
       ..moveTo(41, 60)
       ..cubicTo(58, 71, 74, 49, 92, 55)
       ..cubicTo(108, 60, 118, 45, 170, 38);
+    final linie = gezogen >= 1 ? ganz : ganz.computeMetrics().fold(Path(), (p, m) => p..addPath(m.extractPath(0, m.length * gezogen), Offset.zero));
     canvas
       ..drawPath(
         linie.shift(const Offset(0.6, 1.4)),
@@ -123,10 +130,10 @@ class HaelfteMaler extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 0.95
           ..strokeCap = StrokeCap.round
-          ..color = _faden,
+          ..color = rot,
       )
       ..drawCircle(const Offset(41.4, 60.8), 2.2, Paint()..color = const Color(0x80000000))
-      ..drawCircle(const Offset(41, 60), 2, Paint()..color = _faden)
+      ..drawCircle(const Offset(41, 60), 2, Paint()..color = rot)
       ..drawCircle(const Offset(40.4, 59.3), 0.6, Paint()..color = const Color(0xCCFFFFFF))
       ..restore();
   }
@@ -134,5 +141,5 @@ class HaelfteMaler extends CustomPainter {
   static Path _stueck(Papierstueck s) => s.eckig ? (Path()..addPolygon(s.punkte, !s.offen)) : SchattenrissMaler.kurve(s.punkte, zu: !s.offen);
 
   @override
-  bool shouldRepaint(HaelfteMaler alt) => alt.faden != faden;
+  bool shouldRepaint(HaelfteMaler alt) => alt.faden != faden || alt.gezogen != gezogen;
 }

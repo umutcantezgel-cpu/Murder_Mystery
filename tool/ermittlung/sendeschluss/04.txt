@@ -401,25 +401,82 @@ Sieben Kostüme, geliehen bis Aschermittwoch, gleich bezahlt. Unterschrieben hat
 = One cook, one Frog Prince, one chimney sweep
 - Dankend erhalten. T. Winkel. Bitte keine Suppe auf den Bischof.
 = Received with thanks. T. Winkel. Please, no soup on the bishop.
-@raetsel r_buegel art=auswahl
+@raetsel r_buegel art=handgriff
 # Acht Schildchen, sieben Kostüme
 = Eight tags, seven costumes
-Welches Kostüm steht nicht auf der Quittung?
-= Which costume isn't on the receipt?
-$ loesung: [4]
-+optionen
-Schornsteinfeger
-= Chimney sweep
-Froschkönig
-= Frog Prince
-Musketier
-= Musketeer
-Briefträger
-= Postman
-Bischof
-= Bishop
+Was steht nicht auf der Quittung?
+= What isn't on the receipt?
+$ handgriff: "kleiderstange"
+$ wer: "thea"
 ? Lies die Quittung noch einmal. Alle anderen stehen darauf.
 = Read the receipt again. All the others are on it.
++anfang
+Thea hat auf jedes Schildchen etwas geschrieben. Nur nicht, was hier hing.
+= Thea has written something on every tag. Just not what was hanging here.
++kopf
+Faschingsverein Frohe Pilze
+= Merry Mushrooms Carnival Club
++zeile
+Ein Pirat
+= One pirate
++zeile
+Ein Bischof
+= One bishop
++zeile zahl=2
+Zwei Musketiere
+= Two musketeers
++zeile
+Ein Koch
+= One cook
++zeile
+Ein Froschkönig
+= One Frog Prince
++zeile
+Ein Schornsteinfeger
+= One chimney sweep
++schild was=feder zu=3
+# Musketier
+= Musketeer
+Die Feder knickt im Auto. Hut bitte auf den Schoß.
+= The feather bends in the car. Hat on your lap, please.
++schild was=goldkugel zu=5
+# Froschkönig
+= Frog Prince
+Kugel liegt im Schuh. Nicht küssen, das Grün färbt ab.
+= The ball is in the shoe. No kissing, the green comes off.
++schild was=loeffel zu=2
+# Bischof
+= Bishop
+Keine Suppe. Keine Soße. Kein Segen mit vollem Mund.
+= No soup. No gravy. No blessings with your mouth full.
++schild was=russ zu=6
+# Schornsteinfeger
+= Chimney sweep
+Nicht waschen. Der Schmutz gehört dazu und bringt Glück.
+= Don't wash. The dirt is part of it and brings good luck.
++schild was=augenklappe zu=1
+# Pirat
+= Pirate
+Klappe links. Wer sie rechts trägt, fällt die Treppe runter.
+= Patch on the left. Wear it on the right and you'll fall down the stairs.
++schild was=pulver zu=4
+# Koch
+= Cook
+Mütze nur lüften. Sonst fällt sie zusammen wie der Auflauf.
+= Only air the hat. Otherwise it collapses like the soufflé.
++schild was=handschuh zu=3
+# Musketier
+= Musketeer
+Einer für alle. Der zweite ist seit Ostern weg.
+= One for all. The other one has been missing since Easter.
++schild was=briefmarke boden=ja
+# Briefträger
+= Postman
+Klingelt in jedem Stück zweimal. Die Tasche ist echt.
+= Rings twice in every play. The bag is real.
++ganz
+Eines ist übrig. Hinten steht, wer heute noch gegangen ist.
+= One is left over. The back says who else walked out today.
 @fakt sd_achter ding bleibt
 # Die Uniform des Briefträgers fehlt
 = The postman's uniform is missing

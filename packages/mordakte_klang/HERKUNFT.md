@@ -454,6 +454,9 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_passagiere_abend`, `…_spannung` | Kapitänsdinner | „Blinde Passagiere“ am Kapitänstisch, zwei Spuren (das Lied vom Vormittag als Mittelteil) |
 | `musik_spiel_maulwurf`, `…_spannung` | Alles sauber | „Maulwurf im Haus“: ein Fagott gräbt und tut unschuldig, die zweite Spur kommt mit jedem Hügel näher |
 | `musik_spiel_stammrunde`, `…_spannung` | Donnerstags um acht | „Die Stammrunde“: ein Ländler aus dem Bakelitradio, die zweite Spur holt Geige, Akkordeon und Bass ins Zimmer |
+| `musik_spiel_elstern`, `…_spannung` | Bitte zurücktreten | „Die Elstern“: eine Gavotte, die auf die Bahnhofsuhr schaut, die zweite Spur „Am Gleis“ kommt, wenn der Zug gleich fährt |
+| `musik_spiel_elstern_abteil` | Schlafwagen dritter Klasse | „Die Elstern“ unterwegs, im Zug und auf dem Schiff |
+| `musik_spiel_kalender` | Fünf vor acht | „Der Abreißkalender“: ein Morgen im Büro, am Ende schlägt es draußen acht |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
 
 Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfzehn Klänge für
@@ -485,6 +488,13 @@ ein kleiner Nieser (`maul_patzer`), drei Laternen, das Parkett, durch das ein H�
 
 `musik/stammrunde.dart`: drei Klänge für „Die Stammrunde“, alle gerechnet: der Wanderpokal, wenn er über den Tisch geht (`stamm_pokal`) und wenn er
 hingestellt wird (`stamm_pokal_steht`), und ein einzelnes Klatschen von fünf Paar Händen (`stamm_klatscht`).
+
+`musik/elstern.dart`: sechs Bahngeräusche für „Die Elstern“, alle gerechnet: eine Klappe und die ganze Abfahrtstafel (`els_klappe`, `els_tafel`),
+die Dampfpfeife (`els_pfiff`), ein Zug, der anfährt, einer, der ohne dich fährt, und einer, der nach der Notbremse steht und Dampf ablässt
+(`els_faehrt_an`, `els_faehrt_weg`, `els_bremst`).
+
+`musik/kalender.dart`: zwei Klänge für den Abreißkalender, gerechnet: ein Blatt, das Loch für Loch abreißt (`kal_abriss`), und das schnelle
+Nachblättern verpasster Tage (`kal_nach`).
 
 `musik/passagiere.dart`: zehn Klänge für „Blinde Passagiere“ (`pass_ablegen` bis `pass_licht_an`), alle gerechnet: das Horn der Kormoran,
 eine Fahrkartenzange, ein Fagott, das vor Schreck ausrutscht, Ankerkette, Steuerrad, Kartoffeln im Topf, ein Sturm im Speisesaal und das

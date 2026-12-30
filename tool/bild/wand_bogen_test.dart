@@ -77,7 +77,12 @@ import 'package:mordakte/handgriffe/bild/buecherwand.dart';
 import 'package:mordakte/handgriffe/bild/packen.dart';
 import 'package:mordakte/handgriffe/bild/haelften.dart';
 import 'package:mordakte/handgriffe/bild/kantenprobe.dart';
+import 'package:mordakte/handgriffe/bild/handyfoto.dart';
+import 'package:mordakte/handgriffe/bild/hausordnung.dart';
 import 'package:mordakte/handgriffe/bild/kastanien.dart';
+import 'package:mordakte/handgriffe/bild/schreibprobe.dart';
+import 'package:mordakte/handgriffe/bild/laufweg.dart';
+import 'package:mordakte/handgriffe/bild/kleiderstange.dart';
 import 'package:mordakte/handgriffe/bild/tuchprobe.dart';
 import 'package:mordakte/handgriffe/bild/laermstreifen.dart';
 import 'package:mordakte/handgriffe/bild/kurbelrechner.dart';
@@ -95,7 +100,17 @@ import 'package:mordakte/handgriffe/haelften_spiel.dart';
 import 'package:mordakte/handgriffe/kantenprobe.dart';
 import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien.dart';
+import 'package:mordakte/handgriffe/handyfoto.dart';
+import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
+import 'package:mordakte/handgriffe/hausordnung.dart';
+import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
+import 'package:mordakte/handgriffe/schreibprobe.dart';
+import 'package:mordakte/handgriffe/schreibprobe_spiel.dart';
+import 'package:mordakte/handgriffe/laufweg.dart';
+import 'package:mordakte/handgriffe/laufweg_spiel.dart';
+import 'package:mordakte/handgriffe/kleiderstange.dart';
+import 'package:mordakte/handgriffe/kleiderstange_spiel.dart';
 import 'package:mordakte/handgriffe/tuchprobe.dart';
 import 'package:mordakte/handgriffe/tuchprobe_spiel.dart';
 import 'package:mordakte/handgriffe/laermstreifen.dart';
@@ -1326,6 +1341,189 @@ void main() {
         }
         await _ruhe(t, 60);
         await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'kleiderstange') {
+        final zustand = t.state(find.byType(Kleiderstange)) as dynamic, spiel = zustand.spiel as StangenSpiel, plan = zustand.plan as Stangenplan, u = zustand.einheit as double;
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_00');
+        var n = 1;
+        for (final (i, h) in spiel.schilder.where((h) => h.zu != null).indexed) {
+          await t.tapAt((h.boden ? plan.amBoden : plan.haken(spiel.lage[spiel.haengen.indexOf(h)]) + Offset(0, 6 * plan.m)) * u);
+          await _ruhe(t, 5);
+          if (i == 1) await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          await _ruhe(t, 14);
+          expect(spiel.offen, h);
+          if (i.isEven) await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          final g = await t.startGesture(plan.karte.center * u);
+          for (var q = 1; q <= 8; q++) {
+            await g.moveTo(Offset.lerp(plan.karte.center, plan.zeilen[h.zu!].center, q / 8)! * u);
+            await t.pump(const Duration(milliseconds: 40));
+          }
+          if (i == 0) await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          await g.up();
+          await _ruhe(t, 12);
+          expect(h.sitzt, h.zu);
+        }
+        await _ruhe(t, 70);
+        await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'handyfoto') {
+        final zustand = t.state(find.byType(Handyfoto)) as dynamic, spiel = zustand.spiel as HandyfotoSpiel, plan = zustand.plan as Handyplan, u = zustand.einheit as double;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await _ruhe(t, 80);
+        await _bild(t, '${id}_01');
+        var n = 2;
+        for (final d in spiel.gesucht) {
+          final mitte = d.bis > 0.99 ? 0.62 : (d.von + d.bis) / 2;
+          await t.tapAt(Offset(plan.beiZeit(mitte), plan.streifen.center.dy) * u);
+          await _ruhe(t, 4);
+          await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          await t.tapAt(plan.aufSchirm(HandyfotoSpiel.ort(d.art, spiel.zeit).$1) * u);
+          await _ruhe(t, 16);
+          final (o, g) = HandyfotoSpiel.ort(d.art, spiel.zeit);
+          final ring = HandyfotoSpiel.ring(o, g * 1.2);
+          final f = await t.startGesture(plan.aufSchirm(ring.first) * u);
+          for (final (i, q) in ring.indexed) {
+            await f.moveTo(plan.aufSchirm(q) * u);
+            await t.pump(const Duration(milliseconds: 20));
+            if (i == 18 && d == spiel.gesucht.first) await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          }
+          await f.up();
+          await _ruhe(t, 20);
+          await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          expect(d.kreis, isNotNull, reason: d.art);
+          await t.tapAt(plan.knoepfe[1].center * u);
+          await _ruhe(t, 12);
+        }
+        await _ruhe(t, 50);
+        await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'hausordnung') {
+        final zustand = t.state(find.byType(Hausordnung)) as dynamic, spiel = zustand.spiel as HausordnungSpiel, plan = zustand.plan as Ordnungsplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        Future<void> lege(Paragraf r, String ding, {bool halt = false}) async {
+          final i = spiel.regeln.indexOf(r);
+          zustand.zeigeKarte(i);
+          await _ruhe(t, 4);
+          final f = await t.startGesture(plan.karte(i, zustand.rollen as double).center * u);
+          await f.moveBy((plan.hoch ? const Offset(0, -6) : const Offset(-6, 0)) * u);
+          await _ruhe(t, 2);
+          await f.moveTo(plan.mitte(ding) * u);
+          await _ruhe(t, 4);
+          if (halt) await knips();
+          await f.up();
+          await _ruhe(t, 16);
+        }
+
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await t.tapAt(plan.mitte(spiel.zimmer.da.last) * u);
+        await _ruhe(t, 12);
+        await knips();
+        if (spiel.regeln.where((r) => r.ding == null).firstOrNull case final r?) {
+          await lege(r, 'person');
+          await knips();
+        }
+        for (final (i, r) in [...spiel.gesucht].indexed) {
+          await lege(r, r.ding!, halt: i == 0);
+          await knips();
+          while (spiel.offen == r) {
+            await t.tapAt(plan.ort(plan.zonen[Zimmer.zeichen[spiel.frage]!]!.first.center) * u);
+            await _ruhe(t, spiel.offen == null ? 6 : 14);
+            if (i == 0 || spiel.offen == r) await knips();
+          }
+          expect(r.erlaubt, isTrue, reason: '${r.nr}');
+          if (i == 0) {
+            await _ruhe(t, 14);
+            await knips();
+          }
+          await _ruhe(t, 30);
+        }
+        await _ruhe(t, 70);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'laufweg') {
+        final zustand = t.state(find.byType(Laufweg)) as dynamic, spiel = zustand.spiel as LaufwegSpiel, plan = zustand.plan as Laufplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        Future<void> geh(List<Feld> weg, {bool halt = false}) async {
+          for (final (i, f) in weg.indexed) {
+            await t.tapAt(plan.mitte(f) * u);
+            await _ruhe(t, 3);
+            if (halt && i == 2) await knips();
+            await _ruhe(t, 5);
+          }
+        }
+
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await t.tapAt(plan.knopf(plan.gehoert).center * u);
+        await _ruhe(t, 34);
+        await knips();
+        await _ruhe(t, 60);
+        final falsch = spiel.tueren.firstWhere((x) => spiel.suche(x, x) == null);
+        for (final x in [if (spiel.auch.isEmpty) falsch, ...spiel.tueren.where((x) => spiel.auch.contains(x.nr))]) {
+          final hin = spiel.kurz(x.feld, spiel.ziel);
+          await geh(hin, halt: true);
+          await _ruhe(t, 8);
+          await knips();
+          await geh(hin.reversed.skip(1).toList());
+          await _ruhe(t, 10);
+          await knips();
+        }
+        final (_, _, a, b) = spiel.loesung!;
+        spiel.tipp();
+        await _ruhe(t, 4);
+        await knips();
+        await geh([...a, ...b.skip(1)], halt: true);
+        await _ruhe(t, 12);
+        await knips();
+        await _ruhe(t, 60);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'schreibprobe') {
+        final zustand = t.state(find.byType(Schreibprobe)) as dynamic, spiel = zustand.spiel as SchreibprobeSpiel, plan = zustand.plan as Probenplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        for (final (nr, i) in [for (final x in [false, true]) for (var i = 0; i < spiel.zettel.length; i++) if (spiel.gesucht(i) == x) i].indexed) {
+          if (nr > 0 && !spiel.gesucht(i)) continue;
+          await t.tapAt(plan.ort(i) * u);
+          await _ruhe(t, 12);
+          if (nr == 0) await knips();
+          for (var j = 0; j < 40 && !spiel.getippt; j++) {
+            await t.tapAt(plan.taste((j * 7 + 3) % 32) * u);
+            await _ruhe(t, 3);
+            if (nr == 0 && j == 4) await knips();
+          }
+          await _ruhe(t, 14);
+          await knips();
+          final f = await t.startGesture(plan.probe.center * u);
+          await f.moveTo(Offset.lerp(plan.probe.center, plan.auflage(spiel.jetzt!.zeilen), 0.6)! * u);
+          await _ruhe(t, 3);
+          await f.moveTo(plan.auflage(spiel.jetzt!.zeilen) * u);
+          await _ruhe(t, 2);
+          await f.up();
+          await _ruhe(t, 34);
+          await knips();
+          await _ruhe(t, 40);
+          await knips();
+        }
+        await _ruhe(t, 40);
+        await knips();
         expect(spiel.fertig, isTrue);
         return;
       }

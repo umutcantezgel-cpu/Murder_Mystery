@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../alibi/teile.dart' show Tischseite;
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../passagiere/teile.dart' show Bildzeile, Blatt, papierschrift;
@@ -118,7 +119,10 @@ class _StadtseiteState extends State<Stadtseite> {
                     widget.onStand();
                   },
           ),
-          if (j.traegerGefragt && traeger != null) Padding(padding: const EdgeInsets.only(top: 8), child: Notizzettel(traeger, vorrat: v)),
+          if (j.traegerGefragt && traeger != null) Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Durchsage(zeilen: [for (final x in notizstimme(l, v, traeger)) ('zeuge', x)], ruhe: elsternruhe, child: Notizzettel(traeger, vorrat: v)),
+            ),
           if (frueh > j.zeit) ...[
             const SizedBox(height: 8),
             Bildzeile.icon(Icons.hotel_rounded, l.els_schlafen, l.els_schlafen_text(Uhr.schreibe(frueh)), key: const ValueKey('els-schlafen'), farbe: const Color(0xFF7E8FD0), hinten: _Kosten(dauer(l, frueh - j.zeit)), onTap: () => _warte(frueh)),
@@ -172,7 +176,7 @@ class _StadtseiteState extends State<Stadtseite> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(widget.vorrat.rede('zu', 0), style: papierschrift(context)),
+            Durchsage(zeilen: [(null, widget.vorrat.rede('zu', 0))], ruhe: elsternruhe, child: Text(widget.vorrat.rede('zu', 0), style: papierschrift(context))),
             const SizedBox(height: 8),
             MKnopf(key: ValueKey('els-warten-$i'), text: l.els_warten(Uhr.schreibe(wann), dauer(l, wann - j.zeit)), icon: Icons.hourglass_bottom_rounded, onPressed: () => _warte(wann)),
             if (j.sachen.contains(Sache.kanne)) ...[
@@ -255,6 +259,10 @@ class Zeugenseite extends StatefulWidget {
 class _ZeugenseiteState extends State<Zeugenseite> {
   Notiz? _wahrheit;
 
+  /// Was hier schon gesagt war, als man wiederkam.
+  late final int _schon = _hier.length;
+  List<Notiz> get _hier => [for (final n in j.notizen) if (n.stadt == j.stadt && n.ort == widget.ort) n];
+
   Jagd get j => widget.jagd;
 
   void _frage(bool wohin, {bool brot = false}) {
@@ -279,9 +287,14 @@ class _ZeugenseiteState extends State<Zeugenseite> {
     final l = L.of(context), v = widget.vorrat, s = v.staedte[j.stadt]!, o = s.orte[widget.ort], breit = MRahmen.doppelseite(context), wo = '${j.stadt} ${widget.ort}';
     final weiblich = j.fall.zufall('$wo zeuge', 2) == 0, z = v.zeuge(o.art, j.fall.zufall('$wo beruf', 1 << 16), weiblich: weiblich);
     final look = aussehen([j.fall.zufall('$wo haar', 4), j.fall.zufall('$wo hut', 9) == 0 ? 3 : 0, j.fall.zufall('$wo brille', 3) == 0 ? 0 : 4], weiblich: weiblich, haut: j.fall.zufall('$wo haut', 6), kleidung: j.fall.zufall('$wo kleid', 1 << 16));
-    final antworten = [for (final n in j.notizen) if (n.stadt == j.stadt && n.ort == widget.ort) n], ertappt = j.ertappt(widget.ort), feder = j.feder(widget.ort);
+    final antworten = _hier, ertappt = j.ertappt(widget.ort), feder = j.feder(widget.ort);
     final fund = j.fall.fund(j.stadt, v.fundarten.length), liegt = fund != null && fund.ort == widget.ort && j.zeit >= j.fall.weg[j.stelle].an, erledigt = j.getan.contains('${j.stadt} fund');
     final g = breit ? 260.0 : 170.0, brot = j.sachen.contains(Sache.brot);
+    final spricht = switch (_wahrheit) {
+      final n? => [v.rede('ertappt', j.fall.zufall('$wo feder', 1 << 16)), ...notizstimme(l, v, n)],
+      _ when antworten.length > _schon => notizstimme(l, v, antworten.last),
+      _ => [if (_schon == 0) z.gruss],
+    };
     return Tischseite(
       key: ValueKey('els-zeuge-$wo'),
       marke: '${s.name}, ${Uhr.schreibe(j.zeit)}',
@@ -301,72 +314,77 @@ class _ZeugenseiteState extends State<Zeugenseite> {
           ],
         MKnopf(key: const ValueKey('els-in-die-stadt'), text: l.els_in_die_stadt, art: j.fragen(widget.ort) == 2 ? MKnopfArt.haupt : MKnopfArt.leise, icon: Icons.arrow_back_rounded, onPressed: widget.onZurueck),
       ],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              SizedBox(
-                width: g,
-                height: g * 1.06,
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Positioned.fill(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: DecoratedBox(
-                          decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF48619E), Color(0xFF1D2F63)])),
-                          child: Align(alignment: Alignment.bottomCenter, child: AlsBild(child: Portrait(look: look, size: g, stimmung: ertappt ? PortraitStimmung.erschrocken : (antworten.isEmpty ? PortraitStimmung.ruhig : PortraitStimmung.freundlich)))),
-                        ),
-                      ),
-                    ),
-                    if (feder && !ertappt)
-                      Positioned(
-                        left: g * 0.6,
-                        top: g * 0.72,
-                        // Klein, aber nicht versteckt. Ohne Hinweis auch für Vorleser zu finden.
-                        child: Semantics(
-                          button: true,
-                          label: l.els_feder,
-                          excludeSemantics: true,
-                          onTap: _feder,
-                          child: MTipp(key: const ValueKey('els-feder'), onTap: _feder, child: SizedBox(width: 48, height: 48, child: Center(child: Federbild(hoehe: g * 0.2, drehung: 0.5)))),
-                        ),
-                      ),
-                    Positioned(left: 8, top: 8, child: Icon(ortsicon(o.art), color: Bahn.gold, size: breit ? 34 : 26)),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Blatt(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+      child: Durchsage(
+        zeilen: [for (final x in spricht) (weiblich ? 'zeugin' : 'zeuge', x)],
+        nach: const Duration(milliseconds: 450),
+        ruhe: elsternruhe,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                SizedBox(
+                  width: g,
+                  height: g * 1.06,
+                  child: Stack(
+                    clipBehavior: Clip.none,
                     children: [
-                      Text(z.beruf, style: papierschrift(context).copyWith(fontWeight: FontWeight.w800, color: const Color(0xFF8A6A2E))),
-                      Text(ertappt ? v.rede('ertappt', j.fall.zufall('$wo feder', 1 << 16)) : z.gruss, style: papierschrift(context)),
+                      Positioned.fill(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: DecoratedBox(
+                            decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF48619E), Color(0xFF1D2F63)])),
+                            child: Align(alignment: Alignment.bottomCenter, child: AlsBild(child: Portrait(look: look, size: g, stimmung: ertappt ? PortraitStimmung.erschrocken : (antworten.isEmpty ? PortraitStimmung.ruhig : PortraitStimmung.freundlich)))),
+                          ),
+                        ),
+                      ),
+                      if (feder && !ertappt)
+                        Positioned(
+                          left: g * 0.6,
+                          top: g * 0.72,
+                          // Klein, aber nicht versteckt. Ohne Hinweis auch für Vorleser zu finden.
+                          child: Semantics(
+                            button: true,
+                            label: l.els_feder,
+                            excludeSemantics: true,
+                            onTap: _feder,
+                            child: MTipp(key: const ValueKey('els-feder'), onTap: _feder, child: SizedBox(width: 48, height: 48, child: Center(child: Federbild(hoehe: g * 0.2, drehung: 0.5)))),
+                          ),
+                        ),
+                      Positioned(left: 8, top: 8, child: Icon(ortsicon(o.art), color: Bahn.gold, size: breit ? 34 : 26)),
                     ],
                   ),
                 ),
-              ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Blatt(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(z.beruf, style: papierschrift(context).copyWith(fontWeight: FontWeight.w800, color: const Color(0xFF8A6A2E))),
+                        Text(ertappt ? v.rede('ertappt', j.fall.zufall('$wo feder', 1 << 16)) : z.gruss, style: papierschrift(context)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            for (final n in antworten) Padding(padding: const EdgeInsets.only(bottom: 9), child: Notizzettel(n, vorrat: v, gelogen: ertappt)),
+            if (_wahrheit case final n?) Padding(padding: const EdgeInsets.only(bottom: 9), child: Notizzettel(n, vorrat: v)),
+            if (liegt) ...[
+              const SizedBox(height: 4),
+              if (widget.neu.isNotEmpty)
+                for (final n in widget.neu) Padding(padding: const EdgeInsets.only(bottom: 9), child: Notizzettel(n, vorrat: v))
+              else if (erledigt)
+                Text(l.els_fund_fertig, style: MSchrift.von(context).text.copyWith(fontSize: breit ? 18 : 16))
+              else
+                Bildzeile.icon(Icons.pageview_rounded, l.els_fund, v.rede('fund ${v.fundarten[fund.art]}', 0), key: const ValueKey('els-fund'), farbe: Bahn.rot, onTap: () => widget.onAufgabe(fund)),
+              if (!erledigt && j.sachen.contains(Sache.lupe)) Padding(padding: const EdgeInsets.only(top: 8), child: MKnopf(key: const ValueKey('els-lupe'), text: l.els_lupe, art: MKnopfArt.zweit, icon: Icons.search_rounded, onPressed: widget.onLupe)),
             ],
-          ),
-          const SizedBox(height: 12),
-          for (final n in antworten) Padding(padding: const EdgeInsets.only(bottom: 9), child: Notizzettel(n, vorrat: v, gelogen: ertappt)),
-          if (_wahrheit case final n?) Padding(padding: const EdgeInsets.only(bottom: 9), child: Notizzettel(n, vorrat: v)),
-          if (liegt) ...[
-            const SizedBox(height: 4),
-            if (widget.neu.isNotEmpty)
-              for (final n in widget.neu) Padding(padding: const EdgeInsets.only(bottom: 9), child: Notizzettel(n, vorrat: v))
-            else if (erledigt)
-              Text(l.els_fund_fertig, style: MSchrift.von(context).text.copyWith(fontSize: breit ? 18 : 16))
-            else
-              Bildzeile.icon(Icons.pageview_rounded, l.els_fund, v.rede('fund ${v.fundarten[fund.art]}', 0), key: const ValueKey('els-fund'), farbe: Bahn.rot, onTap: () => widget.onAufgabe(fund)),
-            if (!erledigt && j.sachen.contains(Sache.lupe)) Padding(padding: const EdgeInsets.only(top: 8), child: MKnopf(key: const ValueKey('els-lupe'), text: l.els_lupe, art: MKnopfArt.zweit, icon: Icons.search_rounded, onPressed: widget.onLupe)),
           ],
-        ],
+        ),
       ),
     );
   }

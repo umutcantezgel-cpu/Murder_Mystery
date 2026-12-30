@@ -12,6 +12,7 @@ import '../app/wartebild.dart';
 import '../handgriffe/handgriff_szene.dart';
 import '../kabinett/verschicken.dart' show gibWeiter, spielAdresse;
 import '../kabinett/werkstatt.dart';
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../klang/spielmusik.dart';
 import '../l10n/lookup.dart';
@@ -165,7 +166,7 @@ class ElsternSeiteState extends State<ElsternSeite> with Inhaltholer<ElsternSeit
   }
 
   void losFahren() {
-    Klang.instanz.spiele('eigen_pfiff', varianten: 2, laut: 0.8);
+    Klang.instanz.spiele('els_pfiff', varianten: 2, laut: 0.8);
     setState(() {
       auftrag = _angeboten;
       jagd = _gesicht(Jagd(_angebot!));
@@ -238,7 +239,7 @@ class ElsternSeiteState extends State<ElsternSeite> with Inhaltholer<ElsternSeit
         ..spiele('bunt_tusch', varianten: 2)
         ..spiele('bunt_applaus', varianten: 3, laut: 0.6, nach: const Duration(milliseconds: 1300));
     } else {
-      Klang.instanz.spiele('tuer_schieb', varianten: 2);
+      Klang.instanz.spiele('els_faehrt_weg', varianten: 2, laut: 0.9);
     }
     final a = auftrag!, km = _kilometer;
     // Nicht mitten im Aufbau der Seite.
@@ -301,7 +302,7 @@ class ElsternSeiteState extends State<ElsternSeite> with Inhaltholer<ElsternSeit
   }
 
   @override
-  Widget build(BuildContext context) => MZurueck(onZurueck: _zurueck, child: AkteThema(akte: 'elstern', child: Builder(builder: _inhalt)));
+  Widget build(BuildContext context) => MZurueck(onZurueck: _zurueck, child: AkteThema(akte: 'elstern', child: Sprechbaender(namen: const ['elstern', 'elstern_zeugen'], child: Builder(builder: _inhalt))));
 
   Widget _inhalt(BuildContext context) {
     final v = _v;
@@ -685,9 +686,13 @@ class ElsternSeiteState extends State<ElsternSeite> with Inhaltholer<ElsternSeit
         })),
         _insDienstzimmer(context, art: danach == null ? MKnopfArt.haupt : MKnopfArt.leise),
       ],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [for (final a in s.absaetze) Padding(padding: const EdgeInsets.only(bottom: 12), child: Blatt(rand: Bahn.blau, child: Text(a, style: papierschrift(context, plus: 1))))],
+      child: Durchsage(
+        zeilen: [for (final a in s.absaetze) (null, a)],
+        nach: const Duration(milliseconds: 700),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [for (final a in s.absaetze) Padding(padding: const EdgeInsets.only(bottom: 12), child: Blatt(rand: Bahn.blau, child: Text(a, style: papierschrift(context, plus: 1))))],
+        ),
       ),
     );
   }
@@ -802,14 +807,24 @@ class ElsternSeiteState extends State<ElsternSeite> with Inhaltholer<ElsternSeit
           const SizedBox(height: 4),
           Text(l.els_gefasst_in(v.staedte[j.stadt]!.name, dauerText, _kilometer), textAlign: TextAlign.center, style: text),
           const SizedBox(height: 14),
-          Karteiblatt(wer, gestaendnis: _neueElster),
-          if (!_neueElster) ...[const SizedBox(height: 10), Blatt(rand: Bahn.rot, child: Text(v.rede('erwischt', j.fall.saat), style: s))],
+          Durchsage(
+            zeilen: [(elsternstimme(wer), _neueElster ? wer.gestaendnis : v.rede('erwischt', j.fall.saat)), ('weichsel', v.rede('zentrale gut', j.fall.saat ~/ 7, {'stadt': tatort.name}))],
+            nach: const Duration(milliseconds: 2400),
+            ruhe: elsternruhe,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Karteiblatt(wer, gestaendnis: _neueElster, stumm: true),
+                if (!_neueElster) ...[const SizedBox(height: 10), Blatt(rand: Bahn.rot, child: Text(v.rede('erwischt', j.fall.saat), style: s))],
+              ],
+            ),
+          ),
           const SizedBox(height: 14),
           Text(_neueBeute ? l.els_beute_neu : l.els_beute_zurueck, style: _ueber(context)),
           const SizedBox(height: 8),
           Beuteblatt(tatort),
           const SizedBox(height: 14),
-          Weichselwort(v.rede('zentrale gut', j.fall.saat ~/ 7, {'stadt': tatort.name})),
+          Weichselwort(v.rede('zentrale gut', j.fall.saat ~/ 7, {'stadt': tatort.name}), stumm: true),
         ],
       ),
     );

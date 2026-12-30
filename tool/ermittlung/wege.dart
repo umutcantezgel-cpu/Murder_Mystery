@@ -3,7 +3,7 @@ import 'package:mordakte/app/router.dart';
 /// Alle Seiten, die die Prüfer abgehen: mit dem Kreuz (seiten_test.dart), blind (affe_test.dart) und ohne Netz
 /// (ohne_netz_test.dart). Eine neue Seite kommt nur hier dazu.
 const alleWege = [
-  Routes.start, Routes.kasse, '/titel', Routes.zeitung, '${Routes.zeitung}?raetsel=kreuzwort', '${Routes.zeitung}?raetsel=bild', //
+  Routes.start, Routes.kasse, Routes.heute, '/titel', Routes.zeitung, '${Routes.zeitung}?raetsel=kreuzwort', '${Routes.zeitung}?raetsel=bild', //
   '${Routes.zeitung}?raetsel=krimi', Routes.kabinett, '${Routes.kabinett}?tag=heute', '${Routes.kabinett}?turnier=1', '${Routes.kabinett}?fach=lampen', //
   Routes.puppenhaus, '${Routes.puppenhaus}?los=1', Routes.puppenrunde, Routes.ohrenzeuge, '${Routes.ohrenzeuge}?los=1', Routes.peilwagen, //
   '${Routes.peilwagen}?los=1', Routes.fuchsjagd, '${Routes.fuchsjagd}?los=1', Routes.buero, Routes.tagesfall, Routes.einsaetze, Routes.beschattungen, //

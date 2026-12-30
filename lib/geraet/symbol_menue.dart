@@ -68,7 +68,7 @@ class _SymbolMenueState extends State<SymbolMenue> {
       if (AbendSpeicher.abgelegt.value == true) Sprung(SprungBild.weiter, _l.abend_fortsetzen, Routes.weiter, dazu: titel),
       Sprung(SprungBild.geschichte, geschichte.titel, Routes.geschichte, dazu: geschichte.naechstes(_meta)?.titel),
       Sprung(SprungBild.mitspielen, _l.sprung_mitspielen, Routes.beitreten, dazu: _l.sprung_mitspielen_dazu),
-      Sprung(SprungBild.tag, _l.tagesfall_titel, Routes.tagesfall),
+      Sprung(SprungBild.tag, _l.kal_kurz, Routes.heute, dazu: _l.kal_kurz_dazu),
       Sprung(SprungBild.abend, _l.detektei_neuer_abend, Routes.abendNeu),
     ]);
   }

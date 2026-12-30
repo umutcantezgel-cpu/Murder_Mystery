@@ -1493,11 +1493,9 @@
  "raetsel": [
   {
    "id": "r_ordnung",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Wie wird es im Besuchszimmer dunkel?",
-   "text": [
-    "Zwei Paragrafen helfen dir. Welche?"
-   ],
+   "text": [],
    "hilfen": [
     "Einer spart Geld.",
     "Einer hält den Wind draußen. Und das Tageslicht."
@@ -1505,17 +1503,77 @@
    "geloest": [
     "Es ist Tag, und es zieht. Du kannst dich auf beides berufen."
    ],
-   "loesung": [
-    1,
-    4
-   ],
-   "optionen": [
-    "Neun: Suppe ist kein Besuchsgeschenk.",
-    "Siebzehn: Bei Tage ist elektrisches Licht zu löschen. Strom kostet Geld.",
-    "Zweiundzwanzig: Singen nur sonntags und nur gemeinsam.",
-    "Achtundzwanzig: Beide Hände bleiben auf dem Tisch, auch bei Rührung.",
-    "Dreiunddreißig: Bei Zugluft sind die Vorhänge zu schließen."
-   ]
+   "szene": {
+    "titel": "Wie wird es im Besuchszimmer dunkel?",
+    "auftrag": "Zwei Paragrafen helfen dir. Welche?",
+    "handgriff": "hausordnung",
+    "wer": "oschmann",
+    "zimmer": {
+     "himmel": "sonne",
+     "zug": true,
+     "uhr": "10:20",
+     "tag": 1
+    },
+    "anfang": "Frau Oschmann nimmt den Stempel mit. Sie will sehen, wie weit du kommst.",
+    "regeln": [
+     {
+      "nr": 9,
+      "text": "Neun: Suppe ist kein Besuchsgeschenk.",
+      "nein": "Haben Sie Suppe dabei? Na also."
+     },
+     {
+      "nr": 17,
+      "text": "Siebzehn: Bei Tage ist elektrisches Licht zu löschen. Strom kostet Geld.",
+      "ding": "lampe",
+      "wenn": "tag",
+      "gut": "Das ist Tag. Dann verbrennt die Lampe bloß Geld. Genehmigt.",
+      "fragen": [
+       "Bei Tage, steht da. Ist denn Tag? Ich war heute noch nicht draußen."
+      ]
+     },
+     {
+      "nr": 22,
+      "text": "Zweiundzwanzig: Singen nur sonntags und nur gemeinsam.",
+      "nein": "Heute ist Montag, und Sie sind allein. Das wird nichts."
+     },
+     {
+      "nr": 28,
+      "text": "Achtundzwanzig: Beide Hände bleiben auf dem Tisch, auch bei Rührung.",
+      "ding": "tisch",
+      "nebenbei": true,
+      "gut": "Das gilt hier immer. Aber wenn Sie es schriftlich haben möchten, bitte."
+     },
+     {
+      "nr": 33,
+      "text": "Dreiunddreißig: Bei Zugluft sind die Vorhänge zu schließen.",
+      "ding": "vorhang",
+      "wenn": "zug",
+      "gut": "Er flattert. Das wollte ich seit drei Wintern melden. Genehmigt.",
+      "fragen": [
+       "Bei Zugluft, steht da. Zieht es denn? Ich merke nichts. Ich trage Wolle."
+      ]
+     }
+    ],
+    "falschding": [
+     "Lesen Sie noch einmal. Davon steht da nichts.",
+     "Das ist ein schönes Ding. Aber nicht das aus dem Paragrafen."
+    ],
+    "falschzeichen": [
+     "Das beweist gar nichts. Das ist einfach nur da.",
+     "Schön. Aber danach habe ich nicht gefragt."
+    ],
+    "sehen": {
+     "fenster": "Sonne, Dächer, Gitter. In dieser Reihenfolge, wenn man Glück hat.",
+     "streifen": "Jemand hat einen Streifen Papier an den Rahmen geklebt. Er flattert, obwohl alles zu ist.",
+     "uhr": "Zwanzig nach zehn. Eine halbe Stunde darf man hier sitzen.",
+     "kalender": "Montag. Gesungen wird heute nicht.",
+     "lampe": "Sie summt, und sie ist sehr hell. Einen Schalter für Besucher gibt es nicht.",
+     "vorhang": "Ein schwerer roter Vorhang. Zugezogen hat ihn hier noch keiner.",
+     "tisch": "Ein Tisch. Hier haben schon viele Hände gelegen und gewartet.",
+     "person": "Frau Oschmann hat den Stempel schon angehaucht."
+    }
+   },
+   "funde": {}
   },
   {
    "id": "r_riss",

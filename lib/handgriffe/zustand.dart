@@ -22,6 +22,9 @@ class HandgriffEffekt {
   static const dauer = 0.9;
 }
 
+/// Zwei Finger bewegen sich: um wie viel weiter sie auseinander sind und wo ihre Mitte war und jetzt ist.
+typedef ZweiFinger = void Function(double weiter, Offset vorher, Offset nachher);
+
 /// Was alle Handgriffe teilen: eine Fläche in Einheiten der Szene, ein Zeiger
 /// (gleich für Finger, Maus und Tasten), eine Uhr, die nur läuft, solange sich
 /// etwas bewegt, und kurze Meldungen.
@@ -31,6 +34,7 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
   Timer? _meldungAus;
   Duration _letzter = Duration.zero, _untenUm = Duration.zero;
   Offset? _unten;
+  Offset _letzterOrt = Offset.zero;
 
   /// Sekunden, in denen die Uhr lief.
   final zeit = ValueNotifier<double>(0);
@@ -112,6 +116,12 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
 
   void ruheTasten() => _tasten.clear();
 
+  /// Der Finger, der gerade gilt. Ein zweiter, der daneben aufliegt, zieht nichts mit.
+  int? _finger;
+
+  /// Zwei Finger auf einmal, mit ihren Orten, solange beide liegen.
+  final _zwei = <int, Offset>{};
+
   final _strichUhr = Stopwatch();
 
   /// Ein Pinselstrich ist zu hören, beim Hin und Her höchstens alle 180 ms.
@@ -180,7 +190,7 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
   }
 
   /// Die Spielfläche: misst sich aus und reicht Finger und Maus weiter.
-  Widget spielflaeche({required Key flaechenKey, required CustomPainter Function() maler, MouseCursor cursor = SystemMouseCursors.basic, void Function(double)? onRad}) => LayoutBuilder(
+  Widget spielflaeche({required Key flaechenKey, required CustomPainter Function() maler, MouseCursor cursor = SystemMouseCursors.basic, void Function(double)? onRad, ZweiFinger? onZwei}) => LayoutBuilder(
     builder: (context, box) {
       final s = box.biggest, polster = MediaQuery.paddingOf(context);
       einheit = math.sqrt(s.width * s.height) / 84;
@@ -201,13 +211,55 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
             _ziehe(e.localPosition / einheit);
           },
           onPointerDown: (e) {
-            if (_unten != null) return;
+            if (_unten != null) {
+              // Der zweite Finger macht aus dem Ziehen ein Spreizen.
+              if (onZwei == null || _finger == null || _zwei.isNotEmpty || e.kind != PointerDeviceKind.touch) return;
+              _zwei
+                ..[_finger!] = _letzterOrt
+                ..[e.pointer] = e.localPosition / einheit;
+              _unten = null;
+              verwerfe();
+              return;
+            }
+            if (_zwei.isNotEmpty) return;
             finger = e.kind == PointerDeviceKind.touch;
+            _finger = e.pointer;
+            _letzterOrt = e.localPosition / einheit;
             _drueckeAn(e.localPosition / einheit, e.timeStamp);
           },
-          onPointerMove: (e) => _ziehe(e.localPosition / einheit),
-          onPointerUp: (e) => _lasseLos(e.localPosition / einheit, e.timeStamp),
-          onPointerCancel: (_) {
+          onPointerMove: (e) {
+            final p = e.localPosition / einheit;
+            if (_zwei.length == 2) {
+              if (!_zwei.containsKey(e.pointer)) return;
+              final a = _zwei.values.first, b = _zwei.values.last;
+              _zwei[e.pointer] = p;
+              final c = _zwei.values.first, d = _zwei.values.last;
+              onZwei?.call((c - d).distance / math.max(1, (a - b).distance), (a + b) / 2, (c + d) / 2);
+              return;
+            }
+            // Einer von zweien liegt noch: Der wartet, bis er auch gehoben ist. Eine Maus ohne Taste schwebt nur.
+            if (_zwei.isNotEmpty || (_finger != null && e.pointer != _finger)) return;
+            _letzterOrt = p;
+            _ziehe(p);
+          },
+          onPointerUp: (e) {
+            if (_zwei.isNotEmpty) {
+              _zwei.remove(e.pointer);
+              if (_zwei.isEmpty) _finger = null;
+              return;
+            }
+            if (e.pointer != _finger) return;
+            _finger = null;
+            _lasseLos(e.localPosition / einheit, e.timeStamp);
+          },
+          onPointerCancel: (e) {
+            if (_zwei.isNotEmpty) {
+              _zwei.remove(e.pointer);
+              if (_zwei.isEmpty) _finger = null;
+              return;
+            }
+            if (e.pointer != _finger) return;
+            _finger = null;
             _unten = null;
             verwerfe();
           },

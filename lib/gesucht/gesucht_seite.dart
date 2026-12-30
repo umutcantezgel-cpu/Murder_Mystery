@@ -10,6 +10,7 @@ import '../alibi/vorrat.dart';
 import '../app/wartebild.dart';
 import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../geraet/schwerkraft.dart';
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
@@ -321,13 +322,16 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
           if (auftrag != null) ...[
             const SizedBox(height: MMass.s12),
             if (s.geht(_fach!))
-              Zusatzzettel(
-                key: const ValueKey('gesucht-auftrag'),
-                marke: l.gesucht_auftrag,
-                titel: _v!.auftraege[auftrag],
-                text: _nimmtAn ? l.gesucht_auftrag_an : l.gesucht_auftrag_aus,
-                an: _nimmtAn,
-                onTap: () => setState(() => _nimmtAn = !_nimmtAn),
+              Durchsage(
+                zeilen: [('fahndung', _v!.auftraege[auftrag])],
+                child: Zusatzzettel(
+                  key: const ValueKey('gesucht-auftrag'),
+                  marke: l.gesucht_auftrag,
+                  titel: _v!.auftraege[auftrag],
+                  text: _nimmtAn ? l.gesucht_auftrag_an : l.gesucht_auftrag_aus,
+                  an: _nimmtAn,
+                  onTap: () => setState(() => _nimmtAn = !_nimmtAn),
+                ),
               )
             else
               Zusatzzettel(marke: l.gesucht_auftrag, titel: l.gesucht_auftrag_stumm, an: false),
@@ -388,7 +392,10 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
         builder: (context, box) => Column(
           children: [
             const SizedBox(height: MMass.s8),
-            Steckbriefbild(_brief!, breite: math.min(box.maxWidth - 16, 400)),
+            Durchsage(
+              zeilen: [('fahndung', '${_brief!.zuletzt}.'), ('fahndung', '${l.gesucht_belohnung}: ${_brief!.belohnung}.')],
+              child: Steckbriefbild(_brief!, breite: math.min(box.maxWidth - 16, 400)),
+            ),
             const SizedBox(height: MMass.s24),
             if (!_allein) Bandentafel(banden: s.banden, punkte: [for (var i = 0; i < s.banden.length; i++) s.punkte(i)], leute: _leute!, breite: 110),
             _allein ? const Pokalzeile(spiel: 'gesucht') : const Siegerfrage('gesucht'),

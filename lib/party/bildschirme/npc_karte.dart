@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' show Wurf;
 
+import '../../klang/abendstimmen.dart';
 import '../../handgriffe/rahmen.dart' show FundBild;
 import '../../l10n/gen/app_localizations.dart';
 import '../../l10n/sprache.dart';
@@ -118,7 +119,13 @@ class FundSzene extends StatelessWidget {
             kopf,
             if (saetze.isNotEmpty) ...[
               const SizedBox(height: MMass.s16),
-              Text(sitzung.ui('ui.karte.fund'), style: context.schrift.marke.copyWith(color: f.akzent)),
+              // „Dein Moment“ bringt eigene Stimmen mit, dort liest der Erzähler nur auf Wunsch.
+              Vorgelesen(
+                zeilen: saetze,
+                vonSelbst: dazu == null,
+                nach: NachDemWurf.wann(context, wurf),
+                child: Text(sitzung.ui('ui.karte.fund'), style: context.schrift.marke.copyWith(color: f.akzent)),
+              ),
               const SizedBox(height: MMass.s8),
               for (final satz in saetze)
                 Padding(

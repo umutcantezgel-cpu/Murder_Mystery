@@ -10067,33 +10067,6 @@ class LEn extends L {
       'Nobody has asked you for anything at the moment. Whoever has something on their mind wears a small sign above their head.';
 
   @override
-  String get altstadt_buch_leute =>
-      'Pick someone on the left. What you already know will be written here.';
-
-  @override
-  String get altstadt_buch_fotos =>
-      'Your first picture will soon be stuck in here. Take the camera out with you.';
-
-  @override
-  String get altstadt_buch_noch_nichts =>
-      'No story yet. Have a chat, and what you hear will be written down here.';
-
-  @override
-  String get altstadt_buch_nichts_erledigt =>
-      'This is where you note down what is done.';
-
-  @override
-  String get altstadt_hingehen => 'Go there';
-
-  @override
-  String altstadt_besuch(String wer) {
-    return 'You want to see $wer.';
-  }
-
-  @override
-  String get altstadt_buch_gehoert => 'What you have heard';
-
-  @override
   String get altstadt_verfolgt => 'Shown on screen';
 
   @override
@@ -13308,7 +13281,8 @@ class LEn extends L {
   String get zeitung_scheine => 'Also today';
 
   @override
-  String get zeitung_schein_fall => 'A small case, solved in ten minutes';
+  String get zeitung_schein_fall =>
+      'Three statements, and one of them is wrong';
 
   @override
   String get zeitung_schein_nacht =>
@@ -17444,6 +17418,200 @@ class LEn extends L {
   String get handgriff_tuch_bogen => 'little scallops';
 
   @override
+  String get handgriff_stange_auftrag => 'What isn’t on the receipt?';
+
+  @override
+  String get handgriff_stange_kopf => 'Merry Mushrooms Carnival Club';
+
+  @override
+  String get handgriff_stange_los => 'Push the hangers apart and pick one.';
+
+  @override
+  String get handgriff_stange_zieh => 'Drag the tag onto its line.';
+
+  @override
+  String get handgriff_stange_falsch => 'That doesn’t go there.';
+
+  @override
+  String get handgriff_stange_voll => 'That line is full already.';
+
+  @override
+  String get handgriff_stange_ganz => 'There is one left over.';
+
+  @override
+  String get handgriff_stange_tippbuegel => 'Try this hanger.';
+
+  @override
+  String get handgriff_stange_tippzeile => 'Look at this line.';
+
+  @override
+  String get handgriff_handyfoto_auftrag => 'What’s odd in this picture?';
+
+  @override
+  String get handgriff_handyfoto_los =>
+      'The picture moves. Drag the strip below it back and forth.';
+
+  @override
+  String get handgriff_handyfoto_kreis =>
+      'Tap to get closer. Draw a circle around anything odd.';
+
+  @override
+  String get handgriff_handyfoto_tasten =>
+      'The magnifiers get you closer. Press on anything odd.';
+
+  @override
+  String get handgriff_handyfoto_richtig => 'Circled. That really is odd.';
+
+  @override
+  String get handgriff_handyfoto_nichts =>
+      'There’s nothing odd about that at this moment.';
+
+  @override
+  String get handgriff_handyfoto_leer => 'Nothing there. Just wall.';
+
+  @override
+  String get handgriff_handyfoto_gross => 'That takes in too much. Get closer.';
+
+  @override
+  String get handgriff_handyfoto_offen =>
+      'The circle is still open. Go all the way round.';
+
+  @override
+  String get handgriff_handyfoto_schon => 'That’s circled already.';
+
+  @override
+  String get handgriff_handyfoto_tippzeit =>
+      'Stop the strip where it lights up.';
+
+  @override
+  String get handgriff_handyfoto_tippstelle => 'Here. Get really close.';
+
+  @override
+  String get handgriff_hausordnung_auftrag => 'Find the rule that helps you.';
+
+  @override
+  String get handgriff_hausordnung_umsehen =>
+      'Tap to look. Have a look round the room first.';
+
+  @override
+  String get handgriff_hausordnung_hilfe =>
+      'Drag a rule onto the thing it applies to.';
+
+  @override
+  String get handgriff_hausordnung_beweis => 'Tap on whatever proves it.';
+
+  @override
+  String get handgriff_hausordnung_wofuer =>
+      'And what is that supposed to apply to?';
+
+  @override
+  String get handgriff_hausordnung_nichts =>
+      'There’s nothing you can do with that today.';
+
+  @override
+  String get handgriff_hausordnung_falschding =>
+      'This rule says nothing about that.';
+
+  @override
+  String get handgriff_hausordnung_falschzeichen => 'That doesn’t prove it.';
+
+  @override
+  String get handgriff_hausordnung_stimmtnicht =>
+      'That isn’t true at the moment. Refused.';
+
+  @override
+  String get handgriff_hausordnung_schon => 'That has been approved already.';
+
+  @override
+  String get handgriff_hausordnung_tippkarte =>
+      'This rule helps. Put it on whatever is glowing.';
+
+  @override
+  String get handgriff_hausordnung_tippbeweis => 'You can see it here.';
+
+  @override
+  String get handgriff_hausordnung_tippweg =>
+      'That can’t be proved. Take another rule.';
+
+  @override
+  String get handgriff_hausordnung_stempel => 'APPROVED';
+
+  @override
+  String get handgriff_hausordnung_tage => 'Mon,Tue,Wed,Thu,Fri,Sat,Sun';
+
+  @override
+  String get handgriff_laufweg_auftrag =>
+      'Tap out the route that sounds like this.';
+
+  @override
+  String get handgriff_laufweg_hilfe =>
+      'Tap the receiver. That’s what it sounded like.';
+
+  @override
+  String get handgriff_laufweg_tuer =>
+      'Start at a door and drag the shoe across the floor.';
+
+  @override
+  String get handgriff_laufweg_kehrt =>
+      'This is where somebody stopped. Now for the way out.';
+
+  @override
+  String get handgriff_laufweg_erst => 'To the chalk circle first, then out.';
+
+  @override
+  String handgriff_laufweg_fehlt(String name) {
+    return 'That fits. But wouldn’t it sound just the same from “$name”?';
+  }
+
+  @override
+  String get handgriff_laufweg_gut => 'That’s exactly what it sounded like.';
+
+  @override
+  String handgriff_laufweg_anders(int hin, int her) {
+    return '$hin there, $her back. That sounds different.';
+  }
+
+  @override
+  String get handgriff_laufweg_tippvon => 'Start at the door that’s glowing.';
+
+  @override
+  String get handgriff_laufweg_tippnach => 'And that’s the way out.';
+
+  @override
+  String get handgriff_schreibprobe_hilfe => 'Tap a note. Then you copy it.';
+
+  @override
+  String get handgriff_schreibprobe_fremd => 'Which one wasn’t typed here?';
+
+  @override
+  String get handgriff_schreibprobe_hier => 'Which one was typed here?';
+
+  @override
+  String get handgriff_schreibprobe_erst => 'Take a note first.';
+
+  @override
+  String get handgriff_schreibprobe_tippen =>
+      'Just type, or sweep across the keys.';
+
+  @override
+  String get handgriff_schreibprobe_legen =>
+      'Done. Drag the note onto the sheet.';
+
+  @override
+  String get handgriff_schreibprobe_gleich =>
+      'The same, stroke for stroke. That one is from here.';
+
+  @override
+  String get handgriff_schreibprobe_anders => 'A different machine typed that.';
+
+  @override
+  String get handgriff_schreibprobe_gegenprobe =>
+      'And now another note, just to be sure.';
+
+  @override
+  String get handgriff_schreibprobe_tipp => 'Take the note that’s glowing.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 
@@ -19499,7 +19667,8 @@ class LEn extends L {
   String get abzeichen_regal => 'Right Across the Shelf';
 
   @override
-  String get abzeichen_regal_text => 'Play eight different table games.';
+  String get abzeichen_regal_text =>
+      'Play each of the eight table games at least once.';
 
   @override
   String get abzeichen_stammplatz => 'Regular Seat';
@@ -23602,11 +23771,6 @@ class LEn extends L {
   String get stamm_leute => 'Who belongs here';
 
   @override
-  String stamm_weitere(int n) {
-    return '$n more';
-  }
-
-  @override
   String get stamm_leute_text =>
       'Nameplates hang beneath each face. They belong to whoever deserves them right now.';
 
@@ -24114,4 +24278,270 @@ class LEn extends L {
   @override
   String get vog_tag_text =>
       'One evening on the map, the same for everyone today. Who flees and who hunts is up to you.';
+
+  @override
+  String get altstadt_buch_leute =>
+      'Pick someone on the left. What you already know will be written here.';
+
+  @override
+  String get altstadt_buch_fotos =>
+      'Your first picture will soon be stuck in here. Take the camera out with you.';
+
+  @override
+  String get altstadt_buch_noch_nichts =>
+      'No story yet. Have a chat, and what you hear will be written down here.';
+
+  @override
+  String get altstadt_buch_nichts_erledigt =>
+      'This is where you note down what is done.';
+
+  @override
+  String get altstadt_hingehen => 'Go there';
+
+  @override
+  String altstadt_besuch(String wer) {
+    return 'You want to see $wer.';
+  }
+
+  @override
+  String get altstadt_buch_gehoert => 'What you have heard';
+
+  @override
+  String stamm_weitere(int n) {
+    return '$n more';
+  }
+
+  @override
+  String get kal_titel => 'The Tear-Off Calendar';
+
+  @override
+  String get kal_wand => 'Lost Property';
+
+  @override
+  String get kal_wand_unter => 'What is gone is mostly here.';
+
+  @override
+  String get kal_morgen => 'This one is not due until tomorrow.';
+
+  @override
+  String get kal_tag_nr => 'Day';
+
+  @override
+  String get kal_auftrag =>
+      'Three notes for today, each from a different corner of the city. One will do, then the sheet may come off.';
+
+  @override
+  String get kal_reif =>
+      'The sheet is ready. Pull it down, there is something waiting on the back.';
+
+  @override
+  String get kal_noch_nicht =>
+      'It is holding on. Finish one of the three notes first.';
+
+  @override
+  String get kal_ab_mehr =>
+      'The sheet is off. The other notes stay up until midnight.';
+
+  @override
+  String get kal_feierabend =>
+      'All done. Today the calendar hangs from a golden nail.';
+
+  @override
+  String get kal_abreissen => 'Tear it off';
+
+  @override
+  String get kal_schon_ab => 'Torn off for today';
+
+  @override
+  String get kal_rueckseite => 'Look at the back';
+
+  @override
+  String get kal_rueck_titel => 'On the Back';
+
+  @override
+  String get kal_aufgaben => 'To the notes';
+
+  @override
+  String get kal_mehr => 'More in The Lantern';
+
+  @override
+  String get kal_erledigt => 'Done';
+
+  @override
+  String get kal_buch => 'The Finds Book';
+
+  @override
+  String get kal_kolb => 'Bruno Kolb, lost property';
+
+  @override
+  String get kal_wem => 'Whose is it?';
+
+  @override
+  String get kal_richtig => 'Back with the right person!';
+
+  @override
+  String get kal_falsch => 'Just missed. Kolb noticed in time.';
+
+  @override
+  String get kal_abgeholt => 'Collected';
+
+  @override
+  String get kal_nicht_meins => 'Not mine';
+
+  @override
+  String get kal_wartet => 'Still waiting for someone';
+
+  @override
+  String get kal_wort => 'The Crossword';
+
+  @override
+  String get kal_wort_text =>
+      'A grid, a pencil and one final word in today’s Lantern.';
+
+  @override
+  String get kal_mond_neu => 'new\nmoon';
+
+  @override
+  String get kal_mond_voll => 'full\nmoon';
+
+  @override
+  String get kal_mond_zu => 'waxing';
+
+  @override
+  String get kal_mond_ab => 'waning';
+
+  @override
+  String get kal_wt_1 => 'Monday';
+
+  @override
+  String get kal_wt_2 => 'Tuesday';
+
+  @override
+  String get kal_wt_3 => 'Wednesday';
+
+  @override
+  String get kal_wt_4 => 'Thursday';
+
+  @override
+  String get kal_wt_5 => 'Friday';
+
+  @override
+  String get kal_wt_6 => 'Saturday';
+
+  @override
+  String get kal_wt_7 => 'Sunday';
+
+  @override
+  String get kal_mon_1 => 'January';
+
+  @override
+  String get kal_mon_2 => 'February';
+
+  @override
+  String get kal_mon_3 => 'March';
+
+  @override
+  String get kal_mon_4 => 'April';
+
+  @override
+  String get kal_mon_5 => 'May';
+
+  @override
+  String get kal_mon_6 => 'June';
+
+  @override
+  String get kal_mon_7 => 'July';
+
+  @override
+  String get kal_mon_8 => 'August';
+
+  @override
+  String get kal_mon_9 => 'September';
+
+  @override
+  String get kal_mon_10 => 'October';
+
+  @override
+  String get kal_mon_11 => 'November';
+
+  @override
+  String get kal_mon_12 => 'December';
+
+  @override
+  String kal_tag_noch(int tage) {
+    return '$tage left';
+  }
+
+  @override
+  String kal_minuten(int minuten) {
+    return 'About $minuten minutes';
+  }
+
+  @override
+  String kal_buch_knopf(int zahl) {
+    return 'Finds book ($zahl)';
+  }
+
+  @override
+  String kal_fund_nr(int nr) {
+    return 'Find no. $nr';
+  }
+
+  @override
+  String kal_buch_text(int da, int alle, int richtig) {
+    return '$da of $alle finds are entered, and you returned $richtig of them at the first try. Every calendar sheet adds one more.';
+  }
+
+  @override
+  String kal_sagt(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String get abzeichen_kalenderblatt => 'A Week Thinner';
+
+  @override
+  String get abzeichen_kalenderblatt_text =>
+      'Tear seven sheets off the calendar.';
+
+  @override
+  String get abzeichen_finderlohn => 'Finder’s Reward';
+
+  @override
+  String get abzeichen_finderlohn_text =>
+      'Return twenty-four finds to the right person at the first try.';
+
+  @override
+  String get kal_kurz => 'Calendar sheet';
+
+  @override
+  String get kal_kurz_dazu => 'Three small tasks for today';
+
+  @override
+  String get auftakt_losgehen => 'Set off';
+
+  @override
+  String get auftakt_hinweis_taste => 'Hold D or →, or click on the street.';
+
+  @override
+  String get auftakt_hinweis_finger =>
+      'Hold your finger on the street to walk.';
+
+  @override
+  String get auftakt_brief_auf => 'Open the letter';
+
+  @override
+  String get auftakt_brief_weg => 'Put it away';
+
+  @override
+  String get auftakt_laeuten => 'Ring the bell';
+
+  @override
+  String get auftakt_nochmal => 'Ring once more';
+
+  @override
+  String get auftakt_eintreten => 'Go in';
+
+  @override
+  String get auftakt_ueberspringen => 'Skip';
 }

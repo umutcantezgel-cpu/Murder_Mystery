@@ -121,29 +121,88 @@ Einundvierzig Paragrafen. Die ersten zwölf handeln von Suppe.
 = Read all the paragraphs
 oschmann: Siebzehn und dreiunddreißig. Tatsächlich. Neunzehn Jahre hängt das hier, und keiner hat es zu Ende gelesen.
 = Seventeen and thirty-three. Well, I never. It's been hanging here for nineteen years, and nobody has read it to the end.
-@raetsel r_ordnung art=auswahl
+@raetsel r_ordnung art=handgriff
 # Wie wird es im Besuchszimmer dunkel?
 = How do you make the visiting room dark?
 Zwei Paragrafen helfen dir. Welche?
 = Two of the paragraphs can help you. Which ones?
-$ loesung: [2, 5]
-+optionen
-Neun: Suppe ist kein Besuchsgeschenk.
-= Nine: soup is not a visitor's gift.
-Siebzehn: Bei Tage ist elektrisches Licht zu löschen. Strom kostet Geld.
-= Seventeen: electric light is to be turned out in the daytime. Electricity costs money.
-Zweiundzwanzig: Singen nur sonntags und nur gemeinsam.
-= Twenty-two: singing on Sundays only, and only together.
-Achtundzwanzig: Beide Hände bleiben auf dem Tisch, auch bei Rührung.
-= Twenty-eight: both hands stay on the table, even when moved.
-Dreiunddreißig: Bei Zugluft sind die Vorhänge zu schließen.
-= Thirty-three: in case of draughts the curtains are to be closed.
+$ handgriff: "hausordnung"
+$ wer: "oschmann"
+$ zimmer: {"himmel": "sonne", "zug": true, "uhr": "10:20", "tag": 1}
 ? Einer spart Geld.
 = One of them saves money.
 ? Einer hält den Wind draußen. Und das Tageslicht.
 = One of them keeps out the wind. And the daylight.
 ! Es ist Tag, und es zieht. Du kannst dich auf beides berufen.
 = It is daytime, and there is a draught. You can cite both of them.
++anfang
+Frau Oschmann nimmt den Stempel mit. Sie will sehen, wie weit du kommst.
+= Mrs Oschmann brings her stamp along. She wants to see how far you get.
++regel nr=9
+# Neun: Suppe ist kein Besuchsgeschenk.
+= Nine: soup is not a visitor's gift.
+Haben Sie Suppe dabei? Na also.
+= Have you brought any soup? Well, then.
++regel nr=17 ding=lampe wenn=tag
+# Siebzehn: Bei Tage ist elektrisches Licht zu löschen. Strom kostet Geld.
+= Seventeen: electric light is to be turned out in the daytime. Electricity costs money.
+? Bei Tage, steht da. Ist denn Tag? Ich war heute noch nicht draußen.
+= In the daytime, it says. Is it daytime? I haven't been outside yet today.
+Das ist Tag. Dann verbrennt die Lampe bloß Geld. Genehmigt.
+= That is daytime. In that case the lamp is just burning money. Approved.
++regel nr=22
+# Zweiundzwanzig: Singen nur sonntags und nur gemeinsam.
+= Twenty-two: singing on Sundays only, and only together.
+Heute ist Montag, und Sie sind allein. Das wird nichts.
+= Today is Monday, and you are on your own. That won't do.
++regel nr=28 ding=tisch nebenbei=ja
+# Achtundzwanzig: Beide Hände bleiben auf dem Tisch, auch bei Rührung.
+= Twenty-eight: both hands stay on the table, even when moved.
+Das gilt hier immer. Aber wenn Sie es schriftlich haben möchten, bitte.
+= That always applies in here. But if you'd like it in writing, by all means.
++regel nr=33 ding=vorhang wenn=zug
+# Dreiunddreißig: Bei Zugluft sind die Vorhänge zu schließen.
+= Thirty-three: in case of draughts the curtains are to be closed.
+? Bei Zugluft, steht da. Zieht es denn? Ich merke nichts. Ich trage Wolle.
+= In case of draughts, it says. Is there a draught? I don't feel anything. I'm wearing wool.
+Er flattert. Das wollte ich seit drei Wintern melden. Genehmigt.
+= It's fluttering. I've been meaning to report that for three winters. Approved.
++falschding
+Lesen Sie noch einmal. Davon steht da nichts.
+= Read it again. It doesn't say anything about that.
++falschding
+Das ist ein schönes Ding. Aber nicht das aus dem Paragrafen.
+= That is a nice thing. But not the one in the paragraph.
++falschzeichen
+Das beweist gar nichts. Das ist einfach nur da.
+= That proves nothing at all. It's simply there.
++falschzeichen
+Schön. Aber danach habe ich nicht gefragt.
+= Lovely. But that's not what I asked.
++sehen art=fenster
+Sonne, Dächer, Gitter. In dieser Reihenfolge, wenn man Glück hat.
+= Sun, roofs, bars. In that order, if you are lucky.
++sehen art=streifen
+Jemand hat einen Streifen Papier an den Rahmen geklebt. Er flattert, obwohl alles zu ist.
+= Somebody has stuck a strip of paper to the frame. It's fluttering, although everything is shut.
++sehen art=uhr
+Zwanzig nach zehn. Eine halbe Stunde darf man hier sitzen.
+= Twenty past ten. You may sit here for half an hour.
++sehen art=kalender
+Montag. Gesungen wird heute nicht.
+= Monday. There will be no singing today.
++sehen art=lampe
+Sie summt, und sie ist sehr hell. Einen Schalter für Besucher gibt es nicht.
+= It hums, and it is very bright. There is no switch for visitors.
++sehen art=vorhang
+Ein schwerer roter Vorhang. Zugezogen hat ihn hier noch keiner.
+= A heavy red curtain. Nobody here has ever drawn it.
++sehen art=tisch
+Ein Tisch. Hier haben schon viele Hände gelegen und gewartet.
+= A table. A lot of hands have lain here waiting.
++sehen art=person
+Frau Oschmann hat den Stempel schon angehaucht.
+= Mrs Oschmann has already breathed on her stamp.
 
 @ding lampe_haft zu=raetsel:r_ordnung gibt=m_lampe9
 Paragraf siebzehn. Die Lampe hört auf zu summen. Unter ihr sah jeder aus, als hätte er etwas getan.

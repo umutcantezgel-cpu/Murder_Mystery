@@ -95,7 +95,8 @@ Das Druckspiel, das **Kammerspiel** für 6 bis 20 Personen, erstellt die App: St
 teilst). Steckbriefe und Charakterübersicht liegen auf der Seite der Akte unter **Steckbriefe & Übersicht**. Es
 gibt sie in jeder Akte.
 
-**Fall des Tages** steht auf der Startseite. Dahinter liegt ein kurzer Fall für
+**Fall des Tages** steht am Handy auf der Startseite, sonst im Laternenboten und an manchen Tagen auf einem Zettel am
+Abreißkalender. Dahinter liegt ein kurzer Fall für
 eine Person und zwei Minuten: Lies die drei Aussagen und beschuldige, wer lügt. Beim ersten Irrtum gibt es einen
 Hinweis und einen zweiten Versuch. Mit **Fall weitergeben** schickst du den Fall ohne Lösung an andere. Unter **Die
 letzten Tage** holst du bis zu sechs verpasste Fälle nach.
@@ -139,7 +140,8 @@ geht los. Die Abschnitte sammeln sich in der **Keksdose**: Ein Tipp darauf führ
 **Beitreten** bringt dich mit einem Raumcode in den Abend eines anderen Geräts (Abschnitt 5.3). Außerdem gibt es auf
 der Startseite, am Rechner in der Leiste oben, am Handy unter den Plakaten:
 
-- **Fall des Tages** (Abschnitt 2), **Sammlung** und **Profil**.
+- Das kleine **Kalenderblatt**: Es führt zum Abreißkalender (Abschnitt 3.3). Für heute abgerissen trägt es einen Haken.
+- **Sammlung** und **Profil**.
 - **PDFs zum Ausdrucken**, am Handy das Druckersymbol ganz oben. Der Knopf öffnet die **Druckmappe** des
   Schlosskellers mit dem Druckspiel, dem **Kammerspiel** für 6 bis 20 Personen. Derselbe Knopf steht unten auf der
   Seite jeder Akte. In der Druckmappe des Schlosskellers stellst du unter
@@ -170,7 +172,7 @@ der Startseite, am Rechner in der Leiste oben, am Handy unter den Plakaten:
 - **Sammlung**: Deine Karten. Dazu gehört das **Deck** (Abschnitt 8).
 - **Profil**: Name, Rang, Erfahrung und deine Dienstakte. Dort stellst du auch die **Sprache** um (Deutsch oder
   English). Beim ersten Start nimmt das Spiel die Sprache des Geräts, bei anderen Sprachen Englisch.
-- **Abzeichen**: 74 Dienstmarken aus Messing, für die lange Geschichte, Büro und Altstadt, Knobeleien, Ton und Film und
+- **Abzeichen**: 76 Dienstmarken aus Messing, für die lange Geschichte, Büro und Altstadt, Knobeleien, Ton und Film und
   die Spiele am Tisch. Bekommst du eine, erscheint oben kurz ein Schild. Alle stehen auf einer Seite, erreichbar über das
   Profil und die lange Geschichte. Darunter liest du, wie weit du bei den übrigen bist.
 
@@ -182,6 +184,9 @@ Hast du noch einen Platz in einem Online-Abend, erscheint oben ein Banner **„Z
 In der Detektei steht ein verschlossener Schrank mit der Hälfte einer Akte. Jemand hat sie zerrissen, und die andere
 Hälfte steckt in acht Fällen. Ein Kapitel dauert meist 40 bis 60 Minuten. Du kannst jederzeit aufhören: Beim nächsten
 Mal geht es an derselben Stelle weiter, nach einer längeren Pause mit einem kurzen Rückblick.
+
+Beim allerersten Mal gehst du selbst hin: im Regen die Straße entlang (gedrückt halten, **D**, Pfeil nach rechts oder
+**Losgehen**), öffnest vor dem Schaufenster den Brief und läutest an der Tür. **Überspringen** führt gleich ins Büro.
 
 - **Gehen:** Am Handy tippst du auf den Boden oder nimmst den Steuerkreis, am Rechner gehen auch Klick und
   Pfeiltasten. **Wohin?** öffnet den Grundriss, dort tippst du einen Raum an und dann auf **Hingehen**.
@@ -220,6 +225,12 @@ die Fotowand und sagst, was wirklich dahintersteckt.
 
 **Dein Büro:** Gelöste Fälle bringen Sterne. Mit **Einrichten** stellst du dafür Möbel auf, vom Ohrensessel bis zum
 Fernrohr. Ab und zu klopft jemand aus einem früheren Fall.
+
+**Der Abreißkalender:** Ein Tipp auf das Kalenderblatt oben auf der Startseite führt an die Bürowand. Dort hängen jeden
+Tag drei Zettel mit Aufgaben aus dem ganzen Spiel, jede in wenigen Minuten geschafft. Ist eine erledigt, darf das Blatt ab:
+Zieh es nach unten. Auf der Rückseite wartet ein Fundstück aus dem Fundbüro, und du entscheidest, wem von drei Leuten es
+gehört. Alle sammeln sich im **Fundbuch**. Verpasste Tage blättert der Kalender von selbst weiter, dabei geht nichts
+verloren.
 
 **Der Laternenbote:** Jeden Tag liegt eine neue Zeitung da, mit Kreuzworträtsel, Suchbild und Meldungen aus der
 Altstadt. Im **Wochenkrimi** steht jeden Tag eine Spur mehr. Bis Samstag kannst du tippen, am Sonntag steht drin, wer

@@ -1,0 +1,394 @@
+# Die Rückseiten des Abreißkalenders: Bruno Kolbs Fundstück des Tages.
+#
+# === Titel | Title
+# [bild]                     ein Name aus lib/handgriffe/bild/fundstuecke_*.dart
+# * Was Kolb notiert | in English
+# - wer: Satz | Sentence     wer = Kennung aus content/altstadt/stadt.json (leute)
+# + wer: Satz | Sentence     diese Person bekommt das Fundstück
+# ! Warum | Why
+#
+# Alle drei vermissen wirklich etwas, niemand lügt. Zwei Angaben von Kolb schließen je eine Person aus.
+
+=== Ein Handschuh, einzeln | One Glove, Single
+[handschuh]
+* Lag am Brunnen. Innen klebt Mehl, und er ist so groß, dass meine ganze Hand darin verschwindet. | Found by the fountain. There is flour inside, and it is so large that my whole hand disappears in it.
+- gustl: Meiner ist weg, seit ich die Ampel gefegt habe. Innen ist höchstens Laub. | Mine has been gone since I swept the crossing. There’s nothing inside but leaves, at most.
+- mila: Ich hab auch einen verloren! In meinen hab ich Mehl getan, für Schnee. | I lost one too! I put flour in mine, for snow.
++ hedwig: Den ziehe ich am Ofen aus und draußen wieder an. Meistens. | I take it off at the oven and put it back on outside. Usually.
+! Mehl hatten Hedwig und Mila darin. Aber in diesem Handschuh könnte Mila wohnen. | Hedwig and Mila both had flour in theirs. But Mila could live in this glove.
+
+=== Die Brille auf der Bank | The Glasses on the Bench
+[brille]
+* Steckte als Lesezeichen in einem Buch über Knoten. Ein Bügel ist mit Buchbinderleim geklebt. | It was marking the page in a book about knots. One arm has been mended with bookbinder’s glue.
+- ida: Meine hängt an einer Kette, damit genau das nicht passiert. Die Kette ist auch weg. | Mine hangs on a chain so that exactly this cannot happen. The chain is gone too.
++ henk: Geklebt habe ich sie selbst. Das hält hundert Jahre. Nur finden muss man sie. | I glued it myself. It will last a hundred years. You just have to find it.
+- oskar: Ich habe sie beim Schach abgenommen. Ein Buch hatte ich nicht dabei. | I took them off during a game of chess. I didn’t have a book with me.
+! Keine Kette, aber ein Buch. Und wer sonst repariert eine Brille mit Buchbinderleim? | No chain, but a book. And who else repairs glasses with bookbinder’s glue?
+
+=== Schlüssel ohne Schild | A Key Without a Tag
+[schluessel]
+* Blank geputzt, gefunden unter einer Laterne in der Domgasse. Riecht nach Lampenöl. | Polished bright, found under a lamp in Cathedral Lane. Smells of lamp oil.
++ wanda: Der gehört zu meinen Laternen. Ohne ihn bekomme ich die Klappen nicht auf. | It belongs to my lamps. Without it I can’t open the little doors.
+- lotte: Meiner sieht genauso aus, nur so rostig, dass er in der Tasche krümelt. | Mine looks just the same, only so rusty that it crumbles in my pocket.
+- emil: Ich vermisse den vom Briefkasten am Markt. In der Domgasse war ich diese Woche nicht. | I’m missing the one for the postbox at the market. I haven’t been in Cathedral Lane this week.
+! Blank statt rostig, und die Domgasse passt nicht zu Emil. Das Lampenöl passt sehr gut zu Wanda. | Bright, not rusty, and Cathedral Lane rules out Emil. The lamp oil suits Wanda very well.
+
+=== Ein Paar Socken | A Pair of Socks
+[socken]
+* Selbst gestrickt, blau, Größe 46. Eingestickt sind zwei Buchstaben: A. S. | Hand-knitted, blue, size eleven. Two letters are embroidered on them: A. S.
+- hedwig: Ich habe sie gestrickt, aber getragen hat sie jemand anders. | I knitted them, but somebody else wore them.
++ albert: Zum Tanzen brauche ich dicke Socken. Meine Frau stickt mir den Namen hinein. | I need thick socks for dancing. My wife embroiders my name on them.
+- anton: Sechsundvierzig, das bin ich. Mein Vorname fängt mit A an. | Size eleven, that’s me. And my first name starts with an A.
+! Der Professor heißt Feld, das wäre ein F. Und Hedwig sagt selbst, wem die Füße gehören. | The professor’s surname is Feld, which would be an F. And Hedwig says herself whose feet they are not.
+
+=== Der Pinsel im Regen | The Brush in the Rain
+[pinsel]
+* Ganz fein, drei Haare fehlen. Am Stiel klebt rote Farbe und ein Holzspan. | Very fine, three hairs missing. Red paint and a wood shaving are stuck to the handle.
++ irma: Damit male ich den Holzvögeln die roten Schnäbel. Drei Haare? Es waren vier. | I use it to paint red beaks on the wooden birds. Three hairs? It was four.
+- viktor: Meiner ist auch fein, für Puppenaugen. Rot benutze ich dafür nie. | Mine is fine too, for puppet eyes. I never use red for those.
+- pablo: Ich streiche damit Leim auf Etiketten. Der ist breit wie mein Daumen. | I use mine to put glue on labels. It’s as wide as my thumb.
+! Fein und rot, dazu ein Holzspan. Rote Puppenaugen gibt es bei Viktor zum Glück nicht. | Fine and red, plus a wood shaving. Fortunately Viktor’s puppets do not have red eyes.
+
+=== Eine verirrte Schachfigur | A Stray Chess Piece
+[schachfigur]
+* Unten ist Filz, und darin steckt ein Magnet. Gefunden an der Haltestelle. | There is felt underneath, and a magnet in the felt. Found at the tram stop.
+- oskar: Mir fehlt eine! Aber meine sind schwer und aus Holz, ohne Spielereien. | I’m missing one! But mine are heavy and wooden, no gadgets.
+- martha: Ich spiele nur zu Hause am Fenster. Dort liegt sie dann wohl auch. | I only play at home by the window. That’s probably where it is, then.
++ anton: In der Linie drei wackelt es. Ohne Magnet spielt man dort Mühle. | The number three tram shakes. Without magnets you end up playing draughts.
+! Ein Magnet hält nur im Reisespiel, und an der Haltestelle wartet einer besonders oft. | Magnets are for travelling sets, and one person waits at that stop more than anyone else.
+
+=== Notizen in Bleistift | Notes in Pencil
+[notizbuch]
+* Jede Seite hat eine Uhrzeit. „8.10 Tür auf. 8.12 Tür zu. 8.13 Dackel.“ | Every page has times on it. “8.10 door opens. 8.12 door shuts. 8.13 dachshund.”
+- wieland: Der Dackel bin ich. Also, meiner ist es. Aber ich schreibe nur Einkaufszettel. | The dachshund is me. I mean, it’s mine. But I only write shopping lists.
++ timo: Das ist geheim! Ich übe für die Detektei. Haben Sie es gelesen? | That’s secret! I’m practising for the agency. Did you read it?
+- marlies: Unsere Notizen sind auch genau. Allerdings mit Tinte und ohne Marmelade. | Our notes are precise too. In ink, though, and without jam.
+! Bleistift statt Tinte, und kein Wort von Einkäufen. Auf Seite neun steht übrigens: „9.40 Kolb guckt.“ | Pencil, not ink, and not a word about shopping. By the way, page nine says: “9.40 Kolb is looking.”
+
+=== Eine Perücke für wen? | A Wig for Whom?
+[peruecke]
+* Eine Perücke, golden, mit Locken an den Seiten. Innen steht: „Bitte nicht kämmen, der König mag es wirr.“ | A wig, golden, with curls at the sides. Inside it says: “Please do not comb, the king likes it messy.”
+- rosa: Für den Kostümball hatte ich eine, schwarz und sehr ordentlich. | I had one for the costume ball, black and very tidy.
++ viktor: Seine Majestät ist einen Meter zehn groß und aus Lindenholz. Er friert schon. | His Majesty is three foot seven and made of limewood. He’s getting cold.
+- albert: Ach, ich dachte, ich hätte noch mehr Haare gehabt. | Oh, I thought I used to have more hair.
+! Ein König, der es wirr mag, wohnt im Puppentheater. Albert hat nur nachgedacht, nicht verloren. | A king who likes it messy lives in the puppet theatre. Albert was only thinking, not losing.
+
+=== Der Kamm mit der Lücke | The Comb with a Gap
+[kamm]
+* Zwei Zinken fehlen. Dazwischen hängen kurze Haare, braun und drahtig. Es sind keine von einem Menschen. | Two teeth are missing. Short hairs hang in it, brown and wiry. They are not human.
+- lotte: Meiner ist aus Horn, für silbernes Haar. Der hat alle Zinken. | Mine is horn, for silver hair. It has all its teeth.
++ wieland: Er lässt sich nur sonntags kämmen. Dann aber sehr gründlich. | He only lets himself be combed on Sundays. But then very thoroughly.
+- aylin: In der Praxis kämmen wir auch. Unsere Kämme hängen an der Wand, und es fehlt keiner. | We comb animals at the surgery too. Our combs hang on the wall, and none is missing.
+! Brauner Drahthaardackel, eindeutig. Bei Dr. Yıldız fehlt keiner, und Lotte hat silbernes Haar. | A brown wire-haired dachshund, clearly. None is missing at Dr Yıldız’s, and Lotte has silver hair.
+
+=== Eine Glocke ohne Tür | A Bell Without a Door
+[glocke]
+* Klingt hell. Am Griff ein Rest blauer Faden, wie von einem Bühnenvorhang. | Rings brightly. A scrap of blue thread on the handle, as if from a stage curtain.
+- ida: Unsere hing über der Ladentür. An einer Kette, nicht an einem Griff. | Ours hung above the shop door. On a chain, not on a handle.
+- jonas: Ich habe die Glocke an der Tür abgenommen, zum Putzen. Hat die etwa jemand mitgenommen? | I took the bell down from the door to clean it. Has somebody walked off with it?
++ viktor: Dreimal läuten, dann wird es still. Ohne sie fangen die Kinder nicht an zuzuhören. | Ring three times and it goes quiet. Without it the children don’t start listening.
+! Ida und Jonas suchen dieselbe Türglocke. Diese hier hat einen Griff und kommt vom Vorhang. | Ida and Jonas are looking for the same doorbell. This one has a handle and comes from a curtain.
+
+=== Ein Fingerhut voll Sand | A Thimble Full of Sand
+[fingerhut]
+* Rot lackiert, innen Sand. Auf dem Rand steht in Kinderschrift: „Eimer“. | Painted red, with sand inside. On the rim it says, in a child’s writing: “bucket”.
+- irma: Ich brauche ihn, wenn das Messer rutscht. Sand kommt mir nicht ins Haus. | I need it when the knife slips. I won’t have sand in the house.
+- henk: Meiner ist aus Leder und hat keinen Boden. Buchbinder sind eigen. | Mine is leather and has no bottom. Bookbinders are particular.
++ mila: Das ist der Eimer von meiner Sandburg! Für die ganz kleinen Leute. | That’s the bucket for my sandcastle! For the very small people.
+! Er ist rot lackiert, nicht aus Leder, und der Sand schließt Irma aus. Und beschriftet war er ja. | It is painted, not leather, and the sand rules out Irma. And it was labelled, after all.
+
+=== Ein Brief ohne Marke | A Letter Without a Stamp
+[brief]
+* Nicht frankiert, nicht zugeklebt. Auf dem Umschlag steht nur: „Für später.“ Er roch nach Rosen. | No stamp, not sealed. The envelope only says: “For later.” It smelled of roses.
+- emil: Ich verliere keine Briefe. Ich bringe sie nur manchmal sehr langsam. | I do not lose letters. I just deliver some of them very slowly.
++ pablo: Der lag zwischen den Rosen für die Domgasse. Er ist noch nicht fertig. | It was in among the roses for Cathedral Lane. It isn’t finished yet.
+- nora: Ich schreibe auch Briefe für später. Meine klebe ich zu, sonst liest mein Onkel mit. | I write letters for later too. I seal mine, or my uncle reads along.
+! Offen, also nicht von Nora. Und wer den ganzen Tag Rosen trägt, schreibt auch so. | Unsealed, so not Nora’s. And if you carry roses all day, your letters smell like it.
+
+=== Eine einzelne Karte | A Single Playing Card
+[herzbube]
+* Der Herzbube. Auf der Rückseite hat jemand mit Kreide „gewonnen“ notiert, elfmal. | The jack of hearts. On the back somebody has chalked “won”, eleven times.
+- tilo: Im Café fehlt uns eine Karte. Aber bei uns schreibt man auf den Block. | We’re a card short at the café. But we keep score on the pad.
+- oskar: Mir fehlt auch eine. Elfmal gewonnen? Dann ist sie nicht von mir. | I’m missing one too. Won eleven times? Then it isn’t mine.
++ martha: Elf? Es müssten zwölf sein. Bringen Sie bitte auch die Kreide mit. | Eleven? It ought to be twelve. Please bring the chalk as well.
+! Oskar gibt es selbst zu, und im Café schreibt man auf Papier. Martha gewinnt meistens. | Oskar admits it himself, and at the café they write on paper. Martha usually wins.
+
+=== Der Knopf mit vier Löchern | The Button with Four Holes
+[knopf]
+* Groß und braun. Der Faden daran ist dunkel und nicht gerissen. Er ist durchgekaut. | Large and brown. The thread on it is dark, and it isn’t torn. It has been chewed through.
+- thea: An meinem Regenmantel fehlt einer. Die sind aber alle gelb, damit man mich sieht. | My raincoat is missing one. But they’re all yellow, so that people can see me.
+- konrad: Mir fehlt einer am Lodenmantel. Der ist aus Horn, und genäht habe ich ihn mit Grün. | I’m missing one from my loden coat. It’s horn, and I sewed it on with green.
++ wieland: Der saß unten am Mantel. Genau da, wo Baron hinkommt. | It was at the bottom of my coat. Exactly where Baron can reach.
+! Weder gelb noch grün genäht. Und durchgekaute Fäden gibt es nur, wo ein Dackel wohnt. | Neither yellow nor sewn with green. And you only find chewed thread where a dachshund lives.
+
+=== Eine Streichholzschachtel | A Matchbox
+[streichholzschachtel]
+* Darin liegen keine Streichhölzer, sondern sieben Kieselsteine, der Größe nach. | There are no matches in it but seven pebbles, arranged by size.
+- wanda: Meine ist voll und trocken, sonst nützt sie bei den Laternen nichts. | Mine is full and dry, or it’s no use for the lamps.
+- timo: Ich sammle auch in Schachteln. Bei mir sind es Schrauben. | I collect things in boxes too. Mine has screws in it.
++ mila: Der kleinste heißt Herbert. Ist er noch da? | The smallest one is called Herbert. Is he still there?
+! Steine, keine Schrauben. Herbert ist da. Er hat auf dem Stempelkissen gewartet. | Stones, not screws. Herbert is here. He has been waiting on the ink pad.
+
+=== Ein Notenblatt | A Sheet of Music
+[notentuch]
+* Ein Tuch mit Noten darauf. Oben eine Falte, wie sie entsteht, wenn man es unter das Kinn klemmt. | A cloth with notes printed on it. There is a crease at the top, the kind you get from tucking it under your chin.
+- rosa: Ich lege eins auf das Klavier, damit es nicht staubt. Glatt wie ein Tanzboden. | I put one over the piano to keep the dust off. Smooth as a dance floor.
++ ilja: Zwischen Kinn und Geige, jeden Abend. Es kennt alle Stücke besser als ich. | Between my chin and the violin, every evening. It knows the pieces better than I do.
+- nora: Meins hat Noten, aber ich trage es im Haar, zum Knoten gebunden. | Mine has notes on it, but I wear it in my hair, tied in a knot.
+! Ein Knick vom Kinn, kein Knoten und nicht glatt. So hält man eine Geige. | A crease from a chin, no knot, and not smooth. That is how you hold a violin.
+
+=== Eine Fahrkarte, gelocht | A Ticket, Punched
+[fahrkarte]
+* Linie drei, gelocht um 17.40 Uhr. Auf der Rückseite steht eine Rechnung mit einem Fehler. | Number three tram, punched at 5.40 in the afternoon. There is a sum on the back with a mistake in it.
+- anton: Um diese Zeit wartete ich noch. Und ich verrechne mich nicht. | I was still waiting at that time. And I do not miscalculate.
++ nora: Ich habe ausgerechnet, wie lange mein Onkel schon wartet. Ist es wirklich falsch? | I was working out how long my uncle has been waiting. Is it really wrong?
+- emil: Ich fahre morgens mit der Drei. Abends tun mir die Füße zu weh zum Sitzen. | I take the three in the morning. By evening my feet hurt too much to sit down.
+! Nachmittags fuhr nur Nora. Es waren übrigens nicht vier Stunden, es waren fünf. | Only Nora rode in the afternoon. And it wasn’t four hours, by the way, it was five.
+
+=== Die Tasse vom Brunnenrand | The Cup on the Fountain
+[tasse]
+* Eine Tasse mit blauem Rand, noch halb voll. Unten klebt ein Zettel: „Eigentum. Zurückbringen. Danke. T.“ | A cup with a blue rim, still half full. A note is stuck underneath: “Property. Bring back. Thank you. T.”
++ tilo: Jemand trinkt draußen und stellt sie auf den Brunnen. Jeden Mittwoch. | Somebody drinks it outside and leaves it on the fountain. Every Wednesday.
+- thea: T., das bin ich! Aber aus so feinen Tassen trinke ich nur zu Hause. | T., that’s me! But I only drink from cups as fine as that at home.
+- timo: Ich hab auch ein T. Und eine Tasse mit einem Bagger drauf. | I’ve got a T too. And a cup with a digger on it.
+! Drei Leute mit T. Doch „Zurückbringen“ schreibt nur, wer Tassen an andere verteilt. | Three people with a T. But only someone who hands cups to other people writes “bring back”.
+
+=== Eine Schere für links | Left-Handed Scissors
+[schere]
+* Die Klingen liegen andersherum. Zwischen ihnen klemmt ein Rosendorn. | The blades are the other way round. A rose thorn is caught between them.
++ elli: Alle greifen danach, keiner kommt damit zurecht. Außer mir. | Everybody reaches for them and nobody can use them. Except me.
+- pablo: An meiner hängen auch Dornen. Ich schneide mit rechts, die geht mir falsch herum. | There are thorns on mine too. But I cut with my right hand, these go the wrong way for me.
+- jonas: Ich bin Linkshänder! Aber ich schneide nur Papier. | I’m left-handed! But I only cut paper.
+! Links und Rosen, beides zusammen gibt es nur einmal: am Blumenstand. | Left-handed and roses: there is only one place with both, and that is the flower stall.
+
+=== Ein Taschentuch mit Karte | A Handkerchief with a Map
+[taschentuch]
+* Darauf gemalt ist ein Weg: „Brunnen, links, dritter Baum, graben.“ Die Schrift geht bergauf. | A route is drawn on it: “Fountain, left, third tree, dig.” The writing runs uphill.
+- gustl: Ich fege da. Wenn einer gräbt, sehe ich das. Meins ist einfach kariert. | I sweep there. If anybody digs, I see it. Mine is just checked.
+- marlies: Für einen Fall wäre das Taschentuch zu auffällig. Wir falten so etwas klein. | Too conspicuous for a case. We fold that kind of thing up small.
++ timo: Dann hat Mila den Schatz noch nicht! Ich habe ihn extra tief gemacht. | Then Mila hasn’t got the treasure yet! I made it extra deep.
+! Kariert ist es nicht, und die Detektei schreibt gerade. Der Schatz ist ein Löffel, sagt Gustl. | It isn’t checked, and the agency writes in straight lines. The treasure is a spoon, says Gustl.
+
+=== Die Garnrolle | The Reel of Thread
+[garnrolle]
+* Blau, halb leer. In der Mitte steckt eine sehr kleine Hand aus Holz. | Blue, half empty. A very small wooden hand is stuck in the middle.
+- albert: Ich nähe meine Tanzschuhe selbst. Schwarzer Zwirn, und beide Hände sind noch dran. | I stitch my own dancing shoes. Black thread, and I still have both hands.
++ viktor: Der Räuber winkt seit gestern mit dem Ärmel. Jetzt weiß ich, warum. | The robber has been waving an empty sleeve since yesterday. Now I know why.
+- irma: Ich schnitze auch Hände. Mit Garn habe ich es nicht so. | I carve hands too. But I’m not much of a one for thread.
+! Eine Holzhand und blaues Garn gehören zusammen, wenn jemand Puppen flickt. | A wooden hand and blue thread belong together if you mend puppets.
+
+=== Eine Postkarte von mir | A Postcard from Me
+[postkarte]
+* „Mir geht es gut. Das Wetter ist schön. Gruß von mir.“ Abgestempelt in unserer Stadt. | “I am well. The weather is lovely. Regards from me.” Postmarked in our own town.
+- emil: Ich trage so etwas aus, ich schreibe es nicht. Obwohl. Nein. | I deliver that sort of thing, I don’t write it. Although. No.
++ lotte: Freitags schreibe ich mir selbst. Dann hat Emil am Samstag einen Grund zu läuten. | On Fridays I write to myself. Then Emil has a reason to ring the bell on Saturday.
+- konrad: Ich verschicke nur Karten mit Fotos. Diese hat hinten gar keins. | I only send cards with photographs. This one hasn’t got one.
+! Kein Foto, und Emil trägt nur aus. Er weiß es übrigens schon lange. Er läutet zweimal. | No photograph, and Emil only delivers. He has known for a long time, by the way. He rings twice.
+
+=== Ein Zollstock mit Kerbe | A Folding Rule with a Notch
+[zollstock]
+* Aufgeklappt zwei Meter. Bei 31 Zentimetern ist eine Kerbe, daneben steht „Eule“. | Two metres when unfolded. There is a notch at 31 centimetres, and next to it: “owl”.
+- henk: Ich messe Bücher. Eulen sind keine darunter, höchstens gezeichnete. | I measure books. No owls among them, except in the pictures.
+- wanda: Ich messe Laternen, und mein Zollstock ist aus Metall. | I measure lamps, and my rule is made of metal.
++ irma: Bis dahin geht das Holz für die Eule. Für den Igel ist die Kerbe weiter unten. | That’s how far the wood goes for the owl. The notch for the hedgehog is lower down.
+! Die Kerbe geht nur in Holz, und eine Eule misst man nur, wenn man sie schnitzt. | You can only cut a notch in wood, and you only measure an owl if you’re carving it.
+
+=== Der Topfdeckel | The Saucepan Lid
+[topfdeckel]
+* Fiel um halb drei nachts vom Dach. Verbeult, aber in genau der gleichen Beule wie vom letzten Mal. | Fell off a roof at half past two in the morning. Dented, with exactly the same dent as last time.
+- hedwig: Um halb drei backe ich. Meine Deckel sind alle da, ich habe gezählt. | At half past two I’m baking. All my lids are here, I counted.
+- berta: Der vom Eintopf fehlt mir. Der hat aber noch nie eine Beule gehabt. | I’m missing the one from the stew. But that has never had a dent.
++ konrad: Ich fotografiere den Mond. Das Ding hält den Regen vom Apparat ab. Meistens. | I photograph the moon. That thing keeps the rain off the camera. Usually.
+! Hedwig hat alle, und Bertas Deckel ist glatt. Der Mond stand um halb drei übrigens sehr schön. | Hedwig has all of hers, and Berta’s lid is smooth. The moon was very fine at half past two, by the way.
+
+=== Ein Buch mit Eselsohren | A Book with Dog Ears
+[buch]
+* „Tango in zwölf Schritten“. Ab Schritt sieben ist es wie neu. | “Tango in Twelve Steps”. From step seven on it is as good as new.
+- rosa: Ich habe es geschrieben! Meins hat auf jeder Seite Notizen. | I wrote it! Mine has notes on every page.
++ albert: Bis Schritt sechs geht es gut. Danach kommt eine Drehung. | It goes well up to step six. After that there’s a turn.
+- jonas: Wir haben es im Laden, eingeschweißt. Von uns ist es nicht. | We have it in the shop, shrink-wrapped. It isn’t one of ours.
+! Ohne Notizen und schon gelesen. Rosa sagt, Schritt sieben ist der schönste. | No notes, and it has been read. Rosa says step seven is the loveliest.
+
+=== Eine Glühbirne in Watte | A Light Bulb in Cotton Wool
+[gluehbirne]
+* Kaputt, aber liebevoll eingepackt. Dazu ein Kärtchen: „Hat vierzehn Jahre für uns geleuchtet.“ | Broken, but lovingly packed. With a little card: “It shone for us for fourteen years.”
++ wanda: Die letzte vom Domplatz. Man wirft doch niemanden weg, der so lange gearbeitet hat. | The last one from the cathedral square. You don’t throw out somebody who has worked that long.
+- tilo: Uns fehlt eine Birne in der Küche, eine neue. Sie sollte morgen hinein. | We’re missing a bulb in the kitchen, a new one. It was meant to go in tomorrow.
+- viktor: Mein Mond auf der Bühne ist eine. Der leuchtet noch, ich brauche ihn heute Abend. | My stage moon is one of those. It still works, I need it tonight.
+! Weder neu noch heil. Und Kärtchen für Lampen schreibt nur eine. | Neither new nor working. And only one person writes cards for lamps.
+
+=== Der Löffel im Beet | The Spoon in the Flower Bed
+[loeffel]
+* Steckte unter dem dritten Baum, sehr tief. Auf dem Stiel steht: „Café Krone“. | It was under the third tree, very deep. The handle says: “Café Krone”.
+- timo: Den habe ich da vergraben, aber er war schon vorher weg. Also, von woanders. | I buried it there, but it had already gone missing before. From somewhere else, I mean.
+- mila: Ich habe ihn ausgegraben! Darf ich ihn behalten? | I dug it up! Can I keep it?
++ tilo: Achtunddreißig Löffel im Kasten. Es waren einmal vierzig. | Thirty-eight spoons in the drawer. There used to be forty.
+! Vergraben und Ausgraben macht einen Löffel nicht zum eigenen. Mila bekommt dafür ein Eis. | Burying and digging up a spoon doesn’t make it yours. Mila gets an ice cream instead.
+
+=== Der Schal in der Linde | The Scarf in the Lime Tree
+[schal]
+* Hing drei Meter hoch im Baum. An einem Ende fehlen Fransen, angeknabbert. | It hung ten feet up in the tree. The fringe is missing at one end, nibbled off.
+- oskar: Meiner ist rot und liegt auf meinem Stuhl. Damit ihn keiner nimmt. Den Stuhl. | Mine is red and it’s on my chair. So nobody takes it. The chair.
++ aylin: Eine Ziege hat angefangen, eine Krähe wollte den Rest. Es war ein langer Dienstag. | A goat started on it, and a crow wanted the rest. It was a long Tuesday.
+- anton: An meinem ist alles dran. Ich zähle die Fransen beim Warten. | Mine has everything on it. I count the fringes while I wait.
+! Oskars Schal ist nicht weg, und dem Professor fehlt keine Franse. Tiere knabbern bei der Tierärztin. | Oskar’s scarf isn’t lost, and the professor isn’t missing a single fringe. Animals nibble at the vet’s.
+
+=== Ein Rest Kerze | The End of a Candle
+[kerze]
+* Weit heruntergebrannt, auf einem Teller aus Messing. Darunter steht: „Fenster links“. | Burned a long way down, on a little brass plate. Underneath it says: “Left window”.
+- albert: Meine steht auf dem Kuchen. Da brennt sie nie so weit, ich puste zu schnell. | Mine stands on the cake. It never burns down that far, I blow too soon.
+- martha: Ich zünde nur im Advent eine an. Da ist noch fast alles dran. | I only light one in Advent. There’s nearly all of it left.
++ wieland: Die brennt bei mir jeden Abend. Damit man das Haus findet. | Mine burns every evening. So that people can find the house.
+! So weit brennt eine Kerze nur, wenn sie jeden Abend an ist. Ich habe eine neue dazugelegt. | A candle only burns that far down if it is lit every evening. I have added a new one.
+
+=== Eine Stimmgabel im Tuch | A Tuning Fork in a Cloth
+[stimmgabel]
+* Schwingt auf A. Eingeschlagen in ein Tuch, das nach Kolophonium riecht. | It hums an A. Wrapped in a cloth that smells of rosin.
+- rosa: Mein Klavier braucht keine. Es ist verstimmt, und wir haben uns daran gewöhnt. | My piano doesn’t need one. It’s out of tune, and we’ve got used to that.
+- jonas: Ich habe eine, um zu hören, ob ein Regal hohl ist. Ein Tuch hatte ich nicht. | I’ve got one to hear whether a shelf is hollow. I had no cloth, though.
++ ilja: Ohne sie fange ich zu tief an, und die Tauben gehen. | Without it I start too low, and the pigeons leave.
+! Kolophonium ist für den Geigenbogen. Mit einem Regal hat es nichts zu tun. | Rosin is for violin bows. It has nothing to do with shelves.
+
+=== Fünf Schlüssel an einem Ring | Five Keys on a Ring
+[schluesselbund]
+* Vier davon haben einen Zettel: „Nicht dieser.“ Der fünfte hat keinen. | Four of them have a tag: “Not this one.” The fifth has none.
+- gustl: Mein Bund hat drei. Besenkammer, Handwagen, Weihnachtsstern. | My ring has three. Broom cupboard, handcart, Christmas star.
++ thea: Ich habe mir das genau überlegt! Dann habe ich den Bund weggelegt. | I thought it all out carefully! Then I put the keys down somewhere.
+- emil: Fünf habe ich auch, für die Briefkästen. Auf jedem steht eine Nummer. | I have five as well, for the postboxes. Each has a number on it.
+! Fünf Schlüssel ohne eine einzige Nummer. Kluger Plan, Frau Morgen. Bis auf den Schluss. | Five keys and not a single number. A clever plan, Ms Morgen. Apart from the end.
+
+=== Zwei trockene Stiefel | Two Dry Boots
+[stiefel]
+* Ein Paar, Größe 38, innen trocken. In jedem steckt ein Bund Petersilie. | A pair, size five, dry inside. There is a bunch of parsley in each.
+- gustl: Meine sind auch braun. Aber von diesen passen vier hinein. | Mine are brown too. But four of these would fit inside them.
++ elli: Das sind Vasen, seit sie ein Loch haben. Petersilie hält darin drei Wochen. | They’ve been vases ever since they got a hole. Parsley lasts three weeks in there.
+- nora: Achtunddreißig, ja! Ich bin gestern damit durch den Kanal. | Size five, yes! I walked through the canal in them yesterday.
+! Innen trocken heißt: nicht im Kanal gewesen. Und Petersilie verkauft man auf dem Markt. | Dry inside means they haven’t been in the canal. And parsley is sold at the market.
+
+=== Der Dolch aus Pappe | The Cardboard Dagger
+[theaterdolch]
+* Ein Dolch aus Pappe, versilbert. Die Klinge wackelt. Am Griff Kuchenkrümel. | A dagger made of cardboard, painted silver. The blade wobbles. There are cake crumbs on the handle.
+- viktor: Meine Dolche sind so lang wie ein Finger. Der hier wäre für den Räuber ein Ruder. | My daggers are as long as a finger. For the robber, this would be an oar.
+- timo: Ich habe einen aus Holz. Der wackelt nicht, der splittert. | I’ve got a wooden one. It doesn’t wobble, it splinters.
++ rosa: Beim Kostümball war ich die Räuberin am Kuchentisch. Er schneidet nicht einmal Biskuit. | I was the bandit at the cake table at the costume ball. It won’t even cut sponge.
+! Pappe, kein Holz, und für eine Puppe zu groß. Der Rest ist Kuchen. | Cardboard, not wood, and too big for a puppet. The rest is cake.
+
+=== Ein Kissen auf Reisen | A Cushion on Its Travels
+[kissen]
+* Lag auf der Bank vor der Haltestelle. Hinten ist gestickt: „Linie 3, Geduld“. | It lay on the bench at the tram stop. Embroidered on the back: “Number 3, patience”.
+- wieland: Meins ist für den Dackel. Darauf steht nichts, darauf sind Haare. | Mine is for the dachshund. There’s nothing written on it, only hair.
++ anton: Meine Nichte hat es gestickt. Man wartet darauf eine halbe Stunde länger. | My niece embroidered it. You can wait half an hour longer on it.
+- oskar: Auf meinem Stuhl liegt auch eins. Deshalb gewinnt ja Martha, es ist zu bequem. | There’s one on my chair too. That’s why Martha wins, it’s too comfortable.
+! Es ist sauber und kennt die Linie drei beim Namen. Mehr muss man nicht wissen. | It is clean and knows the number three by name. You don’t need to know any more.
+
+=== Ein sehr kurzer Bleistift | A Very Short Pencil
+[stiftstummel]
+* So kurz, dass man ihn kaum halten kann. An einem Ende Bissspuren, am anderen Zahlen. | So short you can hardly hold it. Bite marks at one end, figures at the other.
+- jonas: Ich kaue nicht. Ich spitze nur sehr gern. | I don’t chew. I just like sharpening.
+- ida: Meine sind lang und haben den Namen vom Laden. Kurze schenke ich Jonas. | Mine are long and have the name of the shop on them. I give the short ones to Jonas.
++ berta: Damit rechne ich am Kiosk. Beim Kauen fällt mir das Wechselgeld ein. | I do my sums with it at the kiosk. Chewing helps me remember the change.
+! Bissspuren schließen Jonas aus, und lang ist er wirklich nicht. | Bite marks rule out Jonas, and nobody could call it long.
+
+=== Der Ring mit dem grünen Stein | The Ring with the Green Stone
+[ring]
+* Das Gold blättert ab, der Stein ist aus Glas. Innen steht: „Königin, zweiter Akt“. | The gold is flaking off, the stone is glass. Inside it says: “Queen, act two”.
+- mila: Ich hab einen aus dem Automaten. Der geht nur am Daumen, und innen steht nichts. | I’ve got one from a machine. It only fits my thumb, and there’s nothing written inside.
++ lotte: Den habe ich ihr dreißig Jahre lang angesteckt. Sie hat ihn jeden Abend verloren. | I put it on her finger for thirty years. She lost it every single evening.
+- rosa: Meiner ist echt. Zum Tanzen nehme ich ihn ab, dann finde ich ihn nicht wieder. | Mine is real. I take it off to dance, and then I can’t find it again.
+! Falsches Gold und eine Rolle darin: Das kommt aus dem Theater. Und an der Garderobe stand Lotte. | False gold and a role inside: that comes from the theatre. And Lotte was in the cloakroom.
+
+=== Ein Foto mit drei Leuten | A Photograph of Three People
+[foto]
+* Drei Leute auf einer Wiese, sie halten sehr still. Hinten steht: „Eine Person fehlt wieder.“ | Three people in a meadow, holding very still. On the back: “One person is missing again.”
+- marlies: Von uns ist es nicht. Auf unseren Fotos weiß niemand, dass es eins gibt. | It isn’t ours. In our photographs nobody knows there is one.
+- albert: Wir haben auch eins von einer Wiese. Zwei Leute, vier Füße, großes Durcheinander. | We’ve got one in a meadow too. Two people, four feet, terrible muddle.
++ konrad: Fünfzig Jahre Bilder, und auf keinem bin ich drauf. Nur mein Schatten, manchmal. | Fifty years of pictures and I’m not in a single one. Just my shadow, sometimes.
+! Es sind drei, nicht zwei, und sie wussten Bescheid. Es fehlt immer die Person, die fotografiert. | There are three of them, not two, and they knew about it. The one missing is always the one with the camera.
+
+=== Eine Tüte Brötchen | A Bag of Rolls
+[broetchentuete]
+* Leer bis auf Krümel und einen Zettel: „Eins für Sie. Eins für den Dackel. Nicht teilen.“ | Empty except for crumbs and a note: “One for you. One for the dachshund. No sharing.”
+- hedwig: Den Zettel habe ich geschrieben. Die Tüte habe ich aber verschenkt, sie ist nicht mehr meine. | I wrote the note. But I gave the bag away, so it isn’t mine any more.
++ wieland: Wir haben trotzdem geteilt. Er bekam beide. | We shared anyway. He got both.
+- albert: Ich hole auch jeden Morgen eine Tüte. Einen Dackel habe ich nicht. | I fetch a bag every morning too. But I haven’t got a dachshund.
+! Geschenkt ist geschenkt. Der Dackel hat auf dem Fundschein unterschrieben, mit der Pfote. | A gift is a gift. The dachshund signed the receipt with his paw.
+
+=== Der rote Stein | The Red Stone
+[glasstein]
+* Aus Glas, geschliffen. Dazu ein Zettel: „Drachenei. Nicht schütteln.“ | Cut glass. With a note: “Dragon’s egg. Do not shake.”
+- irma: Rot sind bei mir nur die Schnäbel. Glas ist mir zu kalt zum Festhalten. | The only red things I have are the beaks. Glass is too cold for me to hold.
++ mila: Da ist ein Wasserdrache drin! Man sieht ihn aber nur bei Sonne. | There’s a water dragon in it! But you can only see it in the sun.
+- viktor: Dem König fehlt ein Stein in der Krone. Blau, sonst streitet er mit der Königin. | The king is missing a stone from his crown. Blue, or he quarrels with the queen.
+! Kein Holz und nicht blau. Bei Sonne sieht man wirklich etwas, ich habe nachgesehen. | Not wood, and not blue. You really can see something in the sun. I checked.
+
+=== Ein Glas mit Sommer | A Jar of Summer
+[einmachglas]
+* Fest verschraubt. Auf dem Etikett steht nur: „Sommer. Nicht öffnen vor Januar.“ | Screwed tight. The label only says: “Summer. Do not open before January.”
+- hedwig: Auf meinen steht Aprikose und das Jahr. Sonst isst Albert sie durcheinander. | Mine say apricot and the year. Otherwise Albert eats them in the wrong order.
+- elli: Ich nehme Gläser für die Blumen. Ohne Deckel, die wollen atmen. | I use jars for the flowers. No lids, they like to breathe.
++ lotte: Im Januar wird man so froh, wenn noch ein Stück davon da ist. | In January it makes you so happy that there’s a piece of it left.
+! Ein Deckel ist darauf, und von Aprikosen steht da nichts. Ich habe nicht probiert. Ich habe daran gedacht. | There is a lid, and it says nothing about apricots. I did not taste it. I thought about it.
+
+=== Ein Seil mit Knoten | A Rope with Knots
+[seil]
+* Vier Meter, mit einem Knoten alle dreißig Zentimeter. Riecht nach Heu. | Thirteen feet, with a knot every foot. Smells of hay.
+- gustl: Mit meinem binde ich das Laub zusammen. Da ist ein einziger Knoten drin. | I tie up the leaves with mine. There’s one single knot in it.
+- jonas: Ich lerne gerade Knoten aus einem Buch. Bei mir sehen alle verschieden aus. | I’m learning knots from a book. All of mine look different.
++ aylin: Damit misst man, wie groß ein Pferd ist, ohne es zu erschrecken. | You use it to measure how tall a horse is without startling it.
+! Gleiche Knoten in gleichem Abstand, das ist ein Maß. Und Heu gibt es beim Pferd. | The same knot at the same distance is a ruler. And where there’s hay, there’s a horse.
+
+=== Der Spiegel mit Bart | The Mirror with a Moustache
+[spiegel]
+* Handlich, mit Griff. Auf dem Glas ist ein Schnurrbart gemalt, in Kopfhöhe eines Kindes. | Small, with a handle. A moustache is painted on the glass, at a child’s height.
+- rosa: Mein Spiegel ist drei Meter breit. Der steht im Tanzsaal, den ich noch nicht habe. | My mirror is ten feet wide. It stands in the ballroom I haven’t got yet.
++ timo: Damit übe ich Verkleiden. Man muss nur stillhalten. | I practise disguises with it. You just have to keep still.
+- viktor: An meinem Schminktisch hängt auch einer. Der hängt fest an der Wand, seit dem Umzug. | There’s one at my dressing table too. It’s been fixed to the wall ever since we moved.
+! Mit Griff und in Kinderhöhe. Der Bart steht mir übrigens nicht. | It has a handle and is at a child’s height. The moustache doesn’t suit me, by the way.
+
+=== Die Uhr, die vorgeht | The Watch That Runs Fast
+[armbanduhr]
+* Geht zehn Minuten vor. Auf dem Band klebt ein Zettel: „Absicht!“ | Ten minutes fast. A note is stuck to the strap: “On purpose!”
+- anton: Meine geht genau. Sonst würde das Warten ja gar nichts messen. | Mine is exact. Otherwise my waiting wouldn’t measure anything.
++ emil: Dann bin ich zehn Minuten früher müde und trotzdem pünktlich. | That way I get tired ten minutes earlier and still arrive on time.
+- tilo: Meine geht auch vor, seit sie in der Suppe lag. Das war aber keine Absicht. | Mine runs fast too, since it fell in the soup. But that wasn’t on purpose.
+! Falsch, aber mit Absicht. Nur der Briefträger stellt die Uhr nach seinen Füßen. | Wrong, but on purpose. Only the postman sets his watch by his feet.
+
+=== Der Zinnsoldat mit Holzbein | The Tin Soldier with a Wooden Leg
+[zinnsoldat]
+* Ein Bein ist neu, aus Lindenholz und angemalt. Man hört es nur, wenn man klopft. | One leg is new, limewood, painted. You can only hear it if you tap.
++ jonas: Aus dem Schaufenster! Er bewacht die Märchen. Irma hat ihn gesund gemacht. | From the shop window! He guards the fairy tales. Irma made him well again.
+- irma: Das Bein ist von mir. Der Soldat nicht, der war nur zur Kur bei mir. | The leg is mine. The soldier isn’t, he only came to me to get better.
+- timo: Ich habe auch welche. Meine haben beide Beine und keine Lust. | I’ve got some too. Mine have both legs and can’t be bothered.
+! Zwei echte Beine hat er nicht, und Irma sagt selbst, dass er nur zu Besuch war. | He hasn’t got two real legs, and Irma says herself that he was only visiting.
+
+=== Ein Teller für Montag | A Plate for Monday
+[teller]
+* Weiß, mit blauem Rand und fünf Krümeln. Auf der Unterseite steht: „Montag“. | White, with a blue rim and five crumbs. On the underside it says: “Monday”.
+- tilo: Bei uns steht unten der Name vom Café. Krümel haben wir allerdings auch. | Ours have the name of the café underneath. We do have crumbs, though.
+- hedwig: Meine sind ganz weiß. Beschriftet ist bei mir nur das Mehl. | Mine are plain white. The only thing I label is the flour.
++ martha: Sieben Teller, sieben Tage. Montags gibt es Kuchen, sonst wäre es ja nur Montag. | Seven plates, seven days. There’s cake on Mondays, or it would only be Monday.
+! Kein Café und nicht ganz weiß. Wer Tage auf Teller schreibt, hat gern etwas vor. | Not a café, and not plain white. If you write days on your plates, you like having plans.
+
+=== Ein Einkaufszettel | A Shopping List
+[zettel]
+* „Milch. Mut. Mehl. Den mittleren streichen, hab ich schon.“ Die Schrift ist rund und eilig. | “Milk. Courage. Flour. Cross out the middle one, got it already.” Round, hurried handwriting.
++ nora: Ich hatte an dem Tag eine Prüfung. Das Mehl brauche ich immer noch. | I had an exam that day. I still need the flour.
+- anton: Meine Listen sind nach Regalen sortiert und haben ein Datum. | My lists are arranged by shelf and dated.
+- wieland: Auf meinem Zettel steht nur Futter. Der Dackel schreibt praktisch mit. | My list only says food. The dachshund practically dictates it.
+! Kein Datum, kein Futter. Und wer Mut auf die Liste schreibt, hat ihn meistens schon. | No date and no dog food. And if you put courage on the list, you’ve usually got some already.
+
+=== Mein eigener Stempel | My Own Stamp
+[stempel]
+* „Gefunden“. Lag vor meiner Tür, noch feucht. Seit Montag suche ich ihn. | “Found”. It lay outside my door, still damp. I have been looking for it since Monday.
+- jonas: Ich habe auch einen, für die Bücher. Auf dem steht „Ida Amsel“. | I’ve got one too, for the books. It says “Ida Amsel” on it.
++ thea: Ich habe ihn mir geliehen, um ihn zurückzugeben. Sie freuen sich dann immer so. | I borrowed it so that I could give it back. You’re always so pleased.
+- emil: Meiner macht runde Stempel mit Datum. Den gebe ich nicht aus der Hand. | Mine makes round marks with the date. I never let go of it.
+! Der Stempel gehört mir. Die Freude gehört Frau Morgen. Ich habe beides eingetragen. | The stamp belongs to me. The pleasure belongs to Ms Morgen. I have entered both.
+
+=== Ein Schatten aus Pappe | A Cardboard Silhouette
+[schattenriss]
+* Ein Kopf im Profil, schwarz. Unten steht mit Bleistift: „Bitte ohne Hut.“ | A head in profile, black. Underneath, in pencil: “Without the hat, please.”
+- viktor: Schattenfiguren habe ich viele. Alle an einem Stab, sonst können sie nicht laufen. | I have plenty of shadow puppets. All on a stick, or they can’t walk.
++ lotte: Dreißig Jahre Garderobe. Ich kannte die Herren nur von der Seite, wenn sie ablegten. | Thirty years in the cloakroom. I only knew the gentlemen from the side, as they took off their coats.
+- konrad: Von der Seite nehme ich auch jeden. Aber mit Licht, nicht mit der Schere. | I take everyone from the side as well. But with light, not with scissors.
+! Kein Stab und kein Foto. Wer Leute ohne Hut bestellt, hat Hüte angenommen. | No stick and no photograph. If you ask people to come without a hat, you used to look after hats.

@@ -218,7 +218,7 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
         if (_dabei.contains(p.id)) (name: p.name, look: p.look),
       for (final (gast, name) in neue) (name: name, look: _tafel!.leute[gast]!.look),
     ]);
-    Klang.instanz.spiele('regung_stuhl', laut: 0.6);
+    Klang.instanz.spiele('regung_stuhl', laut: 0.7);
     _mische();
     _geh(_offenesSpiel != null ? _Wo.fremd : _Wo.wahl);
   }
