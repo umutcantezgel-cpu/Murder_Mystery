@@ -197,6 +197,7 @@ import 'package:mordakte/handgriffe/bild/kopfhoerer.dart';
 import 'package:mordakte/handgriffe/bild/klappbuch.dart';
 import 'package:mordakte/handgriffe/bild/fleckenprobe.dart';
 import 'package:mordakte/handgriffe/bild/gegenton.dart';
+import 'package:mordakte/handgriffe/bild/anschrauben.dart';
 import 'package:mordakte/handgriffe/bild/papagei.dart';
 import 'package:mordakte/handgriffe/bild/planrolle.dart';
 import 'package:mordakte/handgriffe/bild/radiobau.dart';
@@ -213,6 +214,8 @@ import 'package:mordakte/handgriffe/fleckenprobe.dart';
 import 'package:mordakte/handgriffe/fleckenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/gegenton.dart';
 import 'package:mordakte/handgriffe/gegenton_spiel.dart';
+import 'package:mordakte/handgriffe/anschrauben.dart';
+import 'package:mordakte/handgriffe/anschrauben_spiel.dart';
 import 'package:mordakte/handgriffe/papagei.dart';
 import 'package:mordakte/handgriffe/papagei_spiel.dart';
 import 'package:mordakte/handgriffe/planrolle.dart';
@@ -1848,6 +1851,54 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'anschrauben') {
+        final zustand = t.state(find.byType(Anschrauben)) as dynamic, spiel = zustand.spiel as SchraubSpiel, plan = zustand.plan as Schraubplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        for (final o in spiel.orte) {
+          await t.tapAt(plan.spalten[o.nr].bottomCenter * u - Offset(0, 5 * u));
+          await _ruhe(t, 10);
+          await knips();
+          if (o.nr != 1) continue;
+          await t.tapAt(plan.stecker * u);
+          await _ruhe(t, 20);
+          await knips();
+        }
+        Future<void> haenge(Schraubschild s, int ort, {bool bild = false}) async {
+          final a = plan.schilder[s.nr].center, z = plan.fleck(ort).center, f = await t.startGesture(a * u);
+          for (var i = 1; i < 9; i++) {
+            await f.moveTo(Offset.lerp(a, z, i / 9)! * u);
+            await _ruhe(t, 1);
+          }
+          if (bild) await knips();
+          await f.moveTo(z * u);
+          await f.up();
+          await _ruhe(t, 12);
+          if (bild) await knips();
+          for (var j = 0; j < 2; j++) {
+            final f = await t.startGesture(plan.schraube(j) * u);
+            await _ruhe(t, 24);
+            if (bild) await knips();
+            await _ruhe(t, 30);
+            await f.up();
+            await _ruhe(t, 3);
+          }
+        }
+
+        await haenge(spiel.noetig.first, spiel.noetig.last.ort, bild: true);
+        await knips();
+        for (final (i, s) in spiel.noetig.indexed) {
+          await haenge(s, s.ort);
+          if (i == 1) await knips();
+        }
+        await _ruhe(t, 20);
+        await knips();
+        await _ruhe(t, 60);
+        await knips();
         return;
       }
       if (s['handgriff'] == 'papagei') {

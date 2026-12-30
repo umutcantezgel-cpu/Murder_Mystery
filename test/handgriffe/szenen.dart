@@ -1308,6 +1308,23 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const anschraubenSzene = <String, Object?>{
+  'handgriff': 'anschrauben',
+  'id': 'anschrauben',
+  'titel': 'Schilder für ein Schaltpult',
+  'orte': [
+    {'id': 'a', 'spur': 'lavendel', 'text': 'Hinter der Buchse steckt Lavendel.', 'hoert': 'Eine Schublade geht auf.', 'klang': 'schublade'},
+    {'id': 'b', 'spur': 'lineal', 'text': 'Die Schnur ist mit dem Lineal gekürzt.', 'hoert': 'Es tickt genau im Takt.', 'klang': 'ticken'},
+    {'id': 'c', 'spur': 'vogel', 'text': 'Am Stecker hängt ein Vogel aus Papier.'},
+    {'id': 'd', 'text': 'Nagelneu. Den hat noch niemand benutzt.'},
+  ],
+  'schilder': [
+    {'id': 'winkel', 'name': 'Winkel', 'ort': 'b', 'text': 'Kommt nie zu spät.', 'gut': 'Auf die Sekunde.'},
+    {'id': 'falz', 'name': 'Falz', 'ort': 'c'},
+    {'id': 'adele', 'name': 'Adele', 'ort': 'a'},
+  ],
+};
+
 const papageiSzene = <String, Object?>{
   'handgriff': 'papagei',
   'id': 'papagei',

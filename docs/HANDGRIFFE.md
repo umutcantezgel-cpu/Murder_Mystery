@@ -1087,6 +1087,16 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `anschrauben`: Schilder für ein Schaltpult
+
+Ein altes Telefonpult, an dem die Namensschilder fehlen. Man tippt eine Leitung an und sieht ihren Stecker aus der Nähe: Was klebt daran, wer hat ihn so benutzt? Noch einmal getippt oder zur Buchse gezogen, steckt er, und man hört hinein. Dann nimmt man ein Schild vom Tablett, hält es an die Leitung und dreht seine beiden Schrauben fest, mit Gedrückthalten oder mit dem Finger im Kreis. Erst wenn beide sitzen, zeigt sich, ob es stimmt: Das Lämpchen bleibt an, oder das Schild fällt wieder ab. Lockere Schilder kann man abnehmen und tauschen. Eine Leitung ohne Schild blinkt am Ende. Regeln: `anschrauben_spiel.dart`, Bild: `bild/anschrauben.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `orte` | drei bis sechs Leitungen: `id`, `spur` (was am Stecker zu sehen ist: `lineal`, `vogel`, `lavendel`, `watte`, `handschuh`, `kruemel`, `tinte`, `schleife`, `pflaster`, `wolle`, `farbe`, `katze`, `knoten`, `mehl`, `noten`, sonst nagelneu mit frischem Holzstaub), `text` dazu, `hoert` und `klang` (Geräusche mit Komma) beim Einstecken |
+| `schilder` | zwei bis sechs: `id`, `name`, `ort` (Kennung der Leitung, ohne gehört es nirgends hin), `text`, wenn man es nimmt, `gut`, wenn es fest ist |
+| `anfang`, `falsch` | was zuerst dasteht, und was kommt, wenn ein Schild wieder abfällt |
+
 ## `papagei`: Stimmen aus einem Vogel
 
 Ein Papagei macht mehrere Leute durcheinander nach. Man zieht ihm ein Stück Zucker aus der Schale zum Schnabel, dann redet er: Jedes Wort ist eine Feder, jede Stimme hat ihre eigene Farbe, ihr eigenes Muster und ihre eigene Tonlage. Man fängt die Wörter in der richtigen Reihenfolge, in der Luft oder auf der Theke, sie hängen dann an der Schnur ihrer Stimme. Ist der Satz fertig, nimmt man seine Federn und steckt sie zu dem Ding, das dem Menschen gehört. Was der Vogel von sich aus sagt, kommt auf grauen Federn. Nichts läuft davon, liegen gebliebene Federn warten. Regeln: `papagei_spiel.dart`, Bild: `bild/papagei.dart`.

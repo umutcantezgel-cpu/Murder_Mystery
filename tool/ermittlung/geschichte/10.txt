@@ -328,40 +328,83 @@ Sechs Buchsen, sechs Stecker, sechs Lämpchen. Die Schilder liegen in einer Reih
 # Die Schilder wieder anschrauben
 = Screw the labels back on
 
-@raetsel r_leitungen10 art=zuordnen gibt=a10_leitungen
+@raetsel r_leitungen10 art=handgriff gibt=a10_leitungen
 # Fünf Schilder für sechs Leitungen
 = Five labels for six lines
 Jeder Stecker sieht aus wie die Hand, die ihn benutzt hat. Wem gehörte welche Leitung?
 = Every plug looks like the hand that used it. Whose line was which?
-+links
-Die Schnur ist mit dem Lineal gekürzt, daneben steht die Uhrzeit
-= The cord has been trimmed along a ruler, with the time noted beside it
-Am Stecker hängt ein winziger schwarzer Vogel aus Papier
-= A tiny black paper bird is hanging from the plug
-Hinter der Buchse stecken Lavendel und ein Durchschlag vom Durchschlag
-= Behind the socket there is some lavender, and a carbon copy of a carbon copy
-Die Buchse ist mit Watte gepolstert, damit es beim Einstecken nicht klickt
-= The socket has been padded with cotton wool, so that it doesn’t click
-Der Griff glänzt nicht, denn hier hat nie jemand ohne Handschuhe zugefasst
-= The grip isn’t shiny, because nobody ever touched it without gloves
-+rechts
-Crane
-= Crane
-Wren
-= Wren
-Falk
-= Falk
-Seidel
-= Seidel
-Ellison
-= Ellison
 ? Einer war Anwalt und sehr ordentlich. Eine schnitt Gesichter aus Papier.
 = One was a lawyer and very tidy. One cut faces out of paper.
 ? Eine hörte so gut, dass ihr schon ein Klicken zu laut war.
 = One had such good hearing that even a click was too loud for her.
 ! Fünf Schilder, ein Jahrhundert. Du suchst nach dem sechsten. Unter der letzten Buchse sind nur zwei kleine Löcher für zwei kleine Schrauben. An ihrem Rand hängt noch frischer Holzstaub.
 = Five labels, one century. You look for the sixth. Below the last socket there are only two small holes for two small screws. There is still fresh sawdust clinging to the edges.
-
+$ handgriff: "anschrauben"
++leitung durchschlag spur=lavendel klang=tippen
+Hinter der Buchse stecken Lavendel und ein Durchschlag vom Durchschlag
+= Behind the socket there is some lavender, and a carbon copy of a carbon copy
+Es klappert, wie weit weg an einer Schreibmaschine.
+= Something is clattering, like a typewriter a long way off.
++leitung lineal spur=lineal klang=ticken
+Die Schnur ist mit dem Lineal gekürzt, daneben steht die Uhrzeit
+= The cord has been trimmed along a ruler, with the time noted beside it
+Es knackt gleichmäßig, wie eine Uhr.
+= It crackles very evenly, like a clock.
++leitung handschuh spur=handschuh klang=eigen_seufzt
+Der Griff glänzt nicht, denn hier hat nie jemand ohne Handschuhe zugefasst
+= The grip isn’t shiny, because nobody ever touched it without gloves
+Es klingt, als holte jemand Luft. Dann kommt nichts.
+= It sounds as if somebody were drawing a breath. Then nothing comes.
++leitung vogel spur=vogel klang=regung_schere
+Am Stecker hängt ein winziger schwarzer Vogel aus Papier
+= A tiny black paper bird is hanging from the plug
+Es knackt zweimal kurz, wie eine Schere.
+= Two short clicks, like a pair of scissors.
++leitung watte spur=watte
+Die Buchse ist mit Watte gepolstert, damit es beim Einstecken nicht klickt
+= The socket has been padded with cotton wool, so that it doesn’t click
+Kein Knacken. Kein Rauschen. Hier hat jemand aufgeräumt.
+= No crackle. No hiss. Somebody has tidied up in here.
++leitung neu spur=neu klang=regung_seide
+Dieser Stecker ist nagelneu. Ihn hat noch niemand benutzt.
+= This plug is brand new. Nobody has used it yet.
+Es rauscht wie Schnee. Sonst nichts.
+= A hiss like falling snow. Nothing else.
++schild crane ort=lineal
+# Crane
+= Crane
+Mr Crane. Er war Anwalt und nahm es immer genau.
+= Mr Crane. He was a lawyer, and always precise.
+Das Lämpchen leuchtet. Auf die Sekunde.
+= The little lamp lights up. To the second.
++schild wren ort=vogel
+# Wren
+= Wren
+Miss Wren. Acht Gesichter an einem Abend, zwölf Minuten für jedes.
+= Miss Wren. Eight faces in one evening, twelve minutes for each.
+Das Lämpchen flattert einmal. Dann leuchtet es.
+= The little lamp flutters once. Then it glows.
++schild falk ort=durchschlag
+# Falk
+= Falk
+Fräulein Falk. Was durch ihre Hände ging, gibt es zweimal.
+= Miss Falk. Whatever passed through her hands exists twice.
+Das Lämpchen leuchtet. Es riecht nach Wäscheschrank.
+= The little lamp lights up. It smells of linen cupboard.
++schild seidel ort=watte
+# Seidel
+= Seidel
+Hedda Seidel. Tonmeisterin. Sie hört, was andere weglassen.
+= Hedda Seidel. Sound engineer. She hears what others leave out.
+Das Lämpchen geht an. Ganz leise.
+= The little lamp comes on. Very quietly.
++schild ellison ort=handschuh
+# Ellison
+= Ellison
+Marcy Ellison. Hinterlässt nie etwas. Nur Fragen.
+= Marcy Ellison. Never leaves anything behind. Only questions.
+Das Lämpchen leuchtet sofort. Es ist noch warm.
+= The little lamp lights up at once. It is still warm.
 @ereignis bereit10 wenn=ereignis:stimme10,raetsel:r_schleife10,raetsel:r_leitungen10,stelle:gaesteliste10 zu=an_der_hebelbank
 # Noch einmal die Glocke
 = The bell again

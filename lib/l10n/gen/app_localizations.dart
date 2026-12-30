@@ -43574,6 +43574,54 @@ abstract class L {
   /// **'aufgedrückt'**
   String get handgriff_fleckenprobe_gedrueckt;
 
+  /// Auftrag: Namensschilder an ein altes Telefonpult schrauben
+  ///
+  /// In de, this message translates to:
+  /// **'Wem gehört welche Leitung? Schraub die Schilder an.'**
+  String get handgriff_anschrauben_auftrag;
+
+  /// Erste Hilfe: eine der Spalten im Pult antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Such dir eine Leitung aus und sieh sie dir an.'**
+  String get handgriff_anschrauben_ansehen;
+
+  /// Eine Leitung ist in der Nahaufnahme, sie hat noch kein Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal antippen, um hineinzuhören. Welches Schild gehört hierher?'**
+  String get handgriff_anschrauben_welches;
+
+  /// Ein Schild ist in der Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Wohin damit? Halt das Schild an eine Leitung.'**
+  String get handgriff_anschrauben_wohin;
+
+  /// Ein Schild hängt locker: zwei Schrauben mit dem Finger festdrehen
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt beide Schrauben fest. Halten oder im Kreis drehen.'**
+  String get handgriff_anschrauben_drehen;
+
+  /// Ein Schild soll dorthin, wo ein anderes halb angeschraubt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Da hängt schon eines, das nicht mehr locker ist.'**
+  String get handgriff_anschrauben_besetzt;
+
+  /// Beide Schrauben sind fest, aber das Schild gehört zu einer anderen Leitung
+  ///
+  /// In de, this message translates to:
+  /// **'Falsch verbunden. Das Schild fällt wieder ab.'**
+  String get handgriff_anschrauben_falsch;
+
+  /// Beide Schrauben sind fest und das Schild ist richtig
+  ///
+  /// In de, this message translates to:
+  /// **'Das Lämpchen bleibt an.'**
+  String get handgriff_anschrauben_richtig;
+
   /// Auftrag: Ein Papagei redet mit mehreren Stimmen durcheinander
   ///
   /// In de, this message translates to:

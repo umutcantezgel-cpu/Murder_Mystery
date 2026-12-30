@@ -160,6 +160,7 @@ class Werkstatt {
         'entlasten' => _entlasten(r, s, v),
         'fleckenprobe' => _fleckenprobe(r, s, v),
         'papagei' => _papagei(r, s, v),
+        'anschrauben' => _anschrauben(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
@@ -782,6 +783,20 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Ein Schaltpult ohne Namen. Später ist eine Leitung dabei, die niemandem gehört, und ganz am Ende auch ein Schild zu viel.
+  Json _anschrauben(Rng r, int s, Json v) {
+    final n = const [3, 4, 5, 5, 5][s], leute = ([...(v['leute']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(n + (s == 4 ? 1 : 0)).toList();
+    final gut = [...(v['gut']! as List)]..shuffleMit(r), neu = v['neu']! as List;
+    final orte = <Json>[
+      for (final p in leute.take(n)) {'id': p[0], 'spur': p[0], 'klang': p[5], 'text': _t(p[3]), 'hoert': _t(p[4])},
+      if (s > 2) {'id': 'neu', 'spur': 'neu', 'klang': 'regung_stoff', 'text': _t(neu[0]), 'hoert': _t(neu[1])},
+    ]..shuffleMit(r);
+    final schilder = <Json>[
+      for (final (i, p) in leute.indexed) {'id': p[0], 'name': _t(p[1]), if (i < n) 'ort': p[0], 'text': _t(p[2]), 'gut': _t(gut[i % gut.length])},
+    ]..shuffleMit(r);
+    return {'anfang': _t(r.pick(v['anfang']! as List)), 'falsch': _t(r.pick(v['falsch']! as List)), 'orte': orte, 'schilder': schilder};
+  }
+
   /// Ein Papagei mit vielen Stimmen. Später reden drei durcheinander, und ganz am Ende haben alle Federn dieselbe Farbe, nur nicht dasselbe Muster.
   Json _papagei(Rng r, int s, Json v) {
     final runden = const [[1, 2], [2, 2], [2, 3], [3, 3], [3, 3]][s], leute = ([...(v['leute']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(runden.fold(0, (a, n) => a + n)).toList();

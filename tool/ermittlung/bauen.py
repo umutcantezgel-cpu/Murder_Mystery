@@ -926,6 +926,16 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'falsch', 'leitung', 'schild') and szene['handgriff'] == 'anschrauben':
+            # `+leitung a spur=lineal klang=ticken`, darunter, was am Stecker auffällt, und was man hört.
+            # `+schild crane ort=a` mit `# Crane`, darunter, wer das ist, und was dasteht, wenn es fest ist.
+            if t.typ in ('anfang', 'falsch'):
+                szene[t.typ] = zusammen(d, zeilen)
+            elif t.typ == 'leitung':
+                szene.setdefault('orte', []).append({'id': t.id, **{k: t.werte[k] for k in ('spur', 'klang') if k in t.werte}, **{k: zusammen(d, [z]) for k, z in zip(('text', 'hoert'), zeilen)}})
+            else:
+                szene.setdefault('schilder', []).append({'id': t.id, 'name': titel(t), **({'ort': t.werte['ort']} if 'ort' in t.werte else {}), **{k: zusammen(d, [z]) for k, z in zip(('text', 'gut'), zeilen)}})
+            continue
         if t.typ in ('anfang', 'falsch', 'stimme', 'eigen') and szene['handgriff'] == 'papagei':
             # `+stimme tams ding=fischtuete runde=1` mit `# Frau Tams aus der Fischbude`, darunter ihr Satz, was man über das Ding weiß, und was dasteht, wenn beides beisammen ist.
             # `+eigen runde=2` mit Wörtern, die er von sich aus sagt.
@@ -1765,6 +1775,14 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'anschrauben':
+        orte, ziele = [o['id'] for o in szene.get('orte', ())], [x['ort'] for x in szene.get('schilder', ()) if 'ort' in x]
+        if not 3 <= len(orte) <= 6 or not 2 <= len(szene.get('schilder', ())) <= 6:
+            raise Fehler(f'Zeile {b.nr}: `anschrauben` braucht drei bis sechs `+leitung` und zwei bis sechs `+schild`')
+        if not ziele or len(set(ziele)) != len(ziele) or set(ziele) - set(orte):
+            raise Fehler(f'Zeile {b.nr}: Jedes `+schild` braucht `ort=` mit einer eigenen `+leitung`')
+        if ohne := [o['id'] for o in szene['orte'] if not o.get('text')]:
+            raise Fehler(f'Zeile {b.nr}: Bei `+leitung` fehlt, was am Stecker auffällt: {", ".join(ohne)}')
     if szene['handgriff'] == 'papagei':
         if not 2 <= len(szene.get('stimmen', ())) <= 6 or any(not 1 <= len(r['stimmen']) <= 3 for r in szene['runden']):
             raise Fehler(f'Zeile {b.nr}: `papagei` braucht zwei bis sechs `+stimme`, in jeder Runde eine bis drei')

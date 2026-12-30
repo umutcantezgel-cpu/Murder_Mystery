@@ -27143,6 +27143,37 @@ class LEn extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'pressed on';
 
   @override
+  String get handgriff_anschrauben_auftrag =>
+      'Whose line is which? Screw the labels on.';
+
+  @override
+  String get handgriff_anschrauben_ansehen =>
+      'Pick a line and take a look at it.';
+
+  @override
+  String get handgriff_anschrauben_welches =>
+      'Tap again to listen in. Which label belongs here?';
+
+  @override
+  String get handgriff_anschrauben_wohin =>
+      'Where does it go? Hold the label up to a line.';
+
+  @override
+  String get handgriff_anschrauben_drehen =>
+      'Now tighten both screws. Hold, or turn in circles.';
+
+  @override
+  String get handgriff_anschrauben_besetzt =>
+      'There’s already one there, and it’s no longer loose.';
+
+  @override
+  String get handgriff_anschrauben_falsch =>
+      'Wrong number. The label drops off again.';
+
+  @override
+  String get handgriff_anschrauben_richtig => 'The little lamp stays on.';
+
+  @override
   String get handgriff_papagei_auftrag =>
       'Catch his words. Who is he imitating?';
 

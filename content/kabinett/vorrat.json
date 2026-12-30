@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "anschrauben": {
+   "name": [
+    "Das Schaltpult",
+    "The switchboard"
+   ],
+   "text": [
+    "Alle Namensschilder sind ab. Sieh dir die Stecker an, hör hinein und schraub jedes dorthin, wo es hingehört.",
+    "All the name labels have come off. Look at the plugs, listen in, and screw each one back where it belongs."
+   ],
+   "was": "telefon",
+   "farbe": "B98A3C"
+  },
   "papagei": {
    "name": [
     "Der Papagei",
@@ -10915,6 +10927,424 @@
     [
      "Sonntag",
      "Sunday"
+    ]
+   ]
+  },
+  "anschrauben": {
+   "titel": [
+    [
+     "Falsch verbunden",
+     "Wrong number"
+    ],
+    [
+     "Wer hat hier telefoniert?",
+     "Who’s been on this line?"
+    ],
+    [
+     "Alle Schilder ab",
+     "All the labels off"
+    ],
+    [
+     "Bitte bleiben Sie dran",
+     "Please hold the line"
+    ],
+    [
+     "Das Fräulein vom Amt hat frei",
+     "The operator’s day off"
+    ]
+   ],
+   "auftrag": [
+    "Schraub die Schilder wieder an.",
+    "Screw the labels back on."
+   ],
+   "anfang": [
+    [
+     "Jemand hat alle Schilder poliert. Und sich nichts gemerkt.",
+     "Somebody has polished all the labels. And remembered nothing."
+    ],
+    [
+     "Sieh dir die Stecker an. Sie reden mehr als ihre Leute.",
+     "Look at the plugs. They say more than their owners."
+    ],
+    [
+     "Such dir eine Leitung aus und sieh sie dir an.",
+     "Pick a line and take a look at it."
+    ]
+   ],
+   "falsch": [
+    [
+     "Falsch verbunden. Das Schild fällt wieder ab.",
+     "Wrong number. The label drops off again."
+    ],
+    [
+     "Kein Anschluss unter diesem Namen.",
+     "No connection under this name."
+    ],
+    [
+     "Es tutet beleidigt. Das Schild fällt ab.",
+     "An offended beep. The label drops off."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Tippe eine Leitung noch einmal an, dann hörst du hinein.",
+     "Tap a line a second time and you can listen in."
+    ],
+    [
+     "Nimm ein Schild in die Hand, dann steht da, wer das ist.",
+     "Pick up a label and you’ll read who that is."
+    ],
+    [
+     "Fang mit dem an, was ganz sicher ist. Der Rest wird dann leichter.",
+     "Start with the one you’re sure of. The rest gets easier."
+    ]
+   ],
+   "gut": [
+    [
+     "Das Lämpchen bleibt an.",
+     "The little lamp stays on."
+    ],
+    [
+     "Es sitzt. Es klingelt sofort.",
+     "It fits. And it’s ringing already."
+    ],
+    [
+     "Verbunden. Es meldet sich nur niemand.",
+     "Connected. It’s just that nobody’s answering."
+    ],
+    [
+     "Richtig. Die Schrauben quietschen vor Freude.",
+     "Right. The screws are squeaking with joy."
+    ],
+    [
+     "Genau dort hing es immer.",
+     "That’s just where it always was."
+    ]
+   ],
+   "ende": [
+    [
+     "Alle verbunden. Jetzt müssen sie nur noch miteinander reden.",
+     "Everyone’s connected. Now all they have to do is talk to each other."
+    ],
+    [
+     "Kaum hängt das letzte Schild, klingeln alle zugleich.",
+     "The last label’s barely on when they all ring at once."
+    ],
+    [
+     "Das Pult summt zufrieden. Oder das ist die Heizung.",
+     "The board hums with contentment. Or that’s the heating."
+    ]
+   ],
+   "neu": [
+    [
+     "Nagelneu. Den hat noch niemand benutzt.",
+     "Brand new. Nobody’s used it yet."
+    ],
+    [
+     "Es rauscht. Sonst nichts.",
+     "A hiss. Nothing else."
+    ]
+   ],
+   "leute": [
+    [
+     "lineal",
+     [
+      "Winkel",
+      "Square"
+     ],
+     [
+      "Herr Winkel. Kommt nie zu spät und erwähnt das gern.",
+      "Mr Square. He’s never late, and he likes to mention it."
+     ],
+     [
+      "Die Schnur ist mit dem Lineal gekürzt. Daneben steht, wann.",
+      "The cord’s been trimmed along a ruler. There’s a note of when."
+     ],
+     [
+      "Es tickt. Genau im Takt.",
+      "It’s ticking. Perfectly in time."
+     ],
+     "ticken"
+    ],
+    [
+     "vogel",
+     [
+      "Falz",
+      "Crease"
+     ],
+     [
+      "Fräulein Falz. Schneidet und faltet alles, auch Rechnungen.",
+      "Miss Crease. She cuts and folds everything, bills included."
+     ],
+     [
+      "Am Stecker hängt ein kleiner schwarzer Vogel aus Papier.",
+      "There’s a small black paper bird hanging from the plug."
+     ],
+     [
+      "Zwei kurze Schnitte, wie mit einer Schere.",
+      "Two quick snips, like scissors."
+     ],
+     "regung_schere"
+    ],
+    [
+     "lavendel",
+     [
+      "Adele",
+      "Adele"
+     ],
+     [
+      "Tante Adele. Ihr Schrank riecht besser als mancher Garten.",
+      "Aunt Adele. Her wardrobe smells better than most gardens."
+     ],
+     [
+      "Hier klemmt Lavendel, zusammen mit einem Brief.",
+      "Some lavender is tucked in here, together with a letter."
+     ],
+     [
+      "Eine Schublade geht auf und wieder zu.",
+      "A drawer opens and shuts again."
+     ],
+     "schublade"
+    ],
+    [
+     "watte",
+     [
+      "Leise",
+      "Hush"
+     ],
+     [
+      "Herr Leise. Bitte nicht klingeln. Auch nicht vorsichtig.",
+      "Mr Hush. Please don’t ring. Not even gently."
+     ],
+     [
+      "Dick mit Watte gepolstert, damit nichts klickt.",
+      "Padded with cotton wool, so that nothing clicks."
+     ],
+     [
+      "Nichts. Nicht einmal ein Knacken.",
+      "Nothing. Not so much as a crackle."
+     ],
+     ""
+    ],
+    [
+     "handschuh",
+     [
+      "Baron",
+      "Baron"
+     ],
+     [
+      "Der Baron. Grüßt jeden und berührt nichts.",
+      "The Baron. He greets everyone and touches nothing."
+     ],
+     [
+      "Nirgends ein Fingerabdruck. Nur ein Knopf vom Handschuh.",
+      "Not a fingerprint anywhere. Just a button off a glove."
+     ],
+     [
+      "Es raschelt vornehm, wie Seide.",
+      "A very refined rustle, like silk."
+     ],
+     "regung_seide"
+    ],
+    [
+     "kruemel",
+     [
+      "Bert",
+      "Bert"
+     ],
+     [
+      "Onkel Bert. Isst beim Telefonieren. Und davor. Und danach.",
+      "Uncle Bert. He eats while he’s on the phone. And before. And after."
+     ],
+     [
+      "Krümel bis in die Buchse. Ein Keks ist fast noch ganz.",
+      "Crumbs all the way into the socket. One biscuit’s almost whole."
+     ],
+     [
+      "Es knuspert in der Leitung.",
+      "There’s a crunching on the line."
+     ],
+     "hand_koerner"
+    ],
+    [
+     "tinte",
+     [
+      "Klecks",
+      "Blott"
+     ],
+     [
+      "Frau Klecks. Schreibt alles auf, meistens auf den Ärmel.",
+      "Mrs Blott. She writes everything down, mostly on her sleeve."
+     ],
+     [
+      "Drei blaue Fingerabdrücke und ein dicker Tropfen.",
+      "Three blue fingerprints and one fat drop."
+     ],
+     [
+      "Eine Feder kratzt eilig über Papier.",
+      "A pen is scratching away in a hurry."
+     ],
+     "feder"
+    ],
+    [
+     "schleife",
+     [
+      "Rosalinde",
+      "Rosalind"
+     ],
+     [
+      "Rosalinde. Packt sogar Briefmarken als Geschenk ein.",
+      "Rosalind. She even gift-wraps stamps."
+     ],
+     [
+      "Um den Griff sitzt eine rosa Schleife. Sehr ordentlich.",
+      "There’s a pink bow round the grip. Very neat."
+     ],
+     [
+      "Es bimmelt hell, wie ein Glöckchen.",
+      "A bright tinkle, like a little bell."
+     ],
+     "tisch_glocke"
+    ],
+    [
+     "pflaster",
+     [
+      "Pech",
+      "Mishap"
+     ],
+     [
+      "Max Pech. Hat sich schon an einem Kissen verletzt.",
+      "Max Mishap. He once hurt himself on a pillow."
+     ],
+     [
+      "Der Griff war gebrochen. Zwei Pflaster halten ihn.",
+      "The grip was broken. Two plasters are holding it together."
+     ],
+     [
+      "Etwas fällt um. Dann noch etwas.",
+      "Something falls over. Then something else."
+     ],
+     "scheppern"
+    ],
+    [
+     "wolle",
+     [
+      "Trude",
+      "Trudy"
+     ],
+     [
+      "Oma Trude. Wenn ihr kalt ist, ziehst du dich warm an.",
+      "Granny Trudy. When she’s cold, you put on a jumper."
+     ],
+     [
+      "Der Griff trägt einen gestrickten Pullover.",
+      "The grip’s wearing a knitted jumper."
+     ],
+     [
+      "Es klappert leise. Zwei rechts, zwei links.",
+      "A soft clicking. Knit two, purl two."
+     ],
+     "sache_tick"
+    ],
+    [
+     "farbe",
+     [
+      "Pablo",
+      "Pablo"
+     ],
+     [
+      "Pablo vom Dachboden. Malt alles an, was stillhält.",
+      "Pablo from the attic. He paints anything that keeps still."
+     ],
+     [
+      "Farbspritzer in fünf Farben. Einer ist noch feucht.",
+      "Splashes in five colours. One of them’s still wet."
+     ],
+     [
+      "Ein Pinsel streicht hin und her.",
+      "A brush goes back and forth."
+     ],
+     "pinsel"
+    ],
+    [
+     "katze",
+     [
+      "Minou",
+      "Minou"
+     ],
+     [
+      "Madame Minou. Wohnt bei ihrer Katze zur Untermiete.",
+      "Madame Minou. She’s her cat’s lodger."
+     ],
+     [
+      "Kratzer an der Schnur. Und Haare. Überall Haare.",
+      "Scratches on the cord. And hairs. Hairs everywhere."
+     ],
+     [
+      "Etwas kratzt an der Leitung. Von innen.",
+      "Something’s scratching at the line. From the inside."
+     ],
+     "hand_kratzen"
+    ],
+    [
+     "knoten",
+     [
+      "Hansen",
+      "Hansen"
+     ],
+     [
+      "Kapitän Hansen. Macht nichts nur einmal fest.",
+      "Captain Hansen. He never ties anything up just once."
+     ],
+     [
+      "Drei Knoten in der Schnur, jeder ein anderer.",
+      "Three knots in the cord, each of them different."
+     ],
+     [
+      "Ein Tau knarzt im Wind.",
+      "A rope is creaking in the wind."
+     ],
+     "seil"
+    ],
+    [
+     "mehl",
+     [
+      "Semmel",
+      "Crumb"
+     ],
+     [
+      "Bäcker Semmel. Steht auf, wenn andere ins Bett gehen.",
+      "Crumb the baker. He gets up when others go to bed."
+     ],
+     [
+      "Ein weißer Handabdruck, noch ganz frisch.",
+      "A white handprint, still quite fresh."
+     ],
+     [
+      "Teig klatscht auf einen Tisch.",
+      "Dough slaps down on a table."
+     ],
+     "hand_teig"
+    ],
+    [
+     "noten",
+     [
+      "Triller",
+      "Trill"
+     ],
+     [
+      "Fräulein Triller. Singt schon beim Wählen.",
+      "Miss Trill. She’s singing before she’s finished dialling."
+     ],
+     [
+      "Am Stecker klebt ein Stück Notenblatt.",
+      "A scrap of sheet music is stuck to the plug."
+     ],
+     [
+      "Jemand summt sich ein.",
+      "Somebody’s humming a warm-up."
+     ],
+     "eigen_summt"
     ]
    ]
   },

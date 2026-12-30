@@ -5,6 +5,7 @@ import '../klang/kapitelstimme.dart';
 import '../klang/klang.dart';
 import '../party/daten.dart';
 import 'abdruck.dart';
+import 'anschrauben.dart';
 import 'augen.dart';
 import 'aufschneiden.dart';
 import 'befragen.dart';
@@ -275,6 +276,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.tastenplan => Tastenplan(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.entlasten => Entlasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.fleckenprobe => Fleckenprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.anschrauben => Anschrauben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.papagei => Papagei(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.gegenton => Gegenton(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.planrolle => Planrolle(szene: szene, onFertig: onFertig, onZurueck: zurueck),

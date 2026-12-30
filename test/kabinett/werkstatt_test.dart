@@ -43,6 +43,7 @@ import 'package:mordakte/handgriffe/klappbuch_spiel.dart';
 import 'package:mordakte/handgriffe/bild/planbilder.dart';
 import 'package:mordakte/handgriffe/fleckenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/gegenton_spiel.dart';
+import 'package:mordakte/handgriffe/anschrauben_spiel.dart';
 import 'package:mordakte/handgriffe/papagei_spiel.dart';
 import 'package:mordakte/handgriffe/planrolle_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
@@ -365,6 +366,17 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('anschrauben')) {
+      final s = SchraubSpiel(szene), grund = '$stufe $saat';
+      expect((s.orte.length, s.schilder.length, s.noetig.length), const [(3, 3, 3), (4, 4, 4), (5, 5, 5), (6, 5, 5), (6, 6, 5)][stufe - 1], reason: grund);
+      expect({for (final v in s.noetig) v.ort}, hasLength(s.noetig.length), reason: grund);
+      expect(s.orte.where((o) => o.spur == 'neu'), hasLength(stufe > 3 ? 1 : 0), reason: grund);
+      for (var i = 0; i < 4000 && !s.fertig; i++) {
+        if (i % 10 == 0) s.tipp((_, {ort, schild, schraube}) {});
+        s.schritt(0.05, (_, {ort, schild, schraube}) {});
+      }
+      expect((s.fertig, s.irrtum), (true, 0), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('papagei')) {
       final s = PapageiSpiel(szene), grund = '$stufe $saat';

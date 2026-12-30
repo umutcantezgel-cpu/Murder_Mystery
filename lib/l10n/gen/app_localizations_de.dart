@@ -27220,6 +27220,37 @@ class LDe extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'aufgedrückt';
 
   @override
+  String get handgriff_anschrauben_auftrag =>
+      'Wem gehört welche Leitung? Schraub die Schilder an.';
+
+  @override
+  String get handgriff_anschrauben_ansehen =>
+      'Such dir eine Leitung aus und sieh sie dir an.';
+
+  @override
+  String get handgriff_anschrauben_welches =>
+      'Noch einmal antippen, um hineinzuhören. Welches Schild gehört hierher?';
+
+  @override
+  String get handgriff_anschrauben_wohin =>
+      'Wohin damit? Halt das Schild an eine Leitung.';
+
+  @override
+  String get handgriff_anschrauben_drehen =>
+      'Jetzt beide Schrauben fest. Halten oder im Kreis drehen.';
+
+  @override
+  String get handgriff_anschrauben_besetzt =>
+      'Da hängt schon eines, das nicht mehr locker ist.';
+
+  @override
+  String get handgriff_anschrauben_falsch =>
+      'Falsch verbunden. Das Schild fällt wieder ab.';
+
+  @override
+  String get handgriff_anschrauben_richtig => 'Das Lämpchen bleibt an.';
+
+  @override
   String get handgriff_papagei_auftrag =>
       'Fang seine Wörter. Wen macht er nach?';
 
