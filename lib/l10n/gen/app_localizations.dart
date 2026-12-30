@@ -39889,6 +39889,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Bleistift spitzen'**
   String get ankunft_g3_spitzen;
+
+  /// No description provided for @ankunft_g4_blaettern.
+  ///
+  /// In de, this message translates to:
+  /// **'Umblättern'**
+  String get ankunft_g4_blaettern;
+
+  /// No description provided for @ankunft_g4_taschentuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Taschentuch reichen'**
+  String get ankunft_g4_taschentuch;
+
+  /// No description provided for @ankunft_g4_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuhören'**
+  String get ankunft_g4_lauschen;
+
+  /// No description provided for @ankunft_g4_ausschalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausschalten'**
+  String get ankunft_g4_ausschalten;
+
+  /// No description provided for @ankunft_g4_abstauben.
+  ///
+  /// In de, this message translates to:
+  /// **'Abstauben'**
+  String get ankunft_g4_abstauben;
+
+  /// No description provided for @ankunft_g4_kaffee.
+  ///
+  /// In de, this message translates to:
+  /// **'Kaffee einschenken'**
+  String get ankunft_g4_kaffee;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

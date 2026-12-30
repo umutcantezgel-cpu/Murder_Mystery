@@ -8488,5 +8488,11 @@
   "ankunft_g3_schild": "Agency",
   "ankunft_g3_sender": "Find the station",
   "ankunft_g3_legen": "Put them side by side",
-  "ankunft_g3_spitzen": "Sharpen a pencil"
+  "ankunft_g3_spitzen": "Sharpen a pencil",
+  "ankunft_g4_blaettern": "Turn the page",
+  "ankunft_g4_taschentuch": "Hand over a handkerchief",
+  "ankunft_g4_lauschen": "Listen",
+  "ankunft_g4_ausschalten": "Switch it off",
+  "ankunft_g4_abstauben": "Dust it",
+  "ankunft_g4_kaffee": "Pour coffee"
 }

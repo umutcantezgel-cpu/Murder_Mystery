@@ -409,18 +409,7 @@ class AnkunftDreiSchloesser extends Ankunftsbild {
     Haus.fenster(c, Rect.fromLTRB(m - (schmal ? 27 : 44), -48, m - (schmal ? 9 : 20), -20), (c, r) => Haus.daecher(c, r, nacht: 0.1));
     // Vales Schrank mit den drei Schlössern steht im Hintergrund und wartet.
     final sx = m + (schmal ? 14 : 34);
-    c
-      ..drawRect(Rect.fromLTRB(sx - 11, -44, sx + 11, 0.6), Paint()..color = const Color(0xFF3F2A2A))
-      ..drawRect(Rect.fromLTRB(sx - 12, -45.6, sx + 12, -43.4), Paint()..color = const Color(0xFF573A34))
-      ..drawRect(Rect.fromLTRB(sx - 9.6, -41, sx - 0.4, -2), strich(const Color(0xFF2A1C1E), 0.6))
-      ..drawRect(Rect.fromLTRB(sx + 0.4, -41, sx + 9.6, -2), strich(const Color(0xFF2A1C1E), 0.6));
-    for (var i = 0; i < 3; i++) {
-      final o = Offset(sx, -30 + i * 8.0);
-      c
-        ..drawCircle(o, 1.9, Paint()..color = Haus.messing)
-        ..drawCircle(o, 1.1, Paint()..color = mische(Haus.messing, Colors.black, 0.3));
-      schein(c, o, 5, const Color(0xFFFFE27A), 0.25 * (0.5 + 0.5 * math.sin(t * 1.6 - i)));
-    }
+    Haus.schrank(c, Offset(sx, 0), glanz: 0.12 + 0.12 * math.sin(t * 1.6));
     Haus.tisch(c, m - (schmal ? 20 : 22), m + 18);
     // Spitze Stifte im Becher, stumpfe davor, und ein kleiner Berg Späne.
     final becher = Offset(m - 9, -11.4), n = a.mal, liegt = 4 - n;

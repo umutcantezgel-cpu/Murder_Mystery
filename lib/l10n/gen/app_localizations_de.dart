@@ -24938,4 +24938,22 @@ class LDe extends L {
 
   @override
   String get ankunft_g3_spitzen => 'Bleistift spitzen';
+
+  @override
+  String get ankunft_g4_blaettern => 'Umblättern';
+
+  @override
+  String get ankunft_g4_taschentuch => 'Taschentuch reichen';
+
+  @override
+  String get ankunft_g4_lauschen => 'Zuhören';
+
+  @override
+  String get ankunft_g4_ausschalten => 'Ausschalten';
+
+  @override
+  String get ankunft_g4_abstauben => 'Abstauben';
+
+  @override
+  String get ankunft_g4_kaffee => 'Kaffee einschenken';
 }

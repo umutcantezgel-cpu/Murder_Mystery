@@ -258,4 +258,56 @@ abstract final class Haus {
       ..drawCircle(mitte, 0.5, Paint()..color = const Color(0xFF14241C))
       ..restore();
   }
+
+  /// Der lange Tisch in der Teeküche mit seinem Tischtuch bis zum Boden. Wer dahinter sitzt, wird vorher gemalt, etwa
+  /// drei tiefer als jemand, der steht.
+  static void tafel(Canvas c, double l, double r, {double hell = 1, Color tuch = const Color(0xFFE9DDC4)}) {
+    final t = mische(const Color(0xFF4A4454), tuch, 0.35 + 0.65 * hell), dunkel = mische(t, const Color(0xFF3A2C34), 0.24);
+    c.drawPath(
+      Path()
+        ..moveTo(l, -11.6)
+        ..lineTo(r, -11.6)
+        ..lineTo(r + 1.6, 5)
+        ..quadraticBezierTo((l + r) / 2, 6.4, l - 1.6, 5)
+        ..close(),
+      Paint()..color = dunkel,
+    );
+    for (var x = l + 5; x < r - 2; x += 7.5) {
+      c.drawLine(Offset(x, -9.6), Offset(x + (x - (l + r) / 2) * 0.05, 5.2), strich(mische(dunkel, Colors.black, 0.16), 0.5));
+    }
+    c
+      ..drawRect(Rect.fromLTRB(l - 1.4, -12.6, r + 1.4, -10), Paint()..color = t)
+      ..drawLine(Offset(l - 1.4, -9.9), Offset(r + 1.4, -9.9), strich(const Color(0x30201018), 0.4));
+  }
+
+  /// Der Abreißkalender an der Wand.
+  static void kalender(Canvas c, Offset o, String zahl, {double hell = 1}) {
+    c
+      ..drawRect(Rect.fromCenter(center: o + const Offset(0.5, 0.6), width: 9, height: 11), Paint()..color = const Color(0x40000000))
+      ..drawRect(Rect.fromCenter(center: o, width: 9, height: 11), Paint()..color = mische(const Color(0xFF8C8698), const Color(0xFFFBF4E2), 0.3 + 0.7 * hell))
+      ..drawRect(Rect.fromLTRB(o.dx - 4.5, o.dy - 5.5, o.dx + 4.5, o.dy - 3), Paint()..color = const Color(0xFFB2333C));
+    schreibe(c, zahl, o + const Offset(0, 1.4), gross: 5.4, farbe: const Color(0xFF2B2430), stil: const TextStyle(fontFamily: MSchriftFamilie.titel, height: 1));
+  }
+
+  /// Vales Schrank mit seinen Schlössern. [drinnen] malt, was hinter den Türen liegt (Mitte unten im Nullpunkt).
+  static void schrank(Canvas c, Offset o, {double hell = 1, int schloesser = 3, double glanz = 0, void Function(Canvas c)? drinnen}) {
+    final h = mische(const Color(0xFF1E161E), const Color(0xFF3F2A2A), hell), k = mische(const Color(0xFF2A1F28), const Color(0xFF573A34), hell);
+    c
+      ..save()
+      ..translate(o.dx, o.dy)
+      ..drawRect(const Rect.fromLTRB(-11, -44, 11, 0.6), Paint()..color = h)
+      ..drawRect(const Rect.fromLTRB(-12, -45.6, 12, -43.4), Paint()..color = k);
+    drinnen?.call(c);
+    c
+      ..drawRect(const Rect.fromLTRB(-9.6, -41, -0.4, -2), strich(mische(h, Colors.black, 0.35), 0.6))
+      ..drawRect(const Rect.fromLTRB(0.4, -41, 9.6, -2), strich(mische(h, Colors.black, 0.35), 0.6));
+    for (var i = 0; i < schloesser; i++) {
+      final p = Offset(0, -30 + i * 8.0), m = mische(const Color(0xFF6A5638), messing, hell);
+      c
+        ..drawCircle(p, 1.9, Paint()..color = m)
+        ..drawCircle(p, 1.1, Paint()..color = mische(m, Colors.black, 0.3));
+      schein(c, p, 5, const Color(0xFFFFE27A), glanz);
+    }
+    c.restore();
+  }
 }

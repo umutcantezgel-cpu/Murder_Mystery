@@ -16146,5 +16146,11 @@
   "ankunft_g3_schild": "Detektei",
   "ankunft_g3_sender": "Sender suchen",
   "ankunft_g3_legen": "Nebeneinanderlegen",
-  "ankunft_g3_spitzen": "Bleistift spitzen"
+  "ankunft_g3_spitzen": "Bleistift spitzen",
+  "ankunft_g4_blaettern": "Umblättern",
+  "ankunft_g4_taschentuch": "Taschentuch reichen",
+  "ankunft_g4_lauschen": "Zuhören",
+  "ankunft_g4_ausschalten": "Ausschalten",
+  "ankunft_g4_abstauben": "Abstauben",
+  "ankunft_g4_kaffee": "Kaffee einschenken"
 }
