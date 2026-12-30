@@ -155,6 +155,7 @@ class Werkstatt {
         'hausstrom' => _hausstrom(r, s, v),
         'schluesselbund' => _schluesselbund(r, s, v),
         'kopfhoerer' => _kopfhoerer(r, s, v),
+        'radiobau' => _radiobau(r, s, v),
         'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
@@ -770,6 +771,32 @@ class Werkstatt {
       'ganz': _t(r.pick(v['ganz']! as List)),
       'ende': _satz(r.pick(v['ende']! as List), {'A': wer.last.value.name}),
       if (dunkel) 'hilfen': [for (final h in v['horchhilfen']! as List) _t(h)],
+    };
+  }
+
+  /// Vier Sachen aus dem Haushalt, die zusammen ein Radio ergeben, und bis zu vier, die dabei nur im Weg liegen.
+  Json _radiobau(Rng r, int s, Json v) {
+    Json teil(List<Object?> x, [String? platz]) => {'was': x[0], 'platz': ?platz, 'name': _t(x[1]), if (platz != null) 'text': _t(x[2]) else 'falsch': _t(x[2])};
+    final teile = [
+      for (final p in const ['antenne', 'detektor', 'lautsprecher', 'strom']) teil(r.pick((v[p]! as List).cast<List<Object?>>()), p),
+      for (final x in ([...(v['unnuetz']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(s)) teil(x),
+    ]..shuffleMit(r);
+    // Auf der ersten Stufe liegt alles schon so, wie der Plan es zeigt.
+    final plaetze = ['antenne', 'detektor', 'strom', 'lautsprecher'];
+    if (s > 0) plaetze.shuffleMit(r);
+    final falsch = ([...(v['falsch']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(const [1, 1, 2, 3, 4][s]), richtig = r.pick((v['richtig']! as List).cast<List<Object?>>());
+    return {
+      'auftrag': _t(v['auftrag']),
+      'teile': teile,
+      'plaetze': plaetze.join(','),
+      'plus': r.nextInt(2) == 0 ? 'links' : 'rechts',
+      'saat': r.nextInt(100000),
+      'zittern': const [0, 1, 1, 2, 3][s],
+      'flecken': [
+        {'richtig': true, 'klang': richtig[0], 'text': _t(richtig[1])},
+        for (final f in falsch) {'klang': f[0], 'hoehe': f[1], 'text': _t(f[2])},
+      ],
+      'ende': _t(r.pick(v['ende']! as List)),
     };
   }
 

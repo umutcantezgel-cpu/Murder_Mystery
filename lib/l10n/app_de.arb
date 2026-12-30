@@ -16741,5 +16741,97 @@
   "handgriff_faehrte_filz": "Eine weiche Sohle ohne Absatz.",
   "@handgriff_faehrte_filz": {
     "description": "Blick durch die Lupe auf einen Abdruck"
+  },
+  "handgriff_radiobau_auftrag": "Ein Radio braucht vier Dinge. Ihr habt vier andere.",
+  "@handgriff_radiobau_auftrag": {
+    "description": "Auftrag: aus Haushaltsdingen ein Radio bauen"
+  },
+  "handgriff_radiobau_antenne": "Antenne",
+  "@handgriff_radiobau_antenne": {
+    "description": "Beschriftung eines Platzes auf dem Brett, kurz"
+  },
+  "handgriff_radiobau_antenne_tut": "fängt alles auf",
+  "@handgriff_radiobau_antenne_tut": {
+    "description": "Was die Antenne tut, steht unter ihrem Namen, klein und kurz"
+  },
+  "handgriff_radiobau_detektor": "Detektor",
+  "@handgriff_radiobau_detektor": {
+    "description": "Beschriftung eines Platzes auf dem Brett, kurz"
+  },
+  "handgriff_radiobau_detektor_tut": "sucht das Richtige aus",
+  "@handgriff_radiobau_detektor_tut": {
+    "description": "Was der Detektor tut, steht unter seinem Namen, klein und kurz"
+  },
+  "handgriff_radiobau_strom": "Strom",
+  "@handgriff_radiobau_strom": {
+    "description": "Beschriftung eines Platzes auf dem Brett, kurz"
+  },
+  "handgriff_radiobau_strom_tut": "hält alles wach",
+  "@handgriff_radiobau_strom_tut": {
+    "description": "Was die Batterie tut, steht unter ihrem Namen, klein und kurz"
+  },
+  "handgriff_radiobau_lautsprecher": "Lautsprecher",
+  "@handgriff_radiobau_lautsprecher": {
+    "description": "Beschriftung eines Platzes auf dem Brett, kurz"
+  },
+  "handgriff_radiobau_lautsprecher_tut": "sagt es weiter",
+  "@handgriff_radiobau_lautsprecher_tut": {
+    "description": "Was der Lautsprecher tut, steht unter seinem Namen, klein und kurz"
+  },
+  "handgriff_radiobau_hilfe": "Zieh jedes Ding dorthin, wo es etwas taugt.",
+  "@handgriff_radiobau_hilfe": {
+    "description": "Erste Hilfe: Dinge auf die Plätze des Bretts ziehen"
+  },
+  "handgriff_radiobau_woanders": "Es liegt gut da. Es tut dort nur nichts.",
+  "@handgriff_radiobau_woanders": {
+    "description": "Ein Teil auf den falschen Platz gelegt"
+  },
+  "handgriff_radiobau_unnuetz": "Sehr nützlich. Nur leider nicht für ein Radio.",
+  "@handgriff_radiobau_unnuetz": {
+    "description": "Ein Ding, das man gar nicht braucht, auf das Brett gelegt"
+  },
+  "handgriff_radiobau_draehte": "Nun die Drähte, nach Plan. Sie dürfen einander nie berühren.",
+  "@handgriff_radiobau_draehte": {
+    "description": "Alle Teile sitzen, jetzt Drähte von Schraube zu Schraube ziehen"
+  },
+  "handgriff_radiobau_kurz": "Ein Kurzschluss. Er war sehr hübsch und sehr kurz.",
+  "@handgriff_radiobau_kurz": {
+    "description": "Zwei blanke Drähte haben sich berührt, es hat gefunkt"
+  },
+  "handgriff_radiobau_quer": "Die beiden haben laut Plan nichts miteinander zu tun.",
+  "@handgriff_radiobau_quer": {
+    "description": "Zwei Teile verbunden, die laut Plan nicht verbunden sind"
+  },
+  "handgriff_radiobau_verpolt": "Plus und Minus sind vertauscht. Schau auf den Plan.",
+  "@handgriff_radiobau_verpolt": {
+    "description": "Die Batterie falsch herum angeschlossen"
+  },
+  "handgriff_radiobau_belegt": "Da sitzt schon ein Draht. Tippe auf ihn, dann geht er ab.",
+  "@handgriff_radiobau_belegt": {
+    "description": "An der Schraube ist schon ein Draht"
+  },
+  "handgriff_radiobau_schon": "Die beiden sind schon verbunden.",
+  "@handgriff_radiobau_schon": {
+    "description": "Zwei Teile sollen ein zweites Mal verbunden werden"
+  },
+  "handgriff_radiobau_zu": "Da kommt keiner mehr durch. Nimm erst einen Draht weg.",
+  "@handgriff_radiobau_zu": {
+    "description": "Für einen weiteren Draht ist kein Weg frei"
+  },
+  "handgriff_radiobau_rauscht": "Es rauscht. Das ist bei Radios ein sehr gutes Zeichen.",
+  "@handgriff_radiobau_rauscht": {
+    "description": "Der letzte Draht sitzt, das Radio rauscht"
+  },
+  "handgriff_radiobau_nadel": "Schieb die Nadel über den Kristall, bis jemand spricht.",
+  "@handgriff_radiobau_nadel": {
+    "description": "Dritter Schritt: auf dem Kristall die empfindliche Stelle suchen"
+  },
+  "handgriff_radiobau_halt": "Da! Jetzt ganz ruhig halten.",
+  "@handgriff_radiobau_halt": {
+    "description": "Die Nadel steht an der richtigen Stelle"
+  },
+  "handgriff_radiobau_rutscht": "Vor Freude gewackelt. Such die Stelle noch einmal.",
+  "@handgriff_radiobau_rutscht": {
+    "description": "Die Nadel ist weggerutscht, weil sich jemand gefreut hat"
   }
 }
