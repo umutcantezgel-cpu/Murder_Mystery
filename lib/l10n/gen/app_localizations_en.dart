@@ -3861,6 +3861,9 @@ class LEn extends L {
   @override
   String klangtext(String name) {
     String _temp0 = intl.Intl.selectLogic(name, {
+      'quelle_gemurmel_paar': 'Two people are talking quietly',
+      'quelle_gemurmel_frauen': 'Two women are talking quietly',
+      'quelle_gemurmel_maenner': 'Two men are talking quietly',
       'donner': 'Thunder rolls',
       'klopfen': 'A knock at the door',
       'telefon': 'The telephone rings',

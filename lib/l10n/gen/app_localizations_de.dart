@@ -3880,6 +3880,9 @@ class LDe extends L {
   @override
   String klangtext(String name) {
     String _temp0 = intl.Intl.selectLogic(name, {
+      'quelle_gemurmel_paar': 'Zwei reden leise miteinander',
+      'quelle_gemurmel_frauen': 'Zwei Frauen reden leise miteinander',
+      'quelle_gemurmel_maenner': 'Zwei Männer reden leise miteinander',
       'donner': 'Donner grollt',
       'klopfen': 'Es klopft',
       'telefon': 'Das Telefon klingelt',

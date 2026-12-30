@@ -541,6 +541,9 @@ gerechnet, keine Aufnahme.
 `handarbeit.dart`: 35 Geräusche für die Aufgaben in den langen Kapiteln, von `hand_knarz` bis `hand_sprechtaste`: Kastanien, Stricknadeln,
 Kleiderbügel, Löwenzahn, Glühbirnen, Draht, Schraubsicherungen, große Pläne, Papageienflügel. Alles gerechnet.
 
+`werkstatt/gemurmel.py`: `quelle_gemurmel_paar`, `_frauen` und `_maenner`, zwei Leute, die leise miteinander reden, ohne ein Wort. Es sind
+Silben aus unseren eigenen Aufnahmen der Krimiabende (Stimmen jane, charles, vera, mary, george, paul, siehe Stimmen), neu zusammengelegt.
+
 `fallzeichen.dart`: „Geschafft“ und „daneben“ für jeden der zehn Fälle und für die große Geschichte, 33 kurze Einsätze mit den
 Instrumenten und in der Tonart der jeweiligen Musik. Eigene Noten, gerechnete Instrumente.
 
