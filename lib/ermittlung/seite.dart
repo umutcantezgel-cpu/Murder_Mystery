@@ -455,6 +455,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor, bool lampe = false, Platz? hin, int ab = 0}) {
     _gehHin();
     _hin = hin == null ? null : (platz: hin, ab: ab);
+    _karte.neueSzene();
     if (e.zeilen.isEmpty && e.neu.isEmpty) {
       _gehHin();
       danach?.call();

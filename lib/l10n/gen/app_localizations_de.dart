@@ -28874,6 +28874,90 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_zuzweit_auftrag => 'Bring zusammen, wer zusammengehört.';
+
+  @override
+  String get handgriff_zuzweit_anfang =>
+      'Tipp die Leute an und schau, was sie den ganzen Tag machen.';
+
+  @override
+  String get handgriff_zuzweit_redet =>
+      'Da stehen die beiden. Wer traut sich zuerst?';
+
+  @override
+  String get handgriff_zuzweit_gut =>
+      'Na also. Die beiden hören gar nicht mehr auf.';
+
+  @override
+  String get handgriff_zuzweit_falsch1 =>
+      'Beide loben das Wetter. Danach ist nichts mehr zu loben.';
+
+  @override
+  String get handgriff_zuzweit_falsch2 =>
+      'Lange Stille. Jemand entdeckt die eigenen Schuhe.';
+
+  @override
+  String get handgriff_zuzweit_falsch3 => 'Sehr nett. Und sehr kurz.';
+
+  @override
+  String get handgriff_zuzweit_tipp =>
+      'Die beiden, die gerade leuchten. Führ sie zueinander.';
+
+  @override
+  String get handgriff_ausprobieren_auftrag =>
+      'Finde heraus, wofür die alten Dinge gut sind.';
+
+  @override
+  String get handgriff_ausprobieren_anfang =>
+      'Was könnte helfen? Zieh etwas davon ins Bild.';
+
+  @override
+  String get handgriff_ausprobieren_hoch => 'Das passt. Jetzt zieh nach oben.';
+
+  @override
+  String get handgriff_ausprobieren_runter =>
+      'Das passt. Jetzt schieb es nach unten hinein.';
+
+  @override
+  String get handgriff_ausprobieren_tippen => 'Das passt. Ein Schnipp genügt.';
+
+  @override
+  String get handgriff_ausprobieren_halten =>
+      'Das passt. Jetzt halt es fest gedrückt.';
+
+  @override
+  String get handgriff_ausprobieren_reiben =>
+      'Das passt. Jetzt hin und her, bis es gut ist.';
+
+  @override
+  String get handgriff_ausprobieren_falsch =>
+      'Schön ausgedacht. Dafür war es nur nie gemacht.';
+
+  @override
+  String handgriff_ausprobieren_gut(String ding) {
+    return 'Das ist es also: $ding.';
+  }
+
+  @override
+  String get handgriff_treppenhaus_auftrag => 'Bring jedem, was ihm gehört.';
+
+  @override
+  String get handgriff_treppenhaus_anfang =>
+      'Halt das Ohr an eine Tür. Oder schau unten durch den Briefschlitz.';
+
+  @override
+  String get handgriff_treppenhaus_weiter =>
+      'Zieh das Nächste zu der Tür, hinter der jemand darauf wartet.';
+
+  @override
+  String get handgriff_treppenhaus_gut =>
+      'Eine Hand nimmt es. Drinnen freut sich jemand.';
+
+  @override
+  String get handgriff_treppenhaus_falsch =>
+      'Die Tür geht auf. Die Tür geht zu. Das war es nicht.';
+
+  @override
   String get saal_mitspielen => 'Mitspielen';
 
   @override

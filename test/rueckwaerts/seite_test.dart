@@ -70,6 +70,7 @@ void main() {
       }
       debugPrint('${s.dauer.length} Zimmer, ${s.dauer.fold(0.0, (a, d) => a + d.$2) ~/ 60} Minuten, ${s.geweckt} Mal geweckt');
       await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1)); // Oma verstummt, die Musik kommt wieder hoch
     });
   }
 
@@ -88,6 +89,7 @@ void main() {
     await s.durch();
     expect(meta.rueckwaerts.geschafft, 1);
     await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 1)); // Oma verstummt, die Musik kommt wieder hoch
   });
 
   testWidgets('Omas Keller, der Auftrag des Tages und irgendein Haus', (t) async {
@@ -109,6 +111,7 @@ void main() {
     await s.tippe('nacht-nochmal');
     await s.durch();
     await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 1)); // Oma verstummt, die Musik kommt wieder hoch
   });
 
   for (final gaeste in [1, 2]) {
@@ -153,6 +156,7 @@ void main() {
       expect(meta.stammrunde.runden.single.spiel, RundenKapitel.rueckwaerts);
       debugPrint('Zu ${gaeste + 1}: ${s.dauer}, ${s.geweckt} Mal geweckt');
       await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1)); // Oma verstummt, die Musik kommt wieder hoch
       await t.runAsync(b.schliessen);
     });
   }

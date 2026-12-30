@@ -50,7 +50,11 @@ enum Geste {
   saegen,
   knipsen,
   tippen,
-  anreissen;
+  anreissen,
+  klavier,
+  daumen,
+  mischen,
+  heben;
 
   /// Liest `ohr,schuetteln`; Unbekanntes fällt weg.
   static List<Geste> liste(Object? was) => [

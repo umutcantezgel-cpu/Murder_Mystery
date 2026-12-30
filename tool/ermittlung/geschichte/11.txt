@@ -881,7 +881,7 @@ merle: Wir holen sie! Fatma, du nimmst links! Herr Wenk, den Wäschewagen!
 = We’ll fetch them! Fatma, you take the left! Mr. Wenk, the laundry cart!
 +personen frank=an_der_terrassentuer merle=am_ende_der_regale fatma=vor_den_regalen wenk=an_den_buendeln
 
-@neu gast11 coat=#6d4a52 hair=#7a6a5c hat=none build=normal outfit=dress gender=w
+@neu gast11 coat=#6d4a52 hair=#7a6a5c hat=beret headColor=#b03a30 build=normal outfit=dress gender=w
 # Eine Frau mit roter Mütze
 = A woman in a red hat
 * Klappstuhl vierzehn

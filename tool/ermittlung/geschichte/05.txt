@@ -448,33 +448,11 @@ Auf den Schildern stehen nur Zahlen. Daneben liegt ein Schulheft: „Was es sein
 # Den Dingen ihre Namen geben
 = Give the things their names
 
-@raetsel r_dinge art=zuordnen
+@raetsel r_dinge art=handgriff
 # Was ist das?
 = What is that?
 Merle flüstert, Fatma ruft aus der Werkstatt, und du denkst an deine Großmutter. Zusammen müsste es gehen.
 = Merle whispers, Fatma calls out from the workshop, and you think of your grandmother. Between you it ought to work.
-+links
-Eine Tasse mit einem kleinen Dach am Rand
-= A cup with a little roof along the rim
-Eine Schere mit einem Kästchen auf der Klinge
-= A pair of scissors with a tiny box on the blade
-Ein Pilz aus Holz, sehr glatt gerieben
-= A wooden mushroom, rubbed very smooth
-Eine Zange, die aufgeht, wenn man sie zudrückt
-= Tongs that open when you squeeze them
-Ein Brett mit einer Kerbe am Ende
-= A board with a notch at one end
-+rechts
-Damit der Schnurrbart trocken bleibt
-= To keep a moustache dry
-Für Kerzendochte. Sie fängt auf, was sie abschneidet
-= For candle wicks. It catches whatever it cuts off
-Für Löcher in Socken
-= For holes in socks
-Damit enge Handschuhe wieder passen
-= To make tight gloves fit again
-Für Stiefel. Es hält fest, damit man loskommt
-= For boots. It holds on tight so that you can get away
 ? Fang mit dem Brett an. Marlies hatte es achtunddreißig Jahre lang unter dem Schreibtisch, bei ihren nassen Schuhen.
 = Start with the board. Marlies had it under her desk for thirty-eight years, next to her wet shoes.
 ? Den Pilz steckt man in etwas hinein, das man sonst am Fuß trägt.
@@ -483,7 +461,97 @@ Für Stiefel. Es hält fest, damit man loskommt
 = The roof doesn’t protect the tea, but the person drinking it.
 ! Schnurrbarttasse, Dochtschere, Stopfpilz, Handschuhweiter, Stiefelknecht. Du sagst die Namen laut, einen nach dem anderen. Es klingt wie eine sehr alte Familie, die sich vorstellt.
 = Moustache cup, wick trimmer, darning mushroom, glove stretcher, boot jack. You say the names aloud, one after another. It sounds like a very old family introducing itself.
-
+$ handgriff: "ausprobieren"
++fall stiefel
+Nasser Stiefel, müder Fuß. Keiner von beiden gibt nach.
+= Wet boot, tired foot. Neither of them will give in.
+Für Stiefel. Es hält fest, damit man loskommt.
+= For boots. It holds on tight so that you can get away.
++fall tee
+Sein ganzer Stolz hängt im Tee.
+= His pride and joy is dangling in the tea.
+Damit der Schnurrbart trocken bleibt.
+= To keep a moustache dry.
++fall kerze
+Der Docht ist zu lang. Die Flamme benimmt sich nicht.
+= The wick is too long. The flame is misbehaving.
+Für Kerzendochte. Sie fängt auf, was sie abschneidet.
+= For candle wicks. It catches whatever it cuts off.
++fall handschuh
+Einmal gewaschen, und schon passt keine Hand mehr hinein.
+= Washed once, and now no hand will fit inside.
+Damit enge Handschuhe wieder passen.
+= To make tight gloves fit again.
++fall socke
+Ein guter Socken. Nur die Ferse hat gekündigt.
+= A good sock. Only the heel has handed in its notice.
+Für Löcher in Socken.
+= For holes in socks.
++ding tasse
+Schnurrbarttasse
+= Moustache cup
+Eine Tasse mit einem kleinen Dach am Rand.
+= A cup with a little roof along the rim.
+„Da gehört Tee hinein“, ruft Fatma.
+= “That is for tea,” calls Fatma.
++ding dochtschere
+Dochtschere
+= Wick trimmer
+Eine Schere mit einem Kästchen auf der Klinge.
+= A pair of scissors with a tiny box on the blade.
+„Bitte nicht schneiden“, flüstert Merle.
+= “Please don’t cut anything,” whispers Merle.
++ding pilz
+Stopfpilz
+= Darning mushroom
+Ein Pilz aus Holz, sehr glatt gerieben.
+= A wooden mushroom, rubbed very smooth.
+Er kullert herunter. Hier will ihn niemand.
+= It rolls off. Nobody wants it here.
++ding weiter
+Handschuhweiter
+= Glove stretcher
+Eine Zange, die aufgeht, wenn man sie zudrückt.
+= Tongs that open when you squeeze them.
+Du drückst, und sie geht auf. Sonst geschieht nichts.
+= You squeeze, and they open. Nothing else happens.
++ding knecht
+Stiefelknecht
+= Boot jack
+Ein Brett mit einer Kerbe am Ende.
+= A board with a notch at one end.
+Das Brett ist im Weg. Das kann es gut.
+= The board is in the way. It is good at that.
++unfug fall=tee ding=dochtschere
+Ein halber Schnurrbart hängt auch im Tee.
+= Half a moustache dangles in the tea just the same.
++unfug fall=tee ding=pilz
+Jetzt hat er zwei Nasen. Er trägt es mit Würde.
+= Now he has two noses. He bears it with dignity.
++unfug fall=tee ding=weiter
+Sehr schick. Gleich hängt er wieder.
+= Very smart. It will droop again in a moment.
++unfug fall=kerze ding=tasse
+Jetzt ist sie aus. So war es nicht gemeint.
+= Now it is out. That was not the idea.
++unfug fall=kerze ding=pilz
+Holz und Feuer. Merle hält kurz die Luft an.
+= Wood and fire. Merle holds her breath for a moment.
++unfug fall=socke ding=dochtschere
+Jetzt passt auch die andere Ferse hindurch.
+= Now the other heel fits through as well.
++unfug fall=socke ding=tasse
+Ein Socken mit Henkel. Auch nicht besser.
+= A sock with a handle. No better, really.
++unfug fall=handschuh ding=tasse
+Nasser wird er davon. Weiter nicht.
+= That makes it wetter. Not wider.
++unfug fall=stiefel ding=dochtschere
+Zum Zerschneiden ist er zu schade.
+= It is too good a boot to cut up.
++unfug fall=stiefel ding=weiter
+Du zwickst den Stiefel. Er nimmt es gelassen.
+= You pinch the boot. It takes it calmly.
 @stelle zelt5 ort=im_zelt
 # Das halbe Zelt
 = The half tent

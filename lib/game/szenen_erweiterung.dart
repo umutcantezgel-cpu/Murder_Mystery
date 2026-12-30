@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
 
+import 'scene/menge.dart';
 import 'scene/regungen.dart';
 import 'schleichen.dart';
 
@@ -374,6 +375,11 @@ class Kleines {
 
   /// Kachel des Möbels, auf dem es steht: Es wird gleich nach ihm gemalt.
   final (int x, int y)? stuetze;
+}
+
+/// Optional: viele Leute auf einmal. Es ist immer dieselbe Liste, bis andere kommen.
+abstract interface class SzenenMenge {
+  List<Mensch> get menge;
 }
 
 /// Optional: Tiere und kleine Dinge auf der Karte.

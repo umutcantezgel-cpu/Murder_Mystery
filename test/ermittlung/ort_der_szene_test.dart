@@ -20,7 +20,7 @@ void main() {
   // Beide in einem Test: Was einmal geladen ist, gehört der Uhr des Tests, der es geladen hat.
   testWidgets('Der Detektiv steht dort, wo der Text spielt, und keine Zeile früher', (t) async {
     for (final (kapitel, von, ereignis, ziel, ab) in const [
-      ('abendfrieden_06', (14.5, 14.5), 'e_bahnen', Offset(16.5, 19.5), 0),
+      ('abendfrieden_06', (14.5, 14.5), 'e_bahnen', Offset(16.5, 21.4), 0),
       ('nachtexpress_06', (24.5, 3.5), 'e_platz', null, 1),
     ]) {
       final meta = MetaStore.memory()..merkeErmittlung(kapitel, {'merkmale': ['m_vorspann'], 'fehler': 0, 'sekunden': 60, 'stelle': [von.$1, von.$2]});

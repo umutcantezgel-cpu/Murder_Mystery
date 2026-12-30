@@ -150,11 +150,11 @@ final Map<String, ({String runde, double zoom, Map<String, _Bild> kapitel})> _ak
     kapitel: {
       'stadt': _b('auf_dem_steg', 1.2, _heran),
       'palazzo': _b('im_spiegelgang', 1.35, _schwenk),
-      'leone': _b('am_eingang', 1.8, _heran, {'leone': DiaRolle.kommt(['winken', 'lachen', 'geben'], zu: '')}),
-      'leute': _b('im_speisesaal', 1.5, _schwenk, {'tazio': DiaRolle.kommt(['winken', 'reden']), 'fiammetta': DiaRolle.steht(['notiz', 'lachen']), 'nico': DiaRolle.kommt(['lachen', 'reden']), 'ginevra': DiaRolle.steht(['notiz', 'umsehen'])}),
-      'karneval': _b('an_der_spieluhr', 1.5, _zurueck, {'bettina': DiaRolle.kommt(['lachen', 'winken']), 'oreste': DiaRolle.steht(['reden', 'verschraenkt'])}),
+      'leone': _b('am_zuckertisch', 1.8, _heran, {'leone': DiaRolle.kommt(['winken', 'lachen', 'geben'], zu: '')}),
+      'leute': _b('an_der_langen_tafel', 1.5, _schwenk, {'tazio': DiaRolle.kommt(['winken', 'reden']), 'fiammetta': DiaRolle.steht(['notiz', 'lachen']), 'nico': DiaRolle.kommt(['lachen', 'reden']), 'ginevra': DiaRolle.steht(['notiz', 'umsehen'])}),
+      'karneval': _b('am_werktisch', 1.6, _zurueck, {'leone': DiaRolle.kommt(['winken', 'lachen'], zu: '')}),
       'brauch': _b('im_ballsaal', 1.65, _heran, {'leone': DiaRolle.steht(['jubel', 'winken', 'lachen'], zu: '')}, true),
-      'heute': _b('am_wassertor', 1.35, _heran, {'nico': DiaRolle.steht(['geben', 'umsehen'])}),
+      'heute': _b('in_der_wasserhalle', 1.35, _heran, {'nico': DiaRolle.steht(['geben', 'umsehen'])}),
     },
   ),
 };

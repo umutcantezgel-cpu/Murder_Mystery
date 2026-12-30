@@ -128,6 +128,8 @@ class PropPainter {
     }
     switch (p.type) {
       case 'becken':
+        // Im Schrebergarten leuchten kleine Lampen am Rand, auch über dem Eis.
+        if (p.gestalt != null) return p.x.isOdd && p.y.isEven ? const PropLight(0, Color(0xFF9FDCF6), 2.6, flicker: 0.08) : null;
         // Unterwasserlampen: jede dritte Kachel in jeder zweiten Reihe.
         return p.x % 3 == 1 && p.y.isEven ? const PropLight(0, Color(0xFF6FE6E0), 2.5, flicker: 0.12) : null;
       case 'fireplace':

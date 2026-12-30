@@ -165,6 +165,25 @@ class Standbild {
     }
   }
 
+  /// In [felder] steht jetzt anderes als vorher. Das Alte bleibt zu sehen, bis die Stücke dort eines nach dem anderen neu sind.
+  void anderes(List<Rect> felder) {
+    for (final MapEntry(key: ort, value: s) in [..._stuecke.entries]) {
+      if (!felder.any(s.feld.overlaps)) continue;
+      _stuecke.remove(ort);
+      final neu = _stueckBei(ort)
+        ..bild = s.bild
+        ..grund = s.grund
+        ..zuletzt = s.zuletzt
+        ..veraltet = s.bild != null;
+      final bisher = {for (final (i, d) in s.dinge.indexed) d: s.gemalt[i]};
+      for (final (i, d) in neu.dinge.indexed) {
+        neu.gemalt[i] = bisher[d] ?? (s.bild == null ? -1 : 0);
+      }
+      s.hell?.dispose();
+    }
+    _sichtbar.clear();
+  }
+
   /// Wirft alle Stücke weg, etwa weil das Licht wechselt.
   void verwerfen() {
     for (final s in _stuecke.values) {

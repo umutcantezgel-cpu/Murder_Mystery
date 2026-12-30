@@ -102,7 +102,7 @@ class AnkunftGemueseUndUnkraut extends Ankunftsbild {
         c.drawLine(Offset(x, -2), Offset(x + 0.8 * math.sin(i * 2.0), -2 + h), strich(const Color(0xFF3A3458).withValues(alpha: 0.34 * weg), 1.6));
       }
     }
-    schreibe(c, satz, Offset(1.4 * weg * math.sin(t * 2), -3 + 3 * weg), gross: weit ? 6.4 : 4.7, farbe: Garten.tinte, stil: _maschine, alpha: 1 - 0.86 * weg, breite: 200);
+    schreibe(c, satz, Offset(1.4 * weg * math.sin(t * 2), -3 + 3 * weg), gross: (weit ? 6.4 : 4.7) * math.min(1.0, 17 / satz.length), farbe: Garten.tinte, stil: _maschine, alpha: 1 - 0.86 * weg, breite: 200);
     // Darunter: die Stunde, wie sie war. Kringel, Pfeile, Regen, ein Kaffeering, ein Frosch.
     if (p > 0) {
       double auf(double von) => sanft(p, von, von + 0.28);

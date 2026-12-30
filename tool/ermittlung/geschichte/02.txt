@@ -397,29 +397,11 @@ Schön gerade. Such lieber einen, der sich danebenbenimmt.
 Nicht raten. Schieb die Naht darüber und sieh hin.
 = No guessing. Slide the seam across it and look.
 
-@raetsel r_nachbarn art=zuordnen gibt=f_petersen_zwei
+@raetsel r_nachbarn art=handgriff gibt=f_petersen_zwei
 # Vier Hälften aus eurer Straße
 = Four halves from your street
-Kein Name steht darauf. Aber jeder Mensch hinterlässt auf seinem Papier mehr als Buchstaben. Wer hat was bekommen oder geschrieben?
-= There are no names on them. But everyone leaves more than letters on their paper. Who received or wrote what?
-+links
-Mit Lineal geschrieben: „… sonst mache ich es eben selbst.“
-= Written with a ruler: “… or I’ll just do it myself.”
-Himmelblaue Tinte: „… Donnerstags gibt es Kuchen.“
-= Sky-blue ink: “… There is cake on Thursdays.”
-Notenpapier: „… aber beim nächsten Mal bitte mit beiden Händen.“
-= Music paper: “… but next time with both hands, please.”
-Rezeptblock: „… und das ist auch schon das Schlimmste daran.“
-= Prescription pad: “… and that is really the worst of it.”
-+rechts
-Herr Kubin, Hausmeister
-= Mr. Kubin, caretaker
-Marlies Engel, Leiterin der Detektei
-= Marlies Engel, head of the agency
-Frau Sommerfeld, Klavierlehrerin
-= Mrs. Sommerfeld, piano teacher
-Frau Doktor Yilmaz, Ärztin
-= Dr. Yilmaz, physician
+Kein Name steht darauf. Hinter welche Tür gehört welches Blatt?
+= There are no names on them. Which sheet belongs behind which door?
 ? Wer in diesem Haus schreibt mit dem Lineal? Am Montag hing ein Zettel davon im Treppenhaus.
 = Who in this building writes with a ruler? There was one of those notes in the stairwell on Monday.
 ? Klavier spielt man mit beiden Händen. Und Rezepte schreibt eine Ärztin.
@@ -428,6 +410,71 @@ Frau Doktor Yilmaz, Ärztin
 = Ruler Kubin, sky blue Marlies, music Sommerfeld, prescription pad Yilmaz.
 ! Auf der himmelblauen Hälfte steht hinten: „Aus unserem Treppenhaus.“ Jemand hier wartet auf den Anfang. Oder jemand hat nur den Anfang und wartet auf gar nichts mehr.
 = On the back of the sky-blue half it says: “From our stairwell.” Somebody here is waiting for the beginning. Or somebody has only the beginning and is no longer waiting for anything.
+$ handgriff: "treppenhaus"
++tuer yilmaz farbe=4e6f73 kopf=zopf klang=probe_husten,_,_,stempel,_,_ drin=thermometer deko=apothekertasche
+Yilmaz
+= Yilmaz
+Jemand hustet. Ein Blatt wird vom Block gerissen. Der Nächste, bitte.
+= Somebody coughs. A sheet is torn off a pad. Next, please.
+Ein Fieberthermometer. Und eine Schale Bonbons für die Tapferen.
+= A thermometer. And a bowl of sweets for the brave.
+Frau Doktor Yilmaz lacht. Die eigene Schrift kann sie nicht lesen.
+= Dr. Yilmaz laughs. She cannot read her own handwriting.
+Das Blatt kommt zurück. Dazu ein Hustenbonbon.
+= The sheet comes back. With a cough sweet.
++tuer engel farbe=7a5a3a kopf=hut klang=tippen,tippen,_,tippen,_,glocke,_ drin=tintenfass deko=koffer
+Detektei Engel
+= Engel Agency
+Eure eigene Tür. Drinnen tippt Marlies eine Mahnung, mit zwei Fingern.
+= Your own door. Inside, Marlies is typing a reminder, with two fingers.
+Ein Tintenfass. Himmelblau, und wie immer offen.
+= An inkwell. Sky blue, and open as always.
+Auf eurem Türschild klebt dieselbe Tinte. Himmelblau, bis in den letzten Schnörkel.
+= There is the same ink on your own door sign. Sky blue, down to the last flourish.
+Marlies reicht das Blatt zurück. So hätte sie das nie geschrieben.
+= Marlies hands the sheet back. She would never have written it like that.
++tuer kubin farbe=5b4636 kopf=muetze klang=hand_kratzen,_,ding_poch,_,hand_kratzen,_,_ drin=lineal deko=eimer
+Kubin
+= Kubin
+Ein Stift kratzt. Dann klackt etwas Gerades auf den Tisch. Dann kratzt es wieder.
+= A pen scratches. Then something straight clacks onto the table. Then it scratches again.
+Ein Lineal. Es liegt ganz genau in der Mitte vom Tisch.
+= A ruler. It is lying in the exact middle of the table.
+Herr Kubin misst nach. Dann nickt er. Es ist gerade.
+= Mr. Kubin checks with his ruler. Then he nods. It is straight.
+Das Blatt kommt zurück. Alle Ecken sind jetzt gerade gebogen.
+= The sheet comes back. All its corners have been bent straight.
++tuer sommerfeld farbe=6e4a5c kopf=dutt klang=60,62,64,65,_,64,_,_ drin=metronom deko=akkordeon
+Sommerfeld
+= Sommerfeld
+Jemand übt Klavier, nur mit links. Jemand anderes atmet sehr tief ein.
+= Somebody is practising the piano, left hand only. Somebody else takes a very deep breath.
+Ein Metronom. Es ist als Einziges hier im Takt.
+= A metronome. It is the only thing in here keeping time.
+Die Tonleiter bricht ab. Dann fängt sie von vorn an, mit beiden Händen.
+= The scale breaks off. Then it starts again from the beginning, with both hands.
+Das Blatt kommt zurück. Jemand hat eine Pause daraufgemalt.
+= The sheet comes back. Somebody has drawn a rest on it.
++ding lineal wem=kubin papier=lineal tinte=2b2f3a
+Mit Lineal geschrieben: „… sonst mache ich es eben selbst.“
+= Written with a ruler: “… or I’ll just do it myself.”
+… sonst mache ich es eben selbst.
+= … or I’ll just do it myself.
++ding blau wem=engel papier=glatt tinte=3f8fc4
+Himmelblaue Tinte: „… Donnerstags gibt es Kuchen.“
+= Sky-blue ink: “… There is cake on Thursdays.”
+… Donnerstags gibt es Kuchen.
+= … There is cake on Thursdays.
++ding noten wem=sommerfeld papier=noten tinte=3a2f3f
+Notenpapier: „… aber beim nächsten Mal bitte mit beiden Händen.“
+= Music paper: “… but next time with both hands, please.”
+… aber beim nächsten Mal bitte mit beiden Händen.
+= … but next time with both hands, please.
++ding rezept wem=yilmaz papier=rezept tinte=1f3a5f
+Rezeptblock: „… und das ist auch schon das Schlimmste daran.“
+= Prescription pad: “… and that is really the worst of it.”
+… und das ist auch schon das Schlimmste daran.
+= … and that is really the worst of it.
 
 @raetsel r_petersen art=handgriff gibt=f_petersen_ganz
 # Ein Zettel von vor einem Jahr
