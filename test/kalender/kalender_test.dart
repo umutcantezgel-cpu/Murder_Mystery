@@ -54,6 +54,18 @@ void main() {
       expect(stellen.every((n) => n >= v.funde.length ~/ 6), isTrue, reason: '$stellen');
       expect(v.sprueche.toSet(), hasLength(v.sprueche.length));
       expect(v.spruch(DateTime(2027, 3, 1)), isNot(v.spruch(DateTime(2027, 3, 2))));
+      expect(v.spruch(DateTime(2027, 3, 1)).name, isNull);
+      expect({for (final t in [DateTime(2027, 3, 26), DateTime(2027, 3, 29), DateTime(2026, 3, 29), DateTime(2027, 10, 31), DateTime(2026, 12, 31), DateTime(2028, 2, 29)]) v.spruch(t).name}, hasLength(6));
+    }
+  });
+
+  test('Feiertage stehen rot im Kalender', () {
+    expect([ostern(2024), ostern(2026), ostern(2027), ostern(2038)], [DateTime.utc(2024, 3, 31), DateTime.utc(2026, 4, 5), DateTime.utc(2027, 3, 28), DateTime.utc(2038, 4, 25)]);
+    for (final t in [DateTime(2027), DateTime(2027, 3, 26), DateTime(2027, 5, 6), DateTime(2027, 5, 17), DateTime(2027, 12, 26), DateTime(2027, 1, 3)]) {
+      expect(roterTag(t), isTrue, reason: '$t');
+    }
+    for (final t in [DateTime(2026, 12, 30), DateTime(2026, 12, 31), DateTime(2027, 3, 25), DateTime(2027, 5, 7)]) {
+      expect(roterTag(t), isFalse, reason: '$t');
     }
   });
 

@@ -8,6 +8,7 @@ import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
+import 'vorrat.dart';
 
 const Color _rot = Color(0xFFB3301F), _papier = Color(0xFFF8F2E4), _tinte = Color(0xFF2A211B);
 
@@ -47,11 +48,11 @@ int tageImJahr(int jahr) => DateTime.utc(jahr + 1).difference(DateTime.utc(jahr)
 
 /// Die Vorderseite eines Blattes. Immer im selben Verhältnis (100 zu 128), Schrift wächst mit.
 class Kalenderblatt extends StatelessWidget {
-  const Kalenderblatt({super.key, required this.tag, required this.breite, this.spruch = '', this.morgen = false});
+  const Kalenderblatt({super.key, required this.tag, required this.breite, this.spruch = (name: null, text: ''), this.morgen = false});
 
   final DateTime tag;
   final double breite;
-  final String spruch;
+  final Tagesspruch spruch;
 
   /// Das Blatt darunter ist erst morgen dran: Statt des Spruchs steht das da.
   final bool morgen;
@@ -60,7 +61,7 @@ class Kalenderblatt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), e = breite / 100, rot = tag.weekday == DateTime.sunday, farbe = rot ? _rot : _tinte;
+    final l = L.of(context), e = breite / 100, rot = roterTag(tag), farbe = rot ? _rot : _tinte;
     // Auf dem Handy ist das Blatt so schmal, dass Kleingedrucktes nicht mehr zu lesen wäre: Dann bleibt es weg.
     final winzig = breite < 270, klein = MDruckSchrift.leise.copyWith(fontSize: 4.6 * e, height: 1.15, color: _tinte);
     Widget zeile(String text, TextStyle stil) => FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1, style: stil));
@@ -121,14 +122,20 @@ class Kalenderblatt extends StatelessWidget {
                 Container(height: math.max(1, 0.5 * e), color: _tinte.withValues(alpha: 0.55)),
                 SizedBox(
                   height: (winzig ? 26 : 21) * e,
-                  child: Center(
-                    child: Text(
-                      morgen ? l.kal_morgen : spruch,
-                      textAlign: TextAlign.center,
-                      maxLines: 4,
-                      overflow: TextOverflow.ellipsis,
-                      style: MDruckSchrift.text.copyWith(fontSize: (winzig ? 6.9 : 5.3) * e, height: 1.18, fontStyle: FontStyle.italic, color: _tinte),
-                    ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (spruch.name case final name? when !morgen) zeile(name, MRohSchrift.titel.copyWith(fontSize: (winzig ? 7.4 : 6.2) * e, height: 1.25, letterSpacing: 0.2 * e, color: _rot)),
+                      Flexible(
+                        child: Text(
+                          morgen ? l.kal_morgen : spruch.text,
+                          textAlign: TextAlign.center,
+                          maxLines: 4,
+                          overflow: TextOverflow.ellipsis,
+                          style: MDruckSchrift.text.copyWith(fontSize: (winzig ? 6.9 : 5.3) * e * (spruch.name == null || morgen ? 1 : 0.94), height: 1.18, fontStyle: FontStyle.italic, color: _tinte),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -204,7 +211,7 @@ class Abreisskalender extends StatefulWidget {
   final DateTime tag;
   final bool ab, darf;
   final double breite;
-  final String Function(DateTime) spruch;
+  final Tagesspruch Function(DateTime) spruch;
   final VoidCallback onAb;
 
   /// Hier hing der Kalender beim letzten Besuch: Von da blättert er bis heute.
@@ -312,7 +319,7 @@ class _AbreisskalenderState extends State<Abreisskalender> with TickerProviderSt
     return Semantics(
       container: true,
       button: !widget.ab,
-      label: '${wochentagWort(l, oben)}, ${oben.day}. ${monatWort(l, oben)}. ${widget.ab ? l.kal_morgen : widget.spruch(oben)}',
+      label: '${wochentagWort(l, oben)}, ${oben.day}. ${monatWort(l, oben)}. ${widget.ab ? l.kal_morgen : [?widget.spruch(oben).name, widget.spruch(oben).text].join('. ')}',
       hint: widget.ab ? null : (widget.darf ? l.kal_abreissen : l.kal_noch_nicht),
       onTap: widget.ab ? null : _reisse,
       excludeSemantics: true,
@@ -472,7 +479,7 @@ class Kalenderzettel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), e = hoehe / 50, rot = tag.weekday == DateTime.sunday;
+    final l = L.of(context), e = hoehe / 50, rot = roterTag(tag);
     return Semantics(
       container: true,
       button: true,

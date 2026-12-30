@@ -1,0 +1,35 @@
+# Besondere Tage: Wann | Name deutsch | Name englisch | Spruch deutsch | Spruch englisch
+# Wann: Monat-Tag, `ostern` mit Tagen davor oder danach (ostern-2), `sommerzeit` oder `winterzeit` (letzter Sonntag im März, im Oktober).
+# Fallen zwei auf denselben Tag, gilt der, der hier weiter oben steht.
+ostern-48 | Rosenmontag | Carnival Monday | Sechs Nasen abgegeben, alle rot. Keine passt. | Six noses handed in, all red. None of them fits.
+ostern-2 | Karfreitag | Good Friday | Geschlossen. Klopfen Sie leise, dann bin ich da. | Closed. Knock softly and I’ll be in.
+ostern | Ostersonntag | Easter Sunday | Wer heute etwas versteckt, sagt mir bitte vorher, wo. | If you are hiding anything today, please tell me where first.
+ostern+1 | Ostermontag | Easter Monday | Elf Eier nachgereicht. Das zwölfte suchen wir im August noch. | Eleven eggs handed in late. We’ll still be looking for the twelfth in August.
+ostern+39 | Himmelfahrt | Ascension Day | Ein Ballon ist weg. Ich glaube, ich weiß, wohin. | A balloon is missing. I think I know which way it went.
+ostern+50 | Pfingstmontag | Whit Monday | Alle sind im Grünen. Morgen kommen die Picknickdecken. | Everybody is out on the grass. Tomorrow the picnic blankets come in.
+01-01 | Neujahr | New Year’s Day | Ein neues Jahr. Die alten Schirme gelten weiter. | A new year. The old umbrellas remain valid.
+01-06 | Drei Könige | Three Kings | Drei Herren suchten einen Stern. So etwas führe ich nicht. | Three gentlemen were looking for a star. I don’t stock those.
+02-02 | Murmeltiertag | Groundhog Day | Diesen Tag hatten wir schon. Ich habe in den Büchern nachgesehen. | We have had this day before. I checked the books.
+02-10 | Tag des Regenschirms | Umbrella Day | Im Regal stehen einundvierzig. Heute bekommt jeder einen Namen. | There are forty-one on the shelf. Today each of them gets a name.
+02-14 | Valentinstag | Valentine’s Day | Ein Herz wurde abgegeben. Aus Lebkuchen, einmal angebissen. | A heart was handed in. Gingerbread, one bite missing.
+02-29 | Schalttag | Leap Day | Ein Tag, den niemand vermisst hat. Er lag trotzdem hier. | A day nobody had missed. It was lying here all the same.
+03-20 | Frühlingsanfang | First Day of Spring | Ab heute weniger Handschuhe und mehr Sonnenbrillen. | From today, fewer gloves and more sunglasses.
+sommerzeit | Uhr vorstellen | Clocks Go Forward | Eine Stunde fehlt. Bisher hat sie niemand abgegeben. | An hour is missing. So far nobody has handed it in.
+04-01 | Erster April | April Fools’ Day | Heute nehme ich keine Elefanten an. Auch keine kleinen. | No elephants accepted today. Not even small ones.
+04-23 | Tag des Buches | Book Day | In jedem gefundenen Buch steckt ein Lesezeichen. Einmal war es eine Scheibe Käse. | Every book that turns up has a bookmark in it. Once it was a slice of cheese.
+05-01 | Erster Mai | May Day | Heute ruht die Arbeit. Gestern Abend lag sie noch auf dem Stuhl. | Work is resting today. Last night it was still lying on the chair.
+05-09 | Tag der verlorenen Socke | Lost Sock Day | Mein höchster Feiertag. Bitte erscheinen Sie einzeln. | My most important holiday. Please come singly.
+06-21 | Der längste Tag | The Longest Day | So lange ist es sonst nie hell genug zum Suchen. | It never stays light enough to search for longer than this.
+07-17 | Tag der Hosentasche | Pocket Day | Bitte einmal umstülpen. Was herausfällt, gehört meistens Ihnen. | Please turn them out once. Whatever falls out is usually yours.
+08-08 | Tag der Katze | Cat Day | Abgegeben wurde keine. Vorbeigekommen sind neun. | None were handed in. Nine dropped by.
+08-13 | Tag der Linkshänder | Left-Handers Day | Die Schere von Haken drei darf heute auf die andere Seite. | The scissors from hook three may hang on the other side today.
+09-19 | Tag der Piraten | Pirate Day | Ein Herr mit Augenklappe vermisst eine Insel. Ich habe es notiert. | A gentleman with an eyepatch is missing an island. I’ve made a note.
+09-23 | Herbstanfang | First Day of Autumn | Die Schirme sind wieder da, wo sie hingehören: überall. | The umbrellas are back where they belong: everywhere.
+winterzeit | Uhr zurückstellen | Clocks Go Back | Die Stunde vom März ist aufgetaucht. Abzuholen heute Nacht. | The hour from March has turned up. Collect it tonight.
+10-31 | Halloween | Halloween | Ein Gespenst hat sein Laken vergessen. Es passt auf jedes Bett. | A ghost left its sheet behind. It fits any bed.
+11-11 | Martinstag | St Martin’s Day | Ein halber Mantel ist eingetroffen. Die andere Hälfte trägt jemand. | Half a coat has come in. Somebody is wearing the other half.
+12-06 | Nikolaus | St Nicholas’ Day | Vor der Tür stehen lauter einzelne Stiefel. Alle gefüllt. | There are boots outside the door, all of them single, all of them full.
+12-24 | Heiligabend | Christmas Eve | Heute liegt ein Päckchen im Fach, auf dem mein Name steht. | There is a parcel on the shelf today with my name on it.
+12-25 | Erster Weihnachtstag | Christmas Day | Heute ging nichts verloren. Es waren alle zu Hause. | Nothing got lost today. Everybody was at home.
+12-26 | Zweiter Weihnachtstag | Boxing Day | Die ersten Geschenke werden abgegeben. Aus Versehen, sagen alle. | The first presents are being handed in. By mistake, they all say.
+12-31 | Silvester | New Year’s Eve | Ein ganzes Jahr ist liegen geblieben. Ich hebe es auf. | A whole year has been left behind. I’ll look after it.
