@@ -41,7 +41,11 @@ class Stadtbild extends CustomPainter {
     final wahr = [for (final b in bild) if (!_wasser.contains(b) && !_haeuser.contains(b) && !_gelaende.contains(b)) b];
     final haus = bild.firstWhere(_haeuser.contains, orElse: () => 'dach_kante');
     _reihe(c, t, w, haus, hinten: true);
-    final z = _Bau(c, t, w);
+    final z = _Bau(c, _Tag(t.licht, t.glut, strahler: true), w);
+    if (t.licht < 0.6 && wahr.isNotEmpty) {
+      final schein = Rect.fromCenter(center: const Offset(620, _boden - 70), width: 520, height: 460);
+      c.drawOval(schein, Paint()..shader = ui.Gradient.radial(schein.center, 250, [const Color(0xFFFFC069).withValues(alpha: 0.3 * (1 - t.licht)), const Color(0x00FFC069)]));
+    }
     // Das Wahrzeichen im Goldenen Schnitt, die übrigen links und ganz rechts.
     const plaetze = [(620.0, 1.0), (250.0, 0.7), (865.0, 0.62), (410.0, 0.52)];
     for (final (i, b) in wahr.indexed.toList().reversed) {
@@ -297,12 +301,15 @@ class Stadtbild extends CustomPainter {
 
 /// Wie die Tageszeit alles färbt.
 class _Tag {
-  const _Tag(this.licht, this.glut);
+  const _Tag(this.licht, this.glut, {this.strahler = false});
   final double licht, glut;
+
+  /// Wahrzeichen werden nachts von unten angeleuchtet.
+  final bool strahler;
 
   /// Eine Wandfarbe bei diesem Licht. [tiefe]: wie weit sie im Dunst verschwindet.
   Color wand(Color f, {double tiefe = 0}) {
-    final nacht = Color.lerp(f, const Color(0xFF1A2148), 0.74)!, tag = Color.lerp(f, const Color(0xFFFFA060), glut * 0.28)!;
+    final nacht = strahler ? Color.lerp(Color.lerp(f, const Color(0xFF1A2148), 0.4), const Color(0xFFFFC069), 0.2)! : Color.lerp(f, const Color(0xFF1A2148), 0.74)!, tag = Color.lerp(f, const Color(0xFFFFA060), glut * 0.28)!;
     return Color.lerp(Color.lerp(nacht, tag, licht), Color.lerp(const Color(0xFF2A3262), const Color(0xFFCBD8D2), licht), tiefe)!;
   }
 

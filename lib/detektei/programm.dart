@@ -315,6 +315,22 @@ class Programm {
     );
   }
 
+  /// „Die Elstern“: allein mit dem Nachtzug einer Bande hinterher, auch als Jagd des Tages.
+  Filmtitel _elstern(BuildContext context, L l, MetaStore meta) {
+    final stand = meta.elstern;
+    return Filmtitel(
+      id: 'elstern',
+      titel: l.els_titel,
+      zeile: l.els_zeile,
+      marke: l.els_marke,
+      spielen: () => context.go(Routes.elstern),
+      spielenText: stand.jagd != null ? l.els_hinterher : l.els_antreten,
+      ansehen: (stand.tag(Nachtkalender.schreibe(Nachtkalender.heute)) ?? 0) == 0 ? () => context.go('${Routes.elstern}?tag=heute') : null,
+      ansehenText: l.els_tagesjagd,
+      vermerk: stand.gefasst == 0 ? null : l.els_plakat_stand(stand.gefasst),
+    );
+  }
+
   /// „Die Stammrunde“: das Hinterzimmer, in dem alle Partyspiele zusammenlaufen.
   Filmtitel _stammrunde(BuildContext context, L l, MetaStore meta) {
     final stand = meta.stammrunde, halter = stand.lauf.halter;
@@ -424,6 +440,7 @@ class Programm {
           _stummfilm(context, l, meta),
           _aufSendung(context, l, meta),
           _ohrenzeuge(context, l, meta),
+          _elstern(context, l, meta),
           _passagiere(context, l, meta),
           _puppenhaus(context, l, meta),
           _kabinett(context, l, meta),

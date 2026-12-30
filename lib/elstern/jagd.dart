@@ -218,15 +218,18 @@ enum Notizart { satz, zeichen, richtung, niemand, eben, gleis, abteil }
 
 /// Ein Eintrag im Notizbuch. Die Zahlen verweisen auf den Vorrat, damit die Sprache wechseln darf.
 class Notiz {
-  const Notiz(this.art, this.stadt, {this.wort = '', this.a = 0, this.b = 0, this.c = 0});
+  const Notiz(this.art, this.stadt, {this.wort = '', this.a = 0, this.b = 0, this.c = 0, this.ort = -1});
   final Notizart art;
 
   /// Wo man es erfahren hat, und bei [Notizart.satz] in [wort] die Stadt, von der die Rede ist.
   final String stadt, wort;
   final int a, b, c;
 
-  List<Object> toJson() => [art.name, stadt, wort, a, b, c];
-  static Notiz aus(List<Object?> j) => Notiz(Notizart.values.byName(j[0]! as String), j[1]! as String, wort: j[2]! as String, a: j[3]! as int, b: j[4]! as int, c: j[5]! as int);
+  /// An welchem der drei Orte, oder minus eins: am Bahnhof, unterwegs oder von einem Fundstück.
+  final int ort;
+
+  List<Object> toJson() => [art.name, stadt, wort, a, b, c, ort];
+  static Notiz aus(List<Object?> j) => Notiz(Notizart.values.byName(j[0]! as String), j[1]! as String, wort: j[2]! as String, a: j[3]! as int, b: j[4]! as int, c: j[5]! as int, ort: j[6]! as int);
 }
 
 enum Sache { kanne, pfeife, vierkant, telegramm, heizer, brot, lupe, gueter }
@@ -281,7 +284,19 @@ class Jagd {
   // --- In der Stadt ---
 
   bool besucht(int ort) => getan.contains('$stadt $ort');
-  bool gefragt(int ort, bool wohin) => getan.contains('$stadt $ort ${wohin ? 'wohin' : 'wer'}');
+  bool gefragt(int ort, bool wohin) => _beantwortet('$stadt $ort ${wohin ? 'wohin' : 'wer'}');
+
+  /// Eine Antwort veraltet: War die Elster eben noch da und ist nun weg, oder kommt sie erst nach einem an, darf man
+  /// noch einmal fragen.
+  bool _beantwortet(String was) => getan.contains(was) && !(getan.contains('$was eben') && warDa) && !(getan.contains('$was niemand') && aufDerSpur && zeit >= fall.weg[stelle].an);
+  void _hake(String was, Notiz n) {
+    getan
+      ..add(was)
+      ..remove('$was eben')
+      ..remove('$was niemand');
+    if (n.art == Notizart.eben || n.art == Notizart.gleis) getan.add('$was eben');
+    if (n.art == Notizart.niemand) getan.add('$was niemand');
+  }
   int fragen(int ort) => (gefragt(ort, true) ? 1 : 0) + (gefragt(ort, false) ? 1 : 0);
 
   /// Hineingehen kostet eine Stunde, die erste Frage ist dabei. [kanne]: Eine Tasse Kaffee öffnet auch nach Schluss.
@@ -298,8 +313,8 @@ class Jagd {
   Notiz frage(int ort, {required bool wohin, bool brot = false}) {
     final kosten = brot ? 0 : fragekosten(ort);
     if (brot) sachen.remove(Sache.brot);
-    getan.add('$stadt $ort ${wohin ? 'wohin' : 'wer'}');
     final n = _antwort(ort, wohin);
+    _hake('$stadt $ort ${wohin ? 'wohin' : 'wer'}', n);
     _merke(n);
     vergehe(kosten);
     return n;
@@ -307,13 +322,13 @@ class Jagd {
 
   Notiz _antwort(int ort, bool wohin) {
     final i = stelle, w = fall.zufall('$stadt $ort $wohin', 1 << 20);
-    if (i < 0 || zeit < fall.weg[i].an) return Notiz(Notizart.niemand, stadt, a: w);
+    if (i < 0 || zeit < fall.weg[i].an) return Notiz(Notizart.niemand, stadt, a: w, ort: ort);
     final z = fall.zeugnis(i, ort), letzte = i == fall.weg.length - 1;
     if (wohin) {
-      if (istDa || letzte) return Notiz(Notizart.eben, stadt, a: w);
-      return Notiz(Notizart.satz, stadt, wort: z.gelogen ? fall.falschesZiel(i) : fall.weg[i + 1].stadt, a: z.fakt, b: w);
+      if (istDa || letzte) return Notiz(Notizart.eben, stadt, a: w, ort: ort);
+      return Notiz(Notizart.satz, stadt, wort: z.gelogen ? fall.falschesZiel(i) : fall.weg[i + 1].stadt, a: z.fakt, b: w, ort: ort);
     }
-    return Notiz(Notizart.zeichen, stadt, a: z.zeichen.index, b: z.gelogen ? fall.falschesZeichen(i, z.zeichen) : fall.person[z.zeichen.index], c: w);
+    return Notiz(Notizart.zeichen, stadt, a: z.zeichen.index, b: z.gelogen ? fall.falschesZeichen(i, z.zeichen) : fall.person[z.zeichen.index], c: w, ort: ort);
   }
 
   void _merke(Notiz n) {
@@ -324,13 +339,35 @@ class Jagd {
     }
   }
 
+  /// Von jemandem mit Feder, und man hat es gemerkt.
+  bool gelogen(Notiz n) => n.ort >= 0 && getan.contains('${n.stadt} ${n.ort} ertappt');
+
   /// Widersprechen sich zwei Aussagen über dieses Zeichen?
-  bool strittig(Zeichen z) => {for (final n in notizen) if (n.art == Notizart.zeichen && n.a == z.index) n.b}.length > 1;
+  bool strittig(Zeichen z) => {for (final n in notizen) if (n.art == Notizart.zeichen && n.a == z.index && !gelogen(n)) n.b}.length > 1;
 
   /// Trägt hier jemand eine Elsternfeder?
   bool feder(int ort) => aufDerSpur && fall.helfer[stelle] == ort;
+  bool ertappt(int ort) => getan.contains('$stadt $ort ertappt');
 
-  bool get traegerGefragt => getan.contains('$stadt traeger');
+  /// Man hat die Feder gesehen: Was hier gesagt wurde, zählt nicht mehr. Dafür rutscht eine Wahrheit heraus.
+  Notiz? ertappe(int ort) {
+    if (!getan.add('$stadt $ort ertappt')) return null;
+    for (final n in notizen) {
+      if (n.art == Notizart.zeichen && n.stadt == stadt && n.ort == ort && brief[Zeichen.values[n.a]] == n.b) {
+        final sonst = [for (final x in notizen) if (x.art == Notizart.zeichen && x.a == n.a && !gelogen(x)) x.b];
+        brief = brief.mit(Zeichen.values[n.a], sonst.firstOrNull);
+      }
+    }
+    return _neuesZeichen() ?? _neuerSatz();
+  }
+
+  bool gestrichen(String ziel) => getan.contains('nein $stadt $ziel');
+  void streiche(String ziel) => getan.remove('nein $stadt $ziel') ? null : getan.add('nein $stadt $ziel');
+
+  /// Man weiß, dass sie gerade hier ist: Jemand hat es gesagt.
+  bool get weissDassDa => istDa && notizen.any((n) => n.stadt == stadt && (n.art == Notizart.eben || n.art == Notizart.gleis));
+
+  bool get traegerGefragt => _beantwortet('$stadt traeger');
 
   /// Der Gepäckträger ist immer da: eine halbe Stunde für Richtung und Vorsprung.
   Notiz frageTraeger() {
@@ -346,7 +383,7 @@ class Jagd {
       final nach = fall.weg[i + 1].stadt;
       n = Notiz(Notizart.richtung, stadt, a: netz.richtung(stadt, nach).index, b: netz.uebersWasser(stadt, nach) ? 1 : 0, c: math.max(1, ((zeit - fall.weg[i].ab) / 60).round()));
     }
-    getan.add('$stadt traeger');
+    _hake('$stadt traeger', n);
     _merke(n);
     vergehe(30);
     return n;
@@ -476,10 +513,15 @@ class Jagd {
 
   /// Nach drei Beschwerden fährt der Zug, und die Elster sitzt darin.
   bool get zugWeg => !vorbei && (falsch.length >= 3 || zeit >= abfahrtElster);
+
+
+  /// Der Zug ist weg. Auf dem Schild am letzten Wagen steht, wohin.
   void verpasst() {
+    final nach = stelle + 1 < fall.weg.length ? fall.weg[stelle + 1].stadt : null;
     vergehe(math.max(0, abfahrtElster - zeit));
     geklopft.clear();
     falsch.clear();
+    if (nach != null) _merke(Notiz(Notizart.abteil, stadt, wort: nach));
   }
 
   int get sterne => ausgang == Ausgang.gefasst ? fall.sterneUm(zeit) : 0;

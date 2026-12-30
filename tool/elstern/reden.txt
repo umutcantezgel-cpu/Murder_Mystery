@@ -204,6 +204,12 @@ Ich hätte das nächste Abteil nehmen sollen. Das sagen alle, oder? || I should 
 Hier, vorsichtig bitte, es ist empfindlich. || Here, careful please, it is delicate.
 Dann eben nächste Woche. || Next week, then.
 
+[ertappt]
+Welche Feder? Ach, die Feder. Na schön, vergessen Sie alles, was ich gesagt habe. || What feather? Oh, that feather. Very well, forget everything I said.
+Die ist mir zugeflogen. Und ja, ich habe geschwindelt, aber sehr freundlich. || It just flew to me. And yes, I fibbed, but in a very friendly way.
+Sie haben gute Augen. Ich nehme alles zurück und verrate Ihnen dafür etwas Wahres. || You have good eyes. I take it all back, and here is something true instead.
+Die trage ich nur sonntags. Heute ist kein Sonntag? Dann ertappt. || I only wear it on Sundays. It is not Sunday? Then you have caught me.
+
 [zentrale start]
 Diesmal fehlt: {beute}. Tatort {stadt}. Am Tatort lag eine Feder. Viel Glück, und ziehen Sie sich warm an. || Missing this time: {beute}. Scene of the crime {stadt}. A feather was found. Good luck, and wrap up warm.
 In {stadt} ist etwas weg, nämlich {beute}. Bitte zurückbringen, bitte unbeschädigt, bitte bald. || Something is gone in {stadt}, namely {beute}. Please bring it back, please undamaged, please soon.

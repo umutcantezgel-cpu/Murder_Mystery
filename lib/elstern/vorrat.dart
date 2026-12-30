@@ -26,12 +26,18 @@ typedef Begegnung = ({String wo, String titel, String text, List<({String name, 
 
 /// Alle Texte der Elstern in einer Sprache, aus `content/elstern/vorrat.json` (geschrieben in `tool/elstern/`).
 class Elsternvorrat {
-  Elsternvorrat(this._j, this.sprache);
+  Elsternvorrat(this._j, this.sprache, [this._karte = const {'land': <Object?>[]}]);
 
-  static Future<Elsternvorrat> laden(String sprache, [AssetBundle? bundle]) async =>
-      Elsternvorrat(jsonDecode(await (bundle ?? rootBundle).loadString('content/elstern/vorrat.json')) as _J, sprache);
+  static Future<Elsternvorrat> laden(String sprache, [AssetBundle? bundle]) async {
+    final b = bundle ?? rootBundle;
+    final (texte, karte) = await (b.loadString('content/elstern/vorrat.json'), b.loadString('content/elstern/karte.json')).wait;
+    return Elsternvorrat(jsonDecode(texte) as _J, sprache, jsonDecode(karte) as _J);
+  }
 
-  final _J _j;
+  final _J _j, _karte;
+
+  /// Die Küsten Europas, je Land oder Insel eine Reihe x, y, x, y.
+  late final List<List<double>> land = [for (final l in _karte['land']! as List) [for (final z in l as List) (z as num).toDouble()]];
   final String sprache;
 
   String _t(Object? paar) => (paar! as List)[sprache == 'de' ? 0 : 1] as String;

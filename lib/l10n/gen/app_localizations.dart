@@ -34676,6 +34676,1349 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?'**
   String get kino_wer_text;
+
+  /// No description provided for @els_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Elstern'**
+  String get els_titel;
+
+  /// No description provided for @els_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Nachtzug und Kursbuch quer durch Europa, einer sehr höflichen Bande hinterher.'**
+  String get els_unter;
+
+  /// No description provided for @els_so.
+  ///
+  /// In de, this message translates to:
+  /// **'So.'**
+  String get els_so;
+
+  /// No description provided for @els_mo.
+  ///
+  /// In de, this message translates to:
+  /// **'Mo.'**
+  String get els_mo;
+
+  /// No description provided for @els_di.
+  ///
+  /// In de, this message translates to:
+  /// **'Di.'**
+  String get els_di;
+
+  /// No description provided for @els_mi.
+  ///
+  /// In de, this message translates to:
+  /// **'Mi.'**
+  String get els_mi;
+
+  /// No description provided for @els_do.
+  ///
+  /// In de, this message translates to:
+  /// **'Do.'**
+  String get els_do;
+
+  /// No description provided for @els_fr.
+  ///
+  /// In de, this message translates to:
+  /// **'Fr.'**
+  String get els_fr;
+
+  /// No description provided for @els_sa.
+  ///
+  /// In de, this message translates to:
+  /// **'Sa.'**
+  String get els_sa;
+
+  /// No description provided for @els_bummelzug.
+  ///
+  /// In de, this message translates to:
+  /// **'Bummelzug'**
+  String get els_bummelzug;
+
+  /// No description provided for @els_eilzug.
+  ///
+  /// In de, this message translates to:
+  /// **'Eilzug'**
+  String get els_eilzug;
+
+  /// No description provided for @els_nachtzug.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachtzug'**
+  String get els_nachtzug;
+
+  /// No description provided for @els_schiff.
+  ///
+  /// In de, this message translates to:
+  /// **'Schiff'**
+  String get els_schiff;
+
+  /// No description provided for @els_stunden.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Std.'**
+  String els_stunden(int n);
+
+  /// No description provided for @els_minuten.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Min.'**
+  String els_minuten(int n);
+
+  /// No description provided for @els_stunden_minuten.
+  ///
+  /// In de, this message translates to:
+  /// **'{h} Std. {m} Min.'**
+  String els_stunden_minuten(int h, int m);
+
+  /// No description provided for @els_haar.
+  ///
+  /// In de, this message translates to:
+  /// **'Haar'**
+  String get els_haar;
+
+  /// No description provided for @els_haar_0.
+  ///
+  /// In de, this message translates to:
+  /// **'schwarzes Haar'**
+  String get els_haar_0;
+
+  /// No description provided for @els_haar_1.
+  ///
+  /// In de, this message translates to:
+  /// **'rotes Haar'**
+  String get els_haar_1;
+
+  /// No description provided for @els_haar_2.
+  ///
+  /// In de, this message translates to:
+  /// **'blondes Haar'**
+  String get els_haar_2;
+
+  /// No description provided for @els_haar_3.
+  ///
+  /// In de, this message translates to:
+  /// **'graues Haar'**
+  String get els_haar_3;
+
+  /// No description provided for @els_kopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Kopf'**
+  String get els_kopf;
+
+  /// No description provided for @els_kopf_0.
+  ///
+  /// In de, this message translates to:
+  /// **'ohne Hut'**
+  String get els_kopf_0;
+
+  /// No description provided for @els_kopf_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Melone'**
+  String get els_kopf_1;
+
+  /// No description provided for @els_kopf_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Baskenmütze'**
+  String get els_kopf_2;
+
+  /// No description provided for @els_kopf_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Schiebermütze'**
+  String get els_kopf_3;
+
+  /// No description provided for @els_merkmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Auffällig'**
+  String get els_merkmal;
+
+  /// No description provided for @els_merkmal_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Brille'**
+  String get els_merkmal_0;
+
+  /// No description provided for @els_merkmal_1.
+  ///
+  /// In de, this message translates to:
+  /// **'roter Schal'**
+  String get els_merkmal_1;
+
+  /// No description provided for @els_merkmal_2.
+  ///
+  /// In de, this message translates to:
+  /// **'gelber Schal'**
+  String get els_merkmal_2;
+
+  /// No description provided for @els_merkmal_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Pflaster auf der Wange'**
+  String get els_merkmal_3;
+
+  /// No description provided for @els_gepaeck.
+  ///
+  /// In de, this message translates to:
+  /// **'Gepäck'**
+  String get els_gepaeck;
+
+  /// No description provided for @els_gepaeck_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Vogelkäfig'**
+  String get els_gepaeck_0;
+
+  /// No description provided for @els_gepaeck_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Geigenkasten'**
+  String get els_gepaeck_1;
+
+  /// No description provided for @els_gepaeck_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Hutschachtel'**
+  String get els_gepaeck_2;
+
+  /// No description provided for @els_gepaeck_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Regenschirm'**
+  String get els_gepaeck_3;
+
+  /// No description provided for @els_marotte.
+  ///
+  /// In de, this message translates to:
+  /// **'Marotte'**
+  String get els_marotte;
+
+  /// No description provided for @els_marotte_0.
+  ///
+  /// In de, this message translates to:
+  /// **'pfeift vor sich hin'**
+  String get els_marotte_0;
+
+  /// No description provided for @els_marotte_1.
+  ///
+  /// In de, this message translates to:
+  /// **'zählt Treppenstufen'**
+  String get els_marotte_1;
+
+  /// No description provided for @els_marotte_2.
+  ///
+  /// In de, this message translates to:
+  /// **'strickt'**
+  String get els_marotte_2;
+
+  /// No description provided for @els_marotte_3.
+  ///
+  /// In de, this message translates to:
+  /// **'redet mit Tauben'**
+  String get els_marotte_3;
+
+  /// No description provided for @els_proviant.
+  ///
+  /// In de, this message translates to:
+  /// **'Proviant'**
+  String get els_proviant;
+
+  /// No description provided for @els_proviant_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Lakritz'**
+  String get els_proviant_0;
+
+  /// No description provided for @els_proviant_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewürzgurken'**
+  String get els_proviant_1;
+
+  /// No description provided for @els_proviant_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Pfefferminz'**
+  String get els_proviant_2;
+
+  /// No description provided for @els_proviant_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Käse'**
+  String get els_proviant_3;
+
+  /// No description provided for @els_nord.
+  ///
+  /// In de, this message translates to:
+  /// **'Norden'**
+  String get els_nord;
+
+  /// No description provided for @els_nordost.
+  ///
+  /// In de, this message translates to:
+  /// **'Nordosten'**
+  String get els_nordost;
+
+  /// No description provided for @els_ost.
+  ///
+  /// In de, this message translates to:
+  /// **'Osten'**
+  String get els_ost;
+
+  /// No description provided for @els_suedost.
+  ///
+  /// In de, this message translates to:
+  /// **'Südosten'**
+  String get els_suedost;
+
+  /// No description provided for @els_sued.
+  ///
+  /// In de, this message translates to:
+  /// **'Süden'**
+  String get els_sued;
+
+  /// No description provided for @els_suedwest.
+  ///
+  /// In de, this message translates to:
+  /// **'Südwesten'**
+  String get els_suedwest;
+
+  /// No description provided for @els_west.
+  ///
+  /// In de, this message translates to:
+  /// **'Westen'**
+  String get els_west;
+
+  /// No description provided for @els_nordwest.
+  ///
+  /// In de, this message translates to:
+  /// **'Nordwesten'**
+  String get els_nordwest;
+
+  /// No description provided for @els_gelogen.
+  ///
+  /// In de, this message translates to:
+  /// **'Das war geschwindelt.'**
+  String get els_gelogen;
+
+  /// No description provided for @els_taschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Manteltaschen'**
+  String get els_taschen;
+
+  /// No description provided for @els_taschen_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Manteltaschen sind leer.'**
+  String get els_taschen_leer;
+
+  /// No description provided for @els_schild.
+  ///
+  /// In de, this message translates to:
+  /// **'Am letzten Wagen hing ein Schild: {stadt}.'**
+  String els_schild(String stadt);
+
+  /// No description provided for @els_frist.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeit bis {tag} {zeit} Uhr'**
+  String els_frist(String tag, String zeit);
+
+  /// No description provided for @els_zum_gleis.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Zug'**
+  String get els_zum_gleis;
+
+  /// No description provided for @els_tafel.
+  ///
+  /// In de, this message translates to:
+  /// **'Abfahrten'**
+  String get els_tafel;
+
+  /// No description provided for @els_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte von Europa'**
+  String get els_karte;
+
+  /// No description provided for @els_fuehrer.
+  ///
+  /// In de, this message translates to:
+  /// **'Reiseführer'**
+  String get els_fuehrer;
+
+  /// No description provided for @els_steckbrief.
+  ///
+  /// In de, this message translates to:
+  /// **'Steckbrief'**
+  String get els_steckbrief;
+
+  /// No description provided for @els_traeger.
+  ///
+  /// In de, this message translates to:
+  /// **'Gepäckträger'**
+  String get els_traeger;
+
+  /// No description provided for @els_traeger_war.
+  ///
+  /// In de, this message translates to:
+  /// **'Hat dir alles gesagt, was er weiß.'**
+  String get els_traeger_war;
+
+  /// No description provided for @els_traeger_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Sieht jeden Zug und jede Richtung.'**
+  String get els_traeger_text;
+
+  /// No description provided for @els_schlafen.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Wartesaal schlafen'**
+  String get els_schlafen;
+
+  /// No description provided for @els_schlafen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis {zeit} Uhr, dann öffnet die Stadt.'**
+  String els_schlafen_text(String zeit);
+
+  /// No description provided for @els_telegramm.
+  ///
+  /// In de, this message translates to:
+  /// **'Telegramm an die Zentrale'**
+  String get els_telegramm;
+
+  /// No description provided for @els_sterne_bis.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Sterne gibt es bis {tag} {zeit} Uhr.'**
+  String els_sterne_bis(String tag, String zeit);
+
+  /// No description provided for @els_ort_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist alles gesagt.'**
+  String get els_ort_fertig;
+
+  /// No description provided for @els_ort_wieder.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier kannst du noch etwas fragen.'**
+  String get els_ort_wieder;
+
+  /// No description provided for @els_offen.
+  ///
+  /// In de, this message translates to:
+  /// **'Offen bis {bis} Uhr'**
+  String els_offen(int bis);
+
+  /// No description provided for @els_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu, offen von {von} bis {bis} Uhr'**
+  String els_zu(int von, int bis);
+
+  /// No description provided for @els_warten.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis {zeit} Uhr warten ({dauer})'**
+  String els_warten(String zeit, String dauer);
+
+  /// No description provided for @els_kaffee.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit einer Kanne Kaffee klopfen'**
+  String get els_kaffee;
+
+  /// No description provided for @els_frage_wohin.
+  ///
+  /// In de, this message translates to:
+  /// **'Wohin ging die Reise?'**
+  String get els_frage_wohin;
+
+  /// No description provided for @els_frage_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie sah sie aus?'**
+  String get els_frage_wer;
+
+  /// No description provided for @els_brot.
+  ///
+  /// In de, this message translates to:
+  /// **'Käsebrot anbieten, das spart Zeit'**
+  String get els_brot;
+
+  /// No description provided for @els_in_die_stadt.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück in die Stadt'**
+  String get els_in_die_stadt;
+
+  /// No description provided for @els_feder.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Feder am Kragen'**
+  String get els_feder;
+
+  /// No description provided for @els_fund.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier liegt etwas'**
+  String get els_fund;
+
+  /// No description provided for @els_fund_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Fundstück ist geklärt.'**
+  String get els_fund_fertig;
+
+  /// No description provided for @els_lupe.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit der guten Lupe nachsehen'**
+  String get els_lupe;
+
+  /// No description provided for @els_danke.
+  ///
+  /// In de, this message translates to:
+  /// **'Danke heißt hier „{wort}“.'**
+  String els_danke(String wort);
+
+  /// No description provided for @els_fuehrer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Nachbarstadt passt zu dem, was du gehört hast?'**
+  String get els_fuehrer_text;
+
+  /// No description provided for @els_doch.
+  ///
+  /// In de, this message translates to:
+  /// **'Doch möglich'**
+  String get els_doch;
+
+  /// No description provided for @els_streichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausschließen'**
+  String get els_streichen;
+
+  /// No description provided for @els_nichts_gehoert.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch hat dir niemand etwas über das Ziel erzählt.'**
+  String get els_nichts_gehoert;
+
+  /// No description provided for @els_richtung.
+  ///
+  /// In de, this message translates to:
+  /// **'Liegt im {richtung}'**
+  String els_richtung(String richtung);
+
+  /// No description provided for @els_mit_schiff.
+  ///
+  /// In de, this message translates to:
+  /// **'mit dem Schiff etwa {dauer}'**
+  String els_mit_schiff(String dauer);
+
+  /// No description provided for @els_mit_zug.
+  ///
+  /// In de, this message translates to:
+  /// **'mit dem Zug etwa {dauer}'**
+  String els_mit_zug(String dauer);
+
+  /// No description provided for @els_karte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp eine Stadt an. Dunkle Linien sind Strecken, hell gestrichelt fährt das Schiff.'**
+  String get els_karte_text;
+
+  /// No description provided for @els_von_hier.
+  ///
+  /// In de, this message translates to:
+  /// **'Von hier fahren Züge nach'**
+  String get els_von_hier;
+
+  /// No description provided for @els_tafel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp einen Zug an, dann siehst du die Fahrkarte.'**
+  String get els_tafel_text;
+
+  /// No description provided for @els_an_bord.
+  ///
+  /// In de, this message translates to:
+  /// **'An Bord nach {stadt}'**
+  String els_an_bord(String stadt);
+
+  /// No description provided for @els_einsteigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einsteigen nach {stadt}'**
+  String els_einsteigen(String stadt);
+
+  /// No description provided for @els_spalte_ab.
+  ///
+  /// In de, this message translates to:
+  /// **'AB'**
+  String get els_spalte_ab;
+
+  /// No description provided for @els_spalte_ziel.
+  ///
+  /// In de, this message translates to:
+  /// **'NACH'**
+  String get els_spalte_ziel;
+
+  /// No description provided for @els_spalte_gleis.
+  ///
+  /// In de, this message translates to:
+  /// **'GL.'**
+  String get els_spalte_gleis;
+
+  /// No description provided for @els_nur_offene.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur die möglichen Ziele zeigen'**
+  String get els_nur_offene;
+
+  /// No description provided for @els_auch_gestrichene.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausgeschlossene Ziele zeigen ({n})'**
+  String els_auch_gestrichene(int n);
+
+  /// No description provided for @els_ankunft.
+  ///
+  /// In de, this message translates to:
+  /// **'an {tag} {zeit}'**
+  String els_ankunft(String tag, String zeit);
+
+  /// No description provided for @els_gleis.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleis {n}'**
+  String els_gleis(int n);
+
+  /// No description provided for @els_morgen.
+  ///
+  /// In de, this message translates to:
+  /// **'morgen'**
+  String get els_morgen;
+
+  /// No description provided for @els_wartezeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Du wartest noch {dauer} auf dem Bahnsteig.'**
+  String els_wartezeit(String dauer);
+
+  /// No description provided for @els_zu_spaet.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Zug kommt erst nach deiner Frist an.'**
+  String get els_zu_spaet;
+
+  /// No description provided for @els_gueter.
+  ///
+  /// In de, this message translates to:
+  /// **'Sofort mit dem Güterzug'**
+  String get els_gueter;
+
+  /// No description provided for @els_heizer.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit dem Heizer reden, halbe Fahrzeit'**
+  String get els_heizer;
+
+  /// No description provided for @els_unterwegs.
+  ///
+  /// In de, this message translates to:
+  /// **'{von} nach {nach}'**
+  String els_unterwegs(String von, String nach);
+
+  /// No description provided for @els_aussteigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aussteigen in {stadt}'**
+  String els_aussteigen(String stadt);
+
+  /// No description provided for @els_spaeter.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zug kommt später an.'**
+  String get els_spaeter;
+
+  /// No description provided for @els_frueher.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zug kommt früher an.'**
+  String get els_frueher;
+
+  /// No description provided for @els_brief_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder Hinweis schließt jemanden aus.'**
+  String get els_brief_text;
+
+  /// No description provided for @els_brief_verkleidet.
+  ///
+  /// In de, this message translates to:
+  /// **'Eins stimmt im Zug nicht mehr: Hut, Schal oder Koffer kann man tauschen. Angewohnheiten nicht.'**
+  String get els_brief_verkleidet;
+
+  /// No description provided for @els_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get els_zurueck;
+
+  /// No description provided for @els_strittig.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zeugen sind sich nicht einig.'**
+  String get els_strittig;
+
+  /// No description provided for @els_passt.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Das passt auf niemanden} one{Das passt nur auf eine Person} other{Das passt auf {n} Personen}}'**
+  String els_passt(int n);
+
+  /// No description provided for @els_passt_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Angabe muss falsch sein. Sieh dir die Zeugen noch einmal genau an.'**
+  String get els_passt_niemand;
+
+  /// No description provided for @els_gesagt.
+  ///
+  /// In de, this message translates to:
+  /// **'Was du gehört hast'**
+  String get els_gesagt;
+
+  /// No description provided for @els_aus.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus {stadt}'**
+  String els_aus(String stadt);
+
+  /// No description provided for @els_abfahrt_um.
+  ///
+  /// In de, this message translates to:
+  /// **'Abfahrt {zeit} Uhr'**
+  String els_abfahrt_um(String zeit);
+
+  /// No description provided for @els_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'noch {dauer}'**
+  String els_noch(String dauer);
+
+  /// No description provided for @els_beschwerden.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 3 Beschwerden'**
+  String els_beschwerden(int n);
+
+  /// No description provided for @els_im_zug.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer ist es?'**
+  String get els_im_zug;
+
+  /// No description provided for @els_im_zug_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zug steht bereit. Such das Abteil, in dem die Elster sitzt.'**
+  String get els_im_zug_text;
+
+  /// No description provided for @els_im_zug_verkleidet.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Der Zug steht bereit. Eine Sache am Aussehen ist verkleidet.} other{Der Zug steht bereit. {n} Dinge am Aussehen sind verkleidet.}}'**
+  String els_im_zug_verkleidet(int n);
+
+  /// No description provided for @els_pfeife.
+  ///
+  /// In de, this message translates to:
+  /// **'Trillerpfeife: Zug aufhalten'**
+  String get els_pfeife;
+
+  /// No description provided for @els_ohne_brief.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast noch gar keinen Hinweis, wie die Person aussieht.'**
+  String get els_ohne_brief;
+
+  /// No description provided for @els_abteil.
+  ///
+  /// In de, this message translates to:
+  /// **'Abteil {n}'**
+  String els_abteil(int n);
+
+  /// No description provided for @els_greif_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist die Elster'**
+  String get els_greif_zu;
+
+  /// No description provided for @els_klopfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anklopfen'**
+  String get els_klopfen;
+
+  /// No description provided for @els_vierkant.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit dem Vierkant hinein'**
+  String get els_vierkant;
+
+  /// No description provided for @els_naechstes.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Abteil'**
+  String get els_naechstes;
+
+  /// No description provided for @els_bahnsteig.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück auf den Bahnsteig'**
+  String get els_bahnsteig;
+
+  /// No description provided for @els_vergleich.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Steckbrief'**
+  String get els_vergleich;
+
+  /// No description provided for @els_stimmt.
+  ///
+  /// In de, this message translates to:
+  /// **'stimmt'**
+  String get els_stimmt;
+
+  /// No description provided for @els_stimmt_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'stimmt nicht'**
+  String get els_stimmt_nicht;
+
+  /// No description provided for @els_halt.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zug um 12:02 Uhr'**
+  String get els_halt;
+
+  /// No description provided for @els_halt_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Bahnhof ist fertig. Auf dem Bahnsteig stehen dreiundzwanzig Leute und halten die Luft an. Nur das Signal steht noch auf Fahrt, wie jeden Tag. Den Hebel musst du ziehen.'**
+  String get els_halt_wartet;
+
+  /// No description provided for @els_halt_kommt.
+  ///
+  /// In de, this message translates to:
+  /// **'Da kommt er. Zieh den Hebel nach unten!'**
+  String get els_halt_kommt;
+
+  /// No description provided for @els_halt_vorbei.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorbeigefahren, wie immer. „Morgen kommt er wieder“, sagt Henriette Elster. „Darauf ist Verlass.“'**
+  String get els_halt_vorbei;
+
+  /// No description provided for @els_halt_bremst.
+  ///
+  /// In de, this message translates to:
+  /// **'Er bremst.'**
+  String get els_halt_bremst;
+
+  /// No description provided for @els_halt_steht.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Uhr zwei. Der Zug hält. Niemand sagt etwas, nur die Dampfwolke zischt. Dann geht eine Tür auf.'**
+  String get els_halt_steht;
+
+  /// No description provided for @els_halt_bereit.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich bin bereit'**
+  String get els_halt_bereit;
+
+  /// No description provided for @els_halt_morgen.
+  ///
+  /// In de, this message translates to:
+  /// **'Am nächsten Tag um 12:02'**
+  String get els_halt_morgen;
+
+  /// No description provided for @els_halt_hebel.
+  ///
+  /// In de, this message translates to:
+  /// **'Hebel ziehen'**
+  String get els_halt_hebel;
+
+  /// No description provided for @els_halt_tuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Tür gehen'**
+  String get els_halt_tuer;
+
+  /// No description provided for @els_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter in {stadt}'**
+  String els_weiter(String stadt);
+
+  /// No description provided for @els_erster.
+  ///
+  /// In de, this message translates to:
+  /// **'Dienst antreten'**
+  String get els_erster;
+
+  /// No description provided for @els_naechster.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Fall, Kapitel {k}'**
+  String els_naechster(int k);
+
+  /// No description provided for @els_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Freie Jagd'**
+  String get els_frei;
+
+  /// No description provided for @els_brett_gefasst.
+  ///
+  /// In de, this message translates to:
+  /// **'GEFASST'**
+  String get els_brett_gefasst;
+
+  /// No description provided for @els_brett_km.
+  ///
+  /// In de, this message translates to:
+  /// **'KILOMETER'**
+  String get els_brett_km;
+
+  /// No description provided for @els_gruss_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'„Sie sind die neue Kraft? Mantel an lassen. Der Zug wartet auch auf niemanden.“'**
+  String get els_gruss_neu;
+
+  /// No description provided for @els_gruss_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'„Es ist ruhig geworden. Ein wenig zu ruhig. Aber irgendwo liegt immer noch eine Feder.“'**
+  String get els_gruss_ende;
+
+  /// No description provided for @els_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'„{satz}“'**
+  String els_gruss(String satz);
+
+  /// No description provided for @els_gruss_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute Nacht sind elf Telegramme gekommen. Zwei davon ergeben Sinn.'**
+  String get els_gruss_0;
+
+  /// No description provided for @els_gruss_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Nehmen Sie ein Brot mit. Im Speisewagen gibt es nur noch Meinungen.'**
+  String get els_gruss_1;
+
+  /// No description provided for @els_gruss_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Zug wartet nicht. Eine Elster auch nicht. Ich übrigens auch ungern.'**
+  String get els_gruss_2;
+
+  /// No description provided for @els_gruss_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Falls jemand nett zu Ihnen ist, sehen Sie sich den Kragen an.'**
+  String get els_gruss_3;
+
+  /// No description provided for @els_tagesjagd.
+  ///
+  /// In de, this message translates to:
+  /// **'Jagd des Tages'**
+  String get els_tagesjagd;
+
+  /// No description provided for @els_tagesjagd_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Für alle dieselbe Elster, bis Mitternacht.'**
+  String get els_tagesjagd_text;
+
+  /// No description provided for @els_tagesjagd_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft. Morgen gibt es eine neue.'**
+  String get els_tagesjagd_fertig;
+
+  /// No description provided for @els_akten.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Fälle'**
+  String get els_akten;
+
+  /// No description provided for @els_akten_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Kapiteln gelöst'**
+  String els_akten_stand(int n, int von);
+
+  /// No description provided for @els_akten_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zehn Kapitel zu je drei Jagden. Zwei gefasste Elstern öffnen das nächste.'**
+  String get els_akten_text;
+
+  /// No description provided for @els_kapitel_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel {k}, noch verschlossen'**
+  String els_kapitel_zu(int k);
+
+  /// No description provided for @els_kapitel_fall.
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel {k}, Fall {n}'**
+  String els_kapitel_fall(int k, int n);
+
+  /// No description provided for @els_tatort.
+  ///
+  /// In de, this message translates to:
+  /// **'Tatort {stadt}'**
+  String els_tatort(String stadt);
+
+  /// No description provided for @els_offen_fall.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier fehlt etwas.'**
+  String get els_offen_fall;
+
+  /// No description provided for @els_frei_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Eine Stufe offen, jedes Mal eine andere Strecke} other{{n} Stufen offen, jedes Mal eine andere Strecke}}'**
+  String els_frei_text(int n);
+
+  /// No description provided for @els_frei_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer wohin flieht, wird jedes Mal neu ausgelost.'**
+  String get els_frei_unter;
+
+  /// No description provided for @els_auslosen.
+  ///
+  /// In de, this message translates to:
+  /// **'Jagd auslosen'**
+  String get els_auslosen;
+
+  /// No description provided for @els_stufe.
+  ///
+  /// In de, this message translates to:
+  /// **'Stufe {n}'**
+  String els_stufe(int n);
+
+  /// No description provided for @els_stufe_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Über {n} Städte, {leute} Leute im Zug.'**
+  String els_stufe_weg(int n, int leute);
+
+  /// No description provided for @els_stufe_verkleidet.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Die Elster verkleidet sich, eine Sache stimmt nicht mehr.} other{Die Elster verkleidet sich, {n} Dinge stimmen nicht mehr.}}'**
+  String els_stufe_verkleidet(int n);
+
+  /// No description provided for @els_stufe_helfer.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Unterwegs schwindelt jemand. Achte auf Federn.} other{Unterwegs schwindeln {n} Leute. Achte auf Federn.}}'**
+  String els_stufe_helfer(int n);
+
+  /// No description provided for @els_stufe_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Fang erst zwei Elstern in Kapitel {k}.'**
+  String els_stufe_zu(int k);
+
+  /// No description provided for @els_regal.
+  ///
+  /// In de, this message translates to:
+  /// **'Fundbüro'**
+  String get els_regal;
+
+  /// No description provided for @els_regal_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Stücken zurückgeholt'**
+  String els_regal_stand(int n, int von);
+
+  /// No description provided for @els_regal_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Was du zurückgeholt hast. Tipp ein Stück an.'**
+  String get els_regal_text;
+
+  /// No description provided for @els_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'{stadt}: noch nichts gefunden'**
+  String els_fehlt(String stadt);
+
+  /// No description provided for @els_kartei.
+  ///
+  /// In de, this message translates to:
+  /// **'Kartei'**
+  String get els_kartei;
+
+  /// No description provided for @els_kartei_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Elstern gefasst'**
+  String els_kartei_stand(int n, int von);
+
+  /// No description provided for @els_kartei_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle, die zur Bande gehören. Gefasste erzählen dir, warum.'**
+  String get els_kartei_text;
+
+  /// No description provided for @els_gefasst_name.
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, gefasst'**
+  String els_gefasst_name(String name);
+
+  /// No description provided for @els_gefasst_stempel.
+  ///
+  /// In de, this message translates to:
+  /// **'GEFASST'**
+  String get els_gefasst_stempel;
+
+  /// No description provided for @els_staedte_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Städten besucht'**
+  String els_staedte_stand(int n, int von);
+
+  /// No description provided for @els_buch.
+  ///
+  /// In de, this message translates to:
+  /// **'Kursbuch'**
+  String get els_buch;
+
+  /// No description provided for @els_buch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Was zwischen den Fahrten geschah.'**
+  String get els_buch_text;
+
+  /// No description provided for @els_blatt.
+  ///
+  /// In de, this message translates to:
+  /// **'Seite {n} von {von}'**
+  String els_blatt(int n, int von);
+
+  /// No description provided for @els_blatt_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Seite {n}'**
+  String els_blatt_zu(int n);
+
+  /// No description provided for @els_blatt_zu_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Kommt mit dem nächsten Kapitel.'**
+  String get els_blatt_zu_text;
+
+  /// No description provided for @els_zum_auftrag.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Auftrag'**
+  String get els_zum_auftrag;
+
+  /// No description provided for @els_ins_dienstzimmer.
+  ///
+  /// In de, this message translates to:
+  /// **'Ins Dienstzimmer'**
+  String get els_ins_dienstzimmer;
+
+  /// No description provided for @els_regel_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Frag in der Stadt nach dem Ziel und nach dem Aussehen. Jede Frage kostet Zeit.'**
+  String get els_regel_1;
+
+  /// No description provided for @els_regel_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Such im Reiseführer die passende Stadt und fahr mit dem Zug hinterher.'**
+  String get els_regel_2;
+
+  /// No description provided for @els_regel_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Hast du die Elster eingeholt, erkenne sie in ihrem Abteil.'**
+  String get els_regel_3;
+
+  /// No description provided for @els_alte_endet.
+  ///
+  /// In de, this message translates to:
+  /// **'Damit endet die Jagd, die noch läuft.'**
+  String get els_alte_endet;
+
+  /// No description provided for @els_hinfahren.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinfahren'**
+  String get els_hinfahren;
+
+  /// No description provided for @els_verpasst.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgefahren'**
+  String get els_verpasst;
+
+  /// No description provided for @els_verpasst_text.
+  ///
+  /// In de, this message translates to:
+  /// **'„Der Zug ist weg. Aber am letzten Wagen hängt immer ein Schild. Hinterher!“'**
+  String get els_verpasst_text;
+
+  /// No description provided for @els_gefasst.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefasst!'**
+  String get els_gefasst;
+
+  /// No description provided for @els_gefasst_in.
+  ///
+  /// In de, this message translates to:
+  /// **'In {stadt}, nach {dauer} und {km} Kilometern.'**
+  String els_gefasst_in(String stadt, String dauer, int km);
+
+  /// No description provided for @els_tage_stunden.
+  ///
+  /// In de, this message translates to:
+  /// **'{t, plural, =0{{h, plural, one{einer Stunde} other{{h} Stunden}}} one{einem Tag und {h, plural, one{einer Stunde} other{{h} Stunden}}} other{{t} Tagen und {h, plural, one{einer Stunde} other{{h} Stunden}}}}'**
+  String els_tage_stunden(int t, int h);
+
+  /// No description provided for @els_beute_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu im Fundbüro'**
+  String get els_beute_neu;
+
+  /// No description provided for @els_beute_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Wieder da'**
+  String get els_beute_zurueck;
+
+  /// No description provided for @els_neues_kapitel.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter mit Kapitel {k}'**
+  String els_neues_kapitel(int k);
+
+  /// No description provided for @els_noch_eine.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Jagd'**
+  String get els_noch_eine;
+
+  /// No description provided for @els_verschicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitergeben'**
+  String get els_verschicken;
+
+  /// No description provided for @els_verschicken_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Elstern: Von {von} bis {nach} verfolgt, gefasst nach {dauer}. {sterne} Schaffst du das schneller?'**
+  String els_verschicken_text(
+    String von,
+    String nach,
+    String dauer,
+    String sterne,
+  );
+
+  /// No description provided for @els_entwischt.
+  ///
+  /// In de, this message translates to:
+  /// **'Entwischt'**
+  String get els_entwischt;
+
+  /// No description provided for @els_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal von vorn'**
+  String get els_nochmal;
+
+  /// No description provided for @els_so_war_es.
+  ///
+  /// In de, this message translates to:
+  /// **'So ist sie gefahren'**
+  String get els_so_war_es;
+
+  /// No description provided for @els_es_war.
+  ///
+  /// In de, this message translates to:
+  /// **'Es war {name}.'**
+  String els_es_war(String name);
+
+  /// No description provided for @els_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit dem Nachtzug quer durch Europa, einer höflichen Diebesbande hinterher.'**
+  String get els_zeile;
+
+  /// No description provided for @els_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein quer durch Europa'**
+  String get els_marke;
+
+  /// No description provided for @els_hinterher.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter verfolgen'**
+  String get els_hinterher;
+
+  /// No description provided for @els_antreten.
+  ///
+  /// In de, this message translates to:
+  /// **'Dienst antreten'**
+  String get els_antreten;
+
+  /// No description provided for @els_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Eine Elster gefasst} other{{n} Elstern gefasst}}'**
+  String els_plakat_stand(int n);
+
+  /// No description provided for @els_klopf_an.
+  ///
+  /// In de, this message translates to:
+  /// **'Was du weißt, sieht man nicht. Klopf an und hör genau hin.'**
+  String get els_klopf_an;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
