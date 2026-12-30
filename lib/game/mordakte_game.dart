@@ -4472,7 +4472,7 @@ class MordakteGame extends Game with KeyboardEvents {
         continue;
       }
       var targetAlpha = 1.0;
-      if (d.tall && d.cut < 0.5 && meRect != null && d.depth > meDepth + 0.05 && d.occludes(meRect)) targetAlpha = _verblasst;
+      if (d.tall && d.cut < 0.5 && meRect != null && d.depth > meDepth + 0.05 && d.occludes(meRect, nurWennMittig: true)) targetAlpha = _verblasst;
       // Auf einem Foto steht nichts halb durchsichtig da.
       if (_strasse?.nurBild ?? false) d.alpha = targetAlpha = 1;
       d.alpha += (targetAlpha - d.alpha) * fade;

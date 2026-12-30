@@ -52,6 +52,9 @@ class _ChemieState extends HandgriffZustand<Chemie> {
   }
 
   @override
+  bool get springt => _spiel.jetzt?.was != Probe.zaehlen;
+
+  @override
   Object? dingBei(Offset p) => _bei(p);
 
   @override

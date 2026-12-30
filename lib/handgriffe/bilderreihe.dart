@@ -103,6 +103,9 @@ class _BilderOrdnenState extends HandgriffZustand<BilderOrdnen> {
   }
 
   @override
+  bool get springt => !_spiel.laeuft;
+
+  @override
   Object? dingBei(Offset p) => _bei(p);
 
   @override

@@ -231,7 +231,7 @@ int fnv32(String s) {
 }
 
 /// Ruhige Tätigkeit einer stehenden Figur (NPC-Leben, nur Darstellung).
-enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel, hurra, zeitung, geben, winken, foto, tanz, putzen, wischen, fegen, stricken, lesen, einschenken, telefon, schlafen, lauschen, seil, kette, greifen, ruetteln, musizieren, schwimmen }
+enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel, hurra, zeitung, geben, winken, foto, tanz, putzen, wischen, fegen, stricken, lesen, einschenken, telefon, schlafen, lauschen, seil, kette, greifen, ruetteln, musizieren, schwimmen, schaufeln, kohlen, ruehren, falten, schaelen, schneiden, sortieren, zaehlen, essen, malen, kurbeln, klopfen, buegeln }
 
 /// Bei einer Lehne zum Betrachter kommen erst die Beine, dann das Möbel, dann der Rest.
 enum SitzTeil { ganz, beine, rumpf }
@@ -276,12 +276,14 @@ class _Pose {
     // Ein Schluck alle fünf Sekunden (1,6 s lang), weich ein und aus.
     final sp = (tz % 5.0) / 1.6;
     final roh = sp < 1 ? math.sin(sp * math.pi) : 0.0;
-    schluck = taetigkeit == Taetigkeit.tasse ? roh * roh * (3 - 2 * roh) : 0.0;
+    schluck = taetigkeit == Taetigkeit.tasse || taetigkeit == Taetigkeit.essen ? roh * roh * (3 - 2 * roh) : 0.0;
     blickRunter = switch (taetigkeit) {
           Taetigkeit.uhr || Taetigkeit.notiz || Taetigkeit.lesen || Taetigkeit.schlafen => 1.0,
           Taetigkeit.zeitung || Taetigkeit.putzen || Taetigkeit.stricken || Taetigkeit.einschenken || Taetigkeit.musizieren => 0.7,
-          Taetigkeit.wischen || Taetigkeit.fegen || Taetigkeit.greifen => 0.5,
-          Taetigkeit.tasse => 0.35 * (1 - schluck),
+          Taetigkeit.ruehren || Taetigkeit.falten || Taetigkeit.schaelen || Taetigkeit.schneiden || Taetigkeit.sortieren || Taetigkeit.buegeln => 0.75,
+          Taetigkeit.wischen || Taetigkeit.fegen || Taetigkeit.greifen || Taetigkeit.schaufeln || Taetigkeit.kohlen || Taetigkeit.kurbeln => 0.5,
+          Taetigkeit.malen || Taetigkeit.zaehlen || Taetigkeit.klopfen => 0.25,
+          Taetigkeit.tasse || Taetigkeit.essen => 0.35 * (1 - schluck),
           _ => 0.0,
         } *
         this.grad;

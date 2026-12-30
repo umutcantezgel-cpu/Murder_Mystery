@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -27,11 +28,14 @@ class HandgriffWerkzeug {
 
 /// Der goldene Knopf rechts unten, sobald man aufhören oder sich festlegen darf.
 class HandgriffFertig {
-  const HandgriffFertig(this.text, this.onTap, {required this.schluessel});
+  const HandgriffFertig(this.text, this.onTap, {required this.schluessel, this.nochWas = false});
 
   final String text;
   final VoidCallback onTap;
   final Key schluessel;
+
+  /// Heißt der Knopf „Weiter“, ist die Aufgabe geschafft, und auch E drückt ihn. Außer es gibt nebenbei noch etwas anzufassen.
+  final bool nochWas;
 }
 
 /// Der Rahmen aller Handgriffe: die Szene füllt den ganzen Bildschirm, oben
@@ -133,14 +137,40 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
     });
   }
 
+  /// Geschafft, nur noch „Weiter“: Einen Augenblick später drückt auch E den Knopf. Nicht gleich, sonst klickt der letzte Handgriff ihn mit weg.
+  bool _nurWeiter = false;
+  Timer? _bald;
+
+  void _sieh() {
+    final f = widget.fertig, geschafft = f != null && !f.nochWas && widget.auflage == null && f.text == L.of(context).handgriff_weiter;
+    if (geschafft == (_nurWeiter || _bald != null)) return;
+    _bald?.cancel();
+    _bald = null;
+    _nurWeiter = false;
+    if (geschafft) {
+      _bald = Timer(const Duration(milliseconds: 700), () {
+        _bald = null;
+        if (mounted) setState(() => _nurWeiter = true);
+      });
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sieh();
+  }
+
   @override
   void didUpdateWidget(HandgriffRahmen alt) {
     super.didUpdateWidget(alt);
+    _sieh();
     if (alt.auflage != null && widget.auflage == null && !_bietet) _fokus.requestFocus();
   }
 
   @override
   void dispose() {
+    _bald?.cancel();
     _fokus.dispose();
     super.dispose();
   }
@@ -148,6 +178,10 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
     if (widget.auflage != null || _bietet) return KeyEventResult.ignored;
     if (!_tasten && e is KeyDownEvent && Eingabe.tastatur) setState(() => _tasten = true);
+    if (_nurWeiter && e is KeyDownEvent && handgriffDruck.contains(e.logicalKey)) {
+      widget.fertig?.onTap();
+      return KeyEventResult.handled;
+    }
     if (widget.onTaste?.call(e) ?? false) return KeyEventResult.handled;
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
     if (e.logicalKey == LogicalKeyboardKey.escape) {
@@ -321,7 +355,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                                     ),
                             ),
                             // Wie man ohne Maus etwas anfasst und zieht, sagt sonst niemand.
-                            if (_tasten && breit && widget.auflage == null) _Tastenhilfe(zieht: context.findAncestorStateOfType<HandgriffZustand>()?.zeigerSichtbar ?? false, eigene: widget.tasten),
+                            if (_tasten && breit && widget.auflage == null && !_nurWeiter) _Tastenhilfe(zieht: context.findAncestorStateOfType<HandgriffZustand>()?.zeigerSichtbar ?? false, eigene: widget.tasten),
                             if (widget.onTipp != null)
                               MNebensache(
                                 child: _Werkzeug(
@@ -330,7 +364,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                                   taste: _tasten ? const MTaste('T', pad: 'Y', hell: true) : null,
                                 ),
                               ),
-                            if (_tasten && widget.fertig != null) const Padding(padding: EdgeInsets.only(left: MMass.s8), child: MTaste('F', pad: 'X', hell: true)),
+                            if (_tasten && widget.fertig != null) Padding(padding: const EdgeInsets.only(left: MMass.s8), child: _nurWeiter ? const MTaste('E', pad: 'A', hell: true) : const MTaste('F', pad: 'X', hell: true)),
                             if (widget.fertig case final f?)
                               Padding(
                                 padding: const EdgeInsets.only(left: MMass.s8, right: MMass.s4),

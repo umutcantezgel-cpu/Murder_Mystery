@@ -11857,6 +11857,12 @@ abstract class L {
   /// **'Die Zahl sitzt. Jetzt andersherum.'**
   String get handgriff_tresor_sitzt;
 
+  /// Tresor mit bekannter Folge: Eine Zahl ist gewählt. Ob sie stimmt, zeigt sich erst nach der letzten
+  ///
+  /// In de, this message translates to:
+  /// **'Gewählt. Die nächste stellst du andersherum ein.'**
+  String get handgriff_tresor_gewaehlt;
+
   /// Tresor: das war nicht die richtige Stelle
   ///
   /// In de, this message translates to:
@@ -13110,6 +13116,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.'**
   String get ermittlung_verhoer_hand;
+
+  /// Vernehmung, solange jemand mit Tastatur oder Controller spielt: was zu tun ist
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und widersprich dem falschen Satz mit einem Beweis.'**
+  String get ermittlung_verhoer_tasten;
 
   /// Überschrift und Knopf zu den Abzeichen der langen Geschichte
   ///
@@ -15828,6 +15840,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Faden spannen'**
   String get ermittlung_faden_spannen;
+
+  /// Tastenzeile unten an der Fallwand: Mit E liest man die Karte, auf der man steht.
+  ///
+  /// In de, this message translates to:
+  /// **'Lesen'**
+  String get ermittlung_wand_lesen;
 
   /// No description provided for @ermittlung_faden_wohin.
   ///

@@ -32,6 +32,7 @@ class VorlegenFenster extends StatefulWidget {
     required this.onZu,
     this.stimmung = PortraitStimmung.ruhig,
     this.gezeigt,
+    this.zuerst,
     this.filter,
     this.wechsel,
   });
@@ -47,6 +48,9 @@ class VorlegenFenster extends StatefulWidget {
 
   /// Kennt die Person das schon?
   final bool Function(String fakt)? gezeigt;
+
+  /// Die Karte, von der das Ziel spricht. Sie liegt vorn.
+  final String? zuerst;
 
   /// Unter der Frage: was in der Hand liegt. Neben dem Knopf: der Weg zur Liste.
   final Widget? filter;
@@ -90,7 +94,8 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
     final mitte = math.min(_karten.length ~/ 2, MRahmen.doppelseite(context) ? 4 : 1);
     int weg(int i) => (i - mitte).abs();
     final neu = [for (final (i, f) in _karten.indexed) if (!(widget.gezeigt?.call(f.id) ?? false)) i];
-    _nummer = neu.isEmpty ? mitte : neu.reduce((a, b) => weg(b) < weg(a) ? b : a);
+    final gemeint = _karten.indexWhere((f) => f.id == widget.zuerst);
+    _nummer = gemeint >= 0 ? gemeint : (neu.isEmpty ? mitte : neu.reduce((a, b) => weg(b) < weg(a) ? b : a));
     _vorn.value = _nummer.toDouble();
   }
 
@@ -118,7 +123,23 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
 
   // --- Blättern --------------------------------------------------------------------
 
+  /// Wohin Tasten oder Mausrad gerade blättern. Die Karte gilt sofort als die vorderste, der Fächer gleitet nach: So zählt
+  /// jeder Druck, auch schnell hintereinander, und E legt die Karte vor, die man gerade gewählt hat.
+  int? _ziel;
+
+  void _schritte(int d) {
+    if (_karten.isEmpty) return;
+    final n = (_nummer + d).clamp(0, _karten.length - 1);
+    if (n != _nummer) Haptics.selection();
+    setState(() => _nummer = _ziel = n);
+    _nachVorn(n);
+  }
+
   void _blaettere() {
+    if (_ziel case final z?) {
+      if ((_vorn.value - z).abs() > 0.02) return;
+      _ziel = null;
+    }
     final n = math.max(0, math.min(_vorn.value.round(), _karten.length - 1));
     if (n != _nummer) {
       Haptics.selection();
@@ -137,6 +158,7 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
 
   void _schiebe(DragUpdateDetails d) {
     _blick.value = const Offset(0, 0.95);
+    _ziel = null;
     _vorn.value = (_vorn.value - d.delta.dx / _schritt).clamp(-0.35, _karten.length - 0.65);
   }
 
@@ -149,7 +171,7 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
   void _drehe(PointerScrollEvent e) {
     _rad += e.scrollDelta.dx.abs() > e.scrollDelta.dy.abs() ? e.scrollDelta.dx : e.scrollDelta.dy;
     if (_rad.abs() < 40) return;
-    _nachVorn(_nummer + (_rad > 0 ? 1 : -1));
+    _schritte(_rad > 0 ? 1 : -1);
     _rad = 0;
   }
 
@@ -348,13 +370,14 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
     final farbe = sprecherFarbe(widget.look);
     final vorn = _vorderste;
     final lang = widget.frage.length > 44;
-    return MFokusFang(
-      onZurueck: widget.onZu,
-      child: CallbackShortcuts(
-        bindings: {
-          const SingleActivator(LogicalKeyboardKey.arrowLeft): () => _nachVorn(_nummer - 1),
-          const SingleActivator(LogicalKeyboardKey.arrowRight): () => _nachVorn(_nummer + 1),
-        },
+    // Außen um den Fokusfang: Solange noch kein Knopf gewählt ist, liegt der Fokus auf dem Fang selbst.
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): () => _schritte(-1),
+        const SingleActivator(LogicalKeyboardKey.arrowRight): () => _schritte(1),
+      },
+      child: MFokusFang(
+        onZurueck: widget.onZu,
         child: LayoutBuilder(
           builder: (context, box) {
             _feld = box.biggest;

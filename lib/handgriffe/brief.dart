@@ -58,6 +58,9 @@ class _ZerrissenerBriefState extends HandgriffZustand<ZerrissenerBrief> {
   Offset get zeiger => _spiel.zeiger;
 
   @override
+  Object? dingBei(Offset p) => _gelegt ? null : _spiel.bei(p);
+
+  @override
   bool schritt(double dt) => _spiel.schritt(dt);
 
   @override

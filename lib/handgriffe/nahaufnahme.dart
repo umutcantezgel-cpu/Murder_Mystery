@@ -93,6 +93,9 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
   Offset? raste(Offset p) => _spiel.werkzeug == Suchwerkzeug.pinsel ? null : _spiel.raste(p);
 
   @override
+  bool get springt => false;
+
+  @override
   Object? dingBei(Offset p) => _spiel.werkzeug != Suchwerkzeug.pinsel && _spiel.greifbar(p, rand: rand) ? _spiel : null;
 
   @override

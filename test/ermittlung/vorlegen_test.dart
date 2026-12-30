@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/entscheidung.dart';
 import 'package:mordakte/ermittlung/fenster.dart';
@@ -117,6 +118,20 @@ void main() {
     await warte(t, 30);
     expect(gezeigt, isEmpty);
     expect(find.text('Was über Fakt 4 zu sagen ist.'), findsNothing);
+  });
+
+  testWidgets('Mit Tasten zählt jeder Druck, und E legt die Karte vor, die man gerade gewählt hat', (t) async {
+    final gezeigt = await zeige(t, zahl: 10);
+    String vorn() => t.widgetList<Text>(find.textContaining(' zu sagen ist.')).last.data!;
+    int nummer() => int.parse(RegExp(r'\d+').firstMatch(vorn())!.group(0)!);
+    final anfang = nummer();
+    for (var i = 0; i < 4; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    await t.tap(find.byKey(const ValueKey('hand-vorlegen')));
+    await warte(t);
+    expect(gezeigt, ['f${anfang - 4}'], reason: 'das Neueste liegt links');
   });
 
   testWidgets('Eine Entscheidung zählt genau einmal', (t) async {

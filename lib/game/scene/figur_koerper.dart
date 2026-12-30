@@ -296,6 +296,53 @@ extension _Koerper on FigurRig {
       case Taetigkeit.fegen:
         final stiel = _besen(p);
         return Offset.lerp(stiel.$1, stiel.$2, seite == gestenSeite ? 0.13 : 0.42);
+      case Taetigkeit.schaufeln || Taetigkeit.kohlen:
+        final stiel = _schaufel(p);
+        return Offset.lerp(stiel.$1, stiel.$2, seite == gestenSeite ? 0.06 : 0.5);
+      case Taetigkeit.ruehren:
+        // Eine Hand am Topf, die andere führt den Löffel im Kreis.
+        if (seite == halte) return Offset(p.profil ? p.vorX * 5.6 : p.vorX * 4.6 + seite * 4.4, brust + 5.0);
+        return Offset(p.vorX * (p.profil ? 8.6 : 4.8) + math.sin(p.tz * 4) * 1.7, brust - 2.4 + math.cos(p.tz * 4) * 0.7);
+      case Taetigkeit.falten:
+        // Die Kanten kommen zusammen, das Tuch wird halb so groß, und noch einmal von vorn.
+        return Offset(p.profil ? p.vorX * (8.0 + (seite == gestenSeite ? 0.8 : 0)) : seite * (1.0 + 4.6 * _tuchbreite(p)) + p.vorX * 4, brust + 1.4 - (p.profil && seite == gestenSeite ? 1.6 : 0));
+      case Taetigkeit.schaelen:
+        if (seite == halte) return Offset(seite * 2.0 + vor * 1.2, brust + 3.4);
+        return Offset(seite * 0.8 + vor * 1.35 + math.sin(p.tz * 3.2) * 0.6, brust + 2.2 + math.sin(p.tz * 3.2) * 1.5);
+      case Taetigkeit.schneiden:
+        // Eine Hand hält fest, die andere geht auf und ab und rückt dabei weiter.
+        if (seite == halte) return Offset(p.profil ? p.vorX * 10.4 : p.vorX * 5 + seite * 3.2, brust + 5.2);
+        return Offset(p.profil ? p.vorX * (6.6 + (p.tz * 0.5 % 1) * 1.8) : p.vorX * 5 + seite * (3.6 - (p.tz * 0.5 % 1) * 2.4), brust + 4.6 - math.sin(p.tz * 7).abs() * 2.2);
+      case Taetigkeit.sortieren:
+        // Vom Stapel nehmen, ansehen, einmal links und einmal rechts ablegen.
+        if (seite == halte) return Offset(seite * 2.6 + vor * 1.1, brust + 2.6);
+        return Offset(p.profil ? p.vorX * (5.2 + _ablage(p).$1 * 5.6) : seite * (0.6 + _ablage(p).$1 * (_ablage(p).$2 ? 6.4 : 3.0)) + vor * 1.2, brust + 1.6 + _ablage(p).$1 * 3.4);
+      case Taetigkeit.zaehlen:
+        // Der Finger tippt in die Luft, eins, zwei, drei, vier, und fängt wieder vorn an.
+        if (seite != gestenSeite) return null;
+        final tipp = math.sin((p.tz * 1.4 % 1) * math.pi) * 1.5, nr = (p.tz * 1.4).floor() % 5;
+        return Offset(p.profil ? p.vorX * (9.4 + nr * 0.6) : seite * (6.4 - nr * 2.0) + p.vorX * 6, brust - 2.6 + tipp + math.max(0.0, p.vorY) * 1.6);
+      case Taetigkeit.essen:
+        if (seite == halte) return p.profil ? Offset(p.vorX * 9.0, brust + 3.6) : Offset(seite * 2.6 + vor, brust + 2.8);
+        return Offset.lerp(Offset(seite * 1.0 + vor * 1.1, brust + 0.8), Offset(seite * 1.4 + p.vorX * 3.6, p.kopfY + 6.8), p.schluck);
+      case Taetigkeit.malen:
+        // Kleine Striche in Augenhöhe, dazwischen ein Griff zur Farbe.
+        if (seite == halte) return Offset(seite * 3.4 + vor, brust + 3.4);
+        final holt = p.tz % 6.0 > 5.0 ? math.sin((p.tz % 6.0 - 5.0) * math.pi) : 0.0;
+        return Offset.lerp(Offset(p.profil ? p.vorX * (10.4 + math.sin(p.tz * 5.2) * 0.7) : seite * (4.6 + math.sin(p.tz * 2.6) * 1.6) + p.vorX * 5, p.schulterY + 2.4 + math.cos(p.tz * 5.2) * 1.8),
+            Offset(vor * 1.1, brust + 2.0), holt);
+      case Taetigkeit.kurbeln:
+        // Beide Hände am Griff, rund und rund.
+        return Offset(p.profil ? p.vorX * (8.0 + (seite == gestenSeite ? 0.8 : 0)) : seite * 1.6 + p.vorX * 6, brust + 2.4) + Offset(math.cos(p.tz * 4.4) * 2.6, math.sin(p.tz * 4.4) * 3.0);
+      case Taetigkeit.klopfen:
+        // Zweimal kurz, dann hinhören.
+        if (seite != gestenSeite) return null;
+        final t = p.tz % 2.6, schlag = t < 0.7 ? math.sin(t / 0.35 * math.pi).abs() : 0.0;
+        return Offset(p.profil ? p.vorX * (8.2 + schlag * 3.0) : seite * 5.6 + p.vorX * (5 + schlag * 2.6), p.schulterY + 3.6 + math.max(0.0, p.vorY) * schlag * 1.8);
+      case Taetigkeit.buegeln:
+        if (seite == halte) return Offset(p.profil ? p.vorX * 5.4 : p.vorX * 4 + seite * 5.4, brust + 5.8);
+        final hin = math.sin(p.tz * 1.8);
+        return Offset(p.profil ? p.vorX * (8.8 + hin * 2.4) : seite * (1.6 + hin * 3.4) + p.vorX * 5, brust + 4.2);
       case Taetigkeit.greifen:
         // Ein Griff nach vorn und ein kurzer Ruck zurück.
         if (seite != gestenSeite) return null;
@@ -384,6 +431,32 @@ extension _Koerper on FigurRig {
   (Offset, Offset) _besen(_Pose p) {
     final hin = math.sin(p.tz * 2.4);
     return (Offset(p.vorX * 3.6 - hin * 1.4, p.schulterY + 4.5), Offset(p.vorX * 11 + hin * 5.5, -0.6 + math.max(0.0, p.vorY) * 3.2));
+  }
+
+  /// Die Schaufel, vom Griff bis zum Blatt: hineinstechen, anheben, zur Seite werfen.
+  (Offset, Offset, double) _schaufel(_Pose p) {
+    final t = p.tz % 2.2 / 2.2;
+    final heben = t < 0.3 ? 0.0 : t < 0.55 ? _weich((t - 0.3) / 0.25) : t < 0.72 ? 1.0 : 1 - _weich((t - 0.72) / 0.28);
+    final stich = t < 0.3 ? math.sin(t / 0.3 * math.pi) : 0.0, wurf = t < 0.55 || t > 0.9 ? 0.0 : math.sin((t - 0.55) / 0.35 * math.pi);
+    return (
+      Offset(p.vorX * (2.6 + stich * 1.6) - wurf * 1.2, p.schulterY + 8.6 + heben * 1.6),
+      Offset(p.vorX * (11.5 + stich * 2.4) + wurf * (p.profil ? p.vorX * 3.4 : 6.0), -0.4 + math.max(0.0, p.vorY) * 3.4 - heben * 9.0 - wurf * 2.2),
+      t < 0.28 || t > 0.66 ? 0.0 : 1.0,
+    );
+  }
+
+  static double _weich(double t) => t * t * (3 - 2 * t);
+
+  /// Wie breit das Tuch gerade noch ist (1 = ganz offen).
+  double _tuchbreite(_Pose p) {
+    final t = p.tz % 3.6 / 3.6;
+    return t < 0.25 ? 1.0 : t < 0.5 ? 1 - _weich((t - 0.25) / 0.25) * 0.55 : t < 0.65 ? 0.45 : t < 0.85 ? 0.45 - _weich((t - 0.65) / 0.2) * 0.2 : 0.25 + _weich((t - 0.85) / 0.15) * 0.75;
+  }
+
+  /// Wie weit die Hand schon bei der Ablage ist, und ob es die ferne ist.
+  (double, bool) _ablage(_Pose p) {
+    final t = p.tz % 1.8 / 1.8;
+    return (t < 0.4 ? 0.0 : t < 0.65 ? _weich((t - 0.4) / 0.25) : t < 0.75 ? 1.0 : 1 - _weich((t - 0.75) / 0.25), (p.tz / 1.8).floor().isEven);
   }
 
   /// Wie hoch die Kanne gerade steht: Alle fünf Sekunden wird ein Glas voll.
@@ -502,6 +575,168 @@ extension _Koerper on FigurRig {
         c.drawPath(borsten, kontur);
         c.drawLine(const Offset(-2.4, -4.6), const Offset(2.4, -4.6), _linie(const Color(0xFF9C3A34), 1.0));
         c.restore();
+      case Taetigkeit.schaufeln || Taetigkeit.kohlen when zuletzt:
+        final (a, b, last) = _schaufel(p);
+        c.drawLine(a, b, _linie(FigurRig._tinte, 2.0));
+        c.drawLine(a, b, _linie(const Color(0xFFB98A52), 1.3));
+        c.save();
+        c.translate(b.dx, b.dy);
+        c.rotate(math.atan2(b.dy - a.dy, b.dx - a.dx) - math.pi / 2);
+        c.drawLine(const Offset(-1.6, 0), const Offset(1.6, 0), _linie(FigurRig._tinte, 1.4));
+        final blatt = Path()
+          ..moveTo(-3.0, -3.6)
+          ..lineTo(3.0, -3.6)
+          ..lineTo(3.0, 1.4)
+          ..quadraticBezierTo(0, 4.2, -3.0, 1.4)
+          ..close();
+        c.drawPath(blatt, Paint()..shader = Gradient.linear(const Offset(-3, 0), const Offset(3, 0), const [Color(0xFF6E7682), Color(0xFFC3CAD2), Color(0xFF858D98)], const [0, 0.4, 1]));
+        c.drawPath(blatt, kontur);
+        c.restore();
+        if (last > 0) {
+          final kohle = p.taetigkeit == Taetigkeit.kohlen;
+          final m = b.translate(0, -1.4);
+          for (final (x, y, r) in const [(-1.9, 0.4, 1.7), (1.8, 0.5, 1.6), (0.0, -0.8, 2.1)]) {
+            c.drawCircle(m.translate(x, y), r, Paint()..color = kohle ? const Color(0xFF1C1A20) : const Color(0xFFF1F5FA));
+            c.drawCircle(m.translate(x - 0.5, y - 0.5), r * 0.35, Paint()..color = kohle ? const Color(0xFF55525E) : const Color(0xFFFFFFFF));
+          }
+        }
+      case Taetigkeit.ruehren when zuletzt:
+        if (p.front < -0.25 && !p.profil) break;
+        final m = Offset(p.vorX * (p.profil ? 8.4 : 4.8), p.schulterY + 15.4);
+        final loeffel = Offset(m.dx + math.sin(p.tz * 4) * 1.7, p.schulterY + 7.4 + math.cos(p.tz * 4) * 0.7);
+        final rand = Rect.fromCenter(center: m.translate(0, -2.6), width: 10.4, height: 3.4);
+        final topf = Path()
+          ..moveTo(rand.left, rand.center.dy)
+          ..lineTo(rand.left + 0.6, m.dy + 2.0)
+          ..quadraticBezierTo(m.dx, m.dy + 4.2, rand.right - 0.6, m.dy + 2.0)
+          ..lineTo(rand.right, rand.center.dy)
+          ..close();
+        final farbe = const [Color(0xFF9C3A34), Color(0xFF3E5E7E), Color(0xFF6E767E), Color(0xFF4F6E52)][p.a.variante % 4];
+        for (final v in const [-1.0, 1.0]) {
+          c.drawLine(m.translate(v * 5.0, -1.0), m.translate(v * 6.6, -1.2), _linie(shade(farbe, -0.4), 1.5));
+        }
+        c.drawPath(topf, Paint()..shader = Gradient.linear(rand.centerLeft, rand.centerRight, [shade(farbe, -0.15), shade(farbe, 0.3), shade(farbe, -0.3)], const [0, 0.35, 1]));
+        c.drawPath(topf, kontur);
+        c.drawOval(rand, Paint()..color = shade(farbe, 0.2));
+        c.drawOval(rand.deflate(0.7), Paint()..color = const Color(0xFFC98E4A));
+        c.drawArc(rand.deflate(1.2), p.tz * 4 % (2 * math.pi), 2.2, false, _linie(const Color(0x99FFE2B0), 0.5));
+        c.drawOval(rand, kontur);
+        final unten = m.translate(math.sin(p.tz * 4) * 2.6, -2.4 + math.cos(p.tz * 4) * 0.7);
+        c.drawLine(loeffel.translate(0, -2.4), unten, _linie(FigurRig._tinte, 1.7));
+        c.drawLine(loeffel.translate(0, -2.4), unten, _linie(const Color(0xFFC79A5E), 1.1));
+        for (final v in const [-1.0, 1.0]) {
+          final t = (p.tz * 0.5 + (v > 0 ? 0.5 : 0)) % 1;
+          c.drawCircle(m.translate(v * 2.0 + math.sin(p.tz * 1.6 + v) * 0.8, -4.4 - t * 6), 1.0 + t * 1.2, Paint()..color = withAlpha(const Color(0xFFFFFFFF), 0.26 * math.sin(t * math.pi)));
+        }
+      case Taetigkeit.falten when zuletzt:
+        if (p.front < -0.25 && !p.profil) break;
+        final b = p.profil ? 1.4 + 2.2 * _tuchbreite(p) : 1.2 + 4.4 * _tuchbreite(p), h = 5.0 + 4.6 * _tuchbreite(p);
+        final o = Offset(p.vorX * (p.profil ? 8.6 : 4.0), p.schulterY + 11.8);
+        final stoff = const [Color(0xFFF2EEE4), Color(0xFFE9D7A8), Color(0xFFCFE0E6), Color(0xFFEBC9C4)][p.a.variante % 4];
+        final welle = math.sin(p.tz * 2.2) * 0.5;
+        final form = Path()
+          ..moveTo(o.dx - b, o.dy)
+          ..quadraticBezierTo(o.dx, o.dy + 0.8, o.dx + b, o.dy)
+          ..lineTo(o.dx + b * 0.96 + welle, o.dy + h)
+          ..quadraticBezierTo(o.dx + welle, o.dy + h + 0.9, o.dx - b * 0.96 + welle, o.dy + h)
+          ..close();
+        c.drawPath(form, Paint()..color = stoff);
+        c.drawLine(o.translate(-b * 0.9 + welle, h - 1.4), o.translate(b * 0.9 + welle, h - 1.4), _linie(withAlpha(shade(stoff, -0.45), 0.7), 0.6));
+        c.drawLine(o.translate(0, 1.0), o.translate(welle, h - 0.4), _linie(withAlpha(shade(stoff, -0.45), 0.5), 0.5));
+        c.drawPath(form, kontur);
+      case Taetigkeit.schaelen when zuletzt:
+        if (p.front < -0.25 && !p.profil) break;
+        final m = Offset(p.vorX * (p.profil ? 6.6 : 5.6) - gestenSeite * (p.profil ? 0 : 1.2), p.schulterY + 13.6);
+        final r = Rect.fromCenter(center: m, width: 4.6, height: 3.8);
+        c.drawOval(r, Paint()..color = const Color(0xFFE8D08C));
+        c.drawArc(r, 0.2, 2.6, true, Paint()..color = const Color(0xFFA9794A));
+        c.drawOval(r, kontur);
+        // Die Schale wird mit jedem Zug länger, dann fällt sie.
+        final lang = p.tz % 4.0 / 4.0 * 7.0;
+        final schale = Path()..moveTo(m.dx + 1.0, m.dy + 1.4);
+        for (var i = 1; i <= 6; i++) {
+          schale.lineTo(m.dx + 1.0 + (i.isEven ? 0.9 : -0.9), m.dy + 1.4 + lang * i / 6);
+        }
+        c.drawPath(schale, _linie(const Color(0xFFA9794A), 1.0));
+        final messer = Offset(m.dx + gestenSeite * 1.2, m.dy - 0.6 + math.sin(p.tz * 3.2) * 1.3);
+        c.drawLine(messer, messer.translate(gestenSeite * 3.0, -1.6), _linie(const Color(0xFFDDE3EA), 1.0));
+      case Taetigkeit.schneiden when zuletzt:
+        if (p.front < -0.25 && !p.profil) break;
+        final o = Offset(p.vorX * (p.profil ? 9.4 : 5.0), p.schulterY + 17.6);
+        final brett = RRect.fromRectAndRadius(Rect.fromCenter(center: o, width: p.profil ? 9.0 : 11.6, height: 2.2), const Radius.circular(0.8));
+        c.drawRRect(brett, Paint()..color = const Color(0xFFC79A5E));
+        c.drawRRect(brett, kontur);
+        final laib = RRect.fromRectAndCorners(Rect.fromCenter(center: o.translate(p.profil ? 0 : -gestenSeite * 1.4, -2.8), width: 7.0, height: 3.8), topLeft: const Radius.circular(1.6), topRight: const Radius.circular(1.6));
+        c.drawRRect(laib, Paint()..color = const Color(0xFF9A5E34));
+        c.drawLine(laib.outerRect.topLeft.translate(1.2, 0.7), laib.outerRect.topRight.translate(-1.2, 0.7), _linie(const Color(0xFFE9C58C), 0.7));
+        c.drawRRect(laib, kontur);
+        final griff = seite == gestenSeite ? hand : Offset(p.profil ? p.vorX * (6.6 + (p.tz * 0.5 % 1) * 1.8) : p.vorX * 5 + gestenSeite * (3.6 - (p.tz * 0.5 % 1) * 2.4), p.schulterY + 15.6 - math.sin(p.tz * 7).abs() * 2.2);
+        final hin = p.profil ? p.vorX.sign : -gestenSeite;
+        c.drawLine(griff, griff.translate(hin * 5.4, 1.4), _linie(FigurRig._tinte, 1.7));
+        c.drawLine(griff.translate(hin * 0.8, 0.2), griff.translate(hin * 5.2, 1.3), _linie(const Color(0xFFE2E7EC), 1.1));
+      case Taetigkeit.sortieren when seite == halte:
+        final r = Rect.fromCenter(center: hand.translate(-seite * 1.0, -1.6), width: 5.2, height: 3.6);
+        for (var i = 3; i >= 0; i--) {
+          final k = r.translate(i * 0.35 * seite, i * 0.55);
+          c.drawRect(k, Paint()..color = i.isEven ? const Color(0xFFF2EBDD) : const Color(0xFFE2D5BC));
+          c.drawRect(k, _linie(const Color(0x88402E22), 0.35));
+        }
+        c.drawRect(r, kontur);
+      case Taetigkeit.sortieren:
+        final (weg, fern) = _ablage(p);
+        if (weg >= 1 || p.tz % 1.8 / 1.8 > 0.7) break;
+        final k = Rect.fromCenter(center: hand.translate(-seite * 0.8, -1.4), width: 4.8, height: 3.4);
+        c.drawRect(k, Paint()..color = fern ? const Color(0xFFF7F2E6) : const Color(0xFFE7D7B4));
+        c.drawLine(k.topLeft.translate(0.7, 1.3), k.topRight.translate(-1.6, 1.3), _linie(const Color(0x88233F7A), 0.4));
+        c.drawRect(k, kontur);
+      case Taetigkeit.zaehlen when seite == gestenSeite:
+        // Der Zeigefinger.
+        final d = (hand - gelenk) / math.max(0.1, (hand - gelenk).distance);
+        c.drawLine(hand + d * 1.4, hand + d * 4.0, _linie(FigurRig._tinte, 1.7));
+        c.drawLine(hand + d * 1.2, hand + d * 3.8, _linie(p.a.haut, 1.1));
+      case Taetigkeit.essen when seite == halte:
+        final r = Rect.fromCenter(center: hand.translate(-seite * 0.6, -0.9), width: 8.0, height: 2.8);
+        c.drawOval(r, Paint()..color = const Color(0xFFF4F0E8));
+        c.drawOval(r.deflate(1.0), _linie(const Color(0xFFC9BFAE), 0.4));
+        final kuchen = Path()
+          ..moveTo(r.center.dx - 2.2, r.center.dy - 0.2)
+          ..lineTo(r.center.dx + 1.8, r.center.dy - 0.6)
+          ..lineTo(r.center.dx + 1.8, r.center.dy - 2.8)
+          ..lineTo(r.center.dx - 2.2, r.center.dy - 2.2)
+          ..close();
+        c.drawPath(kuchen, Paint()..color = const Color(0xFFD9A35A));
+        c.drawLine(Offset(r.center.dx - 2.2, r.center.dy - 2.2), Offset(r.center.dx + 1.8, r.center.dy - 2.8), _linie(const Color(0xFF7A3F5A), 0.9));
+        c.drawPath(kuchen, _linie(withAlpha(FigurRig._tinte, 0.6), 0.4));
+        c.drawOval(r, kontur);
+      case Taetigkeit.essen:
+        final spitze = Offset(hand.dx - seite * 2.6, hand.dy - 1.6 + (1 - p.schluck) * 1.4);
+        c.drawLine(hand, spitze, _linie(const Color(0xFFC9CFD6), 0.9));
+        if (p.tz % 5.0 < 0.9) c.drawCircle(spitze, 0.9, Paint()..color = const Color(0xFFD9A35A));
+      case Taetigkeit.malen when seite == halte:
+        final r = Rect.fromCenter(center: hand.translate(-seite * 1.0, -1.0), width: 7.0, height: 4.2);
+        c.drawOval(r, Paint()..color = const Color(0xFFC79A5E));
+        for (final (i, f) in const [Color(0xFFC2504A), Color(0xFFE3B341), Color(0xFF4F7FA8), Color(0xFF5E8F62)].indexed) {
+          c.drawCircle(r.center.translate(-2.1 + i * 1.4, i.isEven ? -0.6 : 0.5), 0.65, Paint()..color = f);
+        }
+        c.drawOval(r, kontur);
+      case Taetigkeit.malen:
+        final hin = p.profil ? p.vorX.sign : (p.vorX.abs() > 0.3 ? p.vorX.sign : -seite);
+        final spitze = hand.translate(hin * 3.4, -2.8);
+        c.drawLine(hand.translate(-hin * 1.4, 1.2), spitze, _linie(FigurRig._tinte, 1.3));
+        c.drawLine(hand.translate(-hin * 1.4, 1.2), spitze, _linie(const Color(0xFFB98A52), 0.8));
+        c.drawLine(spitze, spitze.translate(hin * 0.9, -0.8), _linie(const Color(0xFFC2504A), 1.3));
+      case Taetigkeit.buegeln when seite == gestenSeite:
+        final sohle = Path()
+          ..moveTo(hand.dx - 3.4, hand.dy + 3.2)
+          ..lineTo(hand.dx + 3.8, hand.dy + 3.2)
+          ..quadraticBezierTo(hand.dx + 2.4, hand.dy + 0.6, hand.dx - 1.0, hand.dy + 0.6)
+          ..lineTo(hand.dx - 3.4, hand.dy + 1.2)
+          ..close();
+        c.drawPath(sohle, Paint()..color = const Color(0xFF4A5560));
+        c.drawLine(hand.translate(-3.2, 3.0), hand.translate(3.4, 3.0), _linie(const Color(0xFFD5DBE1), 0.8));
+        c.drawPath(sohle, kontur);
+        final t = p.tz * 0.6 % 1;
+        c.drawCircle(hand.translate(-2.6, 1.0 - t * 5), 0.9 + t * 1.3, Paint()..color = withAlpha(const Color(0xFFFFFFFF), 0.3 * math.sin(t * math.pi)));
       case Taetigkeit.stricken when zuletzt:
         _strickzeug(c, p, kontur);
       case Taetigkeit.lesen when zuletzt:

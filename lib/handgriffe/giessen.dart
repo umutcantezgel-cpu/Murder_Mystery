@@ -130,6 +130,9 @@ class _GiessState extends HandgriffZustand<Giessen> {
   Object? dingBei(Offset p) => _bei(p);
 
   @override
+  bool get springt => _spiel.satt;
+
+  @override
   void druecke(Offset p) {
     _zeiger = p;
     if (!_begonnen) setState(() => _begonnen = true);
@@ -244,7 +247,7 @@ class _GiessState extends HandgriffZustand<Giessen> {
       onTaste: verarbeiteTaste,
       tasten: [HandgriffTaste(l.handgriff_tasten_zielen), HandgriffTaste.druck(_spiel.satt ? l.handgriff_tasten_nehmen : l.handgriff_tasten_giessen)],
       meldung: meldung ?? (_begonnen ? null : l.handgriff_giessen_hilfe),
-      fertig: _spiel.fertig ? HandgriffFertig(l.handgriff_weiter, _fertig, schluessel: const Key('giessen-fertig')) : null,
+      fertig: _spiel.fertig ? HandgriffFertig(l.handgriff_weiter, _fertig, schluessel: const Key('giessen-fertig'), nochWas: _spiel.funde.any((f) => f.greifbar)) : null,
       auflage: fund != null
           ? HandgriffAuflage(
               key: ValueKey(fund.id),
@@ -315,7 +318,7 @@ class _Maler extends CustomPainter {
         ..drawImageRect(z._kanne!, _ganz(z._kanne!), Rect.fromLTWH(-3 * m, -13 * m, 34 * m, 30 * m), glatt)
         ..restore();
     }
-    if (z.zeigerSichtbar && (spiel.satt && !spiel.fertig || z._bei(z._zeiger) != null)) maleZeiger(c, z._zeiger, an: z._bei(z._zeiger) != null);
+    if (z.zeigerSichtbar && (spiel.satt && (!spiel.fertig || spiel.funde.any((f) => f.greifbar)) || z._bei(z._zeiger) != null)) maleZeiger(c, z._zeiger, an: z._bei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

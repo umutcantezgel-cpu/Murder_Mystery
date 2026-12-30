@@ -7039,6 +7039,10 @@ class LEn extends L {
       'That number is set. Now the other way round.';
 
   @override
+  String get handgriff_tresor_gewaehlt =>
+      'Dialled in. Turn the other way for the next one.';
+
+  @override
   String get handgriff_tresor_nichts => 'Nothing clicks here. Keep looking.';
 
   @override
@@ -7795,6 +7799,10 @@ class LEn extends L {
   @override
   String get ermittlung_verhoer_hand =>
       'One sentence isn’t true. Listen, watch the face, and drag your proof onto the false one.';
+
+  @override
+  String get ermittlung_verhoer_tasten =>
+      'One statement is untrue. Listen, watch the face and contradict the false statement with a piece of evidence.';
 
   @override
   String get abzeichen_seite => 'Badges';
@@ -9552,6 +9560,9 @@ class LEn extends L {
 
   @override
   String get ermittlung_faden_spannen => 'Pull a thread';
+
+  @override
+  String get ermittlung_wand_lesen => 'Read';
 
   @override
   String get ermittlung_faden_wohin =>

@@ -6512,6 +6512,10 @@
   "@handgriff_tresor_sitzt": {
     "description": "Tresor: eine Zahl ist gefunden"
   },
+  "handgriff_tresor_gewaehlt": "Gewählt. Die nächste stellst du andersherum ein.",
+  "@handgriff_tresor_gewaehlt": {
+    "description": "Tresor mit bekannter Folge: Eine Zahl ist gewählt. Ob sie stimmt, zeigt sich erst nach der letzten"
+  },
   "handgriff_tresor_nichts": "Hier klickt nichts. Such weiter.",
   "@handgriff_tresor_nichts": {
     "description": "Tresor: das war nicht die richtige Stelle"
@@ -7198,6 +7202,10 @@
   "ermittlung_rueck_weiter": "Weiter ermitteln",
   "ermittlung_rueck_ueberspringen": "Überspringen",
   "ermittlung_verhoer_hand": "Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.",
+  "ermittlung_verhoer_tasten": "Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und widersprich dem falschen Satz mit einem Beweis.",
+  "@ermittlung_verhoer_tasten": {
+    "description": "Vernehmung, solange jemand mit Tastatur oder Controller spielt: was zu tun ist"
+  },
   "abzeichen_seite": "Abzeichen",
   "@abzeichen_seite": {
     "description": "Überschrift und Knopf zu den Abzeichen der langen Geschichte"
@@ -8783,6 +8791,10 @@
   "@ermittlung_wand_hilfe": {},
   "ermittlung_faden_spannen": "Faden spannen",
   "@ermittlung_faden_spannen": {},
+  "ermittlung_wand_lesen": "Lesen",
+  "@ermittlung_wand_lesen": {
+    "description": "Tastenzeile unten an der Fallwand: Mit E liest man die Karte, auf der man steht."
+  },
   "ermittlung_faden_wohin": "Wohin führt der Faden? Tipp die zweite Karte an.",
   "@ermittlung_faden_wohin": {},
   "gemeinsam_tut_liest": "hört gerade zu",

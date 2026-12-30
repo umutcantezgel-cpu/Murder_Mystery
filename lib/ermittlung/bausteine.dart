@@ -582,13 +582,10 @@ class _LesungState extends State<Lesung> {
           ListenableBuilder(listenable: Listenable.merge([st]), builder: (_, _) => szene(jetzt?.wer != null && (st?.klingt(jetzt!.wer, jetzt.text) ?? false))),
       ],
     );
-    return MFokusFang(
-      onZurueck: _weiter,
-      child: CallbackShortcuts(
-        // Pfeil hoch schlägt auf, was schon gesagt ist, wie ein Tipp auf die Zeile von vorhin. Danach rollt er.
-        bindings: {if (alt.isNotEmpty && !_alles) const SingleActivator(LogicalKeyboardKey.arrowUp): _aufschlagen},
-        child: bild,
-      ),
+    return CallbackShortcuts(
+      // Pfeil hoch schlägt auf, was schon gesagt ist, wie ein Tipp auf die Zeile von vorhin. Danach rollt er.
+      bindings: {if (alt.isNotEmpty && !_alles) const SingleActivator(LogicalKeyboardKey.arrowUp): _aufschlagen},
+      child: MFokusFang(onZurueck: _weiter, child: bild),
     );
   }
 

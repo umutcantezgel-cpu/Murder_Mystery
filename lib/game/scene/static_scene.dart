@@ -106,12 +106,16 @@ class StaticDrawable {
   bool fort = false;
 
   /// Grober Silhouetten-Test gegen ein Bildschirm-Rechteck (Spielerfigur).
-  bool occludes(Rect r) {
+  ///
+  /// Ein einzelnes Möbel zählt erst, wenn es bis zur Mitte von [r] reicht: Die Standuhr gleich neben dem
+  /// Detektiv soll man sehen, eine Hecke dagegen besteht aus vielen Stücken und öffnet sich im Ganzen.
+  bool occludes(Rect r, {bool nurWennMittig = false}) {
     if (!bounds.overlaps(r)) return false;
+    final allein = nurWennMittig && prop != null && !prop!.type.contains('hecke');
     final cx = Iso.sx(x + 0.5, y + 0.5);
     final top = (x + y) * Iso.halfH - height * Iso.unitZ;
     final bottom = (x + y + 2) * Iso.halfH;
-    for (final px in [r.left + 6, r.center.dx, r.right - 6]) {
+    for (final px in allein ? [r.center.dx - 3, r.center.dx + 3] : [r.left + 6, r.center.dx, r.right - 6]) {
       final dx = (px - cx).abs();
       if (dx >= Iso.halfW) continue;
       final t = top + dx * 0.5, b = bottom - dx * 0.5;

@@ -111,6 +111,9 @@ class _KochenState extends HandgriffZustand<Kochen> {
   }
 
   @override
+  bool get springt => false;
+
+  @override
   Object? dingBei(Offset p) => _bei(p);
 
   @override

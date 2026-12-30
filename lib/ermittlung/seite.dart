@@ -61,6 +61,7 @@ import 'stand.dart';
 import 'taten.dart' show schlaeftFest;
 import 'verhoer.dart';
 import 'weiter.dart';
+import 'wohin.dart';
 import 'wand.dart';
 
 /// Ein langes Ermittlungskapitel (Route `/ermittlung/<akte>/<nr>`).
@@ -1107,7 +1108,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   }
 
   /// Etwas aus dem Notizbuch wählen; danach geht es zurück ins vorige Fenster.
-  void _waehleFakt(String frage, void Function(String fakt) dann, {required String wer, PortraitStimmung stimmung = PortraitStimmung.ruhig, bool Function(String fakt)? gezeigt}) {
+  void _waehleFakt(String frage, void Function(String fakt) dann, {required String wer, PortraitStimmung stimmung = PortraitStimmung.ruhig, bool Function(String fakt)? gezeigt, String? zuerst}) {
     final zurueck = _fenster!;
     final (klang, druck, tut) = (_klang, _druck, _tut);
     void wieder() => _oeffne(zurueck, klang: klang, druck: druck, tut: tut);
@@ -1123,6 +1124,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         stimmung: stimmung,
         sprecher: _sprecher,
         gezeigt: gezeigt,
+        zuerst: zuerst,
         onErtrag: (_) {},
         onZu: wieder,
         onWahl: (f) {
@@ -1133,7 +1135,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     );
   }
 
-  void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)), wer: p, stimmung: schlaeftFest(_stand, p) ? PortraitStimmung.schlafend : PortraitStimmung.ruhig, gezeigt: (f) => _stand.gezeigt(p, f));
+  void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)), wer: p, stimmung: schlaeftFest(_stand, p) ? PortraitStimmung.schlafend : PortraitStimmung.ruhig, gezeigt: (f) => _stand.gezeigt(p, f), zuerst: sollSehen(_stand, p)?.id);
 
   void _verhoer(Verhoer v) {
     // Je weiter das Verhör und je dünner die Geduld, desto enger wird die Musik.
@@ -1150,7 +1152,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       final e = _stand.widersprich(v, i, f);
       void dann() {
         if (!e.fertig) setState(() => _druck = druck());
-        if (e.fertig) _person(v.person);
+        // Hat die Person jetzt etwas Neues zur Begrüßung zu sagen, gehört das ins nächste Gespräch: Erst geschieht, was nach dem Geständnis geschieht.
+        if (e.fertig) _stand.gegruesst(v.person) ? _person(v.person) : _schliesse();
         _zeige(
           e.ertrag,
           lampe: true,
@@ -1197,7 +1200,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   void _auftakt(Verhoer v, VoidCallback fenster) => _zeige((zeilen: v.runden[_stand.verhoerStand(v).runde].auftakt, neu: const []), titel: v.titel, lampe: true, danach: fenster);
 
-  void _notizbuch() => _oeffne(tut: 'notizbuch', () => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, sprecher: _sprecher, merk: _wandMerk, onZu: _zu, onErtrag: _zeige));
+  void _notizbuch() => _oeffne(tut: 'notizbuch', () => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, sprecher: _sprecher, merk: _wandMerk, onZu: _zu, onErtrag: _gedanke));
+
+  /// Zwei Notizen haben einen Gedanken ergeben. Gibt es sonst nichts zu verbinden, geht danach das Notizbuch zu, und man sieht das neue Ziel.
+  void _gedanke(Ertrag e) => _zeige(e, danach: _stand.offeneSchluesse > 0 ? null : _schliesse);
 
   final _wandMerk = WandMerk();
   final _zielMerk = ZielMerk();

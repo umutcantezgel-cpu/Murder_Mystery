@@ -8,6 +8,7 @@ import '../klang/kapitelstimme.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../party/gespraechsbuehne.dart' show Bauchbinde;
+import '../stil/fokus_rahmen.dart';
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
 import '../ui/widgets/portrait.dart';
@@ -63,8 +64,19 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
   final _bemerkt = <int>{};
   Timer? _regung, _schluss;
 
+  /// Die Knöpfe unter den Sätzen. Mit Tasten führt derselbe Satz ein zweites Mal hierher, ein drittes Mal hört man ihn wieder.
+  final _knoepfe = FocusNode(debugLabel: 'Verhör: Knöpfe', canRequestFocus: false, skipTraversal: true);
+  bool _warUnten = false;
+
   /// Die Person sagt den Satz; nach gut der Hälfte verrät sie sich, wenn er nicht stimmt.
   void _hoere(int i, Behauptung b) {
+    if (_satz == i && !_warUnten && FokusRahmen.sichtbar) {
+      if (MFokus.hauptknopf(_knoepfe, szene: false) case final knopf?) {
+        _warUnten = true;
+        return FokusRahmen.waehle(knopf);
+      }
+    }
+    _warUnten = false;
     final wer = widget.verhoer.person, dauer = widget.stimme?.dauer(wer, b.text) ?? Kapitelstimme.lesezeit(b.text);
     _regung?.cancel();
     _schluss?.cancel();
@@ -191,6 +203,7 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
   void dispose() {
     _regung?.cancel();
     _schluss?.cancel();
+    _knoepfe.dispose();
     _flug.dispose();
     _blick.dispose();
     _ort.dispose();
@@ -294,21 +307,24 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
                           duration: MBewegung.schnell(context),
                           layoutBuilder: mBlendstapel,
                           child: Passtext(
-                            karte == null ? l.ermittlung_verhoer_hand : (karte.text.isEmpty ? karte.titel : karte.text),
+                            karte == null ? (FokusRahmen.sichtbar ? l.ermittlung_verhoer_tasten : l.ermittlung_verhoer_hand) : (karte.text.isEmpty ? karte.titel : karte.text),
                             key: ValueKey(_karte),
                             stufen: flach ? const [(17, 4), (15.5, 5)] : (breit ? const [(19, 4), (17, 5)] : const [(16, 3), (14.5, 5), (13.5, 7)]),
                             stil: s.text.copyWith(height: 1.28, color: karte == null ? f.papierLeise : f.papier),
                           ),
                         ),
                       ),
-                    Wrap(
-                      spacing: MMass.s8,
-                      runSpacing: MMass.s8,
-                      children: [
-                        if (satz != null) MKnopf(text: l.ermittlung_widersprechen, onPressed: () => karte == null ? _dann(widget.onWidersprechen, satz) : _spiele(karte.id, satz)),
-                        if (satz != null && r.behauptungen[satz].mehr.isNotEmpty) MKnopf(text: l.ermittlung_nachhaken, art: MKnopfArt.zweit, onPressed: () => _dann(widget.onNachhaken, satz)),
-                        if (!hilfe) MKnopf(text: widget.stand.siegelHeil ? l.siegel_hilfe : l.ermittlung_hilfe, art: MKnopfArt.leise, onPressed: () => widget.stand.hilfGelesen(hilfeId)),
-                      ],
+                    Focus.withExternalFocusNode(
+                      focusNode: _knoepfe,
+                      child: Wrap(
+                        spacing: MMass.s8,
+                        runSpacing: MMass.s8,
+                        children: [
+                          if (satz != null) MKnopf(text: l.ermittlung_widersprechen, onPressed: () => karte == null ? _dann(widget.onWidersprechen, satz) : _spiele(karte.id, satz)),
+                          if (satz != null && r.behauptungen[satz].mehr.isNotEmpty) MKnopf(text: l.ermittlung_nachhaken, art: MKnopfArt.zweit, onPressed: () => _dann(widget.onNachhaken, satz)),
+                          if (!hilfe) MKnopf(text: widget.stand.siegelHeil ? l.siegel_hilfe : l.ermittlung_hilfe, art: MKnopfArt.leise, onPressed: () => widget.stand.hilfGelesen(hilfeId)),
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -486,7 +502,7 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
       knoepfe: [
         if (widget.stand.hilfenGelesen(hilfeId) == 0) MKnopf(text: widget.stand.siegelHeil ? l.siegel_hilfe : l.ermittlung_hilfe, art: MKnopfArt.leise, onPressed: () => widget.stand.hilfGelesen(hilfeId)),
         MKnopf(text: l.ermittlung_nachhaken, art: MKnopfArt.zweit, onPressed: satz == null || r.behauptungen[satz].mehr.isEmpty ? null : () => _dann(widget.onNachhaken, satz)),
-        MKnopf(text: l.ermittlung_widersprechen, icon: Icons.gavel_rounded, onPressed: satz == null ? null : () => _dann(widget.onWidersprechen, satz)),
+        Focus.withExternalFocusNode(focusNode: _knoepfe, child: MKnopf(text: l.ermittlung_widersprechen, icon: Icons.gavel_rounded, onPressed: satz == null ? null : () => _dann(widget.onWidersprechen, satz))),
       ],
     );
   }

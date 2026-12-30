@@ -26,6 +26,7 @@ import 'zuege.dart';
     return w.any(gesagt.contains) && bringt.any(dafuer.contains) || w.any(geholfen.contains) && lohnt();
   }
 
+  final zeigen = zuZeigen(stand);
   return (
     stellen: {
       for (final s in stand.stellen)
@@ -33,13 +34,32 @@ import 'zuege.dart';
     },
     personen: {
       for (final p in stand.personen.keys)
-        if (gemeint(name(p), _sagt(stand, p), () => stand.hatNeues(p) || _sagt(stand, p).any(dafuer.contains))) p,
+        if (gemeint(name(p), _sagt(stand, p), () => stand.hatNeues(p) || _sagt(stand, p).any(dafuer.contains)) || zeigen.allen && sollSehen(stand, p) != null) p,
     },
     dinge: {
       for (final d in stand.kapitel.dinge.values)
         if (d.gibt.any((m) => dafuer.contains(m) && !stand.weiss(m)) && !stand.verschlossen(d.id)) d.id,
     },
   );
+}
+
+/// „Zeig die Quittungen herum.“ Sagt das Ziel, dass man etwas zeigen soll, dann [was] davon schon im Notizbuch steht, und
+/// ob es alle sehen sollen. Das verrät nichts: Wer etwas dazu weiß, zeigt sich erst, wenn man es ihm hinlegt.
+({List<Fakt> was, bool allen}) zuZeigen(ErmittlungsStand stand) {
+  final text = stand.ziele.where((z) => !stand.erreicht(z)).firstOrNull?.text ?? '', de = sprache.value == 'de';
+  if (!RegExp(de ? r'\b[Zz]eig\b' : r'(^|[.!?,] |\band )[Ss]how\b(?! you\b)').hasMatch(text)) return (was: const [], allen: false);
+  final gesagt = _worte(text);
+  return (
+    was: [for (final f in stand.notizbuch) if (_worte(f.titel).any(gesagt.contains)) f],
+    allen: RegExp(de ? r'\bherum\b|\bden anderen\b|\ballen\b' : r'\baround\b|\bthe others\b|\beveryone\b|\beverybody\b').hasMatch(text),
+  );
+}
+
+/// Was man dieser Person nach dem Ziel noch zeigen sollte; `null`, wenn sie es kennt.
+Fakt? sollSehen(ErmittlungsStand stand, String person) {
+  if (stand.gespraechMit(person) == null) return null;
+  final offen = [for (final f in zuZeigen(stand).was) if (!stand.gezeigt(person, f.id)) f];
+  return offen.where((f) => stand.antwortet(person, f.id)).lastOrNull ?? offen.lastOrNull;
 }
 
 /// Was man an einer Stelle erfahren kann.

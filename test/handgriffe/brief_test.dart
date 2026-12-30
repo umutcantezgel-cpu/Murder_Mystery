@@ -1,9 +1,12 @@
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/brief.dart';
 import 'package:mordakte/handgriffe/brief_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff.dart';
+import 'package:mordakte/handgriffe/zustand.dart';
 
 import 'probe.dart';
 import 'szenen.dart';
@@ -128,6 +131,30 @@ void main() {
     expect(s.umriss.contains(Offset(s.blatt.left + 2, 0)), isTrue);
     expect(s.umriss.contains(Offset(s.blatt.right - 2, 0)), isFalse);
     expect(s.umriss.getBounds().width, lessThan(s.blatt.width * 0.6));
+  });
+
+  testWidgets('Nur mit E: Ins Leere gedrückt, geht es zum nächsten Stück, und am Ende ist E „Weiter“', (t) async {
+    HandgriffErgebnis? e;
+    await zeigeHandgriff(t, haelfteSzene, onFertig: (r) => e = r, groesse: const Size(1280, 720));
+    final z = t.state<HandgriffZustand>(find.byWidgetPredicate((w) => w is ZerrissenerBrief));
+    expect(z.dingBei(z.zeiger), isNull);
+    await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await warte(t);
+    expect(z.dingBei(z.zeiger), isNotNull);
+    for (var i = 0; i < 14; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.keyT);
+      await warte(t, 3);
+    }
+    await warte(t);
+    final weiter = find.byKey(const Key('handgriff-knopf')), fertig = find.byKey(const Key('brief-fertig'));
+    for (var i = 0; i < 12 && e == null; i++) {
+      if (weiter.evaluate().isEmpty && fertig.evaluate().isEmpty) await t.sendKeyEvent(LogicalKeyboardKey.keyT);
+      await warte(t);
+      await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await warte(t);
+    }
+    expect(e?.geschafft, isTrue);
+    await t.pumpWidget(const SizedBox());
   });
 
   testWidgets('Antippen dreht, Tipps legen, dann liest man und streicht an', (t) async {

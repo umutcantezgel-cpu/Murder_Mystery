@@ -79,6 +79,9 @@ class _PackenState extends HandgriffZustand<Packen> {
   }
 
   @override
+  bool get springt => !_spiel.voll;
+
+  @override
   Object? dingBei(Offset p) => _bei(p);
 
   @override

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../geschichte/schattenriss.dart';
@@ -64,7 +65,7 @@ class Meldung extends StatelessWidget {
 /// Am PC liegt links die Liste, rechts das aufgeschlagene Blatt, darunter die Plätze zum Verbinden.
 /// Auf dem Handy ist jedes davon eine eigene Seite. Notizen lassen sich überall aufeinander ziehen.
 class NotizbuchFenster extends StatefulWidget {
-  const NotizbuchFenster({super.key, required this.stand, required this.onZu, required this.onErtrag, this.onWahl, this.frage, this.look, this.stimmung = PortraitStimmung.ruhig, this.gezeigt, this.sprecher, this.merk});
+  const NotizbuchFenster({super.key, required this.stand, required this.onZu, required this.onErtrag, this.onWahl, this.frage, this.look, this.stimmung = PortraitStimmung.ruhig, this.gezeigt, this.zuerst, this.sprecher, this.merk});
   final ErmittlungsStand stand;
   final VoidCallback onZu;
   final void Function(Ertrag e) onErtrag;
@@ -77,6 +78,9 @@ class NotizbuchFenster extends StatefulWidget {
 
   /// Hat die Person das schon gesehen?
   final bool Function(String fakt)? gezeigt;
+
+  /// Beim Vorlegen: die Karte, die zuerst vorn liegt.
+  final String? zuerst;
 
   /// Mit beiden hängt alles an der Fallwand, und die Liste ist der zweite Weg.
   final Sprecher? Function(String wer)? sprecher;
@@ -153,6 +157,7 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
           stimmung: widget.stimmung,
           sprecher: sprecher,
           gezeigt: widget.gezeigt,
+          zuerst: widget.zuerst,
           filter: stand.notizbuch.length > 8 ? _filter(l) : null,
           wechsel: stand.notizbuch.length > 8 ? knopf : null,
           onWahl: w,
@@ -248,6 +253,17 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
     _schlageAuf(_offen == id ? null : id);
   }
 
+  /// Von der aufgeschlagenen Karte, sonst von der, auf der man gerade steht, geht ein Faden aus. Hängt er schon, endet er hier.
+  void _fadenMitTaste() {
+    final hier = _wand.currentState?.imFokus, von = _faden == null ? _offen ?? hier : hier;
+    if (von == null || stand.notizbuch.length < 2) return;
+    if (_faden != null) return _karte(von);
+    setState(() {
+      _faden = von;
+      _offen = _meldung = null;
+    });
+  }
+
   Widget _alsWand(L l, WandMerk m) {
     final f = MFarben.von(context);
     final s = MSchrift.von(context);
@@ -257,7 +273,9 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
     final kopf = rand.top + (breit ? 112.0 : 84.0);
     final hoehe = MediaQuery.sizeOf(context).height;
     final hinweis = _faden != null ? l.ermittlung_faden_wohin : _meldung;
-    return MFokusFang(
+    return CallbackShortcuts(
+      bindings: {const SingleActivator(LogicalKeyboardKey.keyF): _fadenMitTaste, const SingleActivator(LogicalKeyboardKey.keyL): _fadenMitTaste},
+      child: MFokusFang(
       onZurueck: () {
         if (_faden == null && _offen == null) return widget.onZu();
         setState(() => _faden = _offen = null);
@@ -327,8 +345,29 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
                 ),
               ),
             ),
+          if (breit && Eingabe.tastatur && _faden == null && offen == null && stand.notizbuch.length > 1)
+            Positioned(
+              left: 40,
+              bottom: rand.bottom + MMass.s16,
+              child: IgnorePointer(
+                child: ExcludeSemantics(
+                  child: Row(
+                    children: [
+                      const MTaste('E', pad: 'A', hell: true),
+                      const SizedBox(width: MMass.s8),
+                      Text(l.ermittlung_wand_lesen, style: s.leise),
+                      const SizedBox(width: MMass.s20),
+                      const MTaste('F', pad: 'X', hell: true),
+                      const SizedBox(width: MMass.s8),
+                      Text(l.ermittlung_faden_spannen, style: s.leise),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           Positioned(top: rand.top + (breit ? MMass.s20 : MMass.s8), right: breit ? MMass.s20 : MMass.s8, child: ZuKnopf(onZu: widget.onZu)),
         ],
+      ),
       ),
     );
   }
@@ -338,6 +377,8 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
         if (stand.notizbuch.length > 1)
           MKnopf(
             text: l.ermittlung_faden_spannen,
+            taste: 'F',
+            pad: 'X',
             art: _pruefKnopf(l, offen) == null ? MKnopfArt.haupt : MKnopfArt.zweit,
             icon: Icons.hub_outlined,
             onPressed: () => setState(() {

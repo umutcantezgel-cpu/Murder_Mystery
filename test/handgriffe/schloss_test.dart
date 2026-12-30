@@ -139,7 +139,12 @@ void main() {
         await warte(t, 2);
       }
 
-      await dreh(28);
+      // Pfeile: Jeder Druck ist genau eine Marke, auch schnell hintereinander.
+      for (var i = 0; i < 28; i++) {
+        await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+        if (i.isEven) await t.pump(const Duration(milliseconds: 30));
+      }
+      await dreh(0);
       await dreh(-46);
       await dreh(73);
       await warte(t, 60);

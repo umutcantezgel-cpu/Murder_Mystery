@@ -7060,6 +7060,10 @@ class LDe extends L {
   String get handgriff_tresor_sitzt => 'Die Zahl sitzt. Jetzt andersherum.';
 
   @override
+  String get handgriff_tresor_gewaehlt =>
+      'Gewählt. Die nächste stellst du andersherum ein.';
+
+  @override
   String get handgriff_tresor_nichts => 'Hier klickt nichts. Such weiter.';
 
   @override
@@ -7820,6 +7824,10 @@ class LDe extends L {
   @override
   String get ermittlung_verhoer_hand =>
       'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.';
+
+  @override
+  String get ermittlung_verhoer_tasten =>
+      'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und widersprich dem falschen Satz mit einem Beweis.';
 
   @override
   String get abzeichen_seite => 'Abzeichen';
@@ -9588,6 +9596,9 @@ class LDe extends L {
 
   @override
   String get ermittlung_faden_spannen => 'Faden spannen';
+
+  @override
+  String get ermittlung_wand_lesen => 'Lesen';
 
   @override
   String get ermittlung_faden_wohin =>
