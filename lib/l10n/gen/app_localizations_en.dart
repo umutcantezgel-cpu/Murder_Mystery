@@ -26044,6 +26044,119 @@ class LEn extends L {
   }
 
   @override
+  String get fahnd_text =>
+      'One person guesses while everyone else sees the word on their own screen. The catch: each of them has a secret rule and may only sing, only whisper or only ask questions.';
+
+  @override
+  String get fahnd_unter =>
+      'Everyone can see the word except one of you. And the clues have to follow strange rules.';
+
+  @override
+  String get fahnd_hin => 'Start the manhunt';
+
+  @override
+  String get fahnd_1 =>
+      'One person guesses and picks a drawer. Everyone else sees the word and describes it.';
+
+  @override
+  String get fahnd_2 =>
+      'While describing you have a secret rule. Stick to it, however silly it gets.';
+
+  @override
+  String get fahnd_3 =>
+      'Once the word is out, somebody taps “Got it”. At the end a star goes to the best clues.';
+
+  @override
+  String get fahnd_punkte =>
+      'Every word you guess scores one point, the star scores two.';
+
+  @override
+  String get fahnd_schalter => 'Secret rules';
+
+  @override
+  String get fahnd_schalter_text =>
+      'Everyone gets a different one: only sing, only whisper, only ask questions.';
+
+  @override
+  String fahnd_zug(int n, int ganz) {
+    return 'Turn $n of $ganz';
+  }
+
+  @override
+  String get fahnd_du_raetst => 'You are guessing!';
+
+  @override
+  String get fahnd_du_raetst_text =>
+      'Pick a drawer. Then everyone will see the word except you.';
+
+  @override
+  String fahnd_raet(String name) {
+    return '$name is guessing';
+  }
+
+  @override
+  String get fahnd_raet_text =>
+      'You are about to see the word. Describe it, but do not say it.';
+
+  @override
+  String get fahnd_vorschrift => 'For your eyes only';
+
+  @override
+  String get fahnd_vorschrift_text =>
+      'It counts as soon as talking is allowed. Do not tell.';
+
+  @override
+  String fahnd_stern_ging(String name) {
+    return 'The star went to $name.';
+  }
+
+  @override
+  String get fahnd_stern_dir => 'The star went to you!';
+
+  @override
+  String get fahnd_ohren => 'Prick up your ears!';
+
+  @override
+  String get fahnd_schwer => 'Too hard';
+
+  @override
+  String get fahnd_stern => 'Whose clues were the best?';
+
+  @override
+  String get fahnd_stern_text =>
+      'Now you can see what they were allowed to do. Tap somebody, the star is worth two points.';
+
+  @override
+  String fahnd_stern_andere(String name) {
+    return '$name is awarding the star';
+  }
+
+  @override
+  String get fahnd_niemand => 'No star';
+
+  @override
+  String get fahnd_woerter => 'These were the words';
+
+  @override
+  String get fahnd_ruht_text => 'It takes at least two people to guess.';
+
+  @override
+  String get fahnd_ehre_ohr => 'Guessed the most';
+
+  @override
+  String get fahnd_ehre_stern => 'The finest clues';
+
+  @override
+  String get fahnd_stern_nur => 'Tap somebody. The star is worth two points.';
+
+  @override
+  String get fahnd_augen => 'Keep your eyes open!';
+
+  @override
+  String get fahnd_stirn_text =>
+      'Pick a drawer. After that everyone sees the word except you.';
+
+  @override
   String get ankunft_g13_leuchten => 'Shine the torch';
 
   @override

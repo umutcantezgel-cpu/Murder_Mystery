@@ -40,6 +40,7 @@ class Gesuchtvorrat {
     zuletzt = zeilen('zuletzt');
     belohnung = zeilen('belohnung');
     anstoesse = zeilen('anstoesse');
+    vorschriften = zeilen('vorschriften');
   }
 
   late final List<Fach> faecher;
@@ -52,6 +53,9 @@ class Gesuchtvorrat {
 
   /// Kleine Schubser für alle, denen für den Hut nichts einfällt.
   late final List<String> anstoesse;
+
+  /// Wie jemand reden muss, wenn alle das Wort auf dem eigenen Gerät sehen. Für jede Person eine andere.
+  late final List<String> vorschriften;
 
   static Future<Gesuchtvorrat> laden(String sprache, [AssetBundle? bundle]) async =>
       Gesuchtvorrat(jsonDecode(await (bundle ?? rootBundle).loadString('content/gesucht/vorrat.json')) as Map<String, dynamic>, sprache);
