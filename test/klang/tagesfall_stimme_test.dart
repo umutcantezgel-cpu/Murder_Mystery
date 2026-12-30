@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/klang/aufnahmen.dart';
+import 'package:mordakte/geraet/stimmlager.dart';
 import 'package:mordakte/klang/tagesfall_stimme.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/party/stimme.dart';
@@ -87,6 +88,20 @@ void main() {
     await t.pumpWidget(blatt(irrtum: true));
     await t.pump();
     expect(stimme.gesagt, ['tagesfall/mantel', 'still', 'tagesfall/mantel.tipp']);
+    expect(find.text('Vorlesen'), findsOneWidget);
+  });
+
+  testWidgets('Auf dem Handy kommt der Knopf, sobald die Stimmen aus dem Netz da sind', (t) async {
+    var da = false;
+    Aufnahmen.instanz.da = (_) => da;
+    addTearDown(() => Aufnahmen.instanz.da = null);
+    addTearDown(() => Stimmlager.instanz.sprache = 'de');
+    await t.pumpWidget(seite(TagesfallStimme(folge: fall)));
+    expect(find.text('Vorlesen'), findsNothing);
+    da = true;
+    // Jede Änderung im Lager sagt Bescheid.
+    Stimmlager.instanz.sprache = 'en';
+    await t.pump();
     expect(find.text('Vorlesen'), findsOneWidget);
   });
 

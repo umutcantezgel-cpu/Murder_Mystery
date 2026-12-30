@@ -87,6 +87,8 @@ void main() {
     await t.sendKeyEvent(LogicalKeyboardKey.escape);
     await p.warte();
     expect(find.byType(Boulespiel), findsNothing);
+    // Nach dem letzten Satz kommt die Musik erst nach einer Weile zurück.
+    await t.pump(const Duration(seconds: 1));
   });
 
   testWidgets('Beginnt der andere, hört man trotzdem erst seine Begrüßung; spannend wird die Musik erst, wenn es knapp ist', (t) async {
@@ -138,6 +140,8 @@ void main() {
     p.seite.spieleBoule('mila');
     await bis(p, () => t.any(find.byType(Boulespiel)) && spiel(t).partie != null);
     expect(spiel(t).partie!.punkte, punkte);
+    // Nach dem letzten Satz kommt die Musik erst nach einer Weile zurück.
+    await t.pump(const Duration(seconds: 1));
   });
 
   for (final (name, s) in const [('hoch', Size(390, 844)), ('quer', Size(844, 390)), ('klein', Size(320, 568))]) {
