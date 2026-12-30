@@ -29575,4 +29575,81 @@ class LEn extends L {
   @override
   String get handgriff_sprechstunde_tipp =>
       'Whoever’s glowing up there belongs to this card.';
+
+  @override
+  String get umhoeren_titel => 'Keep your ears open';
+
+  @override
+  String get umhoeren_zuhoeren => 'Listen in';
+
+  @override
+  String umhoeren_stand(int gehoert, int gesamt) {
+    return '$gehoert of $gesamt conversations about the night heard';
+  }
+
+  @override
+  String get umhoeren_nacheinander => 'Hear them one by one';
+
+  @override
+  String get umhoeren_selbst => 'Walk around and listen';
+
+  @override
+  String get umhoeren_weiter => 'Keep listening';
+
+  @override
+  String get umhoeren_genug => 'That will do';
+
+  @override
+  String get tipp_umhoeren_titel => 'Walk over and listen';
+
+  @override
+  String get tipp_umhoeren =>
+      'People are standing about in pairs. Where it glows gold, they are talking about the night. The small signs are just gossip. When two of them are done, each goes off to find someone else.';
+
+  @override
+  String get begruessen_titel => 'Say hello to everyone';
+
+  @override
+  String get begruessen_hallo => 'Say hello';
+
+  @override
+  String get begruessen_anfang =>
+      'Walk up to anyone you like. If they can see you, they will wave.';
+
+  @override
+  String begruessen_stand(int begruesst, int gesamt) {
+    return 'You have met $begruesst of $gesamt';
+  }
+
+  @override
+  String get begruessen_nacheinander => 'Meet them one after another';
+
+  @override
+  String get begruessen_selbst => 'Rather greet them yourself';
+
+  @override
+  String get begruessen_freut_mich => 'Pleased to meet you';
+
+  @override
+  String get begruessen_zurueck => 'Welcome! So glad everyone could come.';
+
+  @override
+  String get anklage_selbst => 'Rather walk up to them';
+
+  @override
+  String get anklage_nebeneinander => 'See them side by side';
+
+  @override
+  String get anklage_hingehen =>
+      'Walk up to the person who did it. You only get this one try.';
+
+  @override
+  String get haus_laedt_begruessen => 'Everyone is drifting in …';
+
+  @override
+  String get haus_laedt_umhoeren =>
+      'People are spreading out through the house …';
+
+  @override
+  String get haus_laedt_anklage => 'The four step forward …';
 }

@@ -26,6 +26,7 @@ import 'geraet/stimmlager.dart';
 import 'geschichte/ankunft/ankunft.dart';
 import 'geschichte/auftakt/auftakt.dart';
 import 'meta/meta_store.dart';
+import 'party/umhoeren/seite.dart';
 import 'session/scenario_repository.dart';
 import 'stil/kino.dart' show Kulissenbild;
 import 'stil/schonung.dart';
@@ -90,6 +91,7 @@ Future<void> main() async {
   // Im Browser steht das Bild: Die Fahrt zeichnete dort ohne Pause die ganze Seite neu.
   Kulissenbild.fahrt = !Schonung.an;
   Auftakt.an = true;
+  Umhoeren.an = true;
   Ankunft.an = true;
   if (kIsWeb) await anzeige;
   if (gleichStart) {

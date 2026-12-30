@@ -47749,6 +47749,144 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Wer da oben leuchtet, gehört zu dieser Karte.'**
   String get handgriff_sprechstunde_tipp;
+
+  /// No description provided for @umhoeren_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Hör dich um'**
+  String get umhoeren_titel;
+
+  /// No description provided for @umhoeren_zuhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuhören'**
+  String get umhoeren_zuhoeren;
+
+  /// No description provided for @umhoeren_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{gehoert} von {gesamt} Gesprächen über die Nacht gehört'**
+  String umhoeren_stand(int gehoert, int gesamt);
+
+  /// No description provided for @umhoeren_nacheinander.
+  ///
+  /// In de, this message translates to:
+  /// **'Nacheinander anhören'**
+  String get umhoeren_nacheinander;
+
+  /// No description provided for @umhoeren_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber selbst umhören'**
+  String get umhoeren_selbst;
+
+  /// No description provided for @umhoeren_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter umhören'**
+  String get umhoeren_weiter;
+
+  /// No description provided for @umhoeren_genug.
+  ///
+  /// In de, this message translates to:
+  /// **'Genug gehört'**
+  String get umhoeren_genug;
+
+  /// No description provided for @tipp_umhoeren_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Geh hin und hör zu'**
+  String get tipp_umhoeren_titel;
+
+  /// No description provided for @tipp_umhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Überall stehen Leute zusammen. Wo es golden leuchtet, reden sie über die Nacht. Die kleinen Zeichen sind nur Geplauder. Sind zwei fertig, sucht sich jeder den Nächsten.'**
+  String get tipp_umhoeren;
+
+  /// No description provided for @begruessen_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Sag allen Hallo'**
+  String get begruessen_titel;
+
+  /// No description provided for @begruessen_hallo.
+  ///
+  /// In de, this message translates to:
+  /// **'Hallo sagen'**
+  String get begruessen_hallo;
+
+  /// No description provided for @begruessen_anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Geh hin, zu wem du magst. Wer dich sieht, winkt dir zu.'**
+  String get begruessen_anfang;
+
+  /// No description provided for @begruessen_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{begruesst} von {gesamt} kennst du schon'**
+  String begruessen_stand(int begruesst, int gesamt);
+
+  /// No description provided for @begruessen_nacheinander.
+  ///
+  /// In de, this message translates to:
+  /// **'Nacheinander vorstellen lassen'**
+  String get begruessen_nacheinander;
+
+  /// No description provided for @begruessen_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber selbst begrüßen'**
+  String get begruessen_selbst;
+
+  /// No description provided for @begruessen_freut_mich.
+  ///
+  /// In de, this message translates to:
+  /// **'Freut mich'**
+  String get begruessen_freut_mich;
+
+  /// No description provided for @begruessen_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Willkommen! Schön, dass alle da sind.'**
+  String get begruessen_zurueck;
+
+  /// No description provided for @anklage_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber selbst hingehen'**
+  String get anklage_selbst;
+
+  /// No description provided for @anklage_nebeneinander.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle nebeneinander ansehen'**
+  String get anklage_nebeneinander;
+
+  /// No description provided for @anklage_hingehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Geh zu der Person, die es war. Du hast nur diesen einen Versuch.'**
+  String get anklage_hingehen;
+
+  /// No description provided for @haus_laedt_begruessen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle kommen nach und nach herein …'**
+  String get haus_laedt_begruessen;
+
+  /// No description provided for @haus_laedt_umhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Leute verteilen sich im Haus …'**
+  String get haus_laedt_umhoeren;
+
+  /// No description provided for @haus_laedt_anklage.
+  ///
+  /// In de, this message translates to:
+  /// **'Die vier treten vor …'**
+  String get haus_laedt_anklage;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

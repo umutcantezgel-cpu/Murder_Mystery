@@ -29656,4 +29656,80 @@ class LDe extends L {
   @override
   String get handgriff_sprechstunde_tipp =>
       'Wer da oben leuchtet, gehört zu dieser Karte.';
+
+  @override
+  String get umhoeren_titel => 'Hör dich um';
+
+  @override
+  String get umhoeren_zuhoeren => 'Zuhören';
+
+  @override
+  String umhoeren_stand(int gehoert, int gesamt) {
+    return '$gehoert von $gesamt Gesprächen über die Nacht gehört';
+  }
+
+  @override
+  String get umhoeren_nacheinander => 'Nacheinander anhören';
+
+  @override
+  String get umhoeren_selbst => 'Lieber selbst umhören';
+
+  @override
+  String get umhoeren_weiter => 'Weiter umhören';
+
+  @override
+  String get umhoeren_genug => 'Genug gehört';
+
+  @override
+  String get tipp_umhoeren_titel => 'Geh hin und hör zu';
+
+  @override
+  String get tipp_umhoeren =>
+      'Überall stehen Leute zusammen. Wo es golden leuchtet, reden sie über die Nacht. Die kleinen Zeichen sind nur Geplauder. Sind zwei fertig, sucht sich jeder den Nächsten.';
+
+  @override
+  String get begruessen_titel => 'Sag allen Hallo';
+
+  @override
+  String get begruessen_hallo => 'Hallo sagen';
+
+  @override
+  String get begruessen_anfang =>
+      'Geh hin, zu wem du magst. Wer dich sieht, winkt dir zu.';
+
+  @override
+  String begruessen_stand(int begruesst, int gesamt) {
+    return '$begruesst von $gesamt kennst du schon';
+  }
+
+  @override
+  String get begruessen_nacheinander => 'Nacheinander vorstellen lassen';
+
+  @override
+  String get begruessen_selbst => 'Lieber selbst begrüßen';
+
+  @override
+  String get begruessen_freut_mich => 'Freut mich';
+
+  @override
+  String get begruessen_zurueck => 'Willkommen! Schön, dass alle da sind.';
+
+  @override
+  String get anklage_selbst => 'Lieber selbst hingehen';
+
+  @override
+  String get anklage_nebeneinander => 'Alle nebeneinander ansehen';
+
+  @override
+  String get anklage_hingehen =>
+      'Geh zu der Person, die es war. Du hast nur diesen einen Versuch.';
+
+  @override
+  String get haus_laedt_begruessen => 'Alle kommen nach und nach herein …';
+
+  @override
+  String get haus_laedt_umhoeren => 'Die Leute verteilen sich im Haus …';
+
+  @override
+  String get haus_laedt_anklage => 'Die vier treten vor …';
 }

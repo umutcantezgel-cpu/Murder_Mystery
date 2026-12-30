@@ -86,7 +86,7 @@ Du wählst sie vor jedem Abend.
 
 | Spielweise | So läuft es |
 | --- | --- |
-| **Solo mit Bots** | Du ermittelst allein. Bots spielen die Gäste. Ihre Dossiers bleiben zu. |
+| **Solo mit Bots** | Du gehst selbst durchs Haus, begrüßt die Gäste, hörst zu, wo Leute zusammenstehen, und klagst am Ende an. Bots spielen die Gäste. Ihre Dossiers bleiben zu. |
 | **Ein Gerät reihum** | Ein Gerät geht am Tisch von Hand zu Hand. Rollen und Wahlen sind verdeckt. |
 | **Jeder am eigenen Gerät** | Der Gastgeber öffnet einen Raum mit **6-stelligem Code und QR-Code**. Die Gäste treten mit **Beitreten** bei. Bots füllen freie Rollen, überzählige Geräte werden Assistenten. Das Gastgeber-Gerät muss im Vordergrund bleiben. |
 

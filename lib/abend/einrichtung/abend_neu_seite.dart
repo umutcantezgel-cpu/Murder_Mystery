@@ -206,8 +206,9 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
     super.dispose();
   }
 
+  /// Wer dieselbe Karte noch einmal drückt, meint „Weiter“: So reicht am PC und am Controller eine Taste.
   void _waehleAkte(String id) {
-    if (id == _akteId) return;
+    if (id == _akteId) return _weiter();
     setState(() {
       _akteId = id;
       _verwerfeGeladene();
@@ -227,6 +228,7 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
   }
 
   void _waehleWeise(Spielweise w) {
+    if (w == _weise) return _weiter();
     _weise = w;
     final werte = _geladen?.werte;
     werte?.solo = w == Spielweise.solo;

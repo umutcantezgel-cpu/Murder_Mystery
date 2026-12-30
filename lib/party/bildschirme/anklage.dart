@@ -15,6 +15,8 @@ import '../party_stil.dart';
 import '../personenkachel.dart';
 import '../pinnwand.dart';
 import '../sitzung.dart';
+import '../umhoeren/anklagen.dart';
+import '../umhoeren/seite.dart';
 import 'einfluss_teile.dart' show NachfrageTafel;
 import 'ermittlungsbogen.dart';
 import 'moment.dart' show EinflussDarstellung;
@@ -26,6 +28,8 @@ import 'notizbuch.dart';
 /// vor: Antippen markiert eine Person, „Anklagen“ fragt nach, ob es endgültig
 /// ist. Erst danach ist die Anklage fest, die Person steht allein im Licht und
 /// „Weiter“ wird frei.
+///
+/// Allein geht man selbst zu ihnen hin ([AnklageZuFuss]).
 ///
 /// Alle vier haben dieselbe Gestalt (K-22): Nichts verrät vor der Wahl, wer es
 /// war. Funde, Notizbuch und Ermittlungsbogen sind von hier aus zu erreichen.
@@ -75,10 +79,15 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
       );
 
   Widget _reihe(BuildContext context) {
+    final zuFuss = AnklageZuFuss.moeglich(context, s);
+    if (zuFuss && !Umhoeren.lieberLesen) {
+      return AnklageZuFuss(key: const ValueKey('anklage-zu-fuss'), sitzung: s, onZeigen: _fragen, onNebeneinander: () => setState(() => Umhoeren.lieberLesen = true), werkzeug: _werkzeug());
+    }
     final markiert = _markiert;
     final skala = MediaQuery.textScalerOf(context).scale(1);
     final breit = MRahmen.doppelseite(context);
     final aktionen = [
+      if (zuFuss) MKnopf(key: const ValueKey('anklage-selbst'), text: oberflaeche.anklage_selbst, art: MKnopfArt.zweit, icon: Icons.directions_walk_rounded, onPressed: () => setState(() => Umhoeren.lieberLesen = false)),
       MKnopf(text: s.ui('ui.anklage.anklagen'), icon: Icons.gavel_rounded, onPressed: markiert == null ? null : () => _fragen(markiert)),
     ];
     final hinweis = Text(s.ui('ui.anklage.hinweis'), style: context.schrift.text);
