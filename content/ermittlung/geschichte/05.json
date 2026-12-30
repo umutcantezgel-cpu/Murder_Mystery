@@ -2520,6 +2520,7 @@
    "titel": "Drei Uhr",
    "zeit": "nacht",
    "zu": "an_der_rampe",
+   "ab": 1,
    "personen": {
     "fahrer": "hofmitte",
     "can": "am_hoftor",

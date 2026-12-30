@@ -178,6 +178,7 @@ class _TresorState extends HandgriffZustand<Tresor> {
       onZurueck: widget.onZurueck,
       onTipp: _spiel.offen ? null : _tipp,
       onTaste: _taste,
+      tasten: [HandgriffTaste(l.handgriff_tasten_drehen), HandgriffTaste.druck(l.handgriff_tasten_nehmen)],
       onBlaettern: (um) => _drehe(um.toDouble()),
       meldung: meldung ?? (_begonnen ? null : (_spiel.lauscht ? l.handgriff_tresor_hilfe : l.handgriff_tresor_code)),
       werkzeuge: [if (notizen.isNotEmpty) HandgriffWerkzeug(l.handgriff_notizen, Icons.sticky_note_2_outlined, gewaehlt: false, onTap: () => setState(() => _notizen = true))],

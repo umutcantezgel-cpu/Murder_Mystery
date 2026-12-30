@@ -219,6 +219,9 @@ class StaticScene {
   /// Die fertigen Stücke der letzten Seite, solange der Ort im [Ortslager] liegt (nur im Browser).
   Standbild? standbild;
   Set<Pt> _openDoors = {};
+
+  /// Wer sich den Ort geliehen hatte (`Ortslager.leihe`), hat vielleicht andere Türen offen gelassen.
+  bool fremdeTueren = false;
   late final Rect worldBounds;
 
   /// Teppiche auf dem Boden, mit eigener Farbe oder `null` für die der Akte.

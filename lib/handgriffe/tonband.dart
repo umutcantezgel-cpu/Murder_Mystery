@@ -356,6 +356,7 @@ class _TonbandState extends HandgriffZustand<Tonband> {
         onZurueck: widget.onZurueck,
         onTipp: s != null && s.phase.index < BandPhase.ganz.index ? _tipp : null,
         onTaste: _tastatur,
+        tasten: [HandgriffTaste(l.handgriff_tasten_spulen), HandgriffTaste.druck(l.handgriff_tasten_hoeren)],
         onBlaettern: _blaettern,
         meldung: meldung ?? (s?.phase == BandPhase.einsetzen ? l.handgriff_band_schnipsel : (_begonnen ? null : l.handgriff_band_hilfe)),
         leiste: s?.phase == BandPhase.einsetzen ? _Schnipselleiste(s!, _lege) : null,

@@ -61,6 +61,9 @@ class _SchluesselbundState extends HandgriffZustand<Schluesselbund> {
   }
 
   @override
+  Object? dingBei(Offset p) => _schluesselBei(p) ?? _schlossBei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -347,7 +350,7 @@ class _Maler extends CustomPainter {
       m.inHand(c, k, z._spitze[k.nr], (1 - z._inHand[k.nr]) * math.pi * 0.9);
     }
     maleEffekte(c, z.effekte, t);
-    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     c.restore();
   }
 

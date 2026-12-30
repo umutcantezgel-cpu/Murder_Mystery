@@ -880,7 +880,7 @@ rosalie: Dann hätte ich nur fragen müssen.
 +nichts
 rosalie: Sie wird mir nie wieder so weiß.
 = I'll never get one that white again.
-@ereignis e_tuer wenn=m_weisse_rose
+@ereignis e_tuer wenn=m_weisse_rose zu=12.5/10.5
 # Bis zur Tür
 = As far as the door
 Rosalie geht neben dir her durch den Flur, die Praline auf der flachen Hand. Vor den Laternen bleibt sie stehen und gibt sie dir.

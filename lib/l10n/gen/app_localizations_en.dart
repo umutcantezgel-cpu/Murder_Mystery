@@ -6504,6 +6504,42 @@ class LEn extends L {
   String get handgriff_tasten_scharf => 'focus';
 
   @override
+  String get handgriff_tasten_waehlen => 'choose';
+
+  @override
+  String get handgriff_tasten_drehen => 'turn';
+
+  @override
+  String get handgriff_tasten_tippen => 'type';
+
+  @override
+  String get handgriff_tasten_nehmen => 'take';
+
+  @override
+  String get handgriff_tasten_schieben => 'slide';
+
+  @override
+  String get handgriff_tasten_fragen => 'ask';
+
+  @override
+  String get handgriff_tasten_spielen => 'play';
+
+  @override
+  String get handgriff_tasten_hoeren => 'listen';
+
+  @override
+  String get handgriff_tasten_spulen => 'hold to wind';
+
+  @override
+  String get handgriff_tasten_hinstellen => 'place';
+
+  @override
+  String get handgriff_tasten_weiter => 'next';
+
+  @override
+  String get handgriff_tasten_uhrzeit => 'time';
+
+  @override
   String get handgriff_tasten_klopfen => 'knock';
 
   @override

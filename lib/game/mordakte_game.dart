@@ -352,6 +352,14 @@ class MordakteGame extends Game with KeyboardEvents {
   double _strecke = 0;
   Standbild? _bereitFuer;
 
+  /// Diese Welt liegt über einer anderen, die stillsteht. Zeigen beide denselben Ort, nimmt sie deren Haus mit ([Ortslager.leihe]).
+  bool darfLeihen = false;
+  StaticScene? _geliehen;
+
+  /// Das Haus, das gerade zu sehen ist (Tests).
+  @visibleForTesting
+  StaticScene? get ort => _scene;
+
   /// Die Seite blendet noch ein: Solange fängt die Welt nicht an zu entstehen, sonst bliebe die
   /// Blende auf halbem Weg stehen.
   bool wartet = false;
@@ -875,6 +883,10 @@ class MordakteGame extends Game with KeyboardEvents {
           for (final d in scene.doors)
             if (d.door!.locked == imPlanZu && _dingStand[(d.x, d.y)] == s) Pt(d.x, d.y),
         };
+    if (scene.fremdeTueren && !identical(scene, _geliehen)) {
+      scene.fremdeTueren = false;
+      _setzeOffeneTueren();
+    }
     final auf = _dingStand.isEmpty ? const <Pt>{} : mit(DingStand.offen, true);
     final zu = _dingStand.isEmpty ? const <Pt>{} : mit(DingStand.verschlossen, false);
     if (!setEquals(zu, _tuerenZu)) {
@@ -1250,7 +1262,11 @@ class MordakteGame extends Game with KeyboardEvents {
     _standfelder.vergiss();
     _szenen.values.forEach(Ortslager.gib);
     _szenen.clear();
-    if (_scene case final ort? when Schonung.an) {
+    if (_geliehen case final ort?) {
+      _geliehen = null;
+      _standbild?.dispose();
+      Ortslager.bringe(ort);
+    } else if (_scene case final ort? when Schonung.an) {
       Ortslager.gib(ort..standbild = _standbild);
     } else {
       if (_scene case final ort?) Ortslager.gib(ort);
@@ -1651,7 +1667,8 @@ class MordakteGame extends Game with KeyboardEvents {
         Ortslager.gib(_szenen.remove(_szenen.keys.firstWhere((k) => k != s.id))!);
       }
     } else if (alt != null) {
-      Ortslager.gib(alt);
+      identical(alt, _geliehen) ? Ortslager.bringe(alt) : Ortslager.gib(alt);
+      _geliehen = null;
     }
     _scene = null;
     _buildFailed = false;
@@ -1659,6 +1676,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final gespeichert = _szenen.remove(s.id);
       final ort =
           gespeichert ??
+          (darfLeihen && alt == null ? _geliehen = Ortslager.leihe(s, _stueckAufloesung) : null) ??
           Ortslager.nimm(s, _stueckAufloesung, () {
             szenenGebacken++;
             return StaticScene.build(s, bogenAufloesung: _stueckAufloesung);

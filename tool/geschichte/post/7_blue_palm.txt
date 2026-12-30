@@ -243,7 +243,7 @@ Daran hängt ein Zettel: „Lassen wir hier. Lohnt sich nicht, die immer hin und
 = An order
 „Für den ersten Mai: zwei Eier, weich. Niemand auf der Welt kann das so wie Sie.“
 = “For the first of May: two eggs, soft-boiled. Nobody in the world does them like you.”
-++fund bleistift_amsel was=zettel x=84 y=22 gross=0.8 sicht=lupe
+++fund bleistift_amsel was=notenzettel x=84 y=22 gross=0.65 sicht=lupe
 # Drei Takte Noten, winzig
 = Three bars of music, tiny
 Jemand hat das Lied der Amsel aufgeschrieben. Darunter steht: „Zweite Stimme: wir.“
@@ -355,12 +355,12 @@ Ein Kiesel. Er war einmal das Tor.
 = A pebble. It used to be the goal.
 ++ding was=muenze x=38 y=42 gross=0.8
 ++ding was=muenze x=50 y=38 gross=1.25
-++fund muenzen was=muenze x=44 y=40 gross=1.0
+++fund muenzen was=muenzreihe x=44 y=40 gross=0.65
 # Drei Münzen, der Größe nach
 = Three coins, in order of size
 Sie stecken in einer Ritze. „Für Himbeer“ hat jemand mit Kreide daneben geschrieben.
 = They’re tucked into a crack. Somebody has written “for raspberry” next to them in chalk.
-++fund kreidewagen was=stiftstummel x=68 y=60 gross=1.4 farbe=f0ead8
+++fund kreidewagen was=kreide x=68 y=60 gross=1.1 farbe=f0ead8
 # Ein Stück Kreide
 = A piece of chalk
 Daneben ist ein Eiswagen auf den Boden gemalt, mit Noten über dem Dach. Vor der Klappe steht ein sehr kleiner Mensch.
@@ -494,7 +494,7 @@ Seine Brille. Sie ist beschlagen vom vielen Nachdenken.
 ++ding was=papiere x=56 y=56 gross=1.6 lose=ja ueber=muenzen_telefon
 Versuche einundvierzig bis dreihundertneun. Es wird nicht besser.
 = Attempts forty-one to three hundred and nine. They aren’t getting any better.
-++fund muenzen_telefon was=muenze x=56 y=58 gross=1.0
+++fund muenzen_telefon was=muenzturm x=56 y=58 gross=0.8
 # Ein Türmchen aus Münzen
 = A little tower of coins
 Ein Zettel klemmt darunter: „Für das Telefon. Sobald ich lache.“

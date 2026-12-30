@@ -75,7 +75,7 @@ Das Profil besteht nur noch aus Klebstoff. In der Mitte ist ein Loch, und in dem
 = A small boot, right beside it
 Tiefes Profil, ganz neu. Sie hat gute Stiefel. Er hat dafür gesorgt.
 = Deep tread, brand new. She has good boots. He made sure of that.
-++fund kreidezahl was=zettel x=78 y=34 gross=0.9 sicht=lupe
+++fund kreidezahl was=schuhumriss x=78 y=34 gross=0.62 sicht=lupe
 # Ein Zettel mit einem Umriss
 = A piece of paper with an outline
 Jemand hat nachts um einen Schuh herumgemalt, ganz genau. Daneben steht: „Fünfundvierzig. Breit!!!“

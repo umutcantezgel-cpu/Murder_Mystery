@@ -6522,6 +6522,42 @@ class LDe extends L {
   String get handgriff_tasten_scharf => 'scharf stellen';
 
   @override
+  String get handgriff_tasten_waehlen => 'wählen';
+
+  @override
+  String get handgriff_tasten_drehen => 'drehen';
+
+  @override
+  String get handgriff_tasten_tippen => 'tippen';
+
+  @override
+  String get handgriff_tasten_nehmen => 'nehmen';
+
+  @override
+  String get handgriff_tasten_schieben => 'schieben';
+
+  @override
+  String get handgriff_tasten_fragen => 'fragen';
+
+  @override
+  String get handgriff_tasten_spielen => 'spielen';
+
+  @override
+  String get handgriff_tasten_hoeren => 'hören';
+
+  @override
+  String get handgriff_tasten_spulen => 'halten zum Spulen';
+
+  @override
+  String get handgriff_tasten_hinstellen => 'hinstellen';
+
+  @override
+  String get handgriff_tasten_weiter => 'weiter';
+
+  @override
+  String get handgriff_tasten_uhrzeit => 'Uhrzeit';
+
+  @override
   String get handgriff_tasten_klopfen => 'klopfen';
 
   @override

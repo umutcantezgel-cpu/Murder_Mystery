@@ -269,6 +269,39 @@ final Map<String, Fundstueck> _kleinkram = {
     s.glas(vieleck(const [Offset(1.6, 0), Offset(2.4, -0.8), Offset(3.2, 0), Offset(2.4, 0.8)]), s.wahl(const Color(0xFF9C1F34)), dichte: 0.8);
     s.kreis(const Offset(2.2, -0.25), 0.14, const Color(0xEEFFFFFF));
   }),
+  // Zwei Rollen in Bankpapier, eine liegt an der anderen. Vorn sieht man die letzte Münze.
+  'muenzrollen': Fundstueck(11, 8, (s) {
+    final f = s.wahl(const Color(0xFFD9C49A));
+    for (final (o, w, farbe) in [(const Offset(0.5, -1.7), -0.05, f), (const Offset(-0.5, 1.5), 0.07, ton(f, -0.08))]) {
+      s.c
+        ..save()
+        ..translate(o.dx, o.dy)
+        ..rotate(w);
+      final rolle = Path()
+        ..moveTo(-4, -1.5)
+        ..lineTo(3.4, -1.5)
+        ..quadraticBezierTo(4.4, 0, 3.4, 1.5)
+        ..lineTo(-4, 1.5)
+        ..close();
+      s.koerper(rolle, farbe, h: 0.7, glanz: 0.1);
+      s.c
+        ..save()
+        ..clipPath(rolle);
+      // Rund wird die Rolle durch das Licht: oben hell, unten im Schatten.
+      s.c.drawRect(const Rect.fromLTRB(-4, -1.5, 4.4, 1.5), Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x2EFFFFFF), Color(0x66FFFFFF), Color(0x00FFFFFF), Color(0x73331F0C)], stops: [0, 0.24, 0.5, 1]).createShader(const Rect.fromLTRB(-4, -1.5, 4.4, 1.5)));
+      s.c.drawRect(const Rect.fromLTRB(-1.3, -1.6, 0.9, 1.6), Paint()..color = const Color(0x8A3E6B58));
+      // Unter dem Papier zeichnen sich die Ränder der Münzen ab.
+      for (var x = -3.3; x < 3.6; x += 0.62) {
+        s.strich(Offset(x, -1.4), Offset(x + 0.12, 1.4), const Color(0x1F3A2712), 0.08);
+      }
+      s.c.restore();
+      // Am Ende ist das Papier eingeschlagen, in der Mitte bleibt die Münze frei.
+      s.koerper(ovalPfad(const Offset(-4, 0), 1.5, 3), ton(farbe, 0.12), h: 0.1);
+      s.metall(ovalPfad(const Offset(-4.05, 0), 1.05, 2.2), _silber, h: 0.08);
+      s.linie(ovalPfad(const Offset(-4.05, 0), 0.78, 1.7), ton(_silber, -0.35), 0.08);
+      s.c.restore();
+    }
+  }),
   'geldschein': Fundstueck(11, 5.6, (s) {
     final f = s.wahl(const Color(0xFFA9B78F));
     s.papier(s.blatt(11, 5.6), f, fasern: 40);

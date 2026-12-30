@@ -405,7 +405,7 @@ countess: Sagen Sie es so, wie er es sagte. Freundlich. Er war kein Mann, der Ü
 +nichts
 countess: Pst. Man hört ja nichts.
 = Shh. One can't hear a thing.
-@ereignis e_platz wenn=raetsel:r_plaetze zu=im_gang
+@ereignis e_platz wenn=raetsel:r_plaetze zu=im_gang ab=2
 # Auf die Plätze
 = To Your Places
 Türen klappen. Jemand sucht seine Hausschuhe. Dessert läuft einmal durch alle Wagen und zählt nach.

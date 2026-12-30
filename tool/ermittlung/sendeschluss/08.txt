@@ -109,12 +109,12 @@ $ menge: 8
 = A blank sheet from Quast's stack
 Oben links hat er schon „Hm“ darauf geschrieben. Sonst ist es ganz.
 = In the top left-hand corner he has already written “Hm”. Apart from that it is whole.
-+fund kante was=kratzer x=52 y=74 gross=0.9 sicht=lupe
++fund kante was=zacken x=52 y=74 gross=0.9 sicht=lupe
 # Ein winziger Zacken
 = A tiny nick
 Die Kante ist schnurgerade, bis auf eine Stelle. Dort hat die Schere einen Zahn.
 = The edge is dead straight, except in one place. That is where the scissors have a tooth.
-+fund streifen was=kratzer x=80 y=64 gross=0.9 sicht=lupe
++fund streifen was=zacken x=80 y=64 gross=0.9 sicht=lupe
 # Derselbe Zacken
 = The same nick
 Auch auf Veras Streifen, auch an der unteren Kante. Leg die beiden übereinander, und du siehst nur noch einen.

@@ -17,6 +17,7 @@ import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/stil/thema.dart';
 
+import '../../test/handgriffe/hoer_szenen.dart';
 import '../../test/handgriffe/probe.dart';
 import '../../test/handgriffe/szenen.dart';
 import '../../test/party_widgets/hilfe.dart';
@@ -87,7 +88,7 @@ void main() {
   // Was dabeisteht, sobald die Tasten den Zeiger lenken.
   szene('tasten', (t) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.linux;
-    for (final (name, s) in const [('garten', gartenSzene), ('laermstreifen', laermstreifenSzene), ('birnen', birnenSzene), ('packen', packenSzene), ('sterne', sterneSzene), ('chemie', chemieSzene), ('fernrohr', _rohr), ('kuh', kuhSzene), ('knoten', knotenSzene)]) {
+    for (final (name, s) in const [('garten', gartenSzene), ('laermstreifen', laermstreifenSzene), ('birnen', birnenSzene), ('packen', packenSzene), ('sterne', sterneSzene), ('chemie', chemieSzene), ('fernrohr', _rohr), ('kuh', kuhSzene), ('knoten', knotenSzene), ('zahlenschloss', zahlenschlossSzene), ('tresor', tresorSzene), ('scheibe', scheibeSzene), ('gebote', geboteSzene), ('rohrpost', rohrpostSzene), ('fragestreifen', fragestreifenSzene), ('protokoll', protokollSzene), ('funk', funkSzene), ('klavier', klavierSzene), ('tonband', tonbandSzene), ('stimmprobe', stimmprobeSzene), ('geraeusche', geraeuscheSzene), ('schritte', schritteSzene)]) {
       await zeige(t, s);
       await ruhe(t);
       await t.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);

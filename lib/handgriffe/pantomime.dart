@@ -102,6 +102,9 @@ class _PantomimeState extends HandgriffZustand<Pantomime> {
   }
 
   @override
+  Object? dingBei(Offset p) => _frei ? _kartenBei(p) : null;
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -398,7 +401,7 @@ class _Maler extends CustomPainter {
     for (final (i, k) in spiel.karten.indexed) {
       if (k.id == z._hand || k.id == z._gehalten) karte(i);
     }
-    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

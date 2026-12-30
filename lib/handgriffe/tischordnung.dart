@@ -270,6 +270,7 @@ class _TischordnungState extends AufgabeZustand<Tischordnung> {
       onZurueck: onZurueck,
       onTipp: ende ? null : tipp,
       onTaste: _taste,
+      tasten: HandgriffTaste.waehlen(l),
       meldung: meldung ?? (_spiel.sitz.nonNulls.isEmpty && _gewaehlt == null ? anleitung(l) : null),
       szene: LayoutBuilder(
         builder: (context, box) {

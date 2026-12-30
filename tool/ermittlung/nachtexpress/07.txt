@@ -731,7 +731,7 @@ Kein Amt, keine Uhrzeit, kein Name vom Fräulein am Schalter. Das kam nie von de
 = Violet letters
 Nicht schwarz wie bei der Bahnpost. In diesem Zug gibt es genau ein violettes Farbband.
 = Not black, like in the mail car. There is exactly one violet typewriter ribbon on this train.
-+fund zacken was=kratzer x=70 y=70 gross=0.8 sicht=lupe
++fund zacken was=zacken x=70 y=70 gross=0.8 sicht=lupe
 # Der untere Rand
 = The bottom edge
 Geschnitten, schnurgerade. Nur an einer Stelle ist ein winziger Zacken.

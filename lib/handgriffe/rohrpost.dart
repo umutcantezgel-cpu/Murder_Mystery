@@ -222,6 +222,7 @@ class _RohrpostState extends AufgabeZustand<Rohrpost> {
       onZurueck: onZurueck,
       onTipp: ende ? null : tipp,
       onTaste: _taste,
+      tasten: HandgriffTaste.waehlen(l),
       werkzeuge: [HandgriffWerkzeug(l.handgriff_locken_vorn, Icons.replay_rounded, gewaehlt: false, onTap: _vonVorn)],
       fertig: ende || _spiel.fertig ? null : HandgriffFertig(l.handgriff_rohrpost_hebel, _zieh, schluessel: const Key('rohrpost-hebel')),
       meldung: meldung ?? (_spiel.offen && _weg == null && !ende ? l.handgriff_rohrpost_hilfe : null),

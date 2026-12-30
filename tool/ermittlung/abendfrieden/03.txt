@@ -302,7 +302,7 @@ $ streu: ["bluete", "laub", "kiesel"]
 $ menge: 18
 +ding was=erdklumpen x=22 y=58 gross=1.2 lose=ja
 +ding was=laub x=62 y=26 gross=1.2 lose=ja ueber=schild
-+fund schild was=zettel x=62 y=26 gross=0.7 sicht=lupe
++fund schild was=preisschild x=62 y=26 gross=0.8 sicht=lupe
 # Ein Preisschild
 = A price label
 „Edelrose, drei zum Preis von zwei.“ Daneben hat ein Fingernagel angefangen zu kratzen und nicht mehr aufgehört, bis jemand klopfte.

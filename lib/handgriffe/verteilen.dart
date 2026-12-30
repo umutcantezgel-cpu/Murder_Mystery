@@ -66,6 +66,9 @@ class _VerteilenState extends HandgriffZustand<Verteilen> {
   }
 
   @override
+  Object? dingBei(Offset p) => _dingBei(p) ?? _personBei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   LookDef? _look(int i) {
@@ -325,7 +328,7 @@ class _Maler extends CustomPainter {
     if (z._griff case final d?) m.ding(c, d, z._orte[d.nr], z._mass[d.nr], heben: z._heben[d.nr]);
     if (!z._begonnen && s.liegen.isNotEmpty) maleTippRing(c, p.dingplaetze[s.liegen.first.nr].center, t, r: 5);
     maleEffekte(c, z.effekte, t);
-    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     c.restore();
   }
 

@@ -123,7 +123,10 @@ Stelle, die nicht im Text oder auf der fehlenden Hälfte steht, fällt weg.
 Der echte Raum der Akte ist die Bühne. Für jede Uhrzeit zieht man die Figuren an
 ihre Plätze (oder tippt erst die Figur, dann den Platz an). „Abspielen“ lässt sie
 gehen und hält an, sobald etwas nicht stimmen kann. Eine neue Uhrzeit beginnt
-dort, wo die letzte aufhörte. Den Bildausschnitt wählt das Spiel nach den Plätzen.
+dort, wo die letzte aufhörte. Den Bildausschnitt wählt das Spiel nach den Plätzen:
+Passen sie nicht groß genug ins Bild, bleibt die Kamera nah dran und wandert mit dem
+Zeiger, dem Finger oder den Pfeiltasten. Was dann außerhalb liegt, steht mit Namen und
+Pfeil am Rand. Beim Abspielen geht die Kamera mit denen mit, die sich gerade regen.
 
 | Feld | Bedeutung |
 | --- | --- |

@@ -229,6 +229,7 @@ class _KlavierState extends HandgriffZustand<Klavier> {
       onZurueck: widget.onZurueck,
       onTipp: s.phase == KlavierPhase.nachspiel ? _tipp : null,
       onTaste: _tastatur,
+      tasten: [HandgriffTaste(l.handgriff_tasten_waehlen), HandgriffTaste.druck(l.handgriff_tasten_spielen)],
       meldung: meldung ?? (_begonnen ? (s.phase == KlavierPhase.nachspiel ? l.handgriff_klavier_du : null) : l.handgriff_klavier_hilfe),
       werkzeuge: [if (notizen.isNotEmpty) HandgriffWerkzeug(l.handgriff_notizen, Icons.sticky_note_2_outlined, gewaehlt: false, onTap: () => setState(() => _notizen = true))],
       fertig: s.phase == KlavierPhase.geschafft ? null : HandgriffFertig(_begonnen ? l.handgriff_klavier_nochmal : l.handgriff_klavier_hoeren, _vorspiel, schluessel: const Key('klavier-hoeren')),

@@ -10933,6 +10933,78 @@ abstract class L {
   /// **'scharf stellen'**
   String get handgriff_tasten_scharf;
 
+  /// Handgriff, Tastenhilfe unten am PC: Aufgaben, in denen die Pfeile von Ding zu Ding springen: steht hinter dem Bild der Pfeiltasten
+  ///
+  /// In de, this message translates to:
+  /// **'wählen'**
+  String get handgriff_tasten_waehlen;
+
+  /// Handgriff, Tastenhilfe unten am PC: Schlösser und Scheiben: steht hinter dem Bild der Pfeiltasten
+  ///
+  /// In de, this message translates to:
+  /// **'drehen'**
+  String get handgriff_tasten_drehen;
+
+  /// Handgriff, Tastenhilfe unten am PC: Zahlenschloss: steht hinter dem Bild der Ziffern- oder Buchstabentasten
+  ///
+  /// In de, this message translates to:
+  /// **'tippen'**
+  String get handgriff_tasten_tippen;
+
+  /// Handgriff, Tastenhilfe unten am PC: Tresor, Karten: steht hinter dem Bild der Taste E
+  ///
+  /// In de, this message translates to:
+  /// **'nehmen'**
+  String get handgriff_tasten_nehmen;
+
+  /// Tastenhilfe: Die Pfeile schieben einen Streifen hin und her
+  ///
+  /// In de, this message translates to:
+  /// **'schieben'**
+  String get handgriff_tasten_schieben;
+
+  /// Tastenhilfe: Die Taste stellt die gelegte Frage
+  ///
+  /// In de, this message translates to:
+  /// **'fragen'**
+  String get handgriff_tasten_fragen;
+
+  /// Tastenhilfe: Die Taste schlägt den gewählten Ton am Klavier an
+  ///
+  /// In de, this message translates to:
+  /// **'spielen'**
+  String get handgriff_tasten_spielen;
+
+  /// Tastenhilfe: Die Taste lässt das Band oder die Stimme laufen und hält sie an
+  ///
+  /// In de, this message translates to:
+  /// **'hören'**
+  String get handgriff_tasten_hoeren;
+
+  /// Tastenhilfe: Solange man die Pfeile hält, spult das Tonband
+  ///
+  /// In de, this message translates to:
+  /// **'halten zum Spulen'**
+  String get handgriff_tasten_spulen;
+
+  /// Handgriff Tathergang, Tastenhilfe unten am PC: stellt die gewählte Figur auf den Platz, steht hinter dem Bild der Taste E
+  ///
+  /// In de, this message translates to:
+  /// **'hinstellen'**
+  String get handgriff_tasten_hinstellen;
+
+  /// Was die Taste davor tut: zur nächsten Uhrzeit gehen, wenn alle Figuren stehen. Klein geschrieben, steht nach der Taste.
+  ///
+  /// In de, this message translates to:
+  /// **'weiter'**
+  String get handgriff_tasten_weiter;
+
+  /// Handgriff Tathergang, Tastenhilfe unten am PC: wechselt die Uhrzeit, steht hinter dem Bild der Tasten Bild auf und Bild ab
+  ///
+  /// In de, this message translates to:
+  /// **'Uhrzeit'**
+  String get handgriff_tasten_uhrzeit;
+
   /// Handgriff Klopfzeichen, Tastenhilfe unten am PC: steht hinter dem Bild der Taste E
   ///
   /// In de, this message translates to:

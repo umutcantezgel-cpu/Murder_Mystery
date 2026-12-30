@@ -1059,7 +1059,7 @@ Der Kessel ist {woran} ausgegangen. Nachgelegt haben {wer}, und jeder hat geglau
 - ein Satz: „Ich habe nachgelegt.“
 = one sentence: “I've put some on.”
 
-@ereignis e_bericht9 wenn=bericht
+@ereignis e_bericht9 wenn=bericht zu=5.5/5.5
 # Du auch?
 = You too?
 Du liest es laut vor, mitten im Kesselhaus. Alle sind gekommen. Allein friert man zu sehr.

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -114,5 +115,56 @@ void main() {
     await warte(t, 3);
     expect(e?.geschafft, isTrue);
     await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Mit den Pfeiltasten von Platz zu Platz, E stellt hin, unten liegen die Figuren', (t) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    await zeigeHandgriff(t, hallenSzene, daten: klassenDaten('ravensmoor'), groesse: const Size(1280, 720));
+    await warte(t, 20);
+    // Der erste Druck zeigt nur, wo man ist, der zweite stellt hin.
+    await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await warte(t, 2);
+    expect(find.textContaining('hinstellen'), findsOneWidget);
+    double blass(String id) => t.widget<Opacity>(find.descendant(of: find.byKey(ValueKey('tatfigur-$id')), matching: find.byType(Opacity)).first).opacity;
+    final erste = (hallenSzene['figuren']! as List).first as String;
+    expect(blass(erste), 1);
+    await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await warte(t, 2);
+    expect(blass(erste), 0.5, reason: 'steht jetzt im Raum, die Nächste ist dran');
+    // Hinunter bis zur Reihe der Figuren und dort zurück zur ersten.
+    for (var i = 0; i < 8; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await warte(t, 1);
+    }
+    for (var i = 0; i < 6 && blass(erste) < 1; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await warte(t, 1);
+    }
+    expect(blass(erste), 1, reason: 'wieder gewählt');
+    // Stehen alle, führt E durch die Uhrzeiten und spielt am Ende ab. Dort überspringt es die Wege.
+    final figuren = hallenSzene['figuren']! as List, uhr = hallenSzene['momente']! as List;
+    await t.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    for (var i = 0; i < 12 && find.textContaining('weiter').evaluate().isEmpty; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await warte(t, 1);
+    }
+    expect(find.textContaining('weiter'), findsOneWidget);
+    expect([for (final f in figuren) blass(f as String)].where((b) => b < 1), hasLength(figuren.length - 1), reason: 'alle stehen, eine ist gewählt');
+    for (var i = 0; i < uhr.length * 2 && find.byKey(const Key('tathergang-los')).evaluate().isNotEmpty; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await warte(t, 1);
+    }
+    expect(find.byKey(const Key('tathergang-los')), findsNothing, reason: 'es läuft ab');
+    for (var i = 0; i < 40 && find.byKey(const Key('tathergang-los')).evaluate().isEmpty; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await warte(t, 4);
+    }
+    expect(find.byKey(const Key('tathergang-los')), findsOneWidget, reason: 'alle am selben Ort, das kann nicht stimmen');
+    // Wegnehmen geht weiter mit Entf.
+    await t.sendKeyEvent(LogicalKeyboardKey.delete);
+    await warte(t, 2);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+    debugDefaultTargetPlatformOverride = null;
   });
 }

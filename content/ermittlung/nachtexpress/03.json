@@ -1289,10 +1289,10 @@
       "text": "Vier Zehen und ein Ballen. So hält kein Kellner ein Tablett."
      },
      {
-      "was": "tassenrand",
+      "was": "zuckerdose",
       "x": 72,
       "y": 68,
-      "gross": 1.0,
+      "gross": 0.8,
       "sicht": "lupe",
       "id": "dose",
       "name": "Die Zuckerdose",

@@ -1134,7 +1134,7 @@ Frau Tams verkauft jedes Jahr eine von diesen Karten, immer an denselben Mann. E
 = Mrs. Tams sells one of these cards every year, always to the same man. Afterwards he stands in front of the letter box for half an hour. She won’t say who he is. She only looked out at the quay.
 
 // ------------------------------------------------------------- Die Stimme
-@ereignis stimme16 wenn=raetsel:r_funk16 zu=stationsmitte_hafen
+@ereignis stimme16 wenn=raetsel:r_funk16 zu=stationsmitte_hafen ab=2
 # Mitten im Satz
 = In the middle of a sentence
 Über dem Kai begrüßt Frau Adomako gerade einen Frachter. „Schön, dass Sie da“, sagt der Lautsprecher. Dann knackt es, und man hört nichts mehr.

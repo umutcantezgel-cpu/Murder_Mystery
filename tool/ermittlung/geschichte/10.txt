@@ -1997,7 +1997,7 @@ Walter stellt den Frachtschein zu, denn er hält nie einen Brief zurück. Er hat
 Marcy war die Beste, die sie je hatte. Hedda hat es gerade zum ersten Mal laut gesagt. Zu dir, nicht zu ihr.
 = Marcy was the best she ever had. Hedda has just said it out loud for the first time. To you, not to her.
 
-@ereignis zwoelf10 wenn=f_b_fatma,f_b_burgwart,f_b_frank zeit=nacht zu=an_der_tonbandmaschine
+@ereignis zwoelf10 wenn=f_b_fatma,f_b_burgwart,f_b_frank zeit=nacht zu=an_der_tonbandmaschine ab=4
 # Zwanzig vor acht wird es Mitternacht
 = Midnight at twenty to eight
 Du bist mitten im Foyer, als es anfängt. Aus allen Lautsprechern im Haus schlägt es zwölf. Dann bricht Jubel los, Raketen pfeifen, Geschirr klirrt. Eine warme Stimme sagt: „Ein gutes neues Jahr. Sie haben es geschafft. Ich auch.“

@@ -1474,7 +1474,7 @@ balduin: Nicht? Gott sei Dank! Dann hat er sich nur ausgezogen!
 +nichts
 balduin: Der Schneemann weiß es auch nicht. Ich habe ihn schon gefragt.
 = The snowman doesn't know either. I've already asked him.
-@ereignis e_heim5 wenn=thema:balduin_heim5
+@ereignis e_heim5 wenn=thema:balduin_heim5 zu=4.5/24.5
 # Nach Hause
 = Going home
 Ihr geht zusammen über den Hof. Hinter euch trippelt etwas. Balduin singt lauter. Du drehst dich um. Es ist nichts zu sehen außer Schnee und einem Christbaum, dem schon wieder ein Zuckerstern fehlt.

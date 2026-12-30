@@ -80,6 +80,9 @@ class _NachtragenState extends HandgriffZustand<Nachtragen> {
   }
 
   @override
+  Object? dingBei(Offset p) => _satzBei(p) ?? _belegBei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   LookDef _look(int i) {
@@ -483,7 +486,7 @@ class _Maler extends CustomPainter {
     }
     maleEffekte(c, z.effekte, t);
     if (!z._begonnen && glimmtSatz != null) maleTippRing(c, glimmtBeleg == null ? z._gummi : p.plaetze[glimmtBeleg.nr].center, t, r: 5);
-    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     c.restore();
   }
 

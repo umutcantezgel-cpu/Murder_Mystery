@@ -109,7 +109,7 @@ Ein Karton mit Blitzen. Es sind noch alle da. Er hat Gewitter nie gern gezeigt.
 ++ding was=brille x=68 y=72 gross=1.0
 Seine Lesebrille. Für Nieselregen, der ist immer so klein gedruckt.
 = His reading glasses. For drizzle, which is always in such small print.
-++fund wolke_sonntag was=zettel x=36 y=38 gross=1.3 farbe=d8e2ea
+++fund wolke_sonntag was=pappwolke x=36 y=38 gross=0.9 farbe=d8e2ea
 # Eine Regenwolke aus Pappe
 = A cardboard rain cloud
 Hinten hat er mit Bleistift geübt: „Morgen regnet es. Leider. Bedauerlicherweise. Tut mir leid.“ Alles ist durchgestrichen.
@@ -119,7 +119,7 @@ Hinten hat er mit Bleistift geübt: „Morgen regnet es. Leider. Bedauerlicherwe
 = The top half
 „Sehr geehrter Herr Sonntag, bitte hören Sie auf“. Er hat sie glatt gestrichen, sehr oft.
 = “Dear Mr. Sonntag, please stop”. He has smoothed it out, over and over again.
-++fund sonne_klein was=knopf x=20 y=76 gross=0.8 farbe=e8b830 sicht=lupe
+++fund sonne_klein was=sonnenanhaenger x=20 y=76 gross=0.5 sicht=lupe
 # Eine winzige gelbe Sonne
 = A tiny yellow sun
 Auf der Rückseite steht: „Für den Fall, dass mich jemand vermisst.“
@@ -231,7 +231,7 @@ Es ist nicht Herr Pfote. Es ist die beste graue Socke von Yusufs Vater. Er sucht
 = A small tin
 Drin liegt ein halber Keks. „Für unterwegs“ steht auf dem Deckel. Die andere Hälfte war dann wohl doch zu gut.
 = There’s half a biscuit inside. The lid says “For the journey”. The other half must have been too good after all.
-++fund bild_pfote was=zettel x=26 y=68 gross=1.5 farbe=cfe3f2 dreh=-10 sicht=pinsel
+++fund bild_pfote was=hundebild x=26 y=68 gross=0.96 dreh=-10 sicht=pinsel
 # Ein gemaltes Bild
 = A painted picture
 Ein Hund auf einer Wolke. Er erklärt der Wolke die Welt. Die Wolke hört zu.
