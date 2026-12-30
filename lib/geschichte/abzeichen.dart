@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../buero/rueckweg.dart';
 import '../ermittlung/laden.dart';
 import '../hotel/stand.dart';
 import '../klang/geschichte.dart';
@@ -124,6 +125,38 @@ enum Abzeichen {
 
   /// Unter diesem Namen steht die Tat im Spielstand.
   String get tat => 'tat_$name';
+
+  /// Wo man es sich holt.
+  String get ziel => switch (this) {
+        kammer || ablage || phantom => Routes.geschichteAsservate,
+        kreuzung => Routes.geschichteWege,
+        gericht => Routes.geschichteGericht,
+        gaeste || wunschlos => Routes.buero,
+        nachtwache || meisterdieb => Routes.einsaetze,
+        schatten => Routes.beschattungen,
+        gefallen || album || magnet || matt => Routes.altstadt,
+        puppen || zimmer || lichter || reihum => Routes.puppenhaus,
+        stempler || tablett => Routes.kabinett,
+        abonnent || schnipsel || kiebitz => Routes.zeitung,
+        tagesfall => Routes.tagesfall,
+        portier || schluessel => Routes.hotel,
+        ankunft || kartei || orkan => Routes.passagiere,
+        ohren || goldohr || zettel => Routes.ohrenzeuge,
+        donner || mikrofon || sendeschluss || finger || stammhoerer || weltreise => Routes.aufSendung,
+        antenne || genehmigung || haeferl || nachtzulage => Routes.peilwagen,
+        fuchsbau || reineke => Routes.fuchsjagd,
+        klavier || buchstaben || lichtspiel || reste => Routes.stummfilm,
+        gelogen => Routes.alibi,
+        zug => Routes.augenzeuge,
+        vorhang => Routes.bunterabend,
+        schlagzeile => Routes.geruecht,
+        stirn => Routes.gesucht,
+        grubenlicht => Routes.maulwurf,
+        hausfriede || briefpaar => Routes.unruh,
+        regal => Routes.kasse,
+        stammplatz || hinterzimmer => Routes.stammrunde,
+        _ => Routes.geschichte,
+      };
 
   String titel(L l) => switch (this) {
         schrank => l.abzeichen_schrank,
@@ -380,6 +413,16 @@ Set<Abzeichen> verlieheneAbzeichen(MetaStore m, List<String> kapitel) => {
         if (value.da >= value.von) key,
     };
 
+/// Die drei, denen am wenigsten fehlt. Wer noch gar nichts angefangen hat, bekommt drei leichte zum Einstieg.
+List<Abzeichen> fastGeschafft(Map<Abzeichen, ({int da, int von})> stand) {
+  final offen = [
+    for (final MapEntry(:key, :value) in stand.entries)
+      if (value.da > 0 && value.da < value.von) (a: key, teil: value.da / value.von),
+  ]..sort((a, b) => b.teil == a.teil ? a.a.index - b.a.index : b.teil.compareTo(a.teil));
+  final leicht = const [Abzeichen.schrank, Abzeichen.ankunft, Abzeichen.donner, Abzeichen.matt, Abzeichen.antenne, Abzeichen.klavier].where((a) => stand[a]!.da < stand[a]!.von);
+  return {...offen.map((o) => o.a), ...leicht}.take(3).toList();
+}
+
 /// Was [tun] an Abzeichen bringt, die von keinem Kapitel abhängen.
 /// Wer das aufruft, zeigt sie auch selbst; die kleine Meldung am Rand kommt dafür nicht noch einmal.
 Set<Abzeichen> neueAbzeichen(MetaStore m, VoidCallback tun) {
@@ -513,6 +556,12 @@ class _AbzeichenSeiteState extends State<AbzeichenSeite> {
     );
   }();
 
+  /// Dorthin, wo es dieses Abzeichen gibt. Wer dort wieder geht, landet wieder hier.
+  void _hin(Abzeichen a) {
+    if (a.ziel != widget.zurueck) Rueckweg.merke(a.ziel, heim: widget.zurueck == Routes.geschichte ? Routes.geschichteAbzeichen : Routes.geschichteAbzeichenAusProfil);
+    context.go(a.ziel);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
@@ -546,6 +595,12 @@ class _AbzeichenSeiteState extends State<AbzeichenSeite> {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              if (fastGeschafft(stand) case final nah when nah.isNotEmpty) ...[
+                                Semantics(header: true, child: Text(stand[nah.first]!.da == 0 ? l.abzeichen_anfang : l.abzeichen_nah, style: s.ueberschrift)),
+                                const SizedBox(height: MMass.s12),
+                                for (final a in nah) _Nah(a, stand[a]!, onTap: () => _hin(a)),
+                                const SizedBox(height: MMass.s24),
+                              ],
                               for (final g in Abzeichengruppe.values)
                                 if ([for (final e in stand.entries) if (e.key.gruppe == g) e] case final alle) ...[
                                   if (g.index > 0) const SizedBox(height: MMass.s32),
@@ -568,7 +623,7 @@ class _AbzeichenSeiteState extends State<AbzeichenSeite> {
                                     children: [
                                       for (final da in const [true, false])
                                         for (final e in alle)
-                                          if ((e.value.da >= e.value.von) == da) SizedBox(width: breite, child: _Eintrag(e.key, e.value)),
+                                          if ((e.value.da >= e.value.von) == da) SizedBox(width: breite, child: _Eintrag(e.key, e.value, onTap: () => _hin(e.key))),
                                     ],
                                   ),
                                 ],
@@ -586,10 +641,11 @@ class _AbzeichenSeiteState extends State<AbzeichenSeite> {
 }
 
 class _Eintrag extends StatelessWidget {
-  const _Eintrag(this.abzeichen, this.stand);
+  const _Eintrag(this.abzeichen, this.stand, {required this.onTap});
 
   final Abzeichen abzeichen;
   final ({int da, int von}) stand;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -598,28 +654,96 @@ class _Eintrag extends StatelessWidget {
     final da = stand.da >= stand.von;
     return Semantics(
       label: '${abzeichen.titel(l)}. ${abzeichen.text(l)} ${da ? l.abzeichen_verliehen : (stand.von > 1 ? '${stand.da} / ${stand.von}' : l.abzeichen_offen)}',
+      button: true,
+      onTap: onTap,
       excludeSemantics: true,
-      child: Column(
-        children: [
-          Dienstmarke(abzeichen, da: da, groesse: 108),
-          const SizedBox(height: MMass.s8),
-          Text(abzeichen.titel(l), textAlign: TextAlign.center, style: s.ueberschrift.copyWith(fontSize: 20, height: 1.1, color: da ? f.akzentHell : f.papier)),
-          const SizedBox(height: 4),
-          Text(abzeichen.text(l), textAlign: TextAlign.center, style: s.leise.copyWith(fontSize: 15, height: 1.3)),
-          if (!da && stand.von > 1) ...[
+      child: MTipp(
+        onTap: onTap,
+        child: Column(
+          children: [
+            Dienstmarke(abzeichen, da: da, groesse: 108),
             const SizedBox(height: MMass.s8),
-            SizedBox(
-              width: 112,
-              height: 5,
-              child: DecoratedBox(
-                decoration: BoxDecoration(color: f.papier.withValues(alpha: 0.16)),
-                child: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: stand.da / stand.von, child: ColoredBox(color: f.signal)),
+            Text(abzeichen.titel(l), textAlign: TextAlign.center, style: s.ueberschrift.copyWith(fontSize: 20, height: 1.1, color: da ? f.akzentHell : f.papier)),
+            const SizedBox(height: 4),
+            Text(abzeichen.text(l), textAlign: TextAlign.center, style: s.leise.copyWith(fontSize: 15, height: 1.3)),
+            if (!da && stand.von > 1) ...[
+              const SizedBox(height: MMass.s8),
+              SizedBox(
+                width: 112,
+                height: 5,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(color: f.papier.withValues(alpha: 0.16)),
+                  child: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: stand.da / stand.von, child: ColoredBox(color: f.signal)),
+                ),
               ),
-            ),
-            const SizedBox(height: 3),
-            Text('${stand.da} / ${stand.von}', style: s.leise.copyWith(fontSize: 14)),
+              const SizedBox(height: 3),
+              Text('${stand.da} / ${stand.von}', style: s.leise.copyWith(fontSize: 14)),
+            ],
           ],
-        ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Eins, dem nicht mehr viel fehlt: quer, mit dem Weg dorthin.
+class _Nah extends StatelessWidget {
+  const _Nah(this.abzeichen, this.stand, {required this.onTap});
+
+  final Abzeichen abzeichen;
+  final ({int da, int von}) stand;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), f = MFarben.von(context), s = MSchrift.von(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: MMass.s12),
+      child: Semantics(
+        button: true,
+        label: '${abzeichen.titel(l)}. ${abzeichen.text(l)} ${stand.da} / ${stand.von}',
+        excludeSemantics: true,
+        onTap: onTap,
+        child: MTipp(
+          onTap: onTap,
+          child: MTafel(
+            padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+            child: Row(
+              children: [
+                Dienstmarke(abzeichen, da: false, groesse: 62),
+                const SizedBox(width: MMass.s12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(abzeichen.titel(l), style: s.ueberschrift.copyWith(fontSize: 20, height: 1.1)),
+                      const SizedBox(height: 2),
+                      Text(abzeichen.text(l), style: s.leise.copyWith(fontSize: 15, height: 1.25)),
+                      const SizedBox(height: 7),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: SizedBox(
+                              height: 5,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(color: f.papier.withValues(alpha: 0.16)),
+                                child: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: stand.da / stand.von, child: ColoredBox(color: f.signal)),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: MMass.s12),
+                          Text('${stand.da} / ${stand.von}', style: s.leise.copyWith(fontSize: 14)),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: MMass.s12),
+                Icon(Icons.arrow_forward_rounded, size: 24, color: f.akzentHell),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

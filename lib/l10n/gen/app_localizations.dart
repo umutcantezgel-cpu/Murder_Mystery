@@ -31203,6 +31203,18 @@ abstract class L {
   /// **'Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.'**
   String get abzeichen_hinterzimmer_text;
 
+  /// No description provided for @abzeichen_anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Für den Anfang'**
+  String get abzeichen_anfang;
+
+  /// No description provided for @abzeichen_nah.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast geschafft'**
+  String get abzeichen_nah;
+
   /// No description provided for @abzeichen_gruppe_geschichte.
   ///
   /// In de, this message translates to:

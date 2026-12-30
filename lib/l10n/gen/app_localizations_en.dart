@@ -19349,6 +19349,12 @@ class LEn extends L {
       'Complete all twenty-four of the Regulars’ goals.';
 
   @override
+  String get abzeichen_anfang => 'For Starters';
+
+  @override
+  String get abzeichen_nah => 'Nearly There';
+
+  @override
   String get abzeichen_gruppe_geschichte => 'The Long Story';
 
   @override

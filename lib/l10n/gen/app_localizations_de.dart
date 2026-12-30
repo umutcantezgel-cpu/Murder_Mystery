@@ -19403,6 +19403,12 @@ class LDe extends L {
       'Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.';
 
   @override
+  String get abzeichen_anfang => 'Für den Anfang';
+
+  @override
+  String get abzeichen_nah => 'Fast geschafft';
+
+  @override
   String get abzeichen_gruppe_geschichte => 'Die lange Geschichte';
 
   @override
