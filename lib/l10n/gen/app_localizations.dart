@@ -27801,6 +27801,180 @@ abstract class L {
   /// **'Diese Probe solltest du noch einmal unter die Lupe legen.'**
   String get handgriff_kantenprobe_tippkarte;
 
+  /// Auftrag: herausfinden, von welcher Kastanienfigur die Sätze reden
+  ///
+  /// In de, this message translates to:
+  /// **'Zu wem passen alle Sätze?'**
+  String get handgriff_kastanien_auftrag;
+
+  /// Noch steht keine Figur auf der Bank
+  ///
+  /// In de, this message translates to:
+  /// **'Stell jemanden auf die Bank.'**
+  String get handgriff_kastanien_los;
+
+  /// So probiert man, ob der Kopf verschwindet
+  ///
+  /// In de, this message translates to:
+  /// **'Drück auf den Kopf.'**
+  String get handgriff_kastanien_wiekopf;
+
+  /// So probiert man, was nach einem Sturz passiert
+  ///
+  /// In de, this message translates to:
+  /// **'Heb die Figur hoch und lass sie fallen. Kastanien halten das aus.'**
+  String get handgriff_kastanien_wiekippen;
+
+  /// So sieht man, wie die Figur blinzelt
+  ///
+  /// In de, this message translates to:
+  /// **'Leuchte mit der Laterne ins Gesicht.'**
+  String get handgriff_kastanien_wielicht;
+
+  /// So sieht man, wie lange die Figur nach Hause braucht
+  ///
+  /// In de, this message translates to:
+  /// **'Läute an der Haustür. Bis dorthin sind es zwölf Meter.'**
+  String get handgriff_kastanien_wierufen;
+
+  /// So lässt man die Figur den Zaun streichen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf den Farbeimer.'**
+  String get handgriff_kastanien_wiestreichen;
+
+  /// So lässt man die Straßenbahn kommen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf die Haltestelle.'**
+  String get handgriff_kastanien_wiebahn;
+
+  /// So sieht man, ob die Figur an ihrem Hut hängt
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm den Hut weg.'**
+  String get handgriff_kastanien_wiehut;
+
+  /// Die Figur kommt nicht von allein wieder auf die Beine
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dem Rücken. Tipp die Figur an und dreh sie um.'**
+  String get handgriff_kastanien_umdrehen;
+
+  /// Nach dem Ausprobieren wird der Zettel einsortiert
+  ///
+  /// In de, this message translates to:
+  /// **'Passt der Satz? Leg ihn auf einen der beiden Haufen.'**
+  String get handgriff_kastanien_passt;
+
+  /// Der Zettel kam auf den falschen Haufen
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh noch einmal hin. Das war anders.'**
+  String get handgriff_kastanien_falsch;
+
+  /// Schild am linken Haufen
+  ///
+  /// In de, this message translates to:
+  /// **'Passt'**
+  String get handgriff_kastanien_links;
+
+  /// Schild am rechten Haufen
+  ///
+  /// In de, this message translates to:
+  /// **'Passt nicht'**
+  String get handgriff_kastanien_rechts;
+
+  /// Ergebnis: Die Figur zieht den Kopf ein
+  ///
+  /// In de, this message translates to:
+  /// **'Weg ist der Kopf.'**
+  String get handgriff_kastanien_kopfein;
+
+  /// Ergebnis: Die Figur zieht den Kopf nicht ein
+  ///
+  /// In de, this message translates to:
+  /// **'Der Kopf bleibt, wo er ist.'**
+  String get handgriff_kastanien_kopfbleibt;
+
+  /// Ergebnis: nach dem Fallen
+  ///
+  /// In de, this message translates to:
+  /// **'Steht von allein wieder auf.'**
+  String get handgriff_kastanien_kippenselbst;
+
+  /// Ergebnis: nach dem Fallen
+  ///
+  /// In de, this message translates to:
+  /// **'Einmal umgedreht, und es geht weiter.'**
+  String get handgriff_kastanien_kippenhilfe;
+
+  /// Ergebnis: nach dem Fallen
+  ///
+  /// In de, this message translates to:
+  /// **'Bleibt einfach liegen.'**
+  String get handgriff_kastanien_kippenliegt;
+
+  /// Ergebnis: so blinzelt die Figur
+  ///
+  /// In de, this message translates to:
+  /// **'Das Lid kommt von oben.'**
+  String get handgriff_kastanien_lichtoben;
+
+  /// Ergebnis: so blinzelt die Figur
+  ///
+  /// In de, this message translates to:
+  /// **'Das Lid kommt von unten.'**
+  String get handgriff_kastanien_lichtunten;
+
+  /// Ergebnis: Die Figur blinzelt nie
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Blinzeln. Nicht einmal ein kleines.'**
+  String get handgriff_kastanien_lichtnie;
+
+  /// Ergebnis: Zeit bis zur Haustür
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Sekunden für zwölf Meter.'**
+  String get handgriff_kastanien_rufenblitz;
+
+  /// Ergebnis: Zeit bis zur Haustür
+  ///
+  /// In de, this message translates to:
+  /// **'Elf Sekunden für zwölf Meter.'**
+  String get handgriff_kastanien_rufenflink;
+
+  /// Ergebnis: Zeit bis zur Haustür
+  ///
+  /// In de, this message translates to:
+  /// **'Eine halbe Stunde für zwölf Meter.'**
+  String get handgriff_kastanien_rufenhalbe;
+
+  /// Ergebnis: Zeit bis zur Haustür
+  ///
+  /// In de, this message translates to:
+  /// **'Die ganze Nacht für zwölf Meter.'**
+  String get handgriff_kastanien_rufennacht;
+
+  /// Ergebnis: Die Figur geht nicht los
+  ///
+  /// In de, this message translates to:
+  /// **'Da kommt niemand.'**
+  String get handgriff_kastanien_rufennie;
+
+  /// Alles ist herausgefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder Satz passt.'**
+  String get handgriff_kastanien_ganz;
+
+  /// Tipp: eine Figur im Regal ist umringt
+  ///
+  /// In de, this message translates to:
+  /// **'Versuch es einmal hiermit.'**
+  String get handgriff_kastanien_tippfigur;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

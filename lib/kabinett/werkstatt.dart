@@ -8,6 +8,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef, Rng;
 
 import '../handgriffe/bild/reihe_toene.dart' show Reihentoene;
 import '../handgriffe/faehrte_spiel.dart' show FaehrteSpiel, Spur;
+import '../handgriffe/kastanien_spiel.dart' show Kastanienart, Kastanienprobe;
 import '../handgriffe/landkarte_spiel.dart' show Zeichen;
 import '../handgriffe/lampen_spiel.dart';
 import '../handgriffe/locken_spiel.dart';
@@ -133,6 +134,7 @@ class Werkstatt {
         'packen' => _packen(r, s, v),
         'laermstreifen' => _laermstreifen(r, s, v),
         'kantenprobe' => _kantenprobe(r, s, v),
+        'kastanien' => _kastanien(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -648,6 +650,27 @@ class Werkstatt {
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
     };
+  }
+
+  /// Drei bis sechs Kastanienfiguren und zwei bis vier Sätze, die zusammen nur zu einer passen.
+  Json _kastanien(Rng r, int s, Json v) {
+    final viele = const [3, 4, 5, 6, 6][s], n = const [2, 3, 3, 4, 4][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name}, pool = v['saetze']! as Json;
+    const proben = [Kastanienprobe.kopf, Kastanienprobe.kippen, Kastanienprobe.licht, Kastanienprobe.rufen];
+    while (true) {
+      final figuren = ([...v['figuren']! as List]..shuffleMit(r)).take(viele).cast<List>().toList(), wahl = ([...proben]..shuffleMit(r)).take(n).toList();
+      final arten = [for (final f in figuren) Kastanienart.values.byName('${f[0]}')], wer = r.pick(arten);
+      bool passt(Kastanienart x, List<Kastanienprobe> w) => w.every((p) => x.tut(p) == wer.tut(p));
+      // Es muss genau eine übrig bleiben, und kein Satz darf überflüssig sein.
+      if (arten.where((x) => passt(x, wahl)).length != 1 || s > 0 && wahl.every((p) => arten.where((x) => x.tut(p) == wer.tut(p)).length == 1)) continue;
+      return {
+        'figuren': [for (final f in figuren) {'art': f[0], 'name': _t(f[1] as List)}],
+        'saetze': [
+          for (final p in wahl) {'probe': p.name, 'soll': wer.tut(p), 'text': _t(r.pick((pool[p.name]! as Json)[wer.tut(p)]! as List) as List)},
+        ],
+        'anfang': _satz(r.pick(v['start']! as List), a),
+        'ende': _satz(r.pick(v['ende']! as List), a),
+      };
+    }
   }
 
   /// Zwei bis fünf alte Papiere, jedes mit etwas anderem abgetrennt. Erst weiter oben liegt auch Ähnliches im Kasten.

@@ -17233,6 +17233,100 @@ class LEn extends L {
       'You should put this sample under the lens once more.';
 
   @override
+  String get handgriff_kastanien_auftrag => 'Who do all the sentences fit?';
+
+  @override
+  String get handgriff_kastanien_los => 'Put somebody on the bench.';
+
+  @override
+  String get handgriff_kastanien_wiekopf => 'Press on the head.';
+
+  @override
+  String get handgriff_kastanien_wiekippen =>
+      'Lift the figure up and let it drop. Chestnuts can take it.';
+
+  @override
+  String get handgriff_kastanien_wielicht => 'Shine the lantern in its face.';
+
+  @override
+  String get handgriff_kastanien_wierufen =>
+      'Ring at the front door. It is twelve metres away.';
+
+  @override
+  String get handgriff_kastanien_wiestreichen => 'Tap the paint bucket.';
+
+  @override
+  String get handgriff_kastanien_wiebahn => 'Tap the tram stop.';
+
+  @override
+  String get handgriff_kastanien_wiehut => 'Take the hat away.';
+
+  @override
+  String get handgriff_kastanien_umdrehen =>
+      'Flat on its back. Tap the figure and turn it over.';
+
+  @override
+  String get handgriff_kastanien_passt =>
+      'Does the sentence fit? Put it on one of the two piles.';
+
+  @override
+  String get handgriff_kastanien_falsch => 'Look again. That was different.';
+
+  @override
+  String get handgriff_kastanien_links => 'Fits';
+
+  @override
+  String get handgriff_kastanien_rechts => 'Doesn’t fit';
+
+  @override
+  String get handgriff_kastanien_kopfein => 'The head is gone.';
+
+  @override
+  String get handgriff_kastanien_kopfbleibt => 'The head stays where it is.';
+
+  @override
+  String get handgriff_kastanien_kippenselbst => 'Gets up again by itself.';
+
+  @override
+  String get handgriff_kastanien_kippenhilfe =>
+      'Turned over once, and on it goes.';
+
+  @override
+  String get handgriff_kastanien_kippenliegt => 'Simply stays there.';
+
+  @override
+  String get handgriff_kastanien_lichtoben => 'The lid comes down from above.';
+
+  @override
+  String get handgriff_kastanien_lichtunten => 'The lid comes up from below.';
+
+  @override
+  String get handgriff_kastanien_lichtnie => 'No blinking. Not even a little.';
+
+  @override
+  String get handgriff_kastanien_rufenblitz => 'Two seconds for twelve metres.';
+
+  @override
+  String get handgriff_kastanien_rufenflink =>
+      'Eleven seconds for twelve metres.';
+
+  @override
+  String get handgriff_kastanien_rufenhalbe =>
+      'Half an hour for twelve metres.';
+
+  @override
+  String get handgriff_kastanien_rufennacht => 'All night for twelve metres.';
+
+  @override
+  String get handgriff_kastanien_rufennie => 'Nobody is coming.';
+
+  @override
+  String get handgriff_kastanien_ganz => 'Every sentence fits.';
+
+  @override
+  String get handgriff_kastanien_tippfigur => 'Try this one for a change.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

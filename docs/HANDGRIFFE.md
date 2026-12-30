@@ -1014,6 +1014,22 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `kastanien`: von wem ist hier die Rede?
+
+Auf einer Bank im nächtlichen Garten stehen Figuren aus Kastanien, Eicheln und Nussschalen. Man fasst sie an: Auf den Kopf drücken, hochheben und fallen lassen,
+mit der Laterne ins Gesicht leuchten (das Auge erscheint groß, das Lid kommt von oben oder von unten), an der Haustür läuten und sehen, wie lange jemand für zwölf
+Meter braucht. Mit mehreren Figuren sucht man die, zu der alle Sätze auf den Zetteln passen; Haken und Kreuze kommen von selbst. Mit einer einzigen Figur
+probiert man jeden Satz an ihr aus und legt ihn danach auf einen von zwei Haufen. Wer was tut, steht fest in `Kastanienart`. Regeln: `kastanien_spiel.dart`,
+Figuren und Garten: `bild/kastanien.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `figuren` | eine bis sechs: `art` (`mann`, `dackel`, `schildkroete`, `zwerg`, `kuerbis`, `igel`, `ente`, `schnecke`), `name` (Schildchen, höchstens elf Zeichen), dazu je Probe ein eigener Satz, was man bei ihr liest. Fehlt er, kommt der übliche |
+| `saetze` | `probe`, `soll`, `text`, bei einer einzigen Figur auch `danach` (was man nach dem Ausprobieren liest). Bis zu acht bei einer Figur, bis zu vier bei mehreren, jede Probe nur einmal |
+| ` probe` und `soll` | `kopf`: `ein`, `bleibt`. `kippen`: `selbst`, `hilfe` (muss umgedreht werden), `liegt`. `licht`: `oben`, `unten`, `nie`. `rufen`: `blitz` (zwei Sekunden), `flink` (elf Sekunden), `halbe` (Stunde), `nacht`, `nie`. `streichen`, `bahn`, `hut`: `ja`, `nein` (nur für `mann` gezeichnet) |
+| `links`, `rechts` | die Schilder an den beiden Haufen |
+| `anfang`, `ganz` | am Anfang und am Schluss |
+
 ## `kantenprobe`: womit wurde das Papier abgetrennt?
 
 Unter einer Leselupe liegt ein altes Stück Papier, daneben Schmierpapier und ein Kasten mit Werkzeugen. Man nimmt eines, zieht es auf der gestrichelten Linie

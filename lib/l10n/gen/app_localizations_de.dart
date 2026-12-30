@@ -17284,6 +17284,103 @@ class LDe extends L {
       'Diese Probe solltest du noch einmal unter die Lupe legen.';
 
   @override
+  String get handgriff_kastanien_auftrag => 'Zu wem passen alle Sätze?';
+
+  @override
+  String get handgriff_kastanien_los => 'Stell jemanden auf die Bank.';
+
+  @override
+  String get handgriff_kastanien_wiekopf => 'Drück auf den Kopf.';
+
+  @override
+  String get handgriff_kastanien_wiekippen =>
+      'Heb die Figur hoch und lass sie fallen. Kastanien halten das aus.';
+
+  @override
+  String get handgriff_kastanien_wielicht =>
+      'Leuchte mit der Laterne ins Gesicht.';
+
+  @override
+  String get handgriff_kastanien_wierufen =>
+      'Läute an der Haustür. Bis dorthin sind es zwölf Meter.';
+
+  @override
+  String get handgriff_kastanien_wiestreichen => 'Tipp auf den Farbeimer.';
+
+  @override
+  String get handgriff_kastanien_wiebahn => 'Tipp auf die Haltestelle.';
+
+  @override
+  String get handgriff_kastanien_wiehut => 'Nimm den Hut weg.';
+
+  @override
+  String get handgriff_kastanien_umdrehen =>
+      'Auf dem Rücken. Tipp die Figur an und dreh sie um.';
+
+  @override
+  String get handgriff_kastanien_passt =>
+      'Passt der Satz? Leg ihn auf einen der beiden Haufen.';
+
+  @override
+  String get handgriff_kastanien_falsch =>
+      'Sieh noch einmal hin. Das war anders.';
+
+  @override
+  String get handgriff_kastanien_links => 'Passt';
+
+  @override
+  String get handgriff_kastanien_rechts => 'Passt nicht';
+
+  @override
+  String get handgriff_kastanien_kopfein => 'Weg ist der Kopf.';
+
+  @override
+  String get handgriff_kastanien_kopfbleibt => 'Der Kopf bleibt, wo er ist.';
+
+  @override
+  String get handgriff_kastanien_kippenselbst => 'Steht von allein wieder auf.';
+
+  @override
+  String get handgriff_kastanien_kippenhilfe =>
+      'Einmal umgedreht, und es geht weiter.';
+
+  @override
+  String get handgriff_kastanien_kippenliegt => 'Bleibt einfach liegen.';
+
+  @override
+  String get handgriff_kastanien_lichtoben => 'Das Lid kommt von oben.';
+
+  @override
+  String get handgriff_kastanien_lichtunten => 'Das Lid kommt von unten.';
+
+  @override
+  String get handgriff_kastanien_lichtnie =>
+      'Kein Blinzeln. Nicht einmal ein kleines.';
+
+  @override
+  String get handgriff_kastanien_rufenblitz => 'Zwei Sekunden für zwölf Meter.';
+
+  @override
+  String get handgriff_kastanien_rufenflink => 'Elf Sekunden für zwölf Meter.';
+
+  @override
+  String get handgriff_kastanien_rufenhalbe =>
+      'Eine halbe Stunde für zwölf Meter.';
+
+  @override
+  String get handgriff_kastanien_rufennacht =>
+      'Die ganze Nacht für zwölf Meter.';
+
+  @override
+  String get handgriff_kastanien_rufennie => 'Da kommt niemand.';
+
+  @override
+  String get handgriff_kastanien_ganz => 'Jeder Satz passt.';
+
+  @override
+  String get handgriff_kastanien_tippfigur => 'Versuch es einmal hiermit.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 
