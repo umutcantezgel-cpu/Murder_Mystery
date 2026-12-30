@@ -145,6 +145,17 @@ const Map<String, int> geraeuschNamen = {
   'gesucht_weiter': 2,
   'gesucht_aus': 1,
   // Der Butler war’s!
+  'boule_kies': 4,
+  'boule_schnee': 3,
+  'boule_klack': 5,
+  'boule_sau': 3,
+  'boule_sau_kies': 3,
+  'boule_balken': 3,
+  'boule_rollt': 3,
+  'boule_hand': 3,
+  'boule_schwung': 3,
+  'boule_mass': 2,
+  'boule_kiste': 1,
   'butler_zimmer_0': 1,
   'butler_zimmer_1': 1,
   'butler_zimmer_2': 1,
@@ -511,7 +522,7 @@ const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor',
 const List<int> butlerGaenge = [120, 144, 172, 204];
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'spiel_gesucht', 'spiel_passagiere_abend', 'spiel_maulwurf', 'spiel_stammrunde', 'spiel_elstern', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_ferdinand', 'verhoer_rosalie', 'verhoer_florentin', 'verhoer_valentin', 'verhoer_philippa', 'verhoer_kaspar', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'spiel_vogelfrei'};
+const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'spiel_gesucht', 'spiel_passagiere_abend', 'spiel_maulwurf', 'spiel_stammrunde', 'spiel_elstern', 'spiel_boule', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_ferdinand', 'verhoer_rosalie', 'verhoer_florentin', 'verhoer_valentin', 'verhoer_philippa', 'verhoer_kaspar', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'spiel_vogelfrei'};
 
 /// Stücke, die in Schichten wachsen: `musik_<name>.ogg` allein, darüber `musik_<name>_s1.ogg` bis `_s<Zahl>.ogg`,
 /// alle gleich lang. Wie viele zu hören sind, sagt die Spannung von 0 bis 1.

@@ -36495,6 +36495,108 @@ abstract class L {
   /// **'Neuer Hut'**
   String get hut_nochmal;
 
+  /// Auftrag: Handzeichen nachmachen
+  ///
+  /// In de, this message translates to:
+  /// **'Mach es mit den Händen nach.'**
+  String get handgriff_zeichensprache_auftrag;
+
+  /// Erste Hilfe: eine der gezeichneten Handformen auf das eigene Spiegelbild ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Schau hin. Dann zieh eine Hand auf dein Spiegelbild und mach es nach.'**
+  String get handgriff_zeichensprache_hilfe;
+
+  /// Die Handform stimmt nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Die Finger stehen noch anders.'**
+  String get handgriff_zeichensprache_form;
+
+  /// Die Hand ist an der falschen Stelle des Körpers
+  ///
+  /// In de, this message translates to:
+  /// **'Die Hand gehört woandershin.'**
+  String get handgriff_zeichensprache_stelle;
+
+  /// Die zweite Hand fehlt noch
+  ///
+  /// In de, this message translates to:
+  /// **'Dazu braucht man beide Hände.'**
+  String get handgriff_zeichensprache_beide;
+
+  /// Hand und Stelle stimmen, es fehlt die Bewegung: zweimal antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt tipp zweimal auf die Hand.'**
+  String get handgriff_zeichensprache_tippen;
+
+  /// Es fehlt die Bewegung: in Bögen zur Seite ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt lass sie zur Seite davonhüpfen.'**
+  String get handgriff_zeichensprache_huepfen;
+
+  /// Es fehlt die Bewegung: gedrückt halten
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt halt die Hand einen Moment fest.'**
+  String get handgriff_zeichensprache_still;
+
+  /// Es fehlt die Bewegung: schnell hin und her ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt wackel hin und her.'**
+  String get handgriff_zeichensprache_wackeln;
+
+  /// Es fehlt die Bewegung: vom Kinn weg nach unten ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt zieh die Hand nach vorn weg.'**
+  String get handgriff_zeichensprache_weg;
+
+  /// Es fehlt die Bewegung: nach oben ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt zieh die Hand nach oben.'**
+  String get handgriff_zeichensprache_hoch;
+
+  /// Es fehlt die Bewegung: einen Kreis ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Jetzt führ sie einmal im Kreis.'**
+  String get handgriff_zeichensprache_kreis;
+
+  /// Beim Sprechen: ein anderes gelerntes Zeichen gemacht
+  ///
+  /// In de, this message translates to:
+  /// **'Das war auch ein Wort. Nur nicht dieses.'**
+  String get handgriff_zeichensprache_anderes;
+
+  /// Beim Sprechen: ein Zeichen, das es nicht gibt
+  ///
+  /// In de, this message translates to:
+  /// **'Das war leider kein Wort.'**
+  String get handgriff_zeichensprache_unsinn;
+
+  /// Alle Zeichen gelernt, jetzt aus dem Gedächtnis
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt du. Diesmal zeigt es dir niemand.'**
+  String get handgriff_zeichensprache_danach;
+
+  /// Tipp: Das Zeichen wird noch einmal gezeigt
+  ///
+  /// In de, this message translates to:
+  /// **'Schau noch einmal genau hin.'**
+  String get handgriff_zeichensprache_schau;
+
+  /// Tipp: Die richtige Handform ist gewählt, jetzt an die leuchtende Stelle ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'So stehen die Finger. Jetzt zieh die Hand an ihre Stelle.'**
+  String get handgriff_zeichensprache_finger;
+
   /// Auftrag: kleine Figuren in die Zimmer eines aufgeschnittenen Hauses stellen
   ///
   /// In de, this message translates to:

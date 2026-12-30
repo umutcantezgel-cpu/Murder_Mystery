@@ -23,7 +23,7 @@ import 'zuege.dart';
   final dafuer = {...fehlt, for (final e in stand.kapitel.ereignisse) if (fehlt.contains('ereignis:${e.id}')) ...e.wenn};
   bool gemeint(String titel, Iterable<String> bringt, bool Function() lohnt) {
     final w = _worte(titel);
-    return w.any(gesagt.contains) && bringt.any(fehlt.contains) || w.any(geholfen.contains) && lohnt();
+    return w.any(gesagt.contains) && bringt.any(dafuer.contains) || w.any(geholfen.contains) && lohnt();
   }
 
   return (
@@ -33,7 +33,7 @@ import 'zuege.dart';
     },
     personen: {
       for (final p in stand.personen.keys)
-        if (gemeint(name(p), _sagt(stand, p), () => stand.hatNeues(p) || _sagt(stand, p).any(fehlt.contains))) p,
+        if (gemeint(name(p), _sagt(stand, p), () => stand.hatNeues(p) || _sagt(stand, p).any(dafuer.contains))) p,
     },
     dinge: {
       for (final d in stand.kapitel.dinge.values)

@@ -460,6 +460,7 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_wartesaal` | Kakao für alle | „Vogelfrei“, eingeschneit im Wartesaal: ein Ländler für Zither, Akkordeon und Klarinette, dazu Löffel und Ofen |
 | `musik_spiel_butler_1` bis `…_4` | Sehr wohl! | „Der Butler war’s!“ im Dienst: eine Gavotte aus gezupften Saiten in vier Gängen, jeder schneller, höher und mit einer Stimme mehr. Dazwischen dreht das Spiel die Platte schneller |
 | `musik_spiel_butler` | Nach dem letzten Gast | „Der Butler war’s!“ auf allen anderen Seiten: dieselbe Melodie als langsamer Walzer |
+| `musik_spiel_boule` | Lauf, Gerda! | Boule im Stadtpark: jemand pfeift, Kontrabass, Gitarre und ein Xylophon, das nachmisst. Die zweite Spur macht aus einem knappen Spielstand einen Western |
 | `musik_spiel_kalender` | Fünf vor acht | „Der Abreißkalender“: ein Morgen im Büro, am Ende schlägt es draußen acht |
 | `musik_geschichte_auftakt`, `…_s1` bis `…_s5` | Fünf Laternen | Der gespielte Anfang der Geschichte: erst das Klavier allein, mit jeder Laterne eine Schicht mehr; am Titelbild folgt `stich_titelbild` |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
@@ -480,6 +481,9 @@ Taste zwei Chöre, die sich nicht ganz einig sind. Dazu der Film, der hängen bl
 anläuft (`kino_an`), ein kleiner Saal, der lacht, raunt, staunt und klatscht, und die Schleife `quelle_projektor`. Auch das Publikum
 ist gerechnet, niemand wurde dafür aufgenommen. Alle 25 Notenblätter (`content/stummfilm/noten.txt`)
 sind eigens dafür gesetzt: gemeinfreie Melodien (bei jeder steht, von wem sie ist) und eigene.
+
+`musik/boule.dart`: 33 kurze Klänge für Boule im Stadtpark (`boule_…`), alle gerechnet: Stahlkugeln auf Kies und im Schnee, Kugel an Kugel,
+das Schweinchen aus Buchsbaum, der Balken am Rand, das Ausrollen, das Maßband und die Holzkiste.
 
 `musik/butler.dart`: 64 kurze Klänge für „Der Butler war’s!“ (`butler_…`), alle gerechnet: acht Klingeln an Blattfedern, jede mit eigenem Ton,
 der Gong, weiße Handschuhe, Tee, Porzellan, eine Etage Torte, der Läufer, die Kette am Leuchter, vier Hauben für das Menü. Für die Polonaise

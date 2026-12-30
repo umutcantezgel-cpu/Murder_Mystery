@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/klang/kapitelstimme.dart';
 
 void main() {
-  for (final (i, s) in ['de'].indexed) {
+  for (final (i, s) in ['de', 'en'].indexed) {
     test('Die Abende, alle Befehle und die Stimmen hinter der Tür sind aufgenommen ($s)', () {
       final band = Kapitelstimme.aus('butler', File('assets/klang/stimme/${s == 'de' ? '' : 'en/'}butler/zeilen.band').readAsBytesSync());
       final v = jsonDecode(File('content/butler/vorrat.json').readAsStringSync()) as Map;
