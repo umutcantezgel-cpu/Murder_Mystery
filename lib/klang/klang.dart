@@ -415,8 +415,16 @@ class Klang {
   /// Spielt genau diese Datei (`donner2`, `szene_hufe`, `fern_bahn1`), jedes Mal
   /// gleich: für Rätsel, in denen man Geräusche vergleicht. Was vorher so klang,
   /// hört auf.
-  void einmal(String datei, {double laut = 1, double tonhoehe = 1, double lage = 0}) {
+  void einmal(String datei, {double laut = 1, double tonhoehe = 1, double lage = 0, Duration nach = Duration.zero}) {
     assert(!datei.contains('.'), '$datei: ohne Endung, sonst ist die Datei nicht zu finden.');
+    if (nach > Duration.zero) {
+      if (!_bereit || !an.value) return;
+      final nr = _einmalNr;
+      Timer(nach, () {
+        if (nr == _einmalNr) einmal(datei, laut: laut, tonhoehe: tonhoehe, lage: lage);
+      });
+      return;
+    }
     einmalStopp();
     if (!_bereit || !an.value) return;
     final nr = _einmalNr, uhr = Stopwatch()..start();

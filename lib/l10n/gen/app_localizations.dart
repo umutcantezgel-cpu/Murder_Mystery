@@ -28269,6 +28269,444 @@ abstract class L {
   /// **'Hier. Geh ganz nah heran.'**
   String get handgriff_handyfoto_tippstelle;
 
+  /// Auftrag: Regeln einer Hausordnung auf Dinge im Zimmer legen
+  ///
+  /// In de, this message translates to:
+  /// **'Such die Regel, die dir hilft.'**
+  String get handgriff_hausordnung_auftrag;
+
+  /// Man hat im Zimmer noch nichts angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen heißt ansehen. Sieh dich erst einmal im Zimmer um.'**
+  String get handgriff_hausordnung_umsehen;
+
+  /// Anleitung: Karten von der Tafel ins Zimmer ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh eine Regel auf das Ding, für das sie gilt.'**
+  String get handgriff_hausordnung_hilfe;
+
+  /// Der Wachdienst fragt nach, man soll im Zimmer den Beweis zeigen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf das, was es beweist.'**
+  String get handgriff_hausordnung_beweis;
+
+  /// Eine Regel ist gewählt, aber noch nicht auf ein Ding gelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Und wofür soll das gelten?'**
+  String get handgriff_hausordnung_wofuer;
+
+  /// Mit dieser Regel lässt sich nichts machen
+  ///
+  /// In de, this message translates to:
+  /// **'Damit ist heute nichts anzufangen.'**
+  String get handgriff_hausordnung_nichts;
+
+  /// Die Regel liegt auf dem falschen Ding
+  ///
+  /// In de, this message translates to:
+  /// **'Davon steht in dieser Regel nichts.'**
+  String get handgriff_hausordnung_falschding;
+
+  /// Man hat auf etwas gezeigt, das nichts beweist
+  ///
+  /// In de, this message translates to:
+  /// **'Das beweist es nicht.'**
+  String get handgriff_hausordnung_falschzeichen;
+
+  /// Die Bedingung der Regel ist nicht erfüllt
+  ///
+  /// In de, this message translates to:
+  /// **'Das stimmt gerade gar nicht. Abgelehnt.'**
+  String get handgriff_hausordnung_stimmtnicht;
+
+  /// Dafür gibt es schon eine Genehmigung
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist schon genehmigt.'**
+  String get handgriff_hausordnung_schon;
+
+  /// Tipp: eine Karte und ein Ding leuchten
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Regel hilft. Leg sie auf das, was leuchtet.'**
+  String get handgriff_hausordnung_tippkarte;
+
+  /// Tipp: der Beweis im Zimmer leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Hier kann man es sehen.'**
+  String get handgriff_hausordnung_tippbeweis;
+
+  /// Tipp: Die Regel gilt gerade nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Das lässt sich nicht beweisen. Nimm eine andere Regel.'**
+  String get handgriff_hausordnung_tippweg;
+
+  /// Stempel auf einer Genehmigung, höchstens zwölf Zeichen
+  ///
+  /// In de, this message translates to:
+  /// **'GENEHMIGT'**
+  String get handgriff_hausordnung_stempel;
+
+  /// Die Wochentage auf einem Abreißkalender, mit Kommas, Montag zuerst
+  ///
+  /// In de, this message translates to:
+  /// **'Mo,Di,Mi,Do,Fr,Sa,So'**
+  String get handgriff_hausordnung_tage;
+
+  /// No description provided for @ohr_plan.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Raum von oben. Tippe auf das Feld, in dem es war.'**
+  String get ohr_plan;
+
+  /// No description provided for @ohr_plan_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'Reihe {r}, Feld {c}'**
+  String ohr_plan_feld(int r, int c);
+
+  /// No description provided for @ohr_tafel.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Klopfalphabet: Zähle erst die Reihe, dann den Platz darin. Zweimal und fünfmal ist ein K.'**
+  String get ohr_tafel;
+
+  /// No description provided for @ohr_tafel_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'{b}: Reihe {r}, Platz {c}'**
+  String ohr_tafel_feld(String b, int r, int c);
+
+  /// No description provided for @ohr_tafel_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Letzten Buchstaben löschen'**
+  String get ohr_tafel_weg;
+
+  /// No description provided for @ohr_verkehrt.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsch herum aufgewickelt: Das Ende kommt zuerst, und jeder Klang läuft rückwärts.'**
+  String get ohr_verkehrt;
+
+  /// No description provided for @ohr_ohneringe.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Band beginnt ohne Ringe. Hör es so, wie Ida es hört.'**
+  String get ohr_ohneringe;
+
+  /// No description provided for @ohr_brief.
+  ///
+  /// In de, this message translates to:
+  /// **'Ida, auf einer kleinen Spule aus Montevideo'**
+  String get ohr_brief;
+
+  /// No description provided for @ohr_ida.
+  ///
+  /// In de, this message translates to:
+  /// **'Ida'**
+  String get ohr_ida;
+
+  /// No description provided for @ohr_staffel_eins.
+  ///
+  /// In de, this message translates to:
+  /// **'Poldis acht Kisten'**
+  String get ohr_staffel_eins;
+
+  /// No description provided for @ohr_koffer.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Koffer voll Wien'**
+  String get ohr_koffer;
+
+  /// No description provided for @ohr_koffer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ida Kornfeld ist blind und lebt seit 1938 in Montevideo. Poldi soll ihr den Weg nach Hause aufnehmen, vom Westbahnhof bis zur Tür Nummer elf. Der Zoll will zu jedem Band einen Zettel. Den schreibst du.'**
+  String get ohr_koffer_text;
+
+  /// No description provided for @ohr_koffer_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Der Koffer ist noch leer} =1{Eine Station ist im Koffer} other{{n} Stationen sind im Koffer}}'**
+  String ohr_koffer_stand(int n);
+
+  /// No description provided for @ohr_koffer_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Inhalt: eine Stadt, gebraucht. Kein Handelswert.'**
+  String get ohr_koffer_fertig;
+
+  /// Auftrag: mit einem Schuh in der Hand über einen Boden klopfen
+  ///
+  /// In de, this message translates to:
+  /// **'Klopf den Weg nach, der so klingt.'**
+  String get handgriff_laufweg_auftrag;
+
+  /// Anleitung: erst den Streifen mit den gehörten Schritten anhören
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf den Hörer. So hat es geklungen.'**
+  String get handgriff_laufweg_hilfe;
+
+  /// Der Weg muss an einer Tür beginnen
+  ///
+  /// In de, this message translates to:
+  /// **'Fang an einer Tür an und zieh den Schuh über den Boden.'**
+  String get handgriff_laufweg_tuer;
+
+  /// Der Schuh ist am Kreidekreis angekommen
+  ///
+  /// In de, this message translates to:
+  /// **'Hier blieb jemand stehen. Und jetzt hinaus.'**
+  String get handgriff_laufweg_kehrt;
+
+  /// Man will durch eine Tür hinaus, bevor man am Ziel war
+  ///
+  /// In de, this message translates to:
+  /// **'Erst zum Kreidekreis, dann hinaus.'**
+  String get handgriff_laufweg_erst;
+
+  /// Der Weg passt, eine andere Tür muss noch ausgeschlossen werden
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt. Aber klingt es von „{name}“ aus nicht genauso?'**
+  String handgriff_laufweg_fehlt(String name);
+
+  /// Der Weg klingt wie der gehörte
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so hat es geklungen.'**
+  String get handgriff_laufweg_gut;
+
+  /// Zahl der hörbaren Schritte zum Ziel und wieder hinaus, der Weg passt nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Hin {hin}, zurück {her}. Das klingt anders.'**
+  String handgriff_laufweg_anders(int hin, int her);
+
+  /// Tipp: Die Tür leuchtet, an der es losgeht
+  ///
+  /// In de, this message translates to:
+  /// **'Fang an der Tür an, die leuchtet.'**
+  String get handgriff_laufweg_tippvon;
+
+  /// Tipp: Auch die Tür leuchtet, an der es endet
+  ///
+  /// In de, this message translates to:
+  /// **'Und da ging es hinaus.'**
+  String get handgriff_laufweg_tippnach;
+
+  /// Anleitung: einen getippten Zettel auswählen und auf der Schreibmaschine nachtippen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf einen Zettel. Dann schreibst du ihn ab.'**
+  String get handgriff_schreibprobe_hilfe;
+
+  /// Auftrag: den Zettel finden, der von einer anderen Schreibmaschine stammt
+  ///
+  /// In de, this message translates to:
+  /// **'Was wurde nicht hier getippt?'**
+  String get handgriff_schreibprobe_fremd;
+
+  /// Auftrag: den Zettel finden, der von dieser Schreibmaschine stammt
+  ///
+  /// In de, this message translates to:
+  /// **'Was wurde hier getippt?'**
+  String get handgriff_schreibprobe_hier;
+
+  /// Man drückt Tasten, hat aber noch nichts zum Abtippen
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm erst einen Zettel.'**
+  String get handgriff_schreibprobe_erst;
+
+  /// Der gewählte Zettel hängt über der Schreibmaschine, jetzt wird getippt
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp drauflos oder streich über die Tasten.'**
+  String get handgriff_schreibprobe_tippen;
+
+  /// Alles ist abgetippt, jetzt Zettel und Blatt übereinanderlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig. Zieh den Zettel auf das Blatt.'**
+  String get handgriff_schreibprobe_legen;
+
+  /// Der Zettel wurde auf dieser Schreibmaschine getippt
+  ///
+  /// In de, this message translates to:
+  /// **'Strich für Strich gleich. Das kommt von hier.'**
+  String get handgriff_schreibprobe_gleich;
+
+  /// Der Zettel wurde auf einer anderen Schreibmaschine getippt
+  ///
+  /// In de, this message translates to:
+  /// **'Das hat eine andere Maschine getippt.'**
+  String get handgriff_schreibprobe_anders;
+
+  /// Der gesuchte Zettel ist gefunden, zum Beweis fehlt noch ein Vergleich
+  ///
+  /// In de, this message translates to:
+  /// **'Und zur Gegenprobe noch einen anderen Zettel.'**
+  String get handgriff_schreibprobe_gegenprobe;
+
+  /// Tipp: Ein Zettel leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm den Zettel, der leuchtet.'**
+  String get handgriff_schreibprobe_tipp;
+
+  /// No description provided for @abzeichen_heimweg.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Handelswert'**
+  String get abzeichen_heimweg;
+
+  /// No description provided for @abzeichen_heimweg_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschrifte alle Bänder in „Ein Koffer voll Wien“.'**
+  String get abzeichen_heimweg_text;
+
+  /// Auftrag: auf einem Dienstplan den gesuchten Tag finden
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Tag war es?'**
+  String get handgriff_wochenplan_auftrag;
+
+  /// Überschrift auf dem gezeichneten Dienstplan
+  ///
+  /// In de, this message translates to:
+  /// **'Dienstplan'**
+  String get handgriff_wochenplan_kopf;
+
+  /// Kurze Wochentage ab Montag, mit Komma getrennt, ohne Leerzeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Mo,Di,Mi,Do,Fr,Sa,So'**
+  String get handgriff_wochenplan_tage;
+
+  /// Monatsnamen ab Januar, mit Komma getrennt, ohne Leerzeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember'**
+  String get handgriff_wochenplan_monate;
+
+  /// Anleitung: Dinge aus einem Haufen auf den Tag im Plan legen, von dem sie sind
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Fundstücke auf ihren Tag.'**
+  String get handgriff_wochenplan_hilfe;
+
+  /// Das Fundstück liegt auf dem falschen Tag
+  ///
+  /// In de, this message translates to:
+  /// **'An dem Tag war das nicht.'**
+  String get handgriff_wochenplan_falsch;
+
+  /// Alle Fundstücke liegen, jetzt ausradierte Zeichen mit dem flachen Bleistift freireiben
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt der Bleistift: Reib über die Tage, die noch übrig sind.'**
+  String get handgriff_wochenplan_reib;
+
+  /// Unter dem Bleistift kommt ein ausradierter Stern hervor, der Tag scheidet aus
+  ///
+  /// In de, this message translates to:
+  /// **'Ein ausradierter Stern. An dem Tag ging gar nichts.'**
+  String get handgriff_wochenplan_stern;
+
+  /// Alle anderen Tage scheiden aus
+  ///
+  /// In de, this message translates to:
+  /// **'Nur ein Tag bleibt übrig. Tipp ihn an.'**
+  String get handgriff_wochenplan_letzter;
+
+  /// Man tippt auf einen Tag, aber andere sind noch nicht ausgeschlossen
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Tage passen auch noch. Reib weiter.'**
+  String get handgriff_wochenplan_offen;
+
+  /// Man tippt auf einen Tag, aber es liegen noch nicht alle Fundstücke
+  ///
+  /// In de, this message translates to:
+  /// **'Leg erst die Fundstücke auf ihren Tag.'**
+  String get handgriff_wochenplan_erst;
+
+  /// Man tippt auf einen Tag, der schon ausgeschlossen ist
+  ///
+  /// In de, this message translates to:
+  /// **'Der Tag scheidet schon aus.'**
+  String get handgriff_wochenplan_vorbei;
+
+  /// Man tippt auf einen Tag ohne Dienst
+  ///
+  /// In de, this message translates to:
+  /// **'An dem Tag hatte niemand Dienst.'**
+  String get handgriff_wochenplan_niemand;
+
+  /// Man tippt auf einen Tag, an dem jemand anders Dienst hatte
+  ///
+  /// In de, this message translates to:
+  /// **'An dem Tag hatte {name} Dienst.'**
+  String handgriff_wochenplan_andere(String name);
+
+  /// Auftrag: die obere Leiste eines Bildschirmfotos nachbauen, bis kein Unterschied mehr zu sehen ist
+  ///
+  /// In de, this message translates to:
+  /// **'Bau die Leiste nach, bis die Naht verschwindet.'**
+  String get handgriff_zwilling_auftrag;
+
+  /// Beschriftung über der Leiste, die man nachbauen soll
+  ///
+  /// In de, this message translates to:
+  /// **'Das Bild'**
+  String get handgriff_zwilling_vorlage;
+
+  /// Beschriftung unter der Leiste, die man selbst einstellt
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Nachbau'**
+  String get handgriff_zwilling_bau;
+
+  /// Anleitung: oben das Vorbild, darunter die eigene Leiste, die Farbe in der runden Scheibe suchen
+  ///
+  /// In de, this message translates to:
+  /// **'Oben ist das Bild, darunter dein Nachbau. Misch zuerst die Farbe.'**
+  String get handgriff_zwilling_hilfe;
+
+  /// Man sucht eine Farbe, aber der Bildschirm ist noch zu dunkel eingestellt (Regler mit einer Sonne)
+  ///
+  /// In de, this message translates to:
+  /// **'So dunkel sieht alles gleich aus. Dreh die Sonne hoch.'**
+  String get handgriff_zwilling_dunkel;
+
+  /// Alles stimmt überein, jetzt eines der Gesichter antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Unterschied mehr. Wessen Handy sieht so aus?'**
+  String get handgriff_zwilling_frage;
+
+  /// Man tippt ein Gesicht an, bevor der Nachbau fertig ist
+  ///
+  /// In de, this message translates to:
+  /// **'Von diesem Handy weißt du noch nichts.'**
+  String get handgriff_zwilling_erst;
+
+  /// Man hat das falsche Gesicht angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'So sieht dieses Handy nicht aus.'**
+  String get handgriff_zwilling_falsch;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:
@@ -35577,6 +36015,462 @@ abstract class L {
   /// **'Tippt an, wer in der Siegerbande war.'**
   String get stamm_wer_gewann_seite;
 
+  /// No description provided for @vog_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person ist die Elster und fährt unsichtbar durch Europa. Die anderen stellen das Netz.'**
+  String get vog_zeile;
+
+  /// No description provided for @vog_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis sechs Leute oder allein'**
+  String get vog_marke;
+
+  /// No description provided for @vog_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Eine Partie gespielt} other{{n} Partien gespielt}}'**
+  String vog_plakat_stand(int n);
+
+  /// No description provided for @abzeichen_elster.
+  ///
+  /// In de, this message translates to:
+  /// **'Höflich abgeführt'**
+  String get abzeichen_elster;
+
+  /// No description provided for @abzeichen_elster_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Erwische zehn Leute aus der Bande der Elstern.'**
+  String get abzeichen_elster_text;
+
+  /// No description provided for @abzeichen_kursbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Kursbuch auswendig'**
+  String get abzeichen_kursbuch;
+
+  /// No description provided for @abzeichen_kursbuch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring in „Die Elstern“ alle zehn Kapitel ans Ziel.'**
+  String get abzeichen_kursbuch_text;
+
+  /// No description provided for @abzeichen_wartesaal.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Abende im Wartesaal'**
+  String get abzeichen_wartesaal;
+
+  /// No description provided for @abzeichen_wartesaal_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewinn in „Vogelfrei“ jeden der zwölf Winterabende.'**
+  String get abzeichen_wartesaal_text;
+
+  /// No description provided for @abzeichen_federn.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit fremden Federn'**
+  String get abzeichen_federn;
+
+  /// No description provided for @abzeichen_federn_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.'**
+  String get abzeichen_federn_text;
+
+  /// No description provided for @hut_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Hut'**
+  String get hut_titel;
+
+  /// No description provided for @hut_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle schreiben Zettel. Dieselben Zettel kommen dann in jeder Runde wieder dran: erst erzählen, dann ein Wort, dann nur noch vormachen.'**
+  String get hut_unter;
+
+  /// No description provided for @hut_karte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure eigenen Zettel, dreimal hintereinander. Und jedes Mal dürft ihr weniger sagen.'**
+  String get hut_karte_text;
+
+  /// No description provided for @hut_aufstellen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut aufstellen'**
+  String get hut_aufstellen;
+
+  /// No description provided for @hut_fortsetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit dem Hut weiter'**
+  String get hut_fortsetzen;
+
+  /// No description provided for @hut_drin.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Der Hut ist leer} one{Ein Zettel im Hut} other{{n} Zettel im Hut}}'**
+  String hut_drin(int n);
+
+  /// No description provided for @hut_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'Schreib es auf'**
+  String get hut_feld;
+
+  /// No description provided for @hut_rein.
+  ///
+  /// In de, this message translates to:
+  /// **'In den Hut'**
+  String get hut_rein;
+
+  /// No description provided for @hut_anstoss_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Idee'**
+  String get hut_anstoss_neu;
+
+  /// No description provided for @hut_von_dir.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Zettel {n} von {m}'**
+  String hut_von_dir(int n, int m);
+
+  /// No description provided for @hut_doppelt.
+  ///
+  /// In de, this message translates to:
+  /// **'Liegt schon drin. Zwei Leute, ein Gedanke. Schreib etwas anderes.'**
+  String get hut_doppelt;
+
+  /// No description provided for @hut_voll.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr passt nicht hinein.'**
+  String get hut_voll;
+
+  /// No description provided for @hut_weitergeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine drei sind drin.'**
+  String get hut_weitergeben;
+
+  /// No description provided for @hut_weitergeben_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt schreibt die nächste Person. Was du geschrieben hast, sieht sie nicht.'**
+  String get hut_weitergeben_text;
+
+  /// No description provided for @hut_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich bin dran'**
+  String get hut_naechste;
+
+  /// No description provided for @hut_noch_einer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einer von mir'**
+  String get hut_noch_einer;
+
+  /// No description provided for @hut_ziehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Überraschung dazu'**
+  String get hut_ziehen;
+
+  /// No description provided for @hut_gezogen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Ein fremder Zettel liegt drin. Den kennt noch niemand.} other{{n} fremde Zettel liegen drin. Die kennt noch niemand.}}'**
+  String hut_gezogen(int n);
+
+  /// No description provided for @hut_auffuellen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf {n} auffüllen'**
+  String hut_auffuellen(int n);
+
+  /// No description provided for @hut_aus_schublade.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus eurer Schublade'**
+  String get hut_aus_schublade;
+
+  /// No description provided for @hut_alte_drin.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Ein alter Zettel von euch ist wieder dabei.} other{{n} alte Zettel von euch sind wieder dabei.}}'**
+  String hut_alte_drin(int n);
+
+  /// No description provided for @hut_schublade.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure Schublade'**
+  String get hut_schublade;
+
+  /// No description provided for @hut_schublade_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Was ihr selbst geschrieben habt. Es bleibt auf diesem Gerät.'**
+  String get hut_schublade_text;
+
+  /// No description provided for @hut_schublade_zeig.
+  ///
+  /// In de, this message translates to:
+  /// **'Schublade ansehen'**
+  String get hut_schublade_zeig;
+
+  /// No description provided for @hut_schublade_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles weg. Eure nächsten Zettel landen wieder hier.'**
+  String get hut_schublade_leer;
+
+  /// No description provided for @hut_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel wegwerfen'**
+  String get hut_weg;
+
+  /// No description provided for @hut_fehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Noch ein Zettel, dann geht es los.} other{Noch {n} Zettel, dann geht es los.}}'**
+  String hut_fehlen(int n);
+
+  /// No description provided for @hut_genug.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr könnt anfangen. Zwanzig Zettel sind gut, dreißig sind besser.'**
+  String get hut_genug;
+
+  /// No description provided for @hut_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut schütteln'**
+  String get hut_los;
+
+  /// No description provided for @hut_leeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut ausleeren'**
+  String get hut_leeren;
+
+  /// No description provided for @hut_leeren_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Wirklich alle Zettel weg?'**
+  String get hut_leeren_ja;
+
+  /// No description provided for @hut_zugabe.
+  ///
+  /// In de, this message translates to:
+  /// **'Zugabe: nur Geräusche'**
+  String get hut_zugabe;
+
+  /// No description provided for @hut_zugabe_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine vierte Runde. Dann wird nur noch gequakt, gequietscht und gebrummt.'**
+  String get hut_zugabe_text;
+
+  /// No description provided for @hut_art_einwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Person nur ein Wort'**
+  String get hut_art_einwort;
+
+  /// No description provided for @hut_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {n} von {m}'**
+  String hut_runde(int n, int m);
+
+  /// No description provided for @hut_r_erklaeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Erzählen'**
+  String get hut_r_erklaeren;
+
+  /// No description provided for @hut_r_einwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Wort'**
+  String get hut_r_einwort;
+
+  /// No description provided for @hut_r_vormachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vormachen'**
+  String get hut_r_vormachen;
+
+  /// No description provided for @hut_r_geraeusche.
+  ///
+  /// In de, this message translates to:
+  /// **'Geräusche'**
+  String get hut_r_geraeusche;
+
+  /// No description provided for @hut_t_erklaeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Sagt alles, was euch einfällt, nur nicht das, was auf dem Zettel steht.'**
+  String get hut_t_erklaeren;
+
+  /// No description provided for @hut_t_einwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Person sagt genau ein Wort. Dieselben Zettel wie eben, also erinnert euch gut.'**
+  String get hut_t_einwort;
+
+  /// No description provided for @hut_t_vormachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Ton mehr. Es gibt nur noch Hände, Füße und Gesichter.'**
+  String get hut_t_vormachen;
+
+  /// No description provided for @hut_t_geraeusche.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Wörter, keine Hände. Quakt, quietscht und brummt.'**
+  String get hut_t_geraeusche;
+
+  /// No description provided for @hut_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Hut war leer. Jetzt sind alle Zettel wieder drin.'**
+  String get hut_neu;
+
+  /// No description provided for @hut_rest.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Eine Sekunde ist noch übrig. Ihr fangt damit an.} other{{n} Sekunden sind noch übrig. Ihr fangt damit an.}}'**
+  String hut_rest(int n);
+
+  /// No description provided for @hut_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut leer!'**
+  String get hut_leer;
+
+  /// No description provided for @hut_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Hut ist leer'**
+  String get hut_ende;
+
+  /// No description provided for @hut_ende_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Immer dieselben Zettel, und trotzdem hat jemand gefragt, was das sein soll.'**
+  String get hut_ende_text;
+
+  /// No description provided for @hut_ende_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeden Zettel in jeder Runde erraten. Gebraucht habt ihr dafür {n} Anläufe.'**
+  String hut_ende_allein(int n);
+
+  /// No description provided for @hut_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel des Abends'**
+  String get hut_abend;
+
+  /// No description provided for @hut_zaeh.
+  ///
+  /// In de, this message translates to:
+  /// **'Der hartnäckigste'**
+  String get hut_zaeh;
+
+  /// No description provided for @hut_zaeh_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusammen {n} Sekunden lang oben'**
+  String hut_zaeh_text(int n);
+
+  /// No description provided for @hut_flink.
+  ///
+  /// In de, this message translates to:
+  /// **'Der schnellste'**
+  String get hut_flink;
+
+  /// No description provided for @hut_flink_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Erraten in einer Sekunde} other{Erraten in {n} Sekunden}}'**
+  String hut_flink_text(int n);
+
+  /// No description provided for @hut_wander.
+  ///
+  /// In de, this message translates to:
+  /// **'Der anhänglichste'**
+  String get hut_wander;
+
+  /// No description provided for @hut_wander_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n}-mal zurück in den Hut geflogen'**
+  String hut_wander_text(int n);
+
+  /// No description provided for @hut_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuer Hut'**
+  String get hut_nochmal;
+
+  /// Auftrag: mit dem Bleistift mitschreiben, wann etwas zu hören ist
+  ///
+  /// In de, this message translates to:
+  /// **'Schreib mit, was du hörst.'**
+  String get handgriff_mitschrift_auftrag;
+
+  /// Anleitung: gedrückt halten, solange ein Geräusch klingt, loslassen in den Pausen
+  ///
+  /// In de, this message translates to:
+  /// **'Halt den Stift gedrückt, solange du etwas hörst. Ist es still, heb ihn an.'**
+  String get handgriff_mitschrift_hilfe;
+
+  /// Es ist still, aber der Finger drückt noch
+  ///
+  /// In de, this message translates to:
+  /// **'Still. Heb den Stift.'**
+  String get handgriff_mitschrift_heb;
+
+  /// Der Strich geht durch die Pausen hindurch, noch einmal versuchen
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Strich hat keine Pausen, dabei war es zwischendurch still. Noch einmal.'**
+  String get handgriff_mitschrift_zuviel;
+
+  /// Der Strich hat Lücken, wo etwas zu hören war, noch einmal versuchen
+  ///
+  /// In de, this message translates to:
+  /// **'Da fehlt etwas. Halt den Stift gedrückt, solange du etwas hörst.'**
+  String get handgriff_mitschrift_luecke;
+
+  /// Beschriftung auf dem eigenen Zettel
+  ///
+  /// In de, this message translates to:
+  /// **'Deiner'**
+  String get handgriff_mitschrift_deiner;
+
+  /// Einen von mehreren Zetteln antippen, der dieselben Striche und Pausen hat
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Zettel klingt genauso wie deiner?'**
+  String get handgriff_mitschrift_frage;
+
+  /// Man hat den falschen Zettel angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Der klingt anders.'**
+  String get handgriff_mitschrift_falsch;
+
   /// No description provided for @els_titel.
   ///
   /// In de, this message translates to:
@@ -36920,1248 +37814,6 @@ abstract class L {
   /// **'Was du weißt, sieht man nicht. Klopf an und hör genau hin.'**
   String get els_klopf_an;
 
-  /// Leere rechte Seite im Notizbuch, Blatt Leute.
-  ///
-  /// In de, this message translates to:
-  /// **'Such dir links jemanden aus. Hier steht dann, was du schon weißt.'**
-  String get altstadt_buch_leute;
-
-  /// Leere rechte Seite im Notizbuch, Blatt Fotos.
-  ///
-  /// In de, this message translates to:
-  /// **'Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.'**
-  String get altstadt_buch_fotos;
-
-  /// Person im Notizbuch, von der man noch nichts gehört hat.
-  ///
-  /// In de, this message translates to:
-  /// **'Noch keine Geschichte. Redet miteinander, dann steht hier, was du gehört hast.'**
-  String get altstadt_buch_noch_nichts;
-
-  /// Leere rechte Seite im Notizbuch, Blatt Gefallen.
-  ///
-  /// In de, this message translates to:
-  /// **'Hier trägst du ein, was geschafft ist.'**
-  String get altstadt_buch_nichts_erledigt;
-
-  /// Knopf im Notizbuch: Der Detektiv geht zu dieser Person.
-  ///
-  /// In de, this message translates to:
-  /// **'Hingehen'**
-  String get altstadt_hingehen;
-
-  /// Zielzeile, wenn man im Notizbuch jemanden zum Besuchen ausgesucht hat.
-  ///
-  /// In de, this message translates to:
-  /// **'Du willst zu {wer}.'**
-  String altstadt_besuch(String wer);
-
-  /// Überschrift über den Geschichten einer Person im Notizbuch.
-  ///
-  /// In de, this message translates to:
-  /// **'Was du gehört hast'**
-  String get altstadt_buch_gehoert;
-
-  /// No description provided for @abzeichen_nachtwache.
-  ///
-  /// In de, this message translates to:
-  /// **'Zehn Nächte unsichtbar'**
-  String get abzeichen_nachtwache;
-
-  /// No description provided for @abzeichen_nachtwache_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Bring zehn Nachteinsätze zu Ende.'**
-  String get abzeichen_nachtwache_text;
-
-  /// No description provided for @abzeichen_meisterdieb.
-  ///
-  /// In de, this message translates to:
-  /// **'Dieb mit Dienstausweis'**
-  String get abzeichen_meisterdieb;
-
-  /// No description provided for @abzeichen_meisterdieb_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Hol in zwölf Nachteinsätzen alle drei Sterne.'**
-  String get abzeichen_meisterdieb_text;
-
-  /// No description provided for @abzeichen_schatten.
-  ///
-  /// In de, this message translates to:
-  /// **'Drei Schritte dahinter'**
-  String get abzeichen_schatten;
-
-  /// No description provided for @abzeichen_schatten_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Erledige alle zehn Beschattungen.'**
-  String get abzeichen_schatten_text;
-
-  /// No description provided for @abzeichen_gefallen.
-  ///
-  /// In de, this message translates to:
-  /// **'Eine Hand wäscht die andere'**
-  String get abzeichen_gefallen;
-
-  /// No description provided for @abzeichen_gefallen_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Tu den Leuten in der Altstadt zwanzig Gefallen.'**
-  String get abzeichen_gefallen_text;
-
-  /// No description provided for @abzeichen_album.
-  ///
-  /// In de, this message translates to:
-  /// **'Bitte lächeln'**
-  String get abzeichen_album;
-
-  /// No description provided for @abzeichen_album_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Kleb vierzig Bilder in dein Stadtalbum.'**
-  String get abzeichen_album_text;
-
-  /// No description provided for @abzeichen_magnet.
-  ///
-  /// In de, this message translates to:
-  /// **'Der Sache auf den Grund'**
-  String get abzeichen_magnet;
-
-  /// No description provided for @abzeichen_magnet_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.'**
-  String get abzeichen_magnet_text;
-
-  /// No description provided for @abzeichen_matt.
-  ///
-  /// In de, this message translates to:
-  /// **'Schachmatt'**
-  String get abzeichen_matt;
-
-  /// No description provided for @abzeichen_matt_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Gewinn in der Altstadt eine Partie Schach.'**
-  String get abzeichen_matt_text;
-
-  /// No description provided for @abzeichen_tagesfall.
-  ///
-  /// In de, this message translates to:
-  /// **'Jeden Tag ein Fall'**
-  String get abzeichen_tagesfall;
-
-  /// No description provided for @abzeichen_tagesfall_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Löse fünfzehn Fälle des Tages.'**
-  String get abzeichen_tagesfall_text;
-
-  /// No description provided for @abzeichen_portier.
-  ///
-  /// In de, this message translates to:
-  /// **'Ja oder nein?'**
-  String get abzeichen_portier;
-
-  /// No description provided for @abzeichen_portier_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Löse zwölf Geschichten im Hotel Sonderbar.'**
-  String get abzeichen_portier_text;
-
-  /// No description provided for @abzeichen_schluessel.
-  ///
-  /// In de, this message translates to:
-  /// **'Alle Schlüssel am Brett'**
-  String get abzeichen_schluessel;
-
-  /// No description provided for @abzeichen_schluessel_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Löse alle achtundvierzig Geschichten im Hotel Sonderbar.'**
-  String get abzeichen_schluessel_text;
-
-  /// No description provided for @abzeichen_ankunft.
-  ///
-  /// In de, this message translates to:
-  /// **'Land in Sicht'**
-  String get abzeichen_ankunft;
-
-  /// No description provided for @abzeichen_ankunft_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Bring die Kormoran einmal heil in den Hafen.'**
-  String get abzeichen_ankunft_text;
-
-  /// No description provided for @abzeichen_kartei.
-  ///
-  /// In de, this message translates to:
-  /// **'Ohne Fahrkarte'**
-  String get abzeichen_kartei;
-
-  /// No description provided for @abzeichen_kartei_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Erwisch fünfundzwanzig verschiedene blinde Passagiere.'**
-  String get abzeichen_kartei_text;
-
-  /// No description provided for @abzeichen_orkan.
-  ///
-  /// In de, this message translates to:
-  /// **'Windstärke zwölf'**
-  String get abzeichen_orkan;
-
-  /// No description provided for @abzeichen_orkan_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Komm bei Windstärke zwölf ans Ziel.'**
-  String get abzeichen_orkan_text;
-
-  /// No description provided for @abzeichen_gelogen.
-  ///
-  /// In de, this message translates to:
-  /// **'Glatt gelogen'**
-  String get abzeichen_gelogen;
-
-  /// No description provided for @abzeichen_gelogen_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.'**
-  String get abzeichen_gelogen_text;
-
-  /// No description provided for @abzeichen_zug.
-  ///
-  /// In de, this message translates to:
-  /// **'Dich kenn ich doch'**
-  String get abzeichen_zug;
-
-  /// No description provided for @abzeichen_zug_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.'**
-  String get abzeichen_zug_text;
-
-  /// No description provided for @abzeichen_vorhang.
-  ///
-  /// In de, this message translates to:
-  /// **'Vorhang auf'**
-  String get abzeichen_vorhang;
-
-  /// No description provided for @abzeichen_vorhang_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Bring fünf bunte Abende bis zum Schlussapplaus.'**
-  String get abzeichen_vorhang_text;
-
-  /// No description provided for @abzeichen_schlagzeile.
-  ///
-  /// In de, this message translates to:
-  /// **'Schlagzeile'**
-  String get abzeichen_schlagzeile;
-
-  /// No description provided for @abzeichen_schlagzeile_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Bring fünf Gerüchte auf die Titelseite.'**
-  String get abzeichen_schlagzeile_text;
-
-  /// No description provided for @abzeichen_stirn.
-  ///
-  /// In de, this message translates to:
-  /// **'Zettel an der Stirn'**
-  String get abzeichen_stirn;
-
-  /// No description provided for @abzeichen_stirn_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Spiel zehnmal „Gesucht!“ bis zum Schluss.'**
-  String get abzeichen_stirn_text;
-
-  /// No description provided for @abzeichen_grubenlicht.
-  ///
-  /// In de, this message translates to:
-  /// **'Das Licht bleibt an'**
-  String get abzeichen_grubenlicht;
-
-  /// No description provided for @abzeichen_grubenlicht_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Rette in „Maulwurf im Haus“ drei Nächte.'**
-  String get abzeichen_grubenlicht_text;
-
-  /// No description provided for @abzeichen_hausfriede.
-  ///
-  /// In de, this message translates to:
-  /// **'Ruhe im Haus'**
-  String get abzeichen_hausfriede;
-
-  /// No description provided for @abzeichen_hausfriede_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Öffne alle vierundzwanzig Schränke im Haus Unruh.'**
-  String get abzeichen_hausfriede_text;
-
-  /// No description provided for @abzeichen_briefpaar.
-  ///
-  /// In de, this message translates to:
-  /// **'Zwei Hälften, ein Brief'**
-  String get abzeichen_briefpaar;
-
-  /// No description provided for @abzeichen_briefpaar_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Lies im Haus Unruh von allen Briefen beide Hälften.'**
-  String get abzeichen_briefpaar_text;
-
-  /// No description provided for @abzeichen_regal.
-  ///
-  /// In de, this message translates to:
-  /// **'Einmal quer durchs Regal'**
-  String get abzeichen_regal;
-
-  /// No description provided for @abzeichen_regal_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Spiel acht verschiedene Spiele für den Tisch.'**
-  String get abzeichen_regal_text;
-
-  /// No description provided for @abzeichen_stammplatz.
-  ///
-  /// In de, this message translates to:
-  /// **'Stammplatz'**
-  String get abzeichen_stammplatz;
-
-  /// No description provided for @abzeichen_stammplatz_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Trag zehn Spiele ins Buch der Stammrunde ein.'**
-  String get abzeichen_stammplatz_text;
-
-  /// No description provided for @abzeichen_hinterzimmer.
-  ///
-  /// In de, this message translates to:
-  /// **'Das Hinterzimmer ist voll'**
-  String get abzeichen_hinterzimmer;
-
-  /// No description provided for @abzeichen_hinterzimmer_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.'**
-  String get abzeichen_hinterzimmer_text;
-
-  /// No description provided for @abzeichen_anfang.
-  ///
-  /// In de, this message translates to:
-  /// **'Für den Anfang'**
-  String get abzeichen_anfang;
-
-  /// No description provided for @abzeichen_nah.
-  ///
-  /// In de, this message translates to:
-  /// **'Fast geschafft'**
-  String get abzeichen_nah;
-
-  /// No description provided for @abzeichen_gruppe_geschichte.
-  ///
-  /// In de, this message translates to:
-  /// **'Die lange Geschichte'**
-  String get abzeichen_gruppe_geschichte;
-
-  /// No description provided for @abzeichen_gruppe_stadt.
-  ///
-  /// In de, this message translates to:
-  /// **'Büro, Nacht und Altstadt'**
-  String get abzeichen_gruppe_stadt;
-
-  /// No description provided for @abzeichen_gruppe_knobeln.
-  ///
-  /// In de, this message translates to:
-  /// **'Zum Knobeln'**
-  String get abzeichen_gruppe_knobeln;
-
-  /// No description provided for @abzeichen_gruppe_ton.
-  ///
-  /// In de, this message translates to:
-  /// **'Ton und Film'**
-  String get abzeichen_gruppe_ton;
-
-  /// No description provided for @abzeichen_gruppe_tisch.
-  ///
-  /// In de, this message translates to:
-  /// **'Am Spieltisch'**
-  String get abzeichen_gruppe_tisch;
-
-  /// No description provided for @stamm_weitere.
-  ///
-  /// In de, this message translates to:
-  /// **'{n} weitere'**
-  String stamm_weitere(int n);
-
-  /// No description provided for @kal_titel.
-  ///
-  /// In de, this message translates to:
-  /// **'Der Abreißkalender'**
-  String get kal_titel;
-
-  /// No description provided for @kal_wand.
-  ///
-  /// In de, this message translates to:
-  /// **'Fundbüro Altstadt'**
-  String get kal_wand;
-
-  /// No description provided for @kal_wand_unter.
-  ///
-  /// In de, this message translates to:
-  /// **'Was weg ist, ist meistens hier.'**
-  String get kal_wand_unter;
-
-  /// No description provided for @kal_morgen.
-  ///
-  /// In de, this message translates to:
-  /// **'Das ist erst morgen dran.'**
-  String get kal_morgen;
-
-  /// No description provided for @kal_tag_nr.
-  ///
-  /// In de, this message translates to:
-  /// **'Tag'**
-  String get kal_tag_nr;
-
-  /// No description provided for @kal_auftrag.
-  ///
-  /// In de, this message translates to:
-  /// **'Drei Zettel für heute, jeder aus einer anderen Ecke der Stadt. Einer genügt, dann darf das Blatt ab.'**
-  String get kal_auftrag;
-
-  /// No description provided for @kal_reif.
-  ///
-  /// In de, this message translates to:
-  /// **'Das Blatt ist reif. Zieh es nach unten, auf der Rückseite wartet etwas.'**
-  String get kal_reif;
-
-  /// No description provided for @kal_noch_nicht.
-  ///
-  /// In de, this message translates to:
-  /// **'Noch hält es. Erledige erst einen der drei Zettel.'**
-  String get kal_noch_nicht;
-
-  /// No description provided for @kal_ab_mehr.
-  ///
-  /// In de, this message translates to:
-  /// **'Das Blatt ist ab. Die anderen Zettel hängen noch bis Mitternacht.'**
-  String get kal_ab_mehr;
-
-  /// No description provided for @kal_feierabend.
-  ///
-  /// In de, this message translates to:
-  /// **'Alles erledigt. Der Kalender hängt heute an einem goldenen Nagel.'**
-  String get kal_feierabend;
-
-  /// No description provided for @kal_abreissen.
-  ///
-  /// In de, this message translates to:
-  /// **'Abreißen'**
-  String get kal_abreissen;
-
-  /// No description provided for @kal_schon_ab.
-  ///
-  /// In de, this message translates to:
-  /// **'Für heute abgerissen'**
-  String get kal_schon_ab;
-
-  /// No description provided for @kal_rueckseite.
-  ///
-  /// In de, this message translates to:
-  /// **'Rückseite ansehen'**
-  String get kal_rueckseite;
-
-  /// No description provided for @kal_rueck_titel.
-  ///
-  /// In de, this message translates to:
-  /// **'Auf der Rückseite'**
-  String get kal_rueck_titel;
-
-  /// No description provided for @kal_aufgaben.
-  ///
-  /// In de, this message translates to:
-  /// **'Zu den Zetteln'**
-  String get kal_aufgaben;
-
-  /// No description provided for @kal_mehr.
-  ///
-  /// In de, this message translates to:
-  /// **'Mehr im Laternenboten'**
-  String get kal_mehr;
-
-  /// No description provided for @kal_erledigt.
-  ///
-  /// In de, this message translates to:
-  /// **'Erledigt'**
-  String get kal_erledigt;
-
-  /// No description provided for @kal_buch.
-  ///
-  /// In de, this message translates to:
-  /// **'Das Fundbuch'**
-  String get kal_buch;
-
-  /// No description provided for @kal_kolb.
-  ///
-  /// In de, this message translates to:
-  /// **'Bruno Kolb, Fundbüro'**
-  String get kal_kolb;
-
-  /// No description provided for @kal_wem.
-  ///
-  /// In de, this message translates to:
-  /// **'Wem gehört es?'**
-  String get kal_wem;
-
-  /// No description provided for @kal_richtig.
-  ///
-  /// In de, this message translates to:
-  /// **'Zurück bei der richtigen Person!'**
-  String get kal_richtig;
-
-  /// No description provided for @kal_falsch.
-  ///
-  /// In de, this message translates to:
-  /// **'Knapp daneben. Kolb hat es noch gemerkt.'**
-  String get kal_falsch;
-
-  /// No description provided for @kal_abgeholt.
-  ///
-  /// In de, this message translates to:
-  /// **'Abgeholt'**
-  String get kal_abgeholt;
-
-  /// No description provided for @kal_nicht_meins.
-  ///
-  /// In de, this message translates to:
-  /// **'Nicht meins'**
-  String get kal_nicht_meins;
-
-  /// No description provided for @kal_wartet.
-  ///
-  /// In de, this message translates to:
-  /// **'Wartet noch auf jemanden'**
-  String get kal_wartet;
-
-  /// No description provided for @kal_wort.
-  ///
-  /// In de, this message translates to:
-  /// **'Das Kreuzworträtsel'**
-  String get kal_wort;
-
-  /// No description provided for @kal_wort_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Ein Gitter, ein Bleistift und ein Lösungswort im Laternenboten von heute.'**
-  String get kal_wort_text;
-
-  /// No description provided for @kal_mond_neu.
-  ///
-  /// In de, this message translates to:
-  /// **'Neu-\nmond'**
-  String get kal_mond_neu;
-
-  /// No description provided for @kal_mond_voll.
-  ///
-  /// In de, this message translates to:
-  /// **'Voll-\nmond'**
-  String get kal_mond_voll;
-
-  /// No description provided for @kal_mond_zu.
-  ///
-  /// In de, this message translates to:
-  /// **'zu-\nnehmend'**
-  String get kal_mond_zu;
-
-  /// No description provided for @kal_mond_ab.
-  ///
-  /// In de, this message translates to:
-  /// **'ab-\nnehmend'**
-  String get kal_mond_ab;
-
-  /// No description provided for @kal_wt_1.
-  ///
-  /// In de, this message translates to:
-  /// **'Montag'**
-  String get kal_wt_1;
-
-  /// No description provided for @kal_wt_2.
-  ///
-  /// In de, this message translates to:
-  /// **'Dienstag'**
-  String get kal_wt_2;
-
-  /// No description provided for @kal_wt_3.
-  ///
-  /// In de, this message translates to:
-  /// **'Mittwoch'**
-  String get kal_wt_3;
-
-  /// No description provided for @kal_wt_4.
-  ///
-  /// In de, this message translates to:
-  /// **'Donnerstag'**
-  String get kal_wt_4;
-
-  /// No description provided for @kal_wt_5.
-  ///
-  /// In de, this message translates to:
-  /// **'Freitag'**
-  String get kal_wt_5;
-
-  /// No description provided for @kal_wt_6.
-  ///
-  /// In de, this message translates to:
-  /// **'Samstag'**
-  String get kal_wt_6;
-
-  /// No description provided for @kal_wt_7.
-  ///
-  /// In de, this message translates to:
-  /// **'Sonntag'**
-  String get kal_wt_7;
-
-  /// No description provided for @kal_mon_1.
-  ///
-  /// In de, this message translates to:
-  /// **'Januar'**
-  String get kal_mon_1;
-
-  /// No description provided for @kal_mon_2.
-  ///
-  /// In de, this message translates to:
-  /// **'Februar'**
-  String get kal_mon_2;
-
-  /// No description provided for @kal_mon_3.
-  ///
-  /// In de, this message translates to:
-  /// **'März'**
-  String get kal_mon_3;
-
-  /// No description provided for @kal_mon_4.
-  ///
-  /// In de, this message translates to:
-  /// **'April'**
-  String get kal_mon_4;
-
-  /// No description provided for @kal_mon_5.
-  ///
-  /// In de, this message translates to:
-  /// **'Mai'**
-  String get kal_mon_5;
-
-  /// No description provided for @kal_mon_6.
-  ///
-  /// In de, this message translates to:
-  /// **'Juni'**
-  String get kal_mon_6;
-
-  /// No description provided for @kal_mon_7.
-  ///
-  /// In de, this message translates to:
-  /// **'Juli'**
-  String get kal_mon_7;
-
-  /// No description provided for @kal_mon_8.
-  ///
-  /// In de, this message translates to:
-  /// **'August'**
-  String get kal_mon_8;
-
-  /// No description provided for @kal_mon_9.
-  ///
-  /// In de, this message translates to:
-  /// **'September'**
-  String get kal_mon_9;
-
-  /// No description provided for @kal_mon_10.
-  ///
-  /// In de, this message translates to:
-  /// **'Oktober'**
-  String get kal_mon_10;
-
-  /// No description provided for @kal_mon_11.
-  ///
-  /// In de, this message translates to:
-  /// **'November'**
-  String get kal_mon_11;
-
-  /// No description provided for @kal_mon_12.
-  ///
-  /// In de, this message translates to:
-  /// **'Dezember'**
-  String get kal_mon_12;
-
-  /// No description provided for @kal_tag_noch.
-  ///
-  /// In de, this message translates to:
-  /// **'noch {tage}'**
-  String kal_tag_noch(int tage);
-
-  /// No description provided for @kal_minuten.
-  ///
-  /// In de, this message translates to:
-  /// **'Etwa {minuten} Minuten'**
-  String kal_minuten(int minuten);
-
-  /// No description provided for @kal_buch_knopf.
-  ///
-  /// In de, this message translates to:
-  /// **'Fundbuch ({zahl})'**
-  String kal_buch_knopf(int zahl);
-
-  /// No description provided for @kal_fund_nr.
-  ///
-  /// In de, this message translates to:
-  /// **'Fundstück Nr. {nr}'**
-  String kal_fund_nr(int nr);
-
-  /// No description provided for @kal_buch_text.
-  ///
-  /// In de, this message translates to:
-  /// **'{da} von {alle} Fundstücken sind eingetragen, {richtig} davon hast du auf Anhieb zurückgegeben. Mit jedem Kalenderblatt kommt eines dazu.'**
-  String kal_buch_text(int da, int alle, int richtig);
-
-  /// No description provided for @kal_sagt.
-  ///
-  /// In de, this message translates to:
-  /// **'„{text}“'**
-  String kal_sagt(String text);
-
-  /// No description provided for @abzeichen_kalenderblatt.
-  ///
-  /// In de, this message translates to:
-  /// **'Eine Woche dünner'**
-  String get abzeichen_kalenderblatt;
-
-  /// No description provided for @abzeichen_kalenderblatt_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Reiß sieben Blätter vom Abreißkalender.'**
-  String get abzeichen_kalenderblatt_text;
-
-  /// No description provided for @abzeichen_finderlohn.
-  ///
-  /// In de, this message translates to:
-  /// **'Finderlohn'**
-  String get abzeichen_finderlohn;
-
-  /// No description provided for @abzeichen_finderlohn_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Gib vierundzwanzig Fundstücke gleich beim ersten Versuch richtig zurück.'**
-  String get abzeichen_finderlohn_text;
-
-  /// No description provided for @kal_kurz.
-  ///
-  /// In de, this message translates to:
-  /// **'Kalenderblatt'**
-  String get kal_kurz;
-
-  /// No description provided for @kal_kurz_dazu.
-  ///
-  /// In de, this message translates to:
-  /// **'Drei kleine Aufgaben für heute'**
-  String get kal_kurz_dazu;
-
-  /// Auftrag: Regeln einer Hausordnung auf Dinge im Zimmer legen
-  ///
-  /// In de, this message translates to:
-  /// **'Such die Regel, die dir hilft.'**
-  String get handgriff_hausordnung_auftrag;
-
-  /// Man hat im Zimmer noch nichts angetippt
-  ///
-  /// In de, this message translates to:
-  /// **'Tippen heißt ansehen. Sieh dich erst einmal im Zimmer um.'**
-  String get handgriff_hausordnung_umsehen;
-
-  /// Anleitung: Karten von der Tafel ins Zimmer ziehen
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh eine Regel auf das Ding, für das sie gilt.'**
-  String get handgriff_hausordnung_hilfe;
-
-  /// Der Wachdienst fragt nach, man soll im Zimmer den Beweis zeigen
-  ///
-  /// In de, this message translates to:
-  /// **'Tipp auf das, was es beweist.'**
-  String get handgriff_hausordnung_beweis;
-
-  /// Eine Regel ist gewählt, aber noch nicht auf ein Ding gelegt
-  ///
-  /// In de, this message translates to:
-  /// **'Und wofür soll das gelten?'**
-  String get handgriff_hausordnung_wofuer;
-
-  /// Mit dieser Regel lässt sich nichts machen
-  ///
-  /// In de, this message translates to:
-  /// **'Damit ist heute nichts anzufangen.'**
-  String get handgriff_hausordnung_nichts;
-
-  /// Die Regel liegt auf dem falschen Ding
-  ///
-  /// In de, this message translates to:
-  /// **'Davon steht in dieser Regel nichts.'**
-  String get handgriff_hausordnung_falschding;
-
-  /// Man hat auf etwas gezeigt, das nichts beweist
-  ///
-  /// In de, this message translates to:
-  /// **'Das beweist es nicht.'**
-  String get handgriff_hausordnung_falschzeichen;
-
-  /// Die Bedingung der Regel ist nicht erfüllt
-  ///
-  /// In de, this message translates to:
-  /// **'Das stimmt gerade gar nicht. Abgelehnt.'**
-  String get handgriff_hausordnung_stimmtnicht;
-
-  /// Dafür gibt es schon eine Genehmigung
-  ///
-  /// In de, this message translates to:
-  /// **'Das ist schon genehmigt.'**
-  String get handgriff_hausordnung_schon;
-
-  /// Tipp: eine Karte und ein Ding leuchten
-  ///
-  /// In de, this message translates to:
-  /// **'Diese Regel hilft. Leg sie auf das, was leuchtet.'**
-  String get handgriff_hausordnung_tippkarte;
-
-  /// Tipp: der Beweis im Zimmer leuchtet
-  ///
-  /// In de, this message translates to:
-  /// **'Hier kann man es sehen.'**
-  String get handgriff_hausordnung_tippbeweis;
-
-  /// Tipp: Die Regel gilt gerade nicht
-  ///
-  /// In de, this message translates to:
-  /// **'Das lässt sich nicht beweisen. Nimm eine andere Regel.'**
-  String get handgriff_hausordnung_tippweg;
-
-  /// Stempel auf einer Genehmigung, höchstens zwölf Zeichen
-  ///
-  /// In de, this message translates to:
-  /// **'GENEHMIGT'**
-  String get handgriff_hausordnung_stempel;
-
-  /// Die Wochentage auf einem Abreißkalender, mit Kommas, Montag zuerst
-  ///
-  /// In de, this message translates to:
-  /// **'Mo,Di,Mi,Do,Fr,Sa,So'**
-  String get handgriff_hausordnung_tage;
-
-  /// No description provided for @ohr_plan.
-  ///
-  /// In de, this message translates to:
-  /// **'Der Raum von oben. Tippe auf das Feld, in dem es war.'**
-  String get ohr_plan;
-
-  /// No description provided for @ohr_plan_feld.
-  ///
-  /// In de, this message translates to:
-  /// **'Reihe {r}, Feld {c}'**
-  String ohr_plan_feld(int r, int c);
-
-  /// No description provided for @ohr_tafel.
-  ///
-  /// In de, this message translates to:
-  /// **'Das Klopfalphabet: Zähle erst die Reihe, dann den Platz darin. Zweimal und fünfmal ist ein K.'**
-  String get ohr_tafel;
-
-  /// No description provided for @ohr_tafel_feld.
-  ///
-  /// In de, this message translates to:
-  /// **'{b}: Reihe {r}, Platz {c}'**
-  String ohr_tafel_feld(String b, int r, int c);
-
-  /// No description provided for @ohr_tafel_weg.
-  ///
-  /// In de, this message translates to:
-  /// **'Letzten Buchstaben löschen'**
-  String get ohr_tafel_weg;
-
-  /// No description provided for @ohr_verkehrt.
-  ///
-  /// In de, this message translates to:
-  /// **'Falsch herum aufgewickelt: Das Ende kommt zuerst, und jeder Klang läuft rückwärts.'**
-  String get ohr_verkehrt;
-
-  /// No description provided for @ohr_ohneringe.
-  ///
-  /// In de, this message translates to:
-  /// **'Dieses Band beginnt ohne Ringe. Hör es so, wie Ida es hört.'**
-  String get ohr_ohneringe;
-
-  /// No description provided for @ohr_brief.
-  ///
-  /// In de, this message translates to:
-  /// **'Ida, auf einer kleinen Spule aus Montevideo'**
-  String get ohr_brief;
-
-  /// No description provided for @ohr_ida.
-  ///
-  /// In de, this message translates to:
-  /// **'Ida'**
-  String get ohr_ida;
-
-  /// No description provided for @ohr_staffel_eins.
-  ///
-  /// In de, this message translates to:
-  /// **'Poldis acht Kisten'**
-  String get ohr_staffel_eins;
-
-  /// No description provided for @ohr_koffer.
-  ///
-  /// In de, this message translates to:
-  /// **'Ein Koffer voll Wien'**
-  String get ohr_koffer;
-
-  /// No description provided for @ohr_koffer_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Ida Kornfeld ist blind und lebt seit 1938 in Montevideo. Poldi soll ihr den Weg nach Hause aufnehmen, vom Westbahnhof bis zur Tür Nummer elf. Der Zoll will zu jedem Band einen Zettel. Den schreibst du.'**
-  String get ohr_koffer_text;
-
-  /// No description provided for @ohr_koffer_stand.
-  ///
-  /// In de, this message translates to:
-  /// **'{n, plural, =0{Der Koffer ist noch leer} =1{Eine Station ist im Koffer} other{{n} Stationen sind im Koffer}}'**
-  String ohr_koffer_stand(int n);
-
-  /// No description provided for @ohr_koffer_fertig.
-  ///
-  /// In de, this message translates to:
-  /// **'Inhalt: eine Stadt, gebraucht. Kein Handelswert.'**
-  String get ohr_koffer_fertig;
-
-  /// Auftrag: mit einem Schuh in der Hand über einen Boden klopfen
-  ///
-  /// In de, this message translates to:
-  /// **'Klopf den Weg nach, der so klingt.'**
-  String get handgriff_laufweg_auftrag;
-
-  /// Anleitung: erst den Streifen mit den gehörten Schritten anhören
-  ///
-  /// In de, this message translates to:
-  /// **'Tipp auf den Hörer. So hat es geklungen.'**
-  String get handgriff_laufweg_hilfe;
-
-  /// Der Weg muss an einer Tür beginnen
-  ///
-  /// In de, this message translates to:
-  /// **'Fang an einer Tür an und zieh den Schuh über den Boden.'**
-  String get handgriff_laufweg_tuer;
-
-  /// Der Schuh ist am Kreidekreis angekommen
-  ///
-  /// In de, this message translates to:
-  /// **'Hier blieb jemand stehen. Und jetzt hinaus.'**
-  String get handgriff_laufweg_kehrt;
-
-  /// Man will durch eine Tür hinaus, bevor man am Ziel war
-  ///
-  /// In de, this message translates to:
-  /// **'Erst zum Kreidekreis, dann hinaus.'**
-  String get handgriff_laufweg_erst;
-
-  /// Der Weg passt, eine andere Tür muss noch ausgeschlossen werden
-  ///
-  /// In de, this message translates to:
-  /// **'Das passt. Aber klingt es von „{name}“ aus nicht genauso?'**
-  String handgriff_laufweg_fehlt(String name);
-
-  /// Der Weg klingt wie der gehörte
-  ///
-  /// In de, this message translates to:
-  /// **'Genau so hat es geklungen.'**
-  String get handgriff_laufweg_gut;
-
-  /// Zahl der hörbaren Schritte zum Ziel und wieder hinaus, der Weg passt nicht
-  ///
-  /// In de, this message translates to:
-  /// **'Hin {hin}, zurück {her}. Das klingt anders.'**
-  String handgriff_laufweg_anders(int hin, int her);
-
-  /// Tipp: Die Tür leuchtet, an der es losgeht
-  ///
-  /// In de, this message translates to:
-  /// **'Fang an der Tür an, die leuchtet.'**
-  String get handgriff_laufweg_tippvon;
-
-  /// Tipp: Auch die Tür leuchtet, an der es endet
-  ///
-  /// In de, this message translates to:
-  /// **'Und da ging es hinaus.'**
-  String get handgriff_laufweg_tippnach;
-
-  /// No description provided for @auftakt_losgehen.
-  ///
-  /// In de, this message translates to:
-  /// **'Losgehen'**
-  String get auftakt_losgehen;
-
-  /// No description provided for @auftakt_hinweis_taste.
-  ///
-  /// In de, this message translates to:
-  /// **'Halte D oder → gedrückt, oder klick auf die Straße.'**
-  String get auftakt_hinweis_taste;
-
-  /// No description provided for @auftakt_hinweis_finger.
-  ///
-  /// In de, this message translates to:
-  /// **'Halte den Finger auf die Straße, um zu gehen.'**
-  String get auftakt_hinweis_finger;
-
-  /// No description provided for @auftakt_brief_auf.
-  ///
-  /// In de, this message translates to:
-  /// **'Den Brief öffnen'**
-  String get auftakt_brief_auf;
-
-  /// No description provided for @auftakt_brief_weg.
-  ///
-  /// In de, this message translates to:
-  /// **'Einstecken'**
-  String get auftakt_brief_weg;
-
-  /// No description provided for @auftakt_laeuten.
-  ///
-  /// In de, this message translates to:
-  /// **'Läuten'**
-  String get auftakt_laeuten;
-
-  /// No description provided for @auftakt_nochmal.
-  ///
-  /// In de, this message translates to:
-  /// **'Noch einmal läuten'**
-  String get auftakt_nochmal;
-
-  /// No description provided for @auftakt_eintreten.
-  ///
-  /// In de, this message translates to:
-  /// **'Eintreten'**
-  String get auftakt_eintreten;
-
-  /// No description provided for @auftakt_ueberspringen.
-  ///
-  /// In de, this message translates to:
-  /// **'Überspringen'**
-  String get auftakt_ueberspringen;
-
-  /// Anleitung: einen getippten Zettel auswählen und auf der Schreibmaschine nachtippen
-  ///
-  /// In de, this message translates to:
-  /// **'Tipp auf einen Zettel. Dann schreibst du ihn ab.'**
-  String get handgriff_schreibprobe_hilfe;
-
-  /// Auftrag: den Zettel finden, der von einer anderen Schreibmaschine stammt
-  ///
-  /// In de, this message translates to:
-  /// **'Was wurde nicht hier getippt?'**
-  String get handgriff_schreibprobe_fremd;
-
-  /// Auftrag: den Zettel finden, der von dieser Schreibmaschine stammt
-  ///
-  /// In de, this message translates to:
-  /// **'Was wurde hier getippt?'**
-  String get handgriff_schreibprobe_hier;
-
-  /// Man drückt Tasten, hat aber noch nichts zum Abtippen
-  ///
-  /// In de, this message translates to:
-  /// **'Nimm erst einen Zettel.'**
-  String get handgriff_schreibprobe_erst;
-
-  /// Der gewählte Zettel hängt über der Schreibmaschine, jetzt wird getippt
-  ///
-  /// In de, this message translates to:
-  /// **'Tipp drauflos oder streich über die Tasten.'**
-  String get handgriff_schreibprobe_tippen;
-
-  /// Alles ist abgetippt, jetzt Zettel und Blatt übereinanderlegen
-  ///
-  /// In de, this message translates to:
-  /// **'Fertig. Zieh den Zettel auf das Blatt.'**
-  String get handgriff_schreibprobe_legen;
-
-  /// Der Zettel wurde auf dieser Schreibmaschine getippt
-  ///
-  /// In de, this message translates to:
-  /// **'Strich für Strich gleich. Das kommt von hier.'**
-  String get handgriff_schreibprobe_gleich;
-
-  /// Der Zettel wurde auf einer anderen Schreibmaschine getippt
-  ///
-  /// In de, this message translates to:
-  /// **'Das hat eine andere Maschine getippt.'**
-  String get handgriff_schreibprobe_anders;
-
-  /// Der gesuchte Zettel ist gefunden, zum Beweis fehlt noch ein Vergleich
-  ///
-  /// In de, this message translates to:
-  /// **'Und zur Gegenprobe noch einen anderen Zettel.'**
-  String get handgriff_schreibprobe_gegenprobe;
-
-  /// Tipp: Ein Zettel leuchtet
-  ///
-  /// In de, this message translates to:
-  /// **'Nimm den Zettel, der leuchtet.'**
-  String get handgriff_schreibprobe_tipp;
-
-  /// No description provided for @abzeichen_heimweg.
-  ///
-  /// In de, this message translates to:
-  /// **'Kein Handelswert'**
-  String get abzeichen_heimweg;
-
-  /// No description provided for @abzeichen_heimweg_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Beschrifte alle Bänder in „Ein Koffer voll Wien“.'**
-  String get abzeichen_heimweg_text;
-
-  /// Auftrag: auf einem Dienstplan den gesuchten Tag finden
-  ///
-  /// In de, this message translates to:
-  /// **'Welcher Tag war es?'**
-  String get handgriff_wochenplan_auftrag;
-
-  /// Überschrift auf dem gezeichneten Dienstplan
-  ///
-  /// In de, this message translates to:
-  /// **'Dienstplan'**
-  String get handgriff_wochenplan_kopf;
-
-  /// Kurze Wochentage ab Montag, mit Komma getrennt, ohne Leerzeichen
-  ///
-  /// In de, this message translates to:
-  /// **'Mo,Di,Mi,Do,Fr,Sa,So'**
-  String get handgriff_wochenplan_tage;
-
-  /// Monatsnamen ab Januar, mit Komma getrennt, ohne Leerzeichen
-  ///
-  /// In de, this message translates to:
-  /// **'Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember'**
-  String get handgriff_wochenplan_monate;
-
-  /// Anleitung: Dinge aus einem Haufen auf den Tag im Plan legen, von dem sie sind
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh die Fundstücke auf ihren Tag.'**
-  String get handgriff_wochenplan_hilfe;
-
-  /// Das Fundstück liegt auf dem falschen Tag
-  ///
-  /// In de, this message translates to:
-  /// **'An dem Tag war das nicht.'**
-  String get handgriff_wochenplan_falsch;
-
-  /// Alle Fundstücke liegen, jetzt ausradierte Zeichen mit dem flachen Bleistift freireiben
-  ///
-  /// In de, this message translates to:
-  /// **'Jetzt der Bleistift: Reib über die Tage, die noch übrig sind.'**
-  String get handgriff_wochenplan_reib;
-
-  /// Unter dem Bleistift kommt ein ausradierter Stern hervor, der Tag scheidet aus
-  ///
-  /// In de, this message translates to:
-  /// **'Ein ausradierter Stern. An dem Tag ging gar nichts.'**
-  String get handgriff_wochenplan_stern;
-
-  /// Alle anderen Tage scheiden aus
-  ///
-  /// In de, this message translates to:
-  /// **'Nur ein Tag bleibt übrig. Tipp ihn an.'**
-  String get handgriff_wochenplan_letzter;
-
-  /// Man tippt auf einen Tag, aber andere sind noch nicht ausgeschlossen
-  ///
-  /// In de, this message translates to:
-  /// **'Andere Tage passen auch noch. Reib weiter.'**
-  String get handgriff_wochenplan_offen;
-
-  /// Man tippt auf einen Tag, aber es liegen noch nicht alle Fundstücke
-  ///
-  /// In de, this message translates to:
-  /// **'Leg erst die Fundstücke auf ihren Tag.'**
-  String get handgriff_wochenplan_erst;
-
-  /// Man tippt auf einen Tag, der schon ausgeschlossen ist
-  ///
-  /// In de, this message translates to:
-  /// **'Der Tag scheidet schon aus.'**
-  String get handgriff_wochenplan_vorbei;
-
-  /// Man tippt auf einen Tag ohne Dienst
-  ///
-  /// In de, this message translates to:
-  /// **'An dem Tag hatte niemand Dienst.'**
-  String get handgriff_wochenplan_niemand;
-
-  /// Man tippt auf einen Tag, an dem jemand anders Dienst hatte
-  ///
-  /// In de, this message translates to:
-  /// **'An dem Tag hatte {name} Dienst.'**
-  String handgriff_wochenplan_andere(String name);
-
-  /// Auftrag: die obere Leiste eines Bildschirmfotos nachbauen, bis kein Unterschied mehr zu sehen ist
-  ///
-  /// In de, this message translates to:
-  /// **'Bau die Leiste nach, bis die Naht verschwindet.'**
-  String get handgriff_zwilling_auftrag;
-
-  /// Beschriftung über der Leiste, die man nachbauen soll
-  ///
-  /// In de, this message translates to:
-  /// **'Das Bild'**
-  String get handgriff_zwilling_vorlage;
-
-  /// Beschriftung unter der Leiste, die man selbst einstellt
-  ///
-  /// In de, this message translates to:
-  /// **'Dein Nachbau'**
-  String get handgriff_zwilling_bau;
-
-  /// Anleitung: oben das Vorbild, darunter die eigene Leiste, die Farbe in der runden Scheibe suchen
-  ///
-  /// In de, this message translates to:
-  /// **'Oben ist das Bild, darunter dein Nachbau. Misch zuerst die Farbe.'**
-  String get handgriff_zwilling_hilfe;
-
-  /// Man sucht eine Farbe, aber der Bildschirm ist noch zu dunkel eingestellt (Regler mit einer Sonne)
-  ///
-  /// In de, this message translates to:
-  /// **'So dunkel sieht alles gleich aus. Dreh die Sonne hoch.'**
-  String get handgriff_zwilling_dunkel;
-
-  /// Alles stimmt überein, jetzt eines der Gesichter antippen
-  ///
-  /// In de, this message translates to:
-  /// **'Kein Unterschied mehr. Wessen Handy sieht so aus?'**
-  String get handgriff_zwilling_frage;
-
-  /// Man tippt ein Gesicht an, bevor der Nachbau fertig ist
-  ///
-  /// In de, this message translates to:
-  /// **'Von diesem Handy weißt du noch nichts.'**
-  String get handgriff_zwilling_erst;
-
-  /// Man hat das falsche Gesicht angetippt
-  ///
-  /// In de, this message translates to:
-  /// **'So sieht dieses Handy nicht aus.'**
-  String get handgriff_zwilling_falsch;
-
   /// No description provided for @vog_titel.
   ///
   /// In de, this message translates to:
@@ -39134,119 +38786,1043 @@ abstract class L {
   /// **'Falsche Feder!'**
   String get vog_ruf_feder;
 
-  /// No description provided for @vog_zeile.
+  /// Leere rechte Seite im Notizbuch, Blatt Leute.
   ///
   /// In de, this message translates to:
-  /// **'Eine Person ist die Elster und fährt unsichtbar durch Europa. Die anderen stellen das Netz.'**
-  String get vog_zeile;
+  /// **'Such dir links jemanden aus. Hier steht dann, was du schon weißt.'**
+  String get altstadt_buch_leute;
 
-  /// No description provided for @vog_marke.
+  /// Leere rechte Seite im Notizbuch, Blatt Fotos.
   ///
   /// In de, this message translates to:
-  /// **'Zwei bis sechs Leute oder allein'**
-  String get vog_marke;
+  /// **'Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.'**
+  String get altstadt_buch_fotos;
 
-  /// No description provided for @vog_plakat_stand.
+  /// Person im Notizbuch, von der man noch nichts gehört hat.
   ///
   /// In de, this message translates to:
-  /// **'{n, plural, one{Eine Partie gespielt} other{{n} Partien gespielt}}'**
-  String vog_plakat_stand(int n);
+  /// **'Noch keine Geschichte. Redet miteinander, dann steht hier, was du gehört hast.'**
+  String get altstadt_buch_noch_nichts;
 
-  /// No description provided for @abzeichen_elster.
+  /// Leere rechte Seite im Notizbuch, Blatt Gefallen.
   ///
   /// In de, this message translates to:
-  /// **'Höflich abgeführt'**
-  String get abzeichen_elster;
+  /// **'Hier trägst du ein, was geschafft ist.'**
+  String get altstadt_buch_nichts_erledigt;
 
-  /// No description provided for @abzeichen_elster_text.
+  /// Knopf im Notizbuch: Der Detektiv geht zu dieser Person.
   ///
   /// In de, this message translates to:
-  /// **'Erwische zehn Leute aus der Bande der Elstern.'**
-  String get abzeichen_elster_text;
+  /// **'Hingehen'**
+  String get altstadt_hingehen;
 
-  /// No description provided for @abzeichen_kursbuch.
+  /// Zielzeile, wenn man im Notizbuch jemanden zum Besuchen ausgesucht hat.
   ///
   /// In de, this message translates to:
-  /// **'Das Kursbuch auswendig'**
-  String get abzeichen_kursbuch;
+  /// **'Du willst zu {wer}.'**
+  String altstadt_besuch(String wer);
 
-  /// No description provided for @abzeichen_kursbuch_text.
+  /// Überschrift über den Geschichten einer Person im Notizbuch.
   ///
   /// In de, this message translates to:
-  /// **'Bring in „Die Elstern“ alle zehn Kapitel ans Ziel.'**
-  String get abzeichen_kursbuch_text;
+  /// **'Was du gehört hast'**
+  String get altstadt_buch_gehoert;
 
-  /// No description provided for @abzeichen_wartesaal.
+  /// No description provided for @abzeichen_nachtwache.
   ///
   /// In de, this message translates to:
-  /// **'Zwölf Abende im Wartesaal'**
-  String get abzeichen_wartesaal;
+  /// **'Zehn Nächte unsichtbar'**
+  String get abzeichen_nachtwache;
 
-  /// No description provided for @abzeichen_wartesaal_text.
+  /// No description provided for @abzeichen_nachtwache_text.
   ///
   /// In de, this message translates to:
-  /// **'Gewinn in „Vogelfrei“ jeden der zwölf Winterabende.'**
-  String get abzeichen_wartesaal_text;
+  /// **'Bring zehn Nachteinsätze zu Ende.'**
+  String get abzeichen_nachtwache_text;
 
-  /// No description provided for @abzeichen_federn.
+  /// No description provided for @abzeichen_meisterdieb.
   ///
   /// In de, this message translates to:
-  /// **'Mit fremden Federn'**
-  String get abzeichen_federn;
+  /// **'Dieb mit Dienstausweis'**
+  String get abzeichen_meisterdieb;
 
-  /// No description provided for @abzeichen_federn_text.
+  /// No description provided for @abzeichen_meisterdieb_text.
   ///
   /// In de, this message translates to:
-  /// **'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.'**
-  String get abzeichen_federn_text;
+  /// **'Hol in zwölf Nachteinsätzen alle drei Sterne.'**
+  String get abzeichen_meisterdieb_text;
 
-  /// Auftrag: mit dem Bleistift mitschreiben, wann etwas zu hören ist
+  /// No description provided for @abzeichen_schatten.
   ///
   /// In de, this message translates to:
-  /// **'Schreib mit, was du hörst.'**
-  String get handgriff_mitschrift_auftrag;
+  /// **'Drei Schritte dahinter'**
+  String get abzeichen_schatten;
 
-  /// Anleitung: gedrückt halten, solange ein Geräusch klingt, loslassen in den Pausen
+  /// No description provided for @abzeichen_schatten_text.
   ///
   /// In de, this message translates to:
-  /// **'Halt den Stift gedrückt, solange du etwas hörst. Ist es still, heb ihn an.'**
-  String get handgriff_mitschrift_hilfe;
+  /// **'Erledige alle zehn Beschattungen.'**
+  String get abzeichen_schatten_text;
 
-  /// Es ist still, aber der Finger drückt noch
+  /// No description provided for @abzeichen_gefallen.
   ///
   /// In de, this message translates to:
-  /// **'Still. Heb den Stift.'**
-  String get handgriff_mitschrift_heb;
+  /// **'Eine Hand wäscht die andere'**
+  String get abzeichen_gefallen;
 
-  /// Der Strich geht durch die Pausen hindurch, noch einmal versuchen
+  /// No description provided for @abzeichen_gefallen_text.
   ///
   /// In de, this message translates to:
-  /// **'Dein Strich hat keine Pausen, dabei war es zwischendurch still. Noch einmal.'**
-  String get handgriff_mitschrift_zuviel;
+  /// **'Tu den Leuten in der Altstadt zwanzig Gefallen.'**
+  String get abzeichen_gefallen_text;
 
-  /// Der Strich hat Lücken, wo etwas zu hören war, noch einmal versuchen
+  /// No description provided for @abzeichen_album.
   ///
   /// In de, this message translates to:
-  /// **'Da fehlt etwas. Halt den Stift gedrückt, solange du etwas hörst.'**
-  String get handgriff_mitschrift_luecke;
+  /// **'Bitte lächeln'**
+  String get abzeichen_album;
 
-  /// Beschriftung auf dem eigenen Zettel
+  /// No description provided for @abzeichen_album_text.
   ///
   /// In de, this message translates to:
-  /// **'Deiner'**
-  String get handgriff_mitschrift_deiner;
+  /// **'Kleb vierzig Bilder in dein Stadtalbum.'**
+  String get abzeichen_album_text;
 
-  /// Einen von mehreren Zetteln antippen, der dieselben Striche und Pausen hat
+  /// No description provided for @abzeichen_magnet.
   ///
   /// In de, this message translates to:
-  /// **'Welcher Zettel klingt genauso wie deiner?'**
-  String get handgriff_mitschrift_frage;
+  /// **'Der Sache auf den Grund'**
+  String get abzeichen_magnet;
 
-  /// Man hat den falschen Zettel angetippt
+  /// No description provided for @abzeichen_magnet_text.
   ///
   /// In de, this message translates to:
-  /// **'Der klingt anders.'**
-  String get handgriff_mitschrift_falsch;
+  /// **'Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.'**
+  String get abzeichen_magnet_text;
+
+  /// No description provided for @abzeichen_matt.
+  ///
+  /// In de, this message translates to:
+  /// **'Schachmatt'**
+  String get abzeichen_matt;
+
+  /// No description provided for @abzeichen_matt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewinn in der Altstadt eine Partie Schach.'**
+  String get abzeichen_matt_text;
+
+  /// No description provided for @abzeichen_tagesfall.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeden Tag ein Fall'**
+  String get abzeichen_tagesfall;
+
+  /// No description provided for @abzeichen_tagesfall_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Löse fünfzehn Fälle des Tages.'**
+  String get abzeichen_tagesfall_text;
+
+  /// No description provided for @abzeichen_portier.
+  ///
+  /// In de, this message translates to:
+  /// **'Ja oder nein?'**
+  String get abzeichen_portier;
+
+  /// No description provided for @abzeichen_portier_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Löse zwölf Geschichten im Hotel Sonderbar.'**
+  String get abzeichen_portier_text;
+
+  /// No description provided for @abzeichen_schluessel.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Schlüssel am Brett'**
+  String get abzeichen_schluessel;
+
+  /// No description provided for @abzeichen_schluessel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Löse alle achtundvierzig Geschichten im Hotel Sonderbar.'**
+  String get abzeichen_schluessel_text;
+
+  /// No description provided for @abzeichen_ankunft.
+  ///
+  /// In de, this message translates to:
+  /// **'Land in Sicht'**
+  String get abzeichen_ankunft;
+
+  /// No description provided for @abzeichen_ankunft_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring die Kormoran einmal heil in den Hafen.'**
+  String get abzeichen_ankunft_text;
+
+  /// No description provided for @abzeichen_kartei.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Fahrkarte'**
+  String get abzeichen_kartei;
+
+  /// No description provided for @abzeichen_kartei_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Erwisch fünfundzwanzig verschiedene blinde Passagiere.'**
+  String get abzeichen_kartei_text;
+
+  /// No description provided for @abzeichen_orkan.
+  ///
+  /// In de, this message translates to:
+  /// **'Windstärke zwölf'**
+  String get abzeichen_orkan;
+
+  /// No description provided for @abzeichen_orkan_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Komm bei Windstärke zwölf ans Ziel.'**
+  String get abzeichen_orkan_text;
+
+  /// No description provided for @abzeichen_gelogen.
+  ///
+  /// In de, this message translates to:
+  /// **'Glatt gelogen'**
+  String get abzeichen_gelogen;
+
+  /// No description provided for @abzeichen_gelogen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.'**
+  String get abzeichen_gelogen_text;
+
+  /// No description provided for @abzeichen_zug.
+  ///
+  /// In de, this message translates to:
+  /// **'Dich kenn ich doch'**
+  String get abzeichen_zug;
+
+  /// No description provided for @abzeichen_zug_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.'**
+  String get abzeichen_zug_text;
+
+  /// No description provided for @abzeichen_vorhang.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorhang auf'**
+  String get abzeichen_vorhang;
+
+  /// No description provided for @abzeichen_vorhang_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring fünf bunte Abende bis zum Schlussapplaus.'**
+  String get abzeichen_vorhang_text;
+
+  /// No description provided for @abzeichen_schlagzeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Schlagzeile'**
+  String get abzeichen_schlagzeile;
+
+  /// No description provided for @abzeichen_schlagzeile_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring fünf Gerüchte auf die Titelseite.'**
+  String get abzeichen_schlagzeile_text;
+
+  /// No description provided for @abzeichen_stirn.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel an der Stirn'**
+  String get abzeichen_stirn;
+
+  /// No description provided for @abzeichen_stirn_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel zehnmal „Gesucht!“ bis zum Schluss.'**
+  String get abzeichen_stirn_text;
+
+  /// No description provided for @abzeichen_grubenlicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Licht bleibt an'**
+  String get abzeichen_grubenlicht;
+
+  /// No description provided for @abzeichen_grubenlicht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Rette in „Maulwurf im Haus“ drei Nächte.'**
+  String get abzeichen_grubenlicht_text;
+
+  /// No description provided for @abzeichen_hausfriede.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruhe im Haus'**
+  String get abzeichen_hausfriede;
+
+  /// No description provided for @abzeichen_hausfriede_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffne alle vierundzwanzig Schränke im Haus Unruh.'**
+  String get abzeichen_hausfriede_text;
+
+  /// No description provided for @abzeichen_briefpaar.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Hälften, ein Brief'**
+  String get abzeichen_briefpaar;
+
+  /// No description provided for @abzeichen_briefpaar_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Lies im Haus Unruh von allen Briefen beide Hälften.'**
+  String get abzeichen_briefpaar_text;
+
+  /// No description provided for @abzeichen_regal.
+  ///
+  /// In de, this message translates to:
+  /// **'Einmal quer durchs Regal'**
+  String get abzeichen_regal;
+
+  /// No description provided for @abzeichen_regal_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel acht verschiedene Spiele für den Tisch.'**
+  String get abzeichen_regal_text;
+
+  /// No description provided for @abzeichen_stammplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Stammplatz'**
+  String get abzeichen_stammplatz;
+
+  /// No description provided for @abzeichen_stammplatz_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Trag zehn Spiele ins Buch der Stammrunde ein.'**
+  String get abzeichen_stammplatz_text;
+
+  /// No description provided for @abzeichen_hinterzimmer.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Hinterzimmer ist voll'**
+  String get abzeichen_hinterzimmer;
+
+  /// No description provided for @abzeichen_hinterzimmer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.'**
+  String get abzeichen_hinterzimmer_text;
+
+  /// No description provided for @abzeichen_anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Für den Anfang'**
+  String get abzeichen_anfang;
+
+  /// No description provided for @abzeichen_nah.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast geschafft'**
+  String get abzeichen_nah;
+
+  /// No description provided for @abzeichen_gruppe_geschichte.
+  ///
+  /// In de, this message translates to:
+  /// **'Die lange Geschichte'**
+  String get abzeichen_gruppe_geschichte;
+
+  /// No description provided for @abzeichen_gruppe_stadt.
+  ///
+  /// In de, this message translates to:
+  /// **'Büro, Nacht und Altstadt'**
+  String get abzeichen_gruppe_stadt;
+
+  /// No description provided for @abzeichen_gruppe_knobeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Knobeln'**
+  String get abzeichen_gruppe_knobeln;
+
+  /// No description provided for @abzeichen_gruppe_ton.
+  ///
+  /// In de, this message translates to:
+  /// **'Ton und Film'**
+  String get abzeichen_gruppe_ton;
+
+  /// No description provided for @abzeichen_gruppe_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Spieltisch'**
+  String get abzeichen_gruppe_tisch;
+
+  /// No description provided for @stamm_weitere.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} weitere'**
+  String stamm_weitere(int n);
+
+  /// No description provided for @kal_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Abreißkalender'**
+  String get kal_titel;
+
+  /// No description provided for @kal_wand.
+  ///
+  /// In de, this message translates to:
+  /// **'Fundbüro Altstadt'**
+  String get kal_wand;
+
+  /// No description provided for @kal_wand_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Was weg ist, ist meistens hier.'**
+  String get kal_wand_unter;
+
+  /// No description provided for @kal_morgen.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist erst morgen dran.'**
+  String get kal_morgen;
+
+  /// No description provided for @kal_tag_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Tag'**
+  String get kal_tag_nr;
+
+  /// No description provided for @kal_auftrag.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Zettel für heute, jeder aus einer anderen Ecke der Stadt. Einer genügt, dann darf das Blatt ab.'**
+  String get kal_auftrag;
+
+  /// No description provided for @kal_reif.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Blatt ist reif. Zieh es nach unten, auf der Rückseite wartet etwas.'**
+  String get kal_reif;
+
+  /// No description provided for @kal_noch_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch hält es. Erledige erst einen der drei Zettel.'**
+  String get kal_noch_nicht;
+
+  /// No description provided for @kal_ab_mehr.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Blatt ist ab. Die anderen Zettel hängen noch bis Mitternacht.'**
+  String get kal_ab_mehr;
+
+  /// No description provided for @kal_feierabend.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles erledigt. Der Kalender hängt heute an einem goldenen Nagel.'**
+  String get kal_feierabend;
+
+  /// No description provided for @kal_abreissen.
+  ///
+  /// In de, this message translates to:
+  /// **'Abreißen'**
+  String get kal_abreissen;
+
+  /// No description provided for @kal_schon_ab.
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute abgerissen'**
+  String get kal_schon_ab;
+
+  /// No description provided for @kal_rueckseite.
+  ///
+  /// In de, this message translates to:
+  /// **'Rückseite ansehen'**
+  String get kal_rueckseite;
+
+  /// No description provided for @kal_rueck_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf der Rückseite'**
+  String get kal_rueck_titel;
+
+  /// No description provided for @kal_aufgaben.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu den Zetteln'**
+  String get kal_aufgaben;
+
+  /// No description provided for @kal_mehr.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr im Laternenboten'**
+  String get kal_mehr;
+
+  /// No description provided for @kal_erledigt.
+  ///
+  /// In de, this message translates to:
+  /// **'Erledigt'**
+  String get kal_erledigt;
+
+  /// No description provided for @kal_buch.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Fundbuch'**
+  String get kal_buch;
+
+  /// No description provided for @kal_kolb.
+  ///
+  /// In de, this message translates to:
+  /// **'Bruno Kolb, Fundbüro'**
+  String get kal_kolb;
+
+  /// No description provided for @kal_wem.
+  ///
+  /// In de, this message translates to:
+  /// **'Wem gehört es?'**
+  String get kal_wem;
+
+  /// No description provided for @kal_richtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück bei der richtigen Person!'**
+  String get kal_richtig;
+
+  /// No description provided for @kal_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Knapp daneben. Kolb hat es noch gemerkt.'**
+  String get kal_falsch;
+
+  /// No description provided for @kal_abgeholt.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgeholt'**
+  String get kal_abgeholt;
+
+  /// No description provided for @kal_nicht_meins.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht meins'**
+  String get kal_nicht_meins;
+
+  /// No description provided for @kal_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Wartet noch auf jemanden'**
+  String get kal_wartet;
+
+  /// No description provided for @kal_wort.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Kreuzworträtsel'**
+  String get kal_wort;
+
+  /// No description provided for @kal_wort_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Gitter, ein Bleistift und ein Lösungswort im Laternenboten von heute.'**
+  String get kal_wort_text;
+
+  /// No description provided for @kal_mond_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu-\nmond'**
+  String get kal_mond_neu;
+
+  /// No description provided for @kal_mond_voll.
+  ///
+  /// In de, this message translates to:
+  /// **'Voll-\nmond'**
+  String get kal_mond_voll;
+
+  /// No description provided for @kal_mond_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'zu-\nnehmend'**
+  String get kal_mond_zu;
+
+  /// No description provided for @kal_mond_ab.
+  ///
+  /// In de, this message translates to:
+  /// **'ab-\nnehmend'**
+  String get kal_mond_ab;
+
+  /// No description provided for @kal_wt_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Montag'**
+  String get kal_wt_1;
+
+  /// No description provided for @kal_wt_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Dienstag'**
+  String get kal_wt_2;
+
+  /// No description provided for @kal_wt_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Mittwoch'**
+  String get kal_wt_3;
+
+  /// No description provided for @kal_wt_4.
+  ///
+  /// In de, this message translates to:
+  /// **'Donnerstag'**
+  String get kal_wt_4;
+
+  /// No description provided for @kal_wt_5.
+  ///
+  /// In de, this message translates to:
+  /// **'Freitag'**
+  String get kal_wt_5;
+
+  /// No description provided for @kal_wt_6.
+  ///
+  /// In de, this message translates to:
+  /// **'Samstag'**
+  String get kal_wt_6;
+
+  /// No description provided for @kal_wt_7.
+  ///
+  /// In de, this message translates to:
+  /// **'Sonntag'**
+  String get kal_wt_7;
+
+  /// No description provided for @kal_mon_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Januar'**
+  String get kal_mon_1;
+
+  /// No description provided for @kal_mon_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Februar'**
+  String get kal_mon_2;
+
+  /// No description provided for @kal_mon_3.
+  ///
+  /// In de, this message translates to:
+  /// **'März'**
+  String get kal_mon_3;
+
+  /// No description provided for @kal_mon_4.
+  ///
+  /// In de, this message translates to:
+  /// **'April'**
+  String get kal_mon_4;
+
+  /// No description provided for @kal_mon_5.
+  ///
+  /// In de, this message translates to:
+  /// **'Mai'**
+  String get kal_mon_5;
+
+  /// No description provided for @kal_mon_6.
+  ///
+  /// In de, this message translates to:
+  /// **'Juni'**
+  String get kal_mon_6;
+
+  /// No description provided for @kal_mon_7.
+  ///
+  /// In de, this message translates to:
+  /// **'Juli'**
+  String get kal_mon_7;
+
+  /// No description provided for @kal_mon_8.
+  ///
+  /// In de, this message translates to:
+  /// **'August'**
+  String get kal_mon_8;
+
+  /// No description provided for @kal_mon_9.
+  ///
+  /// In de, this message translates to:
+  /// **'September'**
+  String get kal_mon_9;
+
+  /// No description provided for @kal_mon_10.
+  ///
+  /// In de, this message translates to:
+  /// **'Oktober'**
+  String get kal_mon_10;
+
+  /// No description provided for @kal_mon_11.
+  ///
+  /// In de, this message translates to:
+  /// **'November'**
+  String get kal_mon_11;
+
+  /// No description provided for @kal_mon_12.
+  ///
+  /// In de, this message translates to:
+  /// **'Dezember'**
+  String get kal_mon_12;
+
+  /// No description provided for @kal_tag_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'noch {tage}'**
+  String kal_tag_noch(int tage);
+
+  /// No description provided for @kal_minuten.
+  ///
+  /// In de, this message translates to:
+  /// **'Etwa {minuten} Minuten'**
+  String kal_minuten(int minuten);
+
+  /// No description provided for @kal_buch_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Fundbuch ({zahl})'**
+  String kal_buch_knopf(int zahl);
+
+  /// No description provided for @kal_fund_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Fundstück Nr. {nr}'**
+  String kal_fund_nr(int nr);
+
+  /// No description provided for @kal_buch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {alle} Fundstücken sind eingetragen, {richtig} davon hast du auf Anhieb zurückgegeben. Mit jedem Kalenderblatt kommt eines dazu.'**
+  String kal_buch_text(int da, int alle, int richtig);
+
+  /// No description provided for @kal_sagt.
+  ///
+  /// In de, this message translates to:
+  /// **'„{text}“'**
+  String kal_sagt(String text);
+
+  /// No description provided for @abzeichen_kalenderblatt.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Woche dünner'**
+  String get abzeichen_kalenderblatt;
+
+  /// No description provided for @abzeichen_kalenderblatt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Reiß sieben Blätter vom Abreißkalender.'**
+  String get abzeichen_kalenderblatt_text;
+
+  /// No description provided for @abzeichen_finderlohn.
+  ///
+  /// In de, this message translates to:
+  /// **'Finderlohn'**
+  String get abzeichen_finderlohn;
+
+  /// No description provided for @abzeichen_finderlohn_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gib vierundzwanzig Fundstücke gleich beim ersten Versuch richtig zurück.'**
+  String get abzeichen_finderlohn_text;
+
+  /// No description provided for @kal_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Kalenderblatt'**
+  String get kal_kurz;
+
+  /// No description provided for @kal_kurz_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei kleine Aufgaben für heute'**
+  String get kal_kurz_dazu;
+
+  /// No description provided for @auftakt_losgehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Losgehen'**
+  String get auftakt_losgehen;
+
+  /// No description provided for @auftakt_hinweis_taste.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte D oder → gedrückt, oder klick auf die Straße.'**
+  String get auftakt_hinweis_taste;
+
+  /// No description provided for @auftakt_hinweis_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte den Finger auf die Straße, um zu gehen.'**
+  String get auftakt_hinweis_finger;
+
+  /// No description provided for @auftakt_brief_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Brief öffnen'**
+  String get auftakt_brief_auf;
+
+  /// No description provided for @auftakt_brief_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Einstecken'**
+  String get auftakt_brief_weg;
+
+  /// No description provided for @auftakt_laeuten.
+  ///
+  /// In de, this message translates to:
+  /// **'Läuten'**
+  String get auftakt_laeuten;
+
+  /// No description provided for @auftakt_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal läuten'**
+  String get auftakt_nochmal;
+
+  /// No description provided for @auftakt_eintreten.
+  ///
+  /// In de, this message translates to:
+  /// **'Eintreten'**
+  String get auftakt_eintreten;
+
+  /// No description provided for @auftakt_ueberspringen.
+  ///
+  /// In de, this message translates to:
+  /// **'Überspringen'**
+  String get auftakt_ueberspringen;
+
+  /// No description provided for @ankunft_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get ankunft_weiter;
+
+  /// No description provided for @ankunft_halten_taste.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte D oder → gedrückt, oder halte die Maustaste.'**
+  String get ankunft_halten_taste;
+
+  /// No description provided for @ankunft_halten_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte den Finger auf das Bild.'**
+  String get ankunft_halten_finger;
+
+  /// No description provided for @ankunft_wischen_maus.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh mit gedrückter Maustaste über das Bild.'**
+  String get ankunft_wischen_maus;
+
+  /// No description provided for @ankunft_wischen_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Wisch mit dem Finger über das Bild.'**
+  String get ankunft_wischen_finger;
+
+  /// No description provided for @ankunft_rm_bitten.
+  ///
+  /// In de, this message translates to:
+  /// **'Höflich bitten'**
+  String get ankunft_rm_bitten;
+
+  /// No description provided for @ankunft_rm_bitte.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte.|Bitte recht freundlich.|Liebes Moor, bitte!'**
+  String get ankunft_rm_bitte;
+
+  /// No description provided for @ankunft_rm_umdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte umdrehen'**
+  String get ankunft_rm_umdrehen;
+
+  /// No description provided for @ankunft_rm_scheibe.
+  ///
+  /// In de, this message translates to:
+  /// **'Scheibe freiwischen'**
+  String get ankunft_rm_scheibe;
+
+  /// No description provided for @ankunft_ne_warten.
+  ///
+  /// In de, this message translates to:
+  /// **'Warten'**
+  String get ankunft_ne_warten;
+
+  /// No description provided for @ankunft_ne_niesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Niesen'**
+  String get ankunft_ne_niesen;
+
+  /// No description provided for @ankunft_sg_prospekt.
+  ///
+  /// In de, this message translates to:
+  /// **'Prospekt aufschlagen'**
+  String get ankunft_sg_prospekt;
+
+  /// No description provided for @ankunft_sg_sieben.
+  ///
+  /// In de, this message translates to:
+  /// **'Sand sieben'**
+  String get ankunft_sg_sieben;
+
+  /// No description provided for @ankunft_sg_wegsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wegsehen'**
+  String get ankunft_sg_wegsehen;
+
+  /// No description provided for @ankunft_bp_koffer.
+  ///
+  /// In de, this message translates to:
+  /// **'Koffer öffnen'**
+  String get ankunft_bp_koffer;
+
+  /// No description provided for @ankunft_bp_klopfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gegen das Schild klopfen'**
+  String get ankunft_bp_klopfen;
+
+  /// No description provided for @ankunft_gw_hinauf.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinaufsteigen'**
+  String get ankunft_gw_hinauf;
+
+  /// No description provided for @ankunft_gw_winken.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückwinken'**
+  String get ankunft_gw_winken;
+
+  /// No description provided for @ankunft_gw_lupe.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter die Lupe nehmen'**
+  String get ankunft_gw_lupe;
+
+  /// No description provided for @ankunft_gw_glueckauf.
+  ///
+  /// In de, this message translates to:
+  /// **'„Glück auf“ sagen'**
+  String get ankunft_gw_glueckauf;
+
+  /// No description provided for @ankunft_sk_umschlag.
+  ///
+  /// In de, this message translates to:
+  /// **'Umschlag öffnen'**
+  String get ankunft_sk_umschlag;
+
+  /// No description provided for @ankunft_sk_hut.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut abbürsten'**
+  String get ankunft_sk_hut;
+
+  /// No description provided for @ankunft_sk_teller.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ein Teller'**
+  String get ankunft_sk_teller;
+
+  /// No description provided for @ankunft_sk_fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Endlich fragen'**
+  String get ankunft_sk_fragen;
+
+  /// No description provided for @ankunft_sk_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Sagen Sie, warum bin ich eigentlich …'**
+  String get ankunft_sk_frage;
+
+  /// No description provided for @ankunft_ss_einsteigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einsteigen'**
+  String get ankunft_ss_einsteigen;
+
+  /// No description provided for @ankunft_ss_hinauf.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinauffahren'**
+  String get ankunft_ss_hinauf;
+
+  /// No description provided for @ankunft_ss_raten.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Rat geben'**
+  String get ankunft_ss_raten;
+
+  /// No description provided for @ankunft_ss_stuhl.
+  ///
+  /// In de, this message translates to:
+  /// **'Klappstuhl aufstellen'**
+  String get ankunft_ss_stuhl;
+
+  /// No description provided for @ankunft_ss_rat1.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Hörer nur mit Handschuhen anfassen.'**
+  String get ankunft_ss_rat1;
+
+  /// No description provided for @ankunft_ss_rat2.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Tatort wird nicht gegessen.'**
+  String get ankunft_ss_rat2;
+
+  /// No description provided for @ankunft_ss_rat3.
+  ///
+  /// In de, this message translates to:
+  /// **'Und die Fußspuren bleiben liegen.'**
+  String get ankunft_ss_rat3;
+
+  /// No description provided for @ankunft_ss_dunkel.
+  ///
+  /// In de, this message translates to:
+  /// **'Haben Sie Angst im Dunkeln?'**
+  String get ankunft_ss_dunkel;
+
+  /// No description provided for @ankunft_af_mappe.
+  ///
+  /// In de, this message translates to:
+  /// **'Mappe aufschlagen'**
+  String get ankunft_af_mappe;
+
+  /// No description provided for @ankunft_af_preis.
+  ///
+  /// In de, this message translates to:
+  /// **'Preisschild abmachen'**
+  String get ankunft_af_preis;
+
+  /// No description provided for @ankunft_af_still.
+  ///
+  /// In de, this message translates to:
+  /// **'Stillhalten'**
+  String get ankunft_af_still;
+
+  /// No description provided for @ankunft_af_schild.
+  ///
+  /// In de, this message translates to:
+  /// **'Abendfrieden'**
+  String get ankunft_af_schild;
+
+  /// No description provided for @ankunft_af_betrag.
+  ///
+  /// In de, this message translates to:
+  /// **'9,90'**
+  String get ankunft_af_betrag;
+
+  /// No description provided for @vog_tag_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.'**
+  String get vog_tag_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

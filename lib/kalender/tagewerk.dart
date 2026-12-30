@@ -26,7 +26,7 @@ class Tagewerk {
 
   String zielAus(String woher) => '$ziel${ziel.contains('?') ? '&' : '?'}aus=$woher';
 
-  /// Was es heute gibt. Kurzkrimi, Sender und Film kommen erst dazu, wenn man die Spiele dahinter kennt.
+  /// Was es heute gibt. Kurzkrimi und „Vogelfrei“ kommen erst dazu, wenn man die Spiele kennt.
   static List<Tagewerk> heute(L l, MetaStore m) {
     final h = Nachtkalender.heute, tag = Nachtkalender.schreibe(h), kennung = Nachtkalender.kennung(h);
     return [
@@ -39,6 +39,7 @@ class Tagewerk {
       Tagewerk(id: 'sender', titel: l.peil_tag, text: l.zeitung_schein_sender, zeichen: Icons.settings_input_antenna_rounded, bild: 'mikrofon', minuten: 12, fertig: m.peilungen.containsKey(kennung), ziel: '${Routes.peilwagen}?tag=heute'),
       Tagewerk(id: 'tisch', titel: l.pass_tagestisch, text: l.zeitung_schein_tisch, zeichen: Icons.directions_boat_rounded, bild: 'teller', minuten: 6, fertig: (m.passagiere.tag(tag) ?? 0) > 0, ziel: '${Routes.passagiere}?tag=heute'),
       Tagewerk(id: 'jagd', titel: l.els_tagesjagd, text: l.els_tagesjagd_text, zeichen: Icons.public_rounded, bild: 'kartenrolle', minuten: 12, fertig: (m.elstern.tag(tag) ?? 0) > 0, ziel: '${Routes.elstern}?tag=heute'),
+      if (m.vogelfrei.partien > 0) Tagewerk(id: 'brett', titel: l.vog_tag, text: l.vog_tag_text, zeichen: Icons.map_rounded, bild: 'kartenrolle', minuten: 15, fertig: (m.vogelfrei.tag(tag) ?? 0) > 0, ziel: '${Routes.vogelfrei}?tag=heute'),
       if (m.sendungen.isNotEmpty) Tagewerk(id: 'kurz', titel: l.send_kurz, text: l.zeitung_schein_kurz, zeichen: Icons.mic_rounded, bild: 'donnerblech', minuten: 6, fertig: m.kurzkrimis.containsKey(kennung), ziel: '${Routes.aufSendung}?tag=heute'),
     ];
   }
@@ -63,6 +64,6 @@ class Tagewerk {
       return da[(n ~/ schritt + n) % da.length];
     }
 
-    return [aus(const ['zug', 'fall', 'wort', 'jagd'], 5), aus(const ['nacht', 'tisch', 'runde'], 7), aus(const ['band', 'kurz', 'schrank', 'sender'], 11)];
+    return [aus(const ['zug', 'fall', 'wort', 'jagd', 'brett'], 5), aus(const ['nacht', 'tisch', 'runde'], 7), aus(const ['band', 'kurz', 'schrank', 'sender'], 11)];
   }
 }

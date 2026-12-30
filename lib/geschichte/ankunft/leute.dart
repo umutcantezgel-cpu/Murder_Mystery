@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
+
+import '../auftakt/fussgaenger.dart';
+
+/// Wer in der großen Geschichte dabei ist, von der Seite. Farben wie auf den Karten der Kapitel
+/// (`content/ermittlung/orte/*/figuren.json`).
+class Mensch {
+  Mensch(String mantel, String haut, String haar, {String kopf = 'none', String? tuch, bool kleid = false, this.breit = 1, this.hoch = 1, bool schal = false})
+    : _f = Fussgaenger(LookDef(coat: mantel, skin: haut, hair: haar, hat: kopf, headColor: tuch, outfit: kleid ? 'dress' : 'suit'), karton: false, schal: schal);
+
+  final Fussgaenger _f;
+  final double breit, hoch;
+
+  /// Steht mit den Füßen in [o] und schaut nach rechts, mit [links] nach links. Alles Weitere wie [Fussgaenger.male].
+  void male(
+    Canvas c,
+    Offset o, {
+    required double zeit,
+    bool links = false,
+    double weg = 0,
+    double tempo = 0,
+    double licht = 1,
+    double nickt = 0,
+    double beugt = 0,
+    bool augenZu = false,
+    Offset? hand,
+    Offset? andere,
+    void Function(Canvas c)? inDerHand,
+    void Function(Canvas c)? inDerAnderen,
+    void Function(Canvas c)? amKopf,
+    void Function(Canvas c)? hutDafuer,
+  }) {
+    c
+      ..save()
+      ..translate(o.dx, o.dy)
+      ..scale(links ? -breit : breit, hoch);
+    _f.male(
+      c,
+      weg: weg / breit,
+      tempo: tempo,
+      licht: licht,
+      zeit: zeit + breit * 7 + hoch * 13,
+      nickt: nickt,
+      beugt: beugt,
+      augenZu: augenZu,
+      hand: hand,
+      andere: andere,
+      inDerHand: inDerHand,
+      inDerAnderen: inDerAnderen,
+      amKopf: amKopf,
+      hutDafuer: hutDafuer,
+    );
+    c.restore();
+  }
+}
+
+abstract final class Leute {
+  static final marlies = Mensch('#8EC3DC', '#f2d2bd', '#e9e4dc', kopf: 'bun', kleid: true, breit: 0.9, hoch: 0.88);
+  static final fatma = Mensch('#6B1D2F', '#e6be9e', '#2b1d14', kopf: 'kopftuch', tuch: '#9A8C98', kleid: true, breit: 0.96, hoch: 0.98);
+  static final can = Mensch('#F5C400', '#d9a983', '#191412', breit: 0.96, hoch: 1.02);
+  static final merle = Mensch('#1F5A3A', '#efd0b4', '#8a6a45', hoch: 0.98);
+  static final walter = Mensch('#3E7352', '#eac3a6', '#9d9a94', kopf: 'beret');
+  static final enzo = Mensch('#2F6DA3', '#cf9a6c', '#ece8e1', breit: 0.95, hoch: 0.96);
+  static final kubin = Mensch('#5A6470', '#e6bf9d', '#8d8a86', kopf: 'cap', breit: 1.14, hoch: 0.98);
+  static final milo = Mensch('#C8782E', '#efc9a6', '#5e3c23', breit: 0.8, hoch: 0.74);
+  static final hedda = Mensch('#D09A2C', '#ecd0ba', '#f1ede6', kopf: 'bun', kleid: true, breit: 0.92, hoch: 0.92);
+  static final marcy = Mensch('#A8483A', '#f1c9a5', '#cfc6ba');
+  static final nachtweih = Mensch('#3F6C8F', '#e9c6a8', '#8f8a86', kopf: 'cap', breit: 1.14);
+}

@@ -188,6 +188,11 @@ Mal geht es an derselben Stelle weiter, nach einer längeren Pause mit einem kur
 Beim allerersten Mal gehst du selbst hin: im Regen die Straße entlang (gedrückt halten, **D**, Pfeil nach rechts oder
 **Losgehen**), öffnest vor dem Schaufenster den Brief und läutest an der Tür. **Überspringen** führt gleich ins Büro.
 
+Auch jeder der acht Fälle beginnt damit, dass du ankommst: Du bittest das Moor höflich um deine Kutsche, wartest drei
+Stunden auf den Nachtexpress oder fährst mit der Materialseilbahn durch den Eisregen. Der Knopf unten sagt, was zu tun
+ist, am Rechner reicht dafür die Taste **E**. Wer nur zusehen will, kommt auch so an. Wenn Bewegung reduziert ist, liest
+du stattdessen den Anfang.
+
 - **Gehen:** Am Handy tippst du auf den Boden oder nimmst den Steuerkreis, am Rechner gehen auch Klick und
   Pfeiltasten. **Wohin?** öffnet den Grundriss, dort tippst du einen Raum an und dann auf **Hingehen**.
 - **Am Rechner:** Reihen wie die Plakate der Detektei rollt das Mausrad, oder du ziehst sie mit gedrückter Taste. Im
@@ -305,6 +310,14 @@ heißt weiter. Ihr spielt mit bis zu vier Banden gegeneinander oder alle zusamme
 **Sonderauftrag** annimmt, darf zum Beispiel nur flüstern und bekommt für jeden Treffer zwei Punkte. Am Rechner setzt sich
 eine Person mit dem Rücken zum Bildschirm, und die anderen drücken Pfeil nach rechts oder links. Ab zwei Leuten, nach oben
 offen.
+
+**Der Hut** steht in „Gesucht!“ gleich neben den Schubladen. Reihum schreibt jeder drei eigene Zettel: Leute, die alle
+kennen, Orte, Dinge, Sätze aus dem letzten Urlaub. Fällt dir nichts ein, hilft die Zeile über dem Schreibfeld. Dann kommen
+dieselben Zettel in jeder Runde wieder dran. In der ersten wird erzählt, in der zweiten sagt jeder nur ein einziges Wort, in
+der dritten wird nur noch vorgemacht. Wer mag, hängt eine vierte Runde an, in der es nur Geräusche gibt. Ist der Hut leer,
+bevor die Zeit um ist, nehmt ihr die übrigen Sekunden mit in die nächste Runde. Am Ende hängt neben dem Steckbrief, welcher
+Zettel am schnellsten erraten war und welcher euch am längsten aufgehalten hat. Eure Zettel bleiben in einer Schublade auf
+dem Gerät und lassen sich an einem anderen Abend wieder in den Hut werfen. Am schönsten zu viert oder mehr.
 
 **Das Haus Unruh:** Anselm Unruh baut verschlossene Schränke, seine Schwester Wilhelmine schreibt nebenan das Handbuch
 dazu, und miteinander reden sie seit vierzig Jahren nicht. Also müsst ihr es tun. Eine Person steht vor dem Schrank und

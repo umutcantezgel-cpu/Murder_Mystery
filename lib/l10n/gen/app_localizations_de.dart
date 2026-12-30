@@ -17543,6 +17543,278 @@ class LDe extends L {
   String get handgriff_handyfoto_tippstelle => 'Hier. Geh ganz nah heran.';
 
   @override
+  String get handgriff_hausordnung_auftrag => 'Such die Regel, die dir hilft.';
+
+  @override
+  String get handgriff_hausordnung_umsehen =>
+      'Tippen heißt ansehen. Sieh dich erst einmal im Zimmer um.';
+
+  @override
+  String get handgriff_hausordnung_hilfe =>
+      'Zieh eine Regel auf das Ding, für das sie gilt.';
+
+  @override
+  String get handgriff_hausordnung_beweis => 'Tipp auf das, was es beweist.';
+
+  @override
+  String get handgriff_hausordnung_wofuer => 'Und wofür soll das gelten?';
+
+  @override
+  String get handgriff_hausordnung_nichts =>
+      'Damit ist heute nichts anzufangen.';
+
+  @override
+  String get handgriff_hausordnung_falschding =>
+      'Davon steht in dieser Regel nichts.';
+
+  @override
+  String get handgriff_hausordnung_falschzeichen => 'Das beweist es nicht.';
+
+  @override
+  String get handgriff_hausordnung_stimmtnicht =>
+      'Das stimmt gerade gar nicht. Abgelehnt.';
+
+  @override
+  String get handgriff_hausordnung_schon => 'Das ist schon genehmigt.';
+
+  @override
+  String get handgriff_hausordnung_tippkarte =>
+      'Diese Regel hilft. Leg sie auf das, was leuchtet.';
+
+  @override
+  String get handgriff_hausordnung_tippbeweis => 'Hier kann man es sehen.';
+
+  @override
+  String get handgriff_hausordnung_tippweg =>
+      'Das lässt sich nicht beweisen. Nimm eine andere Regel.';
+
+  @override
+  String get handgriff_hausordnung_stempel => 'GENEHMIGT';
+
+  @override
+  String get handgriff_hausordnung_tage => 'Mo,Di,Mi,Do,Fr,Sa,So';
+
+  @override
+  String get ohr_plan =>
+      'Der Raum von oben. Tippe auf das Feld, in dem es war.';
+
+  @override
+  String ohr_plan_feld(int r, int c) {
+    return 'Reihe $r, Feld $c';
+  }
+
+  @override
+  String get ohr_tafel =>
+      'Das Klopfalphabet: Zähle erst die Reihe, dann den Platz darin. Zweimal und fünfmal ist ein K.';
+
+  @override
+  String ohr_tafel_feld(String b, int r, int c) {
+    return '$b: Reihe $r, Platz $c';
+  }
+
+  @override
+  String get ohr_tafel_weg => 'Letzten Buchstaben löschen';
+
+  @override
+  String get ohr_verkehrt =>
+      'Falsch herum aufgewickelt: Das Ende kommt zuerst, und jeder Klang läuft rückwärts.';
+
+  @override
+  String get ohr_ohneringe =>
+      'Dieses Band beginnt ohne Ringe. Hör es so, wie Ida es hört.';
+
+  @override
+  String get ohr_brief => 'Ida, auf einer kleinen Spule aus Montevideo';
+
+  @override
+  String get ohr_ida => 'Ida';
+
+  @override
+  String get ohr_staffel_eins => 'Poldis acht Kisten';
+
+  @override
+  String get ohr_koffer => 'Ein Koffer voll Wien';
+
+  @override
+  String get ohr_koffer_text =>
+      'Ida Kornfeld ist blind und lebt seit 1938 in Montevideo. Poldi soll ihr den Weg nach Hause aufnehmen, vom Westbahnhof bis zur Tür Nummer elf. Der Zoll will zu jedem Band einen Zettel. Den schreibst du.';
+
+  @override
+  String ohr_koffer_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Stationen sind im Koffer',
+      one: 'Eine Station ist im Koffer',
+      zero: 'Der Koffer ist noch leer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_koffer_fertig =>
+      'Inhalt: eine Stadt, gebraucht. Kein Handelswert.';
+
+  @override
+  String get handgriff_laufweg_auftrag => 'Klopf den Weg nach, der so klingt.';
+
+  @override
+  String get handgriff_laufweg_hilfe =>
+      'Tipp auf den Hörer. So hat es geklungen.';
+
+  @override
+  String get handgriff_laufweg_tuer =>
+      'Fang an einer Tür an und zieh den Schuh über den Boden.';
+
+  @override
+  String get handgriff_laufweg_kehrt =>
+      'Hier blieb jemand stehen. Und jetzt hinaus.';
+
+  @override
+  String get handgriff_laufweg_erst => 'Erst zum Kreidekreis, dann hinaus.';
+
+  @override
+  String handgriff_laufweg_fehlt(String name) {
+    return 'Das passt. Aber klingt es von „$name“ aus nicht genauso?';
+  }
+
+  @override
+  String get handgriff_laufweg_gut => 'Genau so hat es geklungen.';
+
+  @override
+  String handgriff_laufweg_anders(int hin, int her) {
+    return 'Hin $hin, zurück $her. Das klingt anders.';
+  }
+
+  @override
+  String get handgriff_laufweg_tippvon => 'Fang an der Tür an, die leuchtet.';
+
+  @override
+  String get handgriff_laufweg_tippnach => 'Und da ging es hinaus.';
+
+  @override
+  String get handgriff_schreibprobe_hilfe =>
+      'Tipp auf einen Zettel. Dann schreibst du ihn ab.';
+
+  @override
+  String get handgriff_schreibprobe_fremd => 'Was wurde nicht hier getippt?';
+
+  @override
+  String get handgriff_schreibprobe_hier => 'Was wurde hier getippt?';
+
+  @override
+  String get handgriff_schreibprobe_erst => 'Nimm erst einen Zettel.';
+
+  @override
+  String get handgriff_schreibprobe_tippen =>
+      'Tipp drauflos oder streich über die Tasten.';
+
+  @override
+  String get handgriff_schreibprobe_legen =>
+      'Fertig. Zieh den Zettel auf das Blatt.';
+
+  @override
+  String get handgriff_schreibprobe_gleich =>
+      'Strich für Strich gleich. Das kommt von hier.';
+
+  @override
+  String get handgriff_schreibprobe_anders =>
+      'Das hat eine andere Maschine getippt.';
+
+  @override
+  String get handgriff_schreibprobe_gegenprobe =>
+      'Und zur Gegenprobe noch einen anderen Zettel.';
+
+  @override
+  String get handgriff_schreibprobe_tipp => 'Nimm den Zettel, der leuchtet.';
+
+  @override
+  String get abzeichen_heimweg => 'Kein Handelswert';
+
+  @override
+  String get abzeichen_heimweg_text =>
+      'Beschrifte alle Bänder in „Ein Koffer voll Wien“.';
+
+  @override
+  String get handgriff_wochenplan_auftrag => 'Welcher Tag war es?';
+
+  @override
+  String get handgriff_wochenplan_kopf => 'Dienstplan';
+
+  @override
+  String get handgriff_wochenplan_tage => 'Mo,Di,Mi,Do,Fr,Sa,So';
+
+  @override
+  String get handgriff_wochenplan_monate =>
+      'Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember';
+
+  @override
+  String get handgriff_wochenplan_hilfe => 'Zieh die Fundstücke auf ihren Tag.';
+
+  @override
+  String get handgriff_wochenplan_falsch => 'An dem Tag war das nicht.';
+
+  @override
+  String get handgriff_wochenplan_reib =>
+      'Jetzt der Bleistift: Reib über die Tage, die noch übrig sind.';
+
+  @override
+  String get handgriff_wochenplan_stern =>
+      'Ein ausradierter Stern. An dem Tag ging gar nichts.';
+
+  @override
+  String get handgriff_wochenplan_letzter =>
+      'Nur ein Tag bleibt übrig. Tipp ihn an.';
+
+  @override
+  String get handgriff_wochenplan_offen =>
+      'Andere Tage passen auch noch. Reib weiter.';
+
+  @override
+  String get handgriff_wochenplan_erst =>
+      'Leg erst die Fundstücke auf ihren Tag.';
+
+  @override
+  String get handgriff_wochenplan_vorbei => 'Der Tag scheidet schon aus.';
+
+  @override
+  String get handgriff_wochenplan_niemand => 'An dem Tag hatte niemand Dienst.';
+
+  @override
+  String handgriff_wochenplan_andere(String name) {
+    return 'An dem Tag hatte $name Dienst.';
+  }
+
+  @override
+  String get handgriff_zwilling_auftrag =>
+      'Bau die Leiste nach, bis die Naht verschwindet.';
+
+  @override
+  String get handgriff_zwilling_vorlage => 'Das Bild';
+
+  @override
+  String get handgriff_zwilling_bau => 'Dein Nachbau';
+
+  @override
+  String get handgriff_zwilling_hilfe =>
+      'Oben ist das Bild, darunter dein Nachbau. Misch zuerst die Farbe.';
+
+  @override
+  String get handgriff_zwilling_dunkel =>
+      'So dunkel sieht alles gleich aus. Dreh die Sonne hoch.';
+
+  @override
+  String get handgriff_zwilling_frage =>
+      'Kein Unterschied mehr. Wessen Handy sieht so aus?';
+
+  @override
+  String get handgriff_zwilling_erst =>
+      'Von diesem Handy weißt du noch nichts.';
+
+  @override
+  String get handgriff_zwilling_falsch => 'So sieht dieses Handy nicht aus.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 
@@ -22222,6 +22494,325 @@ class LDe extends L {
   String get stamm_wer_gewann_seite => 'Tippt an, wer in der Siegerbande war.';
 
   @override
+  String get vog_zeile =>
+      'Eine Person ist die Elster und fährt unsichtbar durch Europa. Die anderen stellen das Netz.';
+
+  @override
+  String get vog_marke => 'Zwei bis sechs Leute oder allein';
+
+  @override
+  String vog_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Partien gespielt',
+      one: 'Eine Partie gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abzeichen_elster => 'Höflich abgeführt';
+
+  @override
+  String get abzeichen_elster_text =>
+      'Erwische zehn Leute aus der Bande der Elstern.';
+
+  @override
+  String get abzeichen_kursbuch => 'Das Kursbuch auswendig';
+
+  @override
+  String get abzeichen_kursbuch_text =>
+      'Bring in „Die Elstern“ alle zehn Kapitel ans Ziel.';
+
+  @override
+  String get abzeichen_wartesaal => 'Zwölf Abende im Wartesaal';
+
+  @override
+  String get abzeichen_wartesaal_text =>
+      'Gewinn in „Vogelfrei“ jeden der zwölf Winterabende.';
+
+  @override
+  String get abzeichen_federn => 'Mit fremden Federn';
+
+  @override
+  String get abzeichen_federn_text =>
+      'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.';
+
+  @override
+  String get hut_titel => 'Der Hut';
+
+  @override
+  String get hut_unter =>
+      'Alle schreiben Zettel. Dieselben Zettel kommen dann in jeder Runde wieder dran: erst erzählen, dann ein Wort, dann nur noch vormachen.';
+
+  @override
+  String get hut_karte_text =>
+      'Eure eigenen Zettel, dreimal hintereinander. Und jedes Mal dürft ihr weniger sagen.';
+
+  @override
+  String get hut_aufstellen => 'Hut aufstellen';
+
+  @override
+  String get hut_fortsetzen => 'Mit dem Hut weiter';
+
+  @override
+  String hut_drin(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Zettel im Hut',
+      one: 'Ein Zettel im Hut',
+      zero: 'Der Hut ist leer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_feld => 'Schreib es auf';
+
+  @override
+  String get hut_rein => 'In den Hut';
+
+  @override
+  String get hut_anstoss_neu => 'Andere Idee';
+
+  @override
+  String hut_von_dir(int n, int m) {
+    return 'Dein Zettel $n von $m';
+  }
+
+  @override
+  String get hut_doppelt =>
+      'Liegt schon drin. Zwei Leute, ein Gedanke. Schreib etwas anderes.';
+
+  @override
+  String get hut_voll => 'Mehr passt nicht hinein.';
+
+  @override
+  String get hut_weitergeben => 'Deine drei sind drin.';
+
+  @override
+  String get hut_weitergeben_text =>
+      'Jetzt schreibt die nächste Person. Was du geschrieben hast, sieht sie nicht.';
+
+  @override
+  String get hut_naechste => 'Ich bin dran';
+
+  @override
+  String get hut_noch_einer => 'Noch einer von mir';
+
+  @override
+  String get hut_ziehen => 'Überraschung dazu';
+
+  @override
+  String hut_gezogen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n fremde Zettel liegen drin. Die kennt noch niemand.',
+      one: 'Ein fremder Zettel liegt drin. Den kennt noch niemand.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hut_auffuellen(int n) {
+    return 'Auf $n auffüllen';
+  }
+
+  @override
+  String get hut_aus_schublade => 'Aus eurer Schublade';
+
+  @override
+  String hut_alte_drin(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n alte Zettel von euch sind wieder dabei.',
+      one: 'Ein alter Zettel von euch ist wieder dabei.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_schublade => 'Eure Schublade';
+
+  @override
+  String get hut_schublade_text =>
+      'Was ihr selbst geschrieben habt. Es bleibt auf diesem Gerät.';
+
+  @override
+  String get hut_schublade_zeig => 'Schublade ansehen';
+
+  @override
+  String get hut_schublade_leer =>
+      'Alles weg. Eure nächsten Zettel landen wieder hier.';
+
+  @override
+  String get hut_weg => 'Zettel wegwerfen';
+
+  @override
+  String hut_fehlen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Zettel, dann geht es los.',
+      one: 'Noch ein Zettel, dann geht es los.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_genug =>
+      'Ihr könnt anfangen. Zwanzig Zettel sind gut, dreißig sind besser.';
+
+  @override
+  String get hut_los => 'Hut schütteln';
+
+  @override
+  String get hut_leeren => 'Hut ausleeren';
+
+  @override
+  String get hut_leeren_ja => 'Wirklich alle Zettel weg?';
+
+  @override
+  String get hut_zugabe => 'Zugabe: nur Geräusche';
+
+  @override
+  String get hut_zugabe_text =>
+      'Eine vierte Runde. Dann wird nur noch gequakt, gequietscht und gebrummt.';
+
+  @override
+  String get hut_art_einwort => 'Jede Person nur ein Wort';
+
+  @override
+  String hut_runde(int n, int m) {
+    return 'Runde $n von $m';
+  }
+
+  @override
+  String get hut_r_erklaeren => 'Erzählen';
+
+  @override
+  String get hut_r_einwort => 'Ein Wort';
+
+  @override
+  String get hut_r_vormachen => 'Vormachen';
+
+  @override
+  String get hut_r_geraeusche => 'Geräusche';
+
+  @override
+  String get hut_t_erklaeren =>
+      'Sagt alles, was euch einfällt, nur nicht das, was auf dem Zettel steht.';
+
+  @override
+  String get hut_t_einwort =>
+      'Jede Person sagt genau ein Wort. Dieselben Zettel wie eben, also erinnert euch gut.';
+
+  @override
+  String get hut_t_vormachen =>
+      'Kein Ton mehr. Es gibt nur noch Hände, Füße und Gesichter.';
+
+  @override
+  String get hut_t_geraeusche =>
+      'Keine Wörter, keine Hände. Quakt, quietscht und brummt.';
+
+  @override
+  String get hut_neu => 'Der Hut war leer. Jetzt sind alle Zettel wieder drin.';
+
+  @override
+  String hut_rest(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Sekunden sind noch übrig. Ihr fangt damit an.',
+      one: 'Eine Sekunde ist noch übrig. Ihr fangt damit an.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_leer => 'Hut leer!';
+
+  @override
+  String get hut_ende => 'Der Hut ist leer';
+
+  @override
+  String get hut_ende_text =>
+      'Immer dieselben Zettel, und trotzdem hat jemand gefragt, was das sein soll.';
+
+  @override
+  String hut_ende_allein(int n) {
+    return 'Jeden Zettel in jeder Runde erraten. Gebraucht habt ihr dafür $n Anläufe.';
+  }
+
+  @override
+  String get hut_abend => 'Zettel des Abends';
+
+  @override
+  String get hut_zaeh => 'Der hartnäckigste';
+
+  @override
+  String hut_zaeh_text(int n) {
+    return 'Zusammen $n Sekunden lang oben';
+  }
+
+  @override
+  String get hut_flink => 'Der schnellste';
+
+  @override
+  String hut_flink_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Erraten in $n Sekunden',
+      one: 'Erraten in einer Sekunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_wander => 'Der anhänglichste';
+
+  @override
+  String hut_wander_text(int n) {
+    return '$n-mal zurück in den Hut geflogen';
+  }
+
+  @override
+  String get hut_nochmal => 'Neuer Hut';
+
+  @override
+  String get handgriff_mitschrift_auftrag => 'Schreib mit, was du hörst.';
+
+  @override
+  String get handgriff_mitschrift_hilfe =>
+      'Halt den Stift gedrückt, solange du etwas hörst. Ist es still, heb ihn an.';
+
+  @override
+  String get handgriff_mitschrift_heb => 'Still. Heb den Stift.';
+
+  @override
+  String get handgriff_mitschrift_zuviel =>
+      'Dein Strich hat keine Pausen, dabei war es zwischendurch still. Noch einmal.';
+
+  @override
+  String get handgriff_mitschrift_luecke =>
+      'Da fehlt etwas. Halt den Stift gedrückt, solange du etwas hörst.';
+
+  @override
+  String get handgriff_mitschrift_deiner => 'Deiner';
+
+  @override
+  String get handgriff_mitschrift_frage =>
+      'Welcher Zettel klingt genauso wie deiner?';
+
+  @override
+  String get handgriff_mitschrift_falsch => 'Der klingt anders.';
+
+  @override
   String get els_titel => 'Die Elstern';
 
   @override
@@ -23095,729 +23686,6 @@ class LDe extends L {
       'Was du weißt, sieht man nicht. Klopf an und hör genau hin.';
 
   @override
-  String get altstadt_buch_leute =>
-      'Such dir links jemanden aus. Hier steht dann, was du schon weißt.';
-
-  @override
-  String get altstadt_buch_fotos =>
-      'Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.';
-
-  @override
-  String get altstadt_buch_noch_nichts =>
-      'Noch keine Geschichte. Redet miteinander, dann steht hier, was du gehört hast.';
-
-  @override
-  String get altstadt_buch_nichts_erledigt =>
-      'Hier trägst du ein, was geschafft ist.';
-
-  @override
-  String get altstadt_hingehen => 'Hingehen';
-
-  @override
-  String altstadt_besuch(String wer) {
-    return 'Du willst zu $wer.';
-  }
-
-  @override
-  String get altstadt_buch_gehoert => 'Was du gehört hast';
-
-  @override
-  String get abzeichen_nachtwache => 'Zehn Nächte unsichtbar';
-
-  @override
-  String get abzeichen_nachtwache_text => 'Bring zehn Nachteinsätze zu Ende.';
-
-  @override
-  String get abzeichen_meisterdieb => 'Dieb mit Dienstausweis';
-
-  @override
-  String get abzeichen_meisterdieb_text =>
-      'Hol in zwölf Nachteinsätzen alle drei Sterne.';
-
-  @override
-  String get abzeichen_schatten => 'Drei Schritte dahinter';
-
-  @override
-  String get abzeichen_schatten_text => 'Erledige alle zehn Beschattungen.';
-
-  @override
-  String get abzeichen_gefallen => 'Eine Hand wäscht die andere';
-
-  @override
-  String get abzeichen_gefallen_text =>
-      'Tu den Leuten in der Altstadt zwanzig Gefallen.';
-
-  @override
-  String get abzeichen_album => 'Bitte lächeln';
-
-  @override
-  String get abzeichen_album_text => 'Kleb vierzig Bilder in dein Stadtalbum.';
-
-  @override
-  String get abzeichen_magnet => 'Der Sache auf den Grund';
-
-  @override
-  String get abzeichen_magnet_text =>
-      'Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.';
-
-  @override
-  String get abzeichen_matt => 'Schachmatt';
-
-  @override
-  String get abzeichen_matt_text =>
-      'Gewinn in der Altstadt eine Partie Schach.';
-
-  @override
-  String get abzeichen_tagesfall => 'Jeden Tag ein Fall';
-
-  @override
-  String get abzeichen_tagesfall_text => 'Löse fünfzehn Fälle des Tages.';
-
-  @override
-  String get abzeichen_portier => 'Ja oder nein?';
-
-  @override
-  String get abzeichen_portier_text =>
-      'Löse zwölf Geschichten im Hotel Sonderbar.';
-
-  @override
-  String get abzeichen_schluessel => 'Alle Schlüssel am Brett';
-
-  @override
-  String get abzeichen_schluessel_text =>
-      'Löse alle achtundvierzig Geschichten im Hotel Sonderbar.';
-
-  @override
-  String get abzeichen_ankunft => 'Land in Sicht';
-
-  @override
-  String get abzeichen_ankunft_text =>
-      'Bring die Kormoran einmal heil in den Hafen.';
-
-  @override
-  String get abzeichen_kartei => 'Ohne Fahrkarte';
-
-  @override
-  String get abzeichen_kartei_text =>
-      'Erwisch fünfundzwanzig verschiedene blinde Passagiere.';
-
-  @override
-  String get abzeichen_orkan => 'Windstärke zwölf';
-
-  @override
-  String get abzeichen_orkan_text => 'Komm bei Windstärke zwölf ans Ziel.';
-
-  @override
-  String get abzeichen_gelogen => 'Glatt gelogen';
-
-  @override
-  String get abzeichen_gelogen_text =>
-      'Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.';
-
-  @override
-  String get abzeichen_zug => 'Dich kenn ich doch';
-
-  @override
-  String get abzeichen_zug_text =>
-      'Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.';
-
-  @override
-  String get abzeichen_vorhang => 'Vorhang auf';
-
-  @override
-  String get abzeichen_vorhang_text =>
-      'Bring fünf bunte Abende bis zum Schlussapplaus.';
-
-  @override
-  String get abzeichen_schlagzeile => 'Schlagzeile';
-
-  @override
-  String get abzeichen_schlagzeile_text =>
-      'Bring fünf Gerüchte auf die Titelseite.';
-
-  @override
-  String get abzeichen_stirn => 'Zettel an der Stirn';
-
-  @override
-  String get abzeichen_stirn_text =>
-      'Spiel zehnmal „Gesucht!“ bis zum Schluss.';
-
-  @override
-  String get abzeichen_grubenlicht => 'Das Licht bleibt an';
-
-  @override
-  String get abzeichen_grubenlicht_text =>
-      'Rette in „Maulwurf im Haus“ drei Nächte.';
-
-  @override
-  String get abzeichen_hausfriede => 'Ruhe im Haus';
-
-  @override
-  String get abzeichen_hausfriede_text =>
-      'Öffne alle vierundzwanzig Schränke im Haus Unruh.';
-
-  @override
-  String get abzeichen_briefpaar => 'Zwei Hälften, ein Brief';
-
-  @override
-  String get abzeichen_briefpaar_text =>
-      'Lies im Haus Unruh von allen Briefen beide Hälften.';
-
-  @override
-  String get abzeichen_regal => 'Einmal quer durchs Regal';
-
-  @override
-  String get abzeichen_regal_text =>
-      'Spiel acht verschiedene Spiele für den Tisch.';
-
-  @override
-  String get abzeichen_stammplatz => 'Stammplatz';
-
-  @override
-  String get abzeichen_stammplatz_text =>
-      'Trag zehn Spiele ins Buch der Stammrunde ein.';
-
-  @override
-  String get abzeichen_hinterzimmer => 'Das Hinterzimmer ist voll';
-
-  @override
-  String get abzeichen_hinterzimmer_text =>
-      'Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.';
-
-  @override
-  String get abzeichen_anfang => 'Für den Anfang';
-
-  @override
-  String get abzeichen_nah => 'Fast geschafft';
-
-  @override
-  String get abzeichen_gruppe_geschichte => 'Die lange Geschichte';
-
-  @override
-  String get abzeichen_gruppe_stadt => 'Büro, Nacht und Altstadt';
-
-  @override
-  String get abzeichen_gruppe_knobeln => 'Zum Knobeln';
-
-  @override
-  String get abzeichen_gruppe_ton => 'Ton und Film';
-
-  @override
-  String get abzeichen_gruppe_tisch => 'Am Spieltisch';
-
-  @override
-  String stamm_weitere(int n) {
-    return '$n weitere';
-  }
-
-  @override
-  String get kal_titel => 'Der Abreißkalender';
-
-  @override
-  String get kal_wand => 'Fundbüro Altstadt';
-
-  @override
-  String get kal_wand_unter => 'Was weg ist, ist meistens hier.';
-
-  @override
-  String get kal_morgen => 'Das ist erst morgen dran.';
-
-  @override
-  String get kal_tag_nr => 'Tag';
-
-  @override
-  String get kal_auftrag =>
-      'Drei Zettel für heute, jeder aus einer anderen Ecke der Stadt. Einer genügt, dann darf das Blatt ab.';
-
-  @override
-  String get kal_reif =>
-      'Das Blatt ist reif. Zieh es nach unten, auf der Rückseite wartet etwas.';
-
-  @override
-  String get kal_noch_nicht =>
-      'Noch hält es. Erledige erst einen der drei Zettel.';
-
-  @override
-  String get kal_ab_mehr =>
-      'Das Blatt ist ab. Die anderen Zettel hängen noch bis Mitternacht.';
-
-  @override
-  String get kal_feierabend =>
-      'Alles erledigt. Der Kalender hängt heute an einem goldenen Nagel.';
-
-  @override
-  String get kal_abreissen => 'Abreißen';
-
-  @override
-  String get kal_schon_ab => 'Für heute abgerissen';
-
-  @override
-  String get kal_rueckseite => 'Rückseite ansehen';
-
-  @override
-  String get kal_rueck_titel => 'Auf der Rückseite';
-
-  @override
-  String get kal_aufgaben => 'Zu den Zetteln';
-
-  @override
-  String get kal_mehr => 'Mehr im Laternenboten';
-
-  @override
-  String get kal_erledigt => 'Erledigt';
-
-  @override
-  String get kal_buch => 'Das Fundbuch';
-
-  @override
-  String get kal_kolb => 'Bruno Kolb, Fundbüro';
-
-  @override
-  String get kal_wem => 'Wem gehört es?';
-
-  @override
-  String get kal_richtig => 'Zurück bei der richtigen Person!';
-
-  @override
-  String get kal_falsch => 'Knapp daneben. Kolb hat es noch gemerkt.';
-
-  @override
-  String get kal_abgeholt => 'Abgeholt';
-
-  @override
-  String get kal_nicht_meins => 'Nicht meins';
-
-  @override
-  String get kal_wartet => 'Wartet noch auf jemanden';
-
-  @override
-  String get kal_wort => 'Das Kreuzworträtsel';
-
-  @override
-  String get kal_wort_text =>
-      'Ein Gitter, ein Bleistift und ein Lösungswort im Laternenboten von heute.';
-
-  @override
-  String get kal_mond_neu => 'Neu-\nmond';
-
-  @override
-  String get kal_mond_voll => 'Voll-\nmond';
-
-  @override
-  String get kal_mond_zu => 'zu-\nnehmend';
-
-  @override
-  String get kal_mond_ab => 'ab-\nnehmend';
-
-  @override
-  String get kal_wt_1 => 'Montag';
-
-  @override
-  String get kal_wt_2 => 'Dienstag';
-
-  @override
-  String get kal_wt_3 => 'Mittwoch';
-
-  @override
-  String get kal_wt_4 => 'Donnerstag';
-
-  @override
-  String get kal_wt_5 => 'Freitag';
-
-  @override
-  String get kal_wt_6 => 'Samstag';
-
-  @override
-  String get kal_wt_7 => 'Sonntag';
-
-  @override
-  String get kal_mon_1 => 'Januar';
-
-  @override
-  String get kal_mon_2 => 'Februar';
-
-  @override
-  String get kal_mon_3 => 'März';
-
-  @override
-  String get kal_mon_4 => 'April';
-
-  @override
-  String get kal_mon_5 => 'Mai';
-
-  @override
-  String get kal_mon_6 => 'Juni';
-
-  @override
-  String get kal_mon_7 => 'Juli';
-
-  @override
-  String get kal_mon_8 => 'August';
-
-  @override
-  String get kal_mon_9 => 'September';
-
-  @override
-  String get kal_mon_10 => 'Oktober';
-
-  @override
-  String get kal_mon_11 => 'November';
-
-  @override
-  String get kal_mon_12 => 'Dezember';
-
-  @override
-  String kal_tag_noch(int tage) {
-    return 'noch $tage';
-  }
-
-  @override
-  String kal_minuten(int minuten) {
-    return 'Etwa $minuten Minuten';
-  }
-
-  @override
-  String kal_buch_knopf(int zahl) {
-    return 'Fundbuch ($zahl)';
-  }
-
-  @override
-  String kal_fund_nr(int nr) {
-    return 'Fundstück Nr. $nr';
-  }
-
-  @override
-  String kal_buch_text(int da, int alle, int richtig) {
-    return '$da von $alle Fundstücken sind eingetragen, $richtig davon hast du auf Anhieb zurückgegeben. Mit jedem Kalenderblatt kommt eines dazu.';
-  }
-
-  @override
-  String kal_sagt(String text) {
-    return '„$text“';
-  }
-
-  @override
-  String get abzeichen_kalenderblatt => 'Eine Woche dünner';
-
-  @override
-  String get abzeichen_kalenderblatt_text =>
-      'Reiß sieben Blätter vom Abreißkalender.';
-
-  @override
-  String get abzeichen_finderlohn => 'Finderlohn';
-
-  @override
-  String get abzeichen_finderlohn_text =>
-      'Gib vierundzwanzig Fundstücke gleich beim ersten Versuch richtig zurück.';
-
-  @override
-  String get kal_kurz => 'Kalenderblatt';
-
-  @override
-  String get kal_kurz_dazu => 'Drei kleine Aufgaben für heute';
-
-  @override
-  String get handgriff_hausordnung_auftrag => 'Such die Regel, die dir hilft.';
-
-  @override
-  String get handgriff_hausordnung_umsehen =>
-      'Tippen heißt ansehen. Sieh dich erst einmal im Zimmer um.';
-
-  @override
-  String get handgriff_hausordnung_hilfe =>
-      'Zieh eine Regel auf das Ding, für das sie gilt.';
-
-  @override
-  String get handgriff_hausordnung_beweis => 'Tipp auf das, was es beweist.';
-
-  @override
-  String get handgriff_hausordnung_wofuer => 'Und wofür soll das gelten?';
-
-  @override
-  String get handgriff_hausordnung_nichts =>
-      'Damit ist heute nichts anzufangen.';
-
-  @override
-  String get handgriff_hausordnung_falschding =>
-      'Davon steht in dieser Regel nichts.';
-
-  @override
-  String get handgriff_hausordnung_falschzeichen => 'Das beweist es nicht.';
-
-  @override
-  String get handgriff_hausordnung_stimmtnicht =>
-      'Das stimmt gerade gar nicht. Abgelehnt.';
-
-  @override
-  String get handgriff_hausordnung_schon => 'Das ist schon genehmigt.';
-
-  @override
-  String get handgriff_hausordnung_tippkarte =>
-      'Diese Regel hilft. Leg sie auf das, was leuchtet.';
-
-  @override
-  String get handgriff_hausordnung_tippbeweis => 'Hier kann man es sehen.';
-
-  @override
-  String get handgriff_hausordnung_tippweg =>
-      'Das lässt sich nicht beweisen. Nimm eine andere Regel.';
-
-  @override
-  String get handgriff_hausordnung_stempel => 'GENEHMIGT';
-
-  @override
-  String get handgriff_hausordnung_tage => 'Mo,Di,Mi,Do,Fr,Sa,So';
-
-  @override
-  String get ohr_plan =>
-      'Der Raum von oben. Tippe auf das Feld, in dem es war.';
-
-  @override
-  String ohr_plan_feld(int r, int c) {
-    return 'Reihe $r, Feld $c';
-  }
-
-  @override
-  String get ohr_tafel =>
-      'Das Klopfalphabet: Zähle erst die Reihe, dann den Platz darin. Zweimal und fünfmal ist ein K.';
-
-  @override
-  String ohr_tafel_feld(String b, int r, int c) {
-    return '$b: Reihe $r, Platz $c';
-  }
-
-  @override
-  String get ohr_tafel_weg => 'Letzten Buchstaben löschen';
-
-  @override
-  String get ohr_verkehrt =>
-      'Falsch herum aufgewickelt: Das Ende kommt zuerst, und jeder Klang läuft rückwärts.';
-
-  @override
-  String get ohr_ohneringe =>
-      'Dieses Band beginnt ohne Ringe. Hör es so, wie Ida es hört.';
-
-  @override
-  String get ohr_brief => 'Ida, auf einer kleinen Spule aus Montevideo';
-
-  @override
-  String get ohr_ida => 'Ida';
-
-  @override
-  String get ohr_staffel_eins => 'Poldis acht Kisten';
-
-  @override
-  String get ohr_koffer => 'Ein Koffer voll Wien';
-
-  @override
-  String get ohr_koffer_text =>
-      'Ida Kornfeld ist blind und lebt seit 1938 in Montevideo. Poldi soll ihr den Weg nach Hause aufnehmen, vom Westbahnhof bis zur Tür Nummer elf. Der Zoll will zu jedem Band einen Zettel. Den schreibst du.';
-
-  @override
-  String ohr_koffer_stand(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Stationen sind im Koffer',
-      one: 'Eine Station ist im Koffer',
-      zero: 'Der Koffer ist noch leer',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get ohr_koffer_fertig =>
-      'Inhalt: eine Stadt, gebraucht. Kein Handelswert.';
-
-  @override
-  String get handgriff_laufweg_auftrag => 'Klopf den Weg nach, der so klingt.';
-
-  @override
-  String get handgriff_laufweg_hilfe =>
-      'Tipp auf den Hörer. So hat es geklungen.';
-
-  @override
-  String get handgriff_laufweg_tuer =>
-      'Fang an einer Tür an und zieh den Schuh über den Boden.';
-
-  @override
-  String get handgriff_laufweg_kehrt =>
-      'Hier blieb jemand stehen. Und jetzt hinaus.';
-
-  @override
-  String get handgriff_laufweg_erst => 'Erst zum Kreidekreis, dann hinaus.';
-
-  @override
-  String handgriff_laufweg_fehlt(String name) {
-    return 'Das passt. Aber klingt es von „$name“ aus nicht genauso?';
-  }
-
-  @override
-  String get handgriff_laufweg_gut => 'Genau so hat es geklungen.';
-
-  @override
-  String handgriff_laufweg_anders(int hin, int her) {
-    return 'Hin $hin, zurück $her. Das klingt anders.';
-  }
-
-  @override
-  String get handgriff_laufweg_tippvon => 'Fang an der Tür an, die leuchtet.';
-
-  @override
-  String get handgriff_laufweg_tippnach => 'Und da ging es hinaus.';
-
-  @override
-  String get auftakt_losgehen => 'Losgehen';
-
-  @override
-  String get auftakt_hinweis_taste =>
-      'Halte D oder → gedrückt, oder klick auf die Straße.';
-
-  @override
-  String get auftakt_hinweis_finger =>
-      'Halte den Finger auf die Straße, um zu gehen.';
-
-  @override
-  String get auftakt_brief_auf => 'Den Brief öffnen';
-
-  @override
-  String get auftakt_brief_weg => 'Einstecken';
-
-  @override
-  String get auftakt_laeuten => 'Läuten';
-
-  @override
-  String get auftakt_nochmal => 'Noch einmal läuten';
-
-  @override
-  String get auftakt_eintreten => 'Eintreten';
-
-  @override
-  String get auftakt_ueberspringen => 'Überspringen';
-
-  @override
-  String get handgriff_schreibprobe_hilfe =>
-      'Tipp auf einen Zettel. Dann schreibst du ihn ab.';
-
-  @override
-  String get handgriff_schreibprobe_fremd => 'Was wurde nicht hier getippt?';
-
-  @override
-  String get handgriff_schreibprobe_hier => 'Was wurde hier getippt?';
-
-  @override
-  String get handgriff_schreibprobe_erst => 'Nimm erst einen Zettel.';
-
-  @override
-  String get handgriff_schreibprobe_tippen =>
-      'Tipp drauflos oder streich über die Tasten.';
-
-  @override
-  String get handgriff_schreibprobe_legen =>
-      'Fertig. Zieh den Zettel auf das Blatt.';
-
-  @override
-  String get handgriff_schreibprobe_gleich =>
-      'Strich für Strich gleich. Das kommt von hier.';
-
-  @override
-  String get handgriff_schreibprobe_anders =>
-      'Das hat eine andere Maschine getippt.';
-
-  @override
-  String get handgriff_schreibprobe_gegenprobe =>
-      'Und zur Gegenprobe noch einen anderen Zettel.';
-
-  @override
-  String get handgriff_schreibprobe_tipp => 'Nimm den Zettel, der leuchtet.';
-
-  @override
-  String get abzeichen_heimweg => 'Kein Handelswert';
-
-  @override
-  String get abzeichen_heimweg_text =>
-      'Beschrifte alle Bänder in „Ein Koffer voll Wien“.';
-
-  @override
-  String get handgriff_wochenplan_auftrag => 'Welcher Tag war es?';
-
-  @override
-  String get handgriff_wochenplan_kopf => 'Dienstplan';
-
-  @override
-  String get handgriff_wochenplan_tage => 'Mo,Di,Mi,Do,Fr,Sa,So';
-
-  @override
-  String get handgriff_wochenplan_monate =>
-      'Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember';
-
-  @override
-  String get handgriff_wochenplan_hilfe => 'Zieh die Fundstücke auf ihren Tag.';
-
-  @override
-  String get handgriff_wochenplan_falsch => 'An dem Tag war das nicht.';
-
-  @override
-  String get handgriff_wochenplan_reib =>
-      'Jetzt der Bleistift: Reib über die Tage, die noch übrig sind.';
-
-  @override
-  String get handgriff_wochenplan_stern =>
-      'Ein ausradierter Stern. An dem Tag ging gar nichts.';
-
-  @override
-  String get handgriff_wochenplan_letzter =>
-      'Nur ein Tag bleibt übrig. Tipp ihn an.';
-
-  @override
-  String get handgriff_wochenplan_offen =>
-      'Andere Tage passen auch noch. Reib weiter.';
-
-  @override
-  String get handgriff_wochenplan_erst =>
-      'Leg erst die Fundstücke auf ihren Tag.';
-
-  @override
-  String get handgriff_wochenplan_vorbei => 'Der Tag scheidet schon aus.';
-
-  @override
-  String get handgriff_wochenplan_niemand => 'An dem Tag hatte niemand Dienst.';
-
-  @override
-  String handgriff_wochenplan_andere(String name) {
-    return 'An dem Tag hatte $name Dienst.';
-  }
-
-  @override
-  String get handgriff_zwilling_auftrag =>
-      'Bau die Leiste nach, bis die Naht verschwindet.';
-
-  @override
-  String get handgriff_zwilling_vorlage => 'Das Bild';
-
-  @override
-  String get handgriff_zwilling_bau => 'Dein Nachbau';
-
-  @override
-  String get handgriff_zwilling_hilfe =>
-      'Oben ist das Bild, darunter dein Nachbau. Misch zuerst die Farbe.';
-
-  @override
-  String get handgriff_zwilling_dunkel =>
-      'So dunkel sieht alles gleich aus. Dreh die Sonne hoch.';
-
-  @override
-  String get handgriff_zwilling_frage =>
-      'Kein Unterschied mehr. Wessen Handy sieht so aus?';
-
-  @override
-  String get handgriff_zwilling_erst =>
-      'Von diesem Handy weißt du noch nichts.';
-
-  @override
-  String get handgriff_zwilling_falsch => 'So sieht dieses Handy nicht aus.';
-
-  @override
   String get vog_titel => 'Vogelfrei';
 
   @override
@@ -24467,76 +24335,574 @@ class LDe extends L {
   String get vog_ruf_feder => 'Falsche Feder!';
 
   @override
-  String get vog_zeile =>
-      'Eine Person ist die Elster und fährt unsichtbar durch Europa. Die anderen stellen das Netz.';
+  String get altstadt_buch_leute =>
+      'Such dir links jemanden aus. Hier steht dann, was du schon weißt.';
 
   @override
-  String get vog_marke => 'Zwei bis sechs Leute oder allein';
+  String get altstadt_buch_fotos =>
+      'Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.';
 
   @override
-  String vog_plakat_stand(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Partien gespielt',
-      one: 'Eine Partie gespielt',
-    );
-    return '$_temp0';
+  String get altstadt_buch_noch_nichts =>
+      'Noch keine Geschichte. Redet miteinander, dann steht hier, was du gehört hast.';
+
+  @override
+  String get altstadt_buch_nichts_erledigt =>
+      'Hier trägst du ein, was geschafft ist.';
+
+  @override
+  String get altstadt_hingehen => 'Hingehen';
+
+  @override
+  String altstadt_besuch(String wer) {
+    return 'Du willst zu $wer.';
   }
 
   @override
-  String get abzeichen_elster => 'Höflich abgeführt';
+  String get altstadt_buch_gehoert => 'Was du gehört hast';
 
   @override
-  String get abzeichen_elster_text =>
-      'Erwische zehn Leute aus der Bande der Elstern.';
+  String get abzeichen_nachtwache => 'Zehn Nächte unsichtbar';
 
   @override
-  String get abzeichen_kursbuch => 'Das Kursbuch auswendig';
+  String get abzeichen_nachtwache_text => 'Bring zehn Nachteinsätze zu Ende.';
 
   @override
-  String get abzeichen_kursbuch_text =>
-      'Bring in „Die Elstern“ alle zehn Kapitel ans Ziel.';
+  String get abzeichen_meisterdieb => 'Dieb mit Dienstausweis';
 
   @override
-  String get abzeichen_wartesaal => 'Zwölf Abende im Wartesaal';
+  String get abzeichen_meisterdieb_text =>
+      'Hol in zwölf Nachteinsätzen alle drei Sterne.';
 
   @override
-  String get abzeichen_wartesaal_text =>
-      'Gewinn in „Vogelfrei“ jeden der zwölf Winterabende.';
+  String get abzeichen_schatten => 'Drei Schritte dahinter';
 
   @override
-  String get abzeichen_federn => 'Mit fremden Federn';
+  String get abzeichen_schatten_text => 'Erledige alle zehn Beschattungen.';
 
   @override
-  String get abzeichen_federn_text =>
-      'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.';
+  String get abzeichen_gefallen => 'Eine Hand wäscht die andere';
 
   @override
-  String get handgriff_mitschrift_auftrag => 'Schreib mit, was du hörst.';
+  String get abzeichen_gefallen_text =>
+      'Tu den Leuten in der Altstadt zwanzig Gefallen.';
 
   @override
-  String get handgriff_mitschrift_hilfe =>
-      'Halt den Stift gedrückt, solange du etwas hörst. Ist es still, heb ihn an.';
+  String get abzeichen_album => 'Bitte lächeln';
 
   @override
-  String get handgriff_mitschrift_heb => 'Still. Heb den Stift.';
+  String get abzeichen_album_text => 'Kleb vierzig Bilder in dein Stadtalbum.';
 
   @override
-  String get handgriff_mitschrift_zuviel =>
-      'Dein Strich hat keine Pausen, dabei war es zwischendurch still. Noch einmal.';
+  String get abzeichen_magnet => 'Der Sache auf den Grund';
 
   @override
-  String get handgriff_mitschrift_luecke =>
-      'Da fehlt etwas. Halt den Stift gedrückt, solange du etwas hörst.';
+  String get abzeichen_magnet_text =>
+      'Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.';
 
   @override
-  String get handgriff_mitschrift_deiner => 'Deiner';
+  String get abzeichen_matt => 'Schachmatt';
 
   @override
-  String get handgriff_mitschrift_frage =>
-      'Welcher Zettel klingt genauso wie deiner?';
+  String get abzeichen_matt_text =>
+      'Gewinn in der Altstadt eine Partie Schach.';
 
   @override
-  String get handgriff_mitschrift_falsch => 'Der klingt anders.';
+  String get abzeichen_tagesfall => 'Jeden Tag ein Fall';
+
+  @override
+  String get abzeichen_tagesfall_text => 'Löse fünfzehn Fälle des Tages.';
+
+  @override
+  String get abzeichen_portier => 'Ja oder nein?';
+
+  @override
+  String get abzeichen_portier_text =>
+      'Löse zwölf Geschichten im Hotel Sonderbar.';
+
+  @override
+  String get abzeichen_schluessel => 'Alle Schlüssel am Brett';
+
+  @override
+  String get abzeichen_schluessel_text =>
+      'Löse alle achtundvierzig Geschichten im Hotel Sonderbar.';
+
+  @override
+  String get abzeichen_ankunft => 'Land in Sicht';
+
+  @override
+  String get abzeichen_ankunft_text =>
+      'Bring die Kormoran einmal heil in den Hafen.';
+
+  @override
+  String get abzeichen_kartei => 'Ohne Fahrkarte';
+
+  @override
+  String get abzeichen_kartei_text =>
+      'Erwisch fünfundzwanzig verschiedene blinde Passagiere.';
+
+  @override
+  String get abzeichen_orkan => 'Windstärke zwölf';
+
+  @override
+  String get abzeichen_orkan_text => 'Komm bei Windstärke zwölf ans Ziel.';
+
+  @override
+  String get abzeichen_gelogen => 'Glatt gelogen';
+
+  @override
+  String get abzeichen_gelogen_text =>
+      'Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.';
+
+  @override
+  String get abzeichen_zug => 'Dich kenn ich doch';
+
+  @override
+  String get abzeichen_zug_text =>
+      'Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.';
+
+  @override
+  String get abzeichen_vorhang => 'Vorhang auf';
+
+  @override
+  String get abzeichen_vorhang_text =>
+      'Bring fünf bunte Abende bis zum Schlussapplaus.';
+
+  @override
+  String get abzeichen_schlagzeile => 'Schlagzeile';
+
+  @override
+  String get abzeichen_schlagzeile_text =>
+      'Bring fünf Gerüchte auf die Titelseite.';
+
+  @override
+  String get abzeichen_stirn => 'Zettel an der Stirn';
+
+  @override
+  String get abzeichen_stirn_text =>
+      'Spiel zehnmal „Gesucht!“ bis zum Schluss.';
+
+  @override
+  String get abzeichen_grubenlicht => 'Das Licht bleibt an';
+
+  @override
+  String get abzeichen_grubenlicht_text =>
+      'Rette in „Maulwurf im Haus“ drei Nächte.';
+
+  @override
+  String get abzeichen_hausfriede => 'Ruhe im Haus';
+
+  @override
+  String get abzeichen_hausfriede_text =>
+      'Öffne alle vierundzwanzig Schränke im Haus Unruh.';
+
+  @override
+  String get abzeichen_briefpaar => 'Zwei Hälften, ein Brief';
+
+  @override
+  String get abzeichen_briefpaar_text =>
+      'Lies im Haus Unruh von allen Briefen beide Hälften.';
+
+  @override
+  String get abzeichen_regal => 'Einmal quer durchs Regal';
+
+  @override
+  String get abzeichen_regal_text =>
+      'Spiel acht verschiedene Spiele für den Tisch.';
+
+  @override
+  String get abzeichen_stammplatz => 'Stammplatz';
+
+  @override
+  String get abzeichen_stammplatz_text =>
+      'Trag zehn Spiele ins Buch der Stammrunde ein.';
+
+  @override
+  String get abzeichen_hinterzimmer => 'Das Hinterzimmer ist voll';
+
+  @override
+  String get abzeichen_hinterzimmer_text =>
+      'Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.';
+
+  @override
+  String get abzeichen_anfang => 'Für den Anfang';
+
+  @override
+  String get abzeichen_nah => 'Fast geschafft';
+
+  @override
+  String get abzeichen_gruppe_geschichte => 'Die lange Geschichte';
+
+  @override
+  String get abzeichen_gruppe_stadt => 'Büro, Nacht und Altstadt';
+
+  @override
+  String get abzeichen_gruppe_knobeln => 'Zum Knobeln';
+
+  @override
+  String get abzeichen_gruppe_ton => 'Ton und Film';
+
+  @override
+  String get abzeichen_gruppe_tisch => 'Am Spieltisch';
+
+  @override
+  String stamm_weitere(int n) {
+    return '$n weitere';
+  }
+
+  @override
+  String get kal_titel => 'Der Abreißkalender';
+
+  @override
+  String get kal_wand => 'Fundbüro Altstadt';
+
+  @override
+  String get kal_wand_unter => 'Was weg ist, ist meistens hier.';
+
+  @override
+  String get kal_morgen => 'Das ist erst morgen dran.';
+
+  @override
+  String get kal_tag_nr => 'Tag';
+
+  @override
+  String get kal_auftrag =>
+      'Drei Zettel für heute, jeder aus einer anderen Ecke der Stadt. Einer genügt, dann darf das Blatt ab.';
+
+  @override
+  String get kal_reif =>
+      'Das Blatt ist reif. Zieh es nach unten, auf der Rückseite wartet etwas.';
+
+  @override
+  String get kal_noch_nicht =>
+      'Noch hält es. Erledige erst einen der drei Zettel.';
+
+  @override
+  String get kal_ab_mehr =>
+      'Das Blatt ist ab. Die anderen Zettel hängen noch bis Mitternacht.';
+
+  @override
+  String get kal_feierabend =>
+      'Alles erledigt. Der Kalender hängt heute an einem goldenen Nagel.';
+
+  @override
+  String get kal_abreissen => 'Abreißen';
+
+  @override
+  String get kal_schon_ab => 'Für heute abgerissen';
+
+  @override
+  String get kal_rueckseite => 'Rückseite ansehen';
+
+  @override
+  String get kal_rueck_titel => 'Auf der Rückseite';
+
+  @override
+  String get kal_aufgaben => 'Zu den Zetteln';
+
+  @override
+  String get kal_mehr => 'Mehr im Laternenboten';
+
+  @override
+  String get kal_erledigt => 'Erledigt';
+
+  @override
+  String get kal_buch => 'Das Fundbuch';
+
+  @override
+  String get kal_kolb => 'Bruno Kolb, Fundbüro';
+
+  @override
+  String get kal_wem => 'Wem gehört es?';
+
+  @override
+  String get kal_richtig => 'Zurück bei der richtigen Person!';
+
+  @override
+  String get kal_falsch => 'Knapp daneben. Kolb hat es noch gemerkt.';
+
+  @override
+  String get kal_abgeholt => 'Abgeholt';
+
+  @override
+  String get kal_nicht_meins => 'Nicht meins';
+
+  @override
+  String get kal_wartet => 'Wartet noch auf jemanden';
+
+  @override
+  String get kal_wort => 'Das Kreuzworträtsel';
+
+  @override
+  String get kal_wort_text =>
+      'Ein Gitter, ein Bleistift und ein Lösungswort im Laternenboten von heute.';
+
+  @override
+  String get kal_mond_neu => 'Neu-\nmond';
+
+  @override
+  String get kal_mond_voll => 'Voll-\nmond';
+
+  @override
+  String get kal_mond_zu => 'zu-\nnehmend';
+
+  @override
+  String get kal_mond_ab => 'ab-\nnehmend';
+
+  @override
+  String get kal_wt_1 => 'Montag';
+
+  @override
+  String get kal_wt_2 => 'Dienstag';
+
+  @override
+  String get kal_wt_3 => 'Mittwoch';
+
+  @override
+  String get kal_wt_4 => 'Donnerstag';
+
+  @override
+  String get kal_wt_5 => 'Freitag';
+
+  @override
+  String get kal_wt_6 => 'Samstag';
+
+  @override
+  String get kal_wt_7 => 'Sonntag';
+
+  @override
+  String get kal_mon_1 => 'Januar';
+
+  @override
+  String get kal_mon_2 => 'Februar';
+
+  @override
+  String get kal_mon_3 => 'März';
+
+  @override
+  String get kal_mon_4 => 'April';
+
+  @override
+  String get kal_mon_5 => 'Mai';
+
+  @override
+  String get kal_mon_6 => 'Juni';
+
+  @override
+  String get kal_mon_7 => 'Juli';
+
+  @override
+  String get kal_mon_8 => 'August';
+
+  @override
+  String get kal_mon_9 => 'September';
+
+  @override
+  String get kal_mon_10 => 'Oktober';
+
+  @override
+  String get kal_mon_11 => 'November';
+
+  @override
+  String get kal_mon_12 => 'Dezember';
+
+  @override
+  String kal_tag_noch(int tage) {
+    return 'noch $tage';
+  }
+
+  @override
+  String kal_minuten(int minuten) {
+    return 'Etwa $minuten Minuten';
+  }
+
+  @override
+  String kal_buch_knopf(int zahl) {
+    return 'Fundbuch ($zahl)';
+  }
+
+  @override
+  String kal_fund_nr(int nr) {
+    return 'Fundstück Nr. $nr';
+  }
+
+  @override
+  String kal_buch_text(int da, int alle, int richtig) {
+    return '$da von $alle Fundstücken sind eingetragen, $richtig davon hast du auf Anhieb zurückgegeben. Mit jedem Kalenderblatt kommt eines dazu.';
+  }
+
+  @override
+  String kal_sagt(String text) {
+    return '„$text“';
+  }
+
+  @override
+  String get abzeichen_kalenderblatt => 'Eine Woche dünner';
+
+  @override
+  String get abzeichen_kalenderblatt_text =>
+      'Reiß sieben Blätter vom Abreißkalender.';
+
+  @override
+  String get abzeichen_finderlohn => 'Finderlohn';
+
+  @override
+  String get abzeichen_finderlohn_text =>
+      'Gib vierundzwanzig Fundstücke gleich beim ersten Versuch richtig zurück.';
+
+  @override
+  String get kal_kurz => 'Kalenderblatt';
+
+  @override
+  String get kal_kurz_dazu => 'Drei kleine Aufgaben für heute';
+
+  @override
+  String get auftakt_losgehen => 'Losgehen';
+
+  @override
+  String get auftakt_hinweis_taste =>
+      'Halte D oder → gedrückt, oder klick auf die Straße.';
+
+  @override
+  String get auftakt_hinweis_finger =>
+      'Halte den Finger auf die Straße, um zu gehen.';
+
+  @override
+  String get auftakt_brief_auf => 'Den Brief öffnen';
+
+  @override
+  String get auftakt_brief_weg => 'Einstecken';
+
+  @override
+  String get auftakt_laeuten => 'Läuten';
+
+  @override
+  String get auftakt_nochmal => 'Noch einmal läuten';
+
+  @override
+  String get auftakt_eintreten => 'Eintreten';
+
+  @override
+  String get auftakt_ueberspringen => 'Überspringen';
+
+  @override
+  String get ankunft_weiter => 'Weiter';
+
+  @override
+  String get ankunft_halten_taste =>
+      'Halte D oder → gedrückt, oder halte die Maustaste.';
+
+  @override
+  String get ankunft_halten_finger => 'Halte den Finger auf das Bild.';
+
+  @override
+  String get ankunft_wischen_maus =>
+      'Zieh mit gedrückter Maustaste über das Bild.';
+
+  @override
+  String get ankunft_wischen_finger => 'Wisch mit dem Finger über das Bild.';
+
+  @override
+  String get ankunft_rm_bitten => 'Höflich bitten';
+
+  @override
+  String get ankunft_rm_bitte =>
+      'Bitte.|Bitte recht freundlich.|Liebes Moor, bitte!';
+
+  @override
+  String get ankunft_rm_umdrehen => 'Karte umdrehen';
+
+  @override
+  String get ankunft_rm_scheibe => 'Scheibe freiwischen';
+
+  @override
+  String get ankunft_ne_warten => 'Warten';
+
+  @override
+  String get ankunft_ne_niesen => 'Niesen';
+
+  @override
+  String get ankunft_sg_prospekt => 'Prospekt aufschlagen';
+
+  @override
+  String get ankunft_sg_sieben => 'Sand sieben';
+
+  @override
+  String get ankunft_sg_wegsehen => 'Wegsehen';
+
+  @override
+  String get ankunft_bp_koffer => 'Koffer öffnen';
+
+  @override
+  String get ankunft_bp_klopfen => 'Gegen das Schild klopfen';
+
+  @override
+  String get ankunft_gw_hinauf => 'Hinaufsteigen';
+
+  @override
+  String get ankunft_gw_winken => 'Zurückwinken';
+
+  @override
+  String get ankunft_gw_lupe => 'Unter die Lupe nehmen';
+
+  @override
+  String get ankunft_gw_glueckauf => '„Glück auf“ sagen';
+
+  @override
+  String get ankunft_sk_umschlag => 'Umschlag öffnen';
+
+  @override
+  String get ankunft_sk_hut => 'Hut abbürsten';
+
+  @override
+  String get ankunft_sk_teller => 'Noch ein Teller';
+
+  @override
+  String get ankunft_sk_fragen => 'Endlich fragen';
+
+  @override
+  String get ankunft_sk_frage => 'Sagen Sie, warum bin ich eigentlich …';
+
+  @override
+  String get ankunft_ss_einsteigen => 'Einsteigen';
+
+  @override
+  String get ankunft_ss_hinauf => 'Hinauffahren';
+
+  @override
+  String get ankunft_ss_raten => 'Einen Rat geben';
+
+  @override
+  String get ankunft_ss_stuhl => 'Klappstuhl aufstellen';
+
+  @override
+  String get ankunft_ss_rat1 => 'Den Hörer nur mit Handschuhen anfassen.';
+
+  @override
+  String get ankunft_ss_rat2 => 'Am Tatort wird nicht gegessen.';
+
+  @override
+  String get ankunft_ss_rat3 => 'Und die Fußspuren bleiben liegen.';
+
+  @override
+  String get ankunft_ss_dunkel => 'Haben Sie Angst im Dunkeln?';
+
+  @override
+  String get ankunft_af_mappe => 'Mappe aufschlagen';
+
+  @override
+  String get ankunft_af_preis => 'Preisschild abmachen';
+
+  @override
+  String get ankunft_af_still => 'Stillhalten';
+
+  @override
+  String get ankunft_af_schild => 'Abendfrieden';
+
+  @override
+  String get ankunft_af_betrag => '9,90';
+
+  @override
+  String get vog_tag_text =>
+      'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.';
 }
