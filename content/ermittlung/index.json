@@ -97,7 +97,8 @@
   "geschichte_23",
   "geschichte_24",
   "zartbitter_01",
-  "zartbitter_02"
+  "zartbitter_02",
+  "zartbitter_03"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1177,6 +1178,17 @@
     "en": "At half past nine the whole factory is full of fog. For twenty minutes everybody stays where they are. Almost everybody."
    },
    "minuten": 70
+  },
+  "zartbitter_03": {
+   "titel": {
+    "de": "Ein Fluss namens Quitte",
+    "en": "A river called the Quince"
+   },
+   "untertitel": {
+    "de": "Unter einem Igel aus Marzipan liegt ein halbes Blatt. Und jemand erzählt von Paris, als wäre es ein Wartesaal.",
+    "en": "Half a sheet of paper is lying under a marzipan hedgehog. And somebody talks about Paris as if it were a waiting room."
+   },
+   "minuten": 60
   }
  },
  "bleibende": {
@@ -2204,7 +2216,17 @@
   "za_rosalie_tuer": "zartbitter_02",
   "za_schlag": "zartbitter_02",
   "za_buch_weg": "zartbitter_02",
-  "za_streifen": "zartbitter_02"
+  "za_streifen": "zartbitter_02",
+  "za_halb_rosalie": "zartbitter_03",
+  "za_strich": "zartbitter_03",
+  "za_fund_rosalie": "zartbitter_03",
+  "za_rosenrecht": "zartbitter_03",
+  "za_umschreiben": "zartbitter_03",
+  "za_kette": "zartbitter_03",
+  "za_links": "zartbitter_03",
+  "za_tatloeffel": "zartbitter_03",
+  "za_faser": "zartbitter_03",
+  "za_nie_bestellt": "zartbitter_03"
  },
  "folgen": {
   "g_af_jutta_hilft": [

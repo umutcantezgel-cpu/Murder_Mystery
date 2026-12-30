@@ -210,6 +210,39 @@ final Map<String, Fundstueck> _schokolade = {
     s.kreis(const Offset(-2.5, -0.1), 0.24, const Color(0xFF2A1A14));
     s.strich(const Offset(-3.2, -0.9), const Offset(-2.1, -0.4), const Color(0xFF2A1A14), 0.2);
   }),
+  // Rührlöffel aus Buche, so lang wie ein Arm. Er hängt an einer Schlaufe, die Kelle unten.
+  'ruehrloeffel': Fundstueck(7, 31, (s) {
+    final f = s.wahl(const Color(0xFFC69A64));
+    s.strang(Path()..moveTo(-0.1, -13.2)..cubicTo(-1.5, -15.6, 1.5, -15.6, 0.1, -13.2), const Color(0xFF8E7A58), 0.3);
+    final stiel = Path()
+      ..moveTo(-0.75, -13.9)
+      ..quadraticBezierTo(0, -14.6, 0.75, -13.9)
+      ..lineTo(0.55, 5.6)
+      ..lineTo(-0.55, 5.6)
+      ..close();
+    s.koerper(stiel, f, h: 0.7, glanz: 0.26);
+    s.kreis(const Offset(0, -13.2), 0.26, const Color(0xCC2A1709));
+    final kelle = Path()
+      ..moveTo(-0.6, 4.6)
+      ..cubicTo(-1.2, 6.4, -3, 7.2, -3, 10.2)
+      ..cubicTo(-3, 13.4, -1.6, 14.9, 0, 14.9)
+      ..cubicTo(1.6, 14.9, 3, 13.4, 3, 10.2)
+      ..cubicTo(3, 7.2, 1.2, 6.4, 0.6, 4.6)
+      ..close();
+    s.koerper(kelle, f, h: 0.8, glanz: 0.26);
+    s.koerper(ovalPfad(const Offset(0, 10.7), 4.4, 6.4), ton(f, -0.16), h: 0, tief: 0.3);
+    // Vom Rühren ist das Holz unten dunkel geworden.
+    s.c.save();
+    s.c.clipPath(kelle);
+    s.hauch(const Offset(0, 14.6), 4.6, const Color(0x99402012));
+    s.c.restore();
+    for (final x in const [-0.24, 0.2]) {
+      s.linie(Path()..moveTo(x, -12)..quadraticBezierTo(x + 0.14, -4, x, 4.6), ton(f, -0.26).withValues(alpha: 0.6), 0.09);
+    }
+    for (final x in const [-1.1, 0.0, 1.1]) {
+      s.linie(Path()..moveTo(x * 0.7, 8.2)..quadraticBezierTo(x * 1.3, 10.8, x * 0.7, 13.2), ton(f, -0.32).withValues(alpha: 0.55), 0.1);
+    }
+  }),
   // Der Preis der Weltausstellung.
   'goldloeffel': Fundstueck(21, 4.6, (s) {
     final p = verschneide(

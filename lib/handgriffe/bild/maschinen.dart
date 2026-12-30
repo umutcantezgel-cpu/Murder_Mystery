@@ -21,6 +21,7 @@ import 'seilbahn.dart';
 import 'stift.dart';
 import 'sturmlaken.dart';
 import 'uhrwerk.dart';
+import 'zuckerrose.dart';
 
 /// Ein Teil, das man anfassen kann: wo der Griff sitzt, wohin er sich schieben lässt und wie nah man heranmuss.
 class Maschinenteil {
@@ -81,6 +82,7 @@ abstract class Maschinenbild {
     'sturmlaken' => Sturmlaken(frei, g),
     'erstehilfe' => ErsteHilfe(frei, g),
     'neonschild' => Neonschild(frei, g),
+    'zuckerrose' => Zuckerrose(frei, g),
     _ => Notstrom(frei, g),
   };
 

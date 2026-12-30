@@ -32,6 +32,7 @@ const _saetze = <String, List<(String, String)>>{
   'dattel': [('Eine Dattel. Klebrig.', 'A date. Sticky.')],
   'draht': [('Ein Stück Draht. Verbogen, sonst nichts.', 'A piece of wire. Bent, nothing more.')],
   'einmachglas': [('Ein Einmachglas. Fest zu.', 'A preserving jar. Shut tight.'), ('Eingemacht und zugedreht. Das bleibt so.', 'Bottled and sealed. It stays that way.')],
+  'ruehrloeffel': [('Ein Rührlöffel aus Buche. Er riecht nach vierzig Jahren Kakao.', 'A stirring spoon made of beech. It smells of forty years of cocoa.')],
   'goldloeffel': [('Der Goldene Löffel. Schwer wie ein Bügeleisen.', 'The Golden Spoon. As heavy as a flat iron.')],
   'gurke': [('Eine saure Gurke. Mitten in der Süße.', 'A pickled gherkin. In the middle of all this sweetness.')],
   'handyfoto': [('Ein Foto auf einem Handy. Der Akku ist fast leer.', 'A photo on a phone. The battery is almost empty.')],

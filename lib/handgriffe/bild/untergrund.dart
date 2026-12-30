@@ -16,7 +16,7 @@ const untergruende = [
   'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser', 'schokolade', //
   'fenster', 'eisfenster', 'fensterplatz', 'klavier', 'schreibmaschine', 'schrank', 'regal', 'wand', 'uhrkasten', 'muenztelefon', //
   'sessel', 'steintuer', 'tor', 'kessel', 'hutschachtel', 'nische', 'liegestuhl', 'untermregal', //
-  'jacke', 'kittel', 'helm', 'tischchen', 'spieltisch',
+  'jacke', 'kittel', 'helm', 'tischchen', 'spieltisch', 'loeffelschrank',
 ];
 
 /// Wände um die Fläche (Feld `rahmen`): eine Schublade, ein Koffer, ein Kamin, eine Grube, ein Handschuhfach, eine Tasche.
@@ -31,6 +31,9 @@ class Untergrund {
 
   /// Höhe der Kleiderstange, wenn die Fläche [h] hoch ist. Ein Mantel reicht fast bis zum Boden.
   static double stange(double h) => math.max(h * 0.13, h * schrankboden - 40);
+
+  /// Höhe der Haken im Schrank mit den Rührlöffeln.
+  static double loeffelhaken(double h) => h * 0.16 + 1;
 
   /// Worauf Dinge an diesem Ort stehen, als Anteil der Höhe. Leer, wo man von oben schaut.
   static List<double> standflaechen(String grund) => switch (grund) {
@@ -111,6 +114,8 @@ class Untergrund {
         _schreibmaschine(farbe ?? const Color(0xFF23262C));
       case 'schrank':
         _schrank(farbe ?? const Color(0xFF6B4023));
+      case 'loeffelschrank':
+        _loeffelschrank(farbe ?? const Color(0xFF6D4A2E));
       case 'regal':
         _regal(farbe ?? const Color(0xFF6B4023));
       case 'wand':
