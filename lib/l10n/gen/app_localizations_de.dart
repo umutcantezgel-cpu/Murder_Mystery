@@ -17801,6 +17801,21 @@ class LDe extends L {
   String get handgriff_mitschrift_falsch => 'Der klingt anders.';
 
   @override
+  String get handgriff_nachtragen_auftrag => 'Schreib die Sätze zu Ende.';
+
+  @override
+  String get handgriff_nachtragen_hilfe =>
+      'Radier den Strich weg. Dann zieh einen Fund an den Satz.';
+
+  @override
+  String get handgriff_nachtragen_falsch =>
+      'Der Satz stolpert. Radier das wieder weg.';
+
+  @override
+  String get handgriff_nachtragen_erst =>
+      'Da steht schon etwas. Radier es erst weg.';
+
+  @override
   String get handgriff_verteilen_auftrag => 'Gib jedem, was ihm gehört.';
 
   @override

@@ -147,6 +147,7 @@ class Werkstatt {
         'schreibprobe' => _schreibprobe(r, s, v),
         'wochenplan' => _wochenplan(r, s, v),
         'zwilling' => _zwilling(r, s, v),
+        'nachtragen' => _nachtragen(r, s, v),
         'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
@@ -667,6 +668,30 @@ class Werkstatt {
   }
 
   /// Drei bis sechs Leute, und in jeder Tasche steckt, was zu einem davon passt. Ab Stufe drei hat jemand gar keine, und niemand sagt es mehr geradeheraus.
+  /// Drei bis sechs böse halbe Sätze. Weiter oben steht schon ein falsches Ende da, und es liegen Enden herum, die zu einem ganz anderen Satz gehören.
+  Json _nachtragen(Rng r, int s, Json v) {
+    final n = const [3, 4, 4, 5, 6][s], alle = [...v['saetze']! as List]..shuffleMit(r), fremd = s > 2 ? 1 : 0, rest = [...v['uebrig']! as List]..shuffleMit(r);
+    return {
+      'auftrag': _t(v['auftrag']),
+      'form': n > 5 ? 'karten' : 'heft',
+      'strich': true,
+      if (r.nextInt(2) == 0) 'raster': 'liniert',
+      'saat': r.nextInt(9999),
+      'saetze': [
+        for (final (i, x) in alle.take(n).indexed) {'halb': _t((x as List)[0]), 'rest': _t(x[2]), 'bild': x[3], if (s == 2 || s > 2 && i.isEven) 'alt': _t(x[1])},
+      ],
+      'uebrig': [
+        for (final x in alle.skip(n).take(fremd)) {'bild': (x as List)[3], 'text': _t(x[2])},
+        for (final x in rest.take(const [0, 1, 2, 1, 1][s])) {'bild': (x as List)[1], 'text': _t(x[0])},
+      ],
+      'anfang': _t(r.pick(v['start']! as List)),
+      'sauber': _t(r.pick(v['sauber']! as List)),
+      'falsch': _t(r.pick(v['falsch']! as List)),
+      'ganz': _t(r.pick(v['ganz']! as List)),
+      'ende': _satz(r.pick(v['ende']! as List), {'A': ([...leute.values]..shuffleMit(r)).first.name}),
+    };
+  }
+
   Json _verteilen(Rng r, int s, Json v) {
     final n = const [3, 4, 5, 5, 6][s], leer = s > 1, wer = ([...leute.entries]..shuffleMit(r)).take(n).toList(), ist = ([...v['wer']! as List]..shuffleMit(r)).take(n).toList(), taschen = [...v['taschen']! as List]..shuffleMit(r), dank = [...v['dank']! as List]..shuffleMit(r);
     // Auf den mittleren Stufen reden die einen offen und die anderen in Rätseln.

@@ -197,6 +197,66 @@ final Map<String, Fundstueck> _fruehstueck = {
     s.koerper(s.klecks(const Offset(0.4, 0.4), 2, 1.6), const Color(0xCCF0D048), h: 0, kante: 0);
     s.hauch(const Offset(0, 0), 0.9, const Color(0x99FFF6B0));
   }, deckt: true),
+  // Eine Urkunde mit Siegel und Band.
+  'urkunde': Fundstueck(11, 13, (s) {
+    s.papier(eckPfad(Offset.zero, 10.4, 12.4, 0.15), s.wahl(const Color(0xFFF4EBCF)), h: 0.35);
+    s.linie(eckPfad(Offset.zero, 9.2, 11.2, 0.1), const Color(0xFF8A7340), 0.22);
+    s.linie(eckPfad(Offset.zero, 8.7, 10.7, 0.1), const Color(0x998A7340), 0.1);
+    s.schrift(const Rect.fromLTWH(-3, -4.8, 6, 1), 1, const Color(0xFF33291E), breite: 0.55, gedruckt: true);
+    s.schrift(const Rect.fromLTWH(-3.6, -2.8, 7.2, 4), 5, const Color(0xFF5A4C3A), breite: 0.18, gedruckt: true);
+    s.strich(const Offset(-3.4, 3.8), const Offset(0.4, 3.8), const Color(0xFF5A4C3A), 0.12);
+    for (final x in const [-0.5, 0.6]) {
+      s.koerper(vieleck([Offset(2.4 + x - 0.4, 3.4), Offset(2.4 + x + 0.5, 3.4), Offset(2.5 + x * 1.7 + 0.5, 6), Offset(2.4 + x * 1.7, 5.4), Offset(2.3 + x * 1.7 - 0.5, 6)]), const Color(0xFF2F6A8A), h: 0.15);
+    }
+    s.koerper(s.klecks(const Offset(2.5, 3), 1.5, 1.5, ecken: 18, unruhe: 0.1), const Color(0xFFC9A24C), h: 0.3, glanz: 0.4);
+    s.linie(kreisPfad(const Offset(2.5, 3), 0.9), ton(const Color(0xFFC9A24C), -0.35), 0.16);
+  }, deckt: true),
+  // Zwei Angeln über Kreuz, an einer hängt ein Zettel.
+  'angelruten': Fundstueck(12, 13, (s) {
+    for (final x in const [-1.0, 1.0]) {
+      s.strang(Path()..moveTo(-4.6 * x, 6)..lineTo(4.4 * x, -6), const Color(0xFFA9733A), 0.5);
+      s.strang(Path()..moveTo(-4.6 * x, 6)..lineTo(-3.2 * x, 4.1), const Color(0xFF3A2A20), 0.95);
+      s.metall(kreisPfad(Offset(-2.5 * x + 0.5, 3.6), 0.9), _stahl, h: 0.25);
+      s.kreis(Offset(-2.5 * x + 0.5, 3.6), 0.3, const Color(0xFF4A5058));
+    }
+    s.linie(Path()..moveTo(4.4, -6)..quadraticBezierTo(5.6, -2, 4.6, 1.4), const Color(0xCCE8EEF0), 0.1);
+    s.koerper(ovalPfad(const Offset(4.6, 1.9), 1, 1.3), const Color(0xFFE0662E), h: 0.2, glanz: 0.4);
+    s.koerper(Path()..addRect(const Rect.fromLTRB(4.1, 1.9, 5.1, 2.1)), const Color(0xFFF6F0E2), h: 0);
+    s.papier(gedreht(eckPfad(Offset.zero, 4, 2.6, 0.1), 0.16, const Offset(-0.2, -0.2)), const Color(0xFFF6EFD8), h: 0.3, fasern: 10);
+    s.linie(Path()..moveTo(-1.6, -0.8)..lineTo(1.1, -0.4)..moveTo(-1.7, 0)..lineTo(0.5, 0.35), const Color(0xFF4A4038), 0.16);
+  }),
+  // Ein Autoschlüssel mit einem blauen Anhänger.
+  'autoschluessel': Fundstueck(11, 9, (s) {
+    s.metall(Path()..addOval(Rect.fromCircle(center: const Offset(-0.6, -2), radius: 2))..addOval(Rect.fromCircle(center: const Offset(-0.6, -2), radius: 1.6))..fillType = PathFillType.evenOdd, _silber, h: 0.2);
+    s.koerper(gedreht(eckPfad(Offset.zero, 4.6, 3, 0.7), 0.5, const Offset(-3, 1)), s.wahl(const Color(0xFF2F6FA8)), h: 0.4, glanz: 0.4);
+    s.linie(gedreht(Path()..moveTo(-1.4, 0.3)..lineTo(-0.9, -0.5)..lineTo(0.9, -0.5)..lineTo(1.4, 0.3)..close(), 0.5, const Offset(-3, 1)), const Color(0xFFEAF2F6), 0.26);
+    s.c
+      ..save()
+      ..translate(2.2, 0.6)
+      ..rotate(0.9);
+    s.metall(kreisPfad(const Offset(-2.2, 0), 1.6), _silber, h: 0.35);
+    s.kreis(const Offset(-2.6, 0), 0.4, const Color(0xFF4A5058));
+    s.metall(Path()..moveTo(-0.8, -0.5)..lineTo(3.6, -0.5)..lineTo(4.1, 0)..lineTo(3.6, 0.5)..lineTo(3, 0.5)..lineTo(2.7, 0.1)..lineTo(2.2, 0.5)..lineTo(1.8, 0.2)..lineTo(1.2, 0.5)..lineTo(-0.8, 0.5)..close(), _silber, h: 0.25);
+    s.c.restore();
+  }),
+  // Ein Wandkalender von einer Bäckerei: jeder Tag hat einen Kuchen.
+  'backkalender': Fundstueck(11, 14, (s) {
+    s.papier(eckPfad(Offset.zero, 10.4, 13.2, 0.15), const Color(0xFFF7F0DE), h: 0.4);
+    s.koerper(eckPfad(const Offset(0, -3.5), 9.6, 5.4, 0.1), s.wahl(const Color(0xFFD98A86)), h: 0);
+    // Ein Gugelhupf mit Zucker.
+    s.koerper(Path()..moveTo(-2.8, -1.9)..cubicTo(-3, -5.4, 3, -5.4, 2.8, -1.9)..close(), const Color(0xFF9A5A2C), h: 0.25);
+    s.koerper(Path()..moveTo(-1.9, -3.7)..cubicTo(-1, -5.2, 1, -5.2, 1.9, -3.7)..quadraticBezierTo(1.2, -3, 0.6, -3.7)..quadraticBezierTo(0, -3, -0.6, -3.7)..quadraticBezierTo(-1.2, -3, -1.9, -3.7)..close(), const Color(0xFFFBF6EA), h: 0);
+    s.strich(const Offset(-3.6, -1.7), const Offset(3.6, -1.7), const Color(0xFFFBF6EA), 0.4);
+    for (var y = 0; y < 4; y++) {
+      for (var x = 0; x < 7; x++) {
+        final o = Offset(-4 + x * 1.33, 0.7 + y * 1.5);
+        s.linie(eckPfad(o, 1.1, 1.2, 0.05), const Color(0x668A7A5A), 0.08);
+        s.kreis(o, 0.26, [const Color(0xFFB9743A), const Color(0xFFD9566A), const Color(0xFF7A9A4A)][(x * 3 + y * 5) % 3]);
+      }
+    }
+    s.linie(kreisPfad(const Offset(-0.01, 3.7), 1), const Color(0xFF2F5D8A), 0.24);
+    s.metall(kreisPfad(const Offset(0, -6.2), 0.4), _messing, h: 0.2);
+  }, deckt: true),
   // Zwei Oliven am Zweig.
   'olive': Fundstueck(9, 8, (s) {
     s.linie(Path()..moveTo(-3.8, -2.8)..quadraticBezierTo(0, -3.6, 3.8, -1.6), const Color(0xFF6A5A3A), 0.34);
