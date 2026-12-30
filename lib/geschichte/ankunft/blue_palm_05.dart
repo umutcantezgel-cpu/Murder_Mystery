@@ -24,8 +24,11 @@ class AnkunftPfefferminz extends Ankunftsbild {
     Augenblick(zeile: 0, nach: 1.6, tat: Tat.halten((l) => l.ankunft_bp5_abwarten, Icons.hourglass_empty_rounded, dauer: 4.4, ab: 1, klang: (n) {
       if (n % 6 == 3) Klang.instanz.spiele('ticken', varianten: 2, laut: 0.5);
     })),
-    Augenblick(zeile: 1, nach: 2, tat: Tat.tippen((l) => l.ankunft_bp5_hinsehen, Icons.visibility_outlined, mal: 1, ab: 1.4, klang: (_) => Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.7))),
-    Augenblick(zeile: 2, nach: 2.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_bp5_abwinken, Icons.do_not_disturb_on_outlined, mal: 1, ab: 3, klang: (_) => Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.4))),
+    Augenblick(zeile: 1, nach: 2, tat: Tat.tippen((l) => l.ankunft_bp5_hinsehen, Icons.visibility_outlined, mal: 1, ab: 1.4, klang: (_) => Klang.instanz.einmal('szene_allesehen', laut: 0.9))),
+    Augenblick(zeile: 2, nach: 2.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_bp5_abwinken, Icons.do_not_disturb_on_outlined, mal: 1, ab: 3, klang: (_) {
+      Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.4);
+      Klang.instanz.einmal('szene_ueberhoert', laut: 0.9, nach: const Duration(milliseconds: 500));
+    })),
   ];
 
   late final _du = Fussgaenger(look, karton: false, schal: false);

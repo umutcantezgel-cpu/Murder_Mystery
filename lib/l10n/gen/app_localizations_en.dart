@@ -3901,6 +3901,8 @@ class LEn extends L {
       'regung_summen': 'Somebody hums two notes',
       'regung_stoppuhr': 'A stopwatch clicks',
       'fern_turm': 'The church tower strikes',
+      'fern_pfau': 'Somewhere in the garden the peacock screams',
+      'fern_gondel': 'A gondolier calls out on the canal below',
       'quelle_geige': 'Somewhere someone is playing the violin',
       'quelle_fegen': 'Someone is sweeping and whistling',
       'quelle_kasper': 'A slapstick cracks, children shout',

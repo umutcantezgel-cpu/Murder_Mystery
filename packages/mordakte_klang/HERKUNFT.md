@@ -532,6 +532,14 @@ gerechnet, keine Aufnahme.
 `szene_fadenstraff` und der Saal mit dem Fensterputzer vor den Scheiben. Alles gerechnet.
 `werkstatt/acht.py`: „Ich.“, „Danke!“ und „Das ist die Heizung.“ sagen acht Leute auf einmal. Es sind die Stimmen der Figuren (siehe Stimmen), gemischt mit eigenem Hall.
 
+`szenen_funkhaus.dart`: 27 Geräusche für die gespielten Anfänge von Sendeschluss ab Kapitel 2, von `szene_ashcombe` bis
+`szene_gefaengnisglocke`: der Lord im Fernseher, sechs Schritte auf Holz, ein Bügel zu wenig, Marlies im Lauf, zwölf Meter Maßband,
+ein Haus voller Schläfer, Tauwetter. Alles gerechnet.
+
+`szenen_kammern.dart`: 31 Geräusche für die gespielten Anfänge von Blue Palm, Schlosskeller und Gewölbe ab Kapitel 2, von
+`szene_rauschzimmer` bis `szene_anrufbeantworter`: Fernseher im Sturm, Vivs abbrechendes Lied, die Jukebox gegen den Wind,
+Tintentropfen, neunzehn Suppenlöffel, der Streuwagen durch die Lichtschächte, Gespräche, die verstummen, ein Fuchs. Alles gerechnet.
+
 `szenen_erzaehlt.dart`: 21 Geräusche für die Erzählungen vor jedem Krimiabend, von `szene_gluckst` bis `szene_kaugummi`: Moor, Esel,
 Kuh, Flöte, Pudding, Telefone, Regentonne, Stab, Tauben, Tabletts, Spieluhr, Tanzschritt, Stepptanz, Schlitten, Rüttelbett,
 Gameshow, Rasenmäher, Knäckebrot und Kaugummi, alle gerechnet. Die Spieluhr spielt das eigene Menuett aus „Letzter Tanz 1764“.

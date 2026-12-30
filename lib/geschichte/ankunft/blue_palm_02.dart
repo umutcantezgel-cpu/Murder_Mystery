@@ -21,12 +21,15 @@ class AnkunftZimmerSieben extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 1.6, tat: Tat.tippen((l) => l.ankunft_bp2_serviette, Icons.dry_cleaning_outlined, mal: 3, ab: 1.4, pause: 0.8, klang: (_) => Klang.instanz.spiele('hand_blatt', varianten: 3, laut: 0.6))),
-    Augenblick(zeile: 1, nach: 1.4, schnitt: true, klang: () => Klang.instanz.spiele('donner', varianten: 2, laut: 0.4, nach: const Duration(milliseconds: 900)), tat: Tat.halten((l) => l.ankunft_bp2_zuhoeren, Icons.hearing_rounded, dauer: 5, ab: 1)),
-    Augenblick(zeile: 2, nach: 1.8, schnitt: true, klang: () => Klang.instanz.spiele('eigen_summt', varianten: 2, laut: 0.6), tat: Tat.halten((l) => l.ankunft_bp2_lauschen, Icons.air_rounded, dauer: 3.4, ab: 2.4, klang: (n) {
+    Augenblick(zeile: 0, nach: 1.6, klang: () => Klang.instanz.einmal('szene_milotropft', laut: 0.8), tat: Tat.tippen((l) => l.ankunft_bp2_serviette, Icons.dry_cleaning_outlined, mal: 3, ab: 1.4, pause: 0.8, klang: (_) => Klang.instanz.spiele('hand_blatt', varianten: 3, laut: 0.6))),
+    Augenblick(zeile: 1, nach: 1.4, schnitt: true, klang: () {
+      Klang.instanz.einmal('szene_rauschzimmer', laut: 0.8);
+      Klang.instanz.spiele('donner', varianten: 2, laut: 0.4, nach: const Duration(milliseconds: 900));
+    }, tat: Tat.halten((l) => l.ankunft_bp2_zuhoeren, Icons.hearing_rounded, dauer: 5, ab: 1)),
+    Augenblick(zeile: 2, nach: 1.8, schnitt: true, klang: () => Klang.instanz.einmal('szene_liedweg', laut: 0.9), tat: Tat.halten((l) => l.ankunft_bp2_lauschen, Icons.air_rounded, dauer: 3.4, ab: 2.4, klang: (n) {
       if (n == 6 || n == 18) Klang.instanz.spiele('ding_fenster', varianten: 1, laut: 0.4);
     })),
-    Augenblick(zeile: 3, nach: 2.4, schnitt: true, tat: Tat.tippen((l) => l.ankunft_bp2_haut, Icons.coffee_rounded, mal: 3, ab: 1.8, pause: 0.9, klang: (_) => Klang.instanz.spiele('butler_loeffel', varianten: 1, laut: 0.4))),
+    Augenblick(zeile: 3, nach: 2.4, schnitt: true, tat: Tat.tippen((l) => l.ankunft_bp2_haut, Icons.coffee_rounded, mal: 3, ab: 1.8, pause: 0.9, klang: (n) => n == 3 ? Klang.instanz.einmal('szene_kaffeehaut', laut: 0.9) : Klang.instanz.spiele('butler_loeffel', varianten: 1, laut: 0.4))),
   ];
 
   late final _du = Fussgaenger(look, karton: false, schal: false);

@@ -34,7 +34,7 @@ class AnkunftGleichSpukts extends Ankunftsbild {
       Klang.instanz.spiele('ticken', varianten: 2, laut: 0.7);
       Klang.instanz.spiele(n == 3 ? 'eigen_pfiff' : 'regung_stoff', varianten: 1, laut: 0.4, nach: const Duration(milliseconds: 850));
     })),
-    Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_gw2_soufflieren, Icons.record_voice_over_outlined, mal: 2, ab: 1.4, pause: 1.6, klang: (n) => Klang.instanz.spiele(n == 1 ? 'licht' : 'eigen_raeusper', varianten: 1, laut: 0.6))),
+    Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_gw2_soufflieren, Icons.record_voice_over_outlined, mal: 2, ab: 1.4, pause: 1.6, klang: (n) => n == 1 ? Klang.instanz.spiele('licht', varianten: 1, laut: 0.6) : Klang.instanz.einmal('szene_grossgaehnt', laut: 0.9))),
     Augenblick(zeile: 3, nach: 2.2, schnitt: true, klang: () => Klang.instanz.spiele('tuer_eisen', varianten: 2, laut: 0.6), tat: Tat.tippen((l) => l.ankunft_gw2_anstossen, Icons.local_drink_outlined, mal: 3, ab: 1, pause: 0.6, klang: (n) => Klang.instanz.spiele(n == 3 ? 'bunt_jubel' : 'regung_glas', varianten: n == 3 ? 1 : 2, laut: 0.6))),
   ];
 
