@@ -826,6 +826,68 @@ def tisch(repo, arbeit):
     print('tisch', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
+# „Die Elstern“: Adele Weichsel telefoniert nicht, sie sitzt im Zimmer und bleibt trocken. Wen man in einer Stadt fragt, der antwortet als
+# `zeugin` oder `zeuge`. Die Bande teilt sich acht Stimmen (`elster0` bis `elster3` Frauen, `elster4` bis `elster7` Männer, reihum nach der Nummer).
+ELSTERN = {
+    'weichsel': ['eponine', -2, 'alt'], '': [None, 0], 'zeugin': ['anna', -0.5], 'zeuge': ['michael', 0], 'reisende': ['eve', -0.5], 'reisender': ['george', -1.5],
+    'elster0': ['azelma', 0.5], 'elster1': ['fantine', -1], 'elster2': ['jane', 0.5], 'elster3': ['vera', 0], 'elster4': ['charles', 0], 'elster5': ['george', 1.5], 'elster6': ['paul', 0], 'elster7': ['michael', 2.5],
+    'henriette': ['mary', -1.5, 'alt'], 'schaffnerin': ['jane', -1], 'drucker': ['charles', -2, 'alt'], 'kind': ['eve', 4],
+}
+# Wer in den Blättern der Geschichte die Anführungen spricht, der Reihe nach, je Blatt.
+ELSTERNREDEN = ['weichsel weichsel', 'weichsel weichsel', '', 'weichsel weichsel', 'weichsel weichsel', '- schaffnerin schaffnerin', 'weichsel', 'weichsel drucker', 'henriette henriette henriette', 'weichsel weichsel', 'henriette kind']
+
+
+def elsternzeilen(repo):
+    """Die Elstern (content/elstern): `elstern` ist alles, was erzählt und im Dienstzimmer gesagt wird, `elstern_zeugen`, was man in den Städten hört.
+    Sätze mit Gleis und Uhrzeit und das fremde Wort für Danke bleiben stumm, die liest man selbst."""
+    v, i = json.loads((repo / 'content/elstern/vorrat.json').read_text()), 0 if KURZ == 'de' else 1
+    t = json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text())
+    rolle = {k: [r[0] or STIMME, *r[1:]] for k, r in ELSTERN.items()}
+    reden = {k: [x[i] for x in liste] for k, liste in v['reden'].items() if liste and isinstance(liste[0], list)}
+
+    def sagt(wer, *texte):
+        return [(wer, x, rolle[wer], []) for x in texte]
+
+    haupt = sagt('weichsel', *(t[f'els_{k}'] for k in ('gruss_neu', 'gruss_ende', 'verpasst_text', 'halt_wartet', 'halt_kommt', 'halt_bremst')), *(t['els_gruss'].replace('{satz}', t[f'els_gruss_{n}']) for n in range(4)))
+    haupt += sagt('weichsel', *reden['telegramm ja'], *reden['telegramm nein'], *reden['zentrale schlecht'])
+    for s in v['staedte'].values():
+        haupt += sagt('weichsel', *(x.replace('{beute}', s['beute']['name'][i]).replace('{stadt}', s['name'][i]) for a in ('zentrale start', 'zentrale gut') for x in reden[a]))
+    for blatt, wer in zip(v['geschichte'], ELSTERNREDEN, strict=True):
+        wer = wer.split()
+        for a in blatt['absaetze']:
+            n = len(ZITAT.findall(a[i]))
+            hier, wer = wer[:n], wer[n:]
+            haupt.append(('', a[i], rolle[''], [rolle.get(w) for w in hier]))
+        assert not wer, blatt['titel']
+    haupt.append(('', t['els_halt_vorbei'], rolle[''], [rolle['henriette']] * 2))
+    haupt += sagt('', t['els_halt_steht'], *(x for a, liste in reden.items() if a.startswith(('anklopfen ', 'fund ')) or a == 'zu' for x in liste))
+    for b in v['abteil']:
+        haupt += sagt('', b['text'][i], *(w['text'][i] for w in b['wahl']))
+    for n, e in enumerate(v['bande']):
+        haupt += sagt(f"elster{n % 4 + (0 if e['w'] else 4)}", e['gestaendnis'][i])
+    for n in range(8):
+        haupt += sagt(f'elster{n}', *reden['erwischt'])
+    for wer in ('reisende', 'reisender'):
+        haupt += sagt(wer, *reden['daneben'])
+
+    zeugen = []
+    for wer in ('zeugin', 'zeuge'):
+        zeugen += sagt(wer, *(z['gruss'][i] for a, liste in v['reden'].items() if a.startswith('leute ') for z in liste))
+        for a in ('wohin', 'niemand', 'eben', 'schiff', 'ertappt', *(a for a in reden if a.split()[0] in ('haar', 'kopf', 'merkmal', 'gepaeck', 'marotte', 'proviant'))):
+            zeugen += sagt(wer, *reden[a])
+        zeugen += sagt(wer, *(f['satz'][i] for s in v['staedte'].values() for f in s['fakten']))
+        himmel = [t[f'els_{r}'] for r in ('nord', 'nordost', 'ost', 'suedost', 'sued', 'suedwest', 'west', 'nordwest')]
+        zeugen += sagt(wer, *(x.replace('{richtung}', r) for r in himmel for x in reden['richtung']))
+        stunden = [f'{n} Std.' if KURZ == 'de' else '1 hr' if n == 1 else f'{n} hrs' for n in range(1, 31)]
+        zeugen += sagt(wer, *(x.replace('{stunden}', n) for n in stunden for x in reden['vorsprung']))
+    return {'elstern': haupt, 'elstern_zeugen': zeugen}
+
+
+def elstern(repo, arbeit):
+    """Die Stimmen der Elstern: Dienstzimmer, Geschichte, Abteil und Zeugen."""
+    bandtexte(arbeit, elsternzeilen(repo))
+
+
 ZAPF = ['mary', -2, 'telefon', 'alt']
 
 
@@ -1230,7 +1292,10 @@ def gesprochen(text):
     t = re.sub(r'[„“‚‘"]', '', text).replace(ATEM, ' ').replace(' – ', ', ').replace('–', ', ').replace('…', '.').replace(' €', ' Euro')
     if KURZ == 'de':
         t = re.sub(r'\b(\d\d?):(\d\d)\b', lambda m: zahl(int(m[1])) + ' Uhr' + (' ' + zahl(int(m[2])) if int(m[2]) else ''), t)
+        t = re.sub(r'\b(\d+) Std\.', lambda m: 'eine Stunde' if m[1] == '1' else m[1] + ' Stunden', t)
         t = re.sub(r'\b\d{1,4}\b', lambda m: zahl(int(m[0])), t)
+    else:
+        t = re.sub(r'\b(\d+) hrs?\b', lambda m: 'one hour' if m[1] == '1' else m[1] + ' hours', t)
     namen = AUSSPRACHE if KURZ == 'de' else AUSSPRACHE_EN
     return re.sub(r'\w+', lambda m: namen.get(m[0], m[0]), t)
 
@@ -1864,6 +1929,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in maulwurfzeilen(repo)}
     if kennung == 'tisch':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in tischzeilen(repo)}
+    if kennung in ('elstern', 'elstern_zeugen'):
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in elsternzeilen(repo)[kennung]}
     if kennung == 'stammrunde':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in stammrundenzeilen(repo)}
     if kennung == 'stummfilm':
@@ -1944,4 +2011,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, elstern, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

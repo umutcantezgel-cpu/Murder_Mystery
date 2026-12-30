@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../alibi/teile.dart' show Tischseite;
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../passagiere/teile.dart' show Blatt, papierschrift;
@@ -30,6 +31,7 @@ class Zugriffsseite extends StatefulWidget {
 class _ZugriffsseiteState extends State<Zugriffsseite> {
   int? _wahl;
   String? _antwort;
+  bool _weiblich = false;
   late int _vorher = widget.jagd.zeit;
 
   Jagd get j => widget.jagd;
@@ -63,7 +65,10 @@ class _ZugriffsseiteState extends State<Zugriffsseite> {
       return;
     }
     Klang.instanz.spiele('pech', laut: 0.7);
-    setState(() => _antwort = widget.vorrat.rede('daneben', j.zug[i].spruch));
+    setState(() {
+      _antwort = widget.vorrat.rede('daneben', j.zug[i].spruch);
+      _weiblich = j.zug[i].weiblich;
+    });
     _nach();
   }
 
@@ -210,7 +215,10 @@ class _ZugriffsseiteState extends State<Zugriffsseite> {
             ],
           ),
           const SizedBox(height: 14),
-          if (_antwort case final a?) ...[Blatt(rand: Bahn.rot, child: Text(a, style: s.copyWith(fontWeight: FontWeight.w700))), const SizedBox(height: 10)],
+          if (_antwort case final a?) ...[
+            Durchsage(zeilen: [(_weiblich ? 'reisende' : 'reisender', a)], nach: const Duration(milliseconds: 500), child: Blatt(rand: Bahn.rot, child: Text(a, style: s.copyWith(fontWeight: FontWeight.w700)))),
+            const SizedBox(height: 10),
+          ],
           Blatt(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

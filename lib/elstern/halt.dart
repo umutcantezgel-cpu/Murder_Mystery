@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../alibi/teile.dart' show Tischseite;
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../passagiere/teile.dart' show Blatt, papierschrift;
@@ -155,7 +156,11 @@ class _ErsterHaltState extends State<ErsterHalt> with TickerProviderStateMixin {
             },
           ),
           const SizedBox(height: 14),
-          if (chef) Weichselwort(zeile) else Blatt(child: Text(zeile, style: s)),
+          Durchsage(
+            zeilen: [(chef ? 'weichsel' : null, zeile)],
+            nach: Duration(milliseconds: _lage == _Lage.steht ? 900 : 200),
+            child: chef ? Weichselwort(zeile, stumm: true) : Blatt(child: Text(zeile, style: s)),
+          ),
           if (_lage == _Lage.wartet) ...[
             const SizedBox(height: 14),
             // Alles, was die Städte dagelassen haben.

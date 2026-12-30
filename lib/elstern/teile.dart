@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../passagiere/teile.dart' show Blatt, papierschrift;
@@ -336,15 +337,18 @@ class Stadtkopf extends StatelessWidget {
 
 /// Was die Chefin sagt, als Telegramm auf gelblichem Streifen.
 class Weichselwort extends StatelessWidget {
-  const Weichselwort(this.text, {super.key, this.miene = PortraitStimmung.freundlich, this.unten});
+  const Weichselwort(this.text, {super.key, this.miene = PortraitStimmung.freundlich, this.unten, this.stumm = false});
   final String text;
+
+  /// Spricht sie hier nicht selbst, weil die Seite alles der Reihe nach vorliest?
+  final bool stumm;
   final PortraitStimmung miene;
   final Widget? unten;
 
   @override
   Widget build(BuildContext context) {
     final breit = MRahmen.doppelseite(context), g = breit ? 92.0 : 64.0;
-    return Semantics(
+    final wort = Semantics(
       liveRegion: true,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -360,8 +364,12 @@ class Weichselwort extends StatelessWidget {
         ],
       ),
     );
+    return stumm ? wort : Durchsage(zeilen: [('weichsel', text)], ruhe: elsternruhe, child: wort);
   }
 }
+
+/// Wer zurückblättert, hört denselben Satz nicht gleich noch einmal.
+const elsternruhe = Duration(minutes: 8);
 
 /// Ein Zeichen mit seinem Namen, als Marke.
 class Zeichenmarke extends StatelessWidget {

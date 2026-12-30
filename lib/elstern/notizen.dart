@@ -32,6 +32,15 @@ String richtungsname(L l, int r) => [l.els_nord, l.els_nordost, l.els_ost, l.els
   Notizart.abteil => (vorweg: '', satz: l.els_schild(v.staedte[n.wort]!.name)),
 };
 
+/// Dasselbe zum Hören, Stück für Stück, wie es aufgenommen ist (`werkstatt/stimme.py elstern`). Gleis, Uhrzeit und das
+/// fremde Wort für Danke liest man selbst.
+List<String> notizstimme(L l, Elsternvorrat v, Notiz n) => switch (n.art) {
+  Notizart.richtung => [v.rede('richtung', n.a + n.c, {'richtung': richtungsname(l, n.a)}), if (n.b == 1) v.rede('schiff', 0), v.rede('vorsprung', 0, {'stunden': l.els_stunden(n.c)})],
+  Notizart.gleis || Notizart.abteil => const [],
+  Notizart.satz when n.a < 0 => const [],
+  _ => [for (final t in [notiztext(l, v, n)]) ...[if (t.vorweg.isNotEmpty) t.vorweg, t.satz]],
+};
+
 /// Ein Satz im Notizbuch. Von wem man weiß, dass er schwindelt, ist durchgestrichen.
 class Notizzettel extends StatelessWidget {
   const Notizzettel(this.notiz, {super.key, required this.vorrat, this.gelogen = false, this.mitOrt = false});

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show Rng, RngRandom;
 
 import '../alibi/teile.dart' show Tischseite;
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../passagiere/teile.dart' show Blatt, papierschrift;
@@ -106,7 +107,11 @@ class _AbteilState extends State<Abteil> with SingleTickerProviderStateMixin {
             ),
           ),
           const SizedBox(height: 12),
-          Blatt(child: Text(b.text, style: s)),
+          Durchsage(
+            zeilen: [(null, w == null ? b.text : b.wahl[w].text)],
+            nach: w == null ? const Duration(milliseconds: 2600) : const Duration(milliseconds: 300),
+            child: Blatt(child: Text(b.text, style: s)),
+          ),
           if (w != null) ...[
             const SizedBox(height: 10),
             Blatt(rand: Bahn.blau, child: Text(b.wahl[w].text, style: s)),
