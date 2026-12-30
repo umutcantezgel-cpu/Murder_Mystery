@@ -259,8 +259,8 @@ class AnkunftAndereHaelfte extends Ankunftsbild {
       // Zwölf, elf, zehn. Gerufen wird aus allen Fenstern.
       for (final (von, text, x, y, links) in [
         (0.64, l.ankunft_g12_zwoelf, schmal ? -26.0 : -46.0, schmal ? -41.0 : -31.0, false),
-        (0.78, l.ankunft_g12_elf, schmal ? 24.0 : 48.0, schmal ? -45.0 : -36.0, true),
-        (0.92, l.ankunft_g12_zehn, schmal ? -9.0 : -4.0, schmal ? -29.0 : -27.0, false),
+        (0.78, l.ankunft_g12_elf, schmal ? 24.0 : -4.0, schmal ? -45.0 : -27.0, schmal),
+        (0.92, l.ankunft_g12_zehn, schmal ? -9.0 : 48.0, schmal ? -29.0 : -36.0, !schmal),
       ]) {
         blase(c, Offset(m + x, y), text, sanft(u, von, von + 0.05), gross: schmal ? 4.2 : 5, links: links);
       }

@@ -16897,5 +16897,507 @@
   "handgriff_tastenplan_spaet": "Der Ton war schneller. Das Zimmer kommt noch einmal.",
   "@handgriff_tastenplan_spaet": {
     "description": "Zu lange gewartet"
-  }
+  },
+  "boule_frage": "Eine Runde Boule?",
+  "@boule_frage": {
+    "description": "Antwort im Gespräch in der Altstadt: zusammen auf den Bouleplatz gehen."
+  },
+  "boule_frage_weiter": "Spielen wir unsere Partie Boule weiter?",
+  "@boule_frage_weiter": {
+    "description": "Antwort im Gespräch: eine angefangene Boulepartie fortsetzen."
+  },
+  "boule_titel": "Boule im Stadtpark",
+  "@boule_titel": {
+    "description": "Titel der Seite, auf der man sich jemanden zum Boulespielen aussucht."
+  },
+  "boule_kiste": "Kiste mit den Kugeln",
+  "@boule_kiste": {
+    "description": "Name der Holzkiste am Bouleplatz."
+  },
+  "boule_spielen": "Boule spielen",
+  "@boule_spielen": {
+    "description": "Knopf an der Kiste am Bouleplatz."
+  },
+  "boule_regel": "Wer am Ende näher am Schweinchen liegt, bekommt einen Punkt, und für jede weitere bessere Kugel noch einen. Es wirft immer, wer gerade hinten liegt. Gespielt wird bis sieben.",
+  "@boule_regel": {
+    "description": "Spielregeln von Boule in drei Sätzen."
+  },
+  "boule_wer": "Wer spielt mit?",
+  "@boule_wer": {
+    "description": "Überschrift über der Liste der Leute, die gerade Boule spielen könnten."
+  },
+  "boule_keiner": "Gerade ist niemand unterwegs, der mitspielt. Komm zu einer anderen Zeit wieder.",
+  "@boule_keiner": {
+    "description": "Steht statt der Liste, wenn niemand da ist."
+  },
+  "boule_andere": "Die anderen sind gerade nicht unterwegs.",
+  "@boule_andere": {
+    "description": "Steht unter der Liste, wenn manche Mitspieler zu Hause sind."
+  },
+  "boule_stufe": "Wirft mit Stufe {n} von fünf",
+  "@boule_stufe": {
+    "description": "Vorlesetext: wie gut jemand Boule spielt.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_bilanz": "Bisher {a} gewonnen, {b} verloren",
+  "@boule_bilanz": {
+    "description": "Bilanz der eigenen Boulepartien gegen eine Person.",
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_ich": "Du",
+  "@boule_ich": {
+    "description": "Die eigene Zeile auf der Punktetafel."
+  },
+  "boule_stand": "Punkte: du {ich}, {name} {er}. Gespielt wird bis sieben.",
+  "@boule_stand": {
+    "description": "Vorlesetext der Punktetafel.",
+    "placeholders": {
+      "ich": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "er": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_rollen": "Rollen",
+  "@boule_rollen": {
+    "description": "Wurfart: flach werfen, die Kugel rollt fast den ganzen Weg."
+  },
+  "boule_legen": "Legen",
+  "@boule_legen": {
+    "description": "Wurfart: in hohem Bogen, die Kugel rollt nur noch ein Stück."
+  },
+  "boule_schiessen": "Schießen",
+  "@boule_schiessen": {
+    "description": "Wurfart: hart und gerade auf eine Kugel, die weg soll."
+  },
+  "boule_naeher": "Näher hinsehen",
+  "@boule_naeher": {
+    "description": "Knopf: beim Zielen dichter an die Kugeln herangehen."
+  },
+  "boule_werfen": "Werfen",
+  "@boule_werfen": {
+    "description": "Knopf auf dem Handy: gedrückt halten und loslassen."
+  },
+  "boule_tipp_rollen": "Rollt fast den ganzen Weg und zieht dabei nach links, zum Teich hin.",
+  "@boule_tipp_rollen": {
+    "description": "Erklärung der Wurfart Rollen."
+  },
+  "boule_tipp_legen": "Fliegt im Bogen bis zum Kreuz und rollt dann noch bis zum Ring.",
+  "@boule_tipp_legen": {
+    "description": "Erklärung der Wurfart Legen."
+  },
+  "boule_tipp_schiessen": "Trifft genau dort, wo der Ring ist. Gut, um eine Kugel wegzustoßen.",
+  "@boule_tipp_schiessen": {
+    "description": "Erklärung der Wurfart Schießen."
+  },
+  "boule_hilfe_pc": "Ziel mit der Maus oder den Pfeilen. Halte dann E oder die Maustaste gedrückt und lass los, wenn der Ring klein und grün ist.",
+  "@boule_hilfe_pc": {
+    "description": "Anleitung vor dem ersten Wurf am Rechner."
+  },
+  "boule_hilfe_finger": "Zieh den Ring mit dem Finger ans Ziel. Halte dann „Werfen“ gedrückt und lass los, wenn der Ring klein und grün ist.",
+  "@boule_hilfe_finger": {
+    "description": "Anleitung vor dem ersten Wurf auf dem Handy."
+  },
+  "boule_sau_du": "Du wirfst das Schweinchen, die kleine Zielkugel.",
+  "@boule_sau_du": {
+    "description": "Steht unten, wenn man selbst die Zielkugel wirft."
+  },
+  "boule_sau_er": "{name} wirft das Schweinchen.",
+  "@boule_sau_er": {
+    "description": "Steht unten, wenn der andere die Zielkugel wirft.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_sau_kurz": "Das Schweinchen lag zu nah oder zu weit weg. Es kommt auf seinen Platz.",
+  "@boule_sau_kurz": {
+    "description": "Die Zielkugel lag außerhalb der erlaubten Strecke."
+  },
+  "boule_du": "Du bist dran.",
+  "@boule_du": {
+    "description": "Steht unten, wenn man selbst wirft."
+  },
+  "boule_er": "{name} ist dran.",
+  "@boule_er": {
+    "description": "Steht unten, wenn der andere wirft.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_ruhig": "Ruhige Hand!",
+  "@boule_ruhig": {
+    "description": "Kurzes Lob, wenn man genau im richtigen Augenblick losgelassen hat."
+  },
+  "boule_frueh": "Ein wenig zu früh losgelassen",
+  "@boule_frueh": {
+    "description": "Kurze Rückmeldung nach dem Wurf."
+  },
+  "boule_spaet": "Ein wenig zu spät losgelassen",
+  "@boule_spaet": {
+    "description": "Kurze Rückmeldung nach dem Wurf."
+  },
+  "boule_vorn_ich": "Deine Kugel liegt vorn.",
+  "@boule_vorn_ich": {
+    "description": "Zwischenstand nach einem Wurf."
+  },
+  "boule_vorn_er": "{name} liegt vorn.",
+  "@boule_vorn_er": {
+    "description": "Zwischenstand nach einem Wurf.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_runde_ich": "{n, plural, =1{Ein Punkt für dich} other{{n} Punkte für dich}}",
+  "@boule_runde_ich": {
+    "description": "Ergebnis einer Runde.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_runde_er": "{n, plural, =1{Ein Punkt für {name}} other{{n} Punkte für {name}}}",
+  "@boule_runde_er": {
+    "description": "Ergebnis einer Runde.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_cm": "{n} cm",
+  "@boule_cm": {
+    "description": "Abstand am Maßband.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_gewonnen": "Gewonnen!",
+  "@boule_gewonnen": {
+    "description": "Ende der Boulepartie."
+  },
+  "boule_verloren": "{name} gewinnt.",
+  "@boule_verloren": {
+    "description": "Ende der Boulepartie.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_noch": "Noch eine Partie",
+  "@boule_noch": {
+    "description": "Knopf nach der Boulepartie."
+  },
+  "boule_allein": "Allein üben",
+  "@boule_allein": {
+    "description": "Überschrift an der Kugelkiste über den Kunststücken für eine Person."
+  },
+  "boule_karten": "Emils Karten",
+  "@boule_karten": {
+    "description": "Eintrag an der Kugelkiste: zwölf Kunststücke zum Alleinüben."
+  },
+  "boule_karten_stand": "{n} von {alle} geschafft",
+  "@boule_karten_stand": {
+    "description": "Wie viele Kunststücke geschafft sind.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_karte_nr": "Karte {n} von {alle}",
+  "@boule_karte_nr": {
+    "description": "Über dem Kunststück: die wievielte Karte das ist.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_versuch": "Versuch {n}",
+  "@boule_versuch": {
+    "description": "Der wievielte Versuch bei diesem Kunststück gerade läuft.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_noch_wurf": "Und jetzt der zweite Wurf.",
+  "@boule_noch_wurf": {
+    "description": "Kunststück mit zwei Würfen: der erste ist geworfen."
+  },
+  "boule_geschafft": "Geschafft!",
+  "@boule_geschafft": {
+    "description": "Das Kunststück ist gelungen."
+  },
+  "boule_nicht_ganz": "Nicht ganz. Alles liegt wieder am Platz.",
+  "@boule_nicht_ganz": {
+    "description": "Das Kunststück ist misslungen, die Kugeln liegen wieder wie am Anfang."
+  },
+  "boule_andere_karte": "Andere Karte",
+  "@boule_andere_karte": {
+    "description": "Knopf: ein anderes Kunststück vornehmen."
+  },
+  "boule_naechste_karte": "Nächste Karte",
+  "@boule_naechste_karte": {
+    "description": "Knopf nach einem geschafften Kunststück."
+  },
+  "boule_umschlag": "Umschlag öffnen",
+  "@boule_umschlag": {
+    "description": "Knopf nach dem letzten Kunststück: Darin liegt ein Brief."
+  },
+  "boule_zur_kiste": "Zurück zur Kiste",
+  "@boule_zur_kiste": {
+    "description": "Knopf: zurück zur Auswahl, wer mitspielt und was man übt."
+  },
+  "boule_tipp_emil": "Emils Stern zeigt, wohin er gezielt hat. Wurf: {art}",
+  "@boule_tipp_emil": {
+    "description": "Hilfe nach einigen Versuchen: Auf dem Kies liegt ein Stern, und so wurde geworfen.",
+    "placeholders": {
+      "art": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_kugeln": "Deine Kugeln",
+  "@boule_kugeln": {
+    "description": "Überschrift über der Auswahl, mit welchen Kugeln man wirft."
+  },
+  "boule_kugeln_zu": "Gibt es für einen Sieg über {name}.",
+  "@boule_kugeln_zu": {
+    "description": "Diese Kugeln sind noch nicht frei.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_kugeln_karten": "Gibt es für alle zwölf Karten.",
+  "@boule_kugeln_karten": {
+    "description": "Diese Kugeln sind noch nicht frei."
+  },
+  "boule_kugeln_neu": "Neu in deiner Kiste: {name}",
+  "@boule_kugeln_neu": {
+    "description": "Nach dem ersten Sieg: Man darf jetzt mit den Kugeln des anderen werfen.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_platz_verlassen": "Platz verlassen",
+  "@boule_platz_verlassen": {
+    "description": "Knopf: vom Bouleplatz zurück in den Park."
+  },
+  "treff_marke": "Gleich geht es los",
+  "treff_gleich": "{name} schlägt das hier gleich auf. {text}",
+  "@treff_gleich": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "treff_lust": "Worauf hast du Lust?",
+  "treff_lust_text": "Tippe an, was du gern spielen würdest. Die anderen sehen es.",
+  "treff_wuensche": "Das wünschen sich die anderen",
+  "treff_ab": "ab {n} Leuten",
+  "@treff_ab": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "treff_bis": "bis {n} Leute",
+  "@treff_bis": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fahnd_text": "Eine Person rät, alle anderen sehen das Wort auf dem eigenen Schirm. Dumm nur: Alle haben eine heimliche Vorschrift und dürfen nur singen, nur flüstern oder nur Fragen stellen.",
+  "fahnd_unter": "Alle sehen das Wort, nur eine Person nicht. Und beim Beschreiben gelten seltsame Regeln.",
+  "fahnd_hin": "Fahndung beginnen",
+  "fahnd_1": "Eine Person rät und sucht sich eine Schublade aus. Alle anderen sehen das Wort und beschreiben es.",
+  "fahnd_2": "Beim Beschreiben hast du eine heimliche Vorschrift. Halte dich daran, auch wenn es albern wird.",
+  "fahnd_3": "Ist das Wort heraus, tippt jemand auf „Richtig“. Am Ende geht ein Stern an die besten Hinweise.",
+  "fahnd_punkte": "Jedes erratene Wort bringt einen Punkt, der Stern zwei.",
+  "fahnd_schalter": "Heimliche Vorschriften",
+  "fahnd_schalter_text": "Alle bekommen eine andere: nur singen, nur flüstern, nur Fragen stellen.",
+  "fahnd_zug": "Zug {n} von {ganz}",
+  "@fahnd_zug": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "ganz": {
+        "type": "int"
+      }
+    }
+  },
+  "fahnd_du_raetst": "Du rätst!",
+  "fahnd_du_raetst_text": "Such dir eine Schublade aus. Dann sehen alle das Wort, nur du nicht.",
+  "fahnd_raet": "{name} rät",
+  "@fahnd_raet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fahnd_raet_text": "Gleich siehst du das Wort. Beschreibe es, aber sag es nicht.",
+  "fahnd_vorschrift": "Nur für dich",
+  "fahnd_vorschrift_text": "Das gilt, sobald geredet werden darf. Verrate es nicht.",
+  "fahnd_stern_ging": "Der Stern ging an {name}.",
+  "@fahnd_stern_ging": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fahnd_stern_dir": "Der Stern ging an dich!",
+  "fahnd_ohren": "Spitz die Ohren!",
+  "fahnd_schwer": "Zu schwer",
+  "fahnd_stern": "Wer hatte die besten Hinweise?",
+  "fahnd_stern_text": "Jetzt siehst du, was alle durften. Tippe jemanden an, der Stern zählt zwei Punkte.",
+  "fahnd_stern_andere": "{name} vergibt den Stern",
+  "@fahnd_stern_andere": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fahnd_niemand": "Kein Stern",
+  "fahnd_woerter": "Diese Wörter waren es",
+  "fahnd_ruht_text": "Zum Raten braucht es wenigstens zwei Leute.",
+  "fahnd_ehre_ohr": "Hat am meisten erraten",
+  "fahnd_ehre_stern": "Die schönsten Hinweise",
+  "fahnd_stern_nur": "Tippe jemanden an. Der Stern zählt zwei Punkte.",
+  "fahnd_augen": "Augen auf!",
+  "fahnd_stirn_text": "Such dir eine Schublade aus. Danach sehen alle das Wort, nur du nicht.",
+  "ankunft_g13_leuchten": "Leuchten",
+  "ankunft_g13_tippen": "An den Ast tippen",
+  "ankunft_g13_morgen": "Morgen.",
+  "ankunft_g13_entlang": "An den Büchern entlang",
+  "ankunft_g13_geben": "Ein halbes Blatt einpacken",
+  "ankunft_g14_beissen": "Hineinbeißen",
+  "ankunft_g14_fragen": "Jemanden fragen",
+  "ankunft_g14_werSindSie": "Wer sind Sie?",
+  "ankunft_g14_hinauf": "Hinaufgehen",
+  "ankunft_g14_walter": "Zu Walter",
+  "ankunft_g15_stiefel": "Stiefel anziehen",
+  "ankunft_g15_telefon": "Telefon",
+  "ankunft_g15_psst": "psst",
+  "ankunft_g15_lauschen": "Den Tropfen zuhören",
+  "ankunft_g15_klopfen": "Laut klopfen",
+  "ankunft_g15_warten": "Auf die Sonne warten",
+  "ankunft_g16_gleis": "Zum Gleis gehen",
+  "ankunft_g16_schweigen": "Nichts sagen",
+  "ankunft_g16_lochen": "Ganz langsam lochen",
+  "ankunft_g16_muetze": "Mütze gerade rücken",
+  "ankunft_g16_umschlag": "Umschlag nehmen",
+  "ankunft_g16_hafen": "Am Kai entlanggehen",
+  "ankunft_g16_tafel": "2 · Hamburg",
+  "ankunft_g16_karte": "Hamburg",
+  "ankunft_g16_einfach": "Einfache Fahrt",
+  "ankunft_g16_schild": "Frühstück für zwei",
+  "ankunft_g17_abreissen": "Blatt abreißen",
+  "ankunft_g17_sitzen": "Neun Monate sitzen",
+  "ankunft_g17_brot": "Noch ein Brot",
+  "ankunft_g17_graben": "Umgraben",
+  "ankunft_g18_umdrehen": "Karte umdrehen",
+  "ankunft_g18_quer": "Karte quer halten",
+  "ankunft_g18_fahren": "Nach Silberhau fahren",
+  "ankunft_g18_hinauf": "Den Rest hinaufgehen",
+  "ankunft_g18_gruss": "Grüße aus Silberhau",
+  "ankunft_g19_eis": "Eiswürfel hineinwerfen",
+  "ankunft_g19_kasse": "Kasse nachzählen",
+  "ankunft_g19_schildkasse": "Kasse",
+  "ankunft_g19_hoch": "Hinaufsehen",
+  "ankunft_g19_gesperrt": "Gesperrt",
+  "ankunft_g19_gehen": "Durch die Hitze gehen",
+  "ankunft_g19_kreuz": "Durchs Drehkreuz",
+  "ankunft_g19_fest": "75 Jahre Freibad Lerchenfeld",
+  "ankunft_g20_schild": "Schild gerade rücken",
+  "ankunft_g20_nichts": "Nicht arbeiten",
+  "ankunft_g20_wunsch": "Sich etwas wünschen",
+  "ankunft_g20_weiter": "Weiterfahren",
+  "ankunft_g21_herbst": "Auf Herbst umräumen",
+  "ankunft_g21_lauschen": "Mithören",
+  "ankunft_g21_blaettern": "Hefte durchsehen",
+  "ankunft_g21_hihi": "hihi",
+  "ankunft_g21_fragen": "Nach der Schule fragen",
+  "ankunft_g21_schneiden": "Kuchen schneiden",
+  "ankunft_g21_hinein": "Durchs Schultor",
+  "ankunft_g21_schule": "Schule am Lindenwall",
+  "ankunft_g22_fallen": "Fallen lassen",
+  "ankunft_g22_museum": "Stadtmuseum",
+  "ankunft_g22_warten": "Abwarten",
+  "ankunft_g22_nicken": "Nicken",
+  "ankunft_g22_darf": "Darf ich?",
+  "ankunft_g22_tuch": "Unter das Tuch sehen",
+  "ankunft_g23_hochsehen": "Nach oben sehen",
+  "ankunft_g23_dose": "Kurz hineinsehen",
+  "ankunft_g23_auspacken": "Weiter auspacken",
+  "ankunft_g23_november": "Bis November warten",
+  "ankunft_g23_aussteigen": "Aussteigen",
+  "ankunft_g24_suchen": "Weitersuchen",
+  "ankunft_g24_umdrehen": "Karte umdrehen",
+  "ankunft_g24_abzaehlen": "Abzählen",
+  "ankunft_g24_finden": "Nachzählen",
+  "ankunft_g24_los": "Losgehen",
+  "ankunft_g24_gruss": "Grüße aus der Brückenstraße",
+  "ankunft_zb_hoeren": "Hinhören",
+  "ankunft_zb_dong": "Dong!",
+  "ankunft_zb_schublade": "Schublade aufziehen",
+  "ankunft_zb_hm": "Hm.",
+  "ankunft_zb_huepfen": "Hüpfen",
+  "ankunft_zb_gewonnen": "Gewonnen!",
+  "ankunft_zb_schreiben": "Antworten",
+  "ankunft_zb_atmen": "Tief einatmen",
+  "ankunft_zb_tasche": "In den Taschen suchen",
+  "ankunft_zb_notizbuch": "Kein Notizbuch.",
+  "ankunft_zb_gruessgott": "Grüß Gott!"
 }

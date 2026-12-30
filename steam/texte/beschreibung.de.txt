@@ -46,17 +46,18 @@ Im Hinterzimmer tagt die Stammrunde. Ihr sagt einmal, wer da ist, und jedes Spie
 [list]
 [*][b]Gesucht![/b] Eine Person hält sich das Handy an die Stirn oder sitzt mit dem Rücken zum Bildschirm. Die anderen verraten mit Worten, Händen oder Grimassen, was darauf steht. Ab zwei Leuten.
 [*][b]Maulwurf im Haus:[/b] das große Spiel für fünf bis zwölf Leute. Fünf Aufträge in einer Nacht, und mindestens zwei von euch graben heimlich dagegen.
-[*][b]Vogelfrei:[/b] Eine Elster flieht unsichtbar quer durch Europa, die anderen jagen sie über das Brett. Zwei bis sechs Leute, oder allein auf beiden Seiten.
+[*][b]Vogelfrei:[/b] Eine Elster flieht unsichtbar quer durch Europa, die anderen jagen sie über das Brett. Zwei bis sechs Leute, oder allein.
+[*][b]Der Butler war’s![/b] Es klingelt, ein Wort steht da, und du hast fünf Sekunden. Allein, reihum oder im Duell.
 [*][b]Das falsche Alibi:[/b] Alle waren am selben Ort, nur eine Person weiß nicht, an welchem. Fragt, zeichnet zusammen und stimmt ab, wer schwindelt. Für drei bis acht Leute.
-[*][b]Das Gerücht:[/b] stille Post mit Buntstiften für zwei bis acht Leute. Du zeichnest einen Satz, die Nächsten raten ihn, und so weiter. Am Ende druckt der Laternenbote, was übrig ist.
-[*][b]Das Haus Unruh:[/b] Du stehst vor einem verschlossenen Schrank, die anderen haben das Handbuch dazu. Niemand sieht, was der andere sieht, und die Uhr läuft. Für zwei bis acht Leute.
-[*][b]Hotel Sonderbar:[/b] Nachts um drei hat der Portier Geschichten. Er sagt nur Ja oder Nein, bis du weißt, was in dem Zimmer los war. 49 Zimmer, allein oder mit beliebig vielen Leuten am Tisch.
+[*][b]Das Gerücht:[/b] stille Post mit Buntstiften für zwei bis acht Leute. Du zeichnest einen Satz, die Nächsten raten ihn. Am Ende druckt der Laternenbote, was übrig ist.
+[*][b]Das Haus Unruh:[/b] Du stehst vor einem verschlossenen Schrank, die anderen haben das Handbuch dazu. Die Uhr läuft. Für zwei bis acht Leute.
+[*][b]Hotel Sonderbar:[/b] Nachts um drei hat der Portier Geschichten. Er sagt nur Ja oder Nein, bis du weißt, was in dem Zimmer los war. 49 Zimmer, allein oder zu vielen.
 [*][b]Der bunte Abend:[/b] alle Partyspiele in einem Programm, für zwei bis acht Leute am eigenen Handy oder reihum an einem Gerät.
 [/list]
 
 [h2]Und zwischendurch[/h2]
 [list]
-[*][b]Das Puppenhaus:[/b] Etwas ist verschwunden, und alle Puppen erzählen von ihrem Abend. Nur eine lügt. 96 Nächte zum Knobeln, oder du planst selbst einen Diebstahl und schickst ihn Freunden.
+[*][b]Das Puppenhaus:[/b] Etwas ist verschwunden, und alle Puppen erzählen von ihrem Abend. Nur eine lügt. 96 Nächte, und du kannst selbst einen Diebstahl planen.
 [*][b]Der Laternenbote:[/b] jeden Tag eine neue Zeitung mit Kreuzworträtsel und Suchbild, einem Wochenkrimi, dem jeden Tag eine Spur dazukommt, und einem Fortsetzungsroman, bei dem du mitentscheidest.
 [*][b]Der Augenzeuge:[/b] Ein Zug fährt vorbei, hinter einem hellen Fenster sitzt jemand. Bau das Gesicht aus dem Kopf nach. In der Runde beschreibt es eine Person, und die anderen bauen.
 [*][b]Kurbel und Klavier:[/b] Wien, 1928. Der Film ist stumm, und du sitzt am Klavier darunter. Auf der Leinwand läuft alles so schnell, wie du spielst. Zwölf Abende, allein oder zu zweit.

@@ -103,11 +103,7 @@ void main() {
     scene.kulisse?.zeichne(c, feld);
     final p = Paint()..filterQuality = FilterQuality.medium;
     for (final f in scene.floors) {
-      if (f.image case final img?) {
-        c.drawImageRect(img, Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()), f.dst, p);
-      } else if (f.picture != null) {
-        c.drawPicture(f.picture!);
-      }
+      f.zeichne(c, p);
     }
     void male(StaticDrawable dr) {
       final bild = offen && dr.haus != null ? dr.lowPicture : leute.isNotEmpty ? dr.lowPicture ?? dr.picture : dr.picture;

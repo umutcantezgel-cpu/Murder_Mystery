@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' show MapDef, Pt, Rng, RoomDef,
 import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'palette.dart';
+import 'verteiler.dart';
 
 part 'kulisse_kanal.dart';
 part 'kulisse_see.dart';
@@ -259,7 +260,7 @@ class Hafen {
   }
 
   /// Malt die Kacheln als Netz in den Farben von [_farbe].
-  void _flaeche(Canvas c, List<Pt> tiles) {
+  void _flaeche(Canvas c, List<Pt> alle) => Verteiler.inBloecken(c, alle, (tiles) {
     const n = 2;
     final pos = Float32List(tiles.length * 12 * n * n);
     final farben = Int32List(tiles.length * 6 * n * n);
@@ -282,7 +283,7 @@ class Hafen {
     final v = Vertices.raw(VertexMode.triangles, pos, colors: farben);
     c.drawVertices(v, BlendMode.dst, Paint());
     v.dispose();
-  }
+  });
 
   /// Ruhiges Wasser zeigt waagerechte Streifen: auf dem Boden also schräg.
   void _streifen(Canvas c, Pt t) {

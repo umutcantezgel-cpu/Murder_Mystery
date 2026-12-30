@@ -1647,6 +1647,18 @@
    ],
    "was": "zahnrad"
   },
+  "leitung": {
+   "name": [
+    "Der Hand nach",
+    "Follow your hand"
+   ],
+   "text": [
+    "Dichter Nebel und lauter Rohre. Bleib an dem, das warm ist, und achte darauf, wo der Staub fehlt.",
+    "Thick fog and pipes everywhere. Stay with the warm one and notice where the dust is missing."
+   ],
+   "was": "handschuh",
+   "farbe": "6E6A62"
+  },
   "chemie": {
    "name": [
     "Chemie",

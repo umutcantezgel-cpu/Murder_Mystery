@@ -9,6 +9,7 @@ import '../alibi/teile.dart';
 import '../augenzeuge/gemeinsam/tisch.dart';
 import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../geruecht/tisch.dart';
+import '../gesucht/gemeinsam/tisch.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'nummer.dart';
@@ -55,6 +56,8 @@ Dran? dran(Buntertisch t, String jetzt) {
       Zeugentisch(phase: Zeugenphase.zug, :final zeuge) => (wer: zeuge, art: Dranart.geheim),
       final Zeugentisch z when z.phase == Zeugenphase.bauen => (wer: naechste(z.fehlen, (i) => z.leute[i].id), art: Dranart.bauen),
       final Geruechttisch g when g.phase == Geruechtphase.zeichnen || g.phase == Geruechtphase.raten => (wer: naechste(g.fehlen, (i) => g.leute[i].id), art: Dranart.geheim),
+      // Vom Aussuchen bis zum Stern bleibt das Gerät bei der Person, die rät.
+      final Fahndungstisch f when f.laeuft && !f.ruht => (wer: f.leute[f.raet].id, art: Dranart.offen),
       _ => null,
     },
     _ => null,
@@ -78,6 +81,7 @@ Vorseite? vorseite(Buntertisch t) => switch (t.nummer) {
   Alibitisch(spiel: Alibispiel(phase: Alibiphase.beraten)) => Vorseite.beraten,
   Zeugentisch(phase: Zeugenphase.zug, runde: 0) => Vorseite.regeln,
   Geruechttisch(phase: Geruechtphase.zeichnen, station: 0) => Vorseite.regeln,
+  Fahndungstisch(phase: Fahndungsphase.fach, zug: 0) => Vorseite.regeln,
   _ => null,
 };
 
@@ -90,6 +94,7 @@ class VorseiteBild extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context), breit = MRahmen.doppelseite(context), spiel = switch (tisch.nummer) { Alibitisch(:final spiel?) => spiel, _ => null };
     if (tisch.nummer is Geruechttisch) return Schritte([l.geruecht_1, l.geruecht_2, l.geruecht_3]);
+    if (tisch.nummer is Fahndungstisch) return Schritte([l.gesucht_1, l.gesucht_2, l.gesucht_3]);
     if (spiel == null) return Schritte([l.reihum_zeuge_1, l.reihum_zeuge_2, l.reihum_zeuge_3]);
     if (seite == Vorseite.regeln) return Rundenansage(spiel.r.art);
     if (spiel.r.art == Rundenart.skizze) return LayoutBuilder(builder: (context, box) => Center(child: Skizzenansicht(spiel, breite: math.min(box.maxWidth, breit ? 620 : 420))));

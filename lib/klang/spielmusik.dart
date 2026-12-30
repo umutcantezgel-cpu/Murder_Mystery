@@ -21,7 +21,8 @@ const Map<String, Klangbild> spielKlang = {
   '/geruecht/runde': _geruecht,
   '/maulwurf': _maulwurf,
   '/maulwurf/runde': _maulwurf,
-  '/gesucht': Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.6, atmosphaere: null),
+  '/gesucht': _gesucht,
+  '/gesucht/runde': _gesucht,
   gesuchtAnDerStirn: Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.26, spannung: 0.4, atmosphaere: null),
   // Die Kormoran: am Tag an Deck, abends im Speisesaal. Da wird gelesen und nachgedacht, darum leise.
   '/passagiere': Klangbild(musik: 'spiel_passagiere', pegel: 0.6, atmosphaere: 'atmo_dampfer', pausen: true, wechsel: ['raetsel_2']),
@@ -117,6 +118,7 @@ const vogelAmBrett = 'vogelfrei:brett', vogelImWartesaal = 'vogelfrei:wartesaal'
 const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);
 const _augenzeuge = Klangbild(musik: 'spiel_augenzeuge', pegel: 0.65, atmosphaere: null);
+const _gesucht = Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.6, atmosphaere: null);
 const _geruecht = Klangbild(musik: 'spiel_geruecht', pegel: 0.55, atmosphaere: null);
 /// Hier wird geflüstert und gestritten: leise, mit Pausen. Mit jedem Hügel gräbt die zweite Spur näher
 /// ([Musikregie.spieldruck]).

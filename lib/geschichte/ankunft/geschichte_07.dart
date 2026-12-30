@@ -9,6 +9,7 @@ import 'haus.dart';
 import 'leute.dart';
 import 'pinsel.dart';
 import 'stand.dart';
+import 'theater.dart';
 import 'winter.dart';
 
 /// Zwanzig Minuten Pause: ein zugeklapptes Buch, zwei Tassen, eine Eintrittskarte, hundert Leute und eine Schlange im
@@ -318,7 +319,7 @@ class AnkunftZwanzigMinuten extends Ankunftsbild {
     c.drawRect(Rect.fromLTRB(-1, -40, b.breit + 1, 1), Paint()..color = const Color(0x4D3B4870));
     Winter.zeile(c, b, 600 - versatz, hoch: 30, wand: const Color(0xFF38436C), licht: 0.5, saat: 2, nah: 1);
     schnee(c, b, t, flocken: 60, wind: -4, tempo: 7);
-    _kammerspiele(c, x0, t);
+    Theater.kammerspiele(c, l, x0, t);
     Winter.boden(c, b, -versatz);
     c.drawPath(Path()..moveTo(x0 - 5, 0.4)..lineTo(x0 + 5, 0.4)..lineTo(x0 + 9, 8)..lineTo(x0 - 17, 8)..close(), Paint()..color = const Color(0x55FFD489));
     if (!schmal) Winter.laterne(c, Offset(x0 - 74, 0.6), zeit: t);
@@ -340,54 +341,6 @@ class AnkunftZwanzigMinuten extends Ankunftsbild {
       if (hinein == 0) c.drawCircle(Offset(x + x0 + 4.6 + 4 * w, y - 22.4 - 2.6 * w), 0.7 + 1.5 * w, Paint()..color = Colors.white.withValues(alpha: 0.26 * (1 - w)));
     }
     schnee(c, b, t + 40, flocken: 36, wind: -7, tempo: 12);
-  }
-
-  /// Das kleine Theater am Markt: Glühbirnen, eine Uhr auf zwanzig nach sieben, zwei Schaukästen.
-  void _kammerspiele(Canvas c, double x, double t) {
-    const wand = Color(0xFF6E3A44), hell = Color(0xFF8C4C54), gold = Color(0xFFD7AE5C);
-    c
-      ..drawRect(Rect.fromLTRB(x - 27, -47, x + 27, 1), Paint()..color = wand)
-      ..drawRect(Rect.fromLTRB(x - 27, -8, x + 27, 1), Paint()..color = const Color(0xFF4E2A34))
-      ..drawPath(Path()..moveTo(x - 27, -47)..quadraticBezierTo(x - 14, -49, x - 11, -57)..quadraticBezierTo(x, -64, x + 11, -57)..quadraticBezierTo(x + 14, -49, x + 27, -47)..close(), Paint()..color = hell)
-      ..drawPath(Path()..moveTo(x - 28, -46.4)..quadraticBezierTo(x - 14.6, -49.4, x - 11.6, -57.6)..quadraticBezierTo(x, -65.6, x + 11.6, -57.6)..quadraticBezierTo(x + 14.6, -49.4, x + 28, -46.4)..lineTo(x + 28, -47.8)..quadraticBezierTo(x + 16, -50.4, x + 12.8, -59)..quadraticBezierTo(x, -67.4, x - 12.8, -59)..quadraticBezierTo(x - 16, -50.4, x - 28, -47.8)..close(), Paint()..color = Winter.weiss)
-      // Sieben Uhr zwanzig.
-      ..drawCircle(Offset(x, -54.6), 4, Paint()..color = const Color(0xFFFFE9B8))
-      ..drawCircle(Offset(x, -54.6), 4, strich(gold, 0.7))
-      ..drawLine(Offset(x, -54.6), Offset(x - 1.3, -53.1), strich(const Color(0xFF2A2024), 0.6))
-      ..drawLine(Offset(x, -54.6), Offset(x + 2.6, -53.1), strich(const Color(0xFF2A2024), 0.45));
-    for (final f in const [-20.0, 20.0]) {
-      c
-        ..drawRRect(RRect.fromLTRBAndCorners(x + f - 3, -44, x + f + 3, -36, topLeft: const Radius.circular(3), topRight: const Radius.circular(3)), Paint()..color = const Color(0xFFFFCE7E))
-        ..drawRect(Rect.fromLTRB(x + f - 0.3, -44, x + f + 0.3, -36), Paint()..color = wand);
-    }
-    // Das Vordach mit Glühbirnen, die reihum blinken.
-    c
-      ..drawRect(Rect.fromLTRB(x - 22, -37, x + 22, -30), Paint()..color = const Color(0xFFF1E6D2))
-      ..drawRect(Rect.fromLTRB(x - 22.6, -38.2, x + 22.6, -36.6), Paint()..color = Winter.weiss)
-      ..drawRect(Rect.fromLTRB(x - 22, -30.6, x + 22, -29.6), Paint()..color = gold);
-    schreibe(c, l.ankunft_g7_haus, Offset(x, -33.4), gross: 4.4, farbe: const Color(0xFFA3363C), stil: _titel, breite: 60);
-    for (var i = 0; i < 15; i++) {
-      final an = (t * 5 + i) % 4 < 2.6;
-      c.drawCircle(Offset(x - 21 + i * 3, -28.8), 0.75, Paint()..color = an ? const Color(0xFFFFF0B8) : const Color(0xFFB98A4A));
-    }
-    schein(c, Offset(x, -22), 34, const Color(0xFFFFD489), 0.42);
-    // Tür und die Kästen daneben.
-    c
-      ..drawRect(Rect.fromLTRB(x - 6.6, -27.4, x + 6.6, 0), Paint()..color = gold)
-      ..drawRect(Rect.fromLTRB(x - 5.6, -26.4, x + 5.6, 0), Paint()..color = const Color(0xFFFFD78C))
-      ..drawRect(Rect.fromLTRB(x + 3.6, -26.4, x + 5.6, 0), Paint()..color = const Color(0xFF5A2A30))
-      ..drawRect(Rect.fromLTRB(x - 5.6, -26.4, x - 4, 0), Paint()..color = const Color(0xFF5A2A30));
-    for (final dx in const [-16.0, 16.0]) {
-      final r = Rect.fromLTRB(x + dx - 5.6, -24, x + dx + 5.6, -8.4);
-      c
-        ..drawRect(r.inflate(0.9), Paint()..color = gold)
-        ..drawRect(r, Paint()..color = const Color(0xFF2A3C54))
-        ..drawRect(r.deflate(1), Paint()..color = const Color(0xFFF0DDB0))
-        ..drawCircle(Offset(x + dx, -18.6), 2.8, Paint()..color = const Color(0xFFA3363C))
-        ..drawRect(Rect.fromLTRB(x + dx - 3.4, -13.6, x + dx + 3.4, -12.8), Paint()..color = const Color(0xFF2A2024))
-        ..drawRect(Rect.fromLTRB(x + dx - 2.4, -11.8, x + dx + 2.4, -11.3), Paint()..color = const Color(0x992A2024))
-        ..drawRect(Rect.fromLTRB(r.left - 1, r.top - 1.8, r.right + 1, r.top - 0.6), Paint()..color = Winter.weiss);
-    }
   }
 
   // ------------------------------------------------------------------ Das Plakat

@@ -20,6 +20,8 @@ import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
 import 'package:mordakte/geruecht/teile.dart' show Geruechtekueche;
 import 'package:mordakte/geruecht/tisch.dart';
 import 'package:mordakte/geruecht/vorrat.dart';
+import 'package:mordakte/gesucht/gemeinsam/tisch.dart';
+import 'package:mordakte/gesucht/vorrat.dart';
 import 'package:mordakte/kabinett/gemeinsam/tisch.dart';
 import 'package:mordakte/kabinett/werkstatt.dart';
 import 'package:mordakte/unruh/hausabend.dart';
@@ -38,6 +40,7 @@ Bunterabendvorrat vorratVonPlatte(String sprache) {
     werkstatt: Werkstatt(lies('kabinett'), sprache),
     unruh: Unruhvorrat(lies('unruh'), zeugen, sprache),
     geruecht: Geruechtvorrat(lies('geruecht'), sprache),
+    gesucht: Gesuchtvorrat(lies('gesucht'), sprache),
     butler: Butlervorrat(lies('butler'), sprache),
     staffel: Staffel(lies('bunterabend', 'staffel'), sprache),
     sprache: sprache,
@@ -98,6 +101,14 @@ List<Object?>? zugFuer(Tischregeln t, String wer, math.Random w) {
       Wettphase.aussuchen => ['lade', nr, w.nextInt(3)],
       Wettphase.loesen => ['geloest', nr, w.nextInt(4), 1 + w.nextInt(120)],
       _ => ['fertig', nr],
+    },
+    // Ein paar Wörter, dann ist die Zeit um.
+    Fahndungstisch() => switch (t.phase) {
+      Fahndungsphase.fach => ['fach', nr, t.angebot[w.nextInt(t.angebot.length)]],
+      Fahndungsphase.raten when t.einGeraet => ['stirn', nr, for (final n in t.stapel.take(3 + w.nextInt(6))) [n, w.nextInt(3) > 0 ? 1 : 0]],
+      Fahndungsphase.raten when t.treffer.length >= 4 + nr % 5 => ['um', nr],
+      Fahndungsphase.raten => ['wort', nr, t.treffer.length, wer != t.leute[t.raet].id && w.nextInt(3) > 0 ? 1 : 0],
+      _ => ['stern', nr, t.redner.isEmpty ? -1 : t.redner[w.nextInt(t.redner.length)]],
     },
     // Ab und zu läuft jemandem die Uhr ab.
     Hausabend(phase: Abendstand.laeuft) => switch (t.mannschaft(wer)) {

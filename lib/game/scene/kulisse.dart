@@ -27,39 +27,49 @@ import 'lighting.dart';
 import 'palette.dart';
 import 'palme.dart';
 import 'prop_painter.dart';
+import 'stempel.dart';
+import 'verteiler.dart';
+import 'vorrat.dart';
 import 'zug.dart';
 
 /// Ein gebackenes Bildstück der Kulisse in Welt-Bildkoordinaten. Das Bild ist
 /// rundum etwas größer als [dst] ([quelle] ist der Ausschnitt darin): So
 /// mischt die Glättung an den Stößen Nachbarpixel statt Leere hinein.
 class KulissenStueck {
-  final Rect dst;
-  final Rect quelle;
-  Image? _bild;
-  Picture? ersatz;
+  final Rect dst, quelle;
+  final Image? _bild;
+  final Picture? ersatz;
 
-  /// Backt das Bild erst, wenn das Stück zum ersten Mal zu sehen ist (im Browser, siehe [Schonung]).
-  Image? Function()? _spaeter;
-  bool get wartet => _spaeter != null;
+  /// Im Browser entsteht das Stück in kleinen Quadraten, wenn sie gebraucht werden (siehe [Schonung]). Sie bleiben einzeln:
+  /// Wirft der Browser ein großes Bild aus dem Speicher, das aus ihnen gelegt ist, malt er sie danach alle auf einmal neu.
+  final List<Ausschnitt> _teile;
 
-  Image? get bild {
-    if (_spaeter case final backe?) {
-      _spaeter = null;
-      _bild = backe();
-      if (_bild != null) {
-        ersatz?.dispose();
-        ersatz = null;
+  KulissenStueck(this.dst, this.quelle, this._bild, this.ersatz) : _teile = const [];
+
+  KulissenStueck.spaet(this._teile) : dst = _teile.map((t) => t.dst).reduce((a, b) => a.expandToInclude(b)), quelle = Rect.zero, _bild = null, ersatz = null;
+
+  /// Die Quadrate in [feld], die noch fehlen.
+  Iterable<Ausschnitt> fehlende(Rect feld) => _teile.where((t) => t.wartet && t.dst.overlaps(feld));
+
+  void zeichne(Canvas c, Rect cull, Paint p) {
+    if (_bild case final b?) {
+      c.drawImageRect(b, quelle, dst, p);
+    } else if (_teile.isNotEmpty) {
+      for (final t in _teile) {
+        if (t.dst.overlaps(cull)) t.zeichne(c, p);
       }
+    } else if (ersatz case final e?) {
+      c.save();
+      c.clipRect(dst);
+      c.drawPicture(e);
+      c.restore();
     }
-    return _bild;
   }
 
-  KulissenStueck(this.dst, this.quelle, this._bild, this.ersatz);
-
-  KulissenStueck.spaet(this.dst, this.quelle, this._spaeter, this.ersatz);
-
   void dispose() {
-    _spaeter = null;
+    for (final t in _teile) {
+      t.dispose();
+    }
     _bild?.dispose();
     ersatz?.dispose();
   }
@@ -119,15 +129,7 @@ class Kulisse {
     final p = (paint ?? (Paint()..filterQuality = FilterQuality.medium))..isAntiAlias = false;
     for (final s in stuecke) {
       if (!s.dst.overlaps(cull) || (nur != null && !nur(s.dst))) continue;
-      final b = s.bild;
-      if (b != null) {
-        c.drawImageRect(b, s.quelle, s.dst, p);
-      } else if (s.ersatz != null) {
-        c.save();
-        c.clipRect(s.dst);
-        c.drawPicture(s.ersatz!);
-        c.restore();
-      }
+      s.zeichne(c, cull, p);
     }
   }
 
@@ -1217,7 +1219,10 @@ class _Plan {
   // ---------------------------------------------------------------------------
   // Backen
 
+  late final Stempelkasten _stempel;
+
   Kulisse backen(double res) {
+    _stempel = Stempelkasten(res * 2);
     final ring = _ringGeordnet.where((t) => deckkraft(abstand[t]!) > 0).toList();
     dinge.sort((a, b) {
       final d = (a.x + a.y).compareTo(b.x + b.y);
@@ -1254,6 +1259,14 @@ class _Plan {
       final ds = dingeJe[k] ?? const <_Ding>[];
       if (!tiles.any((t) => Iso.tileBounds(t.x, t.y, tiefer * 2).overlaps(rect)) && ds.isEmpty && !(alpen?.feld.overlaps(rect) ?? false) && !(schloss?.feld.overlaps(rect) ?? false)) continue;
       // In Weltkoordinaten aufnehmen, dann gerastert backen.
+      if (Schonung.an) {
+        final hoch = tiefer * Iso.unitZ;
+        final v = Verteiler(rect.translate(0, hoch))..translate(0, hoch);
+        _zeichneZelle(v, tiles, ds, maske);
+        final teile = v.fertig().ausschnitte(res);
+        if (teile.isNotEmpty) stuecke.add(KulissenStueck.spaet(teile));
+        continue;
+      }
       final rec = PictureRecorder();
       final c = Canvas(rec);
       final gross = rect.inflate(rand);
@@ -1280,10 +1293,6 @@ class _Plan {
 
       final quelle = Rect.fromLTWH(rand * res, rand * res, zelle * res, zelle * res);
       final ziel = rect.translate(0, tiefer * Iso.unitZ);
-      if (Schonung.an && tiefer == 0) {
-        stuecke.add(KulissenStueck.spaet(ziel, quelle, backe, welt));
-        continue;
-      }
       final bild = backe();
       if (bild != null) {
         welt.dispose();
@@ -1293,6 +1302,7 @@ class _Plan {
       }
     }
     maske?.dispose();
+    _stempel.dispose();
     alpen?.dispose();
     return Kulisse._(stuecke, lichter, [
       for (final d in dinge)
@@ -1344,6 +1354,7 @@ class _Plan {
     for (final t in tiles) {
       _muster(c, t);
     }
+    _stempel.setze(c);
     for (final t in tiles) {
       _uebergang(c, t);
     }
@@ -1490,7 +1501,7 @@ class _Plan {
   }
 
   /// Grundfarben als Netz mit Eckfarben: weicher Verlauf ohne Kachelraster.
-  void _grund(Canvas c, List<Pt> tiles) {
+  void _grund(Canvas c, List<Pt> alle) => Verteiler.inBloecken(c, alle, (tiles) {
     final pos = Float32List(tiles.length * 12);
     final farben = Int32List(tiles.length * 6);
     var k = 0, f = 0;
@@ -1509,7 +1520,7 @@ class _Plan {
     final v = Vertices.raw(VertexMode.triangles, pos, colors: farben);
     c.drawVertices(v, BlendMode.dst, Paint());
     v.dispose();
-  }
+  });
 
   static const _weiss = Color(0xFFFFFFFF);
   static const _schwarz = Color(0xFF000000);
@@ -1526,26 +1537,30 @@ class _Plan {
         if (rng.chance(0.5)) {
           weicherFleck(c, Offset(rx(), ry()), 0.5 + rng.nextDouble() * 0.7, 0.4 + rng.nextDouble() * 0.4, rng.nextDouble(), rng.chance(0.5) ? shade(a, 0.2) : shade(b, -0.1), 0.42);
         }
-        final halm = Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.02
-          ..strokeCap = StrokeCap.round;
-        for (var i = 0; i < 16; i++) {
-          final x = rx(), y = ry(), l = 0.05 + rng.nextDouble() * 0.07;
-          halm.color = withAlpha(rng.chance(0.5) ? shade(a, 0.28) : shade(b, -0.2), 0.6);
-          c.drawLine(Offset(x, y), Offset(x - l + rng.nextDouble() * 0.03, y - l), halm);
-        }
+        _stempel.streu(stil, t, rng, a, b, (c, rng) {
+          final halm = Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 0.02
+            ..strokeCap = StrokeCap.round;
+          for (var i = 0; i < 16; i++) {
+            final x = rng.nextDouble(), y = rng.nextDouble(), l = 0.05 + rng.nextDouble() * 0.07;
+            halm.color = withAlpha(rng.chance(0.5) ? shade(a, 0.28) : shade(b, -0.2), 0.6);
+            c.drawLine(Offset(x, y), Offset(x - l + rng.nextDouble() * 0.03, y - l), halm);
+          }
+        });
         if (rng.chance(0.06)) {
           p.color = rng.chance(0.5) ? const Color(0xCCE8E0C8) : const Color(0xCCD9B44A);
           c.drawCircle(Offset(rx(), ry()), 0.03, p);
         }
       case 'kies' || 'schotter':
-        final n = stil == 'kies' ? 16 : 22;
-        for (var i = 0; i < n; i++) {
-          final r = 0.02 + rng.nextDouble() * 0.035;
-          p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.25) : shade(b, -0.25), 0.75);
-          c.drawOval(Rect.fromCenter(center: Offset(rx(), ry()), width: r * 2, height: r * 1.5), p);
-        }
+        _stempel.streu(stil, t, rng, a, b, (c, rng) {
+          final n = stil == 'kies' ? 16 : 22;
+          for (var i = 0; i < n; i++) {
+            final r = 0.02 + rng.nextDouble() * 0.035;
+            p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.25) : shade(b, -0.25), 0.75);
+            c.drawOval(Rect.fromCenter(center: Offset(rng.nextDouble(), rng.nextDouble()), width: r * 2, height: r * 1.5), p);
+          }
+        });
         if (schnee && rng.chance(0.55)) weicherFleck(c, Offset(rx(), ry()), 0.5 + rng.nextDouble() * 0.6, 0.25 + rng.nextDouble() * 0.25, -0.5 + rng.nextDouble(), const Color(0xFFE6EDF6), 0.5);
       case 'schnee':
         // Verwehungen quer zum Wind: helle Rücken, dahinter ein blauer Schatten.
@@ -1557,10 +1572,12 @@ class _Plan {
           weicherFleck(c, m, l * 0.94, b * 0.85, wind, _weiss, 0.6);
         }
         if (rng.chance(0.2)) weicherFleck(c, Offset(rx(), ry()), 0.9, 0.7, 0, const Color(0xFF8094B6), 0.2);
-        p.color = const Color(0xE6FFFFFF);
-        for (var i = 0; i < 4; i++) {
-          c.drawCircle(Offset(rx(), ry()), 0.008 + rng.nextDouble() * 0.008, p);
-        }
+        _stempel.streu(stil, t, rng, a, b, (c, rng) {
+          p.color = const Color(0xE6FFFFFF);
+          for (var i = 0; i < 4; i++) {
+            c.drawCircle(Offset(rng.nextDouble(), rng.nextDouble()), 0.008 + rng.nextDouble() * 0.008, p);
+          }
+        });
         // Halme und Stoppeln, die herausschauen.
         if (rng.chance(0.08)) {
           final o = Offset(rx(), ry());
@@ -1573,24 +1590,28 @@ class _Plan {
           }
         }
       case 'kopfstein':
-        Altstadt.kopfstein(c, t.x, t.y, rng, a, b);
+        _stempel.kopfstein(t, rng, a, b);
       case 'platten':
-        Altstadt.platten(c, t.x, t.y, rng, a, b);
+        _stempel.platten(t, rng, a, b);
       case 'asphalt':
-        for (var i = 0; i < 10; i++) {
-          p.color = withAlpha(rng.chance(0.5) ? _weiss : _schwarz, 0.08 + rng.nextDouble() * 0.08);
-          c.drawCircle(Offset(rx(), ry()), 0.012 + rng.nextDouble() * 0.012, p);
-        }
+        _stempel.streu(stil, t, rng, a, b, (c, rng) {
+          for (var i = 0; i < 10; i++) {
+            p.color = withAlpha(rng.chance(0.5) ? _weiss : _schwarz, 0.08 + rng.nextDouble() * 0.08);
+            c.drawCircle(Offset(rng.nextDouble(), rng.nextDouble()), 0.012 + rng.nextDouble() * 0.012, p);
+          }
+        });
         if (rng.chance(0.06)) _riss(c, t, rng, 0.3);
       case 'fels':
         for (var i = 0; i < 2; i++) {
           p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.12) : shade(b, -0.3), 0.3);
           c.drawOval(Rect.fromCenter(center: Offset(rx(), ry()), width: 0.4 + rng.nextDouble() * 0.6, height: 0.3 + rng.nextDouble() * 0.5), p);
         }
-        for (var i = 0; i < 5; i++) {
-          p.color = withAlpha(shade(a, 0.3), 0.5);
-          c.drawCircle(Offset(rx(), ry()), 0.015 + rng.nextDouble() * 0.02, p);
-        }
+        _stempel.streu(stil, t, rng, a, b, (c, rng) {
+          for (var i = 0; i < 5; i++) {
+            p.color = withAlpha(shade(a, 0.3), 0.5);
+            c.drawCircle(Offset(rng.nextDouble(), rng.nextDouble()), 0.015 + rng.nextDouble() * 0.02, p);
+          }
+        });
         if (rng.chance(0.22)) _riss(c, t, rng, 0.4);
       case 'beton':
         c.drawRect(
@@ -1606,12 +1627,14 @@ class _Plan {
         }
         if (schnee && rng.chance(0.5)) weicherFleck(c, Offset(rx(), ry()), 0.6 + rng.nextDouble() * 0.4, 0.3, -0.4, const Color(0xFFE6EDF6), 0.5);
       case 'wuestensand':
-        wuestenSand(c, t, rng, a, b, rippen: _rauschen(t.x * 1.7 + 40, t.y * 1.7) > 0.45);
+        wuestenSand(c, t, rng, a, b, rippen: _rauschen(t.x * 1.7 + 40, t.y * 1.7) > 0.45, stempel: _stempel);
       case 'sand':
-        for (var i = 0; i < 14; i++) {
-          p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.2) : shade(b, -0.2), 0.22);
-          c.drawCircle(Offset(rx(), ry()), 0.012 + rng.nextDouble() * 0.015, p);
-        }
+        _stempel.streu(stil, t, rng, a, b, (c, rng) {
+          for (var i = 0; i < 14; i++) {
+            p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.2) : shade(b, -0.2), 0.22);
+            c.drawCircle(Offset(rng.nextDouble(), rng.nextDouble()), 0.012 + rng.nextDouble() * 0.015, p);
+          }
+        });
         if (rng.chance(0.3)) {
           final welle = Paint()
             ..color = withAlpha(shade(b, -0.15), 0.25)
