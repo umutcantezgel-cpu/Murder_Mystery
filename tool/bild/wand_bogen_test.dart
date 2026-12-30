@@ -77,6 +77,7 @@ import 'package:mordakte/handgriffe/bild/buecherwand.dart';
 import 'package:mordakte/handgriffe/bild/packen.dart';
 import 'package:mordakte/handgriffe/bild/haelften.dart';
 import 'package:mordakte/handgriffe/bild/kantenprobe.dart';
+import 'package:mordakte/handgriffe/bild/handyfoto.dart';
 import 'package:mordakte/handgriffe/bild/kastanien.dart';
 import 'package:mordakte/handgriffe/bild/kleiderstange.dart';
 import 'package:mordakte/handgriffe/bild/tuchprobe.dart';
@@ -96,6 +97,8 @@ import 'package:mordakte/handgriffe/haelften_spiel.dart';
 import 'package:mordakte/handgriffe/kantenprobe.dart';
 import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien.dart';
+import 'package:mordakte/handgriffe/handyfoto.dart';
+import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
 import 'package:mordakte/handgriffe/kleiderstange.dart';
 import 'package:mordakte/handgriffe/kleiderstange_spiel.dart';
@@ -1355,6 +1358,40 @@ void main() {
           expect(h.sitzt, h.zu);
         }
         await _ruhe(t, 70);
+        await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'handyfoto') {
+        final zustand = t.state(find.byType(Handyfoto)) as dynamic, spiel = zustand.spiel as HandyfotoSpiel, plan = zustand.plan as Handyplan, u = zustand.einheit as double;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await _ruhe(t, 80);
+        await _bild(t, '${id}_01');
+        var n = 2;
+        for (final d in spiel.gesucht) {
+          final mitte = d.bis > 0.99 ? 0.62 : (d.von + d.bis) / 2;
+          await t.tapAt(Offset(plan.beiZeit(mitte), plan.streifen.center.dy) * u);
+          await _ruhe(t, 4);
+          await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          await t.tapAt(plan.aufSchirm(HandyfotoSpiel.ort(d.art, spiel.zeit).$1) * u);
+          await _ruhe(t, 16);
+          final (o, g) = HandyfotoSpiel.ort(d.art, spiel.zeit);
+          final ring = HandyfotoSpiel.ring(o, g * 1.2);
+          final f = await t.startGesture(plan.aufSchirm(ring.first) * u);
+          for (final (i, q) in ring.indexed) {
+            await f.moveTo(plan.aufSchirm(q) * u);
+            await t.pump(const Duration(milliseconds: 20));
+            if (i == 18 && d == spiel.gesucht.first) await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          }
+          await f.up();
+          await _ruhe(t, 20);
+          await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          expect(d.kreis, isNotNull, reason: d.art);
+          await t.tapAt(plan.knoepfe[1].center * u);
+          await _ruhe(t, 12);
+        }
+        await _ruhe(t, 50);
         await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
         expect(spiel.fertig, isTrue);
         return;

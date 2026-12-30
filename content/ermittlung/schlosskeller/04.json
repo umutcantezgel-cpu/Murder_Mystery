@@ -1770,11 +1770,9 @@
   },
   {
    "id": "r_foto",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Neun Minuten vor zwölf",
-   "text": [
-    "Joanna hat auf den Auslöser gedrückt, ohne hinzusehen. Sieh du hin. Welche zwei Dinge auf dem Bild gehören nicht zu einem Streit über Miete?"
-   ],
+   "text": [],
    "hilfen": [
     "Der Streit ist im Vordergrund. Sieh weiter nach hinten.",
     "Hinten kommt Fatma aus dem Durchgang. Zwei Dinge an ihr sind seltsam."
@@ -1785,16 +1783,68 @@
    "gibt": [
     "m_foto_gelesen"
    ],
-   "loesung": [
-    2,
-    3
-   ],
-   "optionen": [
-    "Ahmets dicker Umschlag",
-    "Herr Schneiders erhobener Zeigefinger",
-    "Eine schwere Tasche im Hintergrund",
-    "Ein Glitzern auf einem beerenroten Mantel"
-   ]
+   "szene": {
+    "titel": "Neun Minuten vor zwölf",
+    "auftrag": "Zwei Dinge auf dem Bild sind seltsam.",
+    "handgriff": "handyfoto",
+    "hinten": "fatma",
+    "vorn": [
+     "schneider",
+     "ahmet"
+    ],
+    "mantel": "#A23560",
+    "uhrzeit": "23:51",
+    "anfang": "Joanna hat auf den Auslöser gedrückt, ohne hinzusehen. Sieh du hin.",
+    "dinge": [
+     {
+      "art": "finger",
+      "text": "Herr Schneiders Zeigefinger. Der hat zu allem eine Meinung."
+     },
+     {
+      "art": "umschlag",
+      "text": "Ahmet umarmt einen Umschlag. Das ist traurig, aber um den geht der Streit."
+     },
+     {
+      "art": "daumen",
+      "text": "Joannas Daumen. Er ist auf fast jedem Bild dabei."
+     },
+     {
+      "art": "uhr",
+      "text": "Neun Minuten vor zwölf. Die Uhr macht alles richtig."
+     },
+     {
+      "art": "gemaelde",
+      "text": "Ein Herr in Öl. Er schaut streng, aber das tut er seit dreihundert Jahren."
+     },
+     {
+      "art": "vorhang",
+      "text": "Ein Vorhang. Dahinter ist Wand. Du hast vorhin nachgesehen."
+     },
+     {
+      "art": "teller",
+      "text": "Drei Kekse. Auf einem späteren Bild wären es keine drei."
+     },
+     {
+      "art": "gesicht",
+      "text": "Fatma schaut zur Seite. Bei so einem Streit schaut jeder zur Seite."
+     },
+     {
+      "art": "tasche",
+      "text": "Die Tasche zieht ihr die ganze Schulter herunter. Was trägt man auf einem Fest, das so schwer ist?",
+      "von": 34,
+      "bis": 100,
+      "seltsam": true
+     },
+     {
+      "art": "glitzer",
+      "text": "Da, im Blitz! Auf dem beerenroten Mantel glitzert es. Mäntel glitzern sonst nicht.",
+      "von": 50,
+      "bis": 62,
+      "seltsam": true
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [
