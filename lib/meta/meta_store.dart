@@ -13,6 +13,7 @@ import '../geruecht/stand.dart';
 import '../gesucht/stand.dart';
 import '../maulwurf/stand.dart';
 import '../elstern/stand.dart';
+import '../vogelfrei/stand.dart';
 import '../passagiere/stand.dart';
 import '../hotel/stand.dart';
 import '../kabinett/stand.dart';
@@ -804,6 +805,12 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// „Vogelfrei“: Winterabende, Brett des Tages und eine unterbrochene Partie.
+  Vogelstand get vogelfrei => Vogelstand(switch (_get('vogelfrei')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('vogelfrei', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// „Die Elstern“: laufende Jagd, gefasste Leute, zurückgeholte Stücke und besuchte Städte.
   Elsternstand get elstern => Elsternstand(switch (_get('elstern')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('elstern', jsonEncode(stand));
@@ -849,6 +856,7 @@ class MetaStore extends ChangeNotifier {
       gesucht.sterne,
       passagiere.sterne,
       elstern.sterne,
+      vogelfrei.sterne,
       maulwurf.sterne,
       stammrunde.sterne,
     ].fold(0, (n, s) => n + s);

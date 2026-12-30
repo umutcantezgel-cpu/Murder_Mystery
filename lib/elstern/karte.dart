@@ -37,23 +37,13 @@ class Europakarte extends StatefulWidget {
   State<Europakarte> createState() => _EuropakarteState();
 }
 
-class _EuropakarteState extends State<Europakarte> with SingleTickerProviderStateMixin {
-  final _sicht = TransformationController();
-  late final _fahrt = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
-  Size? _fenster;
-  double _klein = 0.3;
+class _EuropakarteState extends State<Europakarte> {
+  final _fenster = GlobalKey<KartenfensterState>();
 
   @override
   void didUpdateWidget(Europakarte alt) {
     super.didUpdateWidget(alt);
-    if (widget.wahl case final w? when w != alt.wahl) _hin(w);
-  }
-
-  @override
-  void dispose() {
-    _sicht.dispose();
-    _fahrt.dispose();
-    super.dispose();
+    if (widget.wahl case final w? when w != alt.wahl) _fenster.currentState?.hin(_ort(w));
   }
 
   Offset _ort(String s) {
@@ -61,48 +51,7 @@ class _EuropakarteState extends State<Europakarte> with SingleTickerProviderStat
     return Offset(x.x, x.y);
   }
 
-  Matrix4 _auf(Offset mitte, double mal) {
-    final f = _fenster!;
-    double grenze(double wunsch, double fenster, double ganz) => ganz <= fenster ? (fenster - ganz) / 2 : wunsch.clamp(fenster - ganz, 0.0);
-    return Matrix4.identity()
-      ..translateByDouble(grenze(f.width / 2 - mitte.dx * mal, f.width, Europakarte.feld.width * mal), grenze(f.height / 2 - mitte.dy * mal, f.height, Europakarte.feld.height * mal), 0, 1)
-      ..scaleByDouble(mal, mal, mal, 1);
-  }
-
-  void _stelle() {
-    final hier = widget.hier;
-    if (hier == null) {
-      _sicht.value = _auf(Europakarte.feld.center(Offset.zero), _klein);
-      return;
-    }
-    // So nah, dass alle Ziele zu sehen sind.
-    var r = Rect.fromCircle(center: _ort(hier), radius: 90);
-    for (final z in widget.ziele) {
-      r = r.expandToInclude(Rect.fromCircle(center: _ort(z), radius: 46));
-    }
-    final f = _fenster!;
-    _sicht.value = _auf(r.center, math.min(f.width / r.width, f.height / r.height).clamp(_klein, 2.0));
-  }
-
-  void _hin(String stadt) {
-    if (_fenster == null) return;
-    final von = _sicht.value.clone(), nach = _auf(_ort(stadt), math.max(von.getMaxScaleOnAxis(), 0.8));
-    final weg = Matrix4Tween(begin: von, end: nach).chain(CurveTween(curve: Curves.easeInOutCubic));
-    void zieh() => _sicht.value = weg.evaluate(_fahrt);
-    _fahrt
-      ..reset()
-      ..addListener(zieh)
-      ..forward().whenCompleteOrCancel(() => _fahrt.removeListener(zieh));
-  }
-
-  void _zoome(double mal, [Offset? um]) {
-    final f = _fenster!, p = um ?? f.center(Offset.zero), alt = _sicht.value.getMaxScaleOnAxis(), neu = (alt * mal).clamp(_klein, 3.0), da = _sicht.value.getTranslation();
-    final feld = Offset((p.dx - da.x) / alt, (p.dy - da.y) / alt);
-    _sicht.value = _auf(feld + (f.center(Offset.zero) - p) / neu, neu);
-  }
-
-  void _tippe(Offset p) {
-    final mal = _sicht.value.getMaxScaleOnAxis();
+  void _tippe(Offset p, double mal) {
     String? nah;
     var weite = 30 / mal;
     for (final s in widget.vorrat.staedte.values) {
@@ -116,14 +65,135 @@ class _EuropakarteState extends State<Europakarte> with SingleTickerProviderStat
   }
 
   @override
+  Widget build(BuildContext context) {
+    // So nah, dass alle Ziele zu sehen sind.
+    Rect? blick;
+    if (widget.hier case final hier?) {
+      blick = Rect.fromCircle(center: _ort(hier), radius: 90);
+      for (final z in widget.ziele) {
+        blick = blick!.expandToInclude(Rect.fromCircle(center: _ort(z), radius: 46));
+      }
+    }
+    return Kartenfenster(
+      key: _fenster,
+      blick: blick,
+      kennung: 'els-karte',
+      onTipp: widget.onStadt == null ? null : _tippe,
+      children: [
+        AlsBild(feinheit: 1.5, child: CustomPaint(isComplex: true, painter: Kartenmaler(widget.vorrat, neu: widget.neu))),
+        CustomPaint(painter: _Reise(widget.vorrat, widget.hier, [...widget.route], widget.ziele, widget.gestrichen, widget.wahl, widget.kraehen.toList())),
+      ],
+    );
+  }
+}
+
+/// Der Ausschnitt einer Karte von [Europakarte.feld] Größe: schieben, vergrößern, irgendwohin fahren.
+class Kartenfenster extends StatefulWidget {
+  const Kartenfenster({super.key, required this.children, this.blick, this.onTipp, this.kennung = 'karte', this.rund = 8, this.unten = 8, this.weitester = 0});
+  final List<Widget> children;
+
+  /// Was am Anfang zu sehen ist. Ohne Angabe die ganze Karte.
+  final Rect? blick;
+
+  /// Wohin auf der Karte getippt wurde, und wie groß sie gerade ist.
+  final void Function(Offset stelle, double mal)? onTipp;
+  final String kennung;
+  final double rund;
+
+  /// So weit sitzen die Lupen vom unteren Rand weg.
+  final double unten;
+
+  /// Bis dahin darf man hinausgehen, auch wenn dann Rand bleibt. Null heißt: Die Karte füllt das Fenster immer.
+  final double weitester;
+
+  @override
+  State<Kartenfenster> createState() => KartenfensterState();
+}
+
+class KartenfensterState extends State<Kartenfenster> with SingleTickerProviderStateMixin {
+  final _sicht = TransformationController();
+  late final _fahrt = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
+  Size? _fenster;
+  double _klein = 0.3;
+
+  /// Ob jemand die Karte selbst verschoben hat. Dann bleibt sie, wo sie ist.
+  bool _selbst = false;
+
+  /// Für diese Höhe wurde der Ausschnitt zuletzt gewählt.
+  double _bezug = 1;
+
+  double get mal => _sicht.value.getMaxScaleOnAxis();
+
+  @override
+  void dispose() {
+    _sicht.dispose();
+    _fahrt.dispose();
+    super.dispose();
+  }
+
+  Matrix4 _auf(Offset mitte, double mal) {
+    final f = _fenster!;
+    double grenze(double wunsch, double fenster, double ganz) => ganz <= fenster ? (fenster - ganz) / 2 : wunsch.clamp(fenster - ganz, 0.0);
+    return Matrix4.identity()
+      ..translateByDouble(grenze(f.width / 2 - mitte.dx * mal, f.width, Europakarte.feld.width * mal), grenze(f.height / 2 - mitte.dy * mal, f.height, Europakarte.feld.height * mal), 0, 1)
+      ..scaleByDouble(mal, mal, mal, 1);
+  }
+
+  Matrix4 _fuer(Rect? r) {
+    if (r == null) return _auf(Europakarte.feld.center(Offset.zero), _klein);
+    final f = _fenster!;
+    _bezug = f.height;
+    return _auf(r.center, math.min(f.width / r.width, f.height / r.height).clamp(_klein, 2.0));
+  }
+
+  void _gleite(Matrix4 nach) {
+    if (_sicht.value == nach) return;
+    final weg = Matrix4Tween(begin: _sicht.value.clone(), end: nach).chain(CurveTween(curve: Curves.easeInOutCubic));
+    void zieh() => _sicht.value = weg.evaluate(_fahrt);
+    _fahrt
+      ..reset()
+      ..addListener(zieh)
+      ..forward().whenCompleteOrCancel(() => _fahrt.removeListener(zieh));
+  }
+
+  /// Fährt dorthin, wo [r] ganz zu sehen ist.
+  void zeige(Rect? r) {
+    _selbst = false;
+    if (_fenster != null) _gleite(_fuer(r));
+  }
+
+  /// Fährt nach [stelle] und wird dabei nicht kleiner.
+  void hin(Offset stelle) => _fenster == null ? null : _gleite(_auf(stelle, math.max(mal, 0.8)));
+
+  /// Rückt die Karte nur so weit, dass [stelle] mit etwas Rand zu sehen ist.
+  void sichtbar(Offset stelle, {double rand = 64}) {
+    final f = _fenster;
+    if (f == null) return;
+    final da = _sicht.value.getTranslation(), p = stelle * mal + Offset(da.x, da.y);
+    double schub(double wo, double lang) => wo < rand ? rand - wo : (wo > lang - rand ? lang - rand - wo : 0);
+    final weg = Offset(schub(p.dx, f.width), schub(p.dy, f.height));
+    if (weg.distance > 1) _gleite(_auf((f.center(Offset.zero) - weg - Offset(da.x, da.y)) / mal, mal));
+  }
+
+  void _zoome(double um, [Offset? stelle]) {
+    _selbst = true;
+    final f = _fenster!, p = stelle ?? f.center(Offset.zero), alt = mal, neu = (alt * um).clamp(_klein, 3.0), da = _sicht.value.getTranslation();
+    final feld = Offset((p.dx - da.x) / alt, (p.dy - da.y) / alt);
+    _sicht.value = _auf(feld + (f.center(Offset.zero) - p) / neu, neu);
+  }
+
+  @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(8),
+    borderRadius: BorderRadius.circular(widget.rund),
     child: LayoutBuilder(
       builder: (context, box) {
         if (_fenster != box.biggest) {
+          // Wird nur die Leiste darunter höher oder niedriger, bleibt der Ausschnitt, wie er war.
+          final alt = _fenster, da = _sicht.value.getTranslation(), vorher = mal, mitte = alt == null ? null : (alt.center(Offset.zero) - Offset(da.x, da.y)) / vorher;
           _fenster = box.biggest;
-          _klein = math.max(box.maxWidth / Europakarte.feld.width, box.maxHeight / Europakarte.feld.height);
-          _stelle();
+          final fuellt = math.max(box.maxWidth / Europakarte.feld.width, box.maxHeight / Europakarte.feld.height);
+          _klein = widget.weitester > 0 ? math.max(math.min(box.maxWidth / Europakarte.feld.width, box.maxHeight / Europakarte.feld.height), math.min(fuellt, widget.weitester)) : fuellt;
+          _sicht.value = mitte == null || alt!.width != box.maxWidth || _fahrt.isAnimating || !_selbst && (_bezug - box.maxHeight).abs() > _bezug * 0.15 ? _fuer(widget.blick) : _auf(mitte, math.max(vorher, _klein));
         }
         return Stack(
           children: [
@@ -133,35 +203,27 @@ class _EuropakarteState extends State<Europakarte> with SingleTickerProviderStat
                 onPointerSignal: (e) => nimmRad(e, (e) => _zoome(math.exp(-e.scrollDelta.dy / 500), e.localPosition)),
                 child: InteractiveViewer(
                   transformationController: _sicht,
+                  onInteractionStart: (_) => _selbst = true,
                   constrained: false,
                   scaleEnabled: true,
                   trackpadScrollCausesScale: true,
                   minScale: _klein,
                   maxScale: 3,
                   child: GestureDetector(
-                    onTapUp: widget.onStadt == null ? null : (d) => _tippe(d.localPosition),
-                    child: SizedBox.fromSize(
-                      size: Europakarte.feld,
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          AlsBild(feinheit: 1.5, child: CustomPaint(isComplex: true, painter: Kartenmaler(widget.vorrat, neu: widget.neu))),
-                          CustomPaint(painter: _Reise(widget.vorrat, widget.hier, [...widget.route], widget.ziele, widget.gestrichen, widget.wahl, widget.kraehen.toList())),
-                        ],
-                      ),
-                    ),
+                    onTapUp: widget.onTipp == null ? null : (d) => widget.onTipp!(d.localPosition, mal),
+                    child: SizedBox.fromSize(size: Europakarte.feld, child: Stack(fit: StackFit.expand, children: widget.children)),
                   ),
                 ),
               ),
             ),
             Positioned(
               right: 8,
-              bottom: 8,
+              bottom: widget.unten,
               child: Column(
                 children: [
-                  _Lupe(key: const ValueKey('els-karte-naeher'), icon: Icons.add_rounded, onTap: () => _zoome(1.5)),
+                  _Lupe(key: ValueKey('${widget.kennung}-naeher'), icon: Icons.add_rounded, onTap: () => _zoome(1.5)),
                   const SizedBox(height: 8),
-                  _Lupe(key: const ValueKey('els-karte-weiter'), icon: Icons.remove_rounded, onTap: () => _zoome(1 / 1.5)),
+                  _Lupe(key: ValueKey('${widget.kennung}-weiter'), icon: Icons.remove_rounded, onTap: () => _zoome(1 / 1.5)),
                 ],
               ),
             ),
@@ -225,7 +287,6 @@ class Kartenmaler extends CustomPainter {
         }
       }
     }
-    final belegt = <Rect>[for (final s in vorrat.staedte.values) Rect.fromCircle(center: Offset(s.x, s.y), radius: 8)];
     for (final s in vorrat.staedte.values) {
       final p = Offset(s.x, s.y);
       c
@@ -236,9 +297,14 @@ class Kartenmaler extends CustomPainter {
     if (neu) {
       _stern(c, Europakarte.nirgend, 12, Bahn.gold);
     }
-    if (!namen) return;
+    if (namen) beschrifte(c, vorrat);
+  }
+
+  /// Die Namen aller Städte, nachts hell auf dunkel.
+  static void beschrifte(Canvas c, Elsternvorrat vorrat, {Color schrift = Bahn.tinte, Color rand = const Color(0xE6FBF1D6)}) {
+    final belegt = <Rect>[for (final s in vorrat.staedte.values) Rect.fromCircle(center: Offset(s.x, s.y), radius: 8)];
     for (final s in vorrat.staedte.values) {
-      _name(c, s.name, Offset(s.x, s.y), belegt);
+      _name(c, s.name, Offset(s.x, s.y), belegt, schrift, rand);
     }
   }
 
@@ -253,16 +319,16 @@ class Kartenmaler extends CustomPainter {
       ..drawPath(p, Paint()..color = f);
   }
 
-  void _name(Canvas c, String name, Offset p, List<Rect> belegt) {
+  static void _name(Canvas c, String name, Offset p, List<Rect> belegt, Color farbe, Color saum) {
     TextPainter schrift(Paint? rand) => TextPainter(
-      text: TextSpan(text: name, style: MRohSchrift.titel.copyWith(fontSize: 18.5, height: 1, letterSpacing: 0.4, color: rand == null ? Bahn.tinte : null, foreground: rand)),
+      text: TextSpan(text: name, style: MRohSchrift.titel.copyWith(fontSize: 18.5, height: 1, letterSpacing: 0.4, color: rand == null ? farbe : null, foreground: rand)),
       textDirection: TextDirection.ltr,
     )..layout();
     final t = schrift(null), g = t.size;
     final plaetze = [Offset(17, -g.height / 2), Offset(-17 - g.width, -g.height / 2), Offset(-g.width / 2, 15), Offset(-g.width / 2, -15 - g.height), Offset(12, 8), Offset(12, -8 - g.height), Offset(-12 - g.width, 8), Offset(-12 - g.width, -8 - g.height)];
     final o = plaetze.map((x) => p + x).firstWhere((o) => !belegt.any((b) => b.overlaps(o & g)) && (Offset.zero & Europakarte.feld).contains(o) && o.dx + g.width < 1000, orElse: () => p + plaetze.first);
     belegt.add((o & g).inflate(1));
-    schrift(Paint()..style = PaintingStyle.stroke..strokeWidth = 4..strokeJoin = StrokeJoin.round..color = const Color(0xE6FBF1D6)).paint(c, o);
+    schrift(Paint()..style = PaintingStyle.stroke..strokeWidth = 4..strokeJoin = StrokeJoin.round..color = saum).paint(c, o);
     t.paint(c, o);
   }
 

@@ -1,0 +1,44 @@
+# Die sechs von der Bahnpolizei. Je Block: [Kennung aus Figur], dann Name, Beruf, was sie können, und das Gesicht (LookDef).
+# Deutsch | Englisch
+
+[lok]
+name: Ruben Dampf | Reuben Steam
+beruf: Lokführer | Engine driver
+kann: Sonderzug | Special train
+text: Fährt an einem Tag zwei Strecken. | Travels two lines in one day.
+look: {"skin": "#c98f66", "hair": "#2c211c", "coat": "#2f5fa8", "gender": "m", "hat": "none", "feature": "Vollbart", "clothing": "Blaue Arbeitsjacke"}
+
+[schranke]
+name: Barbara Riegel | Barbara Bolt
+beruf: Schrankenwärterin | Level crossing keeper
+kann: Schranke | Barrier
+text: Macht eine Strecke für die nächste Nacht zu. | Closes one line for the coming night.
+look: {"skin": "#f0cdb0", "hair": "#a8452b", "coat": "#b8432f", "gender": "w", "hat": "bun", "feature": "nach hinten gebunden", "clothing": "Rote Uniformjacke"}
+
+[telegraf]
+name: Kasimir Funk | Casimir Spark
+beruf: Telegrafist | Telegraph clerk
+kann: Telegramm | Telegram
+text: Fragt in irgendeiner Stadt nach, auch weit weg. | Asks in any city, however far away.
+look: {"skin": "#8a5a3c", "hair": "#1a1412", "coat": "#c98a1e", "gender": "m", "hat": "none", "feature": "kurzes Haar, runde Brille", "clothing": "Senfgelbe Weste"}
+
+[dackel]
+name: Ottilie Fährte | Ottilie Track
+beruf: Hundeführerin | Dog handler
+kann: Dackel Knödel | Dumpling the dachshund
+text: Knödel zeigt, wohin sie von hier aus gefahren ist. Dafür muss sie hier gewesen sein. | Dumpling shows where she went from here. For that she must have been here.
+look: {"skin": "#e3b490", "hair": "#d9b25a", "coat": "#3e7d52", "gender": "w", "hat": "none", "feature": "lange Locken", "clothing": "Grüner Lodenmantel"}
+
+[fernrohr]
+name: Luise Glas | Louise Glass
+beruf: Turmwärterin | Tower keeper
+kann: Fernrohr | Telescope
+text: Sieht, ob sie höchstens zwei Strecken entfernt ist. | Sees whether she is no more than two lines away.
+look: {"skin": "#5e3b28", "hair": "#efe9df", "coat": "#6b4a9c", "gender": "w", "hat": "none", "feature": "kurzer Haarschnitt, Brille", "clothing": "Violetter Mantel"}
+
+[blatt]
+name: Emil Blatt | Emile Page
+beruf: Zeitungsverkäufer | Newspaper seller
+kann: Extrablatt | Extra edition
+text: Weiß, ob sie nördlich oder südlich von hier ist. | Knows whether she is north or south of here.
+look: {"skin": "#d9a27c", "hair": "#5a3320", "coat": "#2c8a8f", "gender": "m", "hat": "none", "feature": "Strubbelhaar", "clothing": "Türkiser Schal"}
