@@ -839,6 +839,7 @@ def handgriff(d, b, felder, kapitel):
             # `+person niemand stuhl=ja` ist ein leerer Platz. `+ding bild=rucksack wem=tugba drin=zettel,klebeband` mit `# ` (Name), darunter, was man darin sieht;
             # haube=ja: unter einer silbernen Haube; farbe=2F7F86.
             if t.typ == 'person':
+                # hat=none und dergleichen gehen dem vor, wie die Person im Kapitel aussieht
                 p = {'wer': t.id, 'name': titel(t)}
                 if zeilen:
                     p['dank'] = zusammen(d, zeilen)

@@ -1039,10 +1039,10 @@ ihn zeigen. Regeln: `verteilen_spiel.dart`, Bild: `bild/verteilen.dart`.
 
 | Feld | Bedeutung |
 | --- | --- |
-| `leute` | zwei bis acht: `wer`, `name`, `dank` (wenn die Sache da ist), `vor` (was jemand von sich erzählt), `nein` (wenn es die falsche ist), dazu `look`, wenn die Figur im Kapitel nicht vorkommt |
+| `leute` | zwei bis acht: `wer`, `name`, `dank` (wenn die Sache da ist), `vor` (was jemand von sich erzählt), `nein` (wenn es die falsche ist), dazu `look`, wenn die Figur im Kapitel nicht vorkommt oder hier anders aussieht: `{"hat": "none"}` nimmt ihr nur den Hut ab |
 | `stuhl` | an diesem Platz sitzt niemand, da steht nur ein Stuhl |
-| `dinge` | zwei bis acht: `bild` (Fundstück), `wem`, `name` (von außen), `text` (was man darin sieht), `drin` (bis zu drei Fundstücke, die dann herausschauen), `farbe`, `haube` |
-| `ort` | `gewoelbe`, `tapete`, `holz`, `nacht`, `zelt` oder `halle`; dazu `wand` und `tisch` als Farbe, `tuch`: ein Tischtuch statt Holz |
+| `dinge` | zwei bis acht: `bild` (Fundstück), `wem`, `name` (von außen), `text` (was man darin sieht), `drin` (bis zu drei Fundstücke, die dann herausschauen), `farbe`, `haube`. Bei `oelflasche` und `oeltuch` ist `drin` ein Duft: Er steigt auf und verfliegt |
+| `ort` | `gewoelbe`, `tapete`, `holz`, `nacht`, `zelt`, `halle`, `garten` (Schrebergarten am Morgen) oder `schiff` (unter Deck); dazu `wand` und `tisch` als Farbe, `tuch`: ein Tischtuch statt Holz, `preis`: an allem hängt ein gemaltes Preisschild |
 | `anfang`, `falsch` | was zuerst dasteht, und was bei der falschen Person dasteht, wenn sie selbst nichts sagt |
 | `frage` | wenn alles verteilt ist und jemand leer ausgeht. Was diese Person dann sagt, steht in ihrem `dank` |
 

@@ -24,6 +24,9 @@ class Gabe {
   /// Was dabei herausschaut, höchstens drei Dinge.
   final List<String> drin;
 
+  /// Riecht nur: Was [drin] steht, schwebt als Duft darüber und verfliegt, wenn es jemand in der Hand hält.
+  bool get duftet => bild.startsWith('oel');
+
   /// Unter einer silbernen Haube. Erst wer sie hebt, sieht, was darunter ist.
   final bool haube;
   final String wem;
@@ -124,6 +127,8 @@ class VerteilenSpiel extends ChangeNotifier {
     d
       ..bei = p
       ..seit = 0;
+    // Wer sein Tablett bekommt, hebt die Haube selbst an.
+    if (d.haube && !p.stuhl) d.offen = true;
     p
       ..hat.add(d)
       ..werde(Laune.froh);
