@@ -14911,9 +14911,9 @@
   {
    "de": "Der Faden wird straff",
    "en": "The string goes tight",
-   "klang": "taste_faden_57",
-   "laut": 0.8,
-   "halt": 900
+   "klang": "szene_fadenstraff",
+   "laut": 0.9,
+   "halt": 1300
   }
  ]
 }

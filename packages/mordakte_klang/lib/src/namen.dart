@@ -374,6 +374,11 @@ const Map<String, int> geraeuschNamen = {
   'bunt_buh': 2,
   'bunt_glueck': 2,
   'bunt_eile': 2,
+  'bunt_klatsch': 3,
+  'bunt_klatsch_hand': 3,
+  'bunt_torte': 2,
+  'bunt_vorhang_zu': 1,
+  'bunt_vorhang_auf': 1,
   // Das Haus Unruh
   'unruh_kuckuck': 1,
   'unruh_kraechz': 3,
@@ -513,7 +518,7 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
   // Zartbitter 9
   'szene_kohlenklappe', 'szene_kreidequietscht', 'szene_dreipaar', 'szene_streichholzhoeflich', 'szene_dreirohre', 'szene_klonkfern', 'szene_klonkhaus', 'szene_schmatzen', 'szene_rohrlacht', 'szene_wasserziel', 'szene_bohneteller', 'szene_scheinfrisst', 'szene_kauenstoppt', 'szene_stadtpfiff', 'szene_klonkzuletzt', 'szene_spanfeuer', 'szene_eistaut', 'szene_sternsinger', 'szene_kakaoscheibe', 'szene_ruehrholz', 'szene_neunatmen',
   // Mandelbruck gegen Kaspar Lohmann
-  'szene_lappen', 'szene_lappenhalt', 'szene_nurlappen', 'szene_scheibekratzt', 'szene_heizunggrunzt', 'szene_grunztleise', 'szene_zeugegrunzt', 'szene_grunztempoert', 'szene_valentinlacht', 'szene_dreiklatscht', 'szene_zahnfaden', 'szene_tuerfliegt', 'szene_zahnplopp', 'szene_letztescheibe',
+  'szene_lappen', 'szene_lappenhalt', 'szene_nurlappen', 'szene_scheibekratzt', 'szene_heizunggrunzt', 'szene_grunztleise', 'szene_zeugegrunzt', 'szene_grunztempoert', 'szene_valentinlacht', 'szene_dreiklatscht', 'szene_zahnfaden', 'szene_tuerfliegt', 'szene_zahnplopp', 'szene_letztescheibe', 'szene_fadenstraff',
 };
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur

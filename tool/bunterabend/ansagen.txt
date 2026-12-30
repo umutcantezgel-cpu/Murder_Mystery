@@ -102,6 +102,18 @@ In diesem Theater verschwindet ständig etwas. Heute dürft ihr einmal zusehen. 
 Ein Tisch voller Sachen, ein Vorhang, ein schneller Griff. Was ist weg? | A table full of things, a curtain, a quick hand. What is gone?
 Merkt euch, was daliegt. Ich merke mir, wer schummelt. | Remember what is lying there. I shall remember who cheats.
 Wer jetzt blinzelt, hat Pech. Wer seine Brille sucht, trägt sie vielleicht. | Blink now and you are out of luck. If you are looking for your glasses, you may be wearing them.
+== monokel
+Ich habe mein Monokel verlegt. Malt mir bitte ein neues, und zwar rund. | I have mislaid my monocle. Please draw me a new one, and make it round.
+Ein Kreis in einem Zug. Klingt leicht, bis man anfängt. | A circle in a single stroke. It sounds easy until you begin.
+Wer absetzt, ist fertig. Wer wackelt, hat ein Ei. | Lift your hand and you are finished. Wobble, and you have an egg.
+Mein Zeichenlehrer konnte das mit geschlossenen Augen. Den Bildern sah man es leider an. | My drawing teacher could do this with his eyes closed. Sadly, the pictures looked like it.
+Rund soll es werden, nicht schön. Schön bin ich schon selbst. | It has to be round, not pretty. I am pretty enough myself.
+== applaus
+Applaus will gelernt sein. Ich klatsche vor, ihr klatscht nach. | Applause is an art. I clap first, and you clap it back.
+Hört genau hin. Wer zu früh klatscht, klatscht allein. | Listen closely. If you clap too soon, you clap alone.
+Im Takt, bitte. Meine Tante hat einmal so falsch geklatscht, dass der Zug losfuhr. | In time, please. My aunt once clapped so badly that the train left.
+Guter Applaus hat Rhythmus. Schlechter hat nur Hände. | Good applause has rhythm. Bad applause merely has hands.
+Ich mache es einmal vor, und ihr macht es genauso. Nur ohne Handschuhe. | I shall show you once, and you do exactly the same. Only without the gloves.
 == umgestellt
 Kleine Programmänderung: Zum Schwindeln sind wir zu wenige. | A small change to the programme: there are too few of us for bluffing.
 Wir stellen um. Das ist kein Fehler, das ist Varieté. | We are changing the running order. That is not a mistake, that is variety.
