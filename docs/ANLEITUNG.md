@@ -185,6 +185,9 @@ In der Detektei steht ein verschlossener Schrank mit der Hälfte einer Akte. Jem
 Hälfte steckt in acht Fällen. Ein Kapitel dauert meist 40 bis 60 Minuten. Du kannst jederzeit aufhören: Beim nächsten
 Mal geht es an derselben Stelle weiter, nach einer längeren Pause mit einem kurzen Rückblick.
 
+Beim allerersten Mal gehst du selbst hin: im Regen die Straße entlang (gedrückt halten, **D**, Pfeil nach rechts oder
+**Losgehen**), öffnest vor dem Schaufenster den Brief und läutest an der Tür. **Überspringen** führt gleich ins Büro.
+
 - **Gehen:** Am Handy tippst du auf den Boden oder nimmst den Steuerkreis, am Rechner gehen auch Klick und
   Pfeiltasten. **Wohin?** öffnet den Grundriss, dort tippst du einen Raum an und dann auf **Hingehen**.
 - **Am Rechner:** Reihen wie die Plakate der Detektei rollt das Mausrad, oder du ziehst sie mit gedrückter Taste. Im
