@@ -47383,6 +47383,36 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Jemand nimmt dich an der Hand. Diese Figur geht von allein.'**
   String get handgriff_tanz_gefuehrt;
+
+  /// Auftrag: falsche Geständnisse in einem Schlafwagen nachspielen
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel jedes Geständnis nach und sieh hin, was geschieht.'**
+  String get handgriff_nachstellen_auftrag;
+
+  /// Erste Hilfe: gedrückt halten sammelt Kraft, loslassen führt es aus, die Zettel unten wählen die Person
+  ///
+  /// In de, this message translates to:
+  /// **'Halt gedrückt und lass los. Je länger, desto kräftiger. Unten suchst du aus, wer dran ist.'**
+  String get handgriff_nachstellen_anfang;
+
+  /// Zu früh losgelassen, die Kisten rutschen zurück
+  ///
+  /// In de, this message translates to:
+  /// **'Losgelassen rutscht alles wieder zurück. Halt durch.'**
+  String get handgriff_nachstellen_zurueck;
+
+  /// Tipp: beide Stärken ausprobieren
+  ///
+  /// In de, this message translates to:
+  /// **'Kurz halten ist sacht, lange halten ist kräftig. Probier beides aus.'**
+  String get handgriff_nachstellen_tipp;
+
+  /// Tipp: gedrückt halten, bis die Szene zu Ende ist
+  ///
+  /// In de, this message translates to:
+  /// **'Hier zählt nicht die Kraft. Halt gedrückt, bis es zu Ende ist.'**
+  String get handgriff_nachstellen_tippdauer;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

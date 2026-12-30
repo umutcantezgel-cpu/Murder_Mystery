@@ -9758,5 +9758,10 @@
   "handgriff_tanz_daneben": "Step on the golden shoe.",
   "handgriff_tanz_kurz": "Bow lower. Stay down until the circle closes.",
   "handgriff_tanz_langsam": "The musical clock is running more slowly now. The next hint will lead you through.",
-  "handgriff_tanz_gefuehrt": "Somebody takes you by the hand. This figure dances itself."
+  "handgriff_tanz_gefuehrt": "Somebody takes you by the hand. This figure dances itself.",
+  "handgriff_nachstellen_auftrag": "Act out each confession and see what happens.",
+  "handgriff_nachstellen_anfang": "Press and hold, then let go. The longer, the stronger. Pick whose turn it is below.",
+  "handgriff_nachstellen_zurueck": "Let go and it all slides back again. Keep holding.",
+  "handgriff_nachstellen_tipp": "A short press is gentle, a long one is strong. Try both.",
+  "handgriff_nachstellen_tippdauer": "Strength doesn’t count here. Keep holding until it’s over."
 }

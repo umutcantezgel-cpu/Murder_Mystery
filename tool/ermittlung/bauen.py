@@ -974,6 +974,13 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ == 'gestaendnis' and szene['handgriff'] == 'nachstellen':
+            # `+gestaendnis waiter art=gong [um=0:57 mit=student zahl=6]`: Name, was beim Aussuchen, nach einem sachten und nach einem kräftigen Versuch zu hören ist
+            # (die beiden fehlen bei `uhr` und `kisten`), was am Ende auf dem Zettel steht, und was die Person dazu sagt.
+            dauert = t.werte.get('art') in ('uhr', 'kisten')
+            x = {'wer': t.id, 'art': t.werte.get('art', ''), **{k: t.werte[k] for k in ('um', 'mit') if k in t.werte}, **({'zahl': int(t.werte['zahl'])} if 'zahl' in t.werte else {})}
+            szene.setdefault('gestaendnisse', []).append({**x, **{k: zusammen(d, [z]) for k, z in zip(('name', 'sagt', 'grund', 'ende') if dauert else ('name', 'sagt', 'leise', 'laut', 'grund', 'ende'), zeilen)}})
+            continue
         if t.typ in ('tuer', 'stempel', 'brief') and szene['handgriff'] == 'zustellen':
             # `+tuer id was=umzug`: Name auf dem Brief, was beim Klingeln, was nach dem Stempel zu hören ist. `+stempel id was=umzug`: was er heißt,
             # und was zu hören ist, wenn er nicht passt. `+brief id was=umzug zahl=4`: ein Brief zum Schluss, dazu die Frage und was zur falschen Tür zu hören ist.
@@ -1909,6 +1916,10 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'nachstellen':
+        kennt, dauert, ge = ('gong', 'schnarchen', 'schreien', 'niesen', 'pusten', 'ball', 'angel', 'teppich', 'uhr', 'kisten'), ('uhr', 'kisten'), szene.get('gestaendnisse', [])
+        if not 2 <= len(ge) <= 6 or any(x['art'] not in kennt or not all(k in x for k in ('name', 'sagt', 'grund', 'ende')) or (x['art'] == 'uhr' and 'mit' not in x) for x in ge):
+            raise Fehler(f'Zeile {b.nr}: `nachstellen` braucht zwei bis sechs `+gestaendnis <person> art=…` (bekannt: {", ".join(kennt)}) mit sechs Zeilen, bei `uhr` und `kisten` mit vier, und bei `uhr` ein `mit=<person>`')
     if szene['handgriff'] == 'zustellen':
         kennt = ('umzug', 'zurueck', 'trauer', 'porto', 'hund', 'reise', 'verwischt', 'schlaf')
         tueren, stempel, frage = [x['was'] for x in szene.get('tueren', [])], [x['was'] for x in szene.get('stempel', [])], szene.get('frage')

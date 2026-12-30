@@ -29343,4 +29343,24 @@ class LEn extends L {
   @override
   String get handgriff_tanz_gefuehrt =>
       'Somebody takes you by the hand. This figure dances itself.';
+
+  @override
+  String get handgriff_nachstellen_auftrag =>
+      'Act out each confession and see what happens.';
+
+  @override
+  String get handgriff_nachstellen_anfang =>
+      'Press and hold, then let go. The longer, the stronger. Pick whose turn it is below.';
+
+  @override
+  String get handgriff_nachstellen_zurueck =>
+      'Let go and it all slides back again. Keep holding.';
+
+  @override
+  String get handgriff_nachstellen_tipp =>
+      'A short press is gentle, a long one is strong. Try both.';
+
+  @override
+  String get handgriff_nachstellen_tippdauer =>
+      'Strength doesn’t count here. Keep holding until it’s over.';
 }

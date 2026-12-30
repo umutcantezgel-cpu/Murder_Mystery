@@ -1390,6 +1390,19 @@ const kerbkerzenSzene = <String, Object?>{
   ],
 };
 
+const nachstellenSzene = <String, Object?>{
+  'handgriff': 'nachstellen',
+  'id': 'nachstellen',
+  'titel': 'Fünf Leute, die es nicht waren',
+  'gestaendnisse': [
+    {'wer': 'waiter', 'art': 'gong', 'name': 'Morel', 'sagt': 'Ganz leise, versprochen.', 'leise': 'Das war leise!', 'laut': 'Das war etwas weniger leise.', 'grund': 'Davon wäre der ganze Zug aufgewacht', 'ende': 'Dann nehmen Sie ein Frühstück.'},
+    {'wer': 'student', 'art': 'schnarchen', 'name': 'Lukas', 'sagt': 'Halten Sie sich fest!', 'leise': 'Das war das Vorwort.', 'laut': 'Eine Socke!', 'grund': 'Davon fällt niemandem etwas auf den Kopf', 'ende': 'Ich war lauter.'},
+    {'wer': 'watchmaker', 'art': 'uhr', 'um': '0:57', 'mit': 'waiter', 'name': 'Brändli', 'sagt': 'Lassen Sie die Uhr laufen.', 'grund': 'Da stieß er gerade gegen Herrn Morel', 'ende': 'Wieder pünktlich.'},
+    {'wer': 'conductor', 'art': 'kisten', 'um': '0:55', 'zahl': 6, 'name': 'Huber', 'sagt': 'Ich musste ein wenig räumen.', 'grund': 'Ihm lagen sechs Kisten im Weg', 'ende': 'Wie spät ist es?'},
+    {'wer': 'countess', 'art': 'schreien', 'name': 'Die Gräfin', 'sagt': 'Lernen Sie etwas.', 'leise': 'Der Hut sitzt noch.', 'laut': 'Das war ich!', 'grund': 'Keine der Stimmen war ihre', 'ende': 'Ohne jede Ausbildung.'},
+  ],
+};
+
 const zustellenSzene = <String, Object?>{
   'handgriff': 'zustellen',
   'id': 'zustellen',

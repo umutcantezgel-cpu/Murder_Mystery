@@ -1099,6 +1099,17 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `nachstellen`: falsche Geständnisse nachspielen
+
+Oben ein aufgeschnittener Schlafwagen: drei schlafen, daneben sitzt ein Kissen mit Hut unter dem Gepäcknetz. Unten führt vor, wer gesteht. Man hält gedrückt (je länger, desto kräftiger), lässt los und sieht zu, wer aufwacht und was herunterfällt. Bei `uhr` und `kisten` hält man, bis die Szene zu Ende ist. Wer widerlegt ist, bekommt den Grund mit Rotstift quer darüber. Die Reihenfolge ist frei.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `gestaendnisse` | zwei bis sechs: `art`, `name` (auf dem Zettel), `sagt` (beim Aussuchen), `leise` und `laut` (nach einem sachten, einem kräftigen Versuch), `grund` (Rotstift), `ende` (was die Person dazu sagt) |
+| `wer` oder `aussehen` | wer gesteht: eine Person des Kapitels oder ein eigenes Aussehen |
+| `art` | nie: `gong`, `schnarchen`, `schreien`, `niesen`, `pusten`. So geht es wirklich: `ball` (nicht zu fest), `angel`, `teppich`. Zur falschen Zeit: `uhr` (`um`, dazu `mit` oder `mit_aussehen`), `kisten` (`um`, `zahl`) |
+| `ding` | was im Netz liegt, ein Schlüssel aus den Fundstücken (sonst ein Koffer) |
+
 ## `zustellen`: ein Morgen als Briefträger
 
 Man steht vor einer Tür, in der Tasche liegt ein Brief, und unten stehen Stempel mit Bildern statt Wörtern. Man zieht an der Klingel und sieht zu, was geschieht: Der Brief kommt dreimal wieder heraus, jemand dreht die leeren Taschen um, hinter der Tür ist nur noch ein Nagel in der Wand. Dann zieht (oder tippt) man den Stempel auf den Brief, der genau das sagt. Der richtige bekommt sein Wort auf den Griff, der falsche verblasst wieder. Am Ende kann ein fremder Brief kommen (`frage`): Vor welcher Tür hat der gelegen?

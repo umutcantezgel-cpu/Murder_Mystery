@@ -29422,4 +29422,24 @@ class LDe extends L {
   @override
   String get handgriff_tanz_gefuehrt =>
       'Jemand nimmt dich an der Hand. Diese Figur geht von allein.';
+
+  @override
+  String get handgriff_nachstellen_auftrag =>
+      'Spiel jedes Geständnis nach und sieh hin, was geschieht.';
+
+  @override
+  String get handgriff_nachstellen_anfang =>
+      'Halt gedrückt und lass los. Je länger, desto kräftiger. Unten suchst du aus, wer dran ist.';
+
+  @override
+  String get handgriff_nachstellen_zurueck =>
+      'Losgelassen rutscht alles wieder zurück. Halt durch.';
+
+  @override
+  String get handgriff_nachstellen_tipp =>
+      'Kurz halten ist sacht, lange halten ist kräftig. Probier beides aus.';
+
+  @override
+  String get handgriff_nachstellen_tippdauer =>
+      'Hier zählt nicht die Kraft. Halt gedrückt, bis es zu Ende ist.';
 }
