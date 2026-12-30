@@ -78,6 +78,7 @@ import 'kopfhoerer.dart';
 import 'kuerzen.dart';
 import 'packen.dart';
 import 'pantomime.dart';
+import 'planrolle.dart';
 import 'protokoll.dart';
 import 'radiobau.dart';
 import 'regler.dart';
@@ -270,6 +271,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.radiobau => Radiobau(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tastenplan => Tastenplan(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.entlasten => Entlasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.planrolle => Planrolle(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.klappbuch => Klappbuch(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zeichensprache => Zeichensprache(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.querschnitt => Querschnitt(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

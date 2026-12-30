@@ -107,6 +107,7 @@ FAECHER = {
     'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
     'mitschrift': (['Nebenan', 'Next door'], ['Halt den Stift gedrückt, solange es nebenan rumort. Dann such den Zettel, der genauso klingt.', 'Hold the pencil down while there’s a racket next door. Then find the note that sounds the same.'], 'bleistift', '3E5C5A'),
     'querschnitt': (['Stromausfall', 'Power cut'], ['Trag alle mit der Laterne durchs dunkle Haus und stell sie dorthin, wo sie waren.', 'Carry everyone through the dark house by lantern light and put them where they were.'], 'grubenlampe', '4A4632'),
+    'planrolle': (['Was sich zurollt', 'What rolls back up'], ['Zieh die Pläne auf, beschwer die Ecken und rate, welches Haus das ist.', 'Pull the plans open, weigh down the corners and work out which building it is.'], 'kartenrolle', '2F557A'),
     'klappbuch': (['Kopf, Bauch, Fuß', 'Head, middle, feet'], ['Blättere Gesicht, Kostüm und Beine, bis eine Figur ganz ist.', 'Turn face, costume and legs until a figure is whole.'], 'maske', '7E2B3A'),
     'entlasten': (['Auf der Waage', 'In the balance'], ['Nimm jedem Verdacht sein Gewicht, dann streich den Namen durch.', 'Take the weight out of every suspicion, then cross out the name.'], 'laechelknopf', '236668'),
     'tastenplan': (['Ein Haus voller Töne', 'A house full of notes'], ['Das Klavier meint mit jeder Taste ein Zimmer. Find es, dann spiel selbst.', 'With every key the piano means a room. Find it, then play it yourself.'], 'metronom', '26324F'),
@@ -1019,6 +1020,35 @@ AUFGABEN['mitschrift'] = dict(
     treffer=[['Genau so klang es am {T}.', 'It sounded just like that on {T}.'], ['Strich für Strich wie am {T}.', 'Line for line like {T}.']],
     ende=[['{A} klopft an die Wand. „Schreiben Sie da etwa mit?“', '{A} knocks on the wall. “Are you writing this down?”'], ['{A} macht das also jede Woche. Immer an derselben Stelle ist Pause.', 'So {A} does this every week. The break always comes in the same place.'], ['Nebenan ist es jetzt still. Viel zu still.', 'It is quiet next door now. Far too quiet.'], ['{A} hört auf. Dafür fängt oben jemand an.', '{A} stops. And somebody upstairs starts.']],
     tage=[['Montag', 'Monday'], ['Dienstag', 'Tuesday'], ['Mittwoch', 'Wednesday'], ['Donnerstag', 'Thursday'], ['Freitag', 'Friday'], ['Samstag', 'Saturday'], ['Sonntag', 'Sunday']],
+)
+
+AUFGABEN['planrolle'] = dict(
+    titel=[['Von oben gesehen', 'Seen from above'], ['Lauter Grundrisse', 'Nothing but floor plans'], ['Im Bauamt', 'At the planning office'], ['Welches Haus ist das?', 'Which building is this?'], ['Papier mit eigenem Willen', 'Paper with a mind of its own']],
+    auftrag=['Steck jeden Plan in seine Röhre.', 'Put every plan in its tube.'],
+    anfang=[['Alle Pläne sind aus den Röhren gerutscht. Tipp eine Rolle an.', 'All the plans have slipped out of their tubes. Tap a roll.'], ['Das Bauamt macht in einer Stunde zu. Tipp eine Rolle an.', 'The planning office closes in an hour. Tap a roll.']],
+    hilfen=[['Sieh nach, wohin die Stühle zeigen. Und ob es überhaupt welche gibt.', 'See which way the chairs are facing. And whether there are any.'], ['Ein Gewicht oben, eins unten. Dann hast du Zeit.', 'One weight at the top, one at the bottom. Then you have time.'], ['Fang mit dem an, was du sicher weißt. Der Rest wird dann weniger.', 'Start with what you’re sure of. That leaves fewer to guess.']],
+    ende=[['Alles wieder da, wo es hingehört. Das Bauamt ist fast gerührt.', 'Everything’s back where it belongs. The planning office is almost moved.'], ['Der Beamte stempelt etwas. Niemand weiß, was, aber es klingt gut.', 'The official stamps something. Nobody knows what, but it sounds good.'], ['Die Pläne schlafen wieder. Weck sie bitte nicht.', 'The plans are asleep again. Please don’t wake them.']],
+    klappert=[['Hier steckt schon etwas. Es klappert.', 'There’s something in here already. It rattles.'], ['Hier wohnt schon jemandes Pausenbrot.', 'Somebody’s sandwich already lives in here.'], ['Voll. Dem Klang nach mit Murmeln.', 'Full. Of marbles, by the sound of it.']],
+    gewichte=['tintenfass', 'skarabaeus', 'kiesel', 'glocke', 'tasse', 'lupe', 'apfel', 'teedose'],
+    # Bild (`lib/handgriffe/bild/planbilder.dart`), Schildchen, was man dazu sagen kann, ohne es zu verraten.
+    haeuser=[
+        ['theater', ['Theater', 'Theatre'], ['Jeden Abend um acht fällt hier jemand um und steht wieder auf.', 'Every night at eight somebody falls over here and gets up again.']],
+        ['kino', ['Kino', 'Cinema'], ['Alle sehen nach vorn, und niemand redet. Außer Reihe sieben.', 'Everyone looks ahead and nobody talks. Except row seven.']],
+        ['kirche', ['Kirche', 'Church'], ['Die hinterste Bank ist immer zuerst voll.', 'The back pew is always the first to fill up.']],
+        ['zirkus', ['Zirkus', 'Circus'], ['In der Mitte läuft ein Pferd, und zwar immer rechtsherum.', 'There’s a horse in the middle, and it always goes clockwise.']],
+        ['schule', ['Schule', 'School'], ['Wer ganz hinten sitzt, weiß, warum.', 'Whoever sits right at the back knows why.']],
+        ['schwimmbad', ['Schwimmbad', 'Swimming pool'], ['Vom Rand springen ist verboten. Alle springen vom Rand.', 'No jumping in from the side. Everyone jumps in from the side.']],
+        ['bahnhof', ['Bahnhof', 'Railway station'], ['Die Uhr geht richtig. Alles andere kommt später.', 'The clock is right. Everything else is late.']],
+        ['irrgarten', ['Irrgarten', 'Maze'], ['Der Ausgang ist eingezeichnet. Eigentlich ist das geschummelt.', 'The way out is marked. Strictly speaking, that’s cheating.']],
+        ['buecherei', ['Bücherei', 'Library'], ['Hier sind die Wände dick und die Leute leise.', 'The walls are thick here and the people are quiet.']],
+        ['gasthaus', ['Gasthaus', 'Inn'], ['Der beste Platz ist neben der Küche. Sagt die Küche.', 'The best seat is next to the kitchen. So says the kitchen.']],
+        ['kegelbahn', ['Kegelbahn', 'Skittle alley'], ['Ganz hinten stehen neun und warten, dass sie umfallen.', 'Right at the back stand nine of them, waiting to fall over.']],
+        ['leuchtturm', ['Leuchtturm', 'Lighthouse'], ['Zweihundert Stufen, und oben macht jemand das Licht an.', 'Two hundred steps, and at the top somebody turns on the light.']],
+        ['hafen', ['Hafen', 'Harbour'], ['Jedes Boot hat einen Namen. Die meisten heißen Frieda.', 'Every boat has a name. Most of them are called Frieda.']],
+        ['tennis', ['Tennisplatz', 'Tennis court'], ['In der Mitte sitzt jemand und hat immer recht.', 'Somebody sits in the middle and is always right.']],
+    ],
+    # Diese sieht man leicht für etwas anderes an.
+    aehnlich=[['theater', 'kino', 'kirche', 'zirkus', 'schule'], ['buecherei', 'schule', 'gasthaus', 'kegelbahn'], ['schwimmbad', 'tennis', 'kegelbahn', 'hafen']],
 )
 
 AUFGABEN['klappbuch'] = dict(

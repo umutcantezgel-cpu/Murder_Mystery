@@ -27231,4 +27231,39 @@ class LDe extends L {
   @override
   String get handgriff_klappbuch_keins =>
       'Hier passt noch gar nichts zusammen. Lustig ist es trotzdem.';
+
+  @override
+  String get handgriff_planrolle_auftrag => 'Steck jeden Plan in seine Röhre.';
+
+  @override
+  String get handgriff_planrolle_hilfe => 'Tipp eine Rolle an.';
+
+  @override
+  String get handgriff_planrolle_zieh => 'Zieh die Rolle nach rechts auf.';
+
+  @override
+  String get handgriff_planrolle_beschwere =>
+      'Beschwer die Ecken, sonst rollt es sich wieder zu.';
+
+  @override
+  String get handgriff_planrolle_rohr =>
+      'Und jetzt in die richtige Röhre damit.';
+
+  @override
+  String get handgriff_planrolle_rutscht => 'Eins allein hält das nicht.';
+
+  @override
+  String get handgriff_planrolle_voll => 'Da steckt schon etwas drin.';
+
+  @override
+  String get handgriff_planrolle_erst => 'Leg zuerst einen Plan auf den Tisch.';
+
+  @override
+  String get handgriff_planrolle_falsch1 => 'Einer steckt noch falsch.';
+
+  @override
+  String get handgriff_planrolle_falsch2 => 'Zwei stecken noch falsch.';
+
+  @override
+  String get handgriff_planrolle_falschmehr => 'Da stecken noch einige falsch.';
 }
