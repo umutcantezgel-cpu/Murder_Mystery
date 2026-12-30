@@ -4519,6 +4519,18 @@ class MordakteGame extends Game with KeyboardEvents {
         malen: ruht((c) => _markers!.hotspot(c, o, e.value, h.kind, _time, seed)),
       ));
     }
+    // Was von selbst läuft oder fließt: Laufband, Schokoladenbrunnen
+    if (_fuehrung?.bewegungReduziert != true) {
+      for (final (:d, :anfang, :ende) in scene.bewegte) {
+        if (!d.bounds.overlaps(cull) || _nebelSicht(d.x + 0.5, d.y + 0.5) < 0.3) continue;
+        items.add((
+          tiefe: d.depth + 0.005,
+          rang: 1,
+          feld: d.bounds,
+          malen: ruht((c) => scene.propPainter.paintBewegt(c, d.prop!, _time, east: d.east, anfang: anfang, ende: ende)),
+        ));
+      }
+    }
     // Freiwillige Funkelstellen der Szene (offene Abstecher): kühles Funkeln,
     // damit sie nicht mit den goldenen Hotspots der Entscheidung verwechselt werden.
     final glanz = session is SzenenGlanz ? (session as SzenenGlanz).glanzpunkte : const <SzenenGlanzPunkt>[];

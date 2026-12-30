@@ -7,7 +7,7 @@ import '../../stil/schonung.dart';
 import '../iso_math.dart';
 import 'becken.dart';
 import 'ding_oeffnung.dart';
-import 'ding_painter.dart' show Freibad, Museum, Schule;
+import 'ding_painter.dart' show DingPainter, Freibad, Museum, Schule;
 import 'floor_painter.dart';
 import 'haeuser.dart';
 import 'kulisse.dart';
@@ -178,6 +178,20 @@ class StaticScene {
   final List<StaticDrawable> doors = [];
   final List<PropDef> lightProps = [];
   final Map<Pt, StaticDrawable> propAt = {};
+
+  /// Möbel, an denen sich von selbst etwas regt, und ob ihre Reihe hier anfängt oder endet.
+  late final List<({StaticDrawable d, bool anfang, bool ende})> bewegte = [
+    for (final d in propAt.values)
+      if (DingPainter.bewegte.contains(d.prop?.gestalt))
+        () {
+          bool auch(int schritt) {
+            final n = propAt[d.east ? Pt(d.x, d.y - schritt) : Pt(d.x + schritt, d.y)];
+            return n?.prop?.gestalt == d.prop!.gestalt && n?.east == d.east;
+          }
+
+          return (d: d, anfang: !auch(-1), ende: !auch(1));
+        }(),
+  ];
 
   /// Das Möbel, auf dem jemand an dieser Stelle sitzt.
   StaticDrawable? sitzplatz(double x, double y) {
