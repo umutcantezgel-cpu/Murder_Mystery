@@ -25729,4 +25729,16 @@ class LDe extends L {
 
   @override
   String get ankunft_g19_fest => '75 Jahre Freibad Lerchenfeld';
+
+  @override
+  String get ankunft_g20_schild => 'Schild gerade rücken';
+
+  @override
+  String get ankunft_g20_nichts => 'Nicht arbeiten';
+
+  @override
+  String get ankunft_g20_wunsch => 'Sich etwas wünschen';
+
+  @override
+  String get ankunft_g20_weiter => 'Weiterfahren';
 }

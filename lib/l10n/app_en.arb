@@ -8718,5 +8718,9 @@
   "ankunft_g19_gesperrt": "Closed",
   "ankunft_g19_gehen": "Walk through the heat",
   "ankunft_g19_kreuz": "Through the turnstile",
-  "ankunft_g19_fest": "Larkfield Lido, 75 years"
+  "ankunft_g19_fest": "Larkfield Lido, 75 years",
+  "ankunft_g20_schild": "Straighten the sign",
+  "ankunft_g20_nichts": "Do not work",
+  "ankunft_g20_wunsch": "Make a wish",
+  "ankunft_g20_weiter": "Sail on"
 }

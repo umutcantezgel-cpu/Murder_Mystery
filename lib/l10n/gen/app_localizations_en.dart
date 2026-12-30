@@ -25651,4 +25651,16 @@ class LEn extends L {
 
   @override
   String get ankunft_g19_fest => 'Larkfield Lido, 75 years';
+
+  @override
+  String get ankunft_g20_schild => 'Straighten the sign';
+
+  @override
+  String get ankunft_g20_nichts => 'Do not work';
+
+  @override
+  String get ankunft_g20_wunsch => 'Make a wish';
+
+  @override
+  String get ankunft_g20_weiter => 'Sail on';
 }

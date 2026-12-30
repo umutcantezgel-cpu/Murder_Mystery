@@ -41269,6 +41269,30 @@ abstract class L {
   /// In de, this message translates to:
   /// **'75 Jahre Freibad Lerchenfeld'**
   String get ankunft_g19_fest;
+
+  /// No description provided for @ankunft_g20_schild.
+  ///
+  /// In de, this message translates to:
+  /// **'Schild gerade rücken'**
+  String get ankunft_g20_schild;
+
+  /// No description provided for @ankunft_g20_nichts.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht arbeiten'**
+  String get ankunft_g20_nichts;
+
+  /// No description provided for @ankunft_g20_wunsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Sich etwas wünschen'**
+  String get ankunft_g20_wunsch;
+
+  /// No description provided for @ankunft_g20_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterfahren'**
+  String get ankunft_g20_weiter;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

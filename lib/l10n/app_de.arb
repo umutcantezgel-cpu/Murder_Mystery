@@ -16414,5 +16414,9 @@
   "ankunft_g19_gesperrt": "Gesperrt",
   "ankunft_g19_gehen": "Durch die Hitze gehen",
   "ankunft_g19_kreuz": "Durchs Drehkreuz",
-  "ankunft_g19_fest": "75 Jahre Freibad Lerchenfeld"
+  "ankunft_g19_fest": "75 Jahre Freibad Lerchenfeld",
+  "ankunft_g20_schild": "Schild gerade rücken",
+  "ankunft_g20_nichts": "Nicht arbeiten",
+  "ankunft_g20_wunsch": "Sich etwas wünschen",
+  "ankunft_g20_weiter": "Weiterfahren"
 }
