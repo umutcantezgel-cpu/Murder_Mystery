@@ -18,7 +18,7 @@ class AnkunftErFaehrt extends Ankunftsbild {
   static const _tuer = 1, _koffer = 2, _blatt = 3;
 
   @override
-  List<String> get atmo => const ['atmo_zug_faehrt', 'atmo_zug'];
+  List<String> get atmo => const ['atmo_zug'];
 
   @override
   late final List<Augenblick> ablauf = [

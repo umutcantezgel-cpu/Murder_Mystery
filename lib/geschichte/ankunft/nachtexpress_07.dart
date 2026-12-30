@@ -18,7 +18,7 @@ class AnkunftDieSchlange extends Ankunftsbild {
   static const _spiegel = 1, _taschen = 2, _schlange = 3;
 
   @override
-  List<String> get atmo => const ['atmo_uhren', 'atmo_schnee', 'atmo_schnee', 'atmo_salon'];
+  List<String> get atmo => const ['atmo_schneezug', 'atmo_schnee', 'atmo_schnee', 'atmo_salon'];
 
   @override
   late final List<Augenblick> ablauf = [
