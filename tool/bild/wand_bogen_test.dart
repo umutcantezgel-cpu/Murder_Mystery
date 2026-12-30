@@ -195,6 +195,8 @@ import 'package:mordakte/handgriffe/nachtragen.dart';
 import 'package:mordakte/handgriffe/bild/hausstrom.dart';
 import 'package:mordakte/handgriffe/bild/kopfhoerer.dart';
 import 'package:mordakte/handgriffe/bild/klappbuch.dart';
+import 'package:mordakte/handgriffe/bild/fleckenprobe.dart';
+import 'package:mordakte/handgriffe/bild/gegenton.dart';
 import 'package:mordakte/handgriffe/bild/planrolle.dart';
 import 'package:mordakte/handgriffe/bild/radiobau.dart';
 import 'package:mordakte/handgriffe/bild/tastenplan.dart';
@@ -206,6 +208,10 @@ import 'package:mordakte/handgriffe/kopfhoerer_spiel.dart';
 import 'package:mordakte/handgriffe/radiobau.dart';
 import 'package:mordakte/handgriffe/klappbuch.dart';
 import 'package:mordakte/handgriffe/klappbuch_spiel.dart';
+import 'package:mordakte/handgriffe/fleckenprobe.dart';
+import 'package:mordakte/handgriffe/fleckenprobe_spiel.dart';
+import 'package:mordakte/handgriffe/gegenton.dart';
+import 'package:mordakte/handgriffe/gegenton_spiel.dart';
 import 'package:mordakte/handgriffe/planrolle.dart';
 import 'package:mordakte/handgriffe/planrolle_spiel.dart';
 import 'package:mordakte/handgriffe/radiobau_spiel.dart';
@@ -1835,6 +1841,106 @@ void main() {
           await _ruhe(t, 18);
           if (i < 2) await knips();
           await _ruhe(t, 10);
+        }
+        await _ruhe(t, 60);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'fleckenprobe') {
+        final zustand = t.state(find.byType(Fleckenprobe)) as dynamic, spiel = zustand.spiel as FleckenSpiel, plan = zustand.plan as Fleckenplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        Future<void> mache(Fleckteil w, {bool halb = false}) async {
+          if (spiel.hand != w.zeug) await t.tapAt(plan.faecher[w.zeug].center * u);
+          await _ruhe(t, 6);
+          switch (w.art) {
+            case Fleckart.getropft:
+              for (final (o, _) in w.punkte.take(5)) {
+                await t.tapAt(plan.zu(o) * u);
+                await _ruhe(t, 3);
+              }
+            case Fleckart.gerieben:
+              final l = [for (final (i, o) in w.striche.first.indexed) if (i % 2 == 0) plan.zu(o) * u], f = await t.startGesture(l.first);
+              for (final (i, o) in l.indexed) {
+                await f.moveTo(o);
+                await _ruhe(t, 1);
+                if (i == 26) await knips();
+              }
+              await f.up();
+            case Fleckart.gedrueckt:
+              for (final (o, _) in w.punkte) {
+                final f = await t.startGesture(plan.zu(o) * u);
+                await _ruhe(t, 8);
+                if (halb) await knips();
+                await _ruhe(t, 12);
+                await f.up();
+                await _ruhe(t, 3);
+              }
+          }
+        }
+
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        // Erst etwas Falsches: das andere Zeug, aufgedrückt.
+        await mache(Fleckteil((spiel.fund.teile.first.zeug + 1) % spiel.zeug.length, Fleckart.gedrueckt)..punkte.addAll([(const Offset(0.4, 0.5), 1), (const Offset(0.7, 0.6), 1)]), halb: true);
+        await _ruhe(t, 28);
+        await knips();
+        await _ruhe(t, 24);
+        await knips();
+        await _ruhe(t, 40);
+        while (!spiel.geschafft) {
+          for (final w in spiel.fund.teile) {
+            await mache(w);
+          }
+          await _ruhe(t, 12);
+          await knips();
+          await _ruhe(t, 46);
+          await knips();
+          await _ruhe(t, 40);
+        }
+        await _ruhe(t, 40);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'gegenton') {
+        final zustand = t.state(find.byType(Gegenton)) as dynamic, spiel = zustand.spiel as GegentonSpiel, plan = zustand.plan as Gegenplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        // Die Spur hinüberziehen: erst fast, dann genau.
+        final von = plan.band.center, f = await t.startGesture(von * u), weit = -spiel.versatz * plan.k;
+        for (final d in const [0.2, 0.5, 0.8, 0.94]) {
+          await f.moveTo((von + Offset(weit * d, 0)) * u);
+          await _ruhe(t, 1);
+        }
+        await knips();
+        await f.moveTo((von + Offset(weit, 0)) * u);
+        await _ruhe(t, 2);
+        await f.up();
+        await _ruhe(t, 12);
+        await knips();
+        // Der Regler.
+        final g = await t.startGesture(Offset(plan.griff, plan.regler.center.dy) * u);
+        final ziel = plan.regler.left + plan.regler.width * (spiel.lautZiel - GegentonSpiel.leise) / (GegentonSpiel.voll - GegentonSpiel.leise);
+        await g.moveTo(Offset((plan.griff + ziel) / 2, plan.regler.center.dy) * u);
+        await _ruhe(t, 2);
+        await g.moveTo(Offset(ziel, plan.regler.center.dy) * u);
+        await _ruhe(t, 2);
+        await g.up();
+        await _ruhe(t, 12);
+        await knips();
+        await _ruhe(t, 30);
+        await knips();
+        await t.tapAt(Offset(plan.zuX(spiel.vomBand.last.um + 3), plan.rest.center.dy) * u);
+        await _ruhe(t, 10);
+        await knips();
+        for (final x in spiel.echte) {
+          await t.tapAt(Offset(plan.zuX(x.um + x.lang / 2), plan.rest.center.dy) * u);
+          await _ruhe(t, 16);
+          await knips();
         }
         await _ruhe(t, 60);
         await knips();

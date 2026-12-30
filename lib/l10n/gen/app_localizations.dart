@@ -37011,6 +37011,144 @@ abstract class L {
   /// **'Er klemmt. Die Punkte auf dem Griff sind andere.'**
   String get handgriff_schluesselbund_punkte;
 
+  /// Auftrag: einen gefundenen Fleck mit dem richtigen Zeug und auf die richtige Art nachmachen
+  ///
+  /// In de, this message translates to:
+  /// **'Mach denselben Fleck noch einmal.'**
+  String get handgriff_fleckenprobe_auftrag;
+
+  /// Schildchen auf dem eigenen Stück Stoff
+  ///
+  /// In de, this message translates to:
+  /// **'DEINE PROBE'**
+  String get handgriff_fleckenprobe_probe;
+
+  /// Erste Hilfe: eines der Dinge antippen, mit denen man Flecken macht
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm dir etwas aus dem Regal.'**
+  String get handgriff_fleckenprobe_hilfe;
+
+  /// Die drei Arten, einen Fleck zu machen
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen tropft. Wischen reibt ein. Festhalten drückt auf.'**
+  String get handgriff_fleckenprobe_wie;
+
+  /// Auf dem eigenen Stoff ist noch zu wenig, um etwas zu erkennen
+  ///
+  /// In de, this message translates to:
+  /// **'Noch zu wenig. Da geht mehr.'**
+  String get handgriff_fleckenprobe_mehr;
+
+  /// Verglichen: richtig getropft oder gerieben, aber mit dem falschen Mittel
+  ///
+  /// In de, this message translates to:
+  /// **'Die Art stimmt. Das Zeug ist falsch.'**
+  String get handgriff_fleckenprobe_stoff;
+
+  /// Verglichen: richtiges Mittel, aber auf die falsche Art
+  ///
+  /// In de, this message translates to:
+  /// **'Das Zeug stimmt. Aber so kam es nicht dahin.'**
+  String get handgriff_fleckenprobe_art;
+
+  /// Verglichen: Mittel und Art sind falsch
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Falsches Zeug, falsche Art.'**
+  String get handgriff_fleckenprobe_beides;
+
+  /// Verglichen: Dieser Teil stimmt, der Fleck hat aber noch einen zweiten
+  ///
+  /// In de, this message translates to:
+  /// **'So weit richtig. Aber da ist noch etwas.'**
+  String get handgriff_fleckenprobe_noch;
+
+  /// Verglichen: Der eigene Fleck ist wie der gefundene
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so sieht er aus.'**
+  String get handgriff_fleckenprobe_passt;
+
+  /// So kam es auf den Stoff, steht hinter dem Namen des Mittels
+  ///
+  /// In de, this message translates to:
+  /// **'getropft'**
+  String get handgriff_fleckenprobe_getropft;
+
+  /// So kam es auf den Stoff, steht hinter dem Namen des Mittels
+  ///
+  /// In de, this message translates to:
+  /// **'eingerieben'**
+  String get handgriff_fleckenprobe_gerieben;
+
+  /// So kam es auf den Stoff, steht hinter dem Namen des Mittels
+  ///
+  /// In de, this message translates to:
+  /// **'aufgedrückt'**
+  String get handgriff_fleckenprobe_gedrueckt;
+
+  /// Auftrag: eine Tonspur unter die Erinnerung schieben, gleiche Geräusche heben sich auf
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Spuren übereinander, bis sie sich auslöschen.'**
+  String get handgriff_gegenton_auftrag;
+
+  /// Beschriftung der oberen Tonspur
+  ///
+  /// In de, this message translates to:
+  /// **'WAS DU GEHÖRT HAST'**
+  String get handgriff_gegenton_oben;
+
+  /// Beschriftung der unteren Tonspur, die man verschiebt, und Überschrift der Liste am Ende
+  ///
+  /// In de, this message translates to:
+  /// **'WAS AUS DER BOX KAM'**
+  String get handgriff_gegenton_unten;
+
+  /// Beschriftung der dritten Linie: Erinnerung minus Tonspur
+  ///
+  /// In de, this message translates to:
+  /// **'WAS ÜBRIG BLEIBT'**
+  String get handgriff_gegenton_uebrig;
+
+  /// Überschrift der Liste am Ende: Geräusche, die nicht vom Band kamen
+  ///
+  /// In de, this message translates to:
+  /// **'WIRKLICH PASSIERT'**
+  String get handgriff_gegenton_echt;
+
+  /// Erste Hilfe beim Übereinanderschieben
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die blaue Spur, bis sie zur goldenen passt.'**
+  String get handgriff_gegenton_hilfe;
+
+  /// Die Spur liegt richtig, nun fehlt noch der Lautstärkeregler
+  ///
+  /// In de, this message translates to:
+  /// **'Der Ort stimmt. Jetzt noch die Lautstärke.'**
+  String get handgriff_gegenton_laut;
+
+  /// Beide Spuren heben sich auf, nun die übrigen Geräusche antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Alles andere ist weg. Tipp an, was übrig bleibt.'**
+  String get handgriff_gegenton_sitzt;
+
+  /// Auf die dritte Linie getippt, bevor die Spuren übereinanderliegen
+  ///
+  /// In de, this message translates to:
+  /// **'Da geht noch zu viel durcheinander.'**
+  String get handgriff_gegenton_erst;
+
+  /// Etwas angetippt, das sich ausgelöscht hat
+  ///
+  /// In de, this message translates to:
+  /// **'Das war nicht echt. Es ist schon weg.'**
+  String get handgriff_gegenton_band;
+
   /// Auftrag: zusammengerollte Baupläne ansehen und in die beschriftete Röhre stecken
   ///
   /// In de, this message translates to:

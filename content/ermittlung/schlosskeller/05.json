@@ -1556,15 +1556,12 @@
   },
   {
    "id": "r_wachs",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Rot und Braun",
-   "text": [
-    "Vier Beobachtungen, zwei Wachse. Ordne jeder Beobachtung zu, woher sie kommt."
-   ],
+   "text": [],
    "hilfen": [
     "Möbelwachs reibt man ein. Kerzenwachs tropft.",
-    "Die Dose heißt „Eiche dunkel“. Und an einem Handschuh reibt man, man tropft nicht.",
-    "Braun gehört zur Dose, rot zu den Kerzen, eingerieben zum Handschuh, getropft zum Boden."
+    "Die Dose heißt „Eiche dunkel“. Und an einem Handschuh reibt man, man tropft nicht."
    ],
    "geloest": [
     "Du hältst den Handschuh hoch, damit ihn alle sehen. „Braun“, sagst du. Neunzehn Leute sehen auf ihre Schuhe."
@@ -1572,18 +1569,51 @@
    "gibt": [
     "f_wachsprobe"
    ],
-   "links": [
-    "Braun, weich, riecht nach Terpentin",
-    "Rot, hart, riecht nach Honig",
-    "Eingerieben, tief in den Fasern",
-    "Getropft, in runden Perlen"
-   ],
-   "rechts": [
-    "Die Dose in Wojteks Tasche",
-    "Die Kerzen auf der Anrichte",
-    "Der Handschuh auf dem Teller",
-    "Der Boden vor der Anrichte"
-   ]
+   "szene": {
+    "titel": "Rot und Braun",
+    "auftrag": "Zwei Flecken, zwei Wachse. Mach beide Flecken noch einmal, dann weißt du, was woher kommt.",
+    "handgriff": "fleckenprobe",
+    "anfang": "Azra hat eine Serviette geopfert. Für die Wissenschaft.",
+    "zeug": [
+     {
+      "id": "dose",
+      "name": "Wojteks Dose",
+      "bild": "dose",
+      "farbe": "#6B3F20",
+      "sorte": "creme",
+      "text": "Braun, weich, riecht nach Terpentin"
+     },
+     {
+      "id": "kerze",
+      "name": "Rote Kerze",
+      "bild": "kerze",
+      "farbe": "#B23A2E",
+      "sorte": "wachs",
+      "text": "Rot, hart, riecht nach Honig"
+     }
+    ],
+    "flecken": [
+     {
+      "id": "handschuh",
+      "name": "Der Handschuh",
+      "grund": "handschuh",
+      "teile": [
+       "dose:gerieben"
+      ],
+      "text": "Eingerieben, tief in den Fasern"
+     },
+     {
+      "id": "boden",
+      "name": "Der Fußboden",
+      "grund": "holz",
+      "teile": [
+       "kerze:getropft"
+      ],
+      "text": "Getropft, in runden Perlen"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_weg",

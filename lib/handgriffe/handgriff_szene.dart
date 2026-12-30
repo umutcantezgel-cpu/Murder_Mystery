@@ -72,6 +72,8 @@ import 'kantenprobe.dart';
 import 'kasse.dart';
 import 'doppellupe.dart';
 import 'entlasten.dart';
+import 'fleckenprobe.dart';
+import 'gegenton.dart';
 import 'klappbuch.dart';
 import 'klebelade.dart';
 import 'kopfhoerer.dart';
@@ -271,6 +273,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.radiobau => Radiobau(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tastenplan => Tastenplan(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.entlasten => Entlasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.fleckenprobe => Fleckenprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.gegenton => Gegenton(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.planrolle => Planrolle(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.klappbuch => Klappbuch(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zeichensprache => Zeichensprache(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
