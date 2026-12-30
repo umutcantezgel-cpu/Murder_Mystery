@@ -237,7 +237,7 @@ Mitten über das Deck? Eine Sonnenliege hat es gerade versucht.
 = He came back
 Frank hat Dottie aus dem Sturm geholt. Danach hat er sich wieder in den Wagen gesetzt und gewartet.
 = Frank got Dottie out of the storm. Then he sat down in the car again and waited.
-@ereignis e_drin wenn=f_dottie_drin
+@ereignis e_drin wenn=f_dottie_drin zu=19.5/18.5
 # Ein Zündschlüssel
 = An ignition key
 Du gehst ihm nach. Der Schlüssel steckt. Der Tank ist voll. Die Brücke ist zu, aber es gibt noch andere Wege, wenn man es eilig hat.

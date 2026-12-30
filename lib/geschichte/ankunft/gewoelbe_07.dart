@@ -24,7 +24,10 @@ class AnkunftLinkerStiefel extends Ankunftsbild {
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 2.2, tat: Tat.tippen((l) => l.ankunft_gw7_aufwachen, Icons.visibility_outlined, mal: 3, ab: 1, pause: 0.7, klang: (n) => Klang.instanz.spiele(n == 3 ? 'eigen_raeusper' : 'regung_stoff', varianten: 1, laut: 0.4))),
-    Augenblick(zeile: 1, nach: 1.8, schnitt: true, klang: () => Klang.instanz.spiele('tuer_quietsch', varianten: 2, laut: 0.4), tat: Tat.wischen((l) => l.ankunft_gw7_reiben, Icons.back_hand_outlined, mal: 4, ab: 0.8, klang: (n) {
+    Augenblick(zeile: 1, nach: 1.8, schnitt: true, klang: () {
+      Klang.instanz.spiele('tuer_quietsch', varianten: 2, laut: 0.4);
+      Klang.instanz.einmal('szene_zugluft', laut: 0.9, nach: const Duration(milliseconds: 400));
+    }, tat: Tat.wischen((l) => l.ankunft_gw7_reiben, Icons.back_hand_outlined, mal: 4, ab: 0.8, klang: (n) {
       if (n % 5 == 1) Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.45, tonhoehe: 1 + 0.02 * n);
     })),
     Augenblick(zeile: 2, nach: 2.2, schnitt: true, tat: Tat.halten((l) => l.ankunft_gw7_schleichen, Icons.directions_walk_rounded, dauer: 4.6, ab: 0.8, klang: (n) {

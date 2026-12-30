@@ -1286,7 +1286,7 @@ $ licht: "dunkel"
 = Paper snow
 Nummer neun, aus alten Programmheften. Auf einer Flocke steht „Pau“, auf einer anderen „se“.
 = Number nine, made from old programmes. One flake says “inter”, another says “val”.
-+fund karotte was=wurzel farbe=e8822a x=24 y=66 gibt=f_karotte14
++fund karotte was=moehre x=24 y=66 gibt=f_karotte14 gross=2.14
 # Eine Karotte
 = A carrot
 Frisch geputzt, mit einer Druckstelle in der Mitte. Dort, wo man eine Nase festhält.

@@ -90,6 +90,8 @@ extension _Koerper on FigurRig {
       _schlauch(c, huefte, Offset.lerp(huefte, ende, 0.5)!, ende, w * 1.3, w * 1.3, w * 1.36, hose);
       final socke = Offset.lerp(knoechel, knie, 0.3)!;
       _schlauch(c, socke, Offset.lerp(socke, knoechel, 0.5)!, knoechel, w * 0.95, w * 0.92, w * 0.9, const Color(0xFFE6DFCF));
+    } else if (g.kniehose) {
+      _strumpf(c, knie, knoechel, w, fern);
     } else if (!g.kleid) {
       // Bügelfalte und Falten in der Kniekehle.
       c.drawLine(Offset.lerp(huefte, knie, 0.75)!.translate(-w * 0.1, 0), knie.translate(w * 0.28, 0.6), _linie(withAlpha(shade(stoff, -0.45), 0.55), 0.55));
@@ -100,6 +102,13 @@ extension _Koerper on FigurRig {
       final oben = Offset.lerp(knoechel, knie, 0.42)!;
       _schlauch(c, oben, Offset.lerp(oben, knoechel, 0.5)!, knoechel.translate(0, 0.6), w * 1.0, w * 0.96, w * 0.92, schaft);
     }
+  }
+
+  /// Weißer Strumpf unter der Kniehose, mit stattlicher Wade und Schleife am Knie.
+  void _strumpf(Canvas c, Offset knie, Offset knoechel, double w, bool fern) {
+    final oben = Offset.lerp(knie, knoechel, 0.1)!;
+    _schlauch(c, oben, Offset.lerp(oben, knoechel, 0.4)!, knoechel, w * 0.9, w * 1.02, w * 0.72, fern ? const Color(0xFFD2CBC0) : const Color(0xFFF3EEE4));
+    c.drawLine(oben.translate(-w * 0.44, 0), oben.translate(w * 0.44, 0), _linie(const Color(0xFFD9AE52), 0.9));
   }
 
   void _schuh(Canvas c, _Pose p, Offset fuss, bool fern, double seite) {
@@ -273,7 +282,7 @@ extension _Koerper on FigurRig {
     final vor = p.vorX * 5.0;
     final halte = -gestenSeite;
     switch (p.taetigkeit) {
-      case Taetigkeit.keine || Taetigkeit.umsehen || Taetigkeit.zuhoeren || Taetigkeit.schlafen || Taetigkeit.lauschen:
+      case Taetigkeit.keine || Taetigkeit.umsehen || Taetigkeit.zuhoeren || Taetigkeit.schlafen || Taetigkeit.lauschen || Taetigkeit.schwimmen:
         return null;
       case Taetigkeit.putzen:
         // Eine Hand hält das gute Stück, die andere reibt mit dem Tuch im Kreis.

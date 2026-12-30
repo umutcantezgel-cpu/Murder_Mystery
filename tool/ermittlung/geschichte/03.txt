@@ -606,7 +606,7 @@ $ grundfarbe: "4a2f1f"
 +ding was=karte lose=ja ueber=drehrad gross=1.6 dreh=-4
 +ding was=siegel x=50 y=46 gross=0.9
 +ding was=siegel x=50 y=70 gross=0.8 dreh=30
-+fund gesicht was=fleck x=22 y=24 gross=0.7 sicht=lupe
++fund gesicht was=holzgesicht x=22 y=24 gross=0.5 sicht=lupe
 # Ein geschnitztes Gesicht
 = A carved face
 Es ist so groß wie eine Walnuss und hat keine Nase. Alle haben das immer für einen Schaden gehalten.

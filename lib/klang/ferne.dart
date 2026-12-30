@@ -34,6 +34,10 @@ class FerneLaute {
     'atmo_schokonebel': [],
     'atmo_schokofrueh': ['hund'],
     'atmo_schokokalt': ['knarz', 'laden'],
+    'atmo_palazzo': ['pfau', 'gondel', 'knarz', 'schritte'],
+    'atmo_kanal': ['gondel', 'pfau'],
+    // Der Pfau ist umgezogen und beschwert sich darüber.
+    'atmo_hochwasser': ['gondel', 'pfau', 'laden'],
     'atmo_morgen': ['hund'],
     'atmo_moor': ['laden', 'knarz'],
     'atmo_schnee': ['kauz', 'kette', 'laden'],
@@ -112,6 +116,8 @@ class FerneLaute {
     'atmo_dampfersaal': ['tuer', 'schritte', 'knarz'],
     'atmo_dampfersturm': ['kette', 'tuer', 'knarz'],
     'atmo_dampfernebel': ['seil', 'schritte'],
+    'atmo_omakueche': ['turm', 'bahn'],
+    'atmo_schlafhaus': ['turm', 'kauz', 'hund'],
     'atmo_pension': ['schritte', 'knarz'],
     // Eine Schule hört man durch die Wände. Und nachts nur noch von außen.
     'atmo_schule': ['tuer', 'schritte', 'heizung'],

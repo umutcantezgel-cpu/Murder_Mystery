@@ -730,7 +730,7 @@ Renates Bruder, damals neunzehn. Mitten in seiner Rede haben alle gelacht. Danac
 = Then the garden gate was open.
 
 // ------------------------------------------------------------- Cosima
-@ereignis cosima22 wenn=f_ansgar22 zu=uhrenmitte
+@ereignis cosima22 wenn=f_ansgar22 zu=uhrenmitte ab=3
 # Ein Eimer fällt um
 = A bucket falls over
 In der Halle scheppert es. Man hört Herrn Nachtweih rufen: „Guten Abend! Tag! Frau Rehbein!“

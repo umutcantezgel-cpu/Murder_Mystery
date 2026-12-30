@@ -57,6 +57,7 @@ SCHREIBT = {
     'sendeschluss': {'voss': 'hedda', 'thea': 'marlies'},
     'siegel': {'konrad': 'pip', 'idris': 'yusuf', 'adelheid': 'adelheid'},
     'zartbitter': {'valentin': 'finchen', 'rosalie': 'florentin', 'kaspar': 'balduin', 'eugenie': 'philippa'},
+    'maskenball': {'tazio': 'bettina', 'fiammetta': 'oreste', 'nico': 'eusebio', 'ginevra': 'aurora'},
 }
 
 # Aus „Dein Moment“ liest der Erzähler nur diese Texte, und die Rollen der App rufen dazwischen (`bot`). Der Rest steht auf Karten oder verdeckt auf einem Gerät.
@@ -1013,6 +1014,52 @@ def butler(repo, arbeit):
 ZAPF = ['mary', -2, 'telefon', 'alt']
 
 
+# Friedel Dietrich, bald achtzig, war eine sehr höfliche Einbrecherin: warm, trocken, nie in Eile. In der Küche ganz nah, nachts am Funkgerät.
+FRIEDEL = ['azelma', -3, 'alt', 'nah']
+# Bei wem sie eingebrochen ist, in der Reihenfolge der Nächte.
+WIRTE = [['paul', -2.5], ['george', 0.5], ['eve', -1.5], ['jane', 0.5], ['charles', -1], ['michael', 1], ['george', -2.5], ['mary', 0], ['fantine', 1], ['michael', -2, 'alt'], ['charles', 1], ['paul', -1, 'alt']]
+
+
+def rueckwaertszeilen(repo):
+    """Einbruch rückwärts (content/rueckwaerts): `rueckwaerts` ist Oma, in der Küche und am Funkgerät, und wer die Zeitung vorliest.
+    `rueckwaerts_haus` sind die Leute, die nachts wach werden oder ans Telefon gehen. Was man selbst antwortet, liest man selbst."""
+    v, i = json.loads((repo / 'content/rueckwaerts/vorrat.json').read_text()), 0 if KURZ == 'de' else 1
+    funk, r = [*FRIEDEL[:3], 'funk'], v['rahmen']
+
+    def oma(*texte, rolle=FRIEDEL):
+        return [('oma', x, rolle, []) for x in texte]
+
+    haupt = []
+    for n, nacht in enumerate(v['naechte']):
+        haupt += oma(*(x[i] for x in nacht['vor']), *(s['text'][i] for s in nacht['stationen']), nacht['da'][i], *(x[i] for x in nacht['warum']), nacht['foto'][i], r['mann'][n][i])
+        haupt += [('bote', x[i], ['eponine', -2], []) for x in nacht['morgen']]
+    haupt += oma(*(x[i] for k in ('tag_vor', 'tag_da', 'frei_vor', 'probe_vor') for x in r[k]), r['wo_uebung'][0][i].split('. ')[-1], *(a['text'][i] for a in v['auftraege']), *(o['text'][i] for orte in v['orte'].values() for o in orte))
+    haupt += [('bote', x[i], ['eponine', -2], []) for x in r['tag_morgen']]
+    # Beim Foto füllt sie Platz, Ding und Muster selbst ein: jeder Satz mit allem, was es gibt.
+    werte = {k: [x[i] for x in v[k].values()] for k in ('platz', 'ding', 'muster')}
+    for saetze in v['oma'].values():
+        for s in saetze:
+            alle = [s[i]]
+            for k, liste in werte.items():
+                alle = [a.replace('{' + k + '}', w) for a in alle for w in (liste if '{' + k + '}' in a else ['']) if '{muster}' not in s[i] or w != v['ding']['leer'][i]]
+            haupt += oma(*(a[0].upper() + a[1:] for a in alle), rolle=funk)
+    haupt += oma(*(x[i] for x in r['ruhe']), rolle=funk)
+    # Spielt sie die andere Hälfte, ruft sie auch die kurzen Worte, sagt die Frage aus dem Hörer durch und liest vor, was an der Wand hängt.
+    haupt += oma(*(x[i] for k, x in v['rufe'].items() if not k.endswith('_lesen')), *(x[i] + '?' for x in v['platz'].values()), rolle=funk)
+    haupt += oma(*(x[i] for g in v['gespraeche'].values() for x in (*(f['frage'] for f in g['fragen']), *(d['text'] for d in g['dinge']))), rolle=funk)
+
+    haus = [(f'wirt{n}', x[i], [*rolle, 'leise'], []) for n, rolle in enumerate(WIRTE) for w in v['wach'] for x in (w['frage'], *(a['dann'] for a in w['antworten']))]
+    for n, nacht in enumerate(v['naechte']):
+        if g := nacht.get('gespraech'):
+            haus += [(f"wirt{nacht['gesicht']}", f['frage'][i], [*WIRTE[nacht['gesicht']], 'telefon'], []) for f in v['gespraeche'][g]['fragen']]
+    return {'rueckwaerts': haupt, 'rueckwaerts_haus': haus}
+
+
+def rueckwaerts(repo, arbeit):
+    """Die Stimmen zu Einbruch rückwärts."""
+    bandtexte(arbeit, rueckwaertszeilen(repo))
+
+
 def maulwurfzeilen(repo):
     """Maulwurf im Haus (content/maulwurf): was die Nachtzentrale durchs Telefon sagt. Alles andere liest und redet der Tisch."""
     v = json.loads((repo / 'content/maulwurf/vorrat.json').read_text())
@@ -1397,11 +1444,14 @@ AUSSPRACHE = {
     # Ravensmoor, Nachtexpress, Sendeschluss, Das rote Siegel.
     'Crane': 'Krejn', 'Patience': 'Passiangs', 'Aires': 'Eires', 'Ruby': 'Ruhbi', 'Rubys': 'Ruhbis', 'Lindqvist': 'Lindkwist', 'Lindqvists': 'Lindkwists',
     'Curie': 'Küri', 'Miroir': 'Miroar', 'Monsieur': 'Mössjö', 'Odile': 'Odihl', 'Marseille': 'Marsej', 'Cincinnati': 'Sinsinnati', 'G': 'Geh', 'L': 'Ell', 'T': 'Teh', 'W': 'Weh', 'F': 'Eff', 'Mademoiselle': 'Madmoasell', 'Claudine': 'Klodine', 'Jazz': 'Dschäss', 'Doc': 'Dock',
+    # Letzter Tanz 1764, Venedig.
+    'Ginevra': 'Dschinnewra', 'Ginevras': 'Dschinnewras', 'Leone': 'Le-one', 'Leones': 'Le-ones', 'Signor': 'Sinjor', 'Signora': 'Sinjora', 'Cembalo': 'Tschembalo', 'Cembalos': 'Tschembalos', 'Chioggia': 'Kiodscha',
     'Szabó': 'Sabo', 'Lafleur': 'Laflör', 'Chicago': 'Schikago', 'Vera': 'Wera', 'Veras': 'Weras', 'Voss': 'Foss', 'Ashcombe': 'Äschkomm', 'Harriet': 'Härriet',
 }
 # Dasselbe für englische Texte: deutsche und türkische Namen in englischer Lautung.
 AUSSPRACHE_EN = {
     'Sárkány': 'Sharkanny', 'Sá': 'Shah', 'Sár': 'Shar', 'Sárk': 'Shark', 'Sárká': 'Sharka', 'Kment': 'Kaymment', 'Kratochwil': 'Kratokvill', 'Leni': 'Laynie',
+    'Eusebio': 'Yoosebbio', 'Oreste': 'Orestay', 'Serafin': 'Serafeen', 'Leone': 'Layohnay', 'Signor': 'Seenyor', 'Signora': 'Seenyora', 'Beppe': 'Beppay', 'Tazio': 'Tatsio', 'Chioggia': 'Kyodja',
     'Cem': 'Jem', 'Zeynep': 'Zaynep', 'Rojda': 'Rozhda', 'Lejla': 'Layla', 'Rüdiger': 'Roodiger', 'Brändli': 'Brendly', 'Jutta': 'Yutta', 'Swantje': 'Svantya', 'Wojtek': 'Voytek',
     'Pawel': 'Pavel', 'Tomasz': 'Tomash', 'Harz': 'Harts', 'Merle': 'Merla', 'Szabó': 'Sabbo', 'Olli': 'Olly', 'Glück': 'Glook', 'Doktor': 'Doctor', 'Siegfried': 'Seegfreed', 'Kaan': 'Kahn', 'Nachtweih': 'Nahktvye', 'Winterfeld': 'Vinterfeld',
 }
@@ -1538,7 +1588,8 @@ def teile(akte, kennung, text):
         folge = [(t.strip(' ,“”') if i % 2 == 0 else t, figur if i % 2 else erzaehler) for i, t in enumerate(re.split(r'[„“]([^“”]*)[“”]', lesbar))]
     else:
         folge = [(text, erzaehler)]
-    return [(s, *wer) for t, wer in folge if re.search(r'\w', t) for s in abschnitte(t if len(folge) == 1 or t[-1] in '.!?…' else t.rstrip(',;:') + '.')]
+    # Eine Rolle darf einen Zusatz haben (`alt`, `leise`), dann stehen Halbtöne und Zusatz zusammen, wie in den Kapiteln.
+    return [(s, wer[0], wer[1] if len(wer) == 2 else tuple(wer[1:])) for t, wer in folge if re.search(r'\w', t) for s in abschnitte(t if len(folge) == 1 or t[-1] in '.!?…' else t.rstrip(',;:') + '.')]
 
 
 def kennzahl(s, stimme=None):
@@ -2071,6 +2122,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in elsternzeilen(repo)[kennung]}
     if kennung == 'vogelfrei':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in vogelzeilen(repo)[kennung]}
+    if kennung in ('rueckwaerts', 'rueckwaerts_haus'):
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in rueckwaertszeilen(repo)[kennung]}
     if kennung == 'butler':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in butlerzeilen(repo)[kennung]}
     if kennung == 'stammrunde':
@@ -2157,4 +2210,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, elstern, vogelfrei, butler, kalender, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, rueckwaerts, tisch, elstern, vogelfrei, butler, kalender, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

@@ -221,7 +221,7 @@ class _AusprobierenState extends HandgriffZustand<Ausprobieren> {
       'tasse' => 'regung_geschirr',
       'dochtschere' => 'ding_schnitt',
       'pilz' => 'ding_poch',
-      'weiter' => 'knarz',
+      'weiter' => 'diele',
       'knecht' => 'scheppern',
       'rohr' => 'tisch_blech',
       'kratzer' => 'hand_kratzen',
@@ -241,7 +241,7 @@ class _AusprobierenState extends HandgriffZustand<Ausprobieren> {
         _klinge('regung_stoff', 0.4);
         _klinge('nadel', 0.3, 1, 500);
       case Notlage.handschuh:
-        _klinge('knarz', 0.35, 1.2);
+        _klinge('diele', 0.35, 1.2);
         _klinge('regung_stoff', 0.35, 1, 700);
       case Notlage.stiefel:
         _klinge('hand_platsch', 0.4, 0.8);

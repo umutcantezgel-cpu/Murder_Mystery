@@ -336,7 +336,7 @@ class AnkunftZeugen extends Ankunftsbild {
 
   /// Der Schein zum Lesen: Inhalt, drei Kästchen, ein Stempel.
   void _frachtschein(Canvas c, Offset o, double g, double winkel, double seit) {
-    final inhalt = RegExp('[„“](.+?)[“”]').allMatches(saetze[2]).lastOrNull?.group(1) ?? '';
+    final inhalt = RegExp('[„“](.+?),?[“”]').allMatches(saetze[2]).lastOrNull?.group(1) ?? '';
     c
       ..save()
       ..translate(o.dx, o.dy)

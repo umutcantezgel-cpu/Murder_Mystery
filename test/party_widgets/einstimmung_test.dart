@@ -237,7 +237,7 @@ void main() {
     }
   });
 
-  for (final akte in ['sendeschluss', 'abendfrieden', 'siegel', 'zartbitter']) {
+  for (final akte in ['sendeschluss', 'abendfrieden', 'siegel', 'zartbitter', 'maskenball']) {
     testWidgets('$akte: Die Einstimmung aus dem Bündel läuft mit Vorstellungskarte und Satz bis zur Einleitung', (t) async {
       final daten = (await t.runAsync(() => PartyDaten.laden(rootBundle, fall: akte)))!;
       final e = daten.einstimmung!;

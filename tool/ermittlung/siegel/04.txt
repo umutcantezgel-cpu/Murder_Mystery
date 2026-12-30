@@ -292,7 +292,7 @@ Das Telegramm steckte im Futter eines Huts, den Adelheid nur donnerstags trägt.
 
 // ---------------------------------------------------------------- Die Arbeiter
 
-@ereignis e_arbeiter wenn=raetsel:r_koffer
+@ereignis e_arbeiter wenn=raetsel:r_koffer zu=28.3/4.5
 # Sechzig
 = Sixty
 Draußen ist es still geworden. Es ist die Art Stille, die viele Leute zusammen machen.
@@ -969,7 +969,7 @@ Darunter ist das Blatt doppelt. Jemand hat ein Wort herausgeschnitten und von hi
 = The second smudge
 Genauso. Ein langes Wort. Es fehlt sauber, mit vier geraden Kanten.
 = The same. A long word. It has been neatly removed, with four straight edges.
-+fund kante was=kratzer x=76 y=30 gross=0.8 sicht=lupe gibt=f_zacken noetig=nein
++fund kante was=zacken x=76 y=30 gross=0.8 sicht=lupe gibt=f_zacken noetig=nein
 # Ein winziger Zacken
 = A tiny jag
 An einer Kante macht der Schnitt einen Hopser, kleiner als ein Sandkorn.
@@ -1048,7 +1048,7 @@ $ loesung: "130"
 ! Nadia prüft die Rechnung und nickt. Dann holt sie ihren Stempel. „Ohne Stempel ist es kein Geld“, sagt sie.
 = Nadia checks the sum and nods. Then she fetches her stamp. “Without a stamp it isn't money,” she says.
 
-@ereignis e_lohn wenn=raetsel:r_lohn
+@ereignis e_lohn wenn=raetsel:r_lohn zu=16.5/15.5
 # Zahltag
 = Payday
 Es dauert zwei Stunden. Jeder tritt einzeln an die Tafel. Adelheid sucht aus, Nadia stempelt eine Karte dazu, und Yusuf verspricht über Funk einer Bank etwas, das er selbst nicht ganz versteht.

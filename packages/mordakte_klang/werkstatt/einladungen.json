@@ -54,5 +54,11 @@
     "spricht": "balduin",
     "de": "Guten Abend, hier ist Balduin, Nachtwache der Schokoladenfabrik Himmelreich. Am Abend vor Nikolaus brennen bei uns alle Lampen. Es gibt heiße Schokolade, und naschen darfst du, so viel du willst. Nur eines muss ich dir sagen. Unser Tor hat ein Uhrwerk, und nachts geht es für niemanden auf. Komm also pünktlich, zieh dich warm an, und zähl deine Pralinen.",
     "en": "Good evening. This is Balduin, night watchman at Himmelreich's chocolate factory. On the eve of St Nicholas all our lamps are lit. There will be hot chocolate, and you may nibble as much as you like. There is just one thing I have to tell you. Our gate runs on clockwork, and at night it opens for nobody. So be on time, dress warmly, and count your chocolates."
+  },
+  "maskenball": {
+    "klang": ["musik/fern_gondel2"],
+    "spricht": "eusebio",
+    "de": "Guten Abend, hier spricht Eusebio, Haushofmeister im Palazzo Serafin. Morgen ist Aschermittwoch, also wird heute getanzt. Komm mit der Gondel, das Wasser steht schon auf der Treppe. Eine weiße Maske liegt für dich bereit, und es gibt Krapfen. Ich melde jeden Gast mit vollem Namen an. Meine Augen sind nicht mehr die besten. Sag also bitte etwas, falls ich dich mit der Stehlampe verwechsle.",
+    "en": "Good evening. This is Eusebio, majordomo of the Palazzo Serafin. Tomorrow is Ash Wednesday, so tonight we dance. Come by gondola, the water is already on the stairs. A white mask is waiting for you, and there will be doughnuts. I announce every guest by their full name. My eyes are no longer the best. So please say something if I mistake you for the standard lamp."
   }
 }

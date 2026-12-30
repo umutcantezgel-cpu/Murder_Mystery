@@ -9,7 +9,9 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/bilderschrift.dart';
 import 'package:mordakte/handgriffe/bilderschrift_spiel.dart';
@@ -354,6 +356,18 @@ void main() {
         // Mit Tipps stellen, jeden Augenblick zeigen, dann das Ende abspielen.
         await _ruhe(t, 30);
         await _bild(t, '${id}_1');
+        if (_umgebung['TASTEN'] == '1') {
+          // Nur mit den Pfeilen: von Platz zu Platz, E stellt hin.
+          debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+          for (final (n, k) in const [LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.keyE, LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.keyE, LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowDown].indexed) {
+            await t.sendKeyEvent(k);
+            await _ruhe(t, 20);
+            await _bild(t, '${id}_t$n');
+          }
+          debugDefaultTargetPlatformOverride = null;
+          await t.pumpWidget(const SizedBox());
+          return;
+        }
         for (var i = 0; i < 40; i++) {
           await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
           await _ruhe(t, 2);
@@ -364,7 +378,11 @@ void main() {
           await _bild(t, '${id}_${i + 2}');
         }
         await t.tap(find.byKey(const Key('tathergang-los')), warnIfMissed: false);
-        await _ruhe(t, 500);
+        for (var i = 0; i < 6; i++) {
+          await _ruhe(t, 45);
+          await _bild(t, '${id}_film$i');
+        }
+        await _ruhe(t, 300);
         await _bild(t, '${id}_9');
         await t.pumpWidget(const SizedBox());
         return;

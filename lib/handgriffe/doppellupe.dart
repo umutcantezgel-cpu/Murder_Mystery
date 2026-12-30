@@ -86,6 +86,9 @@ class _DoppellupeState extends HandgriffZustand<Doppellupe> {
   }
 
   @override
+  Object? dingBei(Offset p) => _tasteBei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -430,7 +433,7 @@ class _Maler extends CustomPainter {
       Lupenmaler.taste(c, p.tasten[1], anders, false, an, z._taste == 1);
     }
 
-    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

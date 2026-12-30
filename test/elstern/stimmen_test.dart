@@ -15,7 +15,7 @@ import 'package:mordakte/klang/kapitelstimme.dart';
 import 'package:mordakte/l10n/lookup.dart';
 
 void main() {
-  for (final s in ['de']) {
+  for (final s in ['de', 'en']) {
     test('Zentrale, Zeugen, Bande und Erzähler haben ihre Stimmen ($s)', () async {
       Kapitelstimme band(String name) => Kapitelstimme.aus(name, File('assets/klang/stimme/${s == 'de' ? '' : 'en/'}$name/zeilen.band').readAsBytesSync());
       final haupt = band('elstern'), zeugen = band('elstern_zeugen'), l = await L.delegate.load(Locale(s));

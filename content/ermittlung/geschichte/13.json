@@ -3002,9 +3002,10 @@
     "licht": "dunkel",
     "funde": [
      {
-      "was": "nadel",
+      "was": "lochreihe",
       "x": 84,
       "y": 30,
+      "gross": 1.4,
       "id": "loecher",
       "name": "Lauter winzige Löcher",
       "text": "Eine gerade Reihe, von oben bis unten. Wie bei einer Briefmarke."

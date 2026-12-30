@@ -74,6 +74,9 @@ def main(repo, *nur, neu=False):
     alle = json.loads(ziel.read_text()) if ziel.exists() else {}
     ohr = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=1, num_workers=4)
 
+    def sichern():
+        ziel.write_text(json.dumps(alle, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n')
+
     def eine(auftrag):
         akte, kennung, sprache, stellen = auftrag
         platz = akte if sprache == 'de' else f'{sprache}/{akte}'
@@ -103,9 +106,12 @@ def main(repo, *nur, neu=False):
                         continue
                     auftraege.append((akte, kennung, sprache, stellen))
     with ThreadPoolExecutor(4) as werkbank:
-        for platz, kennung, e in werkbank.map(eine, auftraege):
+        for n, (platz, kennung, e) in enumerate(werkbank.map(eine, auftraege)):
             alle.setdefault(platz, {})[kennung] = e
-    ziel.write_text(json.dumps(alle, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n')
+            # Zwischendurch sichern: Der Durchgang dauert über alle Akten eine halbe Stunde.
+            if n % 25 == 24:
+                sichern()
+    sichern()
     print(len(auftraege), 'Aufnahmen,', ziel.stat().st_size, 'Bytes')
 
 

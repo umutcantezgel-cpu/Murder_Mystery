@@ -113,6 +113,7 @@ dart run packages/mordakte_klang/bin/backen.dart ravensmoor   # ein Stück
 | `musik_abendfrieden` | Ruheprobe | a-Moll | Akte Mord im Abendfrieden |
 | `musik_siegel` | Tal des Mondes | b-Moll | Akte Das rote Siegel |
 | `musik_zartbitter` | Vierhundert Nikoläuse | D-Dur und h-Moll | Akte Zartbitter 1908 |
+| `musik_maskenball` | Zwanzig Minuten Sonne | g-Moll und G-Dur | Akte Letzter Tanz 1764 |
 | `musik_anklage` | Anklage | d-Moll | Anklage |
 | `musik_finale` | Finale | d-Moll | Finale |
 | `musik_aufloesung` | Der Regen lässt nach | D-Dur | richtig angeklagt |
@@ -125,18 +126,18 @@ je später der Abend und je wichtiger die Entscheidung ist.
 Zu jeder Akte gehört außerdem eine ruhige Fassung `musik_<akte>_ruhig` für die
 Gesprächsrunden, in der Plattenkiste die B-Seite: Spieluhr im Dunkeln, Am
 erloschenen Kamin, Das Haus schläft, „Barwagen, drei Uhr“, Stromausfall, Leeres
-Studio, Letzte Lampions, Glut, Zwei Löffel Zucker. Sie nimmt Harmonien und Melodien aus dem Stück
+Studio, Letzte Lampions, Glut, Zwei Löffel Zucker, „Wer tanzt da?“. Sie nimmt Harmonien und Melodien aus dem Stück
 der Akte (`stuecke/ruhig.dart`).
 
 In den langen Kapiteln kommt ein drittes Stück dazu, `musik_<akte>_spur`, Musik
 zum Suchen und Umsehen und in der Plattenkiste die Zugabe der B-Seite: Auf
 Zehenspitzen, Wendeltreppe, Neun kalte Zimmer, Von Wagen zu Wagen, Eismaschine,
-Hinter den Kulissen, Heckenhöhe, „Quadrat C, Fund vier“, Krümel auf Marmor (`stuecke/spur.dart`).
+Hinter den Kulissen, Heckenhöhe, „Quadrat C, Fund vier“, Krümel auf Marmor, Auf Strümpfen über Marmor (`stuecke/spur.dart`).
 
 Am PC und im Browser wechselt sich noch ein viertes Stück ab,
 `musik_<akte>_nacht` im Ordner `nacht/`: Kerzenreste, Schnee auf den Zinnen, Der
 Morgen nach dem Sturm, Alle schlafen, „Vier Uhr zehn“, Testbild, Nach zehn, Unter
-dem Sand, „Vier Uhr früh, minus drei Grad“. Zur Detektei gehören `detektei_abend` (Licht im zweiten Stock) und
+dem Sand, „Vier Uhr früh, minus drei Grad“, Vierte Stufe. Zur Detektei gehören `detektei_abend` (Licht im zweiten Stock) und
 `detektei_spur` (Siebenunddreißig Stufen); in beiden steckt das Pausenzeichen der
 Tannenhöhe, C A F E (`stuecke/nacht.dart`).
 
@@ -289,7 +290,7 @@ eigenem Platz im Raum. Gesungen wird nur das eigene Lied „Frag mich nicht“.
 
 ## Das zweite Buch
 
-`stuecke/fruehling.dart`: `zwei_stuehle` (Zwei Stühle), `maskenball` (Bis Mitternacht) und `tauwetter`
+`stuecke/fruehling.dart`: `zwei_stuehle` (Zwei Stühle), `bis_mitternacht` (Bis Mitternacht) und `tauwetter`
 (Guten Morgen, Frau Zumbusch), alle nur auf PC und Web. `zwei_stuehle` spielt das Volkslied „Alle Vögel
 sind schon da“: Die Weise stammt aus dem 18. Jahrhundert, der Text von Hoffmann von Fallersleben
 (gestorben 1874), beides ist gemeinfrei. Der Satz und alles andere ist für dieses Spiel geschrieben.
@@ -461,6 +462,8 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_wartesaal` | Kakao für alle | „Vogelfrei“, eingeschneit im Wartesaal: ein Ländler für Zither, Akkordeon und Klarinette, dazu Löffel und Ofen |
 | `musik_spiel_butler_1` bis `…_4` | Sehr wohl! | „Der Butler war’s!“ im Dienst: eine Gavotte aus gezupften Saiten in vier Gängen, jeder schneller, höher und mit einer Stimme mehr. Dazwischen dreht das Spiel die Platte schneller |
 | `musik_spiel_butler` | Nach dem letzten Gast | „Der Butler war’s!“ auf allen anderen Seiten: dieselbe Melodie als langsamer Walzer |
+| `musik_spiel_friedel` | Zwölf Dinge im Keller | „Einbruch rückwärts“ in Omas Küche: eine Klarinette aus dem Radio, Stricknadeln als Schlagzeug, und ein Fagott, das etwas gesteht |
+| `musik_spiel_rueckwaerts`, `…_spannung` | Auf Socken | „Einbruch rückwärts“ im fremden Haus: das Küchenlied Takt für Takt von hinten nach vorn und in Moll, die zweite Spur kommt mit dem Lärm |
 | `musik_spiel_boule` | Lauf, Gerda! | Boule im Stadtpark: jemand pfeift, Kontrabass, Gitarre und ein Xylophon, das nachmisst. Die zweite Spur macht aus einem knappen Spielstand einen Western |
 | `musik_spiel_kalender` | Fünf vor acht | „Der Abreißkalender“: ein Morgen im Büro, am Ende schlägt es draußen acht |
 | `musik_geschichte_auftakt`, `…_s1` bis `…_s5` | Fünf Laternen | Der gespielte Anfang der Geschichte: erst das Klavier allein, mit jeder Laterne eine Schicht mehr; am Titelbild folgt `stich_titelbild` |
@@ -489,6 +492,10 @@ sind eigens dafür gesetzt: gemeinfreie Melodien (bei jeder steht, von wem sie i
 `musik/boule.dart`: 33 kurze Klänge für Boule im Stadtpark (`boule_…`), alle gerechnet: Stahlkugeln auf Kies und im Schnee, Kugel an Kugel,
 das Schweinchen aus Buchsbaum, der Balken am Rand, das Ausrollen, das Maßband und die Holzkiste.
 
+`musik/nachtwerk.dart`: 23 kurze Klänge für „Einbruch rückwärts“ (`nacht_…`), alle gerechnet: die Katze mit zwei wandernden Formanten, die
+Badeente als Rohrblatt unter Druck, eine Murmel auf Dielen, drei Sprungfedern, Funkgerät, Seil, Fensterladen und eine gesummte Zeile aus
+„Schlaf, Kindlein, schlaf“ (überliefert). `musik/haus.dart`: die Schleifen `atmo_omakueche` und `atmo_schlafhaus`.
+
 `musik/butler.dart`: 64 kurze Klänge für „Der Butler war’s!“ (`butler_…`), alle gerechnet: acht Klingeln an Blattfedern, jede mit eigenem Ton,
 der Gong, weiße Handschuhe, Tee, Porzellan, eine Etage Torte, der Läufer, die Kette am Leuchter, vier Hauben für das Menü. Für die Polonaise
 liegen Begleitung (`butler_tanz_…`) und Melodie (`butler_lied_…`) in einzelnen Tönen da, das Spiel setzt sie im Takt der Pfeile zusammen.
@@ -505,6 +512,12 @@ ein kleiner Nieser (`maul_patzer`), drei Laternen, das Parkett, durch das ein H�
 `quelle_torwerk` und `quelle_druckmesser`. Den Walzer des Schokoladenmeisters summt eine errechnete Stimme (`LinienArt.summen`).
 `musik/schokohaus.dart`: dieselbe Fabrik zu fünf Tageszeiten, ebenfalls gerechnet: `atmo_schokotag`, `atmo_schokonacht`, `atmo_schokonebel`,
 `atmo_schokofrueh` (auch die Kinder vor dem Tor sind gerechnet, niemand wurde aufgenommen) und `atmo_schokokalt`.
+
+`musik/palazzo.dart`: Venedig bei Hochwasser aus „Letzter Tanz 1764“, alles gerechnet: `atmo_palazzo` (das Haus am Abend), `atmo_kanal` (Hof, Halle, Steg),
+`atmo_hochwasser` (ab der dritten Runde), dazu `quelle_walze` (die Spieluhr nach ihren zwanzig Minuten), `quelle_pfau`, `quelle_gondel` und
+`quelle_wassertor`. Aus der Ferne rufen `fern_pfau` und `fern_gondel` (`musik/ferne.dart`); auch der Gondoliere ist gerechnet.
+Das Menuett der Spieluhr (`stuecke/maskenball.dart`) ist eine eigene Komposition, kein Stück aus dem 18. Jahrhundert.
+
 `musik/stuecke/schokolade.dart`: eigene Kompositionen für die lange Ermittlung, mit zweiter Spur: `verhoer_ferdinand` („Mund auf, bitte!“, D-Dur),
 `verhoer_rosalie` („Eine Hand auf der Klinke“, F-Dur), `verhoer_florentin` („Nur Anschlusszüge“, C-Dur), `verhoer_valentin` („Eins, zwei, drei“,
 D-Dur), `verhoer_philippa` („Vierzigmal kauen“, g-Moll), `verhoer_kaspar` („Muss heizen“, d-Moll). Dazu `zart_runde` („Filzschuhe“, B-Dur) und
@@ -524,6 +537,23 @@ gerechnet, keine Aufnahme.
 `szenen_zahnweh.dart` und `atmo_russfenster`: die Verhandlung „Mandelbruck gegen Kaspar Lohmann“, fünfzehn Geräusche von `szene_lappen` bis
 `szene_fadenstraff` und der Saal mit dem Fensterputzer vor den Scheiben. Alles gerechnet.
 `werkstatt/acht.py`: „Ich.“, „Danke!“ und „Das ist die Heizung.“ sagen acht Leute auf einmal. Es sind die Stimmen der Figuren (siehe Stimmen), gemischt mit eigenem Hall.
+
+`szenen_vorher.dart`: 51 Geräusche für die gespielten Anfänge von Abendfrieden, Siegel und Zartbitter ab Kapitel 2, von
+`szene_scheibeklopf` bis `szene_schornsteinleer`. Schläfer, Kamele, die Flüsterrunde am Schlüsselloch und das Lied beim Wischen sind
+gerechnete Stimmen ohne Worte, die Zeile ist eigene.
+
+`szenen_funkhaus.dart`: 27 Geräusche für die gespielten Anfänge von Sendeschluss ab Kapitel 2, von `szene_ashcombe` bis
+`szene_gefaengnisglocke`: der Lord im Fernseher, sechs Schritte auf Holz, ein Bügel zu wenig, Marlies im Lauf, zwölf Meter Maßband,
+ein Haus voller Schläfer, Tauwetter. Alles gerechnet.
+
+`szenen_kammern.dart`: 31 Geräusche für die gespielten Anfänge von Blue Palm, Schlosskeller und Gewölbe ab Kapitel 2, von
+`szene_rauschzimmer` bis `szene_anrufbeantworter`: Fernseher im Sturm, Vivs abbrechendes Lied, die Jukebox gegen den Wind,
+Tintentropfen, neunzehn Suppenlöffel, der Streuwagen durch die Lichtschächte, Gespräche, die verstummen, ein Fuchs. Alles gerechnet.
+
+`szenen_erzaehlt.dart`: 21 Geräusche für die Erzählungen vor jedem Krimiabend, von `szene_gluckst` bis `szene_kaugummi`: Moor, Esel,
+Kuh, Flöte, Pudding, Telefone, Regentonne, Stab, Tauben, Tabletts, Spieluhr, Tanzschritt, Stepptanz, Schlitten, Rüttelbett,
+Gameshow, Rasenmäher, Knäckebrot und Kaugummi, alle gerechnet. Die Spieluhr spielt das eigene Menuett aus „Letzter Tanz 1764“.
+Wo sie fallen, steht in `werkstatt/einsaetze.json`; nach einer Änderung dort oder an einer Aufnahme `einsaetze.py` laufen lassen.
 
 `musik/stammrunde.dart`: drei Klänge für „Die Stammrunde“, alle gerechnet: der Wanderpokal, wenn er über den Tisch geht (`stamm_pokal`) und wenn er
 hingestellt wird (`stamm_pokal_steht`), und ein einzelnes Klatschen von fünf Paar Händen (`stamm_klatscht`).

@@ -22,10 +22,11 @@ class AnkunftSchlechtesLaecheln extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 2, tat: Tat.tippen((l) => l.ankunft_sk3_tee, Icons.emoji_food_beverage_outlined, mal: 4, ab: 1, pause: 0.6, klang: (_) => Klang.instanz.spiele('hand_porzellan', varianten: 3, laut: 0.45))),
+    Augenblick(zeile: 0, nach: 2, klang: () => Klang.instanz.einmal('szene_einschenken', laut: 0.7), tat: Tat.tippen((l) => l.ankunft_sk3_tee, Icons.emoji_food_beverage_outlined, mal: 4, ab: 1, pause: 0.6, klang: (_) => Klang.instanz.spiele('hand_porzellan', varianten: 3, laut: 0.45))),
     Augenblick(zeile: 1, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sk3_vorbei, Icons.swap_horiz_rounded, mal: 3, ab: 1, pause: 0.7, klang: (_) => Klang.instanz.spiele('schritt_holz', varianten: 3, laut: 0.5))),
     Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_sk3_hinsehen, Icons.visibility_outlined, dauer: 4.4, ab: 0.8, klang: (n) {
       if (n % 6 == 3) Klang.instanz.spiele('ticken', varianten: 2, laut: 0.3);
+      if (n == 20) Klang.instanz.einmal('szene_bauchtasche', laut: 0.8);
     })),
   ];
 

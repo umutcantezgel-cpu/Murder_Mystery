@@ -98,6 +98,7 @@ bool geschafft(MetaStore meta, String was) => switch (was) {
       'spiel:elstern' => meta.elstern.gefasst + meta.elstern.entwischt > 0,
       'spiel:kalender' => meta.kalender.blaetter > 0,
       'spiel:butler' => meta.butler.dienste > 0,
+      'spiel:rueckwaerts' => meta.rueckwaerts.geschafft > 0,
       'spiel:boule' => ((meta.altstadt?['boule'] as Map?)?['bilanz'] as Map?)?.isNotEmpty ?? false,
       'spiel:gericht' => meta.verhandelt,
       'spiel:buero' => (meta.buero['besucht'] as Map?)?.isNotEmpty ?? false,
@@ -117,6 +118,7 @@ const platten = [
   Platte('abendfrieden', 'Ruheprobe', Color(0xFF8FBF5A), akte: 'abendfrieden', rueckseite: 'Letzte Lampions', zugabe: 'Heckenhöhe'),
   Platte('siegel', 'Tal des Mondes', Color(0xFFD9583B), akte: 'siegel', rueckseite: 'Glut', zugabe: 'Quadrat C, Fund vier'),
   Platte('zartbitter', 'Vierhundert Nikoläuse', Color(0xFFD6336C), akte: 'zartbitter', rueckseite: 'Zwei Löffel Zucker', zugabe: 'Krümel auf Marmor'),
+  Platte('maskenball', 'Zwanzig Minuten Sonne', Color(0xFFF7CE68), akte: 'maskenball', rueckseite: 'Wer tanzt da?', zugabe: 'Auf Strümpfen über Marmor'),
   Platte('aufloesung', 'Der Regen lässt nach', Color(0xFFF6C77E), ende: 'ende_meister'),
   Platte('aufloesung_dunkel', 'Zu spät', Color(0xFF9AA0A8), ende: 'ende_justizirrtum'),
   // Aus der langen Geschichte.
@@ -135,7 +137,7 @@ const platten = [
   Platte('ganz', 'Ganz', Color(0xFFF2DDB0), kapitel: 'geschichte_12', rueckseite: 'Danach', rueckstueck: 'danach'),
   // Das zweite Buch.
   Platte('zwei_stuehle', 'Zwei Stühle', Color(0xFFB5533C), kapitel: 'geschichte_13'),
-  Platte('maskenball', 'Bis Mitternacht', Color(0xFFE2C35A), kapitel: 'geschichte_14'),
+  Platte('bis_mitternacht', 'Bis Mitternacht', Color(0xFFE2C35A), kapitel: 'geschichte_14'),
   Platte('tauwetter', 'Guten Morgen, Frau Zumbusch', Color(0xFF8FC3C9), kapitel: 'geschichte_15'),
   Platte('fruehstueck', 'Frühstück auf dem Wasser', Color(0xFF6FA3B8), kapitel: 'geschichte_16', rueckseite: 'Luft holen', rueckstueck: 'atempause', zugabe: 'Zwei Enden', zugabestueck: 'zwei_enden'),
   Platte('unterwegs', 'Unterwegs', Color(0xFF7FA05A), kapitel: 'geschichte_17', rueckseite: 'Siebenundzwanzig Haltestellen', rueckstueck: 'haltestellen'),
@@ -172,6 +174,7 @@ const platten = [
   Platte('spiel_elstern', 'Bitte zurücktreten', Color(0xFF3F5FA8), kapitel: 'spiel:elstern', rueckseite: 'Schlafwagen dritter Klasse', rueckstueck: 'spiel_elstern_abteil'),
   Platte('spiel_vogelfrei', 'Nachtflug', Color(0xFF4A4E8C), kapitel: 'spiel:vogelfrei', rueckseite: 'Kakao für alle', rueckstueck: 'spiel_wartesaal'),
   Platte('spiel_butler_2', 'Sehr wohl!', Color(0xFFB9507A), kapitel: 'spiel:butler', rueckseite: 'Nach dem letzten Gast', rueckstueck: 'spiel_butler', zugabe: 'Der ganze Flur läuft', zugabestueck: 'spiel_butler_4'),
+  Platte('spiel_friedel', 'Zwölf Dinge im Keller', Color(0xFF7A4B8C), kapitel: 'spiel:rueckwaerts', rueckseite: 'Auf Socken', rueckstueck: 'spiel_rueckwaerts'),
   Platte('spiel_unruh', 'Die Uhr geht vor', Color(0xFF9B7A4A), kapitel: 'spiel:tisch', rueckseite: 'Ich sag es nur dir', rueckstueck: 'spiel_geruecht'),
   Platte('spiel_buero', 'Hier wird aufgemacht', Color(0xFFD98E4A), kapitel: 'spiel:buero'),
   Platte('spiel_peilwagen', 'Links ist es leiser', Color(0xFF6E86B8), kapitel: 'spiel:peilen', rueckseite: 'Zwei Wagen, ein Fuchs', rueckstueck: 'spiel_jagd', zugabe: 'Drei Sekunden Fenster', zugabestueck: 'spiel_augenzeuge'),

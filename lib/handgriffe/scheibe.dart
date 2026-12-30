@@ -184,6 +184,7 @@ class _GeheimscheibeState extends AufgabeZustand<Geheimscheibe> {
       onZurueck: onZurueck,
       onTipp: ende ? null : tipp,
       onTaste: _taste,
+      tasten: [HandgriffTaste(l.handgriff_tasten_drehen), HandgriffTaste.druck(l.handgriff_wand_pruefen.toLowerCase())],
       meldung: meldung,
       fertig: ende ? null : HandgriffFertig(l.handgriff_wand_pruefen, pruefe, schluessel: const Key('handgriff-pruefen')),
       szene: LayoutBuilder(

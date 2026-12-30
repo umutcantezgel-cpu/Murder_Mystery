@@ -285,6 +285,7 @@ class Ereignis {
         zeit = j['zeit'] == null ? null : Tageszeit.values.byName(j['zeit'] as String),
         wetter = j['wetter'] as bool?,
         zu = j['zu'] == null ? null : Platz.aus(j['zu']),
+        ab = (j['ab'] as num?)?.toInt() ?? 0,
         wahl = j['wahl'] == null ? null : Wahl((j['wahl'] as Map).cast<String, Object?>());
   final String id;
   final String? titel;
@@ -298,8 +299,10 @@ class Ereignis {
   /// `true`: Regen, Schnee oder Staub setzen ein; `false`: Sie hören auf.
   final bool? wetter;
 
-  /// Der Detektiv steht danach hier.
+  /// Hier spielt die Szene, und hier steht der Detektiv auch danach: von Anfang an oder ab der Zeile [ab], wenn man
+  /// erst mittendrin losgeht.
   final Platz? zu;
+  final int ab;
   final Wahl? wahl;
 
   /// Wer auf die Antwort der [wahl] wartet: Meldet sich nach jeder Antwort dieselbe Person, dann sie,

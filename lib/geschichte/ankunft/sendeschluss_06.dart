@@ -23,12 +23,13 @@ class AnkunftZwoelfMeter extends Ankunftsbild {
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 1.6, tat: Tat.ziehen((l) => l.ankunft_s6_band, Icons.crop_landscape_rounded, dauer: 2, weg: 0.55, ab: 1, klang: (n) {
-      if (n % 8 == 2) Klang.instanz.spiele('hand_band', varianten: 2, laut: 0.6);
+      if (n == 1) Klang.instanz.einmal('szene_bandecke', laut: 0.8);
     })),
     Augenblick(zeile: 1, nach: 2, schnitt: true, tat: Tat.halten((l) => l.ankunft_s6_messen, Icons.straighten_rounded, dauer: 4.8, ab: 1.4, klang: (n) {
-      if (n % 3 == 2) Klang.instanz.spiele('rasten', varianten: 3, laut: 0.35);
+      if (n % 3 == 2 && n < 20) Klang.instanz.spiele('rasten', varianten: 3, laut: 0.35);
+      if (n == 20) Klang.instanz.einmal('szene_massbandheim', laut: 0.8, nach: const Duration(milliseconds: 300));
     })),
-    Augenblick(zeile: 2, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s6_leihen, Icons.swap_horiz_rounded, mal: 2, ab: 2, pause: 1.3, klang: (n) => Klang.instanz.spiele(n == 1 ? 'regung_seide' : 'taste_rohr_69', varianten: n == 1 ? 2 : 1, laut: 0.6))),
+    Augenblick(zeile: 2, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s6_leihen, Icons.swap_horiz_rounded, mal: 2, ab: 2, pause: 1.3, klang: (n) => n == 1 ? Klang.instanz.spiele('regung_seide', varianten: 2, laut: 0.6) : Klang.instanz.einmal('szene_dreinoten', laut: 0.9))),
     Augenblick(zeile: 3, nach: 2.4, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_s6_hut, Icons.sentiment_dissatisfied_rounded, richtung: AxisDirection.down, dauer: 1.2, weg: 0.35, ab: 2, klang: (n) {
       if (n == 12) Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.6);
     })),

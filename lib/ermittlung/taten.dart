@@ -1,14 +1,15 @@
 /// Was die Leute eines Kapitels gerade tun: Steht im Text, dass Sol die Theke wischt, wischt sie sie auch.
 ///
 /// Jeder Eintrag gehört zu einer Begrüßung (Kapitel, dann die Kennung des Gesprächs, `person` oder `person#2`)
-/// und gilt, solange genau dieses Gespräch das nächste mit der Person ist. Wer hier fehlt, vertreibt sich die Zeit
+/// und gilt, solange genau dieses Gespräch das nächste mit der Person ist. Mit `person@merkmal` gilt er, seit etwas
+/// geschehen ist, auch mitten in der Szene. Wer hier fehlt, vertreibt sich die Zeit
 /// wie alle anderen.
 library;
 
 import 'stand.dart';
 
 class Tat {
-  const Tat({this.tut, this.traegt, this.sitzt, this.kniet = false});
+  const Tat({this.tut, this.traegt, this.sitzt, this.kniet = false, this.blick});
 
   /// Name einer `Taetigkeit` der Figuren.
   final String? tut;
@@ -19,6 +20,9 @@ class Tat {
   /// Name einer `Sitzgelegenheit`. Steht sie auf einem Stuhl oder Sofa der Karte, sitzt sie dort.
   final String? sitzt;
   final bool kniet;
+
+  /// Wohin die Knie zeigen (Bogenmaß in Kacheln), wenn es nicht von selbst passt.
+  final double? blick;
 }
 
 /// Schläft die Person auch dann weiter, wenn man sie anspricht? Ja, solange sie in ihrer Begrüßung selbst kein Wort sagt:
@@ -34,11 +38,17 @@ const taten = <String, Map<String, Tat>>{
     'swantje': Tat(sitzt: 'hocker'),
     'jutta#2': Tat(sitzt: 'hocker'),
   },
+  // Er hält die Füße ins Wasser.
+  'abendfrieden_04': {'ruediger': Tat(sitzt: 'boden', blick: 0)},
   'abendfrieden_06': {
     'swantje': Tat(tut: 'schlafen'),
     'gisela': Tat(tut: 'schlafen', sitzt: 'hocker'),
     'ruediger': Tat(tut: 'schlafen'),
     'jutta': Tat(sitzt: 'kiste'),
+    // Drei Bahnen, Zug um Zug. Danach steht sie mit geschlossenen Augen im Wasser.
+    'jutta@ereignis:e_bahnen': Tat(tut: 'schwimmen'),
+    'jutta@wahl:e_bahnen=lassen': Tat(tut: 'keine'),
+    'jutta@wahl:e_bahnen=rufen': Tat(tut: 'keine'),
   },
   'abendfrieden_07': {
     'jutta#2': Tat(sitzt: 'hocker'),
@@ -275,6 +285,36 @@ const taten = <String, Map<String, Tat>>{
     'tjark#2': Tat(sitzt: 'boden'),
     'hein#2': Tat(sitzt: 'hocker'),
     'behn#5': Tat(sitzt: 'boden'),
+    // Um neun gehen sie mit Laternen über den Kai, um zehn schlafen sie auf den Teppichen, und am nächsten Abend stehen sie in der Reihe.
+    'jette@ereignis:neun24': Tat(traegt: 'laterne'),
+    'jette@ereignis:einwurf24': Tat(tut: 'schlafen'),
+    'jette@ereignis:barfuss24': Tat(tut: 'keine'),
+    'jette@ereignis:aufstellen24': Tat(traegt: 'laterne'),
+    'jette@ereignis:zurueck24': Tat(tut: 'keine'),
+    'nuri@ereignis:neun24': Tat(traegt: 'laterne'),
+    'nuri@ereignis:einwurf24': Tat(tut: 'schlafen'),
+    'nuri@ereignis:barfuss24': Tat(tut: 'keine'),
+    'nuri@ereignis:aufstellen24': Tat(traegt: 'laterne'),
+    'nuri@ereignis:zurueck24': Tat(tut: 'keine'),
+    'carla@ereignis:neun24': Tat(traegt: 'laterne'),
+    'carla@ereignis:einwurf24': Tat(tut: 'schlafen'),
+    'carla@ereignis:barfuss24': Tat(tut: 'keine'),
+    'carla@ereignis:aufstellen24': Tat(traegt: 'laterne'),
+    'carla@ereignis:zurueck24': Tat(tut: 'keine'),
+    'bo@ereignis:neun24': Tat(traegt: 'laterne'),
+    'bo@ereignis:einwurf24': Tat(tut: 'schlafen'),
+    'bo@ereignis:barfuss24': Tat(tut: 'keine'),
+    'bo@ereignis:aufstellen24': Tat(traegt: 'laterne'),
+    'bo@ereignis:zurueck24': Tat(tut: 'keine'),
+    'oskar@ereignis:neun24': Tat(traegt: 'laterne'),
+    'oskar@ereignis:einwurf24': Tat(tut: 'schlafen'),
+    'oskar@ereignis:barfuss24': Tat(tut: 'keine'),
+    'oskar@ereignis:aufstellen24': Tat(traegt: 'laterne'),
+    'oskar@ereignis:zurueck24': Tat(tut: 'keine'),
+    'milo@ereignis:einwurf24': Tat(tut: 'schlafen'),
+    'milo@ereignis:barfuss24': Tat(tut: 'keine'),
+    'kessler@ereignis:einwurf24': Tat(tut: 'schlafen', sitzt: 'boden'),
+    'kessler@ereignis:barfuss24': Tat(sitzt: 'hocker'),
   },
   'gewoelbe_02': {
     'merle#2': Tat(sitzt: 'boden'),

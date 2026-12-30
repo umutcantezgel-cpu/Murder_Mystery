@@ -1,0 +1,582 @@
+{
+  "settingId": "maskenball",
+  "hinweis": "Kanon der Figuren von Letzter Tanz 1764. Koordinaten in Metern auf dem Raster aus raeume.json; sie zeigen den Platz während der Ermittlungsrunden.",
+  "lookHinweis": "Haut- und Haarfarben sind über alle Figuren gestreut. kopf: Renderer-Kopfbedeckung (none, bun, cap, bowler, beret, cloche, fedora, detektivhut, kopftuch); statur und schnitt wie im Renderer (slim/normal/broad/tall/small, suit/dress).",
+  "detektiv": {
+    "id": "detective",
+    "title": "Der Kommissar / Die Kommissarin",
+    "selectableGenders": [
+      "m",
+      "w"
+    ],
+    "colorCode": "#EFE3CC",
+    "farbname": "Kerzenweiß",
+    "startRoom": "ballsaal",
+    "ermittlungsOrt": "am_gastgebersessel",
+    "coordinates": {
+      "x": 21.5,
+      "y": 3.5
+    },
+    "visualSpecs": {
+      "silhouette": "Mittelgroß, ein wenig schief, denn ein Schuh ist nass und einer nicht",
+      "baseOutfit": "Kerzenweißer Reisemantel, Halstuch, Stiefel mit einem Rand aus Kanalwasser",
+      "accessories": [
+        "Dreispitz mit einer angeklebten Papierblume",
+        "Notizbuch mit einem Band",
+        "Weiße Maske, die an einem Finger baumelt"
+      ],
+      "interactiveTool": "Laterne",
+      "idleAnimation": "Hält sich die Maske vor das Gesicht, schaut hindurch und nimmt sie wieder herunter"
+    },
+    "tatnacht": "Du bist auf der Durchreise. Die Einladung war für deinen Zimmernachbarn, aber der hatte Schnupfen. Beim Sonnentanz stehst du auf dem Ehrenplatz im Ballsaal, mit weißer Maske, und die goldene Sonne verbeugt sich vor dir.",
+    "auftrag": "Um fünf nach halb elf ruft jemand vom anderen Ufer durch ein Sprachrohr. Es sind die Herren der Nacht: „Das Wasser ist zu hoch, wir kommen erst bei Sonnenaufgang! Sie sind doch vom Fach. Und Sie sind schon drüben.“",
+    "nieVerdaechtig": true,
+    "look": {
+      "haut": "#e6b896",
+      "haar": "#4a3426",
+      "kopf": "fedora",
+      "statur": "normal",
+      "schnitt": "suit"
+    }
+  },
+  "opfer": {
+    "id": "leone",
+    "name": "Graf Leone Serafin",
+    "age": 65,
+    "geschlecht": "m",
+    "roleTitle": "Der Gastgeber",
+    "isNpc": true,
+    "colorCode": "#C99A2E",
+    "farbname": "Löwengold",
+    "startRoom": "bibliothek",
+    "ermittlungsOrt": "am_lesesessel",
+    "coordinates": {
+      "x": 4.5,
+      "y": 5.5
+    },
+    "status": "Tot. Er sitzt in seinem Lesesessel in der Bibliothek, in Hausschuhen. Neben ihm liegt die umgefallene Stundenkerze. Sein rotes Büchlein fehlt.",
+    "visualSpecs": {
+      "silhouette": "Klein, rund, mit einer erstaunlich großen Verbeugung",
+      "outfit": "Hausrock in Löwengold, Seidenschal und bestickte Hausschuhe",
+      "distinguishingFeature": "Eine silberne Lockenperücke, die immer ein wenig zu weit links sitzt",
+      "idleAnimation": "Sitzt still im Lesesessel"
+    },
+    "motiveAndConflict": "Der Graf gab dreißig Jahre lang die schönsten Bälle der Stadt. Beim Essen klopfte er auf sein rotes Büchlein und sagte: „Um Mitternacht nehme ich meine Maske ab. Und zwar die richtige. Dann ist für alle hier Aschermittwoch.“ Vier Leute glaubten da längst, sie seien gemeint.",
+    "warmeSeite": "Er merkte sich von jedem Gast das Lieblingsgebäck. Wer traurig war, fand es am nächsten Morgen vor der Tür.",
+    "erinnerung": "Am Nachmittag sah er zu, wie seine Maske vergoldet wurde. Er sagte: „Das ist nur die obere. Darunter trage ich seit dreißig Jahren noch eine.“ Alle hielten das für einen Witz.",
+    "look": {
+      "haut": "#f1cdb2",
+      "haar": "#e8e4dc",
+      "kopf": "none",
+      "statur": "broad",
+      "schnitt": "suit"
+    }
+  },
+  "figuren": [
+    {
+      "id": "tazio",
+      "name": "Tazio",
+      "vollerName": "Tazio Ballarin",
+      "aussprache": "TA-zio",
+      "age": 39,
+      "geschlecht": "m",
+      "herkunft": "aus Verona",
+      "tier": 1,
+      "besetzungsplatz": 1,
+      "minPlayers": 1,
+      "roleTitle": "Der Tanzmeister",
+      "isPotentialKiller": true,
+      "colorCode": "#1F6F8B",
+      "farbname": "Pfauenblau",
+      "startRoom": "speisesaal",
+      "ermittlungsOrt": "im_speisesaal",
+      "coordinates": {
+        "x": 11.5,
+        "y": 17.5
+      },
+      "visualSpecs": {
+        "silhouette": "Schlank, federnd, steht immer in der dritten Position",
+        "outfit": "Pfauenblauer Gehrock mit goldenen Tressen, Spitzenjabot, Kniehose, blütenweiße Seidenstrümpfe und eine gepuderte Perücke",
+        "distinguishingFeature": "Zwei prächtig runde Waden, von denen man in ganz Venedig spricht",
+        "idleAnimation": "Hebt den kleinen Finger, zählt lautlos bis drei und dreht sich um sich selbst"
+      },
+      "motiveAndConflict": "Tazio bringt seit zwölf Jahren allen Gästen des Hauses das Tanzen bei. Kein Ball ohne ihn, dachte er. Dann fand er einen Zettel des Grafen: Ab Aschermittwoch wird er nicht mehr gebraucht.",
+      "blackoutAlibi": "Behauptet, beim Sonnentanz im Speisesaal gestanden zu haben, still wie eine Statue.",
+      "roleSecret": "Seine berühmten Waden sind mit Schafwolle gestopft. Ein Ersatzpaar liegt in der Hutschachtel.",
+      "persoenlichesZiel": "Niemand soll die Hutschachtel im Ankleidezimmer öffnen.",
+      "nebendelikt": {
+        "id": "nd_waden",
+        "text": "Die schönsten Waden Venedigs sind nicht echt. Er stopft sie jeden Morgen mit Schafwolle aus."
+      },
+      "loyalitaet": {
+        "zu": "bettina",
+        "grund": "Bettina tritt ihm bei jeder Tanzstunde auf die Füße, und er sagt jedes Mal, das sei jetzt modern."
+      },
+      "luegen": [
+        {
+          "id": "luege_tazio_schachtel",
+          "behauptung": "In der Hutschachtel ist ein Hut.",
+          "wahrheit": "Darin liegt ein Paar Waden aus Schafwolle, frisch gewaschen. Für besondere Anlässe hat er noch ein größeres Paar.",
+          "duWahrheit": "Darin liegt ein Paar Waden aus Schafwolle, frisch gewaschen. Für besondere Anlässe hast du noch ein größeres Paar."
+        },
+        {
+          "id": "luege_tazio_fasten",
+          "behauptung": "In der Fastenzeit ruhe ich mich gern aus.",
+          "wahrheit": "Er glaubt, dass er ab morgen gehen muss. Den Zettel des Grafen kann er auswendig.",
+          "duWahrheit": "Du glaubst, dass du ab morgen gehen musst. Den Zettel des Grafen kannst du auswendig."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Er steht im Speisesaal neben Bettina und wippt im Takt mit der Fußspitze, vierhundertmal. Nach dem Tanz bindet er mit Nico die Gondeln höher. Nur wenn Ginevra die Tat begeht, ist sein Platz leer: Dann jagt er im Hof den Pfau, der ihm eine Wade abgerissen hat."
+      },
+      "killerProfile": {
+        "crimeExecution": "Nach dem Essen nimmt er den silbernen Löwen von der Spieluhr und versteckt ihn unter dem Umhang. Um zwanzig nach neun ist er in der Bibliothek, allein mit dem Grafen. Danach nimmt Tazio das rote Büchlein an sich. An seinen Platz im Speisesaal stellt er einen Kleiderständer mit Maske und Umhang. Dann schlüpft er in den goldenen Mantel und tanzt, zwanzig Minuten lang, damit alle den Grafen noch leben sehen. Beim Umziehen bleibt seine linke Wade am goldenen Haken hängen. Das Büchlein versteckt er im Bootshaus, in der Kiste mit den Tanzschuhen.",
+        "smokingGun": "Am Haken des goldenen Mantels hängt ein Büschel Schafwolle. Tazios linke Wade ist seit heute Abend dünner als die rechte.",
+        "zusatzindiz": "In der Hutschachtel steckt ein Zettel des Grafen: „Den Tanzmeister brauche ich ab Aschermittwoch nicht mehr“, und dann ist das Papier abgerissen."
+      },
+      "look": {
+        "haut": "#e9bd9a",
+        "haar": "#2a1f1b",
+        "kopf": "none",
+        "statur": "slim",
+        "schnitt": "suit"
+      },
+      "alltag": "Geht nie eine Treppe hinunter, ohne sich am Ende zu verbeugen. Auch wenn niemand unten steht."
+    },
+    {
+      "id": "fiammetta",
+      "name": "Fiammetta",
+      "vollerName": "Fiammetta Zorzi",
+      "aussprache": "fia-MET-ta",
+      "age": 34,
+      "geschlecht": "w",
+      "herkunft": "aus Venedig",
+      "tier": 1,
+      "besetzungsplatz": 2,
+      "minPlayers": 2,
+      "roleTitle": "Die Maskenmacherin",
+      "isPotentialKiller": true,
+      "colorCode": "#D1492E",
+      "farbname": "Flammenrot",
+      "startRoom": "werkstatt",
+      "ermittlungsOrt": "am_werktisch",
+      "coordinates": {
+        "x": 13.5,
+        "y": 22.5
+      },
+      "visualSpecs": {
+        "silhouette": "Klein, kräftig, die Ärmel immer bis zum Ellenbogen hoch",
+        "outfit": "Flammenrotes Kleid bis zum Boden, Lederschürze mit zwölf Taschen, ein Pinsel im Haar",
+        "distinguishingFeature": "Eine weiße Maske an einem Band um den Hals, die sie nie ablegt",
+        "idleAnimation": "Hält dir die Hände vor das Gesicht, kneift ein Auge zu und nimmt Maß"
+      },
+      "motiveAndConflict": "Fiammetta macht die schönsten Masken der Stadt, und der Graf trug jedes Jahr eine neue. Bezahlt hat er seit sieben Jahren keine. Dann fand sie einen Zettel: Es kommt ihm keine Maske von ihr mehr ins Haus.",
+      "blackoutAlibi": "Behauptet, beim Sonnentanz neben dem Doktor in ihrer Werkstatt gestanden zu haben.",
+      "roleSecret": "Sie verkauft heimlich Masken hoher Herren mit Eselsohren. Sie liegen in der Truhe mit dem Samtdeckel.",
+      "persoenlichesZiel": "Niemand soll den Samtdeckel heben.",
+      "nebendelikt": {
+        "id": "nd_eselsohren",
+        "text": "Verkauft heimlich Masken, die aussehen wie die hohen Herren der Stadt. Alle haben Eselsohren."
+      },
+      "loyalitaet": {
+        "zu": "oreste",
+        "grund": "Der Doktor hat ihr zwei Daumen verbunden und beide Male gesagt, sie sei tapferer als jedes Pferd."
+      },
+      "luegen": [
+        {
+          "id": "luege_fiammetta_truhe",
+          "behauptung": "In der Truhe liegen alte Lappen.",
+          "wahrheit": "Darin liegen elf Masken mit Eselsohren. Der Doge ist auch dabei, und er ist gut getroffen.",
+          "duWahrheit": "Darin liegen elf Masken mit Eselsohren. Der Doge ist auch dabei, und er ist gut getroffen."
+        },
+        {
+          "id": "luege_fiammetta_rechnung",
+          "behauptung": "Über Geld spreche ich nie.",
+          "wahrheit": "Sie hat ausgerechnet, was der Graf ihr schuldet. Es reicht für ein Haus mit Balkon.",
+          "duWahrheit": "Du hast ausgerechnet, was der Graf dir schuldet. Es reicht für ein Haus mit Balkon."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Sie steht in der Werkstatt neben dem Doktor und muss fünfmal niesen, vom Gips. Nach dem Tanz räumt sie die Gipsköpfe um, denn einer hat gewackelt."
+      },
+      "killerProfile": {
+        "crimeExecution": "Nach dem Essen nimmt sie den silbernen Löwen von der Spieluhr und wickelt ihn in ihre Schürze. Um zwanzig nach neun ist sie in der Bibliothek, allein mit dem Grafen. Danach nimmt Fiammetta das rote Büchlein an sich. An ihren Platz in der Werkstatt stellt sie eine Gipsbüste mit Maske und Umhang. Dann setzt sie die goldene Sonne auf, die sie selbst gemacht hat, und tanzt, zwanzig Minuten lang. Hinter der Spiegeltür wechselt sie zurück zu ihrer weißen Maske. Das Gold ist aber noch feucht. Das Büchlein versteckt sie in einem hohlen Gipskopf.",
+        "smokingGun": "Innen in Fiammettas weißer Maske klebt Blattgold, genau an der Nase. Wer die goldene Sonne trägt, hat danach Gold im Gesicht.",
+        "zusatzindiz": "In der Truhe mit dem Samtdeckel steckt ein Zettel des Grafen: „Keine Maske von Fiammetta kommt mir mehr ins Haus“, und dann ist das Papier abgerissen."
+      },
+      "look": {
+        "haut": "#dfae88",
+        "haar": "#5a2a1c",
+        "kopf": "bun",
+        "statur": "small",
+        "schnitt": "dress"
+      },
+      "alltag": "Leiht jeden Montag ihre eigene Maske einer schüchternen Kundin. Sie bekommt sie immer mit einem Lächeln zurück."
+    },
+    {
+      "id": "nico",
+      "name": "Nico",
+      "vollerName": "Nico Vianello",
+      "aussprache": "NI-co",
+      "age": 28,
+      "geschlecht": "m",
+      "herkunft": "von der Insel Burano",
+      "tier": 1,
+      "besetzungsplatz": 3,
+      "minPlayers": 3,
+      "roleTitle": "Der Gondoliere",
+      "isPotentialKiller": true,
+      "colorCode": "#2F6B52",
+      "farbname": "Kanalgrün",
+      "startRoom": "bootshaus",
+      "ermittlungsOrt": "an_den_gondeln",
+      "coordinates": {
+        "x": 28.5,
+        "y": 23.5
+      },
+      "visualSpecs": {
+        "silhouette": "Lange Arme, breite Schultern und ein erstaunlich rundes Bäuchlein",
+        "outfit": "Kanalgrüne Jacke, gestreiftes Hemd, rote Strickmütze, rotes Halstuch, sehr vorsichtige Stiefel",
+        "distinguishingFeature": "Ein rundes Bäuchlein, das leise knistert, wenn er sich bückt",
+        "idleAnimation": "Rudert mit den Armen durch die Luft und hält dabei Abstand zum Wasser"
+      },
+      "motiveAndConflict": "Nico fährt den Grafen, seit er ein Ruder halten kann. Die schwarze Gondel ist sein Ein und Alles. Dann fand er einen Zettel in der Schrift des Grafen: Nico muss die Gondel abgeben.",
+      "blackoutAlibi": "Behauptet, beim Sonnentanz unten in der Wasserhalle gestanden zu haben, neben Eusebio.",
+      "roleSecret": "Er kann nicht schwimmen. Unter dem Hemd trägt er eine Weste aus Kork, darum knistert er.",
+      "persoenlichesZiel": "Niemand soll in seine Seekiste schauen.",
+      "nebendelikt": {
+        "id": "nd_kork",
+        "text": "Der beste Gondoliere der Stadt kann nicht schwimmen. Unter dem Hemd trägt er eine Weste aus Kork."
+      },
+      "loyalitaet": {
+        "zu": "eusebio",
+        "grund": "Eusebio wartet jede Nacht am Wassertor, bis Nico zurück ist, und tut so, als hätte er dort gerade gefegt."
+      },
+      "luegen": [
+        {
+          "id": "luege_nico_wasser",
+          "behauptung": "Ich bin praktisch im Wasser geboren.",
+          "wahrheit": "Er ist in einer Bäckerei geboren. Schwimmen kann er nicht, und in der Badewanne hält er sich fest.",
+          "duWahrheit": "Du bist in einer Bäckerei geboren. Schwimmen kannst du nicht, und in der Badewanne hältst du dich fest."
+        },
+        {
+          "id": "luege_nico_gondel",
+          "behauptung": "Gondel ist Gondel, eine ist wie die andere.",
+          "wahrheit": "Er hat dieser Gondel einen Namen gegeben. Er sagt ihn nur, wenn keiner zuhört.",
+          "duWahrheit": "Du hast dieser Gondel einen Namen gegeben. Du sagst ihn nur, wenn keiner zuhört."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Er steht unten in der Wasserhalle, sechs Schritte vom Wasser weg. Bei jedem Atemzug knistert es unter seinem Hemd. Nach dem Tanz bindet er mit Tazio die Gondeln höher."
+      },
+      "killerProfile": {
+        "crimeExecution": "Nach dem Essen nimmt er den silbernen Löwen von der Spieluhr und steckt ihn unter die Jacke. Um zwanzig nach neun ist er in der Bibliothek, allein mit dem Grafen. Danach nimmt Nico das rote Büchlein an sich. An seinen Platz in der Wasserhalle stellt er ein Ruder mit Maske und Umhang. Dann zwängt er sich in den goldenen Mantel und tanzt, zwanzig Minuten lang, damit alle den Grafen noch leben sehen. Der goldene Gürtel ist zu eng, und darunter bricht etwas ab. Das Büchlein versteckt er im Bootshaus, im Kissen der Gondel.",
+        "smokingGun": "Im goldenen Gürtel klemmt ein Stück Kork. An Nicos Korkweste fehlt genau diese Ecke.",
+        "zusatzindiz": "In der Seekiste liegt ein Zettel des Grafen: „Nico muss die Gondel abgeben“, und dann ist das Papier abgerissen."
+      },
+      "look": {
+        "haut": "#c98f66",
+        "haar": "#1e1a18",
+        "kopf": "cap",
+        "statur": "normal",
+        "schnitt": "suit",
+        "kopftuchFarbe": "#b5322c"
+      },
+      "alltag": "Singt unter jeder Brücke dieselbe Zeile, weil ihm die zweite nicht einfällt. Die Brücken kennen sie schon."
+    },
+    {
+      "id": "ginevra",
+      "name": "Ginevra",
+      "vollerName": "Ginevra Serafin",
+      "aussprache": "dschi-NE-wra",
+      "age": 31,
+      "geschlecht": "w",
+      "herkunft": "aus Venedig",
+      "tier": 1,
+      "besetzungsplatz": 4,
+      "minPlayers": 4,
+      "roleTitle": "Die Nichte",
+      "isPotentialKiller": true,
+      "colorCode": "#6A3FA0",
+      "farbname": "Tintenviolett",
+      "startRoom": "schreibzimmer",
+      "ermittlungsOrt": "am_schreibtisch",
+      "coordinates": {
+        "x": 5.5,
+        "y": 15.5
+      },
+      "visualSpecs": {
+        "silhouette": "Groß, gerade, geht immer ein wenig schneller als alle anderen",
+        "outfit": "Tintenviolettes Kleid bis zum Boden, Spitzenhandschuhe ohne Finger, Haarnadeln wie Schreibfedern",
+        "distinguishingFeature": "Violette Tintenflecken an allen zehn Fingern",
+        "idleAnimation": "Murmelt einen Satz, streicht ihn mit dem Finger in der Luft wieder durch und murmelt einen besseren"
+      },
+      "motiveAndConflict": "Ginevra wohnt seit ihrer Kindheit im Haus des Onkels. Er wollte sie mit einem Herzog verheiraten, und der ist einundsiebzig. Dann fand sie einen Zettel: Seine Nichte bekommt von ihm keinen Heller.",
+      "blackoutAlibi": "Behauptet, beim Sonnentanz neben Aurora im Musikzimmer gestanden zu haben.",
+      "roleSecret": "Sie ist Signor Topolino, der berühmteste Komödiendichter der Stadt. Niemand ahnt es, vor allem nicht ihr Onkel.",
+      "persoenlichesZiel": "Niemand soll die Mappe auf dem Schreibtisch lesen.",
+      "nebendelikt": {
+        "id": "nd_komoedien",
+        "text": "Schreibt unter dem Namen Signor Topolino Komödien fürs Theater. In jeder kommt ein geiziger Onkel vor."
+      },
+      "loyalitaet": {
+        "zu": "aurora",
+        "grund": "Aurora hat ihr mit neun Jahren die erste Theaterkarte geschenkt und die zweite gleich dazu."
+      },
+      "luegen": [
+        {
+          "id": "luege_ginevra_mappe",
+          "behauptung": "In der Mappe sind Briefe an meine Tante.",
+          "wahrheit": "Sie hat gar keine Tante. In der Mappe liegt eine Komödie, und der geizige Onkel darin heißt Leonardo.",
+          "duWahrheit": "Du hast gar keine Tante. In der Mappe liegt eine Komödie, und der geizige Onkel darin heißt Leonardo."
+        },
+        {
+          "id": "luege_ginevra_herzog",
+          "behauptung": "Der Herzog ist sicher ein reizender Mann.",
+          "wahrheit": "Sie hat dem Bild des Herzogs einen Bart gemalt. Auf die Rückseite hat sie siebenmal „Nein“ geschrieben.",
+          "duWahrheit": "Du hast dem Bild des Herzogs einen Bart gemalt. Auf die Rückseite hast du siebenmal „Nein“ geschrieben."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Sie steht im Musikzimmer neben Aurora und schreibt unter dem Umhang heimlich weiter. Die Feder kratzt die ganze Zeit. Nach dem Tanz klebt sie an ihrem Puppentheater einen Turm fest."
+      },
+      "killerProfile": {
+        "crimeExecution": "Nach dem Essen nimmt sie den silbernen Löwen von der Spieluhr und legt ihn in ihren Muff. Um zwanzig nach neun ist sie in der Bibliothek, allein mit ihrem Onkel. Danach nimmt Ginevra das rote Büchlein an sich. An ihren Platz im Musikzimmer stellt sie einen Besen mit Maske und Umhang. Dann zieht sie die goldenen Handschuhe an, den Mantel und die Maske und tanzt, zwanzig Minuten lang. Sie hatte bis zuletzt geschrieben, und die Tinte ist noch nass. Das Büchlein versteckt sie in ihrem Puppentheater.",
+        "smokingGun": "Innen in den goldenen Handschuhen sind Flecken von violetter Tinte, an allen zehn Fingern. Nur Ginevra schreibt mit dieser Farbe.",
+        "zusatzindiz": "In der Mappe steckt ein Zettel des Grafen: „Meine Nichte bekommt von mir keinen Heller“, und dann ist das Papier abgerissen."
+      },
+      "look": {
+        "haut": "#f0cdb4",
+        "haar": "#3a2418",
+        "kopf": "bun",
+        "statur": "tall",
+        "schnitt": "dress"
+      },
+      "alltag": "Lacht nachts manchmal laut in ihrem Zimmer. Am Frühstückstisch sagt sie dann, es sei ein Husten."
+    },
+    {
+      "id": "bettina",
+      "name": "Bettina",
+      "vollerName": "Bettina Folin",
+      "aussprache": "be-TI-na",
+      "age": 19,
+      "geschlecht": "w",
+      "herkunft": "aus Chioggia",
+      "tier": 2,
+      "besetzungsplatz": 5,
+      "minPlayers": 5,
+      "roleTitle": "Die Zuckerbäckerin",
+      "isPotentialKiller": false,
+      "colorCode": "#E08FAE",
+      "farbname": "Zuckerrosa",
+      "startRoom": "zuckerkueche",
+      "ermittlungsOrt": "am_zuckertisch",
+      "coordinates": {
+        "x": 5.5,
+        "y": 23.5
+      },
+      "visualSpecs": {
+        "silhouette": "Rund, schnell, immer mit einem Tablett voraus",
+        "outfit": "Zuckerrosa Kleid bis zum Boden, gestärkte Haube, Schürze mit Mehl",
+        "distinguishingFeature": "Eine weiße Haube, die beim Lachen verrutscht, und Mehl auf beiden Wangen",
+        "idleAnimation": "Wirft einen unsichtbaren Krapfen hoch und fängt ihn mit dem Mund"
+      },
+      "motiveAndConflict": "Bettina backt Masken aus Zucker, so fein, dass man hindurchsehen kann. Der Graf hat jede probiert, meistens schon am Vormittag. Singen kann sie auch, aber das weiß nur eine.",
+      "blackoutAlibi": "Stand beim Sonnentanz im Speisesaal, gleich neben Tazio.",
+      "roleSecret": "Sie hat zwei Dosen verwechselt. Auf allen Perücken liegt heute Puderzucker.",
+      "persoenlichesZiel": "Niemand soll eine Perücke ablecken.",
+      "nebendelikt": {
+        "id": "nd_puder",
+        "text": "Hat zwei Dosen verwechselt. Auf allen Perücken im Haus liegt heute Puderzucker."
+      },
+      "loyalitaet": {
+        "zu": "tazio",
+        "grund": "Tazio hat ihr gesagt, sie tanze wie ein Vogel. Sie hat nicht gefragt, wie welcher."
+      },
+      "luegen": [
+        {
+          "id": "luege_bettina_puder",
+          "behauptung": "Die Perücken sind mit feinstem Reispuder gepudert.",
+          "wahrheit": "Es ist Puderzucker. Der Reispuder steckt in den Krapfen, und niemand hat sich beschwert.",
+          "duWahrheit": "Es ist Puderzucker. Der Reispuder steckt in den Krapfen, und niemand hat sich beschwert."
+        }
+      ],
+      "look": {
+        "haut": "#f4d2bc",
+        "haar": "#c58a4b",
+        "kopf": "none",
+        "statur": "broad",
+        "schnitt": "dress"
+      },
+      "alltag": "Gibt jedem Krapfen einen Namen. Den letzten auf dem Teller nennt sie immer Giovanni."
+    },
+    {
+      "id": "oreste",
+      "name": "Oreste",
+      "vollerName": "Doktor Oreste Anatra",
+      "aussprache": "o-RES-te",
+      "age": 51,
+      "geschlecht": "m",
+      "herkunft": "aus Padua",
+      "tier": 2,
+      "besetzungsplatz": 6,
+      "minPlayers": 6,
+      "roleTitle": "Der Doktor",
+      "isPotentialKiller": false,
+      "colorCode": "#33333D",
+      "farbname": "Rabenschwarz",
+      "startRoom": "werkstatt",
+      "ermittlungsOrt": "an_den_gipskoepfen",
+      "coordinates": {
+        "x": 14.5,
+        "y": 21.5
+      },
+      "visualSpecs": {
+        "silhouette": "Hager, lang, beugt sich zu jedem hinunter wie ein Storch",
+        "outfit": "Rabenschwarzer Mantel bis zum Boden, breiter Hut, Handschuhe",
+        "distinguishingFeature": "Eine Schnabelmaske, in der es verdächtig nach Mandelkeksen riecht",
+        "idleAnimation": "Fühlt der Luft den Puls, nickt ernst und gibt ihr eine Möhre"
+      },
+      "motiveAndConflict": "Doktor Oreste Anatra behandelt die besten Familien der Stadt. Seine Rezepte sind ungewöhnlich, viel Heu ist dabei, aber alle werden gesund. Der Graf sagte einmal: „Noch nie hat mir ein Arzt die Hufe gelobt.“",
+      "blackoutAlibi": "Stand beim Sonnentanz in der Maskenwerkstatt, gleich neben Fiammetta.",
+      "roleSecret": "Er ist eigentlich Tierarzt. In Venedig gibt es keine Pferde.",
+      "persoenlichesZiel": "Niemand soll sein Zeugnis genau lesen.",
+      "nebendelikt": {
+        "id": "nd_tierarzt",
+        "text": "Ist eigentlich Tierarzt. In Venedig gibt es keine Pferde, darum behandelt er jetzt Menschen, so ähnlich."
+      },
+      "loyalitaet": {
+        "zu": "fiammetta",
+        "grund": "Fiammetta hat ihm die Schnabelmaske geschenkt, damit niemand sieht, wenn er rot wird."
+      },
+      "luegen": [
+        {
+          "id": "luege_oreste_zeugnis",
+          "behauptung": "Ich habe in Padua Medizin studiert.",
+          "wahrheit": "Er hat in Padua Pferde studiert. Mit Auszeichnung, darauf besteht er.",
+          "duWahrheit": "Du hast in Padua Pferde studiert. Mit Auszeichnung, darauf bestehst du."
+        }
+      ],
+      "look": {
+        "haut": "#ead0b8",
+        "haar": "#6d6a66",
+        "kopf": "none",
+        "statur": "tall",
+        "schnitt": "suit"
+      },
+      "alltag": "Klopft jedem zur Begrüßung zweimal auf den Rücken und sagt leise: „Brav.“"
+    },
+    {
+      "id": "eusebio",
+      "name": "Eusebio",
+      "vollerName": "Eusebio Tron",
+      "aussprache": "eu-SE-bio",
+      "age": 68,
+      "geschlecht": "m",
+      "herkunft": "aus Venedig",
+      "tier": 3,
+      "besetzungsplatz": 7,
+      "minPlayers": 7,
+      "roleTitle": "Der Haushofmeister",
+      "isPotentialKiller": false,
+      "colorCode": "#97A0AC",
+      "farbname": "Silbergrau",
+      "startRoom": "wasserhalle",
+      "ermittlungsOrt": "in_der_wasserhalle",
+      "coordinates": {
+        "x": 23.5,
+        "y": 21.5
+      },
+      "visualSpecs": {
+        "silhouette": "Kerzengerade, würdevoll, geht manchmal gegen Türen",
+        "outfit": "Silbergrauer Gehrock mit goldenen Tressen, Kniehose, weiße Handschuhe, Schnallenschuhe und eine gepuderte Perücke",
+        "distinguishingFeature": "Ein langer Stab mit silbernem Knauf, mit dem er unauffällig den Weg ertastet",
+        "idleAnimation": "Klopft mit dem Stab auf den Boden und meldet mit lauter Stimme einen Stuhl an"
+      },
+      "motiveAndConflict": "Eusebio dient dem Haus seit fünfzig Jahren. Er war schon da, als der junge Graf einmal lange verreist war und so verändert heimkam. Darüber spricht er nicht.",
+      "blackoutAlibi": "Stand beim Sonnentanz unten in der Wasserhalle, gleich neben Nico.",
+      "roleSecret": "Er sieht fast nichts mehr und gibt es nicht zu. Die Gäste erkennt er am Schritt.",
+      "persoenlichesZiel": "Niemand soll ihm etwas zum Vorlesen geben.",
+      "nebendelikt": {
+        "id": "nd_augen",
+        "text": "Sieht fast nichts mehr und gibt es nicht zu. Er erkennt alle Gäste am Schritt."
+      },
+      "loyalitaet": {
+        "zu": "nico",
+        "grund": "Nico führt ihn abends über die nassen Stufen und sagt jedes Mal, er selbst brauche jemanden zum Festhalten."
+      },
+      "luegen": [
+        {
+          "id": "luege_eusebio_augen",
+          "behauptung": "Ich sehe wie ein Falke.",
+          "wahrheit": "Er sieht wie ein Maulwurf. Dafür hört er am Schritt, wer Schulden hat.",
+          "duWahrheit": "Du siehst wie ein Maulwurf. Dafür hörst du am Schritt, wer Schulden hat."
+        }
+      ],
+      "look": {
+        "haut": "#eec6aa",
+        "haar": "#d9d6d0",
+        "kopf": "none",
+        "statur": "tall",
+        "schnitt": "suit"
+      },
+      "alltag": "Poliert jeden Morgen den Löwenkopf an der Bibliothek. Manchmal auch die Klinke daneben, die er für den Löwen hält."
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "vollerName": "Aurora Bellacanti",
+      "aussprache": "au-RO-ra",
+      "age": 46,
+      "geschlecht": "w",
+      "herkunft": "aus Neapel",
+      "tier": 3,
+      "besetzungsplatz": 8,
+      "minPlayers": 8,
+      "roleTitle": "Die Primadonna",
+      "isPotentialKiller": false,
+      "colorCode": "#E0913A",
+      "farbname": "Aprikosengelb",
+      "startRoom": "musikzimmer",
+      "ermittlungsOrt": "am_cembalo",
+      "coordinates": {
+        "x": 27.5,
+        "y": 5.5
+      },
+      "visualSpecs": {
+        "silhouette": "Üppig, strahlend, betritt jeden Raum zweimal, falls es beim ersten Mal jemand verpasst hat",
+        "outfit": "Aprikosengelbes Kleid mit so weitem Rock, dass sie seitwärts durch Türen geht, dazu eine turmhohe, gepuderte Perücke mit drei Federn und ein Schönheitsfleck",
+        "distinguishingFeature": "Ein Fächer aus Straußenfedern, hinter dem man manchmal zwei Stimmen hört",
+        "idleAnimation": "Breitet die Arme aus, holt tief Luft und überlegt es sich anders"
+      },
+      "motiveAndConflict": "Aurora singt seit dreißig Jahren an der Oper. Ihr hohes C ist so berühmt, dass Leute dafür aus Mailand kommen. Der Graf weinte jedes Mal. Er sagte, er weine für beide.",
+      "blackoutAlibi": "Stand beim Sonnentanz im Musikzimmer, gleich neben Ginevra.",
+      "roleSecret": "Ihr hohes C singt seit zwei Jahren Bettina, hinter dem Vorhang.",
+      "persoenlichesZiel": "Niemand soll hinter den Vorhang schauen.",
+      "nebendelikt": {
+        "id": "nd_hohes_c",
+        "text": "Ihr berühmtes hohes C singt seit zwei Jahren die Zuckerbäckerin, hinter dem Vorhang."
+      },
+      "loyalitaet": {
+        "zu": "ginevra",
+        "grund": "Ginevra schreibt ihr seit Jahren die Dankesreden. Sie sind so schön, dass Aurora sich selbst gern zuhört."
+      },
+      "luegen": [
+        {
+          "id": "luege_aurora_c",
+          "behauptung": "Mein hohes C ist besser denn je.",
+          "wahrheit": "Es ist besser denn je, weil es von Bettina kommt. Aurora bewegt dazu den Mund und die Arme.",
+          "duWahrheit": "Es ist besser denn je, weil es von Bettina kommt. Du bewegst dazu den Mund und die Arme."
+        }
+      ],
+      "look": {
+        "haut": "#d9a07a",
+        "haar": "#2b1a16",
+        "kopf": "none",
+        "statur": "broad",
+        "schnitt": "dress"
+      },
+      "alltag": "Trinkt jeden Abend heiße Milch mit Honig und nennt es Arbeit."
+    }
+  ]
+}

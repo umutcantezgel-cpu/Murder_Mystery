@@ -288,7 +288,8 @@ class NahaufnahmeSpiel extends ChangeNotifier {
   }
 
   static Offset _innen(Offset o, SuchDing d, Rect r) {
-    final b = math.min(d.halbeBreite * 0.6, r.width / 2), h = math.min(d.halbeHoehe * 0.6, r.height / 2);
+    // Ein Hauch weniger als die Hälfte: Gerundet könnte sonst links größer sein als rechts.
+    final b = math.min(d.halbeBreite * 0.6, r.width * 0.499), h = math.min(d.halbeHoehe * 0.6, r.height * 0.499);
     return Offset(o.dx.clamp(r.left + b, r.right - b), o.dy.clamp(r.top + h, r.bottom - h));
   }
 
@@ -369,6 +370,9 @@ class NahaufnahmeSpiel extends ChangeNotifier {
     if (d > lichtRadius * 1.25) return 0;
     return ((d - 2.5) / 6).clamp(0.2, 1.0) * ((lichtRadius * 1.25 - d) / 7).clamp(0.0, 1.0);
   }
+
+  /// Ist [f] eine Vertiefung, die im Licht der Lampe gerade hervortritt?
+  bool _imStreiflicht(SuchDing f) => f.sicht == Sicht.lampe && (dunkel || werkzeug == Suchwerkzeug.lampe) && !verdeckt(f) && streiflicht(f) > 0.15;
 
   void waehle(Suchwerkzeug w) {
     gegriffen = null;
@@ -471,7 +475,7 @@ class NahaufnahmeSpiel extends ChangeNotifier {
     // Was im Licht der Lampe schon zu sehen war, darf man sofort antippen. Das Antippen selbst
     // rückt die Lampe genau darüber, dort ist eine Vertiefung kaum noch zu erkennen.
     for (final f in funde) {
-      if (f.sicht == Sicht.lampe && (dunkel || werkzeug == Suchwerkzeug.lampe) && !verdeckt(f) && streiflicht(f) > 0.15) f.gesehen = true;
+      if (_imStreiflicht(f)) f.gesehen = true;
     }
     bewege(p);
     // Ein Tipp ins Finstere holt nur das Licht dorthin.
@@ -499,6 +503,32 @@ class NahaufnahmeSpiel extends ChangeNotifier {
     }
     fehlgriffe++;
     return (folge: Tippfolge.nichts, ding: null);
+  }
+
+  /// Was gerade offen vor Augen liegt: Funde und Krimskrams gleich, damit nichts verrät, was zählt.
+  Iterable<SuchDing> get _vorAugen sync* {
+    yield* funde.where((f) => !f.gefunden && (sichtbar(f) || _imStreiflicht(f)));
+    if (werkzeug == Suchwerkzeug.lupe) return;
+    yield* decken;
+    yield* beiwerk.where((d) => !verdeckt(d) && (!dunkel || (lampe - d.ort).distance < lichtRadius * 0.85));
+  }
+
+  /// Liegt bei [p] etwas, das man anfassen kann?
+  bool greifbar(Offset p, {double rand = 2.6}) => _vorAugen.any((d) => d.trifft(p, rand: d.istFund ? rand : 1.2));
+
+  /// Das nächste kleine Ding neben [p], auf das ein Fadenkreuz von selbst rücken darf.
+  Offset? raste(Offset p) {
+    Offset? best;
+    var nah = 6.0;
+    for (final d in _vorAugen) {
+      if (math.max(d.halbeBreite, d.halbeHoehe) > 4) continue;
+      final weit = (d.ort - p).distance;
+      if (weit < nah) {
+        best = d.ort;
+        nah = weit;
+      }
+    }
+    return best;
   }
 
   void sichere(SuchDing f) {

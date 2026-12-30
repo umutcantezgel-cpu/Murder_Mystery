@@ -3420,6 +3420,10 @@
     "bericht"
    ],
    "titel": "Du auch?",
+   "zu": [
+    5.5,
+    5.5
+   ],
    "personen": {
     "schutz_gross": "am_druckmesser",
     "schutz_klein": "am_telefon"

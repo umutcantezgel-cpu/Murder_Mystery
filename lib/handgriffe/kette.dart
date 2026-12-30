@@ -76,6 +76,9 @@ class _MenschenketteState extends HandgriffZustand<Menschenkette> {
   }
 
   @override
+  Object? dingBei(Offset p) => _bei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   late final Map<String, FigureLook> _looks = {
@@ -329,7 +332,7 @@ class _Maler extends CustomPainter {
         ..strokeWidth = 0.5
         ..color = const Color(0xFFFFD37A));
     }
-    if (z.zeigerSichtbar && !spiel.geschafft) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !spiel.geschafft) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

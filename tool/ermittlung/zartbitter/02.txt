@@ -493,7 +493,7 @@ Auf dem Teller vor ihr liegen jetzt drei Pralinen.
 philippa: Der Nebel. Er hat sie aufgelöst.
 = The fog. It dissolved them.
 
-@ereignis e_kakao wenn=thema:valentin_saecke,thema:rosalie_turm,thema:eugenie_buecher gibt=za_ordnung,f_tasse
+@ereignis e_kakao wenn=thema:valentin_saecke,thema:rosalie_turm,thema:eugenie_buecher gibt=za_ordnung,f_tasse zu=29.5/14.5
 # Zehn Uhr
 = Ten o'clock
 Um zehn gibt es Kakao. Das ist seit vierzig Jahren so. Herr Himmelreich kommt immer als Erster und nimmt die Tasse mit dem Sprung.
@@ -907,7 +907,7 @@ Am Kamin hängt nur noch das Samtband. Die Schleife wurde sorgfältig aufgebunde
 Um Viertel nach acht hing der Löffel noch da. Vor dem Nebel hing nur noch das Band. Jemand hat ihn dazwischen genommen, bei hellem Licht.
 = At a quarter past eight the spoon was still there. Before the fog there was only the ribbon. Somebody took it in between, in bright light.
 
-@ereignis e_packan wenn=thema:kaspar_eis
+@ereignis e_packan wenn=thema:kaspar_eis zu=22.5/6.5
 # Handschuhe
 = Gloves
 Er geht voraus in den Kühlraum. An einem Nagel hängen zwei Paar dicke Handschuhe. Das kleinere gibt er dir.
@@ -1428,7 +1428,7 @@ Für jeden spricht jemand. Einer von acht {luegt}.
 
 // ---------------------------------------------------------------- Mitternacht
 
-@ereignis e_zwoelf wenn=bericht
+@ereignis e_zwoelf wenn=bericht zu=29.5/14.5
 # Zwölf
 = Twelve
 Im Flur schlägt die Uhr. Niemand hat daran gedacht, sie anzuhalten.
@@ -1460,7 +1460,7 @@ ich: Es war ein Tablett, Finchen. Mehr war es nicht.
 = It was a tray, Finchen. It was nothing more than that.
 Sie nickt dreimal. Beim dritten Mal glaubt sie es ein bisschen.
 = She nods three times. The third time she believes it a little.
-@ereignis e_fest wenn=ereignis:e_zwoelf
+@ereignis e_fest wenn=ereignis:e_zwoelf zu=12.5/9.5
 # Sie hält
 = It holds
 Valentin kommt aus dem Flur. Er hat eine Haselnuss über den Boden rollen lassen und ihr nachgehorcht, bis zur anderen Wand.

@@ -2061,7 +2061,7 @@
       "text": "Genauso. Ein langes Wort. Es fehlt sauber, mit vier geraden Kanten."
      },
      {
-      "was": "kratzer",
+      "was": "zacken",
       "x": 76,
       "y": 30,
       "gross": 0.8,
@@ -2288,6 +2288,10 @@
     "raetsel:r_koffer"
    ],
    "titel": "Sechzig",
+   "zu": [
+    28.3,
+    4.5
+   ],
    "personen": {
     "idris": [
      25.5,
@@ -2358,6 +2362,10 @@
     "raetsel:r_lohn"
    ],
    "titel": "Zahltag",
+   "zu": [
+    16.5,
+    15.5
+   ],
    "personen": {
     "adelheid": [
      16.5,

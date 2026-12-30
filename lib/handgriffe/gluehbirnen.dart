@@ -54,6 +54,9 @@ class _GluehbirnenState extends HandgriffZustand<Gluehbirnen> {
   }
 
   @override
+  Object? dingBei(Offset p) => _birneBei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -273,7 +276,7 @@ class _Maler extends CustomPainter {
     if (!spiel.alle) _ring(c, uhr);
     c.scale(z.einheit);
     maleEffekte(c, z.effekte, uhr);
-    if (tasten) maleZeiger(c, z._zeiger);
+    if (tasten) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     c.restore();
   }
 

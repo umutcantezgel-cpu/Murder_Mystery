@@ -1,0 +1,54 @@
+{
+ "format": "nachspiel/1",
+ "akte": "maskenball",
+ "wahrheiten": [
+  {
+   "pfad": "tazio",
+   "art": "brief",
+   "datum": "Tanzschule am Platz, am 3. Oktober 1764",
+   "titel": "Die leere erste Reihe",
+   "zeilen": [
+    "Liebes Büro! Wir haben jetzt vierzehn Schüler und nur dreizehn Paar Füße, die wollen. An der Tür steht „Schule Ballarin“. In der ersten Reihe bleibt immer ein Platz frei, denn dort wollte der Graf stehen. Er hatte sich schon angemeldet, für Anfänger.",
+    "Tazio schickt mir aus dem Gefängnis jede Woche einen Tanz. Er malt nur die Füße auf, von oben. Letzte Woche waren es drei. Ich habe lange gerätselt. Dann habe ich begriffen: Der dritte Fuß gehört dem, der einen auffängt.",
+    "Die Waden stehen bei uns im Schrank, auf einem eigenen Brett. Wer sich nicht traut, darf sie einmal anziehen. Die meisten geben sie nach zehn Minuten zurück. Sie sagen, es kratzt, und außerdem geht es auch ohne."
+   ],
+   "satz": "Ihre Bettina, Leiterin für Anfänger und Krapfen. Den Menuettschritt kann ich jetzt. Es hat nur elf Zehen gekostet."
+  },
+  {
+   "pfad": "fiammetta",
+   "art": "brief",
+   "datum": "Markusplatz, am 1. Februar 1765",
+   "titel": "Das Schaufenster",
+   "zeilen": [
+    "Verehrte Detektei! Der Laden am Markusplatz ist offen. Die Miete ist für zehn Jahre bezahlt, und die alte Rechnung auch. Beides lag bei einem Notar, in einem Umschlag mit Krapfenflecken. Darauf stand: „Morgen!“ Diesmal hat er Wort gehalten.",
+    "Ich führe den Laden, bis Fiammetta wieder da ist. Verkaufen kann ich nicht gut, denn ich frage immer zuerst nach dem Husten. Aber die Leute kommen gern. Der Doge war auch hier. Er hat sich im Fenster gesehen, mit Ohren, und sehr lange nichts gesagt. Dann hat er zwei gekauft.",
+    "Ganz hinten liegt eine Maske, die niemand kaufen darf. Fiammetta hat sie mir geschickt. Sie hat Eselsohren und ein rundes Gesicht, und die Perücke sitzt zu weit links. Er lächelt. Ich lege ihr jeden Abend einen Mandelkeks hin. Morgens ist er weg, aber das können auch Mäuse sein."
+   ],
+   "satz": "Doktor Oreste Anatra, Verkäufer und Tierarzt. Das zweite Wort schreibe ich jetzt überall dazu. Der Admiral kommt trotzdem."
+  },
+  {
+   "pfad": "nico",
+   "art": "meldung",
+   "datum": "Hafenbuch der Stadt, am 12. Mai 1764",
+   "titel": "Ein Schiff legt ab",
+   "zeilen": [
+    "Heute früh um sechs lief das große Schiff aus, das der Graf bestellt hatte. Es heißt „Beppe“. An Bord sind vierzig Leute, und jeder trägt eine Weste aus Kork. Beim Ablegen hat es geknistert wie ein Kaminfeuer. Ich habe es bis zur letzten Boje gehört.",
+    "Ein Kapitän fehlt. In der Kajüte hängt seine Jacke und wartet. Die Mannschaft hat abgestimmt und fährt so lange mit einem alten Steuermann. Der hat eine Bedingung gestellt. Alle an Bord müssen schwimmen lernen, er selbst zuerst.",
+    "Nico hat aus dem Gefängnis die zweite Zeile geschickt. Fünfzehn Jahre hat er danach gesucht. Ich habe sie den Brücken vorgesungen, einer nach der anderen. Bei der letzten hat jemand mitgesungen. Ich weiß nicht, wer. Aber der linke Stiefel klang vertraut."
+   ],
+   "satz": "Eusebio Tron, Haushofmeister. Diktiert, nicht geschrieben. Ich sehe nämlich fast nichts, und das darf jetzt jeder wissen."
+  },
+  {
+   "pfad": "ginevra",
+   "art": "brief",
+   "datum": "Theater San Luca, am 26. Dezember 1764",
+   "titel": "Der Onkel, der das Salz verschenkte",
+   "zeilen": [
+    "Mein lieber Schatz von der Detektei! Gestern war Premiere. Auf dem Zettel stand zum ersten Mal kein Herr Topolino, sondern: „Von Ginevra Serafin“. Man hat ihr dafür zwei Kerzen und ein Pult in die Zelle gestellt. Sie sagt, das Licht dort sei besser als zu Hause.",
+    "Es ist dasselbe Stück wie immer, nur mit einem neuen Schluss. Der Onkel zählt das Salz, und alle lachen. Dann schüttet er es auf die Straße, weil draußen jemand ausgerutscht ist. Da hat keiner mehr gelacht. Es war so still, dass ich mein eigenes Kleid gehört habe.",
+    "Danach habe ich gesungen. Das hohe C kam von links, denn dort stand Bettina, ganz ohne Vorhang. In unserer Loge war ein Platz frei. Auf dem Polster lag ein Krapfen. Ich habe niemanden gefragt, wer das war. Manche Rollen lässt man besser unbesetzt."
+   ],
+   "satz": "Ihre Aurora Bellacanti. Der Beifall dauerte elf Minuten. Ich habe mich nur neunmal verbeugt, denn ich werde bescheiden."
+  }
+ ]
+}

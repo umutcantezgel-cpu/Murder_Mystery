@@ -201,6 +201,30 @@ const Map<String, int> geraeuschNamen = {
   'butler_lied_79': 1,
   'butler_lied_81': 1,
   'butler_lied_83': 1,
+  // „Einbruch rückwärts“
+  'nacht_miau': 4,
+  'nacht_ente': 4,
+  'nacht_murmel': 3,
+  'nacht_diele': 4,
+  'nacht_huch': 3,
+  'nacht_wach': 3,
+  'nacht_ruhe': 3,
+  'nacht_funk': 4,
+  'nacht_taste': 3,
+  'nacht_summ_0': 2,
+  'nacht_summ_1': 2,
+  'nacht_summ_2': 2,
+  'nacht_rums': 3,
+  'nacht_heben': 3,
+  'nacht_dietrich': 4,
+  'nacht_seil': 4,
+  'nacht_hakt': 2,
+  'nacht_laden': 2,
+  'nacht_lade': 3,
+  'nacht_mhm': 3,
+  'nacht_hm': 3,
+  'nacht_geschafft': 2,
+  'nacht_kreis': 2,
   // Blinde Passagiere
   'pass_ablegen': 1,
   'pass_ankommen': 1,
@@ -469,6 +493,8 @@ const Map<String, int> fernNamen = {
   'seil': 2,
   'eis': 2,
   'turm': 2,
+  'pfau': 2,
+  'gondel': 2,
 };
 
 /// Atmosphären aus Stimmen, gemischt mit `werkstatt/gaeste.py`, je Datei
@@ -528,19 +554,26 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
   'szene_baumnadelt', 'szene_krapfenbiss', 'szene_dachrinnen', 'szene_schneebrett', 'szene_lochtlangsam', 'szene_kassestimmt', 'szene_sternschnuppe', 'szene_geduldhorn', 'szene_dachziegel', 'szene_bushaelt', 'szene_busfaehrt', 'szene_zaehneputzen', 'szene_landungsbruecken', 'szene_schneeglocke', 'szene_schubladenhopp', 'szene_schneehaufen',
   // Die gespielten Anfänge von Ravensmoor und Nachtexpress ab Kapitel 2
   'szene_hauswaechst', 'szene_treppensitz', 'szene_lufthalten', 'szene_luftraus', 'szene_kerzeweg', 'szene_chemiekasten', 'szene_flaschesteht', 'szene_teezweimal', 'szene_schiebefenster', 'szene_tassespuelt', 'szene_katzeputzt', 'szene_butterhart', 'szene_fegtfern', 'szene_hundertgeraeusche', 'szene_heizungseufzt', 'szene_tellerquietscht', 'szene_tellerblitzt', 'szene_zugtutso', 'szene_fremderbalkon',
+  // Womit der Erzähler einen Krimiabend eröffnet
+  'szene_gluckst', 'szene_esel', 'szene_kuh', 'szene_uebtfloete', 'szene_pudding', 'szene_nachrichten', 'szene_nachrichtenflut', 'szene_tonnengesang', 'szene_stabdrei', 'szene_tauben', 'szene_tabletts', 'szene_walzespielt', 'szene_walzeaus', 'szene_tanzschritt', 'szene_stepptanz', 'szene_schlittenfahrt', 'szene_ruettelbett', 'szene_gameshow', 'szene_rasenmaeher', 'szene_knaecke', 'szene_kaugummi',
+  // Die gespielten Anfänge von Blue Palm, Schlosskeller und Gewölbe ab Kapitel 2
+  'szene_rauschzimmer', 'szene_liedweg', 'szene_kaffeehaut', 'szene_jukeboxfalsch', 'szene_waschkueche', 'szene_tintelaeuft', 'szene_allesehen', 'szene_ueberhoert', 'szene_wandkommt', 'szene_zweischweigen', 'szene_heisererwind', 'szene_ohnee', 'szene_buchtropft', 'szene_rueckblick_1', 'szene_rueckblick_2', 'szene_rueckblick_3', 'szene_schimpft', 'szene_bauchtasche', 'szene_neunzehnloeffel', 'szene_ollisteht', 'szene_brotkruste', 'szene_streuwagen', 'szene_grossgaehnt', 'szene_feuergeht', 'szene_verstummt_1', 'szene_verstummt_2', 'szene_verstummt_3', 'szene_allereden', 'szene_zugluft', 'szene_fuchsbellt', 'szene_anrufbeantworter',
+  // Die gespielten Anfänge von Sendeschluss ab Kapitel 2
+  'szene_ashcombe', 'szene_tasseschiebt', 'szene_stuhlpetzt', 'szene_heizluefter', 'szene_sechsschritte', 'szene_tellerlos', 'szene_bildwand', 'szene_legtauf', 'szene_passtnicht', 'szene_buegelweg', 'szene_falscherbote', 'szene_rufleise', 'szene_mundzu', 'szene_marliesrennt', 'szene_bandecke', 'szene_massbandheim', 'szene_dreinoten', 'szene_vierundzwanzig', 'szene_buerstehin', 'szene_kaffeegegangen', 'szene_gondelschlaeft', 'szene_hausschlaeft', 'szene_nichtsmehr', 'szene_tautropft', 'szene_urlaubsstempel', 'szene_ausschnittbuero', 'szene_gefaengnisglocke',
+  'szene_scheibeklopf', 'szene_stiefelquietscht', 'szene_hoeflich_1', 'szene_hoeflich_2', 'szene_hoeflich_3', 'szene_hahnzu', 'szene_beckenlampe', 'szene_salatseufzt', 'szene_schnarchfilter', 'szene_schnarchmuehle', 'szene_schnarchsieb', 'szene_schnarchkanne', 'szene_zacken', 'szene_dumpferschlag', 'szene_spatzenbad', 'szene_butterreise', 'szene_tomateschlapp', 'szene_kleinemuenze', 'szene_strickmantel', 'szene_sturmabbruch', 'szene_sandlid', 'szene_kamelgross', 'szene_kamelklein', 'szene_vanille', 'szene_sternkoenigin', 'szene_knopfblick', 'szene_knopfheben', 'szene_stempelteig', 'szene_laternenseil', 'szene_sonnenbrand', 'szene_unterstreicht', 'szene_satzzu', 'szene_wuestenhochzeit', 'szene_wischlied_1', 'szene_wischlied_2', 'szene_wischlied_3', 'szene_torklavier', 'szene_schluessellochplausch_1', 'szene_schluessellochplausch_2', 'szene_schluessellochplausch_3', 'szene_toreins', 'szene_insregal', 'szene_nachttinte', 'szene_waechteruhr', 'szene_flockenfuss_1', 'szene_flockenfuss_2', 'szene_flockenfuss_3', 'szene_flockenfuss_4', 'szene_mausschlaeft', 'szene_handabdruecke', 'szene_schornsteinleer',
 };
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
 /// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang, und eine ruhige
 /// Fassung für die Gespräche, `musik_<akte>_ruhig.ogg`.
-const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter'};
+const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter', 'maskenball'};
 
 /// „Der Butler war’s!“: So schnell läuft die Musik in ihren vier Gängen (`spiel_butler_1` bis `_4`), in Schlägen je Minute.
 /// Dazwischen dreht das Spiel die Platte ein wenig schneller oder langsamer.
 const List<int> butlerGaenge = [120, 144, 172, 204];
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'spiel_gesucht', 'spiel_passagiere_abend', 'spiel_maulwurf', 'spiel_stammrunde', 'spiel_elstern', 'spiel_boule', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_ferdinand', 'verhoer_rosalie', 'verhoer_florentin', 'verhoer_valentin', 'verhoer_philippa', 'verhoer_kaspar', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'schleichen_schoko', 'spiel_vogelfrei'};
+const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'spiel_gesucht', 'spiel_passagiere_abend', 'spiel_maulwurf', 'spiel_stammrunde', 'spiel_elstern', 'spiel_boule', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_ferdinand', 'verhoer_rosalie', 'verhoer_florentin', 'verhoer_valentin', 'verhoer_philippa', 'verhoer_kaspar', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'schleichen_schoko', 'spiel_vogelfrei', 'spiel_rueckwaerts'};
 
 /// Stücke, die in Schichten wachsen: `musik_<name>.ogg` allein, darüber `musik_<name>_s1.ogg` bis `_s<Zahl>.ogg`,
 /// alle gleich lang. Wie viele zu hören sind, sagt die Spannung von 0 bis 1.
@@ -558,7 +591,7 @@ const List<String> liedSprachen = ['de', 'en'];
 /// Viertes Stück je Akte für die langen Kapitel, dazu Verhöre, die nur in einem
 /// Kapitel vorkommen. Sie liegen in `nacht/` statt in `musik/`, weil nur PC und
 /// Web sie mitbringen: Auf Handys zählt jedes Megabyte.
-final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_ferdinand', 'verhoer_rosalie', 'verhoer_florentin', 'verhoer_valentin', 'verhoer_philippa', 'verhoer_kaspar', 'zart_runde', 'zart_stunde', 'zart_klonk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'schleichen_schoko', 'altstadt_regen', 'einer_mehr', 'verhoer_fahrstuhl', 'kammerspiele', 'verhoer_fluestern', 'donnerstag', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s'], 'hundert_stuehle', 'fuenf_leitungen', 'nachdenken', 'danach', 'ganz', 'zwei_stuehle', 'maskenball', 'tauwetter', 'haltestellen', 'unterwegs', 'fruehstueck', 'atempause', 'zwei_enden', 'geleucht', 'dreimal', 'glueck_auf', 'freibad', 'nummer_vier', 'waldmeister', 'von_hier', 'windstille', 'sechzig', 'nur_eine_decke', 'letzter_halt', 'sieben_b', 'dreizehn_sprossen', 'igel', 'achtundzwanzig_saetze', 'da_ist_er', 'alle_lachen', 'neununddreissig', 'zum_zweiten', 'freies_ende', 'alle_zehn', 'mit_mir', 'fuhre_fuenfzehn', 'vierzehn_fuhren', 'welche_zeile', 'angekommen', 'verhoer_pforte', 'ohne_absender', 'laengste_nacht', 'verhoer_moin', 'verhoer_hering', 'achtundzwanzig', 'laengsseits', 'ein_wort', 'zwoelf_karten'};
+final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_ferdinand', 'verhoer_rosalie', 'verhoer_florentin', 'verhoer_valentin', 'verhoer_philippa', 'verhoer_kaspar', 'zart_runde', 'zart_stunde', 'zart_klonk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'schleichen_schoko', 'altstadt_regen', 'einer_mehr', 'verhoer_fahrstuhl', 'kammerspiele', 'verhoer_fluestern', 'donnerstag', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s'], 'hundert_stuehle', 'fuenf_leitungen', 'nachdenken', 'danach', 'ganz', 'zwei_stuehle', 'bis_mitternacht', 'tauwetter', 'haltestellen', 'unterwegs', 'fruehstueck', 'atempause', 'zwei_enden', 'geleucht', 'dreimal', 'glueck_auf', 'freibad', 'nummer_vier', 'waldmeister', 'von_hier', 'windstille', 'sechzig', 'nur_eine_decke', 'letzter_halt', 'sieben_b', 'dreizehn_sprossen', 'igel', 'achtundzwanzig_saetze', 'da_ist_er', 'alle_lachen', 'neununddreissig', 'zum_zweiten', 'freies_ende', 'alle_zehn', 'mit_mir', 'fuhre_fuenfzehn', 'vierzehn_fuhren', 'welche_zeile', 'angekommen', 'verhoer_pforte', 'ohne_absender', 'laengste_nacht', 'verhoer_moin', 'verhoer_hering', 'achtundzwanzig', 'laengsseits', 'ein_wort', 'zwoelf_karten'};
 
 /// Atmosphären, Quellen und Szenengeräusche, die in jeder App stecken, weil die
 /// neun Akten, der Fall des Tages oder die Werkzeuge sie brauchen.
@@ -566,10 +599,11 @@ const Set<String> immerDabei = {
   // Der Regen der allerersten Minute.
   'atmo_altstadt_regen',
   'atmo_buero', 'atmo_garten', 'atmo_hurrikan', 'atmo_keller', 'atmo_morgen', 'atmo_neon', 'atmo_regen', 'atmo_salon', 'atmo_schneezug', 'atmo_studio', 'atmo_wind', 'atmo_wueste', 'atmo_zug',
-  'atmo_grab', 'atmo_regie', 'atmo_fest', 'atmo_tafel', 'atmo_schokolade',
+  'atmo_grab', 'atmo_regie', 'atmo_fest', 'atmo_tafel', 'atmo_schokolade', 'atmo_palazzo', 'atmo_kanal', 'atmo_hochwasser',
   'quelle_bienen', 'quelle_brummen', 'quelle_brunnen', 'quelle_fernseher', 'quelle_hahn', 'quelle_herd', 'quelle_jukebox', 'quelle_kamin', 'quelle_kessel', 'quelle_kuehlung', 'quelle_neon', 'quelle_regentonne', 'quelle_standuhr',
   'quelle_trockner', 'quelle_waschmaschine', 'quelle_generator', 'quelle_funk',
   'quelle_schokokessel', 'quelle_laufband', 'quelle_schokobrunnen', 'quelle_walzwerk', 'quelle_trueffel', 'quelle_torwerk', 'quelle_druckmesser',
+  'quelle_walze', 'quelle_pfau', 'quelle_gondel', 'quelle_wassertor',
   'quelle_band', 'quelle_umspulen', 'quelle_rauschen', 'quelle_pfeifton', 'quelle_glas', 'quelle_faden', 'quelle_schnarchen', 'quelle_schlafatem',
   'szene_beifall', 'szene_flackern', 'szene_funk', 'szene_klimpern', 'szene_kuckuck', 'szene_nadeln', 'szene_poltern', 'szene_quietschen', 'szene_ruck', 'szene_sandsturm', 'szene_steintuer', 'szene_wind', 'szene_hufe', 'szene_glas',
 };

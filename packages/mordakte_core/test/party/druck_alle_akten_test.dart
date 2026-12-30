@@ -23,7 +23,7 @@ void main() {
       if ((a['faehigkeiten'] as List).contains('druckspiel') && a['id'] != 'schlosskeller') a['id'] as String,
   ];
 
-  test('Alle Akten außer dem Schlosskeller haben hier ihre Druckfassung', () => expect(akten, hasLength(8)));
+  test('Alle Akten außer dem Schlosskeller haben hier ihre Druckfassung', () => expect(akten, hasLength(9)));
 
   for (final akte in akten) {
     test('$akte: jede Mappe passt auf ihre Seiten, jede Fassung hat vier Blätter', () async {

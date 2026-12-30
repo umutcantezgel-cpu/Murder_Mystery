@@ -1,0 +1,194 @@
+# Die Kapitel in der Detektei. Erstes Buch (eins bis zwölf): Marlies zögert, gesteht im siebten, atmet auf.
+# Zweites Buch (dreizehn bis vierundzwanzig): Marlies übt fragen, jeden Monat eine Frage.
+
+[geschichte_01 | regal_1961 | tragen 0 | walter]
+name: Die Kiste vor dem Regal | The Crate in Front of the Shelves
+anlass: Die Kiste mit den alten Zeitungen steht genau vor dem Regal, an das du musst. Obendrauf hat jemand eine Vase abgestellt, vermutlich vor sehr vielen Jahren. Walter hat zufällig noch zwei Hände frei. | The crate of old newspapers is standing right in front of the shelves you need to get to. Somebody has put a vase on top, probably a great many years ago. Walter happens to have two hands free.
+M: Herzlich willkommen. Das hier ist Ihr Dienstbuch. Es ist noch sehr weiß, aber das gibt sich. | A very warm welcome. This is your casebook. It is still very white, but that will pass.
+?: Wo fange ich an? > Oben links. Das haben alle so gemacht, und es hat sich bewährt. | Where do I start? > Top left. Everyone has done it that way, and it has stood the test of time.
+?: Eine schöne Farbe, das Blau. > Himmelblau. Ich hatte nie eine andere. Ihre Tinte ist sehr schön dunkel. | A lovely colour, that blue. > Sky blue. I never had any other. Your ink is beautifully dark.
+?: Der Kaktus braucht Platz. > Fensterbank, ganz links. Dort stand früher auch etwas mit Stacheln. | The cactus needs a spot. > Windowsill, far left. There used to be something prickly there before.
+
+[geschichte_02 | tassenregal | foto 0 | fatma]
+name: Das Bord mit den Tassen | The Shelf of Cups
+anlass: Fatma hat zum Einstand alle Tassen gespült, und jetzt weiß keiner mehr, welche wohin gehört. Marlies hat für solche Fälle ein Foto. Einer sagt an, einer stellt hin, und die Henkel zeigen nach rechts. | On her first day Fatma washed all the cups, and now nobody knows which goes where. Marlies has a photograph for such emergencies. One of you calls out, the other puts them back, handles to the right.
+M: Siebzehn Tassen, seit heute achtzehn. Jede hat ihren Platz, auch die, aus denen niemand mehr trinkt. | Seventeen cups, eighteen since today. Each has its place, even those nobody drinks from any more.
+?: Wem gehören die anderen? > Allen, die einmal hier saßen. Eine davon stelle ich noch jeden Morgen hin. | Whose are the others? > Everyone who ever sat here. One of them I still put out every morning.
+?: Fatma hat sie schon gezeichnet. > Ich habe es gesehen. Die angeschlagene lächelt auf dem Bild. | Fatma has already drawn them. > I saw. The chipped one is smiling in the picture.
+?: Eine hat einen Sprung. > Mehrere. Bei den guten sieht man es nur nicht. | One of them is cracked. > Several are. With the good ones you just can’t see it.
+
+[geschichte_03 | buecherregal | schluessel 1 | merle]
+name: Das Fach hinter den Lexika | The Compartment Behind the Encyclopedias
+anlass: Hinter den Nachschlagewerken sitzt ein Fach mit zwei Schlössern. In dieser Detektei hat offenbar niemand etwas mit nur einem gebaut. Zwei Schlüssel, zwei Leute, und Merle zählt sehr aufgeregt. | Behind the reference books is a compartment with two locks. Apparently nobody in this agency ever built anything with just one. Two keys, two people, and Merle is counting very excitedly.
+M: In den alten Büchern gibt es auch einen Rand. Ich habe gehofft, Sie überspringen ihn. Und ich habe gehofft, Sie tun es nicht. | The old books have margins, too. I hoped you would skip them. And I hoped you wouldn’t.
+?: Ich lese nur den Text. > Das haben Sie schon einmal versprochen. Ich lasse Ihnen trotzdem das Licht an. | I only read the text. > You promised that once before. I shall leave the light on for you all the same.
+?: Wir lesen beide Seiten. > Das hat Lenz mir am ersten Tag beigebracht. Ich dachte, es geht um Papier. | We read both sides. > Lenz taught me that on my first day. I thought it was about paper.
+?: Haben Sie Angst davor? > Nur vor dem Umblättern. | Are you afraid of it? > Only of turning the page.
+
+[geschichte_04 | regal_1927 | schmiere 1 | can]
+name: Die Schubladen im Archiv | The Drawers in the Archive
+anlass: Herr Kubin hat abgeschlossen und sieht alle paar Minuten mit der Taschenlampe nach, ob es auch so bleibt. In den Schubladen liegt etwas, das ihr heute noch braucht. Einer horcht, einer sucht. | Mr. Kubin has locked up, and every few minutes he checks with a torch that it stays that way. There is something in the drawers that you need today. One of you listens, the other searches.
+M: Es hat mich keiner gefragt. Das ist ein sehr bequemer Satz. Ich habe lange darin gewohnt. | Nobody asked me. That is a very comfortable sentence. I lived in it for a long time.
+?: Dann frage ich jetzt. > Heute noch nicht. Aber fragen Sie weiter. Man gewöhnt sich daran, wie an kaltes Wasser. | Then I am asking now. > Not today. But do keep asking. One gets used to it, as one does to cold water.
+?: Der Kaffee ist gut. > Oh. Das hat hier seit siebenunddreißig Jahren niemand mehr geschrieben. | The coffee is good. > Oh. Nobody has written that here for thirty-seven years.
+?: Wie lange denn? > So lange, dass ich jedes Muster in der Tapete kenne. | How long, exactly? > Long enough to know every pattern in the wallpaper.
+
+[geschichte_05 | uhr_5 | plan 1 | nachtweih]
+name: Im Dunkeln durch den Uhrensaal | Through the Clock Room in the Dark
+anlass: Nachts ist hier das Licht aus, und das Parkett ist älter als die meisten Uhren. Herr Nachtweih kennt jedes Brett beim Namen und hat die lauten angekreuzt. Einer liest den Plan, einer schleicht. | At night the lights are off, and the parquet is older than most of the clocks. Mr. Nachtweih knows every board by name and has marked the noisy ones. One of you reads the plan, the other tiptoes.
+M: Ein Wächter, der alles grüßt. Ich grüße morgens das Telefon. Man muss ja mit jemandem anfangen. | A watchman who greets everything. In the mornings I greet the telephone. One has to start with somebody.
+?: Grüßt es zurück? > Um neun. Meistens hat sich jemand verwählt. | Does it greet you back? > At nine. Usually it is a wrong number.
+?: Ich grüße jetzt die Uhren. > Alle vierzig? Dann sind Sie bis Donnerstag beschäftigt. | I greet the clocks now. > All forty? That will keep you busy until Thursday.
+?: Er ist sehr allein dort. > Dann gehen Sie noch einmal hin, wenn der Fall gelöst ist. Das sind die wichtigsten Besuche. | He is very much alone there. > Then go back once the case is solved. Those are the visits that matter most.
+
+[geschichte_06 | leerkiste_3 | tragen 1 | can]
+name: Die Kiste im Güterschuppen | The Crate in the Goods Shed
+anlass: Diese Kiste soll auf die andere Seite, und sie ist gar nicht so leer, wie sie tut. Obendrauf hat jemand eine Vase aus dem Fundbüro geparkt. Can trägt vorn, wenn du sagst, wohin. | This crate has to go to the other side, and it isn’t as empty as it pretends. Somebody has parked a vase from the lost property office on top. Can will carry the front, if you say which way.
+M: Ein Bahnhof, an dem kein Zug mehr fährt, und alle sitzen da und warten. Das hätte Lenz gefallen. | A station with no more trains, and everyone sits there waiting. Lenz would have liked that.
+?: Worauf warten die denn? > Meistens darauf, dass jemand sie fragt, worauf sie warten. | What are they waiting for? > Mostly for somebody to ask them what they are waiting for.
+?: Im Fundbüro liegen vierzig Schirme. > Einer davon ist vermutlich meiner. Ich nehme jeden, der aufgeht. | There are forty umbrellas in lost property. > One of them is probably mine. I shall take any that opens.
+?: Es schneit immer noch. > Dann nehmen Sie den Schal. Der hängt seit Lenz an der Tür. | It is still snowing. > Then take the scarf. It has been hanging on the door since Lenz.
+
+[geschichte_07 | brunnen | seil 1 | krall]
+name: Der Mond am Seil | The Moon on the Rope
+anlass: Der Mond aus Sperrholz muss hinauf in den Bühnenhimmel, bevor der Vorhang aufgeht. Er ist schwerer, als ein Mond sein sollte. Geht hinter der Bühne ein Laden auf, hängt er am besten ganz still. | The plywood moon has to go up into the stage sky before the curtain rises. It is heavier than a moon ought to be. If a shutter opens backstage, it had better hang quite still.
+M: Heute schreibe ich nichts an den Rand. Heute sage ich es laut. Sehen Sie danach bitte noch einmal in die Mappe vom Sendeschluss. | Today I shall write nothing in the margin. Today I shall say it aloud. Afterwards, please look into the Sign-Off file once more.
+?: Ich sitze in Reihe zwei. > Das weiß ich. Ich sehe nicht hin. Ich sehe auf den Kragen daneben. | I am sitting in row two. > I know. I shan’t look. I shall look at the collar next to you.
+?: Toi, toi, toi. > Danke sagt man da nicht. Ich habe es trotzdem gedacht. | Break a leg. > One isn’t supposed to say thank you. I thought it anyway.
+?: Sie müssen das nicht. > Doch. Müssen ist heute einmal das richtige Wort. | You don’t have to. > I do. For once, have to is exactly the right phrase.
+
+[geschichte_08 | kuechentisch | klopfen 1 | milo]
+name: Klopfen im Treppenhaus | Knocking in the Stairwell
+anlass: Im ganzen Haus geht heute keine Tür auf, nicht einmal für die Klingel. Milo kennt für jeden hier ein eigenes Klopfzeichen. Einer kennt den Takt, einer findet die Tür. | Not a single door in the house is opening today, not even for the bell. Milo has a special knock for everybody here. One of you knows the beat, the other finds the door.
+M: Lenz hat im ersten Jahr einfach drei Teller hingestellt. Wir waren zu zweit. Dann hat es geläutet. | In the first year Lenz simply put out three plates. There were two of us. Then the bell rang.
+?: Für wen ist der Teller heute? > Das weiß man erst, wenn es läutet. Darum stellt man ihn ja hin. | Who is the plate for today? > You only know when the bell rings. That is why you put it out.
+?: Es riecht nach Muskat. > Reichlich. Elf Jahre Rückstand holt man nicht so schnell auf. | It smells of nutmeg. > Plenty of it. Eleven years of arrears take some catching up.
+?: Frohe Weihnachten, Marlies. > Ihnen auch. Und jetzt kommen Sie in die Küche, der Rand kann nicht rühren. | Merry Christmas, Marlies. > And to you. Now come into the kitchen, the margin can’t stir.
+
+[geschichte_09 | korbsessel_2 | lampe 1 | nothnagel]
+name: Unter den Korbsesseln im Wintergarten | Under the Wicker Chairs in the Conservatory
+anlass: Beim Murmelspiel für die Nachtschicht ist das Brett umgekippt, und offiziell hat hier um diese Zeit niemand gespielt. Einer hält die Taschenlampe, einer liest auf. Die Glöckchen am Katzenspielzeug bitte liegen lassen. | The night shift’s marble board has tipped over, and officially nobody was playing here at this hour. One of you holds the torch, the other picks up. Please leave the little bells from the cat’s toy where they are.
+M: Ich besuche hier seit Jahren jemanden und habe es Ihnen nicht gesagt. So. Das ist jetzt auch gesagt. | I have been visiting somebody here for years and didn’t tell you. There. Now that has been said, too.
+?: Ich habe es geahnt. > Am Besucherschild. Ich weiß. Ich hatte es absichtlich nicht weggeräumt. | I had an inkling. > From the visitor’s badge. I know. I left it lying about on purpose.
+?: Ist sie Ihnen böse? > Sie hört mir beim Atmen zu. Daran merkt man bei ihr alles. | Is she angry with you? > She listens to me breathing. With her, that tells you everything.
+?: Ist schon Donnerstag? > Fast. Hier ist immer fast Donnerstag. Das hält einen jung. | Is it Thursday yet? > Nearly. It is always nearly Thursday here. It keeps one young.
+
+[geschichte_10 | schrank_zwei | safe 1 | fatma]
+name: Schrank zwei im Schreibzimmer | Cupboard Two in the Typing Room
+anlass: An diesem Schrank sitzt seit dem Umbau ein Zahlenrad, und die Zahlen sind mit dem Fernsehen fortgegangen. Man hört aber noch, wo es klickt. Einer hat das Ohr am Holz, einer dreht. | Since the renovation this cupboard has had a dial, and the numbers left along with the television. But one can still hear where it clicks. One of you has an ear to the wood, the other turns.
+M: Neun Stühle, und einer davon ist für Sie. Setzen Sie sich bitte nicht, bevor Sie darunter nachgesehen haben. | Nine chairs, and one of them is for you. Please don’t sit down before you have looked underneath.
+?: Wer sitzt neben mir? > Ich. Und wenn Ihnen jemand ein halbes Blatt reicht, stoße ich Sie an. | Who is sitting next to me? > I am. And if somebody hands you half a page, I shall nudge you.
+?: Sie kennen das Haus gut. > Jede Stufe. Die siebte knarrt in der Tonart vom Pausenzeichen. | You know this building well. > Every step. The seventh creaks in the key of the interval signal.
+?: Und wenn die Gondel stehen bleibt? > Dann singen wir. In Gondeln ist das Vorschrift, glaube ich. | And if the cable car stops? > Then we sing. I believe it is compulsory in cable cars.
+
+[geschichte_11 | schrank_eins | klopfen 2 | can]
+name: Klopfen bei laufender Sendung | Knocking While on Air
+anlass: Das rote Licht brennt, und jedes Wort geht ins ganze Land. Hinter einer der Türen wartet noch jemand auf seinen Einsatz. Can hat den Takt im Ohr, geklopft wird mit einem Fingernagel. | The red light is on, and every word goes out to the whole country. Behind one of the doors somebody is still waiting for their cue. Can has the beat, and the knocking is done with a fingernail.
+M: Von diesem roten Licht habe ich sechzig Jahre lang geträumt. Im Traum hatte ich immer die falsche Karte in der Hand. | I dreamed of this red light for sixty years. In the dream I was always holding the wrong card.
+?: Und heute? > Heute habe ich gar keine. Es ist erstaunlich leicht in der Hand. | And today? > Today I have none at all. My hand feels surprisingly light.
+?: Psst. Wir sind auf Sendung. > Darum schreibe ich ja. | Shh. We are on air. > That is why I am writing.
+?: Atmen Sie vor dem letzten Wort. > Das hat mir Hedda beigebracht. Sie sitzt drei Schritte weiter und hat gerade genickt. | Breathe before the last word. > Hedda taught me that. She is sitting three steps away and has just nodded.
+
+[geschichte_12 | schminktisch_neun | foto 2 | rosi]
+name: Der Schminktisch in Garderobe neun | The Dressing Table in Dressing Room Nine
+anlass: Rosi hat ein Foto von Silvester neunzehnhundertsechzig, und darauf ist dieser Tisch zu sehen. Sie möchte ihn noch einmal so haben, nur für heute Nacht. Einer hält das Foto, einer stellt hin. | Rosi has a photograph from New Year’s Eve nineteen sixty, and this table is in it. She would like it to look like that once more, just for tonight. One of you holds the photograph, the other arranges.
+M: Frohes neues Jahr. Ich weiß nicht, was jetzt kommt. Es steht auf keinem Zettel. Ich finde es wunderbar. | Happy New Year. I don’t know what comes next. It isn’t on any card. I think it is wonderful.
+?: Frohes neues Jahr, Marlies. > Es ist das erste, das ich ohne Ablaufplan anfange. | Happy New Year, Marlies. > It is the first I have begun without a running order.
+?: Dann schreiben wir den Zettel selbst. > Einen ganzen, bitte. Mit beiden Hälften. | Then we shall write the card ourselves. > A whole one, please. With both halves.
+?: Was macht man ohne Zettel? > Man sieht hin. Ich übe das seit neun Sekunden. | What does one do without a card? > One looks. I have been practising for nine seconds.
+
+[geschichte_13 | sommerfeld_sofa | lampe 1 | sommerfeld]
+name: Unter dem Sofa mit der Häkeldecke | Under the Sofa with the Crocheted Blanket
+anlass: Frau Sommerfeld häkelt Glasperlen in alles hinein, und heute ist ihr die Dose vom Schoß gerutscht. Unter dem Sofa ist es dunkel, und es wohnt dort jemand mit Fell. Einer leuchtet, einer sammelt. | Mrs. Sommerfeld crochets glass beads into everything, and today the tin slid off her lap. It is dark under the sofa, and somebody with fur lives there. One of you holds the light, the other collects.
+M: Neues Jahr, neues Buch. Ich übe jetzt fragen. Also: Wie geht es Ihnen? | New year, new book. I am practising asking. So: how are you?
+?: Gut. > Das war die Höflichkeit. Ich komme morgen wieder. | Fine. > That was the polite version. I shall come back tomorrow.
+?: Müde, aber zufrieden. > Das ist eine richtige Antwort. Ich habe sie eingetragen, unter Angekommen. | Tired, but content. > That is a proper answer. I have entered it in the list, under Delivered.
+?: Und Ihnen? > Oh. Damit habe ich nicht gerechnet. Einen Augenblick, bitte. | And how are you? > Oh. I wasn’t expecting that. One moment, please.
+
+[geschichte_14 | stange_2 | plan 2 | milo]
+name: Durch den dunklen Fundus | Through the Dark Costume Store
+anlass: Zwischen den Räuberkostümen ist das Licht aus, und die Dielen knarren wie im besten Kriminalstück. Milo hat sie auf die Rückseite vom Programm gemalt. Einer liest, einer schleicht zwischen den Mänteln durch. | The light is off among the robber costumes, and the boards creak as in the best of thrillers. Milo has drawn them on the back of the programme. One of you reads, the other creeps between the coats.
+M: Die Frage für den Februar: Als was gehen Sie zum Kostümball? | The question for February: what are you going to the costume ball as?
+?: Als ich selbst. > Sehr gut verkleidet. Ich hätte Sie beinahe nicht erkannt. | As myself. > A very good disguise. I almost didn’t recognise you.
+?: Als Kaktus. > Dann setze ich mich auf die andere Seite. Gegossen wird sonntags. | As a cactus. > Then I shall sit on the other side. Watering is on Sundays.
+?: Und Sie? > Als Pausenzeichen. Ich stehe in der Ecke und mache alle vier Minuten ein freundliches Gesicht. | And you? > As the interval signal. I stand in the corner and look friendly every four minutes.
+
+[geschichte_15 | strassenfaecher | schmiere 2 | walter]
+name: Die Fächer im Sortierraum | The Pigeonholes in the Sorting Room
+anlass: In einem dieser Fächer steckt seit Jahren etwas, das nie ausgetragen wurde. Frau Dombrowsky macht mit der Lampe ihren Rundgang, und Unbefugte mag sie nicht. Einer hält Ausschau, einer sucht. | For years something has been stuck in one of these pigeonholes that was never delivered. Mrs. Dombrowsky is on her rounds with a lamp, and she doesn’t care for unauthorised persons. One of you keeps watch, the other searches.
+M: Die Frage für den März: Haben Sie schon einmal einen Brief nicht aufgemacht? | The question for March: have you ever left a letter unopened?
+?: Ja. Einen. > Er wird nicht schlimmer, wenn er liegt. Aber auch nicht kürzer. | Yes. One. > It doesn’t get any worse from lying there. But it doesn’t get any shorter, either.
+?: Nie. Ich bin zu neugierig. > Darum habe ich Ihnen die Detektei gegeben und nicht dem Briefkasten. | Never. I am too curious. > That is why I gave the agency to you and not to the letter box.
+?: Zählen Rechnungen auch? > Nein. Schade, ich hätte gewonnen. | Do bills count? > No. A pity, I would have won.
+
+[geschichte_16 | teekiste_2 | seil 2 | rahimi]
+name: Die Teekiste am Speicher | The Tea Chest at the Warehouse
+anlass: In einen Speicher kommt alles von außen, am Seil, vier Stockwerke hoch. Herr Rahimi macht das seit dreißig Jahren und zählt dabei auf Persisch. Geht ein Laden auf, hängt die Kiste ganz still. | Everything enters a warehouse from the outside, on a rope, four storeys up. Mr. Rahimi has done it for thirty years and counts in Persian. If a shutter opens, the chest hangs perfectly still.
+M: Die Frage für den April: Sind Sie schon einmal viel zu spät gekommen, und es war trotzdem richtig? | The question for April: have you ever arrived much too late, and it was right all the same?
+?: Fast jeden Tag. > Dann sind Sie ein alter Hase. Ich fange gerade erst an. | Almost every day. > Then you are an old hand. I am only just starting.
+?: Wie ist es in Hamburg? > Es riecht nach Fisch und nach Teppich. Ich hatte es mir anders vorgestellt und bin sehr zufrieden. | What is Hamburg like? > It smells of fish and of carpets. I had imagined it differently and I am very content.
+?: Bringen Sie etwas mit. > Den Wind. Er ist schon im Koffer, man hört ihn. | Bring something back. > The wind. It is in my suitcase already, one can hear it.
+
+[geschichte_17 | zwergenregal | foto 2 | swantje]
+name: Das Regal mit den Gartenzwergen | The Shelf of Garden Gnomes
+anlass: Swantje hat jeden eingezogenen Zwerg fotografiert, für die Akten. Über den Winter sind sie gewandert, und keiner will es gewesen sein. Einer hält das Foto, einer rückt die Zwerge. | Swantje photographed every confiscated gnome, for the files. Over the winter they have wandered, and nobody admits to anything. One of you holds the photograph, the other moves the gnomes.
+M: Die Frage für den Mai: Was wächst bei Ihnen? | The question for May: what is growing on your plot?
+?: Brennnesseln. > Also ist alles in Ordnung. | Nettles. > So all is well.
+?: Eine Tomate. > Grüßen Sie sie. Ihretwegen haben Sie die Stelle bekommen. | A tomato. > Give it my regards. It got you the job.
+?: Etwas, das ich nicht gepflanzt habe. > Das sind die besten Sachen. Fragen Sie trotzdem, von wem. | Something I didn’t plant. > Those are the best things. Do ask who from, all the same.
+
+[geschichte_18 | kartoffelkisten_1 | tragen 2 | adnan]
+name: Die Kartoffeln für das Burgfest | The Potatoes for the Castle Fair
+anlass: Die Kartoffelkiste muss in den Hof, und auf dem Deckel steht der Pokal, der eine Vase ist. Der Burgwart nennt ihn trotzdem Pokal. Einer trägt, einer schreit rechtzeitig. | The potato crate has to go out to the yard, and on the lid stands the trophy, which is a vase. The warden calls it a trophy all the same. One of you carries, the other shouts in good time.
+M: Die Frage für den Juni: Gibt es etwas, das Sie gut gemacht haben, und keiner weiß es? | The question for June: is there something you did well that nobody knows about?
+?: Ja. > Dann weiß ich es jetzt auch. Nur nicht, was. Das genügt mir. | Yes. > Then now I know it, too. Only not what. That is enough for me.
+?: Dafür ist der Rand da. > Ich lasse Ihnen eine Zeile frei. | That is what the margin is for. > I am leaving you a line.
+?: Nein, ich erzähle immer alles. > Das stimmt. Die Sache mit dem Fahrstuhl steht hier auf neun Seiten. | No, I always tell everything. > True. That business with the lift takes up nine pages here.
+
+[geschichte_19 | lautsprecher_kiosk | schluessel 2 | bibi]
+name: Der Schrank mit dem Verstärker | The Amplifier Cabinet
+anlass: Der Verstärker hat zwei Schlösser, seit jemand einmal eine ganze Woche lang denselben Schlager gespielt hat. Bibi hat den einen Schlüssel, der andere hängt am Haken. Gedreht wird zusammen. | The amplifier has had two locks ever since somebody played the same hit song for an entire week. Bibi has one key, the other hangs on the hook. They are turned together.
+M: Die Frage für den Juli: Sind Sie gesprungen? | The question for July: did you jump?
+?: Vom Beckenrand. > Auch dazwischen war Luft. Das zählt. | From the edge of the pool. > There was air in between. That counts.
+?: Ich habe das Handtuch gehalten. > Ohne Handtuch springt niemand. Das wird immer vergessen. | I held the towel. > Nobody jumps without a towel. People always forget that.
+?: Und Sie? > Bis zur dritten Sprosse. Von dort hat man einen sehr guten Blick auf die zweite. | Did you? > As far as the third rung. From there one has a very good view of the second.
+
+[geschichte_20 | werkzeug_maschine | safe 2 | ole]
+name: Der Werkzeugschrank im Maschinenraum | The Tool Locker in the Engine Room
+anlass: Auf diesem Schiff ist heute alles zu, auch der Werkzeugschrank. Er hat ein Zahlenrad, und das Schiff schaukelt gerade so wenig, dass man es klicken hört. Einer horcht, einer dreht. | Everything on this ship is locked today, including the tool locker. It has a dial, and the ship is rocking just little enough for you to hear it click. One of you listens, the other turns.
+M: Die Frage für den August: Was machen Sie, wenn nichts weitergeht? | The question for August: what do you do when nothing moves?
+?: Warten. > Das kann sich ziehen. Ich kenne da zwei Leute. | Wait. > That can take a while. I know two people who tried.
+?: Fragen. > Dafür habe ich ein ganzes Leben gebraucht. Und Sie sagen es einfach so. | Ask. > It took me a whole lifetime to get there. And you just say it.
+?: Pflaumenkuchen. > Das ist die dritte Möglichkeit. Sie wird in den Lehrbüchern unterschätzt. | Plum cake. > That is the third option. The textbooks underrate it.
+
+[geschichte_21 | kartentisch_s | schmiere 2 | jette]
+name: Die Schubladen im Kartenraum | The Drawers in the Map Room
+anlass: In einer dieser Schubladen liegt ein Zettel, von dem achtundzwanzig Leute wissen. Der Hausmeister macht seine Runde mit der Taschenlampe. Einer steht Schmiere, einer sucht, und Jette sagt nicht, was. | In one of these drawers is a note that twenty-eight people know about. The caretaker is doing his rounds with a torch. One of you keeps watch, the other searches, and Jette won’t say what for.
+M: Die Frage für den September: Haben Sie in der Schule abgeschrieben? | The question for September: did you copy at school?
+?: Einmal. In Erdkunde. > Ich habe mein Leben lang abgelesen. Bei mir hieß es Beruf. | Once. In geography. > I read off a sheet all my life. In my case it was called a profession.
+?: Ich habe abschreiben lassen. > Das ist dieselbe Note, nur freundlicher. | I let others copy. > That is the same mark, only kinder.
+?: Nie. > Ich könnte jetzt nachfragen. Nein, ich glaube es Ihnen. | Never. > I could check that now. No, I believe you.
+
+[geschichte_22 | scherbenregal_2 | lampe 2 | konstantin]
+name: Zwischen den Regalen im Depot | Between the Shelves in the Depot
+anlass: Aus einem Karton sind Glasperlen gerollt, die einmal eine Kette waren und wieder eine werden sollen. Das Licht im Depot geht nach einer Minute aus, damit nichts verblasst. Einer leuchtet, einer liest auf. | Out of a box have rolled glass beads that used to be a necklace and are meant to be one again. The light in the depot goes off after a minute, so that nothing fades. One of you holds the lamp, the other picks up.
+M: Die Frage für den Oktober: Haben Sie ein Bild, auf dem am Rand noch jemand steht? | The question for October: do you have a picture with somebody else standing at the edge?
+?: Ja, und ich weiß nicht, wer es ist. > Dann ist heute ein guter Tag zum Anrufen. | Yes, and I don’t know who it is. > Then today is a good day to ring somebody up.
+?: Am Rand stehe meistens ich. > Das ist der beste Platz. Von dort haben Lenz und ich alles gesehen. | The one at the edge is usually me. > It is the best place. Lenz and I saw everything from there.
+?: Ich bin nie auf Bildern. > Fatma zeichnet Sie seit einem Jahr. Sie merken es nur nie. | I am never in pictures. > Fatma has been drawing you for a year. You just never notice.
+
+[geschichte_23 | aktenschrank_station | safe 2 | wenk]
+name: Der Schrank im Schwesternzimmer | The Cabinet in the Nurses’ Room
+anlass: Im Schwesternzimmer steht ein Schrank mit Zahlenrad, und die Zahlen kennt nur die Tagschicht. Herr Wenk hat ein Ohr für so etwas, er fährt ja Seilbahn. Einer horcht, einer dreht. | In the nurses’ room there is a cabinet with a dial, and only the day shift knows the numbers. Mr. Wenk has an ear for such things, he does run a cable car. One of you listens, the other turns.
+M: Die Frage für den November: Hedda sagt, sie habe jede Frage schon gehört. Haben Sie noch eine übrig? | The question for November: Hedda says she has heard every question. Do you have one left?
+?: Ich spare sie auf. > Gut. Aber nicht so lange wie ich. | I am saving it up. > Good. But not for as long as I did.
+?: Nur eine kleine. > Die kleinen gehen durch jede Tür. | Only a small one. > The small ones get through any door.
+?: Wie alt sind Sie eigentlich, Marlies? > Jünger als Hedda. Das war immer das Schöne an Hedda. | How old are you, by the way, Marlies? > Younger than Hedda. That has always been the lovely thing about Hedda.
+
+[geschichte_24 | flusskarte | seil 2 | hein]
+name: Der Teekorb für die Lotsenstube | The Tea Basket for the Pilots’ Room
+anlass: Die Treppe zur Lotsenstube ist ein einziger Eiszapfen. Also kommt der Tee heute außen hinauf, im Korb, in der Kanne, und Hein zieht mit. Wenn ein Laden aufgeht, wird nicht geschwappt. | The stairs to the pilots’ room are one single icicle. So today the tea goes up the outside, in a basket, in its pot, and Hein helps to pull. If a shutter opens, there is to be no sloshing.
+M: Dieses Buch ist fast voll, im Schrank liegt ein neues. Lassen Sie bitte den Rand frei. Es kommt immer jemand, der noch etwas dazuschreiben möchte. | This book is almost full, and there is a new one in the cabinet. Please leave the margin free. Somebody always comes along who would like to add something.
+?: Danke, Marlies. > Das passt auf jede Postkarte. Danke auch. | Thank you, Marlies. > That fits on any postcard. Thank you, too.
+?: Der Rand bleibt frei. > Dann ist alles an seinem Platz. Passen Sie auf sich auf. | The margin stays free. > Then everything is in its place. Take care of yourself.
+?: Schreiben Sie weiter mit? > Natürlich. Ich habe noch einen ganzen Karton Himmelblau. | Will you go on writing? > Of course. I still have a whole box of sky blue.

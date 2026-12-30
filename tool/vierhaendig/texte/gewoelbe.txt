@@ -1,0 +1,74 @@
+# Heute, eine Woche später. Der letzte Fall, bevor der Schrank aufgeht.
+
+[gewoelbe_01 | holztruhe | tragen 0 | henrik]
+name: Die Holztruhe am Turm | The Wooden Chest by the Tower
+anlass: Die Truhe steht genau da, wo nachher die Führung vorbeikommt. Oben auf dem Deckel wackelt eine Vase, die älter ist als alle Gäste zusammen. Zu zweit geht es, wenn einer den anderen führt. | The chest is standing exactly where the tour will be coming through. On its lid wobbles a vase older than all the guests put together. Two can manage it, if one guides the other.
+M: Auf meinem Zettel stand: Heute nicht arbeiten. Ich sehe, dass die Seite trotzdem voll ist. | My note said: no work today. I see that the page is full all the same.
+?: Es waren nur Kartoffeln. > Kartoffeln sind keine Arbeit, solange niemand Protokoll führt. Sie haben Protokoll geführt. | It was only potatoes. > Potatoes are not work as long as nobody keeps a record. You kept a record.
+?: Es war ein Geburtstag. > Dann nachträglich alles Gute. Ich schreibe es hin, weil ich am Telefon singen müsste. | It was a birthday. > Then many happy returns. I am writing it down because on the telephone I would have to sing.
+?: Der Zettel steckt tief in der Tasche. > Dort gehört er auch hin. So behandelt man Zettel, die recht haben. | The note is deep in a pocket. > That is where it belongs. It’s how one treats notes that are right.
+
+[gewoelbe_02 | kartoffelkisten_1 | lampe 0 | emre]
+name: Zwischen den Kartoffeln | Among the Potatoes
+anlass: Beim Rennen im Dunkeln ist das Murmelspiel von der Wand gefallen, und alles ist zwischen die Kisten gerollt. Einer hält die Lampe, einer greift zu. Was klingelt, bleibt besser liegen. | When everyone ran in the dark, the marble game fell off the wall, and it all rolled in among the crates. One of you holds the lamp, the other picks up. Anything that rings is better left alone.
+M: Erst geht das Licht aus, dann schreit jemand. Beim Fernsehen hätte man gesagt: zu viel auf einmal. | First the lights go out, then somebody screams. In television they would have said: too much at once.
+?: Keiner rein, keiner raus. > So fangen bei uns alle guten Akten an. Die schlechten fangen mit offenen Türen an. | Nobody in, nobody out. > All our good files begin like that. The bad ones begin with open doors.
+?: Er trägt Erbsen auf dem Kopf. > Tiefgekühlt, hoffe ich. Frische helfen nur gegen Hunger. | He is wearing peas on his head. > Frozen, I hope. Fresh ones only help against hunger.
+?: Die Kerze ist ausgepustet. > Und haben Sie sich etwas gewünscht? Nicht verraten. Ich frage nur der Ordnung halber. | The candle has been blown out. > And did you make a wish? Don’t tell me. I only ask for the sake of order.
+
+[gewoelbe_03 | regal_rechts | foto 0 | kamil]
+name: Das Regal neben der Eisentür | The Shelf by the Iron Door
+anlass: Der Burgwart will sein Regal so zurück, wie es war. Er hat ein Foto davon, denn er traut Regalen nicht. Einer sagt an, was wo stand, einer rückt es zurecht. | The castle warden wants his shelf back the way it was. He has a photograph of it, because he doesn’t trust shelves. One of you calls out what stood where, the other puts it right.
+M: Wenn alle leiser werden, sobald Sie kommen, dann haben Sie die richtige Mütze auf. | If everyone goes quiet as soon as you walk up, you are wearing the right cap.
+?: Es ist ein Hut. > Das weiß ich. Ich habe ihn gebürstet. | It is a hat. > I know. I brushed it.
+?: Es ist sehr still am Kamin. > Dann hören Sie, wer zuerst wieder redet. Der hat am längsten nachgedacht. | It is very quiet by the fire. > Then listen for who talks first. That one has been thinking longest.
+?: Es sind doch Freunde. > Gerade dann. Fremde belügt man aus Höflichkeit, Freunde aus Angst. | But these are friends. > All the more so. We lie to strangers out of politeness and to friends out of fear.
+
+[gewoelbe_04 | toilette | klopfen 1 | tomasz]
+name: Die verschlossene Toilette | The Locked Lavatory
+anlass: Seit dem Streit sitzt jemand hinter einer der Türen und möchte mit keinem reden. Klopfzeichen gehen noch. Einer hat den Rhythmus, einer horcht, und wer spricht, hat verloren. | Since the quarrel somebody has been sitting behind one of the doors and wants to talk to no one. Knocking still works. One of you has the rhythm, the other listens, and whoever speaks has lost.
+M: Geld ist ein einfacher Grund. Meistens steht dahinter noch ein zweiter, und der schämt sich. | Money is a simple reason. There is usually a second one behind it, and that one is ashamed.
+?: Er schämt sich wirklich. > Dann lassen Sie ihn frieren, aber nicht lange. Eine Viertelstunde, danach Suppe. | He really is ashamed. > Then let him freeze, but not for long. A quarter of an hour, then soup.
+?: Neunzehn Leute sind wütend. > Wut wird um zwei Uhr müde. Fragen Sie danach. | Nineteen people are furious. > Fury gets tired at two in the morning. Ask after that.
+?: Der Handschlag galt. > Ein Handschlag ist ein Vertrag ohne Kleingedrucktes. Davon hätte ich gern mehr im Archiv. | The handshake counted. > A handshake is a contract without small print. I should like more of those in the archive.
+
+[gewoelbe_05 | vitrine | schmiere 1 | emre]
+name: Die Schubladen unter der Vitrine | The Drawers Under the Display Case
+anlass: Unter der Vitrine sind Schubladen, und der Burgwart leuchtet alle paar Minuten mit der Grubenlampe herüber. Er mag es nicht, wenn jemand darin kramt. Einer passt auf, einer sucht. | There are drawers under the display case, and every few minutes the warden shines his miner’s lamp across. He doesn’t like people rummaging. One of you keeps watch, the other searches.
+M: Alles zeigt auf einen. In meinem Alter wird man da misstrauisch. Auf mich hat einmal gar nichts gezeigt. | Everything points to one person. At my age that makes one suspicious. Once, nothing at all pointed to me.
+?: Auf Sie? > Das war nur ein Beispiel. Der Kaffee wird kalt. | To you? > That was only an example. The coffee is getting cold.
+?: Grün tragen viele. > Eben. Himmelblau trage nur ich, und trotzdem hat mich nie jemand gefragt. | Lots of people wear green. > Exactly. I’m the only one in sky blue, and still nobody ever asked me.
+?: Er hat gelogen. > Das schon. Aber eine Lüge ist wie ein Regenschirm. Oft hat man sie nur dabei. | He did lie. > So he did. But a lie is like an umbrella. Often one just happens to have it along.
+
+[gewoelbe_06 | tafel_nord_6 | plan 1 | lejla]
+name: Der Weg an der Tafel entlang | The Way Along the Table
+anlass: Alle schlafen kreuz und quer, und der Holzboden petzt. Diyar hat die lauten Bretter auf eine Serviette gemalt. Einer hat die Serviette, einer die Socken. | Everyone is asleep all over the place, and the wooden floor tells tales. Diyar has drawn the noisy boards on a napkin. One of you has the napkin, the other has the socks.
+M: Einen Namen schreibt man zuerst mit Bleistift. Das ist anständig. Lenz hat alles mit Bleistift geschrieben. | One writes a name in pencil first. That is the decent way. Lenz wrote everything in pencil.
+?: Wer war Lenz? > Jemand, der sehr gut warten konnte. Mehr passt nicht auf den Rand. | Who was Lenz? > Somebody who was very good at waiting. There is no room in the margin for more.
+?: Man kann ihn noch wegradieren. > Man kann. Es bleibt nur immer eine Stelle, an der das Papier dünner ist. | It can still be rubbed out. > It can. But there is always a place left where the paper is thinner.
+?: Eine Zeile ist noch leer. > Lassen Sie sie stehen, bis jemand kommt, der sie ausfüllen will. | One line is still empty. > Leave it until somebody comes along who wants to fill it in.
+
+[gewoelbe_07 | holztruhe | schluessel 1 | zofia]
+name: Die Truhe mit zwei Schlössern | The Chest with Two Locks
+anlass: In dieser Truhe lag früher der Lohn der Bergleute. Darum hat sie zwei Schlösser, und nur zwei zusammen bekamen sie auf. Das hat sich bis heute nicht geändert. | The miners’ wages used to be kept in this chest. That is why it has two locks, and only two people together could open it. That hasn’t changed.
+M: Jeder zweite Schritt sieht anders aus. Das hätte mir gefallen. Im Fernsehen musste immer alles gleich aussehen. | Every other step looks different. I’d have liked that. In television everything always had to look the same.
+?: Der Schnee hat alles aufgeschrieben. > Und bis zum Mittag hat er es vergessen. Er wäre ein schlechter Archivar. | The snow wrote everything down. > And by noon it will have forgotten. It would make a poor archivist.
+?: Die Decke war gefaltet. > Wer Decken faltet, kommt zurück. Weglaufen sieht unordentlicher aus. | The blanket was folded. > People who fold blankets come back. Running away looks untidier.
+?: Es ist vier Uhr früh. > Dann ist der Fall gleich gelöst, und Sie sind gleich erkältet. Handschuhe. | It is four in the morning. > Then the case is nearly solved and you have nearly caught a cold. Gloves.
+
+[gewoelbe_08 | brunnen | seil 1 | berfin]
+name: Der Eimer im Brunnen | The Bucket in the Well
+anlass: Unten im Brunnen hängt ein Eimer, und jemand hat etwas hineingelegt. Das Seil ist vereist, man zieht immer abwechselnd. Geht irgendwo ein Laden auf, hält man still. | There is a bucket hanging down in the well, and somebody has put something in it. The rope is icy, so you take turns to pull. If a shutter opens anywhere, keep still.
+M: Sie suchen eine Schere und finden einen Nagel. So geht es mir mit der Brille. | You look for scissors and you find a nail. It’s the same with me and my glasses.
+?: Und wo war die Brille? > Auf der Nase. Das bleibt bitte zwischen uns und dem Rand. | And where were the glasses? > On my nose. Please keep that between us and the margin.
+?: Der Nagel war ehrlicher. > Nägel sind immer ehrlich. Was daran hängt, das ist die Frage. | The nail was more honest. > Nails are always honest. It’s what hangs on them that matters.
+?: Ein paar Wörter können viel ändern. > Zwei genügen. Ich habe einmal zwei Wörter gesagt, sehr höflich, und höre sie bis heute. | A few words can change a lot. > Two are enough. I once said two words, very politely, and I can hear them to this day.
+
+[gewoelbe_09 | kamin | safe 1 | burgwart]
+name: Das Fach hinter dem Kamin | The Compartment Behind the Fireplace
+anlass: Hinter dem Kamin hat der Burgwart ein kleines Fach mit einem Zahlenrad. Die Zahlen hat er vergessen, aber das gibt er nicht zu. Einer dreht, einer horcht. | Behind the fireplace the warden has a little compartment with a dial. He has forgotten the numbers but won’t admit it. One of you turns, the other listens.
+M: Einmal ist ein Fund, zweimal ist ein Muster. Nun muss ich mein Wort halten. Der Schrank gehört Ihnen, wenn Sie ihn aufbekommen. | Once is a find, twice is a pattern. Now I must keep my word. The cabinet is yours, if you can get it open.
+M: Denken Sie an das, was ich über den Rand gesagt habe. | Remember what I said about the margin.
+?: Nur den Text lesen. > Danke. Sie sind ein höflicher Mensch. Das wird uns noch aufhalten. | Read only the text. > Thank you. You are a polite person. It will hold us up yet.
+?: Der Rand läuft nicht weg. > Nein. Seit sechzig Jahren nicht. Das ist ja das Unangenehme. | The margin won’t run away. > No. It hasn’t for sixty years. That is the awkward part.
+?: Es gab Kartoffeln zum Frühstück. > Dann war es eine gute Nacht, trotz allem. | There were potatoes for breakfast. > Then it was a good night, in spite of everything.

@@ -1,0 +1,67 @@
+{
+  "settingId": "maskenball",
+  "bereich": "wahl",
+  "hinweis": "Gruppenwahl der Zeugen.",
+  "eintraege": [
+    {
+      "id": "gw_aurora_1",
+      "a": "Ich gestehe dem Kommissar, dass die schönste Stelle meines Liedes einen kleinen Haken hat. Und einen Vorhang.",
+      "b": "Ich schweige und klappe den Fächer auf. Dahinter bin ich nicht zu sprechen."
+    },
+    {
+      "id": "gw_aurora_2",
+      "a": "Ich sage dem Kommissar, was ich beim Sonnentanz neben mir gehört habe. Damit bringe ich Ginevra in eine schwierige Lage.",
+      "b": "Ginevra schreibt mir jede Dankesrede. Ich halte zu ihr und verrate nichts, und das sehr laut."
+    },
+    {
+      "id": "gw_aurora_3",
+      "a": "Ich gebe zu: Das hohe C kommt von Bettina. Ich mache nur die Arme dazu, aber die Arme sind sehr gut.",
+      "b": "Ich räuspere mich dreimal und sage nichts. Das kann ich bühnenreif."
+    },
+    {
+      "id": "gw_bettina_1",
+      "a": "Ich gestehe dem Kommissar, dass sich zwei Dosen in meinem Regal sehr ähnlich sehen. Mehr sage ich nicht.",
+      "b": "Ich sage nichts und verscheuche schnell eine Taube von der nächsten Perücke."
+    },
+    {
+      "id": "gw_bettina_2",
+      "a": "Ich sage dem Kommissar, was ich beim Sonnentanz neben mir gesehen habe. Damit bringe ich Tazio in eine schwierige Lage.",
+      "b": "Tazio hat gesagt, ich tanze wie ein Vogel. Ich halte zu ihm und schaue auf meine Schuhe."
+    },
+    {
+      "id": "gw_bettina_3",
+      "a": "Ich gebe zu: Es ist Puderzucker. Auf allen elf. Bitte erst nach Mitternacht ablecken.",
+      "b": "Ich schweige und esse schnell noch einen Krapfen. Er knirscht ein wenig."
+    },
+    {
+      "id": "gw_oreste_1",
+      "a": "Ich gestehe dem Kommissar, dass meine ersten Patienten sehr große Zähne hatten.",
+      "b": "Ich schweige und fühle mir selbst den Puls. Er ist empört."
+    },
+    {
+      "id": "gw_oreste_2",
+      "a": "Ich sage dem Kommissar, was ich beim Sonnentanz neben mir gehört habe. Damit bringe ich Fiammetta in eine schwierige Lage.",
+      "b": "Fiammetta hat mir den Schnabel geschenkt und nichts gefragt. Ich halte zu ihr und verschreibe dem Kommissar lieber eine Möhre."
+    },
+    {
+      "id": "gw_oreste_3",
+      "a": "Ich gebe zu: Ich bin Tierarzt. Aber der Admiral hustet nicht mehr, und er frisst wieder sehr ordentlich.",
+      "b": "Ich wechsle das Thema. Hat schon jemand den Pfau untersucht?"
+    },
+    {
+      "id": "gw_eusebio_1",
+      "a": "Ich gestehe dem Kommissar, dass ich vorhin sehr lange mit einer Garderobe gesprochen habe. Dann muss er mir zuhören.",
+      "b": "Ich klopfe mit dem Stab auf den Boden und schweige. Es klingt sehr amtlich."
+    },
+    {
+      "id": "gw_eusebio_2",
+      "a": "Ich sage dem Kommissar, was ich beim Sonnentanz neben mir gehört habe. Damit bringe ich Nico in eine schwierige Lage.",
+      "b": "Nico führt mich jeden Abend über die nassen Stufen. Ich halte zu ihm und spreche nur über das Wetter."
+    },
+    {
+      "id": "gw_eusebio_3",
+      "a": "Ich gebe zu: Ich sehe fast nichts mehr. Aber ich höre, dass Sie gerade lächeln.",
+      "b": "Ich verbeuge mich höflich vor dem Kommissar und schweige. Hoffentlich war es der Kommissar."
+    }
+  ]
+}

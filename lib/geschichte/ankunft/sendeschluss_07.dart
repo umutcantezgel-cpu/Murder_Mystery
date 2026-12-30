@@ -21,14 +21,14 @@ class AnkunftZweiTassen extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 1.8, tat: Tat.tippen((l) => l.ankunft_s7_verstecken, Icons.visibility_off_outlined, mal: 3, ab: 1.6, pause: 0.9, klang: (_) => Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.5))),
-    Augenblick(zeile: 1, nach: 1.8, schnitt: true, tat: Tat.halten((l) => l.ankunft_s7_bringen, Icons.coffee_outlined, dauer: 4.4, ab: 0.6, klang: (n) {
+    Augenblick(zeile: 0, nach: 1.8, klang: () => Klang.instanz.einmal('szene_vierundzwanzig', laut: 0.8), tat: Tat.tippen((l) => l.ankunft_s7_verstecken, Icons.visibility_off_outlined, mal: 3, ab: 1.6, pause: 0.9, klang: (_) => Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.5))),
+    Augenblick(zeile: 1, nach: 1.8, schnitt: true, klang: () => Klang.instanz.einmal('szene_buerstehin', laut: 0.9), tat: Tat.halten((l) => l.ankunft_s7_bringen, Icons.coffee_outlined, dauer: 4.4, ab: 0.6, klang: (n) {
       if (n % 7 == 3) Klang.instanz.spiele('gang_gummi', varianten: 4, laut: 0.35);
       if (n == 18) Klang.instanz.spiele('regung_geschirr', varianten: 2, laut: 0.4);
     })),
     Augenblick(zeile: 2, nach: 2.6, tat: Tat.tippen((l) => l.ankunft_s7_methode, Icons.school_outlined, mal: 3, ab: 1.6, pause: 1.1, klang: (n) {
-      const was = ['ding_tasse', 'regung_stuhl', 'regung_stoff'];
-      Klang.instanz.spiele(was[n - 1], varianten: 2, laut: n == 3 ? 0.2 : 0.6);
+      if (n < 3) Klang.instanz.spiele(n == 1 ? 'ding_tasse' : 'regung_stuhl', varianten: 2, laut: 0.6);
+      if (n == 3) Klang.instanz.einmal('szene_kaffeegegangen', laut: 0.8, nach: const Duration(milliseconds: 300));
     })),
   ];
 

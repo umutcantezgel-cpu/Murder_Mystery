@@ -41,6 +41,10 @@ import 'package:mordakte/elstern/elstern_seite.dart';
 import 'package:mordakte/elstern/jagd.dart' show Fall, Sache;
 import 'package:mordakte/elstern/stand.dart' show Auftrag;
 import 'package:mordakte/elstern/vorrat.dart';
+import 'package:mordakte/rueckwaerts/aufgabe.dart' as einbruch show Art;
+import 'package:mordakte/rueckwaerts/nachtspiel.dart' show Nachtspiel, NachtspielState;
+import 'package:mordakte/rueckwaerts/rueckwaerts_seite.dart';
+import 'package:mordakte/rueckwaerts/vorrat.dart' show Nachtvorrat;
 import 'package:mordakte/vogelfrei/stand.dart' show Partie;
 import 'package:mordakte/vogelfrei/vogelfrei_seite.dart';
 import 'package:mordakte/vogelfrei/vorrat.dart' show Fluchtvorrat;
@@ -104,6 +108,7 @@ import '../../test/bunterabend/mitspieler.dart';
 import '../../test/geschichte/bank_hilfe.dart';
 import '../../test/kalender/kalender_hilfe.dart';
 import '../../test/stammrunde/stamm_hilfe.dart' show fuelleBuch;
+import '../../test/rueckwaerts/mitspieler.dart' show Mitdenker;
 import '../../test/vogelfrei/vogel_hilfe.dart' show Vogelspiel;
 import 'alibi_schnecke.dart';
 import 'store_werkbank.dart';
@@ -445,6 +450,21 @@ void main() {
         if (!await spiel.schritt()) await spiel.warte(4);
       }
       await w.laufe(const Duration(seconds: 2));
+    });
+    // Zu zweit mit der Truhe durchs Zimmer, die Vase obendrauf, und vor den Füßen wird es eng.
+    motiv('rueckwaerts', (w) async {
+      final vorrat = (await w.t.runAsync(() => Nachtvorrat.laden(sprache)))!;
+      await w.zeige(RueckwaertsSeite(zurueck: '/', vorrat: vorrat, saat: 8));
+      w.t.state<RueckwaertsSeiteState>(find.byType(RueckwaertsSeite)).spiele(Nachtvorrat.uebung(einbruch.Art.tragen, 1, 3));
+      await w.laufe(const Duration(milliseconds: 600));
+      await w.t.tap(find.byKey(const ValueKey('nacht-bereit-karte')));
+      await w.laufe(const Duration(milliseconds: 600));
+      final schicht = w.t.state<NachtspielState>(find.byType(Nachtspiel)).schicht!, denker = Mitdenker(schicht);
+      for (var i = 0; i < 60 * 9.6; i++) {
+        denker.vergeht(1 / 60);
+        schicht.vergeht(1 / 60);
+      }
+      await w.laufe(const Duration(milliseconds: 400));
     });
     // Die Katze schleicht sich an die Torte, und die Kerze brennt.
     motiv('butler', (w) async {

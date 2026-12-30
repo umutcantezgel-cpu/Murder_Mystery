@@ -40,7 +40,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../test/schriften.dart';
 import 'tasten.dart';
 
-const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter'];
+const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter', 'maskenball'];
 
 /// Damit verlässt man den Abend oder öffnet etwas, das ihn nicht weiterbringt.
 final _tabu = RegExp(r'^(Zeichen f572|Zurück|Pause|Abbrechen|Später|Abend (beenden|verlassen|abbrechen)|Raum schließen|Verlassen$|Doch nicht bereit|Not ready after|Zur Detektei|To the agency|Close room|Back|Cancel|Later|Leave|Carry on later|End (the )?evening$|Speichern|Teilen|Drucken|Als PDF)', caseSensitive: false);

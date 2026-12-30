@@ -1,4 +1,4 @@
-"""Titelschriften der neun Akten: auf den nötigen Zeichensatz verkleinert und umbenannt.
+"""Titelschriften der zehn Akten: auf den nötigen Zeichensatz verkleinert und umbenannt.
 
 Die Originale (OFL, Yellowtail Apache 2.0) tragen teils geschützte Schriftnamen, eine verkleinerte
 Fassung darf nicht so heißen. Aufruf: schrift_titel.py <Ordner mit Originalen> <Zielordner>
@@ -12,7 +12,7 @@ from fontTools.ttLib import TTFont
 SCHRIFTEN = {
     'schlosskeller': 'GrenzeGotisch', 'gewoelbe': 'NewRocker', 'ravensmoor': 'Unifraktur', 'nachtexpress': 'Limelight',
     'blue_palm': 'Yellowtail', 'sendeschluss': 'Righteous', 'abendfrieden': 'Chango', 'siegel': 'CinzelDecorative',
-    'zartbitter': 'BerkshireSwash',
+    'zartbitter': 'BerkshireSwash', 'maskenball': 'ElsieSwashCaps',
 }
 ZEICHEN = [*range(0x20, 0x7F), *map(ord, 'ÄÖÜäöüß–‘’“„')]
 

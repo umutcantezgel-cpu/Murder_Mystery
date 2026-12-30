@@ -66,7 +66,7 @@ Partitur zweiStuehle() {
 /// „Bis Mitternacht“, ein Walzer in d-Moll und F-Dur für alle, die heute
 /// jemand anders sind. In der Mitte tanzen zwei Monde: Der eine geht hinauf,
 /// der andere hinunter, dieselben Schritte, gespiegelt. Sie treffen sich nie.
-Partitur maskenball() {
+Partitur bisMitternacht() {
   final p = Partitur(tempo: 172, zaehler: 3, takte: 96, raum: Raum.saal, samen: 1953, glanz: 1.2);
   const eins = 'D5:1.5 F5:.5 C#5:1 | A4:2 r:1 | D5:.5 E5:.5 F5:.5 G5:.5 A5:1 | F5:2 r:1 | G5:1.5 Bb5:.5 F#5:1 | D5:2 r:1 | E5:.5 F5:.5 E5:.5 D5:.5 C#5:1 | D5:2 r:1 | '
       'D5:1.5 F5:.5 C#5:1 | A4:2 A4:1 | Bb4:1 D5:1 G5:1 | F5:2 E5:1 | D5:1 G5:1 Bb5:1 | A5:1.5 G#5:.5 A5:1 | E5:1 F5:1 C#5:1 | D5:2 r:1 |';

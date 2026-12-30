@@ -269,7 +269,7 @@ Leinen, am verbogenen Handschuh. Darauf ein rotes Wäschezeichen: „Schartenfel
 = A fresh scratch on the visor
 Es wurde aufgeklappt und schnell wieder zugeworfen. Vorher war es monatelang nicht bewegt worden. Man sieht es am Staub.
 = It was flipped open and quickly slammed shut again. Before that it hadn’t been moved for months. You can tell by the dust.
-+fund finger was=handabdruck x=48 y=74 gross=0.9 sicht=lupe
++fund finger was=handabdruck x=48 y=74 gross=0.9 farbe=2a231c sicht=lupe
 # Eine kleine Hand im Staub
 = A small hand in the dust
 Auf der Brust, dort, wo das Herz wäre. Jemand hat sich hier abgestützt. Oder um Verzeihung gebeten.

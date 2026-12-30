@@ -31,7 +31,7 @@ class AnkunftInOrdnung extends Ankunftsbild {
     })),
     Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_gw9_kabel, Icons.phone_in_talk_outlined, dauer: 5.4, ab: 1.2, klang: (n) {
       if (n < 17 && n % 4 == 1) Klang.instanz.spiele('morse_kurz', varianten: 1, laut: 0.25, tonhoehe: 1 + 0.02 * n);
-      if (n == 19) Klang.instanz.spiele('bandtaste', varianten: 1, laut: 0.6);
+      if (n == 19) Klang.instanz.einmal('szene_anrufbeantworter', laut: 0.8);
     })),
     Augenblick(zeile: 3, nach: 2.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_gw9_melden, Icons.back_hand_outlined, mal: 2, ab: 2, pause: 1.2, klang: (n) => Klang.instanz.spiele(n == 1 ? 'regung_stoff' : 'pass_kartoffel', varianten: 1, laut: 0.7))),
   ];
@@ -126,7 +126,7 @@ class AnkunftInOrdnung extends Ankunftsbild {
 
   void _maleWach(Canvas c, Buehne b0, Ankunftsstand a) {
     c.save();
-    final weit = b0.breit > 100, b = Villa.naeher(c, b0, weit ? 1.14 : 0.92), m = b.breit / 2, t = a.zeit, n = a.mal, da = a.seit, rede = [for (final x in RegExp('[„“](.+?)[“”]').allMatches(saetze[1])) x.group(1)!];
+    final weit = b0.breit > 100, b = Villa.naeher(c, b0, weit ? 1.14 : 0.92), m = b.breit / 2, t = a.zeit, n = a.mal, da = a.seit, rede = [for (final x in RegExp('[„“](.+?),?[“”]').allMatches(saetze[1])) x.group(1)!];
     Burg.raum(c, b, m, t, an: 0.66 + 0.07 * n, kerzen: 0);
     schein(c, Offset(m - (weit ? 60 : 30), -20), 60, const Color(0xFFFFE6A8), 0.36);
     final leute = [Burg.tomasz, Burg.zofia, Burg.dino, Burg.elif], d = weit ? 23.0 : 13.6, y = weit ? 3.2 : 4.4;
@@ -320,7 +320,7 @@ class AnkunftInOrdnung extends Ankunftsbild {
     Burg.sessel(c, Offset(sx, 3), links: true, davor: true);
     final e = Offset.lerp(Offset(sx + 0.4, -26.6), Offset(sx - 7.4, 2.4), Curves.easeIn.transform(rutscht))!;
     Burg.erbsen(c, e + Offset(-3 * math.sin(rutscht * math.pi), 0), g: 1.05, winkel: -2.2 * rutscht);
-    final sagt = [for (final x in RegExp('[„“](.+?)[“”]').allMatches(saetze[3])) x.group(1)!];
+    final sagt = [for (final x in RegExp('[„“](.+?),?[“”]').allMatches(saetze[3])) x.group(1)!];
     if (sagt.isNotEmpty) {
       final text = sagt.first, frage = text.contains('. ') ? text.substring(text.indexOf('. ') + 2) : text;
       blase(c, Offset(sx - 3, -25), weit ? frage : zweizeilig(frage), sanft(da, 1.5, 1.8), gross: weit ? 3.9 : 3.4, links: true);

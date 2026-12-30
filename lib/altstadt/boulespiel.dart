@@ -524,7 +524,8 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     if (kunst != null) {
       if (phase != Boulephase.gezaehlt) return;
       if (_brief) {
-        widget.stimmen?.sprich('', heft!.brief);
+        // Der Brief ist absatzweise gesprochen.
+        if (widget.stimmen case final w?) unawaited(w.lies([for (final a in heft!.brief.split('\n\n')) ('', a)]));
         return setState(() => phase = Boulephase.aus);
       }
       return andereKarte();

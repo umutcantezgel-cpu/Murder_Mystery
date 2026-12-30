@@ -112,6 +112,8 @@ class _TatortMaler extends CustomPainter {
         _wuestengrab(canvas, w, h, z);
       case 'zartbitter':
         _schokoladenfabrik(canvas, w, h, z);
+      case 'maskenball':
+        _palazzo(canvas, w, h, z);
       default:
         _praegung(canvas, w, h);
     }
@@ -747,6 +749,164 @@ class _TatortMaler extends CustomPainter {
       ..color = Colors.white.withValues(alpha: 0.2);
     for (final (x, y, l) in const [(-0.56, 0.75, 0.16), (0.36, 0.77, 0.2), (-0.34, 0.92, 0.22), (0.18, 0.95, 0.26)]) {
       canvas.drawLine(Offset(w * 0.5 + m * x, h * y), Offset(w * 0.5 + m * (x + l), h * y), glanz);
+    }
+  }
+
+  /// Letzter Tanz: die goldene Sonnenmaske liegt allein im Licht, dahinter Spitzbogenfenster, Mond und eine Gondel.
+  void _palazzo(Canvas canvas, double w, double h, MaterialZufall z) {
+    final m = math.min(w, h), gold = stil.akzent, lagune = stil.akzent2 ?? stil.akzentHell, boden = h * 0.64;
+    canvas.drawRect(Rect.fromLTRB(0, 0, w, boden), Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(0, boden), [_schatten, Color.lerp(_schatten, stil.hintergrund, 0.75)!]));
+    // Drei venezianische Fenster auf den Kanal hinaus.
+    final fenster = [for (final x in const [-0.62, 0.0, 0.62]) Rect.fromCenter(center: Offset(w * 0.5 + m * x, h * 0.31), width: m * 0.44, height: h * 0.52)];
+    Path spitz(Rect f) => Path()
+      ..moveTo(f.left, f.bottom)
+      ..lineTo(f.left, f.top + f.height * 0.36)
+      ..cubicTo(f.left, f.top + f.height * 0.2, f.center.dx - f.width * 0.08, f.top + f.height * 0.17, f.center.dx, f.top)
+      ..cubicTo(f.center.dx + f.width * 0.08, f.top + f.height * 0.17, f.right, f.top + f.height * 0.2, f.right, f.top + f.height * 0.36)
+      ..lineTo(f.right, f.bottom)
+      ..close();
+    final wasser = h * 0.43;
+    for (final f in fenster) {
+      canvas.save();
+      canvas.clipPath(spitz(f));
+      canvas.drawRect(f, Paint()..shader = ui.Gradient.linear(f.topCenter, Offset(f.center.dx, wasser), [const Color(0xFF141C52), Color.lerp(const Color(0xFF4A5AA8), lagune, 0.3)!]));
+      final mond = Offset(w * 0.5 + m * 0.64, h * 0.2);
+      _schein(canvas, mond, m * 0.4, stil.akzentHell, 0.45);
+      canvas.drawCircle(mond, m * 0.062, Paint()..color = const Color(0xFFFFF4D6));
+      // Das andere Ufer mit seinen Lichtern.
+      final ufer = Path()..moveTo(0, wasser);
+      var x = 0.0;
+      while (x < w) {
+        final b = m * z.zwischen(0.08, 0.17), hoch = h * z.zwischen(0.05, 0.12);
+        ufer
+          ..lineTo(x, wasser - hoch)
+          ..lineTo(x + b, wasser - hoch);
+        x += b;
+      }
+      ufer
+        ..lineTo(w, wasser)
+        ..close();
+      canvas.drawPath(ufer, Paint()..color = const Color(0xFF161B45));
+      canvas.drawRect(Rect.fromLTRB(f.left, wasser, f.right, f.bottom), Paint()..shader = ui.Gradient.linear(Offset(0, wasser), Offset(0, f.bottom), [Color.lerp(const Color(0xFF2A3A86), lagune, 0.35)!, const Color(0xFF0D1138)]));
+      final licht = Paint()..color = gold.withValues(alpha: 0.75);
+      for (var i = 0; i < 7; i++) {
+        final p = Offset(f.left + z.naechste() * f.width, wasser - h * z.zwischen(0.015, 0.06));
+        canvas.drawRect(Rect.fromCenter(center: p, width: m * 0.012, height: m * 0.018), licht);
+        canvas.drawRect(Rect.fromLTWH(p.dx - m * 0.004, wasser + h * 0.012, m * 0.008, h * z.zwischen(0.02, 0.07)), Paint()..color = gold.withValues(alpha: 0.28));
+      }
+      canvas.restore();
+    }
+    // Die Gondel fährt durch das mittlere Fenster.
+    canvas.save();
+    canvas.clipPath(spitz(fenster[1]));
+    final g = Offset(w * 0.5, wasser + h * 0.06);
+    canvas.drawPath(
+      Path()
+        ..moveTo(g.dx - m * 0.2, g.dy - m * 0.075)
+        ..quadraticBezierTo(g.dx - m * 0.16, g.dy + m * 0.028, g.dx, g.dy + m * 0.028)
+        ..quadraticBezierTo(g.dx + m * 0.15, g.dy + m * 0.028, g.dx + m * 0.19, g.dy - m * 0.05)
+        ..quadraticBezierTo(g.dx + m * 0.12, g.dy - m * 0.004, g.dx, g.dy - m * 0.002)
+        ..quadraticBezierTo(g.dx - m * 0.14, g.dy - m * 0.006, g.dx - m * 0.2, g.dy - m * 0.075)
+        ..close(),
+      Paint()..color = const Color(0xFF05061A),
+    );
+    final mensch = Paint()..color = const Color(0xFF05061A);
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(g.dx + m * 0.09, g.dy - m * 0.1, m * 0.03, m * 0.09), Radius.circular(m * 0.012)), mensch);
+    canvas.drawCircle(Offset(g.dx + m * 0.105, g.dy - m * 0.115), m * 0.014, mensch);
+    canvas.drawLine(Offset(g.dx + m * 0.07, g.dy - m * 0.12), Offset(g.dx + m * 0.15, g.dy + m * 0.05), mensch..strokeWidth = m * 0.008);
+    canvas.restore();
+    // Rahmen und Vierpässe.
+    final rahmen = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1, m * 0.018)
+      ..color = Color.lerp(_schatten, lagune, 0.3)!;
+    for (final f in fenster) {
+      canvas.drawPath(spitz(f), rahmen);
+      canvas.drawLine(Offset(f.center.dx, f.top + f.height * 0.36), f.bottomCenter, rahmen..strokeWidth = math.max(1, m * 0.01));
+      for (final (dx, dy) in const [(-0.04, 0.0), (0.04, 0.0), (0.0, -0.04), (0.0, 0.04)]) {
+        canvas.drawCircle(Offset(f.center.dx + m * dx * 0.7, f.top + f.height * 0.26 + m * dy * 0.7), m * 0.024, rahmen);
+      }
+    }
+    // Ein Boden aus Marmor, hell und dunkel im Wechsel, nach hinten enger.
+    canvas.drawRect(Rect.fromLTRB(0, boden, w, h), Paint()..color = const Color(0xFF14133A));
+    const reihen = 5;
+    for (var r = 0; r < reihen; r++) {
+      final o = boden + (h - boden) * math.pow(r / reihen, 1.6), u = boden + (h - boden) * math.pow((r + 1) / reihen, 1.6);
+      for (var k = -9; k < 9; k++) {
+        if ((k + r).isEven) continue;
+        double x(int n, double y) => w * 0.5 + n * m * 0.17 * (0.55 + 1.5 * (y - boden) / (h - boden));
+        canvas.drawPath(Path()..addPolygon([Offset(x(k, o), o), Offset(x(k + 1, o), o), Offset(x(k + 1, u), u), Offset(x(k, u), u)], true), Paint()..color = Color.lerp(const Color(0xFF14133A), lagune, 0.34)!);
+      }
+    }
+    // Ein Lichtkegel, und darin liegt die Sonne.
+    final mitte = Offset(w * 0.5, h * 0.76), r = m * 0.15;
+    canvas.drawPath(
+      Path()
+        ..moveTo(w * 0.5 - m * 0.03, 0)
+        ..lineTo(w * 0.5 + m * 0.03, 0)
+        ..lineTo(w * 0.5 + m * 0.42, h * 0.86)
+        ..lineTo(w * 0.5 - m * 0.42, h * 0.86)
+        ..close(),
+      Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(0, h * 0.86), [_licht.withValues(alpha: 0.3), _licht.withValues(alpha: 0)]),
+    );
+    _schein(canvas, mitte, m * 0.55, gold, 0.55);
+    canvas.drawOval(Rect.fromCenter(center: mitte.translate(m * 0.01, r * 1.25), width: r * 3.4, height: r * 0.7), Paint()..color = Colors.black.withValues(alpha: 0.5));
+    final strahl = Paint()..shader = ui.Gradient.radial(mitte, r * 1.95, [Color.lerp(gold, Colors.white, 0.35)!, Color.lerp(gold, const Color(0xFF8A4A10), 0.55)!]);
+    for (var i = 0; i < 16; i++) {
+      final a = i * math.pi / 8, l = i.isEven ? 1.9 : 1.5, br = i.isEven ? 0.13 : 0.1;
+      Offset p(double winkel, double weit) => mitte + Offset(math.cos(winkel), math.sin(winkel)) * r * weit;
+      canvas.drawPath(Path()..addPolygon([p(a - br, 0.92), p(a, l), p(a + br, 0.92)], true), strahl);
+    }
+    canvas.drawCircle(mitte, r, Paint()..shader = ui.Gradient.radial(mitte.translate(-r * 0.3, -r * 0.35), r * 1.5, [const Color(0xFFFFF3C4), gold, Color.lerp(gold, const Color(0xFF7A3E0C), 0.6)!], const [0, 0.45, 1]));
+    // Das Gesicht lächelt. Die Augen sind leer.
+    final loch = Paint()..color = const Color(0xFF14102E);
+    for (final s in const [-1.0, 1.0]) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(mitte.dx + s * r * 0.16, mitte.dy - r * 0.08)
+          ..quadraticBezierTo(mitte.dx + s * r * 0.38, mitte.dy - r * 0.42, mitte.dx + s * r * 0.64, mitte.dy - r * 0.12)
+          ..quadraticBezierTo(mitte.dx + s * r * 0.4, mitte.dy + r * 0.08, mitte.dx + s * r * 0.16, mitte.dy - r * 0.08)
+          ..close(),
+        loch,
+      );
+    }
+    final zug = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = r * 0.07
+      ..color = const Color(0xFF7A3E0C);
+    canvas.drawPath(
+      Path()
+        ..moveTo(mitte.dx - r * 0.36, mitte.dy + r * 0.42)
+        ..quadraticBezierTo(mitte.dx, mitte.dy + r * 0.72, mitte.dx + r * 0.36, mitte.dy + r * 0.42),
+      zug,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(mitte.dx - r * 0.02, mitte.dy - r * 0.05)
+        ..quadraticBezierTo(mitte.dx + r * 0.14, mitte.dy + r * 0.22, mitte.dx - r * 0.04, mitte.dy + r * 0.24),
+      zug..strokeWidth = r * 0.05,
+    );
+    // Ein loses Band und Konfetti.
+    canvas.drawPath(
+      Path()
+        ..moveTo(mitte.dx + r * 0.9, mitte.dy + r * 0.3)
+        ..cubicTo(mitte.dx + r * 1.9, mitte.dy + r * 0.2, mitte.dx + r * 1.5, mitte.dy + r * 1.3, mitte.dx + r * 2.7, mitte.dy + r * 0.95),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = r * 0.1
+        ..color = stil.signal,
+    );
+    final farben = [stil.signal, lagune, gold, Colors.white];
+    for (var i = 0; i < 34; i++) {
+      final p = Offset(w * 0.5 + m * z.zwischen(-0.9, 0.9), boden + (h - boden) * z.zwischen(0.12, 0.98));
+      if ((p - mitte).distance < r * 1.9) continue;
+      canvas.save();
+      canvas.translate(p.dx, p.dy);
+      canvas.rotate(z.zwischen(0, 3));
+      canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: m * 0.018, height: m * 0.01), Paint()..color = farben[i % 4].withValues(alpha: 0.7));
+      canvas.restore();
     }
   }
 

@@ -11,6 +11,7 @@
 @font-face { font-family: abendfrieden; src: url("assets/assets/fonts/titel/abendfrieden.ttf"); font-display: swap; }
 @font-face { font-family: siegel; src: url("assets/assets/fonts/titel/siegel.ttf"); font-display: swap; }
 @font-face { font-family: zartbitter; src: url("assets/assets/fonts/titel/zartbitter.ttf"); font-display: swap; }
+@font-face { font-family: maskenball; src: url("assets/assets/fonts/titel/maskenball.ttf"); font-display: swap; }
 :root {
   --nacht: #17060D; --wein: #3A0E1C; --signal: #C01A3C; --akzent: #F3B66E; --papier: #F5EFE3;
   --schraege: polygon(0 0, 100% 0, calc(100% - .9rem) 100%, 0 100%); --rand: clamp(1.1rem, 5vw, 5rem);
@@ -70,6 +71,7 @@ h1 b { display: table; margin-top: .06em; padding: .06em .3em .03em .22em; font-
 .abendfrieden { --f: #123A22; --m: .74; --l: 1.02; } .abendfrieden span { font-family: abendfrieden; }
 .siegel { --f: #4A2B12; --m: .88; --l: 1.02; } .siegel span { font-family: siegel; }
 .zartbitter { --f: #3B2016; --m: .92; --l: 1; } .zartbitter span { font-family: zartbitter; }
+.maskenball { --f: #332C7C; --m: .94; --l: .94; } .maskenball span { font-family: maskenball; }
 
 /* Die lange Geschichte: ein Schwarzweißfilm mit einem roten Faden. */
 .haelfte { --akzent: #E6D6BC; --signal: #C8142D; background: #0C0C0F; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; overflow: hidden; }

@@ -15,7 +15,7 @@ Gewölbe und die klassischen Fälle. Die Druckfassung des Schlosskellers, das Ka
 6. [Der Ablauf eines Abends](#6-der-ablauf-eines-abends)
 7. [Enden und Belohnung](#7-enden-und-belohnung)
 8. [Karten, Deck und Erkunden](#8-karten-deck-und-erkunden)
-9. [Die neun Akten](#9-die-neun-akten)
+9. [Die zehn Akten](#9-die-zehn-akten)
 10. [Wenn etwas hakt](#10-wenn-etwas-hakt)
 11. [Musik, Klang und Stimmen](#11-musik-klang-und-stimmen)
 
@@ -24,7 +24,7 @@ Gewölbe und die klassischen Fälle. Die Druckfassung des Schlosskellers, das Ka
 ## 1. Was Mordakte ist
 
 Mordakte ist zweierlei: eine **lange Krimigeschichte** in mehr als 90 Kapiteln, allein oder zu viert, und ein
-**Krimiabend** für die ganze Runde. Beides spielt in denselben Akten, am Abend sind es **neun**.
+**Krimiabend** für die ganze Runde. Beides spielt in denselben Akten, am Abend sind es **zehn**.
 
 - **Die andere Hälfte** heißt die Geschichte. Du gehst selbst durch die Schauplätze, sprichst mit den Leuten, suchst,
   knobelst und führst Verhöre (Abschnitt 3.1).
@@ -125,7 +125,7 @@ Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Pl
 vier Schilder über der Reihe springen direkt zu ihrem Teil:
 
 - **Die Geschichte**: **Die andere Hälfte** mit **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
-- **Krimiabende**: die neun Akten für einen Abend. **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen**
+- **Krimiabende**: die zehn Akten für einen Abend. **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen**
   die Seite der Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen
   hinein, **Eigenen Abend planen** steht daneben.
 - **Für zwischendurch**: **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2), dazu **Die freie Altstadt**, **dein
@@ -133,7 +133,7 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
   Sendung**, **Ohrenzeuge**, **Die Elstern**, **Blinde Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel
   Sonderbar** (Abschnitt 3.3).
 - **Partyspiele**: **Die Stammrunde**, **Der Butler war’s!**, **Vogelfrei**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus
-  Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
+  Unruh**, **Einbruch rückwärts**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
 
 Zu viel Auswahl? **Was spielen wir?** führt an die **Abendkasse**. Kassandra Knips fragt, wie viele ihr seid, wie lange ihr
 Zeit habt und worauf ihr Lust habt. Dann legt sie drei Eintrittskarten hin. Reißt eine an der Lochreihe ab, und das Spiel
@@ -190,9 +190,9 @@ Mal geht es an derselben Stelle weiter, nach einer längeren Pause mit einem kur
 Beim allerersten Mal gehst du selbst hin: im Regen die Straße entlang (gedrückt halten, **D**, Pfeil nach rechts oder
 **Losgehen**), öffnest vor dem Schaufenster den Brief und läutest an der Tür. **Überspringen** führt gleich ins Büro.
 
-Auch jeder der acht Fälle beginnt damit, dass du ankommst: Du bittest das Moor höflich um deine Kutsche, wartest drei
-Stunden auf den Nachtexpress oder fährst mit der Materialseilbahn durch den Eisregen. Der Knopf unten sagt, was zu tun
-ist, am Rechner reicht dafür die Taste **E**. Wer nur zusehen will, kommt auch so an. Wenn Bewegung reduziert ist, liest
+Auch jedes andere Kapitel beginnt damit, dass du selbst etwas tust: Du bittest das Moor höflich um deine Kutsche, wartest
+drei Stunden auf den Nachtexpress, zählst sechzig kleine Hände an einer warmen Wand oder zündest im leeren Saal die Kerzen
+an. Der Knopf unten sagt, was zu tun ist, am Rechner reicht dafür die Taste **E**. Wer nur zusehen will, kommt auch so an. Wenn Bewegung reduziert ist, liest
 du stattdessen den Anfang.
 
 - **Gehen:** Am Handy tippst du auf den Boden oder nimmst den Steuerkreis, am Rechner gehen auch Klick und
@@ -350,6 +350,12 @@ verklemmen den Schrank. So geht es los:
 
 In jedem der 24 Schränke liegt ein zerrissener Brief. Wer am Schrank stand, liest Anselms Hälfte, wer das Handbuch hatte,
 Wilhelmines. Dazu gibt es frische Schränke in vier Stufen und einen **Schrank des Tages**, der für alle derselbe ist.
+
+**Einbruch rückwärts:** Großmutter Dietrich war früher Einbrecherin. Jetzt wird sie achtzig und möchte alles
+zurückbringen, ohne dass es jemand merkt. Ihr steigt also nachts ein und stellt etwas hin. In jedem Zimmer sieht jede Person
+nur ihre eigene Hälfte, deshalb müsst ihr reden. Zwei bis vier Leute spielen jeder am eigenen Gerät, allein hilft dir Oma
+am Funkgerät. Es gibt zwölf Nächte mit einer Geschichte, jeden Tag einen neuen Auftrag und für freie Abende das **freie
+Haus** in vier Stufen. Verlieren könnt ihr nicht, nur aufwecken.
 
 **Der bunte Abend:** Alle Partyspiele in einem Programm, für zwei bis acht Leute, jeder am eigenen Handy. Ihr trefft euch
 über einen Rundencode oder QR-Code und wählt fünf, acht oder zwölf Nummern. Philomena Samt sagt jede an. Große Nummern
@@ -1029,7 +1035,7 @@ Tippe eine Karte an, um sie ins Deck zu legen. Eine Karte gleicher Art ersetzt d
 
 ---
 
-## 9. Die neun Akten
+## 9. Die zehn Akten
 
 | Akte | Ton | Rollen | Täter |
 | --- | --- | --- | --- |
@@ -1042,13 +1048,14 @@ Tippe eine Karte an, um sie ins Deck zu legen. Eine Karte gleicher Art ersetzt d
 | **Mord im Abendfrieden** · Zehn Minuten lang durfte niemand einen Laut machen. Einer hielt sich zu gut daran. | Humor | 4 bis 8 | vier Pfade |
 | **Das rote Siegel** · Seit dreitausend Jahren war niemand in dieser Kammer. Jetzt sitzt dort der Professor. | Abenteuer | 4 bis 8 | vier Pfade |
 | **Zartbitter 1908** · Mitten im frischen Schokoladenboden sitzt der Fabrikant. Rundherum ist keine einzige Fußspur. | Humor | 4 bis 8 | vier Pfade |
+| **Letzter Tanz 1764** · Oben in der Bibliothek sitzt der Gastgeber und ist tot. Unten im Ballsaal tanzt er noch. | Humor | 4 bis 8 | vier Pfade |
 
 - Im Schlosskeller ermittelt der **Detektiv** oder die **Detektivin**; den Namen trägst du in der Einrichtung ein.
   Im Gewölbe heißt die ermittelnde Person weiter **Geburtstagskind**. In den Noir-Akten ermittelt der
-  **Inspektor** oder die **Inspektorin**, in Sendeschluss 1961, im Abendfrieden, im roten Siegel und in Zartbitter 1908 der **Kommissar** oder die
+  **Inspektor** oder die **Inspektorin**, in Sendeschluss 1961, im Abendfrieden, im roten Siegel, in Zartbitter 1908 und im letzten Tanz der **Kommissar** oder die
   **Kommissarin**. So heißt auch der Platz in Lobby, Tisch und „Wer macht was?“.
 - Bei der Rollenzahl zählen die Rollen ohne den Detektiv. Alle weiteren Figuren der Akte spielt das Spiel als Gäste ohne Spieler.
-- Jede Akte hat **Erkundungsorte** (Schlosskeller 8, Gewölbe 7, die sieben anderen je 6).
+- Jede Akte hat **Erkundungsorte** (Schlosskeller 8, Gewölbe 7, die acht anderen je 6).
 - Jede Akte lässt sich auch ganz auf Papier spielen (**PDFs zum Ausdrucken** auf der Seite der Akte, Abschnitt 3).
 - Der Schlosskeller hat dafür ein eigenes **Druckspiel**, das **Kammerspiel** für 6 bis 20 Personen mit festem
   Fall: **PDFs zum Ausdrucken** ganz oben auf der Startseite oder auf der Seite der Akte öffnet die

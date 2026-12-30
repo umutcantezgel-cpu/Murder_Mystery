@@ -2227,6 +2227,11 @@ def lies(d, id_):
             e['wetter'] = b.werte['wetter'] == 'an'
         if 'zu' in b.werte:
             e['zu'] = platz(b.werte['zu'])
+        if 'ab' in b.werte:
+            n = int(b.werte['ab'])
+            if 'zu' not in b.werte or not 2 <= n <= len(e['zeilen']):
+                raise Fehler(f'Zeile {b.nr}: ab= ist die Zeile, mit der man nach zu= geht (2 bis {len(e["zeilen"])})')
+            e['ab'] = n - 1
         for t in b.kinder:
             if t.typ == 'personen':
                 e['personen'] = e.get('personen', {}) | {n: platz(o) for n, o in t.werte.items()}
@@ -2556,6 +2561,12 @@ def main():
         ziel.parent.mkdir(parents=True, exist_ok=True)
         schreibe(ziel, json.dumps(k, ensure_ascii=False, indent=1) + '\n')
         gebaut[id_] = k
+    # Steht eine Tafel nicht in felder.json, bleibt das Kapitel auf Englisch stumm deutsch.
+    bekannt = json.loads((TAFELN.parent / 'felder.json').read_text(encoding='utf-8'))['tafeln'][TAFELN.name]
+    for a in tafeln:
+        if f'ermittlung_{a}' not in bekannt:
+            schlecht += 1
+            print(f'content/sprachen/felder.json: „ermittlung_{a}“ fehlt unter tafeln.{TAFELN.name}')
     for a, t in tafeln.items():
         schreibe(TAFELN / f'ermittlung_{a}.json', json.dumps({'format': 'sprachtafel/1', 'sprache': 'en', 'akte': f'ermittlung_{a}', 'texte': dict(sorted(t.items()))}, ensure_ascii=False, indent=1) + '\n')
     # Das Rätselkabinett zählt und nennt die Rätsel, ohne ein Kapitel zu lesen: Kennung, Art, Titel. Gänge laufen in der

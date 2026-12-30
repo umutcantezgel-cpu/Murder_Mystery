@@ -21,7 +21,10 @@ class AnkunftZweiterZettel extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 2.6, tat: Tat.tippen((l) => l.ankunft_gw8_spuren, Icons.format_list_numbered_rounded, mal: 7, ab: 0.8, pause: 0.4, klang: (n) => Klang.instanz.spiele(n == 7 ? 'gang_pfote' : 'schritt_schnee', varianten: 4, laut: 0.5, tonhoehe: n == 7 ? 1 : 0.86 + 0.05 * n))),
+    Augenblick(zeile: 0, nach: 2.6, tat: Tat.tippen((l) => l.ankunft_gw8_spuren, Icons.format_list_numbered_rounded, mal: 7, ab: 0.8, pause: 0.4, klang: (n) {
+      Klang.instanz.spiele(n == 7 ? 'gang_pfote' : 'schritt_schnee', varianten: 4, laut: 0.5, tonhoehe: n == 7 ? 1 : 0.86 + 0.05 * n);
+      if (n == 7) Klang.instanz.einmal('szene_fuchsbellt', laut: 0.9, nach: const Duration(milliseconds: 700));
+    })),
     Augenblick(zeile: 1, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_gw8_pruefen, Icons.done_all_rounded, mal: 4, ab: 0.8, pause: 0.55, klang: (n) {
       if (n == 4) Klang.instanz.spiele('hand_blatt', varianten: 3, laut: 0.5);
       Klang.instanz.spiele('buntstift', varianten: 2, laut: 0.5, nach: Duration(milliseconds: n == 4 ? 550 : 60));

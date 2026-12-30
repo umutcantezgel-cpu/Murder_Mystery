@@ -1,0 +1,17 @@
+{
+  "format": "welt/1",
+  "akte": "maskenball",
+  "hinweis": "Der Innenhof und der Steg liegen unter klarem Himmel mit Vollmond; rundherum steht das Wasser.",
+  "aussen": [
+    "hof",
+    "steg"
+  ],
+  "wetter": "none",
+  "kulisse": "lagune",
+  "opfer": {
+    "lage": "sitzt",
+    "x": 4.5,
+    "y": 4.5
+  },
+  "geruechte": "geruechte.json"
+}

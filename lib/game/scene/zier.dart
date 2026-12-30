@@ -42,6 +42,14 @@ enum Zier {
   hutStift,
   pflasterNase,
   pfeife,
+  jabot,
+  tressen,
+  halsmaske,
+  schnabelmaske,
+  federputz,
+  schreibfeder,
+  faecher,
+  schoenheitsfleck,
 }
 
 /// Was eine Figur in der herabhängenden Hand trägt.
@@ -105,6 +113,14 @@ class Merkmale {
     (RegExp(r'hut[^.]*feder\b'), Zier.hutFeder),
     (RegExp(r'stift im hutband'), Zier.hutStift),
     (RegExp(r'pflaster auf der nase'), Zier.pflasterNase),
+    (RegExp(r'spitzenjabot|spitzenkragen'), Zier.jabot),
+    (RegExp(r'\btressen\b'), Zier.tressen),
+    (RegExp(r'maske an einem band um den hals'), Zier.halsmaske),
+    (RegExp(r'schnabelmaske'), Zier.schnabelmaske),
+    (RegExp(r'perücke[^.]*\bfedern\b'), Zier.federputz),
+    (RegExp(r'haarnadeln wie schreibfedern'), Zier.schreibfeder),
+    (RegExp(r'fächer aus'), Zier.faecher),
+    (RegExp(r'schönheitsfleck'), Zier.schoenheitsfleck),
     (RegExp(r'(?<!triller)pfeife[^.]*seifenblasen'), Zier.pfeife),
   ];
 
@@ -139,7 +155,9 @@ class Merkmale {
               : hat(r'vollbart|spitzbart|dreitagebart|bärtig|\bbart\b')
                   ? 2
                   : null,
-      hat(r'glatze|kahl(er|em)? kopf')
+      hat(r'gepuderte\w* perücke|lockenperücke')
+          ? 'peruecke'
+          : hat(r'glatze|kahl(er|em)? kopf')
           ? 'glatze'
           : hat(r'zopf|zöpfe|pferdeschwanz')
               ? 'zopf'
@@ -163,6 +181,8 @@ class Merkmale {
     if (merkmal == null) return hut;
     final t = '${kleidung ?? ''}. $merkmal'.toLowerCase();
     bool hat(String muster) => RegExp(muster).hasMatch(t);
+    if (hat(r'dreispitz')) return 'dreispitz';
+    if (hat(r'breiter hut') && hat(r'schnabelmaske')) return 'pesthut';
     if (hat(r'strohhut')) return 'strohhut';
     if (hat(r'tropenhut|tropenhelm')) return 'tropenhut';
     if (hat(r'\bhaube\b|häubchen')) return 'haube';

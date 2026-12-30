@@ -21,7 +21,7 @@ Zwölf Zwerge. Du hast sie heute Nachmittag gezählt, weil du alles zählst, wen
 Jetzt zählst du noch einmal. Der letzte in der hinteren Reihe hat eine rote Mütze. Sie glänzt.
 = Now you count again. The last one in the back row has a red cap. It is gleaming.
 
-@personen halm=bei_halm gisela=5.5/6.5 walter=3.5/6.5 swantje=am_schreibtisch_swantje hannes=7.5/6.5 hilde=9.5/6.5 jutta=16.5/25.5 ruediger=16.5/24.5 tarek=an_den_bienenkaesten
+@personen halm=bei_halm gisela=5.5/6.5 walter=3.5/6.5 swantje=am_schreibtisch_swantje hannes=7.5/6.5 hilde=9.5/6.5 jutta=16.5/25.5 ruediger=16.75/24.5 tarek=an_den_bienenkaesten
 
 // ------------------------------------------------------------- Fakten
 @fakt af_becken ding bleibt
@@ -155,7 +155,7 @@ Rüdiger war beim Gewitter lange im Geräteschuppen, ganz allein mit den Zwergen
 = Go to the tool shed and count.
 
 // ------------------------------------------------------------- Stellen
-@stelle rand4 ort=17.5/22.5
+@stelle rand4 ort=16.5/22.5
 # Der Beckenrand
 = The edge of the pool
 Die halbe Plane hängt noch fest. Auf dem Wasser schwimmen drei Rosenblätter, ein Maiskolben und eine gelbe Badeente. Der Maiskolben ist abgenagt.
@@ -182,7 +182,7 @@ Neben dem Kissen steckt ein Heft über Kreuzfahrten. Norwegen, Madeira, einmal r
 Vier Buchstaben und ein Komma. Du wendest den Umschlag hin und her. Dann ruft dich jemand, und du steckst ihn ein.
 = Two letters and a comma. You turn the envelope this way and that. Then somebody calls you, and you put it in your pocket.
 
-@stelle zweistuhl4 ort=17.5/24.5
+@stelle zweistuhl4 ort=15.5/26.5
 # Ein zweiter Stuhl
 = A second chair
 Neben dem Liegestuhl steht ein Angelhocker. Er steht schon länger da, denn das Gras darunter ist gelb. Auf dem Sitz liegt ein Zettel: „Für R. Man muss ja nicht baden. J.“

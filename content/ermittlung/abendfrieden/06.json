@@ -916,11 +916,10 @@
       "text": "Sie ist ein wenig verbogen, genau in der Mitte. Ein Strohhut wiegt nicht viel. Für eine Feder reicht es."
      },
      {
-      "was": "faden",
+      "was": "strohhalm",
       "x": 66,
       "y": 46,
-      "gross": 0.8,
-      "farbe": "D9C27A",
+      "gross": 0.6,
       "sicht": "lupe",
       "id": "stroh",
       "name": "Ein Strohhalm",
@@ -1368,6 +1367,10 @@
    ],
    "titel": "Drei Bahnen",
    "zeit": "abend",
+   "zu": [
+    16.5,
+    21.4
+   ],
    "wahl": {
     "frage": "Was machst du?",
     "optionen": [
@@ -1391,7 +1394,10 @@
     ]
    },
    "personen": {
-    "jutta": "am_liegestuhl"
+    "jutta": [
+     18.0,
+     24.0
+    ]
    }
   },
   {

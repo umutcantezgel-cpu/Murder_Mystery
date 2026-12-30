@@ -2750,7 +2750,7 @@ Um elf sendete das Nachtradio {wie}.
 - aus dem Foyer
 = from the foyer
 
-@ereignis mappe8 wenn=bericht zu=am_christbaum
+@ereignis mappe8 wenn=bericht zu=am_christbaum ab=3
 # Ein Licht im Fenster
 = A light in the window
 Auf dem Kühlschrank liegt eine Mappe. Sie ist sehr dünn. Du hast sie noch nie gesehen. Marlies stellt die Zuckerdose darauf, ganz nebenbei.

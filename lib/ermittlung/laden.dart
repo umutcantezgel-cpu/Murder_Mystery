@@ -5,10 +5,12 @@ import 'package:mordakte_core/mordakte_core.dart' show Kanon;
 
 import '../l10n/sprache.dart';
 import '../party/daten.dart';
+import '../rueckwaerts/vorrat.dart' show Nachtvorrat;
+import '../vierhaendig/vorrat.dart' show Handstelle, Haendevorrat;
 import 'kapitel.dart';
 
 /// Alles, was zum Spielen eines Kapitels nötig ist.
-typedef GeladenesKapitel = ({Kapitel kapitel, PartyDaten daten, Map<String, Fakt> mitgebracht, ({String id, String titel})? danach, List<String> alle, Map<String, List<String>> folgen});
+typedef GeladenesKapitel = ({Kapitel kapitel, PartyDaten daten, Map<String, Fakt> mitgebracht, ({String id, String titel})? danach, List<String> alle, Map<String, List<String>> folgen, (Handstelle, Nachtvorrat)? haende});
 
 /// Die Kapitel des Spiels in Reihenfolge (`content/ermittlung/index.json`).
 class Ermittlungen {
@@ -61,13 +63,14 @@ class Ermittlungen {
     final k = await _lies(b, id);
     // Der Ort und die früheren Kapitel kommen zugleich.
     final fakten = [...k.braucht, ...k.nimmt.where(mitgenommen.contains)];
-    final (daten, frueher) = await (
+    final (daten, haende, frueher) = await (
       _ort(b, k.akte),
+      Haendevorrat.zu(id, b),
       Future.wait([for (final q in {for (final f in fakten) bleibende[f]!}) _lies(b, q).then((k) => MapEntry(q, k))]),
     ).wait;
     final quellen = Map.fromEntries(frueher);
     final mit = {for (final f in fakten) f: quellen[bleibende[f]!]!.faktVon[f]!};
-    return (kapitel: k, daten: daten, mitgebracht: mit, danach: switch (danach(id)) { null => null, final n => (id: n, titel: titel(n)) }, alle: kapitel, folgen: folgen);
+    return (kapitel: k, daten: daten, mitgebracht: mit, danach: switch (danach(id)) { null => null, final n => (id: n, titel: titel(n)) }, alle: kapitel, folgen: folgen, haende: haende);
   }
 
   /// Schauplatz und Personen: eine Akte oder ein eigener Ort der Geschichte

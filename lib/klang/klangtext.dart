@@ -16,7 +16,7 @@ const klangtexte = {
   'donner', 'klopfen', 'telefon', 'turmglocke', 'streichholz', 'wecker',
   // Laute aus der Ferne (`fernNamen`).
   'fern_kauz', 'fern_hund', 'fern_knarz', 'fern_schritte', 'fern_tuer', 'fern_kette', 'fern_laden', 'fern_heizung', 'fern_auto', 'fern_bahn', 'fern_pfiff', 'fern_weiche',
-  'fern_windspiel', 'fern_kamel', 'fern_gueterzug', 'fern_brandung', 'fern_palme', 'fern_seil', 'fern_eis', 'fern_turm',
+  'fern_windspiel', 'fern_kamel', 'fern_gueterzug', 'fern_brandung', 'fern_palme', 'fern_seil', 'fern_eis', 'fern_turm', 'fern_pfau', 'fern_gondel',
   // Wen man hört, bevor man ihn sieht (`Klangquellen`), je Begegnung einmal.
   'quelle_geige', 'quelle_fegen', 'quelle_kasper', 'quelle_walzerschritte', 'quelle_kinder', 'quelle_tippen', 'quelle_gans', 'quelle_klavier', 'quelle_klaviertief', 'quelle_schnarchen',
   'quelle_bleche', 'quelle_viertakt', 'quelle_schluesselbein', 'quelle_radiokind', 'quelle_brummer', 'quelle_summen', 'quelle_hauskonzert', 'quelle_fahrstuhl',

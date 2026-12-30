@@ -12,6 +12,7 @@ part 'figur_koerper.dart';
 part 'figur_kopf.dart';
 part 'figur_sitz.dart';
 part 'figur_zier.dart';
+part 'figur_rokoko.dart';
 
 /// Figuren 3.0: eine per Code gezeichnete, gegliederte Figur (2,5D-Ausschnitt).
 ///
@@ -230,13 +231,13 @@ int fnv32(String s) {
 }
 
 /// Ruhige Tätigkeit einer stehenden Figur (NPC-Leben, nur Darstellung).
-enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel, hurra, zeitung, geben, winken, foto, tanz, putzen, wischen, fegen, stricken, lesen, einschenken, telefon, schlafen, lauschen, seil, kette, greifen, ruetteln, musizieren }
+enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel, hurra, zeitung, geben, winken, foto, tanz, putzen, wischen, fegen, stricken, lesen, einschenken, telefon, schlafen, lauschen, seil, kette, greifen, ruetteln, musizieren, schwimmen }
 
 /// Bei einer Lehne zum Betrachter kommen erst die Beine, dann das Möbel, dann der Rest.
 enum SitzTeil { ganz, beine, rumpf }
 
 /// Frisuren des Rigs (aus dem Aussehen abgeleitet).
-enum Frisur { kurz, seitenscheitel, zurueck, locken, lang, zopf, glatze }
+enum Frisur { kurz, seitenscheitel, zurueck, locken, lang, zopf, glatze, peruecke }
 
 /// Abgeleitete Pose eines Bildes: Drehung, Proportionen, Gang, Ruhe.
 class _Pose {
@@ -369,7 +370,7 @@ class _Pose {
   /// Halbe Weite am Saum: Kleid ausgestellt, Mantel leicht, Jacken gerade.
   double get saumWeite =>
       switch (a.gewand.schnitt) {
-        Schnitt.kleid => 12.2,
+        Schnitt.kleid => a.gewand.reifrock ? 18.0 : a.gewand.bodenlang ? 13.6 : 12.2,
         Schnitt.mantel || Schnitt.schuerze => a.weiblich ? 9.8 : 10.4,
         Schnitt.gehrock => 10.0,
         Schnitt.kapuzenpulli || Schnitt.pulli => a.weiblich ? 7.4 : 8.2,

@@ -2137,6 +2137,10 @@
     "ereignis:e_guten_morgen"
    ],
    "titel": "Mond",
+   "zu": [
+    16.5,
+    15.5
+   ],
    "personen": {
     "clara": "am_grammophon"
    }

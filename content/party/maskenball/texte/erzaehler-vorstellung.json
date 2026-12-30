@@ -1,0 +1,55 @@
+{
+  "settingId": "maskenball",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil zwei (A-063): die Vorstellung der besetzten Figuren. Nur Öffentliches, nie ein Geheimnis.",
+  "eintraege": [
+    {
+      "id": "vorstellung.start",
+      "text": "In diesem Haus wird niemand einfach begrüßt, man wird angemeldet. Darum klopft einmal auf den Tisch, wenn euer Name fällt. Zweimal klopfen heißt: Bitte noch lauter."
+    },
+    {
+      "id": "vorstellung.tazio",
+      "text": "Bitte Platz machen, er braucht ihn. Tazio ist neununddreißig, Tanzmeister, und sein Frack ist so blau wie ein Pfau. Er kann nicht stehen, ohne dabei gut auszusehen. Beim Reden zählt er leise mit, immer bis drei. Wer ihm auf den Fuß tritt, bekommt ein Lob für den Mut. Er sagt, jeder Mensch kann tanzen. Manche hätten es nur ihren Beinen noch nicht gesagt."
+    },
+    {
+      "id": "vorstellung.fiammetta",
+      "text": "Nicht erschrecken, wenn euch jemand an die Nase fasst. Das ist Fiammetta, sie nimmt nur Maß. Sie ist vierunddreißig, macht Masken, und ihre Schürze hat zwölf Taschen. In der ersten ist ein Pinsel, in der zwölften ein Käsebrot. Sie lacht laut und oft, am liebsten über wichtige Leute. Dabei schaut sie einem so genau ins Gesicht, dass man sich hinterher fragt, was dort eigentlich steht."
+    },
+    {
+      "id": "vorstellung.nico",
+      "text": "Hört ihr jemanden singen, immer dieselbe Zeile? Dann legt gleich Nico an. Er ist achtundzwanzig, Gondoliere, und durch enge Kanäle fährt er so ruhig wie andere Leute durch ein Wohnzimmer. Er trägt ein rotes Tuch und grüßt jede Brücke. Sein Lachen kommt tief aus dem Bauch. Zu Passagieren sagt er vor jeder Fahrt: „Bitte sitzen bleiben, dann bleiben wir Freunde.“ Es sind alle Freunde geblieben."
+    },
+    {
+      "id": "vorstellung.ginevra",
+      "text": "Jetzt kommt jemand mit sehr schnellen Schritten und bleibt mitten im Satz stehen. Ginevra ist einunddreißig und die Nichte des Grafen. In ihrem Haar stecken zwei Federn, die eigentlich zum Schreiben da sind. An den Fingern hat sie Tinte, violett, das passt zum Kleid. Sie hört gern zu, wenn sich Leute streiten. Manchmal bittet sie dann höflich, den letzten Satz noch einmal zu wiederholen. Nur aus Interesse."
+    },
+    {
+      "id": "vorstellung.bettina",
+      "text": "Zuerst kommt ein Tablett durch die Tür, dann noch ein Tablett, und dann endlich Bettina. Sie ist neunzehn und backt für das ganze Haus. Mehl hat sie überall, auch dort, wo sie heute noch gar nicht war. Jeder Krapfen bekommt bei ihr einen Namen. Man isst also nie irgendeinen, man isst Umberto. Sie lacht dabei so ansteckend, dass sogar der Pfau einmal genickt hat."
+    },
+    {
+      "id": "vorstellung.oreste",
+      "text": "Diese lange schwarze Gestalt mit dem Schnabel ist kein großer Vogel. Es ist Doktor Oreste Anatra, einundfünfzig Jahre alt und Arzt. Er beugt sich tief hinunter, brummt freundlich und klopft einem auf den Rücken. Danach geht es fast allen besser. Er hat immer ein paar Möhren dabei. Gegen welche Krankheit sie helfen, sagt er nicht. Er sagt nur: „Schadet nie.“"
+    },
+    {
+      "id": "vorstellung.eusebio",
+      "text": "Klopf, klopf, klopf! Das ist kein Specht, das ist Eusebio mit seinem Stab. Er ist achtundsechzig, Haushofmeister, und seine Handschuhe sind weißer als Schnee. Niemand sagt einen Namen so feierlich wie er. Wenn Eusebio „Frau Rossi vom Fischmarkt“ ruft, drehen sich alle auf einmal um. Er steht sehr gerade und lächelt meistens knapp an einem vorbei. Man gewöhnt sich daran und stellt sich einfach dorthin."
+    },
+    {
+      "id": "vorstellung.aurora",
+      "text": "Und jetzt bitte alle an die Wand, wegen des Kleides. Aurora ist sechsundvierzig und singt an der Oper, und das weiß man sofort. Sie kommt herein, wartet kurz auf Beifall und kommt noch einmal herein. Ihr Fächer ist aus Straußenfedern. Sie nennt jeden „mein Schatz“, auch Leute, die gerade Kohlen schleppen. Wer ihr zuhört, bekommt eine Rose. Sie hat immer welche übrig."
+    },
+    {
+      "id": "vorstellung.npc",
+      "text": "Ein paar Leute aus dem Palazzo sitzen heute nicht mit am Tisch. Sie stehen irgendwo im Haus und tragen eine Maske. Grüßt also vorsichtshalber jeden, auch die Statuen."
+    },
+    {
+      "id": "vorstellung.detektiv.m",
+      "text": "Und dann ist da noch ein Gast, den eigentlich niemand eingeladen hat. Die Einladung war für den Herrn im Zimmer nebenan, aber der hat Schnupfen. Also kam er. Sein Reisemantel ist hell, sein Dreispitz trägt eine Papierblume, und in einem seiner Stiefel steht noch Kanal. Von Beruf ist er Kommissar. Das hat er bisher nur dem Pfau verraten. Seid nett zu ihm, er kennt hier keinen."
+    },
+    {
+      "id": "vorstellung.detektiv.w",
+      "text": "Und dann ist da noch ein Gast, den eigentlich niemand eingeladen hat. Die Einladung war für den Herrn im Zimmer nebenan, aber der hat Schnupfen. Also kam sie. Ihr Reisemantel ist hell, ihr Dreispitz trägt eine Papierblume, und in einem ihrer Stiefel steht noch Kanal. Von Beruf ist sie Kommissarin. Das hat sie bisher nur dem Pfau verraten. Seid nett zu ihr, sie kennt hier keinen."
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import '../hotel/stand.dart';
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../vierhaendig/stand.dart' show Handstand;
 import '../ohrenzeuge/kisten.dart' show Kisten;
 import '../passagiere/reise.dart' show Route;
 import '../puppenhaus/tage.dart';
@@ -66,6 +67,8 @@ enum Abzeichen {
   kreuzung(Icons.alt_route_rounded, Abzeichengruppe.geschichte),
   phantom(Icons.face_retouching_natural_rounded, Abzeichengruppe.geschichte),
   gericht(Icons.balance_rounded, Abzeichengruppe.geschichte),
+  haende(Icons.handshake_rounded, Abzeichengruppe.geschichte),
+  randnotiz(Icons.edit_note_rounded, Abzeichengruppe.geschichte),
   puppen(Icons.other_houses_rounded, Abzeichengruppe.knobeln),
   zimmer(Icons.light_rounded, Abzeichengruppe.knobeln),
   lichter(Icons.nightlight_round, Abzeichengruppe.knobeln),
@@ -129,7 +132,10 @@ enum Abzeichen {
   federn(Icons.map_rounded, Abzeichengruppe.tisch),
   haltung(Icons.notifications_active_rounded, Abzeichengruppe.knobeln),
   weste(Icons.front_hand_rounded, Abzeichengruppe.knobeln),
-  dauerklingeln(Icons.all_inclusive_rounded, Abzeichengruppe.knobeln);
+  dauerklingeln(Icons.all_inclusive_rounded, Abzeichengruppe.knobeln),
+  rueckgabe(Icons.card_giftcard_rounded, Abzeichengruppe.tisch),
+  sockenleise(Icons.do_not_step_rounded, Abzeichengruppe.tisch),
+  ruecken(Icons.photo_album_rounded, Abzeichengruppe.tisch);
 
   const Abzeichen(this.zeichen, this.gruppe);
 
@@ -143,6 +149,7 @@ enum Abzeichen {
   String get ziel => switch (this) {
         kammer || ablage || phantom => Routes.geschichteAsservate,
         kreuzung => Routes.geschichteWege,
+        haende || randnotiz => Routes.geschichteRand,
         gericht => Routes.geschichteGericht,
         gaeste || wunschlos => Routes.buero,
         nachtwache || meisterdieb => Routes.einsaetze,
@@ -157,6 +164,7 @@ enum Abzeichen {
         elster || kursbuch => Routes.elstern,
         wartesaal || federn => Routes.vogelfrei,
         haltung || weste || dauerklingeln => Routes.butler,
+        rueckgabe || sockenleise || ruecken => Routes.rueckwaerts,
         ohren || goldohr || zettel || heimweg => Routes.ohrenzeuge,
         donner || mikrofon || sendeschluss || finger || stammhoerer || weltreise => Routes.aufSendung,
         antenne || genehmigung || haeferl || nachtzulage => Routes.peilwagen,
@@ -196,6 +204,8 @@ enum Abzeichen {
         kreuzung => l.abzeichen_kreuzung,
         phantom => l.abzeichen_phantom,
         gericht => l.abzeichen_gericht,
+        haende => l.abzeichen_haende,
+        randnotiz => l.abzeichen_randnotiz,
         puppen => l.abzeichen_puppen,
         zimmer => l.abzeichen_zimmer,
         lichter => l.abzeichen_lichter,
@@ -247,6 +257,9 @@ enum Abzeichen {
         haltung => l.abzeichen_haltung,
         weste => l.abzeichen_weste,
         dauerklingeln => l.abzeichen_dauerklingeln,
+        rueckgabe => l.abzeichen_rueckgabe,
+        sockenleise => l.abzeichen_sockenleise,
+        ruecken => l.abzeichen_ruecken,
         gelogen => l.abzeichen_gelogen,
         zug => l.abzeichen_zug,
         vorhang => l.abzeichen_vorhang,
@@ -283,6 +296,8 @@ enum Abzeichen {
         kreuzung => l.abzeichen_kreuzung_text,
         phantom => l.abzeichen_phantom_text,
         gericht => l.abzeichen_gericht_text,
+        haende => l.abzeichen_haende_text,
+        randnotiz => l.abzeichen_randnotiz_text,
         puppen => l.abzeichen_puppen_text,
         zimmer => l.abzeichen_zimmer_text,
         lichter => l.abzeichen_lichter_text,
@@ -334,6 +349,9 @@ enum Abzeichen {
         haltung => l.abzeichen_haltung_text,
         weste => l.abzeichen_weste_text,
         dauerklingeln => l.abzeichen_dauerklingeln_text,
+        rueckgabe => l.abzeichen_rueckgabe_text,
+        sockenleise => l.abzeichen_sockenleise_text,
+        ruecken => l.abzeichen_ruecken_text,
         gelogen => l.abzeichen_gelogen_text,
         zug => l.abzeichen_zug_text,
         vorhang => l.abzeichen_vorhang_text,
@@ -435,6 +453,9 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.haltung => zahl(m.butler.abend, Butlerstand.abendzahl),
         Abzeichen.weste => zahl([for (var i = 0; i < Butlerstand.abendzahl; i++) if (m.butler.sterneFuer(i) == 3) i].length, 6),
         Abzeichen.dauerklingeln => zahl(m.butler.rekord, 40),
+        Abzeichen.rueckgabe => zahl(m.rueckwaerts.geschafft, 12),
+        Abzeichen.sockenleise => zahl(m.rueckwaerts.stille, 10),
+        Abzeichen.ruecken => zahl(m.rueckwaerts.maenner, 12),
         Abzeichen.federn => zahl(math.min(5, m.vogelfrei.alsElster) + math.min(5, m.vogelfrei.alsPolizei), 10),
         Abzeichen.gelogen => zahl(m.alibi.spiele, 5),
         Abzeichen.zug => zahl(m.augenzeuge.tage, 7),
@@ -449,6 +470,8 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.hinterzimmer => zahl(m.stammrunde.lauf.geschafft.length, 24),
         Abzeichen.kalenderblatt => zahl(m.kalender.blaetter, 7),
         Abzeichen.finderlohn => zahl(m.kalender.richtig.length, 24),
+        Abzeichen.haende => zahl(m.haende.zahl, 10),
+        Abzeichen.randnotiz => zahl(m.haende.zahl, Handstand.alle),
         _ => tat(a),
       },
   };

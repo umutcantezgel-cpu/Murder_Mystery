@@ -102,10 +102,10 @@ extension Malen on Canvas {
 /// Haltungen des weißen Handschuhs. Ursprung ist das Handgelenk, die Finger zeigen nach oben, gemalt ist die rechte Hand.
 enum Haltung { offen, zeig, zange, faust, flach }
 
-void handschuh(Canvas c, Offset ort, Haltung h, {double dreh = 0, bool links = false, double gross = 1, double arm = 640}) => c.um(ort, dreh, spiegel: links, gross: gross, () {
+void handschuh(Canvas c, Offset ort, Haltung h, {double dreh = 0, bool links = false, double gross = 1, double arm = 640, Color aermel = Bunt.frack, Color aermelDunkel = Bunt.frackDunkel}) => c.um(ort, dreh, spiegel: links, gross: gross, () {
   const w = Bunt.handschuh, s = Bunt.naht;
   // Ärmel, Manschette, Knopf.
-  c.block(Rect.fromLTRB(-31, 30, 31, 30 + arm), Bunt.frack, rund: 7, schatten: Bunt.frackDunkel);
+  c.block(Rect.fromLTRB(-31, 30, 31, 30 + arm), aermel, rund: 7, schatten: aermelDunkel);
   c.block(const Rect.fromLTRB(-28, 12, 28, 40), Bunt.weiss, rund: 5, schatten: const Color(0xFFD9D2E2));
   c.kreis(const Offset(15, 27), 5, Bunt.goldDunkel);
   c.kreis(const Offset(14, 26), 3.6, Bunt.gold);

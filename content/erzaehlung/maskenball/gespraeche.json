@@ -1,0 +1,1093 @@
+{
+  "format": "erzaehlung/1",
+  "akte": "maskenball",
+  "hinweis": "Randgespräche mit unbesetzten Zeugen. Sie geben nur preis, was die Figur in Pflichtgesprächen allen sagt (pfade: alle), und ihre öffentliche Behauptung. Nie Würfel, nie Zeit, nie Wertung (ERZAEHLREGELN.md). Erzähler und Epiloge duzen wie der Erzähler des Falls; die Zeugen siezen.",
+  "gespraeche": [
+    {
+      "id": "aurora_erstes",
+      "figur": "aurora",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Aurora Bellacanti kommt seitwärts durch die Tür, wegen des Rocks. Dann geht sie noch einmal hinaus und kommt wieder herein. „Jetzt haben Sie mich gesehen“, sagt sie zufrieden.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Beide Male mit großer Freude, Signora.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wo waren Sie beim Sonnentanz?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Sie singen nur, wenn genug Leute zuhören.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Sie setzt sich, und der Rock setzt sich eine Weile später. „In Neapel hat einmal ein Esel während meiner Arie gegähnt. Ich habe ihn angesungen, bis er sich entschuldigt hat.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann entgeht Ihnen auch im Publikum nichts. Was war heute Abend?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Ein kluger Esel. Und wo standen Sie um halb zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Genau hier, neben dem Cembalo. Zwanzig Minuten ohne ein einziges Wort. Meine Ärzte sagen, das hätte schiefgehen können.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Standen Sie dort allein?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Und Sie haben sich kein bisschen bewegt? Mit dem Rock?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Was meinen Sie, mit Ihrem Blick für Kostüme?",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "„Ich singe auch für Stühle“, sagt Aurora. „Die gehen wenigstens nicht vorher.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Das war unhöflich von mir. Bitte verzeihen Sie.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Dann singen Sie mir jetzt etwas über den Tanz.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Aurora klappt den Fächer zu und zeigt damit auf eine Stelle im Boden. „Kurz vor dem Sonnentanz stellte sich Ginevra genau dorthin. Ich stand gleich daneben, so nah es mein Rock erlaubte. Es waren also etwa zwei Meter.“",
+          "preisgabe": [
+            "beobachtung:b_aurora_platz"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "aurora_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Darüber muss ich erst schlafen“, sagt Aurora. „In einem Bett. Mit Publikum rede ich nur gegen Eintritt.“",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Aurora klappt den Fächer auf. Dahinter ist niemand mehr zu sprechen, und das Gespräch ist fürs Erste vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "aurora_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "aurora_nachtrag",
+      "figur": "aurora",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "aurora_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Aurora winkt dich mit dem Fächer heran, und drei Kerzen gehen dabei aus. „Es gibt noch einen zweiten Akt. Kommen Sie näher.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich sitze schon in der ersten Reihe.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Bitte ohne Vorspiel.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Ginevra schreibt jeden Tag lange Briefe an ihre Tante. Ich kenne die Familie seit dreißig Jahren. Es gab einen Papagei, zwei Großmütter und einen Sterngucker. Eine Tante war nie dabei.“",
+          "preisgabe": [
+            "beobachtung:b_aurora_tante"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "aurora_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Ginevra schreibt jeden Tag an eine Tante. In dreißig Jahren habe ich keine gesehen. Vorhang.“",
+          "preisgabe": [
+            "beobachtung:b_aurora_tante"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "aurora_versoehnung",
+      "figur": "aurora",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "aurora_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Aurora gurgelt mit warmer Milch, als du hereinkommst. Sie gurgelt danach noch sehr lange weiter.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich war vorhin kein gutes Publikum. Das tut mir leid.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Kann man das auch leiser machen?",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Sie stellt die Milch weg und verbeugt sich ein wenig. „Entschuldigungen nehme ich im Stehen an“, sagt sie. Damit ist es wieder gut.",
+          "geste": "nicken",
+          "setzt": [
+            "aurora_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Man kann alles leiser machen“, sagt Aurora. „Nur mich nicht.“",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "bettina_erstes",
+      "figur": "bettina",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Bettina wirft gerade einen Krapfen hoch und fängt ihn mit dem Mund. „Mmpf“, sagt sie und hält dir das Tablett hin. Das heißt wohl: Guten Abend.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Guten Abend. Den nächsten möchte ich auch versuchen.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wo waren Sie beim Sonnentanz?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, hier verschwinden mehr Krapfen, als gebacken werden.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Du wirfst, und der Krapfen landet auf deiner Schulter. Bettina klatscht. „Mein erster ging in den Kanal. Seitdem wartet dort jeden Morgen dieselbe Möwe, und sie heißt Signora Rossi.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Wer so gut fängt, hat gute Augen. Was war heute Abend?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Grüßen Sie die Möwe. Und wo standen Sie um halb zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Im Speisesaal, mit Maske und Umhang. Ich habe die ganze Zeit an die Krapfen gedacht, die lagen ja direkt vor mir. Das war die schlimmste Folter meines Lebens.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Hat jemand mit Ihnen gelitten?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Und Sie haben keinen einzigen genommen?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Sie kommen doch in jedes Zimmer.",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "Bettina stellt das Tablett weg, ganz nach hinten. „Schwund ist normal“, sagt sie. „Das steht im Backbuch.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Es war ein dummer Witz. Und die Krapfen sind köstlich.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Lassen wir die Krapfen. Der Tanz.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Bettina wischt sich die Hände ab und hinterlässt zwei weiße Vögel auf der Schürze. „Kurz vor dem Sonnentanz stellte sich Tazio neben mich, im Speisesaal, nur einen Schritt weiter. Er hat mir noch zugeflüstert: Kinn hoch, Bauch weg. Zu mir! Mit all den Krapfen im Bauch.“",
+          "preisgabe": [
+            "beobachtung:b_bettina_platz"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "bettina_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Da müsste ich in Ruhe überlegen“, sagt Bettina. „Und in einer Küche gibt es keine.“",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Bettina schiebt ein Blech in den Ofen und wartet davor, mit dem Rücken zu dir. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "bettina_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bettina_nachtrag",
+      "figur": "bettina",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "bettina_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Bettina zieht dich am Ärmel hinter die Mehlsäcke. „Mir ist beim Kneten etwas eingefallen. Beim Kneten fällt mir alles ein, darum sind meine Knödel so klug.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann her mit dem klugen Knödel.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Schnell, bevor etwas anbrennt.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Tazio trägt jeden Morgen seine Hutschachtel nach oben, ganz allein. Ich wollte ihm einmal helfen, da hat er sie umarmt. Aber einen Hut habe ich an ihm noch nie gesehen. Nicht einmal bei Regen.“",
+          "preisgabe": [
+            "beobachtung:b_bettina_schachtel"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "bettina_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Tazio trägt jeden Morgen eine Hutschachtel und nie einen Hut. So, und jetzt brennt es an.“",
+          "preisgabe": [
+            "beobachtung:b_bettina_schachtel"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "bettina_versoehnung",
+      "figur": "bettina",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "bettina_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Bettina rollt Teig aus. Er ist längst dünn genug, man kann schon die Tischplatte lesen.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich war vorhin gemein. Entschuldigen Sie bitte.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wird das ein Tischtuch?",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Sie faltet den Teig zusammen und lacht wieder. „Den Nächsten nenne ich nach Ihnen“, sagt sie. Damit ist alles vergessen.",
+          "geste": "nicken",
+          "setzt": [
+            "bettina_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Ja“, sagt Bettina. „Und Sie bekommen nichts darauf.“",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "oreste_erstes",
+      "figur": "oreste",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Doktor Oreste beugt sich so tief zu dir hinunter, dass sein Schnabel deine Stirn berührt. „Gesunde Augen, glänzendes Fell“, murmelt er. „Haar, meine ich. Setzen Sie sich.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Danke, Doktor. Ich fühle mich schon viel besser.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wo waren Sie beim Sonnentanz?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Ihre Rezepte schmecken nach Wiese.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Er klopft dir zweimal auf den Rücken, und es tut erstaunlich gut. „Die meisten sind gar nicht krank. Sie wollen nur, dass jemand kurz die Hand auflegt. Und einen Keks. Aus dem Schnabel fällt immer einer heraus.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Wer so ruhig hinschaut, dem fällt viel auf. Was war heute Abend?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Der Keks ist gut. Und wo standen Sie um halb zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„In der Werkstatt, bei den Gipsköpfen. Ich stand still wie ein Reiher am Teich. Darin bin ich sehr gut.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Was hört denn so ein Reiher?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Zwanzig Minuten, und Sie haben nichts bemerkt?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Was sagt der Fachmann dazu?",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "„Wiese ist sehr gesund“, sagt der Doktor und richtet sich auf. Sein Schnabel zeigt jetzt an dir vorbei.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Verzeihung. Ich hätte gern ein Rezept dafür.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Ein Pferd würde Ihnen vielleicht glauben. Weiter, bitte.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Der Doktor zeichnet mit der Schnabelspitze zwei Punkte in den Gipsstaub. „Hier stellte sich Fiammetta auf, kurz vor dem Sonnentanz. Und hier stand ich, den Schnabel geradeaus. Zur Seite sehe ich damit nichts. Aber ich habe ja noch Ohren, und die sind ausgezeichnet.“",
+          "preisgabe": [
+            "beobachtung:b_oreste_platz"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "oreste_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Das ist noch kein klares Bild“, sagt der Doktor. „Kommen Sie wieder, wenn es Fieber hat.“",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Der Doktor misst einer Marmorbüste den Puls und schüttelt besorgt den Kopf. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "oreste_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "oreste_nachtrag",
+      "figur": "oreste",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "oreste_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Der Doktor hat schon einen Stuhl für dich hingestellt und ein Bündel Möhren daneben. „Mir geht etwas nicht aus dem Schnabel“, sagt er.",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann machen wir ihn gemeinsam auf.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Eine kurze Diagnose genügt mir.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„An Fiammettas Truhe sind zwölf Schleifen. Heute Nachmittag wollte ich eine aufziehen, da flüsterte sie: Leise, da schläft jemand. Also habe ich gelauscht. Mit dem Hörrohr. Es schläft dort niemand, oder es ist sehr gesund.“",
+          "preisgabe": [
+            "beobachtung:b_oreste_truhe"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "oreste_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Fiammettas Truhe. Zwölf Schleifen. Sie sagt, da schläft jemand. Geschnarcht hat aber keiner.“",
+          "preisgabe": [
+            "beobachtung:b_oreste_truhe"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "oreste_versoehnung",
+      "figur": "oreste",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "oreste_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Der Doktor verbindet gerade ein Stuhlbein. Er tut es sehr gründlich und schaut nicht auf.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich habe Ihnen vorhin wehgetan. Das tut mir leid.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wird der Patient durchkommen?",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Er legt dir die Hand auf den Kopf und nickt. „Heilt von allein“, sagt er und gibt dir den letzten Mandelkeks.",
+          "geste": "nicken",
+          "setzt": [
+            "oreste_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Er schon“, sagt der Doktor.",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "eusebio_erstes",
+      "figur": "eusebio",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Eusebio klopft mit dem Stab auf den Boden und verbeugt sich vor der Säule neben dir. „Willkommen im Palazzo Serafin, gnädige Frau. Sie sind schlanker geworden.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Hier drüben, Signor Eusebio. Guten Abend.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wo waren Sie beim Sonnentanz?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Sie begrüßen hier auch die Möbel.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Er dreht sich zu dir, und zwar genau. „Ah, die nasse Sohle links. Ich habe Sie schon auf der Treppe bemerkt. Sie nehmen immer zwei Stufen und bereuen die zweite.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Das stimmt genau. Was haben Sie heute Abend noch gehört?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Beeindruckend. Und wo standen Sie um halb zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Unten in der Wasserhalle, wie es Brauch ist. Das Wasser sagte platsch, und die Spieluhr sagte pling. So ging das zwanzig Minuten.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "War sonst noch jemand dort unten?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Platsch und pling, mehr nicht?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Möchten Sie es einmal anfassen?",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "„Möbel haben Manieren“, sagt Eusebio zur Säule. „Finden Sie nicht auch, gnädige Frau?“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Da haben Sie recht, und ich hatte vorhin keine. Entschuldigung.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Ich stehe hier. Und ich warte auf eine Antwort.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Eusebio legt den Kopf schief, als hörte er es noch. „Kurz vor dem Sonnentanz kam Nico die Stufen herunter und stellte sich auf, zwei Schritte neben mir. Der linke Stiefel jammert, der rechte ist tapfer. Ich würde die beiden überall erkennen.“",
+          "preisgabe": [
+            "beobachtung:b_eusebio_platz"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "eusebio_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Ein Haushofmeister hört vieles“, sagt Eusebio, „und das meiste davon hat er nie gehört.“",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Eusebio schreitet würdevoll davon und durch eine offene Tür. Es ist der Schrank. Das Gespräch ist fürs Erste vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "eusebio_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "eusebio_nachtrag",
+      "figur": "eusebio",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "eusebio_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Eusebio dreht sich um, bevor du etwas sagen kannst. „Kommen Sie, nasse Sohle. Ich habe Ihnen etwas aufgehoben.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich bin ganz Ohr. Also fast so sehr wie Sie.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Gern, aber bitte in einem Satz.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„An Nicos Seekiste kommt niemand heran. Heute Nachmittag wollte ich sie verschieben, wegen des Wassers. Da setzte er sich darauf und blieb eine halbe Stunde sitzen. Unterhalten haben wir uns dabei über Fische. Er wusste erstaunlich wenig.“",
+          "preisgabe": [
+            "beobachtung:b_eusebio_kiste"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "eusebio_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Nico setzt sich lieber eine halbe Stunde auf seine Seekiste, als dass sie jemand anfasst.“",
+          "preisgabe": [
+            "beobachtung:b_eusebio_kiste"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "eusebio_versoehnung",
+      "figur": "eusebio",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "eusebio_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Eusebio faltet eine Serviette. Es ist ein Handschuh, aber er macht trotzdem einen schönen Schwan daraus.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich war vorhin respektlos. Das tut mir leid.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Das ist ein Handschuh.",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "„Ich habe es an Ihren Schritten gehört“, sagt Eusebio. „So geht nur jemand, der sich entschuldigen will.“ Er lässt dich den Schwan behalten.",
+          "geste": "nicken",
+          "setzt": [
+            "eusebio_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Das ist ein Schwan“, sagt Eusebio, und damit hat er das letzte Wort.",
+          "geste": "abwehr"
+        }
+      }
+    }
+  ],
+  "epiloge": [
+    {
+      "id": "aurora_freund_richtig",
+      "figur": "aurora",
+      "flags": [
+        "aurora_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Im Herbst bekommst du Post aus der Oper. Du hast ab jetzt eine eigene Loge, und auf dem Schild steht dein Name mit drei Ausrufezeichen."
+    },
+    {
+      "id": "aurora_freund",
+      "figur": "aurora",
+      "flags": [
+        "aurora_freund"
+      ],
+      "text": "Aurora widmet dir ein Lied. Es handelt von einem nassen Stiefel und ist sehr ergreifend."
+    },
+    {
+      "id": "aurora_vertraut",
+      "figur": "aurora",
+      "flags": [
+        "aurora_vertraut"
+      ],
+      "text": "Zum Abschied singt Aurora dir vom Balkon aus nach. Drei Fenster gehen auf und keines wieder zu."
+    },
+    {
+      "id": "aurora_versoehnt",
+      "figur": "aurora",
+      "flags": [
+        "aurora_versoehnt"
+      ],
+      "text": "Aurora winkt dir mit dem Fächer. Am anderen Ufer hält man deswegen einen Hut fest."
+    },
+    {
+      "id": "aurora_verstimmt",
+      "figur": "aurora",
+      "flags": [
+        "aurora_verstimmt"
+      ],
+      "text": "In ihren Erinnerungen kommst du auch vor. „Reihe sieben, hustete“, steht dort."
+    },
+    {
+      "id": "bettina_freund_richtig",
+      "figur": "bettina",
+      "flags": [
+        "bettina_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Im Sommer kommt eine Schachtel aus Venedig. Darin liegt eine Maske aus Zucker mit deinem Gesicht. Nur die Nase fehlt, und auf dem Zettel steht: „Verzeihung, Hunger.“"
+    },
+    {
+      "id": "bettina_freund",
+      "figur": "bettina",
+      "flags": [
+        "bettina_freund"
+      ],
+      "text": "Bettina hat einen Krapfen nach dir benannt. Er ist außen fest und innen sehr neugierig."
+    },
+    {
+      "id": "bettina_vertraut",
+      "figur": "bettina",
+      "flags": [
+        "bettina_vertraut"
+      ],
+      "text": "Zum Abschied füllt Bettina dir beide Manteltaschen mit Krapfen. Bis zum Festland folgen dir elf Möwen."
+    },
+    {
+      "id": "bettina_versoehnt",
+      "figur": "bettina",
+      "flags": [
+        "bettina_versoehnt"
+      ],
+      "text": "Bettina winkt dir mit einem Backblech. Man sieht es bis zum anderen Ufer, und dort winkt jemand zurück."
+    },
+    {
+      "id": "bettina_verstimmt",
+      "figur": "bettina",
+      "flags": [
+        "bettina_verstimmt"
+      ],
+      "text": "Bettina packt dir Krapfen für die Reise ein. Sie sind von vorgestern, und das weiß sie ganz genau."
+    },
+    {
+      "id": "oreste_freund_richtig",
+      "figur": "oreste",
+      "flags": [
+        "oreste_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Zu Ostern schickt dir der Doktor ein eingerahmtes Rezept: „Mehr davon.“ Es ist für deinen Beruf ausgestellt, und dreimal täglich steht auch dabei."
+    },
+    {
+      "id": "oreste_freund",
+      "figur": "oreste",
+      "flags": [
+        "oreste_freund"
+      ],
+      "text": "Der Doktor erzählt überall von dir. Du bist sein Musterfall: gutes Gehör, feine Nase, frisst aus der Hand."
+    },
+    {
+      "id": "oreste_vertraut",
+      "figur": "oreste",
+      "flags": [
+        "oreste_vertraut"
+      ],
+      "text": "Zum Abschied klopft der Doktor dir zweimal auf den Rücken. „Brav“, sagt er leise, und du freust dich den ganzen Tag."
+    },
+    {
+      "id": "oreste_versoehnt",
+      "figur": "oreste",
+      "flags": [
+        "oreste_versoehnt"
+      ],
+      "text": "Der Doktor hebt den Hut und auch den Schnabel. Darunter lächelt er, und das sieht man selten."
+    },
+    {
+      "id": "oreste_verstimmt",
+      "figur": "oreste",
+      "flags": [
+        "oreste_verstimmt"
+      ],
+      "text": "Der Doktor stellt dir zum Abschied ein Rezept aus. Darauf steht: „Heu.“"
+    },
+    {
+      "id": "eusebio_freund_richtig",
+      "figur": "eusebio",
+      "flags": [
+        "eusebio_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Im Advent kommt ein Paket. Darin sind trockene Stiefel in deiner Größe. „Nach dem Klang ausgesucht“, steht auf der Karte, in sehr schiefer Schrift."
+    },
+    {
+      "id": "eusebio_freund",
+      "figur": "eusebio",
+      "flags": [
+        "eusebio_freund"
+      ],
+      "text": "Wenn Eusebio jetzt Gäste anmeldet, übt er vorher deinen Namen. Man weiß ja nie, sagt er zur Säule."
+    },
+    {
+      "id": "eusebio_vertraut",
+      "figur": "eusebio",
+      "flags": [
+        "eusebio_vertraut"
+      ],
+      "text": "Zum Abschied meldet Eusebio dich noch einmal an, nur für dich. „Der Gast, der zuhört!“ Es hallt durch das ganze Haus."
+    },
+    {
+      "id": "eusebio_versoehnt",
+      "figur": "eusebio",
+      "flags": [
+        "eusebio_versoehnt"
+      ],
+      "text": "Eusebio verbeugt sich vor dir. Diesmal trifft er genau die richtige Richtung."
+    },
+    {
+      "id": "eusebio_verstimmt",
+      "figur": "eusebio",
+      "flags": [
+        "eusebio_verstimmt"
+      ],
+      "text": "Eusebio verabschiedet sich sehr höflich. Du stehst dabei leider neben der Säule, und sie bekommt den Händedruck."
+    }
+  ]
+}

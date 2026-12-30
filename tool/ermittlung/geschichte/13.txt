@@ -566,7 +566,7 @@ Such die Seite ab, bis an den Rand.
 $ handgriff: "nahaufnahme"
 $ grund: "papier"
 $ licht: "dunkel"
-+fund loecher was=nadel x=84 y=30 gibt=f_loecher13
++fund loecher was=lochreihe x=84 y=30 gibt=f_loecher13 gross=1.4
 # Lauter winzige Löcher
 = A row of tiny holes
 Eine gerade Reihe, von oben bis unten. Wie bei einer Briefmarke.

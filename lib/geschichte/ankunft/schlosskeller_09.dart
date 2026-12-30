@@ -24,7 +24,7 @@ class AnkunftZuckerguss extends Ankunftsbild {
       if (n == 1) Klang.instanz.spiele('eigen_seufzt', varianten: 1, laut: 0.35, tonhoehe: 1.1);
       if (n == 9) Klang.instanz.spiele('vogel_entwischt', varianten: 1, laut: 0.3);
     })),
-    Augenblick(zeile: 1, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sk9_mitlesen, Icons.mark_chat_unread_outlined, mal: 4, ab: 1, pause: 0.5, klang: (n) {
+    Augenblick(zeile: 1, nach: 2.2, schnitt: true, klang: () => Klang.instanz.einmal('szene_nachrichtenflut', laut: 0.6), tat: Tat.tippen((l) => l.ankunft_sk9_mitlesen, Icons.mark_chat_unread_outlined, mal: 4, ab: 1, pause: 0.5, klang: (n) {
       for (var i = 0; i < (n == 4 ? 1 : 3); i++) {
         Klang.instanz.spiele('tisch_glocke', varianten: 1, laut: 0.25, tonhoehe: 1.2 + 0.1 * ((n * 3 + i) % 5), nach: Duration(milliseconds: 110 * i), spuerbar: false);
       }

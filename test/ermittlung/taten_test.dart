@@ -1,6 +1,7 @@
 // Was der Text von den Leuten erzählt, tun sie auch: Jeder Eintrag gehört zu einer Begrüßung, die es gibt,
 // die Figur kann es, und solange das Gespräch noch aussteht, sieht man es in der Welt.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/kapitel.dart' show WahlOption;
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
@@ -15,9 +16,18 @@ void main() {
     final alle = await Ermittlungen.verzeichnis();
     for (final MapEntry(key: kapitel, value: leute) in taten.entries) {
       final g = await alle.lade(kapitel, mitgenommen: const {});
-      final gespraeche = {for (final x in g.kapitel.gespraeche) x.id};
+      final gespraeche = {for (final x in g.kapitel.gespraeche) x.id}, personen = {for (final x in g.kapitel.gespraeche) x.id.split('#').first};
+      final merkmale = {
+        for (final e in g.kapitel.ereignisse) ...['ereignis:${e.id}', for (final o in e.wahl?.optionen ?? const <WahlOption>[]) 'wahl:${e.id}=${o.id}'],
+      };
       for (final MapEntry(key: id, value: t) in leute.entries) {
-        expect(gespraeche, contains(id), reason: kapitel);
+        if (id.split('@') case [final person, final seit]) {
+          // Was jemand tut, seit etwas geschehen ist.
+          expect(personen, contains(person), reason: '$kapitel: $id');
+          expect(merkmale, contains(seit), reason: '$kapitel: $id');
+        } else {
+          expect(gespraeche, contains(id), reason: kapitel);
+        }
         expect(t.tut != null || t.traegt != null || t.sitzt != null || t.kniet, isTrue, reason: '$kapitel: $id tut nichts');
         if (t.tut case final tut?) expect(Taetigkeit.values.asNameMap(), contains(tut), reason: '$kapitel: $id');
         if (t.sitzt case final auf?) expect(Sitzgelegenheit.values.asNameMap(), contains(auf), reason: '$kapitel: $id');

@@ -342,3 +342,98 @@ Bus quelleAquarium() {
   }
   return _inMono(b, -33);
 }
+
+// --- „Einbruch rückwärts“: Omas Küche und das Haus, in das sie einsteigt -----------------
+
+/// Omas Küche um Mitternacht: Der Kessel summt vor sich hin, zwei Nadeln stricken, die Wanduhr hat es eilig, und unter dem
+/// Herd schnurrt jemand.
+Bus atmoOmakueche() {
+  final n = _n(48), z = KlangZufall(1641), glut = RingKurve(z, n, 7), kessel = RingKurve(z, n, 3);
+  final b = _bett(n, z, [() => Filter.tief(260), () => Filter.hoch(52)], gleich: 0.4, huelle: (i) => 0.05 * (0.8 + 0.3 * glut.bei(i)));
+  // Der Kessel denkt ans Pfeifen, tut es aber nicht.
+  b.addiere(_bett(n, z, [() => Filter.band(1500, q: 1.2), () => Filter.tief(3600)], gleich: 0.3, huelle: (i) => 0.03 * (0.4 + kessel.bei(i))));
+  final innen = Bus(n);
+  for (var k = 0; k < 72; k++) {
+    innen.mische(_schlag(0.06, [(k.isEven ? 1720 : 1480, 0.5, 0.012), (3300, 0.2, 0.007), (420, 0.2, 0.016)]), _n(k * 48 / 72), g: 0.026, lage: -0.55);
+  }
+  // Stricken: drei Maschen, ein Zug am Faden. Zwischendurch wird gezählt, dann ist es still.
+  for (final (ab, reihen) in const [(1.2, 9), (16.4, 11), (33.6, 10)]) {
+    var t = ab;
+    for (var r = 0; r < reihen; r++) {
+      for (var m = 0; m < 3; m++) {
+        innen.mische(_schlag(0.05, [(2650 + 300 * z.naechste(), 0.5, 0.016), (4300, 0.3, 0.01)]), _n(t), g: 0.03 * (0.6 + 0.4 * z.naechste()), lage: 0.4);
+        t += 0.27 + 0.05 * z.naechste();
+      }
+      innen.mische(_wisch(z, 0.2, Filter.band(2300, q: 0.6), ein: 0.06, tau: 0.05), _n(t), g: 0.012, lage: 0.42);
+      t += 0.3 + 0.12 * z.naechste();
+    }
+  }
+  // Die Glut im Herd rutscht nach.
+  for (final t in const [7.3, 21.9, 30.6, 44.2]) {
+    for (var k = 0; k < 5; k++) {
+      innen.mische(_schlag(0.05, [(900 + 1900 * z.naechste(), 0.5, 0.012)]), _n(t + 0.5 * z.naechste()), g: 0.05 * z.naechste(), lage: -0.2);
+    }
+  }
+  // Der Kater. Er schnurrt ein und aus, und manchmal vergisst er es.
+  for (final (ab, zuege) in const [(3.0, 5), (24.0, 7)]) {
+    for (var k = 0; k < zuege * 2; k++) {
+      final dauer = k.isEven ? 1.05 : 0.85, p = Float64List(_n(dauer)), f = Filter.tief(320), s = Schwinger();
+      for (var i = 0; i < p.length; i++) {
+        final u = i / p.length;
+        p[i] = f.schritt((s.saege(k.isEven ? 26 : 23) + 0.5 * z.rauschen()) * (0.5 + 0.5 * z.naechste())) * math.pow(math.sin(math.pi * u), 0.7);
+      }
+      innen.mische(Probe.mono(p), _n(ab + 1.0 * k), g: 0.05, lage: 0.1);
+    }
+  }
+  // Der Löffel, der Stuhl, und der Kessel, der ein Mal überkocht.
+  for (final t in const [14.2, 14.45, 14.7, 14.98]) {
+    innen.mische(_schlag(0.3, const [(2210, 0.5, 0.1), (3560, 0.3, 0.07)]), _n(t), g: 0.03, lage: 0.5);
+  }
+  innen.mische(_knarren(z, 0.3, 330), _n(31.8), g: 0.03, lage: 0.35);
+  innen.mische(_wisch(z, 0.7, Filter.band(3400, q: 0.5), ein: 0.02, tau: 0.16), _n(39.0), g: 0.035, lage: -0.15);
+  b.addiere(innen, 0.9);
+  b.addiere(Raum.neu(0.6, vor: 0.008, dumpf: 0.6, samen: 1642).hall(innen), 0.3);
+  return _fertig(b, -34);
+}
+
+/// Das fremde Haus, zwei Uhr nachts. Die Standuhr geht für zwei. Oben schnarcht jemand, und einmal hört er damit auf.
+Bus atmoSchlafhaus() {
+  final n = _n(60), z = KlangZufall(1651), wind = RingKurve(z, n, 6);
+  final b = _bett(n, z, [() => Filter.tief(190), () => Filter.hoch(40)], gleich: 0.4, huelle: (i) => 0.055 * (0.8 + 0.3 * wind.bei(i)));
+  b.addiere(_bett(n, z, [() => Filter.band(560, q: 2.2), () => Filter.tief(1100)], gleich: 0.2, huelle: (i) => 0.04 * math.pow(wind.bei(i), 2)));
+  final innen = Bus(n), oben = Bus(n);
+  for (var k = 0; k < 40; k++) {
+    final tick = k.isEven;
+    innen.mische(_schlag(0.16, [(tick ? 640 : 520, 0.6, 0.03), (tick ? 1480 : 1210, 0.3, 0.014), (210, 0.4, 0.05)]), _n(1.5 * k), g: 0.05, lage: -0.4);
+  }
+  // Fünf Züge, dann nichts. Dann die Matratze. Dann, zur allgemeinen Erleichterung, wieder.
+  for (final t in const [2.0, 6.4, 10.9, 15.2, 19.7, 31.5, 36.0, 40.3, 44.9, 49.2, 53.6]) {
+    final p = Float64List(_n(1.7)), s = Schwinger(), nase = Filter.band(410, q: 1.5), rachen = Filter.band(190, q: 1.3), stockt = t == 19.7;
+    for (var i = 0; i < p.length; i++) {
+      final u = i / p.length, x = s.saege(50 * (1 + 0.14 * math.sin(math.pi * u))) * (0.6 + 0.4 * z.rauschen()) + 0.2 * z.rauschen();
+      p[i] = stockt && u > 0.55 ? p[i] : (rachen.schritt(x) + 0.55 * nase.schritt(x)) * math.pow(math.sin(math.pi * math.min(1, u * 1.15)).abs(), 1.4);
+    }
+    final q = Probe.mono(p);
+    oben.mische(q, _n(t), g: 0.13, lage: 0.55);
+    if (!stockt) {
+      oben.mische(_pfiff(0.8, 1150, 860, triller: 5, hub: 0.02, a: 0.4), _n(t + 2.1), g: 0.014, lage: 0.55);
+      oben.mische(_wisch(z, 0.9, Filter.band(1000, q: 0.7), ein: 0.25, tau: 0.25), _n(t + 2.0), g: 0.05, lage: 0.55);
+    }
+  }
+  oben.mische(_knarren(z, 0.5, 260), _n(23.6), g: 0.07, lage: 0.5);
+  oben.mische(_schlag(0.5, const [(102, 0.8, 0.16), (149, 0.4, 0.11)]), _n(24.3), g: 0.1, lage: 0.5);
+  oben.mische(_wisch(z, 0.8, Filter.band(700, q: 0.5), ein: 0.2, tau: 0.2), _n(24.5), g: 0.09, lage: 0.55);
+  oben.filtere([() => Filter.tief(1500)]);
+  // Holz, das sich setzt, ein Rohr, und ein Zweig, der ans Fenster will.
+  for (final (t, f, lage) in const [(8.4, 330.0, 0.1), (28.2, 270.0, -0.6), (47.3, 390.0, 0.3)]) {
+    innen.mische(_knarren(z, 0.2, f), _n(t), g: 0.035, lage: lage);
+  }
+  innen.mische(_schlag(0.7, const [(590, 0.4, 0.16), (1630, 0.2, 0.09)]), _n(13.1), g: 0.04, lage: 0.7);
+  for (final t in const [34.2, 34.5, 34.62, 35.4]) {
+    innen.mische(_schlag(0.05, const [(2400, 0.4, 0.012), (3900, 0.2, 0.008)]), _n(t), g: 0.03, lage: -0.8);
+  }
+  b.addiere(innen, 0.9);
+  b.addiere(oben, 0.9);
+  b.addiere(Raum.neu(1.6, vor: 0.02, dumpf: 0.5, samen: 1652).hall(innen..addiere(oben, 0.8)), 0.45);
+  return _fertig(b, -34);
+}

@@ -11,7 +11,10 @@ import '../game/nebenbei.dart';
 import '../game/scene/ding_oeffnung.dart';
 import '../game/scene/figur_rig.dart' show fnv32;
 import '../game/scene/kleintiere.dart';
+import '../game/scene/menge.dart';
+import 'mengen.dart';
 import '../game/scene/prop_painter.dart';
+import '../game/scene/becken.dart';
 import '../game/scene/sitze.dart';
 import '../game/szenen_erweiterung.dart';
 import '../game/tiere.dart';
@@ -21,6 +24,7 @@ import '../klang/geschichte.dart' show dingKlingt;
 import '../l10n/sprache.dart';
 import '../party/daten.dart';
 import '../party/karten_quelle.dart';
+import '../vierhaendig/vorrat.dart' show Handstelle;
 import 'bleibt.dart';
 import 'fundbilder.dart';
 import 'fundfoto.dart';
@@ -28,13 +32,14 @@ import 'gemeinsam/runde.dart';
 import 'kapitel.dart';
 import 'stand.dart';
 import 'taten.dart';
+import 'umbau.dart';
 import 'wohin.dart';
 
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
-class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenSpurensuche {
-  ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
+class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenSpurensuche, SzenenMenge {
+  ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde, this.haende, this.onHaende}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
     _besiedle();
     // Der Stand kann von einer älteren Karte stammen: Wer jetzt in einer Wand stünde, beginnt am Anfang.
@@ -58,11 +63,32 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   /// Ein Möbel, eine Lampe oder eine Tür wurde benutzt und hat etwas zu sagen.
   final void Function(Ertrag e)? onDing;
 
+  /// Eine Stelle, an der es zwei braucht (`lib/vierhaendig/`), und was geschieht, wenn man dort zupackt.
+  final Handstelle? haende;
+  final VoidCallback? onHaende;
+  static const _haende = 'haende';
+
+  /// Erst wenn man sich ein wenig umgesehen hat: Am Anfang gibt es genug anderes zu lernen.
+  static const haendeAb = 7;
+  late final (int, int)? haendeKachel = switch (haende) { null => null, final h => switch (daten.kanon.graph.einrichtung[h.ding]) { null => null, final e => (e.x, e.y) } };
+  String? get _haendeRaum => switch (haendeKachel) { null => null, (final x, final y) => daten.kanon.graph.raumAn(x + 0.5, y + 0.5)?.id };
+  bool get haendeOffen => _haendeRaum != null && !_fort.contains(_haendeRaum) && stand.fortschritt >= haendeAb && !stand.weiss(ErmittlungsStand.haendeMerkmal);
+
+  /// Hat man das Zeichen gerade vor Augen?
+  bool get haendeZuSehen => wegzeichen.any((z) => z.id == _haende);
+
   late final Timer _timer;
   late ScenarioDef _welt;
 
   /// Räume, die in [_welt] gerade fehlen.
   late Set<String> _fort;
+
+  /// Was in [_welt] gerade anders steht als im Plan.
+  Umbau? _umbau;
+
+  /// Wo man geht, richtet sich nach dem Umbau, mit dem das Kapitel beginnt.
+  @override
+  MapDef get laufkarte => umbauIn(stand.kapitel.id, (_) => false)?.auf(super.laufkarte) ?? super.laufkarte;
 
   /// Solange ein Fenster offen ist, steht der Detektiv still.
   bool _still = false;
@@ -93,6 +119,13 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
     _redner = wer;
     _runde = unter;
     _zuletzt = zeigt;
+    zeigeWelt();
+  }
+
+  /// Eine neue Szene beginnt beim Detektiv, nicht bei dem, der in der letzten zuletzt gesprochen hat.
+  void neueSzene() {
+    if (_zuletzt == null) return;
+    _zuletzt = null;
     zeigeWelt();
   }
 
@@ -143,18 +176,30 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   }
 
   /// Was der Text von der Person erzählt, bis man mit ihr redet.
-  Tat? _tat(String person) => _spricht == person && !schlaeftFest(stand, person) ? null : taten[stand.kapitel.id]?[stand.gespraechMit(person)?.id];
+  Tat? _tat(String person) => _spricht == person && !schlaeftFest(stand, person) ? null : _erzaehlt(person);
+
+  Tat? _erzaehlt(String person) => _seitEreignis(person) ?? taten[stand.kapitel.id]?[stand.gespraechMit(person)?.id];
+
+  /// Was jemand tut, seit etwas geschehen ist (`jutta@ereignis:e_bahnen`). Der letzte Eintrag, der gilt, zählt.
+  Tat? _seitEreignis(String person) {
+    Tat? t;
+    for (final e in (taten[stand.kapitel.id] ?? const <String, Tat>{}).entries) {
+      if (e.key.startsWith('$person@') && stand.weiss(e.key.substring(person.length + 1))) t = e.value;
+    }
+    return t;
+  }
 
   @override
   String? spieltGerade(String npcId) {
     final p = _person(npcId);
+    if (_seitEreignis(p) case final t?) return t.tut ?? '';
     if (_runde.contains(p) && !schlaeftFest(stand, p)) return p == _redner ? 'reden' : 'zuhoeren';
     // Wer nur etwas trägt oder kniet, hat die Hände voll und schaut nicht auch noch auf die Uhr.
     return switch (_tat(p)) { null => null, final t => t.tut ?? '' };
   }
 
   @override
-  String? haelt(String npcId) => taten[stand.kapitel.id]?[stand.gespraechMit(_person(npcId))?.id]?.traegt;
+  String? haelt(String npcId) => _erzaehlt(_person(npcId))?.traegt;
 
   @override
   bool buecktSich(String npcId) => _tat(_person(npcId))?.kniet ?? false;
@@ -162,12 +207,12 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   /// Wer an einem Tisch sitzt, sitzt ihm zugewandt. Sonst zeigen die Knie nach vorn, wo Platz ist.
   @override
   ({String auf, double blick})? sitzt(String npcId) {
-    final p = _person(npcId), auf = taten[stand.kapitel.id]?[stand.gespraechMit(p)?.id]?.sitzt, o = auf == null ? null : _ortVon(p);
+    final p = _person(npcId), t = _erzaehlt(p), auf = t?.sitzt, o = auf == null ? null : _ortVon(p);
     if (auf == null || o == null) return null;
     final x = o.dx.floor(), y = o.dy.floor();
     PropDef? daneben(int viertel) => _moebelAuf[switch (viertel) { 0 => (x + 1, y), 1 => (x, y + 1), 2 => (x - 1, y), _ => (x, y - 1) }];
     final tisch = auf == 'boden' ? null : [0, 1, 2, 3].where((i) => _tische.contains(daneben(i)?.type)).firstOrNull;
-    return (auf: auf, blick: (tisch ?? (daneben(1) == null ? 1 : 0)) * math.pi / 2);
+    return (auf: auf, blick: t?.blick ?? (tisch ?? (daneben(1) == null ? 1 : 0)) * math.pi / 2);
   }
 
   static const _tische = {'table', 'desk', 'piano', 'party_tisch', 'party_tafel', 'counter', 'bar'};
@@ -479,13 +524,17 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
     final k = stand.kapitel;
     _fort = stand.verborgen;
     final w = k.wetter || k.ereignisse.any((e) => e.wetter == true) ? daten.szenario : daten.szenario.ohneWetter();
-    final welt = w.ohneRaeume(_fort, moebel: daten.kanon.graph.kacheln(_fort));
+    final ganz = w.ohneRaeume(_fort, moebel: daten.kanon.graph.kacheln(_fort));
+    _umbau = umbauIn(k.id, stand.weiss);
+    final welt = switch (_umbau) { null => ganz, final u => ganz.umgebaut(u.id, u.auf(ganz.map)) };
     _fassungen.add(welt.id);
     return welt.mit(
       hotspots: [
         for (final s in k.stellen)
           if (_punkt(s.platz) case (final x, final y) when !_fort.contains(daten.kanon.graph.raumAn(x, y)?.id))
             HotspotDef(id: s.id, name: _fest(s.titel), x: x.floor(), y: y.floor(), kind: HotspotKind.search, searchMs: null, requires: Requirement.fromJson(null), fromChapter: 1, ghost: false),
+        if (haendeKachel case (final x, final y) when !_fort.contains(_haendeRaum))
+          HotspotDef(id: _haende, name: _fest(haende!.name), x: x, y: y, kind: HotspotKind.search, searchMs: null, requires: Requirement.fromJson(null), fromChapter: 1, ghost: false),
       ],
       suspects: [
         ...w.suspects,
@@ -503,7 +552,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
 
   /// Mit und ohne den fehlenden Raum ist es derselbe Ort: Der Renderer blendet um, statt neu anzufliegen.
   @override
-  Set<String> get ebenenSzenarien => stand.kapitel.verborgen.isEmpty ? const {} : _fassungen;
+  Set<String> get ebenenSzenarien => stand.kapitel.verborgen.isEmpty && !umbauten.containsKey(stand.kapitel.id) ? const {} : _fassungen;
   final Set<String> _fassungen = {};
 
   @override
@@ -512,8 +561,8 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   void _neu() {
     if (entsorgt) return;
     _zeichen = null;
-    // Ein Raum kommt dazu oder verschwindet: Die Welt wird neu gebaut, der Renderer blendet hinüber.
-    if (!setEquals(_fort, stand.verborgen)) {
+    // Ein Raum kommt dazu oder verschwindet, oder die Plane fliegt davon: Die Welt wird neu gebaut, der Renderer blendet hinüber.
+    if (!setEquals(_fort, stand.verborgen) || _umbau != umbauIn(stand.kapitel.id, stand.weiss)) {
       _welt = _baue();
       _besiedle();
       _dinge = _alleDinge();
@@ -551,7 +600,10 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   bool get mitKellerFall => false;
 
   @override
-  Map<String, String> get zusatzHotspots => {for (final s in stand.stellen) s.id: stand.offen(s) ? HotspotState.open : HotspotState.searched};
+  Map<String, String> get zusatzHotspots => {
+        for (final s in stand.stellen) s.id: stand.offen(s) ? HotspotState.open : HotspotState.searched,
+        if (haendeOffen) _haende: HotspotState.open,
+      };
 
   /// Anstecker tragen nur Ziele in Sicht, sonst wäre die Karte eine Einkaufsliste. Nur wovon
   /// das Ziel oben spricht, zeigt sich auch aus der Ferne.
@@ -618,6 +670,10 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
     ];
     // Nennt das Ziel nichts beim Namen, leuchtet, was im selben Raum zu tun ist.
     final sonst = genannt.isEmpty && zeichen.isEmpty;
+    // Wo es zwei braucht, steht nur ein kleines Zeichen: Es ist eine Zugabe und führt nicht zum Ziel.
+    if (haendeKachel case (final x, final y) when haendeOffen && betretbar(_haendeRaum!) && (sicht == null || sicht.contains(_haendeRaum) || wahl.isEmpty && zeichen.isEmpty)) {
+      zeichen.add(Wegzeichen(_haende, x + 0.5, y + 0.5, Handlungsbild.haende, wichtig: false, laufen: true));
+    }
     return _zeichen = (wahl: wahl, ziele: (gold: sonst ? nah : genannt, genannt: !sonst), dinge: zeichen);
   }
 
@@ -657,9 +713,13 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   Map<(int, int), ({String id, String name, PropDef? moebel})> _alleDinge() {
     final g = daten.kanon.graph;
     final moebel = {for (final p in _welt.map.props) (p.x, p.y): p};
+    final neu = {if (_umbau case final u?) for (final k in {...u.weg, ...u.kacheln}) k};
     return {
+      if (_umbau case Umbau(:final name?, :final id, :final kacheln))
+        for (final k in kacheln)
+          if (moebel[k] case final p? when nebenbei(p) != null) k: (id: 'umbau_$id', name: sprache.value == 'en' ? name.$2 : name.$1, moebel: p),
       for (final e in g.einrichtung.values)
-        if (moebel[(e.x, e.y)] case final p? when DingOeffnung.kann(p) || _lichter.contains(p.type) || stand.kapitel.dinge.containsKey(e.id) || nebenbei(p) != null) (e.x, e.y): (id: e.id, name: e.name, moebel: p),
+        if (moebel[(e.x, e.y)] case final p? when !neu.contains((e.x, e.y)) && ( DingOeffnung.kann(p) || _lichter.contains(p.type) || stand.kapitel.dinge.containsKey(e.id) || nebenbei(p) != null)) (e.x, e.y): (id: e.id, name: e.name, moebel: p),
       for (final t in g.tueren.values)
         if (stand.kapitel.dinge.containsKey(t.id) && !_fort.contains(t.von) && !_fort.contains(t.nach))
           for (final k in t.kacheln) (k.x, k.y): (id: t.id, name: t.name, moebel: null),
@@ -756,6 +816,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   void send(Command command) {
     if (command case Signal(kind: 'ping', :final x?, :final y?)) return runde?.zeige(x, y);
     if (_still || entsorgt || schleichen != null || command is! Interact) return;
+    if (command.target == _haende) return haendeOffen ? onHaende?.call() : null;
     if (stand.stellen.where((s) => s.id == command.target).firstOrNull case final s?) return onZiel(stelle: s);
     final person = _person(command.target);
     if (stand.personen.containsKey(person)) onZiel(person: person);
@@ -768,7 +829,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   bool npcUntersuchen(String npcId) => false;
 
   @override
-  String? hotspotAktion(String hotspotId) => schleichen == null ? oberflaeche.ziel_untersuchen : null;
+  String? hotspotAktion(String hotspotId) => schleichen != null ? null : (hotspotId == _haende ? oberflaeche.haende_anpacken : oberflaeche.ziel_untersuchen);
 
   @override
   bool get eingabeGesperrt => _still;
@@ -807,6 +868,26 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
 
   void _besiedle() => besiedle(_welt, samen: fnv32(stand.kapitel.id), meiden: [for (final o in stand.personen.values) ?_personPlatz(o)]);
 
+  int _mengenStand = 0;
+  List<Mensch> _menge = const [];
+
+  @override
+  List<Mensch> get menge {
+    final alle = mengen[stand.kapitel.id];
+    if (alle == null) return const [];
+    final da = [for (final m in alle) if (gilt(m.wenn, stand.weiss)) m], leute = [for (final o in stand.personen.values) ?_personPlatz(o)];
+    final neu = Object.hashAll([...da, ...leute]);
+    if (neu != _mengenStand) {
+      _mengenStand = neu;
+      _menge = [
+        for (final m in da)
+          for (final x in m.leute)
+            if (!leute.any((p) => (p.$1 - x.x).abs() < 0.6 && (p.$2 - x.y).abs() < 0.6)) x,
+      ];
+    }
+    return _menge;
+  }
+
   @override
   List<Kleines> get kleines => [
         ...super.kleines,
@@ -814,6 +895,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
           if (gilt([b.nach], stand.weiss))
             if (_ortZu(b) case final o?)
               for (var i = 0; i < b.zahl; i++) _aufstellen(b, o, i),
+        for (final (was, x, y) in _umbau?.treibt ?? const <(String, double, double)>[]) Kleines('umbau/$was', was, x, y, z: Becken.spiegel),
       ];
 
   Offset? _ortZu(Bleibt b) {
@@ -839,7 +921,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   }
 
   late final Map<(int, int), PropDef> _moebelAuf = {
-    for (final m in daten.szenario.map.props) (m.x, m.y): m,
+    for (final m in laufkarte.props) (m.x, m.y): m,
   };
 
   /// Einmal aufgezeichnet, dann nur noch abgespielt.

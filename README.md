@@ -1,7 +1,7 @@
 # Mordakte
 
 Eine lange Krimigeschichte in 96 Kapiteln, eine zweite in neun und ein Krimiabend für 1 bis 20 Leute, im gemalten,
-isometrischen Look (Flutter und Flame). **Ein Spiel, neun Akten.** Die Geschichte „Die andere Hälfte“ spielst du allein oder zu viert:
+isometrischen Look (Flutter und Flame). **Ein Spiel, zehn Akten.** Die Geschichte „Die andere Hälfte“ spielst du allein oder zu viert:
 durch die Schauplätze gehen, suchen, knobeln, Lügen finden. „Wie schmeckt sie?“ steht für sich und spielt im Dezember
 1908 in einer Schokoladenfabrik. Am Krimiabend gilt für alle Akten dasselbe Regelwerk: Eine
 Person ermittelt, alle anderen spielen Gäste mit Geheimnissen, solo mit Bots, reihum an einem Gerät oder online, jeder
@@ -77,7 +77,7 @@ Bild oder als Nachricht verschicken.
 ### 2. Starten
 
 Die App startet in der **Detektei**. Dort blätterst du durch Filmplakate: die lange Geschichte, die Nachteinsätze, die
-Beschattungen und die neun Akten für einen Abend. Dazu kommen **Beitreten**, die **Sammlung** und dein **Profil**. Der
+Beschattungen und die zehn Akten für einen Abend. Dazu kommen **Beitreten**, die **Sammlung** und dein **Profil**. Der
 Assistent für einen neuen Abend hat vier Schritte: Akte, Spielweise, Einstellungen, Start.
 
 ### 3. Die drei Spielweisen
@@ -132,11 +132,11 @@ Tisch) und bei Funden beim Erkunden.
 
 ### 5. Vier Wahrheiten
 
-Acht der neun Akten haben je vier mögliche Täter. Jede richtige Anklage öffnet das **Nachspiel** dieses Täters
+Neun der zehn Akten haben je vier mögliche Täter. Jede richtige Anklage öffnet das **Nachspiel** dieses Täters
 (`content/party/zusatz/<akte>/nachspiel.json`): ein Blatt, das erzählt, wie es weiterging. Die Seite der Akte zeigt
 je Täter einen Umschlag, und ein neuer Abend mit Zufalls-Code bringt meistens jemanden, den das Gerät noch nicht hatte.
 
-## Die neun Akten
+## Die zehn Akten
 
 | Akte | Ton | Rollen | Besonderes |
 | --- | --- | --- | --- |
@@ -149,6 +149,7 @@ je Täter einen Umschlag, und ein neuer Abend mit Zufalls-Code bringt meistens j
 | **Mord im Abendfrieden** · Zehn Minuten lang durfte niemand einen Laut machen. Einer hielt sich zu gut daran. | Humor | 4 bis 8 | Einstimmung, Steckbriefe, Diashow, Detektivklassen |
 | **Das rote Siegel** · Seit dreitausend Jahren war niemand in dieser Kammer. Jetzt sitzt dort der Professor. | Abenteuer | 4 bis 8 | Einstimmung, Steckbriefe, Diashow, Detektivklassen |
 | **Zartbitter 1908** · Mitten im frischen Schokoladenboden sitzt der Fabrikant. Rundherum ist keine einzige Fußspur. | Humor | 4 bis 8 | Einstimmung, Steckbriefe, Diashow, Detektivklassen |
+| **Letzter Tanz 1764** · Oben in der Bibliothek sitzt der Gastgeber und ist tot. Unten im Ballsaal tanzt er noch. | Humor | 4 bis 8 | Einstimmung, Steckbriefe, Diashow, Detektivklassen |
 
 Einstimmung, Steckbriefe, Detektivklassen und eine Druckmappe gibt es in jeder Akte,
 Erzählerakte und „Dein Moment“ nur im Schlosskeller (Fähigkeiten `einstimmung`, `erzaehlerakte`, `einfluss` in

@@ -110,7 +110,7 @@ class AnkunftLindenwall extends Ankunftsbild {
     c.restore();
   }
 
-  List<String> _zitate(int zeile) => [for (final m in RegExp('[„“](.+?)[“”]').allMatches(saetze[zeile])) m.group(1)!];
+  List<String> _zitate(int zeile) => [for (final m in RegExp('[„“](.+?),?[“”]').allMatches(saetze[zeile])) m.group(1)!];
 
   /// Bricht einen Satz in Zeilen von höchstens [breit] Zeichen, damit er in eine Sprechblase passt.
   static String _brich(String s, int breit) {

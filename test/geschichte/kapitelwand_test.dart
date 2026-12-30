@@ -103,7 +103,7 @@ void main() {
         ..name = 'Test'
         ..schliesseErmittlung('geschichte_01', sterne: 2, minuten: 60);
       await t.pumpWidget(MordakteApp(app: AppState(meta: meta, scenarios: const {}), initialLocation: Routes.geschichte));
-      for (final breite in const [360.0, 900.0, 1000.0, 1080.0, 1120.0, 1280.0, 1920.0]) {
+      for (final breite in const [360.0, 900.0, 1000.0, 1080.0, 1120.0, 1280.0, 1464.0, 1920.0]) {
         t.view.physicalSize = Size(breite, breite < 600 ? 760 : breite * 0.6);
         for (var i = 0; i < 4; i++) {
           await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 40)));

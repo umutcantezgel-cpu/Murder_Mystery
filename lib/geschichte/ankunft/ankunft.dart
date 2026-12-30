@@ -14,6 +14,14 @@ import '../../klang/spielmusik.dart';
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
 import 'abendfrieden.dart';
+import 'abendfrieden_02.dart';
+import 'abendfrieden_03.dart';
+import 'abendfrieden_04.dart';
+import 'abendfrieden_05.dart';
+import 'abendfrieden_06.dart';
+import 'abendfrieden_07.dart';
+import 'abendfrieden_08.dart';
+import 'abendfrieden_09.dart';
 import 'blue_palm.dart';
 import 'blue_palm_02.dart';
 import 'blue_palm_03.dart';
@@ -92,8 +100,24 @@ import 'sendeschluss_07.dart';
 import 'sendeschluss_08.dart';
 import 'sendeschluss_09.dart';
 import 'siegel.dart';
+import 'siegel_02.dart';
+import 'siegel_03.dart';
+import 'siegel_04.dart';
+import 'siegel_05.dart';
+import 'siegel_06.dart';
+import 'siegel_07.dart';
+import 'siegel_08.dart';
+import 'siegel_09.dart';
 import 'stand.dart';
 import 'zartbitter.dart';
+import 'zartbitter_02.dart';
+import 'zartbitter_03.dart';
+import 'zartbitter_04.dart';
+import 'zartbitter_05.dart';
+import 'zartbitter_06.dart';
+import 'zartbitter_07.dart';
+import 'zartbitter_08.dart';
+import 'zartbitter_09.dart';
 
 /// Die Ankunft in einem Fall, zum Selberspielen: Sie erzählt genau den Vorspann des ersten Kapitels, mit denselben Sätzen
 /// und derselben Stimme, aber man ist dabei. Danach beginnt das Kapitel ohne ihn.
@@ -132,6 +156,14 @@ class Ankunft extends StatefulWidget {
     'nachtexpress_08': AnkunftErFaehrt.new,
     'nachtexpress_09': AnkunftDreissigSchritte.new,
     'siegel_01': AnkunftSiegel.new,
+    'siegel_02': AnkunftZwanzigMinutenWind.new,
+    'siegel_03': AnkunftVanille.new,
+    'siegel_04': AnkunftKnoepfeAllerArt.new,
+    'siegel_05': AnkunftDerFluch.new,
+    'siegel_06': AnkunftEinmalInDerMinute.new,
+    'siegel_07': AnkunftNordfluegel.new,
+    'siegel_08': AnkunftDieNetteDame.new,
+    'siegel_09': AnkunftUndZwarMeinen.new,
     'blue_palm_01': AnkunftBluePalm.new,
     'blue_palm_02': AnkunftZimmerSieben.new,
     'blue_palm_03': AnkunftEineStrophe.new,
@@ -169,7 +201,23 @@ class Ankunft extends StatefulWidget {
     'sendeschluss_08': AnkunftZuFrueh.new,
     'sendeschluss_09': AnkunftBrueckenstrasse.new,
     'abendfrieden_01': AnkunftAbendfrieden.new,
+    'abendfrieden_02': AnkunftKeineGlocke.new,
+    'abendfrieden_03': AnkunftGemueseUndUnkraut.new,
+    'abendfrieden_04': AnkunftUnterDerPlane.new,
+    'abendfrieden_05': AnkunftDreizehnterZwerg.new,
+    'abendfrieden_06': AnkunftZweiToene.new,
+    'abendfrieden_07': AnkunftGiessenNichtVergessen.new,
+    'abendfrieden_08': AnkunftDieBlattlaus.new,
+    'abendfrieden_09': AnkunftBelegVierhundertzwoelf.new,
     'zartbitter_01': AnkunftMandelbruck.new,
+    'zartbitter_02': AnkunftWeiss.new,
+    'zartbitter_03': AnkunftQuitte.new,
+    'zartbitter_04': AnkunftPolitur.new,
+    'zartbitter_05': AnkunftHerrSchmidt.new,
+    'zartbitter_06': AnkunftWannIstMorgen.new,
+    'zartbitter_07': AnkunftKnopfMitFlamme.new,
+    'zartbitter_08': AnkunftWieSchmecktSie.new,
+    'zartbitter_09': AnkunftFuerEineStunde.new,
     'geschichte_02': AnkunftVorzimmer.new,
     'geschichte_03': AnkunftDreiSchloesser.new,
     'geschichte_04': AnkunftKeinerGefragt.new,

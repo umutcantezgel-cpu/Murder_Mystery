@@ -403,6 +403,18 @@ class AkteStil {
     sigel: 'BW',
   );
 
+  /// Einbruch rückwärts: ein schlafendes Haus in Nachtblau, das Licht der Taschenlampe und Omas rosa Pantoffeln.
+  static const rueckwaerts = AkteStil(
+    id: 'rueckwaerts',
+    akzent: Color(0xFFFFD166),
+    akzentHell: Color(0xFFFFEDB8),
+    hintergrund: Color(0xFF2E3C82),
+    nacht: Color(0xFF0B1028),
+    signal: Color(0xFFE8615A),
+    akzent2: Color(0xFFF6A9BC),
+    sigel: 'ER',
+  );
+
   /// Maulwurf im Haus: Moosgrün bei Nacht, Laternenlicht und die rosa Nase.
   static const maulwurf = AkteStil(
     id: 'maulwurf',
@@ -558,6 +570,18 @@ class AkteStil {
     sigel: 'ZB',
   );
 
+  /// Letzter Tanz 1764: Nachtblau über dem Kanal, das Gold der Sonnenmaske, Lagune.
+  static const maskenball = AkteStil(
+    id: 'maskenball',
+    akzent: Color(0xFFF7CE68),
+    akzentHell: Color(0xFFFFE9B3),
+    hintergrund: Color(0xFF332C7C),
+    nacht: Color(0xFF0B0A22),
+    signal: Color(0xFFC23B5E),
+    akzent2: Color(0xFF8FD6D2),
+    sigel: 'LT',
+  );
+
   /// Kurbel und Klavier: roter Samt, Messing, das Licht des Projektors.
   static const stummfilm = AkteStil(
     id: 'stummfilm',
@@ -593,6 +617,7 @@ class AkteStil {
         'abendfrieden' => abendfrieden,
         'siegel' => siegel,
         'zartbitter' => zartbitter,
+        'maskenball' => maskenball,
         'pralinen' => pralinen,
         'haelfte' => haelfte,
         'nacht' => nachteinsatz,
@@ -619,6 +644,7 @@ class AkteStil {
         'elstern' => elstern,
         'vogelfrei' => vogelfrei,
         'butler' => butler,
+        'rueckwaerts' => rueckwaerts,
         _ => kerzenmessing,
       };
 

@@ -87,6 +87,9 @@ class _KnuellpapiereState extends HandgriffZustand<Knuellpapiere> {
   }
 
   @override
+  Object? dingBei(Offset p) => _spiel.phase != Knuellphase.ordnen ? _knaeuelBei(p) : _zeileBei(p);
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -497,7 +500,7 @@ class _Maler extends CustomPainter {
     if (spiel.offen case final i?) _offenes(c, i, t);
     if (z._wurf case final w?) _wurf(c, w.blatt, w.t);
     _fliegende(c);
-    if (z.zeigerSichtbar && !spiel.geschafft) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !spiel.geschafft) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

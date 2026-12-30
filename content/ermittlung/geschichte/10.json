@@ -5188,7 +5188,8 @@
    ],
    "titel": "Zwanzig vor acht wird es Mitternacht",
    "zeit": "nacht",
-   "zu": "an_der_tonbandmaschine"
+   "zu": "an_der_tonbandmaschine",
+   "ab": 3
   },
   {
    "id": "buechse10",
