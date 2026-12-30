@@ -16,6 +16,7 @@ import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../ermittlung/gemeinsam/reihum.dart';
 import '../ermittlung/gemeinsam/runde.dart';
 import '../kabinett/verschicken.dart' show gibWeiter, spielAdresse;
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
@@ -185,31 +186,34 @@ class VogelfreiSeiteState extends State<VogelfreiSeite> with Inhaltholer<Vogelfr
   @override
   Widget build(BuildContext context) => AkteThema(
     akte: 'vogelfrei',
-    child: Builder(
-      builder: (context) {
-        if (_v == null) return wartebild(() => context.go(widget.zurueck));
-        final seite = switch (_wo) {
-          VogelWo.anfang => _start(context),
-          VogelWo.abende => _abende(context),
-          VogelWo.vor => _vor(context),
-          VogelWo.frei => _frei(context),
-          VogelWo.partie => _partie(context),
-          VogelWo.morgen => _morgen(context),
-          VogelWo.gruppe => _gruppe(context),
-          VogelWo.runde => Vogeltisch(
-            key: ObjectKey(runde),
-            runde: runde!,
-            vorrat: _v,
-            start: _weiter ? null : _wahl,
-            saat: widget.saat,
-            onRaus: () => setState(() {
-              _raeume();
-              _wo = VogelWo.gruppe;
-            }),
-          ),
-        };
-        return _wo == VogelWo.runde ? seite : MZurueck(onZurueck: _zurueck, child: seite);
-      },
+    child: Sprechbaender(
+      namen: const ['vogelfrei'],
+      child: Builder(
+        builder: (context) {
+          if (_v == null) return wartebild(() => context.go(widget.zurueck));
+          final seite = switch (_wo) {
+            VogelWo.anfang => _start(context),
+            VogelWo.abende => _abende(context),
+            VogelWo.vor => _vor(context),
+            VogelWo.frei => _frei(context),
+            VogelWo.partie => _partie(context),
+            VogelWo.morgen => _morgen(context),
+            VogelWo.gruppe => _gruppe(context),
+            VogelWo.runde => Vogeltisch(
+              key: ObjectKey(runde),
+              runde: runde!,
+              vorrat: _v,
+              start: _weiter ? null : _wahl,
+              saat: widget.saat,
+              onRaus: () => setState(() {
+                _raeume();
+                _wo = VogelWo.gruppe;
+              }),
+            ),
+          };
+          return _wo == VogelWo.runde ? seite : MZurueck(onZurueck: _zurueck, child: seite);
+        },
+      ),
     ),
   );
 
@@ -312,7 +316,7 @@ class VogelfreiSeiteState extends State<VogelfreiSeite> with Inhaltholer<Vogelfr
         children: [
           const Wartesaal(hoehe: 0.46),
           const SizedBox(height: MMass.s16),
-          Blatt(child: Text(a.vor, style: papierschrift(context))),
+          Durchsage(zeilen: [(null, a.vor)], ruhe: const Duration(minutes: 5), child: Blatt(child: Text(a.vor, style: papierschrift(context)))),
           const SizedBox(height: MMass.s16),
           Row(
             children: [
@@ -456,7 +460,13 @@ class VogelfreiSeiteState extends State<VogelfreiSeite> with Inhaltholer<Vogelfr
         children: [
           const Wartesaal(vogel: false, koffer: false),
           const SizedBox(height: MMass.s16),
-          for (final t in m.text) Padding(padding: const EdgeInsets.only(bottom: 12), child: Blatt(child: Text(t, style: papierschrift(context)))),
+          Durchsage(
+            zeilen: [for (final t in m.text) (null, t)],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [for (final t in m.text) Padding(padding: const EdgeInsets.only(bottom: 12), child: Blatt(child: Text(t, style: papierschrift(context))))],
+            ),
+          ),
           const SizedBox(height: MMass.s24),
         ],
       ),

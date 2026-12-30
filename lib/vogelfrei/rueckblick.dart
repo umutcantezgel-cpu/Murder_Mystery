@@ -149,7 +149,8 @@ class RueckblickState extends State<Rueckblick> {
           duration: const Duration(milliseconds: 300),
           crossFadeState: _gesehen ? CrossFadeState.showSecond : CrossFadeState.showFirst,
           firstChild: const SizedBox(width: double.infinity),
-          secondChild: Padding(padding: const EdgeInsets.only(top: 14), child: widget.schluss),
+          // Erst wenn der Film durch ist: Sonst würde das Nachwort schon vorher vorgelesen.
+          secondChild: _gesehen ? Padding(padding: const EdgeInsets.only(top: 14), child: widget.schluss) : const SizedBox(width: double.infinity),
         ),
       ],
     );

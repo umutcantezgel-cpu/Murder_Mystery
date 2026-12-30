@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../klang/regie.dart';
 import '../klang/spielmusik.dart';
@@ -155,7 +156,7 @@ class EinzelpartieState extends State<Einzelpartie> {
               Text(ausgangssatz(l, t, widget.vorrat), style: text.copyWith(fontWeight: FontWeight.w700), textAlign: TextAlign.center),
               const SizedBox(height: 8),
               Schlusszahlen(t: t, vorrat: widget.vorrat),
-              if (wort != null) ...[const SizedBox(height: 8), Text(wort, style: text)],
+              if (wort != null) ...[const SizedBox(height: 8), Durchsage(zeilen: [(null, wort)], nach: const Duration(milliseconds: 700), child: Text(wort, style: text))],
             ],
           ),
         ),

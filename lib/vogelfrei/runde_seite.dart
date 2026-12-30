@@ -16,6 +16,7 @@ import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../ermittlung/gemeinsam/reihum.dart';
 import '../ermittlung/gemeinsam/runde.dart';
 import '../ermittlung/gemeinsam/teile.dart';
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../klang/regie.dart';
 import '../l10n/lookup.dart';
@@ -45,7 +46,7 @@ class _VogelrundeSeiteState extends State<VogelrundeSeite> with FolgtRunde {
 
   @override
   Widget build(BuildContext context) {
-    if (runde case final r?) return AkteThema(akte: 'vogelfrei', child: Vogeltisch(key: ValueKey(lauf), runde: r, vorrat: widget.vorrat));
+    if (runde case final r?) return AkteThema(akte: 'vogelfrei', child: Sprechbaender(namen: const ['vogelfrei'], child: Vogeltisch(key: ValueKey(lauf), runde: r, vorrat: widget.vorrat)));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && runde == null) context.go(Routes.vogelfreiTreffen);
     });
