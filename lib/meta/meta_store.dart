@@ -13,6 +13,7 @@ import '../geruecht/stand.dart';
 import '../gesucht/stand.dart';
 import '../maulwurf/stand.dart';
 import '../elstern/stand.dart';
+import '../butler/stand.dart';
 import '../vogelfrei/stand.dart';
 import '../passagiere/stand.dart';
 import '../hotel/stand.dart';
@@ -822,6 +823,12 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// „Der Butler war’s!“: Abende, Dienst des Tages, Überstunden und was man schon kann.
+  Butlerstand get butler => Butlerstand(switch (_get('butler')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('butler', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// Der Abreißkalender: abgerissene Blätter und was aus den Fundstücken wurde.
   Kalenderstand get kalender => Kalenderstand(switch (_get('kalender')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('kalender', jsonEncode(stand));
@@ -880,6 +887,7 @@ class MetaStore extends ChangeNotifier {
       passagiere.sterne,
       elstern.sterne,
       vogelfrei.sterne,
+      butler.sterne,
       maulwurf.sterne,
       stammrunde.sterne,
       kalender.sterne,

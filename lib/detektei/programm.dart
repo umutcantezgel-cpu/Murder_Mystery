@@ -331,6 +331,22 @@ class Programm {
     );
   }
 
+  /// „Der Butler war’s!“: winzige Aufgaben, die immer schneller klingeln. Allein, reihum oder im Duell.
+  Filmtitel _butler(BuildContext context, L l, MetaStore meta) {
+    final stand = meta.butler, gespielt = stand.dienste + stand.runden;
+    return Filmtitel(
+      id: 'butler',
+      titel: l.but_titel,
+      zeile: l.but_zeile,
+      marke: l.but_marke,
+      spielen: () => context.go(Routes.butler),
+      spielenText: l.but_hin,
+      ansehen: (stand.tag(Nachtkalender.schreibe(Nachtkalender.heute)) ?? 0) == 0 ? () => context.go('${Routes.butler}?tag=heute') : null,
+      ansehenText: l.but_tag,
+      vermerk: gespielt == 0 ? null : l.but_plakat_stand(gespielt),
+    );
+  }
+
   /// „Vogelfrei“: eine Person flieht über die große Europakarte, die anderen jagen sie. Geht auch allein, auf beiden Seiten.
   Filmtitel _vogelfrei(BuildContext context, L l, MetaStore meta) {
     final stand = meta.vogelfrei, gespielt = stand.partien + stand.runden;
@@ -462,7 +478,7 @@ class Programm {
           _kabinett(context, l, meta),
         ],
       ),
-      (l.detektei_reihe_party, [_stammrunde(context, l, meta), _vogelfrei(context, l, meta), _gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
+      (l.detektei_reihe_party, [_stammrunde(context, l, meta), _butler(context, l, meta), _vogelfrei(context, l, meta), _gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
     ])
       if (gruppe.$2.isNotEmpty) gruppe,
   ];

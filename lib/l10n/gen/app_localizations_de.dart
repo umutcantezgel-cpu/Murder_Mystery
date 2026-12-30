@@ -24907,6 +24907,342 @@ class LDe extends L {
       'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.';
 
   @override
+  String get but_titel => 'Der Butler war’s!';
+
+  @override
+  String get but_unter =>
+      'Es klingelt, das ganze Haus wartet, und du hast fünf Sekunden.';
+
+  @override
+  String get but_1 =>
+      'Eine Glocke klingelt, ein Wort erscheint, und du tust es sofort.';
+
+  @override
+  String get but_2 =>
+      'Du hast vier weiße Handschuhe. Geht etwas daneben, bekommt einer einen Fleck.';
+
+  @override
+  String get but_3 => 'Es wird immer schneller. Am Ende wartet der Hauptgang.';
+
+  @override
+  String get but_abende => 'Zwölf Abende';
+
+  @override
+  String but_abende_text(int n, int von) {
+    return '$n von $von Abenden gedient';
+  }
+
+  @override
+  String get but_abende_unter =>
+      'In jedem Haus verschwindet etwas. Und es war natürlich der Butler.';
+
+  @override
+  String get but_erster => 'Zum Probedienst';
+
+  @override
+  String get but_naechster => 'Zum nächsten Abend';
+
+  @override
+  String but_abend_nr(int n) {
+    return 'Abend $n';
+  }
+
+  @override
+  String get but_abend_zu => 'Dieses Haus hat noch nicht geklingelt.';
+
+  @override
+  String get but_tag => 'Dienst des Tages';
+
+  @override
+  String get but_tag_text => 'Heute klingelt es überall gleich.';
+
+  @override
+  String get but_tag_fertig => 'Für heute hast du gedient.';
+
+  @override
+  String get but_ohneende => 'Überstunden';
+
+  @override
+  String get but_ohneende_text =>
+      'Ohne Ende, bis alle Handschuhe voller Flecken sind.';
+
+  @override
+  String but_ohneende_rekord(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Klingeln',
+      one: 'eine Klingel',
+    );
+    return 'Dein Rekord: $_temp0';
+  }
+
+  @override
+  String get but_uebung => 'Übungsraum';
+
+  @override
+  String but_uebung_text(int n, int von) {
+    return '$n von $von Aufgaben gekonnt';
+  }
+
+  @override
+  String get but_uebung_unter =>
+      'Eine Aufgabe, immer wieder. Drei Fehler sind erlaubt.';
+
+  @override
+  String but_reihe(int n) {
+    return 'Beste Reihe: $n';
+  }
+
+  @override
+  String get but_nie => 'Noch nicht gekonnt';
+
+  @override
+  String get but_unbekannt => 'Hat noch nicht geklingelt';
+
+  @override
+  String get but_reihum => 'Reihum';
+
+  @override
+  String get but_reihum_text =>
+      'Zwei bis acht Leute, ein Gerät, und es klingelt immer schneller.';
+
+  @override
+  String get but_reihum_unter =>
+      'Wer dran ist, hat ein paar Sekunden. Dann schnell weitergeben. Wer drei Flecken hat, scheidet aus.';
+
+  @override
+  String get but_duell => 'Duell';
+
+  @override
+  String get but_duell_text =>
+      'Zwei Leute, ein Gerät, zur selben Zeit dieselbe Aufgabe.';
+
+  @override
+  String get but_duell_unter =>
+      'Geschafft gibt einen Punkt, schneller geschafft gibt zwei. Wer zuerst zehn hat, gewinnt.';
+
+  @override
+  String get but_duell_tisch =>
+      'Legt das Gerät zwischen euch. Die Person gegenüber spielt auf der oberen Hälfte.';
+
+  @override
+  String get but_duell_tasten =>
+      'Links: W, A, S, D und Leertaste. Rechts: Pfeile und Eingabe.';
+
+  @override
+  String get but_gemaechlich => 'Gemächlicher Dienst';
+
+  @override
+  String get but_gemaechlich_text =>
+      'Alles läuft langsamer. Sterne gibt es trotzdem.';
+
+  @override
+  String get but_pause => 'Kurze Pause';
+
+  @override
+  String get but_pause_text => 'Die Glocken halten still.';
+
+  @override
+  String get but_weiter => 'Weiter';
+
+  @override
+  String get but_feierabend => 'Feierabend machen';
+
+  @override
+  String but_zahl(int n, int von) {
+    return 'Klingel $n von $von';
+  }
+
+  @override
+  String but_klingel(int n) {
+    return 'Klingel $n';
+  }
+
+  @override
+  String get but_schneller => 'Schneller!';
+
+  @override
+  String get but_an_die_glocken => 'An die Glocken';
+
+  @override
+  String but_vermisst(String ding) {
+    return 'Vermisst wird: $ding';
+  }
+
+  @override
+  String get but_nochmal => 'Noch einmal';
+
+  @override
+  String get but_hilfe => 'Jemand räumt heimlich auf';
+
+  @override
+  String get but_hilfe_text =>
+      'Die Geschichte geht weiter, Sterne gibt es dafür keine.';
+
+  @override
+  String get but_rekord_neu => 'Neuer Rekord!';
+
+  @override
+  String but_geschafft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Klingeln geschafft',
+      one: 'Eine Klingel geschafft',
+      zero: 'Keine Klingel geschafft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String but_flecken(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Flecken',
+      one: 'Ein Fleck',
+      zero: 'Kein einziger Fleck',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get but_zeugnis => 'Arbeitszeugnis';
+
+  @override
+  String but_zeugnis_agentur(String name) {
+    return 'Agentur $name';
+  }
+
+  @override
+  String get but_zeugnis_motto => 'Haltung, auch wenn das Dach brennt';
+
+  @override
+  String but_zeugnis_kopf(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Hat bei uns an $n Klingeln gedient.',
+      one: 'Hat bei uns an einer Klingel gedient.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get but_klartext => 'Im Klartext:';
+
+  @override
+  String get but_teilen => 'Zeugnis verschicken';
+
+  @override
+  String get but_teilen_text =>
+      'Mein Arbeitszeugnis als Butler. Und wie ist deins?';
+
+  @override
+  String but_teilen_tag(String tag, String sterne) {
+    return 'Dienst des Tages, $tag: $sterne Und du?';
+  }
+
+  @override
+  String but_dran(String name) {
+    return '$name, es klingelt!';
+  }
+
+  @override
+  String get but_nehmen => 'Tippen, sobald du das Gerät hast';
+
+  @override
+  String but_raus(String name) {
+    return '$name hat keine Handschuhe mehr';
+  }
+
+  @override
+  String but_sieger(String name) {
+    return '$name behält die weiße Weste';
+  }
+
+  @override
+  String get but_sieger_text => 'Alle anderen helfen beim Abwasch.';
+
+  @override
+  String but_punkte(int a, int b) {
+    return '$a zu $b';
+  }
+
+  @override
+  String get but_beide => 'Beide gleich schnell';
+
+  @override
+  String get but_du_schneller => 'Schneller! Zwei Punkte';
+
+  @override
+  String get but_du_auch => 'Geschafft, ein Punkt';
+
+  @override
+  String get but_du_nicht => 'Daneben';
+
+  @override
+  String but_duell_sieg(String name) {
+    return '$name gewinnt das Duell';
+  }
+
+  @override
+  String get but_revanche => 'Revanche';
+
+  @override
+  String get but_schluss => 'Das Ende noch einmal lesen';
+
+  @override
+  String get but_wer => 'Wer spielt mit?';
+
+  @override
+  String get but_zeile =>
+      'Es klingelt, du hast fünf Sekunden, und schon klingelt es wieder. Zweiundvierzig winzige Aufgaben, die immer schneller kommen.';
+
+  @override
+  String get but_marke => 'Allein, zu zweit oder bis zu acht Leute';
+
+  @override
+  String get but_hin => 'Es klingelt';
+
+  @override
+  String but_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Dienste',
+      one: 'Ein Dienst',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get but_tag_schein =>
+      'Zwölf Aufgaben und ein Hauptgang. Heute klingelt es überall gleich.';
+
+  @override
+  String get abzeichen_haltung => 'Haltung!';
+
+  @override
+  String get abzeichen_haltung_text =>
+      'Diene in „Der Butler war’s!“ an allen zwölf Abenden.';
+
+  @override
+  String get abzeichen_weste => 'Die weiße Weste';
+
+  @override
+  String get abzeichen_weste_text =>
+      'Beende in „Der Butler war’s!“ sechs Abende ohne einen einzigen Fleck.';
+
+  @override
+  String get abzeichen_dauerklingeln => 'Dauerklingeln';
+
+  @override
+  String get abzeichen_dauerklingeln_text =>
+      'Schaff vierzig Klingeln in einer Schicht Überstunden.';
+
+  @override
   String get handgriff_verteilen_auftrag => 'Gib jedem, was ihm gehört.';
 
   @override
