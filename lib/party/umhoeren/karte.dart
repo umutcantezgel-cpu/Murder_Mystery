@@ -9,6 +9,7 @@ import '../../game/scene/figur_rig.dart' show Taetigkeit, fnv32;
 import '../../game/szenen_erweiterung.dart';
 import '../../game/tiere.dart';
 import '../../game/welt_szene.dart';
+import '../../klang/quellen.dart';
 import '../../l10n/sprache.dart';
 import '../karten_quelle.dart';
 import '../sitzung.dart';
@@ -32,6 +33,7 @@ class UmhoerKarte extends WeltSzene
     zeigeFall();
     zeigeWelt();
     _timer = Timer.periodic(const Duration(milliseconds: 100), (_) => zeigeWelt());
+    Klangquellen.instanz.lebendes = _gemurmel;
   }
 
   final PartySitzung sitzung;
@@ -263,6 +265,16 @@ class UmhoerKarte extends WeltSzene
     return teile[(t ~/ 3) % teile.length];
   }
 
+  /// Leises Gemurmel dort, wo zwei zusammenstehen: Man kann ihm nachgehen. Wem man zuhört, der spricht selbst.
+  Iterable<(String, double, double)> _gemurmel() sync* {
+    if (eingabeGesperrt) return;
+    for (final g in _gerade) {
+      if (g.partner == null || !_angekommen(g)) continue;
+      final ort = _mitte(g), frauen = [g.wer, g.partner!].where((id) => daten.kanon.figur(id)?['geschlecht'] == 'w').length;
+      yield (const ['quelle_gemurmel_maenner', 'quelle_gemurmel_paar', 'quelle_gemurmel_frauen'][frauen], ort.dx, ort.dy);
+    }
+  }
+
   // --- Eingabe ---------------------------------------------------------------------------
 
   @override
@@ -345,6 +357,7 @@ class UmhoerKarte extends WeltSzene
   @override
   Future<void> dispose() async {
     if (entsorgt) return;
+    if (Klangquellen.instanz.lebendes == _gemurmel) Klangquellen.instanz.lebendes = null;
     _timer.cancel();
     await super.dispose();
   }

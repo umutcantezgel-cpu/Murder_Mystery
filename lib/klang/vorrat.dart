@@ -113,6 +113,7 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'handgriff/entlasten': {'erfolg', 'hand_gewicht', 'hand_waagekippt', 'stift', 'stiftfall', 'stiftsitz'},
   'handgriff/fleckenprobe': {'hand_blatt', 'hand_tropfen', 'stift', 'stiftfall', 'stiftsitz'},
   'handgriff/zuzweit': {'bunt_applaus', 'eigen_kicher', 'eigen_raeusper', 'regung_stoff', 'regung_stuhl'},
+  'handgriff/kerzen': {'donner', 'eigen_raeusper', 'eigen_seufzt', 'kino_brennt', 'licht', 'schalter', 'stiftsitz', 'ticken', 'tisch_glocke'},
   'handgriff/stricken': {'eigen_seufzt', 'hand_masche', 'hand_nadeln', 'hand_reihe', 'hand_ribbeln', 'hand_tuch', 'regung_stoff'},
   'handgriff/doppelsinn': {'eigen_kicher', 'eigen_raeusper', 'hand_sprechtaste', 'regung_stoff', 'stift', 'zettel'},
   'handgriff/ausprobieren': {'ding_schnitt', 'eigen_raeusper', 'eigen_seufzt', 'hand_kastanie', 'hand_kiste', 'hand_knarz', 'hand_kratzen', 'hand_nuss', 'hand_platsch', 'hand_schluerf', 'hand_stiefelaus', 'kino_staunt', 'nadel', 'regung_geschirr', 'regung_stoff', 'scheppern', 'tisch_blech', 'tisch_glocke'},
