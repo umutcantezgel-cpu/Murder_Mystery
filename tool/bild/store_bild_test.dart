@@ -32,6 +32,10 @@ import 'package:mordakte/maulwurf/vorrat.dart';
 import 'package:mordakte/stammrunde/melden.dart';
 import 'package:mordakte/stammrunde/seite.dart';
 import 'package:mordakte/stammrunde/vorrat.dart';
+import 'package:mordakte/elstern/elstern_seite.dart';
+import 'package:mordakte/elstern/jagd.dart' show Fall, Sache;
+import 'package:mordakte/elstern/stand.dart' show Auftrag;
+import 'package:mordakte/elstern/vorrat.dart';
 import 'package:mordakte/passagiere/passagiere_seite.dart';
 import 'package:mordakte/passagiere/reise.dart' show Zeichen;
 import 'package:mordakte/passagiere/vorrat.dart';
@@ -385,6 +389,21 @@ void main() {
         ..schreibe(4, Zeichen.fraglich)
         ..waehle(2);
       await w.laufe(const Duration(seconds: 1));
+    });
+    // Paris am späten Nachmittag, zwei Zeugen sind schon gefragt.
+    motiv('elstern', (w) async {
+      final vorrat = (await w.t.runAsync(() => Elsternvorrat.laden(sprache)))!;
+      await w.zeige(ElsternSeite(zurueck: '/', vorrat: vorrat));
+      final seite = w.t.state<ElsternSeiteState>(find.byType(ElsternSeite))..stelleAuf(Auftrag.kapitel(0, 0));
+      final j = seite.jagd!
+        ..zeit = Fall.anfang + 9 * 60 + 20
+        ..sachen.addAll([Sache.brot, Sache.pfeife]);
+      j
+        ..betritt(0, j.netz.orte[j.stadt]![0])
+        ..frage(0, wohin: true)
+        ..frage(0, wohin: false);
+      seite.zurStadt();
+      await w.laufe(const Duration(seconds: 2));
     });
     // Der frische Steckbrief der Klinkenputzer.
     motiv('gesucht', (w) async {

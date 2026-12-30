@@ -128,7 +128,8 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
   hinein, **Eigenen Abend planen** steht daneben.
 - **Für zwischendurch**: **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2), dazu **Die freie Altstadt**, **dein
   Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Kurbel und Klavier**, **Auf
-  Sendung**, **Ohrenzeuge**, **Blinde Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel Sonderbar** (Abschnitt 3.3).
+  Sendung**, **Ohrenzeuge**, **Die Elstern**, **Blinde Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel
+  Sonderbar** (Abschnitt 3.3).
 - **Partyspiele**: **Die Stammrunde**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das
   falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
 
@@ -261,6 +262,15 @@ Tonband, das die Wagen in die Irre führt. Zwei bis fünf Leute spielen es am ei
 Schuhregal** hörst du sie dir an, tippst einen an und dann auf die Spur, zu der er gehört. Dazu gibt es ein paar
 Fragen. Mit Kopfhörern hörst du auch, ob jemand links oder rechts geht. Stimmt alles, geht das Licht an. Ist der Ton
 aus, steht unter dem Raum, was gerade zu hören wäre.
+
+**Die Elstern:** Eine sehr höfliche Bande stiehlt quer durch Europa die seltsamsten Dinge und fährt mit dem Zug davon. Du
+fährst hinterher. Geh in der Stadt an drei Orte und frag die Leute dort, **wohin die Reise ging** und **wie die Person
+aussah**. Für das Ziel schlägst du im **Reiseführer** nach, welche Nachbarstadt gemeint ist, das Aussehen sammelt der
+**Steckbrief**. Auf der Tafel **Abfahrten** suchst du dir den Zug aus, unterwegs passiert meistens etwas. Hast du die Elster
+eingeholt, gehst du **zum Zug** und suchst ihr Abteil. Klopf an, bevor du zugreifst: Hüte und Koffer kann man tauschen,
+Angewohnheiten nicht. Jede Frage kostet Zeit, und wer eine Feder am Kragen trägt, gehört dazu und schwindelt. Tipp die Feder
+an. Zehn Kapitel erzählen, wozu die Bande das alles braucht, dazu gibt es die **Jagd des Tages** und freie Jagden auf acht
+Stufen, die du als Link weitergeben kannst.
 
 **Blinde Passagiere:** Du bist Zahlmeister auf dem Dampfer Kormoran. Beim Abendessen sitzen Leute ohne Fahrkarte am Tisch,
 und wer keine Karte hat, sagt etwas Falsches. Tippe die Gäste an und höre ihnen zu: Jeder Beruf weiß etwas anderes, der

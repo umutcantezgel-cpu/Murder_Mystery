@@ -367,6 +367,18 @@ class AkteStil {
     sigel: 'BP',
   );
 
+  /// Die Elstern: das Königsblau der Schlafwagen, Messing und das Rot des Signals.
+  static const elstern = AkteStil(
+    id: 'elstern',
+    akzent: Color(0xFFF0BE48),
+    akzentHell: Color(0xFFFFE7A8),
+    hintergrund: Color(0xFF1F3F7D),
+    nacht: Color(0xFF090F24),
+    signal: Color(0xFFC8402E),
+    akzent2: Color(0xFF93B4E8),
+    sigel: 'EL',
+  );
+
   /// Maulwurf im Haus: Moosgrün bei Nacht, Laternenlicht und die rosa Nase.
   static const maulwurf = AkteStil(
     id: 'maulwurf',
@@ -567,6 +579,7 @@ class AkteStil {
         'hotel' => hotel,
         'gesucht' => gesucht,
         'passagiere' => passagiere,
+        'elstern' => elstern,
         _ => kerzenmessing,
       };
 

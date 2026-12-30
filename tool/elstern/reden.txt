@@ -1,0 +1,270 @@
+# Alles, was unterwegs geredet wird. Je Zeile Deutsch || Englisch. Abschnitte in eckigen Klammern, bauen.py kennt sie.
+
+[leute cafe]
+Kellnerin | Kellner | Waitress | Waiter || Moment, ich stelle nur kurz das Tablett ab. || One moment, let me just put this tray down.
+Stammgästin | Stammgast | Regular | Regular || Setzen Sie sich. Ich sitze hier seit dem Frühling. || Sit down. I have been sitting here since spring.
+[leute markt]
+Marktfrau | Markthändler | Market trader | Market trader || Fragen kostet nichts, Tomaten schon. || Questions are free, tomatoes are not.
+Blumenfrau | Gemüsehändler | Flower seller | Greengrocer || Halten Sie mal den Korb, dann rede ich besser. || Hold this basket a moment, I talk better that way.
+[leute museum]
+Museumswärterin | Museumswärter | Museum attendant | Museum attendant || Bitte nichts anfassen. Auch mich nicht. || Please do not touch anything. That includes me.
+Restauratorin | Restaurator | Restorer | Restorer || Leise, die Farbe trocknet noch, seit vierhundert Jahren. || Quietly, the paint is still drying, it has been four hundred years.
+[leute hafen]
+Fährfrau | Fährmann | Ferrywoman | Ferryman || Reden Sie laut, hier ist es windig. || Speak up, it is windy here.
+Netzflickerin | Fischer | Net mender | Fisherman || Ich höre zu, aber die Hände arbeiten weiter. || I am listening, but my hands keep working.
+[leute laden]
+Verkäuferin | Verkäufer | Shop assistant | Shop assistant || Darf es etwas sein, oder ist es dienstlich? || Can I help you, or is this official?
+Ladenbesitzerin | Ladenbesitzer | Shopkeeper | Shopkeeper || Wenn Sie nichts kaufen, stellen Sie sich bitte ins Schaufenster. || If you are not buying, kindly stand in the window.
+[leute theater]
+Souffleuse | Souffleur | Prompter | Prompter || Pst. Ich darf nur flüstern, von Berufs wegen. || Shh. I may only whisper, it is my profession.
+Garderobiere | Inspizient | Wardrobe mistress | Stage manager || Wir haben gleich Vorhang, fassen Sie sich kurz. || The curtain is about to go up, keep it brief.
+[leute park]
+Parkwächterin | Parkwächter | Park keeper | Park keeper || Der Rasen darf betreten werden, aber bitte mit Respekt. || You may walk on the grass, but do it with respect.
+Spaziergängerin | Spaziergänger | Woman out walking | Man out walking || Ich bin mit dem Hund da. Er ist vorgegangen. || I am here with the dog. He has gone on ahead.
+[leute turm]
+Türmerin | Türmer | Tower keeper | Tower keeper || Verschnaufen Sie erst. Alle müssen erst verschnaufen. || Catch your breath first. Everybody has to.
+Fremdenführerin | Fremdenführer | Guide | Guide || Ich weiß alles über den Turm. Über Leute nur manches. || I know everything about the tower. About people, only some things.
+[leute amt]
+Beamtin | Beamter | Clerk | Clerk || Haben Sie eine Nummer gezogen? Nein? Ich auch nicht. || Did you take a number? No? Neither did I.
+Archivarin | Archivar | Archivist | Archivist || Reden wir leise, die Akten schlafen. || Let us speak softly, the files are asleep.
+[leute bahnhof]
+Gepäckträgerin | Gepäckträger | Porter | Porter || Ich trage Koffer, ich merke mir Leute. || I carry suitcases, I remember people.
+
+[wohin]
+Beim Bezahlen hieß es: || While paying they said:
+Ich habe nur einen Satz aufgeschnappt: || I only caught one sentence:
+Und dann, schon halb in der Tür: || And then, already half out of the door:
+Ich habe noch gefragt, wohin es geht. Die Antwort war: || I asked where they were off to. The answer was:
+Leise vor sich hin gesagt wurde Folgendes: || This was muttered under the breath:
+Das stand auf einem Zettel, der liegen geblieben ist: || This was on a note left behind:
+Es wurde viel geseufzt, und dann kam: || There was a lot of sighing, and then came:
+Den Satz habe ich mir gemerkt, weil er so seltsam war: || I remembered the sentence because it was so odd:
+[danke]
+Ich übe schon mal. Danke heißt dort „{danke}“. || I am practising already. Over there thank you is “{danke}”.
+
+[haar schwarz]
+Haare so schwarz wie ein Tunnel. || Hair as black as a tunnel.
+Schwarze Haare, da ist kein einziges graues dabei gewesen. || Black hair, not a single grey one in it.
+Ich habe ein schwarzes Haar am Tresen gefunden. Meins ist es nicht. || I found a black hair on the counter. It is not mine.
+[haar rot]
+Rote Haare, man hätte ein Signal daraus machen können. || Red hair, you could have used it as a signal.
+Rot wie ein Fuchs, und auch so leise. || Red as a fox, and just as quiet.
+Bei dem Rotschopf habe ich gedacht, die Sonne geht noch mal auf. || With that red head I thought the sun was coming up again.
+[haar blond]
+Blond, wie frisch gemähtes Heu. || Blond, like fresh hay.
+Helle Haare, fast wie Butterkekse. || Fair hair, almost like butter biscuits.
+Blonde Haare, voller Ruß vom offenen Fenster. || Blond hair, full of soot from the open window.
+[haar grau]
+Graue Haare, sehr würdevoll, wie ein Sprecher im Radio. || Grey hair, very dignified, like an announcer on the wireless.
+Grau wie ein Regentag, aber ein netter. || Grey as a rainy day, but a nice one.
+Silbergrau. Ich habe noch Komplimente gemacht. || Silver grey. I even paid a compliment.
+[kopf bar]
+Kein Hut. Bei dem Wind! || No hat. In this wind!
+Der Kopf war unbedeckt, meine Mutter hätte etwas gesagt. || Bareheaded, my mother would have had something to say.
+Ich wollte einen Hut verkaufen, es wurde abgelehnt. Man trage nie einen. || I tried to sell a hat and was refused. They never wear one.
+[kopf melone]
+Eine Melone auf dem Kopf, frisch gebürstet. || A bowler hat, freshly brushed.
+Rund, schwarz, steif. Der Hut, meine ich. || Round, black, stiff. The hat, I mean.
+Zum Gruß wurde eine Melone gelüpft, sehr altmodisch. || A bowler was raised in greeting, very old fashioned.
+[kopf baske]
+Eine Baskenmütze, schief, wie bei Leuten, die malen. || A beret, tilted, like people who paint.
+So eine flache Mütze mit Zipfelchen, wie sie Künstler tragen. || One of those flat caps with a little stalk that artists wear.
+Die Baskenmütze ist fast in die Suppe gefallen. || The beret almost fell into the soup.
+[kopf schieber]
+Eine Schiebermütze, tief im Gesicht. || A flat cap, pulled well down.
+Die Mütze hatte einen Schirm, der hatte bessere Tage gesehen. || The cap had a peak that had seen better days.
+Eine Schirmmütze aus Tweed, wie bei einem Zeitungsjungen. || A tweed peaked cap, like a newspaper boy's.
+[merkmal brille]
+Eine runde Brille, alle paar Minuten geputzt. || Round glasses, polished every few minutes.
+Durch die Brille wurde sehr genau hingesehen. || There was a lot of careful looking through those glasses.
+Die Brille war beschlagen, da habe ich ein Taschentuch geliehen. || The glasses had steamed up, so I lent a handkerchief.
+[merkmal rschal]
+Ein roter Schal, der war nicht zu übersehen. || A red scarf, you could not miss it.
+Der rote Schal hing fast in meiner Kasse. || That red scarf nearly hung into my till.
+Rot um den Hals, wie eine Schlusslaterne. || Red around the neck, like a tail lamp.
+[merkmal gschal]
+Ein gelber Schal, gelb wie ein Postauto. || A yellow scarf, yellow as a post van.
+Gelber Schal. Ich habe noch gefragt, ob er abfärbt. || A yellow scarf. I asked whether the colour runs.
+Den gelben Schal habe ich bis zur Ecke leuchten sehen. || I saw that yellow scarf glowing all the way to the corner.
+[merkmal pflaster]
+Ein Pflaster auf der Nase, ich habe nicht gefragt. || A plaster on the nose, I did not ask.
+Mitten im Gesicht klebte ein Pflaster. || There was a plaster right in the middle of the face.
+Die Nase war verpflastert. Ein Unfall mit einer Glastür, hieß es. || The nose was plastered up. An accident with a glass door, they said.
+[gepaeck kaefig]
+Das Gepäck war ein Vogelkäfig, mit Tuch darüber. || The luggage was a birdcage with a cloth over it.
+Mit einem Vogelkäfig durch die Tür, das dauert. || It takes a while to get a birdcage through a door.
+Am Boden stand ein Käfig, ich habe extra leise geredet. || There was a cage on the floor, so I spoke very softly.
+[gepaeck geige]
+Ein Geigenkasten, aber gespielt wurde nichts. || A violin case, but nothing was played.
+Der Geigenkasten bekam einen eigenen Stuhl. || The violin case got a chair of its own.
+Ich habe um ein Lied gebeten, da wurde der Geigenkasten schnell zugemacht. || I asked for a tune, and the violin case was shut in a hurry.
+[gepaeck hutsch]
+Eine Hutschachtel, groß wie eine Torte für dreißig Leute. || A hatbox, big as a cake for thirty.
+Die Hutschachtel hat geklappert. Hüte klappern nicht. || The hatbox rattled. Hats do not rattle.
+Eine runde Schachtel mit Schleife, die durfte niemand anfassen. || A round box with a ribbon, nobody was allowed to touch it.
+[gepaeck schirm]
+Ein langer Schirm, obwohl keine Wolke am Himmel war. || A long umbrella, though there was not a cloud in the sky.
+Mit dem Schirm wurde auf alles gezeigt. || Everything was pointed at with the umbrella.
+Der Schirm blieb erst hier stehen, dann wurde er geholt. Sehr aufgeregt. || The umbrella was left behind, then fetched. In great excitement.
+[marotte pfeift]
+Es wurde gepfiffen, einen Walzer, ganz ordentlich. || There was whistling, a waltz, rather well done.
+Seitdem habe ich diesen Walzer im Ohr, herzlichen Dank. || I have had that waltz in my head ever since, thank you very much.
+Man hört es zuerst: jemand pfeift, dann erst kommt die Person um die Ecke. || You hear it first: someone whistles, and only then the person comes round the corner.
+[marotte treppen]
+Die Stufen wurden gezählt, laut, und dann noch einmal zurück. || The steps were counted, out loud, and then back again.
+Vierzehn Stufen haben wir. Ich wusste das bis gestern auch nicht. || We have fourteen steps. I did not know that until yesterday either.
+Auf jeder Treppe wurde leise gemurmelt. Zahlen, glaube ich. || On every staircase there was quiet mumbling. Numbers, I think.
+[marotte strickt]
+Gestrickt wurde, im Stehen, ohne hinzusehen. || There was knitting, standing up, without looking.
+Ich habe Wolle vom Boden aufgehoben und den Faden bis zur Tür verfolgt. || I picked up some wool and followed the thread to the door.
+Zwei Nadeln, klick, klick, klick. Ich höre es immer noch. || Two needles, click, click, click. I can still hear it.
+[marotte tauben]
+Mit den Tauben wurde länger geredet als mit mir. || There was more talking to the pigeons than to me.
+Zu jeder Taube wurde Guten Tag gesagt, mit Namen. || Every pigeon was wished good day, by name.
+Die Tauben sind noch da und warten, glaube ich. || The pigeons are still here, waiting, I think.
+[proviant lakritz]
+Es roch nach Lakritz, das merkt man sich. || There was a smell of liquorice, you do not forget that.
+Ich bekam eine Lakritzschnecke geschenkt. Die liegt noch da. || I was given a liquorice wheel. It is still lying there.
+Schwarze Zunge beim Lachen, vom Lakritz. || A black tongue when laughing, from the liquorice.
+[proviant gurken]
+Aus der Manteltasche kam eine saure Gurke. Einfach so. || A pickled gherkin came out of the coat pocket. Just like that.
+Der Tisch riecht seitdem nach Gurkenwasser. || The table has smelled of gherkins ever since.
+Gegessen wurden saure Gurken, eine nach der anderen, aus dem Glas. || Gherkins were eaten, one after another, from the jar.
+[proviant minze]
+Pfefferminz, man wurde richtig wach davon. || Peppermint, it really woke you up.
+Eine Dose Pfefferminz stand auf dem Tisch und wurde herumgereicht. || A tin of peppermints stood on the table and was passed around.
+Beim Reden roch es nach Pfefferminz, sehr angenehm. || A smell of peppermint with every word, very pleasant.
+[proviant kaese]
+Ein Käsebrot, in Papier gewickelt, das man bis zur Straße roch. || A cheese sandwich wrapped in paper, you could smell it from the street.
+Überall lagen Krümel, und es war Käse dabei. || There were crumbs everywhere, with cheese among them.
+Mir wurde die Hälfte vom Käsebrot angeboten. Ein guter Mensch, würde ich sagen. || I was offered half a cheese sandwich. A good person, I would say.
+
+[niemand]
+Eine Elster? Hier? Wir haben nur Spatzen. || A magpie? Here? We only have sparrows.
+Hier war niemand. Sie sind seit Tagen der Erste, der etwas fragt. || Nobody has been here. You are the first to ask anything for days.
+Gestohlen wurde bei uns nichts. Soll ich gekränkt sein? || Nothing was stolen here. Should I be offended?
+Ich habe die ganze Zeit hingesehen und nichts gesehen. || I have been watching the whole time and seen nothing.
+Da sind Sie falsch. Aber wo Sie schon mal da sind, es ist schön hier. || You have come to the wrong place. But since you are here, it is lovely.
+Nein. Aber ich erfinde Ihnen gern etwas, wenn es hilft. || No. But I am happy to make something up if it helps.
+Seit Dienstag ist nur der Wind durchgekommen. || Nothing but the wind has come through since Tuesday.
+Merkwürdige Leute? Nur Sie. || Odd people? Only you.
+Hier ist so wenig los, dass ich dem Eis beim Schmelzen zusehe. || So little happens here that I watch the ice melt.
+Ich würde es Ihnen sagen. Ich rede sehr gern. || I would tell you. I do like talking.
+[zu]
+Hier ist zu. Am Fenster hängt ein Zettel mit den Öffnungszeiten. || Closed. There is a note in the window with the opening hours.
+[eben]
+Eben gerade! Sie haben sich in der Tür fast berührt! || Just now! You nearly touched in the doorway!
+Die Tasse ist noch warm. Schauen Sie am Bahnhof! || The cup is still warm. Try the station!
+Zum Bahnhof, eben erst, und nicht einmal gerannt! || To the station, just now, and not even running!
+
+[richtung]
+Eine Fahrkarte Richtung {richtung}, das habe ich gesehen. || A ticket heading {richtung}, I saw that much.
+Der Zug ist nach {richtung} raus, ich habe noch gewinkt. || The train went out {richtung}, I even waved.
+Nach {richtung} ging es, das sage ich Ihnen als Fachkraft. || Heading {richtung}, I tell you that as a professional.
+[schiff]
+Und Schiffsgeruch am Gepäck: Auf der Strecke muss man übers Wasser. || And a smell of ships on the luggage: that route crosses the water.
+[vorsprung]
+Das ist {stunden} her. || That was {stunden} ago.
+[da]
+Ich sage es Ihnen leise: Auf Gleis {gleis} steht ein Zug, und da ist die Person eingestiegen. Abfahrt um {zeit}. || I will tell you quietly: there is a train on platform {gleis}, and that is where the person got on. It leaves at {zeit}.
+
+[daneben]
+Ich bin Zahnarzt. Machen Sie bitte den Mund wieder zu. || I am a dentist. Kindly close your mouth again.
+Verhaften? Mich? Endlich passiert mal etwas! || Arrest me? At last something is happening!
+Junger Mensch, ich war schon in diesem Abteil, da gab es Sie noch gar nicht. || Young person, I was in this compartment before you were born.
+Ich bin auf Hochzeitsreise. Allein, ja. Fragen Sie nicht. || I am on my honeymoon. Alone, yes. Do not ask.
+Die Fahrkarte ist gültig. Der Hund auch. || The ticket is valid. So is the dog.
+Wenn Sie schon da sind, können Sie den Koffer herunterheben? || Since you are here, could you lift down that suitcase?
+Sie sind der Dritte heute. Ich habe wohl ein Gesicht dafür. || You are the third today. I must have the face for it.
+Ich gestehe alles! Worum geht es denn? || I confess everything! What is it about?
+Pst, das Kind schläft. Und jetzt schläft es nicht mehr. || Shh, the child is asleep. And now it is not.
+Ich stehle höchstens die Schau. || The only thing I steal is the show.
+Ich bin inkognito. Das heißt, ich war es. || I am travelling incognito. That is, I was.
+Falsches Abteil, richtige Zeit für ein Butterbrot. Möchten Sie? || Wrong compartment, right time for a sandwich. Would you like one?
+[anklopfen pfeift]
+Drinnen pfeift jemand einen Walzer. || Someone inside is whistling a waltz.
+[anklopfen treppen]
+Drinnen zählt jemand leise: Stufen, beim Einsteigen drei. || Someone inside is counting softly: steps, three to get on.
+[anklopfen strickt]
+Drinnen klicken zwei Stricknadeln. || Two knitting needles are clicking inside.
+[anklopfen tauben]
+Drinnen redet jemand durchs Fenster mit den Tauben. || Someone inside is talking to the pigeons through the window.
+[anklopfen lakritz]
+Es riecht nach Lakritz. || There is a smell of liquorice.
+[anklopfen gurken]
+Es riecht nach sauren Gurken. || There is a smell of gherkins.
+[anklopfen minze]
+Es riecht nach Pfefferminz. || There is a smell of peppermint.
+[anklopfen kaese]
+Es riecht nach Käsebrot. || There is a smell of cheese sandwich.
+[erwischt]
+Na gut. Aber sagen Sie bitte dazu, dass ich nicht gerannt bin. || All right. But please mention that I did not run.
+Sehr ordentliche Arbeit. Möchten Sie etwas essen? || Very tidy work. Would you like something to eat?
+Ich hätte das nächste Abteil nehmen sollen. Das sagen alle, oder? || I should have taken the next compartment. Everyone says that, do they not?
+Hier, vorsichtig bitte, es ist empfindlich. || Here, careful please, it is delicate.
+Dann eben nächste Woche. || Next week, then.
+
+[ertappt]
+Welche Feder? Ach, die Feder. Na schön, vergessen Sie alles, was ich gesagt habe. || What feather? Oh, that feather. Very well, forget everything I said.
+Die ist mir zugeflogen. Und ja, ich habe geschwindelt, aber sehr freundlich. || It just flew to me. And yes, I fibbed, but in a very friendly way.
+Sie haben gute Augen. Ich nehme alles zurück und verrate Ihnen dafür etwas Wahres. || You have good eyes. I take it all back, and here is something true instead.
+Die trage ich nur sonntags. Heute ist kein Sonntag? Dann ertappt. || I only wear it on Sundays. It is not Sunday? Then you have caught me.
+
+[zentrale start]
+Diesmal fehlt: {beute}. Tatort {stadt}. Am Tatort lag eine Feder. Viel Glück, und ziehen Sie sich warm an. || Missing this time: {beute}. Scene of the crime {stadt}. A feather was found. Good luck, and wrap up warm.
+In {stadt} ist etwas weg, nämlich {beute}. Bitte zurückbringen, bitte unbeschädigt, bitte bald. || Something is gone in {stadt}, namely {beute}. Please bring it back, please undamaged, please soon.
+{stadt} meldet einen Verlust: {beute}. Der Bürgermeister klang gefasst, seine Sekretärin nicht. || {stadt} reports a loss: {beute}. The mayor sounded calm, his secretary did not.
+Nehmen Sie den nächsten Zug nach {stadt}. Dort fehlt etwas, und zwar {beute}. || Take the next train to {stadt}. Something is missing there, and it is {beute}.
+[zentrale gut]
+Gut gemacht. Ich habe es niemandem erzählt, aber ich habe kurz gelächelt. || Well done. I told no one, but I smiled briefly.
+Ausgezeichnet. {stadt} hat ein Dankestelegramm geschickt, siebzehn Wörter. || Excellent. {stadt} has sent a telegram of thanks, seventeen words.
+Erledigt, abgeheftet, gefreut. In dieser Reihenfolge. || Done, filed, pleased. In that order.
+Sie haben Krümel am Kragen. Gute Arbeit trotzdem. || You have crumbs on your collar. Good work all the same.
+[zentrale schlecht]
+Über alle Berge. Das kommt vor. Kommen Sie nach Hause, es gibt Suppe. || Over the hills and far away. It happens. Come home, there is soup.
+Weg ist weg. Beim nächsten Mal weniger Kaffee und mehr Kursbuch. || Gone is gone. Next time less coffee and more timetable.
+Die Spur ist kalt, Ihr Tee inzwischen auch. Neuer Versuch? || The trail is cold, and so by now is your tea. Try again?
+[telegramm ja]
+Richtung stimmt. Weiter so. Weichsel. || Direction correct. Carry on. Vistula.
+[telegramm nein]
+Falsche Richtung. Umdrehen. Weichsel. || Wrong direction. Turn round. Vistula.
+
+[sachen]
+kanne | Thermoskanne | Vacuum flask || Bringt einmal jemanden dazu, nach Schluss noch aufzumachen. || Once, it gets someone to open up after closing time.
+pfeife | Trillerpfeife | Guard's whistle || Hält den Zug der Elster einmal eine halbe Stunde auf. || Once, it holds the magpie's train for half an hour.
+vierkant | Vierkantschlüssel | Carriage key || Öffnet beim Zugriff ein Abteil, ohne dass es Zeit kostet. || Opens one compartment during an arrest without costing time.
+telegramm | Telegrammformular | Telegram form || Die Zentrale sagt dir einmal, ob du in der richtigen Stadt bist. || Once, the office tells you whether you are in the right city.
+heizer | Heizerkappe | Fireman's cap || Du fährst einmal auf der Lokomotive mit und kommst schneller an. || Once, you ride on the engine and arrive sooner.
+brot | Butterbrot | Sandwich || Wer es bekommt, beantwortet noch eine Frage ohne Aufpreis. || Whoever gets it answers one more question at no extra charge.
+lupe | Lupe | Magnifying glass || Löst einmal eine Aufgabe am Fundstück. || Once, it solves the task on an object you have found.
+gueter | Güterzugschein | Goods train pass || Einmal fährst du sofort ab, ohne auf den nächsten Zug zu warten. || Once, you leave at once, without waiting for the next train.
+
+# Was an einem Ort herumliegt. Das Wort dahinter ist die Aufgabe aus dem Rätselkabinett (lib/kabinett/werkstatt.dart).
+[fund schloss]
+Unter der Bank steht ein Koffer. Er hat ein Zahlenschloss. || There is a suitcase under the bench. It has a number lock.
+[fund scheibe]
+In der Zeitung steckt ein Zettel, und darauf ist nur Buchstabensalat. || There is a note tucked into the newspaper, and it is pure alphabet soup.
+[fund schraffur]
+Auf dem Tisch liegt ein leerer Notizblock. Oder ist er gar nicht leer? || A blank notepad lies on the table. Or is it not blank at all?
+[fund brief]
+Im Papierkorb liegt ein Brief in lauter Stücken. || There is a letter in the waste basket, all in pieces.
+[fund abdruck]
+Auf dem Geländer glänzen Fingerabdrücke. || Fingerprints are shining on the railing.
+[fund dietrich]
+Ein Gepäckfach klemmt, und der Schlüssel ist weg. || A luggage locker is stuck, and the key is gone.
+[fund streifen]
+Jemand hat eine Nachricht in Streifen gerissen. || Someone has torn a message into strips.
+[fund landkarte]
+An der Wand hängt eine Karte, an der jemand herumgespielt hat. || A map hangs on the wall, and somebody has been playing with it.
+[fund doppellupe]
+Zwei getippte Zettel liegen nebeneinander. Dieselbe Maschine? || Two typed notes lie side by side. The same typewriter?
+[fund knuell]
+Neben dem Stuhl liegen lauter Papierknäuel. || Paper balls lie scattered beside the chair.
+[fund nahaufnahme]
+Eine Schublade voller Fundsachen, und eine davon passt nicht. || A drawer full of lost property, and one thing does not belong.
+[fund klopfen]
+Von nebenan klopft jemand, aber sehr regelmäßig. || Someone is knocking next door, but very regularly.
+[fund zuordnen]
+Die Fundsachen sind durcheinandergeraten. Was gehört zu wem? || The lost property is in a muddle. What belongs with what?
+[fund blinken]
+Vom Dach gegenüber blinkt jemand mit einer Laterne. || Someone on the opposite roof is signalling with a lamp.

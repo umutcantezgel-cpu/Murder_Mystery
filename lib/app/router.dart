@@ -41,6 +41,7 @@ import '../kasse/kasse_seite.dart';
 import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../klang/spielmusik.dart';
+import '../elstern/elstern_seite.dart';
 import '../passagiere/passagiere_seite.dart';
 import '../peilwagen/jagd_haus.dart';
 import '../peilwagen/jagd_runde.dart';
@@ -172,6 +173,7 @@ abstract final class Routes {
   static const geruechtTreffen = '/gemeinsam?ziel=${RundenKapitel.geruecht}';
   static const gesucht = '/gesucht';
   static const passagiere = '/passagiere';
+  static const elstern = '/elstern';
   static const hotel = '/hotel';
   static const hotelRunde = '/hotel?runde=1';
   static const unruh = '/unruh';
@@ -408,6 +410,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       pageBuilder: (c, s) {
         final tag = s.uri.queryParameters['tag'];
         return _fade(c, s, PassagiereSeite(key: ValueKey(tag), zurueck: _woher(s), tag: tag == null ? null : (Nachtkalender.lies(tag) ?? Nachtkalender.heute)));
+      },
+    ),
+    GoRoute(
+      path: Routes.elstern,
+      pageBuilder: (c, s) {
+        final tag = s.uri.queryParameters['tag'], los = s.uri.queryParameters['los'];
+        return _fade(c, s, ElsternSeite(key: ValueKey('$tag $los'), zurueck: _woher(s), tag: tag == null ? null : (Nachtkalender.lies(tag) ?? Nachtkalender.heute), los: ElsternSeite.lies(los)));
       },
     ),
     GoRoute(path: Routes.hotel, pageBuilder: (c, s) => _fade(c, s, HotelSeite(key: ValueKey(s.uri.queryParameters['runde']), zurueck: _woher(s), runde: s.uri.queryParameters['runde'] == '1'))),
