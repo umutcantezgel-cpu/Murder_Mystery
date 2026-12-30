@@ -25564,4 +25564,19 @@ class LDe extends L {
 
   @override
   String get ankunft_g12_glocke => 'Nach der Glocke greifen';
+
+  @override
+  String get ankunft_g13_leuchten => 'Leuchten';
+
+  @override
+  String get ankunft_g13_tippen => 'An den Ast tippen';
+
+  @override
+  String get ankunft_g13_morgen => 'Morgen.';
+
+  @override
+  String get ankunft_g13_entlang => 'An den Büchern entlang';
+
+  @override
+  String get ankunft_g13_geben => 'Ein halbes Blatt einpacken';
 }

@@ -25487,4 +25487,19 @@ class LEn extends L {
 
   @override
   String get ankunft_g12_glocke => 'Reach for the bell';
+
+  @override
+  String get ankunft_g13_leuchten => 'Shine the torch';
+
+  @override
+  String get ankunft_g13_tippen => 'Tap the branch';
+
+  @override
+  String get ankunft_g13_morgen => 'Tomorrow.';
+
+  @override
+  String get ankunft_g13_entlang => 'Along the books';
+
+  @override
+  String get ankunft_g13_geben => 'Pack half a page';
 }

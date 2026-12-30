@@ -40951,6 +40951,36 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Nach der Glocke greifen'**
   String get ankunft_g12_glocke;
+
+  /// No description provided for @ankunft_g13_leuchten.
+  ///
+  /// In de, this message translates to:
+  /// **'Leuchten'**
+  String get ankunft_g13_leuchten;
+
+  /// No description provided for @ankunft_g13_tippen.
+  ///
+  /// In de, this message translates to:
+  /// **'An den Ast tippen'**
+  String get ankunft_g13_tippen;
+
+  /// No description provided for @ankunft_g13_morgen.
+  ///
+  /// In de, this message translates to:
+  /// **'Morgen.'**
+  String get ankunft_g13_morgen;
+
+  /// No description provided for @ankunft_g13_entlang.
+  ///
+  /// In de, this message translates to:
+  /// **'An den Büchern entlang'**
+  String get ankunft_g13_entlang;
+
+  /// No description provided for @ankunft_g13_geben.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein halbes Blatt einpacken'**
+  String get ankunft_g13_geben;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

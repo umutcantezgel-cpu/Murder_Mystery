@@ -151,7 +151,7 @@ der Startseite, am Rechner in der Leiste oben, am Handy unter den Plakaten:
   Teil und unter **Rollenhefte einzeln senden** je Rolle **Senden an …**. Eine Erzählerakte gibt es dort nicht
   (Abschnitt 5.4). Dabei entsteht kein Abend.
 
-  Die **anderen sieben Akten** haben ihre Druckmappe auf der Seite der Akte. Dort gibt es kein Kammerspiel, sondern
+  Die **anderen acht Akten** haben ihre Druckmappe auf der Seite der Akte. Dort gibt es kein Kammerspiel, sondern
   den Abend der App auf Papier, für 6 bis 10 Personen, im Gewölbe bis 22. Du stellst Personen und Ermittler ein,
   darunter stehen gleich die Dateien. Der **Fall-Code** bestimmt, wer es war. Die App merkt ihn sich je Akte, damit ein
   nachgedrucktes Heft zu den anderen passt. **Neuen Fall ziehen** mischt für den nächsten Abend neu, dann druckst du
@@ -172,7 +172,7 @@ der Startseite, am Rechner in der Leiste oben, am Handy unter den Plakaten:
 - **Sammlung**: Deine Karten. Dazu gehört das **Deck** (Abschnitt 8).
 - **Profil**: Name, Rang, Erfahrung und deine Dienstakte. Dort stellst du auch die **Sprache** um (Deutsch oder
   English). Beim ersten Start nimmt das Spiel die Sprache des Geräts, bei anderen Sprachen Englisch.
-- **Abzeichen**: 76 Dienstmarken aus Messing, für die lange Geschichte, Büro und Altstadt, Knobeleien, Ton und Film und
+- **Abzeichen**: rund 80 Dienstmarken aus Messing, für die lange Geschichte, Büro und Altstadt, Knobeleien, Ton und Film und
   die Spiele am Tisch. Bekommst du eine, erscheint oben kurz ein Schild. Alle stehen auf einer Seite, erreichbar über das
   Profil und die lange Geschichte. Darunter liest du, wie weit du bei den übrigen bist.
 

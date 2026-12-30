@@ -16369,5 +16369,10 @@
   "ankunft_g12_zwoelf": "Zwölf!",
   "ankunft_g12_elf": "Elf!",
   "ankunft_g12_zehn": "Zehn!",
-  "ankunft_g12_glocke": "Nach der Glocke greifen"
+  "ankunft_g12_glocke": "Nach der Glocke greifen",
+  "ankunft_g13_leuchten": "Leuchten",
+  "ankunft_g13_tippen": "An den Ast tippen",
+  "ankunft_g13_morgen": "Morgen.",
+  "ankunft_g13_entlang": "An den Büchern entlang",
+  "ankunft_g13_geben": "Ein halbes Blatt einpacken"
 }
