@@ -202,6 +202,9 @@ import 'package:mordakte/handgriffe/bild/tischrunde.dart';
 import 'package:mordakte/handgriffe/bild/regiebuch.dart';
 import 'package:mordakte/handgriffe/bild/treppenhaus.dart';
 import 'package:mordakte/handgriffe/bild/ausprobieren.dart';
+import 'package:mordakte/handgriffe/bild/doppelsinn.dart';
+import 'package:mordakte/handgriffe/doppelsinn.dart';
+import 'package:mordakte/handgriffe/doppelsinn_spiel.dart';
 import 'package:mordakte/handgriffe/bild/zuzweit.dart';
 import 'package:mordakte/handgriffe/bild/papagei.dart';
 import 'package:mordakte/handgriffe/bild/planrolle.dart';
@@ -1866,6 +1869,45 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'doppelsinn') {
+        final zustand = t.state(find.byType(Doppelsinn)) as dynamic, spiel = zustand.spiel as DoppelsinnSpiel, plan = zustand.plan as Funkplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 30);
+        await _bild(t, '${id}_00');
+        Future<void> sende(int i, {bool bild = false}) async {
+          final von = (zustand.zettel(i) as Rect).center, f = await t.startGesture(von * u);
+          for (var k = 1; k <= 8; k++) {
+            await f.moveTo(Offset.lerp(von, plan.mikro, k / 8)! * u);
+            await _ruhe(t, 1);
+            if (bild && k == 7) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 14);
+          if (bild) await knips();
+          for (var k = 0; k < 400 && spiel.lage == Funklage.sendet; k++) {
+            await _ruhe(t, 2);
+          }
+          await _ruhe(t, 26);
+          if (bild) await knips();
+          await _ruhe(t, 32);
+          if (bild) await knips();
+          for (var k = 0; k < 400 && spiel.lage != Funklage.still; k++) {
+            await _ruhe(t, 2);
+          }
+        }
+
+        for (final art in const [Satzart.klar, Satzart.wirr]) {
+          final i = spiel.saetze.indexWhere((s) => s.art == art);
+          if (i >= 0) await sende(i, bild: true);
+        }
+        while (!spiel.geschafft) {
+          await sende(spiel.saetze.indexWhere((s) => !s.gesagt && s.fuer == spiel.jetzt.id), bild: spiel.nummer < 2);
+        }
+        await _ruhe(t, 40);
+        await knips();
         return;
       }
       if (s['handgriff'] == 'zuzweit') {

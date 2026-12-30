@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "doppelsinn": {
+   "name": [
+    "Durch die Blume",
+    "Reading between the lines"
+   ],
+   "text": [
+    "Zwei hören zu, aber nur einer soll es verstehen. Zieh Sätze ans Mikrofon und schau, woran die beiden denken.",
+    "Two people are listening, but only one should understand. Drag lines to the microphone and see what comes to mind."
+   ],
+   "was": "mikrofon",
+   "farbe": "7A5A2E"
+  },
   "zuzweit": {
    "name": [
     "Immer zwei",
@@ -10987,6 +10999,508 @@
     [
      "Sonntag",
      "Sunday"
+    ]
+   ]
+  },
+  "doppelsinn": {
+   "titel": [
+    [
+     "Unter uns gesagt",
+     "Between you and me"
+    ],
+    [
+     "Eine kleine Durchsage",
+     "A small announcement"
+    ],
+    [
+     "Mit Augenzwinkern",
+     "With a wink"
+    ],
+    [
+     "Alle hören mit",
+     "Everybody’s listening"
+    ],
+    [
+     "Psst, sehr laut",
+     "Psst, very loudly"
+    ]
+   ],
+   "hilfen": [
+    [
+     "Auf dem gelben Zettel steht, was ankommen soll. Such den Satz, in dem es nur versteckt vorkommt.",
+     "The yellow note says what has to get across. Look for the line that only hides it."
+    ],
+    [
+     "Kommt das Wort selbst darin vor, merken es alle.",
+     "If the word itself is in there, everybody will notice."
+    ],
+    [
+     "Ein Satz, der zu gar nichts passt, hilft auch nicht.",
+     "A line that doesn’t fit anything won’t help either."
+    ]
+   ],
+   "ende": [
+    [
+     "Mikrofon aus. Einer grinst noch lange, und niemand weiß, warum.",
+     "Microphone off. One person keeps grinning, and nobody knows why."
+    ],
+    [
+     "Alle haben alles gehört. Trotzdem ist das Geheimnis noch eines.",
+     "Everybody heard everything. It’s still a secret, though."
+    ],
+    [
+     "Das war die unauffälligste Durchsage seit Langem.",
+     "That was the most discreet announcement in ages."
+    ]
+   ],
+   "auftraege": [
+    "Nur {A} soll es verstehen, {B} nicht.",
+    "Only {A} should understand, not {B}."
+   ],
+   "klappt": [
+    [
+     "{A} versteht sofort. {B} denkt an etwas ganz anderes.",
+     "{A} gets it at once. {B}’s thinking of something else entirely."
+    ],
+    [
+     "{A} lächelt. {B} lächelt höflich zurück.",
+     "{A} smiles. {B} smiles back politely."
+    ],
+    [
+     "{A} weiß Bescheid. {B} findet es sehr poetisch.",
+     "{A} knows what’s what. {B} finds it very poetic."
+    ],
+    [
+     "{A} nickt kaum sichtbar. {B} nickt auch, aus Höflichkeit.",
+     "{A} gives a tiny nod. {B} nods as well, out of politeness."
+    ],
+    [
+     "{A} hat verstanden. {B} wundert sich nur ein bisschen.",
+     "{A}’s understood. {B}’s only slightly puzzled."
+    ]
+   ],
+   "verraten": [
+    [
+     "{B} horcht auf. Das war ein Wort zu viel.",
+     "{B} looks up. That was one word too many."
+    ],
+    [
+     "{B} sagt ganz langsam: Aha.",
+     "{B} says very slowly: Aha."
+    ],
+    [
+     "{B} schreibt mit. Mit Ausrufezeichen.",
+     "{B}’s taking notes. With an exclamation mark."
+    ]
+   ],
+   "verwirrt": [
+    [
+     "Beide denken lange nach. Es kommt nichts dabei heraus.",
+     "They both think hard. Nothing comes of it."
+    ],
+    [
+     "{A} schaut {B} an. {B} schaut {A} an. Nichts.",
+     "{A} looks at {B}. {B} looks at {A}. Nothing."
+    ]
+   ],
+   "leute": [
+    {
+     "name": "Alma",
+     "coat": "#7a3f4e",
+     "skin": "#f0cdb4",
+     "hair": "#c98a3c",
+     "hat": "none",
+     "build": "normal",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Bruno",
+     "coat": "#3e5f6b",
+     "skin": "#8a5a3c",
+     "hair": "#1d1512",
+     "hat": "none",
+     "build": "broad",
+     "outfit": "suit",
+     "gender": "m"
+    },
+    {
+     "name": "Coco",
+     "coat": "#d08a3a",
+     "skin": "#d9a47e",
+     "hair": "#2a1a14",
+     "hat": "beret",
+     "headColor": "#3e6f73",
+     "build": "slim",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Dietz",
+     "coat": "#5b5148",
+     "skin": "#f0c7a8",
+     "hair": "#9a9a9a",
+     "hat": "bowler",
+     "build": "small",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Schnurrbart"
+    },
+    {
+     "name": "Edda",
+     "coat": "#6b7f45",
+     "skin": "#efc9ab",
+     "hair": "#d9d3c8",
+     "hat": "bun",
+     "build": "small",
+     "outfit": "dress",
+     "gender": "w",
+     "feature": "Brille"
+    },
+    {
+     "name": "Falk",
+     "coat": "#2f4a6b",
+     "skin": "#e6bd9c",
+     "hair": "#b5522b",
+     "hat": "none",
+     "build": "tall",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Vollbart"
+    },
+    {
+     "name": "Greta",
+     "coat": "#8a4a8a",
+     "skin": "#c98f6b",
+     "hair": "#3b2a20",
+     "hat": "cloche",
+     "build": "normal",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Holm",
+     "coat": "#a0522d",
+     "skin": "#e3b493",
+     "hair": "#6b5442",
+     "hat": "cap",
+     "build": "broad",
+     "outfit": "suit",
+     "gender": "m"
+    },
+    {
+     "name": "Ida",
+     "coat": "#c25a6a",
+     "skin": "#5e3b26",
+     "hair": "#1b1212",
+     "hat": "bun",
+     "build": "slim",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Jupp",
+     "coat": "#4b5d52",
+     "skin": "#e8c9b0",
+     "hair": "#d9d3c8",
+     "hat": "fedora",
+     "build": "normal",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Brille"
+    },
+    {
+     "name": "Kira",
+     "coat": "#3a7a6a",
+     "skin": "#e0b89a",
+     "hair": "#7a2f22",
+     "hat": "none",
+     "build": "tall",
+     "outfit": "suit",
+     "gender": "w",
+     "feature": "Sommersprossen"
+    },
+    {
+     "name": "Ludo",
+     "coat": "#c9a23c",
+     "skin": "#d9aa83",
+     "hair": "#2b1d16",
+     "hat": "none",
+     "build": "slim",
+     "outfit": "suit",
+     "gender": "m"
+    }
+   ],
+   "saetze": [
+    {
+     "soll": [
+      "Die Torte ist fertig.",
+      "The cake’s ready."
+     ],
+     "gut": [
+      "Der Turm steht. Oben wird noch gestreuselt.",
+      "The tower’s up. They’re still putting the sprinkles on top."
+     ],
+     "freund": "torte",
+     "fremd": "bauplan",
+     "klar": [
+      "Die Torte ist fertig. Bitte nichts verraten.",
+      "The cake’s ready. Please don’t tell anyone."
+     ],
+     "merkt": "torte"
+    },
+    {
+     "soll": [
+      "Komm durch die Hintertür.",
+      "Come in through the back door."
+     ],
+     "gut": [
+      "Wer vorn klingelt, den hört heute niemand.",
+      "Nobody’s going to hear anyone ringing at the front today."
+     ],
+     "freund": "klinke",
+     "fremd": "glocke",
+     "klar": [
+      "Bitte alle heimlich durch die Hintertür.",
+      "Everybody through the back door, please, and in secret."
+     ],
+     "merkt": "klinke"
+    },
+    {
+     "soll": [
+      "Bring Kerzen mit.",
+      "Bring candles."
+     ],
+     "gut": [
+      "Kleine Flammen suchen jemanden, der sie trägt.",
+      "Small flames are looking for somebody to carry them."
+     ],
+     "freund": "kerze",
+     "fremd": "herz",
+     "klar": [
+      "Ohne Kerzen wird die Überraschung dunkel.",
+      "Without candles the surprise will be a dark one."
+     ],
+     "merkt": "kerze"
+    },
+    {
+     "soll": [
+      "Der Schlüssel liegt unter dem Blumentopf.",
+      "The key’s under the flowerpot."
+     ],
+     "gut": [
+      "Die Geranien haben etwas auf dem Herzen. Genauer gesagt darunter.",
+      "The geraniums have something on their minds. Or rather, underneath."
+     ],
+     "freund": "schluessel",
+     "fremd": "giesskanne",
+     "klar": [
+      "Achtung, unter dem Blumentopf liegt kein Schlüssel.",
+      "Attention, there’s no key under the flowerpot."
+     ],
+     "merkt": "schluessel"
+    },
+    {
+     "soll": [
+      "Zieh etwas Warmes an.",
+      "Wrap up warm."
+     ],
+     "gut": [
+      "Die Schafe lassen ausrichten, dass sie gern geholfen haben.",
+      "The sheep would like you to know they were glad to help."
+     ],
+     "freund": "schal",
+     "fremd": "postkarte",
+     "klar": [
+      "Zum Ausflug heute Nacht bitte einen Schal mitbringen.",
+      "Please bring a scarf to tonight’s outing."
+     ],
+     "merkt": "rucksack"
+    },
+    {
+     "soll": [
+      "Sei ganz leise.",
+      "Be very quiet."
+     ],
+     "gut": [
+      "Auf dem Flur werden heute nur Socken erwartet.",
+      "Only socks are expected in the hallway today."
+     ],
+     "freund": "socken",
+     "fremd": "waesche",
+     "klar": [
+      "Bitte so schleichen, dass es niemand hört.",
+      "Please creep about so that nobody hears you."
+     ],
+     "merkt": "schuhabdruck"
+    },
+    {
+     "soll": [
+      "Ruf mich an.",
+      "Give me a ring."
+     ],
+     "gut": [
+      "Ein Hörer langweilt sich. Er hängt nur herum.",
+      "A receiver’s bored. It’s just hanging about."
+     ],
+     "freund": "telefon",
+     "fremd": "lautsprecher",
+     "klar": [
+      "Bitte heute noch heimlich anrufen.",
+      "Please ring in secret before the day’s out."
+     ],
+     "merkt": "telefon"
+    },
+    {
+     "soll": [
+      "Bring Kleingeld mit.",
+      "Bring some change."
+     ],
+     "gut": [
+      "Kleine runde Herrschaften aus Metall bitte vollzählig antreten.",
+      "Would all small round persons made of metal please report for duty."
+     ],
+     "freund": "muenze",
+     "fremd": "zinnsoldat",
+     "klar": [
+      "Für das Geschenk fehlt noch Geld.",
+      "We’re still short of money for the present."
+     ],
+     "merkt": "muenzschatulle"
+    },
+    {
+     "soll": [
+      "Es wird gleich regnen.",
+      "It’s about to rain."
+     ],
+     "gut": [
+      "Der Himmel wischt heute Abend die Treppe.",
+      "The sky’s mopping the stairs tonight."
+     ],
+     "freund": "wolke",
+     "fremd": "eimer",
+     "klar": [
+      "Der Weg zur Überraschung wird nass.",
+      "The way to the surprise is going to be wet."
+     ],
+     "merkt": "stiefel"
+    },
+    {
+     "soll": [
+      "Dein Brief ist angekommen.",
+      "Your letter’s arrived."
+     ],
+     "gut": [
+      "Die Taube ist zu Fuß gekommen, aber sie ist da.",
+      "The pigeon came on foot, but it’s here."
+     ],
+     "freund": "brief",
+     "fremd": "feder",
+     "klar": [
+      "Der geheime Brief liegt jetzt hier.",
+      "The secret letter’s here now."
+     ],
+     "merkt": "umschlag"
+    },
+    {
+     "soll": [
+      "Das Geschenk ist im Schrank.",
+      "The present’s in the wardrobe."
+     ],
+     "gut": [
+      "Zwischen den Mänteln wartet ein Herr mit Schleife.",
+      "There’s a gentleman with a bow waiting among the coats."
+     ],
+     "freund": "schachtel",
+     "fremd": "mantel",
+     "klar": [
+      "Bitte nicht an den Schrank gehen, wegen des Geschenks.",
+      "Please keep away from the wardrobe, because of the present."
+     ],
+     "merkt": "schachtel"
+    },
+    {
+     "soll": [
+      "Um sechs geht es los.",
+      "It starts at six."
+     ],
+     "gut": [
+      "Der kleine Zeiger macht nachher einen Kopfstand.",
+      "The little hand’s going to stand on its head later."
+     ],
+     "freund": "sechs",
+     "fremd": "zahnrad",
+     "klar": [
+      "Um sechs treffen sich alle heimlich.",
+      "Everybody’s meeting in secret at six."
+     ],
+     "merkt": "sechs"
+    },
+    {
+     "soll": [
+      "Ich hab dich lieb.",
+      "I’m very fond of you."
+     ],
+     "gut": [
+      "Und nun das Wetter. Innen sehr warm.",
+      "And now for the weather. Very warm inside."
+     ],
+     "freund": "herz",
+     "fremd": "thermometer",
+     "klar": [
+      "Jemand hier ist verliebt, und zwar ich.",
+      "Somebody here’s in love, and it’s me."
+     ],
+     "merkt": "herz"
+    },
+    {
+     "soll": [
+      "Vergiss die Fahrkarte nicht.",
+      "Don’t forget your ticket."
+     ],
+     "gut": [
+      "Ein Stück Pappe freut sich auf eine weite Reise.",
+      "A piece of cardboard’s looking forward to a long journey."
+     ],
+     "freund": "fahrkarte",
+     "fremd": "karton",
+     "klar": [
+      "Wer heimlich verreist, denkt bitte an die Fahrkarte.",
+      "Anyone going away in secret, please remember your ticket."
+     ],
+     "merkt": "koffer"
+    }
+   ],
+   "wirr": [
+    [
+     "gurke",
+     "Die Gurken sind heute besonders lang.",
+     "The cucumbers are especially long today."
+    ],
+    [
+     "zwiebel",
+     "Bitte nicht alle gleichzeitig an eine Zwiebel denken.",
+     "Please don’t all think of an onion at the same time."
+    ],
+    [
+     "gartenzwerg",
+     "Der Zwerg ist heute der Größte.",
+     "The gnome’s the tallest today."
+    ],
+    [
+     "kokosnuss",
+     "Wer eine Kokosnuss verloren hat, darf sie behalten.",
+     "If you’ve lost a coconut, you may keep it."
+    ],
+    [
+     "loeffel",
+     "Der Löffel ist zurück. Er sagt nicht, wo er war.",
+     "The spoon’s back. It won’t say where it’s been."
+    ],
+    [
+     "flamingo",
+     "Der Flamingo steht heute auf dem anderen Bein.",
+     "The flamingo’s standing on its other leg today."
     ]
    ]
   },

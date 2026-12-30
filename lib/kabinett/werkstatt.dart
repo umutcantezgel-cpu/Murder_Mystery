@@ -166,6 +166,7 @@ class Werkstatt {
         'treppenhaus' => _treppenhaus(r, s, v),
         'ausprobieren' => _ausprobieren(r, s, v),
         'zuzweit' => _zuzweit(r, s, v),
+        'doppelsinn' => _doppelsinn(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
@@ -788,6 +789,31 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Eine Durchsage für zwei Zuhörer: zu jeder Nachricht ein versteckter Satz, dazu verräterische und sinnlose.
+  Json _doppelsinn(Rng r, int s, Json v) {
+    final alle = [...(v['saetze']! as List).cast<Json>()]..shuffleMit(r), n = const [2, 3, 4, 4, 5][s], leute = [...(v['leute']! as List).cast<Json>()]..shuffleMit(r);
+    final namen = {'A': '${leute[0]['name']}', 'B': '${leute[1]['name']}'}, soll = alle.take(n).toList();
+    final folgen = {for (final w in const ['klappt', 'verraten', 'verwirrt']) w: [...(v[w]! as List).cast<List>()]..shuffleMit(r)};
+    String folge(String was) => _satz(folgen[was]!.removeLast(), namen);
+    final klar = [...soll]..shuffleMit(r), wirr = [...(v['wirr']! as List).cast<List>()]..shuffleMit(r);
+    final saetze = <Json>[
+      for (final x in soll) {'fuer': x['freund'], 'freund': x['freund'], 'fremd': x['fremd'], 'text': _t(x['gut']! as List), 'folge': folge('klappt')},
+      for (final x in klar.take(const [1, 1, 1, 2, 2][s])) {'art': 'klar', 'freund': x['freund'], 'fremd': x['merkt'], 'text': _t(x['klar']! as List), 'folge': folge('verraten')},
+      for (final x in wirr.take(const [0, 1, 1, 2, 1][s])) {'art': 'wirr', 'freund': x.first, 'fremd': x.first, 'text': _t(x.sublist(1)), 'folge': folge('verwirrt')},
+    ]..shuffleMit(r);
+    return {
+      'auftrag': _satz(v['auftraege']! as List, namen),
+      'freund_name': namen['A'],
+      'freund_aussehen': leute[0],
+      'freund_ort': r.pick(const ['kammer', 'boot']),
+      'fremd_name': namen['B'],
+      'fremd_aussehen': leute[1],
+      'fremd_ort': r.pick(const ['stube', 'amt']),
+      'botschaften': [for (final x in soll) {'id': x['freund'], 'text': _t(x['soll']! as List)}],
+      'saetze': saetze,
+    };
+  }
+
   /// Ein Fest: Jeder Gast hat eine Marotte, und zu jeder gibt es genau eine, die sie ergänzt.
   Json _zuzweit(Rng r, int s, Json v) {
     final n = const [2, 3, 4, 5, 6][s], paare = ([...(v['paare']! as List).cast<Json>()]..shuffleMit(r)).take(n).toList();

@@ -43616,6 +43616,54 @@ abstract class L {
   /// **'aufgedrückt'**
   String get handgriff_fleckenprobe_gedrueckt;
 
+  /// Auftrag: eine Durchsage mit doppeltem Sinn wählen
+  ///
+  /// In de, this message translates to:
+  /// **'Finde für jede Nachricht den Satz, den nur einer versteht.'**
+  String get handgriff_doppelsinn_auftrag;
+
+  /// Erste Hilfe: Satzzettel ans Mikrofon ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Unten auf dem gelben Zettel steht, was ankommen soll. Zieh einen Satz ans Mikrofon.'**
+  String get handgriff_doppelsinn_anfang;
+
+  /// Der Satz wirkt wie gewünscht
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person versteht. Die andere lächelt nur.'**
+  String get handgriff_doppelsinn_gut;
+
+  /// Der Satz verrät die Nachricht
+  ///
+  /// In de, this message translates to:
+  /// **'Viel zu deutlich. Jetzt wissen es beide.'**
+  String get handgriff_doppelsinn_klar;
+
+  /// Der Satz ist sinnlos
+  ///
+  /// In de, this message translates to:
+  /// **'Das versteht niemand. Nicht einmal du.'**
+  String get handgriff_doppelsinn_wirr;
+
+  /// Ein guter Satz, aber für eine andere Nachricht
+  ///
+  /// In de, this message translates to:
+  /// **'Schön gesagt. Aber es kommt etwas anderes an.'**
+  String get handgriff_doppelsinn_anders;
+
+  /// Überschrift am Ende über allen Sätzen der fertigen Durchsage
+  ///
+  /// In de, this message translates to:
+  /// **'Und so klingt das Ganze:'**
+  String get handgriff_doppelsinn_ganz;
+
+  /// Tipp: der passende Satzzettel leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zettel, der gerade leuchtet. Lies ihn mit zwei Köpfen.'**
+  String get handgriff_doppelsinn_tipp;
+
   /// Auftrag: auf einem Fest Leute zu Paaren zusammenführen
   ///
   /// In de, this message translates to:

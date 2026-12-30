@@ -110,6 +110,9 @@ enum HandgriffArt {
   /// Ein Fest voller Leute, die sich nicht trauen: ansprechen, zuschauen, zueinander führen (`zuzweit_spiel.dart`).
   zuzweit,
 
+  /// Eine Durchsage, die alle hören und nur einer versteht: Zettel ans Mikrofon ziehen und sehen, was beide denken (`doppelsinn_spiel.dart`).
+  doppelsinn,
+
   /// Einen gefundenen Fleck selbst noch einmal machen: tropfen, reiben, aufdrücken (`fleckenprobe_spiel.dart`).
   fleckenprobe,
 

@@ -27249,6 +27249,37 @@ class LDe extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'aufgedrückt';
 
   @override
+  String get handgriff_doppelsinn_auftrag =>
+      'Finde für jede Nachricht den Satz, den nur einer versteht.';
+
+  @override
+  String get handgriff_doppelsinn_anfang =>
+      'Unten auf dem gelben Zettel steht, was ankommen soll. Zieh einen Satz ans Mikrofon.';
+
+  @override
+  String get handgriff_doppelsinn_gut =>
+      'Eine Person versteht. Die andere lächelt nur.';
+
+  @override
+  String get handgriff_doppelsinn_klar =>
+      'Viel zu deutlich. Jetzt wissen es beide.';
+
+  @override
+  String get handgriff_doppelsinn_wirr =>
+      'Das versteht niemand. Nicht einmal du.';
+
+  @override
+  String get handgriff_doppelsinn_anders =>
+      'Schön gesagt. Aber es kommt etwas anderes an.';
+
+  @override
+  String get handgriff_doppelsinn_ganz => 'Und so klingt das Ganze:';
+
+  @override
+  String get handgriff_doppelsinn_tipp =>
+      'Der Zettel, der gerade leuchtet. Lies ihn mit zwei Köpfen.';
+
+  @override
   String get handgriff_zuzweit_auftrag => 'Bring zusammen, wer zusammengehört.';
 
   @override

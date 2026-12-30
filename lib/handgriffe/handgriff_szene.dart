@@ -73,6 +73,7 @@ import 'hausordnung.dart';
 import 'kantenprobe.dart';
 import 'kasse.dart';
 import 'doppellupe.dart';
+import 'doppelsinn.dart';
 import 'entlasten.dart';
 import 'fleckenprobe.dart';
 import 'gegenton.dart';
@@ -282,6 +283,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.entlasten => Entlasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.fleckenprobe => Fleckenprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zuzweit => Zuzweit(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
+        HandgriffArt.doppelsinn => Doppelsinn(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.ausprobieren => Ausprobieren(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.treppenhaus => Treppenhaus(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.regiebuch => Regiebuch(szene: szene, onFertig: onFertig, onZurueck: zurueck),

@@ -27172,6 +27172,36 @@ class LEn extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'pressed on';
 
   @override
+  String get handgriff_doppelsinn_auftrag =>
+      'Find a line for each message that only one of them will understand.';
+
+  @override
+  String get handgriff_doppelsinn_anfang =>
+      'The yellow note says what has to get across. Drag a line to the microphone.';
+
+  @override
+  String get handgriff_doppelsinn_gut =>
+      'One of them understands. The other just smiles.';
+
+  @override
+  String get handgriff_doppelsinn_klar => 'Much too plain. Now they both know.';
+
+  @override
+  String get handgriff_doppelsinn_wirr =>
+      'Nobody understands that. Not even you.';
+
+  @override
+  String get handgriff_doppelsinn_anders =>
+      'Nicely put. But something else gets across.';
+
+  @override
+  String get handgriff_doppelsinn_ganz => 'And this is the whole thing:';
+
+  @override
+  String get handgriff_doppelsinn_tipp =>
+      'The slip that is glowing. Read it with two heads.';
+
+  @override
   String get handgriff_zuzweit_auftrag =>
       'Bring together the ones who belong together.';
 

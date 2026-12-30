@@ -1092,6 +1092,18 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `doppelsinn`: Alle hören es, nur einer versteht es
+
+Zwei Leute hören dieselbe Durchsage. Auf dem gelben Zettel steht, was beim ersten ankommen soll, ohne dass der zweite es merkt. Unten (quer daneben) liegen Zettel mit Sätzen. Einen davon zieht man ans Mikrofon oder tippt ihn an. Dann heben beide den Kopf, und über jedem geht eine Gedankenblase auf: Man sieht, woran er dabei denkt. Ein Satz, der die Sache verrät, lässt den zweiten mitschreiben. Bei einem sinnlosen denken beide an dasselbe Falsche.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `freund`, `fremd` | wer verstehen soll und wer nicht (Personen des Kapitels), sonst `freund_aussehen`, `fremd_aussehen`; dazu `…_name` und `…_ort`: `boot`, `amt`, `kammer`, `stube` |
+| `botschaften` | `id`, `text`, in der Reihenfolge, in der sie drankommen |
+| `saetze` | höchstens neun: `text`, `folge` (was dabei herauskommt), `freund`, `fremd` (woran die beiden denken: ein Fundstück oder `flut`, `boot`, `rueckwaerts`, `herz`, `sechs`, `wolke`), `fuer` (die Botschaft) oder `art`: `klar` (verrät alles), `wirr` (versteht niemand) |
+| `stimme` | wer die Sätze spricht |
+| `anfang` | was zuerst dasteht |
+
 ## `zuzweit`: Lauter Leute, die sich nicht trauen
 
 Ein Fest mit vier bis zwölf Gästen. Wen man antippt, von dem erfährt man etwas, und danach macht er seine Marotte immer wieder vor. Zieht man jemanden zu jemand anderem, stehen die beiden erst verlegen da. Gehören sie zusammen, lachen sie, bleiben im warmen Licht beieinander, und an der Lichterkette gehen Birnen an. Sonst sehen sie aneinander vorbei, und jeder geht zurück an seinen Platz.

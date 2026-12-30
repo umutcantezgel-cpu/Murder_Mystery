@@ -3256,11 +3256,9 @@
   },
   {
    "id": "r_gruss16",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Was man sagt und was man meint",
-   "text": [
-    "Links steht, was Hein wissen muss. Rechts steht, was der Hafen hören darf."
-   ],
+   "text": [],
    "hilfen": [
     "Hoher Besuch kommt zweimal am Tag. Er ist nass.",
     "Die Dame mit dem Buch kennst du."
@@ -3271,20 +3269,100 @@
    "gibt": [
     "m_gruss16"
    ],
-   "links": [
-    "Um halb sechs reicht das Wasser.",
-    "Fahr rückwärts heraus.",
-    "Sei vor sechs wieder hier.",
-    "Keiner ist dir böse.",
-    "Iss endlich etwas."
-   ],
-   "rechts": [
-    "„Wir erwarten hohen Besuch um halb sechs. Bleiben Sie bis dahin bitte sitzen.“",
-    "„Dieser Hafen ist von hinten am schönsten.“",
-    "„Um sechs macht eine Dame mit einem Buch ihren Spaziergang.“",
-    "„Es liegen ausschließlich Glückwünsche vor.“",
-    "„Das Büfett ist eröffnet.“"
-   ]
+   "szene": {
+    "titel": "Was man sagt und was man meint",
+    "auftrag": "Finde für jede Nachricht einen Satz, den nur Hein versteht. Frau Ohlsen hört mit.",
+    "handgriff": "doppelsinn",
+    "stimme": "marlies",
+    "freund": "hein",
+    "freund_name": "Hein",
+    "freund_ort": "boot",
+    "fremd": "ohlsen",
+    "fremd_name": "Frau Ohlsen",
+    "fremd_ort": "amt",
+    "anfang": "Das Mikrofon ist noch aus. Zieh einen Satz hin und stell dir vor, was die beiden dabei denken.",
+    "botschaften": [
+     {
+      "id": "flut",
+      "text": "Um halb sechs reicht das Wasser."
+     },
+     {
+      "id": "hinten",
+      "text": "Fahr rückwärts heraus."
+     },
+     {
+      "id": "sechs",
+      "text": "Sei vor sechs wieder hier."
+     },
+     {
+      "id": "lieb",
+      "text": "Keiner ist dir böse."
+     },
+     {
+      "id": "iss",
+      "text": "Iss endlich etwas."
+     }
+    ],
+    "saetze": [
+     {
+      "fuer": "lieb",
+      "freund": "herz",
+      "fremd": "brautstrauss",
+      "text": "Es liegen ausschließlich Glückwünsche vor.",
+      "folge": "Hein atmet aus. Frau Ohlsen überlegt, wer hier wohl Geburtstag hat."
+     },
+     {
+      "art": "klar",
+      "freund": "flut",
+      "fremd": "boot",
+      "text": "Achtung, Boot im Stillen Fleet. Um halb sechs kommt genug Wasser.",
+      "folge": "Das war deutlich. Frau Ohlsen nimmt den Bleistift hinter dem Ohr hervor."
+     },
+     {
+      "fuer": "sechs",
+      "freund": "sechs",
+      "fremd": "buch",
+      "text": "Um sechs macht eine Dame mit einem Buch ihren Spaziergang.",
+      "folge": "Hein sieht auf die Uhr. Frau Ohlsen sieht auf ihr Buch und wird ein bisschen rot."
+     },
+     {
+      "fuer": "iss",
+      "freund": "fruehstuecksei",
+      "fremd": "kuchenstueck",
+      "text": "Das Büfett ist eröffnet.",
+      "folge": "Hein sieht das Frühstück an. Das Frühstück sieht Hein an. Frau Ohlsen sucht das Büfett."
+     },
+     {
+      "art": "wirr",
+      "freund": "gurke",
+      "fremd": "gurke",
+      "text": "Die Gurken sind heute besonders lang.",
+      "folge": "Hein sucht eine Gurke. Frau Ohlsen auch. Das hilft keinem."
+     },
+     {
+      "fuer": "hinten",
+      "freund": "rueckwaerts",
+      "fremd": "postkarte",
+      "text": "Dieser Hafen ist von hinten am schönsten.",
+      "folge": "Hein legt in Gedanken den Rückwärtsgang ein. Frau Ohlsen dreht sich um und findet: Stimmt."
+     },
+     {
+      "fuer": "flut",
+      "freund": "flut",
+      "fremd": "krone",
+      "text": "Wir erwarten hohen Besuch um halb sechs. Bleiben Sie bis dahin bitte sitzen.",
+      "folge": "Hein denkt an die Flut. Frau Ohlsen denkt an einen König."
+     },
+     {
+      "art": "klar",
+      "freund": "sechs",
+      "fremd": "stempel",
+      "text": "Wer ohne Erlaubnis fährt, bringt das Boot bitte vor sechs zurück.",
+      "folge": "Frau Ohlsen schlägt das Buch auf. Gleich auf der richtigen Seite."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_moin16",

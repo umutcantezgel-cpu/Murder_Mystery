@@ -1308,6 +1308,26 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const doppelsinnSzene = <String, Object?>{
+  'handgriff': 'doppelsinn',
+  'id': 'doppelsinn',
+  'titel': 'Durch die Blume',
+  'freund_name': 'Hein',
+  'freund_ort': 'boot',
+  'fremd_name': 'Frau Ohlsen',
+  'fremd_ort': 'amt',
+  'botschaften': [
+    {'id': 'flut', 'text': 'Das Wasser reicht.'},
+    {'id': 'essen', 'text': 'Iss etwas.'},
+  ],
+  'saetze': [
+    {'art': 'klar', 'freund': 'flut', 'fremd': 'boot', 'text': 'Achtung, Boot. Das Wasser reicht.', 'folge': 'Sie nimmt den Bleistift.'},
+    {'fuer': 'essen', 'freund': 'fruehstuecksei', 'fremd': 'kuchenstueck', 'text': 'Das Büfett ist eröffnet.', 'folge': 'Er isst.'},
+    {'fuer': 'flut', 'freund': 'flut', 'fremd': 'krone', 'text': 'Hoher Besuch kommt.', 'folge': 'Er versteht.'},
+    {'art': 'wirr', 'freund': 'gurke', 'fremd': 'gurke', 'text': 'Die Gurken sind heute besonders lang.'},
+  ],
+};
+
 const zuzweitSzene = <String, Object?>{
   'handgriff': 'zuzweit',
   'id': 'zuzweit',

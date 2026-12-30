@@ -926,6 +926,17 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'freund', 'fremd', 'botschaft', 'satz') and szene['handgriff'] == 'doppelsinn':
+            # `+freund hein ort=boot`: Name. `+botschaft flut`: was ankommen soll. `+satz besuch fuer=flut freund=flut fremd=krone`: der Satz, dazu, was daraus wird. Woran beide denken, ist je ein Bild.
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+            elif t.typ in ('freund', 'fremd'):
+                szene |= {t.typ: t.id, f'{t.typ}_name': zusammen(d, zeilen), f'{t.typ}_ort': t.werte.get('ort', '')}
+            elif t.typ == 'botschaft':
+                szene.setdefault('botschaften', []).append({'id': t.id, 'text': zusammen(d, zeilen)})
+            else:
+                szene.setdefault('saetze', []).append({**{k: t.werte[k] for k in ('fuer', 'art', 'freund', 'fremd') if k in t.werte}, **{k: zusammen(d, [z]) for k, z in zip(('text', 'folge'), zeilen)}})
+            continue
         if t.typ in ('anfang', 'gast', 'paar', 'daneben') and szene['handgriff'] == 'zuzweit':
             # `+gast rosi geste=tippen`: Name, was man über die Person erfährt, dazu, was sie bei den Falschen tut. `+paar rosi mit=can`: was geschieht, wenn beide sich finden.
             if t.typ == 'anfang':
@@ -1827,6 +1838,13 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'doppelsinn':
+        soll, saetze = [x['id'] for x in szene.get('botschaften', [])], szene.get('saetze', [])
+        if not soll or sorted(soll) != sorted(x['fuer'] for x in saetze if 'fuer' in x) or any(('fuer' in x) == ('art' in x) or not {'freund', 'fremd'} <= x.keys() for x in saetze) or len(saetze) > 9 or 'freund_name' not in szene or 'fremd_name' not in szene:
+            raise Fehler(f'Zeile {b.nr}: `doppelsinn` braucht `+freund`, `+fremd`, zu jeder `+botschaft` genau einen `+satz … fuer=…`, sonst `art=klar` oder `art=wirr`, je Satz zwei Bilder und höchstens neun Sätze')
+        bilder = ''.join(p.read_text(encoding='utf-8') for p in sorted((WURZEL / 'lib/handgriffe/bild').glob('fundstuecke*.dart')))
+        if fehlt := {w for x in saetze for w in (x['freund'], x['fremd']) if w not in ('flut', 'boot', 'rueckwaerts', 'herz', 'sechs', 'wolke') and f"'{w}': Fundstueck(" not in bilder}:
+            raise Fehler(f'Zeile {b.nr}: Kein Bild für {", ".join(sorted(fehlt))} (`lib/handgriffe/bild/fundstuecke*.dart`)')
     if szene['handgriff'] == 'zuzweit':
         gaeste, paare = [x['id'] for x in szene.get('gaeste', [])], [x for p in szene.get('paare', []) for x in (p['a'], p['b'])]
         if not 4 <= len(gaeste) <= 12 or sorted(gaeste) != sorted(paare) or len(set(gaeste)) != len(gaeste):
