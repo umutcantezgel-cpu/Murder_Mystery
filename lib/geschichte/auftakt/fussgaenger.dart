@@ -50,6 +50,7 @@ class Fussgaenger {
     double beugt = 0,
     bool augenZu = false,
     bool ohneHut = false,
+    bool schatten = true,
     void Function(Canvas c)? inDerHand,
     void Function(Canvas c)? inDerAnderen,
     void Function(Canvas c)? amKopf,
@@ -60,7 +61,7 @@ class Fussgaenger {
     Color ton(Color f) => _dunkler(f, 0.44 * (1 - licht));
 
     // Schatten auf dem Pflaster.
-    if (!_nurOben) c.drawOval(Rect.fromCenter(center: const Offset(1.2, 0.5), width: 15, height: 1.6), Paint()..color = const Color(0x73000000));
+    if (schatten && !_nurOben) c.drawOval(Rect.fromCenter(center: const Offset(1.2, 0.5), width: 15, height: 1.6), Paint()..color = const Color(0x73000000));
     c
       ..save()
       ..translate(0, wippt);

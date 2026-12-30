@@ -2,6 +2,15 @@ part of 'fundstuecke.dart';
 
 const _kakao = Color(0xFF4A2A1C), _marzipan = Color(0xFFEBD3A0);
 
+/// Ein Herz um die Mitte, [r] halb so breit.
+Path _herzform(double r) => Path()
+  ..moveTo(0, r * 0.95)
+  ..cubicTo(-r * 0.5, r * 0.55, -r * 1.08, r * 0.1, -r, -r * 0.38)
+  ..cubicTo(-r * 0.92, -r * 0.95, -r * 0.2, -r * 1.02, 0, -r * 0.44)
+  ..cubicTo(r * 0.2, -r * 1.02, r * 0.92, -r * 0.95, r, -r * 0.38)
+  ..cubicTo(r * 1.08, r * 0.1, r * 0.5, r * 0.55, 0, r * 0.95)
+  ..close();
+
 /// Dinge aus der Schokoladenfabrik.
 final Map<String, Fundstueck> _schokolade = {
   // Saure Gurke mit Warzen, nass vom Saft.
@@ -41,6 +50,108 @@ final Map<String, Fundstueck> _schokolade = {
     s.koerper(kreisPfad(Offset.zero, 1.95), f, h: 0.3, glanz: 0.35, tief: 0.4);
     s.linie(Path()..moveTo(-1.3, 0.5)..cubicTo(-0.7, -1.3, -0.3, 1.4, 0.1, -0.3)..cubicTo(0.4, -1.4, 0.8, 1.2, 1.3, -0.5), const Color(0xFFF3E3C6), 0.26);
     s.hauch(const Offset(-0.7, -0.9), 0.7, const Color(0x80FFFFFF));
+  }),
+  // Das Hagebuttenherz: außen dunkel, oben ein roter Tupfen.
+  'herzpraline': Fundstueck(6, 6, (s) {
+    final f = s.wahl(_kakao);
+    final foermchen = vieleck([for (var i = 0; i < 40; i++) Offset(math.cos(i * math.pi / 20), math.sin(i * math.pi / 20)) * (i.isEven ? 2.95 : 2.6)]);
+    s.koerper(foermchen, const Color(0xFFD8C3A0), h: 0.35);
+    for (var i = 0; i < 20; i++) {
+      final r = Offset(math.cos(i * math.pi / 10), math.sin(i * math.pi / 10));
+      s.strich(r * 2.1, r * 2.9, const Color(0x55402410), 0.09);
+    }
+    s.koerper(_herzform(2.15), f, h: 0.35, glanz: 0.5, tief: 0.4);
+    s.linie(_herzform(1.6), ton(f, 0.22).withValues(alpha: 0.7), 0.12);
+    s.koerper(ovalPfad(const Offset(0, 0.1), 0.9, 1.05), const Color(0xFFC23A22), h: 0.1, glanz: 0.6, kante: 0.06);
+    s.hauch(const Offset(-0.9, -0.9), 0.55, const Color(0x80FFFFFF));
+  }),
+  // Gießform aus Kupfer mit einem Herzen darin, am Rand zwei Klammern.
+  'herzform': Fundstueck(11, 11, (s) {
+    final f = s.wahl(const Color(0xFFB4683C));
+    s.koerper(eckPfad(Offset.zero, 10.4, 10.2, 1.4), f, h: 0.6, glanz: 0.5, tief: 0.36);
+    s.linie(eckPfad(Offset.zero, 9.3, 9.1, 1.1), ton(f, 0.3).withValues(alpha: 0.7), 0.16);
+    for (final x in const [-5.0, 5.0]) {
+      s.koerper(eckPfad(Offset(x, 0), 1.1, 3.2, 0.3), const Color(0xFF8E9296), h: 0.3, glanz: 0.5);
+    }
+    s.koerper(_herzform(3.9), ton(f, 0.12), h: 0, glanz: 0.3, kante: 0.24);
+    s.koerper(_herzform(3.3), ton(f, -0.42), h: 0, glanz: -0.2, tief: -0.25, kante: 0.1);
+    // Innen eingeritzt, winzig und verkehrt herum.
+    for (final (y, w) in const [(-0.9, 1.7), (-0.1, 1.9), (0.7, 1.3)]) {
+      s.linie(Path()..moveTo(-w, y)..quadraticBezierTo(-w * 0.5, y - 0.3, 0, y)..quadraticBezierTo(w * 0.5, y + 0.3, w, y), ton(f, 0.36).withValues(alpha: 0.8), 0.13);
+    }
+    s.hauch(const Offset(-3.2, -3.6), 1.2, const Color(0x66FFFFFF));
+  }),
+  // Gießform für einen Hasen, aus Blech, mit zwei Klammern an der Seite.
+  'hasenform': Fundstueck(9, 14, (s) {
+    final f = s.wahl(const Color(0xFFA9B0B4));
+    final hase = Path()
+      ..moveTo(-2.6, 6.6)
+      ..cubicTo(-4.6, 5.6, -4.2, 1.4, -2.2, -0.2)
+      ..cubicTo(-3.2, -1.4, -2.8, -2.8, -1.8, -3.3)
+      ..cubicTo(-3.1, -5.4, -2.6, -7, -1.7, -6.9)
+      ..cubicTo(-0.8, -6.8, -0.4, -5.2, -0.3, -3.8)
+      ..cubicTo(-0.1, -5.4, 0.8, -7, 1.6, -6.8)
+      ..cubicTo(2.5, -6.4, 2, -4.6, 1.1, -3.4)
+      ..cubicTo(2.6, -3, 3, -1.6, 2, -0.5)
+      ..cubicTo(3.7, 0.8, 4.3, 4.8, 3, 6.6)
+      ..close();
+    s.koerper(hase, f, h: 0.8, glanz: 0.6, tief: 0.4, kante: 0.16);
+    s.c.save();
+    s.c.clipPath(hase);
+    final tief = ton(f, -0.34).withValues(alpha: 0.75), hell = ton(f, 0.45).withValues(alpha: 0.7);
+    for (final (farbe, o) in [(hell, const Offset(0.12, 0.14)), (tief, Offset.zero)]) {
+      s
+        ..linie((Path()..moveTo(-1.5, -4)..quadraticBezierTo(-2, -5.4, -1.6, -6.2)..moveTo(0.6, -4)..quadraticBezierTo(1, -5.4, 1.5, -6)).shift(o), farbe, 0.2)
+        ..linie((Path()..moveTo(-0.9, -1.5)..quadraticBezierTo(-0.1, -0.9, 0.7, -1.5)).shift(o), farbe, 0.18)
+        ..linie((Path()..moveTo(-0.6, 5.9)..cubicTo(-3.2, 5.4, -3, 2, -0.6, 2.2)).shift(o), farbe, 0.24)
+        ..linie((Path()..moveTo(1.4, 1.4)..quadraticBezierTo(2.4, 3, 1.4, 4.6)).shift(o), farbe, 0.22);
+      s.kreis(const Offset(-0.9, -2.3) + o, 0.26, farbe);
+      s.kreis(const Offset(0.8, -2.3) + o, 0.26, farbe);
+    }
+    s.c.restore();
+    for (final (x, y) in const [(-3.6, 3.2), (3.6, 3.2)]) {
+      s.koerper(eckPfad(Offset(x, y), 0.9, 1.9, 0.25), const Color(0xFF7C8388), h: 0.3, glanz: 0.5);
+    }
+    s.hauch(const Offset(-1.4, 1.6), 1, const Color(0x77FFFFFF));
+  }),
+  // Karteikarte: liniert, mit Reiter und einer Zeile in alter Schrift.
+  'karteikarte': Fundstueck(14, 9.6, (s) {
+    final f = s.wahl(const Color(0xFFEBDDB8));
+    s.papier(Path()..moveTo(-6.6, -3.4)..lineTo(-6.6, 4.4)..lineTo(6.6, 4.4)..lineTo(6.6, -3.4)..lineTo(-1.6, -3.4)..lineTo(-2.2, -4.6)..lineTo(-5.4, -4.6)..lineTo(-6, -3.4)..close(), f, h: 0.25, fasern: 26);
+    s.strich(const Offset(-6.6, -1.7), const Offset(6.6, -1.7), const Color(0x99B4503C), 0.1);
+    for (var y = -0.5; y < 4.2; y += 1.15) {
+      s.strich(Offset(-6.6, y), Offset(6.6, y), const Color(0x446A86A0), 0.08);
+    }
+    const tinte = Color(0xFF4A3524);
+    s.linie(Path()..moveTo(-5.6, -2.3)..cubicTo(-5, -3.4, -4.6, -1.6, -4, -2.4)..cubicTo(-3.4, -3.2, -3, -1.8, -2.4, -2.4)..cubicTo(-1.6, -3.1, -1, -1.9, 0.2, -2.4), tinte, 0.2);
+    for (final (y, w) in const [(-0.75, 4.8), (0.4, 3.4), (1.55, 4.2)]) {
+      final p = Path()..moveTo(-5.6, y);
+      for (var x = -5.6; x < w - 1; x += 0.9) {
+        p.quadraticBezierTo(x + 0.45, y - 0.5, x + 0.9, y);
+      }
+      s.linie(p, tinte.withValues(alpha: 0.7), 0.12);
+    }
+  }),
+  // Ein Zweig mit drei Hagebutten.
+  'hagebutte': Fundstueck(10, 9, (s) {
+    final f = s.wahl(const Color(0xFFC63A22));
+    s
+      ..strang(Path()..moveTo(-4.6, 4)..quadraticBezierTo(-1, 1.4, 3.8, -3.6), const Color(0xFF6B4A2C), 0.42, h: 0.2)
+      ..strang(Path()..moveTo(-1.4, 1.8)..quadraticBezierTo(-2.6, 0, -2.4, -1.4), const Color(0xFF6B4A2C), 0.26, h: 0.1)
+      ..strang(Path()..moveTo(1, -0.6)..quadraticBezierTo(2.4, 0.4, 2.8, 1.4), const Color(0xFF6B4A2C), 0.26, h: 0.1);
+    for (final (x, y, w) in const [(-3.4, 1.0, 0.9), (0.2, 3.0, -0.6), (4.0, -0.8, 1.8)]) {
+      s.koerper(gedreht(Path()..moveTo(0, -1.5)..cubicTo(1.2, -0.9, 1, 0.9, 0, 1.6)..cubicTo(-1, 0.9, -1.2, -0.9, 0, -1.5)..close(), w, Offset(x, y)), const Color(0xFF55743A), h: 0.1, glanz: 0.3, kante: 0.06);
+    }
+    for (final (x, y, w) in const [(-2.3, -2.6, -0.1), (3.0, 2.6, 2.9), (3.9, -3.4, 0.7)]) {
+      final p = gedreht(Path()..moveTo(0, 1.5)..cubicTo(1.5, 1.1, 1.4, -1.3, 0.5, -1.7)..lineTo(-0.5, -1.7)..cubicTo(-1.4, -1.3, -1.5, 1.1, 0, 1.5)..close(), w, Offset(x, y));
+      s.koerper(p, f, h: 0.4, glanz: 0.6, tief: 0.36);
+      final o = Offset(x, y) + Offset(math.sin(w), -math.cos(w)) * 1.8;
+      for (var i = -1; i <= 1; i++) {
+        final r = w + i * 0.5;
+        s.strich(o, o + Offset(math.sin(r), -math.cos(r)) * 0.8, const Color(0xFF4A3A20), 0.16);
+      }
+      s.hauch(Offset(x - 0.4, y - 0.5), 0.35, const Color(0x99FFFFFF));
+    }
   }),
   'haselnuss': Fundstueck(4.4, 4.6, (s) {
     final f = s.wahl(const Color(0xFFA5683A));

@@ -535,35 +535,80 @@ student: Nicht atmen. Es hält jetzt gerade.
 = Let the crystal search
 Lukas hat den Kopf im Trichter und Tränen in den Augen. „Halb Europa“, sagt er. „In einem Eierschneider!“
 = Lukas has his head in the funnel and tears in his eyes. “Half of Europe,” he says. “In an egg slicer!”
-@raetsel r_radio art=zuordnen
+@raetsel r_radio art=handgriff
 # Was wird woraus?
 = What turns into what?
-Ein Radio braucht vier Dinge. Ihr habt vier andere. Ordne sie zu.
-= A radio needs four things. You have four different ones. Match them up.
-+links
-Die Antenne, die alles auffängt
-= The aerial that catches everything
-Der Detektor, der das Richtige heraussucht
-= The detector that picks out the right thing
-Der Strom, der alles wach hält
-= The power that keeps everything awake
-Der Lautsprecher, der es weitersagt
-= The loudspeaker that passes it on
-+rechts
-die Drähte vom Eierschneider
-= the wires of the egg slicer
-der Kristall aus Lukas' Manteltasche
-= the crystal from Lukas's coat pocket
-die Batterie der Klingelanlage
-= the battery for the call bells
-der Trichter vom Lampenöl
-= the lamp oil funnel
+Ein Radio braucht vier Dinge. Hier liegen sechs andere.
+= A radio needs four things. Here are six different ones.
 ? Was viele lange Drähte hat, fängt am besten auf.
 = The thing with a lot of long wires is best at catching.
 ? Ein Trichter macht aus wenig Ton viel Ton.
 = A funnel turns a little sound into a lot of sound.
+? Zieh jeden Draht um die Teile herum. Zwei Drähte dürfen sich nie berühren.
+= Lead every wire around the parts. No two wires may ever touch.
 ! Es knackt. Es pfeift. Dann sagt der Eierschneider sehr deutlich etwas auf Italienisch.
 = There is a crackle. There is a whistle. Then the egg slicer says something in Italian, very clearly.
+$ handgriff: "radiobau"
+$ plaetze: "antenne,lautsprecher,strom,detektor"
+$ plus: "rechts"
+$ saat: 5
+$ zittern: 2
++teil platz=strom was=batterie wer=student
+# Klingelbatterie
+= Bell battery
+Die Klingel war immer still, sagt Herr Huber. Dann vermisst sie ja niemand.
+= The bell was always silent, Mr Huber says. Then nobody will miss it.
+! Dort macht sie nur warme Füße.
+= All it will do there is keep somebody's feet warm.
++teil was=socken wer=student
+# Lukas' Socken
+= Lukas's socks
+! Die gehören mir. Sie können leider gar nichts.
+= Those are mine. I'm afraid they can't do anything at all.
++teil platz=antenne was=eierschneider wer=student
+# Eierschneider
+= Egg slicer
+Zehn Drähte, alle gestimmt! Ich glaube, er wollte nie Eier schneiden.
+= Ten wires, all in tune! I don't think it ever wanted to slice eggs.
+! Dort schneidet er nur die Luft in Scheiben.
+= All it will do there is cut the air into slices.
++teil platz=lautsprecher was=trichter wer=student
+# Blechtrichter
+= Tin funnel
+Er macht aus einem Flüstern eine Stimme. So einen könnte ich manchmal auch brauchen.
+= It turns a whisper into a voice. Sometimes I could do with one of those myself.
+! Da läuft das Rauschen oben hinein und unten wieder heraus.
+= There the hiss just runs in at the top and out again at the bottom.
++teil platz=detektor was=kristall wer=student
+# Kristall aus der Manteltasche
+= Crystal from the coat pocket
+Andere haben Geld in der Manteltasche. Ich habe Bleiglanz.
+= Other people have money in their coat pocket. I have galena.
+! Vorsicht. Er ist klein, aber er ist alles, was ich habe.
+= Careful. It's small, but it's all I have.
++teil was=loeffel wer=student
+# Suppenlöffel
+= Soup spoon
+! Den habe ich nur dabei, falls es irgendwo Suppe gibt.
+= I only carry that in case there is soup somewhere.
++strom wer=student
+Es rauscht! Hören Sie das? Das ist der schönste Krach meines Lebens.
+= It's hissing! Can you hear that? That's the most beautiful racket of my life.
++fleck richtig=ja klang=quelle_grammophon
+„Buonasera, signore e signori! Qui Milano. E adesso, la musica!“
+= “Buonasera, signore e signori! Qui Milano. E adesso, la musica!”
++fleck klang=quelle_pfeifton hoehe=0.8 wer=student
+Hier pfeift es. So begrüßen sich zwei Sender, die einander nicht leiden können.
+= There's a whistle here. That's how two stations say hello when they can't stand each other.
++fleck klang=quelle_funk wer=student
+Hier knackt es. Entweder ist das ein Gewitter über Triest, oder jemand isst Zwieback.
+= There's a crackle here. Either that's a thunderstorm over Trieste, or somebody is eating rusks.
++wackelt wer=student
+Da! Da war jemand! Entschuldigung. Das war mein Knie.
+= There! There was somebody! Sorry. That was my knee.
++wackelt wer=student
+Italien! Ich war noch nie in Italien! Entschuldigung.
+= Italy! I've never been to Italy! Sorry.
 @raetsel r_funk art=handgriff
 # Halb Europa
 = Half of Europe

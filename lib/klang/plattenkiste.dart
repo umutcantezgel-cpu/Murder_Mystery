@@ -147,6 +147,8 @@ const platten = [
   Platte('mit_mir', 'Und meine Laterne mit', Color(0xFFE0A24A), kapitel: 'geschichte_23', rueckseite: 'Vierzehn Fuhren', rueckstueck: 'vierzehn_fuhren', zugabe: 'Angekommen', zugabestueck: 'angekommen'),
   Platte('ohne_absender', 'Ohne Absender', Color(0xFFE3B21C), kapitel: 'geschichte_24', rueckseite: 'Achtundzwanzig Lampen', rueckstueck: 'achtundzwanzig', zugabe: 'Ein Wort', zugabestueck: 'ein_wort'),
   Platte('zwoelf_karten', 'Zwölf Karten', Color(0xFFF4EAD5), kapitel: 'geschichte_24', rueckseite: 'Die längste Nacht', rueckstueck: 'laengste_nacht', zugabe: 'Längsseits', zugabestueck: 'laengsseits'),
+  // „Zartbitter 1908“, die lange Ermittlung.
+  Platte('zart_stunde', 'Für eine Stunde', Color(0xFFA6673F), kapitel: 'zartbitter_09', rueckseite: 'Filzschuhe', rueckstueck: 'zart_runde', zugabe: 'Klonk', zugabestueck: 'zart_klonk'),
   Platte('spiel_gericht', 'Die andere Hälfte des Satzes', Color(0xFF8A6A4A), kapitel: 'spiel:gericht'),
   // Aus der Altstadt.
   Platte('beschattung', 'Dreißig Schritte Abstand', Color(0xFF8C8FA8), kapitel: 'beschattung:mittwoch'),

@@ -8145,6 +8145,12 @@ class LEn extends L {
   String get gericht_schnitt => 'It was cut off here.';
 
   @override
+  String get gericht_riss => 'It was torn off here.';
+
+  @override
+  String get gericht_biss => 'It was bitten off here.';
+
+  @override
   String get gericht_aufgabe =>
       'Which piece of evidence brings back the other half?';
 
@@ -8969,10 +8975,6 @@ class LEn extends L {
 
   @override
   String get geschichte_plakat => 'The case is solved. Something is missing.';
-
-  @override
-  String get pralinen_plakat =>
-      'You have won a chocolate factory for one whole day. By evening its owner is missing.';
 
   @override
   String geschichte_plakat_weiter(String titel) {
@@ -10141,32 +10143,6 @@ class LEn extends L {
   ) {
     return '$gefallen of $alleGefallen favours, $bilder of $alleBilder pictures';
   }
-
-  @override
-  String get handgriff_leitung_hilfe =>
-      'Put your hand on the pipe and pull it along. Or tap where you want it to go.';
-
-  @override
-  String get handgriff_leitung_auftrag =>
-      'Find the way with your hand. You can’t see it.';
-
-  @override
-  String get handgriff_leitung_abdruck =>
-      'A print in soot. Somebody has held on here before.';
-
-  @override
-  String get handgriff_leitung_falsch => 'This doesn’t lead anywhere.';
-
-  @override
-  String get handgriff_leitung_heiss =>
-      'Much too hot! Your hand is back at the junction before you know it.';
-
-  @override
-  String get handgriff_leitung_da =>
-      'Ping. Your hand is resting on an iron wheel.';
-
-  @override
-  String get handgriff_leitung_tipp => 'This way. As far as the next bend.';
 
   @override
   String handgriff_locken_hilfe(String tier, String name) {
@@ -16749,37 +16725,6 @@ class LEn extends L {
   String get handgriff_faehrte_turm => 'Tower';
 
   @override
-  String get handgriff_faehrte_lager => 'Cocoa store';
-
-  @override
-  String get handgriff_faehrte_probier => 'Tasting room';
-
-  @override
-  String get handgriff_faehrte_fabriktor => 'Factory gate';
-
-  @override
-  String get handgriff_faehrte_pfoertner => 'Gatehouse';
-
-  @override
-  String get handgriff_faehrte_kontor => 'Office';
-
-  @override
-  String get handgriff_faehrte_salon => 'Drawing room';
-
-  @override
-  String get handgriff_faehrte_muster => 'Sample room';
-
-  @override
-  String get handgriff_faehrte_mal => 'Painting room';
-
-  @override
-  String get handgriff_faehrte_huf =>
-      'A small hoof, split in two at the front.';
-
-  @override
-  String get handgriff_faehrte_filz => 'A soft sole without a heel.';
-
-  @override
   String get handgriff_faehrte_keller => 'Cellar steps';
 
   @override
@@ -22104,229 +22049,6 @@ class LEn extends L {
   String get kino_eigen_ende => 'The End';
 
   @override
-  String get boule_frage => 'A game of boules?';
-
-  @override
-  String get boule_frage_weiter => 'Shall we carry on with our game of boules?';
-
-  @override
-  String get boule_titel => 'Boules in the park';
-
-  @override
-  String get boule_kiste => 'The box of boules';
-
-  @override
-  String get boule_spielen => 'Play boules';
-
-  @override
-  String get boule_regel =>
-      'Whoever ends up closer to the jack scores a point, plus one for every other boule that beats the opponent’s best. Whoever is behind throws next. The game goes to seven.';
-
-  @override
-  String get boule_wer => 'Who is playing?';
-
-  @override
-  String get boule_keiner =>
-      'Nobody who plays is about just now. Come back at another time.';
-
-  @override
-  String get boule_andere => 'The others are not out and about just now.';
-
-  @override
-  String boule_stufe(int n) {
-    return 'Throws at level $n of five';
-  }
-
-  @override
-  String boule_bilanz(int a, int b) {
-    return 'So far $a won, $b lost';
-  }
-
-  @override
-  String get boule_ich => 'You';
-
-  @override
-  String boule_stand(int ich, String name, int er) {
-    return 'Points: you $ich, $name $er. The game goes to seven.';
-  }
-
-  @override
-  String get boule_rollen => 'Roll';
-
-  @override
-  String get boule_legen => 'Lob';
-
-  @override
-  String get boule_schiessen => 'Shoot';
-
-  @override
-  String get boule_naeher => 'Take a closer look';
-
-  @override
-  String get boule_werfen => 'Throw';
-
-  @override
-  String get boule_tipp_rollen =>
-      'Rolls most of the way and drifts to the left, towards the pond.';
-
-  @override
-  String get boule_tipp_legen =>
-      'Flies in an arc to the cross, then rolls on to the ring.';
-
-  @override
-  String get boule_tipp_schiessen =>
-      'Hits exactly where the ring is. Good for knocking a boule away.';
-
-  @override
-  String get boule_hilfe_pc =>
-      'Aim with the mouse or the arrow keys. Then hold E or the mouse button and let go when the ring is small and green.';
-
-  @override
-  String get boule_hilfe_finger =>
-      'Drag the ring to your target. Then hold “Throw” and let go when the ring is small and green.';
-
-  @override
-  String get boule_sau_du => 'You throw the jack, the small target ball.';
-
-  @override
-  String boule_sau_er(String name) {
-    return '$name throws the jack.';
-  }
-
-  @override
-  String get boule_sau_kurz =>
-      'The jack was too close or too far. It goes back to its spot.';
-
-  @override
-  String get boule_du => 'Your turn.';
-
-  @override
-  String boule_er(String name) {
-    return '$name is up.';
-  }
-
-  @override
-  String get boule_ruhig => 'A steady hand!';
-
-  @override
-  String get boule_frueh => 'Let go a little too early';
-
-  @override
-  String get boule_spaet => 'Let go a little too late';
-
-  @override
-  String get boule_vorn_ich => 'Your boule is closest.';
-
-  @override
-  String boule_vorn_er(String name) {
-    return '$name is closest.';
-  }
-
-  @override
-  String boule_runde_ich(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n points for you',
-      one: 'One point for you',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String boule_runde_er(int n, String name) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n points for $name',
-      one: 'One point for $name',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String boule_cm(int n) {
-    return '$n cm';
-  }
-
-  @override
-  String get boule_gewonnen => 'You win!';
-
-  @override
-  String boule_verloren(String name) {
-    return '$name wins.';
-  }
-
-  @override
-  String get boule_noch => 'Play again';
-
-  @override
-  String get boule_allein => 'Practise on your own';
-
-  @override
-  String get boule_karten => 'Emil’s cards';
-
-  @override
-  String boule_karten_stand(int n, int alle) {
-    return '$n of $alle done';
-  }
-
-  @override
-  String boule_karte_nr(int n, int alle) {
-    return 'Card $n of $alle';
-  }
-
-  @override
-  String boule_versuch(int n) {
-    return 'Attempt $n';
-  }
-
-  @override
-  String get boule_noch_wurf => 'And now the second throw.';
-
-  @override
-  String get boule_geschafft => 'Done!';
-
-  @override
-  String get boule_nicht_ganz => 'Not quite. Everything is back in place.';
-
-  @override
-  String get boule_andere_karte => 'Another card';
-
-  @override
-  String get boule_naechste_karte => 'Next card';
-
-  @override
-  String get boule_umschlag => 'Open the envelope';
-
-  @override
-  String get boule_zur_kiste => 'Back to the box';
-
-  @override
-  String boule_tipp_emil(String art) {
-    return 'Emil’s star shows where he aimed. Throw: $art';
-  }
-
-  @override
-  String get boule_kugeln => 'Your boules';
-
-  @override
-  String boule_kugeln_zu(String name) {
-    return 'Yours once you beat $name.';
-  }
-
-  @override
-  String get boule_kugeln_karten => 'Yours once you finish all twelve cards.';
-
-  @override
-  String boule_kugeln_neu(String name) {
-    return 'New in your box: $name';
-  }
-
-  @override
-  String get boule_platz_verlassen => 'Leave the pitch';
-
-  @override
   String kino_drehtag(int nr) {
     return 'Shooting day $nr';
   }
@@ -23115,6 +22837,37 @@ class LEn extends L {
   @override
   String get handgriff_schluesselbund_punkte =>
       'It’s stuck. The dots on the handle are different.';
+
+  @override
+  String get handgriff_kopfhoerer_auftrag =>
+      'Find out which fader belongs to which microphone.';
+
+  @override
+  String get handgriff_kopfhoerer_hilfe =>
+      'Plug the headphones into a socket and listen in.';
+
+  @override
+  String get handgriff_kopfhoerer_kleben =>
+      'Where is that? Tap the picture that moves to the same beat.';
+
+  @override
+  String get handgriff_kopfhoerer_zuerst => 'Listen in for a moment first.';
+
+  @override
+  String get handgriff_kopfhoerer_wackelt =>
+      'A loose contact. Turn the plug until it comes through clearly.';
+
+  @override
+  String get handgriff_kopfhoerer_leise =>
+      'There’s hardly anything there. Turn the headphones up.';
+
+  @override
+  String get handgriff_kopfhoerer_laut =>
+      'That was too loud. Now you can hear the sea in one ear.';
+
+  @override
+  String get handgriff_kopfhoerer_nein =>
+      'That sounds different. Listen again.';
 
   @override
   String get handgriff_hausstrom_auftrag =>
@@ -26016,6 +25769,432 @@ class LEn extends L {
   }
 
   @override
+  String get pralinen_plakat =>
+      'You have won a chocolate factory for one whole day. By evening its owner is missing.';
+
+  @override
+  String get handgriff_leitung_hilfe =>
+      'Put your hand on the pipe and pull it along. Or tap where you want it to go.';
+
+  @override
+  String get handgriff_leitung_auftrag =>
+      'Find the way with your hand. You can’t see it.';
+
+  @override
+  String get handgriff_leitung_abdruck =>
+      'A print in soot. Somebody has held on here before.';
+
+  @override
+  String get handgriff_leitung_falsch => 'This doesn’t lead anywhere.';
+
+  @override
+  String get handgriff_leitung_heiss =>
+      'Much too hot! Your hand is back at the junction before you know it.';
+
+  @override
+  String get handgriff_leitung_da =>
+      'Ping. Your hand is resting on an iron wheel.';
+
+  @override
+  String get handgriff_leitung_tipp => 'This way. As far as the next bend.';
+
+  @override
+  String get handgriff_faehrte_lager => 'Cocoa store';
+
+  @override
+  String get handgriff_faehrte_probier => 'Tasting room';
+
+  @override
+  String get handgriff_faehrte_fabriktor => 'Factory gate';
+
+  @override
+  String get handgriff_faehrte_pfoertner => 'Gatehouse';
+
+  @override
+  String get handgriff_faehrte_kontor => 'Office';
+
+  @override
+  String get handgriff_faehrte_salon => 'Drawing room';
+
+  @override
+  String get handgriff_faehrte_muster => 'Sample room';
+
+  @override
+  String get handgriff_faehrte_mal => 'Painting room';
+
+  @override
+  String get handgriff_faehrte_huf =>
+      'A small hoof, split in two at the front.';
+
+  @override
+  String get handgriff_faehrte_filz => 'A soft sole without a heel.';
+
+  @override
+  String get handgriff_radiobau_auftrag =>
+      'A radio needs four things. You have four different ones.';
+
+  @override
+  String get handgriff_radiobau_antenne => 'Aerial';
+
+  @override
+  String get handgriff_radiobau_antenne_tut => 'catches everything';
+
+  @override
+  String get handgriff_radiobau_detektor => 'Detector';
+
+  @override
+  String get handgriff_radiobau_detektor_tut => 'picks out the right thing';
+
+  @override
+  String get handgriff_radiobau_strom => 'Power';
+
+  @override
+  String get handgriff_radiobau_strom_tut => 'keeps it all awake';
+
+  @override
+  String get handgriff_radiobau_lautsprecher => 'Loudspeaker';
+
+  @override
+  String get handgriff_radiobau_lautsprecher_tut => 'passes it on';
+
+  @override
+  String get handgriff_radiobau_hilfe =>
+      'Drag each thing to where it might be of use.';
+
+  @override
+  String get handgriff_radiobau_woanders =>
+      'It looks good there. It just doesn’t do anything.';
+
+  @override
+  String get handgriff_radiobau_unnuetz =>
+      'Very useful. Just not for a radio, sadly.';
+
+  @override
+  String get handgriff_radiobau_draehte =>
+      'Now the wires, as on the plan. They must never touch.';
+
+  @override
+  String get handgriff_radiobau_kurz =>
+      'A short circuit. It was very pretty and very short.';
+
+  @override
+  String get handgriff_radiobau_quer =>
+      'According to the plan, those two have nothing to do with each other.';
+
+  @override
+  String get handgriff_radiobau_verpolt =>
+      'Plus and minus are the wrong way round. Look at the plan.';
+
+  @override
+  String get handgriff_radiobau_belegt =>
+      'There’s already a wire on it. Tap the wire to take it off.';
+
+  @override
+  String get handgriff_radiobau_schon => 'Those two are already connected.';
+
+  @override
+  String get handgriff_radiobau_zu =>
+      'There’s no way through. Take one of the wires away first.';
+
+  @override
+  String get handgriff_radiobau_rauscht =>
+      'It’s hissing. With radios that’s a very good sign.';
+
+  @override
+  String get handgriff_radiobau_nadel =>
+      'Slide the needle across the crystal until somebody speaks.';
+
+  @override
+  String get handgriff_radiobau_halt => 'There! Now keep it perfectly still.';
+
+  @override
+  String get handgriff_radiobau_rutscht =>
+      'It wobbled with joy. Find the spot again.';
+
+  @override
+  String get handgriff_tastenplan_auftrag =>
+      'Every key is a room. But which one?';
+
+  @override
+  String get handgriff_tastenplan_berg => 'hill side';
+
+  @override
+  String get handgriff_tastenplan_tal => 'valley side';
+
+  @override
+  String get handgriff_tastenplan_weiss =>
+      'White is the hill side. Black is the valley side.';
+
+  @override
+  String get handgriff_tastenplan_schwarz =>
+      'Black is the hill side. White is the valley side.';
+
+  @override
+  String get handgriff_tastenplan_gerade => 'Left is left.';
+
+  @override
+  String get handgriff_tastenplan_gespiegelt => 'Left is right. Sorry.';
+
+  @override
+  String get handgriff_tastenplan_hilfe =>
+      'Listen and look at the key. Then tap its room.';
+
+  @override
+  String get handgriff_tastenplan_seite =>
+      'Wrong side. Check whether the key is white or black.';
+
+  @override
+  String get handgriff_tastenplan_platz =>
+      'The side is right. How far to the left is the key?';
+
+  @override
+  String get handgriff_tastenplan_dann =>
+      'Now the other way round: follow the light and play its room.';
+
+  @override
+  String get handgriff_tastenplan_oben =>
+      'Listen first. Find the room up on the plan.';
+
+  @override
+  String get handgriff_tastenplan_unten =>
+      'Now it’s the keys’ turn. Press the one for this room.';
+
+  @override
+  String get handgriff_tastenplan_anders =>
+      'That key means the room with the pencil lines.';
+
+  @override
+  String get handgriff_tastenplan_stimmt =>
+      'And there it is, the same note from the piano.';
+
+  @override
+  String get handgriff_tastenplan_spaet =>
+      'The note was quicker. You’ll get that room again.';
+
+  @override
+  String get boule_frage => 'A game of boules?';
+
+  @override
+  String get boule_frage_weiter => 'Shall we carry on with our game of boules?';
+
+  @override
+  String get boule_titel => 'Boules in the park';
+
+  @override
+  String get boule_kiste => 'The box of boules';
+
+  @override
+  String get boule_spielen => 'Play boules';
+
+  @override
+  String get boule_regel =>
+      'Whoever ends up closer to the jack scores a point, plus one for every other boule that beats the opponent’s best. Whoever is behind throws next. The game goes to seven.';
+
+  @override
+  String get boule_wer => 'Who is playing?';
+
+  @override
+  String get boule_keiner =>
+      'Nobody who plays is about just now. Come back at another time.';
+
+  @override
+  String get boule_andere => 'The others are not out and about just now.';
+
+  @override
+  String boule_stufe(int n) {
+    return 'Throws at level $n of five';
+  }
+
+  @override
+  String boule_bilanz(int a, int b) {
+    return 'So far $a won, $b lost';
+  }
+
+  @override
+  String get boule_ich => 'You';
+
+  @override
+  String boule_stand(int ich, String name, int er) {
+    return 'Points: you $ich, $name $er. The game goes to seven.';
+  }
+
+  @override
+  String get boule_rollen => 'Roll';
+
+  @override
+  String get boule_legen => 'Lob';
+
+  @override
+  String get boule_schiessen => 'Shoot';
+
+  @override
+  String get boule_naeher => 'Take a closer look';
+
+  @override
+  String get boule_werfen => 'Throw';
+
+  @override
+  String get boule_tipp_rollen =>
+      'Rolls most of the way and drifts to the left, towards the pond.';
+
+  @override
+  String get boule_tipp_legen =>
+      'Flies in an arc to the cross, then rolls on to the ring.';
+
+  @override
+  String get boule_tipp_schiessen =>
+      'Hits exactly where the ring is. Good for knocking a boule away.';
+
+  @override
+  String get boule_hilfe_pc =>
+      'Aim with the mouse or the arrow keys. Then hold E or the mouse button and let go when the ring is small and green.';
+
+  @override
+  String get boule_hilfe_finger =>
+      'Drag the ring to your target. Then hold “Throw” and let go when the ring is small and green.';
+
+  @override
+  String get boule_sau_du => 'You throw the jack, the small target ball.';
+
+  @override
+  String boule_sau_er(String name) {
+    return '$name throws the jack.';
+  }
+
+  @override
+  String get boule_sau_kurz =>
+      'The jack was too close or too far. It goes back to its spot.';
+
+  @override
+  String get boule_du => 'Your turn.';
+
+  @override
+  String boule_er(String name) {
+    return '$name is up.';
+  }
+
+  @override
+  String get boule_ruhig => 'A steady hand!';
+
+  @override
+  String get boule_frueh => 'Let go a little too early';
+
+  @override
+  String get boule_spaet => 'Let go a little too late';
+
+  @override
+  String get boule_vorn_ich => 'Your boule is closest.';
+
+  @override
+  String boule_vorn_er(String name) {
+    return '$name is closest.';
+  }
+
+  @override
+  String boule_runde_ich(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points for you',
+      one: 'One point for you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boule_runde_er(int n, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points for $name',
+      one: 'One point for $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boule_cm(int n) {
+    return '$n cm';
+  }
+
+  @override
+  String get boule_gewonnen => 'You win!';
+
+  @override
+  String boule_verloren(String name) {
+    return '$name wins.';
+  }
+
+  @override
+  String get boule_noch => 'Play again';
+
+  @override
+  String get boule_allein => 'Practise on your own';
+
+  @override
+  String get boule_karten => 'Emil’s cards';
+
+  @override
+  String boule_karten_stand(int n, int alle) {
+    return '$n of $alle done';
+  }
+
+  @override
+  String boule_karte_nr(int n, int alle) {
+    return 'Card $n of $alle';
+  }
+
+  @override
+  String boule_versuch(int n) {
+    return 'Attempt $n';
+  }
+
+  @override
+  String get boule_noch_wurf => 'And now the second throw.';
+
+  @override
+  String get boule_geschafft => 'Done!';
+
+  @override
+  String get boule_nicht_ganz => 'Not quite. Everything is back in place.';
+
+  @override
+  String get boule_andere_karte => 'Another card';
+
+  @override
+  String get boule_naechste_karte => 'Next card';
+
+  @override
+  String get boule_umschlag => 'Open the envelope';
+
+  @override
+  String get boule_zur_kiste => 'Back to the box';
+
+  @override
+  String boule_tipp_emil(String art) {
+    return 'Emil’s star shows where he aimed. Throw: $art';
+  }
+
+  @override
+  String get boule_kugeln => 'Your boules';
+
+  @override
+  String boule_kugeln_zu(String name) {
+    return 'Yours once you beat $name.';
+  }
+
+  @override
+  String get boule_kugeln_karten => 'Yours once you finish all twelve cards.';
+
+  @override
+  String boule_kugeln_neu(String name) {
+    return 'New in your box: $name';
+  }
+
+  @override
+  String get boule_platz_verlassen => 'Leave the pitch';
+
+  @override
   String get treff_marke => 'About to start';
 
   @override
@@ -26404,4 +26583,753 @@ class LEn extends L {
 
   @override
   String get ankunft_zb_gruessgott => 'Good day to you!';
+
+  @override
+  String get handgriff_entlasten_auftrag =>
+      'Take the weight out of every suspicion.';
+
+  @override
+  String get handgriff_entlasten_hilfe =>
+      'Drag something onto the suspicion it answers.';
+
+  @override
+  String get handgriff_entlasten_leicht =>
+      'And just like that, the suspicion weighs nothing.';
+
+  @override
+  String get handgriff_entlasten_falsch =>
+      'One has nothing to do with the other.';
+
+  @override
+  String get handgriff_entlasten_nichts =>
+      'That’s nice. The scales don’t feel a thing.';
+
+  @override
+  String get handgriff_entlasten_streichen =>
+      'Run the pen across the name. It doesn’t belong here.';
+
+  @override
+  String get spaet_unter =>
+      'Everyone questions the same night porter. Whoever knows first what went on in the room rings the bell.';
+
+  @override
+  String get spaet_text =>
+      'Mr. Leise tells you what strange thing happened in one of the rooms. You take turns asking him a question, and everyone hears the answer. If you think you know, ring the bell: the sooner, the more points.';
+
+  @override
+  String get spaet_hin => 'To the front desk';
+
+  @override
+  String get spaet_1 =>
+      'The night porter tells a story with something missing. When it is your turn, ask him one of three questions.';
+
+  @override
+  String get spaet_2 =>
+      'Everyone hears the answer. If your question brings something to light, you score a point.';
+
+  @override
+  String get spaet_3 =>
+      'You know what was going on? Ring and pick the right explanation. The sooner, the more it is worth, but after that you ask no more questions.';
+
+  @override
+  String get spaet_wie_viele => 'How many rooms tonight?';
+
+  @override
+  String spaet_nummer(int n, int ganz) {
+    return 'Story $n of $ganz';
+  }
+
+  @override
+  String get spaet_du_fragst => 'Your turn. What do you ask him?';
+
+  @override
+  String spaet_fragt(String name) {
+    return '$name is thinking of a question.';
+  }
+
+  @override
+  String get spaet_klingeln => 'I know it!';
+
+  @override
+  String spaet_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points',
+      one: 'One point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spaet_letzte =>
+      'All the questions have been asked. The right explanation still scores one point.';
+
+  @override
+  String get spaet_abgegeben =>
+      'The porter has your explanation. Do not give anything away!';
+
+  @override
+  String get spaet_wartet => 'The porter is still waiting for an explanation.';
+
+  @override
+  String get spaet_bisher => 'Asked so far';
+
+  @override
+  String get spaet_geschichte => 'The story';
+
+  @override
+  String get spaet_richtig => 'That is right';
+
+  @override
+  String get spaet_niemand => 'Nobody thought of that.';
+
+  @override
+  String get spaet_ohne => 'Did not say anything';
+
+  @override
+  String get spaet_naechstes => 'Next room';
+
+  @override
+  String get spaet_ruht =>
+      'Mr. Leise only carries on once at least two people are standing at the desk.';
+
+  @override
+  String get spaet_ehre_wissen => 'Knew most often what was going on';
+
+  @override
+  String get spaet_ehre_fragen => 'The best questions';
+
+  @override
+  String spaet_geklingelt(int n, String namen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Rang the bell: $namen',
+      one: 'Rang the bell: $namen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bunt_teilen => 'Fair Shares';
+
+  @override
+  String get bunt_teilen_text =>
+      'One single cut, and both pieces should be the same size.';
+
+  @override
+  String get bunt_teilen_zieh => 'Draw the knife right across the cake';
+
+  @override
+  String get bunt_teilen_tasten => 'Arrows move and turn, Enter cuts';
+
+  @override
+  String get bunt_teilen_pad => 'The D-pad moves and turns, A cuts';
+
+  @override
+  String get bunt_teilen_torte => 'A lopsided cake, seen from above';
+
+  @override
+  String get bunt_teilen_genau => 'Exact to the crumb!';
+
+  @override
+  String get bunt_teilen_gut => 'Almost perfect!';
+
+  @override
+  String get bunt_teilen_geht => 'Nobody will complain';
+
+  @override
+  String get bunt_teilen_streit => 'That will cause trouble';
+
+  @override
+  String get bunt_teilen_daneben => 'That missed the cake. Try again!';
+
+  @override
+  String bunt_teilen_wert(String klein, String gross) {
+    return '$klein to $gross';
+  }
+
+  @override
+  String get bunt_teilen_loesung => 'Right down the middle?';
+
+  @override
+  String get bunt_teilen_loesung_text =>
+      'Three points for the fairest cut, then two and one. Exactly half earns one extra.';
+
+  @override
+  String get bunt_fehlt => 'What Is Missing?';
+
+  @override
+  String get bunt_fehlt_text =>
+      'Remember what is lying on the table. Then the curtain closes, and after that something is gone. That happens three times.';
+
+  @override
+  String get bunt_fehlt_los => 'Curtain up';
+
+  @override
+  String get bunt_fehlt_merk => 'Remember everything!';
+
+  @override
+  String get bunt_fehlt_loesung => 'The sharpest eyes in the house';
+
+  @override
+  String bunt_sache(String was) {
+    String _temp0 = intl.Intl.selectLogic(was, {
+      'pokal': 'Trophy',
+      'krone': 'Crown',
+      'maske': 'Mask',
+      'akkordeon': 'Accordion',
+      'strohhut': 'Straw hat',
+      'melone': 'Bowler hat',
+      'flamingo': 'Flamingo',
+      'koffer': 'Suitcase',
+      'telefon': 'Telephone',
+      'uhr': 'Pocket watch',
+      'brille': 'Glasses',
+      'lupe': 'Magnifying glass',
+      'giesskanne': 'Watering can',
+      'rose': 'Rose',
+      'apfel': 'Apple',
+      'zitrone': 'Lemon',
+      'osterei': 'Easter egg',
+      'papierlaterne': 'Lantern',
+      'glocke': 'Bell',
+      'schachfigur': 'Chess knight',
+      'zinnsoldat': 'Tin soldier',
+      'teetasse': 'Teacup',
+      'torte': 'Cake',
+      'schluessel': 'Key',
+      'brautstrauss': 'Bouquet',
+      'schildkroete': 'Tortoise',
+      'muschel': 'Shell',
+      'gartenzwerg': 'Garden gnome',
+      'stiefel': 'Boots',
+      'socken': 'Socks',
+      'peruecke': 'Wig',
+      'bart': 'False beard',
+      'mikrofon': 'Microphone',
+      'garnrolle': 'Reel of thread',
+      'filmkamera': 'Film camera',
+      'spieluhr': 'Music box',
+      'schreibmaschine': 'Typewriter',
+      'papierkranich': 'Paper crane',
+      'moehre': 'Carrot',
+      'kokosnuss': 'Coconut',
+      'honigglas': 'Jar of honey',
+      'zahnrad': 'Cogwheel',
+      'schere': 'Scissors',
+      'eimer': 'Bucket',
+      'other': 'Button',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bunt_monokel => 'The Monocle';
+
+  @override
+  String get bunt_monokel_text =>
+      'Draw a circle in a single stroke. The rounder it is, the better the lens fits.';
+
+  @override
+  String get bunt_monokel_mal => 'Draw a circle on the mirror';
+
+  @override
+  String get bunt_monokel_tasten =>
+      'Enter starts, the arrows keep the circle round';
+
+  @override
+  String get bunt_monokel_pad => 'A starts, the D-pad keeps the circle round';
+
+  @override
+  String get bunt_monokel_halte =>
+      'Right makes it wider, left makes it tighter';
+
+  @override
+  String get bunt_monokel_offen => 'The circle is still open. Try again!';
+
+  @override
+  String get bunt_monokel_klein =>
+      'That would not fit any eye. Bigger, please!';
+
+  @override
+  String get bunt_monokel_spiegel => 'A dressing mirror with Philomena Samt';
+
+  @override
+  String bunt_monokel_wert(String prozent) {
+    return '$prozent% round';
+  }
+
+  @override
+  String get bunt_monokel_genau => 'As if made on a lathe!';
+
+  @override
+  String get bunt_monokel_gut => 'A perfect fit!';
+
+  @override
+  String get bunt_monokel_geht => 'Nearly round';
+
+  @override
+  String get bunt_monokel_ei => 'A lovely egg';
+
+  @override
+  String get bunt_monokel_loesung => 'Who wears it best?';
+
+  @override
+  String get bunt_monokel_loesung_text =>
+      'Everyone wears what they drew. Three points for the roundest lens, then two and one.';
+
+  @override
+  String get bunt_applaus => 'The Applause';
+
+  @override
+  String get bunt_applaus_text =>
+      'Philomena claps first. Clap it back exactly the same, three times.';
+
+  @override
+  String get bunt_applaus_los => 'Show me';
+
+  @override
+  String get bunt_applaus_hoer => 'Listen closely';
+
+  @override
+  String get bunt_applaus_du => 'Your turn! Tap in time';
+
+  @override
+  String get bunt_applaus_tasten => 'Your turn! Enter claps';
+
+  @override
+  String get bunt_applaus_pad => 'Your turn! A claps';
+
+  @override
+  String get bunt_applaus_weiter => 'Keep going';
+
+  @override
+  String get bunt_applaus_genau => 'Spot on!';
+
+  @override
+  String get bunt_applaus_frueh => 'A little early';
+
+  @override
+  String get bunt_applaus_spaet => 'A little late';
+
+  @override
+  String get bunt_applaus_fehlt => 'Something was missing';
+
+  @override
+  String get bunt_applaus_flaeche => 'Clap';
+
+  @override
+  String bunt_applaus_wert(String sekunden) {
+    return '$sekunden s off';
+  }
+
+  @override
+  String get bunt_applaus_loesung => 'Who has rhythm?';
+
+  @override
+  String get probe_titel => 'The Dress Rehearsal';
+
+  @override
+  String get probe_unter =>
+      'Six short acts and not a human in the house. Only the mice are watching, and they never clap out of politeness.';
+
+  @override
+  String get probe_gruss =>
+      'Just the two of us, six acts and an empty house. Almost empty. Something is rustling in the stalls.';
+
+  @override
+  String get probe_wieder =>
+      'There you are! The mice are already seated, I put out some crumbs.';
+
+  @override
+  String get probe_schon =>
+      'We have already done today’s programme. But I can always think of something else.';
+
+  @override
+  String get probe_ende_0 =>
+      'This is exactly what a dress rehearsal is for. By tomorrow nobody will remember.';
+
+  @override
+  String get probe_ende_1 =>
+      'A few of them stayed awake. Not every tenor manages that.';
+
+  @override
+  String get probe_ende_2 =>
+      'That was decent. The third row even stopped chewing.';
+
+  @override
+  String get probe_ende_3 =>
+      'Do you hear that? That is the sound of a great many small paws making an effort.';
+
+  @override
+  String get probe_ende_4 =>
+      'They are standing on their seats! Take a deep bow, or they will not see your face.';
+
+  @override
+  String get probe_heute => 'Today’s programme';
+
+  @override
+  String get probe_los => 'Start rehearsal';
+
+  @override
+  String get probe_frei => 'Free rehearsal';
+
+  @override
+  String get probe_auf => 'Curtain up';
+
+  @override
+  String get probe_einzeln => 'Practise one act';
+
+  @override
+  String get probe_einzeln_text =>
+      'Does not count, but your best applause stays up.';
+
+  @override
+  String get probe_nie => 'not yet';
+
+  @override
+  String probe_von_zehn(int n) {
+    return '$n of 10';
+  }
+
+  @override
+  String get probe_stamm => 'Regulars';
+
+  @override
+  String probe_stamm_bis(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more mice have to clap before someone new turns up.',
+      one: 'Just one more mouse has to clap before someone new turns up.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get probe_stamm_alle =>
+      'Everyone is here. The front row has never been in better company.';
+
+  @override
+  String get probe_stamm_wer => 'Who might be sitting here?';
+
+  @override
+  String probe_nr(int n, int m) {
+    return 'Act $n of $m';
+  }
+
+  @override
+  String get probe_uebung => 'Practice';
+
+  @override
+  String probe_klatschen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n out of 10 mice are clapping.',
+      one: 'A single mouse claps. But how!',
+      zero: 'Nobody claps. Somebody coughs.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get probe_klatschen_alle => 'All ten mice are clapping!';
+
+  @override
+  String get probe_schluss => 'Final applause';
+
+  @override
+  String probe_ergebnis(int n, int m) {
+    return '$n of $m mice';
+  }
+
+  @override
+  String get probe_zettel => 'Back to the programme';
+
+  @override
+  String get probe_neu => 'New in the front row';
+
+  @override
+  String get probe_teilen => 'Share';
+
+  @override
+  String probe_teilen_heute(String tag, String muster, int n, int m) {
+    return 'Dress rehearsal, $tag: $muster\n$n of $m mice clapped. How about you?';
+  }
+
+  @override
+  String probe_teilen_frei(int n, int m) {
+    return 'At my dress rehearsal $n of $m mice clapped. How about you?';
+  }
+
+  @override
+  String get probe_schein => 'Six short acts, with sixty mice looking on.';
+
+  @override
+  String get probe_kasse =>
+      'Six short acts all to yourself. The house is full of mice.';
+
+  @override
+  String get probe_hin => 'Rehearse alone';
+
+  @override
+  String probe_heute_war(int n, int m) {
+    return 'Today $n of $m mice clapped.';
+  }
+
+  @override
+  String get probe_nochmal => 'Once more';
+
+  @override
+  String probe_weiter(int n) {
+    return 'Continue with act $n';
+  }
+
+  @override
+  String probe_tag_vom(String tag) {
+    return 'Programme of $tag';
+  }
+
+  @override
+  String probe_getippt(int n) {
+    return 'You guessed $n.';
+  }
+
+  @override
+  String get handgriff_klappbuch_auftrag =>
+      'Turn the strips until the whole figure fits.';
+
+  @override
+  String get handgriff_klappbuch_wer => 'WHO';
+
+  @override
+  String get handgriff_klappbuch_als => 'AS WHAT';
+
+  @override
+  String get handgriff_klappbuch_tut => 'DOES WHAT';
+
+  @override
+  String get handgriff_klappbuch_hilfe => 'Pull each strip aside on its own.';
+
+  @override
+  String get handgriff_klappbuch_klammer =>
+      'Does the whole figure fit? Then it’s time for the peg.';
+
+  @override
+  String get handgriff_klappbuch_zwei =>
+      'Two of the parts belong together. The third doesn’t yet.';
+
+  @override
+  String get handgriff_klappbuch_keins =>
+      'Nothing here goes together yet. It’s funny, though.';
+
+  @override
+  String ankunft_ziehen_maus(Object pfeil) {
+    return 'Drag with the mouse button held, this way: $pfeil. Or hold $pfeil.';
+  }
+
+  @override
+  String ankunft_ziehen_finger(Object pfeil) {
+    return 'Drag your finger this way: $pfeil';
+  }
+
+  @override
+  String get ankunft_treffen_taste =>
+      'Press E or click when the light is in the middle.';
+
+  @override
+  String get ankunft_treffen_finger =>
+      'Tap the picture when the light is in the middle.';
+
+  @override
+  String get ankunft_ra2_runter => 'Go downstairs';
+
+  @override
+  String get ankunft_ra2_umsehen => 'Look around';
+
+  @override
+  String get ankunft_ra2_tuer => 'Open the door';
+
+  @override
+  String get ankunft_ra2_naeher => 'Step closer';
+
+  @override
+  String get ankunft_ra2_nichts => 'Say nothing';
+
+  @override
+  String get ankunft_ra3_folgen => 'Follow the song';
+
+  @override
+  String get ankunft_ra3_atem => 'Don’t breathe';
+
+  @override
+  String get ankunft_ra3_lauschen => 'Keep listening';
+
+  @override
+  String get ankunft_ra4_schleichen => 'Creep closer';
+
+  @override
+  String get ankunft_ra4_tuer => 'Push the door open';
+
+  @override
+  String get ankunft_ra4_platz => 'Step aside';
+
+  @override
+  String get ankunft_ra4_schnuppern => 'Sniff the air';
+
+  @override
+  String get ankunft_ra5_leuchter => 'Light the candles';
+
+  @override
+  String get ankunft_ra5_flasche => 'Put the bottle down';
+
+  @override
+  String get ankunft_ra5_hut => 'Straighten the hat';
+
+  @override
+  String get ankunft_ra6_haende => 'Put your hands somewhere else';
+
+  @override
+  String get ankunft_ra6_tee => 'Pour the tea';
+
+  @override
+  String get ankunft_ra6_fenster => 'Open the window';
+
+  @override
+  String get ankunft_ra6_nicken => 'Nod';
+
+  @override
+  String get ankunft_ra7_spuelen => 'Wash the cup';
+
+  @override
+  String get ankunft_ra7_loeffel => 'Put the spoon down';
+
+  @override
+  String get ankunft_ra7_notieren => 'Write it down';
+
+  @override
+  String get ankunft_ra7_nein => 'No.';
+
+  @override
+  String get ankunft_ra7_katze => 'Stroke the cat';
+
+  @override
+  String get ankunft_ra8_lauschen => 'Listen';
+
+  @override
+  String get ankunft_ra8_decke => 'Pull up the blanket';
+
+  @override
+  String get ankunft_ra8_rudern => 'Row';
+
+  @override
+  String get ankunft_ra8_rand => 'Look at the edge';
+
+  @override
+  String get ankunft_ra9_zuhoeren => 'Listen';
+
+  @override
+  String get ankunft_ra9_seil => 'Pull the boat in';
+
+  @override
+  String get ankunft_ra9_nachsehen => 'Check';
+
+  @override
+  String get ankunft_ra9_hin => 'Walk over';
+
+  @override
+  String get ankunft_n2_lauschen => 'Listen for a sound';
+
+  @override
+  String get ankunft_n2_schnarchen => 'Keep snoring';
+
+  @override
+  String get ankunft_n2_rubbeln => 'Rub your forehead';
+
+  @override
+  String get ankunft_n2_sanduhr => 'Turn the hourglass';
+
+  @override
+  String get ankunft_n3_kissen => 'Plump the pillow';
+
+  @override
+  String get ankunft_n3_zaehlen => 'Count again';
+
+  @override
+  String get ankunft_n3_hin => 'Walk to the galley';
+
+  @override
+  String get ankunft_n3_dampf => 'Look into the steam';
+
+  @override
+  String get ankunft_n4_wischen => 'Wipe the plate';
+
+  @override
+  String get ankunft_n4_ticken => 'Listen to the ticking';
+
+  @override
+  String get ankunft_n4_lupe => 'Slide the loupe over it';
+
+  @override
+  String get ankunft_n5_lauschen => 'Listen down the corridor';
+
+  @override
+  String get ankunft_n5_klopfen => 'Knock';
+
+  @override
+  String get ankunft_n5_gesundheit => 'Say bless you';
+
+  @override
+  String get ankunft_n5_kratzen => 'Scrape off a drop';
+
+  @override
+  String get ankunft_n6_herein => 'Wave them in';
+
+  @override
+  String get ankunft_n6_zeigen => 'Point at the clock';
+
+  @override
+  String get ankunft_n6_nicken => 'Nod';
+
+  @override
+  String get ankunft_n6_gaehnen => 'Yawn along';
+
+  @override
+  String get ankunft_n7_nochmal => 'Start again';
+
+  @override
+  String get ankunft_n7_sagen => 'Tell your reflection';
+
+  @override
+  String get ankunft_n7_taschen => 'Empty your pockets';
+
+  @override
+  String get ankunft_n7_schauen => 'Next, please';
+
+  @override
+  String get ankunft_n8_pfeifen => 'Blow the whistle';
+
+  @override
+  String get ankunft_n8_schleichen => 'Sneak past';
+
+  @override
+  String get ankunft_n8_zuklappen => 'Close a suitcase';
+
+  @override
+  String get ankunft_n8_niesen => 'Don\'t sneeze';
+
+  @override
+  String get ankunft_n9_balkon => 'Look up at the balcony';
+
+  @override
+  String get ankunft_n9_fuehlen => 'Check it\'s there';
+
+  @override
+  String get ankunft_n9_zaehlen => 'Count the steps';
+
+  @override
+  String get ankunft_n9_niesen => 'Sneeze';
 }

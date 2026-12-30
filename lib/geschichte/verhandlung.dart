@@ -13,15 +13,19 @@ import '../meta/meta_store.dart';
 /// Ein Geschworener. Wovon er sich überzeugen lässt, steht in [traut]: von derselben Art Beweis.
 typedef Stuhl = ({String id, FaktArt traut, String name, String text, LookDef look});
 
+/// Wie die andere Hälfte vom Blatt getrennt wurde: mit der Schere, von Hand oder von einem Schwein.
+enum Blattrand { schnitt, riss, biss }
+
 /// Womit sich ein halber Satz ergänzen lässt; [rest] ist seine andere Hälfte.
 typedef Ergaenzung = ({String fakt, bool stark, String rest, List<Zeile> zeilen});
-typedef HalberSatz = ({String id, List<Zeile> auftakt, String satz, String hilfe, String falsch, List<Ergaenzung> antworten});
+typedef HalberSatz = ({String id, Blattrand rand, List<Zeile> auftakt, String satz, String hilfe, String falsch, List<Ergaenzung> antworten});
 
 /// Eine Frage an einen Zeugen: Sie gewinnt einen Stuhl, verliert einen oder ist einfach nur schön.
 typedef Zeugenfrage = ({String id, String text, List<Zeile> zeilen, String? gewinnt, bool verliert});
 
-/// Wer aufgerufen werden kann. Ohne [fragen] kommt niemand, aber auch das kann jemanden bewegen.
-typedef Zeuge = ({String person, String name, String rolle, List<Zeile> auftakt, List<Zeugenfrage> fragen, String? gewinnt});
+/// Wer aufgerufen werden kann. Ohne [fragen] kommt niemand, aber auch das kann jemanden bewegen. [bild]
+/// zeigt, was statt einer Person auf dem Stuhl liegt oder sitzt (wie in `fundbilder.dart`).
+typedef Zeuge = ({String person, String? bild, String name, String rolle, List<Zeile> auftakt, List<Zeugenfrage> fragen, String? gewinnt});
 
 /// Ein Satz des Schlussworts, gerichtet an alle, die dieser Art Beweis trauen; ohne [traut] ist er falsch.
 typedef Schlusssatz = ({FaktArt? traut, String text, List<Zeile> zeilen});
@@ -112,6 +116,7 @@ class Verhandlung {
         j['halbe'],
         (h) => (
           id: h['id'] as String,
+          rand: Blattrand.values.byName(h['rand'] as String? ?? 'schnitt'),
           auftakt: _zeilen(h['auftakt']),
           satz: _wort(h['satz']),
           hilfe: _wort(h['hilfe']),
@@ -123,6 +128,7 @@ class Verhandlung {
         j['zeugen'],
         (z) => (
           person: z['person'] as String,
+          bild: z['bild'] as String?,
           name: z['name'] == null ? leute[z['person']]!.name : _wort(z['name']),
           rolle: _wort(z['rolle']),
           auftakt: _zeilen(z['auftakt']),

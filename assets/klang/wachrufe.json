@@ -2390,5 +2390,314 @@
     }
    ]
   }
+ },
+ "zartbitter": {
+  "w_balduin": {
+   "runde": [
+    {
+     "de": "Es schläft der Hof, es schläft das Haus, nur einer geht noch ein und aus.",
+     "en": "The yard is asleep, the house is asleep, and only one has a watch to keep."
+    },
+    {
+     "de": "Vierte Strophe. Da kommt der Mond. Den mag ich, der macht Licht.",
+     "en": "Fourth verse. Here comes the moon. I like him, he brings light."
+    },
+    {
+     "de": "Guten Abend, Herr Direktor. Sie sind aber kalt heute.",
+     "en": "Good evening, sir. You are very cold today."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Wer ist da? Sagen Sie bitte nichts. Doch, sagen Sie etwas.",
+     "en": "Who is there? Please don't say anything. No, do say something."
+    },
+    {
+     "de": "War ich das? Das war doch nicht ich.",
+     "en": "Was that me? That was never me."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich komme jetzt um die Ecke. Ich sage es nur vorher.",
+     "en": "I am coming round the corner now. I am just letting you know."
+    },
+    {
+     "de": "Wer immer Sie sind, singen Sie doch einfach mit.",
+     "en": "Whoever you are, why not simply sing along?"
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Niemand. Da bin ich aber froh.",
+     "en": "Nobody. Well, that is a relief."
+    },
+    {
+     "de": "Nur die Rohre. Die singen auch, nur schlechter.",
+     "en": "Only the pipes. They sing too, just not as well."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Nicht weglaufen! Sonst bin ich wieder allein!",
+     "en": "Stop! Don't run away! I shall be all alone again!"
+    },
+    {
+     "de": "Stehen bleiben! Bitte!",
+     "en": "Stand still! Please!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Fort. Und nicht eine Strophe mitgesungen.",
+     "en": "Gone. And didn't join in for a single verse."
+    },
+    {
+     "de": "Da hatte jemand mehr Angst als ich. Das tut gut.",
+     "en": "Somebody was more frightened than I am. That does me good."
+    }
+   ],
+   "hab": [
+    {
+     "de": "So. Jetzt gehen wir zusammen zum Tor. Und Sie tragen die Laterne.",
+     "en": "There. Now we shall walk to the gate together. And you carry the lantern."
+    }
+   ]
+  },
+  "w_kutscher": {
+   "schlaf": [
+    {
+     "de": "Noch fünf Pakete. Noch fünf Minuten.",
+     "en": "Five more parcels. Five more minutes."
+    },
+    {
+     "de": "Links ist Norden. Nein, das andere Links.",
+     "en": "Left is north. No, the other left."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Dreißig Pakete, und auf jedem steht „Vorsicht“. Warum eigentlich auf keinem „Danke“?",
+     "en": "Thirty parcels, and every one says “Careful”. Why does none of them ever say “Thank you”?"
+    },
+    {
+     "de": "Kalt ist es. Meine Nase hat schon Feierabend.",
+     "en": "It is cold. My nose has knocked off for the night."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Hier knirscht doch einer. Und ich stehe still.",
+     "en": "Somebody is crunching. And I am standing still."
+    },
+    {
+     "de": "He. Ist da wer im Schnee?",
+     "en": "Hey. Is somebody there in the snow?"
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich finde jede Adresse. Dich finde ich auch.",
+     "en": "I can find any address. I shall find you as well."
+    },
+    {
+     "de": "Komm raus, es ist kalt da hinten.",
+     "en": "Come on out, it is cold back there."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Unbekannt verzogen.",
+     "en": "Gone away, no address."
+    },
+    {
+     "de": "War wohl der Schneemann.",
+     "en": "Must have been the snowman."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Annahme verweigert!",
+     "en": "Stop! Delivery refused!"
+    },
+    {
+     "de": "Stehen bleiben! Ich habe einen sehr langen Schal!",
+     "en": "Stand still! I have a very long scarf!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Schneller als jede Post.",
+     "en": "Gone. Faster than any post."
+    },
+    {
+     "de": "Den Weg kannte da jemand auswendig.",
+     "en": "Somebody knew that road by heart."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Zurück an den Absender.",
+     "en": "Return to sender."
+    }
+   ]
+  },
+  "w_dame": {
+   "runde": [
+    {
+     "de": "Rot war es. Und nach Winter. Und dann kam noch etwas.",
+     "en": "It was red. And like winter. And then there was something else."
+    },
+    {
+     "de": "Leise, ihr Socken. Leise.",
+     "en": "Quiet, socks. Quiet."
+    },
+    {
+     "de": "Zwölfter Versuch. Zwölf ist eine gute Zahl.",
+     "en": "Twelfth attempt. Twelve is a good number."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Ist da noch jemand auf Socken?",
+     "en": "Is there someone else in socks?"
+    },
+    {
+     "de": "Das war der Topf. Bitte, lass es den Topf gewesen sein.",
+     "en": "That was the pan. Please let it have been the pan."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Falls Sie der Nachtwächter sind: Ich bin gar nicht hier.",
+     "en": "If you are the night watchman: I am not here at all."
+    },
+    {
+     "de": "Ich habe einen Löffel, und ich kann damit umgehen.",
+     "en": "I have a spoon, and I know how to use it."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Niemand. Dann weiter im Rezept.",
+     "en": "Nobody. Back to the recipe, then."
+    },
+    {
+     "de": "Nur mein eigener Korb.",
+     "en": "Only my own basket."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Nicht rennen! Sonst hört er uns beide!",
+     "en": "Don't run! He will hear us both!"
+    },
+    {
+     "de": "Halt! Sie haben da Mus am Ärmel!",
+     "en": "Stop! You have jam on your sleeve!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Fort. So leise geht nur, wer auch etwas sucht.",
+     "en": "Gone. Only people who are looking for something walk so quietly."
+    },
+    {
+     "de": "Den Schritt merke ich mir.",
+     "en": "I shall remember that step."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Jetzt müssen wir beide hinaus, Sie und ich. Das haben Sie nun davon.",
+     "en": "Now we shall both have to leave, you and I. See what you have done."
+    }
+   ]
+  },
+  "w_traum": {
+   "wie": "w_dame",
+   "schlaf": [
+    {
+     "de": "Nicht vorher. Erst, wenn es still ist.",
+     "en": "Not before. Only when it goes quiet."
+    },
+    {
+     "de": "Bis zum Rand. Bis zum Rand.",
+     "en": "To the brim. To the brim."
+    }
+   ]
+  },
+  "w_pack": {
+   "runde": [
+    {
+     "de": "Achtundvierzig, neunundvierzig. Eine fehlt. Es fehlt immer eine.",
+     "en": "Forty-eight, forty-nine. One is missing. One is always missing."
+    },
+    {
+     "de": "Wer bindet denn eine Schleife mit vier Ohren?",
+     "en": "Who on earth ties a bow with four ears?"
+    },
+    {
+     "de": "Papier, Schleife, Papier, Schleife. Und wer packt mich einmal ein?",
+     "en": "Paper, bow, paper, bow. And who ever wraps me up?"
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Da raschelt etwas. Das ist mein Papier.",
+     "en": "Something is rustling. That is my paper."
+    },
+    {
+     "de": "Wer nascht da?",
+     "en": "Who is nibbling there?"
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich zähle bis drei. Und dann zähle ich weiter, ich höre nie auf.",
+     "en": "I shall count to three. And then I shall go on counting, I never stop."
+    },
+    {
+     "de": "Hände auf den Packtisch. Alle beide.",
+     "en": "Hands on the packing table. Both of them."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Niemand. Und trotzdem fehlt eine.",
+     "en": "Nobody. And there is still one missing."
+    },
+    {
+     "de": "Dann war es die Schere.",
+     "en": "It must have been the scissors."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Taschen leeren!",
+     "en": "Stop! Empty your pockets!"
+    },
+    {
+     "de": "Stehen bleiben, oder ich wickle Sie ein!",
+     "en": "Stand still, or I shall wrap you up!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Ich zähle lieber noch einmal nach.",
+     "en": "Gone. I had better count again."
+    },
+    {
+     "de": "So schnell war hier noch keine Lieferung.",
+     "en": "No delivery here was ever that quick."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Einmal einpacken, bitte. Und ab vor die Tür.",
+     "en": "One to wrap, please. And straight out of the door."
+    }
+   ]
+  }
  }
 }

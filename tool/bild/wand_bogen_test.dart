@@ -193,8 +193,23 @@ import 'package:mordakte/handgriffe/tragen.dart';
 import 'package:mordakte/handgriffe/tragen_spiel.dart';
 import 'package:mordakte/handgriffe/nachtragen.dart';
 import 'package:mordakte/handgriffe/bild/hausstrom.dart';
+import 'package:mordakte/handgriffe/bild/kopfhoerer.dart';
+import 'package:mordakte/handgriffe/bild/klappbuch.dart';
+import 'package:mordakte/handgriffe/bild/radiobau.dart';
+import 'package:mordakte/handgriffe/bild/tastenplan.dart';
+import 'package:mordakte/handgriffe/bild/entlasten.dart';
 import 'package:mordakte/handgriffe/hausstrom.dart';
 import 'package:mordakte/handgriffe/hausstrom_spiel.dart';
+import 'package:mordakte/handgriffe/kopfhoerer.dart';
+import 'package:mordakte/handgriffe/kopfhoerer_spiel.dart';
+import 'package:mordakte/handgriffe/radiobau.dart';
+import 'package:mordakte/handgriffe/klappbuch.dart';
+import 'package:mordakte/handgriffe/klappbuch_spiel.dart';
+import 'package:mordakte/handgriffe/radiobau_spiel.dart';
+import 'package:mordakte/handgriffe/tastenplan.dart';
+import 'package:mordakte/handgriffe/tastenplan_spiel.dart';
+import 'package:mordakte/handgriffe/entlasten.dart';
+import 'package:mordakte/handgriffe/entlasten_spiel.dart';
 import 'package:mordakte/handgriffe/bild/schluesselbund.dart';
 import 'package:mordakte/handgriffe/schluesselbund.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
@@ -1729,6 +1744,255 @@ void main() {
           await drehe(x);
         }
         await _ruhe(t, 40);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'entlasten') {
+        final zustand = t.state(find.byType(Entlasten)) as dynamic, spiel = zustand.spiel as EntlastenSpiel, plan = zustand.plan as Waagenplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        Offset last(Verdachtslast l) => plan.kasten(l, zustand.ort(l) as Offset).center;
+        Future<void> fahre(Offset a, Offset b, {int knipsBei = -1}) async {
+          final f = await t.startGesture(a * u);
+          for (var i = 1; i <= 8; i++) {
+            await f.moveTo(Offset.lerp(a, b, i / 8)! * u);
+            await _ruhe(t, 1);
+            if (i == knipsBei) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 4);
+        }
+
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_00');
+        final nett = spiel.gegen.where((g) => g.nett).firstOrNull;
+        if (nett != null) {
+          await fahre(plan.zellen[nett.nr].center, last(spiel.lasten.last), knipsBei: 8);
+          await knips();
+          await _ruhe(t, 14);
+        }
+        if (spiel.lasten.length > 1) {
+          await fahre(plan.zellen[spiel.passend(spiel.lasten[0])!.nr].center, last(spiel.lasten[1]));
+          await knips();
+          await _ruhe(t, 20);
+        }
+        for (final (i, l) in spiel.lasten.indexed) {
+          await fahre(plan.zellen[spiel.passend(l)!.nr].center, last(l), knipsBei: i == 1 ? 7 : -1);
+          await _ruhe(t, 12);
+          if (i < 3) await knips();
+          await _ruhe(t, 50);
+          if (i == 2) await knips();
+        }
+        await _ruhe(t, 40);
+        await knips();
+        await fahre(plan.name.centerLeft, plan.name.center + Offset(plan.name.width * 0.4, 0), knipsBei: 5);
+        await _ruhe(t, 30);
+        await knips();
+        await _ruhe(t, 110);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'tastenplan') {
+        final zustand = t.state(find.byType(Tastenplan)) as dynamic, spiel = zustand.spiel as TastenplanSpiel, plan = zustand.blatt as Tastenblatt, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_00');
+        await _ruhe(t, 34);
+        await knips();
+        // Erst ein falsches Zimmer, dann alle richtigen.
+        await t.tapAt(plan.raeume[spiel.raeume.firstWhere((r) => r != spiel.gesucht).nr].center * u);
+        await _ruhe(t, 5);
+        await knips();
+        for (var i = 0; spiel.phase == Hausphase.hoeren; i++) {
+          await _ruhe(t, 70);
+          if (i == 2) await knips();
+          await t.tapAt(plan.raeume[spiel.gesucht!.nr].center * u);
+          await _ruhe(t, 8);
+          if (i < 2) await knips();
+        }
+        await knips();
+        for (var i = 0; spiel.phase == Hausphase.spielen && i < 20; i++) {
+          for (var k = 0; k < 400 && !spiel.wartet; k++) {
+            if (k == 40 && i < 2) await knips();
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 12);
+          if (i == 0) {
+            await knips();
+            await t.tapAt(plan.griff(plantasten.firstWhere((x) => spiel.raumVon(x) != spiel.gesucht)) * u);
+            await _ruhe(t, 5);
+            await knips();
+          }
+          await t.tapAt(plan.griff(spiel.tasteFuer(spiel.gesucht!)) * u);
+          await _ruhe(t, 5);
+          if (i < 2) await knips();
+          await _ruhe(t, 18);
+          if (i < 2) await knips();
+          await _ruhe(t, 10);
+        }
+        await _ruhe(t, 60);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'klappbuch') {
+        final zustand = t.state(find.byType(Klappbuch)) as dynamic, spiel = zustand.spiel as KlappbuchSpiel, plan = zustand.plan as Klappplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        // Ein Blatt halb umschlagen, dann eine falsche Mischung festklammern.
+        final r = plan.streifen(1), f = await t.startGesture(Offset(r.right - 6, r.center.dy) * u);
+        for (final d in const [2, 5, 9, 13, 16]) {
+          await f.moveTo(Offset(r.right - 6 - d * r.width / 51, r.center.dy) * u);
+          await _ruhe(t, 1);
+        }
+        await knips();
+        await f.moveTo(Offset(r.right - 6 - r.width * 0.55, r.center.dy) * u);
+        await _ruhe(t, 1);
+        await knips();
+        await f.up();
+        await _ruhe(t, 12);
+        await t.tapAt(plan.klammer.center * u);
+        await _ruhe(t, 6);
+        await knips();
+        await _ruhe(t, 30);
+        for (var k = 0; !spiel.geschafft && k < 12; k++) {
+          for (final i in const [1, 2]) {
+            while (spiel.streifen[i].offen != spiel.offen[0]) {
+              final z = plan.streifen(i);
+              await t.tapAt(Offset(z.right - 5, z.center.dy) * u);
+              await _ruhe(t, 12);
+            }
+          }
+          await _ruhe(t, 4);
+          await knips();
+          await t.tapAt(plan.klammer.center * u);
+          await _ruhe(t, 14);
+          if (k < 2) await knips();
+          await _ruhe(t, 24);
+        }
+        await _ruhe(t, 12);
+        await knips();
+        await _ruhe(t, 60);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'radiobau') {
+        final zustand = t.state(find.byType(Radiobau)) as dynamic, spiel = zustand.spiel as RadiobauSpiel, plan = zustand.plan as Radioplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        Future<void> fahre(List<Offset> weg, {int knipsBei = -1}) async {
+          final f = await t.startGesture(weg.first * u);
+          for (final (i, p) in weg.indexed.skip(1)) {
+            await f.moveTo(p * u);
+            await _ruhe(t, 1);
+            if (i == knipsBei) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 8);
+        }
+
+        List<Offset> gerade(Offset a, Offset b) => [for (var i = 0; i <= 8; i++) Offset.lerp(a, b, i / 8)!];
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_00');
+        // Etwas, das nichts taugt, dann die vier richtigen.
+        final unnuetz = spiel.teile.where((x) => x.platz == null).firstOrNull;
+        if (unnuetz != null) {
+          await fahre(gerade(plan.daheim[unnuetz.nr].mitte, plan.auf[Radioplatz.detektor]!), knipsBei: 6);
+          await knips();
+        }
+        for (final (i, x) in spiel.teile.where((x) => x.platz != null).toList().indexed) {
+          await fahre(gerade(plan.daheim[x.nr].mitte, plan.auf[x.platz!]!), knipsBei: i == 1 ? 5 : -1);
+          if (i == 1) await knips();
+        }
+        await _ruhe(t, 30);
+        await knips();
+        final alle = RadiobauSpiel.loesung(spiel.brett, plusRechts: spiel.plusRechts)!;
+        // Erst einer, der einen anderen berührt.
+        for (final (i, d) in alle.indexed) {
+          await fahre([for (var k = 0; k < d.weg.length; k += 2) d.weg[k], d.weg.last], knipsBei: i == 1 ? d.weg.length ~/ 3 : -1);
+          if (i == 0) {
+            await _ruhe(t, 20);
+            await knips();
+            final m = d.weg[d.weg.length ~/ 2], a = spiel.brett.ort(alle[1].a);
+            await fahre(gerade(a, m + (m - a) * 0.1));
+            await knips();
+          }
+          if (i == 2) await knips();
+        }
+        await _ruhe(t, 30);
+        await knips();
+        final falsch = spiel.flecken.where((f) => !f.richtig).firstOrNull, mitte = plan.glas.center;
+        for (final (i, z) in [if (falsch != null) falsch.ort, spiel.gesucht.ort].indexed) {
+          for (var k = 0; k < 4 && !spiel.geschafft; k++) {
+            final d = (z - spiel.nadel) * plan.lupe;
+            await fahre(gerade(mitte - d / 2, mitte + d / 2), knipsBei: k == 0 ? 6 : -1);
+            await _ruhe(t, 26);
+            await knips();
+            if (falsch != null && i == 0) break;
+            if (k == 0) await _ruhe(t, 12);
+          }
+        }
+        await _ruhe(t, 60);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'kopfhoerer') {
+        final zustand = t.state(find.byType(Kopfhoerer)) as dynamic, spiel = zustand.spiel as KopfhoererSpiel, plan = zustand.plan as Hoerplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_00');
+        for (final k in spiel.kanaele) {
+          final von = plan.stecker, hin = plan.buchsen[k.nr], f = await t.startGesture(von * u);
+          for (var i = 1; i <= 8; i++) {
+            await f.moveTo(Offset.lerp(von, hin, i / 8)! * u);
+            await _ruhe(t, 1);
+            if (k.nr < 2 && i == 6) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 10);
+          if (k.wackelt) {
+            await knips();
+            final g = await t.startGesture((hin + const Offset(2.4, 0)) * u);
+            for (var i = 1; i <= 60 && spiel.klar(k) < 1; i++) {
+              await g.moveTo((hin + Offset.fromDirection(i * 0.12, 2.4)) * u);
+              await _ruhe(t, 1);
+            }
+            await g.up();
+          }
+          if (k.leise) {
+            await _ruhe(t, 50);
+            await knips();
+            final g = await t.startGesture((plan.knopf + Offset(plan.knopfradius, 0)) * u);
+            for (var i = 1; i <= 30; i++) {
+              await g.moveTo((plan.knopf + Offset.fromDirection(i * 0.08, plan.knopfradius)) * u);
+              await _ruhe(t, 1);
+            }
+            await g.up();
+          }
+          await _ruhe(t, 34);
+          await knips();
+          await _ruhe(t, 46);
+          await knips();
+          final b = spiel.bild(k), a = plan.daheim[b.nr].mitte, e = plan.felder[k.nr].mitte, h = await t.startGesture(a * u);
+          for (var i = 1; i <= 8; i++) {
+            await h.moveTo(Offset.lerp(a, e, i / 8)! * u);
+            await _ruhe(t, 1);
+            if (k.nr == 1 && i == 5) await knips();
+          }
+          await h.up();
+          await _ruhe(t, 12);
+          await knips();
+          await _ruhe(t, 50);
+        }
+        await _ruhe(t, 30);
         await knips();
         expect(spiel.fertig, isTrue);
         return;

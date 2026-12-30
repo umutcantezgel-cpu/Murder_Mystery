@@ -38,7 +38,8 @@ for ordner in sorted(p for p in lib.iterdir() if p.is_dir() and p.name not in ('
 szene = (lib / 'handgriffe/handgriff_szene.dart').read_text()
 wo = {k: f for f in (lib / 'handgriffe').rglob('*.dart') for k in re.findall(r'^class (\w+)', f.read_text(), re.M)}
 for art, klasse in re.findall(r'HandgriffArt\.(\w+)(?: when [^=]+)? => (\w+)\(', szene):
-    if klasse in wo and (da := rufe(wo[klasse].read_text())):
+    # Die Regeln liegen nebenan und nennen manchmal selbst, was wo klingt.
+    if klasse in wo and (da := rufe(wo[klasse].read_text()) | (rufe(spiel.read_text()) if (spiel := wo[klasse].with_name(wo[klasse].stem + '_spiel.dart')).exists() else set())):
         vorrat[f'handgriff/{art}'] = da
 zeilen = [f"  '{k}': {{{', '.join(repr(n) for n in sorted(v))}}}," for k, v in vorrat.items()]
 (lib / 'klang/vorrat.dart').write_text('''// Erzeugt mit `python3 packages/mordakte_klang/werkstatt/vorrat.py <repo>`. Nicht von Hand ändern.

@@ -40,7 +40,8 @@
  "zartbitter": {
   "valentin": ["michael", -2], "rosalie": ["azelma", 0.5], "kaspar": ["george", 0], "eugenie": ["anna", -1],
   "finchen": ["jane", 1.5], "florentin": ["charles", 1], "balduin": ["paul", -2.5], "philippa": ["vera", -1.5],
-  "ferdinand": ["paul", 1.5, "alt"]
+  "ferdinand": ["paul", 1.5, "alt"],
+  "schutz_klein": ["michael", 3], "schutz_gross": ["charles", -3], "chor": ["fantine", 0]
  },
  "tagesfall": {
   "trockener-mantel": [["eve", 0], ["george", 0], ["anna", -1.5]],
@@ -104,7 +105,38 @@
     "dinosaurier": [["vera", 0], ["paul", -0.5], ["michael", 1.5]],
     "wuerfel": [["george", 0], ["eve", 0], ["anna", 0]],
     "zusammen-gebunden": [["charles", 0], ["mary", 0], ["jane", 0]],
-    "sechste-saite": [["paul", -0.5], ["fantine", 0], ["azelma", 0]]
+    "sechste-saite": [["paul", -0.5], ["fantine", 0], ["azelma", 0]],
+    "gipfelfoto": [["vera", 0], ["charles", -0.5], ["michael", 0]],
+    "wechselgeld": [["george", -0.5], ["eve", 0], ["charles", -2]],
+    "stummfilm": [["anna", 0], ["jane", -1.5], ["michael", 0]],
+    "eiswuerfel-am-grund": [["fantine", 0], ["azelma", 0], ["paul", -1.5]],
+    "strauss": [["anna", -1.5], ["estelle", 1.5], ["michael", 0]],
+    "hausnummern": [["michael", -0.5], ["paul", -0.5], ["vera", 0]],
+    "tafel-am-ofen": [["estelle", -2], ["paul", 1.5], ["charles", 1.5]],
+    "anruf-aus-japan": [["george", -0.5], ["anna", -1.5], ["michael", 0]],
+    "einrad": [["george", 1.5], ["paul", 0], ["estelle", -1.5]],
+    "dreibein": [["fantine", 0], ["george", 0], ["michael", -2]],
+    "wollhandschuhe": [["michael", -1.5], ["azelma", 0], ["estelle", -2]],
+    "am-nordpol": [["mary", 0], ["charles", 0], ["george", 0]],
+    "zauberer-im-radio": [["eponine", 0], ["charles", -1.5], ["anna", -1.5]],
+    "gegen-den-strom": [["azelma", -1.5], ["charles", 0], ["michael", 0]],
+    "der-letzte": [["anna", -0.5], ["paul", -0.5], ["george", -2]],
+    "gipsbein": [["charles", 0], ["michael", -0.5], ["anna", 0]],
+    "zweimal-vollmond": [["paul", -0.5], ["eponine", 0], ["charles", -0.5]],
+    "flaches-haus": [["michael", 1.5], ["eponine", -0.5], ["george", 0]],
+    "dirigent": [["george", -1.5], ["azelma", 0], ["paul", -1.5]],
+    "magnet": [["azelma", -2], ["george", 0], ["michael", 0]],
+    "biene-im-schnee": [["fantine", 0], ["george", 0], ["paul", 0]],
+    "zwei-schnitte": [["eve", 1.5], ["jane", 0], ["paul", -1.5]],
+    "unter-wasser": [["eponine", -1.5], ["paul", 0], ["george", -2]],
+    "sanduhr": [["azelma", 0], ["paul", 1.5], ["charles", 1.5]],
+    "ostwind": [["charles", -2], ["estelle", 0], ["george", -2]],
+    "runder-turm": [["estelle", 1.5], ["paul", 0], ["george", 1.5]],
+    "schwimmender-nikolaus": [["jane", 0], ["george", -1.5], ["eve", 0]],
+    "dunkelkammer": [["charles", -0.5], ["anna", 0], ["george", -0.5]],
+    "rueckwaerts-im-zug": [["eponine", 1.5], ["michael", -1.5], ["paul", -1.5]],
+    "rohes-ei": [["eve", 0], ["azelma", 0], ["charles", -2]],
+    "verschwundene-stunde": [["paul", -1.5], ["mary", 0], ["eve", 0]]
  },
  "kapitel": {
   "post": {"yilmaz": ["vera", 0.5]},
@@ -187,6 +219,7 @@
   "gericht_nachtexpress": {"richterin": ["mary", -1], "anklage": ["michael", -3]},
   "gericht_ravensmoor": {"richter": ["george", -3], "anklage": ["michael", -3]},
   "gericht_sendeschluss": {"richter": ["charles", -3], "anklage": ["george", -2]},
+  "gericht_zartbitter": {"richter": ["michael", 1, "alt"], "anklage": ["george", -2, "backe"], "diener": ["paul", 1], "putzer": ["george", 3, "wand"]},
   "gericht_siegel": {"richter": ["michael", -2.5], "anklage": ["george", -2], "sabri": ["azelma", 0]},
   "geschichte_24": {
    "kessler": ["michael", -1, "alt"], "kessler@aufbruch24": ["michael", -1, "alt", "nah"], "kessler@kessler#2": ["michael", -1, "alt", "leise"], "kessler@kessler#7": ["michael", -1, "alt", "nah"], "kessler@einwurf24": ["michael", -1, "alt", "leise"],
@@ -295,7 +328,8 @@
   "blue_palm": {"w_portier": ["michael", 0.5], "w_agent": ["charles", -2.5], "w_wache": ["eponine", -1], "w_koch": ["george", -1]},
   "sendeschluss": {"w_pfoertner": ["george", -3], "w_technik": ["anna", 0], "w_koechin": ["fantine", -2], "w_loescher": ["paul", -0.5]},
   "abendfrieden": {"w_wart": ["michael", -2], "w_igel": ["fantine", 0.5], "w_jung": ["charles", 3], "w_giesser": ["george", -1.5]},
-  "siegel": {"w_waechter": ["michael", -3.5], "w_prof": ["george", -2], "w_koch": ["charles", -0.5], "w_reporterin": ["mary", 0]}
+  "siegel": {"w_waechter": ["michael", -3.5], "w_prof": ["george", -2], "w_koch": ["charles", -0.5], "w_reporterin": ["mary", 0]},
+  "zartbitter": {"w_balduin": ["paul", -2.5], "w_kutscher": ["charles", -1.5], "w_dame": ["mary", -2], "w_traum": ["mary", -2], "w_pack": ["fantine", -1]}
  },
  "ohrenzeuge": {"poldi": ["michael", -2, "nah"], "ida": ["vera", -1.5, "nah"]},
  "post": {

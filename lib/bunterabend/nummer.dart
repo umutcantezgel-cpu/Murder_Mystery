@@ -19,7 +19,12 @@ enum Nummernart {
   zwoelf('bunterabend', Icons.schedule_rounded),
   tat('bunterabend', Icons.flashlight_on_rounded),
   butler('butler', Icons.room_service_rounded),
-  gesucht('gesucht', Icons.contact_support_rounded);
+  gesucht('gesucht', Icons.contact_support_rounded),
+  hotel('hotel', Icons.hotel_rounded),
+  teilen('bunterabend', Icons.cake_rounded),
+  fehlt('bunterabend', Icons.search_rounded),
+  monokel('bunterabend', Icons.panorama_fish_eye_rounded),
+  applaus('bunterabend', Icons.back_hand_rounded);
 
   const Nummernart(this.akte, this.zeichen);
 
@@ -28,7 +33,7 @@ enum Nummernart {
   final IconData zeichen;
 
   /// Ein ganzes Spiel. Alles andere ist eine kurze Zwischennummer.
-  bool get gross => index <= geruecht.index || this == gesucht;
+  bool get gross => index <= geruecht.index || this == gesucht || this == hotel;
 
   /// Geht auch, wenn ein einziges Gerät reihum wandert.
   bool get reihum => this != wette && this != unruh;
@@ -50,6 +55,11 @@ enum Nummernart {
     tat => l.bunt_tat,
     butler => l.but_titel,
     gesucht => l.gesucht_titel,
+    hotel => l.hotel_titel,
+    teilen => l.bunt_teilen,
+    fehlt => l.bunt_fehlt,
+    monokel => l.bunt_monokel,
+    applaus => l.bunt_applaus,
   };
 }
 

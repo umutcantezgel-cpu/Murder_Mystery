@@ -88,7 +88,7 @@ class Werkstatt {
       'id': 'kabinett.$art.$stufe.$saat',
       'titel': _t(r.pick(v['titel']! as List)),
       if (v['auftrag'] != null) 'auftrag': _t(v['auftrag']),
-      'ende': _t(r.pick(v['ende']! as List)),
+      if (v['ende'] != null) 'ende': _t(r.pick(v['ende']! as List)),
       'hilfen': [for (final h in v['hilfen']! as List) _t(h)],
     };
     return {
@@ -154,6 +154,11 @@ class Werkstatt {
         'zeichensprache' => _zeichensprache(r, s, v),
         'hausstrom' => _hausstrom(r, s, v),
         'schluesselbund' => _schluesselbund(r, s, v),
+        'kopfhoerer' => _kopfhoerer(r, s, v),
+        'radiobau' => _radiobau(r, s, v),
+        'tastenplan' => _tastenplan(r, s, v),
+        'entlasten' => _entlasten(r, s, v),
+        'klappbuch' => _klappbuch(r, s, v),
         'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
@@ -769,6 +774,185 @@ class Werkstatt {
       'ganz': _t(r.pick(v['ganz']! as List)),
       'ende': _satz(r.pick(v['ende']! as List), {'A': wer.last.value.name}),
       if (dunkel) 'hilfen': [for (final h in v['horchhilfen']! as List) _t(h)],
+    };
+  }
+
+  /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  Json _klappbuch(Rng r, int s, Json v) {
+    final n = const [3, 4, 4, 5, 6][s], sicher = const [1.0, 0.7, 0.5, 0.32, 0.16][s];
+    final wer = ([...(_j['leute']! as List).cast<Json>()]..shuffleMit(r)).take(n).toList(), was = ([...(v['kleider']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(n).toList(), wo = ([...(v['beine']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(n).toList();
+    int anders(int i) => (i + 1 + r.nextInt(n - 1)) % n;
+    // Wer, was und wo mit derselben Nummer gehören zusammen. Ein Hinweis nennt immer sich selbst und einen anderen Streifen.
+    final kopf = [for (var i = 0; i < n; i++) (art: r.nextInt(2) == 0 ? 'kleid' : 'beine', mit: r.nextDouble() < sicher ? i : anders(i))];
+    final kleid = [for (var i = 0; i < n; i++) r.nextDouble() < sicher ? (art: 'beine', mit: i) : (art: r.nextInt(2) == 0 ? 'beine' : 'kopf', mit: anders(i))];
+    final bein = [for (var i = 0; i < n; i++) (art: r.nextInt(2) == 0 ? 'kopf' : 'kleid', mit: anders(i))];
+    List<List<int>> reihen(bool Function(int kopf, int x) geht) {
+      final alle = <List<int>>[], p = <int>[];
+      void weiter() {
+        if (p.length == n) return alle.add([...p]);
+        for (var x = 0; x < n; x++) {
+          if (p.contains(x) || !geht(p.length, x)) continue;
+          p.add(x);
+          weiter();
+          p.removeLast();
+        }
+      }
+
+      weiter();
+      return alle;
+    }
+
+    bool passt(({String art, int mit}) h, String art, int selbst, int ich, int x) => h.art != art || ich != selbst || (h.mit == selbst) == (x == h.mit);
+    bool eindeutig() {
+      final kleider = reihen((k, x) => passt(kopf[k], 'kleid', k, k, x) && !(kleid[x].art == 'kopf' && kleid[x].mit == k));
+      final beine = reihen((k, x) => passt(kopf[k], 'beine', k, k, x) && !(bein[x].art == 'kopf' && bein[x].mit == k));
+      var zahl = 0;
+      for (final a in kleider) {
+        for (final b in beine) {
+          var geht = true;
+          for (var k = 0; geht && k < n; k++) {
+            final h = kleid[a[k]], g = bein[b[k]];
+            if (h.art == 'beine') geht = (h.mit == a[k]) == (b[k] == h.mit);
+            if (geht && g.art == 'kleid') geht = a[k] != g.mit;
+          }
+          if (geht && ++zahl > 1) return false;
+        }
+      }
+      return zahl == 1;
+    }
+
+    // Bis es nur noch eine Lösung gibt, wird aus einem Nein ein Ja. Spätestens wenn alle Ja sagen, ist sie da.
+    final nein = [
+      for (var i = 0; i < n; i++) ...[if (kopf[i].mit != i) (0, i), if (kleid[i].mit != i) (1, i)],
+    ]..shuffleMit(r);
+    while (!eindeutig() && nein.isNotEmpty) {
+      final (reihe, i) = nein.removeLast();
+      reihe == 0 ? kopf[i] = (art: kopf[i].art, mit: i) : kleid[i] = (art: 'beine', mit: i);
+    }
+    String sagt(String von, ({String art, int mit}) h, int i) => _satz(v['$von${h.art}${h.mit == i ? 'ja' : 'nein'}'], {'A': _t(wer[h.mit]['name']), 'N': _t(was[h.mit][1]), 'K': _t(was[h.mit][2]), 'W': _t(wo[h.mit][1])});
+    final ja = [...v['ja']! as List]..shuffleMit(r);
+    return {
+      'auftrag': _t(v['auftrag']),
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'figuren': [
+        for (var i = 0; i < n; i++)
+          {
+            'id': wer[i]['id'],
+            'look': wer[i]['look'],
+            'kleid': was[i][0],
+            'beine': wo[i][0],
+            'name': _t(wer[i]['name']),
+            'dazu': sagt('kopf', kopf[i], i),
+            'als': _satz(was[i][1], const {}),
+            'alsdazu': sagt('kleid', kleid[i], i),
+            'tut': _satz(wo[i][1], const {}),
+            'tutdazu': sagt('beine', bein[i], i),
+            'text': _satz(ja[i % ja.length], {'A': _t(wer[i]['name'])}),
+          },
+      ],
+    };
+  }
+
+  /// Jemand hängt in der Luft, weil alle etwas gesehen haben wollen. Je höher die Stufe, desto mehr Nettes liegt dabei, das nichts beweist.
+  Json _entlasten(Rng r, int s, Json v) {
+    final wer = r.pick((v['wer']! as List).cast<Map<String, Object?>>());
+    final paare = ([...(wer['paare']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(const [2, 3, 4, 5, 5][s]).toList();
+    final bilder = {for (final p in paare) ...[p[0], p[4]]};
+    final nett = ([for (final n in (v['nett']! as List).cast<List<Object?>>()) if (!bilder.contains(n[0])) n]..shuffleMit(r)).take(const [0, 1, 1, 2, 3][s]);
+    return {
+      'auftrag': _t(v['auftrag']),
+      'name': _t(wer['name']),
+      'figur': wer['figur'],
+      'anfang': _t(wer['anfang']),
+      'lasten': [
+        for (final (i, p) in paare.indexed) {'id': 'v$i', 'was': p[0], 'name': _t(p[1]), 'text': _t(p[2]), 'leicht': _t(p[3])},
+      ],
+      'gegen': [
+        for (final (i, p) in paare.indexed) {'was': p[4], 'name': _t(p[5]), 'text': _t(p[6]), 'gegen': 'v$i'},
+        for (final n in nett) {'was': n[0], 'name': _t(n[1]), 'text': _t(n[2]), 'falsch': _t(n[3])},
+      ]..shuffleMit(r),
+      'rest': [
+        for (final x in wer['rest']! as List) {'text': _t(x)},
+      ],
+      'ende': _t(wer['ende']),
+    };
+  }
+
+  /// Ein Haus auf einer Tastatur. Ab der dritten Stufe können Farbe und Richtung vertauscht sein, und das Klavier wartet nicht ewig.
+  Json _tastenplan(Rng r, int s, Json v) {
+    final berg = const [2, 3, 3, 4, 4][s], tal = const [2, 2, 3, 3, 4][s];
+    final alle = [...(v['raeume']! as List).cast<List<Object?>>()]..shuffleMit(r);
+    // Das Klavier steht immer irgendwo im Haus.
+    final klavier = alle.firstWhere((x) => x[0] == 'klavier'), rest = alle.where((x) => x != klavier).take(berg + tal - 1), zimmer = [klavier, ...rest]..shuffleMit(r);
+    final raeume = [
+      for (final (i, x) in zimmer.indexed) {'id': x[0], 'name': _t(x[1]), 'seite': i < berg ? 'berg' : 'tal', 'b': 7 + r.nextInt(6), 'bild': x[0], 'text': _t(x[2])},
+    ];
+    final ids = [for (final x in zimmer) x[0]! as String], hoert = ([...ids]..shuffleMit(r)).take(const [3, 3, 4, 4, 5][s]).toList();
+    // Niemand geht zweimal nacheinander ins selbe Zimmer.
+    final geht = [...ids]..shuffleMit(r);
+    final gedreht = s < 2 ? 0 : (s == 2 ? 1 + r.nextInt(2) : (s == 3 ? 1 + r.nextInt(3) : 2 + r.nextInt(2)));
+    return {
+      'auftrag': _t(v['auftrag']),
+      'rand': _t(r.pick(v['rand']! as List)),
+      'raeume': raeume,
+      'hoert': hoert.join(','),
+      'runde': [for (final id in geht.take(const [2, 3, 4, 5, 6][s])) {'raum': id, 'text': _t(zimmer.firstWhere((x) => x[0] == id)[3])}],
+      if (gedreht & 1 == 1) 'berg': 'schwarz',
+      if (gedreht & 2 == 2) 'spiegel': true,
+      if (s > 1) 'eile': const [0, 0, 10, 8, 6][s],
+      if (r.nextInt(2) == 0) 'figur': 'katze',
+      'ende': _t(r.pick(v['ende']! as List)),
+    };
+  }
+
+  /// Vier Sachen aus dem Haushalt, die zusammen ein Radio ergeben, und bis zu vier, die dabei nur im Weg liegen.
+  Json _radiobau(Rng r, int s, Json v) {
+    Json teil(List<Object?> x, [String? platz]) => {'was': x[0], 'platz': ?platz, 'name': _t(x[1]), if (platz != null) 'text': _t(x[2]) else 'falsch': _t(x[2])};
+    final teile = [
+      for (final p in const ['antenne', 'detektor', 'lautsprecher', 'strom']) teil(r.pick((v[p]! as List).cast<List<Object?>>()), p),
+      for (final x in ([...(v['unnuetz']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(s)) teil(x),
+    ]..shuffleMit(r);
+    // Auf der ersten Stufe liegt alles schon so, wie der Plan es zeigt.
+    final plaetze = ['antenne', 'detektor', 'strom', 'lautsprecher'];
+    if (s > 0) plaetze.shuffleMit(r);
+    final falsch = ([...(v['falsch']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(const [1, 1, 2, 3, 4][s]), richtig = r.pick((v['richtig']! as List).cast<List<Object?>>());
+    return {
+      'auftrag': _t(v['auftrag']),
+      'teile': teile,
+      'plaetze': plaetze.join(','),
+      'plus': r.nextInt(2) == 0 ? 'links' : 'rechts',
+      'saat': r.nextInt(100000),
+      'zittern': const [0, 1, 1, 2, 3][s],
+      'flecken': [
+        {'richtig': true, 'klang': richtig[0], 'text': _t(richtig[1])},
+        for (final f in falsch) {'klang': f[0], 'hoehe': f[1], 'text': _t(f[2])},
+      ],
+      'ende': _t(r.pick(v['ende']! as List)),
+    };
+  }
+
+  /// Drei bis sechs Regler, und ab der vierten Stufe Orte, an denen gar kein Mikrofon hängt. Dazu Wackelkontakte und sehr leise Leute.
+  Json _kopfhoerer(Rng r, int s, Json v) {
+    final n = const [3, 4, 5, 5, 6][s], leer = const [0, 0, 0, 1, 2][s], orte = ([...v['orte']! as List]..shuffleMit(r)).take(n + leer).cast<List<Object?>>().toList(), zahlen = ([for (var i = 1; i <= 24; i++) i]..shuffleMit(r)).take(n).toList()..sort();
+    final wackelt = {if (s > 0) r.nextInt(n), if (s > 2) r.nextInt(n)}, leise = {if (s > 1) r.nextInt(n), if (s > 3) r.nextInt(n)};
+    // Kein Bild steht dort, wo sein Regler steht.
+    final folge = [for (var i = 0; i < orte.length; i++) i];
+    for (var k = 0; k < 40; k++) {
+      folge.shuffleMit(r);
+      if (!folge.indexed.any((e) => e.$1 == e.$2)) break;
+    }
+    return {
+      'auftrag': _t(v['auftrag']),
+      'regler': [
+        for (var i = 0; i < n; i++) {'nr': '${zahlen[i]}', 'ort': orte[i][0], 'name': _t(orte[i][1]), 'text': _t(orte[i][2]), if (wackelt.contains(i)) 'wackelt': true, if (leise.contains(i)) 'leise': true},
+      ],
+      if (leer > 0)
+        'leer': [
+          for (final o in orte.skip(n)) {'ort': o[0], 'name': _t(o[1])},
+        ],
+      'bilder': [for (final i in folge) orte[i][0]].join(','),
+      'ganz': _t(r.pick(v['ganz']! as List)),
+      'ende': _t(r.pick(v['ende']! as List)),
     };
   }
 

@@ -156,6 +156,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gericht_siegel/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/gericht_zartbitter/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_02/
@@ -452,6 +454,26 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_siegel/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/wachen_zartbitter/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zartbitter_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zartbitter_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zartbitter_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zartbitter_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zartbitter_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zartbitter_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zartbitter_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zartbitter_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zartbitter_09/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden_02/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden_03/
@@ -493,6 +515,8 @@ flutter:
     - path: assets/klang/stimme/en/gericht_sendeschluss/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/gericht_siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/gericht_zartbitter/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/geschichte_01/
       platforms: [windows, linux, macos]
@@ -712,6 +736,12 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_siegel/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/wachen_zartbitter/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/zartbitter_08/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/zartbitter_09/
+      platforms: [windows, linux, macos]
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/
     - content/party/akten.json
@@ -730,6 +760,7 @@ flutter:
     - content/alibi/
     - content/augenzeuge/
     - content/bunterabend/
+    - content/generalprobe/
     - content/geruecht/
     - content/gesucht/
     - content/hotel/

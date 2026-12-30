@@ -47,8 +47,9 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
   /// Wer gerade widerspricht (Sprechblase).
   String? widerspricht;
 
-  /// Schritte je Sekunde in Kacheln.
+  /// Schritte je Sekunde in Kacheln. Wer durchs halbe Haus muss, beeilt sich: Man soll nicht bei jedem Versuch zusehen müssen, wie jemand läuft.
   static const tempo = 2.6;
+  double _tempo = tempo;
 
   late final Offset mitte = plaetze.values.fold(Offset.zero, (a, b) => a + b) / plaetze.length.toDouble();
 
@@ -78,6 +79,16 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
         _stand.remove(f);
       }
     }
+    var weit = 0.0;
+    for (final MapEntry(key: f, value: w) in _weg.entries) {
+      var l = 0.0, o = _stand[f]!;
+      for (final p in w) {
+        l += (p - o).distance;
+        o = p;
+      }
+      weit = math.max(weit, l);
+    }
+    _tempo = (weit / 2.6).clamp(tempo, 7.0);
     _setzeHaltung({for (final e in haltung.entries) if (!_weg.containsKey(e.key)) e.key: e.value});
     _danach = haltung;
   }
@@ -103,7 +114,7 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
   void szenenSchritt(double sekunden) {
     if (_weg.isEmpty) return;
     for (final f in _weg.keys.toList()) {
-      var rest = tempo * sekunden, o = _stand[f]!;
+      var rest = _tempo * sekunden, o = _stand[f]!;
       final weg = _weg[f]!;
       while (rest > 0 && weg.isNotEmpty) {
         final d = (weg.first - o).distance;

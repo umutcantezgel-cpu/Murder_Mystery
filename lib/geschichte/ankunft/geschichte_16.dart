@@ -45,7 +45,7 @@ class AnkunftFruehzug extends Ankunftsbild {
       zeile: _zange,
       nach: 2.6,
       schnitt: true,
-      tat: Tat.tippen((l) => l.ankunft_g16_lochen, Icons.compress_rounded, mal: 3, pause: 1, ab: 1, klang: (n) => n < 3 ? Klang.instanz.spiele('eigen_zange', varianten: 2, laut: 0.35) : Klang.instanz.spiele('pass_knips', varianten: 2, laut: 0.9)),
+      tat: Tat.tippen((l) => l.ankunft_g16_lochen, Icons.compress_rounded, mal: 3, pause: 1, ab: 1, klang: (n) => n < 3 ? Klang.instanz.spiele('eigen_zange', varianten: 2, laut: 0.35) : Klang.instanz.einmal('szene_lochtlangsam', laut: 0.9)),
     ),
     Augenblick(
       zeile: _muetze,

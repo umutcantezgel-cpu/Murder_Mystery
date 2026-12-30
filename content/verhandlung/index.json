@@ -118,5 +118,20 @@
    "Im Mai danach",
    "The following May"
   ]
+ },
+ "zartbitter": {
+  "nach": "zartbitter_09",
+  "titel": [
+   "Mandelbruck gegen Kaspar Lohmann",
+   "Mandelbruck against Kaspar Lohmann"
+  ],
+  "untertitel": [
+   "Zwölf Stühle, zwölf schwarze Scheiben und ein Staatsanwalt mit Zahnweh.",
+   "Twelve chairs, twelve black window panes and a prosecutor with toothache."
+  ],
+  "wann": [
+   "Im März danach",
+   "The following March"
+  ]
  }
 }

@@ -65,7 +65,8 @@ enum Kapitelszene {
 /// Oud, Neon und Sendehaus mit Synthbass. Auf dem Handy klingt überall die erste.
 String _schleichen(String? akte) => switch (akte) {
   _ when _handy => 'schleichen',
-  'schlosskeller' || 'gewoelbe' || 'ravensmoor' || 'zartbitter' => 'schleichen_haus',
+  'schlosskeller' || 'gewoelbe' || 'ravensmoor' => 'schleichen_haus',
+  'zartbitter' => 'schleichen_schoko',
   'siegel' => 'schleichen_sand',
   'blue_palm' || 'sendeschluss' => 'schleichen_neon',
   _ => 'schleichen',
@@ -538,10 +539,20 @@ const Map<String, List<(String?, List<String>)>> kapitelMusik = {
     ('raetsel:r_riss', ['zart_stunde']),
     ('ereignis:e_stiefel8', ['zart_stunde', 'zartbitter_ruhig']),
   ],
+  // Der Kessel ist aus. Bis er wieder antwortet, gibt es keine Musik, nirgends in diesem Kapitel ([ganzStill]). Dann fängt sie
+  // dort an, wo er angefangen hat: mit einem einzelnen „Klonk“. Vor dem schiefen Zahn hält noch einmal alles die Luft an.
   'zartbitter_09': [
-    (null, ['zart_stunde', 'zartbitter_ruhig']),
+    (null, []),
+    ('ereignis:e_klonk', ['zart_klonk']),
+    ('ereignis:e_und_ihre', ['zart_stunde', 'zart_klonk']),
+    ('ereignis:e_koenig', ['zart_klonk', 'zartbitter']),
+    ('ereignis:e_biss', []),
+    ('ereignis:e_vier', ['zart_stunde', 'zartbitter_ruhig']),
   ],
 };
+
+/// Kapitel, in denen `[]` in [kapitelMusik] für alles gilt: auch im Gespräch, im Verhör und vor einem Rätsel bleibt es still.
+const Set<String> ganzStill = {'zartbitter_09'};
 
 /// Die Stücke nach allem, was [weiss] kennt; `null` heißt: wie sonst.
 List<String>? wendeMusik(String? kapitel, bool Function(String merkmal)? weiss) {
@@ -888,6 +899,8 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
   'zartbitter_08': _feierabend,
   'zartbitter_09': [
     (null, {'schoko_kessel': null, 'schoko_laufband': null, 'schoko_walzwerk': null, 'schoko_druck': null, 'schoko_brunnen': null}),
+    // Es klopft wieder, und der große Kessel dreht sich. Die Bänder bleiben stehen: Es ist Feiertag.
+    ('ereignis:e_klonk', {'schoko_kessel': 'quelle_schokokessel', 'schoko_druck': 'quelle_druckmesser', 'schoko_brunnen': 'quelle_schokobrunnen'}),
   ],
 };
 
@@ -952,7 +965,7 @@ Klangbild gerichtKlang(String saal, double druck) => Klangbild(
   zweispurig: true,
   pegel: 0.6,
   spannung: 0.8 * druck,
-  atmosphaere: const {'ventilator': 'atmo_kairo', 'regen': 'atmo_regen', 'studio': 'atmo_studio', 'palme': 'atmo_pool', 'eisblumen': 'atmo_tauwetter', 'lichter': 'atmo_keller', 'eichentuer': 'atmo_burgjuni'}[saal] ?? 'atmo_saalstill',
+  atmosphaere: const {'ventilator': 'atmo_kairo', 'regen': 'atmo_regen', 'studio': 'atmo_studio', 'palme': 'atmo_pool', 'eisblumen': 'atmo_tauwetter', 'lichter': 'atmo_keller', 'eichentuer': 'atmo_burgjuni', 'russfenster': 'atmo_russfenster'}[saal] ?? 'atmo_saalstill',
   ortGilt: true,
   pausen: true,
   wechsel: const ['raetsel_3'],
@@ -996,6 +1009,8 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
   Klangbild fest(String musik, double pegel, {String? atmosphaere}) => Klangbild(musik: musik, pegel: pegel, atmosphaere: atmosphaere ?? ort, ortGilt: gilt && atmosphaere == null);
   return switch (s) {
     Kapitelszene.erkunden || Kapitelszene.gespraech when ohneMusik.contains(ort) => Klangbild(musik: null, atmosphaere: ort, ortGilt: true),
+    Kapitelszene.titel || Kapitelszene.gespraech || Kapitelszene.verhoer || Kapitelszene.raetsel when ganzStill.contains(kapitel) && (stuecke?.isEmpty ?? false) =>
+      Klangbild(musik: null, atmosphaere: ort, ortGilt: true),
     Kapitelszene.titel => fest('geschichte', 0.85),
     Kapitelszene.erkunden when stuecke != null => stuecke.isEmpty
         ? Klangbild(musik: null, atmosphaere: ort, ortGilt: true)

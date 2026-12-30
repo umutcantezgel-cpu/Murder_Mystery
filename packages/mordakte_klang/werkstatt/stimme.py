@@ -217,6 +217,11 @@ def griffzeilen(k):
                   *([{'text': h.get('anfang')}, *({'text': h.get(k), 'sagt': h.get('wer')} for k in ('dann', 'frage', 'falsch')), *({'text': z.get('text'), 'sagt': h.get('wer')} for z in h.get('ziele', ()))] if h.get('handgriff') == 'mitschrift' else ()),
                   *([*({'text': x.get(k), 'sagt': None if x.get('stuhl') else x.get('wer')} for x in h.get('leute', ()) for k in ('vor', 'dank', 'nein')), *({'text': x.get('name')} for x in h.get('dinge', ())), *({'text': h.get(k)} for k in ('anfang', 'frage', 'falsch'))] if h.get('handgriff') == 'verteilen' else ()),
                   *([*({'text': x.get(k)} for x in (*h.get('schloesser', ()), *h.get('schluessel', ())) for k in ('text', 'auf')), *({'text': h.get(k)} for k in ('anfang', 'ganz'))] if h.get('handgriff') == 'schluesselbund' else ()),
+                  *([*({'text': x.get(k), 'sagt': x.get('wer') if k == 'leicht' or w == 'wackelt' else None} for w in ('lasten', 'gegen', 'wackelt') for x in h.get(w, ()) for k in ('text', 'leicht', 'falsch')), {'text': h.get('anfang')}] if h.get('handgriff') == 'entlasten' else ()),
+                  *([*({'text': x.get('text'), 'sagt': x.get('wer')} for w in ('figuren', 'irrt') for x in h.get(w, ())), {'text': h.get('anfang')}] if h.get('handgriff') == 'klappbuch' else ()),
+                  *([*({'text': x.get('text')} for w in ('raeume', 'runde') for x in h.get(w, ())), *({'text': h.get(k)} for k in ('anfang', 'dann'))] if h.get('handgriff') == 'tastenplan' else ()),
+                  *([*({'text': x.get(k), 'sagt': x.get('wer')} for w in ('teile', 'flecken', 'wackelt') for x in h.get(w, ()) for k in ('text', 'falsch')), {'text': h.get('anfang')}, {'text': h.get('strom'), 'sagt': h.get('stromwer')}] if h.get('handgriff') == 'radiobau' else ()),
+                  *([*({'text': x.get(k), 'sagt': x.get('wer') if k == 'dazu' else None} for x in h.get('regler', ()) for k in ('text', 'dazu')), *({'text': h.get(k)} for k in ('anfang', 'ganz'))] if h.get('handgriff') == 'kopfhoerer' else ()),
                   *([*({'text': x.get(k)} for x in h.get('leitungen', ()) for k in ('zettel', 'aus')), *({'text': h.get(k)} for k in ('anfang', 'frage', 'falsch', 'ganz'))] if h.get('handgriff') == 'hausstrom' else ()),
                   *([*({'text': x.get(k)} for x in h.get('zeichen', ()) for k in ('text', 'da')), *({'text': h.get(k)} for k in ('anfang', 'danach', 'ganz')), *({'text': f} for f in h.get('falsch', ()))] if h.get('handgriff') == 'zeichensprache' else ()),
                   *([*({'text': x.get(k), 'sagt': {'sagt': x.get('von', x.get('wer')), 'nein': x.get('wer')}.get(k)} for x in h.get('plaetze', ()) for k in ('text', 'hoert', 'sagt', 'nein', 'da')), *({'text': h.get(k)} for k in ('anfang', 'falsch', 'ganz'))] if h.get('handgriff') == 'querschnitt' else ()),
@@ -282,7 +287,7 @@ def griffzeilen(k):
                 yield ('rede', x['sagt'], x['text']) if x.get('sagt') else ('fund', '', x['text'])
         # In einer Hörfolge ruft jemand selbst, und zwar jedes Mal, wenn man das Geräusch antippt.
         for x in h.get('bilder', ()):
-            if x.get('ruf'):
+            if isinstance(x, dict) and x.get('ruf'):
                 yield 'rede', x.get('wer', ''), x['ruf']
         for x in h.get('kinder', ()):
             if isinstance(x, dict) and x.get('antwort'):
@@ -662,8 +667,10 @@ def buntzeilen(repo):
     hinten = [z for f in folgen for z in [*(('philomena', t) for t in f['vorspiel']), *((x['wer'], x['sagt']) for x in f['leute']), *((x['wer'], x['text']) for x in f['loesung'])]]
     # Kassandra sitzt auch an der Abendkasse (lib/kasse). Ihre Sprüche dort stehen bei den Texten der Oberfläche.
     kasse = [('kassandra', {KURZ: t}) for k, t in json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text()).items() if k.startswith('kasse_spruch_')]
+    # „Die Generalprobe“ sagt sie auch an, vor den Mäusen (lib/generalprobe).
+    probe = [('philomena', {KURZ: t}) for k, t in json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text()).items() if k in ('probe_gruss', 'probe_wieder', 'probe_schon') or k.startswith('probe_ende_')]
     # Dieselbe Person sagt denselben Satz nur einmal.
-    return list({(wer, t[KURZ]): (wer, t[KURZ], ENSEMBLE[wer]) for wer, t in [*(('philomena', t) for t in alle if '{wer}' not in t[KURZ]), *hinten, *kasse]}.values())
+    return list({(wer, t[KURZ]): (wer, t[KURZ], ENSEMBLE[wer]) for wer, t in [*(('philomena', t) for t in alle if '{wer}' not in t[KURZ]), *hinten, *kasse, *probe]}.values())
 
 
 def bunterabend(repo, arbeit):
@@ -1106,6 +1113,14 @@ def stadtzeilen(repo):
         brett += [('timo', t) for t in schach['lehre'].values()]
         h = schach['heft']
         brett += [(h['wer'], t) for k in ('start', 'richtig', 'falsch') for t in h[k]] + [(h['wer'], h[k]) for k in ('vierzehn', 'fertig')]
+    if boule := dazu('boule'):
+        # Emils zwölf Würfe liest er selbst vor, auch was auf der Rückseite steht.
+        for g in boule['gegner']:
+            for s in (s for v in g.values() if isinstance(v, list) for satz in v for s in ([satz] if isinstance(satz, str) else satz)):
+                if not s.startswith('>'):
+                    brett.append(('', s[2:]) if s.startswith('# ') else (g['id'], s))
+        brett += [('emil', k[x]) for k in boule['kunst'] for x in ('text', 'rueck')]
+        brett += [('', t) for t in (boule['kiste'], boule['platz'], boule['karten'], *boule['brief'].split('\n\n'), *(s['text'] for s in boule['sets']), *(knoepfe['boule_kugeln_neu'].replace('{name}', s['name']) for s in boule['sets']))]
     if k := dazu('kanal'):
         kanal = [*(k[x] for x in ('schild', 'wieder', 'leer', 'fertig')), *(f['text'] for g in k['sammlungen'] for f in g['funde']), *(t for x in k['schrott'] for t in x['texte'])]
         kanal += [*(x['text'] for w in ('laterne', 'verein') for x in k[w]), k['kassette']['text'], *k['kassette']['blatt'], k['kassette']['ende'], k['kleid']['text']]
@@ -1265,17 +1280,21 @@ def gerichtszeilen(repo, akte):
         wer = sprecher(text, namen, None, davor) if not sitz else [f"bank_{sitz['look'].get('gender', 'm')}"] * len(ZITAT.findall(text))
         for i, rede in enumerate(ZITAT.findall(text)):
             for z in KAPITELZITATE.get(kennung, ()):
-                if z['de'] in rede and z.get('im', '') in text:
+                if 'wer' in z and z['de'] in rede and z.get('im', '') in text:
                     wer[i] = z['wer']
                     break
         return wer
+
+    def anders(text):
+        """Eine einzelne Zeile, die jemand anders sagt als sonst, etwa ohne Zahnweh (`zeile` in kapitelzitate.json)."""
+        return next((z['zeile'] for z in KAPITELZITATE.get(kennung, ()) if 'zeile' in z and z['de'] in text), None)
 
     def zeilen(wo, liste):
         davor = []
         for wer, *t in liste or ():
             if wer != 'ich':
                 reden = [rolle(p) if p else None for p in redner(t[0], davor[-6:])] if not wer else []
-                yield wo, wer or '', t[n], [STIMME, 0] if not wer else rolle(wer), reden if any(reden) and len(ZITAT.findall(t[n])) == len(reden) else []
+                yield wo, wer or '', t[n], [STIMME, 0] if not wer else anders(t[0]) or rolle(wer), reden if any(reden) and len(ZITAT.findall(t[n])) == len(reden) else []
             davor.append((wer or '', t[0]))
 
     for szene in v['szenen'].values():
@@ -1752,6 +1771,8 @@ HERKUNFT = {
     # Eine Wache nachts im Haus: Die Rufe werfen die Wände zurück, das Brummen bleibt bei ihr.
     'ruft': 'highpass=f=110,equalizer=f=2300:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=3:attack=4:release=90:makeup=2,aecho=0.85:0.75:29|47|83|131:0.2|0.15|0.1|0.06',
     'brummt': 'highpass=f=80,highshelf=f=3000:g=-4,aecho=0.9:0.6:23|41|67:0.14|0.1|0.06',
+    # Zahnweh: Der Mund geht nur halb auf, und eine Backe ist dicker als die andere.
+    'backe': 'highpass=f=100,lowpass=f=2300:p=1,equalizer=f=380:t=q:w=1:g=6,equalizer=f=1500:t=q:w=1.1:g=-6,lowpass=f=4200,aecho=0.9:0.6:13|23|37:0.10|0.07|0.05',
     'leise': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=3,highshelf=f=2600:g=-5',
     # Ein Lautsprecher über dem Wasser: Die Speicher drüben sagen es noch einmal, und dann der Strom.
     'hafen': 'highpass=f=300,lowpass=f=3500,equalizer=f=1250:t=q:w=0.9:g=4,acompressor=threshold=-26dB:ratio=4:attack=4:release=110:makeup=3,asoftclip=type=tanh,aecho=0.85:0.8:190|410|730:0.26|0.15|0.07',
@@ -1789,8 +1810,8 @@ def klangbild(x, halbtoene=None):
         kette = 'highpass=f=90,equalizer=f=2800:t=q:w=1:g=1.5,aecho=0.9:0.6:13|23|37:0.10|0.07|0.05'
         kette = next((HERKUNFT[a] for a in art if a in HERKUNFT), kette)
         langsam = {'alt', 'leise', 'langsam', 'geklebt'} & {*art}
-        if halbtoene or langsam:
-            kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:tempo={0.93 if langsam else 1}:formant=shifted,' + kette
+        if halbtoene or langsam or 'flink' in art:
+            kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:tempo={0.93 if langsam else 1.14 if 'flink' in art else 1}:formant=shifted,' + kette
         if 'teppich' in art:
             kette = 'lowpass=f=1900,aecho=0.8:0.9:5|9|14|21:0.42|0.34|0.26|0.18,' + kette
         # Beides vor der Tonlage: Hinter rubberband läuft vibrato aus dem Ruder.

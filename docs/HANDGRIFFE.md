@@ -1071,6 +1071,87 @@ Regeln: `querschnitt_spiel.dart`, Bild: `bild/querschnitt.dart`, alle Zimmer: `b
 Zimmer: `bett`, `tuer`, `pult`, `fenster`, `kueche`, `speisekammer`, `karten`, `haeuschen`, `gepaeck`, `uebergang`, `schreibabteil`, `etagenbett`, `abteil`, `sofa`, `zeichenzelt`, `teezelt`, `generatorzelt`, `funkzelt`, `salonzelt`, `amtszelt`, `vorratszelt`, `pressezelt`, `bogentuer`, `eiskuebel`, `buffet`, `kaminbank`, `regie`, `kamera`, `maske`, `kieskiste`, `punkt`, `keksdose`, `klavier`, `praxis`, `radiozimmer`, `heizkeller`, `strickstuhl`, `suppentopf`, `haengematte`, `kasse`, `schreibtisch`. Ein neues ist eine Zeile in `raumbilder` mit einem Maler für hinten und einem für vorn. Zwei Zimmer hintereinander in der Liste
 (das erste und zweite, das dritte und vierte) liegen immer nebeneinander.
 
+## `klappbuch`: Gesicht, Kostüm und Beine
+
+Ein Buch mit Spirale, jede Seite ist in drei Streifen geschnitten: oben ein ausgeschnittenes Foto, in der Mitte ein Kostüm, unten die Beine und was jemand tut, beides mit Filzstift gemalt.
+Man zieht jeden Streifen für sich zur Seite (oder tippt: rechts vor, links am Rand zurück) und klammert fest, was zusammengehört. Stimmen alle drei, springt die Figur ausgeschnitten auf das Regal, sonst sagt die Klammer, ob schon zwei passen.
+Am Ende geht ein Vorhang auf, und alle verbeugen sich. Regeln: `klappbuch_spiel.dart`, Buch: `bild/klappbuch.dart`, Kostüme und Beine: `bild/klappkostueme.dart` (dreizehn und dreizehn, an Hals und Hüfte gleich breit, also passt jedes an jedes).
+Die Gesichter sind die Bildnisse der Personen aus dem Kapitel.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `figuren` | zwei bis acht: `id`, `kopf` (wessen Gesicht, sonst `id`) oder `look`, `kleid`, `beine`, die Zeilen `name` und `dazu`, `als` und `alsdazu`, `tut` und `tutdazu`, `text` (wenn alles beisammen ist), `wer` (wer das sagt) |
+| `irrt` | ein Satz für genau eine falsche Mischung: `kopf`, `kleid`, `beine` (Kennungen von Figuren, was fehlt, ist egal), `text`, `wer` |
+| `anfang` | was zu Beginn dasteht |
+
+## `entlasten`: jemanden wörtlich entlasten
+
+Auf einer Serviette ist mit dem Kugelschreiber eine Waage gemalt. Links liegt auf eisernen Gewichten, was gegen jemanden spricht, rechts hängt dieser Jemand in der Luft und hält sich fest.
+Darunter (quer: daneben) liegt, was dagegen spricht. Zieht man es auf den richtigen Verdacht, wird aus dem Gewicht Papier, ein Ballon trägt es fort, und die rechte Schale sinkt ein Stück. Was nur nett ist, wiegt nichts.
+Liegt links nichts mehr, steht der Name da, und man streicht ihn mit dem Stift durch. Darunter schreibt sich, was übrig bleibt. Wer lieber tippt, tippt erst das eine und dann das andere an.
+Regeln und Schwingen der Waage: `entlasten_spiel.dart`, Bilder: `bild/entlasten.dart` (auch die Figuren), die Sachen: `bild/fundstuecke_verdacht.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `name`, `figur` | wer in der Luft hängt, und wie er aussieht: `mann`, `frau`, `katze`, `hund`, `papagei` |
+| `lasten` | ein bis sechs: `id`, `was` (ein Fundstück), `name` (ein Wort, steht auf dem Gewicht), `text` (der Verdacht), `leicht` (was dasteht, wenn er weg ist), `wer` (wer das sagt) |
+| `gegen` | höchstens acht: `was`, `name`, `text`, `gegen` (Kennung des Verdachts), ohne `gegen` ist es nur nett, dann steht `falsch` da |
+| `rest` | die Zeilen, die am Ende übrig bleiben (`text`) |
+| `wackelt` | was jemand sagt, wenn man danebenliegt oder ihn anstupst (`text`, `wer`) |
+| `anfang` | was zu Beginn dasteht |
+
+## `tastenplan`: ein Haus liegt auf einer Tastatur
+
+Auf dem Klavierdeckel liegt ein Grundriss mit Berg und Tal, darunter genauso breit zwei Oktaven. Die Farbe der Taste sagt, auf welcher Seite des Hauses man ist, ihr Platz, wie weit links.
+Erst spielt jemand einen Ton, die Taste leuchtet auf, und man tippt das Zimmer an, das er meint. Danach geht ein Hut durch das Haus, und man schlägt selbst die Taste an, bevor das echte Klavier denselben Ton spielt.
+Jedes Zimmer hat mehrere Tasten, jede davon gilt. Wer zu spät ist, bekommt das Zimmer am Ende noch einmal, höchstens dreimal. Falsche Zimmer und Tasten strichelt der Bleistift, damit man sieht, was man gemeint hätte.
+Regeln: `tastenplan_spiel.dart`, Bilder: `bild/tastenplan.dart` (auch die Möbel von oben).
+
+| Feld | Bedeutung |
+| --- | --- |
+| `raeume` | je Seite ein bis fünf, von links nach rechts: `id`, `name` (kurz, steht auf dem Plan), `seite` (`berg` oder `tal`), `b` (Breite, zählt nur im Vergleich), `bild` (`bett`, `schreibtisch`, `klavier`, `palme`, `kessel`, `tassen`, `pforte`, `bank`, `buecher`, `wanne`, `tisch`, `sessel`, `herd`, `treppe`, `kiste`), `text` (wenn man es zu seinem Ton gefunden hat) |
+| `hoert` | die Zimmer, deren Ton man hört, mit Komma ohne Leerzeichen. Fehlt es, beginnt gleich der zweite Teil |
+| `runde` | wohin der Hut geht: `raum`, `text` (wenn der Ton kommt) |
+| `berg`, `spiegel` | `schwarz`: die schwarzen Tasten sind die Bergseite. `true`: links auf den Tasten ist rechts im Haus. Beides steht von selbst am Rand des Plans |
+| `rand` | noch eine Zeile am Rand |
+| `eile` | so viele Sekunden wartet das Klavier. Ohne wartet es, bis man die Taste hat. Wer mit den Pfeiltasten spielt, hat mehr Zeit |
+| `figur` | `katze`: statt des Hutes geht eine Katze |
+| `anfang`, `dann` | was zu Beginn der beiden Teile dasteht |
+
+## `radiobau`: aus vier Sachen wird ein Radio
+
+Auf der Decke liegt ein Brett mit vier Plätzen (Antenne, Detektor, Strom, Lautsprecher), daneben liegen vier bis acht Dinge, die kein Radio sind. Drei Schritte:
+Erst zieht man jedes Ding dorthin, wo es etwas taugt. Dann verbindet man die Schrauben mit blankem Draht, so wie es auf dem Plan steht. Der Draht folgt dem Finger um die Teile herum,
+zwei Drähte dürfen sich nie berühren, und an der Batterie zählen Plus und Minus. Wer lieber tippt, tippt zwei Schrauben an, und der Draht sucht sich seinen Weg. Ein Tipp auf einen Draht nimmt ihn ab.
+Zuletzt schiebt man die Nadel über den Kristall, bis das Rauschen zur Stimme wird, und hält sie dort ruhig. Die Linie über dem Kristall zeigt dasselbe wie der Ton: kraus ist Rauschen, golden ist richtig.
+Regeln und Wegsuche: `radiobau_spiel.dart`, Bilder: `bild/radiobau.dart`, die Sachen: `bild/fundstuecke_basteln.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `teile` | vier bis acht: `was` (ein Fundstück), `platz` (`antenne`, `detektor`, `strom`, `lautsprecher`; ohne taugt es zu nichts), `name`, `text` (wenn es sitzt), `falsch` (wenn es falsch liegt), `wer` (wer beides sagt) |
+| `plaetze` | die vier Plätze: oben links, oben rechts, unten links, unten rechts, mit Komma ohne Leerzeichen. Liegen Nachbarn auf dem Plan über Kreuz, muss ein Draht außen herum. Lösbar ist jede Anordnung |
+| `plus` | an welcher Seite der Batterie das Plus ist, `links` oder `rechts` |
+| `flecken` | bis zu fünf Stellen auf dem Kristall, genau eine mit `richtig`: `klang` (eine Schleife `quelle_…`), `hoehe`, `text`, `wer` |
+| `saat` | wo die Stellen liegen |
+| `zittern`, `wackelt` | wie oft die Nadel vor Freude wegrutscht, und wer dabei was sagt (`text`, `wer`) |
+| `anfang`, `strom`, `stromwer` | was zuerst dasteht, und was jemand sagt, wenn der letzte Draht sitzt |
+
+## `kopfhoerer`: wo hängt das Mikrofon?
+
+Ein Mischpult mit bis zu sechs Reglern, deren Schilder abgefallen sind, und bis zu acht lebendige Bilder von Orten. Man zieht den Stecker des Kopfhörers in eine Buchse (oder
+tippt sie an) und hört hinein: Schleife und einzelne Geräusche des Ortes, im selben Takt zuckt die Nadel, und im selben Takt rührt sich das richtige Bild. Wer ohne Ton spielt,
+vergleicht Nadel und Bild. Nach knapp drei Sekunden steht auch da, was man hört. Dann zieht man das Kreppband des Ortes an den Regler oder tippt das Bild an.
+Knistert es, dreht man den Stecker in der Buchse, bis es klar wird. Ist fast nichts zu hören, dreht man am runden Knopf lauter (zu laut geht auch).
+Regeln und Takte: `kopfhoerer_spiel.dart`, Pult: `bild/kopfhoerer.dart`, Orte: `bild/kopfhoerer_orte.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `regler` | zwei bis sechs, von links nach rechts: `nr` (die Zahl auf dem Blech), `ort`, `name` (auf dem Schild), `text` (was man hört), `dazu` und `wer` (was jemand sagt, wenn das Schild klebt), `wackelt` (Wackelkontakt), `leise` (erst aufdrehen) |
+| `ort` | `foyer`, `studio`, `bergstation`, `telefon`, `kabine`, `kueche`, `uhren`, `gans`, `regen`, `schmiede`, `naehstube`, `schlafzimmer`; jeder nur einmal |
+| `leer` | Orte ohne Mikrofon: `ort`, `name` |
+| `bilder` | die Reihenfolge der Bilder, Orte mit Komma ohne Leerzeichen |
+| `anfang`, `ganz` | was zuerst und was zum Schluss dasteht |
+
 ## `schluesselbund`: welcher Schlüssel passt?
 
 Ein großer Ring mit bis zu neun Schlüsseln und bis zu vier Schlösser. Auf dem Blech jedes Schlosses sind Rillen: Dort sitzt innen ein Ring, und genau dort braucht der Bart eine

@@ -14,11 +14,16 @@ Ein Programm aus allen Partyspielen, mit einem Punktestand für alles (`/gemeins
 | groß: Das Haus Unruh | ein verschlossener Schrank, ab vier Leuten zwei gleiche für zwei Mannschaften | 5 für alle, die ihn aufbekommen, sonst 2 ab der Hälfte der Fächer, sonst 1 |
 | groß: Das Gerücht | ein Satz geht als Zeichnung herum, höchstens vier Stationen | 5, 3, 2, sonst 1; an einem Gerät und zu zweit bekommen alle gleich viel, je mehr heil ankommt |
 | groß: Gesucht! | jede Person rät einmal, alle anderen beschreiben mit heimlicher Vorschrift; an einem Gerät ist es das Handy an der Stirn | 5, 3, 2, sonst 1 |
+| groß: Hotel Sonderbar | ein Zimmer, reihum eine Frage an Herrn Leise, wer es weiß, klingelt; an einem Gerät klingelt, wer es gerade hat | 5, 3, 2, sonst 1 |
 | Wer von uns? | alle zeigen auf eine Person | 2, wenn die meisten es auch finden, 1 für die Person |
 | Das volle Glas | schätzen, was im Glas war | 3, 2, 1, genau getroffen einen mehr |
 | Punkt zwölf | tippen, wenn der unsichtbare Zeiger oben steht | 3, 2, 1 |
 | Auf frischer Tat | den Einbrecher am Fenster antippen | 3, 2, 1 |
 | Der Butler war’s! | acht winzige Aufgaben, für alle dieselben; zuerst zählt, wie viele gelingen, dann die Zeit | 3, 2, 1, ohne Patzer einen mehr |
+| Gerecht geteilt | eine schiefe Torte mit einem Schnitt halbieren; danach liegen alle Schnitte auf derselben Torte | 3, 2, 1, genau die Hälfte einen mehr |
+| Was fehlt? | dreimal ein Tisch voller Requisiten, Vorhang, und eine ist weg; es zählt die Zeit, ein falscher Griff kostet drei Sekunden | 3, 2, 1 |
+| Das Monokel | ein Kreis in einem Zug auf den Schminkspiegel, danach trägt jede Person ihr eigenes Glas | 3, 2, 1 |
+| Der Applaus | Philomena klatscht dreimal einen Takt vor, alle klatschen ihn nach; es zählt, wie weit jeder Abstand im Schnitt danebenlag | 3, 2, 1 |
 
 Sinkt die Zahl der Leute unter drei, springt für eine Alibi-Nummer etwas anderes ein (`umgestellt`).
 
@@ -28,7 +33,7 @@ Sinkt die Zahl der Leute unter drei, springt für eine Alibi-Nummer etwas andere
 
 Ein weiteres großes Spiel braucht: Regeln als `Tischregeln`, eine Seite mit dem Mixin `AmTisch` und einem `neben`, einen Wert in `Nummernart`, seinen ersten Zug in `_vorhangAuf` und seine Punkte in `_werteGross`.
 
-Eine weitere kurze Nummer braucht: einen Wert in `Nummernart`, eine Seite in `nummern/`, die genau eine Zahl abgibt, und einen Fall in `abstand` oder `_werteKlein`. Alles Zufällige kommt aus `saat`, damit überall dasselbe zu sehen ist. „Der Butler war’s!“ nimmt sich dafür die ganze Bühne (`nummern/butler.dart`, `_dient` in `seite.dart`) und packt Patzer und Zehntelsekunden in seine eine Zahl (`Klingelsturm`).
+Eine weitere kurze Nummer braucht: einen Wert in `Nummernart`, eine Seite in `nummern/`, die genau eine Zahl abgibt, und einen Fall in `abstand` oder `_werteKlein`. Alles Zufällige kommt aus `saat`, damit überall dasselbe zu sehen ist. „Der Butler war’s!“ nimmt sich dafür die ganze Bühne (`nummern/butler.dart`, `_dient` in `seite.dart`) und packt Patzer und Zehntelsekunden in seine eine Zahl (`Klingelsturm`). Muss die Auflösung mehr wissen als eine Zahl, steckt alles in dieser einen: „Gerecht geteilt“ packt Anteil und Schnitt zusammen (`torte.dart`), „Das Monokel“ die Rundung und acht Abstände für die Form (`monokel.dart`). Bilder dieser Nummern: `tool/bild/kleine_nummern_test.dart`, Rechnung und Bedienung: `test/bunterabend/kleine_nummern_test.dart`.
 
 ## Alle an einem Gerät
 
@@ -56,6 +61,18 @@ Texte in `tool/bunterabend/leute.txt` (Ensemble) und `staffel.txt` (Abende, Aufb
 
 Gesprochen werden Vorspiel und Geständnis, sobald sie im Band `bunterabend` liegen. Die Rolle ist die Kennung aus `leute.txt`.
 
+## Die Generalprobe
+
+`/generalprobe` (zweiter Knopf am Plakat, Abendkasse, Kalender): die acht kurzen Nummern, die ohne andere Leute auskommen, für eine Person. Philomena sagt sie an wie immer, im Saal sitzen nur Mäuse. Code in `lib/generalprobe/`.
+
+- `probe.dart`: `Probenplan.fuerTag` lost aus dem Datum sechs Nummern aus, überall dieselben, am Wochenende schwerer. `Probe.bewerte` macht aus einer Antwort null bis hundert, daraus werden null bis zehn klatschende Mäuse. Eine neue kurze Nummer, die allein geht, gehört in `probenNummern` und braucht hier einen Maßstab.
+- Beide Seiten zeigen dasselbe Spielfeld: `spielfrage`, `spielfeld`, `abgabewort` und `loesung` in `lib/bunterabend/nummern/loesung.dart`.
+- `maeuse.dart` malt die Mäuse, `saal.dart` die Reihe nach jeder Nummer, den ganzen Saal am Schluss und den angeknabberten Ausschnitt aus dem Käseblatt.
+- Zwölf Stammgäste kommen nach und nach, sobald insgesamt genug Mäuse geklatscht haben (`tool/generalprobe/stammgaeste.txt`, wer woran zu erkennen ist: `Mausding`).
+- Die Kritik setzt sich aus Überschrift, Anfang, Lob für die beste, Tadel für die schwächste Nummer und Schluss zusammen (`tool/generalprobe/kaeseblatt.txt`). Danach `python3 tool/generalprobe/bauen.py`.
+- Im Spielstand (`Bunterabendstand`): ganze Proben, Mäuse, bester Beifall je Nummer, und was am jeweiligen Tag beim ersten Mal herauskam. Übungen zählen nur für den besten Beifall.
+- Ansehen: `flutter test --no-pub tool/bild/generalprobe_test.dart` (`GERAET=klein|pc SPRACHE=en`), `test/generalprobe` spielt das Programm eines Tages ganz durch.
+
 ## Inhalt schreiben
 
 | Datei in `tool/bunterabend/` | Inhalt |
@@ -64,6 +81,7 @@ Gesprochen werden Vorspiel und Geständnis, sobald sie im Band `bunterabend` lie
 | `ansagen.txt` | was Philomena vor jeder Nummer sagt, zur Eröffnung und vor der letzten |
 | `tafel.txt` | was sie zum Punktestand sagt (`fuehrt`, `knapp`, `wechsel`, `schluss`) |
 | `leute.txt`, `staffel.txt` | „Hinter dem Vorhang“ |
+| `tool/generalprobe/` | Käseblatt und Stammmäuse |
 
 ```bash
 python3 tool/bunterabend/bauen.py              # prüft die Texte und schreibt content/bunterabend/vorrat.json

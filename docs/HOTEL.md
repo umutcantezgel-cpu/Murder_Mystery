@@ -12,6 +12,24 @@ fragt ihn aus, er antwortet nur mit Ja, Nein oder „Spielt keine Rolle“, und 
   Egal mit. Alle anderen fragen frei. Geht mit beliebig vielen Leuten, auch im Auto. Was so erzählt wurde, hängt silbern
   am Brett und zählt für den Tee.
 
+- **Jeder am eigenen Gerät** (`/hotel/runde`, Treffpunkt `/gemeinsam?ziel=hotel`): Zwei bis zehn Leute fragen denselben
+  Portier aus und raten um die Wette. Reihum stellt jemand eine von drei Fragen, alle hören die Antwort. Wer es zu wissen
+  glaubt, klingelt und wählt heimlich eine der vier Erklärungen.
+
+## Mit eigenem Gerät: Punkte und Regeln
+
+- Klingeln bringt sechs Punkte, nach drei Fragen fünf, nach fünf vier, nach sieben drei, danach zwei. Wer bis zum Schluss
+  wartet, bekommt für die richtige Erklärung noch einen. Eine falsche kostet nichts, aber wer geklingelt hat, fragt nicht
+  mehr mit.
+- Bringt eine Frage einen neuen Fund ins Gästebuch, gibt es dafür einen Punkt. Unter den drei Fragen ist immer eine, die
+  etwas bringt, solange es noch etwas zu finden gibt. Welche, steht nicht dabei.
+- Eine Nacht hat ein, drei oder fünf Zimmer. Jedes Gerät schickt mit, welche Zimmer es schon kennt; die kommen erst dran,
+  wenn alles andere erzählt ist. Was erzählt wurde, hängt danach silbern am eigenen Brett. Zimmer neunundvierzig bleibt zu.
+- Herr Leise spricht nur aus dem Gerät, das eingeladen hat, sonst redet er in einem Zimmer aus jedem Handy.
+- Dieselben Seiten laufen als große Nummer im bunten Abend, dort mit einem einzigen Zimmer und auch an einem Gerät.
+- Die Regeln stehen in `lib/hotel/gemeinsam/tisch.dart`, die Seiten in `seite.dart` daneben, ausprobiert in
+  `test/hotel/spaet_test.dart`, Bilder mit `tool/bild/spaet_test.dart` (`GERAET=klein,pc,quer`, `SPRACHE=en`, `SAAT=9`).
+
 ## Sterne
 
 Drei, und mindestens einer bleibt. Einen kosten: jeder Wink, jede falsche Erklärung, und mehr Fragen als `frei` (Zahl der
@@ -27,6 +45,7 @@ Funde plus fünf). `test/hotel/vorrat_test.dart` rechnet nach, dass jedes Zimmer
 | `lib/hotel/empfang.dart` | die Rezeption als Bild: Portier, Lampe, Glocke, Katze, das Schild mit der Antwort |
 | `lib/hotel/nachtpult.dart` | allein am Pult, Auflösung |
 | `lib/hotel/portierpult.dart` | das Pult für die Runde |
+| `lib/hotel/gemeinsam/` | mit einem Gerät für jeden: Regeln und Seiten |
 | `lib/hotel/hotel_seite.dart` | Schlüsselbrett, Nachlesen, Teestunde, Wege zwischen allem |
 | `lib/hotel/schluessel.dart`, `teile.dart` | Schlüssel, Zettel, Gästebuch, Karten |
 | `tool/hotel/` | die Texte und `bauen.py` |

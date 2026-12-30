@@ -1308,6 +1308,112 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const klappbuchSzene = <String, Object?>{
+  'handgriff': 'klappbuch',
+  'id': 'klappbuch',
+  'titel': 'Wer steckt worunter?',
+  'figuren': [
+    {'id': 'sacht', 'kleid': 'eule', 'beine': 'luke', 'name': 'Frau Sacht', 'dazu': 'die Souffleuse', 'als': 'Die Eule', 'tut': 'Sagt fremde Sätze zu Ende.', 'text': 'Die kennt jeden Satz.', 'wer': 'milo'},
+    {'id': 'krall', 'kleid': 'schneemann', 'beine': 'schnee', 'name': 'Herr Krall', 'dazu': 'von der Bühnentechnik', 'als': 'Der Schneemann', 'tut': 'Kennt Schnee nach Nummern.'},
+    {'id': 'kubin', 'kleid': 'anzug', 'beine': 'heizung', 'name': 'Herr Kubin', 'dazu': 'der Hausmeister', 'als': 'Der Herr mit dem Scheitel', 'tut': 'Sagt erst Nein und klopft den Heizkörper ab.'},
+    {'id': 'petersen', 'kleid': 'overall', 'beine': 'gong', 'name': 'Herr Petersen', 'dazu': 'erster Stock links', 'als': 'Der Mann im Overall', 'tut': 'Entschuldigt sich bei einem Gong.'},
+  ],
+  'irrt': [
+    {'kopf': 'kubin', 'kleid': 'petersen', 'text': 'Der Hausmeister als Hausmeister?', 'wer': 'milo'},
+  ],
+};
+
+const entlastenSzene = <String, Object?>{
+  'handgriff': 'entlasten',
+  'id': 'entlasten',
+  'titel': 'Gegen Dale, für Dale',
+  'name': 'Dale Whitmore',
+  'lasten': [
+    {'id': 'stiefel', 'was': 'stiefel', 'name': 'Stiefel', 'text': 'Er besitzt Cowboystiefel.', 'leicht': 'Ich trage die nie.', 'wer': 'dale'},
+    {'id': 'police', 'was': 'papiere', 'name': 'Police', 'text': 'Er hat Luckys Leben versichert.'},
+    {'id': 'vorhang', 'was': 'vorhanghand', 'name': 'Vorhang', 'text': 'Am Vorhang ist eine Hand mit einem breiten Ring.'},
+    {'id': 'allein', 'was': 'uhr', 'name': 'Allein', 'text': 'Er war um zehn nach zwölf allein.'},
+  ],
+  'gegen': [
+    {'was': 'leerehand', 'name': 'Leere Finger', 'text': 'An seinen Fingern steckt gar nichts.', 'gegen': 'vorhang'},
+    {'was': 'laechelknopf', 'name': 'Ehrliches Gesicht', 'text': 'Ein ehrliches Gesicht.', 'falsch': 'Das wiegt leider nichts.'},
+    {'was': 'preisetikett', 'name': 'Preisschild', 'text': 'Das Preisschild klebt noch an der Sohle.', 'gegen': 'stiefel'},
+    {'was': 'wildlederschuh', 'name': 'Trockene Schuhe', 'text': 'Seine Schuhe waren nie im Regen.', 'gegen': 'allein'},
+    {'was': 'stempel', 'name': 'Kein Stempel', 'text': 'Ohne Stempel zahlt niemand einen Cent.', 'gegen': 'police'},
+  ],
+  'rest': [
+    {'text': 'Ein breiter Ring'},
+    {'text': 'Eine große Hand'},
+  ],
+  'wackelt': [
+    {'text': 'Bitte nicht wackeln!', 'wer': 'dale'},
+  ],
+};
+
+const tastenplanSzene = <String, Object?>{
+  'handgriff': 'tastenplan',
+  'id': 'tastenplan',
+  'titel': 'Ein Haus mit Tasten',
+  'rand': 'Bitte nur einmal anschlagen.',
+  'raeume': [
+    {'id': 'zimmer', 'name': 'Heddas Zimmer', 'seite': 'berg', 'b': 10, 'bild': 'bett', 'text': 'Der tiefste Ton im ganzen Haus.'},
+    {'id': 'schwester', 'name': 'Schwestern', 'seite': 'berg', 'b': 8, 'bild': 'schreibtisch'},
+    {'id': 'tages', 'name': 'Tagesraum', 'seite': 'berg', 'b': 12, 'bild': 'klavier'},
+    {'id': 'winter', 'name': 'Wintergarten', 'seite': 'berg', 'b': 9, 'bild': 'palme'},
+    {'id': 'keller', 'name': 'Keller', 'seite': 'tal', 'b': 11, 'bild': 'kessel'},
+    {'id': 'kueche', 'name': 'Teeküche', 'seite': 'tal', 'b': 7, 'bild': 'tassen'},
+    {'id': 'eingang', 'name': 'Eingang', 'seite': 'tal', 'b': 12, 'bild': 'pforte', 'text': 'An der Pforte. Hoch und schwarz.'},
+    {'id': 'terrasse', 'name': 'Terrasse', 'seite': 'tal', 'b': 9, 'bild': 'bank'},
+  ],
+  'hoert': 'zimmer,eingang,winter',
+  'runde': [
+    {'raum': 'kueche', 'text': 'Vierzig Tassen und ein Ton.'},
+    {'raum': 'zimmer', 'text': 'Der tiefste, den er hat.'},
+  ],
+  'eile': 8,
+};
+
+const radiobauSzene = <String, Object?>{
+  'handgriff': 'radiobau',
+  'id': 'radiobau',
+  'titel': 'Was wird woraus?',
+  'teile': [
+    {'was': 'batterie', 'platz': 'strom', 'name': 'Klingelbatterie', 'text': 'Die vermisst niemand.', 'wer': 'student'},
+    {'was': 'socken', 'name': 'Socken', 'falsch': 'Die können leider gar nichts.', 'wer': 'student'},
+    {'was': 'eierschneider', 'platz': 'antenne', 'name': 'Eierschneider', 'falsch': 'Dort schneidet er nur die Luft in Scheiben.', 'wer': 'student'},
+    {'was': 'trichter', 'platz': 'lautsprecher', 'name': 'Blechtrichter'},
+    {'was': 'kristall', 'platz': 'detektor', 'name': 'Kristall aus der Manteltasche'},
+    {'was': 'loeffel', 'name': 'Suppenlöffel'},
+  ],
+  'plaetze': 'antenne,lautsprecher,strom,detektor',
+  'plus': 'rechts',
+  'saat': 5,
+  'zittern': 2,
+  'flecken': [
+    {'richtig': true, 'klang': 'quelle_grammophon', 'text': 'Buonasera!'},
+    {'klang': 'quelle_pfeifton', 'hoehe': 0.8, 'text': 'Hier pfeift es.'},
+    {'klang': 'quelle_funk', 'text': 'Hier knackt es.'},
+  ],
+  'wackelt': [
+    {'text': 'Da war jemand!', 'wer': 'student'},
+  ],
+};
+
+const kopfhoererSzene = <String, Object?>{
+  'handgriff': 'kopfhoerer',
+  'id': 'kopfhoerer',
+  'titel': 'Fünf Regler',
+  'regler': [
+    {'nr': '3', 'ort': 'foyer', 'name': 'Foyer', 'text': 'Achtzig Leute, die alle gleichzeitig nicht husten', 'dazu': 'Einer wickelt ein Bonbon aus.', 'wer': 'hedda'},
+    {'nr': '5', 'ort': 'studio', 'name': 'Studio eins', 'text': 'Neun Stühle, einer davon wackelt'},
+    {'nr': '8', 'ort': 'bergstation', 'name': 'Bergstation', 'text': 'Ein Seil, das singt', 'wackelt': true},
+    {'nr': '9', 'ort': 'telefon', 'name': 'Telefonleitungen', 'text': 'Fünfmal Tuten'},
+    {'nr': '12', 'ort': 'kabine', 'name': 'Kabine', 'text': 'Ein einzelner Mensch, der zu hoch atmet', 'leise': true},
+  ],
+  'bilder': 'telefon,foyer,kabine,bergstation,studio',
+  'ganz': 'Fünf Schilder kleben.',
+};
+
 const hausstromSzene = <String, Object?>{
   'handgriff': 'hausstrom',
   'id': 'hausstrom',

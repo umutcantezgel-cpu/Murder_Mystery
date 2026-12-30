@@ -37,11 +37,7 @@ class AnkunftFreibad extends Ankunftsbild {
       nach: 2.6,
       schnitt: true,
       klang: () => Klang.instanz.spiele('telefon', laut: 0.4),
-      tat: Tat.tippen((l) => l.ankunft_g19_kasse, Icons.point_of_sale_rounded, mal: 3, pause: 1.1, ab: 1.2, klang: (_) {
-        Klang.instanz.spiele('ding_lade', laut: 0.6);
-        Klang.instanz.spiele('eigen_kleingeld', varianten: 2, laut: 0.7, nach: const Duration(milliseconds: 260));
-        Klang.instanz.spiele('tisch_glocke', varianten: 2, laut: 0.4, nach: const Duration(milliseconds: 800));
-      }),
+      tat: Tat.tippen((l) => l.ankunft_g19_kasse, Icons.point_of_sale_rounded, mal: 3, pause: 1.1, ab: 1.2, klang: (_) => Klang.instanz.einmal('szene_kassestimmt', laut: 0.8)),
     ),
     Augenblick(
       zeile: _turm,

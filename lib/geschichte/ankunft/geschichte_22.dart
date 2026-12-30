@@ -29,10 +29,7 @@ class AnkunftOktober extends Ankunftsbild {
       tat: Tat.tippen((l) => l.ankunft_g22_fallen, Icons.south_rounded, mal: 3, pause: 1.2, ab: 1, klang: (n) {
         if (n == 1) Klang.instanz.spiele('boden_laub', varianten: 4, laut: 0.8);
         if (n == 2) Klang.instanz.spiele('eigen_zeitung', varianten: 2, laut: 0.8);
-        if (n == 3) {
-          Klang.instanz.spiele('schritt_kies', varianten: 5, laut: 0.7);
-          Klang.instanz.spiele('ding_kiste', varianten: 2, laut: 0.9, nach: const Duration(milliseconds: 620));
-        }
+        if (n == 3) Klang.instanz.einmal('szene_dachziegel', laut: 0.9);
       }),
     ),
     Augenblick(
