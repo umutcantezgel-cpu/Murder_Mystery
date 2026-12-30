@@ -46921,6 +46921,48 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Überall stehen Leute zusammen. Wo es golden leuchtet, reden sie über die Nacht. Die kleinen Zeichen sind nur Geplauder. Sind zwei fertig, sucht sich jeder den Nächsten.'**
   String get tipp_umhoeren;
+
+  /// No description provided for @begruessen_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Sag allen Hallo'**
+  String get begruessen_titel;
+
+  /// No description provided for @begruessen_hallo.
+  ///
+  /// In de, this message translates to:
+  /// **'Hallo sagen'**
+  String get begruessen_hallo;
+
+  /// No description provided for @begruessen_anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Geh hin, zu wem du magst. Wer dich sieht, winkt dir zu.'**
+  String get begruessen_anfang;
+
+  /// No description provided for @begruessen_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{begruesst} von {gesamt} kennst du schon'**
+  String begruessen_stand(int begruesst, int gesamt);
+
+  /// No description provided for @begruessen_nacheinander.
+  ///
+  /// In de, this message translates to:
+  /// **'Nacheinander vorstellen lassen'**
+  String get begruessen_nacheinander;
+
+  /// No description provided for @begruessen_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber selbst begrüßen'**
+  String get begruessen_selbst;
+
+  /// No description provided for @begruessen_freut_mich.
+  ///
+  /// In de, this message translates to:
+  /// **'Freut mich'**
+  String get begruessen_freut_mich;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -29103,4 +29103,28 @@ class LDe extends L {
   @override
   String get tipp_umhoeren =>
       'Überall stehen Leute zusammen. Wo es golden leuchtet, reden sie über die Nacht. Die kleinen Zeichen sind nur Geplauder. Sind zwei fertig, sucht sich jeder den Nächsten.';
+
+  @override
+  String get begruessen_titel => 'Sag allen Hallo';
+
+  @override
+  String get begruessen_hallo => 'Hallo sagen';
+
+  @override
+  String get begruessen_anfang =>
+      'Geh hin, zu wem du magst. Wer dich sieht, winkt dir zu.';
+
+  @override
+  String begruessen_stand(int begruesst, int gesamt) {
+    return '$begruesst von $gesamt kennst du schon';
+  }
+
+  @override
+  String get begruessen_nacheinander => 'Nacheinander vorstellen lassen';
+
+  @override
+  String get begruessen_selbst => 'Lieber selbst begrüßen';
+
+  @override
+  String get begruessen_freut_mich => 'Freut mich';
 }

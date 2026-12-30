@@ -43,6 +43,34 @@ PartyDaten get erzaehlDaten => _daten ??= () {
       );
     }();
 
+final Map<String, PartyDaten> _mitVorstellung = {};
+
+/// Eine beliebige Akte mit allem, was Vorgeschichte und Vorstellung brauchen.
+PartyDaten akteMitVorstellung(String fall) => _mitVorstellung[fall] ??= () {
+      final e = (_json('content/party/akten.json')['akten'] as List).cast<Map<String, Object?>>().firstWhere((a) => a['id'] == fall);
+      return PartyDaten.aus(
+        (p) => _json('content/party/$fall/$p'),
+        jsonDecode(File('content/scenarios/ravensmoor.json').readAsStringSync()) as Map<String, dynamic>,
+        fall: fall,
+        basis: fall == 'schlosskeller' ? null : (p) => _json('content/party/basis-ui/$p'),
+        akte: AkteInfo(
+          id: fall,
+          titel: e['titel'] as String,
+          untertitel: e['untertitel'] as String,
+          ton: e['ton'] as String,
+          faehigkeiten: {for (final f in e['faehigkeiten'] as List) f as String},
+        ),
+        steckbriefe: _json('content/party/$fall/steckbriefe.json'),
+      );
+    }();
+
+/// Ein Soloabend, der gerade bei der Vorstellung ankommt (erste Seite: `vorstellung.start`).
+PartySitzung vorDerVorstellung(String fall, {int rollen = 7}) {
+  final s = PartySitzung(akteMitVorstellung(fall), salz: 'begruessen')..einrichten(rollen: rollen, detektiv: 'w', solo: true, einstimmung: true);
+  bisZurEinleitung(s);
+  return s..einstimmungUeberspringen();
+}
+
 /// Eingerichteter Abend mit [erzaehlDaten]: [rollen] Personen, Pfad ahmet, Würfel aus dem Salz.
 PartySitzung erzaehlSitzung({
   int rollen = 7,

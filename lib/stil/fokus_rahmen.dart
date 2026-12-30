@@ -97,6 +97,7 @@ class _FokusRahmenState extends State<FokusRahmen> {
   /// eine abgelegte Karte), gibt Flutter die Wahl an irgendeinen früheren Knopf zurück, oft oben in
   /// der Leiste. Dann rückt sie stattdessen zum nächsten Knopf an derselben Stelle. Nach dem
   /// Hauptknopf kommt der neue Hauptknopf: Auf der nächsten Seite kann an seiner Stelle „Zurück“ stehen.
+  /// Ist der neue noch gesperrt, weil etwas zu wählen ist, kommt die erste Karte dran.
   void _merken() {
     final jetzt = FocusManager.instance.primaryFocus;
     final alt = _gewaehlt, bereich = _bereich;
@@ -106,7 +107,7 @@ class _FokusRahmenState extends State<FokusRahmen> {
       final haupt = zurueckgefallen && _warHaupt ? MFokus.hauptknopf(bereich, szene: false) : null;
       final naechster = !zurueckgefallen
           ? null
-          : haupt != null && MFokus.istHaupt(haupt)
+          : haupt != null && (MFokus.istHaupt(haupt) || MFokus.wartetAufWahl(bereich))
               ? haupt
               : (_warNebensache ? null : MFokus.naechster(bereich, _mitte, nebensachen: false)) ?? MFokus.naechster(bereich, _mitte);
       if (naechster != null) {

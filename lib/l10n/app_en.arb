@@ -9681,5 +9681,12 @@
   "umhoeren_weiter": "Keep listening",
   "umhoeren_genug": "That will do",
   "tipp_umhoeren_titel": "Walk over and listen",
-  "tipp_umhoeren": "People are standing about in pairs. Where it glows gold, they are talking about the night. The small signs are just gossip. When two of them are done, each goes off to find someone else."
+  "tipp_umhoeren": "People are standing about in pairs. Where it glows gold, they are talking about the night. The small signs are just gossip. When two of them are done, each goes off to find someone else.",
+  "begruessen_titel": "Say hello to everyone",
+  "begruessen_hallo": "Say hello",
+  "begruessen_anfang": "Walk up to anyone you like. If they can see you, they will wave.",
+  "begruessen_stand": "You have met {begruesst} of {gesamt}",
+  "begruessen_nacheinander": "Meet them one after another",
+  "begruessen_selbst": "Rather greet them yourself",
+  "begruessen_freut_mich": "Pleased to meet you"
 }

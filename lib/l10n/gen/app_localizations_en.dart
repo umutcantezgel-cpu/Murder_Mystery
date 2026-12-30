@@ -29027,4 +29027,28 @@ class LEn extends L {
   @override
   String get tipp_umhoeren =>
       'People are standing about in pairs. Where it glows gold, they are talking about the night. The small signs are just gossip. When two of them are done, each goes off to find someone else.';
+
+  @override
+  String get begruessen_titel => 'Say hello to everyone';
+
+  @override
+  String get begruessen_hallo => 'Say hello';
+
+  @override
+  String get begruessen_anfang =>
+      'Walk up to anyone you like. If they can see you, they will wave.';
+
+  @override
+  String begruessen_stand(int begruesst, int gesamt) {
+    return 'You have met $begruesst of $gesamt';
+  }
+
+  @override
+  String get begruessen_nacheinander => 'Meet them one after another';
+
+  @override
+  String get begruessen_selbst => 'Rather greet them yourself';
+
+  @override
+  String get begruessen_freut_mich => 'Pleased to meet you';
 }

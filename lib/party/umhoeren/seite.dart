@@ -2,21 +2,17 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../game/game_view.dart';
-import '../../game/szenen_erweiterung.dart' show SzenenRand;
 import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
-import '../../stil/schonung.dart';
 import '../../stil/stil.dart';
 import '../bildschirme/notizbuch.dart';
 import '../bildschirme/solo_gespraeche.dart';
 import '../ersthinweis.dart';
 import '../karten_teile.dart';
 import '../klasse_wirkung.dart';
-import '../ort_des_abends.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
-import '../szenen_tasten.dart';
+import 'haus_seite.dart';
 import 'karte.dart';
 import 'plan.dart';
 
@@ -44,7 +40,6 @@ class Umhoeren extends StatefulWidget {
 class _UmhoerenState extends State<Umhoeren> {
   late final UmhoerKarte _karte = UmhoerKarte(s, onHoeren: _hoere, klasse: KlasseWirkung.diesesGeraets(context, s));
   final _szene = FocusNode(debugLabel: 'Umhören');
-  double _kopfHoehe = 150;
 
   /// Alles Wichtige ist gehört, und das steht gerade groß da.
   bool _genug = false;
@@ -88,64 +83,19 @@ class _UmhoerenState extends State<Umhoeren> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: s,
     builder: (context, _) {
-      final rand = MediaQuery.paddingOf(context), breit = MRahmen.doppelseite(context), offen = _karte.offen, frei = offen == null && !_genug;
-      return SzenenTasten(
+      final breit = MRahmen.doppelseite(context), offen = _karte.offen;
+      return HausSeite(
+        karte: _karte,
         szene: _szene,
-        frei: frei,
+        frei: offen == null && !_genug,
+        regung: (offen?.id, _genug),
         liste: widget.onNacheinander,
         notizbuch: _notizbuch,
-        child: LayoutBuilder(
-          builder: (context, box) => Stack(
-            children: [
-              Positioned.fill(
-                child: GameView(
-                  session: _karte,
-                  fokus: _szene,
-                  steuerung: frei,
-                  verdeckt: !frei && Schonung.an,
-                  regung: (offen?.id, _genug),
-                  kameraPassend: true,
-                  ersteSchritte: true,
-                  sichtRand: !frei
-                      ? SzenenRand(oben: rand.top + (breit ? 40 : 20), unten: rand.bottom + box.maxHeight * 0.45)
-                      : breit
-                      ? SzenenRand(links: KartenAusschnitt.dock + rand.left, oben: rand.top + 24, unten: rand.bottom + 40)
-                      : SzenenRand(oben: rand.top + _kopfHoehe, unten: rand.bottom + 56),
-                  umgebung: KartenAusschnitt.umgebung(context),
-                ),
-              ),
-              if (frei) ...[
-                breit
-                    ? Positioned(left: 0, top: 0, bottom: 0, width: KartenAusschnitt.dock + rand.left + 160, child: const KartenNacht(von: Alignment.centerLeft, bis: Alignment.centerRight))
-                    : Positioned(left: 0, right: 0, top: 0, height: rand.top + _kopfHoehe + 48, child: const KartenNacht(von: Alignment.topCenter, bis: Alignment.bottomCenter)),
-                Positioned(
-                  left: breit ? 20 : 0,
-                  right: breit ? null : 0,
-                  top: breit ? 8 : 0,
-                  width: breit ? KartenAusschnitt.dock : null,
-                  child: SafeArea(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(maxHeight: box.maxHeight * (breit ? 0.8 : 0.5)),
-                      child: Misst(
-                        onSize: (g) {
-                          if (mounted && (g.height - _kopfHoehe).abs() > 0.5) setState(() => _kopfHoehe = g.height);
-                        },
-                        child: SingleChildScrollView(
-                          child: Padding(
-                            padding: EdgeInsets.fromLTRB(breit ? 12 : 20, breit ? 24 : 12, 12, 8),
-                            child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.5, child: _kopf(context, breit)),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-              if (offen != null) SzeneUeberKarte(key: ValueKey('zuhoeren-${offen.id}'), dunkel: 0.3, onZurueck: () => setState(() => _karte.offen = null), child: _gespraech(offen)),
-              if (_genug) SzeneUeberKarte(key: const ValueKey('umhoeren-genug'), dunkel: 0.4, onZurueck: _weiterUmhoeren, child: _schluss(context, breit)),
-            ],
-          ),
-        ),
+        kopf: _kopf,
+        darueber: [
+          if (offen != null) SzeneUeberKarte(key: ValueKey('zuhoeren-${offen.id}'), dunkel: 0.3, onZurueck: () => setState(() => _karte.offen = null), child: _gespraech(offen)),
+          if (_genug) SzeneUeberKarte(key: const ValueKey('umhoeren-genug'), dunkel: 0.4, onZurueck: _weiterUmhoeren, child: _schluss(context, breit)),
+        ],
       );
     },
   );

@@ -10,6 +10,8 @@ import '../einstimmungsbilder.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
+import '../umhoeren/begruessung.dart';
+import '../umhoeren/seite.dart';
 
 /// Wie die übrigen Partybildschirme deutsch, auch ohne Lokalisierung im Baum.
 L get _de => oberflaeche;
@@ -28,11 +30,19 @@ L get _de => oberflaeche;
 ///   Erzähler-Handy liest der Erzähler.
 /// - Dahinter füllt zu jedem Baustein ein Bild aus der Spielwelt die Seite
 ///   ([einstimmungsbild]), der Text läuft als Untertitel.
+/// - Allein geht man zu den Gästen hin und sagt Hallo ([Begruessung]), statt sie Seite für Seite zu lesen.
 /// - „Weiter“ und „… überspringen“ drückt, wer leitet ([PartySitzung.einstimmungSteuerbar]).
-class EinstimmungBildschirm extends StatelessWidget {
+class EinstimmungBildschirm extends StatefulWidget {
   const EinstimmungBildschirm({super.key, required this.sitzung});
 
   final PartySitzung sitzung;
+
+  @override
+  State<EinstimmungBildschirm> createState() => _EinstimmungBildschirmState();
+}
+
+class _EinstimmungBildschirmState extends State<EinstimmungBildschirm> {
+  PartySitzung get sitzung => widget.sitzung;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(listenable: sitzung, builder: (context, _) => _inhalt(context));
@@ -41,6 +51,8 @@ class EinstimmungBildschirm extends StatelessWidget {
     final s = sitzung;
     final schritt = s.einstimmung;
     if (schritt == null) return const SizedBox.shrink();
+    final selbst = Begruessung.moeglich(context, s);
+    if (selbst && !Umhoeren.lieberLesen) return Begruessung(key: const ValueKey('begruessung'), sitzung: s, onNacheinander: () => setState(() => Umhoeren.lieberLesen = true));
     final letzter = s.einstimmungNr >= s.einstimmungAnzahl - 1;
     final steuerbar = s.einstimmungSteuerbar;
     final wer = s.vorleserName.trim().isEmpty ? _de.vorleser_erzaehler : s.vorleserName.trim();
@@ -56,6 +68,14 @@ class EinstimmungBildschirm extends StatelessWidget {
         figuren: figur == null ? null : VorstellungsKarte.fuer(s, figur, key: ValueKey('vorstellung-$figur')),
         onTippen: steuerbar && !letzter ? s.einstimmungWeiter : null,
         aktionen: [
+          if (selbst)
+            PartyKnopf(
+              key: const ValueKey('einstimmung-selbst'),
+              text: _de.begruessen_selbst,
+              haupt: false,
+              icon: Icons.directions_walk_rounded,
+              onPressed: () => setState(() => Umhoeren.lieberLesen = false),
+            ),
           if (!letzter)
             PartyKnopf(
               key: const ValueKey('einstimmung-ueberspringen'),
@@ -96,8 +116,8 @@ String einstimmungUeberspringenText(EinstimmungTeil teil) =>
 class VorstellungsKarte extends StatelessWidget {
   const VorstellungsKarte({super.key, required this.look, required this.name, this.rolle, this.satz, this.spieler, this.akzent, this.marke});
 
-  /// Die Karte der Figur [figur] an diesem Abend.
-  factory VorstellungsKarte.fuer(PartySitzung s, String figur, {Key? key}) {
+  /// Die Karte der Figur [figur] an diesem Abend. Steht man selbst vor ihr, bleibt weg, wer sie spielt ([mitSpieler]).
+  factory VorstellungsKarte.fuer(PartySitzung s, String figur, {Key? key, bool mitSpieler = true}) {
     final detektiv = figur == Besetzung.detektiv;
     LookDef? look;
     try {
@@ -111,7 +131,7 @@ class VorstellungsKarte extends StatelessWidget {
       name: detektiv ? s.ui('ui.einrichtung.detektiv_${s.einstellungen.detektiv}') : s.figurName(figur),
       rolle: detektiv ? null : s.figurTitel(figur),
       satz: s.daten.steckbriefe?.je[figur]?.satz,
-      spieler: vorstellungSpieler(s, figur),
+      spieler: mitSpieler ? vorstellungSpieler(s, figur) : null,
       akzent: detektiv ? null : s.figurFarbe(figur),
     );
   }

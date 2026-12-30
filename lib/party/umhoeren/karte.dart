@@ -1,52 +1,37 @@
-import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
 
-import '../../game/nebenbei.dart';
 import '../../game/scene/figur_rig.dart' show Taetigkeit, fnv32;
 import '../../game/szenen_erweiterung.dart';
-import '../../game/tiere.dart';
-import '../../game/welt_szene.dart';
 import '../../klang/quellen.dart';
 import '../../l10n/sprache.dart';
-import '../karten_quelle.dart';
 import '../sitzung.dart';
+import 'haus_karte.dart';
 import 'plan.dart';
 
 /// Die Gespräche einer Runde zum Hingehen: Wer allein ermittelt, läuft durchs Haus und hört zu, wo Leute
 /// zusammenstehen. Ist ein Gespräch gehört, gehen die beiden auseinander und zum Nächsten.
 ///
 /// Die Karte ändert nichts am Fall. Was gehört ist, weiß die Sitzung; hier stehen nur die Leute.
-class UmhoerKarte extends WeltSzene
-    with NebenbeiSzene, MoebelgriffeSzene, TiereSzene
-    implements GefuehrteSzene, SzenenSpiel, SzenenSpurensuche, SzenenGetuschel {
-  UmhoerKarte(this.sitzung, {required this.onHoeren, super.klasse}) : super(sitzung.daten, SitzungsKartenQuelle(sitzung)) {
-    besiedle(daten.szenario, samen: fnv32(daten.szenario.id), nachts: true);
+class UmhoerKarte extends HausKarte {
+  UmhoerKarte(super.sitzung, {required this.onHoeren, super.klasse}) {
     for (final f in daten.karte.figuren) {
       final npc = daten.npcKennung[f.id];
       if (npc != null && !ruhende.containsKey(npc)) _gaeste[f.id] = _Gast(npc, f.x, f.y);
     }
     ordne(sofort: true);
-    _lasseLiegen();
-    zeigeFall();
-    zeigeWelt();
-    _timer = Timer.periodic(const Duration(milliseconds: 100), (_) => zeigeWelt());
+    beginne();
     Klangquellen.instanz.lebendes = _gemurmel;
   }
-
-  final PartySitzung sitzung;
 
   /// Der Detektiv stellt sich dazu.
   final void Function(Getuschel g) onHoeren;
 
-  late final Timer _timer;
-
   /// Alle, die herumgehen können, nach ihrer Kennung im Fall.
   final Map<String, _Gast> _gaeste = {};
   List<Getuschel> _gerade = const [];
-  double _zeit = 0;
 
   /// Wer gerade beisammensteht.
   List<Getuschel> get gerade => _gerade;
@@ -62,16 +47,10 @@ class UmhoerKarte extends WeltSzene
   Getuschel? _offen;
   set offen(Getuschel? g) {
     if (g != null) stehAuf();
-    if (g == null && _offen != null) _lasseLiegen();
+    if (g == null && _offen != null) lasseLiegen();
     _offen = g;
     zeigeWelt();
   }
-
-  /// Wo der Detektiv steht.
-  (double, double) get wo => (detektivX, detektivY);
-
-  /// Liegt sonst etwas über der Karte?
-  bool verdeckt = false;
 
   // --- Leute ---------------------------------------------------------------------------
 
@@ -157,10 +136,9 @@ class UmhoerKarte extends WeltSzene
 
   @override
   void szenenSchritt(double sekunden) {
+    super.szenenSchritt(sekunden);
     if (entsorgt) return;
-    tiereSchritt(sekunden);
     final dt = math.min(sekunden, 0.1);
-    _zeit += dt;
     for (final g in _gaeste.values) {
       var rest = _tempo * dt;
       while (rest > 0 && g.weg.isNotEmpty) {
@@ -213,13 +191,7 @@ class UmhoerKarte extends WeltSzene
   }
 
   @override
-  List<Offset> get kameraZiele => const [];
-
-  @override
   Offset? get kameraBlick => _offen == null ? null : _mitte(_offen!);
-
-  @override
-  bool get mitKellerFall => false;
 
   // --- SzenenSpiel: Der eine redet, der andere hört zu -------------------------------------
 
@@ -236,18 +208,9 @@ class UmhoerKarte extends WeltSzene
     final g = _bei(npcId);
     if (g == null || !_angekommen(g) || g.partner == null || bewegungReduziert) return null;
     // Zwischendurch antwortet auch der andere.
-    final antwort = (_zeit + fnv32(g.id) % 7) % 7 > 5.2, wer = (daten.kanonKennung[npcId] ?? npcId) == g.wer;
+    final antwort = (zeit + fnv32(g.id) % 7) % 7 > 5.2, wer = (daten.kanonKennung[npcId] ?? npcId) == g.wer;
     return (wer != antwort ? Taetigkeit.reden : Taetigkeit.zuhoeren).name;
   }
-
-  @override
-  String? haelt(String npcId) => null;
-
-  @override
-  bool buecktSich(String npcId) => false;
-
-  @override
-  ({String auf, double blick})? sitzt(String npcId) => null;
 
   // --- SzenenGetuschel: Fetzen im Vorbeigehen --------------------------------------------
 
@@ -259,14 +222,13 @@ class UmhoerKarte extends WeltSzene
   String? getuschelVon(String npcId) {
     if (eingabeGesperrt) return null;
     // Stehen mehrere in der Nähe, versteht man nur die Nächsten.
-    final hier = Offset(detektivX, detektivY);
-    double weit(Getuschel g) => (_mitte(g) - hier).distance;
+    double weit(Getuschel g) => (_mitte(g) - standort).distance;
     Getuschel? g;
     for (final x in _gerade) {
       if (_angekommen(x) && weit(x) <= _hoerweite && (g == null || weit(x) < weit(g))) g = x;
     }
     if (g == null || (daten.kanonKennung[npcId] ?? npcId) != g.wer) return null;
-    final teile = _fetzen[g.id] ??= fetzen(g.gespraech.text), t = _zeit + fnv32(g.id) % 5;
+    final teile = _fetzen[g.id] ??= fetzen(g.gespraech.text), t = zeit + fnv32(g.id) % 5;
     if (teile.isEmpty || t % 3 > 2.4) return null;
     return teile[(t ~/ 3) % teile.length];
   }
@@ -284,42 +246,14 @@ class UmhoerKarte extends WeltSzene
   // --- Eingabe ---------------------------------------------------------------------------
 
   @override
-  String get detektivName => sitzung.personAmTisch('detective');
-
-  @override
-  String? get detektivGeschlecht => sitzung.detektivGeschlecht;
-
-  @override
-  bool get eingabeGesperrt => _offen != null || verdeckt || entsorgt;
-
-  @override
-  bool get haendeFrei => !eingabeGesperrt;
+  bool get eingabeGesperrt => _offen != null || super.eingabeGesperrt;
 
   @override
   bool besetzt(int x, int y) => _gaeste.values.any((g) => g.ort.dx.floor() == x && g.ort.dy.floor() == y);
 
-  /// Wo man gerade etwas angefasst oder zugehört hat und ab wann die Dinge dort Ruhe geben. Sonst rüttelte, wer nur
-  /// eine Taste drückt, ewig am selben Schrank, statt zum Nächsten zu gehen. Wer sich bewegt, darf wieder alles.
-  ({Offset ort, double ab})? _genug;
-
-  void _lasseLiegen({double noch = 0}) => _genug = (ort: Offset(detektivX, detektivY), ab: _zeit + noch);
-
-  bool get _liegtBrach {
-    final hier = Offset(detektivX, detektivY);
-    if (_genug case (:final ort, :final ab) when _zeit >= ab && (ort - hier).distance < 0.6) return true;
-    // Reden zwei ein paar Schritte weiter über die Nacht, geht das vor.
-    return _gerade.any((g) => g.pflicht && _angekommen(g) && (_mitte(g) - hier).distance < 2.8);
-  }
-
+  /// Reden zwei ein paar Schritte weiter über die Nacht, geht das vor.
   @override
-  ({String name, String aktion})? dingAktion(int x, int y) => _liegtBrach && !sitztAuf(x, y) ? null : super.dingAktion(x, y);
-
-  @override
-  void benutzeDing(int x, int y) {
-    super.benutzeDing(x, y);
-    // Wer weiterdrückt, spielt sein Lied zu Ende.
-    _lasseLiegen(noch: 1.6);
-  }
+  bool get jemandWichtigesNebenan => _gerade.any((g) => g.pflicht && _angekommen(g) && (_mitte(g) - standort).distance < 2.8);
 
   @override
   String? npcAktion(String npcId) {
@@ -328,43 +262,19 @@ class UmhoerKarte extends WeltSzene
   }
 
   @override
-  bool npcUntersuchen(String npcId) => false;
-
-  @override
-  String? hotspotAktion(String hotspotId) => null;
-
-  @override
-  void move(double x, double y, double facing) {
-    if (eingabeGesperrt || !x.isFinite || !y.isFinite || !facing.isFinite) return;
-    detektivX = x;
-    detektivY = y;
-    detektivBlick = facing;
-  }
-
-  @override
   void send(Command command) {
     if (eingabeGesperrt || command is! Interact) return;
     final g = _bei(command.target);
     if (g == null) return;
-    final hin = _mitte(g) - Offset(detektivX, detektivY);
+    final hin = _mitte(g) - standort;
     if (hin.distance > 0.1) detektivBlick = hin.direction;
     onHoeren(g);
   }
 
   @override
-  SzenenPose? get figurenPose => null;
-
-  @override
-  double get posenFortschritt => 0;
-
-  @override
-  Offset? get handlungsZiel => null;
-
-  @override
   Future<void> dispose() async {
     if (entsorgt) return;
     if (Klangquellen.instanz.lebendes == _gemurmel) Klangquellen.instanz.lebendes = null;
-    _timer.cancel();
     await super.dispose();
   }
 }

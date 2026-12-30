@@ -655,9 +655,23 @@ class PartySitzung extends ChangeNotifier {
   void einstimmungWeiter() {
     final lauf = _einstimmung;
     if (einstimmung == null || lauf == null) throw StateError('Gerade läuft keine Einstimmung.');
-    final nr = lauf.schritt;
-    lauf.weiter(nr);
-    _merke('einstimmung', {'schritt': nr});
+    do {
+      final nr = lauf.schritt;
+      lauf.weiter(nr);
+      _merke('einstimmung', {'schritt': nr});
+    } while (begruesst.contains(einstimmung?.figur));
+    notifyListeners();
+  }
+
+  /// Wem man auf dem Gang durchs Haus schon Hallo gesagt hat ([begruesse]). Steht nicht im Journal: Wer den Abend
+  /// mittendrin schließt, begrüßt danach höchstens jemanden noch einmal.
+  final Set<String> begruesst = {};
+
+  /// [figur] hat sich vorgestellt, egal wer eigentlich an der Reihe war. Der Lauf rückt weiter, sobald alle bis
+  /// dahin begrüßt sind.
+  void begruesse(String figur) {
+    begruesst.add(figur);
+    if (einstimmung?.figur == figur) return einstimmungWeiter();
     notifyListeners();
   }
 
@@ -756,6 +770,7 @@ class PartySitzung extends ChangeNotifier {
     _pult = false;
     rundendauer = Duration(minutes: rundendauerMinuten);
     _fassung = fassung;
+    begruesst.clear();
     _einstimmung = einstimmung ? EinstimmungLauf(daten.einstimmung!.schritte(rollen: rollen, detektiv: detektiv)) : null;
     _merke('einrichten', {
       'rollen': rollen,

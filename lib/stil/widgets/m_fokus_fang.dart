@@ -83,6 +83,10 @@ abstract final class MFokus {
         _ => false,
       };
 
+  /// Ist unter [bereich] der Hauptknopf noch gesperrt, weil eine Wahl fehlt?
+  static bool wartetAufWahl(FocusNode bereich) =>
+      bereich.traversalDescendants.any((k) => k.context != null && k is! FocusScopeNode && _art(k) is RahmenKnopf && (_art(k)! as RahmenKnopf).hauptaktion && (_art(k)! as RahmenKnopf).gesperrt);
+
   /// Gehört dieser Fokus zu etwas, womit niemand anfängt (Schließen, Schalter)?
   static bool nebensache(FocusNode k) => _art(k) is RahmenNebensache;
 
