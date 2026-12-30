@@ -1807,9 +1807,10 @@ class MordakteGame extends Game with KeyboardEvents {
     super.onDetach();
   }
 
-  /// Schrittklang der eigenen Figur je Boden (leiser auf Teppich).
+  /// Schrittklang der eigenen Figur je Boden (leiser auf Teppich). Die Beine wirbeln beim Laufen fast achtmal je Sekunde,
+  /// das klänge wie ein Trommelwirbel: Zu hören ist nur jeder zweite Schritt, abwechselnd etwas heller und dunkler.
   void _schrittKlang() {
-    final schritt = (_walk / math.pi).floor();
+    final schritt = (_walk / (2 * math.pi)).floor();
     if (schritt == _letzterSchrittKlang) return;
     _letzterSchrittKlang = schritt;
     if (_moveAmt < 0.4 || !_hasPos) return;
@@ -1829,7 +1830,7 @@ class MordakteGame extends Game with KeyboardEvents {
       'carpet' => ('schritt_teppich', 0.32),
       _ => ('schritt_stein', 0.3),
     };
-    Klang.instanz.spiele(name, varianten: const {'schritt_sand', 'schritt_gras', 'schritt_teppich'}.contains(name) ? 5 : 2, laut: laut, streuung: 0.07);
+    Klang.instanz.spiele(name, varianten: const {'schritt_sand', 'schritt_gras', 'schritt_teppich'}.contains(name) ? 5 : 2, laut: laut * 1.15, tonhoehe: schritt.isEven ? 0.98 : 1.04, streuung: 0.05);
   }
 
   WorldSnapshot? get _world => session.world.value;
