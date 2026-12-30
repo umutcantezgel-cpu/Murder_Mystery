@@ -11,7 +11,7 @@ import { anhang, nimmAuf, schneide, sprache, zeitplan, ziel } from './schnitt.mj
 const takt = 2.5, schlag = takt / 4;
 const takte = {
   k01_schnee: 2, k02_scheibe: 2, k03_schild: 1, k04_radio: 1, k05_kaffee: 1, k06_leute: 1, k07_schneiden: 1, k08_schlange: 1, k09_atem: 1, k10_tal: 1, k11_krapfen: 1,
-  k12_klopfen: 1, k13_lochen: 1, k14_sitzen: 1, k15_fahren: 1, k16_eis: 1, k17_nichts: 1, k18_fallen: 1, k19_oben: 1, k20_zaehlen: 1, k21_schluss: 4,
+  k12_klopfen: 1, k13_lochen: 1, k14_sitzen: 1, k15_fahren: 1, k16_eis: 1, k17_nichts: 1, k18_fallen: 1, k19_zaehlen: 1, k20_oben: 1, k21_schluss: 4,
 };
 const namen = Object.keys(takte);
 const nur = process.argv.slice(2);
@@ -23,9 +23,10 @@ const { beginn, gesamt } = zeitplan(namen, Object.fromEntries(namen.map((n) => [
 const lied = `nacht/musik_frag_mich_nicht_${sprache}`;
 const reihe = (name, arten, ab, zahl, abstand, laut) => Array.from({ length: zahl }, (_, n) => [arten ? `${name}${(n % arten) + 1}` : name, ab + n * abstand, laut]);
 const spuren = [
-  // Vorspiel, Ruth, Viv, dann zählt das Kind bis zwei. Danach geht es mit den letzten vier Takten des Liedes weiter.
-  [lied, 0, 1, 0, 22 * takt + 0.05, 0, 0.1],
-  [lied, 22 * takt, 1, 42 * takt, gesamt - 22 * takt, 0.04, 0.6],
+  // Vorspiel, Ruth, Viv, dann zählt ein Kind: „Eins. Zwei. Drei!“ Bevor die zweite Strophe einsetzt, ist Schluss, und nach einem
+  // Atemzug kommen die letzten vier Takte. Ganz am Ende fragt das Kind: „Und weiter?“
+  [lied, 0, 1, 0, 22 * takt - 0.95, 0, 0.05],
+  [lied, 22 * takt, 1.5, 42 * takt, gesamt - 22 * takt, 0.04, 0.5],
   ...reihe('schritt_schnee', 5, 0.3, 11, 0.42, 0.3),
   ['hand_streichen1', beginn.scheibe + 0.2, 0.3], ['hand_streichen2', beginn.scheibe + 1.4, 0.3], ['hand_streichen1', beginn.scheibe + 2.6, 0.3],
   ...reihe('hand_nagel', 2, beginn.schild, 3, schlag, 0.55),

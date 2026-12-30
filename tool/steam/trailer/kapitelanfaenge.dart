@@ -96,8 +96,8 @@ final kapitelanfaenge = {
     _szene('k16_eis', 'blue_palm', 1, 'Eiswürfel|hineinwerfen.', 'Throw in|an ice cube.', (w) => _anfang(w, 'geschichte_19', 0, druck: const [0, _s, 2 * _s])),
     _szene('k17_nichts', 'blue_palm', 1, 'Nicht|arbeiten.', 'Do not|work.', (w) => _anfang(w, 'geschichte_20', 1, vor: 1.6, flink: 1.8)),
     _szene('k18_fallen', 'siegel', 1, 'Fallen|lassen.', 'Let it|drop.', (w) => _anfang(w, 'geschichte_22', 0, vor: 1.4, druck: const [-_s, _s / 2, 2 * _s])),
-    _szene('k19_oben', 'schlosskeller', 1, 'Nach oben|sehen.', 'Look|up.', (w) => _anfang(w, 'geschichte_23', 0, vor: 1.4, flink: 2.6)),
-    _szene('k20_zaehlen', 'ravensmoor', 1, 'Alle|abzählen.', 'Count|everyone.', (w) => _anfang(w, 'geschichte_24', 2, vor: 1.2, flink: 1.8)),
+    _szene('k19_zaehlen', 'ravensmoor', 1, 'Alle|abzählen.', 'Count|everyone.', (w) => _anfang(w, 'geschichte_24', 2, vor: 1.2, flink: 1.8)),
+    _szene('k20_oben', 'schlosskeller', 1, 'Nach oben|sehen.', 'Look|up.', (w) => _anfang(w, 'geschichte_23', 0, vor: 1.4, flink: 2.6)),
     const Szene('k21_schluss', akte: 'ravensmoor', dauer: 4 * liedtakt, zeilen: [Zeile('Die andere Hälfte. Eine Geschichte in 96 Kapiteln', 'The Other Half. One story in 96 chapters')]),
   ])
     s.name: s,
