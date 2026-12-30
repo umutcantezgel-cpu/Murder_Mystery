@@ -507,6 +507,8 @@ flutter:
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden_08/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/abendfrieden_09/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/altstadt/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/beschattung/
@@ -659,6 +661,12 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/ravensmoor_01/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor_02/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor_03/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor_04/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/ravensmoor_05/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/ravensmoor_06/
@@ -675,9 +683,21 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/schlosskeller_01/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_02/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_03/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/schlosskeller_04/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_05/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_06/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/schlosskeller_07/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_08/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_09/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_01/
       platforms: [web, windows, linux, macos]
@@ -725,6 +745,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_uebung/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_01/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/siegel_02/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/siegel_03/
