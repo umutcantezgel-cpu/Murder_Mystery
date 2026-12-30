@@ -150,6 +150,7 @@ class Werkstatt {
         'kurve' => _kurve(r, s, v),
         'nachtragen' => _nachtragen(r, s, v),
         'querschnitt' => _querschnitt(r, s, v),
+        'zeichensprache' => _zeichensprache(r, s, v),
         'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
@@ -765,6 +766,31 @@ class Werkstatt {
       'ganz': _t(r.pick(v['ganz']! as List)),
       'ende': _satz(r.pick(v['ende']! as List), {'A': wer.last.value.name}),
       if (dunkel) 'hilfen': [for (final h in v['horchhilfen']! as List) _t(h)],
+    };
+  }
+
+  /// Zwei bis sechs Wörter ohne Ton. Je schwerer, desto mehr davon und desto länger der Satz, den man daraus sagt.
+  Json _zeichensprache(Rng r, int s, Json v) {
+    final n = const [2, 3, 4, 5, 6][s], lang = const [2, 3, 4, 6, 7][s], alle = [...v['worte']! as List]..shuffleMit(r);
+    final worte = alle.take(n).toList(), wer = r.pick(leute.entries.toList());
+    final satz = [for (final w in worte) (w as List)[0] as String]..shuffleMit(r);
+    // Was zweimal kommt, steht nicht direkt hintereinander.
+    for (var i = 0; satz.length < lang; i++) {
+      if (satz[i] != satz.last) satz.add(satz[i]);
+    }
+    return {
+      'auftrag': _t(v['auftrag']),
+      'wer': wer.key,
+      'ort': r.pick(const ['zimmer', 'studio', 'freibad']),
+      'zeichen': [
+        for (final w in worte.cast<List<Object?>>()) {'id': w[0], 'name': _t(w[1]), 'text': _t(w[2])},
+      ],
+      'satz': satz.join(','),
+      'anfang': _satz(r.pick(v['start']! as List), {'A': wer.value.name}),
+      'danach': _satz(r.pick(v['danach']! as List), {'A': wer.value.name}),
+      'falsch': [for (final f in ([...v['falsch']! as List]..shuffleMit(r)).take(3)) _t(f)],
+      'ganz': _t(r.pick(v['ganz']! as List)),
+      'ende': _satz(r.pick(v['ende']! as List), {'A': wer.value.name}),
     };
   }
 

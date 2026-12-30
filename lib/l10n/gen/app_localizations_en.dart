@@ -22757,6 +22757,71 @@ class LEn extends L {
   String get hut_nochmal => 'New hat';
 
   @override
+  String get handgriff_zeichensprache_auftrag => 'Copy it with your hands.';
+
+  @override
+  String get handgriff_zeichensprache_hilfe =>
+      'Watch closely. Then drag a hand onto your reflection and copy it.';
+
+  @override
+  String get handgriff_zeichensprache_form =>
+      'The fingers aren’t quite right yet.';
+
+  @override
+  String get handgriff_zeichensprache_stelle =>
+      'The hand belongs somewhere else.';
+
+  @override
+  String get handgriff_zeichensprache_beide => 'You need both hands for that.';
+
+  @override
+  String get handgriff_zeichensprache_tippen =>
+      'Nearly. Now tap the hand twice.';
+
+  @override
+  String get handgriff_zeichensprache_huepfen =>
+      'Nearly. Now make it hop away to the side.';
+
+  @override
+  String get handgriff_zeichensprache_still =>
+      'Nearly. Now hold the hand there for a moment.';
+
+  @override
+  String get handgriff_zeichensprache_wackeln =>
+      'Nearly. Now wiggle it to and fro.';
+
+  @override
+  String get handgriff_zeichensprache_weg =>
+      'Nearly. Now draw the hand down and away.';
+
+  @override
+  String get handgriff_zeichensprache_hoch =>
+      'Nearly. Now draw the hand upwards.';
+
+  @override
+  String get handgriff_zeichensprache_kreis =>
+      'Nearly. Now take it once round in a circle.';
+
+  @override
+  String get handgriff_zeichensprache_anderes =>
+      'That was a word, too. Just not this one.';
+
+  @override
+  String get handgriff_zeichensprache_unsinn =>
+      'I’m afraid that wasn’t a word.';
+
+  @override
+  String get handgriff_zeichensprache_danach =>
+      'And now you. This time nobody will show you.';
+
+  @override
+  String get handgriff_zeichensprache_schau => 'Watch closely once more.';
+
+  @override
+  String get handgriff_zeichensprache_finger =>
+      'That’s how the fingers go. Now drag the hand into place.';
+
+  @override
   String get handgriff_querschnitt_auftrag => 'Who was where?';
 
   @override

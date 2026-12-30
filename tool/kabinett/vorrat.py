@@ -107,6 +107,7 @@ FAECHER = {
     'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
     'mitschrift': (['Nebenan', 'Next door'], ['Halt den Stift gedrückt, solange es nebenan rumort. Dann such den Zettel, der genauso klingt.', 'Hold the pencil down while there’s a racket next door. Then find the note that sounds the same.'], 'bleistift', '3E5C5A'),
     'querschnitt': (['Stromausfall', 'Power cut'], ['Trag alle mit der Laterne durchs dunkle Haus und stell sie dorthin, wo sie waren.', 'Carry everyone through the dark house by lantern light and put them where they were.'], 'grubenlampe', '4A4632'),
+    'zeichensprache': (['Reden ohne Ton', 'Talking without sound'], ['Schau zu, mach es mit den eigenen Händen nach und sag dann selbst etwas. Ganz leise.', 'Watch, copy it with your own hands and then say something yourself. Very quietly.'], 'panzerhandschuh', '3A6E78'),
     'nachtragen': (['Drei Punkte', 'Dot dot dot'], ['Böse halbe Sätze, ein Radiergummi und ein Bleistift. Schreib auf, was wirklich gemeint war.', 'Angry half sentences, a rubber and a pencil. Write down what was really meant.'], 'radiergummi', '465A7A'),
     'verteilen': (['Fundbüro', 'Lost property'], ['Sieh in jede Tasche, frag die Leute und gib jedem das Seine in die Hand.', 'Look inside every bag, ask around and put everyone’s own into their hands.'], 'apothekertasche', '6A4A32'),
     'zwilling': (['Zum Verwechseln', 'Spitting image'], ['Oben das Bild, unten dein Nachbau. Misch und schieb, bis du keine Naht mehr siehst.', 'The picture on top, your copy below. Mix and slide until you can’t see a seam.'], 'handy', '4E6E8A'),
@@ -1010,6 +1011,37 @@ AUFGABEN['mitschrift'] = dict(
     treffer=[['Genau so klang es am {T}.', 'It sounded just like that on {T}.'], ['Strich für Strich wie am {T}.', 'Line for line like {T}.']],
     ende=[['{A} klopft an die Wand. „Schreiben Sie da etwa mit?“', '{A} knocks on the wall. “Are you writing this down?”'], ['{A} macht das also jede Woche. Immer an derselben Stelle ist Pause.', 'So {A} does this every week. The break always comes in the same place.'], ['Nebenan ist es jetzt still. Viel zu still.', 'It is quiet next door now. Far too quiet.'], ['{A} hört auf. Dafür fängt oben jemand an.', '{A} stops. And somebody upstairs starts.']],
     tage=[['Montag', 'Monday'], ['Dienstag', 'Tuesday'], ['Mittwoch', 'Wednesday'], ['Donnerstag', 'Thursday'], ['Freitag', 'Friday'], ['Samstag', 'Saturday'], ['Sonntag', 'Sunday']],
+)
+
+AUFGABEN['zeichensprache'] = dict(
+    titel=[['Kein Wort zu viel', 'Not a word too many'], ['Mit vollem Mund', 'With your mouth full'], ['Durch die dicke Scheibe', 'Through the thick glass'], ['Bitte nicht rufen', 'Please don’t shout'], ['In der letzten Reihe', 'In the back row']],
+    auftrag=['Mach es nach, dann sag es selbst.', 'Copy it, then say it yourself.'],
+    hilfen=[['Erst die Finger, dann die Stelle, dann die Bewegung.', 'First the fingers, then the place, then the movement.'], ['Tipp auf die Figur, dann zeigt sie dir das Wort noch einmal.', 'Tap the figure to see the word once more.'], ['Manche Wörter brauchen beide Hände.', 'Some words need both hands.']],
+    # Zeichen, was es heißt, was dasteht, wenn man es nachgemacht hat.
+    worte=[
+        ['vogel', ['Vogel', 'bird'], ['Auf und zu, wie ein Schnabel.', 'Open and shut, like a beak.']],
+        ['springt', ['springt', 'jumps'], ['Zwei Finger, und weg sind sie.', 'Two fingers, and off they go.']],
+        ['still', ['ganz still', 'very quiet'], ['Das versteht man auf der ganzen Welt.', 'They understand that all over the world.']],
+        ['beifall', ['Beifall', 'applause'], ['Das sieht man bis in die letzte Reihe.', 'You can see that from the back row.']],
+        ['danke', ['danke schön', 'thank you'], ['Das passt immer.', 'That always fits.']],
+        ['telefon', ['Telefon', 'telephone'], ['Niemand dran. Aber die Hand stimmt.', 'Nobody there. But the hand is right.']],
+        ['idee', ['Idee', 'idea'], ['Es klopft an die Stirn, und jemand macht auf.', 'A knock on the forehead, and somebody opens up.']],
+        ['gut', ['sehr gut', 'very good'], ['Daumen hoch. Wörtlich.', 'Thumbs up. Literally.']],
+        ['weiter', ['weiter so', 'keep going'], ['Immer im Kreis, das heißt: nicht aufhören.', 'Round and round means: don’t stop.']],
+        ['lauter', ['lauter', 'louder'], ['Die Hand hebt den Ton hoch wie ein Tablett.', 'The hand lifts the sound like a tray.']],
+        ['warte', ['warte', 'wait'], ['So hält man auch Straßenbahnen an.', 'That stops trams as well.']],
+        ['ich', ['ich', 'me'], ['Ein Finger, und alle wissen, wer gemeint ist.', 'One finger, and everyone knows who is meant.']],
+        ['spaet', ['zu spät', 'too late'], ['Ein Finger auf dem Handgelenk, mehr braucht es nicht.', 'A finger on the wrist says it all.']],
+        ['schlafen', ['schlafen', 'sleep'], ['Fast wärst du dabei eingenickt.', 'You very nearly dozed off.']],
+        ['schnitt', ['Schnitt', 'cut'], ['Zwei Finger, und der Film ist zu Ende.', 'Two fingers, and the film is over.']],
+        ['klopfen', ['Tür', 'door'], ['Man hört es fast.', 'You can almost hear it.']],
+        ['kalt', ['kalt', 'cold'], ['Beide Fäuste bibbern mit.', 'Both fists are shivering.']],
+    ],
+    start=[['{A} sagt heute kein Wort und zeigt dir trotzdem etwas. Mach es nach.', '{A} isn’t saying a word today and shows you something all the same. Copy it.'], ['{A} hat den Mund voll und viel zu erzählen. Mach es nach.', '{A} has a full mouth and a lot to say. Copy it.'], ['{A} steht hinter dickem Glas. Schau zu und mach es nach.', '{A} is behind thick glass. Watch and copy it.']],
+    danach=[['{A} schreibt dir einen Satz auf. Den sagst du jetzt, ohne Ton.', '{A} writes you a sentence. Now you say it, without a sound.'], ['Und jetzt du. {A} sieht nur zu.', 'And now you. {A} just watches.']],
+    falsch=[['Das hieß gerade: Gurkenglas.', 'You have just said: pickle jar.'], ['Das heißt gar nichts. Aber es sah gut aus.', 'That means nothing at all. But it looked good.'], ['Das hieß: Mein Onkel ist ein Regenschirm.', 'That meant: my uncle is an umbrella.'], ['Das hieß: Zwei Brötchen, bitte.', 'That meant: two bread rolls, please.'], ['Ein sehr altes Wort. Niemand kennt es mehr.', 'A very old word. Nobody knows it any more.']],
+    ganz=[['Alles gesagt, und niemand hat etwas gehört.', 'All said, and nobody heard a thing.'], ['Ein ganzer Satz, und der Mund war zu.', 'A whole sentence, and your mouth was shut.']],
+    ende=[['{A} hat jedes Wort verstanden. Nebenan hat niemand etwas gemerkt.', '{A} understood every word. Nobody next door noticed a thing.'], ['{A} antwortet sofort. Leider viel zu schnell.', '{A} answers at once. Far too fast, sadly.'], ['{A} nickt. Dann redet {A} wieder, und zwar ohne Pause.', '{A} nods. Then {A} starts talking again and doesn’t stop.']],
 )
 
 AUFGABEN['querschnitt'] = dict(

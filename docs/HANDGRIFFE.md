@@ -1051,6 +1051,26 @@ Regeln: `querschnitt_spiel.dart`, Bild: `bild/querschnitt.dart`, alle Zimmer: `b
 Zimmer: `bett`, `tuer`, `pult`, `fenster`, `kueche`, `speisekammer`, `karten`, `haeuschen`, `gepaeck`, `uebergang`, `schreibabteil`, `etagenbett`, `abteil`, `sofa`, `zeichenzelt`, `teezelt`, `generatorzelt`, `funkzelt`, `salonzelt`, `amtszelt`, `vorratszelt`, `pressezelt`, `bogentuer`, `eiskuebel`, `buffet`, `kaminbank`, `regie`, `kamera`, `maske`, `kieskiste`, `punkt`, `keksdose`, `klavier`, `praxis`, `radiozimmer`, `heizkeller`, `strickstuhl`, `suppentopf`, `haengematte`, `kasse`, `schreibtisch`. Ein neues ist eine Zeile in `raumbilder` mit einem Maler für hinten und einem für vorn. Zwei Zimmer hintereinander in der Liste
 (das erste und zweite, das dritte und vierte) liegen immer nebeneinander.
 
+## `zeichensprache`: reden ohne Ton
+
+Jemand zeigt ein Wort mit den Händen, immer wieder. In einer Scheibe sieht man sich selbst, daneben hängen Karten mit Handformen. Man zieht eine Hand aus ihrer Karte auf
+das Spiegelbild, dorthin, wo sie hingehört, und macht die Bewegung nach: zweimal antippen (der Schnabel geht zu), davonhüpfen, stillhalten, wackeln, wegziehen, hochziehen
+oder im Kreis führen. Manche Wörter brauchen beide Hände. Drei Stempel auf dem Block zeigen, was schon stimmt: Finger, Stelle, Bewegung. Hat man alle Wörter gelernt, steht
+ein ganzer Satz auf dem Block, und den sagt man aus dem Gedächtnis. Ob links oder rechts, ist gleich. Wer die Figur antippt, sieht das Wort noch einmal.
+Regeln: `zeichensprache_spiel.dart`, Bild: `bild/zeichensprache.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer es vormacht |
+| `zeichen` | ein bis sieben Wörter in der Reihenfolge, in der man sie lernt: `id` (siehe unten), `name` (steht dann auf dem Block), `text` (wenn man es nachgemacht hat), `da` (wenn man es am Ende selbst sagt) |
+| `satz` | was man am Ende sagt, mit Kommas: `"vogel,springt,still"`. Ein Wort darf öfter vorkommen. Ohne das Feld: alle der Reihe nach |
+| `ort` | `freibad` (Wiese, die Scheibe gehört zum Kiosk), `studio` oder `zimmer` |
+| `formen` | welche Handformen auf den Karten sind, mit Kommas. Sonst alle, die man braucht, und so viele dazu, dass es sechs sind |
+| `anfang`, `danach`, `falsch`, `ganz` | was zuerst dasteht, wenn alle gelernt sind, eine Liste von Antworten auf Zeichen, die es nicht gibt, und zum Schluss |
+
+Zeichen: `vogel`, `springt`, `still`, `beifall`, `danke`, `telefon`, `idee`, `gut`, `weiter`, `lauter`, `warte`, `ich`, `spaet`, `schlafen`, `schnitt`, `klopfen`, `kalt`. Ein neues ist eine
+Zeile in `zeichenschatz`: Handform, Stelle, Bewegung. Keine zwei dürfen in allen dreien gleich sein. Es sind Zeichen aus der Geschichte, kein Wörterbuch einer echten Gebärdensprache.
+
 ## `nachtragen`: wie geht der Satz weiter?
 
 Auf dem Papier stehen halbe Sätze, die jemand für ganze gehalten hat. Darunter ist ein dicker Strich oder ein Ende, das sich jemand nur dazugedacht hat. Man reibt es mit
