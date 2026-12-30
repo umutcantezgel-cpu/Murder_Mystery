@@ -112,6 +112,7 @@ const ansichten = [
   // Fünf Leute sehen reihum ihre Karte an (gedrückt halten), dann schlägt Didi zwei von ihnen vor. Die Karten zeigt das Bild nicht.
   ['41-maulwurf', '#/maulwurf', 14000, [[337, 1005], 3500, ...Array(5).fill([[337, 1005], 1700, [1240, 560, { delay: 1100 }], 700, [337, 1005], 2000]).flat(), [1465, 914], 600, [780, 914], 1500], fertig],
   ['42-stammrunde', '#/stammrunde', 16000, [], { ...fertig, stammrunde: await stammrunde() }],
+  ['43-karte-zartbitter', abend('zartbitter', 'entscheidungen'), 24000, karte],
   // Vorgespräch überspringen, das erste Blatt aufs Pult, dann spielt das Walzenklavier von selbst.
   ['38-stummfilm', '#/stummfilm?los=1', 14000, [[1748, 1018], 3500, '1', 24000], { ...fertig, stummfilm: { selbst: true, filme: 1 } }],
 ];
