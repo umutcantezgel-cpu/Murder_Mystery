@@ -8730,5 +8730,11 @@
   "ankunft_g21_fragen": "Ask about school",
   "ankunft_g21_schneiden": "Cut the cake",
   "ankunft_g21_hinein": "Through the school gate",
-  "ankunft_g21_schule": "Lindenwall School"
+  "ankunft_g21_schule": "Lindenwall School",
+  "ankunft_g22_fallen": "Let it drop",
+  "ankunft_g22_museum": "City Museum",
+  "ankunft_g22_warten": "Wait",
+  "ankunft_g22_nicken": "Nod",
+  "ankunft_g22_darf": "May I?",
+  "ankunft_g22_tuch": "Look under the cloth"
 }

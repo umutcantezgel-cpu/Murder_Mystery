@@ -41341,6 +41341,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Schule am Lindenwall'**
   String get ankunft_g21_schule;
+
+  /// No description provided for @ankunft_g22_fallen.
+  ///
+  /// In de, this message translates to:
+  /// **'Fallen lassen'**
+  String get ankunft_g22_fallen;
+
+  /// No description provided for @ankunft_g22_museum.
+  ///
+  /// In de, this message translates to:
+  /// **'Stadtmuseum'**
+  String get ankunft_g22_museum;
+
+  /// No description provided for @ankunft_g22_warten.
+  ///
+  /// In de, this message translates to:
+  /// **'Abwarten'**
+  String get ankunft_g22_warten;
+
+  /// No description provided for @ankunft_g22_nicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicken'**
+  String get ankunft_g22_nicken;
+
+  /// No description provided for @ankunft_g22_darf.
+  ///
+  /// In de, this message translates to:
+  /// **'Darf ich?'**
+  String get ankunft_g22_darf;
+
+  /// No description provided for @ankunft_g22_tuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter das Tuch sehen'**
+  String get ankunft_g22_tuch;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -25765,4 +25765,22 @@ class LDe extends L {
 
   @override
   String get ankunft_g21_schule => 'Schule am Lindenwall';
+
+  @override
+  String get ankunft_g22_fallen => 'Fallen lassen';
+
+  @override
+  String get ankunft_g22_museum => 'Stadtmuseum';
+
+  @override
+  String get ankunft_g22_warten => 'Abwarten';
+
+  @override
+  String get ankunft_g22_nicken => 'Nicken';
+
+  @override
+  String get ankunft_g22_darf => 'Darf ich?';
+
+  @override
+  String get ankunft_g22_tuch => 'Unter das Tuch sehen';
 }
