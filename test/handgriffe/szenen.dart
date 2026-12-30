@@ -1308,6 +1308,21 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const kopfhoererSzene = <String, Object?>{
+  'handgriff': 'kopfhoerer',
+  'id': 'kopfhoerer',
+  'titel': 'Fünf Regler',
+  'regler': [
+    {'nr': '3', 'ort': 'foyer', 'name': 'Foyer', 'text': 'Achtzig Leute, die alle gleichzeitig nicht husten', 'dazu': 'Einer wickelt ein Bonbon aus.', 'wer': 'hedda'},
+    {'nr': '5', 'ort': 'studio', 'name': 'Studio eins', 'text': 'Neun Stühle, einer davon wackelt'},
+    {'nr': '8', 'ort': 'bergstation', 'name': 'Bergstation', 'text': 'Ein Seil, das singt', 'wackelt': true},
+    {'nr': '9', 'ort': 'telefon', 'name': 'Telefonleitungen', 'text': 'Fünfmal Tuten'},
+    {'nr': '12', 'ort': 'kabine', 'name': 'Kabine', 'text': 'Ein einzelner Mensch, der zu hoch atmet', 'leise': true},
+  ],
+  'bilder': 'telefon,foyer,kabine,bergstation,studio',
+  'ganz': 'Fünf Schilder kleben.',
+};
+
 const hausstromSzene = <String, Object?>{
   'handgriff': 'hausstrom',
   'id': 'hausstrom',

@@ -107,6 +107,7 @@ FAECHER = {
     'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
     'mitschrift': (['Nebenan', 'Next door'], ['Halt den Stift gedrückt, solange es nebenan rumort. Dann such den Zettel, der genauso klingt.', 'Hold the pencil down while there’s a racket next door. Then find the note that sounds the same.'], 'bleistift', '3E5C5A'),
     'querschnitt': (['Stromausfall', 'Power cut'], ['Trag alle mit der Laterne durchs dunkle Haus und stell sie dorthin, wo sie waren.', 'Carry everyone through the dark house by lantern light and put them where they were.'], 'grubenlampe', '4A4632'),
+    'kopfhoerer': (['Regler ohne Schild', 'Faders without labels'], ['Steck den Kopfhörer ein, hör hinein und finde heraus, wo das Mikrofon hängt.', 'Plug in the headphones, listen in and find out where the microphone is.'], 'mikrofon', '3A4A44'),
     'schluesselbund': (['Der schwere Bund', 'The heavy bunch'], ['Zu viele Schlüssel, zu wenige Schlösser. Vergleich den Bart mit den Ringen im Blech, steck ihn hinein und dreh.', 'Too many keys, too few locks. Compare the bit with the rings in the plate, push it in and turn.'], 'schluesselbund', '5E4A3A'),
     'hausstrom': (['Wo geht das Licht aus?', 'Where does the light go out?'], ['Ein Kasten voller Sicherungen und ein Vorgänger mit Humor. Rate, dreh heraus und sieh nach, wo es dunkel wird.', 'A box full of fuses and a predecessor with a sense of humour. Guess, unscrew and see where it goes dark.'], 'gluehbirne', '6A5230'),
     'zeichensprache': (['Reden ohne Ton', 'Talking without sound'], ['Schau zu, mach es mit den eigenen Händen nach und sag dann selbst etwas. Ganz leise.', 'Watch, copy it with your own hands and then say something yourself. Very quietly.'], 'panzerhandschuh', '3A6E78'),
@@ -1013,6 +1014,29 @@ AUFGABEN['mitschrift'] = dict(
     treffer=[['Genau so klang es am {T}.', 'It sounded just like that on {T}.'], ['Strich für Strich wie am {T}.', 'Line for line like {T}.']],
     ende=[['{A} klopft an die Wand. „Schreiben Sie da etwa mit?“', '{A} knocks on the wall. “Are you writing this down?”'], ['{A} macht das also jede Woche. Immer an derselben Stelle ist Pause.', 'So {A} does this every week. The break always comes in the same place.'], ['Nebenan ist es jetzt still. Viel zu still.', 'It is quiet next door now. Far too quiet.'], ['{A} hört auf. Dafür fängt oben jemand an.', '{A} stops. And somebody upstairs starts.']],
     tage=[['Montag', 'Monday'], ['Dienstag', 'Tuesday'], ['Mittwoch', 'Wednesday'], ['Donnerstag', 'Thursday'], ['Freitag', 'Friday'], ['Samstag', 'Saturday'], ['Sonntag', 'Sunday']],
+)
+
+AUFGABEN['kopfhoerer'] = dict(
+    titel=[['Bitte nicht reden', 'No talking please'], ['Wo hängt das Mikrofon?', 'Where is the microphone?'], ['Alle Schilder sind weg', 'All the labels are gone'], ['Ganz Ohr', 'All ears'], ['Da ist doch jemand', 'Somebody’s there']],
+    auftrag=['Hör hinein. Wo hängt das Mikrofon?', 'Listen in. Where’s the microphone?'],
+    hilfen=[['Schau auf die Nadel: Sie zuckt im selben Takt wie eines der Bilder.', 'Watch the needle: it twitches to the same beat as one of the pictures.'], ['Wenn es knistert, dreh den Stecker in der Buchse.', 'If it crackles, turn the plug in the socket.'], ['Hörst du fast nichts? Der runde Knopf macht lauter.', 'Can you hardly hear anything? The round knob turns it up.']],
+    # Ort, was auf dem Schild steht, was man im Kopfhörer hört.
+    orte=[
+        ['foyer', ['Foyer', 'Foyer'], ['Viele Leute, ein Räuspern und ein Bonbon', 'Lots of people, one throat being cleared and one sweet']],
+        ['studio', ['Sitzungssaal', 'Meeting room'], ['Holz auf Holz, und niemand gibt es zu', 'Wood on wood, and nobody will own up']],
+        ['bergstation', ['Bergstation', 'Top station'], ['Etwas Großes dreht sich, und jemand summt mit', 'Something large is turning, and somebody is humming along']],
+        ['telefon', ['Vermittlung', 'Exchange'], ['Es tutet, und jedes Mal ein wenig anders', 'It beeps, a little differently each time']],
+        ['kabine', ['Sprecherkabine', 'Speaker’s booth'], ['Jemand holt Luft und sagt dann doch nichts', 'Somebody takes a breath and then says nothing after all']],
+        ['kueche', ['Küche', 'Kitchen'], ['Es blubbert, und ein Deckel will hinaus', 'It’s bubbling, and a lid wants to get out']],
+        ['uhren', ['Uhrenladen', 'Clock shop'], ['Alle ticken. Einer ruft dazwischen.', 'They’re all ticking. One of them keeps interrupting.']],
+        ['gans', ['Gänsestall', 'Goose shed'], ['Eine Beschwerde in drei Teilen', 'A complaint in three parts']],
+        ['regen', ['Hinterhof', 'Back yard'], ['Es tropft, und jemand hat einen Eimer hingestellt', 'It’s dripping, and somebody has put a bucket there']],
+        ['schmiede', ['Schmiede', 'Smithy'], ['Dreimal Eisen auf Eisen, dann eine Pause zum Schauen', 'Iron on iron three times, then a pause for a look']],
+        ['naehstube', ['Nähstube', 'Sewing room'], ['Etwas rattert los und hält erst am Saum', 'Something rattles off and only stops at the hem']],
+        ['schlafzimmer', ['Gästezimmer', 'Guest room'], ['Jemand sägt sehr viel Holz und hat keine Säge', 'Somebody is sawing a lot of wood without a saw']],
+    ],
+    ganz=[['Alle Schilder kleben. Jetzt darf wieder geredet werden.', 'All the labels are up. You may talk again.'], ['Fertig. Du nimmst den Kopfhörer ab, und es ist erstaunlich still.', 'Done. You take off the headphones, and it’s surprisingly quiet.']],
+    ende=[['Der Tonmeister nickt. Mehr sagt er nie, er hört ja lieber zu.', 'The sound engineer nods. That’s all anybody ever gets. Listening is so much nicer.'], ['Auf einem Schild steht jetzt ein Schreibfehler. Den hört man zum Glück nicht.', 'There’s a spelling mistake on one of the labels now. Luckily you can’t hear it.'], ['Im Kopfhörer rauscht es noch ein bisschen. Vielleicht bist das auch du.', 'There’s still a faint hiss in the headphones. That may also be you.']],
 )
 
 AUFGABEN['schluesselbund'] = dict(

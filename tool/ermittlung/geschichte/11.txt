@@ -185,40 +185,52 @@ Fünf weiße Griffe auf schwarzem Blech, dahinter fünf helle Vierecke, wo einma
 # Die Kopfhörer aufsetzen
 = Put on the headphones
 
-@raetsel r_regler11 art=zuordnen
+@raetsel r_regler11 art=handgriff
 # Regler liest man nicht
 = You don’t read faders
 Hör in jeden Regler hinein. Wo steht das Mikrofon?
 = Listen in on each fader. Where is the microphone?
-+links
-Achtzig Leute, die alle gleichzeitig nicht husten
-= Eighty people all not coughing at the same time
-Neun Stühle, einer davon wackelt und schämt sich
-= Nine chairs, one of them wobbling and embarrassed
-Ein Seil, das singt, und jemand, der ihm gut zuredet
-= A rope that sings, and somebody talking to it nicely
-Fünfmal Tuten, und jedes klingt ein wenig anders
-= Five dialling tones, each a little different
-Ein einzelner Mensch, der zu hoch atmet
-= One single person, breathing too high
-+rechts
-Foyer
-= Foyer
-Studio eins
-= Studio One
-Bergstation
-= Top station
-Telefonleitungen
-= Telephone lines
-Kabine
-= Booth
 ? Enzo hat eben die Lampen im Studio gedimmt und ist wieder bei seiner Gondel. Er spricht mit allem, was sich dreht.
 = Enzo has just dimmed the lamps in the studio and is back with his gondola. He talks to anything that turns.
 ? Im Foyer sitzen die meisten. Am langen Tisch im Studio stehen neun Stühle.
 = Most people are sitting in the foyer. There are nine chairs at the long table in the studio.
-! Hedda schreibt fünf Schilder, ohne hinzusehen. „Kabine“ klebt sie an Regler zwölf. „Sie atmet wie vor einer Prüfung“, sagt sie. „Das habe ich ihr abgewöhnt. Vor vierzig Jahren. Sehr gründlich war ich wohl nicht.“
-= Hedda writes five labels without looking. She sticks “Booth” on fader twelve. “She’s breathing as if she had an exam,” she says. “I broke her of that. Forty years ago. I can’t have been very thorough.”
-
+! Fünf Schilder kleben, und „Kabine“ klebt an Regler zwölf. Hedda hat den Kopfhörer noch einmal aufgesetzt. „Sie atmet wie vor einer Prüfung“, sagt sie. „Das habe ich ihr abgewöhnt. Vor vierzig Jahren. Sehr gründlich war ich wohl nicht.“
+= Five labels are up, and “Booth” is on fader twelve. Hedda has put the headphones on once more. “She’s breathing as if she had an exam,” she says. “I broke her of that. Forty years ago. I can’t have been very thorough.”
+$ handgriff: "kopfhoerer"
+$ bilder: "telefon,foyer,kabine,bergstation,studio"
++regler nr=3 ort=foyer wer=hedda
+# Foyer
+= Foyer
+Achtzig Leute, die alle gleichzeitig nicht husten
+= Eighty people all not coughing at the same time
+! Und einer davon wickelt seit drei Minuten dasselbe Bonbon aus.
+= And one of them has been unwrapping the same sweet for three minutes.
++regler nr=5 ort=studio wer=hedda
+# Studio eins
+= Studio One
+Neun Stühle, einer davon wackelt und schämt sich
+= Nine chairs, one of them wobbling and embarrassed
+! Der Zweite von links. Der wackelt, seit es dieses Haus gibt.
+= Second from the left. It has wobbled for as long as this building has been here.
++regler nr=8 ort=bergstation wackelt=ja wer=hedda
+# Bergstation
+= Top station
+Ein Seil, das singt, und jemand, der ihm gut zuredet
+= A rope that sings, and somebody talking to it nicely
+! Das ist Enzo. Er sagt dem Seil gerade, dass es ein gutes Seil ist.
+= That’s Enzo. He’s just telling the rope that it’s a good rope.
++regler nr=9 ort=telefon wer=hedda
+# Telefonleitungen
+= Telephone lines
+Fünfmal Tuten, und jedes klingt ein wenig anders
+= Five dialling tones, each a little different
+! Fünf Leitungen. Die dritte klingt immer, als hätte man sie geweckt.
+= Five lines. The third always sounds as if you’d woken it up.
++regler nr=12 ort=kabine leise=ja
+# Kabine
+= Booth
+Ein einzelner Mensch, der zu hoch atmet
+= One single person, breathing too high
 @stelle karten11 ort=regiepult_rechts wenn=griff:glas11.nicken11,!raetsel:r_plan11
 # Acht Karten
 = Eight cards
