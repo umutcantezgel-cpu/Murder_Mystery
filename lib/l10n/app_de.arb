@@ -16192,5 +16192,14 @@
   "ankunft_g8_laut": "Ganz recht!",
   "ankunft_g8_gehen": "Handschuhe holen",
   "ankunft_g8_hinauf": "Treppe hinauf",
-  "ankunft_g8_schild": "Detektei"
+  "ankunft_g8_schild": "Detektei",
+  "ankunft_g9_kleben": "Marke aufkleben",
+  "ankunft_g9_kontor": "KONTOR",
+  "ankunft_g9_fehlt": "Es fehlen 2 Cent",
+  "ankunft_g9_absender": "H. S.\nHaus am Hang\nStation drei",
+  "ankunft_g9_schneiden": "Schneiden",
+  "ankunft_g9_gehen": "Zu Fuß weiter",
+  "ankunft_g9_tee": "Einen Schluck Tee",
+  "ankunft_g9_hinterher": "Hinterher",
+  "ankunft_g9_haus": "Haus am Hang"
 }

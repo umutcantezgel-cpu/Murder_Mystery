@@ -25076,4 +25076,31 @@ class LDe extends L {
 
   @override
   String get ankunft_g8_schild => 'Detektei';
+
+  @override
+  String get ankunft_g9_kleben => 'Marke aufkleben';
+
+  @override
+  String get ankunft_g9_kontor => 'KONTOR';
+
+  @override
+  String get ankunft_g9_fehlt => 'Es fehlen 2 Cent';
+
+  @override
+  String get ankunft_g9_absender => 'H. S.\nHaus am Hang\nStation drei';
+
+  @override
+  String get ankunft_g9_schneiden => 'Schneiden';
+
+  @override
+  String get ankunft_g9_gehen => 'Zu Fuß weiter';
+
+  @override
+  String get ankunft_g9_tee => 'Einen Schluck Tee';
+
+  @override
+  String get ankunft_g9_hinterher => 'Hinterher';
+
+  @override
+  String get ankunft_g9_haus => 'Haus am Hang';
 }

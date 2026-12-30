@@ -40165,6 +40165,60 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Detektei'**
   String get ankunft_g8_schild;
+
+  /// No description provided for @ankunft_g9_kleben.
+  ///
+  /// In de, this message translates to:
+  /// **'Marke aufkleben'**
+  String get ankunft_g9_kleben;
+
+  /// No description provided for @ankunft_g9_kontor.
+  ///
+  /// In de, this message translates to:
+  /// **'KONTOR'**
+  String get ankunft_g9_kontor;
+
+  /// No description provided for @ankunft_g9_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Es fehlen 2 Cent'**
+  String get ankunft_g9_fehlt;
+
+  /// No description provided for @ankunft_g9_absender.
+  ///
+  /// In de, this message translates to:
+  /// **'H. S.\nHaus am Hang\nStation drei'**
+  String get ankunft_g9_absender;
+
+  /// No description provided for @ankunft_g9_schneiden.
+  ///
+  /// In de, this message translates to:
+  /// **'Schneiden'**
+  String get ankunft_g9_schneiden;
+
+  /// No description provided for @ankunft_g9_gehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu Fuß weiter'**
+  String get ankunft_g9_gehen;
+
+  /// No description provided for @ankunft_g9_tee.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Schluck Tee'**
+  String get ankunft_g9_tee;
+
+  /// No description provided for @ankunft_g9_hinterher.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinterher'**
+  String get ankunft_g9_hinterher;
+
+  /// No description provided for @ankunft_g9_haus.
+  ///
+  /// In de, this message translates to:
+  /// **'Haus am Hang'**
+  String get ankunft_g9_haus;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

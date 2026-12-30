@@ -25001,4 +25001,31 @@ class LEn extends L {
 
   @override
   String get ankunft_g8_schild => 'Agency';
+
+  @override
+  String get ankunft_g9_kleben => 'Stick on a stamp';
+
+  @override
+  String get ankunft_g9_kontor => 'COUNTING HOUSE';
+
+  @override
+  String get ankunft_g9_fehlt => '2 cents short';
+
+  @override
+  String get ankunft_g9_absender => 'H. S.\nHillside House\nWard three';
+
+  @override
+  String get ankunft_g9_schneiden => 'Cut';
+
+  @override
+  String get ankunft_g9_gehen => 'Walk the rest';
+
+  @override
+  String get ankunft_g9_tee => 'A sip of tea';
+
+  @override
+  String get ankunft_g9_hinterher => 'After her';
+
+  @override
+  String get ankunft_g9_haus => 'Hillside House';
 }
