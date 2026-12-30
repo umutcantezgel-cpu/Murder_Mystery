@@ -11,6 +11,7 @@ import 'partitur.dart';
 import 'pult.dart';
 import 'szenen.dart' show gansRegung, heddaRegung, vossRegung;
 
+part 'auftakt.dart';
 part 'buehne.dart';
 part 'geruecht.dart';
 part 'gesucht.dart';
@@ -85,6 +86,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   ..._kalender,
   ..._ohr,
   ..._koffer,
+  ..._auftakt,
   ..._tisch,
   ..._buehne,
   ..._unruh,

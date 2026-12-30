@@ -6,7 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart' show HardwareKeyboard, KeyEvent, MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
-import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, kinotastenMitte, liederMitWorten, musikDatei, tastenMitte;
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, kinotastenMitte, liederMitWorten, musikDatei, musikSchichten, tastenMitte, weitereSpuren;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'aufnahmen.dart';
@@ -343,7 +343,7 @@ class Klang {
     if (_verborgen == ja) return;
     _verborgen = ja;
     if (!_bereit) return;
-    for (final h in [_atmoGriff, ..._ortGriffe.values, ..._dauerGriffe.values, _lauf?.basis, _lauf?.spannung, _stichGriff, _aufnahmeGriff]) {
+    for (final h in [_atmoGriff, ..._ortGriffe.values, ..._dauerGriffe.values, _lauf?.basis, ...?_lauf?.weitere, _stichGriff, _aufnahmeGriff]) {
       if (h != null) _versuche((s) => s.setPause(h, ja || h == _aufnahmeGriff && _angehalten));
     }
   }
@@ -721,7 +721,8 @@ class Klang {
 
   /// Musik [name] (`detektei`, `schlosskeller` …) oder `null` für Stille. Mit
   /// [zweispurig] läuft die Spannungsspur im Gleichschritt mit und ist nach
-  /// [spannung] (0..1) zu hören. [pegel] senkt beide Spuren, etwa unter
+  /// [spannung] (0..1) zu hören. Ein Stück aus Schichten ([musikSchichten]) bringt
+  /// alle mit; je mehr Spannung, desto mehr davon klingen. [pegel] senkt beide Spuren, etwa unter
   /// Gesprächen. Dasselbe Stück läuft weiter und wird nur neu gepegelt.
   void musikSpielen(String? name, {bool zweispurig = false, double pegel = 1, double spannung = 0, Duration blende = const Duration(milliseconds: 2500)}) {
     final gleich = name == _musikName;
@@ -777,8 +778,9 @@ class Klang {
     if (l == null || !_bereit) return;
     _versuche((s) {
       s.fadeVolume(l.basis, _laut, dauer);
-      final z = l.spannung;
-      if (z != null) s.fadeVolume(z, _laut * _spannung, dauer);
+      for (final (i, h) in l.weitere.indexed) {
+        s.fadeVolume(h, _laut * (_spannung * l.weitere.length - i).clamp(0.0, 1.0), dauer);
+      }
     });
   }
 
@@ -790,33 +792,35 @@ class Klang {
     _lauf = null;
     if (alt != null) {
       _ausblenden(alt.basis, blende);
-      if (alt.spannung != null) _ausblenden(alt.spannung!, blende);
+      for (final h in alt.weitere) {
+        _ausblenden(h, blende);
+      }
     }
     if (protokoll) debugPrint('KLANG musik=$name');
     if (name == null) return;
     final zwei = _musikMitSpannung;
     unawaited(() async {
       final basis = await _hole('musik_$name');
-      final zweite = zwei ? await _hole('musik_${name}_spannung') : null;
+      final spuren = (await Future.wait([for (final d in weitereSpuren(name, zweispurig: zwei)) _hole(d)])).nonNulls.toList();
       if (_musikName != name || !an.value || _lauf != null) return;
       // Ein Handy ohne Netz hat die Musik der Spielteile vielleicht noch nicht.
       if (basis == null) return name.startsWith('spiel_') ? musikSpielen('detektei', pegel: _musikPegel, blende: blende) : null;
       _versuche((s) {
         final b = s.play(basis, volume: 0, looping: true, paused: true);
-        final z = zweite == null ? null : s.play(zweite, volume: 0, looping: true, paused: true);
-        for (final h in [b, ?z]) {
+        final weitere = [for (final q in spuren) s.play(q, volume: 0, looping: true, paused: true)];
+        for (final h in [b, ...weitere]) {
           s.setProtectVoice(h, true);
           // Auch die stumme Spannungsspur zählt mit, sonst liefen beide auseinander.
           s.setInaudibleBehavior(h, true, false);
         }
-        _lauf = _Lauf(name, b, z);
+        _lauf = _Lauf(name, b, weitere);
         if (_verborgen) return;
-        if (z == null) {
+        if (weitere.isEmpty) {
           s.setPause(b, false);
         } else {
           // Als Gruppe im selben Augenblick los.
           final g = s.createVoiceGroup();
-          s.addVoicesToGroup(g, [b, z]);
+          s.addVoicesToGroup(g, [b, ...weitere]);
           s.setPause(g, false);
           s.destroyVoiceGroup(g);
         }
@@ -1104,6 +1108,11 @@ class Klang {
     _musikPegeln(dauer);
   }
 
+  /// Holt den Einsatz [name] schon jetzt, damit er gleich auf den Punkt kommt.
+  void stichBereit(String name) {
+    if (_bereit && an.value) unawaited(_hole(name));
+  }
+
   void _stichStoppen() {
     _stichEnde?.cancel();
     _stichEnde = null;
@@ -1114,10 +1123,10 @@ class Klang {
   }
 }
 
-/// Ein laufendes Musikstück mit seinen beiden Spuren.
+/// Ein laufendes Musikstück mit allem, was im Gleichschritt mitläuft.
 class _Lauf {
-  const _Lauf(this.name, this.basis, this.spannung);
+  const _Lauf(this.name, this.basis, this.weitere);
   final String name;
   final SoundHandle basis;
-  final SoundHandle? spannung;
+  final List<SoundHandle> weitere;
 }

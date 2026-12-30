@@ -457,6 +457,7 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_elstern`, `…_spannung` | Bitte zurücktreten | „Die Elstern“: eine Gavotte, die auf die Bahnhofsuhr schaut, die zweite Spur „Am Gleis“ kommt, wenn der Zug gleich fährt |
 | `musik_spiel_elstern_abteil` | Schlafwagen dritter Klasse | „Die Elstern“ unterwegs, im Zug und auf dem Schiff |
 | `musik_spiel_kalender` | Fünf vor acht | „Der Abreißkalender“: ein Morgen im Büro, am Ende schlägt es draußen acht |
+| `musik_geschichte_auftakt`, `…_s1` bis `…_s5` | Fünf Laternen | Der gespielte Anfang der Geschichte: erst das Klavier allein, mit jeder Laterne eine Schicht mehr; am Titelbild folgt `stich_titelbild` |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
 
 Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfzehn Klänge für
@@ -495,6 +496,14 @@ die Dampfpfeife (`els_pfiff`), ein Zug, der anfährt, einer, der ohne dich fähr
 
 `musik/kalender.dart`: zwei Klänge für den Abreißkalender, gerechnet: ein Blatt, das Loch für Loch abreißt (`kal_abriss`), und das schnelle
 Nachblättern verpasster Tage (`kal_nach`).
+
+`musik/auftakt.dart`: vier Klänge für den gespielten Anfang der großen Geschichte, alle gerechnet: nasse Schritte (`schritt_nass`), eine
+Gaslaterne, die Feuer fängt (`laterne_an`), eine Klingel hinter der Wohnungstür (`klingel_alt`) und jemand, der durch den Flur näher kommt
+(`schritte_innen`).
+
+`musik/koffer.dart`: 31 Klänge für „Ein Koffer voll Wien“, die zweite Staffel des Ohrenzeugen, alle gerechnet: Böden (`boden_…`), Hufe und
+Taststock, die Straßenbahn (`strab_…`), Waage, Teppichklopfer, Regenschirm, Schelle und ein Vogel im Käfig. Mit `um_` beginnt, was
+rückwärts läuft: dieselben Klänge von hinten nach vorn.
 
 `musik/passagiere.dart`: zehn Klänge für „Blinde Passagiere“ (`pass_ablegen` bis `pass_licht_an`), alle gerechnet: das Horn der Kormoran,
 eine Fahrkartenzange, ein Fagott, das vor Schreck ausrutscht, Ankerkette, Steuerrad, Kartoffeln im Topf, ein Sturm im Speisesaal und das

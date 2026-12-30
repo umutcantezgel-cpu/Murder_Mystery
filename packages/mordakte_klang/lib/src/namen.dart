@@ -14,6 +14,11 @@ const Map<String, int> geraeuschNamen = {
   'feder': 3,
   // Welt
   'schritt_stein': 5,
+  // Der gespielte Anfang der großen Geschichte
+  'schritt_nass': 5,
+  'laterne_an': 3,
+  'klingel_alt': 2,
+  'schritte_innen': 1,
   'schritt_kies': 5,
   'schritt_schnee': 5,
   'schritt_holz': 5,
@@ -436,6 +441,14 @@ const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor',
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
 const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'spiel_gesucht', 'spiel_passagiere_abend', 'spiel_maulwurf', 'spiel_stammrunde', 'spiel_elstern', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
 
+/// Stücke, die in Schichten wachsen: `musik_<name>.ogg` allein, darüber `musik_<name>_s1.ogg` bis `_s<Zahl>.ogg`,
+/// alle gleich lang. Wie viele zu hören sind, sagt die Spannung von 0 bis 1.
+const Map<String, int> musikSchichten = {'geschichte_auftakt': 5};
+
+/// Was über der ersten Spur von [stueck] mitläuft, als Dateinamen. [zweispurig] sagt, ob die Spannungsspur gewünscht ist.
+List<String> weitereSpuren(String stueck, {required bool zweispurig}) =>
+    musikSchichten[stueck] == null ? [if (zweispurig) 'musik_${stueck}_spannung'] : [for (var i = 1; i <= musikSchichten[stueck]!; i++) 'musik_${stueck}_s$i'];
+
 /// Lieder mit Worten: `musik_<name>_<sprache>.ogg`. Gesungen und gemischt werden sie in
 /// der Werkstatt (`lied.py`), darum stehen sie nicht im Verzeichnis der Partituren.
 const Set<String> liederMitWorten = {'frag_mich_nicht'};
@@ -449,6 +462,8 @@ final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}
 /// Atmosphären, Quellen und Szenengeräusche, die in jeder App stecken, weil die
 /// neun Akten, der Fall des Tages oder die Werkzeuge sie brauchen.
 const Set<String> immerDabei = {
+  // Der Regen der allerersten Minute.
+  'atmo_altstadt_regen',
   'atmo_buero', 'atmo_garten', 'atmo_hurrikan', 'atmo_keller', 'atmo_morgen', 'atmo_neon', 'atmo_regen', 'atmo_salon', 'atmo_schneezug', 'atmo_studio', 'atmo_wind', 'atmo_wueste', 'atmo_zug',
   'atmo_grab', 'atmo_regie', 'atmo_fest', 'atmo_tafel', 'atmo_schokolade',
   'quelle_bienen', 'quelle_brummen', 'quelle_brunnen', 'quelle_fernseher', 'quelle_hahn', 'quelle_herd', 'quelle_jukebox', 'quelle_kamin', 'quelle_kessel', 'quelle_kuehlung', 'quelle_neon', 'quelle_regentonne', 'quelle_standuhr',
