@@ -27590,4 +27590,355 @@ class LDe extends L {
 
   @override
   String get handgriff_gegenton_band => 'Das war nicht echt. Es ist schon weg.';
+
+  @override
+  String get ankunft_s2_atmen => 'Durch die Nase atmen';
+
+  @override
+  String get ankunft_s2_reden => 'Weiter zuhören';
+
+  @override
+  String get ankunft_s2_anbieten => 'Kaffee hinüberschieben';
+
+  @override
+  String get ankunft_s2_winken => 'Zurückwinken';
+
+  @override
+  String get ankunft_s3_strich => 'Strich malen';
+
+  @override
+  String get ankunft_s3_hoeren => 'Diesmal zuhören';
+
+  @override
+  String get ankunft_s3_wuenschen => 'Etwas wünschen';
+
+  @override
+  String get ankunft_s3_schrank => 'Schrank öffnen';
+
+  @override
+  String get ankunft_s4_naeher => 'Näher heran';
+
+  @override
+  String get ankunft_s4_hundert => 'Hinzählen';
+
+  @override
+  String get ankunft_s4_druecken => 'Drücken';
+
+  @override
+  String get ankunft_s4_blinzeln => 'Blinzeln';
+
+  @override
+  String get ankunft_s5_nach => 'Dem Schatten nach';
+
+  @override
+  String get ankunft_s5_raeuspern => 'Räuspern';
+
+  @override
+  String get ankunft_s5_ohren => 'Ohren zuhalten';
+
+  @override
+  String get ankunft_s5_platz => 'Platz machen';
+
+  @override
+  String get ankunft_s6_band => 'Klebeband glattstreichen';
+
+  @override
+  String get ankunft_s6_boden => 'HIER SITZEN';
+
+  @override
+  String get ankunft_s6_messen => 'Nachmessen';
+
+  @override
+  String get ankunft_s6_leihen => 'Verleihen';
+
+  @override
+  String get ankunft_s6_hut => 'Hut ins Gesicht';
+
+  @override
+  String get ankunft_s7_verstecken => 'Verstecken';
+
+  @override
+  String get ankunft_s7_bringen => 'Tassen hineintragen';
+
+  @override
+  String get ankunft_s7_methode => 'Nach Lehrbuch';
+
+  @override
+  String get ankunft_s8_ruetteln => 'An der Tür rütteln';
+
+  @override
+  String get ankunft_s8_leise => 'Leise durchs Haus';
+
+  @override
+  String get ankunft_s8_lesen => 'Weiterlesen';
+
+  @override
+  String get ankunft_s9_tropfen => 'Tropfen fangen';
+
+  @override
+  String get ankunft_s9_antworten => 'Antworten';
+
+  @override
+  String get ankunft_s9_gehen => 'Die Straße entlang';
+
+  @override
+  String get ankunft_s9_klingeln => 'Klingeln';
+
+  @override
+  String get ankunft_s9_falk => 'AUSSCHNITTBÜRO FALK';
+
+  @override
+  String get ankunft_s9_detektei => 'DETEKTEI';
+
+  @override
+  String get ankunft_bp2_serviette => 'Serviette reichen';
+
+  @override
+  String get ankunft_bp2_zuhoeren => 'Zuhören';
+
+  @override
+  String get ankunft_bp2_lauschen => 'Auf den Wind hören';
+
+  @override
+  String get ankunft_bp2_haut => 'Kaffee anstupsen';
+
+  @override
+  String get ankunft_bp3_lied => 'Lied drücken';
+
+  @override
+  String get ankunft_bp3_kreis => 'Einkreisen';
+
+  @override
+  String get ankunft_bp3_zaehlen => 'Mitzählen';
+
+  @override
+  String get ankunft_bp4_waten => 'Hineinwaten';
+
+  @override
+  String get ankunft_bp4_anstupsen => 'Schwan anstupsen';
+
+  @override
+  String get ankunft_bp4_angeln => 'Tasche heranziehen';
+
+  @override
+  String get ankunft_bp5_abwarten => 'Abwarten';
+
+  @override
+  String get ankunft_bp5_hinsehen => 'Hinsehen';
+
+  @override
+  String get ankunft_bp5_abwinken => 'Abwinken';
+
+  @override
+  String get ankunft_bp6_hoch => 'Nach oben sehen';
+
+  @override
+  String get ankunft_bp6_warten => 'Warten';
+
+  @override
+  String get ankunft_bp6_nagel => 'Nagel treffen';
+
+  @override
+  String get ankunft_bp7_reichen => 'Tasse reichen';
+
+  @override
+  String get ankunft_bp7_wischen => 'Scheibe wischen';
+
+  @override
+  String get ankunft_bp7_schweigen => 'Schweigen';
+
+  @override
+  String get ankunft_bp8_fenster => 'Fenster öffnen';
+
+  @override
+  String get ankunft_bp8_taste => 'e drücken';
+
+  @override
+  String get ankunft_bp8_oeffnen => 'Tür öffnen';
+
+  @override
+  String get ankunft_bp9_gruessen => 'Pelikan grüßen';
+
+  @override
+  String get ankunft_bp9_zusehen => 'Zusehen';
+
+  @override
+  String get ankunft_bp9_nachlesen => 'Nachlesen';
+
+  @override
+  String get ankunft_sk2_blinzeln => 'Blinzeln';
+
+  @override
+  String get ankunft_sk2_erinnern => 'Erinnern';
+
+  @override
+  String get ankunft_sk2_schimpfen => 'Ausschimpfen lassen';
+
+  @override
+  String get ankunft_sk2_reinhoeren => 'Reinhören';
+
+  @override
+  String get ankunft_sk3_tee => 'Tee verteilen';
+
+  @override
+  String get ankunft_sk3_vorbei => 'Vorbeischauen';
+
+  @override
+  String get ankunft_sk3_hinsehen => 'Zurücklächeln';
+
+  @override
+  String get ankunft_sk4_loeffeln => 'Löffeln';
+
+  @override
+  String get ankunft_sk4_anbieten => 'Löffel anbieten';
+
+  @override
+  String get ankunft_sk4_kamin => 'Zum Kamin gehen';
+
+  @override
+  String get ankunft_sk5_haube => 'Haube heben';
+
+  @override
+  String get ankunft_sk5_stuhl => 'Stühle rücken';
+
+  @override
+  String get ankunft_sk5_aushalten => 'Stille aushalten';
+
+  @override
+  String get ankunft_sk6_ansehen => 'Genau hinsehen';
+
+  @override
+  String get ankunft_sk6_riechen => 'Daran riechen';
+
+  @override
+  String get ankunft_sk6_mitgehen => 'Mitgehen';
+
+  @override
+  String get ankunft_sk6_nicken => 'Nicken';
+
+  @override
+  String get ankunft_sk7_gaehnen => 'Gähnen';
+
+  @override
+  String get ankunft_sk7_winken => 'Winken';
+
+  @override
+  String get ankunft_sk7_lauschen => 'Lauschen';
+
+  @override
+  String get ankunft_sk8_zuhoeren => 'Zuhören';
+
+  @override
+  String get ankunft_sk8_bericht => 'Bericht herausziehen';
+
+  @override
+  String get ankunft_sk8_anlegen => 'Andere Hälfte anlegen';
+
+  @override
+  String get ankunft_sk8_rand => 'Rand entlangfahren';
+
+  @override
+  String get ankunft_sk9_durchatmen => 'Durchatmen';
+
+  @override
+  String get ankunft_sk9_mitlesen => 'Mitlesen';
+
+  @override
+  String get ankunft_sk9_naeher => 'Näher treten';
+
+  @override
+  String get ankunft_sk9_nehmen => 'Handy nehmen';
+
+  @override
+  String get ankunft_gw2_streichen => 'Durchstreichen';
+
+  @override
+  String get ankunft_gw2_uhr => 'Auf die Uhr schauen';
+
+  @override
+  String get ankunft_gw2_soufflieren => 'Soufflieren';
+
+  @override
+  String get ankunft_gw2_anstossen => 'Anstoßen';
+
+  @override
+  String get ankunft_gw3_nachlegen => 'Holz nachlegen';
+
+  @override
+  String get ankunft_gw3_stellen => 'Auf fünfzehn stellen';
+
+  @override
+  String get ankunft_gw3_naeher => 'Näher kommen';
+
+  @override
+  String get ankunft_gw4_nachfragen => 'Nachfragen';
+
+  @override
+  String get ankunft_gw4_still => 'Still sein';
+
+  @override
+  String get ankunft_gw4_nachsehen => 'Ihm nachsehen';
+
+  @override
+  String get ankunft_gw4_mitreden => 'Mitreden';
+
+  @override
+  String get ankunft_gw5_leuchten => 'Hinleuchten';
+
+  @override
+  String get ankunft_gw5_weiter => 'Dem Gedanken folgen';
+
+  @override
+  String get ankunft_gw5_hinunter => 'Nach unten sehen';
+
+  @override
+  String get ankunft_gw5_hinsehen => 'Hinsehen';
+
+  @override
+  String get ankunft_gw6_zudecken => 'Zudecken';
+
+  @override
+  String get ankunft_gw6_drehen => 'Stiefel drehen';
+
+  @override
+  String get ankunft_gw6_ausrollen => 'Ausrollen';
+
+  @override
+  String get ankunft_gw6_umblaettern => 'Umblättern';
+
+  @override
+  String get ankunft_gw7_aufwachen => 'Aufwachen';
+
+  @override
+  String get ankunft_gw7_reiben => 'Hände reiben';
+
+  @override
+  String get ankunft_gw7_schleichen => 'Hinschleichen';
+
+  @override
+  String get ankunft_gw7_zaehlen => 'Schuhe zählen';
+
+  @override
+  String get ankunft_gw8_spuren => 'Spuren zählen';
+
+  @override
+  String get ankunft_gw8_pruefen => 'Nachprüfen';
+
+  @override
+  String get ankunft_gw8_licht => 'Gegen das Licht halten';
+
+  @override
+  String get ankunft_gw8_vorbei => 'Noch einmal vorbeigehen';
+
+  @override
+  String get ankunft_gw9_licht => 'Dem Licht folgen';
+
+  @override
+  String get ankunft_gw9_wecken => 'Wecken';
+
+  @override
+  String get ankunft_gw9_kabel => 'Dem Kabel folgen';
+
+  @override
+  String get ankunft_gw9_melden => 'Hand heben';
 }

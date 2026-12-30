@@ -27513,4 +27513,355 @@ class LEn extends L {
 
   @override
   String get handgriff_gegenton_band => 'That wasn’t real. It’s already gone.';
+
+  @override
+  String get ankunft_s2_atmen => 'Breathe through your nose';
+
+  @override
+  String get ankunft_s2_reden => 'Keep listening';
+
+  @override
+  String get ankunft_s2_anbieten => 'Slide the coffee over';
+
+  @override
+  String get ankunft_s2_winken => 'Wave back';
+
+  @override
+  String get ankunft_s3_strich => 'Draw a stroke';
+
+  @override
+  String get ankunft_s3_hoeren => 'Listen this time';
+
+  @override
+  String get ankunft_s3_wuenschen => 'Wish for something';
+
+  @override
+  String get ankunft_s3_schrank => 'Open the cupboard';
+
+  @override
+  String get ankunft_s4_naeher => 'Closer';
+
+  @override
+  String get ankunft_s4_hundert => 'Count it out';
+
+  @override
+  String get ankunft_s4_druecken => 'Push';
+
+  @override
+  String get ankunft_s4_blinzeln => 'Blink';
+
+  @override
+  String get ankunft_s5_nach => 'Follow the shadow';
+
+  @override
+  String get ankunft_s5_raeuspern => 'Clear your throat';
+
+  @override
+  String get ankunft_s5_ohren => 'Cover your ears';
+
+  @override
+  String get ankunft_s5_platz => 'Make way';
+
+  @override
+  String get ankunft_s6_band => 'Smooth down the tape';
+
+  @override
+  String get ankunft_s6_boden => 'SIT HERE';
+
+  @override
+  String get ankunft_s6_messen => 'Measure it';
+
+  @override
+  String get ankunft_s6_leihen => 'Lend it';
+
+  @override
+  String get ankunft_s6_hut => 'Hat over your face';
+
+  @override
+  String get ankunft_s7_verstecken => 'Hide';
+
+  @override
+  String get ankunft_s7_bringen => 'Carry the cups in';
+
+  @override
+  String get ankunft_s7_methode => 'By the book';
+
+  @override
+  String get ankunft_s8_ruetteln => 'Rattle the door';
+
+  @override
+  String get ankunft_s8_leise => 'Quietly through the building';
+
+  @override
+  String get ankunft_s8_lesen => 'Read on';
+
+  @override
+  String get ankunft_s9_tropfen => 'Catch a drop';
+
+  @override
+  String get ankunft_s9_antworten => 'Answer';
+
+  @override
+  String get ankunft_s9_gehen => 'Along the street';
+
+  @override
+  String get ankunft_s9_klingeln => 'Ring the bell';
+
+  @override
+  String get ankunft_s9_falk => 'FALK CUTTINGS BUREAU';
+
+  @override
+  String get ankunft_s9_detektei => 'DETECTIVE AGENCY';
+
+  @override
+  String get ankunft_bp2_serviette => 'Hand over a napkin';
+
+  @override
+  String get ankunft_bp2_zuhoeren => 'Listen';
+
+  @override
+  String get ankunft_bp2_lauschen => 'Listen to the wind';
+
+  @override
+  String get ankunft_bp2_haut => 'Poke the coffee';
+
+  @override
+  String get ankunft_bp3_lied => 'Pick a song';
+
+  @override
+  String get ankunft_bp3_kreis => 'Circle a name';
+
+  @override
+  String get ankunft_bp3_zaehlen => 'Count along';
+
+  @override
+  String get ankunft_bp4_waten => 'Wade in';
+
+  @override
+  String get ankunft_bp4_anstupsen => 'Nudge a swan';
+
+  @override
+  String get ankunft_bp4_angeln => 'Pull the bag in';
+
+  @override
+  String get ankunft_bp5_abwarten => 'Wait it out';
+
+  @override
+  String get ankunft_bp5_hinsehen => 'Look';
+
+  @override
+  String get ankunft_bp5_abwinken => 'Wave it away';
+
+  @override
+  String get ankunft_bp6_hoch => 'Look up';
+
+  @override
+  String get ankunft_bp6_warten => 'Wait';
+
+  @override
+  String get ankunft_bp6_nagel => 'Hit the nail';
+
+  @override
+  String get ankunft_bp7_reichen => 'Hand over the cup';
+
+  @override
+  String get ankunft_bp7_wischen => 'Wipe the windscreen';
+
+  @override
+  String get ankunft_bp7_schweigen => 'Say nothing';
+
+  @override
+  String get ankunft_bp8_fenster => 'Open the window';
+
+  @override
+  String get ankunft_bp8_taste => 'Press e';
+
+  @override
+  String get ankunft_bp8_oeffnen => 'Open the door';
+
+  @override
+  String get ankunft_bp9_gruessen => 'Greet the pelican';
+
+  @override
+  String get ankunft_bp9_zusehen => 'Watch';
+
+  @override
+  String get ankunft_bp9_nachlesen => 'Read them again';
+
+  @override
+  String get ankunft_sk2_blinzeln => 'Blink';
+
+  @override
+  String get ankunft_sk2_erinnern => 'Remember';
+
+  @override
+  String get ankunft_sk2_schimpfen => 'Let the grumbling out';
+
+  @override
+  String get ankunft_sk2_reinhoeren => 'Listen in';
+
+  @override
+  String get ankunft_sk3_tee => 'Hand out tea';
+
+  @override
+  String get ankunft_sk3_vorbei => 'Look past her';
+
+  @override
+  String get ankunft_sk3_hinsehen => 'Smile back';
+
+  @override
+  String get ankunft_sk4_loeffeln => 'Eat your soup';
+
+  @override
+  String get ankunft_sk4_anbieten => 'Offer a spoonful';
+
+  @override
+  String get ankunft_sk4_kamin => 'Walk to the fire';
+
+  @override
+  String get ankunft_sk5_haube => 'Lift the lid';
+
+  @override
+  String get ankunft_sk5_stuhl => 'Move the chairs';
+
+  @override
+  String get ankunft_sk5_aushalten => 'Bear the silence';
+
+  @override
+  String get ankunft_sk6_ansehen => 'Look closely';
+
+  @override
+  String get ankunft_sk6_riechen => 'Smell it';
+
+  @override
+  String get ankunft_sk6_mitgehen => 'Walk with him';
+
+  @override
+  String get ankunft_sk6_nicken => 'Nod';
+
+  @override
+  String get ankunft_sk7_gaehnen => 'Yawn';
+
+  @override
+  String get ankunft_sk7_winken => 'Wave';
+
+  @override
+  String get ankunft_sk7_lauschen => 'Listen';
+
+  @override
+  String get ankunft_sk8_zuhoeren => 'Listen';
+
+  @override
+  String get ankunft_sk8_bericht => 'Pull out the report';
+
+  @override
+  String get ankunft_sk8_anlegen => 'Add the other half';
+
+  @override
+  String get ankunft_sk8_rand => 'Trace the edge';
+
+  @override
+  String get ankunft_sk9_durchatmen => 'Take a breath';
+
+  @override
+  String get ankunft_sk9_mitlesen => 'Read along';
+
+  @override
+  String get ankunft_sk9_naeher => 'Step closer';
+
+  @override
+  String get ankunft_sk9_nehmen => 'Take the phone';
+
+  @override
+  String get ankunft_gw2_streichen => 'Strike it out';
+
+  @override
+  String get ankunft_gw2_uhr => 'Look at the clock';
+
+  @override
+  String get ankunft_gw2_soufflieren => 'Prompt him';
+
+  @override
+  String get ankunft_gw2_anstossen => 'Raise a glass';
+
+  @override
+  String get ankunft_gw3_nachlegen => 'Add a log';
+
+  @override
+  String get ankunft_gw3_stellen => 'Set to fifteen';
+
+  @override
+  String get ankunft_gw3_naeher => 'Come closer';
+
+  @override
+  String get ankunft_gw4_nachfragen => 'Ask again';
+
+  @override
+  String get ankunft_gw4_still => 'Keep still';
+
+  @override
+  String get ankunft_gw4_nachsehen => 'Watch him go';
+
+  @override
+  String get ankunft_gw4_mitreden => 'Join in';
+
+  @override
+  String get ankunft_gw5_leuchten => 'Shine a light';
+
+  @override
+  String get ankunft_gw5_weiter => 'Follow the thought';
+
+  @override
+  String get ankunft_gw5_hinunter => 'Look down';
+
+  @override
+  String get ankunft_gw5_hinsehen => 'Look at him';
+
+  @override
+  String get ankunft_gw6_zudecken => 'Tuck them in';
+
+  @override
+  String get ankunft_gw6_drehen => 'Turn the boot';
+
+  @override
+  String get ankunft_gw6_ausrollen => 'Unroll it';
+
+  @override
+  String get ankunft_gw6_umblaettern => 'Turn the page';
+
+  @override
+  String get ankunft_gw7_aufwachen => 'Wake up';
+
+  @override
+  String get ankunft_gw7_reiben => 'Rub your hands';
+
+  @override
+  String get ankunft_gw7_schleichen => 'Tiptoe over';
+
+  @override
+  String get ankunft_gw7_zaehlen => 'Count the shoes';
+
+  @override
+  String get ankunft_gw8_spuren => 'Count the trails';
+
+  @override
+  String get ankunft_gw8_pruefen => 'Check it';
+
+  @override
+  String get ankunft_gw8_licht => 'Hold it to the light';
+
+  @override
+  String get ankunft_gw8_vorbei => 'Walk past once more';
+
+  @override
+  String get ankunft_gw9_licht => 'Follow the light';
+
+  @override
+  String get ankunft_gw9_wecken => 'Wake them';
+
+  @override
+  String get ankunft_gw9_kabel => 'Follow the wire';
+
+  @override
+  String get ankunft_gw9_melden => 'Raise your hand';
 }
