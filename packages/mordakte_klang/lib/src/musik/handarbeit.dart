@@ -34,6 +34,11 @@ final Map<String, (Bus Function(int v), double)> _handarbeit = {
   'hand_zwerg': (_handZwerg, -26.5),
   'hand_torte': (_handTorte, -23.5),
   'hand_kannezurueck': (_handKannezurueck, -25),
+  'hand_nadeln': (_handNadeln, -28),
+  'hand_reihe': (_handReihe, -26.5),
+  'hand_ribbeln': (_handRibbeln, -25.5),
+  'hand_masche': (_handMasche, -26),
+  'hand_sprechtaste': (_handSprechtaste, -24.5),
 };
 
 /// Der Handschuhweiter: zwei Holzbacken an einer Feder, die schon lange keiner mehr geölt hat.
@@ -419,4 +424,70 @@ Bus _handKannezurueck(int v) {
     _koerper(p, z, t, a, _steingut, streu: 0.02);
   }
   return _raum(p, raum: _kammer, hall: 0.12, nach: 0.14, ziel: 0.66);
+}
+
+const _Moden _stricknadel = [(1720, 1, 0.016), (3180, 0.55, 0.011), (5240, 0.28, 0.007)];
+
+/// Zwei Stricknadeln treffen sich: klick, und der Faden rutscht hinterher.
+Bus _handNadeln(int v) {
+  final z = KlangZufall(10310 + v), p = Float64List(_n(0.2)), f = 1 + 0.05 * v;
+  _stoss(p, z, 0.003, 0.35, 0.0012, [Filter.band(2600 * f, q: 0.8)]);
+  _koerper(p, z, 0.003, 0.7, [for (final (h, a, d) in _stricknadel) (h * f, a, d)], streu: 0.02);
+  _koerper(p, z, 0.034 + 0.006 * v, 0.34, [for (final (h, a, d) in _stricknadel) (h * f * 0.86, a, d)], streu: 0.03);
+  _streift(p, z, 0.04, 0.06, 0.12, [Filter.band(2400, q: 0.6), Filter.tief(5200)], unruhe: 0.5, rau: 70);
+  return _raum(p, raum: _kammer, hall: 0.09, nach: 0.08, ziel: 0.44);
+}
+
+/// Die Reihe ist zu Ende: Das Gestrick dreht sich um, und die Nadel steckt sich neu hinein.
+Bus _handReihe(int v) {
+  final z = KlangZufall(10320 + v), p = Float64List(_n(0.55));
+  _streift(p, z, 0.004, 0.2, 0.42, [Filter.band(900 + 120.0 * v, q: 0.6), Filter.tief(3200)], unruhe: 0.6, rau: 40);
+  _stoss(p, z, 0.2, 0.5, 0.009, [Filter.tief(620)]);
+  _koerper(p, z, 0.27, 0.6, _stricknadel, streu: 0.03);
+  _koerper(p, z, 0.33 + 0.02 * v, 0.42, [for (final (h, a, d) in _stricknadel) (h * 0.88, a, d)], streu: 0.03);
+  return _raum(p, raum: _kammer, hall: 0.1, nach: 0.1, ziel: 0.56);
+}
+
+/// Alles wieder auf: Masche um Masche springt heraus, immer schneller, und der Faden kringelt sich.
+Bus _handRibbeln(int v) {
+  final z = KlangZufall(10330 + v), p = Float64List(_n(1.0));
+  var t = 0.006;
+  while (t < 0.78) {
+    final u = t / 0.78;
+    _stoss(p, z, t, (0.4 + 0.4 * z.naechste()) * (1 - 0.4 * u), 0.0035, [Filter.band(1300 + 900 * u + 260 * z.naechste(), q: 0.9)]);
+    _streift(p, z, t, 0.018, 0.2, [Filter.band(3000, q: 0.7), Filter.tief(6000)], unruhe: 0.4, rau: 120);
+    t += 0.052 * (1 - 0.6 * u) * (0.85 + 0.3 * z.naechste());
+  }
+  _streift(p, z, 0.76, 0.12, 0.22, [Filter.band(1800, q: 0.6), Filter.tief(4200)], unruhe: 0.6, rau: 40);
+  return _raum(p, raum: _kammer, hall: 0.1, nach: 0.12, ziel: 0.6);
+}
+
+/// Eine Masche fällt. Man hört sie kaum, aber man hört, dass jemand die Luft anhält.
+Bus _handMasche(int v) {
+  final z = KlangZufall(10340 + v), p = Float64List(_n(0.6)), s = Schwinger();
+  _koerper(p, z, 0.003, 0.4, _stricknadel, streu: 0.04);
+  // Sie rutscht drei Reihen tief.
+  for (var k = 0; k < 4; k++) {
+    final t = 0.06 + 0.075 * k;
+    _stoss(p, z, t, 0.6 - 0.1 * k, 0.004, [Filter.band(1700 - 230.0 * k, q: 1.1)]);
+    _streift(p, z, t, 0.03, 0.2, [Filter.band(2600 - 300.0 * k, q: 0.8)], unruhe: 0.3, rau: 90);
+  }
+  for (var i = 0; i < _n(0.3); i++) {
+    final u = i / _n(0.3);
+    p[_n(0.05) + i] += 0.16 * s.sinus(880 * math.pow(0.5, u * 1.1).toDouble()) * weich(u / 0.05) * math.exp(-3 * u);
+  }
+  return _raum(p, raum: _kammer, hall: 0.12, nach: 0.14, ziel: 0.52);
+}
+
+/// Die Sprechtaste der Hafendurchsage: klack, der Verstärker holt Luft, und über dem Wasser knackt ein Trichter.
+Bus _handSprechtaste(int v) {
+  final z = KlangZufall(10350 + v), p = Float64List(_n(0.85)), brumm = Schwinger(), ober = Schwinger(), rausch = Filter.band(1500, q: 0.7);
+  _stoss(p, z, 0.003, 0.6, 0.002, [Filter.tief(3400)]);
+  _koerper(p, z, 0.003, 0.7, const [(420, 1, 0.028), (980, 0.7, 0.018), (1870, 0.4, 0.01)]);
+  _stoss(p, z, 0.06, 0.8, 0.004, [Filter.band(900, q: 1)]);
+  for (var i = 0; i < _n(0.7); i++) {
+    final u = i / _n(0.7), a = weich(u / 0.12) * weich((1 - u) / 0.35);
+    p[_n(0.06) + i] += a * (0.1 * brumm.sinus(100) + 0.06 * ober.sinus(300) + 0.2 * rausch.schritt(z.rauschen()));
+  }
+  return _raum(p, raum: _gang, hall: 0.3, nach: 0.3, ziel: 0.6);
 }

@@ -483,6 +483,11 @@ const Map<String, int> geraeuschNamen = {
   'hand_zwerg': 3,
   'hand_torte': 2,
   'hand_kannezurueck': 2,
+  'hand_nadeln': 4,
+  'hand_reihe': 3,
+  'hand_ribbeln': 2,
+  'hand_masche': 2,
+  'hand_sprechtaste': 2,
   // Würfelproben (musikalisch, in D)
   'erfolg': 1,
   'pech': 1,

@@ -538,7 +538,7 @@ gerechnet, keine Aufnahme.
 `szene_fadenstraff` und der Saal mit dem Fensterputzer vor den Scheiben. Alles gerechnet.
 `werkstatt/acht.py`: „Ich.“, „Danke!“ und „Das ist die Heizung.“ sagen acht Leute auf einmal. Es sind die Stimmen der Figuren (siehe Stimmen), gemischt mit eigenem Hall.
 
-`handarbeit.dart`: 30 Geräusche für die Aufgaben in den langen Kapiteln, von `hand_knarz` bis `hand_kannezurueck`: Kastanien,
+`handarbeit.dart`: 35 Geräusche für die Aufgaben in den langen Kapiteln, von `hand_knarz` bis `hand_sprechtaste`: Kastanien, Stricknadeln,
 Kleiderbügel, Löwenzahn, Glühbirnen, Draht, Schraubsicherungen, große Pläne, Papageienflügel. Alles gerechnet.
 
 `fallzeichen.dart`: „Geschafft“ und „daneben“ für jeden der zehn Fälle und für die große Geschichte, 33 kurze Einsätze mit den
