@@ -131,6 +131,18 @@ void main() {
     state.dispose();
   });
 
+  testWidgets('Wer dieselbe Spielweise noch einmal drückt, geht weiter', (tester) async {
+    final state = await oeffnen(tester);
+    await tippen(tester, 'Weiter');
+    await tippen(tester, 'Solo mit Bots');
+    expect(find.text('Wie spielt ihr?'), findsOneWidget, reason: 'Einmal drücken wählt nur aus');
+    await tippen(tester, 'Solo mit Bots');
+    expect(find.text('Schritt 3 von 4'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+  });
+
   testWidgets('Solo mit Bots beginnt den Abend in der Phase rollen', (tester) async {
     final state = await oeffnen(tester);
     await bisZumStart(tester, 'Solo mit Bots');
