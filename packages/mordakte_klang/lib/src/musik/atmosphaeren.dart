@@ -17,6 +17,7 @@ part 'haus.dart';
 part 'orte.dart';
 part 'herbst.dart';
 part 'martin.dart';
+part 'schokolade.dart';
 part 'schule.dart';
 part 'see.dart';
 part 'stadt.dart';
@@ -36,6 +37,7 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_studio': atmoStudio,
   'atmo_garten': atmoGarten,
   'atmo_wueste': atmoWueste,
+  'atmo_schokolade': atmoSchokolade,
   'atmo_morgen': atmoMorgen,
   'atmo_moor': atmoMoor,
   'atmo_schnee': atmoSchnee,

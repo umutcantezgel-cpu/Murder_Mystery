@@ -27,6 +27,7 @@ class FerneLaute {
     'atmo_sendepause': ['heizung', 'schritte', 'eis'],
     'atmo_garten': ['windspiel', 'hund', 'gueterzug'],
     'atmo_wueste': ['kamel'],
+    'atmo_schokolade': ['heizung', 'schritte', 'tuer'],
     'atmo_morgen': ['hund'],
     'atmo_moor': ['laden', 'knarz'],
     'atmo_schnee': ['kauz', 'kette', 'laden'],

@@ -15,7 +15,7 @@ import numpy as np
 
 RATE = 48000
 KLANG = Path(__file__).resolve().parents[3] / 'assets/klang'
-ATMO = {'schlosskeller': 'keller', 'gewoelbe': 'wind', 'ravensmoor': 'regen', 'nachtexpress': 'zug', 'blue_palm': 'neon', 'sendeschluss': 'studio', 'abendfrieden': 'garten', 'siegel': 'wueste'}
+ATMO = {'schlosskeller': 'keller', 'gewoelbe': 'wind', 'ravensmoor': 'regen', 'nachtexpress': 'zug', 'blue_palm': 'neon', 'sendeschluss': 'studio', 'abendfrieden': 'garten', 'siegel': 'wueste', 'zartbitter': 'schokolade'}
 AUFTAKT, AUSKLANG = 3.0, 5.0
 
 

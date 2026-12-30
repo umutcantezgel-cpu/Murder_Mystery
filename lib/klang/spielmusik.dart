@@ -44,7 +44,8 @@ const Map<String, Klangbild> spielKlang = {
   unruhAmSchrank: Klangbild(musik: 'spiel_unruh', zweispurig: true, pegel: 0.32, atmosphaere: null),
   '/gemeinsam': Klangbild(musik: 'spiel_runde', pegel: 0.6, atmosphaere: 'atmo_buero'),
   // Das Hinterzimmer: Ofen, Uhr und Leute, die reden.
-  '/stammrunde': Klangbild(musik: 'spiel_runde', pegel: 0.55, atmosphaere: 'atmo_buero'),
+  // Erst spielt nur das Radio neben dem Kachelofen, später sitzt die Kapelle mit im Zimmer ([Musikregie.spieldruck]).
+  '/stammrunde': Klangbild(musik: 'spiel_stammrunde', zweispurig: true, pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
   '/kasse': Klangbild(musik: 'spiel_kasse', pegel: 0.6, atmosphaere: null),
   // Einlass und Gespräche; sobald der Film läuft, spielt nur noch, wer am Klavier sitzt.
   '/stummfilm': Klangbild(musik: 'spiel_kino', pegel: 0.5, atmosphaere: null),
