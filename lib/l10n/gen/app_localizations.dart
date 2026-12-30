@@ -28251,6 +28251,96 @@ abstract class L {
   /// **'Hier. Geh ganz nah heran.'**
   String get handgriff_handyfoto_tippstelle;
 
+  /// Auftrag: Regeln einer Hausordnung auf Dinge im Zimmer legen
+  ///
+  /// In de, this message translates to:
+  /// **'Such die Regel, die dir hilft.'**
+  String get handgriff_hausordnung_auftrag;
+
+  /// Man hat im Zimmer noch nichts angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen heißt ansehen. Sieh dich erst einmal im Zimmer um.'**
+  String get handgriff_hausordnung_umsehen;
+
+  /// Anleitung: Karten von der Tafel ins Zimmer ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh eine Regel auf das Ding, für das sie gilt.'**
+  String get handgriff_hausordnung_hilfe;
+
+  /// Der Wachdienst fragt nach, man soll im Zimmer den Beweis zeigen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf das, was es beweist.'**
+  String get handgriff_hausordnung_beweis;
+
+  /// Eine Regel ist gewählt, aber noch nicht auf ein Ding gelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Und wofür soll das gelten?'**
+  String get handgriff_hausordnung_wofuer;
+
+  /// Mit dieser Regel lässt sich nichts machen
+  ///
+  /// In de, this message translates to:
+  /// **'Damit ist heute nichts anzufangen.'**
+  String get handgriff_hausordnung_nichts;
+
+  /// Die Regel liegt auf dem falschen Ding
+  ///
+  /// In de, this message translates to:
+  /// **'Davon steht in dieser Regel nichts.'**
+  String get handgriff_hausordnung_falschding;
+
+  /// Man hat auf etwas gezeigt, das nichts beweist
+  ///
+  /// In de, this message translates to:
+  /// **'Das beweist es nicht.'**
+  String get handgriff_hausordnung_falschzeichen;
+
+  /// Die Bedingung der Regel ist nicht erfüllt
+  ///
+  /// In de, this message translates to:
+  /// **'Das stimmt gerade gar nicht. Abgelehnt.'**
+  String get handgriff_hausordnung_stimmtnicht;
+
+  /// Dafür gibt es schon eine Genehmigung
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist schon genehmigt.'**
+  String get handgriff_hausordnung_schon;
+
+  /// Tipp: eine Karte und ein Ding leuchten
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Regel hilft. Leg sie auf das, was leuchtet.'**
+  String get handgriff_hausordnung_tippkarte;
+
+  /// Tipp: der Beweis im Zimmer leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Hier kann man es sehen.'**
+  String get handgriff_hausordnung_tippbeweis;
+
+  /// Tipp: Die Regel gilt gerade nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Das lässt sich nicht beweisen. Nimm eine andere Regel.'**
+  String get handgriff_hausordnung_tippweg;
+
+  /// Stempel auf einer Genehmigung, höchstens zwölf Zeichen
+  ///
+  /// In de, this message translates to:
+  /// **'GENEHMIGT'**
+  String get handgriff_hausordnung_stempel;
+
+  /// Die Wochentage auf einem Abreißkalender, mit Kommas, Montag zuerst
+  ///
+  /// In de, this message translates to:
+  /// **'Mo,Di,Mi,Do,Fr,Sa,So'**
+  String get handgriff_hausordnung_tage;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

@@ -17529,6 +17529,58 @@ class LDe extends L {
   String get handgriff_handyfoto_tippstelle => 'Hier. Geh ganz nah heran.';
 
   @override
+  String get handgriff_hausordnung_auftrag => 'Such die Regel, die dir hilft.';
+
+  @override
+  String get handgriff_hausordnung_umsehen =>
+      'Tippen heißt ansehen. Sieh dich erst einmal im Zimmer um.';
+
+  @override
+  String get handgriff_hausordnung_hilfe =>
+      'Zieh eine Regel auf das Ding, für das sie gilt.';
+
+  @override
+  String get handgriff_hausordnung_beweis => 'Tipp auf das, was es beweist.';
+
+  @override
+  String get handgriff_hausordnung_wofuer => 'Und wofür soll das gelten?';
+
+  @override
+  String get handgriff_hausordnung_nichts =>
+      'Damit ist heute nichts anzufangen.';
+
+  @override
+  String get handgriff_hausordnung_falschding =>
+      'Davon steht in dieser Regel nichts.';
+
+  @override
+  String get handgriff_hausordnung_falschzeichen => 'Das beweist es nicht.';
+
+  @override
+  String get handgriff_hausordnung_stimmtnicht =>
+      'Das stimmt gerade gar nicht. Abgelehnt.';
+
+  @override
+  String get handgriff_hausordnung_schon => 'Das ist schon genehmigt.';
+
+  @override
+  String get handgriff_hausordnung_tippkarte =>
+      'Diese Regel hilft. Leg sie auf das, was leuchtet.';
+
+  @override
+  String get handgriff_hausordnung_tippbeweis => 'Hier kann man es sehen.';
+
+  @override
+  String get handgriff_hausordnung_tippweg =>
+      'Das lässt sich nicht beweisen. Nimm eine andere Regel.';
+
+  @override
+  String get handgriff_hausordnung_stempel => 'GENEHMIGT';
+
+  @override
+  String get handgriff_hausordnung_tage => 'Mo,Di,Mi,Do,Fr,Sa,So';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

@@ -1014,6 +1014,22 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `hausordnung`: die Regeln beim Wort nehmen
+
+Ein Zimmer, ein Wachdienst mit Stempel und eine Hausordnung, in der alles steht. Man zieht eine Regel auf das Ding, für das sie gelten soll (oder tippt erst die Regel
+an und dann das Ding). Der Wachdienst fragt nach: „Ist denn Tag?“, und man zeigt im Zimmer auf den Beweis: die Sonne im Fenster, den flatternden Papierstreifen, die Uhr.
+Stimmt es, gibt es einen Stempel, und die Genehmigung hängt am Ding. Wer nichts zu beweisen hat, kann sich im Zimmer umsehen. Regeln: `hausordnung_spiel.dart`,
+Bild: `bild/hausordnung.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `zimmer` | wie es gerade aussieht: `himmel` (`sonne`, `mond`, `regen`), `zug` (der Papierstreifen flattert), `uhr` (`12:20`), `tag` (Montag ist 1), `grad` (unter zehn ist kalt), `durst` (die Pflanze lässt die Blätter hängen), `tropft` (die Decke). Was fehlt, kommt nicht vor |
+| `regeln` | `nr`, `text`, `ding` (`lampe`, `vorhang`, `radio`, `ofen`, `fenster`, `tisch`), `wenn` und `ausser` (Bedingungen mit Kommas: `tag`, `nacht`, `regen`, `zug`, `mittag`, `sonntag`, `kaelte`, `durst`, `tropft`), `fragen` (zu jeder Bedingung eine), `gut` (beim Stempeln). Ohne `ding` ist sie zu nichts nütze, dann sagt `nein`, warum. `nebenbei`: gilt zwar, zählt aber nicht |
+| `sehen` | je Ding, was man denkt, wenn man es nur ansieht, auch `person` |
+| `falschding`, `falschzeichen`, `stimmtnicht` | was der Wachdienst sagt, wenn das Ding, der Beweis oder die Bedingung nicht stimmt |
+| `wer`, `anfang` | wer den Stempel hat und was dasteht, bis man etwas tut |
+| `wirkt` | zum Schluss geschieht auch, was genehmigt ist, und an allem, was man braucht, hängt ein Anhänger. Im Kapitel bleibt das weg, wenn man es danach im Haus selbst tut |
+
 ## `handyfoto`: was ist auf dem Bild seltsam?
 
 Ein bewegtes Foto auf einem Handy, zwei Sekunden lang. Vorn streiten zwei, hinten kommt jemand aus dem Durchgang. Den Streifen unter dem Bild zieht man hin und her,
