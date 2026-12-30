@@ -37999,6 +37999,36 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Niesen'**
   String get ankunft_ne_niesen;
+
+  /// No description provided for @ankunft_sg_prospekt.
+  ///
+  /// In de, this message translates to:
+  /// **'Prospekt aufschlagen'**
+  String get ankunft_sg_prospekt;
+
+  /// No description provided for @ankunft_sg_sieben.
+  ///
+  /// In de, this message translates to:
+  /// **'Sand sieben'**
+  String get ankunft_sg_sieben;
+
+  /// No description provided for @ankunft_sg_wegsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wegsehen'**
+  String get ankunft_sg_wegsehen;
+
+  /// No description provided for @ankunft_bp_koffer.
+  ///
+  /// In de, this message translates to:
+  /// **'Koffer öffnen'**
+  String get ankunft_bp_koffer;
+
+  /// No description provided for @ankunft_bp_klopfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gegen das Schild klopfen'**
+  String get ankunft_bp_klopfen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

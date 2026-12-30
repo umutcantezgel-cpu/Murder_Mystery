@@ -15666,5 +15666,10 @@
   "ankunft_rm_umdrehen": "Karte umdrehen",
   "ankunft_rm_scheibe": "Scheibe freiwischen",
   "ankunft_ne_warten": "Warten",
-  "ankunft_ne_niesen": "Niesen"
+  "ankunft_ne_niesen": "Niesen",
+  "ankunft_sg_prospekt": "Prospekt aufschlagen",
+  "ankunft_sg_sieben": "Sand sieben",
+  "ankunft_sg_wegsehen": "Wegsehen",
+  "ankunft_bp_koffer": "Koffer öffnen",
+  "ankunft_bp_klopfen": "Gegen das Schild klopfen"
 }

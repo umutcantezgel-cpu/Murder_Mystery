@@ -23705,4 +23705,19 @@ class LDe extends L {
 
   @override
   String get ankunft_ne_niesen => 'Niesen';
+
+  @override
+  String get ankunft_sg_prospekt => 'Prospekt aufschlagen';
+
+  @override
+  String get ankunft_sg_sieben => 'Sand sieben';
+
+  @override
+  String get ankunft_sg_wegsehen => 'Wegsehen';
+
+  @override
+  String get ankunft_bp_koffer => 'Koffer öffnen';
+
+  @override
+  String get ankunft_bp_klopfen => 'Gegen das Schild klopfen';
 }

@@ -11,8 +11,10 @@ import '../../klang/kapitelstimme.dart';
 import '../../klang/spielmusik.dart';
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
+import 'blue_palm.dart';
 import 'nachtexpress.dart';
 import 'ravensmoor.dart';
+import 'siegel.dart';
 import 'stand.dart';
 
 /// Die Ankunft in einem Fall, zum Selberspielen: Sie erzählt genau den Vorspann des ersten Kapitels, mit denselben Sätzen
@@ -32,6 +34,8 @@ class Ankunft extends StatefulWidget {
   static final _bilder = <String, Ankunftsbild Function(LookDef look)>{
     'ravensmoor_01': AnkunftRavensmoor.new,
     'nachtexpress_01': AnkunftNachtexpress.new,
+    'siegel_01': AnkunftSiegel.new,
+    'blue_palm_01': AnkunftBluePalm.new,
   };
 
   /// Das Bild zu diesem Kapitel, wenn es eins gibt. Ohne Bewegung oder mit Bildschirmleser liest man den Vorspann wie sonst.

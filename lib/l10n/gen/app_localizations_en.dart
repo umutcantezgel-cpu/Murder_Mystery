@@ -23641,4 +23641,19 @@ class LEn extends L {
 
   @override
   String get ankunft_ne_niesen => 'Sneeze';
+
+  @override
+  String get ankunft_sg_prospekt => 'Open the brochure';
+
+  @override
+  String get ankunft_sg_sieben => 'Sift the sand';
+
+  @override
+  String get ankunft_sg_wegsehen => 'Look away';
+
+  @override
+  String get ankunft_bp_koffer => 'Open the suitcase';
+
+  @override
+  String get ankunft_bp_klopfen => 'Knock on the sign';
 }
