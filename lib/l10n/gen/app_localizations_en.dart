@@ -27732,4 +27732,97 @@ class LEn extends L {
 
   @override
   String get ankunft_sk9_nehmen => 'Take the phone';
+
+  @override
+  String get ankunft_gw2_streichen => 'Strike it out';
+
+  @override
+  String get ankunft_gw2_uhr => 'Look at the clock';
+
+  @override
+  String get ankunft_gw2_soufflieren => 'Prompt him';
+
+  @override
+  String get ankunft_gw2_anstossen => 'Raise a glass';
+
+  @override
+  String get ankunft_gw3_nachlegen => 'Add a log';
+
+  @override
+  String get ankunft_gw3_stellen => 'Set to fifteen';
+
+  @override
+  String get ankunft_gw3_naeher => 'Come closer';
+
+  @override
+  String get ankunft_gw4_nachfragen => 'Ask again';
+
+  @override
+  String get ankunft_gw4_still => 'Keep still';
+
+  @override
+  String get ankunft_gw4_nachsehen => 'Watch him go';
+
+  @override
+  String get ankunft_gw4_mitreden => 'Join in';
+
+  @override
+  String get ankunft_gw5_leuchten => 'Shine a light';
+
+  @override
+  String get ankunft_gw5_weiter => 'Follow the thought';
+
+  @override
+  String get ankunft_gw5_hinunter => 'Look down';
+
+  @override
+  String get ankunft_gw5_hinsehen => 'Look at him';
+
+  @override
+  String get ankunft_gw6_zudecken => 'Tuck them in';
+
+  @override
+  String get ankunft_gw6_drehen => 'Turn the boot';
+
+  @override
+  String get ankunft_gw6_ausrollen => 'Unroll it';
+
+  @override
+  String get ankunft_gw6_umblaettern => 'Turn the page';
+
+  @override
+  String get ankunft_gw7_aufwachen => 'Wake up';
+
+  @override
+  String get ankunft_gw7_reiben => 'Rub your hands';
+
+  @override
+  String get ankunft_gw7_schleichen => 'Tiptoe over';
+
+  @override
+  String get ankunft_gw7_zaehlen => 'Count the shoes';
+
+  @override
+  String get ankunft_gw8_spuren => 'Count the trails';
+
+  @override
+  String get ankunft_gw8_pruefen => 'Check it';
+
+  @override
+  String get ankunft_gw8_licht => 'Hold it to the light';
+
+  @override
+  String get ankunft_gw8_vorbei => 'Walk past once more';
+
+  @override
+  String get ankunft_gw9_licht => 'Follow the light';
+
+  @override
+  String get ankunft_gw9_wecken => 'Wake them';
+
+  @override
+  String get ankunft_gw9_kabel => 'Follow the wire';
+
+  @override
+  String get ankunft_gw9_melden => 'Raise your hand';
 }

@@ -27810,4 +27810,97 @@ class LDe extends L {
 
   @override
   String get ankunft_sk9_nehmen => 'Handy nehmen';
+
+  @override
+  String get ankunft_gw2_streichen => 'Durchstreichen';
+
+  @override
+  String get ankunft_gw2_uhr => 'Auf die Uhr schauen';
+
+  @override
+  String get ankunft_gw2_soufflieren => 'Soufflieren';
+
+  @override
+  String get ankunft_gw2_anstossen => 'Anstoßen';
+
+  @override
+  String get ankunft_gw3_nachlegen => 'Holz nachlegen';
+
+  @override
+  String get ankunft_gw3_stellen => 'Auf fünfzehn stellen';
+
+  @override
+  String get ankunft_gw3_naeher => 'Näher kommen';
+
+  @override
+  String get ankunft_gw4_nachfragen => 'Nachfragen';
+
+  @override
+  String get ankunft_gw4_still => 'Still sein';
+
+  @override
+  String get ankunft_gw4_nachsehen => 'Ihm nachsehen';
+
+  @override
+  String get ankunft_gw4_mitreden => 'Mitreden';
+
+  @override
+  String get ankunft_gw5_leuchten => 'Hinleuchten';
+
+  @override
+  String get ankunft_gw5_weiter => 'Dem Gedanken folgen';
+
+  @override
+  String get ankunft_gw5_hinunter => 'Nach unten sehen';
+
+  @override
+  String get ankunft_gw5_hinsehen => 'Hinsehen';
+
+  @override
+  String get ankunft_gw6_zudecken => 'Zudecken';
+
+  @override
+  String get ankunft_gw6_drehen => 'Stiefel drehen';
+
+  @override
+  String get ankunft_gw6_ausrollen => 'Ausrollen';
+
+  @override
+  String get ankunft_gw6_umblaettern => 'Umblättern';
+
+  @override
+  String get ankunft_gw7_aufwachen => 'Aufwachen';
+
+  @override
+  String get ankunft_gw7_reiben => 'Hände reiben';
+
+  @override
+  String get ankunft_gw7_schleichen => 'Hinschleichen';
+
+  @override
+  String get ankunft_gw7_zaehlen => 'Schuhe zählen';
+
+  @override
+  String get ankunft_gw8_spuren => 'Spuren zählen';
+
+  @override
+  String get ankunft_gw8_pruefen => 'Nachprüfen';
+
+  @override
+  String get ankunft_gw8_licht => 'Gegen das Licht halten';
+
+  @override
+  String get ankunft_gw8_vorbei => 'Noch einmal vorbeigehen';
+
+  @override
+  String get ankunft_gw9_licht => 'Dem Licht folgen';
+
+  @override
+  String get ankunft_gw9_wecken => 'Wecken';
+
+  @override
+  String get ankunft_gw9_kabel => 'Dem Kabel folgen';
+
+  @override
+  String get ankunft_gw9_melden => 'Hand heben';
 }

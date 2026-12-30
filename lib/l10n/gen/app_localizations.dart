@@ -44707,6 +44707,192 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Handy nehmen'**
   String get ankunft_sk9_nehmen;
+
+  /// No description provided for @ankunft_gw2_streichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Durchstreichen'**
+  String get ankunft_gw2_streichen;
+
+  /// No description provided for @ankunft_gw2_uhr.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf die Uhr schauen'**
+  String get ankunft_gw2_uhr;
+
+  /// No description provided for @ankunft_gw2_soufflieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Soufflieren'**
+  String get ankunft_gw2_soufflieren;
+
+  /// No description provided for @ankunft_gw2_anstossen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anstoßen'**
+  String get ankunft_gw2_anstossen;
+
+  /// No description provided for @ankunft_gw3_nachlegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Holz nachlegen'**
+  String get ankunft_gw3_nachlegen;
+
+  /// No description provided for @ankunft_gw3_stellen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf fünfzehn stellen'**
+  String get ankunft_gw3_stellen;
+
+  /// No description provided for @ankunft_gw3_naeher.
+  ///
+  /// In de, this message translates to:
+  /// **'Näher kommen'**
+  String get ankunft_gw3_naeher;
+
+  /// No description provided for @ankunft_gw4_nachfragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachfragen'**
+  String get ankunft_gw4_nachfragen;
+
+  /// No description provided for @ankunft_gw4_still.
+  ///
+  /// In de, this message translates to:
+  /// **'Still sein'**
+  String get ankunft_gw4_still;
+
+  /// No description provided for @ankunft_gw4_nachsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihm nachsehen'**
+  String get ankunft_gw4_nachsehen;
+
+  /// No description provided for @ankunft_gw4_mitreden.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitreden'**
+  String get ankunft_gw4_mitreden;
+
+  /// No description provided for @ankunft_gw5_leuchten.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinleuchten'**
+  String get ankunft_gw5_leuchten;
+
+  /// No description provided for @ankunft_gw5_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Dem Gedanken folgen'**
+  String get ankunft_gw5_weiter;
+
+  /// No description provided for @ankunft_gw5_hinunter.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach unten sehen'**
+  String get ankunft_gw5_hinunter;
+
+  /// No description provided for @ankunft_gw5_hinsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinsehen'**
+  String get ankunft_gw5_hinsehen;
+
+  /// No description provided for @ankunft_gw6_zudecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Zudecken'**
+  String get ankunft_gw6_zudecken;
+
+  /// No description provided for @ankunft_gw6_drehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Stiefel drehen'**
+  String get ankunft_gw6_drehen;
+
+  /// No description provided for @ankunft_gw6_ausrollen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausrollen'**
+  String get ankunft_gw6_ausrollen;
+
+  /// No description provided for @ankunft_gw6_umblaettern.
+  ///
+  /// In de, this message translates to:
+  /// **'Umblättern'**
+  String get ankunft_gw6_umblaettern;
+
+  /// No description provided for @ankunft_gw7_aufwachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufwachen'**
+  String get ankunft_gw7_aufwachen;
+
+  /// No description provided for @ankunft_gw7_reiben.
+  ///
+  /// In de, this message translates to:
+  /// **'Hände reiben'**
+  String get ankunft_gw7_reiben;
+
+  /// No description provided for @ankunft_gw7_schleichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinschleichen'**
+  String get ankunft_gw7_schleichen;
+
+  /// No description provided for @ankunft_gw7_zaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schuhe zählen'**
+  String get ankunft_gw7_zaehlen;
+
+  /// No description provided for @ankunft_gw8_spuren.
+  ///
+  /// In de, this message translates to:
+  /// **'Spuren zählen'**
+  String get ankunft_gw8_spuren;
+
+  /// No description provided for @ankunft_gw8_pruefen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachprüfen'**
+  String get ankunft_gw8_pruefen;
+
+  /// No description provided for @ankunft_gw8_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'Gegen das Licht halten'**
+  String get ankunft_gw8_licht;
+
+  /// No description provided for @ankunft_gw8_vorbei.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal vorbeigehen'**
+  String get ankunft_gw8_vorbei;
+
+  /// No description provided for @ankunft_gw9_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'Dem Licht folgen'**
+  String get ankunft_gw9_licht;
+
+  /// No description provided for @ankunft_gw9_wecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Wecken'**
+  String get ankunft_gw9_wecken;
+
+  /// No description provided for @ankunft_gw9_kabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Dem Kabel folgen'**
+  String get ankunft_gw9_kabel;
+
+  /// No description provided for @ankunft_gw9_melden.
+  ///
+  /// In de, this message translates to:
+  /// **'Hand heben'**
+  String get ankunft_gw9_melden;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

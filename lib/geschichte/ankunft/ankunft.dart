@@ -47,6 +47,14 @@ import 'geschichte_22.dart';
 import 'geschichte_23.dart';
 import 'geschichte_24.dart';
 import 'gewoelbe.dart';
+import 'gewoelbe_02.dart';
+import 'gewoelbe_03.dart';
+import 'gewoelbe_04.dart';
+import 'gewoelbe_05.dart';
+import 'gewoelbe_06.dart';
+import 'gewoelbe_07.dart';
+import 'gewoelbe_08.dart';
+import 'gewoelbe_09.dart';
 import 'nachtexpress.dart';
 import 'nachtexpress_02.dart';
 import 'nachtexpress_03.dart';
@@ -142,6 +150,14 @@ class Ankunft extends StatefulWidget {
     'schlosskeller_07': AnkunftZehnSchritte.new,
     'schlosskeller_08': AnkunftEtwasFehlt.new,
     'schlosskeller_09': AnkunftZuckerguss.new,
+    'gewoelbe_02': AnkunftGleichSpukts.new,
+    'gewoelbe_03': AnkunftGeisterstunde.new,
+    'gewoelbe_04': AnkunftWelcheMiete.new,
+    'gewoelbe_05': AnkunftEtwasGruenes.new,
+    'gewoelbe_06': AnkunftZweiVorZwoelf.new,
+    'gewoelbe_07': AnkunftLinkerStiefel.new,
+    'gewoelbe_08': AnkunftZweiterZettel.new,
+    'gewoelbe_09': AnkunftInOrdnung.new,
     'gewoelbe_01': AnkunftGewoelbe.new,
     'sendeschluss_01': AnkunftSendeschluss.new,
     'sendeschluss_02': AnkunftBitteLeise.new,
