@@ -132,6 +132,9 @@ abstract class Posten {
   /// Was ein Zuruf heißt, dessen Worte nur diese Aufgabe kennt. Beide Seiten müssen ihn verstehen.
   String? rufworte(String ruf) => null;
 
+  /// Was statt langer Worte auf dem Knopf steht, wieder als Kennung aus dem Vorrat.
+  String rufknopf(String ruf) => ruf;
+
   /// Antworten zum Antippen unter der Bühne, etwa am Telefon.
   List<String> get wahl => const [];
   void waehle(int i) {}

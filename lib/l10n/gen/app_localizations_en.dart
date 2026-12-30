@@ -27396,4 +27396,302 @@ class LEn extends L {
   @override
   String get handgriff_planrolle_falschmehr =>
       'Quite a few are still in the wrong tubes.';
+
+  @override
+  String get ein_titel => 'Breaking and Returning';
+
+  @override
+  String get ein_unter =>
+      'Granny Lockett was a burglar. Now she wants to give everything back, and the two of you are her legs.';
+
+  @override
+  String get ein_text =>
+      'You each see something different: you hold the lamp, I see the marbles. Talk to each other, but quietly, somebody is asleep.';
+
+  @override
+  String get ein_hin => 'Gloves on';
+
+  @override
+  String get ein_1 =>
+      'Every night you return something Granny once took. In every room there is a task for two.';
+
+  @override
+  String get ein_2 =>
+      'You only see one half, the other end of the line sees the other. Call out what you see.';
+
+  @override
+  String get ein_3 =>
+      'Too much noise, and somebody sits up in bed. Then only a good answer will help.';
+
+  @override
+  String ein_zimmer_von(int n, int alle) {
+    return 'Room $n of $alle';
+  }
+
+  @override
+  String get ein_hilfe => 'Let Granny do it (costs a star)';
+
+  @override
+  String ein_pause_bei(String name) {
+    return '$name is taking a short break.';
+  }
+
+  @override
+  String get ein_wache_text =>
+      'You are sitting by the bed, humming. When the ring closes around the moon, tap. Three notes in a row and the house grows quieter.';
+
+  @override
+  String get ein_wache => 'You sit by the bed';
+
+  @override
+  String get ein_heim => 'Go home';
+
+  @override
+  String ein_laerm(int n, int alle) {
+    return 'Noise: $n of $alle';
+  }
+
+  @override
+  String get ein_wach => 'Somebody has woken up!';
+
+  @override
+  String get ein_naechte => 'Granny’s twelve nights';
+
+  @override
+  String ein_naechte_text(int n, int alle) {
+    return '$n of $alle things are back.';
+  }
+
+  @override
+  String get ein_erste => 'Listen to Granny';
+
+  @override
+  String ein_naechste(String titel) {
+    return 'Next: $titel';
+  }
+
+  @override
+  String get ein_mitten => 'Back into the house';
+
+  @override
+  String ein_mitten_text(String titel, int n) {
+    return '$titel: you are still outside room $n.';
+  }
+
+  @override
+  String get ein_mit_oma => 'Alone, with Granny on the radio';
+
+  @override
+  String get ein_mit_oma_text =>
+      'You are in the house, and she always takes the other half.';
+
+  @override
+  String get ein_zu_zweit => 'Together, each on your own device';
+
+  @override
+  String get ein_zu_zweit_text =>
+      'One code is all it takes. Three or four can play as well: whoever is not in the room hums by the bed.';
+
+  @override
+  String get ein_tag => 'Granny’s errand for today';
+
+  @override
+  String get ein_tag_text =>
+      'One small thing, four rooms. The same for everybody.';
+
+  @override
+  String get ein_tag_fertig => 'Everything is back for today.';
+
+  @override
+  String get ein_tag_schein =>
+      'One small thing has to go back, and nobody must wake up.';
+
+  @override
+  String get ein_frei => 'Just climb in';
+
+  @override
+  String get ein_frei_text => 'A different house every time.';
+
+  @override
+  String get ein_uebung => 'Granny’s cellar';
+
+  @override
+  String ein_uebung_text(int n, int alle) {
+    return 'Practise each task on its own. You know $n of $alle already.';
+  }
+
+  @override
+  String get ein_wie_schwer => 'How hard?';
+
+  @override
+  String get ein_stufe_0 => 'Cosy';
+
+  @override
+  String get ein_stufe_1 => 'Lively';
+
+  @override
+  String get ein_stufe_2 => 'Tricky';
+
+  @override
+  String get ein_stufe_3 => 'For master thieves';
+
+  @override
+  String get ein_bereit => 'Ready';
+
+  @override
+  String ein_wartet(String wer) {
+    return 'Nearly there. Still waiting for: $wer';
+  }
+
+  @override
+  String get ein_tuer => 'In we go';
+
+  @override
+  String get ein_du => 'Your part';
+
+  @override
+  String ein_andere(String name) {
+    return '$name does the rest.';
+  }
+
+  @override
+  String ein_zusammen(String a, String b) {
+    return 'In the room: $a and $b';
+  }
+
+  @override
+  String get ein_morgen => 'The next morning';
+
+  @override
+  String get ein_still => 'Nobody woke up.';
+
+  @override
+  String ein_geweckt(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n times, somebody sat up in bed.',
+      two: 'Twice, somebody sat up in bed.',
+      one: 'Once, somebody sat up in bed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ein_geholfen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Granny helped out $n times.',
+      two: 'Granny helped out twice.',
+      one: 'Granny helped out once.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ein_warum => 'Why she took it';
+
+  @override
+  String get ein_album => 'Granny’s photo album';
+
+  @override
+  String ein_album_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You have spotted him in $n of twelve photographs.',
+      zero: 'Twelve photographs. Look closely, there is more in them than Granny admits.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ein_foto_tipp =>
+      'Tap the photograph if somebody catches your eye.';
+
+  @override
+  String get ein_foto_beschreibung =>
+      'An old photograph. In the background stands a man with his back to the camera.';
+
+  @override
+  String get ein_foto_suchen => 'Look at the man in the background';
+
+  @override
+  String get ein_noch_zu =>
+      'This photograph is still stuck down. First the thing has to go back.';
+
+  @override
+  String get ein_nochmal => 'Once more';
+
+  @override
+  String get ein_neues_haus => 'Another house';
+
+  @override
+  String get ein_wahl_nacht => 'What are you taking back?';
+
+  @override
+  String get ein_ruht => 'Everybody is holding their breath';
+
+  @override
+  String ein_ruht_text(String wer) {
+    return '$wer is away just now. As soon as you are all back, it carries on at the same spot.';
+  }
+
+  @override
+  String get ein_laeuft =>
+      'The others are already in the house. You will be in on the next break-in.';
+
+  @override
+  String ein_zurueck(String ding) {
+    return 'Returned: $ding';
+  }
+
+  @override
+  String get ein_blatt => 'A Puzzling Return';
+
+  @override
+  String get ein_ende_titel => 'Everything is back';
+
+  @override
+  String get ein_schild => 'Granny Lockett';
+
+  @override
+  String get abzeichen_rueckgabe => 'All Returned';
+
+  @override
+  String get abzeichen_rueckgabe_text =>
+      'Return all twelve things that Granny Lockett took.';
+
+  @override
+  String get abzeichen_sockenleise => 'On Tiptoe';
+
+  @override
+  String get abzeichen_sockenleise_text =>
+      'Return something ten times without waking anybody.';
+
+  @override
+  String get abzeichen_ruecken => 'A Familiar Back';
+
+  @override
+  String get abzeichen_ruecken_text =>
+      'Spot the same man in all twelve photographs in Granny’s album.';
+
+  @override
+  String get ein_zeile =>
+      'Granny Lockett used to be a burglar. Now she wants to give everything back, at night and in socks. You see one half of the room, the voice on the radio sees the other.';
+
+  @override
+  String get ein_marke => 'For two, up to four, or alone with Granny';
+
+  @override
+  String ein_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n of twelve things are back',
+      one: 'One thing is back',
+    );
+    return '$_temp0';
+  }
 }

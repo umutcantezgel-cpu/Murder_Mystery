@@ -47,7 +47,7 @@ def bloecke(name):
         yield kopf, inhalt
 
 
-aus = {'naechte': [], 'oma': {}, 'arten': {}, 'wach': [], 'gespraeche': {}, 'auftraege': []}
+aus = {'naechte': [], 'orte': {}, 'rahmen': {}, 'oma': {}, 'arten': {}, 'wach': [], 'gespraeche': {}, 'auftraege': []}
 
 for kopf, inhalt in bloecke('gespraeche.txt'):
     g = {'dinge': [], 'fragen': []}
@@ -134,6 +134,18 @@ if any(len(w['antworten']) != 3 for w in aus['wach']):
 for z in zeilen('auftraege.txt'):
     teile = [t.split(';', 1) for t in paar(z, 'auftraege')]
     aus['auftraege'].append({'ding': [t[0].strip() for t in teile], 'text': [t[1].strip() for t in teile]})
+
+for kopf, inhalt in bloecke('tag.txt'):
+    saetze = [paar(z[2:], kopf) for z in inhalt]
+    if kopf.startswith('ort '):
+        orte = [[t.split('. ', 1) for t in s] for s in saetze]
+        aus['orte'][kopf[4:]] = [{'ort': [o[0] for o in s], 'text': [o[1] for o in s]} for s in orte]
+    else:
+        aus['rahmen'][kopf] = saetze
+if set(aus['orte']) != set(ARTEN):
+    fehler.append('tag.txt: Nicht jede Aufgabe hat einen Ort.')
+if len(aus['rahmen']['mann']) != 12:
+    fehler.append('tag.txt: Zu jeder Nacht gehört ein Satz über das alte Foto.')
 
 # Alles, was die Köpfe sagen oder rufen, muss es geben.
 code = ''.join(p.read_text(encoding='utf-8') for p in (hier.parent.parent / 'lib/rueckwaerts').rglob('*.dart'))

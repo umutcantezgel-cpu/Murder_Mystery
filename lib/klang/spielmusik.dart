@@ -40,6 +40,9 @@ const Map<String, Klangbild> spielKlang = {
   '/vogelfrei/runde': Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
   vogelAmBrett: Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_salon', pausen: true),
   vogelImWartesaal: Klangbild(musik: 'spiel_wartesaal', pegel: 0.5, atmosphaere: 'atmo_schneezug', pausen: true),
+  // „Einbruch rückwärts“: Oma strickt am Funkgerät, das Haus schläft.
+  '/rueckwaerts': Klangbild(musik: 'spiel_puppenhaus', pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
+  '/rueckwaerts/runde': Klangbild(musik: 'spiel_puppenhaus', pegel: 0.45, atmosphaere: 'atmo_salon', pausen: true),
   // „Der Butler war’s!“: Im Dienst läuft das ganze Haus, mit jedem „Schneller!“ ein wenig mehr. Danach poliert jemand das Silber.
   '/butler': Klangbild(musik: 'spiel_butler', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   'butler:dienst1': Klangbild(musik: 'spiel_butler_1', pegel: 0.6, atmosphaere: null, blende: _hurtig),

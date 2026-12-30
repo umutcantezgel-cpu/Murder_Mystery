@@ -23,6 +23,8 @@ streifen: Gestreift! | Striped!
 punkte: Gepunktet! | Spotted!
 stimmt: Stimmt so! | That is right!
 frag: Was wird gefragt? | What are they asking?
+frage_lesen: Die Frage durchsagen | Pass on the question
+ding_lesen: Das hier vorlesen | Read this out
 warm_frage: Wird es wärmer? | Am I getting warmer?
 kalt: Kalt. | Cold.
 warm: Warm! | Warm!

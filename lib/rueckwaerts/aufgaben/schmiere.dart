@@ -200,10 +200,18 @@ class SchmierePosten extends Posten {
       final a = 0.55 + 0.45 * math.cos(math.min(_warnung, 1) * math.pi * 4).abs();
       c.drawRect(ganz.deflate(8), stift(Nacht.glut.withValues(alpha: a), 16));
       // Ein Finger vor dem Mund sagt mehr als ein Wort.
-      c.kreis(const Offset(300, 46), 40, Nacht.papier);
-      c.zug(Path()..addArc(const Rect.fromLTRB(276, 34, 324, 68), 0.3, 2.5), 5, Nacht.tinte);
-      c.kasten(const Rect.fromLTRB(293, 26, 307, 92), Bunt.handschuh, 7);
-      c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(293, 26, 307, 92), const Radius.circular(7)), stift(Nacht.tinte, 2));
+      c.kreis(const Offset(300, 50), 46, Nacht.lampe);
+      c.kreis(const Offset(300, 50), 40, const Color(0xFFF3CBB0));
+      for (final q in const [-1.0, 1.0]) {
+        c.oval(Rect.fromCenter(center: Offset(300 + q * 15, 42), width: 9, height: 12), Nacht.tinte);
+        c.drawArc(Rect.fromCenter(center: Offset(300 + q * 15, 30), width: 18, height: 10), math.pi, math.pi, false, stift(Nacht.tinte, 3.5));
+      }
+      c.oval(const Rect.fromLTRB(289, 58, 311, 74), const Color(0xFFB4505A));
+      final hand = Path()
+        ..addRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(293, 50, 307, 104), const Radius.circular(7)))
+        ..addRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(282, 86, 322, 116), const Radius.circular(13)));
+      c.drawPath(hand, stift(Nacht.tinte, 5));
+      c.flaeche(hand, Bunt.handschuh);
     }
   }
 

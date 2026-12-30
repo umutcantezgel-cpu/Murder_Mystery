@@ -82,6 +82,8 @@ class TelefonPosten extends Posten {
     'd' => aufgabe.gespraech.dinge[int.parse(ruf.substring(2))].text,
     _ => null,
   };
+  @override
+  String rufknopf(String ruf) => switch (ruf[0]) { 'q' => 'frage_lesen', 'd' => 'ding_lesen', _ => ruf };
 
   @override
   List<String> get wahl => spricht && !aufgabe.fertig ? [for (final i in aufgabe.reihe) if (!aufgabe.falsch.contains(i)) aufgabe.jetzt.antworten[i]] : const [];
@@ -200,7 +202,7 @@ class TelefonPosten extends Posten {
         ..fillType = PathFillType.evenOdd
         ..addRect(ganz.inflate(4))
         ..addOval(kreis),
-      const Color(0xB80B1026),
+      const Color(0x960B1026),
     );
     c.schein(_licht, 120, const Color(0x33FFE7A0));
     if (offen case final i?) c.drawRRect(RRect.fromRectAndRadius(platz(i).inflate(2), const Radius.circular(12)), stift(Nacht.lampe, 5));

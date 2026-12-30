@@ -370,7 +370,7 @@ class _Spieler {
 
   /// Wo es ohne Verbindung sofort losgehen kann: Hier wird der große Knopf gedrückt und nachgesehen, was dann kommt.
   static const _losgehen = {
-    Routes.gesucht, Routes.butler, Routes.hotel, Routes.maulwurf, Routes.passagiere, Routes.stammrunde, Routes.vogelfrei, Routes.elstern, Routes.stummfilm, Routes.alibi, Routes.geruecht, Routes.bunterabendReihum, Routes.unruh, //
+    Routes.gesucht, Routes.butler, Routes.hotel, Routes.maulwurf, Routes.passagiere, Routes.stammrunde, Routes.vogelfrei, Routes.rueckwaerts, Routes.elstern, Routes.stummfilm, Routes.alibi, Routes.geruecht, Routes.bunterabendReihum, Routes.unruh, //
     Routes.kabinett, Routes.puppenhaus, Routes.ohrenzeuge, Routes.aufSendung, Routes.peilwagen, Routes.augenzeuge, Routes.kasse, //
   };
 

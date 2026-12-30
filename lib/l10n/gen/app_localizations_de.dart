@@ -27473,4 +27473,302 @@ class LDe extends L {
 
   @override
   String get handgriff_planrolle_falschmehr => 'Da stecken noch einige falsch.';
+
+  @override
+  String get ein_titel => 'Einbruch rückwärts';
+
+  @override
+  String get ein_unter =>
+      'Oma Dietrich war Einbrecherin. Jetzt will sie alles zurückgeben, und ihr zwei seid ihre Beine.';
+
+  @override
+  String get ein_text =>
+      'Jeder sieht etwas anderes: Du hältst die Lampe, ich sehe die Murmeln. Redet miteinander, aber leise, da schläft jemand.';
+
+  @override
+  String get ein_hin => 'Handschuhe an';
+
+  @override
+  String get ein_1 =>
+      'Jede Nacht bringt ihr etwas zurück, das Oma einmal genommen hat. In jedem Zimmer wartet eine Aufgabe für zwei.';
+
+  @override
+  String get ein_2 =>
+      'Du siehst nur die eine Hälfte, am anderen Ende der Leitung sieht man die andere. Ruft euch zu, was ihr seht.';
+
+  @override
+  String get ein_3 =>
+      'Zu viel Lärm, und jemand sitzt aufrecht im Bett. Dann hilft nur eine gute Antwort.';
+
+  @override
+  String ein_zimmer_von(int n, int alle) {
+    return 'Zimmer $n von $alle';
+  }
+
+  @override
+  String get ein_hilfe => 'Oma macht das (kostet einen Stern)';
+
+  @override
+  String ein_pause_bei(String name) {
+    return '$name macht kurz Pause.';
+  }
+
+  @override
+  String get ein_wache_text =>
+      'Du sitzt am Bett und summst. Schließt sich der Ring um den Mond, dann tippe. Drei Töne nacheinander, und das Haus wird ruhiger.';
+
+  @override
+  String get ein_wache => 'Du sitzt am Bett';
+
+  @override
+  String get ein_heim => 'Nach Hause';
+
+  @override
+  String ein_laerm(int n, int alle) {
+    return 'Lärm: $n von $alle';
+  }
+
+  @override
+  String get ein_wach => 'Da ist jemand aufgewacht!';
+
+  @override
+  String get ein_naechte => 'Omas zwölf Nächte';
+
+  @override
+  String ein_naechte_text(int n, int alle) {
+    return '$n von $alle Dingen sind zurück.';
+  }
+
+  @override
+  String get ein_erste => 'Oma zuhören';
+
+  @override
+  String ein_naechste(String titel) {
+    return 'Weiter: $titel';
+  }
+
+  @override
+  String get ein_mitten => 'Zurück ins Haus';
+
+  @override
+  String ein_mitten_text(String titel, int n) {
+    return '$titel: Ihr steht noch vor Zimmer $n.';
+  }
+
+  @override
+  String get ein_mit_oma => 'Allein, mit Oma am Funkgerät';
+
+  @override
+  String get ein_mit_oma_text =>
+      'Du bist im Haus, und sie übernimmt immer die andere Hälfte.';
+
+  @override
+  String get ein_zu_zweit => 'Zu zweit, jeder am eigenen Gerät';
+
+  @override
+  String get ein_zu_zweit_text =>
+      'Ein Code genügt. Auch zu dritt oder zu viert: Wer gerade nicht im Zimmer ist, summt am Bett.';
+
+  @override
+  String get ein_tag => 'Omas Auftrag für heute';
+
+  @override
+  String get ein_tag_text =>
+      'Eine Kleinigkeit, vier Zimmer. Für alle dieselbe.';
+
+  @override
+  String get ein_tag_fertig => 'Für heute ist alles zurück.';
+
+  @override
+  String get ein_tag_schein =>
+      'Eine Kleinigkeit muss zurück, und niemand darf aufwachen.';
+
+  @override
+  String get ein_frei => 'Einfach einsteigen';
+
+  @override
+  String get ein_frei_text => 'Ein anderes Haus, jedes Mal.';
+
+  @override
+  String get ein_uebung => 'Omas Keller';
+
+  @override
+  String ein_uebung_text(int n, int alle) {
+    return 'Jede Aufgabe einzeln üben. $n von $alle kennst du schon.';
+  }
+
+  @override
+  String get ein_wie_schwer => 'Wie schwer?';
+
+  @override
+  String get ein_stufe_0 => 'Gemütlich';
+
+  @override
+  String get ein_stufe_1 => 'Munter';
+
+  @override
+  String get ein_stufe_2 => 'Knifflig';
+
+  @override
+  String get ein_stufe_3 => 'Für Meisterdiebe';
+
+  @override
+  String get ein_bereit => 'Bereit';
+
+  @override
+  String ein_wartet(String wer) {
+    return 'Gleich geht es los. Es fehlt noch: $wer';
+  }
+
+  @override
+  String get ein_tuer => 'Hinein';
+
+  @override
+  String get ein_du => 'Das machst du';
+
+  @override
+  String ein_andere(String name) {
+    return '$name macht den Rest.';
+  }
+
+  @override
+  String ein_zusammen(String a, String b) {
+    return 'Im Zimmer: $a und $b';
+  }
+
+  @override
+  String get ein_morgen => 'Am nächsten Morgen';
+
+  @override
+  String get ein_still => 'Niemand ist aufgewacht.';
+
+  @override
+  String ein_geweckt(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Mal saß jemand aufrecht im Bett.',
+      two: 'Zweimal saß jemand aufrecht im Bett.',
+      one: 'Einmal saß jemand aufrecht im Bett.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ein_geholfen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Mal hat Oma ausgeholfen.',
+      two: 'Zweimal hat Oma ausgeholfen.',
+      one: 'Einmal hat Oma ausgeholfen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ein_warum => 'Warum sie es genommen hat';
+
+  @override
+  String get ein_album => 'Omas Fotoalbum';
+
+  @override
+  String ein_album_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Auf $n von zwölf Fotos hast du ihn entdeckt.',
+      zero:
+          'Zwölf Fotos. Schau genau hin, es steht mehr darauf, als Oma zugibt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ein_foto_tipp => 'Tipp auf das Foto, wenn dir jemand auffällt.';
+
+  @override
+  String get ein_foto_beschreibung =>
+      'Ein altes Foto. Hinten steht ein Mann mit dem Rücken zur Kamera.';
+
+  @override
+  String get ein_foto_suchen => 'Den Mann im Hintergrund ansehen';
+
+  @override
+  String get ein_noch_zu =>
+      'Dieses Foto klebt noch fest. Erst muss das Ding zurück.';
+
+  @override
+  String get ein_nochmal => 'Noch einmal';
+
+  @override
+  String get ein_neues_haus => 'Ein anderes Haus';
+
+  @override
+  String get ein_wahl_nacht => 'Was bringt ihr zurück?';
+
+  @override
+  String get ein_ruht => 'Alle halten den Atem an';
+
+  @override
+  String ein_ruht_text(String wer) {
+    return '$wer ist gerade nicht da. Sobald ihr wieder vollzählig seid, geht es an derselben Stelle weiter.';
+  }
+
+  @override
+  String get ein_laeuft =>
+      'Die anderen sind schon im Haus. Beim nächsten Einbruch bist du dabei.';
+
+  @override
+  String ein_zurueck(String ding) {
+    return 'Zurück ist: $ding';
+  }
+
+  @override
+  String get ein_blatt => 'Rätselhafte Rückgabe';
+
+  @override
+  String get ein_ende_titel => 'Alles ist zurück';
+
+  @override
+  String get ein_schild => 'Oma Dietrich';
+
+  @override
+  String get abzeichen_rueckgabe => 'Alles zurück';
+
+  @override
+  String get abzeichen_rueckgabe_text =>
+      'Bring alle zwölf Dinge zurück, die Oma Dietrich genommen hat.';
+
+  @override
+  String get abzeichen_sockenleise => 'Auf Socken';
+
+  @override
+  String get abzeichen_sockenleise_text =>
+      'Bring zehnmal etwas zurück, ohne dass jemand aufwacht.';
+
+  @override
+  String get abzeichen_ruecken => 'Ein bekannter Rücken';
+
+  @override
+  String get abzeichen_ruecken_text =>
+      'Entdecke auf allen zwölf Fotos in Omas Album denselben Mann.';
+
+  @override
+  String get ein_zeile =>
+      'Großmutter Dietrich war einmal Einbrecherin. Jetzt will sie alles zurückgeben, nachts und auf Socken. Du siehst die eine Hälfte des Zimmers, am Funkgerät sieht man die andere.';
+
+  @override
+  String get ein_marke => 'Zu zweit, bis zu viert oder allein mit Oma';
+
+  @override
+  String ein_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n von zwölf Dingen sind zurück',
+      one: 'Ein Ding ist zurück',
+    );
+    return '$_temp0';
+  }
 }
