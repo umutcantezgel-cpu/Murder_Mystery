@@ -42,6 +42,9 @@ class Standfiguren {
     });
     _zeichnet = zeichnet;
     _geht = geht;
+    // Entstehen auf einen Schlag mehrere Felder neu, kommt trotzdem nur eine Person an die Reihe, im Stehen zwei.
+    _nochImFeld = geht ? 1 : 2;
+    _wendungen = felderDran && geht && zeichnet > 60 ? 0 : 1;
     final frei = zeichnet <= 25 ? 2 : (geht ? (_bild % 5 == 2 ? 1 : 0) : (zeichnet > 60 ? _bild % 2 : 1));
     _dran
       ..clear()
@@ -55,7 +58,7 @@ class Standfiguren {
   final Set<String> _dranImFeld = {};
   bool _inEinemFeld = false, _geht = false;
   double _dichte = 1;
-  int _neueImFeld = 0;
+  int _neueImFeld = 0, _nochImFeld = 0;
 
   /// So viele braucht es, damit sich in einem Feld eigene Bilder lohnen.
   static const gedraenge = 3;
@@ -93,7 +96,8 @@ class Standfiguren {
     ]..sort((a, b) => dreht.contains(a.id) != dreht.contains(b.id) ? (dreht.contains(a.id) ? -1 : 1) : a.gemalt.compareTo(b.gemalt));
     _dranImFeld
       ..clear()
-      ..addAll(da.take(_zeichnet <= 25 ? math.max(3, math.min(6, dreht.length)) : (_geht ? 1 : 2)).map((e) => e.id));
+      ..addAll(da.take(_zeichnet <= 25 ? math.max(3, math.min(6, dreht.length)) : _nochImFeld).map((e) => e.id));
+    _nochImFeld -= _dranImFeld.length;
     malen();
     _inEinemFeld = false;
   }
@@ -143,32 +147,38 @@ class Standfiguren {
     final f = _da.putIfAbsent(id, _Standfigur.new);
     // Stand sie eben noch in einem Feld, ist ihr Bild von dort auf dem Schirm. Sonst entstünden auf einen Schlag alle neu.
     // Ein eigenes bekommt sie, wenn sie an der Reihe ist.
-    if (_imFeld[id] case final b? when b.bild != null && b.gemalt > f.gemalt && b.stand == stand && _bild - b.gezeigt < 90 && !_dran.contains(id) && (b.blick - blick).abs() <= (starr ? 0.001 : _drehung)) {
-      f
-        ..gezeigt = _bild
-        ..starr = starr;
-      return _lege(c, b, o);
-    }
-    // Stand sie eben noch in einem ruhigen Feld, ist ihr eigenes Bild von früher.
-    final alt = f.bild, frueher = f.gezeigt < _bild - 1;
+    final feldbild = _imFeld[id];
+    final vomFeld = feldbild != null && feldbild.gemalt > f.gemalt && _bild - feldbild.gezeigt < 90;
+    final da = vomFeld ? feldbild : f;
+    // Stand sie zuletzt woanders, ist ihr eigenes Bild von früher.
+    final gilt = da.bild != null && da.stand == stand && (vomFeld || f.gezeigt >= _bild - 1);
     f
       ..gezeigt = _bild
       ..starr = starr;
-    if (alt == null || frueher || (f.gemalt != _bild && (_dran.contains(id) || f.stand != stand || (f.blick - blick).abs() > (starr ? 0.001 : _drehung)))) {
-      final (neu, ecke) = _aufnahme(feld, malen, _mass, _rast);
-      alt?.dispose();
-      gemalt++;
-      f
-        ..bild = neu
-        ..gemalt = _bild
-        ..stand = stand
-        ..blick = blick
-        ..versatz = ecke - o
-        ..mass = _mass;
-      if (neu == null) return malen(c);
-    }
-    _lege(c, f, o);
+    if (gilt && (da.gemalt == _bild || !(_dran.contains(id) || _wendet(da, blick, starr: starr)))) return _lege(c, da, o);
+    final (neu, ecke) = _aufnahme(feld, malen, _mass, _rast);
+    f.bild?.dispose();
+    gemalt++;
+    f
+      ..bild = neu
+      ..gemalt = _bild
+      ..stand = stand
+      ..blick = blick
+      ..versatz = ecke - o
+      ..mass = _mass;
+    neu == null ? malen(c) : _lege(c, f, o);
   }
+
+  /// Schaut sie jetzt woandershin als auf ihrem Bild? Auf einem langsamen Rechner dreht sich je Bild nur eine um.
+  bool _wendet(_Standfigur f, double blick, {required bool starr}) {
+    if ((f.blick - blick).abs() <= (starr ? 0.001 : _drehung)) return false;
+    return starr || _zeichnet <= 25 || _wendungen-- > 0;
+  }
+
+  int _wendungen = 0;
+
+  /// Auf einem sehr langsamen Rechner wechseln sich beim Gehen Felder und einzelne Leute ab.
+  bool get felderDran => !_geht || _zeichnet <= 60 || _bild.isEven;
 
   /// In so viele Bilder zerfällt ein Doppelschritt.
   static const schritte = 12;

@@ -17,8 +17,9 @@ class Standfelder {
   int gemalt = 0;
 
   /// Ein neues Bild beginnt. [zeichnet] ist die Zeit in Millisekunden, die der Browser zuletzt für eines brauchte. Solange
-  /// der Detektiv [geht], bleibt auf einem langsamen Rechner fast alles für seine Schritte.
-  void beginne(double zeichnet, {bool geht = false}) {
+  /// der Detektiv [geht], bleibt auf einem langsamen Rechner fast alles für seine Schritte. Wer sich dann dreht, bekommt sein
+  /// Feld nur, wenn gerade [felder] dran sind, sonst entstünde im selben Bild auch noch jemand außerhalb.
+  void beginne(double zeichnet, {bool geht = false, bool felder = true}) {
     _bild++;
     _da.removeWhere((_, f) {
       final weg = f.gezeigt < _bild - 1;
@@ -32,7 +33,7 @@ class Standfelder {
               final x = _da[a]!, y = _da[b]!;
               return x.eilt != y.eilt ? (x.eilt ? -1 : 1) : x.gemalt.compareTo(y.gemalt);
             }))
-          .take(zeichnet <= 25 ? 2 : (eilig ? 1 : (geht ? (_bild % 10 == 0 ? 1 : 0) : (zeichnet > 60 ? _bild % 2 : 1)))));
+          .take(zeichnet <= 25 ? 2 : (eilig ? (felder ? 1 : 0) : (geht ? (_bild % 10 == 0 ? 1 : 0) : (zeichnet > 60 ? _bild % 2 : 1)))));
     for (final f in _da.values) {
       f.eilt = false;
     }
@@ -90,7 +91,7 @@ class Standfelder {
     return f.hell != null;
   }
 
-  /// In diesem Feld dreht sich jemand um: Es kommt im nächsten Bild vor den anderen an die Reihe.
+  /// In diesem Feld dreht sich jemand um: Es kommt vor den anderen an die Reihe.
   void eilt(Rect feld) => _da[feld]?.eilt = true;
 
   static final _deckend = Paint()

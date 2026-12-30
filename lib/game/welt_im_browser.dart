@@ -133,7 +133,7 @@ extension _ImBrowser on MordakteGame {
     _anlauf.vorrat = sb.vorrat..ohneMeldung = !_anlauf._lauscht;
     gleicheAb();
     sb.vorrat.bilder.forEach(vorzeichnen);
-    _standfelder.beginne(_anlauf.zeichnet, geht: _unterwegs);
+    _standfelder.beginne(_anlauf.zeichnet, geht: _unterwegs, felder: _standfiguren.felderDran);
 
     // Erst alle, die nur dastehen, dann darüber die Stellen, an denen jemand geht: Die malen alles selbst.
     final rege = sb.felder(), ruhig = [
@@ -141,6 +141,7 @@ extension _ImBrowser on MordakteGame {
         if (!rege.any((r) => r.expandToInclude(f.intersect(view)) == r)) f,
     ];
     final nachtlicht = _lighting!, lampe = _lampenfeld(scene, view, [...rege, ...ruhig]);
+    final gedraenge = _ruhende.values.where((r) => r.wer != null).length > 2 * Standfiguren.gedraenge;
     void malFeld(Rect feld, {required bool ruht, required bool hell}) {
       if (ruht) {
         final leute = [
@@ -148,7 +149,7 @@ extension _ImBrowser on MordakteGame {
             if (d.rang == 2 && d.feld.overlaps(feld)) ?_ruhende[d.malen],
         ];
         // Wo sich jemand dreht, kommt das Feld als nächstes an die Reihe.
-        final voll = leute.length >= Standfiguren.gedraenge;
+        final voll = leute.length >= Standfiguren.gedraenge || gedraenge;
         final dreht = {
           if (voll)
             for (final l in leute)
