@@ -23,7 +23,7 @@ class AnkunftZehnSchritte extends Ankunftsbild {
     Augenblick(zeile: 0, nach: 2.4, tat: Tat.halten((l) => l.ankunft_sk7_gaehnen, Icons.bedtime_outlined, dauer: 4.4, ab: 0.8, klang: (n) {
       if (n == 1 || n == 8 || n == 14) Klang.instanz.spiele('eigen_seufzt', varianten: 1, laut: 0.4, tonhoehe: 0.9 + 0.02 * n);
     })),
-    Augenblick(zeile: 1, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sk7_winken, Icons.waving_hand_outlined, mal: 3, ab: 1.6, pause: 0.7, klang: (n) => Klang.instanz.spiele(n == 3 ? 'regung_geschirr' : 'regung_stoff', varianten: 2, laut: 0.3))),
+    Augenblick(zeile: 1, nach: 2.2, schnitt: true, klang: () => Klang.instanz.einmal('szene_schnarchen', laut: 0.4), tat: Tat.tippen((l) => l.ankunft_sk7_winken, Icons.waving_hand_outlined, mal: 3, ab: 1.6, pause: 0.7, klang: (n) => n == 3 ? Klang.instanz.einmal('szene_tassespuelt', laut: 0.7) : Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.3))),
     Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_sk7_lauschen, Icons.hearing_rounded, dauer: 5, ab: 0.8, klang: (n) {
       if (n > 1 && n < 13 && n.isOdd) Klang.instanz.spiele('stift', varianten: 2, laut: 0.45, spuerbar: false);
     })),

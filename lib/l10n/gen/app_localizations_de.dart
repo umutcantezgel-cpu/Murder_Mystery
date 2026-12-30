@@ -3920,6 +3920,8 @@ class LDe extends L {
       'regung_summen': 'Zwei Töne lang wird gesummt',
       'regung_stoppuhr': 'Eine Stoppuhr klickt',
       'fern_turm': 'Vom Kirchturm schlägt es',
+      'fern_pfau': 'Irgendwo im Garten schreit der Pfau',
+      'fern_gondel': 'Unten auf dem Kanal ruft ein Gondoliere',
       'quelle_geige': 'Irgendwo spielt jemand Geige',
       'quelle_fegen': 'Jemand fegt und pfeift dazu',
       'quelle_kasper': 'Eine Klatsche knallt, Kinder rufen',

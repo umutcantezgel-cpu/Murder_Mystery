@@ -22,11 +22,11 @@ class AnkunftZuFrueh extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 1.8, tat: Tat.tippen((l) => l.ankunft_s8_ruetteln, Icons.cable_rounded, mal: 3, ab: 1, pause: 0.6, klang: (n) => Klang.instanz.spiele(n == 3 ? 'ankunft_stuetze' : 'tuer_quietsch', varianten: n == 3 ? 1 : 2, laut: 0.45))),
-    Augenblick(zeile: 1, nach: 1.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_s8_leise, Icons.nightlight_outlined, dauer: 9, ab: 0.8, klang: (n) {
+    Augenblick(zeile: 0, nach: 1.8, klang: () => Klang.instanz.einmal('szene_gondelschlaeft', laut: 0.9), tat: Tat.tippen((l) => l.ankunft_s8_ruetteln, Icons.cable_rounded, mal: 3, ab: 1, pause: 0.6, klang: (n) => Klang.instanz.spiele(n == 3 ? 'ankunft_stuetze' : 'tuer_quietsch', varianten: n == 3 ? 1 : 2, laut: 0.45))),
+    Augenblick(zeile: 1, nach: 1.6, schnitt: true, klang: () => Klang.instanz.einmal('szene_hausschlaeft', laut: 0.9), tat: Tat.halten((l) => l.ankunft_s8_leise, Icons.nightlight_outlined, dauer: 9, ab: 0.8, klang: (n) {
       if (n % 9 == 4) Klang.instanz.spiele('gang_gummi', varianten: 4, laut: 0.2);
     })),
-    Augenblick(zeile: 2, nach: 2.8, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_s8_lesen, Icons.arrow_downward_rounded, richtung: AxisDirection.down, dauer: 2.6, weg: 0.5, ab: 1.4, klang: (n) {
+    Augenblick(zeile: 2, nach: 2.8, schnitt: true, klang: () => Klang.instanz.einmal('szene_nichtsmehr', laut: 0.6), tat: Tat.ziehen((l) => l.ankunft_s8_lesen, Icons.arrow_downward_rounded, richtung: AxisDirection.down, dauer: 2.6, weg: 0.5, ab: 1.4, klang: (n) {
       if (n % 6 == 2 && n < 18) Klang.instanz.spiele('hand_blatt', varianten: 3, laut: 0.35);
     })),
   ];

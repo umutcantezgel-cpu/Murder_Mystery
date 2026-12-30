@@ -86,6 +86,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/sendeschluss/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/maskenball/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/siegel/
@@ -236,6 +238,8 @@ flutter:
     - path: assets/klang/stimme/griff_blue_palm/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/griff_gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/griff_maskenball/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/griff_nachtexpress/
       platforms: [web, windows, linux, macos]

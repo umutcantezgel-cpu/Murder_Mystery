@@ -5,7 +5,7 @@ import '../namen.dart';
 import '../zufall.dart';
 import 'atmosphaeren.dart' show murmeln;
 import 'grund.dart';
-import 'instrumente.dart' show blech, schreibtaste, LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, gedaempfteStreicher, harmonium, kontrabass, linie, pizzicato, spieluhr, streicher;
+import 'instrumente.dart' show blech, schreibtaste, LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, gedaempfteStreicher, harmonium, kontrabass, linie, pizzicato, schere, spieluhr, streicher;
 import 'menge.dart';
 import 'pult.dart';
 import 'rubylied.dart';
@@ -40,6 +40,8 @@ part 'szenen_zahnweh.dart';
 part 'szenen_ankommen.dart';
 part 'szenen_haeuser.dart';
 part 'szenen_erzaehlt.dart';
+part 'szenen_funkhaus.dart';
+part 'szenen_kammern.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
 /// Ruck“, und es gibt einen. Wann sie fallen, steht in
@@ -1031,6 +1033,64 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_rasenmaeher': (_rasenmaeher, -26),
   'szene_knaecke': (_knaecke, -28),
   'szene_kaugummi': (_kaugummi, -28),
+  'szene_rauschzimmer': (_rauschzimmer, -28),
+  'szene_liedweg': (_liedweg, -26),
+  'szene_kaffeehaut': (_kaffeehaut, -30),
+  'szene_jukeboxfalsch': (_jukeboxfalsch, -26),
+  'szene_waschkueche': (_waschkueche, -28),
+  'szene_tintelaeuft': (_tintelaeuft, -27),
+  'szene_allesehen': (_allesehen, -26),
+  'szene_ueberhoert': (_ueberhoert, -32),
+  'szene_wandkommt': (_wandkommt, -26),
+  'szene_zweischweigen': (_zweischweigen, -32),
+  'szene_heisererwind': (_heisererwind, -28),
+  'szene_ohnee': (_ohnee, -26),
+  'szene_buchtropft': (_buchtropft, -29),
+  'szene_rueckblick_1': (_rueckblick1, -26),
+  'szene_rueckblick_2': (_rueckblick2, -26),
+  'szene_rueckblick_3': (_rueckblick3, -26),
+  'szene_schimpft': (_schimpft, -26),
+  'szene_bauchtasche': (_bauchtasche, -28),
+  'szene_neunzehnloeffel': (_neunzehnloeffel, -26),
+  'szene_ollisteht': (_ollisteht, -29),
+  'szene_brotkruste': (_brotkruste, -30),
+  'szene_streuwagen': (_streuwagen, -28),
+  'szene_grossgaehnt': (_grossgaehnt, -26),
+  'szene_feuergeht': (_feuergeht, -26),
+  'szene_verstummt_1': (_verstummt1, -29),
+  'szene_verstummt_2': (_verstummt2, -29),
+  'szene_verstummt_3': (_verstummt3, -29),
+  'szene_allereden': (_allereden, -26),
+  'szene_zugluft': (_zugluft, -28),
+  'szene_fuchsbellt': (_fuchsbellt, -28),
+  'szene_anrufbeantworter': (_anrufbeantworter, -26),
+  'szene_ashcombe': (_ashcombe, -28),
+  'szene_tasseschiebt': (_tasseschiebt, -29),
+  'szene_stuhlpetzt': (_stuhlpetzt, -29),
+  'szene_heizluefter': (_heizluefter, -31),
+  'szene_sechsschritte': (_sechsschritte, -27),
+  'szene_tellerlos': (_tellerlos, -27),
+  'szene_bildwand': (_bildwand, -31),
+  'szene_legtauf': (_legtauf, -29),
+  'szene_passtnicht': (_passtnicht, -26),
+  'szene_buegelweg': (_buegelweg, -26),
+  'szene_falscherbote': (_falscherbote, -28),
+  'szene_rufleise': (_rufleise, -29),
+  'szene_mundzu': (_mundzu, -28),
+  'szene_marliesrennt': (_marliesrennt, -26),
+  'szene_bandecke': (_bandecke, -29),
+  'szene_massbandheim': (_massbandheim, -26),
+  'szene_dreinoten': (_dreinoten, -28),
+  'szene_vierundzwanzig': (_vierundzwanzig, -30),
+  'szene_buerstehin': (_buerstehin, -30),
+  'szene_kaffeegegangen': (_kaffeegegangen, -28),
+  'szene_gondelschlaeft': (_gondelschlaeft, -28),
+  'szene_hausschlaeft': (_hausschlaeft, -30),
+  'szene_nichtsmehr': (_nichtsmehr, -26),
+  'szene_tautropft': (_tautropft, -28),
+  'szene_urlaubsstempel': (_urlaubsstempel, -26),
+  'szene_ausschnittbuero': (_ausschnittbuero, -29),
+  'szene_gefaengnisglocke': (_gefaengnisglocke, -26),
 };
 
 int _n(double s) => (s * musikRate).round();

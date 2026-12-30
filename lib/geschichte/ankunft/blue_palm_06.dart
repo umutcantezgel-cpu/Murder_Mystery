@@ -21,9 +21,12 @@ class AnkunftDasAuge extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 1.8, tat: Tat.ziehen((l) => l.ankunft_bp6_hoch, Icons.star_border_rounded, richtung: AxisDirection.up, dauer: 3, weg: 0.5, ab: 1)),
+    Augenblick(zeile: 0, nach: 1.8, klang: () => Klang.instanz.einmal('szene_auge', laut: 0.8), tat: Tat.ziehen((l) => l.ankunft_bp6_hoch, Icons.star_border_rounded, richtung: AxisDirection.up, dauer: 3, weg: 0.5, ab: 1)),
     Augenblick(zeile: 1, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_bp6_warten, Icons.meeting_room_outlined, mal: 4, ab: 0.8, pause: 0.9, klang: (_) => Klang.instanz.spiele('tuer_quietsch', varianten: 2, laut: 0.25))),
-    Augenblick(zeile: 2, nach: 2.2, schnitt: true, tat: Tat.treffen((l) => l.ankunft_bp6_nagel, Icons.hardware_rounded, mal: 3, takt: 1.5, klang: (_) => Klang.instanz.spiele('hand_nagel', varianten: 1, laut: 0.7))),
+    Augenblick(zeile: 2, nach: 2.2, schnitt: true, tat: Tat.treffen((l) => l.ankunft_bp6_nagel, Icons.hardware_rounded, mal: 3, takt: 1.5, klang: (n) {
+      Klang.instanz.spiele('hand_nagel', varianten: 1, laut: 0.7);
+      if (n == 3) Klang.instanz.einmal('szene_wandkommt', laut: 0.9, nach: const Duration(milliseconds: 500));
+    })),
   ];
 
   late final _du = Fussgaenger(look, karton: false, schal: false);

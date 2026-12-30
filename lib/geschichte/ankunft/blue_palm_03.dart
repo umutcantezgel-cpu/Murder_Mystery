@@ -24,10 +24,12 @@ class AnkunftEineStrophe extends Ankunftsbild {
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 1.8, tat: Tat.tippen((l) => l.ankunft_bp3_lied, Icons.queue_music_rounded, mal: 3, ab: 1, pause: 1.1, klang: (n) {
       Klang.instanz.spiele('muenze', varianten: 2, laut: 0.4);
-      Klang.instanz.spiele('taste_klavier_69', varianten: 1, laut: 0.5, tonhoehe: const [0.8, 1.0, 1.2][(n - 1).clamp(0, 2)], nach: const Duration(milliseconds: 260));
+      if (n < 3) Klang.instanz.spiele('taste_klavier_69', varianten: 1, laut: 0.5, tonhoehe: n == 1 ? 0.8 : 1.0, nach: const Duration(milliseconds: 260));
+      if (n == 3) Klang.instanz.einmal('szene_jukeboxfalsch', laut: 0.9, nach: const Duration(milliseconds: 300));
     })),
     Augenblick(zeile: 1, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_bp3_kreis, Icons.gesture_rounded, mal: 2, ab: 3, pause: 1, klang: (_) => Klang.instanz.spiele('stift', varianten: 3, laut: 0.7))),
-    Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_bp3_zaehlen, Icons.calculate_outlined, mal: 3, ab: 1, pause: 1.5, klang: (_) {
+    Augenblick(zeile: 2, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_bp3_zaehlen, Icons.calculate_outlined, mal: 3, ab: 1, pause: 1.5, klang: (n) {
+      if (n == 3) Klang.instanz.einmal('szene_tastenleer', laut: 0.7, nach: const Duration(milliseconds: 1700));
       for (var i = 0; i < 4; i++) {
         Klang.instanz.spiele('muenze', varianten: 2, laut: 0.35, nach: Duration(milliseconds: 160 + 260 * i));
       }

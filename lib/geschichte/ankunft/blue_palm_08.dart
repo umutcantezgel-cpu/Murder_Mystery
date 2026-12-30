@@ -24,9 +24,13 @@ class AnkunftKleinesE extends Ankunftsbild {
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 2.2, tat: Tat.ziehen((l) => l.ankunft_bp8_fenster, Icons.window_outlined, richtung: AxisDirection.up, dauer: 1.8, weg: 0.4, ab: 1.2, klang: (n) {
       if (n == 5) Klang.instanz.spiele('ding_fenster', varianten: 1, laut: 0.6);
+      if (n == 8) Klang.instanz.einmal('szene_heisererwind', laut: 0.9);
     })),
-    Augenblick(zeile: 1, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_bp8_taste, Icons.keyboard_outlined, mal: 4, ab: 1.4, pause: 0.5, klang: (_) => Klang.instanz.spiele('regung_taste', varianten: 3, laut: 0.8))),
-    Augenblick(zeile: 2, nach: 2.6, schnitt: true, klang: () => Klang.instanz.spiele('klopfen', varianten: 2, laut: 0.7, nach: const Duration(milliseconds: 300)), tat: Tat.tippen((l) => l.ankunft_bp8_oeffnen, Icons.meeting_room_outlined, mal: 1, ab: 1.4, klang: (_) => Klang.instanz.spiele('tuer_quietsch', varianten: 2, laut: 0.4))),
+    Augenblick(zeile: 1, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_bp8_taste, Icons.keyboard_outlined, mal: 4, ab: 1.4, pause: 0.5, klang: (n) => n == 4 ? Klang.instanz.einmal('szene_ohnee', laut: 0.8) : Klang.instanz.spiele('regung_taste', varianten: 3, laut: 0.8))),
+    Augenblick(zeile: 2, nach: 2.6, schnitt: true, klang: () => Klang.instanz.spiele('klopfen', varianten: 2, laut: 0.7, nach: const Duration(milliseconds: 300)), tat: Tat.tippen((l) => l.ankunft_bp8_oeffnen, Icons.meeting_room_outlined, mal: 1, ab: 1.4, klang: (_) {
+      Klang.instanz.spiele('tuer_quietsch', varianten: 2, laut: 0.4);
+      Klang.instanz.einmal('szene_buchtropft', laut: 0.9, nach: const Duration(milliseconds: 900));
+    })),
   ];
 
   late final _du = Fussgaenger(look, karton: false, schal: false);

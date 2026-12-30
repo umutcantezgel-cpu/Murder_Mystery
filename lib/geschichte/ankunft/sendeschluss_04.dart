@@ -21,15 +21,18 @@ class AnkunftSiebenBuegel extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 1.8, tat: Tat.halten((l) => l.ankunft_s4_naeher, Icons.directions_walk_rounded, dauer: 3.6, ab: 0.8, klang: (n) {
+    Augenblick(zeile: 0, nach: 1.8, klang: () => Klang.instanz.einmal('szene_bildwand', laut: 0.8), tat: Tat.halten((l) => l.ankunft_s4_naeher, Icons.directions_walk_rounded, dauer: 3.6, ab: 0.8, klang: (n) {
       if (n % 8 == 3) Klang.instanz.spiele('gang_gummi', varianten: 4, laut: 0.35);
     })),
-    Augenblick(zeile: 1, nach: 2.4, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s4_hundert, Icons.payments_outlined, mal: 5, ab: 1, pause: 0.35, klang: (_) => Klang.instanz.spiele('hand_blatt', varianten: 3, laut: 0.6))),
-    Augenblick(zeile: 2, nach: 2, schnitt: true, tat: Tat.halten((l) => l.ankunft_s4_druecken, Icons.extension_outlined, dauer: 3, ab: 2, klang: (n) {
-      if (n == 8 || n == 16) Klang.instanz.spiele('hand_spaene', varianten: 2, laut: 0.4);
-      if (n == 19) Klang.instanz.spiele('ding_schnitt', varianten: 1, laut: 0.7);
+    Augenblick(zeile: 1, nach: 2.4, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s4_hundert, Icons.payments_outlined, mal: 5, ab: 1, pause: 0.35, klang: (n) {
+      Klang.instanz.spiele('hand_blatt', varianten: 3, laut: 0.6);
+      if (n == 5) Klang.instanz.einmal('szene_legtauf', laut: 0.8, nach: const Duration(milliseconds: 500));
     })),
-    Augenblick(zeile: 3, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s4_blinzeln, Icons.visibility_outlined, mal: 1, ab: 2.8, klang: (_) => Klang.instanz.spiele('schalter', varianten: 2, laut: 0.4))),
+    Augenblick(zeile: 2, nach: 2, schnitt: true, tat: Tat.halten((l) => l.ankunft_s4_druecken, Icons.extension_outlined, dauer: 3, ab: 2, klang: (n) {
+      if (n == 1 || n == 8 || n == 14) Klang.instanz.spiele('hand_spaene', varianten: 2, laut: 0.4);
+      if (n == 19) Klang.instanz.einmal('szene_passtnicht', laut: 0.8);
+    })),
+    Augenblick(zeile: 3, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_s4_blinzeln, Icons.visibility_outlined, mal: 1, ab: 2.8, klang: (_) => Klang.instanz.einmal('szene_buegelweg', laut: 0.8))),
   ];
 
   late final _du = Fussgaenger(look, karton: false, schal: false);
