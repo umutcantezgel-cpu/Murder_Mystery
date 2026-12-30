@@ -26,10 +26,10 @@ const szenen = [
   { id: 'karte', akte: 'siegel', de: ['Geh durch|den Tatort', 'Jeden Raum durchsuchen'], en: ['Walk the|crime scene', 'Search every room'] },
   { id: 'verhoer', akte: 'ravensmoor', de: ['Ein Satz ist|gelogen', 'Hör zu, sieh ins Gesicht'], en: ['One line|is a lie', 'Listen and watch the face'] },
   { id: 'widerlegt', akte: 'schlosskeller', de: ['Zerleg|die Lüge', 'Mit dem richtigen Beweisstück'], en: ['Break|the lie', 'With the right evidence'] },
-  { id: 'scheibe', akte: 'abendfrieden', de: ['Knack|den Code', 'Rätsel zum Anfassen'], en: ['Crack|the code', 'Puzzles you can touch'] },
-  { id: 'burg', akte: 'gewoelbe', de: ['Folge|der Spur', 'Durch acht Akten'], en: ['Follow|the trail', 'Through eight cases'] },
+  { id: 'altstadt', akte: 'altstadt', raum: 'altstadt_1', de: ['Eine Stadt|voller Geheimnisse', 'Umsehen, nachgehen, beschatten'], en: ['A town|full of secrets', 'Look around, follow, shadow'] },
   { id: 'geschichte', akte: 'gewoelbe', dicht: true, de: ['Eine große|Geschichte', 'Kapitel für Kapitel'], en: ['One long|story', 'Chapter by chapter'] },
-  { id: 'gemeinsam', akte: 'nachtexpress', de: ['Ermittelt|zusammen', 'Zu zweit bis zu viert'], en: ['Solve it|together', 'Two to four players'] },
+  { id: 'gesucht', akte: 'gesucht', raum: 'gesucht_1', de: ['Handy|an die Stirn', 'Die anderen beschreiben, du rätst'], en: ['Phone on|your forehead', 'They describe, you guess'] },
+  { id: 'stammrunde', akte: 'stammrunde', raum: 'stammrunde_1', dicht: true, de: ['Partyspiele|für eure Runde', 'Zu zweit bis zu zwölft'], en: ['Party games|for your crowd', 'Two to twelve people'] },
   { id: 'rollen', akte: 'schlosskeller', dicht: true, de: ['Einer von|euch war es', 'Der Krimi-Abend für 4 bis 20 Personen'], en: ['One of you|did it', 'A murder mystery night for 4 to 20'] },
   { id: 'start', akte: 'blue_palm', de: ['{Akten} Akten.|Jede lösbar', 'Such dir einen Fall aus'], en: ['{Akten} cases.|All solvable', 'Pick your next case'] },
 ];
@@ -81,6 +81,10 @@ async function tafeln(browser) {
       // Der Titel im Hochformat steht in einer Zeile und wird so groß, wie er passt.
       const zeile = document.querySelector('[data-breite]');
       if (zeile) zeile.style.fontSize = `${Math.min(108, (100 * zeile.dataset.breite) / zeile.offsetWidth)}px`;
+      // Im Querformat stehen zwei Zeilen links neben dem Gerät, beide gleich groß und keine darunter.
+      const zwei = [...document.querySelectorAll('[data-neben]')];
+      const breit = Math.max(0, ...zwei.map((h) => h.offsetWidth));
+      for (const h of zwei) h.style.fontSize = `${Math.min(168, (168 * h.dataset.neben) / breit)}px`;
     });
     await seite.screenshot({ path: path.join(ordner, `${name}.png`), omitBackground: durchsichtig });
   };
@@ -99,11 +103,11 @@ async function tafeln(browser) {
       const { geraet: g, rand } = formate.quer;
       await seite.setViewportSize({ width: 1920, height: 1080 });
       await seite.setContent(`${kopf}<div style="${farben}; position: absolute; inset: 0; background: ${f.nacht}">
-        <img src="${await satz.bild(`assets/kulissen/${s.akte}_3.webp`)}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.1) saturate(1.15)">
+        <img src="${await satz.bild(`assets/kulissen/${s.raum ?? `${s.akte}_3`}.webp`)}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.1) saturate(1.15)">
         <div style="position: absolute; inset: 0; background: linear-gradient(90deg, ${f.nacht} 10%, color-mix(in srgb, ${f.nacht} 72%, transparent) 55%, color-mix(in srgb, ${f.nacht} 40%, transparent))"></div>
         <div style="position: absolute; left: ${g.x - rand}px; top: ${g.y - rand}px; width: ${g.b + 2 * rand}px; height: ${g.h + 2 * rand}px; border-radius: ${rund + rand}px; background: #08080A; box-shadow: 0 0 0 2px color-mix(in srgb, ${f.akzent} 55%, #1a1a1e), 0 30px 90px 10px rgba(0,0,0,.75)"></div>
         <div style="position: absolute; left: 130px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start">
-          <h1 style="font-size: 168px">${oben}</h1><h1 style="font-size: 168px; margin-top: 14px"><b style="display: block">${unten}</b></h1><p style="font-size: 52px; margin-top: 44px">${zeile}</p></div></div>`);
+          <h1 data-neben="${g.x - rand - 130 - 40}" style="font-size: 168px">${oben}</h1><h1 data-neben="${g.x - rand - 130 - 40}" style="font-size: 168px; margin-top: 14px"><b style="display: block">${unten}</b></h1><p style="font-size: 52px; margin-top: 44px">${zeile}</p></div></div>`);
       await bild(`quer-${sprache}-${s.id}`, false);
     }
     // Das Schlussbild: Schriftzug über den Leuten vom Plakat.

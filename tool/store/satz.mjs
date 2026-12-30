@@ -18,6 +18,7 @@ export const farben = {
   altstadt: { nacht: '#0B1A22', grund: '#1C4356', akzent: '#F2C14E', signal: '#C64A2B', auf: '#FFFFFF' },
   buero: { nacht: '#0C130F', grund: '#2C5A4B', akzent: '#F0B45A', signal: '#D24A2C', auf: '#FFFFFF' },
   puppenhaus: { nacht: '#140A12', grund: '#43213A', akzent: '#F5B95C', signal: '#D8472F', auf: '#FFFFFF' },
+  gesucht: { nacht: '#190D05', grund: '#8E4C17', akzent: '#FFCF66', signal: '#1C7A68', auf: '#FFFFFF' },
   stammrunde: { nacht: '#07191C', grund: '#1F5A5E', akzent: '#F4C35A', signal: '#C43C28', auf: '#FFFFFF' },
   siegel: { nacht: '#1A0F06', grund: '#4A2B12', akzent: '#F2C47E', signal: '#127E77', auf: '#FFFFFF' },
 };
