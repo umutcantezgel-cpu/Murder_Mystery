@@ -49,6 +49,24 @@ final mengen = <String, List<Menschenmenge>>{
     Menschenmenge(const ['ereignis:tuer21', '!ereignis:nacht21'], _klasse),
     Menschenmenge(const ['ereignis:nacht21'], _sternwarte),
   ],
+  // Die sieben b in Hamburg: In der Halle warten, auf dem Speicher schlafen, mit Lampen am Kai stehen.
+  'geschichte_24': [
+    Menschenmenge(const ['!ereignis:hinauf24'], _halle),
+    Menschenmenge(const ['ereignis:hinauf24', '!ereignis:neun24'], _speicher),
+    Menschenmenge(const ['ereignis:neun24', '!ereignis:einwurf24'], [for (final (i, (x, y)) in _kaireihe.indexed) if (i % 5 != 2 && i != 8 && i != 11) Mensch(x, y - 0.4 - i % 3 * 0.35, i * 3 + 1, Tracht.winter, lage: Lage.lampe, blick: 2.6 - i % 4 * 0.5)]),
+    Menschenmenge(const ['ereignis:einwurf24', '!ereignis:aufbruch24'], [
+      for (final (i, (x, y, blick)) in const [
+        (22.55, 4.5, 0.0), (22.5, 5.45, 0.1), (24.45, 3.45, 3.1), (24.6, 4.35, -0.05), (24.5, 6.5, 0.05), (25.55, 5.6, 3.2), (26.5, 4.6, 0.0), (28.45, 5.5, 0.1), (28.5, 6.45, 3.1), (28.4, 3.4, 0.0), //
+        (30.5, 2.5, 0.1), (30.4, 3.4, 3.2), (30.5, 4.4, 0.0), (32.5, 4.5, 1.5), (31.5, 5.5, 0.05), (31.4, 6.5, 3.1), (20.6, 4.5, 1.5), (21.4, 6.4, 0.0), (32.4, 2.5, 1.6), (26.6, 2.4, 0.1),
+      ].indexed)
+        Mensch(x, y, i * 3 + 1, Tracht.klasse, lage: Lage.liegt, blick: blick),
+    ]),
+    Menschenmenge(const ['ereignis:aufbruch24', '!ereignis:auftrag24'], _speicher),
+    Menschenmenge(const ['ereignis:auftrag24', '!ereignis:aufstellen24'], _halle),
+    // Achtundzwanzig Lampen.
+    Menschenmenge(const ['ereignis:aufstellen24', '!ereignis:schiff24'], [for (final (i, (x, y)) in _kaireihe.indexed) Mensch(x, y, i * 3 + 1, Tracht.winter, lage: Lage.lampe, blick: 1.57)]),
+    Menschenmenge(const ['ereignis:zurueck24'], _bude),
+  ],
   // Um acht ist im Saal kein Stuhl mehr frei.
   'geschichte_22': [Menschenmenge(const ['ereignis:auktion22', '!ereignis:apfel22'], _auktion)],
 };
@@ -134,4 +152,32 @@ final _sternwarte = [
 
 final _auktion = [
   for (final (i, (x, y)) in const [(5.5, 5.5), (34.5, 5.5), (35.5, 5.5), (36.5, 5.5), (40.5, 5.5), (41.5, 5.5), (42.5, 5.5), (34.5, 7.5), (35.5, 7.5), (36.5, 7.5), (40.5, 7.5), (41.5, 7.5), (42.5, 7.5)].indexed) Mensch(x, y, i * 3 + i ~/ 6 + 2, Tracht.silvester),
+];
+
+/// In der Wartehalle zwischen den Rucksäcken.
+final _halle = [
+  for (final (i, (x, y, blick)) in const [
+    (2.5, 9.6, 0.4), (3.4, 9.5, 2.8), (2.6, 11.6, 0.2), (3.4, 12.4, -0.9), (5.5, 12.5, -0.6), (6.4, 12.4, -2.2), (7.5, 9.5, 1.2), (8.4, 9.6, 2.2), (10.5, 9.5, 0.9), (11.4, 10.4, 2.9), (11.5, 12.4, -2.3), (10.6, 12.5, -0.9), (8.6, 12.4, -1.6), (12.4, 11.5, 3.2),
+  ].indexed)
+    Mensch(x, y, i * 3 + 1, Tracht.winter, lage: Lage.steht, blick: blick),
+];
+
+/// Auf den Teppichen, dicht beieinander.
+final _speicher = [
+  for (final (i, (x, y, blick)) in const [
+    (22.6, 4.5, 0.6), (22.5, 5.5, -0.3), (24.5, 4.5, 0.9), (25.5, 3.6, 2.2), (25.6, 5.6, 2.9), (24.5, 6.6, -0.8), (28.5, 5.5, 2.4), (28.4, 3.5, 0.9), (30.4, 4.4, 2.8), (30.5, 3.5, 2.4), (31.5, 3.5, 1.9), (32.4, 4.5, 2.7), (31.6, 6.4, -2.4), (28.6, 6.5, -2.0), (20.6, 4.5, 0.3), (21.5, 6.5, -0.6), (30.5, 2.4, 1.8), (26.6, 2.5, 1.2),
+  ].indexed)
+    Mensch(x, y, i * 3 + 1, Tracht.klasse, blick: blick),
+];
+
+/// Links und rechts von denen, die einen Namen haben.
+final _kaireihe = [
+  for (var i = 0; i < 9; i++) (1.6 + i * 0.62, 18.5),
+  for (var i = 0; i < 11; i++) (18.3 + i * 0.62, 18.5),
+];
+
+/// Suppe in der Fischbude.
+final _bude = [
+  for (final (i, (x, y, blick)) in const [(15.6, 10.5, 0.4), (16.6, 13.4, -1.2), (17.4, 12.6, -0.6), (20.4, 12.5, 3.0), (19.5, 10.5, 2.2), (20.5, 10.4, 2.6), (15.5, 13.4, -0.5), (21.4, 11.5, 3.1)].indexed)
+    Mensch(x, y, i * 3 + 1, Tracht.klasse, lage: Lage.steht, blick: blick),
 ];

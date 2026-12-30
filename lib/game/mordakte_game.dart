@@ -4695,7 +4695,7 @@ class MordakteGame extends Game with KeyboardEvents {
           Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _inHaltung(c, n.id, o, (hocke) {
                 _fig.standing(c, o, look,
                     shadow: !zugedeckt, hocke: hocke, facing: zugedeckt ? math.pi / 4 : blick, walk: tr.walk, moveAmt: tat == Taetigkeit.tanz ? math.min(0.28, tr.move) : tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt);
-                if (zugedeckt) RuhestattMaler.zudecken(c, o, fnv32(n.id), _time);
+                if (zugedeckt) RuhestattMaler.zudecken(c, o, fnv32(n.id), _time, klein: look.build == 'child');
               }));
           if (deutlich < 1) c.restore();
         })),

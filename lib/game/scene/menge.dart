@@ -3,12 +3,15 @@ import 'dart:ui';
 
 import '../iso_math.dart';
 import 'figure_painter.dart';
+import 'regie_zeichen.dart';
+import 'ruhestatt.dart';
 import 'sitzgelegenheit.dart';
 
-/// Was die Leute anhaben: im Wüstenlager, an Silvester, im Freibad, bei der Feier auf der Burg, in der Schulklasse.
-enum Tracht { wueste, silvester, bad, fest, klasse }
+/// Was die Leute anhaben: im Wüstenlager, an Silvester, im Freibad, bei der Feier auf der Burg, in der Schulklasse, dieselbe
+/// Klasse im Schnee.
+enum Tracht { wueste, silvester, bad, fest, klasse, winter }
 
-enum Lage { sitzt, stuhl, steht, schlaeft, wunderkerze }
+enum Lage { sitzt, stuhl, steht, schlaeft, wunderkerze, lampe, liegt }
 
 /// Einer von vielen: Er steht zwischen den anderen und hat keinen Namen. [nr] sagt, wie er aussieht, [blick] ist die
 /// Richtung in der Welt. Steht dort ein Stuhl, sitzt er darauf und sieht, wohin der Stuhl sieht.
@@ -36,7 +39,7 @@ abstract final class Menge {
   static const leute = 20;
 
   /// Hier hinein passt einer (Bildpunkte bei Zoom 1, um die Füße).
-  static Rect feld(Mensch m) => Rect.fromLTRB(-30, -74, m.sonne ? 46 : 30, m.sonne ? 26 : 14);
+  static Rect feld(Mensch m) => m.lage == Lage.liegt ? const Rect.fromLTRB(-46, -42, 46, 28) : Rect.fromLTRB(-30, -74, m.sonne ? 46 : 30, m.sonne ? 26 : 14);
 
   static const _haut = [Color(0xFFE8C2A4), Color(0xFFD8A882), Color(0xFFF0CDB4), Color(0xFFB98563), Color(0xFFE3B796), Color(0xFF8E5E40), Color(0xFFEAC8AE)];
   static const _hautSued = [Color(0xFF8E5E40), Color(0xFFA9714C), Color(0xFF7A4E34), Color(0xFFB98563)];
@@ -104,6 +107,17 @@ abstract final class Menge {
           dress: frau && i % 3 != 1,
           kleidung: (frau ? damen : herren)[(i ~/ 2) % 5],
         );
+      case Tracht.winter:
+        return FigureLook(
+          coat: aus(const [Color(0xFF3B78A8), Color(0xFFC8503F), Color(0xFFE0B23C), Color(0xFF5B9460), Color(0xFF7A62A8), Color(0xFFE08A4A), Color(0xFF46566B), Color(0xFFD87F9D)], 3),
+          skin: aus(_haut, 2),
+          hair: aus(_haar, 3),
+          hatColor: aus(const [Color(0xFFC8503F), Color(0xFF2F5D7C), Color(0xFFE0B23C), Color(0xFFF1EBDD), Color(0xFF5B9460)], 1),
+          hat: aus(const ['beret', 'cap', 'none', 'cloche', 'beret', 'none', 'cap'], 1),
+          build: 'child',
+          weiblich: frau,
+          kleidung: const ['Winterjacke, Schal', 'Dicke Jacke, Jeans, Schal', 'Kapuzenjacke', 'Wollmantel, Schal'][i % 4],
+        );
       case Tracht.klasse:
         return FigureLook(
           coat: aus(const [Color(0xFF3B78A8), Color(0xFFC8503F), Color(0xFFE0B23C), Color(0xFF5B9460), Color(0xFF7A62A8), Color(0xFFE08A4A), Color(0xFF46566B), Color(0xFFD87F9D)], 3),
@@ -120,6 +134,7 @@ abstract final class Menge {
 
   /// Zeichnet [m] mit den Füßen im Ursprung. [aufStuhl] legt Beine, Stuhl und Rumpf in der richtigen Folge übereinander.
   static void male(Canvas c, FigurePainter maler, Mensch m, {double? sitz, double? blick, bool stuhlDavor = false, void Function(Canvas c)? stuhl, void Function(Canvas c)? lehne}) {
+    if (m.lage == Lage.liegt) return _schlaefer(c, maler, m);
     if (m.sonne) {
       // Die Morgensonne steht hinter dem Felsen: Der Schatten fällt lang nach vorn.
       final schatten = Path()
@@ -143,7 +158,7 @@ abstract final class Menge {
           c, Offset.zero, _look(m), //
           facing: hin, kopf: kopf, sitz: sitz ?? (m.lage == Lage.sitzt || schlaeft ? Sitzgelegenheit.boden.hoehe : null), teil: teil, ruhe: m.nr * 1.7, schlaeft: schlaeft,
           shadow: teil != SitzTeil.rumpf && stuhl == null,
-          taetigkeit: m.lage == Lage.wunderkerze ? Taetigkeit.geben : Taetigkeit.keine, taetigkeitsGrad: 1, taetigkeitsZeit: 0.9,
+          taetigkeit: m.lage == Lage.wunderkerze || m.lage == Lage.lampe ? Taetigkeit.geben : Taetigkeit.keine, taetigkeitsGrad: 1, taetigkeitsZeit: 0.9,
         );
     if (stuhl == null) {
       figur(SitzTeil.ganz);
@@ -158,6 +173,7 @@ abstract final class Menge {
     }
     if (m.zweige) _zweige(c, _look(m).skin);
     if (m.lage == Lage.wunderkerze) _wunderkerze(c, m);
+    if (m.lage == Lage.lampe) _lampe(c, m);
   }
 
   /// Ein gestreiftes Handtuch, längs der Blickrichtung.
@@ -192,6 +208,33 @@ abstract final class Menge {
       c.drawLine(spitze + d * 1.4, spitze + d * r, funke);
     }
     c.drawCircle(spitze, 1.5, Paint()..color = const Color(0xFFFFFFFF));
+  }
+
+  /// Ein Licht im Einmachglas, vor der Brust gehalten.
+  static void _lampe(Canvas c, Mensch m) {
+    final hin = Iso.facingToScreen(m.blick), o = Offset(hin.dx * 8, -20 + hin.dy * 3);
+    c
+      ..drawCircle(o, 21, Paint()..shader = Gradient.radial(o, 21, const [Color(0x99FFCF7A), Color(0x33FFAE45), Color(0x00FFAE45)], const [0, 0.42, 1]))
+      ..drawArc(Rect.fromCenter(center: o.translate(0, -4), width: 6, height: 7), math.pi, math.pi, false, Paint()..style = PaintingStyle.stroke..strokeWidth = 0.7..color = const Color(0xFF5A5148));
+    final glas = RRect.fromRectAndRadius(Rect.fromCenter(center: o, width: 7, height: 8.4), const Radius.circular(1.8));
+    c
+      ..drawRRect(glas, Paint()..shader = Gradient.linear(o.translate(0, -4), o.translate(0, 4), const [Color(0xFFFFE9B0), Color(0xFFF6B650)]))
+      ..drawRRect(glas, Paint()..style = PaintingStyle.stroke..strokeWidth = 0.7..color = const Color(0xFF8C6A34))
+      ..drawRect(Rect.fromCenter(center: o.translate(0, -4), width: 6.4, height: 1.6), Paint()..color = const Color(0xFF7A7F84))
+      ..drawOval(Rect.fromCenter(center: o.translate(0, 0.6), width: 2.2, height: 4), Paint()..color = const Color(0xFFFFFFF2));
+  }
+
+  /// Wer auf dem Boden schläft, liegt unter einer karierten Wolldecke, der eine so herum, der andere so.
+  static void _schlaefer(Canvas c, FigurePainter maler, Mensch m) {
+    final look = _look(m), klein = look.build == 'child';
+    c.save();
+    if (m.nr % 3 == 1) c.scale(-1, 1);
+    RuhestattMaler.schatten(c, Offset.zero);
+    RegieZeichen.inHaltung(c, Offset.zero, 1, () {
+      maler.standing(c, Offset.zero, look, facing: math.pi / 4, shadow: false, schlaeft: true);
+      RuhestattMaler.zudecken(c, Offset.zero, m.nr * 3, m.nr * 0.9, klein: klein);
+    });
+    c.restore();
   }
 
   /// Trockene Zweige für den Professor.
