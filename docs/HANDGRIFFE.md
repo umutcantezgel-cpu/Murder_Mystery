@@ -1095,6 +1095,17 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `kerzen`: die Zeit läuft rückwärts
+
+Auf dem Tisch brennen zwei bis fünf Kerzen mit Kerben, ganz links steht eine neue zum Vergleichen. Dreht man die Zeiger der Taschenuhr zurück (am Zifferblatt, oder den linken Knopf halten, antippen sind fünf Minuten), wachsen die Kerzen wieder. Ist eine so lang wie eine neue, wurde sie in diesem Augenblick angezündet: antippen löscht sie, und die Uhrzeit hängt daran. Zu früh oder zu spät brennt sie weiter. Weil die Leuchter verschieden hoch sind, muss man die Abschnitte zählen. Mit `strom` geht unterwegs das Licht an, denn da war noch kein Stromausfall. Sind alle ganz, läuft der Abend in fünf Sekunden noch einmal richtig herum.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `jetzt` | wie spät es ist, zum Beispiel `1:30` |
+| `kerbe`, `kerben` | wie viele Minuten eine Kerbe brennt (sonst 60) und wie viele Abschnitte eine neue Kerze hat (sonst 6) |
+| `strom`, `gewitter` | wann der Strom ausfiel, und ob es dabei blitzt |
+| `kerzen` | `um` (wann angezündet), `name` (Schild), `zeit` (in Worten), `danach` (was man dabei merkt), `halter`: `leuchter`, `tasse`, `griff`, `laterne`, `teller` |
+
 ## `stricken`: ein Schal als Tagebuch
 
 Links liegt ein Schal, unten die ältesten Maschen, oben an der Nadel die letzten. Rechts liegen Karten mit Stunden, die oberste ist dran (antippen legt sie unter den Stapel). Zu jeder Stunde strickt man das Stück nach, das dabei entstanden sein muss. Hält man ein Knäuel fest, klappern die Nadeln von selbst. Die Hand führt den Faden: nah an den Nadeln wird es locker, weit weg fest. Kurz loslassen und wieder zugreifen lässt eine Masche fallen, ganz loslassen beendet das Stück. Dann fliegt es an seinen Platz im Schal oder wird aufgeribbelt. Ein Stück im Schal nennt beim Antippen, wie es aussieht.

@@ -168,6 +168,7 @@ class Werkstatt {
         'zuzweit' => _zuzweit(r, s, v),
         'doppelsinn' => _doppelsinn(r, s, v),
         'stricken' => _stricken(r, s, v),
+        'kerzen' => _kerzen(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
@@ -790,6 +791,41 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Eine Uhrzeit, wie man sie sagt: halb neun, Viertel nach acht.
+  String _uhrworte(int minuten) {
+    final h = (minuten ~/ 60 + 11) % 12 + 1, m = minuten % 60, danach = h % 12 + 1, de = sprache == 'de';
+    if (m == 0) return de ? '${h == 1 ? 'ein' : _zahl(h)} Uhr' : '${_zahl(h)} o’clock';
+    if (m == 30) return de ? 'halb ${_zahl(danach)}' : 'half past ${_zahl(h)}';
+    if (de && (m == 25 || m == 35)) return 'fünf ${m < 30 ? 'vor' : 'nach'} halb ${_zahl(danach)}';
+    final weit = m < 30 ? m : 60 - m, zahl = weit == 15 ? (de ? 'Viertel' : 'quarter') : (weit == 20 ? (de ? 'zwanzig' : 'twenty') : (weit == 25 ? 'twenty-five' : _zahl(weit)));
+    return m < 30 ? '$zahl ${de ? 'nach' : 'past'} ${_zahl(h)}' : '$zahl ${de ? 'vor' : 'to'} ${_zahl(danach)}';
+  }
+
+  /// Zwei bis fünf Kerzen, erst mit ganzen und halben Kerben, dann immer feiner. In jeder zweiten Nacht fällt dabei der Strom aus.
+  Json _kerzen(Rng r, int s, Json v) {
+    final n = const [2, 3, 4, 4, 5][s], kerbe = const [60, 60, 60, 30, 30][s], fein = const [30, 30, 15, 10, 5][s], raeume = [...(v['raeume']! as List).cast<Json>()]..shuffleMit(r);
+    final jetzt = r.nextInt(180 ~/ fein) * fein, moeglich = [for (var b = (kerbe / 3 / fein).ceil() * fein; b <= kerbe * 5; b += fein) b]..shuffleMit(r), brennt = <int>[];
+    for (final b in moeglich) {
+      if (brennt.length < n && brennt.every((x) => (x - b).abs() >= kerbe ~/ 3)) brennt.add(b);
+    }
+    final halter = ['leuchter', 'tasse', 'griff', 'laterne', 'teller']..shuffleMit(r);
+    String um(int b) {
+      final m = (jetzt - b + 1440) % 1440;
+      return '${m ~/ 60}:${'${m % 60}'.padLeft(2, '0')}';
+    }
+
+    return {
+      'auftrag': _t(v[kerbe == 60 ? 'stunde' : 'halbe']! as List),
+      'jetzt': um(0),
+      'kerbe': kerbe,
+      if (r.nextInt(2) == 0) ...{'strom': um(brennt.first), 'gewitter': true},
+      'kerzen': [
+        for (final (i, b) in brennt.indexed)
+          {'um': um(b), 'halter': halter[i], 'name': _t(raeume[i]['name']! as List), 'zeit': _uhrworte((jetzt - b + 1440) % 1440), 'danach': _satz(raeume[i]['danach']! as List, {'Z': _uhrworte((jetzt - b + 1440) % 1440)})},
+      ],
+    };
+  }
+
   /// Ein Schal als Tagebuch: drei bis sechs Stücke. Auf den hohen Stufen gibt es eine Machart in zwei Farben, dann nennt die Karte die Wolle.
   Json _stricken(Rng r, int s, Json v) {
     final n = const [3, 4, 4, 5, 6][s], vorrat = v['stuecke']! as Json, garne = [...(v['garne']! as List).cast<Json>()]..shuffleMit(r);

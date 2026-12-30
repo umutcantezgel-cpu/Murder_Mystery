@@ -9664,5 +9664,13 @@
   "handgriff_doppelsinn_wirr": "Nobody understands that. Not even you.",
   "handgriff_doppelsinn_anders": "Nicely put. But something else gets across.",
   "handgriff_doppelsinn_ganz": "And this is the whole thing:",
-  "handgriff_doppelsinn_tipp": "The slip that is glowing. Read it with two heads."
+  "handgriff_doppelsinn_tipp": "The slip that is glowing. Read it with two heads.",
+  "handgriff_kerzen_auftrag": "Turn back time and put out each candle as soon as it’s whole again.",
+  "handgriff_kerzen_anfang": "Turn the hands backwards or hold the left button. The candles will grow again.",
+  "handgriff_kerzen_neu": "New",
+  "handgriff_kerzen_kurz": "That one’s still too short. It was already burning by then.",
+  "handgriff_kerzen_lang": "It was never that long. Turn forward a little.",
+  "handgriff_kerzen_vorwaerts": "And now the same evening, the right way round.",
+  "handgriff_kerzen_tipp": "This is the next one to be whole again. Count its notches and compare it with the new one.",
+  "handgriff_kerzen_ganz": "A new candle. It has {zahl, plural, one{one section} other{{zahl} sections}}, one above the other."
 }

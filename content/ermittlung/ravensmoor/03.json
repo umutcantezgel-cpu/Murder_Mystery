@@ -1905,11 +1905,9 @@
   },
   {
    "id": "r_kerzen",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Kerzen lügen nicht",
-   "text": [
-    "Jede Kerbe ist eine Stunde. Mr Cranes Taschenuhr sagt, es ist halb zwei. Wann wurde welche Kerze angezündet?"
-   ],
+   "text": [],
    "hilfen": [
     "Eine Kerbe weniger, eine Stunde früher.",
     "Von halb zwei drei Stunden zurück, das ist halb elf."
@@ -1917,18 +1915,45 @@
    "geloest": [
     "Halb elf: Da ging Lady Constance zu Bett. Zehn nach elf: Da ging das Licht aus, und Julian griff nach den Streichhölzern."
    ],
-   "links": [
-    "Lady Constances Zimmer: drei Kerben",
-    "Kartentisch: zwei Kerben und ein kleines Stück",
-    "Küche: eine Kerbe",
-    "Speisesaal: eine halbe Kerbe"
-   ],
-   "rechts": [
-    "halb elf",
-    "zehn nach elf",
-    "halb eins",
-    "ein Uhr"
-   ]
+   "szene": {
+    "titel": "Kerzen lügen nicht",
+    "auftrag": "Jede Kerbe ist eine Stunde. Dreh Mr Cranes Taschenuhr zurück und lösch jede Kerze, sobald sie wieder ganz ist.",
+    "handgriff": "kerzen",
+    "jetzt": "1:30",
+    "strom": "23:10",
+    "gewitter": true,
+    "kerzen": [
+     {
+      "um": "22:30",
+      "halter": "griff",
+      "name": "Lady Constance",
+      "zeit": "halb elf",
+      "danach": "Halb elf. Weiter zurück geht es nicht, jetzt sind alle vier wieder ganz."
+     },
+     {
+      "um": "23:10",
+      "halter": "leuchter",
+      "name": "Kartentisch",
+      "zeit": "zehn nach elf",
+      "danach": "Zehn nach elf. In derselben Minute ist auch das Licht wieder da."
+     },
+     {
+      "um": "0:30",
+      "halter": "tasse",
+      "name": "Küche",
+      "zeit": "halb eins",
+      "danach": "Halb eins. Eine ganze Stunde und zwanzig Minuten nach dem Donner."
+     },
+     {
+      "um": "1:00",
+      "halter": "teller",
+      "name": "Speisesaal",
+      "zeit": "ein Uhr",
+      "danach": "Ein Uhr. Genau das hat Mr Pell auch gesagt, und Mr Pell sagt nie ungefähr."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

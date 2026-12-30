@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "kerzen": {
+   "name": [
+    "Kerzen mit Kerben",
+    "Notched candles"
+   ],
+   "text": [
+    "Dreh die Zeit zurück, bis jede Kerze wieder ganz ist. Dann weißt du, wann sie jemand angezündet hat.",
+    "Turn back time until each candle is whole again. Then you’ll know when somebody lit it."
+   ],
+   "was": "kerze",
+   "farbe": "3E3A5C"
+  },
   "stricken": {
    "name": [
     "Der ehrliche Schal",
@@ -11012,6 +11024,188 @@
      "Sonntag",
      "Sunday"
     ]
+   ]
+  },
+  "kerzen": {
+   "titel": [
+    [
+     "Eine lange Nacht",
+     "A long night"
+    ],
+    [
+     "Rückwärts brennen",
+     "Burning backwards"
+    ],
+    [
+     "Wer war noch wach?",
+     "Who was still up?"
+    ],
+    [
+     "Stromausfall",
+     "Power cut"
+    ],
+    [
+     "Die Zeit in Wachs",
+     "Time in wax"
+    ]
+   ],
+   "hilfen": [
+    [
+     "Zähl, was fehlt. Die neue Kerze ganz links zeigt dir, wie viele Abschnitte es sein müssen.",
+     "Count what’s missing. The new candle on the far left shows you how many sections there should be."
+    ],
+    [
+     "Die Leuchter sind verschieden hoch. Vergleich die Abschnitte und nicht die Spitzen.",
+     "The candlesticks aren’t the same height. Compare the sections, not the tips."
+    ],
+    [
+     "Zu weit gedreht? Der rechte Knopf geht wieder vor.",
+     "Turned too far? The right button goes forward again."
+    ]
+   ],
+   "ende": [
+    [
+     "Jetzt weißt du, wer wann noch wach war. Die Kerzen haben es dir verraten.",
+     "Now you know who was still up and when. The candles gave it away."
+    ],
+    [
+     "Alles brennt wieder, wie es soll. Und die Uhr geht auch wieder richtig herum.",
+     "Everything’s burning as it should. And the clock’s going the right way round again."
+    ],
+    [
+     "Eine Nacht in fünf Minuten, einmal zurück und einmal vor.",
+     "A whole night in five minutes, once back and once forward."
+    ]
+   ],
+   "stunde": [
+    "Jede Kerbe ist eine Stunde. Dreh die Zeit zurück.",
+    "Each notch is an hour. Turn back time."
+   ],
+   "halbe": [
+    "Jede Kerbe ist eine halbe Stunde. Dreh die Zeit zurück.",
+    "Each notch is half an hour. Turn back time."
+   ],
+   "raeume": [
+    {
+     "name": [
+      "Küche",
+      "Kitchen"
+     ],
+     "danach": [
+      "{Z}. Da hat noch jemand vom Pudding genascht.",
+      "{Z}. Somebody was having a taste of the pudding."
+     ]
+    },
+    {
+     "name": [
+      "Dachboden",
+      "Attic"
+     ],
+     "danach": [
+      "{Z}. Da suchte jemand den Christbaumschmuck. Im Mai.",
+      "{Z}. Somebody was looking for the Christmas decorations. In May."
+     ]
+    },
+    {
+     "name": [
+      "Keller",
+      "Cellar"
+     ],
+     "danach": [
+      "{Z}. Da hat jemand den Kartoffeln etwas vorgelesen.",
+      "{Z}. Somebody was reading to the potatoes."
+     ]
+    },
+    {
+     "name": [
+      "Bibliothek",
+      "Library"
+     ],
+     "danach": [
+      "{Z}. Nur noch ein Kapitel. Und dann noch eins.",
+      "{Z}. Just one more chapter. And then one more."
+     ]
+    },
+    {
+     "name": [
+      "Palmenhaus",
+      "Palm house"
+     ],
+     "danach": [
+      "{Z}. Da hat jemand jeder Palme einzeln Gute Nacht gesagt.",
+      "{Z}. Somebody was saying good night to each palm tree in turn."
+     ]
+    },
+    {
+     "name": [
+      "Flur",
+      "Hallway"
+     ],
+     "danach": [
+      "{Z}. Da hat jemand den linken Pantoffel gesucht.",
+      "{Z}. Somebody was looking for the left slipper."
+     ]
+    },
+    {
+     "name": [
+      "Nähzimmer",
+      "Sewing room"
+     ],
+     "danach": [
+      "{Z}. Ein Knopf war ab, und es eilte.",
+      "{Z}. A button had come off, and it was urgent."
+     ]
+    },
+    {
+     "name": [
+      "Musikzimmer",
+      "Music room"
+     ],
+     "danach": [
+      "{Z}. Tonleitern, aber leise, wegen der Mäuse.",
+      "{Z}. Scales, but softly, because of the mice."
+     ]
+    },
+    {
+     "name": [
+      "Speisekammer",
+      "Larder"
+     ],
+     "danach": [
+      "{Z}. Da hat jemand die Kekse gezählt. Danach waren es weniger.",
+      "{Z}. Somebody was counting the biscuits. Afterwards there were fewer."
+     ]
+    },
+    {
+     "name": [
+      "Turmzimmer",
+      "Tower room"
+     ],
+     "danach": [
+      "{Z}. Da wollte jemand den Mond aus der Nähe sehen.",
+      "{Z}. Somebody wanted to see the moon close up."
+     ]
+    },
+    {
+     "name": [
+      "Badezimmer",
+      "Bathroom"
+     ],
+     "danach": [
+      "{Z}. Da hat jemand einer Ente ein Bad eingelassen.",
+      "{Z}. Somebody was running a bath for a duck."
+     ]
+    },
+    {
+     "name": [
+      "Waschküche",
+      "Laundry"
+     ],
+     "danach": [
+      "{Z}. Da saß jemand vor der Maschine und sah zu wie im Kino.",
+      "{Z}. Somebody was sitting in front of the machine as if at the pictures."
+     ]
+    }
    ]
   },
   "stricken": {

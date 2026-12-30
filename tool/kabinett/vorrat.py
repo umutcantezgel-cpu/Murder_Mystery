@@ -107,6 +107,7 @@ FAECHER = {
     'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
     'mitschrift': (['Nebenan', 'Next door'], ['Halt den Stift gedrückt, solange es nebenan rumort. Dann such den Zettel, der genauso klingt.', 'Hold the pencil down while there’s a racket next door. Then find the note that sounds the same.'], 'bleistift', '3E5C5A'),
     'querschnitt': (['Stromausfall', 'Power cut'], ['Trag alle mit der Laterne durchs dunkle Haus und stell sie dorthin, wo sie waren.', 'Carry everyone through the dark house by lantern light and put them where they were.'], 'grubenlampe', '4A4632'),
+    'kerzen': (['Kerzen mit Kerben', 'Notched candles'], ['Dreh die Zeit zurück, bis jede Kerze wieder ganz ist. Dann weißt du, wann sie jemand angezündet hat.', 'Turn back time until each candle is whole again. Then you’ll know when somebody lit it.'], 'kerze', '3E3A5C'),
     'stricken': (['Der ehrliche Schal', 'The honest scarf'], ['Wer sich ärgert, strickt fest. Wer erschrickt, lässt eine Masche fallen. Strick nach, was an welchem Tag los war.', 'If you’re cross, you knit tightly. If you’re startled, you drop a stitch. Knit what went on each day.'], 'schal', '7A4A5A'),
     'doppelsinn': (['Durch die Blume', 'Reading between the lines'], ['Zwei hören zu, aber nur einer soll es verstehen. Zieh Sätze ans Mikrofon und schau, woran die beiden denken.', 'Two people are listening, but only one should understand. Drag lines to the microphone and see what comes to mind.'], 'mikrofon', '7A5A2E'),
     'zuzweit': (['Immer zwei', 'Two by two'], ['Auf dem Fest stehen lauter Leute herum, die sich nicht trauen. Tipp sie an, schau ihnen zu und führ zusammen, wer zusammengehört.', 'The party’s full of people who don’t dare. Tap them, watch them, and bring together the ones who belong together.'], 'papierlaterne', '3E4A7A'),
@@ -1031,6 +1032,28 @@ AUFGABEN['mitschrift'] = dict(
     treffer=[['Genau so klang es am {T}.', 'It sounded just like that on {T}.'], ['Strich für Strich wie am {T}.', 'Line for line like {T}.']],
     ende=[['{A} klopft an die Wand. „Schreiben Sie da etwa mit?“', '{A} knocks on the wall. “Are you writing this down?”'], ['{A} macht das also jede Woche. Immer an derselben Stelle ist Pause.', 'So {A} does this every week. The break always comes in the same place.'], ['Nebenan ist es jetzt still. Viel zu still.', 'It is quiet next door now. Far too quiet.'], ['{A} hört auf. Dafür fängt oben jemand an.', '{A} stops. And somebody upstairs starts.']],
     tage=[['Montag', 'Monday'], ['Dienstag', 'Tuesday'], ['Mittwoch', 'Wednesday'], ['Donnerstag', 'Thursday'], ['Freitag', 'Friday'], ['Samstag', 'Saturday'], ['Sonntag', 'Sunday']],
+)
+
+AUFGABEN['kerzen'] = dict(
+    titel=[['Eine lange Nacht', 'A long night'], ['Rückwärts brennen', 'Burning backwards'], ['Wer war noch wach?', 'Who was still up?'], ['Stromausfall', 'Power cut'], ['Die Zeit in Wachs', 'Time in wax']],
+    hilfen=[['Zähl, was fehlt. Die neue Kerze ganz links zeigt dir, wie viele Abschnitte es sein müssen.', 'Count what’s missing. The new candle on the far left shows you how many sections there should be.'], ['Die Leuchter sind verschieden hoch. Vergleich die Abschnitte und nicht die Spitzen.', 'The candlesticks aren’t the same height. Compare the sections, not the tips.'], ['Zu weit gedreht? Der rechte Knopf geht wieder vor.', 'Turned too far? The right button goes forward again.']],
+    ende=[['Jetzt weißt du, wer wann noch wach war. Die Kerzen haben es dir verraten.', 'Now you know who was still up and when. The candles gave it away.'], ['Alles brennt wieder, wie es soll. Und die Uhr geht auch wieder richtig herum.', 'Everything’s burning as it should. And the clock’s going the right way round again.'], ['Eine Nacht in fünf Minuten, einmal zurück und einmal vor.', 'A whole night in five minutes, once back and once forward.']],
+    stunde=['Jede Kerbe ist eine Stunde. Dreh die Zeit zurück.', 'Each notch is an hour. Turn back time.'],
+    halbe=['Jede Kerbe ist eine halbe Stunde. Dreh die Zeit zurück.', 'Each notch is half an hour. Turn back time.'],
+    raeume=[
+        {'name': ['Küche', 'Kitchen'], 'danach': ['{Z}. Da hat noch jemand vom Pudding genascht.', '{Z}. Somebody was having a taste of the pudding.']},
+        {'name': ['Dachboden', 'Attic'], 'danach': ['{Z}. Da suchte jemand den Christbaumschmuck. Im Mai.', '{Z}. Somebody was looking for the Christmas decorations. In May.']},
+        {'name': ['Keller', 'Cellar'], 'danach': ['{Z}. Da hat jemand den Kartoffeln etwas vorgelesen.', '{Z}. Somebody was reading to the potatoes.']},
+        {'name': ['Bibliothek', 'Library'], 'danach': ['{Z}. Nur noch ein Kapitel. Und dann noch eins.', '{Z}. Just one more chapter. And then one more.']},
+        {'name': ['Palmenhaus', 'Palm house'], 'danach': ['{Z}. Da hat jemand jeder Palme einzeln Gute Nacht gesagt.', '{Z}. Somebody was saying good night to each palm tree in turn.']},
+        {'name': ['Flur', 'Hallway'], 'danach': ['{Z}. Da hat jemand den linken Pantoffel gesucht.', '{Z}. Somebody was looking for the left slipper.']},
+        {'name': ['Nähzimmer', 'Sewing room'], 'danach': ['{Z}. Ein Knopf war ab, und es eilte.', '{Z}. A button had come off, and it was urgent.']},
+        {'name': ['Musikzimmer', 'Music room'], 'danach': ['{Z}. Tonleitern, aber leise, wegen der Mäuse.', '{Z}. Scales, but softly, because of the mice.']},
+        {'name': ['Speisekammer', 'Larder'], 'danach': ['{Z}. Da hat jemand die Kekse gezählt. Danach waren es weniger.', '{Z}. Somebody was counting the biscuits. Afterwards there were fewer.']},
+        {'name': ['Turmzimmer', 'Tower room'], 'danach': ['{Z}. Da wollte jemand den Mond aus der Nähe sehen.', '{Z}. Somebody wanted to see the moon close up.']},
+        {'name': ['Badezimmer', 'Bathroom'], 'danach': ['{Z}. Da hat jemand einer Ente ein Bad eingelassen.', '{Z}. Somebody was running a bath for a duck.']},
+        {'name': ['Waschküche', 'Laundry'], 'danach': ['{Z}. Da saß jemand vor der Maschine und sah zu wie im Kino.', '{Z}. Somebody was sitting in front of the machine as if at the pictures.']},
+    ],
 )
 
 AUFGABEN['stricken'] = dict(
